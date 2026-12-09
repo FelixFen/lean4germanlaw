@@ -1,0 +1,701 @@
+{
+  "schemaVersion": 1,
+  "id": "obligations",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Obligations",
+  "limits": [
+    "Bestehen und Inhalt des Schuldverhältnisses bleiben Tatsachen oder rechtlich ermittelte Fallprämissen. Die Verweise auf Leistungspflichten setzen weder Fälligkeit noch bereits erfolgte Leistung voraus.",
+    "Bei unbestellten Verbraucherleistungen verhindert ein erkennbarer Ausnahmefall die Anspruchssperre für gesetzliche Ansprüche. Deren Entstehung wird nach der jeweils einschlägigen Anspruchsnorm geprüft. Die Voraussetzungen beider Ausnahmezweige sind nach der jeweils eigenen Erkennbarkeit getrennt.",
+    "Verkehrssitte, konkrete Pflicht aus dem Schuldverhältnis, mittlere Art und Güte sowie die für einen Leistungstyp erforderlichen Schritte werden fallbezogen bewertet.",
+    "Der maßgebliche Zahlungsort, Währung und Münzsorte, Umlaufstatus, eine tatsächliche Zahlung und der dort und dann einschlägige Kurs werden rechtlich und tatsächlich festgestellt. Ein berechneter Betrag beschreibt die Umrechnung vor der Prüfung einer Rundung.",
+    "Die Zinspflicht und mögliche Sonderzinssätze werden aus ihren eigenen Grundlagen festgestellt. Bei § 247 sind die jüngste EZB-Operation und die Veröffentlichung durch die Deutsche Bundesbank eigenständige Belege. Alle Zins- und Wechselkursdaten der Testfälle sind synthetische Fallprämissen.",
+    "Beim Zinseszinsverbot werden die Einlagen- und Darlehensausnahmen anhand der dafür ausdrücklich bezeichneten Instituts-, Vertrags- und Berechtigungsmerkmale geprüft. Das Ergebnis bezieht sich auf die Klausel.",
+    "§ 249 setzt eine für den Sachverhalt festgestellte Schadensersatzpflicht voraus. Die Anspruchsentstehung und sonstige Geldersatzgründe nach §§ 250 und 251 bleiben gesonderte Rechtsfragen. Bei Sachbeschädigung ist Umsatzsteuer auf den tatsächlich angefallenen und erforderlichen Betrag beschränkt."
+  ],
+  "sections": [
+    {
+      "paragraph": "241",
+      "xmlDocumentId": "BJNR001950896BJNE023402377",
+      "sha256": "ebb137672d3010a48fe63626630b82cd8cc0d353afd49c45884be30b461a96c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.241.1.1.performance-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kraft des Schuldverhältnisses ist der Gläubiger berechtigt, von dem Schuldner eine Leistung zu fordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.Obligation.given",
+            "GermanLegalLean.BGB.Obligations.performanceClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.performanceAndRegardCases"
+          ],
+          "caseIds": [
+            "SV-LEISTUNG",
+            "SV-LEISTUNG-FREMD"
+          ],
+          "premises": [
+            "Bestehen, Parteien und Inhalt des konkreten Schuldverhältnisses werden festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.241.1.2.forbearance",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Leistung kann auch in einem Unterlassen bestehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.performanceClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.performanceAndRegardCases"
+          ],
+          "caseIds": [
+            "SV-UNTERLASSEN"
+          ],
+          "premises": [
+            "Das Verhalten, das nach dem Schuldverhältnis zu unterlassen ist, wird bezeichnet."
+          ]
+        },
+        {
+          "id": "bgb.241.2.1.consideration-duty",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Schuldverhältnis kann nach seinem Inhalt jeden Teil zur Rücksicht auf die Rechte, Rechtsgüter und Interessen des anderen Teils verpflichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.regardDutyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.performanceAndRegardCases"
+          ],
+          "caseIds": [
+            "SV-RUECKSICHT-BEIDE",
+            "SV-RUECKSICHT-OFFEN"
+          ],
+          "premises": [
+            "Schutzgegenstand, Pflichtrichtung und das Ergeben der konkreten Rücksichtspflicht aus dem Inhalt des Schuldverhältnisses werden festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "241a",
+      "xmlDocumentId": "BJNR001950896BJNE244803360",
+      "sha256": "33e7b3f6723616e58b05eeaf9d82fb70ca948e7909642f5818ceeb49de79e7d4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.241a.1.1.unordered",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch die Lieferung beweglicher Sachen, die nicht auf Grund von Zwangsvollstreckungsmaßnahmen oder anderen gerichtlichen Maßnahmen verkauft werden (Waren), oder durch die Erbringung sonstiger Leistungen durch einen Unternehmer an den Verbraucher wird ein Anspruch gegen den Verbraucher nicht begründet, wenn der Verbraucher die Waren oder sonstigen Leistungen nicht bestellt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.UnsolicitedFacts.scope",
+            "GermanLegalLean.BGB.Obligations.UnsolicitedFacts.unordered",
+            "GermanLegalLean.BGB.Obligations.noUnsolicitedClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.orderedPerformanceNotBarredByUnsolicitedRule",
+            "GermanLegalLean.BGB.Obligations.misdirectionExceptionBlocksUnsolicitedClaimBar",
+            "GermanLegalLean.BGB.Obligations.unsolicitedCases"
+          ],
+          "caseIds": [
+            "SV-UNBESTELLT",
+            "SV-BESTELLT",
+            "SV-VOLLSTRECKUNG",
+            "SV-SONSTIGE-LEISTUNG"
+          ],
+          "premises": [
+            "Unternehmer- und Verbraucherrolle, tatsächliche Leistungsart, gerichtlicher Verkauf und Bestellung im Einzelfall sind getrennte Falltatsachen."
+          ]
+        },
+        {
+          "id": "bgb.241a.2.1.misdirected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesetzliche Ansprüche sind nicht ausgeschlossen, wenn die Leistung nicht für den Empfänger bestimmt war",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.misdirectionException",
+            "GermanLegalLean.BGB.Obligations.misdirectedClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.misdirectionExceptionBlocksUnsolicitedClaimBar",
+            "GermanLegalLean.BGB.Obligations.unsolicitedCases"
+          ],
+          "caseIds": [
+            "SV-FEHLLEITUNG",
+            "SV-FEHLLEITUNG-OFFEN",
+            "SV-FEHLLEITUNG-NICHT-ERKENNBAR"
+          ],
+          "premises": [
+            "Die Fehlleitung und ihre Erkennbarkeit richten sich nach dem konkreten Empfänger. Ein Anspruchsgrund wird in der jeweils einschlägigen Anspruchsnorm geprüft."
+          ]
+        },
+        {
+          "id": "bgb.241a.2.1.mistaken-order",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder in der irrigen Vorstellung einer Bestellung erfolgte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.orderMistakeException",
+            "GermanLegalLean.BGB.Obligations.mistakenOrderClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.unsolicitedCases"
+          ],
+          "caseIds": [
+            "SV-BESTELLIRRTUM"
+          ],
+          "premises": [
+            "Irrige Vorstellung einer Bestellung auf Unternehmerseite und Erkennbarkeit gerade dieses Irrtums werden festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.241a.2.1.awareness",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und der Empfänger dies erkannt hat oder bei Anwendung der im Verkehr erforderlichen Sorgfalt hätte erkennen können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.RecipientAwareness.guard",
+            "GermanLegalLean.BGB.Obligations.misdirectionException",
+            "GermanLegalLean.BGB.Obligations.orderMistakeException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.unsolicitedCases"
+          ],
+          "caseIds": [
+            "SV-FEHLLEITUNG",
+            "SV-FEHLLEITUNG-NICHT-ERKENNBAR",
+            "SV-BESTELLIRRTUM"
+          ],
+          "premises": [
+            "Für jede Ausnahme werden die tatsächliche Erkenntnis oder die fallbezogene Erkennbarkeit bei erforderlicher Sorgfalt des Empfängers bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.241a.3.1.protective",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von den Regelungen dieser Vorschrift darf nicht zum Nachteil des Verbrauchers abgewichen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.consumerDisadvantageRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.unsolicitedCases"
+          ],
+          "caseIds": [
+            "SV-SCHUTZ-ABWEICHUNG"
+          ],
+          "premises": [
+            "Abweichung von § 241a und deren Nachteiligkeit für den konkret betroffenen Verbraucher werden festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.241a.3.2.anti-avoidance",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Regelungen finden auch Anwendung, wenn sie durch anderweitige Gestaltungen umgangen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.circumventionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.unsolicitedCases"
+          ],
+          "caseIds": [
+            "SV-UMGEHUNG"
+          ],
+          "premises": [
+            "Die Umgehung durch die bezeichnete Gestaltung ist eine fallbezogene rechtliche Bewertung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "242",
+      "xmlDocumentId": "BJNR001950896BJNE023502377",
+      "sha256": "d788c8ccd64e700dc57bc602c1ea481764dd6b576a6b87e7d9f29fe1c9c2e2b6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.242.1.good-faith",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner ist verpflichtet, die Leistung so zu bewirken, wie Treu und Glauben mit Rücksicht auf die Verkehrssitte es erfordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.goodFaithDutyRule",
+            "GermanLegalLean.BGB.Obligations.goodFaithAssessment",
+            "GermanLegalLean.BGB.Obligations.goodFaithComplianceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.performanceMeasureCases"
+          ],
+          "caseIds": [
+            "SV-TREU-GUTE-ART",
+            "SV-TREU-ABWEICHEND",
+            "SV-TREU-OFFEN"
+          ],
+          "premises": [
+            "Konkrete Leistungsweise, maßgebliche Verkehrssitte und Würdigung nach Treu und Glauben werden als getrennte Fallinformationen behandelt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "243",
+      "xmlDocumentId": "BJNR001950896BJNE023602377",
+      "sha256": "ef708cf73786069e5b47ca4ec5d1b5d2ede3fe329d340b99f49f230bd84bde71",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.243.1.1.medium-quality",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine nur der Gattung nach bestimmte Sache schuldet, hat eine Sache von mittlerer Art und Güte zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.genericScope",
+            "GermanLegalLean.BGB.Obligations.averageQualityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.performanceMeasureCases"
+          ],
+          "caseIds": [
+            "SV-KONKRET"
+          ],
+          "premises": [
+            "Rein gattungsmäßiger Schuldinhalt sowie mittlere Art und Güte der betreffenden Gattung werden rechtlich beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.243.2.1.specification",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner das zur Leistung einer solchen Sache seinerseits Erforderliche getan, so beschränkt sich das Schuldverhältnis auf diese Sache.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.specificationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.badQualityBlocksSpecification",
+            "GermanLegalLean.BGB.Obligations.performanceMeasureCases"
+          ],
+          "caseIds": [
+            "SV-KONKRET",
+            "SV-KONKRET-UNTAUGLICH",
+            "SV-KONKRET-OFFEN"
+          ],
+          "premises": [
+            "Geprüft werden gerade diese Sache, deren Gattungszugehörigkeit, mittlere Art und Güte sowie die für die konkrete Schuldform tatsächlich erforderlichen Leistungsschritte."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "244",
+      "xmlDocumentId": "BJNR001950896BJNE023702377",
+      "sha256": "25552e4e601cabe7d359344570e1ca277d7694a66f7d2908f9bba5addbcd0189",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.244.1.1.euro-option",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine in einer anderen Währung als Euro ausgedrückte Geldschuld im Inland zu zahlen, so kann die Zahlung in Euro erfolgen, es sei denn, dass Zahlung in der anderen Währung ausdrücklich vereinbart ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.PaymentPlace.domesticGuard",
+            "GermanLegalLean.BGB.Obligations.euroOptionGuard",
+            "GermanLegalLean.BGB.Obligations.euroOptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.expresslyForeignPaymentBlocksEuroOption",
+            "GermanLegalLean.BGB.Obligations.paymentCurrencyCases"
+          ],
+          "caseIds": [
+            "SV-EURO-WAHL",
+            "SV-EURO-FREMD-ABREDE",
+            "SV-EURO-AUSLAND"
+          ],
+          "premises": [
+            "Währung, maßgeblicher Zahlungsort und ausdrückliche Effektivabrede werden fallbezogen bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.244.2.1.payment-rate",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Umrechnung erfolgt nach dem Kurswert, der zur Zeit der Zahlung für den Zahlungsort maßgebend ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.exchangeAnchorRule",
+            "GermanLegalLean.BGB.Obligations.exchangeRateGuard",
+            "GermanLegalLean.BGB.Obligations.exchangeAmountRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.paymentCurrencyCases"
+          ],
+          "caseIds": [
+            "SV-EURO-WAHL",
+            "SV-KURS-TREFFEND",
+            "SV-KURS-ZEIT-FALSCH",
+            "SV-KURS-ORT-FALSCH"
+          ],
+          "premises": [
+            "Tatsächliche Zahlung, Währung, Zahlungszeit und Zahlungsort werden belegt.",
+            "Rechtlich einschlägiger Kurswert und Nominalbetrag werden als Daten vorgegeben. Die Rechnung liefert den exakten Quotienten vor einer Rundungsprüfung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "245",
+      "xmlDocumentId": "BJNR001950896BJNE023802377",
+      "sha256": "50a4a4625bec18849bc1134d10f0b44a62cf32497b1b5ce9f0aa1ae21e6f7c7f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.245.1.obsolete-coin",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Geldschuld in einer bestimmten Münzsorte zu zahlen, die sich zur Zeit der Zahlung nicht mehr im Umlauf befindet, so ist die Zahlung so zu leisten, wie wenn die Münzsorte nicht bestimmt wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.obsoleteCoinRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.paymentCurrencyCases"
+          ],
+          "caseIds": [
+            "SV-MUENZE-AUSSER-UMLAUF",
+            "SV-MUENZE-OFFEN"
+          ],
+          "premises": [
+            "Bestimmte Münzsorte, maßgeblicher Zahlungsort und Zahlungszeit werden bezeichnet. Der Umlaufstatus zur Zahlungszeit wird gesondert festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "246",
+      "xmlDocumentId": "BJNR001950896BJNE023902377",
+      "sha256": "fcd93f8af8e592abf88659037e0e83ba4e4f8c09438da5b9c0a3363ef8041b10",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.246.1.four-percent",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Schuld nach Gesetz oder Rechtsgeschäft zu verzinsen, so sind vier vom Hundert für das Jahr zu entrichten, sofern nicht ein anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.defaultInterestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.interestCases"
+          ],
+          "caseIds": [
+            "SV-ZINS-SUBSIDIAER",
+            "SV-ZINS-ANDERS",
+            "SV-ZINS-KEINE-PFLICHT"
+          ],
+          "premises": [
+            "Zinspflicht und das Bestehen einer abweichenden Satzbestimmung sind eigenständige Feststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "247",
+      "xmlDocumentId": "BJNR001950896BJNE024003377",
+      "sha256": "86c74fedeeaae344118248d14f8f34502fa99e118fdfdc88f5a15b0e40e5e6b4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.247.1.1.statutory-start",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Basiszinssatz beträgt 3,62 Prozent.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.statutoryBaseStartingPoint"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.interestCases"
+          ],
+          "caseIds": [
+            "SV-BASIS-RECHNUNG"
+          ],
+          "premises": [
+            "Der Kursivdruck im gepinnten XML und die Fußnote verweisen für den aktuellen Stand auf Bekanntmachungen im Bundesanzeiger. 3,62 Prozent dient als gesetzlicher Ausgangswert."
+          ]
+        },
+        {
+          "id": "bgb.247.1.2.semiannual-change",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er verändert sich zum 1. Januar und 1. Juli eines jeden Jahres um die Prozentpunkte, um welche die Bezugsgröße seit der letzten Veränderung des Basiszinssatzes gestiegen oder gefallen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.HalfYear.start",
+            "GermanLegalLean.BGB.Obligations.adjustBasis",
+            "GermanLegalLean.BGB.Obligations.basisChangeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.basisRateFallsByReferenceDifference",
+            "GermanLegalLean.BGB.Obligations.interestCases"
+          ],
+          "caseIds": [
+            "SV-BASIS-RECHNUNG",
+            "SV-BASIS-OHNE-REFERENZ",
+            "SV-BASIS-REFERENZ-ZU-SPAET"
+          ],
+          "premises": [
+            "Bisheriger Satz, Bezugsgröße bei dessen letzter Änderung und neue Bezugsgröße sind niedergeschriebene Daten derselben exakten Einheit. Die Rechenregel verwendet Prozentpunktdifferenzen."
+          ]
+        },
+        {
+          "id": "bgb.247.1.3.ecb-reference",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Bezugsgröße ist der Zinssatz für die jüngste Hauptrefinanzierungsoperation der Europäischen Zentralbank vor dem ersten Kalendertag des betreffenden Halbjahrs.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.referenceGuard",
+            "GermanLegalLean.BGB.Obligations.basisReferenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.interestCases"
+          ],
+          "caseIds": [
+            "SV-BASIS-RECHNUNG",
+            "SV-BASIS-OHNE-REFERENZ",
+            "SV-BASIS-REFERENZ-ZU-SPAET",
+            "SV-BASIS-EREIGNIS-SPAETER"
+          ],
+          "premises": [
+            "Ob es sich um die einschlägige jüngste Hauptrefinanzierungsoperation der EZB handelt, ist belegtes oder offenes Referenzdatum. Die strikte zeitliche Grenze am Halbjahresbeginn wird geprüft.",
+            "Die EZB-Operation muss am Bewertungszeitpunkt bereits stattgefunden haben."
+          ]
+        },
+        {
+          "id": "bgb.247.2.1.publication-duty",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Deutsche Bundesbank gibt den geltenden Basiszinssatz unverzüglich nach den in Absatz 1 Satz 2 genannten Zeitpunkten im Bundesanzeiger bekannt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.publicationDutyRule",
+            "GermanLegalLean.BGB.Obligations.publicationEvidenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.interestCases"
+          ],
+          "caseIds": [
+            "SV-BASIS-RECHNUNG",
+            "SV-BASIS-BEKANNTMACHUNG"
+          ],
+          "premises": [
+            "Eine tatsächlich unverzügliche amtliche Bekanntmachung setzt gesonderte Belege zu Körperschaft, Medium, Halbjahr und rechtzeitiger Veröffentlichung voraus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "248",
+      "xmlDocumentId": "BJNR001950896BJNE024102377",
+      "sha256": "3a12f362ec9eaef77dc3049af3fe4026e074dac2814f5d7c7c24302618f72573",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.248.1.1.compound-prohibition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine im Voraus getroffene Vereinbarung, dass fällige Zinsen wieder Zinsen tragen sollen, ist nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.advanceAgreement",
+            "GermanLegalLean.BGB.Obligations.compoundVoidRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.depositExceptionBlocksProhibition",
+            "GermanLegalLean.BGB.Obligations.loanExceptionBlocksProhibition",
+            "GermanLegalLean.BGB.Obligations.compoundInterestCases"
+          ],
+          "caseIds": [
+            "SV-ZINSESZINS-VERBOT",
+            "SV-ZINSESZINS-EINLAGEN",
+            "SV-ZINSESZINS-DARLEHEN-NICHT-ERFASST",
+            "SV-ZINSESZINS-OFFEN"
+          ],
+          "premises": [
+            "Vorausabrede, die erneute Verzinsung fälliger Zinsen und die Voraussetzungen der besonderen Ausnahmen werden festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.248.2.1.new-interest-bearing-deposit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sparkassen, Kreditanstalten und Inhaber von Bankgeschäften können im Voraus vereinbaren, dass nicht erhobene Zinsen von Einlagen als neue verzinsliche Einlagen gelten sollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.depositExceptionGuard",
+            "GermanLegalLean.BGB.Obligations.depositExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.depositExceptionBlocksProhibition",
+            "GermanLegalLean.BGB.Obligations.compoundInterestCases"
+          ],
+          "caseIds": [
+            "SV-ZINSESZINS-EINLAGEN",
+            "SV-ZINSESZINS-VERBOT"
+          ],
+          "premises": [
+            "Institutsrolle und Bezug der Abrede auf nicht erhobene Einlagenzinsen als neue Einlagen werden geprüft."
+          ]
+        },
+        {
+          "id": "bgb.248.2.2.authorized-loan",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kreditanstalten, die berechtigt sind, für den Betrag der von ihnen gewährten Darlehen verzinsliche Schuldverschreibungen auf den Inhaber auszugeben, können sich bei solchen Darlehen die Verzinsung rückständiger Zinsen im Voraus versprechen lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.loanExceptionGuard",
+            "GermanLegalLean.BGB.Obligations.loanExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.loanExceptionBlocksProhibition",
+            "GermanLegalLean.BGB.Obligations.compoundInterestCases"
+          ],
+          "caseIds": [
+            "SV-ZINSESZINS-DARLEHEN",
+            "SV-ZINSESZINS-DARLEHEN-NICHT-ERFASST",
+            "SV-ZINSESZINS-OFFEN"
+          ],
+          "premises": [
+            "Berechtigtes Institut, Höhe und Reichweite der Berechtigung, Zuordnung des Darlehens und Bezug auf rückständige Zinsen werden festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "249",
+      "xmlDocumentId": "BJNR001950896BJNE024203301",
+      "sha256": "9dc72563f56431a7b3c1d3baf8876691975ffe6f18594c3a8382a919a93c6cca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.249.1.1.restitution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zum Schadensersatz verpflichtet ist, hat den Zustand herzustellen, der bestehen würde, wenn der zum Ersatz verpflichtende Umstand nicht eingetreten wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.restorationLiability",
+            "GermanLegalLean.BGB.Obligations.restorationDutyRule",
+            "GermanLegalLean.BGB.Obligations.restorationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.restorationCases"
+          ],
+          "caseIds": [
+            "SV-SCHADEN-SACHE",
+            "SV-SCHADEN-VERMOEGEN",
+            "SV-SCHADEN-ZIEL-OFFEN",
+            "SV-SCHADEN-HAFTUNG-OFFEN"
+          ],
+          "premises": [
+            "Schadensersatzpflicht und der hypothetische Vergleichszustand werden gesondert ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.249.2.1.money-option",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist wegen Verletzung einer Person oder wegen Beschädigung einer Sache Schadensersatz zu leisten, so kann der Gläubiger statt der Herstellung den dazu erforderlichen Geldbetrag verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.moneyOptionGuard",
+            "GermanLegalLean.BGB.Obligations.moneyOptionRule",
+            "GermanLegalLean.BGB.Obligations.necessaryMoneyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.absentLiabilityBlocksMoneyOption",
+            "GermanLegalLean.BGB.Obligations.restorationCases"
+          ],
+          "caseIds": [
+            "SV-SCHADEN-SACHE",
+            "SV-SCHADEN-PERSON",
+            "SV-SCHADEN-VERMOEGEN",
+            "SV-SCHADEN-STEUER-OFFEN"
+          ],
+          "premises": [
+            "Haftung für Personenverletzung oder Sachbeschädigung und Höhe des zur Herstellung erforderlichen Betrags werden unabhängig festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.249.2.2.actual-vat",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei der Beschädigung einer Sache schließt der nach Satz 1 erforderliche Geldbetrag die Umsatzsteuer nur mit ein, wenn und soweit sie tatsächlich angefallen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Obligations.capVat",
+            "GermanLegalLean.BGB.Obligations.vatAmount",
+            "GermanLegalLean.BGB.Obligations.vatRule",
+            "GermanLegalLean.BGB.Obligations.necessaryMoneyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Obligations.vatCannotExceedActualOrRequired",
+            "GermanLegalLean.BGB.Obligations.restorationCases"
+          ],
+          "caseIds": [
+            "SV-SCHADEN-SACHE",
+            "SV-SCHADEN-FIKTIV",
+            "SV-SCHADEN-STEUER-KAPPUNG",
+            "SV-SCHADEN-STEUER-OFFEN"
+          ],
+          "premises": [
+            "Die zur Herstellung erforderliche Nettosumme und die tatsächlich angefallene, hierfür erforderliche Umsatzsteuer werden getrennt belegt."
+          ]
+        }
+      ]
+    }
+  ]
+}

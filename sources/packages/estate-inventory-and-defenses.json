@@ -1,0 +1,712 @@
+{
+  "schemaVersion": 1,
+  "id": "estate-inventory-and-defenses",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.EstateInventoryAndDefenses",
+  "limits": [
+    "Geprüft wird je bezeichnetem Nachlass, Erblasser, Erben, Erbteil, Gläubiger und Forderungsausschnitt. Fristgültigkeit, Umfang der Erbenhaftung, relative Vermutung, Informationspflicht und Zahlungseinreden verwenden jeweils eigene Tatbestände und rechtliche Wirkungen.",
+    "§ 2008 übernimmt Gütergemeinschaft, Zugehörigkeit zum Gesamtgut, Befugnisse zur Verwaltung und die über die Beendigung hinaus bestehende Rechtszuordnung für die konkrete Erbschaft als Fachprämissen. Der andere Ehegatte kann ein eigenes Inventar errichten. Die kombinierte Frist wird für den bezeichneten Beschluss ohne eine offene Neubestimmung nach § 1996 ausgewertet.",
+    "§ 2009 ist eine widerlegbare Vermutung über vorhandene Nachlassgegenstände beim Erbfall. Beweismaß, freie Beweiswürdigung und Widerlegung durch einen konkreten Gegenbeweis sind Anschlussfragen. §§ 2011 und 2012 unterscheiden Pflicht, tatsächliche Auskunft sowie die fehlende Befugnis in der jeweils nachgewiesenen Rolle. Ein Verzichtsverbot begründet für sich keine Haftungsbeschränkung.",
+    "§ 2013 verwendet die vorhandenen Inventar-, Aufgebots- und Haftungsmodelle. Eine sonstige allgemeine Haftungsfolge braucht einen bezeichneten und nachgewiesenen Rechtsgrund. §§ 2014 und 2015 regeln aufschiebende Einreden, jeweils gegen genau den bezeichneten Ausschnitt. Ihre Ausgabe setzt keine Entscheidung über sonstige Einreden, Bestand der Verbindlichkeit außerhalb der Prämissen oder Erfüllung voraus.",
+    "Nachlassgerichtliche Zuständigkeit, Zulässigkeit, Eröffnung, Rechtskraft und weitere Beendigungsgründe des Aufgebots sind rechtlich eingeordnete Eingaben. Für einen Antrag des Erben wird § 455 Abs. 3 FamFG geprüft. Der verwaltungsberechtigte Pfleger kann vorher einen geprüften Antrag stellen. Eine mögliche Zurechnung für die Einrede nach § 2015 wird als ausdrücklich zu beurteilende Frage geführt. Folgen der §§ 455 und 460 FamFG für Verwalter, Vollstrecker und andere Miterben bleiben Anschlüsse. § 2015 Abs. 2 enthält den archivierten Marker „(weggefallen)“.",
+    "Die Fristgrenzen werden als erste rechtlich bestimmte Zeitmarke nach Ablauf übernommen. Angegeben werden jeweils Beginn, Ende und Verifikation. Das Modell prüft die Bindung an den richtigen Anlass und rechnet keine Kalendermonate oder Feiertage. Bei widersprüchlichen oder bei gleicher Zeitmarke ungeklärten Reihenfolgen stützt die Zeitprüfung die betreffende Rechtsfolge nicht."
+  ],
+  "sections": [
+    {
+      "paragraph": "2008",
+      "xmlDocumentId": "BJNR001950896BJNE196002377",
+      "sha256": "319b8bc83377a3f104f78ab9bcb44c43eb6aa48ce4434c1945b17ececaf252f1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2008.1.1.deadline-also-determined-for-spouse",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein in Gütergemeinschaft lebender Ehegatte Erbe und gehört die Erbschaft zum Gesamtgut, so ist die Bestimmung der Inventarfrist nur wirksam, wenn sie auch dem anderen Ehegatten gegenüber erfolgt, sofern dieser das Gesamtgut allein oder mit seinem Ehegatten gemeinschaftlich verwaltet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.common",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.validSecondAddress",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.effectiveOrder",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.effectiveAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.communityChecked"
+          ],
+          "caseIds": [
+            "E2008-managing-spouse-addressed",
+            "E2008-missing-second-address",
+            "E2008-management-and-address-unknown",
+            "E2008-effective-order-at-unsettled-time",
+            "E2008-heir-manages-alone"
+          ],
+          "premises": [
+            "Zugehörigkeit zum Gesamtgut und alleinige oder gemeinsame Verwaltung des anderen Ehegatten sind gesonderte Rechtsbefunde. Beide Adressaten müssen beim bezeichneten Beschluss identifiziert sein."
+          ]
+        },
+        {
+          "id": "bgb.2008.1.2.spouse-deadline-protects-heir",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Solange die Frist diesem gegenüber nicht verstrichen ist, endet sie auch nicht dem Ehegatten gegenüber, der Erbe ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.spouseBoundary",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.combinedBoundary",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.inTime",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.expiryInCommunity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.communityChecked",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.inventoryEffectChecked",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.combinedBoundary_no_earlier"
+          ],
+          "caseIds": [
+            "E2008-managing-spouse-addressed"
+          ],
+          "premises": [
+            "Das spätere rechtlich bestimmte Fristende wird aus beiden Abläufen genommen. Zustellung, Beginn, Berücksichtigung von Verlängerungen und Kalendertag setzen passende Rechtsbefunde voraus."
+          ]
+        },
+        {
+          "id": "bgb.2008.1.3.spouse-inventory-benefits-heir",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Errichtung des Inventars durch den anderen Ehegatten kommt dem Ehegatten, der Erbe ist, zustatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.benefitsHeir",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.spouseErection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.communityChecked",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.inventoryEffectChecked"
+          ],
+          "caseIds": [
+            "E2008-community-ended-spouse-erects-inventory",
+            "E2009-spouse-timely-in-combined-period"
+          ],
+          "premises": [
+            "Wirksame Errichtung durch den anderen Ehegatten, Zuordnung dieses Inventars zu demselben Erbteil und Nutzen für den Erben. Wirkungen auf Frist, Vermutung und Einrede folgen ihren eigenen Voraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.2008.2.1.rules-after-community-ended",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des Absatzes 1 gelten auch nach der Beendigung der Gütergemeinschaft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.common",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CommunityProperty.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.communityChecked"
+          ],
+          "caseIds": [
+            "E2008-community-ended-spouse-erects-inventory"
+          ],
+          "premises": [
+            "Beendigung der Gütergemeinschaft und Rechtszuordnung zum betreffenden Gesamtgut nach Beendigung werden gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2009",
+      "xmlDocumentId": "BJNR001950896BJNE196102377",
+      "sha256": "adaecabc4124e16e1e2b4530eb327fcbbdd1e51deef490f960128936e03655ae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2009.1.relative-presumption-of-estate-assets",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das Inventar rechtzeitig errichtet worden, so wird im Verhältnis zwischen dem Erben und den Nachlassgläubigern vermutet, dass zur Zeit des Erbfalls weitere Nachlassgegenstände als die angegebenen nicht vorhanden gewesen seien.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.erectedBy",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.timelyErection",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.inventoryEffectChecked"
+          ],
+          "caseIds": [
+            "E2009-timely-filed-relative-presumption",
+            "E2009-late-inventory",
+            "E2009-only-application-is-no-inventory",
+            "E2009-official-inventory-after-timely-application",
+            "E2009-spouse-timely-in-combined-period"
+          ],
+          "premises": [
+            "Vermutung über Nachlassgegenstände am Erbfall nur zwischen dem bestimmten Erben und dem bestimmten Nachlassgläubiger. Ein §-2003-Antrag kann die Frist wahren, die Vermutung setzt auch dann die rechtlich beachtliche Errichtung voraus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2010",
+      "xmlDocumentId": "BJNR001950896BJNE196202377",
+      "sha256": "14312595240bf57558e29028cca79cedc3a6781d863cbd599bf8ce763ae58eea",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2010.1.inspect-inventory-on-credible-interest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Nachlassgericht hat die Einsicht des Inventars jedem zu gestatten, der ein rechtliches Interesse glaubhaft macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.erectedBy",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.inventoryEffectChecked"
+          ],
+          "caseIds": [
+            "E2010-third-party-credible-interest",
+            "E2010-legal-interest-open"
+          ],
+          "premises": [
+            "Rechtliches Interesse, Glaubhaftmachung, Bezug zum Inventar und nachlassgerichtliche Zuständigkeit sind Rechtsbefunde. Gestattung durch das Gericht ist ein eigenes Ereignis."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2011",
+      "xmlDocumentId": "BJNR001950896BJNE196302377",
+      "sha256": "1900be656e3bd970d4dbc69c1b017f6c999a0fe32eeb510cee1807e6b3a5d0dc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2011.1.statutory-fiscus-no-inventory-deadline",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Fiskus als gesetzlichem Erben kann eine Inventarfrist nicht bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Subject.applicable",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.officeChecked"
+          ],
+          "caseIds": [
+            "E2011-fiscus-as-statutory-heir",
+            "E2011-fiscus-named-by-will"
+          ],
+          "premises": [
+            "Fiskus gerade als gesetzlicher Erbe dieses Nachlasses. Berufung allein durch Verfügung von Todes wegen erfüllt diese Befreiung nicht."
+          ]
+        },
+        {
+          "id": "bgb.2011.2.statutory-fiscus-owes-information",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Fiskus ist den Nachlassgläubigern gegenüber verpflichtet, über den Bestand des Nachlasses Auskunft zu erteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Subject.applicable",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.officeChecked"
+          ],
+          "caseIds": [
+            "E2011-fiscus-as-statutory-heir"
+          ],
+          "premises": [
+            "Auskunftspflicht über Bestand des Nachlasses gegenüber dem bestimmten Nachlassgläubiger. Das tatsächliche Erteilen einer ausreichenden Auskunft ist gesondert belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2012",
+      "xmlDocumentId": "BJNR001950896BJNE196402377",
+      "sha256": "3c4ebef02cbd086abcc6bc96b35e9972c9c1a3868a88c2ecf8d31b14af2355d3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2012.1.1.curator-no-inventory-deadline",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einem nach den §§ 1960, 1961 bestellten Nachlasspfleger kann eine Inventarfrist nicht bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CuratorStatus.qualified",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Subject.applicable",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.officeChecked"
+          ],
+          "caseIds": [
+            "E2012-curator-appointment-and-waiver",
+            "E2012-curator-appointment-open",
+            "E2012-appointed-administrator"
+          ],
+          "premises": [
+            "Für denselben Nachlass ist die wirksame Bestellung nach §§ 1960 oder 1961 BGB im einschlägigen Zeitpunkt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.2012.1.2.curator-owes-information",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Nachlasspfleger ist den Nachlassgläubigern gegenüber verpflichtet, über den Bestand des Nachlasses Auskunft zu erteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Subject.applicable",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.officeChecked"
+          ],
+          "caseIds": [
+            "E2012-curator-appointment-and-waiver",
+            "E2012-appointed-administrator"
+          ],
+          "premises": [
+            "Bestandsauskunft wird als Pflicht im Verhältnis zum Nachlassgläubiger geprüft. Tatsächlicher Inhalt und Erteilung folgen aus separaten Nachweisen."
+          ]
+        },
+        {
+          "id": "bgb.2012.1.3.curator-cannot-waive-restriction",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Nachlasspfleger kann nicht auf die Beschränkung der Haftung des Erben verzichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.CuratorStatus.qualified",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.officeChecked"
+          ],
+          "caseIds": [
+            "E2012-curator-appointment-and-waiver",
+            "E2012-appointed-administrator"
+          ],
+          "premises": [
+            "Späterer oder behaupteter Verzicht wird vom fehlenden rechtlichen Können in der konkreten Amtsstellung getrennt."
+          ]
+        },
+        {
+          "id": "bgb.2012.2.1.corresponding-rules-for-administrator",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Diese Vorschriften gelten auch für den Nachlassverwalter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Subject.isAdministrator",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Subject.applicable",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Office.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.officeChecked"
+          ],
+          "caseIds": [
+            "E2012-appointed-administrator"
+          ],
+          "premises": [
+            "Anordnung der Nachlassverwaltung und wirksame zugehörige Bestellung zum Nachlassverwalter sind getrennt. Für ihn gelten Fristsperre, Auskunft und fehlende Verzichtsbefugnis entsprechend."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2013",
+      "xmlDocumentId": "BJNR001950896BJNE196502377",
+      "sha256": "08b7533bdf7195e1f0aa300c2b971290b90530058df1e3e7f808d890cdf0d69f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2013.1.1.general-unrestricted-liability-effects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haftet der Erbe für die Nachlassverbindlichkeiten unbeschränkt, so finden die Vorschriften der §§ 1973 bis 1975, 1977 bis 1980, 1989 bis 1992 keine Anwendung; der Erbe ist nicht berechtigt, die Anordnung einer Nachlassverwaltung zu beantragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Cause.assess",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.General.holds",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Facts.access",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.liabilityScopeChecked"
+          ],
+          "caseIds": [
+            "E2013-general-unrestricted",
+            "E2013-individual-unrestricted",
+            "E2013-earlier-restriction-before-inventory-expiry",
+            "E2013-early-own-deadline-not-joint-expiry",
+            "E2013-no-preserving-action-at-joint-expiry",
+            "E2013-joint-expiry-application-docket-open"
+          ],
+          "premises": [
+            "Materiell unbeschränkte Haftung für den bezeichneten Erbteil. Genaue gesetzliche Ausschlussliste und fehlendes eigenes Antragsrecht auf Nachlassverwaltung. Das Antragsrecht sonstiger Personen wird davon nicht abgeleitet."
+          ]
+        },
+        {
+          "id": "bgb.2013.1.2.earlier-restriction-preserved",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf eine nach § 1973 oder nach § 1974 eingetretene Beschränkung der Haftung kann sich der Erbe jedoch berufen, wenn später der Fall des § 1994 Abs. 1 Satz 2 oder des § 2005 Abs. 1 eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Cause.restorable",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.PreviousRestriction.qualified",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Facts.preserved",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Facts.access"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.liabilityScopeChecked"
+          ],
+          "caseIds": [
+            "E2013-earlier-restriction-before-inventory-expiry",
+            "E2013-restriction-after-inventory-expiry",
+            "E2013-late-creditor-protection-preserved"
+          ],
+          "premises": [
+            "Tatsächlich wirksame frühere Beschränkung nach § 1973 oder § 1974 für genau diesen Gläubiger und Forderungsausschnitt. Danach allgemeine unbeschränkte Haftung aus § 1994 Abs. 1 Satz 2 oder § 2005 Abs. 1."
+          ]
+        },
+        {
+          "id": "bgb.2013.2.1.individual-creditor-effect-only",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der §§ 1977 bis 1980 und das Recht des Erben, die Anordnung einer Nachlassverwaltung zu beantragen, werden nicht dadurch ausgeschlossen, dass der Erbe einzelnen Nachlassgläubigern gegenüber unbeschränkt haftet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Individual.holds",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Facts.access",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.liabilityScopeChecked"
+          ],
+          "caseIds": [
+            "E2013-individual-unrestricted"
+          ],
+          "premises": [
+            "Unbeschränkte Haftung nur im bezeichneten Gläubigerverhältnis sperrt für sich nicht §§ 1977–1980 und nicht das eigene Antragsrecht des Erben. Sonstige Voraussetzungen bleiben getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2014",
+      "xmlDocumentId": "BJNR001950896BJNE196602377",
+      "sha256": "689266746fd59b38708070d60863f139da23d5c39f1bfb2653bf9a64b5273319",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2014.1.three-month-defense-ends-on-inventory",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe ist berechtigt, die Berichtigung einer Nachlassverbindlichkeit bis zum Ablauf der ersten drei Monate nach der Annahme der Erbschaft, jedoch nicht über die Errichtung des Inventars hinaus, zu verweigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.InventoryEffect.Record.erectedBy",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.StartFacts.beforeBoundary",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.threeMonthDefense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.defensesChecked"
+          ],
+          "caseIds": [
+            "E2014-before-period-and-without-inventory",
+            "E2014-inventory-terminates-payment-defense",
+            "E2014-application-does-not-end-defense",
+            "E2014-inventory-erection-unresolved",
+            "E2014-at-first-post-deadline-tick"
+          ],
+          "premises": [
+            "Rechtlich bestimmter Ablauf der ersten drei Monate nach dem einschlägigen Anlass, Stand der tatsächlichen Errichtung und auf den Ausschnitt bezogene Ausschlüsse nach § 2016 werden getrennt geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2015",
+      "xmlDocumentId": "BJNR001950896BJNE196703140",
+      "sha256": "73ddc08b24f06c95e43948157e219970881f40c8aa3001b718838df7952c0319",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2015.1.1.defense-during-creditor-summons",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erbe den Antrag auf Einleitung des Aufgebotsverfahrens der Nachlassgläubiger innerhalb eines Jahres nach der Annahme der Erbschaft gestellt und ist der Antrag zugelassen, so ist der Erbe berechtigt, die Berichtigung einer Nachlassverbindlichkeit bis zur Beendigung des Aufgebotsverfahrens zu verweigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.CreditorSummons.admission",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.StartFacts.afterAcceptance",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.CreditorSummons.openProceeding",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.applicantForDefense",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.summonsDefense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.defensesChecked",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.commencementChecked"
+          ],
+          "caseIds": [
+            "E2015-timely-admitted-petition-effect-after-year",
+            "E2015-petition-after-application-year",
+            "E2015-admission-missing",
+            "E2015-exclusion-order-issued-not-final",
+            "E2017-earlier-curator-changes-application-year",
+            "E2017-own-petition-before-acceptance",
+            "E2015-curator-petition-before-acceptance",
+            "E2015-curator-petition-expressly-attributed"
+          ],
+          "premises": [
+            "Eigener Antrag des Erben erst nach Annahme. Antrag eines verwaltungsberechtigten Nachlasspflegers ist auch vorher zulassungsfähig. Dessen Wirkung für die persönliche Einrede des Erben bleibt ohne besonders geprüfte Zurechnung offen. Jahresfrist, Zulassung, Verfahrensende und auf den Ausschnitt bezogene Ausschlüsse bleiben getrennt."
+          ]
+        },
+        {
+          "id": "bgb.2015.3.1.finality-ends-summons",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Ausschließungsbeschluss erlassen oder der Antrag auf Erlass des Ausschließungsbeschlusses zurückgewiesen, so ist das Aufgebotsverfahren erst dann als beendet anzusehen, wenn der Beschluss rechtskräftig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.CreditorSummons.openProceeding",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.CreditorSummons.finalDecision"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.defensesChecked"
+          ],
+          "caseIds": [
+            "E2015-exclusion-order-issued-not-final",
+            "E2015-refusal-of-exclusion-final",
+            "E2015-finality-unsettled",
+            "E2015-curator-petition-final-decision"
+          ],
+          "premises": [
+            "Erlass des Ausschließungsbeschlusses oder Zurückweisung des Antrags auf seinen Erlass und der Eintritt der Rechtskraft sind getrennte Ereignisse. Eine anfängliche Nichtzulassung des Aufgebotsantrags ist keine solche Endentscheidung."
+          ]
+        }
+      ],
+      "nonOperative": [
+        {
+          "absatz": "2",
+          "excerpt": "(weggefallen)",
+          "status": "repealed"
+        }
+      ]
+    },
+    {
+      "paragraph": "2016",
+      "xmlDocumentId": "BJNR001950896BJNE196802377",
+      "sha256": "faebe988a948c8824b3dd817ce61df99fc5ed3a819070be6032ab381dfc39c0f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2016.1.1.no-suspensive-defense-if-unrestricted",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der §§ 2014, 2015 finden keine Anwendung, wenn der Erbe unbeschränkt haftet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.Unrestricted.Liability.unrestricted",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.openAgainst",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.scopeExceptionsChecked"
+          ],
+          "caseIds": [
+            "E2016-unlimited-to-this-creditor"
+          ],
+          "premises": [
+            "Die unbeschränkte Haftung muss gerade im Verhältnis zum Gläubiger für den geprüften Erbteil einschlägig sein. Für diese Einreden gelten keine aus §§ 1973 oder 1974 abgeleiteten Rückausnahmen."
+          ]
+        },
+        {
+          "id": "bgb.2016.2.1.secured-creditor-exclusion-except-later-seizure",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, soweit ein Gläubiger nach § 1971 von dem Aufgebot der Nachlassgläubiger nicht betroffen wird, mit der Maßgabe, dass ein erst nach dem Eintritt des Erbfalls im Wege der Zwangsvollstreckung oder der Arrestvollziehung erlangtes Recht sowie eine erst nach diesem Zeitpunkt im Wege der einstweiligen Verfügung erlangte Vormerkung außer Betracht bleibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.AcquiredInterest.disregarded",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.AcquiredInterest.bars",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.InterestHistory.bars",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.openAgainst"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.scopeExceptionsChecked"
+          ],
+          "caseIds": [
+            "E2016-secured-extent-before-death",
+            "E2016-levy-after-death-disregarded",
+            "E2016-priority-notice-after-death-interim-order",
+            "E2016-voluntary-priority-notice-remains",
+            "E2016-unsecured-remainder-preserved",
+            "E2016-acquisition-at-same-time-as-death"
+          ],
+          "premises": [
+            "Konkreter Sicherungsausschnitt nach § 1971. Zwangsvollstreckung, Arrestvollziehung und einstweilige Verfügung mit Vormerkung werden nach wirksamem Erwerb und seiner Reihenfolge gegenüber dem Erbfall geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2017",
+      "xmlDocumentId": "BJNR001950896BJNE196902377",
+      "sha256": "3c56df9d036bcb416888ff96dd4bf87c334f6112233e1120edd07ed262d2a2d6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2017.1.earlier-curator-appointment-starts-periods",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird vor der Annahme der Erbschaft zur Verwaltung des Nachlasses ein Nachlasspfleger bestellt, so beginnen die in § 2014 und in § 2015 Abs. 1 bestimmten Fristen mit der Bestellung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.StartFacts.specialStart",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.StartFacts.start",
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.DefensivePeriod.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventoryAndDefenses.commencementChecked"
+          ],
+          "caseIds": [
+            "E2017-earlier-curator-for-administration",
+            "E2017-security-only-does-not-start-periods",
+            "E2017-administration-purpose-unsettled",
+            "E2017-earlier-curator-changes-application-year"
+          ],
+          "premises": [
+            "Die früheste rechtlich wirksame Bestellung gerade zur Verwaltung vor erster wirksamer Annahme beginnt beide Fristen. Eine punktuelle Sicherungsmaßnahme genügt dafür nicht."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Noch nicht ermittelt. Es wird ein rechtlich vorgeprüftes Verfahren ausgewertet. Für den eigenen Antrag des Erben und für den verwaltungsberechtigten Antrag des Pflegers werden die getrennten §§-455-Voraussetzungen geprüft.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "342",
+          "xmlDocumentId": "BJNR258700008BJNE034800000",
+          "sha256": "912f0cf87b2e57f1349955af52689cd0969beb4571f069c9c29d8d807035da1e",
+          "pinpoint": "Absatz 1 Nr. 2, Nr. 8 und Nr. 9 zum Nachlassgericht bei Pflegschaft, Verwaltung und gesetzlich zugewiesenen Aufgaben",
+          "usedBy": [
+            "bgb.2010.1.inspect-inventory-on-credible-interest",
+            "bgb.2012.1.1.curator-no-inventory-deadline",
+            "bgb.2012.2.1.corresponding-rules-for-administrator"
+          ]
+        },
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR258700008BJNE034901311",
+          "sha256": "79007636e0980402700b41a4d5b65120e1eedfafdf88004aef20793330c6645b",
+          "pinpoint": "Absätze 1 bis 3 zur örtlichen Zuständigkeit des Nachlassgerichts",
+          "usedBy": [
+            "bgb.2010.1.inspect-inventory-on-credible-interest"
+          ]
+        },
+        {
+          "paragraph": "434",
+          "xmlDocumentId": "BJNR258700008BJNE044000000",
+          "sha256": "5b93f2f99a270c5a03b82c9e66f3fcf22cc30e7b79fa0b1dc651a49aa5858cde",
+          "pinpoint": "Absätze 1 und 2 zur Antragstellung und Zulässigkeit des Aufgebotsantrags",
+          "usedBy": [
+            "bgb.2015.1.1.defense-during-creditor-summons"
+          ]
+        },
+        {
+          "paragraph": "439",
+          "xmlDocumentId": "BJNR258700008BJNE044500000",
+          "sha256": "e4bfdecde35599445a3ebf749a1138dee7828eb93cc85c01ad3ff694b202a7a3",
+          "pinpoint": "Absatz 2 zur Wirksamkeit der Endentscheidung erst bei Rechtskraft",
+          "usedBy": [
+            "bgb.2015.3.1.finality-ends-summons"
+          ]
+        },
+        {
+          "paragraph": "454",
+          "xmlDocumentId": "BJNR258700008BJNE046000000",
+          "sha256": "81f3fe2604c5704d811f254f3601f0317a2f44dca4122e29e54e0333d5c49bf1",
+          "pinpoint": "Absatz 1 zur Verweisung auf § 1970 BGB und Absatz 2 zur örtlichen Zuständigkeit für das Aufgebot der Nachlassgläubiger",
+          "usedBy": [
+            "bgb.2015.1.1.defense-during-creditor-summons"
+          ]
+        },
+        {
+          "paragraph": "455",
+          "xmlDocumentId": "BJNR258700008BJNE046100000",
+          "sha256": "f5146b51df11207305ecf5ffa9222d33ac373cbdb31a49d39088b245c86f3fe4",
+          "pinpoint": "Absätze 1 bis 3 zu Antragsbefugnissen und zum Antrag des Erben erst nach der Annahme",
+          "usedBy": [
+            "bgb.2015.1.1.defense-during-creditor-summons",
+            "bgb.2017.1.earlier-curator-appointment-starts-periods"
+          ]
+        },
+        {
+          "paragraph": "457",
+          "xmlDocumentId": "BJNR258700008BJNE046300000",
+          "sha256": "c344444503a19250496ba976f910b1e63fd089f518929a3db6657ebf6a405182",
+          "pinpoint": "Absätze 1 und 2 zur Insolvenzantragstellung und zur Beendigung des Aufgebots bei Eröffnung des Nachlassinsolvenzverfahrens",
+          "usedBy": [
+            "bgb.2015.1.1.defense-during-creditor-summons"
+          ]
+        },
+        {
+          "paragraph": "460",
+          "xmlDocumentId": "BJNR258700008BJNE046600000",
+          "sha256": "f20a6f75afd29d44d21a67cdee8053ea3a39be3dcc2882eaea1ea1ca39837d9b",
+          "pinpoint": "Absätze 1 und 2 zum Aufgebot bei mehreren Erben als gesonderte Anschlussfrage",
+          "usedBy": [
+            "bgb.2015.1.1.defense-during-creditor-summons"
+          ]
+        }
+      ]
+    }
+  ]
+}

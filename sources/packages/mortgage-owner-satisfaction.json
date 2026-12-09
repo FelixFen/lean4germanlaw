@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "id": "mortgage-owner-satisfaction",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MortgageOwnerSatisfaction",
+  "limits": [
+    "Die Fallakte bindet alle Befunde an die bezeichnete Hypothek, die gesicherte Forderung, die Beteiligten und ihren Bestand bei den jeweils einschlägigen Ereignissen. Die konsolidierte BGB-Fassung ist gepinnt. Ihre Anwendbarkeit am Falltag wird vorausgesetzt.",
+    "Das Modell trennt materielle Eigentumsposition, Eigentümereintrag, Vertreterbestellung, Erklärung, rechtlich wirksamen Zugang und tatsächlich eingetretenen Fälligkeitstermin. Die in § 1141 Absatz 2 herangezogenen tatsächlichen Alternativen folgen § 132 Absatz 2 Satz 1 (BJNR001950896BJNE012404360, Hash 4b2297e1b0ff5d25bbdb998c72b78e3ce199d9cfcb2e70f46f930b2c103a602f). Antragsverfahren und wirksamer Zugang nach allgemeinen Vorschriften werden als Belege übernommen. Die Ausnahme für die Sicherungshypothek folgt § 1185 Absatz 2 (BJNR001950896BJNE122402377, Hash 2860781a4db98fdea6f0e55cc9c2b64b919ab963bd4ff81ea471a012fb0fe074).",
+    "Rechtsfolgen des § 1160 wegen richtiger Urkunden, Briefausschluss und unverzüglicher Zurückweisung (BJNR001950896BJNE119702377, Hash a95ecc1689f904543ffb03f79ee6e1fd6e03bb5991d966ef7d376869dcfaed0b) sind als gesonderte Rechtsbeurteilung für die Gläubigerkündigung oder den Mahnungszweig erfasst. Der Anwendungsbereich nach § 1159 und Vollzugswirkungen im Grundbuch sind eigenständige Fragen.",
+    "§ 1142 übernimmt die rechtlich geprüfte Anrechnung einer tatsächlichen Leistung, die abschließend befreiende Hinterlegung nach §§ 372–378 oder die durch wirksame Erklärung vollzogene Aufrechnung nach §§ 387–389 als getrennte Prämissen. Das Datum der Erklärung und der rechtliche Beginn ihrer Wirkung sind eigene Datenfelder. Das Modell prüft positive Beträge in derselben Geldeinheit.",
+    "§ 1143 und § 774 Absatz 1 betreffen hier den persönlichen Forderungsübergang bei tatsächlicher Erfüllung durch den vom Schuldner verschiedenen Eigentümer. Einwirkungen auf den Restanspruch und Erhalt der Innenbeziehung werden separat geprüft. Weitergehende § 1173-Eingänge wie Teilbefriedigung, Übertragung des Gläubigerrechts oder Vereinigung von Forderung und Schuld (§ 1173 Absatz 1 Satz 2) und § 1174 stehen als Folgeaufgaben aus. Die ausgeführte § 1173-Analogik beschränkt sich auf die dokumentierten Grundstücke der konkreten Gesamthypothek bei Vollbefriedigung.",
+    "Die Forderungs- und Urkundenbefunde betreffen die gesetzlich von §§ 1144–1145 erfassten Handlungen. Erforderlichkeit eines bestimmten Berichtigungs- oder Löschungsdokuments, Vollständigkeit des Zug-um-Zug-Angebots, Fortbestand des maßgeblichen Briefes und Behördenzuständigkeit sind getrennte Belege. Kalenderquartale entsprechen den Monaten Januar–März, April–Juni, Juli–September und Oktober–Dezember. Eine im Grenzfall erforderliche rechtliche Zuordnung einer Aufrechnung zum maßgeblichen Quartal bleibt bei fehlendem Beleg offen.",
+    "Der Verzugsvergleich nach § 1146 verwendet die bereits formalisierten Tatbestände des § 286 für die hypothetische Schuldnerstellung des konkret mit der Hypothek betroffenen Eigentümers. Die konkrete Fälligkeit und Nichtleistung sind diesem Eigentümer zugeordnet. Zinshöhe, Berechnung ab Verzugsbeginn und Auswirkungen auf eine Zwangsvollstreckung sind gesonderte Fragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1141",
+      "xmlDocumentId": "BJNR001950896BJNE117802377",
+      "sha256": "d12022e1e4a27b27b34fdbb4e9fce68027f7be75d43082a2add9fbdeb7dc1abf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1141.1.1.notice-between-creditor-and-owner",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hängt die Fälligkeit der Forderung von einer Kündigung ab, so ist die Kündigung für die Hypothek nur wirksam, wenn sie von dem Gläubiger dem Eigentümer oder von dem Eigentümer dem Gläubiger erklärt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.MortgageNotice.effective",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.noticeRules",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.MortgageMaturity.byTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.noticeRecipientRegistryFictionAndCourtAppointmentStayDistinct"
+          ],
+          "caseIds": [
+            "HE-1141-CREDITOR-TO-ACTUAL-OWNER",
+            "HE-1141-ACTUAL-OWNER-TO-CREDITOR",
+            "HE-1141-ACTUAL-OWNER-AT-RECEIPT-OPEN",
+            "HE-1141-DOES-NOT-APPLY-TO-SECURITY-MORTGAGE",
+            "HE-1141-DOCUMENT-OBSTACLE"
+          ],
+          "premises": [
+            "Abhängigkeit der Fälligkeit im konkreten Hypothekenverhältnis, Parteien, Ausgangserklärung sowie rechtlich erheblicher Zugang sind belegt. Ein etwaiger § 1160-Urkundenhinderungsgrund wird für Gläubigerkündigungen gesondert beurteilt. Die aus der Kündigung folgende Fälligkeit hat einen eigenständigen, rechtlich festgestellten Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.1141.1.2.registered-owner-in-creditors-favour",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zugunsten des Gläubigers gilt derjenige, welcher im Grundbuch als Eigentümer eingetragen ist, als der Eigentümer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.MortgageNotice.effective",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.noticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.noticeRecipientRegistryFictionAndCourtAppointmentStayDistinct"
+          ],
+          "caseIds": [
+            "HE-1141-CREDITOR-RELYING-ON-REGISTERED-OWNER",
+            "HE-1141-NO-FICTION-IN-REGISTERED-SENDERS-OWN-FAVOUR",
+            "HE-1141-CREDITOR-RELYING-ON-NOTICE-OF-REGISTERED-OWNER"
+          ],
+          "premises": [
+            "Maßgeblich ist genau die für das belastete Grundstück eingetragene Person. Das Modell behandelt den Eintrag bei der Gläubigerkündigung am rechtlich erheblichen Zugang. Soll der Eintrag eine Kündigung der eingetragenen Person erfassen, wird die Wirkung zugunsten des Gläubigers gesondert rechtlich beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1141.2.1.court-appointed-owner-representative",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Eigentümer keinen Wohnsitz im Inland oder liegen die Voraussetzungen des § 132 Abs. 2 vor, so hat auf Antrag des Gläubigers das Amtsgericht, in dessen Bezirk das Grundstück liegt, dem Eigentümer einen Vertreter zu bestellen, dem gegenüber die Kündigung des Gläubigers erfolgen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.RepresentativeRequest.qualifies",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.appointmentRule",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.noticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.noticeRecipientRegistryFictionAndCourtAppointmentStayDistinct"
+          ],
+          "caseIds": [
+            "HE-1141-COURT-APPOINTMENT-NO-DOMESTIC-DOMICILE",
+            "HE-1141-COURT-APPOINTMENT-UNKNOWN-DOMICILE",
+            "HE-1141-COURT-APPOINTMENT-UNKNOWN-IDENTITY",
+            "HE-1141-CREDITOR-NOTICE-TO-APPOINTED-REPRESENTATIVE",
+            "HE-1141-NOTICE-BEFORE-APPOINTMENT"
+          ],
+          "premises": [
+            "Inlandwohnsitz, zwei § 132 Absatz 2-Alternativen, antragstellender Gläubiger und zuständiges Amtsgericht sind getrennt. Tatsächliche, zur fraglichen Erklärung passende Vertreterbestellung und Fortbestand der Befugnis werden von der Bestellungspflicht unterschieden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1142",
+      "xmlDocumentId": "BJNR001950896BJNE117902377",
+      "sha256": "fd1960f28207cafba8f078fff45b41c52d4c51a9d6766417b8e2d7a3311b6010",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1142.1.1.owner-may-satisfy-creditor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eigentümer ist berechtigt, den Gläubiger zu befriedigen, wenn die Forderung ihm gegenüber fällig geworden oder wenn der persönliche Schuldner zur Leistung berechtigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.MortgageMaturity.byTime",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.DebtorMayPerform.atTime",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.PaymentBasis.allows",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.paymentPowerRules",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.OwnerSettlement.completed",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.settlementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerRightAndActualSettlementYieldSeparateFindings"
+          ],
+          "caseIds": [
+            "HE-1142-FALLEN-DUE-TO-OWNER",
+            "HE-1142-DEBTOR-MAY-PERFORM-EARLY",
+            "HE-1142-ACTUAL-PAYMENT",
+            "HE-1142-PAYMENT-TOO-EARLY",
+            "HE-1143-PERSONAL-DEBTOR-IDENTITY-OPEN"
+          ],
+          "premises": [
+            "Fälligkeit gegenüber dem Eigentümer und bereits bestehende Leistungsbefugnis des persönlichen Schuldners sind je Zeitpunkt getrennt. Empfang, Zuordnung und gesetzlich anzurechnender Betrag sind weitere Prämissen einer tatsächlich bewirkten Leistung."
+          ]
+        },
+        {
+          "id": "bgb.1142.2.1.satisfaction-by-deposit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Befriedigung kann auch durch Hinterlegung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.OwnerSettlement.completed",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.settlementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerRightAndActualSettlementYieldSeparateFindings"
+          ],
+          "caseIds": [
+            "HE-1142-AUTHORIZED-DEPOSIT-RELEASES",
+            "HE-1142-DEPOSIT-CAN-BE-TAKEN-BACK"
+          ],
+          "premises": [
+            "Der konkrete Hinterlegungsgrund, geeigneter Gegenstand, Amtszuständigkeit, Vollzug und Eintritt der Befreiungswirkung für gerade diesen Gläubiger sind gesondert feststellbar."
+          ]
+        },
+        {
+          "id": "bgb.1142.2.1.satisfaction-by-setoff",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder durch Aufrechnung erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.OwnerSettlement.completed",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.OwnerSettlement.effectiveFrom",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.settlementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerRightAndActualSettlementYieldSeparateFindings"
+          ],
+          "caseIds": [
+            "HE-1142-OWNER-SETS-OFF-COUNTERCLAIM",
+            "HE-1142-COUNTERCLAIM-BELONGS-TO-DEBTOR"
+          ],
+          "premises": [
+            "Gegenforderung des Eigentümers gegen den Gläubiger, Aufrechnungslage mit richtigem Umfang und tatsächlich wirksame Erklärung sind eigene Feststellungen. Ereignis der Geltendmachung und rechtlicher Wirkungsbeginn sind getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1143",
+      "xmlDocumentId": "BJNR001950896BJNE118002377",
+      "sha256": "1f6942215489db235a3ddf93cf1fceab0a237f517cf354b9baed294dbbf9638c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1143.1.1.claim-passes-to-paying-third-owner",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Eigentümer nicht der persönliche Schuldner, so geht, soweit er den Gläubiger befriedigt, die Forderung auf ihn über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.OwnerSettlement.completed",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-THIRD-OWNER-PAYS-IN-PART",
+            "HE-1143-PERSONAL-DEBTOR-IS-OWNER",
+            "HE-1143-PERSONAL-DEBTOR-IDENTITY-OPEN"
+          ],
+          "premises": [
+            "Persönlicher Schuldner, Grundstückseigentümer, Forderung und angerechneter Betrag sind für exakt den bewirkten Vorgang belegt. Ausgangsrecht und bloße Leistungsbefugnis bleiben getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1143.1.2.creditor-priority-and-internal-defenses",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die für einen Bürgen geltende Vorschrift des § 774 Abs. 1 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-THIRD-OWNER-PAYS-IN-PART",
+            "HE-1143-PERSONAL-DEBTOR-IS-OWNER"
+          ],
+          "premises": [
+            "Die gesetzliche Verweisung erfasst den Schutz der noch offenen Forderung des ursprünglichen Gläubigers und den Erhalt der aus dem inneren Rechtsverhältnis stammenden Schuldnereinwendungen. Eine daneben mögliche Bürgschaft wird für den Befund separat beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1143.2.1.joint-mortgage-refers-to-1173",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht für die Forderung eine Gesamthypothek, so gilt für diese die Vorschrift des § 1173.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.subrogationRules",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.jointMortgageOnFullSatisfaction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-1173-JOINT-NO-RECOURSE",
+            "HE-1143-1173-JOINT-RECOURSE",
+            "HE-1143-1173-RECOURSE-OPEN"
+          ],
+          "premises": [
+            "Die zugeordnete Gesamthypothek wird identifiziert. Der Verweis wird bereits für einen belegten Befriedigungsvorgang ausgegeben. Die exemplarische Anschlussauswertung berechnet die dinglichen Folgen der Vollbefriedigung für das eigene und die einzeln zugeordneten anderen Grundstücke."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1144",
+      "xmlDocumentId": "BJNR001950896BJNE118102377",
+      "sha256": "5347bff805e310761d6c5420ee5eb92258ccd5d91d1c5075e68692f6ff8da017",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1144.1.delivery-of-letter-against-satisfaction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eigentümer kann gegen Befriedigung des Gläubigers die Aushändigung des Hypothekenbriefs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentDemandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1144-FULL-PAYMENT-LETTER-DEMAND",
+            "HE-1144-SUFFICIENT-CONCURRENT-OFFER",
+            "HE-1144-ONLY-PART-OF-DEBT-SETTLED"
+          ],
+          "premises": [
+            "Verlangen des dazu berechtigten Eigentümers, einschlägiger Hypothekenbrief und vollständige Befriedigung oder rechtlich ausreichendes vollständiges Zug-um-Zug-Angebot sind getrennt. Ein Angebot ist als vorgelagerte Anspruchsgrundlage modelliert."
+          ]
+        },
+        {
+          "id": "bgb.1144.1.delivery-of-register-documents",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und der sonstigen Urkunden verlangen, die zur Berichtigung des Grundbuchs oder zur Löschung der Hypothek erforderlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentDemandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1144-DOCUMENT-NECESSARY-FOR-REGISTER",
+            "HE-1144-SUFFICIENT-CONCURRENT-OFFER"
+          ],
+          "premises": [
+            "Notwendigkeit der konkret bezeichneten Urkunde für Berichtigung oder Löschung und vollständige Gegenleistung sind beweisbedürftig. Die Berichtigung oder Löschung selbst folgt aus dem Aushändigungsverlangen noch nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1145",
+      "xmlDocumentId": "BJNR001950896BJNE118202377",
+      "sha256": "f6d7f0c36eb70d109b3657134f7dd0ec490fad91b3dedf3c6c17d5bef1882e05",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1145.1.1.no-letter-delivery-on-partial-satisfaction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Befriedigt der Eigentümer den Gläubiger nur teilweise, so kann er die Aushändigung des Hypothekenbriefs nicht verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.partialDocumentationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1145-CORRECTION-AFTER-PARTIAL-PAYMENT",
+            "HE-1145-PARTIAL-CERTIFICATE-NOTARY"
+          ],
+          "premises": [
+            "Teilbefriedigung und einschlägiger, erteilter Hypothekenbrief sind zugeordnet. Die Rechtsfolge betrifft die Aushändigung des ursprünglichen Briefes."
+          ]
+        },
+        {
+          "id": "bgb.1145.1.2.note-partial-payment-on-letter",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Gläubiger ist verpflichtet, die teilweise Befriedigung auf dem Briefe zu vermerken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.partialDocumentationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1145-CORRECTION-AFTER-PARTIAL-PAYMENT",
+            "HE-1145-LAST-DAY-OF-FOLLOWING-QUARTER",
+            "HE-1145-SETTLEMENT-QUARTER-ANCHOR-OPEN"
+          ],
+          "premises": [
+            "Zu markierender Ausschnitt der festgestellten Teilbefriedigung ist bezeichnet. Hauptforderung, Nebenleistungen und § 1118-Kosten haben getrennte Zweige."
+          ]
+        },
+        {
+          "id": "bgb.1145.1.2.presentation-for-correction-or-deletion",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "und den Brief zum Zwecke der Berichtigung des Grundbuchs oder der Löschung dem Grundbuchamt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.partialDocumentationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1145-CORRECTION-AFTER-PARTIAL-PAYMENT"
+          ],
+          "premises": [
+            "Zuständiges Grundbuchamt und Zweck der verlangten Vorlage stehen fest. Der Befund betrifft die Verpflichtung zur Vorlage."
+          ]
+        },
+        {
+          "id": "bgb.1145.1.2.presentation-for-partial-letter",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder zum Zwecke der Herstellung eines Teilhypothekenbriefs für den Eigentümer der zuständigen Behörde oder einem zuständigen Notar vorzulegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.partialDocumentationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1145-PARTIAL-CERTIFICATE-NOTARY"
+          ],
+          "premises": [
+            "Herstellungszweck zugunsten des Eigentümers und konkrete Zuständigkeit der bezeichneten Behörde oder Urkundsperson sind geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1145.2.1.quarter-limit-for-interest-and-ancillary-payments",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des Absatzes 1 Satz 2 gilt für Zinsen und andere Nebenleistungen nur, wenn sie später als in dem Kalendervierteljahr, in welchem der Gläubiger befriedigt wird, oder dem folgenden Vierteljahr fällig werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.afterFollowingQuarter",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.partialDocumentationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations",
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.calendarQuarterComparisonIncludesYearBoundary"
+          ],
+          "caseIds": [
+            "HE-1145-LAST-DAY-OF-FOLLOWING-QUARTER",
+            "HE-1145-FIRST-DAY-AFTER-FOLLOWING-QUARTER",
+            "HE-1145-SETTLEMENT-QUARTER-ANCHOR-OPEN",
+            "HE-1145-EARLIER-SETOFF-TIME-QUALIFIED"
+          ],
+          "premises": [
+            "Kalenderquartale folgen dem gregorianischen Kalendermonat. Der Lauf über einen Jahreswechsel ist geprüft. Bei Aufrechnung muss ein Beleg die rechtlich maßgebliche Zeit zwischen wirksamer Erklärung und rückbezogener Aufrechnungslage bestimmen."
+          ]
+        },
+        {
+          "id": "bgb.1145.2.2.no-endorsement-rule-for-1118-costs",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf Kosten, für die das Grundstück nach § 1118 haftet, findet die Vorschrift keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.partialDocumentationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.documentExchangeAndQuarterGateDistinguishTheObligations"
+          ],
+          "caseIds": [
+            "HE-1145-RECOVERY-COSTS-UNDER-1118"
+          ],
+          "premises": [
+            "Der einschlägige Betrag ist gerade ein nach § 1118 haftender Kostenbestandteil. Der Ausschluss betrifft § 1145 Absatz 1 Satz 2."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1146",
+      "xmlDocumentId": "BJNR001950896BJNE118302377",
+      "sha256": "b77d707c6df443b1e585c52a5ce8c1f2d024d7835a520f921d2e8adf64d4325f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1146.1.owner-delay-interest-out-of-parcel",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Liegen dem Eigentümer gegenüber die Voraussetzungen vor, unter denen ein Schuldner in Verzug kommt, so gebühren dem Gläubiger Verzugszinsen aus dem Grundstück.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerDelayInterestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.onlyAnalogousOwnerDelaySupportsInterestOutOfLand"
+          ],
+          "caseIds": [
+            "HE-1146-OWNER-DEFAULT-AFTER-REMINDER",
+            "HE-1146-OWNER-DEFAULT-CALENDAR-TERM",
+            "HE-1146-ONLY-PERSONAL-DEBTOR-IN-DEFAULT",
+            "HE-1146-REMINDER-DOCUMENT-BAR"
+          ],
+          "premises": [
+            "Analoge Verzugsprüfung im konkreten Verhältnis zum jeweiligen Eigentümer. § 1160 wird auf den Mahnungszweig beschränkt. Höhe und sonstige Anspruchsgrundlagen für Zinsen werden separat geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "774",
+      "xmlDocumentId": "BJNR001950896BJNE080202377",
+      "sha256": "38cbf74135f8e0999e3b9d9890e533f090cd1d938e2f772f76ffddc62fe6f51b",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.774.1.2.no-transfer-prejudice-to-creditor",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Übergang kann nicht zum Nachteil des Gläubigers geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-THIRD-OWNER-PAYS-IN-PART"
+          ],
+          "premises": [
+            "Erschlossen im Umfang des § 1143 Absatz 1 Satz 2. Die bestehende Restforderung des Gläubigers und der in der Zahlungshöhe übergegangene Ausschnitt sind getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.774.1.3.debtors-internal-objections-unaffected",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Einwendungen des Hauptschuldners aus einem zwischen ihm und dem Bürgen bestehenden Rechtsverhältnis bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-THIRD-OWNER-PAYS-IN-PART"
+          ],
+          "premises": [
+            "Erschlossen im Umfang des § 1143 Absatz 1 Satz 2 für das Innenverhältnis zwischen persönlichem Schuldner und in die Forderung eintretendem Eigentümer."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1173",
+      "xmlDocumentId": "BJNR001950896BJNE121002377",
+      "sha256": "acafdf3e937e41a1bd7570eb33a991bf8695ed5f6d8d8f7ce47ec4b2ebab67f4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.1173.1.1.satisfying-owner-gets-own-and-releases-other-security",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Befriedigt der Eigentümer eines der mit einer Gesamthypothek belasteten Grundstücke den Gläubiger, so erwirbt er die Hypothek an seinem Grundstück; die Hypothek an den übrigen Grundstücken erlischt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.jointMortgageOnFullSatisfaction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-1173-JOINT-NO-RECOURSE",
+            "HE-1143-1173-RECOURSE-OPEN"
+          ],
+          "premises": [
+            "Vollständige Befriedigung, Portfolio unmittelbar davor und einzeln zugeordnete Grundstücke sind belegt. Die möglichen Wirkungen eines bezifferten Ersatzanspruchs werden je Grundstück gesondert erfasst."
+          ]
+        },
+        {
+          "id": "bgb.1173.2.1.recourse-preserves-and-transfers-other-security",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kann der Eigentümer, der den Gläubiger befriedigt, von dem Eigentümer eines der anderen Grundstücke oder einem Rechtsvorgänger dieses Eigentümers Ersatz verlangen, so geht in Höhe des Ersatzanspruchs auch die Hypothek an dem Grundstück dieses Eigentümers auf ihn über; sie bleibt mit der Hypothek an seinem eigenen Grundstück Gesamthypothek.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.jointMortgageOnFullSatisfaction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOwnerSatisfaction.ownerSubrogationProtectsResidualCreditorAndJointRegress"
+          ],
+          "caseIds": [
+            "HE-1143-1173-JOINT-RECOURSE",
+            "HE-1143-1173-JOINT-NO-RECOURSE",
+            "HE-1143-1173-RECOURSE-OPEN"
+          ],
+          "premises": [
+            "Prüfbereich Vollbefriedigung. Ein bezifferter Ersatzanspruch aus genau diesem Befriedigungsvorgang und die rechtlich erhebliche Stellung des Anspruchsgegners sind belegt. Außerhalb des Ersatzbetrags erlischt die Haftung an dem anderen Grundstück."
+          ]
+        }
+      ]
+    }
+  ]
+}

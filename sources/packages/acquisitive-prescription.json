@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "acquisitive-prescription",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AcquisitivePrescription",
+  "limits": [
+    "Positives Haben als eigene Sache im Sinne von § 872 ist vom bloßen Besitz getrennt. Der rechtliche Besitz, die anfängliche Gutgläubigkeit, spätere tatsächliche Kenntnis und die Qualifikation der Herausgabeansprüche sind Tatsachen- oder Rechtsprämissen. § 985, § 2018 und die Rechtsnachfolge werden hier nicht vollständig formalisiert.",
+    "Das Modell ordnet die Tatbestandsprüfung gegenüber der benannten Person ein, damit die relative Wirkung nach § 939 Abs. 1 Satz 2 erhalten bleibt. Es trifft keine verallgemeinerte Aussage zu ungeprüften anderen Beteiligten.",
+    "§ 939 Abs. 1 verweist auf §§ 203 und 204. Geeignete Geltendmachung und Dauer der Hemmung werden mit ausdrücklich bezeichneten rechtlichen Zeitgrenzen übernommen. Ableitung der vollständigen Herausgabe- und Verfahrensgeschichte sowie weitere Verweisungen bleiben eigene Aufgaben. Bei Abs. 2 wird der rechtlich festgestellte Hemmungs- oder Ablaufhemmungszeitraum übernommen.",
+    "Die Berechnung verwendet ganze örtliche Kalendertage. Das Fristenpaket berechnet die ungestörte Zehnjahresgrenze aus dem eigentlichen Ausgangsereignis und der rechtlich vorgegebenen Fristart. Das Hemmungspaket zählt nur laufende Tage ohne Mehrfachzählung. Ohne Hemmungsintervall dient die unmittelbar berechnete ungestörte Kalendergrenze.",
+    "Bei § 940 ist tatsächliche Wiedererlangung erforderlich. Eine Jahresgrenze kann als rechtlich korrigierte exklusive Grenze vorgegeben werden. § 941 verwendet die Ausschlüsse des § 212 Abs. 2 und 3 entsprechend. Die rechtliche Feststellung, dass der betroffene Ersitzungsverlauf beim Eingriff noch lief, ist Voraussetzung. Ereignisse mit unaufgelöster Reihenfolge halten die Aussage offen.",
+    "Die Zeitrechnung unterstützt eine rechtlich festgestellte anschließende Vorzeit nach § 943 oder § 944. Eine Unterbrechung verwirft den bisherigen Ansatz. Allgemeine Ketten mehrerer unzusammenhängender Vorzeiten und Erwerbswirkungen vor dem Eigenbesitz des Nachfolgers bleiben gesonderte Aufgaben.",
+    "§ 945 setzt den Eigentumserwerb im ursprünglichen Eigentumskontext voraus. Im Zeitpunkt dieses Erwerbs wird jedes Recht mit eigenem zeitlichem Verlauf in Bezug auf seinen Inhaber separat geprüft. Für ein zu diesem Zeitpunkt noch bestehendes Recht leitet das Paket kein automatisches späteres Erlöschen ab."
+  ],
+  "sections": [
+    {
+      "paragraph": "937",
+      "xmlDocumentId": "BJNR001950896BJNE096902377",
+      "sha256": "345c8761686e6f9b3717067b40b25757a9a74fea7e715be7915bf2f3c5d6420b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.937.1.1.ten-year-own-possession",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine bewegliche Sache zehn Jahre im Eigenbesitz hat, erwirbt das Eigentum (Ersitzung).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.Period.ownStart",
+            "GermanLegalLean.BGB.AcquisitivePrescription.tenYearClock",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion",
+            "GermanLegalLean.BGB.AcquisitivePrescription.acquisition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.tenYearCalendarsChecked",
+            "GermanLegalLean.BGB.AcquisitivePrescription.acquisitionAndGoodFaithChecked"
+          ],
+          "caseIds": [
+            "ES-937-TEN-YEARS",
+            "ES-937-FOREIGN-POSSESSION",
+            "ES-938-SAME"
+          ],
+          "premises": [
+            "Dieselbe bewegliche Sache, Besitz als eigene Sache, Umfang der Eigenbesitzzeit, rechtlich maßgeblicher Fristbeginn und abgeklärte Hemmungs- und Unterbrechungsgeschichte."
+          ]
+        },
+        {
+          "id": "bgb.937.2.1.initial-faith-and-later-knowledge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Erwerber bei dem Erwerb des Eigenbesitzes nicht in gutem Glauben ist oder wenn er später erfährt, dass ihm das Eigentum nicht zusteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.acquisition",
+            "GermanLegalLean.BGB.AcquisitivePrescription.faithBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.acquisitionAndGoodFaithChecked"
+          ],
+          "caseIds": [
+            "ES-937-INITIAL-BAD",
+            "ES-937-LEARNING-BEFORE",
+            "ES-937-LEARNING-AFTER",
+            "ES-937-LEARNING-SAME",
+            "ES-937-LEARNING-ORDER"
+          ],
+          "premises": [
+            "Gutgläubigkeit bei Erwerb des Eigenbesitzes und tatsächliche spätere Kenntnis gesondert. Reihenfolge zur Fristvollendung ist belegt oder offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "938",
+      "xmlDocumentId": "BJNR001950896BJNE097002377",
+      "sha256": "6c7ee46370263b1dbb4b316fff5665f17b19baf615aeb39d8a0fa9d4e7876445",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.938.1.presumption-of-intervening-possession",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird vermutet, dass sein Eigenbesitz auch in der Zwischenzeit bestanden habe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.presumption",
+            "GermanLegalLean.BGB.AcquisitivePrescription.Period.continuity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.presumptionCasesChecked"
+          ],
+          "caseIds": [
+            "ES-938-SAME",
+            "ES-938-DIFFERENT",
+            "ES-938-REBUTTED"
+          ],
+          "premises": [
+            "Dieselbe Sache, dieselbe Person und Eigenbesitz am Anfang und Ende des betreffenden Zeitraums. Gegenbelege und Ausdehnung auf den zu prüfenden Abschnitt werden gesondert berücksichtigt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "939",
+      "xmlDocumentId": "BJNR001950896BJNE097102377",
+      "sha256": "ff965a5f99dbd5de7bc3f8c01cd7318bb710655280595f0051c7e6424c55c655",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.939.1.1.pursuing-recovery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in einer nach den §§ 203 und 204 zur Hemmung der Verjährung geeigneten Weise geltend gemacht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.suspensionRule",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.relativeSuspensionCasesChecked"
+          ],
+          "caseIds": [
+            "ES-939-PURSUIT",
+            "ES-939-DERIVED",
+            "ES-939-DERIVATION-MISSING",
+            "ES-939-OPEN-END"
+          ],
+          "premises": [
+            "Herausgabeanspruch gegen den Eigenbesitzer oder seinen abgeleiteten Besitzer bei mittelbarem Eigenbesitz. Rechtlich wirksame Geltendmachung nach § 203 oder § 204 und zeitliche Reichweite."
+          ]
+        },
+        {
+          "id": "bgb.939.1.2.relative-suspension",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Hemmung tritt jedoch nur zugunsten desjenigen ein, welcher sie herbeiführt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.suspensionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.relativeSuspensionCasesChecked"
+          ],
+          "caseIds": [
+            "ES-939-PURSUIT",
+            "ES-939-OTHER-BENEFICIARY",
+            "ES-939-OTHER-INITIATOR"
+          ],
+          "premises": [
+            "Identität des handelnden Anspruchsinhabers mit der Person, zugunsten derer für den Herausgabeanspruch geprüft wird."
+          ]
+        },
+        {
+          "id": "bgb.939.2.1.other-suspension",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "solange die Verjährung des Herausgabeanspruchs nach den §§ 205 bis 207 oder ihr Ablauf nach den §§ 210 und 211 gehemmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.suspensionRule",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.relativeSuspensionCasesChecked"
+          ],
+          "caseIds": [
+            "ES-939-205",
+            "ES-939-206",
+            "ES-939-207",
+            "ES-939-210",
+            "ES-939-211"
+          ],
+          "premises": [
+            "Rechtlich festgestellte Hemmung der Verjährung oder ihres Ablaufs im bezeichneten Zeitraum für den konkreten Herausgabeanspruch."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "940",
+      "xmlDocumentId": "BJNR001950896BJNE097202377",
+      "sha256": "c0e8d4605eff2a99078278a81c960d810f9ebe28b34fa97e9605a62cbeba2849",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.940.1.1.loss-of-own-possession",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersitzung wird durch den Verlust des Eigenbesitzes unterbrochen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.assessChange",
+            "GermanLegalLean.BGB.AcquisitivePrescription.ChangeAssessment.interruption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.lossCuresChecked",
+            "GermanLegalLean.BGB.AcquisitivePrescription.resetTimeCasesChecked"
+          ],
+          "caseIds": [
+            "ES-940-VOLUNTARY",
+            "ES-940-ACTION-ONLY"
+          ],
+          "premises": [
+            "Konkreter Verlust gerade des Eigenbesitzes während laufender Ersitzung am bezeichneten Gegenstand."
+          ]
+        },
+        {
+          "id": "bgb.940.2.1.involuntary-loss-and-recovery",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Eigenbesitzer den Eigenbesitz ohne seinen Willen verloren und ihn binnen Jahresfrist oder mittels einer innerhalb dieser Frist erhobenen Klage wiedererlangt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.curedLoss",
+            "GermanLegalLean.BGB.AcquisitivePrescription.assessChange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.lossCuresChecked",
+            "GermanLegalLean.BGB.AcquisitivePrescription.resetTimeCasesChecked"
+          ],
+          "caseIds": [
+            "ES-940-IN-YEAR",
+            "ES-940-VIA-ACTION",
+            "ES-940-ACTION-ONLY",
+            "ES-940-LATE-ACTION"
+          ],
+          "premises": [
+            "Unfreiwilliger Verlust und tatsächliche Wiedererlangung innerhalb eines Jahres oder mittels rechtzeitig erhobener Klage. Maßgebliche Jahresgrenze wird kalendarisch ermittelt oder belegt vorgegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "941",
+      "xmlDocumentId": "BJNR001950896BJNE097302377",
+      "sha256": "e724f4c1ea7d4a377fe8931c55d45b3d8db6a4e9fe868360cdc27b58f2b217c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.941.1.enforcement-act-or-application",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersitzung wird durch Vornahme oder Beantragung einer gerichtlichen oder behördlichen Vollstreckungshandlung unterbrochen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.assessChange",
+            "GermanLegalLean.BGB.AcquisitivePrescription.ChangeAssessment.interruption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.enforcementExceptionsChecked"
+          ],
+          "caseIds": [
+            "ES-941-ACT",
+            "ES-941-APPLICATION"
+          ],
+          "premises": [
+            "Gerichtliche oder behördliche Vollstreckungshandlung oder Antrag während der laufenden Ersitzung für den bezeichneten Fall."
+          ]
+        },
+        {
+          "id": "bgb.941.2.cancellation-reference",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 212 Abs. 2 und 3 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.assessChange",
+            "GermanLegalLean.BGB.AcquisitivePrescription.ChangeAssessment.interruption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.enforcementExceptionsChecked"
+          ],
+          "caseIds": [
+            "ES-941-QUASHED-CREDITOR",
+            "ES-941-QUASHED-LEGAL",
+            "ES-941-APPLICATION-REJECTED",
+            "ES-941-APPLICATION-WITHDRAWN",
+            "ES-941-APPLICATION-QUASHED"
+          ],
+          "premises": [
+            "Aufhebung auf Gläubigerantrag oder wegen fehlender Voraussetzungen, Nichtstattgabe, vorherige Rücknahme oder Aufhebung einer auf Antrag erwirkten Handlung. Dieselbe Handlung und maßgebliche Zeitbeziehung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "942",
+      "xmlDocumentId": "BJNR001950896BJNE097402377",
+      "sha256": "d72c8e3b136d6cf635e279444d7c3593fce6236e4a5defcbd61aebd667914ee5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.942.1.discard-earlier-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kommt die bis zur Unterbrechung verstrichene Zeit nicht in Betracht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion",
+            "GermanLegalLean.BGB.AcquisitivePrescription.assessChange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.resetTimeCasesChecked"
+          ],
+          "caseIds": [
+            "ES-940-VOLUNTARY",
+            "ES-941-ACT"
+          ],
+          "premises": [
+            "Wirksame Unterbrechung nach § 940 oder § 941. Frühere Besitz- und Anrechnungszeit bleibt bei der neuen Frist außer Ansatz."
+          ]
+        },
+        {
+          "id": "bgb.942.1.begin-only-after-end",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine neue Ersitzung kann erst nach der Beendigung der Unterbrechung beginnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion",
+            "GermanLegalLean.BGB.AcquisitivePrescription.assessChange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.resetTimeCasesChecked"
+          ],
+          "caseIds": [
+            "ES-940-VOLUNTARY",
+            "ES-940-ACTION-ONLY",
+            "ES-942-ORDER",
+            "ES-941-ACT"
+          ],
+          "premises": [
+            "Rechtlich bestimmtes Ende der Unterbrechung und eigener neuer Eigenbesitzbeginn am oder nach diesem Zeitpunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "943",
+      "xmlDocumentId": "BJNR001950896BJNE097502377",
+      "sha256": "19075835aeb13b0d44f5dea9ec6ab871a5e5f2f7ac68d274562ded36eb29abac",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.943.1.successor-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kommt die während des Besitzes des Rechtsvorgängers verstrichene Ersitzungszeit dem Dritten zugute.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.creditRule",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.successionAndEstateChecked"
+          ],
+          "caseIds": [
+            "ES-943-SUCCESSION",
+            "ES-943-WRONG-BENEFICIARY"
+          ],
+          "premises": [
+            "Bezeichnete Sache gelangt durch Rechtsnachfolge in den Eigenbesitz der begünstigten Person. Anrechenbare Vorzeit und Anschluss für gemeinsam gerechnete Fristen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "944",
+      "xmlDocumentId": "BJNR001950896BJNE097602377",
+      "sha256": "fc04d455eaa67232d5e69945a08cfc962e57333b106b3525569d132726daa50f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.944.1.estate-possessor-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersitzungszeit, die zugunsten eines Erbschaftsbesitzers verstrichen ist, kommt dem Erben zustatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.creditRule",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.successionAndEstateChecked"
+          ],
+          "caseIds": [
+            "ES-944-ESTATE",
+            "ES-944-CLOCK-OPEN"
+          ],
+          "premises": [
+            "Belegte Stellung als Erbschaftsbesitzer und Erbe sowie bereits zugunsten des Erbschaftsbesitzers anrechenbar verstrichene Zeit."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "945",
+      "xmlDocumentId": "BJNR001950896BJNE097702377",
+      "sha256": "9421795c3a20af52c6e478982f92f6150b1ede7936d5763d8b7427474205f6f8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.945.1.extinction-on-acquisition",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit dem Erwerb des Eigentums durch Ersitzung erlöschen die an der Sache vor dem Erwerb des Eigenbesitzes begründeten Rechte Dritter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.rightRules",
+            "GermanLegalLean.BGB.AcquisitivePrescription.acquisition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.independentRightsChecked",
+            "GermanLegalLean.BGB.AcquisitivePrescription.rightRequiresOwnershipInContext"
+          ],
+          "caseIds": [
+            "ES-945-EXTINGUISHED",
+            "ES-945-RIGHT-LATER",
+            "ES-945-TITLE-STILL-SUSPENDED"
+          ],
+          "premises": [
+            "Eigentumserwerb durch Ersitzung, dasselbe Objekt und konkretes vor Eigenbesitz begründetes Drittrecht."
+          ]
+        },
+        {
+          "id": "bgb.945.1.right-specific-faith",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass der Eigenbesitzer bei dem Erwerb des Eigenbesitzes in Ansehung dieser Rechte nicht in gutem Glauben ist oder ihr Bestehen später erfährt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.rightRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.independentRightsChecked"
+          ],
+          "caseIds": [
+            "ES-945-RIGHT-KNOWLEDGE",
+            "ES-945-EXTINGUISHED"
+          ],
+          "premises": [
+            "Gutgläubigkeit oder spätere tatsächliche Kenntnis in Bezug auf genau dieses Recht beim maßgeblichen Eigenbesitz beziehungsweise Eigentumserwerb."
+          ]
+        },
+        {
+          "id": "bgb.945.2.separate-right-period",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ersitzungsfrist muss auch in Ansehung des Rechts des Dritten verstrichen sein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.rightRules",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.independentRightsChecked"
+          ],
+          "caseIds": [
+            "ES-945-RIGHT-PAUSED",
+            "ES-945-EXTINGUISHED"
+          ],
+          "premises": [
+            "Eigene Ersitzungszeit für dieses Recht im Zeitpunkt des Eigentumserwerbs."
+          ]
+        },
+        {
+          "id": "bgb.945.2.corresponding-suspension-and-interruption",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die Vorschriften der §§ 939 bis 944 finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.rightRules",
+            "GermanLegalLean.BGB.AcquisitivePrescription.suspensionRule",
+            "GermanLegalLean.BGB.AcquisitivePrescription.completion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AcquisitivePrescription.independentRightsChecked"
+          ],
+          "caseIds": [
+            "ES-945-RIGHT-PAUSED",
+            "ES-945-EXTINGUISHED"
+          ],
+          "premises": [
+            "Hemmung, Unterbrechung und Vorzeit werden im eigenständigen Zeitverlauf des konkreten Rechts entsprechend berücksichtigt."
+          ]
+        }
+      ]
+    }
+  ]
+}

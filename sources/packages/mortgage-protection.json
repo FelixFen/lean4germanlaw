@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "id": "mortgage-protection",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MortgageProtection",
+  "limits": [
+    "Das Paket setzt bestehendes Hypothekenrecht des zugeordneten Gläubigers und seine rechtliche Wirksamkeit im maßgeblichen Zeitpunkt voraus. Das Bestellungspaket zu §§ 1113–1124 liefert hierfür getrennte Berichte und die Zuordnung haftenden Zubehörs nach § 1120. Fortbestand, spätere Enthaftung, Rechtsnachfolge und gerichtliche Verfolgung werden jeweils rechtlich gesondert beurteilt.",
+    "Die Wertungen tatsächliche Verschlechterung, Sicherheitsgefährdung, Ursächlichkeit, fortdauernde Besorgnis, ordnungsmäßige Wirtschaft und Angemessenheit der Frist sind bezeichnete Rechtsprämissen. Das Paket berechnet weder Grundstückswert noch die zur Gefahrenabwehr erforderliche bauliche oder gerichtliche Einzelmaßnahme.",
+    "§ 1133 unterscheidet die historisch gestützte Fristbefugnis, den Zugang der wirksamen angemessenen Fristbestimmung, die Befugnis beim Fristablauf und die aktuelle Befugnis. Ein unvollständiges Protokoll möglicher Abhilfe lässt die davon abhängigen Ergebnisse offen. Eine neue Gefährdung erhält eine eigene Kennung. Vollstreckung nach § 1147 und sonstige Hindernisse der Durchsetzung sind eigene Anschlussfragen.",
+    "Der Betrag nach § 1133 Satz 3 wird als ungerundeter Bruch berechnet. § 246 ist im selben Pin als BJNR001950896BJNE023902377 mit Abschnittshash fcd93f8af8e592abf88659037e0e83ba4e4f8c09438da5b9c0a3363ef8041b10 belegt. Rechtlich anwendbare gesetzliche Verzinsung, Bezugsintervall, Forderungshöhe und Herstellung des Zinsfaktors bleiben Fallprämissen. Lean prüft die exakte Gleichung und Fallableitungen. Tatsächliche Zahlung, Währungsumrechnung und Rundung sind davon getrennt.",
+    "§ 1134 ordnet Klagebefugnis und gerichtliche Maßregeln im konkret geregelten Fall zu. Wirksamer Antrag setzt verfahrensrechtlich bestimmten Zugang, zuständiges Gericht und die richtige Gläubigerrolle voraus. § 1136 untersucht die jeweilige Verpflichtung zur Nichtveräußerung und Nichtbelastung. Teilnichtigkeit weiterer Abreden, Vereinbarungen über dinglichen Rang und Wirksamkeit anschließender Rechtsgeschäfte werden gesondert geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "1133",
+      "xmlDocumentId": "BJNR001950896BJNE117002377",
+      "sha256": "1fa4def326e968b48d17bd2508094a40d281376d251719dec1c4695016e0a746",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1133.1.reasonable-cure-period",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist infolge einer Verschlechterung des Grundstücks die Sicherheit der Hypothek gefährdet, so kann der Gläubiger dem Eigentümer eine angemessene Frist zur Beseitigung der Gefährdung bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.Hazard.actual",
+            "GermanLegalLean.BGB.MortgageProtection.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.immediateSatisfactionRequiresAnUncuredActualHazardAndExpiredPeriod"
+          ],
+          "caseIds": [
+            "HS-1133-DAMAGE-AND-PERIOD-ELAPSED",
+            "HS-1133-THREAT-ONLY",
+            "HS-1133-DEADLINE-OPEN",
+            "HS-1133-NOTICE-TO-WRONG-RECIPIENT"
+          ],
+          "premises": [
+            "Die konkrete Hypothek besteht beim Vorgang. Eine eingetretene Verschlechterung gefährdet gerade ihre Sicherheit. Befugnis am Gefährdungsereignis, tatsächlich zugegangene angemessene Frist an den Eigentümer und gesonderte Beseitigung der Gefahr sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1133.2.immediate-satisfaction-after-period",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach dem Ablauf der Frist ist der Gläubiger berechtigt, sofort Befriedigung aus dem Grundstück zu suchen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.immediateSatisfactionRequiresAnUncuredActualHazardAndExpiredPeriod",
+            "GermanLegalLean.BGB.MortgageProtection.curedHazardChangesTheTimeOfAvailableRelief"
+          ],
+          "caseIds": [
+            "HS-1133-DAMAGE-AND-PERIOD-ELAPSED",
+            "HS-1133-PERIOD-STILL-RUNNING",
+            "HS-1133-REMEDY-CHRONOLOGY-INCOMPLETE",
+            "HS-1133-IMPROVEMENT-AFTER-DEADLINE"
+          ],
+          "premises": [
+            "Wirksame rechtlich angemessene Fristbestimmung an den Eigentümer, exklusive maßgebliche Grenze und belegter Fortbestand der konkreten Gefährdung beim Ablauf. Die Prüfung zum heutigen Stand berücksichtigt spätere Abhilfe gesondert."
+          ]
+        },
+        {
+          "id": "bgb.1133.2.improvement-removes-danger",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn nicht die Gefährdung durch Verbesserung des Grundstücks",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.curedHazardChangesTheTimeOfAvailableRelief"
+          ],
+          "caseIds": [
+            "HS-1133-DANGER-ELIMINATED-BY-IMPROVEMENT",
+            "HS-1133-IMPROVEMENT-AFTER-DEADLINE"
+          ],
+          "premises": [
+            "Rechtlich einschlägige Verbesserung genau dieses Grundstücks ist erfolgt und beseitigt die konkrete Gefährdung. Zeitpunkt der Abhilfe und ursprünglich entstandene Befugnis bleiben getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1133.2.another-mortgage-removes-danger",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder durch anderweitige Hypothekenbestellung beseitigt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.curedHazardChangesTheTimeOfAvailableRelief"
+          ],
+          "caseIds": [
+            "HS-1133-DANGER-ELIMINATED-BY-OTHER-MORTGAGE",
+            "HS-1133-ONLY-PROPOSED-REPLACEMENT"
+          ],
+          "premises": [
+            "Anderweitige Hypothek und zugehöriges Grundstück sind identifiziert. Wirksame Bestellung und Beseitigung gerade des maßgeblichen Sicherheitsrisikos gehen als getrennte Rechtsbefunde ein."
+          ]
+        },
+        {
+          "id": "bgb.1133.3.discount-for-interest-free-undue-claim",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist die Forderung unverzinslich und noch nicht fällig, so gebührt dem Gläubiger nur die Summe, welche mit Hinzurechnung der gesetzlichen Zinsen für die Zeit von der Zahlung bis zur Fälligkeit dem Betrag der Forderung gleichkommt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.discountedPayment",
+            "GermanLegalLean.BGB.MortgageProtection.discountRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.discountedPaymentBalancesWithStatutoryAccrual",
+            "GermanLegalLean.BGB.MortgageProtection.onlyAnUndueInterestFreeClaimUsesTheDiscount"
+          ],
+          "caseIds": [
+            "HS-1133-INTEREST-FREE-CLAIM-DISCOUNT",
+            "HS-1133-CLAIM-ALREADY-DUE",
+            "HS-1133-LEGAL-INTEREST-FACTOR-UNKNOWN"
+          ],
+          "premises": [
+            "Am gewählten Zahlungszeitpunkt ist sofortige Grundstücksbefriedigung rechtlich möglich, die identische Hauptforderung noch nicht fällig und unverzinslich. Ihr Restbetrag und der anzuwendende gesetzliche Zinsfaktor für das genau bezeichnete Intervall werden als Fallprämissen belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1134",
+      "xmlDocumentId": "BJNR001950896BJNE117102377",
+      "sha256": "c4bf0f4601cb02309e2970014a1743260231124efc48520643e3878d70933565",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1134.1.1.injunction-against-interference",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wirkt der Eigentümer oder ein Dritter auf das Grundstück in solcher Weise ein, dass eine die Sicherheit der Hypothek gefährdende Verschlechterung des Grundstücks zu besorgen ist, so kann der Gläubiger auf Unterlassung klagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.Hazard.feared",
+            "GermanLegalLean.BGB.MortgageProtection.preventiveRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.injunctionAndCourtMeasuresUseTheCorrectActorAndRequest"
+          ],
+          "caseIds": [
+            "HS-1134-OWNER-ACT-AND-COURT-REQUEST",
+            "HS-1134-ACT-BY-THIRD-PARTY",
+            "HS-1134-DANGER-NO-LONGER-CONTINUES"
+          ],
+          "premises": [
+            "Zugeordnete Einwirkung des konkret bezeichneten Eigentümers beziehungsweise Dritten und fortbestehende Besorgnis einer hierdurch verursachten Gefährdung der Hypothek. Bereits eingetretene Verschlechterung ist ein eigener, für diese Rechtsfrage nicht erforderlicher Befund."
+          ]
+        },
+        {
+          "id": "bgb.1134.2.1.court-measures-on-request",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Geht die Einwirkung von dem Eigentümer aus, so hat das Gericht auf Antrag des Gläubigers die zur Abwendung der Gefährdung erforderlichen Maßregeln anzuordnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.preventiveRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.injunctionAndCourtMeasuresUseTheCorrectActorAndRequest"
+          ],
+          "caseIds": [
+            "HS-1134-OWNER-ACT-AND-COURT-REQUEST",
+            "HS-1134-ACT-BY-THIRD-PARTY",
+            "HS-1134-NO-COURT-REQUEST"
+          ],
+          "premises": [
+            "Gefahrbegründende Eigentümereinwirkung und ordnungsgemäßer Antrag gerade des Hypothekengläubigers beim zuständigen Gericht wegen dieses Vorgangs. Tatsächlicher gerichtlicher Beschluss und Auswahl der erforderlichen Maßnahme werden als eigene Verfahrensfragen behandelt."
+          ]
+        },
+        {
+          "id": "bgb.1134.2.2.court-measures-for-omitted-protection",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn die Verschlechterung deshalb zu besorgen ist, weil der Eigentümer die erforderlichen Vorkehrungen gegen Einwirkungen Dritter oder gegen andere Beschädigungen unterlässt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.preventiveRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.injunctionAndCourtMeasuresUseTheCorrectActorAndRequest"
+          ],
+          "caseIds": [
+            "HS-1134-OMITTED-PROTECTION-AGAINST-THIRD",
+            "HS-1134-OMITTED-PROTECTION-AGAINST-DAMAGE"
+          ],
+          "premises": [
+            "Nach rechtlich bestimmter Schutzpflicht unterlassene Vorkehrung der Eigentümerin gegen konkret zugeordnete Einwirkungen Dritter oder andere Beschädigungen. Das Unterlassen muss die konkrete Besorgnis tragen. Der Gläubigerantrag wird wie im ersten Satz geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1135",
+      "xmlDocumentId": "BJNR001950896BJNE117202377",
+      "sha256": "f3b44eaf6e22c84a6bcc148071ed662126b040f8796c5f5b1a8c77c75b7b100c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1135.1.deterioration-of-encumbered-accessory",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einer Verschlechterung des Grundstücks im Sinne der §§ 1133, 1134 steht es gleich, wenn Zubehörstücke, auf die sich die Hypothek erstreckt, verschlechtert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.accessoryEquivalenceRules",
+            "GermanLegalLean.BGB.MortgageProtection.Hazard.actual",
+            "GermanLegalLean.BGB.MortgageProtection.Hazard.feared"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.onlyCoveredQualifyingAccessoryActsAreEquivalent"
+          ],
+          "caseIds": [
+            "HS-1135-COVERED-ACCESSORY-DETERIORATES",
+            "HS-1135-ACCESSORY-OWNERSHIP-ELSEWHERE",
+            "HS-1135-COVERAGE-AT-INCIDENT-OPEN",
+            "HS-1135-ACCESSORY-CHANGE-WITHOUT-SECURITY-DANGER"
+          ],
+          "premises": [
+            "Genau dieses Zubehör ist über § 1120 der Hypothek unterworfen. Die Haftung muss zum relevanten Vorgang fortbestehen. Eintritt oder Besorgnis einer Verschlechterung und daraus folgende Gefahr für die Hypothek werden als eigene Bedingungen behandelt."
+          ]
+        },
+        {
+          "id": "bgb.1135.1.improper-removal-of-encumbered-accessory",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder den Regeln einer ordnungsmäßigen Wirtschaft zuwider von dem Grundstück entfernt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.accessoryEquivalenceRules",
+            "GermanLegalLean.BGB.MortgageProtection.Hazard.actual",
+            "GermanLegalLean.BGB.MortgageProtection.Hazard.feared"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.onlyCoveredQualifyingAccessoryActsAreEquivalent"
+          ],
+          "caseIds": [
+            "HS-1135-COVERED-ACCESSORY-REMOVED-IMPROPERLY",
+            "HS-1135-REMOVAL-IN-ORDINARY-MANAGEMENT"
+          ],
+          "premises": [
+            "Entfernung des im relevanten Zeitpunkt haftenden Zubehörs ist eigens festgestellt und nach rechtlicher Einzelfallbewertung wirtschaftswidrig. Fortbestehende Haftung und Entstehung der Gefährdung folgen nicht pauschal aus bisheriger Benutzung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1136",
+      "xmlDocumentId": "BJNR001950896BJNE117302377",
+      "sha256": "6c0b837fb1c9db95ae623583386679f7024a43c3f00044ecfb33ce63d7dc2620",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1136.1.owner-nonalienation-promise-void",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung, durch die sich der Eigentümer dem Gläubiger gegenüber verpflichtet, das Grundstück nicht zu veräußern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.ownerRestrictionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.ownershipAndDirectionConfineTheVoidCovenants"
+          ],
+          "caseIds": [
+            "HS-1136-BOTH-OWNER-COVENANTS",
+            "HS-1136-PERSONAL-DEBTOR-NOT-PARCEL-OWNER"
+          ],
+          "premises": [
+            "Parteien sind Eigentümer des konkret betroffenen Grundstücks und Gläubiger der Hypothek im einschlägigen Rechtsverhältnis. Der Inhalt ist als Verpflichtung zur Nichtveräußerung belegt. Rechtsfolgen des übrigen Vertrags und eines konkreten Verfügungsgeschäfts bleiben eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.1136.1.owner-nonencumbrance-promise-void",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder nicht weiter zu belasten, ist nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageProtection.ownerRestrictionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageProtection.ownershipAndDirectionConfineTheVoidCovenants"
+          ],
+          "caseIds": [
+            "HS-1136-BOTH-OWNER-COVENANTS",
+            "HS-1136-UNKNOWN-COVENANT-CONTENT"
+          ],
+          "premises": [
+            "Die wirksam erklärte vertragliche Verpflichtung derselben Eigentümerin gegenüber dem zugehörigen Gläubiger betrifft gerade die weitere Belastung des Grundstücks. Dingliche Rangverhältnisse bleiben gesonderte Prüfgegenstände."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "conditional-acts",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConditionalActs",
+  "limits": [
+    "Ein Fall betrifft eine bezeichnete Bedingung oder einen Termin mit der rechtlich bestimmten Richtung. Auslegung oder Zulässigkeit der Bedingung bleiben gesonderte Feststellungen.",
+    "Ein Bedingungseintritt und ein manipulierender Vorgang können pro ausgewähltem Sachverhalt einzeln geprüft werden. Der Eintritt kann feststehen, während seine genaue Zeitmarke offen bleibt.",
+    "§ 159 erzeugt eine Ausgleichspflicht mit früherem Bezugszeitpunkt. Die Wirkungszeit des Bedingungseintritts bleibt getrennt.",
+    "Haftungsumfang und einschlägige Erwerbsschutzvorschriften werden als gesonderte Beurteilungspunkte geführt.",
+    "§ 160 bildet den Haftungsgrund ab. Schadenseintritt und Höhe sind gesondert festzustellen."
+  ],
+  "sections": [
+    {
+      "paragraph": "158",
+      "xmlDocumentId": "BJNR001950896BJNE015002377",
+      "sha256": "89a91261e22f7bb6559db21164ed3c45faf128ec09bee50240f22e5ed4aad874",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.158.1.1.suspensive",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Rechtsgeschäft unter einer aufschiebenden Bedingung vorgenommen, so tritt die von der Bedingung abhängig gemachte Wirkung mit dem Eintritt der Bedingung ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.entryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.entryTimeCases"
+          ],
+          "caseIds": [
+            "D-aufschiebend",
+            "D-eintritt-offen"
+          ],
+          "premises": [
+            "Rechtsgeschäft, Bedingung, betroffene Wirkung und Bedingungseintritt sind bezeichnet."
+          ]
+        },
+        {
+          "id": "bgb.158.2.1.resolutive",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Rechtsgeschäft unter einer auflösenden Bedingung vorgenommen, so endigt mit dem Eintritt der Bedingung die Wirkung des Rechtsgeschäfts; mit diesem Zeitpunkt tritt der frühere Rechtszustand wieder ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.entryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.entryTimeCases"
+          ],
+          "caseIds": [
+            "D-aufloesend"
+          ],
+          "premises": [
+            "Erfasst sind die bezeichnete Wirkung und der frühere Rechtszustand."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "159",
+      "xmlDocumentId": "BJNR001950896BJNE015102377",
+      "sha256": "bca170d9b7da071a7af14adeaea9c1bcde0355ca1126af03684fe5345d5a5921",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.159.1.restoration-duty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sollen nach dem Inhalt des Rechtsgeschäfts die an den Eintritt der Bedingung geknüpften Folgen auf einen früheren Zeitpunkt zurückbezogen werden, so sind im Falle des Eintritts der Bedingung die Beteiligten verpflichtet, einander zu gewähren, was sie haben würden, wenn die Folgen in dem früheren Zeitpunkt eingetreten wären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.retroactiveDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.retroactiveDutyCases"
+          ],
+          "caseIds": [
+            "D-rueckbezug"
+          ],
+          "premises": [
+            "Eine Rückbeziehung nach dem Inhalt des Rechtsgeschäfts ist festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "160",
+      "xmlDocumentId": "BJNR001950896BJNE015202377",
+      "sha256": "19f56cc49b96691e8666bbc6604a82e7f68427bdb546caa29f7f146ce4cd588a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.160.1.1.suspensive-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unter einer aufschiebenden Bedingung berechtigt ist, kann im Falle des Eintritts der Bedingung Schadensersatz von dem anderen Teil verlangen, wenn dieser während der Schwebezeit das von der Bedingung abhängige Recht durch sein Verschulden vereitelt oder beeinträchtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.harmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.harmCases"
+          ],
+          "caseIds": [
+            "D-schaden-aufschiebend",
+            "D-kein-verschulden"
+          ],
+          "premises": [
+            "Berechtigter, Verhalten des anderen Teils, Verschulden und Beeinträchtigung werden getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.160.2.1.resolutive-harm",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Den gleichen Anspruch hat unter denselben Voraussetzungen bei einem unter einer auflösenden Bedingung vorgenommenen Rechtsgeschäft derjenige, zu dessen Gunsten der frühere Rechtszustand wieder eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.harmRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.harmCases"
+          ],
+          "caseIds": [
+            "D-schaden-aufloesend"
+          ],
+          "premises": [
+            "Begünstigung durch die Wiederherstellung des früheren Rechtszustands ist festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "161",
+      "xmlDocumentId": "BJNR001950896BJNE015303377",
+      "sha256": "2d51a344368a23ff0d45957683650332a7a7629d7617ada42760e655c5db3d57",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.161.1.1.interim-disposition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand unter einer aufschiebenden Bedingung über einen Gegenstand verfügt, so ist jede weitere Verfügung, die er während der Schwebezeit über den Gegenstand trifft, im Falle des Eintritts der Bedingung insoweit unwirksam, als sie die von der Bedingung abhängige Wirkung vereiteln oder beeinträchtigen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionCases"
+          ],
+          "caseIds": [
+            "D-verfuegung",
+            "D-erwerb-offen"
+          ],
+          "premises": [
+            "Erstverfügung, gleicher Gegenstand, Schwebezeit, Beeinträchtigung und betroffener Umfang sind fallbezogen."
+          ]
+        },
+        {
+          "id": "bgb.161.1.2.equivalent-dispositions",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Einer solchen Verfügung steht eine Verfügung gleich, die während der Schwebezeit im Wege der Zwangsvollstreckung oder der Arrestvollziehung oder durch den Insolvenzverwalter erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionCases"
+          ],
+          "caseIds": [
+            "D-vollstreckung",
+            "D-arrest",
+            "D-insolvenz"
+          ],
+          "premises": [
+            "Die Kategorie der Zwischenverfügung ist festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.161.2.1.resolutive-disposition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dasselbe gilt bei einer auflösenden Bedingung von den Verfügungen desjenigen, dessen Recht mit dem Eintritt der Bedingung endigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionCases"
+          ],
+          "caseIds": [
+            "D-verfuegung-aufloesend"
+          ],
+          "premises": [
+            "Die Zwischenverfügung muss dem mit Eintritt der Bedingung endenden Verfügungsrecht zuzuordnen sein."
+          ]
+        },
+        {
+          "id": "bgb.161.3.1.protected-acquisition",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften zugunsten derjenigen, welche Rechte von einem Nichtberechtigten herleiten, finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.dispositionCases"
+          ],
+          "caseIds": [
+            "D-erwerb-geschuetzt",
+            "D-erwerb-offen"
+          ],
+          "premises": [
+            "Festzustellen ist, ob der konkret einschlägige Erwerbsschutz die Folge in diesem Umfang sperrt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "162",
+      "xmlDocumentId": "BJNR001950896BJNE015402377",
+      "sha256": "6de61ed804c79773725bc2c25e7c54a916a81bf8be0a381394d2d7eed3663fa6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.162.1.1.prevented-condition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Eintritt der Bedingung von der Partei, zu deren Nachteil er gereichen würde, wider Treu und Glauben verhindert, so gilt die Bedingung als eingetreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.Facts.deemedEntry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.interferenceCases",
+            "GermanLegalLean.BGB.ConditionalActs.lateInterferenceCannotTriggerFiction"
+          ],
+          "caseIds": [
+            "D-verhindert"
+          ],
+          "premises": [
+            "Parteistellung, Nachteil, Treuwidrigkeit und Verhinderungskausalität werden getrennt beurteilt.",
+            "Ein genauer fiktiver Eintrittszeitpunkt erfordert einen eigenen Befund."
+          ]
+        },
+        {
+          "id": "bgb.162.2.1.procured-condition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Eintritt der Bedingung von der Partei, zu deren Vorteil er gereicht, wider Treu und Glauben herbeigeführt, so gilt der Eintritt als nicht erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.Facts.deemedNonEntry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.interferenceCases",
+            "GermanLegalLean.BGB.ConditionalActs.lateInterferenceCannotTriggerFiction"
+          ],
+          "caseIds": [
+            "D-herbeigefuehrt",
+            "D-einwirkung-zu-spaet"
+          ],
+          "premises": [
+            "Vorteil, Treuwidrigkeit und die Verursachung des tatsächlichen Eintritts sind zu belegen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "163",
+      "xmlDocumentId": "BJNR001950896BJNE015502377",
+      "sha256": "959fc525d95202cfe7f949ae2bcb7b3885c3de1a47effbeab58bd26b1f37bf45",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.163.1.term",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist für die Wirkung eines Rechtsgeschäfts bei dessen Vornahme ein Anfangs- oder ein Endtermin bestimmt worden, so finden im ersteren Falle die für die aufschiebende, im letzteren Falle die für die auflösende Bedingung geltenden Vorschriften der §§ 158, 160, 161 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConditionalActs.Facts.entryGrounds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConditionalActs.termCases"
+          ],
+          "caseIds": [
+            "D-anfangstermin",
+            "D-endtermin"
+          ],
+          "premises": [
+            "Bei Vornahme gewählter Termin und Richtung der Befristung werden als Fallangaben geführt."
+          ]
+        }
+      ]
+    }
+  ]
+}

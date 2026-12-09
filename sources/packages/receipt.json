@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "receipt",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Receipt",
+  "limits": [
+    "Das Paket betrachtet den Wirksamkeitsbeginn einer in Absender, Erklärung und Adressat eindeutig zugeordneten Empfangssituation aus Zugangssicht. Abgabe, Gesamtwirksamkeit, Form und Anwendbarkeit der ausgewerteten Normfassung bleiben gesonderte Fragen.",
+    "Empfangslage und Empfangsrolle sind für den betrachteten Verlauf festgestellt oder offen. Wechsel der Adressatenrolle, Zustellfiktionen, verwaltungsrechtliche Sonderzustellung und Empfangsbefugnisse außerhalb der modellierten Rollen brauchen eine eigene Prüfung.",
+    "Abwesendenzugang, die beglaubigte Urschriftabschrift und Zugang nach § 131 werden ausgewertet. Sonstiger Zugang beim voll geschäftsfähigen Adressaten unter Anwesenden liegt außerhalb des Pakets.",
+    "§ 130 Abs. 2 wird im Abwesenheitsbereich seiner Überschrift als alternativer Empfangsweg ausgewertet. Derselbe frühere und gleichzeitige Widerruf erfasst dort auch den Kopienweg. Ob § 130 Abs. 2 und die Widerrufssperre bei Abgabe unter Anwesenden gelten, bleibt ausdrücklich offen.",
+    "Die Zeitwerte ordnen Ereignisse in einer synthetischen Chronologie. Identische Werte drücken Gleichzeitigkeit aus. Empfangszeiten sind Tatsacheneingaben. Praktische Zustellzeiten und unsichere Ereignisreihenfolgen werden nicht berechnet.",
+    "Vor der Übernahme in die vorhandene Zugangsprämisse verlangt die Schnittstelle Identität von Erklärung und Adressat, einen gestützten Zugang, einen geschlossenen Zugangsverlauf und den Ausschluss früherer Zugangswege im untersuchten Umfang.",
+    "Die konsolidierte Fassung enthält § 130 Abs. 2 seit 29. Dezember 2025. Die zeitliche Anwendbarkeit der ausgewerteten Fassung auf den konkreten Fall bleibt eine gesonderte Prämisse."
+  ],
+  "sections": [
+    {
+      "paragraph": "130",
+      "xmlDocumentId": "BJNR001950896BJNE012203129",
+      "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.130.1.1.absence-and-receipt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in dem Zeitpunkt wirksam, in welchem sie ihm zugeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.receiptObservation",
+            "GermanLegalLean.BGB.Receipt.Case.accessBranch",
+            "GermanLegalLean.BGB.Receipt.Case.firstAccessGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.ordinaryAccessChecked",
+            "GermanLegalLean.BGB.Receipt.openOnsetChecked",
+            "GermanLegalLean.BGB.Receipt.bridgeChecked",
+            "GermanLegalLean.BGB.Receipt.Case.effectiveBy_iff",
+            "GermanLegalLean.BGB.Receipt.Case.exactInitialAccess_sound",
+            "GermanLegalLean.BGB.Receipt.Case.toStamp_sound"
+          ],
+          "caseIds": [
+            "Z-normal",
+            "Z-access-window",
+            "Z-before-effective",
+            "Z-outside-presence",
+            "Z-delivery-history-open",
+            "Z-disputed-earlier",
+            "Z-chronology"
+          ],
+          "premises": [
+            "Abgabe, Empfangsbedürftigkeit und Abwesenheit sind Fallfeststellungen.",
+            "Tatsächliche Kenntnisnahme auf dem Empfangsweg genügt im Modell. Alternativ werden Machtbereich und Möglichkeit gewöhnlicher Kenntnisnahme für denselben Zeitpunkt vorausgesetzt.",
+            "Der exakte Beginn setzt einen vollständigen Verlauf im modellierten Umfang und den Ausschluss früherer Wege voraus."
+          ]
+        },
+        {
+          "id": "bgb.130.1.2.countermand",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie wird nicht wirksam, wenn dem anderen vorher oder gleichzeitig ein Widerruf zugeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Countermand.timely",
+            "GermanLegalLean.BGB.Receipt.Case.timelyCountermand",
+            "GermanLegalLean.BGB.Receipt.Case.accessBranch"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.countermandChecked",
+            "GermanLegalLean.BGB.Receipt.copyChecked",
+            "GermanLegalLean.BGB.Receipt.laterCountermandNotTimely"
+          ],
+          "caseIds": [
+            "Z-countermand-before",
+            "Z-countermand-same",
+            "Z-countermand-later",
+            "Z-countermand-between",
+            "Z-countermand-unknown",
+            "Z-countermand-history-open",
+            "Z-copy-countermand",
+            "Z-copy-countermand-before",
+            "Z-copy-presence-countermand-open"
+          ],
+          "premises": [
+            "Der Widerruf ist eine gesonderte Erklärung. Ob er rechtlich hinreichend zugegangen ist, ist für die konkrete Ausgangserklärung gesondert festzustellen.",
+            "Die modellierte Sperre betrifft Abgabe unter Abwesenden. Identische Zeitwerte erfassen den gleichzeitigen Zugang.",
+            "Der Widerrufsverlauf ist nur bei ausdrücklich belegter Vollständigkeit geschlossen."
+          ]
+        },
+        {
+          "id": "bgb.130.2.1.certified-copy",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird auch wirksam, wenn dem Erklärungsempfänger eine öffentlich beglaubigte Abschrift der Urschrift zugeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.certifiedCopy",
+            "GermanLegalLean.BGB.Receipt.Case.receiptObservation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.copyChecked",
+            "GermanLegalLean.BGB.Receipt.copyPresentOpenChecked"
+          ],
+          "caseIds": [
+            "Z-copy-notarial",
+            "Z-copy-public",
+            "Z-copy-uncertified",
+            "Z-copy-no-original-form",
+            "Z-copy-countermand",
+            "Z-copy-countermand-before",
+            "Z-copy-presence-open",
+            "Z-copy-presence-countermand-open"
+          ],
+          "premises": [
+            "Die notarielle Beurkundung oder öffentliche Beglaubigung der Urschrift und die öffentliche Beglaubigung der Urschriftabschrift sind gesonderte Befunde.",
+            "Der Zugang der Abschrift ist ein eigener Weg. Eine Formheilung oder gewöhnlicher Zugang über andere Übermittlungen wird hier nicht beurteilt.",
+            "Das Paket entscheidet über den Kopienweg bei belegter Abwesenheit. Präsenzfälle werden unabhängig von einem erfassten Widerruf als offen ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.130.3.1.subsequent-incapacity",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Erklärende nach der Abgabe stirbt oder geschäftsunfähig wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.declarantChange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.declarantChangeChecked"
+          ],
+          "caseIds": [
+            "Z-death",
+            "Z-incapacity-after",
+            "Z-incapacity-at-issue"
+          ],
+          "premises": [
+            "Tod oder Eintritt der Geschäftsunfähigkeit müssen zeitlich nach Abgabe festgestellt sein. Der Zustand bei Abgabe wird gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.130.4.1.agency",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Willenserklärung einer Behörde gegenüber abzugeben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.agencyApplication",
+            "GermanLegalLean.BGB.Receipt.Case.route"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.agencyChecked"
+          ],
+          "caseIds": [
+            "Z-agency"
+          ],
+          "premises": [
+            "Die Behörde und ihre Empfangszuständigkeit für die Erklärung sind Fallprämissen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "131",
+      "xmlDocumentId": "BJNR001950896BJNE012302377",
+      "sha256": "18ab45a89d1e72a778d775dc79c79abdb7d20b7c3690f74288093e15affd193b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.131.1.1.recipient-incapacity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird sie nicht wirksam, bevor sie dem gesetzlichen Vertreter zugeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.route",
+            "GermanLegalLean.BGB.Receipt.Case.personalAccessInsufficient"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.incapableReceiptChecked"
+          ],
+          "caseIds": [
+            "Z-incapable-own",
+            "Z-incapable-rep",
+            "Z-representative-open"
+          ],
+          "premises": [
+            "Geschäftsunfähigkeit des Adressaten und gesetzliche Empfangsvertretungsbefugnis sind getrennte Fallprämissen.",
+            "Belegter persönlicher Empfang des Geschäftsunfähigen trägt für sich auch bei lediglich rechtlichem Vorteil keinen Zugang."
+          ]
+        },
+        {
+          "id": "bgb.131.2.1.recipient-limited",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn die Willenserklärung einer in der Geschäftsfähigkeit beschränkten Person gegenüber abgegeben wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.route",
+            "GermanLegalLean.BGB.Receipt.Case.personalAccessInsufficient"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.limitedReceiptChecked",
+            "GermanLegalLean.BGB.Receipt.openOnsetChecked"
+          ],
+          "caseIds": [
+            "Z-limited-rep",
+            "Z-limited-unknown-earlier"
+          ],
+          "premises": [
+            "Beschränkte Geschäftsfähigkeit und gesetzliche Empfangsvertretungsbefugnis sind getrennte Fallprämissen.",
+            "Ein möglicher früherer persönlicher Zugang wird unabhängig vom belegten späteren Vertreterzugang bewertet."
+          ]
+        },
+        {
+          "id": "bgb.131.2.2.recipient-exception",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bringt die Erklärung jedoch der in der Geschäftsfähigkeit beschränkten Person lediglich einen rechtlichen Vorteil oder hat der gesetzliche Vertreter seine Einwilligung erteilt, so wird die Erklärung in dem Zeitpunkt wirksam, in welchem sie ihr zugeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Receipt.Case.advantageousReceipt",
+            "GermanLegalLean.BGB.Receipt.Case.consentBeforeReceipt",
+            "GermanLegalLean.BGB.Receipt.Case.route"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Receipt.limitedReceiptChecked",
+            "GermanLegalLean.BGB.Receipt.openOnsetChecked"
+          ],
+          "caseIds": [
+            "Z-limited-advantage",
+            "Z-limited-consent",
+            "Z-limited-late-consent",
+            "Z-limited-unknown-earlier",
+            "Z-limited-present"
+          ],
+          "premises": [
+            "Lediglich rechtlicher Vorteil und wirksame Einwilligung in die Entgegennahme sind alternative Voraussetzungen.",
+            "Der Vorteil ist eine fallbezogene rechtliche Feststellung. Einwilligung, Befugnis und zeitliche Zuordnung sind gesonderte Fallprämissen. Das Modell verlangt Einwilligung vor dem betrachteten eigenen Zugang."
+          ]
+        }
+      ]
+    }
+  ]
+}

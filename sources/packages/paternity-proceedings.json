@@ -1,0 +1,1261 @@
+{
+  "schemaVersion": 1,
+  "id": "paternity-proceedings",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaternityProceedings",
+  "limits": [
+    "Die §§ 1600 bis 1600d wurden im gepinnten XML jeweils gelesen. § 1600b Absatz 1a ist dort als weggefallen gekennzeichnet. Die fünf Normen enthalten keine eigenen Fußnoten im XML.",
+    "Die Auswertung erfasst den bezeichneten Status, Berechtigung und Ausnahmen, die vertretende Person, gerichtliche Frist oder Verfahrensvermutung. Eine Vermutung begründet noch keine Vaterschaft. Verfahrenszulässigkeit im Übrigen, Rechtskraft und Wirkungen anderer Verfahren bleiben eigenständige Fragen.",
+    "Die Rollen, Wirksamkeit von Erklärungen und gerichtlicher Anbringung, Vertretungsbefugnis, sozial-familiären Verhältnisse, Kindeswohlabwägung sowie grobe Unbilligkeit sind beurteilte Eingaben. Die Wiederaufnahme nach § 185a FamFG ist eine Verfahrensprämisse.",
+    "Die kalendarische Grundfrist nutzt das BGB-Fristenpaket (§§ 186–188). Volljährigkeit bei 18 folgt aus § 2. Die besondere Altersgrenze von 21 stammt aus § 1600b Absatz 2 Satz 3 und bleibt für die gesetzliche Vertreteranfechtung bestehen, da Satz 4 nach seinem Wortlaut Satz 2 ausnimmt. Anwendbare Verschiebungen nach § 193 und sonstiger gerichtlicher Verfahrensmodalität sowie Hemmungs- und Nachlaufdaten werden extern festgestellt.",
+    "Die Einleitung der Verfahren nach §§ 1598a Absatz 2, 1600 BGB und die entsprechend anwendbaren Tatbestände der §§ 204, 206 und 210 werden als eigene rechtliche Voraussetzungen erfasst. Eine externe Schlussfeststellung passt das kalendarische Ende an. Eine zeitlich unmögliche Verkürzung wird als widersprüchliche Eingabe behandelt.",
+    "Die Willensmängel nach §§ 119 Absatz 1 und 123, die einschlägige Statusgrundlage nach §§ 1592 und 1593, die Feststellung nach FamFG und die gesetzlich bezeichnete Spenderkonstellation nach § 1600d Absatz 4 werden als rechtlich eingeordnete Tatsachen eingespeist. Medizinische und labortechnische Fragen bleiben außerhalb der Semantik. Die Fallbeispiele verwenden synthetische, unpersonalisierte Konstellationen.",
+    "Der Bewertungszeitpunkt nach § 1600d Absatz 5 ist eine Ereignismarke. Das Paket berechnet die Anwendbarkeit eines anderweitig geregelten Geltendmachungszeitpunkts nicht. Historische und Übergangsvorschriften bleiben außerhalb dieses Paketstands."
+  ],
+  "sections": [
+    {
+      "paragraph": "1600",
+      "xmlDocumentId": "BJNR001950896BJNE154908360",
+      "sha256": "23951668a6362f3d788d1b2eed7062d6788049936da0b82e2fbb01cea040a955",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1600.1.1.standing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Berechtigt, die Vaterschaft anzufechten, sind:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.initialStanding",
+            "GermanLegalLean.BGB.PaternityProceedings.standingBranches",
+            "GermanLegalLean.BGB.PaternityProceedings.challengePermittedUnder1600"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases",
+            "GermanLegalLean.BGB.PaternityProceedings.integratedChallengeCase"
+          ],
+          "caseIds": [
+            "PAT-STANDING-FATHER",
+            "PAT-STANDING-MOTHER",
+            "PAT-STANDING-CHILD",
+            "PAT-ADULT-NO-OPPOSITION",
+            "PAT-INTEGRATED"
+          ],
+          "premises": [
+            "Zuordnung der beteiligten Personen und Bezug auf die konkret bestehende Vaterschaft sind als rechtliche Tatsachen festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.1.1.1.current-legal-father",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Mann, dessen Vaterschaft nach § 1592 Nummer 1 oder 2 oder § 1593 besteht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.initialStanding",
+            "GermanLegalLean.BGB.PaternityProceedings.eligibleFatherOrigin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases"
+          ],
+          "caseIds": [
+            "PAT-STANDING-FATHER"
+          ],
+          "premises": [
+            "Bestehende Vaterschaft durch Ehe bei Geburt, Anerkennung oder den einschlägigen Fall nach § 1593."
+          ]
+        },
+        {
+          "id": "bgb.1600.1.1.2.sworn-attestation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Mann, der an Eides statt versichert, der Mutter des Kindes während der Empfängniszeit beigewohnt zu haben,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.initialStanding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases"
+          ],
+          "caseIds": [
+            "PAT-ADULT-NO-OPPOSITION",
+            "PAT-OATH-NOT-SUFFICIENT"
+          ],
+          "premises": [
+            "Die gesetzlich bezeichnete eidesstattliche Versicherung liegt vor. Ihr Inhalt ersetzt die Feststellung der leiblichen Vaterschaft nicht."
+          ]
+        },
+        {
+          "id": "bgb.1600.1.1.3.mother",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die Mutter und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.initialStanding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases",
+            "GermanLegalLean.BGB.PaternityProceedings.integratedChallengeCase"
+          ],
+          "caseIds": [
+            "PAT-STANDING-MOTHER",
+            "PAT-INTEGRATED"
+          ],
+          "premises": [
+            "Die anfechtende Person ist die rechtlich festgestellte Mutter."
+          ]
+        },
+        {
+          "id": "bgb.1600.1.1.4.child",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "das Kind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.initialStanding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases"
+          ],
+          "caseIds": [
+            "PAT-STANDING-CHILD"
+          ],
+          "premises": [
+            "Anfechtungsberechtigt ist das betroffene Kind. Wer für das Kind wirksam erklären kann, ist gesondert geregelt."
+          ]
+        },
+        {
+          "id": "bgb.1600.1.2.biological-father",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "dass der Anfechtende der leibliche Vater des Kindes ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.initialStanding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases"
+          ],
+          "caseIds": [
+            "PAT-ADULT-NO-OPPOSITION",
+            "PAT-OATH-NOT-SUFFICIENT"
+          ],
+          "premises": [
+            "Die leibliche Vaterschaft ist rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.2.1.adult-child-opposition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn das Kind der Anfechtung widerspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.adultChildOppositionBar",
+            "GermanLegalLean.BGB.PaternityProceedings.challengePermittedUnder1600"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.standingAndAdultCases"
+          ],
+          "caseIds": [
+            "PAT-ADULT-OPPOSES",
+            "PAT-ADULT-NO-OPPOSITION"
+          ],
+          "premises": [
+            "Volljährigkeit und wirksamer Widerspruch des Kindes sind für diese Anfechtung festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.1.protected-incumbent-relationship",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine sozial-familiäre Beziehung besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.protectiveIncumbentContext",
+            "GermanLegalLean.BGB.PaternityProceedings.minoritySocialBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases",
+            "GermanLegalLean.BGB.PaternityProceedings.rebuttableRelationshipCases",
+            "GermanLegalLean.BGB.PaternityProceedings.unblockedExceptionRemovesMinorityBar",
+            "GermanLegalLean.BGB.PaternityProceedings.childWelfareReinstatesMinorityBar"
+          ],
+          "caseIds": [
+            "PAT-MINOR-SOCIAL-BAR",
+            "PAT-RECENT",
+            "PAT-CONFLICT-RELATION"
+          ],
+          "premises": [
+            "Festgestellte Minderjährigkeit und auf diesen Vater und dieses Kind bezogene tatsächliche Verantwortung. Gegenausnahmen sind einzeln beurteilbar."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.2.exceptions",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.anyRelationshipException",
+            "GermanLegalLean.BGB.PaternityProceedings.socialExceptionUnblocked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases",
+            "GermanLegalLean.BGB.PaternityProceedings.unblockedExceptionRemovesMinorityBar"
+          ],
+          "caseIds": [
+            "PAT-MINOR-CONCURRENT",
+            "PAT-MINOR-PRIOR-RELATION",
+            "PAT-MINOR-EFFORTS",
+            "PAT-MINOR-UNFAIR",
+            "PAT-MINOR-RETENTION"
+          ],
+          "premises": [
+            "Eine der vier Rückausnahmen ist im Schutzbereich festgestellt. Die Kindeswohl-Gegenausnahme bleibt eine eigenständige Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.2.1.concurrent-relationship",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "zwischen dem Kind und dem Anfechtungsberechtigten ebenfalls eine sozial-familiäre Beziehung besteht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.concurrentRelation",
+            "GermanLegalLean.BGB.PaternityProceedings.socialExceptionUnblocked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases"
+          ],
+          "caseIds": [
+            "PAT-MINOR-CONCURRENT",
+            "PAT-MINOR-RETENTION"
+          ],
+          "premises": [
+            "Tatsächliche Verantwortung des leiblichen Vaters in der eigenen sozial-familiären Beziehung zum Kind ist festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.2.2.past-relationship",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "früher eine sozial-familiäre Beziehung bestanden hat, die aus von dem Anfechtungsberechtigten nicht zu vertretenden Gründen nicht mehr andauert,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.pastRelationEnded",
+            "GermanLegalLean.BGB.PaternityProceedings.socialExceptionUnblocked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases"
+          ],
+          "caseIds": [
+            "PAT-MINOR-PRIOR-RELATION"
+          ],
+          "premises": [
+            "Frühere Beziehung, ihr Ende und fehlendes Vertretenmüssen sind getrennte Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.2.3.serious-efforts",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "sich ernsthaft um eine sozial-familiäre Beziehung mit dem Kind bemüht hat, damit aber aus von dem Anfechtungsberechtigten nicht zu vertretenden Gründen keinen Erfolg hatte oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.unsuccessfulEfforts",
+            "GermanLegalLean.BGB.PaternityProceedings.socialExceptionUnblocked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases"
+          ],
+          "caseIds": [
+            "PAT-MINOR-EFFORTS",
+            "PAT-MINOR-EFFORTS-AT-FAULT"
+          ],
+          "premises": [
+            "Ernsthaftigkeit, Erfolglosigkeit und fehlendes Vertretenmüssen sind getrennte Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.2.4.gross-unfairness",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 4,
+          "excerpt": "der Ausschluss der Anfechtung aus anderen Gründen, die der Anfechtungsberechtigte nicht zu vertreten hat, grob unbillig wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.grosslyUnfairExclusion",
+            "GermanLegalLean.BGB.PaternityProceedings.socialExceptionUnblocked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases"
+          ],
+          "caseIds": [
+            "PAT-MINOR-UNFAIR"
+          ],
+          "premises": [
+            "Andere Gründe als in den drei vorstehenden Alternativen, fehlendes Vertretenmüssen und grobe Unbilligkeit sind eigenständige Fallbewertungen."
+          ]
+        },
+        {
+          "id": "bgb.1600.3.3.required-incumbent-status",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "unter Berücksichtigung der berechtigten Interessen der Beteiligten für das Wohl des Kindes erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.childWelfareRequiresCurrentStatus",
+            "GermanLegalLean.BGB.PaternityProceedings.socialExceptionDefeated",
+            "GermanLegalLean.BGB.PaternityProceedings.minoritySocialBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases",
+            "GermanLegalLean.BGB.PaternityProceedings.childWelfareReinstatesMinorityBar"
+          ],
+          "caseIds": [
+            "PAT-MINOR-RETENTION",
+            "PAT-MINOR-CONCURRENT"
+          ],
+          "premises": [
+            "Die Kindeswohl- und Interessenabwägung ergibt, dass der konkrete Fortbestand erforderlich ist, oder verneint dies ausdrücklich."
+          ]
+        },
+        {
+          "id": "bgb.1600.4.1.restored-proceeding-bar",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wiederaufgenommen und ist die sozial-familiäre Beziehung zwischen dem minderjährigen Kind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.reopeningBar",
+            "GermanLegalLean.BGB.PaternityProceedings.challengePermittedUnder1600"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.minorityAndReopeningCases"
+          ],
+          "caseIds": [
+            "PAT-REOPENED-BAR"
+          ],
+          "premises": [
+            "Wiederaufnahme aufgrund eines Restitutionsantrags nach § 185a FamFG, beendete frühere Beziehung zum konkreten bisherigen Vater und Erforderlichkeit seines Fortbestands für das Kindeswohl sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.5.1.actual-responsibility",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Mann für das Kind tatsächliche Verantwortung trägt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.socialRelationEvidence",
+            "GermanLegalLean.BGB.PaternityProceedings.socialRelation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.rebuttableRelationshipCases"
+          ],
+          "caseIds": [
+            "PAT-MINOR-SOCIAL-BAR",
+            "PAT-HOUSEHOLD",
+            "PAT-CONFLICT-RELATION"
+          ],
+          "premises": [
+            "Tatsächliche Verantwortung ist für das konkret betrachtete Paar von Personen beurteilt. Gegensätzliche direkte und abgeleitete Belege ergeben ein Eingabeproblem."
+          ]
+        },
+        {
+          "id": "bgb.1600.5.2.common-household",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn der Mann mit dem Kind längere Zeit in häuslicher Gemeinschaft zusammengelebt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.ordinaryHouseholdInference",
+            "GermanLegalLean.BGB.PaternityProceedings.socialRelationEvidence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.rebuttableRelationshipCases"
+          ],
+          "caseIds": [
+            "PAT-HOUSEHOLD",
+            "PAT-CONFLICT-RELATION"
+          ],
+          "premises": [
+            "Längere häusliche Gemeinschaft und Tragfähigkeit der Regelannahme in diesem Fall sind ausdrücklich belegt."
+          ]
+        },
+        {
+          "id": "bgb.1600.5.3.recent-incumbent-status",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "wenn die Vaterschaft nach § 1592 Nummer 1 oder 2 oder § 1593 vor weniger als einem Jahr begründet wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.recentPaternityInference",
+            "GermanLegalLean.BGB.PaternityProceedings.socialRelationEvidence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.rebuttableRelationshipCases"
+          ],
+          "caseIds": [
+            "PAT-RECENT",
+            "PAT-CONFLICT-RELATION"
+          ],
+          "premises": [
+            "Die relative Zeit seit Begründung und die Anwendbarkeit der negativen Regelannahme sind festgestellt. Die Vermutung betrifft nur Absatz 3 Satz 1."
+          ]
+        },
+        {
+          "id": "bgb.1600.6.1.father-knowledge-or-consent",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei Anerkennung der Vaterschaft wusste, dass das Kind nicht von ihm abstammt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.fatherPersonalBar",
+            "GermanLegalLean.BGB.PaternityProceedings.donorConsentBarBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.parentalConsentAndKnowledgeCases"
+          ],
+          "caseIds": [
+            "PAT-FATHER-KNEW",
+            "PAT-FATHER-DONOR-CONSENT"
+          ],
+          "premises": [
+            "Kenntnis im Augenblick der eigenen Anerkennung oder die gesetzlich bezeichnete Drittspendenkonstellation mit beiden Einwilligungen sind als rechtliche Tatsachen festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.6.2.mother-knowledge-or-consent",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "bei Zustimmung zur Anerkennung der Vaterschaft wusste, dass das Kind nicht von dem Anerkennenden abstammt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.motherOwnBarBasis",
+            "GermanLegalLean.BGB.PaternityProceedings.motherPersonalBar",
+            "GermanLegalLean.BGB.PaternityProceedings.donorConsentBarBasis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.parentalConsentAndKnowledgeCases"
+          ],
+          "caseIds": [
+            "PAT-MOTHER-KNEW",
+            "PAT-MOTHER-CANNOT-REPRESENT"
+          ],
+          "premises": [
+            "Kenntnis bei der eigenen Zustimmung oder die bezeichnete Drittspendenkonstellation mit beiden Einwilligungen sind rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600.6.3.mother-representation-bar",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "kann sie das Kind bei der Anfechtung der Vaterschaft auch nicht vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.motherCannotRepresentChild",
+            "GermanLegalLean.BGB.PaternityProceedings.representativeDeclaration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.parentalConsentAndKnowledgeCases"
+          ],
+          "caseIds": [
+            "PAT-MOTHER-CANNOT-REPRESENT"
+          ],
+          "premises": [
+            "Das Kind ist Anfechtender und die gerade nach Satz 2 ausgeschlossene Mutter wäre seine Vertreterin. Das Anfechtungsrecht des Kindes bleibt selbstständig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1600a",
+      "xmlDocumentId": "BJNR001950896BJNE155005360",
+      "sha256": "cbcc1ec570eabe0d4801bb35908732c3389c809158b61cd0751a522de101b286",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1600a.1.1.no-appointed-proxy",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung kann nicht durch einen Bevollmächtigten erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.modeGuard",
+            "GermanLegalLean.BGB.PaternityProceedings.statutoryDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.declarationModeCases",
+            "GermanLegalLean.BGB.PaternityProceedings.integratedChallengeCase"
+          ],
+          "caseIds": [
+            "PAT-NO-PROXY",
+            "PAT-INTEGRATED"
+          ],
+          "premises": [
+            "Die tatsächlich erklärende Person und ihr Handeln als rechtsgeschäftlich Bevollmächtigter oder in einer anderen Rolle sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600a.2.1.capable-person-under-care",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein geschäftsfähiger Betreuter kann die Vaterschaft nur persönlich anfechten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.personalDeclaration",
+            "GermanLegalLean.BGB.PaternityProceedings.statutoryDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.declarationModeCases",
+            "GermanLegalLean.BGB.PaternityProceedings.integratedChallengeCase"
+          ],
+          "caseIds": [
+            "PAT-CARE-SELF",
+            "PAT-CARE-REPRESENTED",
+            "PAT-INTEGRATED"
+          ],
+          "premises": [
+            "Betreuung und Geschäftsfähigkeit der Person sind unabhängig festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600a.3.1.incapacity-or-under-fourteen",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann nur ihr gesetzlicher Vertreter die Anfechtung erklären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.mustBeRepresented",
+            "GermanLegalLean.BGB.PaternityProceedings.representativeDeclaration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.declarationModeCases"
+          ],
+          "caseIds": [
+            "PAT-UNDER-FOURTEEN",
+            "PAT-INCAPABLE-REPRESENTED"
+          ],
+          "premises": [
+            "Geschäftsunfähigkeit oder rechtlich ermitteltes vollendetes Lebensalter unter vierzehn sowie gesetzliche Vertretungsbefugnis sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600a.4.1.limited-capacity-personal",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann sie die Anfechtung nur selbst erklären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.limitedOlderPersonal",
+            "GermanLegalLean.BGB.PaternityProceedings.statutoryDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.declarationModeCases"
+          ],
+          "caseIds": [
+            "PAT-OLDER-PERSONAL",
+            "PAT-OLDER-WRONG-REPRESENTATIVE"
+          ],
+          "premises": [
+            "Beschränkte Geschäftsfähigkeit und Vollendung des vierzehnten Lebensjahrs sind unabhängig festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600a.4.2.no-representative-consent",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie bedarf hierzu nicht der Zustimmung ihres gesetzlichen Vertreters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.limitedOlderPersonal",
+            "GermanLegalLean.BGB.PaternityProceedings.personalDeclaration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.declarationModeCases"
+          ],
+          "caseIds": [
+            "PAT-OLDER-PERSONAL"
+          ],
+          "premises": [
+            "Die beschränkt geschäftsfähige Person hat das vierzehnte Lebensjahr vollendet und erklärt selbst."
+          ]
+        },
+        {
+          "id": "bgb.1600a.5.1.welfare-of-represented-person",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn sie dem Wohl des Vertretenen dient.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.representativeDeclaration",
+            "GermanLegalLean.BGB.PaternityProceedings.statutoryDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.declarationModeCases"
+          ],
+          "caseIds": [
+            "PAT-UNDER-FOURTEEN",
+            "PAT-INCAPABLE-REPRESENTED",
+            "PAT-REPRESENTED-WELFARE-NO"
+          ],
+          "premises": [
+            "Die Eignung der Anfechtung für das Wohl des konkret gesetzlich Vertretenen ist als rechtliche Beurteilung angegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1600b",
+      "xmlDocumentId": "BJNR001950896BJNE263903360",
+      "sha256": "0a696211baab86c10efb334a0606c262b4b6b840000c7f442adba7ea952d3d3e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1600b.1.1.two-year-judicial-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vaterschaft kann binnen zwei Jahren gerichtlich angefochten werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarBaseline",
+            "GermanLegalLean.BGB.PaternityProceedings.legallyFinalDeadline",
+            "GermanLegalLean.BGB.PaternityProceedings.timelyJudicialFiling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarAndAgeCases",
+            "GermanLegalLean.BGB.PaternityProceedings.renewedAndAdjustedClockCases",
+            "GermanLegalLean.BGB.PaternityProceedings.integratedChallengeCase"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-ORDINARY-LAST-DAY",
+            "PAT-CLOCK-LATE",
+            "PAT-CLOCK-EXTENDED",
+            "PAT-CLOCK-END-OPEN",
+            "PAT-CLOCK-INCONSISTENT",
+            "PAT-INTEGRATED"
+          ],
+          "premises": [
+            "Das Datum der wirksam angebrachten gerichtlichen Anfechtung und das richtige Fristende einschließlich aller Verschiebungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600b.1.2.knowledge-start",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "in dem der Anfechtungsberechtigte von den Umständen erfährt, die gegen die Vaterschaft sprechen;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockKnowledgeStart",
+            "GermanLegalLean.BGB.PaternityProceedings.clockStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarAndAgeCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-ORDINARY-LAST-DAY",
+            "PAT-CLOCK-RECOGNITION-PENDING"
+          ],
+          "premises": [
+            "Die Kenntnis der rechtlich gegen die Vaterschaft sprechenden Umstände ist dem maßgeblichen Berechtigten und einem Kalendertag zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1600b.1.2.social-relationship-no-suspension",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "hindert den Lauf der Frist nicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.anySuspensionBasis",
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionCases",
+            "GermanLegalLean.BGB.PaternityProceedings.socialRelationshipDoesNotAlterSuspension"
+          ],
+          "caseIds": [
+            "PAT-SUSPENSION-SOCIAL-NO"
+          ],
+          "premises": [
+            "Eine unter § 1600 Absatz 3 Satz 1 festgestellte Beziehung lässt den Fristlauf für sich genommen unberührt."
+          ]
+        },
+        {
+          "id": "bgb.1600b.2.1.birth-and-recognition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nicht vor der Geburt des Kindes und nicht, bevor die Anerkennung wirksam geworden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockStart",
+            "GermanLegalLean.BGB.PaternityProceedings.calendarBaseline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarAndAgeCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-ORDINARY-LAST-DAY",
+            "PAT-CLOCK-RECOGNITION-PENDING",
+            "PAT-CLOCK-MINOR-SELF"
+          ],
+          "premises": [
+            "Geburtsdatum des Kindes und im Anerkennungsfall Wirksamwerden der Anerkennung stehen fest."
+          ]
+        },
+        {
+          "id": "bgb.1600b.2.2.majority-and-own-knowledge",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "beginnt die Frist außerdem nicht vor dem Eintritt der Volljährigkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockStart",
+            "GermanLegalLean.BGB.PaternityProceedings.consistentChallengeContext"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarAndAgeCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-MINOR-SELF"
+          ],
+          "premises": [
+            "Geburtstag des minderjährig Berechtigten, eigene Kenntnis und Rechtserheblichkeit der eigenen Frist unterliegen eigenständiger Feststellung."
+          ]
+        },
+        {
+          "id": "bgb.1600b.2.3.age-twenty-one",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Sie endet nicht vor der Vollendung des 21. Lebensjahres.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarBaseline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarAndAgeCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-MINOR-SELF",
+            "PAT-CLOCK-MINOR-REPRESENTATIVE"
+          ],
+          "premises": [
+            "Der Geburtstag des hierfür maßgeblichen Berechtigten und der Minderjährigenschutz sind festgestellt. Die Vertreterausnahme nimmt im Wortlaut Satz 2 aus."
+          ]
+        },
+        {
+          "id": "bgb.1600b.2.4.minor-representative-exception",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "wenn der gesetzliche Vertreter eines minderjährigen Anfechtungsberechtigten die Vaterschaft anficht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockStart",
+            "GermanLegalLean.BGB.PaternityProceedings.consistentChallengeContext"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.calendarAndAgeCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-MINOR-REPRESENTATIVE",
+            "PAT-CLOCK-MINOR-SELF"
+          ],
+          "premises": [
+            "Der gesetzliche Vertreter hat für den minderjährig Anfechtungsberechtigten angefochten. Anfechtung durch diesen selbst wird gesondert unterschieden."
+          ]
+        },
+        {
+          "id": "bgb.1600b.3.1.right-after-recovery",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Anfechtungsberechtigte die Vaterschaft nach dem Wegfall seiner Geschäftsunfähigkeit selbst anfechten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockKnowledgeStart",
+            "GermanLegalLean.BGB.PaternityProceedings.deadlineBranches",
+            "GermanLegalLean.BGB.PaternityProceedings.consistentChallengeContext"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.renewedAndAdjustedClockCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-RECOVERY"
+          ],
+          "premises": [
+            "Frühere Geschäftsunfähigkeit, Wegfall und fehlende rechtzeitige Vertreteranfechtung sind jeweils festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600b.3.2.recovery-and-own-knowledge",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "nicht vor dem Wegfall der Geschäftsunfähigkeit und nicht vor dem Zeitpunkt, in dem der Anfechtungsberechtigte selbst",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockKnowledgeStart",
+            "GermanLegalLean.BGB.PaternityProceedings.clockStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.renewedAndAdjustedClockCases"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-RECOVERY"
+          ],
+          "premises": [
+            "Eigenes Kenntnisdatum und Datum des Wegfalls der Geschäftsunfähigkeit sind belegt. Geburt und gegebenenfalls wirksame Anerkennung werden mitgeführt."
+          ]
+        },
+        {
+          "id": "bgb.1600b.4.1.proceeding-suspends",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch die Einleitung eines Verfahrens nach § 1598a Absatz 2 oder § 1600 gehemmt;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.specialProcedureSuspension",
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionCases"
+          ],
+          "caseIds": [
+            "PAT-SUSPENSION-CLARIFICATION",
+            "PAT-SUSPENSION-CONTEST",
+            "PAT-SUSPENSION-SOCIAL-NO"
+          ],
+          "premises": [
+            "Qualifizierte Einleitung des jeweiligen gerichtlichen Verfahrens ist rechtlich festgestellt. Der sachliche § 1598a-Anspruch ist getrennt modelliert."
+          ]
+        },
+        {
+          "id": "bgb.1600b.4.1.section204-paragraph-two",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 204 Absatz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.section204Continuation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionCases"
+          ],
+          "caseIds": [
+            "PAT-SUSPENSION-CLARIFICATION",
+            "PAT-SUSPENSION-ALTERNATIVE",
+            "PAT-SUSPENSION-NONPROCEDURAL"
+          ],
+          "premises": [
+            "Nachlauf, Stillstand beziehungsweise Wiederaufnahme nach § 204 Absatz 2 sind als geltende Anschlusstatsache belegt. Ein einschlägiger Verfahrenstatbestand ist separat erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.1600b.4.2.unlawful-threat",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "solange der Anfechtungsberechtigte widerrechtlich durch Drohung an der Anfechtung gehindert wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.unlawfulThreatSuspension",
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionCases"
+          ],
+          "caseIds": [
+            "PAT-SUSPENSION-THREAT",
+            "PAT-SUSPENSION-SOCIAL-NO"
+          ],
+          "premises": [
+            "Widerrechtlichkeit, Drohung, aktuelle Hinderung und maßgeblicher Zeitraum sind rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600b.4.3.other-suspensions",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "§ 204 Absatz 1 Nummer 4, 8, 13, 14 und Absatz 2 sowie die §§ 206 und 210 entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.correspondingProcedureSuspensions",
+            "GermanLegalLean.BGB.PaternityProceedings.correspondingOtherSuspensions",
+            "GermanLegalLean.BGB.PaternityProceedings.section204Continuation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.suspensionCases"
+          ],
+          "caseIds": [
+            "PAT-SUSPENSION-ALTERNATIVE",
+            "PAT-SUSPENSION-NONPROCEDURAL"
+          ],
+          "premises": [
+            "Entsprechende Anwendbarkeit jedes übernommenen Hemmungs- oder Ablaufhemmungstatbestands wird getrennt belegt. Die Dauer und das finale Fristende bleiben geprüfte Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.1600b.5.1.child-restart",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so beginnt für das Kind mit diesem Zeitpunkt die Frist des Absatzes 1 Satz 1 erneut.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.clockKnowledgeStart",
+            "GermanLegalLean.BGB.PaternityProceedings.clockStart",
+            "GermanLegalLean.BGB.PaternityProceedings.consistentChallengeContext"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.renewedAndAdjustedClockCases",
+            "GermanLegalLean.BGB.PaternityProceedings.integratedChallengeCase"
+          ],
+          "caseIds": [
+            "PAT-CLOCK-CHILD-RESTART"
+          ],
+          "premises": [
+            "Das Kind erlangte zu diesem Zeitpunkt Kenntnis von Umständen, aufgrund derer die Folgen seiner Vaterschaft für es unzumutbar geworden sind."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1600c",
+      "xmlDocumentId": "BJNR001950896BJNE155204377",
+      "sha256": "91492089f2644b02b2d149509e7b71c2ffc9b3ce72df1c1e7324b2858357968a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1600c.1.1.incumbent-presumption",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird vermutet, dass das Kind von dem Mann abstammt, dessen Vaterschaft nach § 1592 Nr. 1 und 2, § 1593 besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.incumbentPresumption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.contestPresumptionCases"
+          ],
+          "caseIds": [
+            "PAT-CONTEST-PRESUMPTION",
+            "PAT-CONTEST-119",
+            "PAT-CONTEST-OTHER-CHALLENGER"
+          ],
+          "premises": [
+            "Anfechtungsverfahren und Herkunft der bestehenden rechtlichen Vaterschaft sind einzeln belegt. Die Vermutung bestimmt eine prozessbezogene Aussage."
+          ]
+        },
+        {
+          "id": "bgb.1600c.2.1.acknowledgment-defect",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vaterschaft anficht und seine Anerkennung unter einem Willensmangel nach § 119 Abs. 1, § 123 leidet;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.acknowledgmentErrorException",
+            "GermanLegalLean.BGB.PaternityProceedings.incumbentPresumption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.contestPresumptionCases"
+          ],
+          "caseIds": [
+            "PAT-CONTEST-119",
+            "PAT-CONTEST-123-DOUBTS",
+            "PAT-CONTEST-OTHER-CHALLENGER"
+          ],
+          "premises": [
+            "Gerade der Anerkennende ficht selbst an. Ein Willensmangel der konkreten Anerkennung nach mindestens einer der verwiesenen Normen ist bereits beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1600c.2.1.presumption-corresponds",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in diesem Falle ist § 1600d Abs. 2 und 3 entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.contestCorrespondingPresumption",
+            "GermanLegalLean.BGB.PaternityProceedings.contestPresumptionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.contestPresumptionCases"
+          ],
+          "caseIds": [
+            "PAT-CONTEST-119",
+            "PAT-CONTEST-123-DOUBTS"
+          ],
+          "premises": [
+            "Die Voraussetzungen der Ausnahme und die zeitliche Einordnung des gesetzlich bezeichneten Beiwohnens sind festgestellt. Schwerwiegende Zweifel werden geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1600d",
+      "xmlDocumentId": "BJNR001950896BJNE155306360",
+      "sha256": "fd7128d9adecdce01a8da301d9533c43ab47066a382da2a83e0bcdadd354d23d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1600d.1.1.judicial-determination",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Vaterschaft gerichtlich festzustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.determinationRoute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.presumptionAndWindowCases"
+          ],
+          "caseIds": [
+            "PAT-DETERMINATION-181",
+            "PAT-DETERMINATION-OTHER-FATHER"
+          ],
+          "premises": [
+            "Die bestehende rechtliche Vaterschaft nach § 1592 Nummer 1 oder 2 oder § 1593 ist ausdrücklich ausgeschlossen. Der Umfang beschränkt sich auf einen gerichtlichen Feststellungsweg für noch ungeklärte Vaterschaft."
+          ]
+        },
+        {
+          "id": "bgb.1600d.2.1.conception-presumption",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird als Vater vermutet, wer der Mutter während der Empfängniszeit beigewohnt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.determinationPresumption",
+            "GermanLegalLean.BGB.PaternityProceedings.unionDuringConception",
+            "GermanLegalLean.BGB.PaternityProceedings.contestCorrespondingPresumption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.presumptionAndWindowCases",
+            "GermanLegalLean.BGB.PaternityProceedings.contestPresumptionCases"
+          ],
+          "caseIds": [
+            "PAT-DETERMINATION-181",
+            "PAT-DETERMINATION-300",
+            "PAT-DETERMINATION-180",
+            "PAT-DETERMINATION-301",
+            "PAT-DETERMINATION-DEVIATING",
+            "PAT-CONTEST-119"
+          ],
+          "premises": [
+            "Das gerichtliche Verfahren, das rechtlich eingeordnete Beiwohnen und die zeitliche Zuordnung sind festgestellt. Bei entsprechender Anwendung gilt die eigene Verfahrensvoraussetzung des § 1600c."
+          ]
+        },
+        {
+          "id": "bgb.1600d.2.2.serious-doubts",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vermutung gilt nicht, wenn schwerwiegende Zweifel an der Vaterschaft bestehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.determinationPresumption",
+            "GermanLegalLean.BGB.PaternityProceedings.contestCorrespondingPresumption",
+            "GermanLegalLean.BGB.PaternityProceedings.determinationBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.presumptionAndWindowCases",
+            "GermanLegalLean.BGB.PaternityProceedings.contestPresumptionCases"
+          ],
+          "caseIds": [
+            "PAT-DETERMINATION-DOUBTS",
+            "PAT-DETERMINATION-181",
+            "PAT-CONTEST-123-DOUBTS"
+          ],
+          "premises": [
+            "Schwerwiegende Zweifel sind eigenständig beurteilt und bleiben bei unvollständiger Sachverhaltsgrundlage offen."
+          ]
+        },
+        {
+          "id": "bgb.1600d.3.1.conception-window",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Einschluss sowohl des 300. als auch des 181. Tages.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.conceptionWindowBounds",
+            "GermanLegalLean.BGB.PaternityProceedings.unionDuringConception"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.presumptionAndWindowCases"
+          ],
+          "caseIds": [
+            "PAT-DETERMINATION-181",
+            "PAT-DETERMINATION-300",
+            "PAT-DETERMINATION-180",
+            "PAT-DETERMINATION-301",
+            "PAT-DETERMINATION-WINDOW-OPEN"
+          ],
+          "premises": [
+            "Die Zahl der Tage vor Geburt ist als festgestellte Tageszuordnung vorgegeben und das gesetzliche Fenster ist maßgeblich."
+          ]
+        },
+        {
+          "id": "bgb.1600d.3.2.deviating-window",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Steht fest, dass das Kind außerhalb des Zeitraums des Satzes 1 empfangen worden ist, so gilt dieser abweichende Zeitraum als Empfängniszeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.validDeviatingBounds",
+            "GermanLegalLean.BGB.PaternityProceedings.conceptionWindowBounds",
+            "GermanLegalLean.BGB.PaternityProceedings.unionDuringConception"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.presumptionAndWindowCases"
+          ],
+          "caseIds": [
+            "PAT-DETERMINATION-DEVIATING",
+            "PAT-DETERMINATION-WINDOW-OPEN"
+          ],
+          "premises": [
+            "Ein vollständig außerhalb des gesetzlichen Fensters gelegener abweichender Zeitraum steht im betrachteten Szenario fest. Unklare oder überlappende Angaben bleiben offen."
+          ]
+        },
+        {
+          "id": "bgb.1600d.4.1.protected-donor",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Samenspender nicht als Vater dieses Kindes festgestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.protectedDonorExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.protectionAndEffectCases"
+          ],
+          "caseIds": [
+            "PAT-DETERMINATION-PROTECTED-DONOR",
+            "PAT-DETERMINATION-NONQUALIFYING-DONOR"
+          ],
+          "premises": [
+            "Die rechtlich bezeichnete Konstellation, Person und Versorgungs- sowie Entnahmeeinrichtung nach § 1a Nummer 13 TPG und § 2 Absatz 1 Satz 1 SaRegG sind extern festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1600d.5.1.effects-after-determination",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit sich nicht aus dem Gesetz anderes ergibt, erst vom Zeitpunkt ihrer Feststellung an geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaternityProceedings.judgmentEffectsClaimable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaternityProceedings.protectionAndEffectCases"
+          ],
+          "caseIds": [
+            "PAT-JUDGMENT-EFFECT-AFTER",
+            "PAT-JUDGMENT-EFFECT-BEFORE"
+          ],
+          "premises": [
+            "Wirksame gerichtliche Feststellung und Zeitraum der Geltendmachung sind zeitlich getrennt; abweichende gesetzliche Regelung muss zur Anwendung des Standards ausdrücklich ausgeschlossen sein."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "171",
+          "pinpoint": "Absatz 1 und 2 zur Antragstellung und Begründung",
+          "xmlDocumentId": "BJNR258700008BJNE017602126",
+          "sha256": "1e3e0f836acae0bffe07707bb9cb6855ef107a202286cdd7188c14cef8e1e75b",
+          "usedBy": [
+            "bgb.1600b.1.1.two-year-judicial-period"
+          ]
+        },
+        {
+          "paragraph": "184",
+          "pinpoint": "Absätze 1 und 2 zur Wirksamkeit bei Rechtskraft und Wirkung gegenüber allen",
+          "xmlDocumentId": "BJNR258700008BJNE018900000",
+          "sha256": "71c0ab4f23cb9d59d1499f87623b5c8f7b43f9ed0b60c2bb24a1ae8f4551217f",
+          "usedBy": [
+            "bgb.1600d.5.1.effects-after-determination"
+          ]
+        },
+        {
+          "paragraph": "185a",
+          "pinpoint": "Absätze 1 bis 3 zur Restitution und weiteren Verfahrensvoraussetzungen",
+          "xmlDocumentId": "BJNR258700008BJNE053400126",
+          "sha256": "dc371713d1b1cdeaaf23048bbf7586391597f76d4575b01a8e871f6ba44071e5",
+          "usedBy": [
+            "bgb.1600.4.1.restored-proceeding-bar"
+          ]
+        }
+      ]
+    }
+  ]
+}

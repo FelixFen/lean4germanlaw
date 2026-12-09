@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "id": "creditor-default-effects",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CreditorDefaultEffects",
+  "limits": [
+    "§§ 300–304 werden auf eine konkret aus §§ 293–299 überprüfte Verzugsperiode bezogen. § 300 Abs. 2 verlangt im geprüften Wortlautbereich die Nichtannahme einer tatsächlich zugeordneten angebotenen Sache. Die Gefahrtragung bei Angebotserlass oder auf anderer Grundlage ist gesondert zu beurteilen.",
+    "Verschuldensgrad, Gattungsschuld, verzinsliche Geldschuld, vorausliegende Nutzungspflicht, Besitz und tatsächliche Nutzung sind rechtliche oder tatsächliche Fallbelege. Der Übergang der Kaufpreisgefahr nach § 446 Satz 3 und andere Wirkungen von Gefahr und Besitz sind eigenständige Rechtsfragen.",
+    "Die Befugnis zur Besitzaufgabe wird bei bestehendem Annahmeverzug und feststehender Zeit geprüft. Die Art eingetragener Schiffe und Schiffsbauwerke, ordnungsgemäße Androhung, Untunlichkeit und Vollzug gehen aus den Fallbelegen hervor.",
+    "Notwendigkeit, Kausalität und tatsächliche Höhe eines Mehrbetrags sind Fallbefunde. Vorbereitende Kosten kommen bei belegter Zuordnung zum erfolglosen Angebot in Betracht. Aufbewahrung und Erhaltung werden auf eine belegte Verzugsperiode bezogen."
+  ],
+  "sections": [
+    {
+      "paragraph": "300",
+      "xmlDocumentId": "BJNR001950896BJNE029302377",
+      "sha256": "d016d503b06e68405b49e2f4a1aef3a6de55868065db81461d47a0dc0e3b9b04",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.300.1.1.intent-and-gross-negligence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner hat während des Verzugs des Gläubigers nur Vorsatz und grobe Fahrlässigkeit zu vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.FaultDegree.responsibilityThreshold",
+            "GermanLegalLean.BGB.CreditorDefaultEffects.faultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.limitedFaultOnlyDuringTheProvenEpisode"
+          ],
+          "caseIds": [
+            "cde-gross-fault",
+            "cde-ordinary-fault",
+            "cde-fault-after-default"
+          ],
+          "premises": [
+            "Das rechtlich beurteilte Verhalten des Schuldners fällt in die konkrete belegte Verzugsperiode. Verschuldensgrad ist eine Rechtsprämisse. Die Schwelle prüft den eingeschränkten Verschuldensmaßstab. Weitere Anspruchsvoraussetzungen brauchen eine eigene Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.300.2.1.risk-of-generic-thing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird eine nur der Gattung nach bestimmte Sache geschuldet, so geht die Gefahr mit dem Zeitpunkt auf den Gläubiger über, in welchem er dadurch in Verzug kommt, dass er die angebotene Sache nicht annimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.genericRiskRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.riskRequiresThisGenericThingAndNonacceptance"
+          ],
+          "caseIds": [
+            "cde-risk-generic",
+            "cde-risk-counter",
+            "cde-risk-object-open",
+            "cde-risk-independent-cooperation"
+          ],
+          "premises": [
+            "Gattungsschuld, Zuordnung der angebotenen konkreten Sache und Eintritt gerade durch Nichtannahme sind gesondert festgestellt. Der geprüfte Zweig verlangt ein gehöriges Angebot der bezeichneten Sache. Die Folge betrifft nur die gesetzlich bezeichnete Gefahr."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "301",
+      "xmlDocumentId": "BJNR001950896BJNE029402377",
+      "sha256": "3784d46726189b3d7e3ad8682b622efa3db63c7f2d3e6473f42604a9718dec82",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.301.1.no-interest-during-default",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von einer verzinslichen Geldschuld hat der Schuldner während des Verzugs des Gläubigers Zinsen nicht zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.interestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.moneyAndUsesRequireTheirOwnFactsAndTime"
+          ],
+          "caseIds": [
+            "cde-interest",
+            "cde-interest-before-default"
+          ],
+          "premises": [
+            "Es geht um Zinsen aus derselben verzinslichen Geldschuld. Der betrachtete Zeitabschnitt muss in die belegte Verzugsperiode fallen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "302",
+      "xmlDocumentId": "BJNR001950896BJNE029502377",
+      "sha256": "7e58853638348f38066ee965e7375521f505966032118d002c194065d66e9278",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.302.1.actual-uses",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner die Nutzungen eines Gegenstands herauszugeben oder zu ersetzen, so beschränkt sich seine Verpflichtung während des Verzugs des Gläubigers auf die Nutzungen, welche er zieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.useRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.moneyAndUsesRequireTheirOwnFactsAndTime"
+          ],
+          "caseIds": [
+            "cde-use-drawn",
+            "cde-use-not-drawn"
+          ],
+          "premises": [
+            "Die ursprüngliche Nutzungspflicht, die Art der konkreten Nutzung und ihr tatsächliches Ziehen während des konkret belegten Verzugs sind eigenständige Voraussetzungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "303",
+      "xmlDocumentId": "BJNR001950896BJNE029602377",
+      "sha256": "8505439a3f4b52a6580ee0aff7d6738337619abae1d63ebb8876b589315ae9f3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.303.1.possession-may-be-given-up",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Schuldner zur Herausgabe eines Grundstücks oder eines eingetragenen Schiffs oder Schiffsbauwerks verpflichtet, so kann er nach dem Eintritt des Verzugs des Gläubigers den Besitz aufgeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.ReturnObject.allowed",
+            "GermanLegalLean.BGB.CreditorDefaultEffects.possessionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.possessionAuthorityRequiresEarlierWarningOrProvenException"
+          ],
+          "caseIds": [
+            "cde-possession-warning",
+            "cde-possession-late-warning",
+            "cde-possession-actual",
+            "cde-possession-impracticable-warning"
+          ],
+          "premises": [
+            "Herausgabepflicht, Art des Gegenstands, Besitz und bestehender Annahmeverzug sind zugeordnet. Die Befugnis kommt nach Verzugsbeginn und unter den Voraussetzungen von Satz 2 in Betracht. Ein tatsächlicher Besitzverlust ist ein eigenes Ereignis."
+          ]
+        },
+        {
+          "id": "bgb.303.2.advance-warning",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Aufgeben muss dem Gläubiger vorher angedroht werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.possessionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.possessionAuthorityRequiresEarlierWarningOrProvenException"
+          ],
+          "caseIds": [
+            "cde-possession-warning",
+            "cde-possession-late-warning"
+          ],
+          "premises": [
+            "Die Androhung betrifft denselben Gegenstand und Adressaten und ist nach geprüfter Ereignisreihenfolge vor der Besitzaufgabe wirksam mitgeteilt."
+          ]
+        },
+        {
+          "id": "bgb.303.2.warning-impracticable",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "es sei denn, dass die Androhung untunlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.possessionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.possessionAuthorityRequiresEarlierWarningOrProvenException"
+          ],
+          "caseIds": [
+            "cde-possession-impracticable-warning",
+            "cde-possession-warning"
+          ],
+          "premises": [
+            "Untunlichkeit der Androhung ist für den konkreten Fall rechtlich belegt. Reine Aktenlücken tragen diesen Ausnahmetatbestand nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "304",
+      "xmlDocumentId": "BJNR001950896BJNE029702377",
+      "sha256": "26f1201bc82949a1002de17aadd6fe21f1ad2ae41d4995b76dbdbc5e59b8f820",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.304.1.additional-costs-of-failed-offer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner kann im Falle des Verzugs des Gläubigers Ersatz der Mehraufwendungen verlangen, die er für das erfolglose Angebot",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.expensesDifferInTheirRelationToTheDefault"
+          ],
+          "caseIds": [
+            "cde-expense-offer"
+          ],
+          "premises": [
+            "Das erfolglose Angebot ist der geprüften Leistung und dem Eintritt des Annahmeverzugs zugeordnet. Notwendigkeit und Höhe des tatsächlichen Mehrbetrags werden belegt. Vorbereitende Aufwendungen vor Eintritt können bei rechtlich festgestelltem Bezug erfasst werden."
+          ]
+        },
+        {
+          "id": "bgb.304.1.additional-storage-and-preservation-costs",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sowie für die Aufbewahrung und Erhaltung des geschuldeten Gegenstands machen musste.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefaultEffects.Examples.expensesDifferInTheirRelationToTheDefault"
+          ],
+          "caseIds": [
+            "cde-expense-storage",
+            "cde-expense-preservation",
+            "cde-expense-ordinary"
+          ],
+          "premises": [
+            "Der zugeordnete Aufwand ist für Aufbewahrung oder Erhaltung dieses Gegenstands während des Annahmeverzugs notwendig und zusätzlich entstanden. Tatsächlich angefallene positive Centbeträge werden getrennt von ohnehin zu tragenden Kosten geprüft."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1207 @@
+{
+  "schemaVersion": 1,
+  "id": "estate-inventory",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.EstateInventory",
+  "limits": [
+    "Jeder Vorgang betrifft einen bezeichneten Erbteil. Berechtigung zur gerichtlichen Einreichung, formale Fristsetzung, Eintritt der Haftungsfolge, materieller Bestand der Forderung und inhaltliche Richtigkeit des Inventars sind eigene Befunde.",
+    "Zustellung, Gerichtszuständigkeit, Form- und Vertretungsfragen sowie besondere Adressaten oder güterrechtliche Zusammenhänge sind Rechtsbefunde. Die Frist beginnt im dargestellten Profil frühestens mit Zustellung und, bei Bestimmung vor Annahme, frühestens mit Annahme.",
+    "Die rechtlich bestimmten Tages-, Monats- und Jahresgrenzen werden als konkrete Zeitmarken übernommen. Das Paket prüft Bindung an den jeweils richtigen Anlass, Schutzwirkungen, die spätere Ausschlagungsgrenze im Folgeerbfall und die Zeitordnung. Zeitgleiche Marken ohne festgestellte Reihenfolge bleiben offen.",
+    "Je Fristgeschichte sind eine dokumentierte gewöhnliche Verlängerung und eine konkrete gerichtliche Neubestimmung nach § 1996 vorgesehen. Die Jahresgrenze wird an das nach § 1997 und § 1998 bestimmte Ende der zuerst festgesetzten Frist gebunden, bevor eine spätere gerichtliche Verlängerung ausgewertet wird.",
+    "Fristwahrung ist möglich durch Einreichung, rechtzeitigen Antrag auf amtliche Aufnahme oder rechtzeitige Bezugnahme auf ein bereits bei Gericht vorliegendes geeignetes Inventar. Eine unvollständige Gerichtsakte ist kein Negativbeleg. Der Eintritt einer Sanktion vor späterer Verfahrensänderung bleibt als historisches Ereignis sichtbar.",
+    "§ 2005 verlangt je nach Zweig absichtliche erhebliche Unvollständigkeit, bewusstes Handeln in Benachteiligungsabsicht, tatsächliche Auskunftsverweigerung oder absichtlich erhebliche Verzögerung. § 2006 prüft die gesetzliche Verfahrensfolge nur gegenüber dem Antragsteller und bescheinigt keine inhaltliche Wahrheit der Versicherung.",
+    "Güterrechtliche Mehradressierung und die weiteren Wirkungen der §§ 2008 und 2009–2013 sind eigenständige Rechtsfragen. Anwachsung, Anteilserhöhung nach § 1935 und unterschiedliche Beschwerung werden als Rechtsbefunde für die konkreten Erbteile übernommen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1993",
+      "xmlDocumentId": "BJNR001950896BJNE194502377",
+      "sha256": "97fa4ad9db7a1dada7826d80c82d019c3ac21098fba63a9d9c73d916730f474f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1993.1.heir-may-file-inventory",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe ist berechtigt, ein Verzeichnis des Nachlasses (Inventar) bei dem Nachlassgericht einzureichen (Inventarerrichtung).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Matter.scope",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.DirectFiling.valid",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.settingAndLapseChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing"
+          ],
+          "premises": [
+            "Berechtigung und tatsächliche Einreichung beim zuständigen Nachlassgericht werden getrennt geprüft. Das Inventar ist demselben Nachlass und dem bezeichneten Erbteil zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1994",
+      "xmlDocumentId": "BJNR001950896BJNE194602377",
+      "sha256": "f5429c44520c462571226cad9396d49812515ce8281fcd2e5b5f178ff0655244",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1994.1.1.court-sets-deadline-on-request",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Nachlassgericht hat dem Erben auf Antrag eines Nachlassgläubigers zur Errichtung des Inventars eine Frist (Inventarfrist) zu bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.CreditorRequest.proper",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Decision.valid",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.validOrder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.settingAndLapseChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E1994-credible-but-nonexistent-claim",
+            "E2000-order-during-insolvency"
+          ],
+          "premises": [
+            "Verfahrenswirksamer Antrag, glaubhaft gemachte Nachlassforderung, zuständiges Nachlassgericht und zulässiger Fristadressat sind vorgeprüft. Tatsächlicher Beschluss und Zustellung sind getrennte Ereignisse."
+          ]
+        },
+        {
+          "id": "bgb.1994.1.2.unrestricted-liability-on-expiry",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach dem Ablauf der Frist haftet der Erbe für die Nachlassverbindlichkeiten unbeschränkt, wenn nicht vorher das Inventar errichtet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.definitiveDeadline",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.hasTimelyRoute",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.liabilityOnExpiry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.settingAndLapseChecked",
+            "GermanLegalLean.BGB.EstateInventory.notificationsAndSeparationChecked",
+            "GermanLegalLean.BGB.EstateInventory.liabilityScopeChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E1994-proven-no-timely-filing",
+            "E1994-filing-record-open",
+            "E2000-administration-invalidates-earlier-deadline",
+            "E2000-extension-after-invalidation",
+            "E2007-filing-does-not-carry-over"
+          ],
+          "premises": [
+            "Wirksamer Fristablauf und vollständige Akte über die fristwahrenden Vorgänge für diesen Erbteil sind notwendig. Ein historischer Haftungseintritt ist von späteren Verfahrenswirkungen zu unterscheiden."
+          ]
+        },
+        {
+          "id": "bgb.1994.2.1.applicant-makes-claim-credible",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antragsteller hat seine Forderung glaubhaft zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.CreditorRequest.proper",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.settingAndLapseChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E1994-credible-but-nonexistent-claim"
+          ],
+          "premises": [
+            "Glaubhaftmachung der konkret geltend gemachten Nachlassforderung ist ein selbständiger Verfahrensbefund."
+          ]
+        },
+        {
+          "id": "bgb.1994.2.2.nonexistent-claim-does-not-invalidate",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf die Wirksamkeit der Fristbestimmung ist es ohne Einfluss, wenn die Forderung nicht besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Decision.valid",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.settingAndLapseChecked"
+          ],
+          "caseIds": [
+            "E1994-credible-but-nonexistent-claim"
+          ],
+          "premises": [
+            "Der tatsächliche Bestand der glaubhaft gemachten Forderung ist kein eigener Wirksamkeitsbestandteil der im Übrigen wirksamen Fristbestimmung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1995",
+      "xmlDocumentId": "BJNR001950896BJNE194702377",
+      "sha256": "5e0df5133e23dc8f6a8268d95233833008518dd28a1f43ce6a8d1b9f0b5fa3f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1995.1.1.one-to-three-months",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Inventarfrist soll mindestens einen Monat, höchstens drei Monate betragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.settingAndLapseChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E1995-duration-outside-normative-range"
+          ],
+          "premises": [
+            "Ein bis drei Monate sind der gesetzliche Sollrahmen. Eine Abweichung wird gesondert angezeigt; die sonstige Wirksamkeit des Beschlusses bleibt ein eigener Befund."
+          ]
+        },
+        {
+          "id": "bgb.1995.1.2.deadline-starts-on-service",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie beginnt mit der Zustellung des Beschlusses, durch den die Frist bestimmt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.serviceGuard",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.start",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.startGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.commencementAndProtectionChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E1995-service-after-acceptance",
+            "E1995-acceptance-after-service"
+          ],
+          "premises": [
+            "Förmliche rechtlich wirksame Zustellung des Beschlusses ist gesondert belegt. Bei Bestimmung vor Annahme wirken Zustellung und Annahme als zeitliche Untergrenzen."
+          ]
+        },
+        {
+          "id": "bgb.1995.2.1.acceptance-before-deadline-start",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Frist vor der Annahme der Erbschaft bestimmt, so beginnt sie erst mit der Annahme der Erbschaft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.start",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.startGuard",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.commencementAndProtectionChecked"
+          ],
+          "caseIds": [
+            "E1995-acceptance-after-service",
+            "E1995-service-after-acceptance",
+            "E1995-acceptance-not-yet-established"
+          ],
+          "premises": [
+            "Bei früherer Bestimmung darf die Frist erst mit der Annahme beginnen. Eine spätere Zustellung lässt den Beginn bis dahin offen. Tatsächliche oder fingierte erste wirksame Annahme ist eine Rechtsprämisse."
+          ]
+        },
+        {
+          "id": "bgb.1995.3.1.discretionary-extension",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Antrag des Erben kann das Nachlassgericht die Frist nach seinem Ermessen verlängern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.extensionApplication",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.extensionGranted",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.finalEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.commencementAndProtectionChecked"
+          ],
+          "caseIds": [
+            "E1995-request-alone-does-not-extend",
+            "E1995-extension-actually-granted",
+            "E2000-extension-after-invalidation"
+          ],
+          "premises": [
+            "Zeitgerechter Antrag, wirksame Ermessensentscheidung und neue Kalendergrenze sind eigene Befunde. Die konkrete Zeitgrenze bleibt ohne geschlossene Entscheidungsakte offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1996",
+      "xmlDocumentId": "BJNR001950896BJNE194803377",
+      "sha256": "615fa2dc9f5daeae962861b0f4475ef5d2bb3462e25df5365b95efa7a71ef67a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1996.1.1.new-deadline-for-unavoidable-obstacle",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War der Erbe ohne sein Verschulden verhindert, das Inventar rechtzeitig zu errichten, die nach den Umständen gerechtfertigte Verlängerung der Inventarfrist zu beantragen oder die in Absatz 2 bestimmte Frist von zwei Wochen einzuhalten, so hat ihm auf seinen Antrag das Nachlassgericht eine neue Inventarfrist zu bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.hindrance",
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.required",
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.lawfulRuling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.restorationChecked"
+          ],
+          "caseIds": [
+            "E1996-new-deadline-and-actual-hearing",
+            "E1996-justified-extension-application-prevented",
+            "E1996-prior-two-week-window-prevented",
+            "E1996-culpable-missing"
+          ],
+          "premises": [
+            "Unverschuldetes Hindernis betrifft Inventarerrichtung, berechtigten Verlängerungsantrag oder die frühere Zwewochenfrist. Anspruch auf Fristneubestimmung und tatsächliche spätere gerichtliche Bestimmung sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1996.2.1.two-weeks-and-one-year",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag muss binnen zwei Wochen nach der Beseitigung des Hindernisses und spätestens vor dem Ablauf eines Jahres nach dem Ende der zuerst bestimmten Frist gestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.shortBoundary",
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.annualBoundary",
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.timely"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.restorationChecked"
+          ],
+          "caseIds": [
+            "E1996-new-deadline-and-actual-hearing",
+            "E1996-request-at-two-week-cutoff",
+            "E1996-annual-limit-still-applies",
+            "E1997-capacity-protection-two-weeks",
+            "E1998-successor-floor-two-weeks"
+          ],
+          "premises": [
+            "Zwewochenfrist ab Wegfall des Hindernisses und Jahresgrenze ab Ende der zuerst bestimmten Frist brauchen getrennte Kalenderbelege. §§ 1997 und 1998 werden nur auf den dafür vorgesehenen Teil angewandt."
+          ]
+        },
+        {
+          "id": "bgb.1996.3.1.hear-original-creditor-if-feasible",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vor der Entscheidung soll der Nachlassgläubiger, auf dessen Antrag die erste Frist bestimmt worden ist, wenn tunlich gehört werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Restoration.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.restorationChecked"
+          ],
+          "caseIds": [
+            "E1996-new-deadline-and-actual-hearing"
+          ],
+          "premises": [
+            "Wie tunlich die Anhörung ist, bleibt rechtlich geprüft. Ihre tatsächliche Durchführung gegenüber dem Gläubiger der ursprünglichen Frist muss einer festgestellten Entscheidung vorausgehen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1997",
+      "xmlDocumentId": "BJNR001950896BJNE194903377",
+      "sha256": "f8c535d39e894b8c95ec29fa6edeefe97e58f2bfe625722da2129925d8a4bd6f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1997.1.section-210-by-analogy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den Lauf der Inventarfrist und der im § 1996 Abs. 2 bestimmten Frist von zwei Wochen finden die für die Verjährung geltenden Vorschriften des § 210 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.CapacityProtection.floor",
+            "GermanLegalLean.BGB.EstateInventory.Protection.endFor",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.protectionFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.commencementAndProtectionChecked",
+            "GermanLegalLean.BGB.EstateInventory.restorationChecked",
+            "GermanLegalLean.BGB.EstateInventory.CapacityProtection.floor_never_earlier"
+          ],
+          "caseIds": [
+            "E1997-capacity-protection-inventory",
+            "E1997-capacity-protection-two-weeks"
+          ],
+          "premises": [
+            "Entsprechender § 210 einschließlich Vertretung, Prozessfähigkeit, Wegfall des Hindernisses und gegebenenfalls verkürzter Dauer wird als rechtsgeprüfte Untergrenze der Inventarfrist und Zwewochenfrist eingegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1998",
+      "xmlDocumentId": "BJNR001950896BJNE195002377",
+      "sha256": "3f364043021e5f890a4531315123f338b1263c3d5ab1b134ea44a9f09ec9261e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1998.1.successor-renunciation-deadline-floor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stirbt der Erbe vor dem Ablauf der Inventarfrist oder der in § 1996 Abs. 2 bestimmten Frist von zwei Wochen, so endigt die Frist nicht vor dem Ablauf der für die Erbschaft des Erben vorgeschriebenen Ausschlagungsfrist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.SecondaryEstate.boundary",
+            "GermanLegalLean.BGB.EstateInventory.SuccessionProtection.floor",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.protectionFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.commencementAndProtectionChecked",
+            "GermanLegalLean.BGB.EstateInventory.restorationChecked"
+          ],
+          "caseIds": [
+            "E1998-floor-from-successor-renunciation",
+            "E1998-successor-floor-two-weeks"
+          ],
+          "premises": [
+            "Der Tod des zunächst berufenen Erben vor Ablauf derselben Frist und die Ausschlagungsfrist in einem eigenständigen belegten Folgeerbfall sind getrennt geprüft. Das Modell bestimmt aus beiden Grenzen die spätere."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1999",
+      "xmlDocumentId": "BJNR001950896BJNE195104140",
+      "sha256": "88680f6100a7576f9f354a0de401fe20a007ae16d17a73a25d788fde0c9a02a7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1999.1.notify-family-court",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht der Erbe unter elterlicher Sorge oder unter Vormundschaft, so soll das Nachlassgericht dem Familiengericht von der Bestimmung der Inventarfrist Mitteilung machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Notice.Facts.family",
+            "GermanLegalLean.BGB.EstateInventory.Notice.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.notificationsAndSeparationChecked"
+          ],
+          "caseIds": [
+            "E1999-court-family-notice",
+            "E1999-court-care-notice"
+          ],
+          "premises": [
+            "Elterliche Sorge oder Vormundschaft sind rechtlich festgestellt. Soll-Mitteilung und tatsächliche Mitteilung sind getrennte Befunde."
+          ]
+        },
+        {
+          "id": "bgb.1999.2.notify-care-court-instead",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fällt die Nachlassangelegenheit in den Aufgabenkreis eines Betreuers des Erben, tritt an die Stelle des Familiengerichts das Betreuungsgericht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Notice.Facts.care",
+            "GermanLegalLean.BGB.EstateInventory.Notice.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.notificationsAndSeparationChecked"
+          ],
+          "caseIds": [
+            "E1999-court-care-notice",
+            "E1999-care-does-not-cover-estate"
+          ],
+          "premises": [
+            "Vorrang des Betreuungsgerichts setzt voraus, dass gerade diese Nachlassangelegenheit in den Aufgabenkreis des Betreuers fällt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2000",
+      "xmlDocumentId": "BJNR001950896BJNE195203377",
+      "sha256": "750cc54c0167fa35343c3b04144c7234f96ae84350f5008cb759870818bde46a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2000.1.earlier-deadline-loses-effect",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Bestimmung einer Inventarfrist wird unwirksam, wenn eine Nachlassverwaltung angeordnet oder das Nachlassinsolvenzverfahren eröffnet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Separation.invalidates",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.findings",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.liabilityOnExpiry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.notificationsAndSeparationChecked"
+          ],
+          "caseIds": [
+            "E2000-administration-invalidates-earlier-deadline",
+            "E2000-later-opening-and-plan"
+          ],
+          "premises": [
+            "Wirksam angeordnete Nachlassverwaltung oder tatsächlich eröffnete Insolvenz desselben Nachlasses macht eine frühere Fristbestimmung ab diesem Zeitpunkt unwirksam. Ein bereits vorher belegtes Ereignis wird als historischer Haftungsbefund geführt."
+          ]
+        },
+        {
+          "id": "bgb.2000.2.no-setting-during-separation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Während der Dauer der Nachlassverwaltung oder des Nachlassinsolvenzverfahrens kann eine Inventarfrist nicht bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Separation.activeAt",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.validOrder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.notificationsAndSeparationChecked"
+          ],
+          "caseIds": [
+            "E2000-order-during-insolvency",
+            "E2000-administration-invalidates-earlier-deadline",
+            "E2000-extension-after-invalidation"
+          ],
+          "premises": [
+            "Nachlassverwaltung oder Insolvenzverfahren ist zum konkreten Zeitpunkt der versuchten Fristbestimmung wirksam und dauert an."
+          ]
+        },
+        {
+          "id": "bgb.2000.3.inventory-unneeded-after-insolvency",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist das Nachlassinsolvenzverfahren durch Verteilung der Masse oder durch einen Insolvenzplan beendet, so bedarf es zur Abwendung der unbeschränkten Haftung der Inventarerrichtung nicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Separation.completedInsolvency",
+            "GermanLegalLean.BGB.EstateInventory.Timeline.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.notificationsAndSeparationChecked"
+          ],
+          "caseIds": [
+            "E2000-later-opening-and-plan",
+            "E2000-order-during-insolvency"
+          ],
+          "premises": [
+            "Ein Verfahren ist tatsächlich durch Masseverteilung oder Insolvenzplan wirksam beendet. Die Frage der künftig zur Haftungsabwendung erforderlichen Inventarerrichtung bleibt von früheren Haftungsereignissen getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2001",
+      "xmlDocumentId": "BJNR001950896BJNE195302377",
+      "sha256": "405f0aebe1a816590bb83db8267e9bb50c685b2a462323f6a152f411c54e75ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2001.1.1.complete-estate-at-death",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In dem Inventar sollen die bei dem Eintritt des Erbfalls vorhandenen Nachlassgegenstände und die Nachlassverbindlichkeiten vollständig angegeben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Book.correctSubject",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Book.contents",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E2001-description-required-and-value-missing",
+            "E2005-intentional-substantial-omission"
+          ],
+          "premises": [
+            "Vollständige Angabe von Gegenständen und Verbindlichkeiten bezieht sich auf den Erbfall. Materiell richtige und vollständige Angaben werden als eigene Frage von der formalen Einreichung getrennt."
+          ]
+        },
+        {
+          "id": "bgb.2001.2.1.description-and-valuation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Inventar soll außerdem eine Beschreibung der Nachlassgegenstände, soweit eine solche zur Bestimmung des Wertes erforderlich ist, und die Angabe des Wertes enthalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Item.descriptionAndValue",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Book.values"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E2001-description-required-and-value-missing"
+          ],
+          "premises": [
+            "Wertangabe und die zur Wertbestimmung erforderliche Beschreibung sind getrennt geprüft. Maßstäbe und Angemessenheit der Bewertung bleiben Rechtsbefunde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2002",
+      "xmlDocumentId": "BJNR001950896BJNE195402377",
+      "sha256": "e52d713594a5b478615a6b490badbdafdca82d0c259a6e5ac2005b4c26242893",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2002.1.competent-person-involved",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe muss zu der Aufnahme des Inventars eine zuständige Behörde oder einen zuständigen Beamten oder Notar zuziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Assistance.qualified",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.DirectFiling.valid",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E1993-direct-inventory-filing",
+            "E2002-competent-authority",
+            "E2002-private-help-insufficient"
+          ],
+          "premises": [
+            "Zuständige Behörde, zuständiger Beamter oder Notar sind Rollen, deren Mitwirkung an genau dieser Aufnahme und deren Zuständigkeit gesondert belegt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2003",
+      "xmlDocumentId": "BJNR001950896BJNE195504360",
+      "sha256": "d74486fada7963ae1228fa764e8d3c20f92a7ae317ccf1644e46a3263fbf1f4c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2003.1.1.notary-commissioned-on-application",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die amtliche Aufnahme des Inventars erfolgt auf Antrag des Erben durch einen vom Nachlassgericht beauftragten Notar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.request",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.commission",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.record"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E2003-request-before-notary-files",
+            "E2003-request-alone-preserves"
+          ],
+          "premises": [
+            "Antrag des Erben, Beauftragung des Notars durch das Nachlassgericht und Aufnahme gerade dieses Inventars haben getrennte Zeit- und Wirksamkeitsbelege."
+          ]
+        },
+        {
+          "id": "bgb.2003.1.2.application-preserves-deadline",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Durch die Stellung des Antrags wird die Inventarfrist gewahrt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.request",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.inTime",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.hasTimelyRoute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E2003-request-before-notary-files",
+            "E2003-request-alone-preserves",
+            "E2003-request-before-regular-end"
+          ],
+          "premises": [
+            "Der wirksam eingegangene rechtzeitige Antrag auf amtliche Aufnahme wahrt die Inventarfrist. Beauftragung, Aufnahme und notarielle Einreichung können noch ausstehen oder später folgen."
+          ]
+        },
+        {
+          "id": "bgb.2003.2.1.heir-must-give-information",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe ist verpflichtet, die zur Aufnahme des Inventars erforderliche Auskunft zu erteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.informationDuty",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.informationRequest"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked",
+            "GermanLegalLean.BGB.EstateInventory.inventoryMisconductChecked"
+          ],
+          "caseIds": [
+            "E2003-request-before-notary-files",
+            "E2005-official-information-refused"
+          ],
+          "premises": [
+            "Der Erbe muss die im konkreten amtlichen Aufnahmeverfahren erforderliche Auskunft erteilen. Erforderlichkeit, späteres Verlangen und tatsächliches Verhalten sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.2003.3.1.notary-files-inventory",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Inventar ist von dem Notar bei dem Nachlassgericht einzureichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.record",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.OfficialRecording.submitted",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E2003-request-before-notary-files",
+            "E2003-request-alone-preserves"
+          ],
+          "premises": [
+            "Der vom Gericht beauftragte Notar reicht genau das aufgenommene Inventar beim Nachlassgericht ein. Einreichung und frühere fristwahrende Antragstellung werden unabhängig beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2004",
+      "xmlDocumentId": "BJNR001950896BJNE195602377",
+      "sha256": "41b395ea2a807fa1df602964454d7faea411feb468d733d52c758101b9f14ce8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2004.1.adopt-existing-inventory",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Befindet sich bei dem Nachlassgericht schon ein den Vorschriften der §§ 2002, 2003 entsprechendes Inventar, so genügt es, wenn der Erbe vor dem Ablauf der Inventarfrist dem Nachlassgericht gegenüber erklärt, dass das Inventar als von ihm eingereicht gelten soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Inventory.AdoptExisting.valid",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.inTime",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryPathsChecked"
+          ],
+          "caseIds": [
+            "E2004-earlier-inventory-adopted",
+            "E2004-no-existing-inventory-at-reference"
+          ],
+          "premises": [
+            "Ein den §§ 2002 und 2003 entsprechendes Inventar muss bereits bei dem zuständigen Gericht sein. Die rechtzeitige Erklärung des Erben muss genau dieses Inventar als eigene Einreichung bezeichnen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2005",
+      "xmlDocumentId": "BJNR001950896BJNE195702377",
+      "sha256": "ea2de81e9117033a24934bdafcd3700f4d5d152b0ae38336085ad92de62a3bab",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2005.1.1.intentional-material-omission-or-false-debt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Führt der Erbe absichtlich eine erhebliche Unvollständigkeit der im Inventar enthaltenen Angabe der Nachlassgegenstände herbei oder bewirkt er in der Absicht, die Nachlassgläubiger zu benachteiligen, die Aufnahme einer nicht bestehenden Nachlassverbindlichkeit, so haftet er für die Nachlassverbindlichkeiten unbeschränkt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.intentionalOmission",
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.deliberateFalseDebt",
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.sanction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryMisconductChecked"
+          ],
+          "caseIds": [
+            "E2005-intentional-substantial-omission",
+            "E2005-honest-incomplete-inventory",
+            "E2005-false-debt-to-harm-creditors",
+            "E2005-false-debt-without-intention"
+          ],
+          "premises": [
+            "Absichtlich verursachte erhebliche Unvollständigkeit der Gegenstandsangaben und Aufnahme einer nicht bestehenden Schuld in Benachteiligungsabsicht sind eigenständige Alternativen. Eine rechtzeitige Inventarerrichtung ersetzt die Inhaltsprüfung nicht."
+          ]
+        },
+        {
+          "id": "bgb.2005.1.2.refusal-or-intentional-substantial-delay",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn er im Falle des § 2003 die Erteilung der Auskunft verweigert oder absichtlich in erheblichem Maße verzögert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.withheldInformation",
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryMisconductChecked"
+          ],
+          "caseIds": [
+            "E2005-official-information-refused",
+            "E2005-intentional-substantial-information-delay"
+          ],
+          "premises": [
+            "Erforderliche Auskunft nach § 2003 wurde angefordert. Verweigerung oder erhebliche absichtliche Verzögerung ist ausdrücklich belegt und selbständig gegenüber bloßer Aktenlücke zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.2005.2.1.incomplete-inventory-new-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Angabe der Nachlassgegenstände unvollständig, ohne dass ein Fall des Absatzes 1 vorliegt, so kann dem Erben zur Ergänzung eine neue Inventarfrist bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.canOrderSupplement",
+            "GermanLegalLean.BGB.EstateInventory.Misconduct.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.inventoryMisconductChecked"
+          ],
+          "caseIds": [
+            "E2005-honest-incomplete-inventory",
+            "E2005-intentional-substantial-omission"
+          ],
+          "premises": [
+            "Unvollständige Gegenstandsangaben ohne einen bestätigten Fall des Absatzes 1. Ermessensbefugnis und tatsächlich wirksam gesetzte Ergänzungsfrist sind getrennte Befunde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2006",
+      "xmlDocumentId": "BJNR001950896BJNE195802377",
+      "sha256": "a41051155075d837fb611626010c1c6f9c7c4dc6256d3bea7e45b3ec791c539b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2006.1.1.sworn-statement-on-demand",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe hat auf Verlangen eines Nachlassgläubigers zu Protokoll des Nachlassgerichts an Eides statt zu versichern, dass er nach bestem Wissen die Nachlassgegenstände so vollständig angegeben habe, als er dazu imstande sei.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Statement.valid",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.demand",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.duty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.assuranceChecked"
+          ],
+          "caseIds": [
+            "E2006-oath-and-prior-supplement",
+            "E2006-repeat-for-another-creditor"
+          ],
+          "premises": [
+            "Verlangen eines Nachlassgläubigers und tatsächliche Erklärung zu Protokoll an Eides statt sind getrennt. Inhalt betrifft Vollständigkeit des Inventars nach bestem Wissen und Können."
+          ]
+        },
+        {
+          "id": "bgb.2006.2.1.complete-inventory-before-oath",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe kann vor der Abgabe der eidesstattlichen Versicherung das Inventar vervollständigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.supplementValid",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.assuranceChecked"
+          ],
+          "caseIds": [
+            "E2006-oath-and-prior-supplement"
+          ],
+          "premises": [
+            "Vervollständigung für dasselbe Inventar und ihre Reihenfolge vor der Abgabe der Versicherung sind rechtlich und zeitlich belegt."
+          ]
+        },
+        {
+          "id": "bgb.2006.3.1.refusal-liability-toward-requesting-creditor",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verweigert der Erbe die Abgabe der eidesstattlichen Versicherung, so haftet er dem Gläubiger, der den Antrag gestellt hat, unbeschränkt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.refusalSanction",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.currentStatement",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.noPriorCurrentStatement",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.assuranceChecked"
+          ],
+          "caseIds": [
+            "E2006-refusal-only-to-applicant",
+            "E2006-earlier-oath-does-not-discharge-repeat"
+          ],
+          "premises": [
+            "Der Erbe hat tatsächlich die konkret verlangte und bis dahin nach vollständig geprüftem Dossier nicht geleistete Versicherung verweigert. Eine frühere Versicherung erfüllt ein späteres rechtmäßiges Wiederholungsverlangen nicht. Die Wirkung betrifft den Antragsteller und den bezeichneten Erbteil."
+          ]
+        },
+        {
+          "id": "bgb.2006.3.2.two-missed-appointments",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn er weder in dem Termin noch in einem auf Antrag des Gläubigers bestimmten neuen Termin erscheint, es sei denn, dass ein Grund vorliegt, durch den das Nichterscheinen in diesem Termin genügend entschuldigt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Appointment.missed",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.absenceSanction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.assuranceChecked"
+          ],
+          "caseIds": [
+            "E2006-both-hearings-missed",
+            "E2006-second-hearing-excused",
+            "E2006-no-second-hearing-record",
+            "E2006-oath-discharged-before-absence",
+            "E2006-absence-current-declaration-open"
+          ],
+          "premises": [
+            "Beide Termine sind tatsächlich versäumt. Der zweite wurde auf Antrag des Gläubigers bestimmt und die Versicherung zum aktuellen Verlangen war vor diesem Termin nach vollständig geprüftem Dossier nicht geleistet. Genügende Entschuldigung für den zweiten Termin bleibt eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.2006.4.1.repeat-with-reason-to-believe-new-assets-known",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine wiederholte Abgabe der eidesstattlichen Versicherung kann derselbe Gläubiger oder ein anderer Gläubiger nur verlangen, wenn Grund zu der Annahme besteht, dass dem Erben nach der Abgabe der eidesstattlichen Versicherung weitere Nachlassgegenstände bekannt geworden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.repeatPermitted",
+            "GermanLegalLean.BGB.EstateInventory.Assurance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.assuranceChecked"
+          ],
+          "caseIds": [
+            "E2006-repeat-for-another-creditor",
+            "E2006-repeat-no-new-knowledge-ground",
+            "E2006-repeat-earlier-than-alleged-knowledge"
+          ],
+          "premises": [
+            "Erneutes Verlangen setzt bei Antragstellung belegte Gründe für die Annahme voraus, dass erst nach früherer Versicherung zusätzliche Gegenstände bekannt wurden. Ein konkret mitgeteilter möglicher Kenntniserwerb muss nach der früheren Versicherung und vor dem Wiederholungsverlangen liegen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2007",
+      "xmlDocumentId": "BJNR001950896BJNE195902377",
+      "sha256": "3f5c2da10cc8ce7ce061a7453766078dd028bea9972dc8f22799f4ed323cfa08",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2007.1.each-share-assessed-separately",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein Erbe zu mehreren Erbteilen berufen, so bestimmt sich seine Haftung für die Nachlassverbindlichkeiten in Ansehung eines jeden der Erbteile so, wie wenn die Erbteile verschiedenen Erben gehörten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.ShareLiability.Facts.qualifies",
+            "GermanLegalLean.BGB.EstateInventory.ShareLiability.Facts.findings",
+            "GermanLegalLean.BGB.EstateInventory.Inventory.Facts.liabilityOnExpiry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.liabilityScopeChecked"
+          ],
+          "caseIds": [
+            "E2007-two-shares",
+            "E2007-filing-does-not-carry-over"
+          ],
+          "premises": [
+            "Ein und derselbe Erbe ist zu mehreren genau bezeichneten Erbteilen berufen. Die jeweils wirksamen Fristen und Erklärungen sind auf ihren eigenen Haftungsumfang bezogen."
+          ]
+        },
+        {
+          "id": "bgb.2007.2.accretion-only-if-differently-burdened",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In den Fällen der Anwachsung und des § 1935 gilt dies nur dann, wenn die Erbteile verschieden beschwert sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.ShareLiability.Facts.qualifies",
+            "GermanLegalLean.BGB.EstateInventory.ShareLiability.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateInventory.liabilityScopeChecked"
+          ],
+          "caseIds": [
+            "E2007-section-1935-different-burdens",
+            "E2007-accretion-equally-burdened"
+          ],
+          "premises": [
+            "Bei Anwachsung oder Anteilserhöhung nach § 1935 kommt die gesonderte Haftungsbeurteilung nur bei unterschiedlich beschwerten Erbteilen zur Anwendung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2008",
+      "xmlDocumentId": "BJNR001950896BJNE196002377",
+      "sha256": "319b8bc83377a3f104f78ab9bcb44c43eb6aa48ce4434c1945b17ececaf252f1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2008.1.1.external-community-property-scope",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein in Gütergemeinschaft lebender Ehegatte Erbe und gehört die Erbschaft zum Gesamtgut, so ist die Bestimmung der Inventarfrist nur wirksam, wenn sie auch dem anderen Ehegatten gegenüber erfolgt, sofern dieser das Gesamtgut allein oder mit seinem Ehegatten gemeinschaftlich verwaltet.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Matter.addressable"
+          ],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die möglichen zusätzlichen Anforderungen bei Gütergemeinschaft einschließlich der Verwaltung des Gesamtguts sind hier gesonderte Rechtsbefunde. Wirkungen auf Fristablauf und Inventarerrichtung im konkreten Verhältnis beider Ehegatten sind nicht implementiert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2011",
+      "xmlDocumentId": "BJNR001950896BJNE196302377",
+      "sha256": "1900be656e3bd970d4dbc69c1b017f6c999a0fe32eeb510cee1807e6b3a5d0dc",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2011.1.external-statutory-fiscus-deadline-bar",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Fiskus als gesetzlichem Erben kann eine Inventarfrist nicht bestimmt werden.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Matter.addressable"
+          ],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die Rolle des Fiskus als gesetzlicher Erbe wird als gesonderter Ausschlussgrund der Fristbestimmung berücksichtigt. Die Auskunftspflicht ist eine eigenständige Rechtsfrage."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2012",
+      "xmlDocumentId": "BJNR001950896BJNE196402377",
+      "sha256": "3c4ebef02cbd086abcc6bc96b35e9972c9c1a3868a88c2ecf8d31b14af2355d3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2012.1.1.external-curator-deadline-bar",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einem nach den §§ 1960, 1961 bestellten Nachlasspfleger kann eine Inventarfrist nicht bestimmt werden.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Matter.addressable"
+          ],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Die als nach §§ 1960 oder 1961 bestellt festgestellte Nachlasspflegschaft ist ein gesonderter Ausschlussgrund. Die übrigen Wirkungen des Absatzes werden nicht ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.2012.2.1.external-administrator-deadline-bar",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Diese Vorschriften gelten auch für den Nachlassverwalter.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateInventory.Matter.addressable"
+          ],
+          "leanTheorems": [],
+          "caseIds": [],
+          "premises": [
+            "Geprüfte Verwalterrolle als gesonderter Ausschlussgrund der Fristsetzung. Andere Wirkungen des Verweises werden nicht ausgewertet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Noch nicht ermittelt. Zuständigkeit, Wirksamkeit von Beschlüssen und tatsächliche Zustellung bleiben rechtlich vorgeprüfte Eingaben.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "15",
+          "xmlDocumentId": "BJNR258700008BJNE001601125",
+          "sha256": "92c64209d765b537e8d8f9777b9ec4adae8de9c800deed0be00e30f9c2f39451",
+          "pinpoint": "Absätze 1 und 2 zur Bekanntgabe von Fristbestimmungen und zur Unterscheidung zwischen Bekanntgabe und Zustellung",
+          "usedBy": [
+            "bgb.1995.1.2.deadline-starts-on-service"
+          ]
+        },
+        {
+          "paragraph": "40",
+          "xmlDocumentId": "BJNR258700008BJNE004200000",
+          "sha256": "d3ce84fc148c110f48f7c28eb129c5ad81fd0b6be344af5b6d166567d096be21",
+          "pinpoint": "Absatz 1 zur Wirksamkeit von Beschlüssen bei Bekanntgabe",
+          "usedBy": [
+            "bgb.1994.1.1.court-sets-deadline-on-request",
+            "bgb.1995.1.2.deadline-starts-on-service"
+          ]
+        },
+        {
+          "paragraph": "41",
+          "xmlDocumentId": "BJNR258700008BJNE004301125",
+          "sha256": "1237c87c41d8ce9982fe1d74779df9f158b9a53c770bcc6438dbc936de55470e",
+          "pinpoint": "Absatz 1 zur Bekanntgabe von Beschlüssen und Zustellung",
+          "usedBy": [
+            "bgb.1995.1.2.deadline-starts-on-service"
+          ]
+        },
+        {
+          "paragraph": "342",
+          "xmlDocumentId": "BJNR258700008BJNE034800000",
+          "sha256": "912f0cf87b2e57f1349955af52689cd0969beb4571f069c9c29d8d807035da1e",
+          "pinpoint": "Absatz 1 Nr. 5 und Nr. 9 zu Entgegennahme von Nachlasserklärungen und weiteren gesetzlich zugewiesenen Aufgaben",
+          "usedBy": [
+            "bgb.1993.1.heir-may-file-inventory",
+            "bgb.1994.1.1.court-sets-deadline-on-request"
+          ]
+        },
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR258700008BJNE034901311",
+          "sha256": "79007636e0980402700b41a4d5b65120e1eedfafdf88004aef20793330c6645b",
+          "pinpoint": "Absätze 1 bis 3 zur örtlichen Zuständigkeit des Nachlassgerichts",
+          "usedBy": [
+            "bgb.1993.1.heir-may-file-inventory",
+            "bgb.1994.1.1.court-sets-deadline-on-request"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inso-gii-xml-20261204-215518",
+      "statute": "InsO",
+      "url": "https://www.gesetze-im-internet.de/inso/xml.zip",
+      "path": "sources/originals/inso-gii-xml-20261204-215518/inso.zip",
+      "retrievedAt": "2026-12-09T09:56:03Z",
+      "retrievalEvidence": "Direktabruf des archivierten ZIP im Arbeitsverzeichnis. UTC-Dateizeit beim abgeschlossenen Download.",
+      "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+      "xmlSha256": "0d9d8900a42f7a597979a82f32652bf8ffb6f2c5c52ad03c0f3c75ac8582e9e7",
+      "xmlMember": "BJNR286600994.xml",
+      "documentId": "BJNR286600994",
+      "providerBuildDate": "20261204215518",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 6 G v. 15.7.2024 I Nr. 236",
+        "Mittelbare Änderung durch Art. 33 G v. 8.12.2025 I Nr. 319 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Noch nicht ermittelt. Eröffnung und wirksame Beendigung des jeweiligen Nachlassinsolvenzverfahrens werden als rechtlich eingeordnete Ereignisse übernommen.",
+      "promulgationEvidence": "Fundstelle der Insolvenzordnung nach GiI-Metadaten BGBl. I 1994 S. 2866. Das Verkündungsoriginal und die Übergangsregelungen sind für diese Schnittstelle nicht erschlossen.",
+      "sections": [
+        {
+          "paragraph": "27",
+          "xmlDocumentId": "BJNR286600994BJNE002905125",
+          "sha256": "655da30116b08cc289b9e15d0d79cb587c35d2783b5a6895e6215eee0d63fb00",
+          "pinpoint": "Absätze 1 bis 3 zu Beschluss und Zeitpunkt der Eröffnung",
+          "usedBy": [
+            "bgb.2000.1.earlier-deadline-loses-effect",
+            "bgb.2000.2.no-setting-during-separation"
+          ]
+        },
+        {
+          "paragraph": "200",
+          "xmlDocumentId": "BJNR286600994BJNE021201301",
+          "sha256": "1e793d4591d4c6aba814133e88db01d7df410bdda66cf1851f6dfc6321b9b4aa",
+          "pinpoint": "Beschluss über die Aufhebung nach vollzogener Schlussverteilung",
+          "usedBy": [
+            "bgb.2000.3.inventory-unneeded-after-insolvency"
+          ]
+        },
+        {
+          "paragraph": "258",
+          "xmlDocumentId": "BJNR286600994BJNE027403125",
+          "sha256": "44b200e02823db333bc943cfd906b6816c3d3a206ce69610aa7c69a55162a3d3",
+          "pinpoint": "Absätze 1 bis 3 zur Aufhebung nach rechtskräftiger Planbestätigung",
+          "usedBy": [
+            "bgb.2000.3.inventory-unneeded-after-insolvency"
+          ]
+        }
+      ]
+    }
+  ]
+}

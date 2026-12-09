@@ -1,0 +1,260 @@
+{
+  "schemaVersion": 1,
+  "id": "restricted-sales",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.RestrictedSales",
+  "limits": [
+    "Die Kaufhandlung wird für eine konkret benannte Person und ihre Rolle im einzelnen Verkaufsverfahren untersucht. Gesetzliche Ermächtigung zum Verkauf für fremde Rechnung, die Zugehörigkeit zur Insolvenzmasse und die Einordnung des Pfandverkaufs bleiben Fallbefunde. §§ 383 und 385 sind Anschlusstatbestände.",
+    "Kauf und gesonderte Übertragung sind eigene Gegenstände. Die Vollständigkeit des Kreises der Beteiligten, der jeweilige Zustimmungsumfang und die übrigen Wirksamkeitsvoraussetzungen werden eigenständig belegt. Bei der Übertragung weist die Zeitmarke den gesonderten Vorgang aus. Weitere Rückwirkungsfragen nach § 184 werden gesondert beurteilt.",
+    "§ 451 Absatz 1 Satz 2 verwendet die Empfangs- und Zweiwochenregeln aus § 177 Absatz 2. Die Eingabe ordnet einen vor der Aufforderung zulässigen Empfänger ausdrücklich der Rolle des Vertreters zu. Der erste Zeitpunkt nach dem rechtlich bestimmten Fristablauf bleibt als Fristprämisse sichtbar. Eine Fallakte enthält höchstens eine geprüfte Aufforderung je Beteiligtem.",
+    "Kostenpflicht, ursächlicher neuer Verkauf und positiver Mindererlös sind getrennt überprüfbar. Die einschlägigen Erlöse sind in einer gemeinsamen Einheit einzugeben. Die Zuordnung einzelner Kostenpositionen bleibt offen. Verweigerung und neuer Verkauf an derselben Zeitmarke lassen die Reihenfolge im Modell offen."
+  ],
+  "sections": [
+    {
+      "paragraph": "450",
+      "xmlDocumentId": "BJNR001950896BJNE044302377",
+      "sha256": "a9444d732cf3a9673a4bd7a6b0f30eda0d07bef8f4ed79334feac7935fb212e7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.450.1.1.restricted-buyer-in-enforcement-sale",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Bei einem Verkauf im Wege der Zwangsvollstreckung dürfen der mit der Vornahme oder Leitung des Verkaufs Beauftragte und die von ihm zugezogenen Gehilfen einschließlich des Protokollführers den zu verkaufenden Gegenstand weder für sich persönlich oder durch einen anderen noch als Vertreter eines anderen kaufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.restriction",
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.participated",
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.buysInCoveredRole",
+            "GermanLegalLean.BGB.RestrictedSales.prohibitionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.prohibitedBuyersAreRestrictedToTheStatutoryProceduresAndRoles"
+          ],
+          "caseIds": [
+            "restricted-sale-auction",
+            "restricted-sale-unrelated"
+          ],
+          "premises": [
+            "Rolle des Käufers, genau bezeichneter Gegenstand und belegtes Verkaufsverfahren."
+          ]
+        },
+        {
+          "id": "bgb.450.2.1.statutory-sale-for-anothers-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Absatz 1 gilt auch bei einem Verkauf außerhalb der Zwangsvollstreckung, wenn der Auftrag zu dem Verkauf auf Grund einer gesetzlichen Vorschrift erteilt worden ist, die den Auftraggeber ermächtigt, den Gegenstand für Rechnung eines anderen verkaufen zu lassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.route",
+            "GermanLegalLean.BGB.RestrictedSales.prohibitionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.prohibitedBuyersAreRestrictedToTheStatutoryProceduresAndRoles"
+          ],
+          "caseIds": [
+            "restricted-sale-assisting",
+            "restricted-sale-deposited383",
+            "restricted-sale-deposited385",
+            "restricted-sale-no-authority"
+          ],
+          "premises": [
+            "Konkrete gesetzliche Befugnis und ihr rechtlicher Bezug gerade zum erteilten Auftrag."
+          ]
+        },
+        {
+          "id": "bgb.450.2.1.pledge-sale-illustration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "insbesondere in den Fällen des Pfandverkaufs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.StatutorySale.provision",
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.route",
+            "GermanLegalLean.BGB.RestrictedSales.prohibitionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.prohibitedBuyersAreRestrictedToTheStatutoryProceduresAndRoles"
+          ],
+          "caseIds": [
+            "restricted-sale-assisting"
+          ],
+          "premises": [
+            "Der bezeichnete Pfandverkauf erfüllt die Voraussetzungen der gesetzlichen Befugnis."
+          ]
+        },
+        {
+          "id": "bgb.450.2.1.sales-permitted-by-383-and-385",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "des in den §§ 383 und 385 zugelassenen Verkaufs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.StatutorySale.provision",
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.route",
+            "GermanLegalLean.BGB.RestrictedSales.prohibitionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.prohibitedBuyersAreRestrictedToTheStatutoryProceduresAndRoles"
+          ],
+          "caseIds": [
+            "restricted-sale-deposited383",
+            "restricted-sale-deposited385",
+            "restricted-sale-no-authority"
+          ],
+          "premises": [
+            "Die gesetzliche Zulässigkeit des konkreten Verkaufs nach § 383 oder § 385 ist belegt, widerlegt oder offen."
+          ]
+        },
+        {
+          "id": "bgb.450.2.1.sale-from-insolvency-estate",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "sowie bei einem Verkauf aus einer Insolvenzmasse.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.SaleCase.route",
+            "GermanLegalLean.BGB.RestrictedSales.prohibitionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.prohibitedBuyersAreRestrictedToTheStatutoryProceduresAndRoles"
+          ],
+          "caseIds": [
+            "restricted-sale-insolvency"
+          ],
+          "premises": [
+            "Der Gegenstand gehört zur konkret bezeichneten Insolvenzmasse."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "451",
+      "xmlDocumentId": "BJNR001950896BJNE044402377",
+      "sha256": "b0e6c0c7e053d63174d2ae83f35d75a49a24d83a55676a9a1c431eea305fd07c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.451.1.1.affected-parties-consent-to-sale-and-transfer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Wirksamkeit eines dem § 450 zuwider erfolgten Kaufs und der Übertragung des gekauften Gegenstandes hängt von der Zustimmung der bei dem Verkauf als Schuldner, Eigentümer oder Gläubiger Beteiligten ab.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.Participant.scope",
+            "GermanLegalLean.BGB.RestrictedSales.Proceedings.allApprove",
+            "GermanLegalLean.BGB.RestrictedSales.Proceedings.transferBasis",
+            "GermanLegalLean.BGB.RestrictedSales.approvalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.purchaseAndConveyanceHaveSeparateApprovalsAndObjects"
+          ],
+          "caseIds": [
+            "restricted-sale-auction",
+            "restricted-sale-both",
+            "restricted-sale-foreign-transfer",
+            "restricted-sale-parties-open"
+          ],
+          "premises": [
+            "Vollständiger Beteiligtenkreis und voneinander unterscheidbare Zustimmungen zum Kauf und zur Übertragung."
+          ]
+        },
+        {
+          "id": "bgb.451.1.2.corresponding-approval-request",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Fordert der Käufer einen Beteiligten zur Erklärung über die Genehmigung auf, so findet § 177 Abs. 2 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.Participant.bridgedCall",
+            "GermanLegalLean.BGB.RestrictedSales.Participant.callReceived",
+            "GermanLegalLean.BGB.RestrictedSales.Participant.noReplyByDeadline",
+            "GermanLegalLean.BGB.RestrictedSales.Reply.replacedByCall",
+            "GermanLegalLean.BGB.RestrictedSales.Reply.effective",
+            "GermanLegalLean.BGB.RestrictedSales.approvalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.appropriateCallIndividuallyChangesRecipientsAndTriggersDeadline"
+          ],
+          "caseIds": [
+            "restricted-sale-before-call",
+            "restricted-sale-deadline-last",
+            "restricted-sale-deadline-passed",
+            "restricted-sale-wrong-recipient",
+            "restricted-sale-right-recipient"
+          ],
+          "premises": [
+            "Auffordernder Käufer, betroffener Beteiligter, fristgerechter Zugang und rechtliche Zuordnung eines früheren Empfängers für die Analogie."
+          ]
+        },
+        {
+          "id": "bgb.451.2.1.repeated-sale-costs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Wird infolge der Verweigerung der Genehmigung ein neuer Verkauf vorgenommen, so hat der frühere Käufer für die Kosten des neuen Verkaufs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.Participant.refusedBefore",
+            "GermanLegalLean.BGB.RestrictedSales.Resale.scope",
+            "GermanLegalLean.BGB.RestrictedSales.resaleRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.costsAndShortfallNeedResaleAfterEffectiveRefusal"
+          ],
+          "caseIds": [
+            "restricted-sale-resale",
+            "restricted-sale-earlier-resale",
+            "restricted-sale-same-tick",
+            "restricted-sale-higher-price",
+            "restricted-sale-deemed-refusal"
+          ],
+          "premises": [
+            "Neuer Verkauf derselben Sache infolge einer tatsächlich erklärten oder gesetzlich fingierten früheren Verweigerung."
+          ]
+        },
+        {
+          "id": "bgb.451.2.1.repeated-sale-shortfall",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "sowie für einen Mindererlös aufzukommen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RestrictedSales.Resale.scope",
+            "GermanLegalLean.BGB.RestrictedSales.Resale.shortfall",
+            "GermanLegalLean.BGB.RestrictedSales.resaleRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RestrictedSales.costsAndShortfallNeedResaleAfterEffectiveRefusal"
+          ],
+          "caseIds": [
+            "restricted-sale-resale",
+            "restricted-sale-earlier-resale",
+            "restricted-sale-higher-price",
+            "restricted-sale-deemed-refusal"
+          ],
+          "premises": [
+            "Zwei konkret und rechtlich einschlägig bestimmte vergleichbare Erlöse."
+          ]
+        }
+      ]
+    }
+  ]
+}

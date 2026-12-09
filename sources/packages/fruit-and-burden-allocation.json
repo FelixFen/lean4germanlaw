@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "fruit-and-burden-allocation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FruitAndBurdenAllocation",
+  "limits": [
+    "Die Zugehörigkeit zur Frucht-, Bezugs- und Lastenposition ist gegenstandsbezogen. Berechtigungen, Herausgabepflicht, Rechtsnatur einzelner wiederkehrender Beträge, Bewertungsmaßstäbe und vorrangige Sonderregeln werden aus festgestellten Fallbefunden übernommen.",
+    "Rechtlich bestimmte, widerspruchsfreie Zeitgrenzen: Beginn eingeschlossen, erste Marke außerhalb ausgeschlossen. Die Auswertung eines Zeitanteils verwendet einen festgestellten, endlichen Bezugszeitraum mit gleich gewichteten Recheneinheiten. Der Bruch verwendet die konkret angegebene Einheit und wird weder gerundet noch kaufmännisch umgerechnet. Bei bekanntem Zeitraum ohne Gesamtbetrag ist der reine Zeitanteil berechenbar.",
+    "Die Gewinnungskosten betreffen nachgewiesenen ordnungsmäßigen Aufwand und den Wert derselben Früchte. Der positive Anspruch kann bei offenem Betrag dem Grunde und der gesetzlichen Obergrenze nach ausgewiesen werden."
+  ],
+  "sections": [
+    {
+      "paragraph": "101",
+      "xmlDocumentId": "BJNR001950896BJNE009202377",
+      "sha256": "4c537af4e4200cd5d095913c42f94fc0410ead9cba25e5b15b5d14ddfd277268",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.101.1.time-limited-fruit-entitlement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist jemand berechtigt, die Früchte einer Sache oder eines Rechts bis zu einer bestimmten Zeit oder von einer bestimmten Zeit an zu beziehen, so gebühren ihm, sofern nicht ein anderes bestimmt ist:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.FruitCase.scope",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.Window.limited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.singleReturnUsesMaturityAndOtherRuleCanOverride",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.unknownAndDisputedBoundariesStayVisible"
+          ],
+          "caseIds": [
+            "fba-crop",
+            "fba-nonrecurring",
+            "fba-special-fruit-rule",
+            "fba-special-fruit-rule-open",
+            "fba-interest-start-open",
+            "fba-inconsistent-time"
+          ],
+          "premises": [
+            "Bezugsperson, bezogene Frucht und Rechtsgrund stehen fest. Zeitgrenzen und die für diesen Gegenstand vorrangige andere Zuteilung sind eigenständige Prämissen."
+          ]
+        },
+        {
+          "id": "bgb.101.1.1.material-fruit-at-severance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die in § 99 Abs. 1 bezeichneten Erzeugnisse und Bestandteile, auch wenn er sie als Früchte eines Rechts zu beziehen hat, insoweit, als sie während der Dauer der Berechtigung von der Sache getrennt werden,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.FruitCase.material",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.fruitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.physicalRightFruitFollowsSeveranceDespiteLaterMaturity"
+          ],
+          "caseIds": [
+            "fba-crop",
+            "fba-crop-by-right",
+            "fba-crop-too-late",
+            "fba-crop-time-open",
+            "fba-inconsistent-crop-time"
+          ],
+          "premises": [
+            "Bei Sachfrüchten werden die formalen §-99-Alternativen verwendet. Beim Bezug kraft eines Rechts ist zusätzlich der sachliche Bezug zur zugrunde liegenden Sache als §-99-Abs.-1-Erzeugnis oder Bestandteil festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.101.1.2.other-fruit-at-due-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "andere Früchte insoweit, als sie während der Dauer der Berechtigung fällig werden;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.LegalTime.inWindow",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.fruitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.singleReturnUsesMaturityAndOtherRuleCanOverride"
+          ],
+          "caseIds": [
+            "fba-nonrecurring",
+            "fba-nonrecurring-before",
+            "fba-special-fruit-rule-open"
+          ],
+          "premises": [
+            "Rechtliche Fälligkeit der konkret bezeichneten anderen Frucht, keine Sachfrucht und kein gesetzlicher Zeitanteil wegen regelmäßig wiederkehrender Leistung."
+          ]
+        },
+        {
+          "id": "bgb.101.1.2.recurring-fruit-pro-rata",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "bestehen jedoch die Früchte in der Vergütung für die Überlassung des Gebrauchs oder des Fruchtgenusses, in Zinsen, Gewinnanteilen oder anderen regelmäßig wiederkehrenden Erträgen, so gebührt dem Berechtigten ein der Dauer seiner Berechtigung entsprechender Teil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.FruitKind.isRecurring",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.Window.share",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.fruitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.recurringFruitDividesByTimeInsteadOfMaturity",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.unknownAndDisputedBoundariesStayVisible"
+          ],
+          "caseIds": [
+            "fba-interest",
+            "fba-interest-only-share",
+            "fba-interest-period-open",
+            "fba-interest-start-open",
+            "fba-inconsistent-time"
+          ],
+          "premises": [
+            "Gesetzlich bezeichnete Ertragskategorie, voller Bezugszeitraum und rechtlich gleich gewichtete Recheneinheiten müssen festgestellt sein. Bei bekanntem Gesamtbetrag und Einheit wird der Betrag als exakter Bruch ausgegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "102",
+      "xmlDocumentId": "BJNR001950896BJNE009302377",
+      "sha256": "c31123355c5dcee2997e23d02dafa7faeef1d882bb55c710cc617a2ba7e54ec4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.102.1.expense-reimbursement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Herausgabe von Früchten verpflichtet ist, kann Ersatz der auf die Gewinnung der Früchte verwendeten Kosten insoweit verlangen, als sie einer ordnungsmäßigen Wirtschaft entsprechen und den Wert der Früchte nicht übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.CostCase.cap",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.positiveAmount",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.costRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.expenseCapNoHigherThanCostOrValue",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.reimbursementNeedsSurrenderAndProperCosts"
+          ],
+          "caseIds": [
+            "fba-expense-capped",
+            "fba-expense-below-cap",
+            "fba-expense-amount-open",
+            "fba-expense-not-proper",
+            "fba-expense-duty-open"
+          ],
+          "premises": [
+            "Herausgabepflicht, Gewinnungszusammenhang und ordnungsmäßiger Kostenumfang für genau die Früchte. Bei zwei bezifferten Werten gleicher Einheit ist der jeweils kleinere Wert die Obergrenze."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "103",
+      "xmlDocumentId": "BJNR001950896BJNE009402377",
+      "sha256": "5c644217ba5d01d7e8e2afe1965feacaf14d00736a6b601398ad09066887a9af",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.103.1.time-limited-burden",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer verpflichtet ist, die Lasten einer Sache oder eines Rechts bis zu einer bestimmten Zeit oder von einer bestimmten Zeit an zu tragen, hat, sofern nicht ein anderes bestimmt ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.BurdenCase.scope",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.Window.limited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.recurringBurdenAndSingleBurdenUseDifferentTimes"
+          ],
+          "caseIds": [
+            "fba-recurring-burden",
+            "fba-burden-last-day",
+            "fba-burden-after",
+            "fba-burden-special"
+          ],
+          "premises": [
+            "Last gerade dieser Sache oder dieses Rechts, rechtlich festgestellte Verpflichtung und mögliche anderweitige Bestimmung zur Zuordnung."
+          ]
+        },
+        {
+          "id": "bgb.103.1.recurring-burden-pro-rata",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die regelmäßig wiederkehrenden Lasten nach dem Verhältnis der Dauer seiner Verpflichtung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.Window.share",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.burdenRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.recurringBurdenAndSingleBurdenUseDifferentTimes"
+          ],
+          "caseIds": [
+            "fba-recurring-burden",
+            "fba-burden-special"
+          ],
+          "premises": [
+            "Regelmäßige Wiederkehr und rechtlich maßgebender Gesamtbezugszeitraum mit gleich gewichteten Zeiteinheiten. Der Entrichtungszeitpunkt spielt im Quotenpfad keine Rolle."
+          ]
+        },
+        {
+          "id": "bgb.103.1.other-burden-at-time-payable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "andere Lasten insoweit zu tragen, als sie während der Dauer seiner Verpflichtung zu entrichten sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.LegalTime.inWindow",
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.burdenRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FruitAndBurdenAllocation.recurringBurdenAndSingleBurdenUseDifferentTimes"
+          ],
+          "caseIds": [
+            "fba-burden-last-day",
+            "fba-burden-after",
+            "fba-burden-special"
+          ],
+          "premises": [
+            "Rechtlich bestimmter Entrichtungszeitpunkt der konkreten nicht regelmäßig wiederkehrenden Last."
+          ]
+        }
+      ]
+    }
+  ]
+}

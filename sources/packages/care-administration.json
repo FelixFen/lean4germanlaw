@@ -1,0 +1,1206 @@
+{
+  "schemaVersion": 1,
+  "id": "care-administration",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CareAdministration",
+  "limits": [
+    "Der Pin enthält §§ 1638 bis 1646 als neun operative Vorschriften. §§ 1636 und 1637 fehlen. Zusätzliche Abschnittsfußnoten sind im XML für diesen Bereich nicht enthalten.",
+    "Ausgangsvermögen, Surrogat, Verwaltungsanweisung, ausgeschlossener Elternteil und eingesetzter Pfleger beziehen sich auf einen bestimmten Vermögensgegenstand. Bei einem Ausschluss eines Elternteils werden passende Surrogate im Modell der gleichen Verwaltungszuordnung unterstellt. Bestellung und allgemeine Vertretungsbefugnis sind eigenständig rechtlich festgestellt.",
+    "Zulässige Form, einschlägige Verwaltungsbindung, Kindeswohl, erhebliche Gefährdung, wirtschaftliche Bedeutung, entgegenstehender Erwerbszweck und Betragsbewertung werden als rechtlich eingeordnete Belege behandelt. Die gesetzliche Grenze in § 1640 beträgt exakt 15.000 Euro pro Erwerb. Sonstige wirtschaftliche Bewertungen sind Fallprämissen.",
+    "Die formalisierten Wirkungen betreffen das individuell bezeichnete Rechtsgeschäft oder den betrachteten Erwerb. Verpflichtungsgeschäft, Verfügung, kindesrechtliche Vertretung, Genehmigung und dinglicher Rechtserwerb werden getrennt geprüft.",
+    "Die Anschlüsse §§ 1809, 1837 Absatz 2, 1848, 1849 Absatz 1, §§ 1850 bis 1858 und § 1860 Absatz 2 werden anhand derselben archivierten BGB-Fassung typisiert. Die Voraussetzungen einzelner Betreuungsgerichtsgründe werden rechtlich vorgeprüft eingespeist. Genehmigungsfreiheit im einen Zweig setzt einen eigenständigen anderen Zweig nicht außer Kraft. § 1644 Absatz 3 verweist nur bis § 1856 Absatz 2 und enthält eine eigenständige Volljährigkeitsregel.",
+    "Der gesetzlich bemessene letzte Mitteilungszeitpunkt, Volljährigkeit, gerichtliche Rechtskraft, wirksamer gerichtlicher Empfänger und rechtlich wirksame eigene Genehmigung werden als Zeitbefunde verarbeitet. Ungeklärte Reihenfolgen innerhalb einer Zeitmarke bleiben offen. Verfahrens- und Fristenberechnung jenseits der geprüften abstrakten Ereignisrelation bleibt extern.",
+    "Die Beispiele sind synthetisch. Investmentauswahl, Vermögensbewertung, Fristberechnung sowie materiell-rechtliche Vollständigkeit und Gesamtwirksamkeit des Geschäfts werden eigenständig geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "1638",
+      "xmlDocumentId": "BJNR001950896BJNE161503360",
+      "sha256": "11bc804319326290d0e51f7db63e8f385e68e81057af0a24b7b1fead8eb99926",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1638.1.1.excluded-parent-administration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Erblasser durch letztwillige Verfügung, der Zuwendende bei der Zuwendung bestimmt hat, dass die Eltern das Vermögen nicht verwalten sollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.qualifyingAcquisitionAndDirection",
+            "GermanLegalLean.BGB.CareAdministration.parentsCannotAdministerAsset",
+            "GermanLegalLean.BGB.CareAdministration.designatedCustodianAdministers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.administrationCases"
+          ],
+          "caseIds": [
+            "VERM-EXCLUSION",
+            "VERM-SURROGATE-OTHER",
+            "VERM-SOLE-PARENT"
+          ],
+          "premises": [
+            "Betroffener Erwerb von Todes wegen oder unentgeltliche Zuwendung, Einspeisungsform, Bestimmung beider Eltern und Vermögenszuordnung sind festgestellt. Eine Bestellung nach § 1809 bleibt ein getrenntes tatsächliches Rechtsereignis."
+          ]
+        },
+        {
+          "id": "bgb.1638.2.1.surrogate-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder durch ein Rechtsgeschäft erwirbt, das sich auf das Vermögen bezieht, können die Eltern gleichfalls nicht verwalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.linkQualifies",
+            "GermanLegalLean.BGB.CareAdministration.parentsCannotAdministerSurrogate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.administrationCases"
+          ],
+          "caseIds": [
+            "VERM-SURROGATE-RIGHT",
+            "VERM-SURROGATE-LOSS",
+            "VERM-SURROGATE-TRANSACTION",
+            "VERM-SURROGATE-OTHER"
+          ],
+          "premises": [
+            "Der Folgeerwerb beruht auf einem Recht des Ausgangsvermögens, Ersatz für Zerstörung, Beschädigung oder Entziehung oder einem darauf bezogenen Rechtsgeschäft."
+          ]
+        },
+        {
+          "id": "bgb.1638.3.1.other-parent-administers",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass ein Elternteil das Vermögen nicht verwalten soll, so verwaltet es der andere Elternteil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.otherParentAdministers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.administrationCases"
+          ],
+          "caseIds": [
+            "VERM-SOLE-PARENT"
+          ],
+          "premises": [
+            "Ausschluss eines bestimmten Elternteils und rechtliche Zuständigkeit des anderen werden dem konkreten Vermögen zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1638.3.2.other-parent-represents",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Insoweit vertritt dieser das Kind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.otherParentRepresents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.administrationCases"
+          ],
+          "caseIds": [
+            "VERM-SOLE-PARENT"
+          ],
+          "premises": [
+            "Vertretung wird auf denselben sachlichen Umfang wie die Verwaltung durch den anderen Elternteil bezogen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1639",
+      "xmlDocumentId": "BJNR001950896BJNE161604360",
+      "sha256": "204c88602ee8e201c03cec7142012769dbae2774035abd5b5af65e5a42a016d8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1639.1.1.follow-disposition-directions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "haben die Eltern nach den Anordnungen zu verwalten, die durch letztwillige Verfügung oder bei der Zuwendung getroffen worden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.validManagementInstruction",
+            "GermanLegalLean.BGB.CareAdministration.dutyToFollowInstructions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.donorDirectionCases"
+          ],
+          "caseIds": [
+            "VERM-DIRECTION-BINDING",
+            "VERM-DIRECTION-DONOR-YES",
+            "VERM-DIRECTION-TESTAMENT-DANGER"
+          ],
+          "premises": [
+            "Die einschlägige Verwaltungszuständigkeit und formgerecht wirksame Anordnung sind festgestellt. Aufhebung oder Abweichung werden selbstständig geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1639.2.1.dispensation-for-danger",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1837 Absatz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.courtMaySetAsideInstruction",
+            "GermanLegalLean.BGB.CareAdministration.validCourtInstructionDeviation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.donorDirectionCases"
+          ],
+          "caseIds": [
+            "VERM-DIRECTION-TESTAMENT-DANGER",
+            "VERM-DIRECTION-DANGER-DOES-NOT-SUFFICE"
+          ],
+          "premises": [
+            "Entsprechend § 1837 Absatz 2 Satz 1 ist erhebliche Vermögensgefährdung bei Befolgung rechtlich festgestellt. Der Zustimmungsvorbehalt eines lebenden Zuwendenden ist gesondert."
+          ]
+        },
+        {
+          "id": "bgb.1639.2.1.living-donor-consent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1837 Absatz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.livingDonorContext",
+            "GermanLegalLean.BGB.CareAdministration.donorPermitsDeviation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.donorDirectionCases"
+          ],
+          "caseIds": [
+            "VERM-DIRECTION-BINDING",
+            "VERM-DIRECTION-DONOR-YES"
+          ],
+          "premises": [
+            "Entsprechend § 1837 Absatz 2 Satz 2 verlangt und trägt der Wille des lebenden Zuwendenden die konkret beabsichtigte Abweichung. Wirksame Zustimmung wird mit ihrer Zeit eingegeben."
+          ]
+        },
+        {
+          "id": "bgb.1639.2.1.court-replacement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1837 Absatz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.courtMayReplaceDonorConsent",
+            "GermanLegalLean.BGB.CareAdministration.validCourtInstructionDeviation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.donorDirectionCases"
+          ],
+          "caseIds": [
+            "VERM-DIRECTION-COURT-SUBSTITUTES",
+            "VERM-DIRECTION-DANGER-DOES-NOT-SUFFICE"
+          ],
+          "premises": [
+            "Entsprechend § 1837 Absatz 2 Satz 3 sind dauernde Erklärungshinderung oder dauerhaft unbekannter Aufenthalt sowie erhebliche Gefährdung zu belegen. Die Ersetzungsentscheidung ist ein eigener zeitlicher Befund."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1640",
+      "xmlDocumentId": "BJNR001950896BJNE161704377",
+      "sha256": "a90478d593e36158535fb3e1d2ce6b591ba765dbfadf1ea3335314240731cfbc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1640.1.1.estate-inventory",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Verzeichnis mit der Versicherung der Richtigkeit und Vollständigkeit zu versehen und dem Familiengericht einzureichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.kindRequiresInventory",
+            "GermanLegalLean.BGB.CareAdministration.inventoryRequired",
+            "GermanLegalLean.BGB.CareAdministration.inventoryFormAndContent",
+            "GermanLegalLean.BGB.CareAdministration.inventoryComplied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-ESTATE",
+            "VERM-INVENTORY-INSUFFICIENT",
+            "VERM-INVENTORY-VALUE-OPEN"
+          ],
+          "premises": [
+            "Vermögenserwerb von Todes wegen liegt im elterlichen Verwaltungsbereich. Verzeichnung, Versicherung über Richtigkeit und Vollständigkeit und Einreichung werden eigenständig festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1640.1.2.other-inventory",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "sowie für Abfindungen, die anstelle von Unterhalt gewährt werden, und unentgeltliche Zuwendungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.kindRequiresInventory",
+            "GermanLegalLean.BGB.CareAdministration.inventoryRequired",
+            "GermanLegalLean.BGB.CareAdministration.inventoryBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-OTHER-DEATH",
+            "VERM-INVENTORY-MAINTENANCE",
+            "VERM-INVENTORY-GRATUITOUS"
+          ],
+          "premises": [
+            "Sonstiger Erwerb anlässlich eines Sterbefalls, Unterhaltsabfindung oder unentgeltliche Zuwendung sind getrennte gesetzliche Erwerbsgründe."
+          ]
+        },
+        {
+          "id": "bgb.1640.1.3.household-total-value",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Bei Haushaltsgegenständen genügt die Angabe des Gesamtwerts.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryFormAndContent",
+            "GermanLegalLean.BGB.CareAdministration.inventoryComplied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-ESTATE",
+            "VERM-INVENTORY-INSUFFICIENT"
+          ],
+          "premises": [
+            "Ob Haushaltsgegenstände erfasst sind und ihr Gesamtwert angegeben ist, wird ausdrücklich geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1640.2.1.inventory-exceptions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 1 gilt nicht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryExceptions",
+            "GermanLegalLean.BGB.CareAdministration.inventoryRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-THRESHOLD",
+            "VERM-INVENTORY-DIRECTION",
+            "VERM-INVENTORY-VALUE-OPEN"
+          ],
+          "premises": [
+            "Wertgrenze und wirksame abweichende Anordnung werden unabhängig voneinander bewertet."
+          ]
+        },
+        {
+          "id": "bgb.1640.2.1.1.threshold-15000",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn der Wert eines Vermögenserwerbs 15.000 Euro nicht übersteigt oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.valueAtMostFifteenThousand",
+            "GermanLegalLean.BGB.CareAdministration.inventoryRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-THRESHOLD",
+            "VERM-INVENTORY-VALUE-OPEN"
+          ],
+          "premises": [
+            "Der rechtlich bestimmte Wert des ganzen Erwerbs wird in Eurocent verglichen. 15.000 Euro sind von der Ausnahme umfasst."
+          ]
+        },
+        {
+          "id": "bgb.1640.2.1.2.contrary-donor-direction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "soweit der Erblasser durch letztwillige Verfügung oder der Zuwendende bei der Zuwendung eine abweichende Anordnung getroffen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryExceptions",
+            "GermanLegalLean.BGB.CareAdministration.inventoryRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-DIRECTION"
+          ],
+          "premises": [
+            "Die abweichende Anordnung ist vom richtigen Urheber formgerecht und zum einschlägigen Zeitpunkt erlassen und erfasst den betrachteten Teil."
+          ]
+        },
+        {
+          "id": "bgb.1640.3.1.court-inventory-order",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann das Familiengericht anordnen, dass das Verzeichnis durch eine zuständige Behörde oder einen zuständigen Beamten oder Notar aufgenommen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.missingOrInadequateInventory",
+            "GermanLegalLean.BGB.CareAdministration.assignedInventoryRecorder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.inventoryThresholdAndFormCases"
+          ],
+          "caseIds": [
+            "VERM-INVENTORY-MISSING",
+            "VERM-INVENTORY-INSUFFICIENT",
+            "VERM-INVENTORY-THRESHOLD"
+          ],
+          "premises": [
+            "Geschuldete überfällige Einreichung fehlt oder eingereichtes Verzeichnis ist ungenügend. Das gerichtliche Können und die tatsächlich wirksame Bestellung einer zuständigen Stelle werden getrennt ausgewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1641",
+      "xmlDocumentId": "BJNR001950896BJNE161802377",
+      "sha256": "e402e74a98fd448a669140d2b84e69dd18b3085855792cccf50ded867ae0152c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1641.1.gift-ban",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eltern können nicht in Vertretung des Kindes Schenkungen machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.representativeGiftOfChild",
+            "GermanLegalLean.BGB.CareAdministration.statutorilyBarredGift"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.permissionAndInvestmentCases"
+          ],
+          "caseIds": [
+            "VERM-GIFT-BAR",
+            "VERM-GIFT-MORAL",
+            "VERM-ORDINARY-HANDING-OVER"
+          ],
+          "premises": [
+            "Das Geschäft ist konkret als Schenkung in Vertretung des Kindes eingeordnet. Gewöhnliche Überlassung und Annahme eines Geschenks sind eigene Kategorien."
+          ]
+        },
+        {
+          "id": "bgb.1641.2.duty-or-decency-gift",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "durch die einer sittlichen Pflicht oder einer auf den Anstand zu nehmenden Rücksicht entsprochen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.giftException",
+            "GermanLegalLean.BGB.CareAdministration.giftNotBarredBy1641"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.permissionAndInvestmentCases"
+          ],
+          "caseIds": [
+            "VERM-GIFT-MORAL",
+            "VERM-GIFT-DECENCY"
+          ],
+          "premises": [
+            "Sittliche Pflicht und Rücksicht des Anstands bleiben getrennt fachlich beurteilte Ausnahmegründe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1642",
+      "xmlDocumentId": "BJNR001950896BJNE161902377",
+      "sha256": "448562725c2d76f6af1ac84c51cd21cec4a38d5034c5e7f43a2c7c0ddcd79055",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1642.1.economic-investment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das ihrer Verwaltung unterliegende Geld des Kindes nach den Grundsätzen einer wirtschaftlichen Vermögensverwaltung anzulegen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.mustInvestMoney",
+            "GermanLegalLean.BGB.CareAdministration.moneyBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.permissionAndInvestmentCases"
+          ],
+          "caseIds": [
+            "VERM-MONEY-INVESTMENT"
+          ],
+          "premises": [
+            "Kindesgeld und Zugehörigkeit zur elterlichen Verwaltung sind für den Betragsteil festgestellt. Tatsächliche Wirtschaftlichkeit wird als rechtliche Beurteilung angegeben."
+          ]
+        },
+        {
+          "id": "bgb.1642.1.held-for-expenses",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit es nicht zur Bestreitung von Ausgaben bereitzuhalten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.heldForExpenses",
+            "GermanLegalLean.BGB.CareAdministration.mustInvestMoney"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.permissionAndInvestmentCases"
+          ],
+          "caseIds": [
+            "VERM-MONEY-EXPENSES"
+          ],
+          "premises": [
+            "Der konkret betrachtete Teil des Kindesvermögens ist nach Beurteilung für Ausgaben bereitzuhalten."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1643",
+      "xmlDocumentId": "BJNR001950896BJNE162004360",
+      "sha256": "6df6f4bac93244ece2be9f3b73c2a1d6dd9ad4a5ea4f031ece39796b20da1459",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1643.1.1.parental-court-approval",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eltern bedürfen der Genehmigung des Familiengerichts in den Fällen, in denen ein Betreuer nach den §§ 1850 bis 1854 der Genehmigung des Betreuungsgerichts bedarf, soweit sich nicht aus den Absätzen 2 bis 5 etwas anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.approvalRequired",
+            "GermanLegalLean.BGB.CareAdministration.assess1854Ground"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases",
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-REAL-ESTATE",
+            "VERM-APPROVAL-CHARGE-OTHER-GROUND",
+            "VERM-APPROVAL-OTHER-UNEXEMPT",
+            "VERM-APPROVAL-LONG-CONTRACT"
+          ],
+          "premises": [
+            "Die tatsächliche elterliche Vertretung und Fallqualifikation nach den §§ 1850 bis 1854 werden einzeln eingegeben. Abweichungen nach § 1643 Absatz 2 bis 5 werden erst im jeweiligen Grund bewertet."
+          ]
+        },
+        {
+          "id": "bgb.1643.2.1.land-charge-exception",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nicht genehmigungsbedürftig gemäß § 1850 sind Verfügungen über Grundpfandrechte sowie Verpflichtungen zu einer solchen Verfügung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.groundChargeException",
+            "GermanLegalLean.BGB.CareAdministration.approvalRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-CHARGE-COMMITMENT",
+            "VERM-APPROVAL-CHARGE-DISPOSAL",
+            "VERM-APPROVAL-CHARGE-OTHER-GROUND"
+          ],
+          "premises": [
+            "Die Verfügung über ein Grundpfandrecht oder die Verpflichtung genau hierzu sind in dieser Rechtsfrage festgestellt. Andere Genehmigungsgründe bleiben eigenes Prüfthema."
+          ]
+        },
+        {
+          "id": "bgb.1643.3.1.successive-calling",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist die Genehmigung abweichend von § 1851 Nummer 1 nur dann erforderlich, wenn der Elternteil neben dem Kind berufen war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.successiveCallingException",
+            "GermanLegalLean.BGB.CareAdministration.approvalRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-SUCCESSIVE",
+            "VERM-APPROVAL-CALLED-ALONGSIDE"
+          ],
+          "premises": [
+            "Gegenstand ist eine Ausschlagung der Erbschaft oder des Vermächtnisses des Kindes. Anfall erst durch Ausschlagung des allein oder gemeinsam vertretenden Elternteils und seine Nebenberufung werden getrennt bewertet."
+          ]
+        },
+        {
+          "id": "bgb.1643.3.2.partition-and-exit",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein Auseinandersetzungsvertrag und eine Vereinbarung, mit der das Kind aus einer Erbengemeinschaft ausscheidet, bedarf keiner Genehmigung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.estatePartitionException",
+            "GermanLegalLean.BGB.CareAdministration.approvalRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-PARTITION",
+            "VERM-APPROVAL-COMMUNITY-EXIT"
+          ],
+          "premises": [
+            "Gerade der Auseinandersetzungsvertrag oder die Vereinbarung über Ausscheiden wird als Rechtsgeschäft bewertet. Eigenständige Verfügungen oder Verpflichtungen bleiben getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1643.4.1.recurring-contract-after-majority",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn das Vertragsverhältnis länger als ein Jahr nach dem Eintritt der Volljährigkeit des Kindes fortdauern soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.withinExtendedRecurringDuration",
+            "GermanLegalLean.BGB.CareAdministration.approvalForParentRecurringContract"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-LONG-CONTRACT",
+            "VERM-APPROVAL-ONE-YEAR",
+            "VERM-APPROVAL-TERMINATION-DISADVANTAGE"
+          ],
+          "premises": [
+            "Wiederkehrende Leistungen und rechtlich bemessene Fortdauer von mehr als einem Jahr ab Volljährigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1643.4.2.recurring-exceptions",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine Genehmigung ist nicht erforderlich, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.recurringExceptions",
+            "GermanLegalLean.BGB.CareAdministration.approvalForParentRecurringContract"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-TRAINING",
+            "VERM-APPROVAL-SMALL",
+            "VERM-APPROVAL-TERMINABLE"
+          ],
+          "premises": [
+            "Die drei Ausnahmen wirken jeweils für sich auf den Dauerschuldverhältnis-Zweig."
+          ]
+        },
+        {
+          "id": "bgb.1643.4.2.1.training-service-employment",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "es sich um einen Ausbildungs-, Dienst- oder Arbeitsvertrag handelt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.trainingOrWorkException",
+            "GermanLegalLean.BGB.CareAdministration.recurringExceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-TRAINING"
+          ],
+          "premises": [
+            "Eine der drei Vertragskategorien ist rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1643.4.2.2.little-economic-significance",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Vertrag geringe wirtschaftliche Bedeutung für das Kind hat oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.recurringExceptions",
+            "GermanLegalLean.BGB.CareAdministration.approvalForParentRecurringContract"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-SMALL"
+          ],
+          "premises": [
+            "Geringe wirtschaftliche Bedeutung ist für das konkret betroffene Kind rechtlich beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1643.4.2.3.termination-by-nineteen",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "spätestens zum Ablauf des 19. Lebensjahres ohne eigene Nachteile gekündigt werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.favorableTermination",
+            "GermanLegalLean.BGB.CareAdministration.recurringExceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-TERMINABLE",
+            "VERM-APPROVAL-TERMINATION-DISADVANTAGE"
+          ],
+          "premises": [
+            "Kündigungsbefugnis nach Volljährigkeit, Ende des 19. Lebensjahres und Nachteilfreiheit sind unabhängige Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1643.4.3.no-1853-second-category",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "§ 1853 Satz 1 Nummer 2 ist nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.approvalRequired",
+            "GermanLegalLean.BGB.CareAdministration.approvalBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-LEASE-EXCLUDED"
+          ],
+          "premises": [
+            "Der auf gewerblichen, land- oder forstwirtschaftlichen Betrieb bezogene Pachtfall nach § 1853 Satz 1 Nummer 2 ist vom Einzelverweis ausgenommen."
+          ]
+        },
+        {
+          "id": "bgb.1643.5.1.no-1854-six-to-eight",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1854 Nummer 6 bis 8 ist nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.approvalRequired",
+            "GermanLegalLean.BGB.CareAdministration.approvalBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-OTHER-EXCLUDED"
+          ],
+          "premises": [
+            "Vergleich oder Schiedsvereinbarung, Sicherheit und unentgeltliche Zuwendung sind in den bezeichneten § 1854 Nummern 6 bis 8 typisierte externe Fallgruppen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1644",
+      "xmlDocumentId": "BJNR001950896BJNE162104360",
+      "sha256": "995f89dbdbb00c39da815fe74bdfdd2a22a72f8b852174022e83c769f9fa7c75",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1644.1.1.court-approves-if-welfare-compatible",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn das Rechtsgeschäft dem Wohl des Kindes unter Berücksichtigung der Grundsätze einer wirtschaftlichen Vermögensverwaltung nicht widerspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.determineCourtApprovalDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.recurrenceAndWelfareCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-REAL-ESTATE",
+            "VERM-APPROVAL-WELFARE-OPEN"
+          ],
+          "premises": [
+            "Genehmigungsbedürftiges konkretes Geschäft und rechtlich geprüfter Maßstab wirtschaftlicher Vermögensverwaltung im Kindeswohl sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1644.2.1.court-dispensation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1860 Absatz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.courtMayGrantExemption",
+            "GermanLegalLean.BGB.CareAdministration.exemptionActuallyApplies",
+            "GermanLegalLean.BGB.CareAdministration.relevant1854Exemption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.approvalReferralCases"
+          ],
+          "caseIds": [
+            "VERM-APPROVAL-CREDIT-RELIEF",
+            "VERM-APPROVAL-OTHER-UNEXEMPT"
+          ],
+          "premises": [
+            "Der Verweis bezieht sich auf §§ 1848, 1849 Absatz 1 Satz 1 Nummer 1 und 2 und Satz 2 sowie § 1854 Nummer 2 bis 5. Antrag sowie betriebliche Verbindung oder besondere Verwaltungsgründe betreffen das gerichtliche Können. Wirksame Befreiung und konkreter Umfang sind hiervon getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.court-approval-recipient",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.priorApprovalEffective",
+            "GermanLegalLean.BGB.CareAdministration.courtDecisionApplicable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.contractApprovalChronologyCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-PRIOR",
+            "VERM-HISTORY-COMMUNICATED"
+          ],
+          "premises": [
+            "Entsprechend § 1855 ist die wirksame gerichtliche Erklärung gegenüber den Eltern von der Mitteilung an andere Personen getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.deferred-contract-approval",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.lackedPriorApproval",
+            "GermanLegalLean.BGB.CareAdministration.contractPendingApproval",
+            "GermanLegalLean.BGB.CareAdministration.contractApprovedAfterward"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.contractApprovalChronologyCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-PENDING",
+            "VERM-HISTORY-COMMUNICATED",
+            "VERM-HISTORY-ADULT"
+          ],
+          "premises": [
+            "Entsprechend § 1856 Absatz 1 hängt ein Vertrag in diesem Ausschnitt ohne vorgängige Genehmigung von nachträglicher Genehmigung ab."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.communication-of-decision",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.communicatedDecision",
+            "GermanLegalLean.BGB.CareAdministration.approvalCommunicatedBeforeRequest",
+            "GermanLegalLean.BGB.CareAdministration.courtApprovalCommunicatedInTime",
+            "GermanLegalLean.BGB.CareAdministration.refusalCommunicated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.contractApprovalChronologyCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-PENDING",
+            "VERM-HISTORY-COMMUNICATED",
+            "VERM-HISTORY-REFUSED",
+            "VERM-HISTORY-REQUEST-AFTER-NOTICE"
+          ],
+          "premises": [
+            "Entsprechend § 1856 Absatz 1 Satz 2 ergeht eine wirksam gewordene Entscheidung vor der Mitteilung der Eltern an den anderen Teil. Wirksamkeit der Mitteilung ist externe Feststellung."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.second-month-period",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.applicableNoticePeriod",
+            "GermanLegalLean.BGB.CareAdministration.approvalNoticeByPeriodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.contractApprovalChronologyCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-LATE-NOTICE",
+            "VERM-HISTORY-LAST-DAY",
+            "VERM-HISTORY-REQUEST-AFTER-NOTICE"
+          ],
+          "premises": [
+            "Entsprechend § 1856 Absatz 2 Satz 1 sind Empfang der Aufforderung und rechtlich bestimmtes Ende des zweiten Monats nach ihrem Eingang getrennt zeitlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.fictional-refusal",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.refusalBySilenceAfterDemand",
+            "GermanLegalLean.BGB.CareAdministration.adultApprovalByPeriodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.contractApprovalChronologyCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-LATE-NOTICE",
+            "VERM-HISTORY-LAST-DAY",
+            "VERM-HISTORY-REQUEST-AFTER-NOTICE",
+            "VERM-HISTORY-ADULT-BEFORE-DEADLINE",
+            "VERM-HISTORY-ADULT-AFTER-DEADLINE"
+          ],
+          "premises": [
+            "Entsprechend § 1856 Absatz 2 Satz 2 werden Ablauf und das Ausbleiben einer rechtzeitigen Genehmigung in der gesetzlich maßgeblichen Form geprüft. Auch eine vor Fristablauf im Übrigen wirksame eigene Genehmigung nach Volljährigkeit kann die Fiktion ausschließen. Fehlende Daten genügen nicht zur Feststellung der Fiktion."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.withdrawal-misstatement",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.mayWithdrawForFalseAssertion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-WITHDRAWAL",
+            "VERM-HISTORY-KNOWLEDGE",
+            "VERM-HISTORY-COMMUNICATED"
+          ],
+          "premises": [
+            "Entsprechend § 1857 sind wahrheitswidrige Genehmigungsbehauptung sowie damalige Nichtkenntnis und bisher ausgebliebene wirksame Mitteilung belegt."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.unilateral-absence-of-approval",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.unilateralInvalidWithoutCourt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-UNILATERAL"
+          ],
+          "premises": [
+            "Entsprechend § 1858 Absatz 1 betrifft diese Unwirksamkeit ein einseitiges Rechtsgeschäft ohne erforderliche Genehmigung außerhalb des eigenständigen Gericht-/Behördenwegs."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.unilateral-rejection",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.rejectedUnilateralDespiteApproval"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-UNILATERAL-REJECTED",
+            "VERM-HISTORY-UNILATERAL-NOT-REJECTED"
+          ],
+          "premises": [
+            "Entsprechend § 1858 Absatz 2 sind vorherige Genehmigung, fehlende Vorlage, ausdrückliche Ursächlichkeit und unverzügliche Zurückweisung jeweils festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.unilateral-to-court-or-authority",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.authorityActWaitsForApproval",
+            "GermanLegalLean.BGB.CareAdministration.authorityActApproved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-AUTHORITY-PENDING",
+            "VERM-HISTORY-AUTHORITY-FINAL"
+          ],
+          "premises": [
+            "Entsprechend § 1858 Absatz 3 Satz 1 ist das einseitige Rechtsgeschäft gegenüber einem Gericht oder einer Behörde abgegeben."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.effect-from-final-order",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.authorityActApproved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-AUTHORITY-PENDING",
+            "VERM-HISTORY-AUTHORITY-FINAL"
+          ],
+          "premises": [
+            "Entsprechend § 1858 Absatz 3 Satz 2 müssen Erteilung der Genehmigung sowie Eintritt der Rechtskraft zeitlich vorliegen."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.suspension-until-final-decision",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.statutoryPeriodSuspended"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-AUTHORITY-PENDING",
+            "VERM-HISTORY-AUTHORITY-FINAL"
+          ],
+          "premises": [
+            "Entsprechend § 1858 Absatz 3 Satz 3 und 4 wird das fortbestehende Verfahren bis zur maßgeblichen Rechtskraft geprüft. Die Dauer und die neue Frist werden nicht selbst berechnet."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.1.court-communicates-final-decision",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Erteilung der Genehmigung gelten die §§ 1855 bis 1856 Absatz 2 sowie die §§ 1857 und 1858 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.courtOwesNoticeOfFinalDecision",
+            "GermanLegalLean.BGB.CareAdministration.historyBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.withdrawalAndUnilateralCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-AUTHORITY-FINAL"
+          ],
+          "premises": [
+            "Entsprechend § 1858 Absatz 3 Satz 5 hat das Familiengericht nach Rechtskraft Erteilung oder Versagung an das Gericht beziehungsweise die Behörde mitzuteilen."
+          ]
+        },
+        {
+          "id": "bgb.1644.3.2.adult-child-approval",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist das Kind volljährig geworden, so tritt seine Genehmigung an die Stelle der Genehmigung des Familiengerichts.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.legallyEffectiveAdultConsent",
+            "GermanLegalLean.BGB.CareAdministration.adultApprovalInPlaceOfCourt",
+            "GermanLegalLean.BGB.CareAdministration.contractApprovedAfterward",
+            "GermanLegalLean.BGB.CareAdministration.authorityActApproved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.contractApprovalChronologyCases"
+          ],
+          "caseIds": [
+            "VERM-HISTORY-ADULT",
+            "VERM-HISTORY-ADULT-BEFORE-DEADLINE",
+            "VERM-HISTORY-ADULT-AFTER-DEADLINE"
+          ],
+          "premises": [
+            "Gesetzlich bestimmte Volljährigkeit und zeitlich folgende wirksame eigene Genehmigung sind festgestellt. Die Definition folgt § 1644 Absatz 3 Satz 2 unmittelbar. Bei als fortgeltend vorgegebener Mitteilungsfrist bleiben zuvor wirksam erteilte eigene Genehmigungen bestehen. Eine Erklärung nach bereits eingetretener Ablehnungsfiktion hebt diese im Modell nicht auf."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1645",
+      "xmlDocumentId": "BJNR001950896BJNE162204360",
+      "sha256": "7a507e95f872368067bc5a59b89f00e431be03ac6958cf24bc22a05501b92e43",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1645.1.notify-new-enterprise",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beginn, Art und Umfang eines neuen Erwerbsgeschäfts im Namen des Kindes beim Familiengericht anzuzeigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.businessReportRequired",
+            "GermanLegalLean.BGB.CareAdministration.businessReportComplied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.businessAndChildFundsCases"
+          ],
+          "caseIds": [
+            "VERM-BUSINESS-REPORTED",
+            "VERM-BUSINESS-INCOMPLETE"
+          ],
+          "premises": [
+            "Neues Erwerbsgeschäft im Namen des Kindes, gerichtliche Einreichung und alle drei Angaben werden einzeln festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1646",
+      "xmlDocumentId": "BJNR001950896BJNE162302377",
+      "sha256": "44bfeee5410f754967ed0de1048627a1e04d102ef2ac146e6279fe1459b19d58",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1646.1.1.ownership-acquired-with-child-funds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erwerben die Eltern mit Mitteln des Kindes bewegliche Sachen, so geht mit dem Erwerb das Eigentum auf das Kind über,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.acquisitionWithChildFunds",
+            "GermanLegalLean.BGB.CareAdministration.movableInSection1646",
+            "GermanLegalLean.BGB.CareAdministration.ownershipPassesToChild"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.businessAndChildFundsCases"
+          ],
+          "caseIds": [
+            "VERM-ACQUISITION-MOVABLE",
+            "VERM-ACQUISITION-OWN-ACCOUNT",
+            "VERM-ACQUISITION-OPEN"
+          ],
+          "premises": [
+            "Konkreter Rechtserwerb, Elternhandeln, Finanzierung mit Kindesmitteln und Erwerbsabsicht im bezeichneten Sachverhalt sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1646.1.1.not-for-child-account",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, dass die Eltern nicht für Rechnung des Kindes erwerben wollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.ownershipPassesToChild",
+            "GermanLegalLean.BGB.CareAdministration.otherRightPassesToChild",
+            "GermanLegalLean.BGB.CareAdministration.acquisitionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.businessAndChildFundsCases"
+          ],
+          "caseIds": [
+            "VERM-ACQUISITION-OWN-ACCOUNT",
+            "VERM-ACQUISITION-OPEN"
+          ],
+          "premises": [
+            "Ein entgegenstehender Erwerbswille ist ein eigener ausdrücklich festgestellter Umstand."
+          ]
+        },
+        {
+          "id": "bgb.1646.1.2.bearer-and-blank-endorsed-paper",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt insbesondere auch von Inhaberpapieren und von Orderpapieren, die mit Blankoindossament versehen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.movableInSection1646",
+            "GermanLegalLean.BGB.CareAdministration.acquisitionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.businessAndChildFundsCases"
+          ],
+          "caseIds": [
+            "VERM-ACQUISITION-BEARER",
+            "VERM-ACQUISITION-ORDER"
+          ],
+          "premises": [
+            "Inhaberpapier beziehungsweise rechtlich festgestelltes Orderpapier mit Blankoindossament wird als besondere Form eingegeben."
+          ]
+        },
+        {
+          "id": "bgb.1646.2.1.transferable-rights",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ein Recht an Sachen der bezeichneten Art oder ein anderes Recht erwerben, zu dessen Übertragung der Abtretungsvertrag genügt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CareAdministration.otherRightPassesToChild"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CareAdministration.businessAndChildFundsCases"
+          ],
+          "caseIds": [
+            "VERM-ACQUISITION-MOVABLE-RIGHT",
+            "VERM-ACQUISITION-ASSIGNABLE"
+          ],
+          "premises": [
+            "Recht an Gegenstand der bezeichneten Art oder ein sonstiges Recht mit rechtlich ausreichendem Abtretungsvertrag ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

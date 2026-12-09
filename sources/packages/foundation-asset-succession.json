@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 1,
+  "id": "foundation-asset-succession",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FoundationAssetSuccession",
+  "limits": [
+    "Das Paket untersucht einen eindeutig abgegrenzten Vermögensanfallumfang. Mehrere unterschiedlich zugeordnete Teile werden einzeln beschrieben. Die Abstimmung überlappender Quoten und der konkrete dingliche Vollzug bedürfen weiterer Feststellungen.",
+    "Welche Satzung, Organbestimmung und Landesvorschrift für die bezeichnete Auflösung oder Aufhebung rechtlich wirksam sind, bleibt ausdrücklich als Sachverhalts- und Rechtsbefund ausgewiesen.",
+    "Die entsprechende Liquidationsprüfung setzt eine eindeutig zugeordnete Stiftung und den anhand der Eingaben verknüpften Beendigungs-, Bewertungs- und Vermögensbezug voraus. Verbleibende Tatbestände des Vereins- und Insolvenzrechts bleiben am konkreten Normanschluss sichtbar."
+  ],
+  "sections": [
+    {
+      "paragraph": "87c",
+      "xmlDocumentId": "BJNR001950896BJNE288500360",
+      "sha256": "d29a6fb9c03ed49bf9c9f688af02fe7e2ef931e30fa599ac28b2f4411c1c67ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.87c.1.1.charter-beneficiary",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit der Auflösung oder Aufhebung der Stiftung fällt das Stiftungsvermögen an die in der Satzung bestimmten Anfallberechtigten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.scope",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.direct",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.designationConsistent",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.assetRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.charterOrOrganMayDetermineBeneficiaryButCompetingDesignationsStayOpen"
+          ],
+          "caseIds": [
+            "fas-private",
+            "fas-competing"
+          ],
+          "premises": [
+            "Die wirksame Auflösung oder Aufhebung und die Satzungsbestimmung für genau den betrachteten Vermögensumfang sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.87c.1.2.charter-organs-designation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Durch die Satzung kann vorgesehen werden, dass die Anfallberechtigten durch ein Stiftungsorgan bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.byOrgan",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.competingDesignations",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.assetRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.charterOrOrganMayDetermineBeneficiaryButCompetingDesignationsStayOpen"
+          ],
+          "caseIds": [
+            "fas-private",
+            "fas-organ",
+            "fas-competing"
+          ],
+          "premises": [
+            "Satzungsbefugnis, zuständiges Organ, wirksamer Bestimmungsakt und konkrete Reichweite sind eigenständige Befunde. Sich widersprechende Zuweisungen desselben Umfangs bleiben als Eingabeproblem sichtbar."
+          ]
+        },
+        {
+          "id": "bgb.87c.1.3.fallback-seat-state-fiscus",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Fehlt es an der Bestimmung der Anfallberechtigten durch oder aufgrund der Satzung, fällt das Stiftungsvermögen an den Fiskus des Landes, in dem die Stiftung ihren Sitz hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.unassigned",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.seatFallback",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.assetRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.fallbackRecipientKeepsPublicRulesSeparateFromLiquidation"
+          ],
+          "caseIds": [
+            "fas-fallback",
+            "fas-fallback-no-seat",
+            "fas-law-substitute",
+            "fas-substitute-not-applicable"
+          ],
+          "premises": [
+            "Keine wirksame Bestimmung durch oder aufgrund der Satzung, letzter maßgeblicher Satzungssitz und einschlägiges Landesrecht sind gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.87c.1.4.public-body-under-state-law",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Durch landesrechtliche Vorschriften kann als Anfallberechtigte an Stelle des Fiskus eine andere juristische Person des öffentlichen Rechts bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.StateDesignation",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.publicBodyFallback",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.assetRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.fallbackRecipientKeepsPublicRulesSeparateFromLiquidation"
+          ],
+          "caseIds": [
+            "fas-law-substitute",
+            "fas-substitute-not-applicable",
+            "fas-fallback"
+          ],
+          "premises": [
+            "Eine landesrechtliche Bestimmung für den konkreten gesetzlichen Auffangfall muss eine andere juristische Person des öffentlichen Rechts bezeichnen."
+          ]
+        },
+        {
+          "id": "bgb.87c.2.1.section-46-public-recipients",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den Anfall des Stiftungsvermögens beim Fiskus des Landes oder des Bundes oder bei einer anderen juristischen Person des öffentlichen Rechts nach Absatz 1 Satz 4 ist § 46 entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.publicSuccession",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.assetRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.fallbackRecipientKeepsPublicRulesSeparateFromLiquidation"
+          ],
+          "caseIds": [
+            "fas-fallback",
+            "fas-law-substitute",
+            "fas-organ",
+            "fas-private"
+          ],
+          "premises": [
+            "Verweisung bei Bundes- oder Landesfiskus beziehungsweise landesrechtlich bestimmter öffentlicher Ersatzperson. Die entsprechende erbrechtliche Anfallbehandlung und die zweckentsprechende Verwendung soweit tunlich führen eigene Ergebnisse."
+          ]
+        },
+        {
+          "id": "bgb.87c.2.2.sections-47-53-liquidation",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fällt das Stiftungsvermögen bei anderen Anfallberechtigten an, sind die §§ 47 bis 53 entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.otherSuccession",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.AssetCase.liquidationRequired",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.assetRules",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.adaptedLiquidation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationAssetSuccession.fallbackRecipientKeepsPublicRulesSeparateFromLiquidation",
+            "GermanLegalLean.BGB.FoundationAssetSuccession.analogousLiquidationRequiresTheSameFoundationAndEstate"
+          ],
+          "caseIds": [
+            "fas-private",
+            "fas-liquidator-office",
+            "fas-liquidator-finishes-business",
+            "fas-wrong-liquidation-estate",
+            "fas-insolvency"
+          ],
+          "premises": [
+            "Anfall und Vorrang eines eröffneten Insolvenzverfahrens werden getrennt geprüft. Die entsprechende Liquidationsprüfung verwendet die bestehenden §-47-bis-53-Folgen für genau dieses Beendigungsereignis, den Vermögensumfang und den Bewertungsbezug."
+          ]
+        }
+      ]
+    }
+  ]
+}

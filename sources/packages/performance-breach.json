@@ -1,0 +1,825 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-breach",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PerformanceBreach",
+  "limits": [
+    "Ein bestimmtes Schuldverhältnis, eine Pflicht, die bezeichnete Leistung und der betrachtete Umfang werden je Fall geprüft. Sonderregime, Einwendungen, Einreden und Anwendbarkeit der archivierten Normfassung müssen in der konkreten Schuldgrundlage einbezogen sein.",
+    "Schuldverhältnis, Fälligkeit und Durchsetzbarkeit, Verzögerungs- und Schadensursache sowie die rechtlich beurteilte Schadenskategorie sind fallbezogene Belege. §§ 241, 249–254, 271, 276–278 einschließlich Zurechnungsmaßstab und etwaige Beweislastfragen sind eigenständige Prüfungen.",
+    "Die Zeitmarken sind in der Fallspur geordnet. Sofern sich der Leistungsstand oder die Zurechenbarkeit über die Zeit verändert, sind die jeweiligen Zeitabschnitte getrennt festzustellen. Kalenderfristen, insbesondere §§ 186–193, werden als rechtlich bestimmte letzte zulässige Zeitmarke übernommen. Ein Verzögerungsschaden wird mit Verzug am Zeitpunkt dieses Schadenseintritts verbunden.",
+    "Ein berechtigtes konkretes Verlangen eröffnet § 281 Abs. 4 und bei Ganzleistungsverlangen Abs. 5. Inhalt, Modalitäten und Haftung aus der Rückgewähr liegen bei §§ 346–348 einschließlich §§ 320 und 322. § 283 verweist innerhalb dieses Ausschnitts genau auf § 281 Abs. 1 Satz 2 und 3 sowie Abs. 5.",
+    "Die wirksame Leistungsbefreiung nach § 275 Abs. 1 bis 3, das Entstehen des Hindernisses und die rechtlich wirksame Ausübung einer Leistungsverweigerung werden getrennt belegt. Anfängliche Leistungshindernisse erfordern für Schadensersatz eine Prüfung nach § 311a. Rücktritt und Gegenleistung, insbesondere § 326, gehören in weitere Verfahren.",
+    "§ 284 weist eine alternative Ersatzmöglichkeit für billigen Vertrauensaufwand unter den haftungsbegründenden Voraussetzungen statt der Leistung aus. Der Fallbeleg bestimmt den hypothetischen Fortfall oder Erfolg des Aufwendungszwecks. Wahl, Zahlung und Verhältnis zu anderen möglichen Ersatzposten werden gesondert untersucht.",
+    "§ 285 behandelt einen konkret bezeichneten Ersatzgegenstand oder Ersatzanspruch. Ursache, Gegenstandsbezug, zeitgerechte Ausübung des Rechts und Wert bleiben selbständige Feststellungen. Die Differenz bis mindestens null stellt nur den verbleibenden Schadensersatzbetrag im angegebenen Umfang dar.",
+    "Empfang, Erklärungswirkung und prozessuale Ereignisse nach § 286 Abs. 1 einschließlich ZPO sind Schnittstellen. Der Verbraucherbegriff und der besondere Hinweis in der konkreten Rechnung werden eigenständig festgestellt. Eine fehlende Aktenangabe ersetzt keine Feststellung unsicheren Rechnungszugangs. Die entsprechende Anwendbarkeit von § 271a Abs. 1 bis 5 und deren Wirksamkeitsprüfung sind getrennte Aussagen.",
+    "Eine belegt wirksame abweichende Vereinbarung ersetzt nur die im Fall ausdrücklich erfassten Auslöser. Verzugswege werden als gestützte Alternativen zum Bezugspunkt ausgegeben. Verzugszinsen und weitere Folgen, insbesondere §§ 287 und 288, sowie ein allgemeiner Beweis des frühesten Eintritts liegen außerhalb dieses Pakets.",
+    "Bei einem berechtigten Ganzleistungsverlangen nach § 281 Abs. 4 endet der Verzugsbefund für genau diese Leistung ab dem Verlangen. Frühere Verzugszeitpunkte werden mit ihren damaligen Voraussetzungen ermittelt. Teilersatz und Verzug des verbleibenden Leistungsumfangs werden in eigenen Fallspuren beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "280",
+      "xmlDocumentId": "BJNR001950896BJNE027302377",
+      "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.280.1.1.causal-damage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verletzt der Schuldner eine Pflicht aus dem Schuldverhältnis, so kann der Gläubiger Ersatz des hierdurch entstehenden Schadens verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.breachBase",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.causalLoss",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.damageRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.causal_damages_and_exculpation"
+          ],
+          "caseIds": [
+            "P-alongside",
+            "P-no-cause",
+            "P-causality-inverted"
+          ],
+          "premises": [
+            "Schuldverhältnis, Pflicht, Verletzung, kausaler Schaden und ihr zeitlicher Bezug werden für das bezeichnete Verhältnis festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.280.1.2.exculpation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Schuldner die Pflichtverletzung nicht zu vertreten hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.responsibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.responsibleBreach",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.damageRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.causal_damages_and_exculpation"
+          ],
+          "caseIds": [
+            "P-exculpated",
+            "P-fault-open"
+          ],
+          "premises": [
+            "Vertretenmüssen nach dem einschlägigen Haftungsmaßstab und die rechtlich oder prozessual festgestellte Entlastung werden als Fallprämisse bewertet."
+          ]
+        },
+        {
+          "id": "bgb.280.2.1.additional-default",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schadensersatz wegen Verzögerung der Leistung kann der Gläubiger nur unter der zusätzlichen Voraussetzung des § 286 verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultBy",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.damageRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.delayed_damage_requires_default_at_loss"
+          ],
+          "caseIds": [
+            "P-delay-loss",
+            "P-damage-before-default",
+            "P-reminder-early"
+          ],
+          "premises": [
+            "Der Schaden ist als Verzögerungsschaden eingeordnet und kausal durch die Verzögerung entstanden. Ein gesetzlicher oder vereinbarter Verzugsweg ist beim Schadenseintritt erfüllt."
+          ]
+        },
+        {
+          "id": "bgb.280.3.1.additional-in-lieu",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schadensersatz statt der Leistung kann der Gläubiger nur unter den zusätzlichen Voraussetzungen des § 281, des § 282 oder des § 283 verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuEligibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuDamage",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.damageRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.cure_paths_and_time",
+            "GermanLegalLean.BGB.PerformanceBreach.protective_duty_cases",
+            "GermanLegalLean.BGB.PerformanceBreach.section_283_checks_relief_and_preserves_limited_reference"
+          ],
+          "caseIds": [
+            "P-cure-period",
+            "P-protective-duty",
+            "P-subsequent-impossibility"
+          ],
+          "premises": [
+            "Rechtliche Einordnung als Schadensersatz statt der Leistung. Die drei Anspruchswege werden anhand ihrer jeweiligen Voraussetzungen geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "281",
+      "xmlDocumentId": "BJNR001950896BJNE027402377",
+      "sha256": "b1c60c5791e6a812e29b8d4fe2640219564da65dcb3b9ea3f005d27716ec2445",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.281.1.1.unsuccessful-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit der Schuldner die fällige Leistung nicht oder nicht wie geschuldet erbringt, kann der Gläubiger unter den Voraussetzungen des § 280 Abs. 1 Schadensersatz statt der Leistung verlangen, wenn er dem Schuldner erfolglos eine angemessene Frist zur Leistung oder Nacherfüllung bestimmt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuEligibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.cure_paths_and_time"
+          ],
+          "caseIds": [
+            "P-cure-period",
+            "P-period-running",
+            "P-period-success-open",
+            "P-period-succeeded"
+          ],
+          "premises": [
+            "Fällige und durchsetzbare Leistung, Nicht- oder Schlechtleistung sowie angemessene und erfolglose Fristsetzung. Gesetzliche Ausnahmen haben eigene Zweige."
+          ]
+        },
+        {
+          "id": "bgb.281.1.2.no-interest-in-part",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner eine Teilleistung bewirkt, so kann der Gläubiger Schadensersatz statt der ganzen Leistung nur verlangen, wenn er an der Teilleistung kein Interesse hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Performance.partialBar",
+            "GermanLegalLean.BGB.PerformanceBreach.Performance.permitsExtent",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.extent_limits_distinguish_part_and_defect"
+          ],
+          "caseIds": [
+            "P-interest-in-part",
+            "P-no-interest-in-part",
+            "P-interest-open",
+            "P-impeded-interest-in-part"
+          ],
+          "premises": [
+            "Empfangene Teilleistung, Prüfungsumfang des ganzen Geschäfts und rechtlich beurteiltes Gläubigerinteresse am verbleibenden Teil."
+          ]
+        },
+        {
+          "id": "bgb.281.1.3.insignificant-defect",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner die Leistung nicht wie geschuldet bewirkt, so kann der Gläubiger Schadensersatz statt der ganzen Leistung nicht verlangen, wenn die Pflichtverletzung unerheblich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Performance.defectBar",
+            "GermanLegalLean.BGB.PerformanceBreach.Performance.permitsExtent",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.extent_limits_distinguish_part_and_defect"
+          ],
+          "caseIds": [
+            "P-insignificant-defect-whole",
+            "P-insignificant-defect-part",
+            "P-impeded-insignificant-defect"
+          ],
+          "premises": [
+            "Schlechtleistung und rechtlich festgestellte Unerheblichkeit der Pflichtverletzung im bezeichneten Umfang."
+          ]
+        },
+        {
+          "id": "bgb.281.2.1.final-refusal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Fristsetzung ist entbehrlich, wenn der Schuldner die Leistung ernsthaft und endgültig verweigert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.cure_paths_and_time"
+          ],
+          "caseIds": [
+            "P-final-refusal"
+          ],
+          "premises": [
+            "Siehe wirksame, gerade auf diese Leistung bezogene, ernsthafte und endgültige Leistungsverweigerung."
+          ]
+        },
+        {
+          "id": "bgb.281.2.1.special-circumstances",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn besondere Umstände vorliegen, die unter Abwägung der beiderseitigen Interessen die sofortige Geltendmachung des Schadensersatzanspruchs rechtfertigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.cure_paths_and_time"
+          ],
+          "caseIds": [
+            "P-special-cure"
+          ],
+          "premises": [
+            "Besondere Umstände und Abwägung der beiderseitigen Interessen rechtfertigen im Einzelfall die sofortige Geltendmachung."
+          ]
+        },
+        {
+          "id": "bgb.281.3.1.warning-instead",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kommt nach der Art der Pflichtverletzung eine Fristsetzung nicht in Betracht, so tritt an deren Stelle eine Abmahnung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.cureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.cure_paths_and_time"
+          ],
+          "caseIds": [
+            "P-warning",
+            "P-no-warning"
+          ],
+          "premises": [
+            "Art der Pflichtverletzung schließt eine Fristsetzung aus. Eine einschlägige, wirksame Abmahnung ist als Alternative bewertet."
+          ]
+        },
+        {
+          "id": "bgb.281.4.1.performance-excluded",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf die Leistung ist ausgeschlossen, sobald der Gläubiger statt der Leistung Schadensersatz verlangt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Demand.validInLieu",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.demandRules",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.wholePerformanceNotExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.demand_excludes_performance_and_whole_enables_return",
+            "GermanLegalLean.BGB.PerformanceBreach.no_performance_exclusion_before_demand",
+            "GermanLegalLean.BGB.PerformanceBreach.default_ends_when_whole_performance_is_excluded"
+          ],
+          "caseIds": [
+            "P-demand-whole",
+            "P-demand-too-early",
+            "P-demand-in-future",
+            "P-demand-part",
+            "P-demand-stops-default"
+          ],
+          "premises": [
+            "Ein tatsächlich wirksames und berechtigtes Verlangen nach Schadensersatz statt der Leistung im bezeichneten Umfang ist zeitlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.281.5.1.restitution-interface",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verlangt der Gläubiger Schadensersatz statt der ganzen Leistung, so ist der Schuldner zur Rückforderung des Geleisteten nach den §§ 346 bis 348 berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Demand.validInLieu",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.demandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.demand_excludes_performance_and_whole_enables_return"
+          ],
+          "caseIds": [
+            "P-demand-whole",
+            "P-demand-part",
+            "P-impeded-whole-demand"
+          ],
+          "premises": [
+            "Wirksames Verlangen nach Schadensersatz statt der ganzen Leistung und tatsächlich empfangene Leistung. Der Inhalt der Rückgewähr wird über §§ 346–348 gesondert geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "282",
+      "xmlDocumentId": "BJNR001950896BJNE027502377",
+      "sha256": "7ceda9bdcd0798913baf0f204350c7a837aa572b1d6f27ae25bb03f2fbdfcf98",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.282.1.protective-duty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verletzt der Schuldner eine Pflicht nach § 241 Abs. 2, kann der Gläubiger unter den Voraussetzungen des § 280 Abs. 1 Schadensersatz statt der Leistung verlangen, wenn ihm die Leistung durch den Schuldner nicht mehr zuzumuten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuEligibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuDamage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.protective_duty_cases"
+          ],
+          "caseIds": [
+            "P-protective-duty",
+            "P-protective-open",
+            "P-no-protective-duty"
+          ],
+          "premises": [
+            "Die verletzte Pflicht ist nach § 241 Abs. 2 eine Rücksichtnahmepflicht. Unzumutbarkeit weiterer Leistung durch den Schuldner ist rechtlich festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "283",
+      "xmlDocumentId": "BJNR001950896BJNE027602377",
+      "sha256": "6e75ff78eec7b3fe3f41140ee3d8e9cb47eb8d133cd6fa3f903e6152d5b5685c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.283.1.relief-from-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Braucht der Schuldner nach § 275 Abs. 1 bis 3 nicht zu leisten, kann der Gläubiger unter den Voraussetzungen des § 280 Abs. 1 Schadensersatz statt der Leistung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Impediment.occurred",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.relief",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuEligibility"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.section_283_checks_relief_and_preserves_limited_reference"
+          ],
+          "caseIds": [
+            "P-subsequent-impossibility",
+            "P-initial-impediment",
+            "P-effort-refusal",
+            "P-effort-refusal-open",
+            "P-personal-refusal"
+          ],
+          "premises": [
+            "Leistungshindernis ist nach Entstehen der Pflicht aufgetreten. Art und Voraussetzungen der Leistungsbefreiung sind bestimmt. Für § 275 Abs. 2 und 3 muss das Leistungsverweigerungsrecht wirksam ausgeübt worden sein."
+          ]
+        },
+        {
+          "id": "bgb.283.2.corresponding-application",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 281 Abs. 1 Satz 2 und 3 und Abs. 5 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Performance.permitsExtent",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuEligibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.demandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.section_283_checks_relief_and_preserves_limited_reference"
+          ],
+          "caseIds": [
+            "P-impeded-whole-demand",
+            "P-impeded-interest-in-part",
+            "P-impeded-insignificant-defect"
+          ],
+          "premises": [
+            "Interesse an bewirkter Teilleistung und Unerheblichkeit einer Schlechtleistung sind in der bezifferten Reichweite zu prüfen. Rückforderung folgt dem verwiesenen Abs. 5 beim berechtigten Ganzleistungsverlangen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "284",
+      "xmlDocumentId": "BJNR001950896BJNE027703377",
+      "sha256": "64384e5c08c231e83fe3e213a41c2b02d8ce267021749ecf9121ad3111ef7d1e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.284.1.reliance-expenditure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anstelle des Schadensersatzes statt der Leistung kann der Gläubiger Ersatz der Aufwendungen verlangen, die er im Vertrauen auf den Erhalt der Leistung gemacht hat und billigerweise machen durfte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Expense.reliance",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuEligibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.expenditure_without_damage_and_counterfactual_purpose"
+          ],
+          "caseIds": [
+            "P-expenses-no-damage",
+            "P-expenses-purpose-fails",
+            "P-expenses-purpose-open"
+          ],
+          "premises": [
+            "Die Voraussetzungen eines Anspruchs statt der Leistung sind mit Ausnahme eines tatsächlichen Schadens festgestellt. Die bezeichnete Aufwendung ist billigerweise im Vertrauen auf den Leistungserhalt getätigt."
+          ]
+        },
+        {
+          "id": "bgb.284.1.purpose-exception",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, deren Zweck wäre auch ohne die Pflichtverletzung des Schuldners nicht erreicht worden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Expense.purpose",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.expenditure_without_damage_and_counterfactual_purpose"
+          ],
+          "caseIds": [
+            "P-expenses-no-damage",
+            "P-expenses-purpose-fails",
+            "P-expenses-purpose-open"
+          ],
+          "premises": [
+            "Der Zweck der konkreten Aufwendung und seine hypothetische Erreichbarkeit ohne die Pflichtverletzung werden getrennt beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "285",
+      "xmlDocumentId": "BJNR001950896BJNE027802377",
+      "sha256": "3b8562915d3d2e318cc466d1e6e69df904f06d6f1ad0a68ef4d6043c8814e230",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.285.1.1.surrender-substitute",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Gläubiger Herausgabe des als Ersatz Empfangenen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.substituteEntitlement",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.substituteRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.substitute_claim_and_actual_exercise"
+          ],
+          "caseIds": [
+            "P-substitute-no-fault",
+            "P-substitute-other-cause",
+            "P-substitute-unused"
+          ],
+          "premises": [
+            "Der Schuldner hat für genau den geschuldeten Gegenstand infolge desselben § 275-Befreiungsumstands Ersatz empfangen."
+          ]
+        },
+        {
+          "id": "bgb.285.1.1.assign-substitute-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder Abtretung des Ersatzanspruchs verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.substituteEntitlement",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.substituteRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.substitute_claim_and_actual_exercise"
+          ],
+          "caseIds": [
+            "P-substitute-claim"
+          ],
+          "premises": [
+            "Der Schuldner hat für genau den geschuldeten Gegenstand infolge desselben § 275-Befreiungsumstands einen Ersatzanspruch erlangt."
+          ]
+        },
+        {
+          "id": "bgb.285.2.1.deduction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kann der Gläubiger statt der Leistung Schadensersatz verlangen, so mindert sich dieser, wenn er von dem in Absatz 1 bestimmten Recht Gebrauch macht, um den Wert des erlangten Ersatzes oder Ersatzanspruchs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.substituteEntitlement",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.lieuDamage",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.substituteRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.substitute_claim_and_actual_exercise"
+          ],
+          "caseIds": [
+            "P-substitute-exercised",
+            "P-substitute-unused",
+            "P-substitute-exercised-early",
+            "P-substitute-value-open"
+          ],
+          "premises": [
+            "Gläubiger hat das bei der Ausübung bestehende Recht aus Abs. 1 wirksam ausgeübt. Ein Anspruch auf Schadensersatz statt der Leistung besteht. Für einen verbleibenden Betrag werden beide Beträge in derselben Recheneinheit festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "286",
+      "xmlDocumentId": "BJNR001950896BJNE027903360",
+      "sha256": "7f24bfc003e5b694fafd8a89eea8d716958506363f71887217df8da64da195e6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.286.1.1.reminder",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leistet der Schuldner auf eine Mahnung des Gläubigers nicht, die nach dem Eintritt der Fälligkeit erfolgt, so kommt er durch die Mahnung in Verzug.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.afterMaturity",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.reminder_equivalents_and_due_time",
+            "GermanLegalLean.BGB.PerformanceBreach.delayed_damage_requires_default_at_loss"
+          ],
+          "caseIds": [
+            "P-delay-loss",
+            "P-reminder-early",
+            "P-reminder-order-open"
+          ],
+          "premises": [
+            "Fälliger durchsetzbarer Anspruch und noch ausbleibende Leistung. Wirksame Mahnung für diese Forderung durch den Gläubiger nach Eintritt der Fälligkeit."
+          ]
+        },
+        {
+          "id": "bgb.286.1.2.performance-action",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Mahnung stehen die Erhebung der Klage auf die Leistung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.reminder_equivalents_and_due_time"
+          ],
+          "caseIds": [
+            "P-suit"
+          ],
+          "premises": [
+            "Die Klage bezogen auf die Leistung wurde prozessual erhoben. Der Eintritt dieses Ereignisses und seine zeitliche Einordnung sind als Fallprämissen belegt."
+          ]
+        },
+        {
+          "id": "bgb.286.1.2.order-for-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "sowie die Zustellung eines Mahnbescheids im Mahnverfahren gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.reminder_equivalents_and_due_time"
+          ],
+          "caseIds": [
+            "P-payment-order"
+          ],
+          "premises": [
+            "Zustellung des auf die Forderung gerichteten Mahnbescheids im Mahnverfahren ist prozessual festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.286.2.1.calendar-date",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "für die Leistung eine Zeit nach dem Kalender bestimmt ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.wholePerformanceNotExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.no_reminder_routes_have_distinct_requirements",
+            "GermanLegalLean.BGB.PerformanceBreach.default_ends_when_whole_performance_is_excluded"
+          ],
+          "caseIds": [
+            "P-calendar",
+            "P-demand-stops-default"
+          ],
+          "premises": [
+            "Eine nach dem Kalender bestimmte Leistungszeit ist im konkreten Schuldverhältnis rechtlich festgestellt und verstrichen."
+          ]
+        },
+        {
+          "id": "bgb.286.2.2.calendar-after-event",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Leistung ein Ereignis vorauszugehen hat und eine angemessene Zeit für die Leistung in der Weise bestimmt ist, dass sie sich von dem Ereignis an nach dem Kalender berechnen lässt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.no_reminder_routes_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "P-event-calendar",
+            "P-event-calendar-open"
+          ],
+          "premises": [
+            "Das Auslöseereignis ist eingetreten. Angemessenheit und kalendermäßige Berechenbarkeit der ab dem Ereignis bestimmten Zeit werden gesondert bewertet."
+          ]
+        },
+        {
+          "id": "bgb.286.2.3.final-refusal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der Schuldner die Leistung ernsthaft und endgültig verweigert,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.no_reminder_routes_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "P-final-refusal",
+            "P-refusal-before-maturity"
+          ],
+          "premises": [
+            "Ernsthafte und endgültige Leistungsverweigerung. Der Verzicht auf eine Mahnung ersetzt die Fälligkeit der Leistung nicht."
+          ]
+        },
+        {
+          "id": "bgb.286.2.4.special-reasons",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "aus besonderen Gründen unter Abwägung der beiderseitigen Interessen der sofortige Eintritt des Verzugs gerechtfertigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.no_reminder_routes_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "P-special-default"
+          ],
+          "premises": [
+            "Besondere Gründe für sofortigen Verzug sind nach Abwägung der beiderseitigen Interessen festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.286.3.1.thirty-days",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner einer Entgeltforderung kommt spätestens in Verzug, wenn er nicht innerhalb von 30 Tagen nach Fälligkeit und Zugang einer Rechnung oder gleichwertigen Zahlungsaufstellung leistet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.LastAllowed.passed",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.thirty_days_consumer_and_uncertain_receipt"
+          ],
+          "caseIds": [
+            "P-invoice-consumer-warned",
+            "P-invoice-boundary"
+          ],
+          "premises": [
+            "Entgeltforderung und rechtlich wirksamer Zugang der Rechnung oder gleichwertigen Zahlungsaufstellung. Die rechtlich berechnete 30-Tage-Frist nach Fälligkeit und Zugang ist abgelaufen."
+          ]
+        },
+        {
+          "id": "bgb.286.3.1.consumer-warning",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dies gilt gegenüber einem Schuldner, der Verbraucher ist, nur, wenn auf diese Folgen in der Rechnung oder Zahlungsaufstellung besonders hingewiesen worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.thirty_days_consumer_and_uncertain_receipt"
+          ],
+          "caseIds": [
+            "P-invoice-consumer-warned",
+            "P-invoice-consumer-no-warning",
+            "P-invoice-consumer-open"
+          ],
+          "premises": [
+            "Verbrauchereigenschaft sowie besonderer Hinweis in der konkret zugegangenen Rechnung oder Zahlungsaufstellung werden gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.286.3.2.uncertain-receipt",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wenn der Zeitpunkt des Zugangs der Rechnung oder Zahlungsaufstellung unsicher ist, kommt der Schuldner, der nicht Verbraucher ist, spätestens 30 Tage nach Fälligkeit und Empfang der Gegenleistung in Verzug.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRoute",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.thirty_days_consumer_and_uncertain_receipt"
+          ],
+          "caseIds": [
+            "P-uncertain-receipt",
+            "P-uncertain-receipt-consumer",
+            "P-missing-invoice-data"
+          ],
+          "premises": [
+            "Entgeltforderung gegen Nichtverbraucher, rechtlich festgestellte Unsicherheit des Zugangszeitpunkts sowie Empfang der Gegenleistung und rechtlich bestimmter Ablauf der Frist."
+          ]
+        },
+        {
+          "id": "bgb.286.4.1.no-default-while-excused",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner kommt nicht in Verzug, solange die Leistung infolge eines Umstands unterbleibt, den er nicht zu vertreten hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultResponsibility",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultBy",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.no_default_when_delay_not_attributable",
+            "GermanLegalLean.BGB.PerformanceBreach.fault_and_agreement_scope"
+          ],
+          "caseIds": [
+            "P-default-excused",
+            "P-default-fault-open"
+          ],
+          "premises": [
+            "Kausal für den Ausfall ist ein nicht zu vertretender Umstand. Die zeitliche Reichweite dieser Entlastung ist für den betrachteten Zeitraum bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.286.5.1.deviation-and-271a",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für eine von den Absätzen 1 bis 3 abweichende Vereinbarung über den Eintritt des Verzugs gilt § 271a Absatz 1 bis 5 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceBreach.Deviation.provided",
+            "GermanLegalLean.BGB.PerformanceBreach.Deviation.valid",
+            "GermanLegalLean.BGB.PerformanceBreach.DefaultFacts.notOverridden",
+            "GermanLegalLean.BGB.PerformanceBreach.Facts.defaultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceBreach.fault_and_agreement_scope"
+          ],
+          "caseIds": [
+            "P-agreement-replaces-invoice",
+            "P-agreed-trigger",
+            "P-agreement-invalid",
+            "P-agreement-open"
+          ],
+          "premises": [
+            "Abweichende Vereinbarung, ihr Anwendungsbereich und ihre Wirksamkeit nach entsprechender Anwendung des § 271a Abs. 1 bis 5 sowie weiterer Vorschriften werden gesondert festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

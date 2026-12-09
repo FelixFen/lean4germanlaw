@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 1,
+  "id": "purchase-risk-and-costs",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts",
+  "limits": [
+    "Die Gefahrtragung betrifft zufälligen Untergang und zufällige Verschlechterung. Gefahr, konkrete Übergabe, Nutzungen und Lasten werden als getrennte Rechtsfragen mit gesetzlichem Zeitbezug ausgegeben. § 446 Abs. 3 verwendet den rechtlich festgestellten Annahmeverzug aus §§ 293 ff.",
+    "Der genaue erste Zeitpunkt des Gefahrübergangs ist nur bei vollständig geprüften Ereignislisten der drei einschlägigen Zweige bestimmt. Ein belegter späterer Übergang kann bestehen, während der genaue erste Zeitpunkt offenbleibt. Der §-434-Anschluss vergleicht Kauf, Sache, Parteibezug, Zeit und Verbraucherstatus.",
+    "§ 475 Abs. 2 und der Anschluss zu § 447 Abs. 2 in § 475 Abs. 3 werden gezielt ausgewertet. Weitere Verbraucherschutzfolgen sind eigenständige Zweige. Die wirksame Anwendung der gepinnten Normfassung, Abreden und andere Verteilungsregeln sind eigene Fallbefunde."
+  ],
+  "sections": [
+    {
+      "paragraph": "446",
+      "xmlDocumentId": "BJNR001950896BJNE043902377",
+      "sha256": "9d0351781fb4873b06151d13c52940f84dfee32c8ac2430cad5521a6b0532d85",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.446.1.handover-risk-transfer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Mit der Übergabe der verkauften Sache geht die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung auf den Käufer über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.Event.belongsAt",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.possessionDelivery",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.transferTime",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.toExamination",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.riskRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.dispatchTransfersRiskBeforeInPersonBenefitsAndBurdens",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.unresolvedEarlierAlternativeDoesNotBlockLaterPositiveTransfer",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.onlyAnEarlierPendingEventCanLeaveEstablishedFirstTransferOpen",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.defectExaminationUsesExactlyTheMatchedRiskTime"
+          ],
+          "caseIds": [
+            "prc-dispatch-before-handover",
+            "prc-earlier-transfer-open",
+            "prc-dated-later-handover-open",
+            "prc-dated-earlier-handover-open"
+          ],
+          "premises": [
+            "Zugeordnete Übergabe unter Besitzverschaffung für den Käufer. Bei vollständiger Akte sind frühere Gefahrübergänge aus denselben Legalzweigen gesondert abgeglichen."
+          ]
+        },
+        {
+          "id": "bgb.446.2.handover-benefits-and-burdens",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Von der Übergabe an gebühren dem Käufer die Nutzungen und trägt er die Lasten der Sache.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.possessionDelivery",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.acceptanceDefault",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.riskRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.dispatchTransfersRiskBeforeInPersonBenefitsAndBurdens",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.acceptanceDefaultOnlyForThisBuyerCanStandInForDelivery"
+          ],
+          "caseIds": [
+            "prc-dispatch-before-handover",
+            "prc-acceptance-default"
+          ],
+          "premises": [
+            "Übergabe beziehungsweise deren gesetzliche Gleichstellung. Die erfassten Nutzen- und Lastenarten der konkreten Sache sind gesonderte Rechtsfragen."
+          ]
+        },
+        {
+          "id": "bgb.446.3.buyer-acceptance-default-equivalent",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Übergabe steht es gleich, wenn der Käufer im Verzug der Annahme ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.acceptanceDefault",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.riskRules",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.BuyerDefault.fromCreditorDefault",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.BuyerDefault.qualification"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.acceptanceDefaultOnlyForThisBuyerCanStandInForDelivery",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.creditorDefaultSuppliesTheMatchingPurchaseRiskEvent"
+          ],
+          "caseIds": [
+            "prc-acceptance-default",
+            "prc-other-acceptance-default",
+            "prc-derived-acceptance-default",
+            "prc-derived-acceptance-default-other-performance",
+            "prc-derived-acceptance-default-ability-open"
+          ],
+          "premises": [
+            "Eintritt des Annahmeverzugs wird aus §§ 293–299 für dieselbe vertragliche Übergabepflicht, Verkäufer, Käufer, Sache und Zeit übernommen. Die Fallakte kann einen unabhängig festgestellten Beginn mit derselben rechtlichen Reichweite vorgeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "447",
+      "xmlDocumentId": "BJNR001950896BJNE044002377",
+      "sha256": "15350c07e4e9e7ff11e100e8c900f6d7e75780f9615ccd987ea2aab6073ae2f2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.447.1.1.shipment-to-different-place-on-buyers-request",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Versendet der Verkäufer auf Verlangen des Käufers die verkaufte Sache nach einem anderen Ort als dem Erfüllungsort, so geht die Gefahr auf den Käufer über, sobald der Verkäufer die Sache dem Spediteur, dem Frachtführer oder der sonst zur Ausführung der Versendung bestimmten Person oder Anstalt ausgeliefert hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.Dispatch.baseline",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.Dispatch.qualifies",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.shipment",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.riskRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.dispatchTransfersRiskBeforeInPersonBenefitsAndBurdens",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.carrierAppointmentByConsumerAndAbsenceOfSellerNamingAreCumulative"
+          ],
+          "caseIds": [
+            "prc-dispatch-before-handover",
+            "prc-dispatch-to-same-place",
+            "prc-consumer-own-carrier",
+            "prc-consumer-carrier-naming-open"
+          ],
+          "premises": [
+            "Bestimmter Erfüllungsort und anderer Bestimmungsort, Käuferverlangen, rechtlich zugeordnete Beförderungsperson und Übergabe gerade dieser Sache. Für Verbrauchsgüterkauf gilt zusätzlich § 475 Abs. 2."
+          ]
+        },
+        {
+          "id": "bgb.447.2.1.damage-for-deviation-from-shipping-instruction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat der Käufer eine besondere Anweisung über die Art der Versendung erteilt und weicht der Verkäufer ohne dringenden Grund von der Anweisung ab, so ist der Verkäufer dem Käufer für den daraus entstehenden Schaden verantwortlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.instructionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.riskTransferDoesNotRemoveSeparateLiabilityForShippingInstructions"
+          ],
+          "caseIds": [
+            "prc-shipping-instruction-deviation",
+            "prc-shipping-instruction-urgent",
+            "prc-shipping-instruction-loss-open"
+          ],
+          "premises": [
+            "Zugeordnete vorausgehende Versendungsanweisung, konkrete Abweichung, negativer Befund zum dringenden Grund und erforderlicher Schadenszusammenhang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "448",
+      "xmlDocumentId": "BJNR001950896BJNE044102377",
+      "sha256": "88a8223bbd82cb0333af26d7fe3c7ba4341e3e348571293ead5e053bba284d65",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.448.1.1.seller-handover-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Verkäufer trägt die Kosten der Übergabe der Sache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.CostKind.scope",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.costRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.deliveryAcceptanceAndLandRegisterCostsAreDifferentPositions"
+          ],
+          "caseIds": [
+            "prc-handover-cost",
+            "prc-taking-cost"
+          ],
+          "premises": [
+            "Zuordnung dieser Kosten zur Übergabe im konkreten Kauf und Anwendbarkeit der gesetzlichen Zuordnung."
+          ]
+        },
+        {
+          "id": "bgb.448.1.1.buyer-acceptance-and-shipment-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "der Käufer die Kosten der Abnahme und der Versendung der Sache nach einem anderen Ort als dem Erfüllungsort.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.CostKind.scope",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.costRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.deliveryAcceptanceAndLandRegisterCostsAreDifferentPositions"
+          ],
+          "caseIds": [
+            "prc-taking-cost",
+            "prc-shipping-cost",
+            "prc-shipping-at-place"
+          ],
+          "premises": [
+            "Abnahmekosten oder Versendungskosten an einen konkret bestimmten anderen Zielort. Der gesetzlich maßgebliche Erfüllungsort bleibt als Feststellung sichtbar."
+          ]
+        },
+        {
+          "id": "bgb.448.2.1.buyer-conveyancing-costs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Käufer eines Grundstücks trägt die Kosten der Beurkundung des Kaufvertrags und der Auflassung, der Eintragung ins Grundbuch und der zu der Eintragung erforderlichen Erklärungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.CostKind.scope",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.costRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.deliveryAcceptanceAndLandRegisterCostsAreDifferentPositions"
+          ],
+          "caseIds": [
+            "prc-land-entry-cost",
+            "prc-land-entry-cost-other-object"
+          ],
+          "premises": [
+            "Zugeordnetes Grundstücksgeschäft und qualifizierte Kostenart. Gebührenberechnung und Forderung der Urkundsperson oder Registerbehörde bleiben eigenständige Fragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "475",
+      "xmlDocumentId": "BJNR001950896BJNE276102360",
+      "sha256": "e3ddccb54b1190c811f415fac478333f13730a5b9b1c342fc17ab32e3e5907f2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.475.2.1.buyers-unprompted-appointment-of-carrier",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "§ 447 Absatz 1 gilt mit der Maßgabe, dass die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung nur dann auf den Käufer übergeht, wenn der Käufer den Spediteur, den Frachtführer oder die sonst zur Ausführung der Versendung bestimmte Person oder Anstalt mit der Ausführung beauftragt hat und der Unternehmer dem Käufer diese Person oder Anstalt nicht zuvor benannt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.Dispatch.consumerGate",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.Dispatch.qualifies",
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.RiskCase.transferTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.carrierAppointmentByConsumerAndAbsenceOfSellerNamingAreCumulative"
+          ],
+          "caseIds": [
+            "prc-consumer-own-carrier",
+            "prc-consumer-carrier-appointed-by-seller",
+            "prc-consumer-carrier-named-by-seller",
+            "prc-consumer-carrier-naming-open"
+          ],
+          "premises": [
+            "Käuferbeauftragung und ausdrücklicher negativer Beleg zur vorherigen Benennung derselben Transportperson durch den Unternehmer."
+          ]
+        },
+        {
+          "id": "bgb.475.3.2.shipment-instruction-liability-inapplicable",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die §§ 442, 445 und 447 Absatz 2 sind nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.instructionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseRiskAndCosts.riskTransferDoesNotRemoveSeparateLiabilityForShippingInstructions"
+          ],
+          "caseIds": [
+            "prc-consumer-instruction-exclusion",
+            "prc-shipping-instruction-deviation"
+          ],
+          "premises": [
+            "Nur Nichtanwendbarkeit des § 447 Abs. 2 im Verbrauchsgüterkauf als technisch modellierter Teilausschnitt. §§ 442 und 445 sind eigene Folgepakete."
+          ]
+        }
+      ]
+    }
+  ]
+}

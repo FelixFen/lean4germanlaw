@@ -1,0 +1,465 @@
+{
+  "schemaVersion": 1,
+  "id": "civil-identity",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CivilIdentity",
+  "limits": [
+    "§ 1 erfasst den Beginn allgemeiner Rechtsfähigkeit bei festgestellter vollendeter Lebendgeburt. Sachbezogene gesetzliche Fiktionen wie bei der Erbfähigkeit stehen in eigenen Paketen.",
+    "Beurteilung der ständigen Niederlassung, Geschäftsfähigkeit, Vertretungsbefugnis und Personensorge sind datierte externe Fallfeststellungen. § 7 Abs. 2 bewahrt gleichzeitig bestehende Wohnsitze.",
+    "Bei keinem aktuellen Inlandsstandort verwendet die §-9-Regel den letzten inländischen Standort. Weitere Wohnsitzgrundlagen werden gesondert beurteilt.",
+    "Personensorge Dritter trägt nur bei ausdrücklich festgestelltem Fehlen der Personensorge eines Elternteils. Eine frühere Begründung und die spätere gültige Aufhebung nach § 11 sind getrennte Befunde.",
+    "Namensberechtigung, Befugnis, Kausalität und drohende weitere Beeinträchtigungen sind Fallprämissen. Der konkrete Umfang eines Anspruchs oder Prozesses ist gesondert festzustellen.",
+    "Verbraucher- und Unternehmereinordnung gelten für das bezeichnete Geschäft. Bei streitiger Gewichtung bleibt § 13 offen. Gründungsvoraussetzungen der Personengesellschaft bleiben eigenständig.",
+    "§ 2 ist im Geschäftsfähigkeits-MVP einbezogen. Die weggefallenen §§ 3–6 und § 10 bleiben Quelleninventar."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR001950896BJNE000102377",
+      "sha256": "96e46d66af7e79041c0fe4df37364ba6a6ff052ea9f7aa58dbb728ba9ccb4bef",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1.1.capacity-at-completed-birth",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Rechtsfähigkeit des Menschen beginnt mit der Vollendung der Geburt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.birthRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.capacityDependsOnCompletedLiveBirth"
+          ],
+          "caseIds": [
+            "ci-birth",
+            "ci-birth-future",
+            "ci-birth-open"
+          ],
+          "premises": [
+            "Rechtlich festgestellte Vollendung der Geburt und Lebendgeburt der bezeichneten Person."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR001950896BJNE000502377",
+      "sha256": "2707bcc15ba42c9c635821f2ba94cdcc1470183c34a90c194880906d7e8bb740",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.7.1.1.settlement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer sich an einem Orte ständig niederlässt, begründet an diesem Orte seinen Wohnsitz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.residenceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.settlementAndDissolutionRequireDifferentFacts",
+            "GermanLegalLean.BGB.CivilIdentity.representativeWillControlsBothDirections"
+          ],
+          "caseIds": [
+            "ci-established",
+            "ci-limited-one"
+          ],
+          "premises": [
+            "Ständige Niederlassung und jeweilige Voraussetzungen des § 8."
+          ]
+        },
+        {
+          "id": "bgb.7.2.1.concurrent-residences",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Wohnsitz kann gleichzeitig an mehreren Orten bestehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.concurrentResidenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.severalResidencesOnlyAtSameReferenceTime"
+          ],
+          "caseIds": [
+            "ci-two-residences"
+          ],
+          "premises": [
+            "Mindestens zwei verschiedene und zur selben Zeit rechtlich belegte Wohnsitze einer Person."
+          ]
+        },
+        {
+          "id": "bgb.7.3.1.abandonment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Wohnsitz wird aufgehoben, wenn die Niederlassung mit dem Willen aufgehoben wird, sie aufzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.residenceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.settlementAndDissolutionRequireDifferentFacts",
+            "GermanLegalLean.BGB.CivilIdentity.representativeWillControlsBothDirections"
+          ],
+          "caseIds": [
+            "ci-ended",
+            "ci-persistence",
+            "ci-incapacity-end"
+          ],
+          "premises": [
+            "Bestehender Wohnsitz, tatsächliche Aufhebung und Aufgabewille; gegebenenfalls § 8."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR001950896BJNE000603123",
+      "sha256": "08c8e552cf46b49b1a631c1b05de96dd3fd59d1173079906a6cb9087433928c7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.8.1.representative-will",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer geschäftsunfähig oder in der Geschäftsfähigkeit beschränkt ist, kann ohne den Willen seines gesetzlichen Vertreters einen Wohnsitz weder begründen noch aufheben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.residenceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.representativeWillControlsBothDirections"
+          ],
+          "caseIds": [
+            "ci-limited-one",
+            "ci-incapacity-end"
+          ],
+          "premises": [
+            "Geschäftsfähigkeit am konkreten Vorgang.",
+            "Für gerade diese Wohnsitzänderung belegter Wille des zuständigen gesetzlichen Vertreters."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR001950896BJNE000702377",
+      "sha256": "47f9d676f1c16afb753a57697c3b24ab893feb340c77b65800069ce6acfde54e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.9.1.1.current-station",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Soldat hat seinen Wohnsitz am Standort.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.soldierRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.soldierDefaultAndTwoExceptions"
+          ],
+          "caseIds": [
+            "ci-soldier-domestic",
+            "ci-soldier-draft"
+          ],
+          "premises": [
+            "Soldateneigenschaft, aktueller einschlägiger Standort und fehlende Ausnahmetatbestände."
+          ]
+        },
+        {
+          "id": "bgb.9.1.2.last-domestic-station",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Als Wohnsitz eines Soldaten, der im Inland keinen Standort hat, gilt der letzte inländische Standort.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.soldierRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.soldierDefaultAndTwoExceptions"
+          ],
+          "caseIds": [
+            "ci-soldier-last",
+            "ci-soldier-domestic"
+          ],
+          "premises": [
+            "Fehlender aktueller Standort im Inland und belegter letzter inländischer Standort."
+          ]
+        },
+        {
+          "id": "bgb.9.2.1.exceptions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Diese Vorschriften finden keine Anwendung auf Soldaten, die nur auf Grund der Wehrpflicht Wehrdienst leisten oder die nicht selbständig einen Wohnsitz begründen können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.soldierRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.soldierDefaultAndTwoExceptions"
+          ],
+          "caseIds": [
+            "ci-soldier-draft",
+            "ci-soldier-incapacity"
+          ],
+          "premises": [
+            "Wehrdienst nur aufgrund der Wehrpflicht oder fehlende selbstständige Möglichkeit zur Wohnsitzbegründung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "11",
+      "xmlDocumentId": "BJNR001950896BJNE000902377",
+      "sha256": "3d76fae794dcb92ce629158abc3261b865a8e71475d202031e92364530e0e693",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.11.1.parent-residence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein minderjähriges Kind teilt den Wohnsitz der Eltern;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.childRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.childResidenceFollowsRelevantPersonalCustody"
+          ],
+          "caseIds": [
+            "ci-child-parent"
+          ],
+          "premises": [
+            "Minderjährigkeit, Elternstellung, Personensorge und belegter Wohnsitz des konkreten Elternteils."
+          ]
+        },
+        {
+          "id": "bgb.11.1.parent-personal-custody-exception",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es teilt nicht den Wohnsitz eines Elternteils, dem das Recht fehlt, für die Person des Kindes zu sorgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.childRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.childResidenceFollowsRelevantPersonalCustody"
+          ],
+          "caseIds": [
+            "ci-child-parent"
+          ],
+          "premises": [
+            "Elternteil ohne belegtes Recht zur Personensorge. Im positiven Ausnahmefall ist das Fehlen ausdrücklich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.11.2.other-care-holder",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Steht keinem Elternteil das Recht zu, für die Person des Kindes zu sorgen, so teilt das Kind den Wohnsitz desjenigen, dem dieses Recht zusteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.childRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.childResidenceFollowsRelevantPersonalCustody"
+          ],
+          "caseIds": [
+            "ci-guardian",
+            "ci-guardian-open"
+          ],
+          "premises": [
+            "Keine Personensorge eines Elternteils; Personensorge und Wohnsitz der konkret bezeichneten anderen Person."
+          ]
+        },
+        {
+          "id": "bgb.11.3.valid-termination",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Kind behält den Wohnsitz, bis es ihn rechtsgültig aufhebt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.childRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.childKeepsSpecificResidenceUntilValidTermination"
+          ],
+          "caseIds": [
+            "ci-child-parent",
+            "ci-child-terminated"
+          ],
+          "premises": [
+            "Beleg für früher begründeten Wohnsitz.",
+            "Gesondert festgestellte rechtsgültige Aufhebung gerade dieses Wohnsitzes."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR001950896BJNE001002377",
+      "sha256": "8a58cb6da500488dd060fd98f2b5e0a8123a8cecd8b514ec883f1cae7d2056c0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.12.1.name-dispute",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Recht zum Gebrauch eines Namens dem Berechtigten von einem anderen bestritten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.nameRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.nameRemediesUseTwoSeparatePaths"
+          ],
+          "caseIds": [
+            "ci-name-disputed"
+          ],
+          "premises": [
+            "Namensberechtigung und Beeinträchtigung durch Bestreiten seitens der konkret bezeichneten anderen Person."
+          ]
+        },
+        {
+          "id": "bgb.12.1.unauthorized-same-name-use",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wird das Interesse des Berechtigten dadurch verletzt, dass ein anderer unbefugt den gleichen Namen gebraucht, so kann der Berechtigte von dem anderen Beseitigung der Beeinträchtigung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.nameRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.nameRemediesUseTwoSeparatePaths"
+          ],
+          "caseIds": [
+            "ci-name-misuse"
+          ],
+          "premises": [
+            "Unbefugter gleicher Name und dadurch verursachte Verletzung des Interesses des Berechtigten."
+          ]
+        },
+        {
+          "id": "bgb.12.2.injunction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind weitere Beeinträchtigungen zu besorgen, so kann er auf Unterlassung klagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.nameRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.nameRemediesUseTwoSeparatePaths"
+          ],
+          "caseIds": [
+            "ci-name-misuse",
+            "ci-name-disputed"
+          ],
+          "premises": [
+            "Eine konkret bezeichnete Namensbeeinträchtigung und rechtlich beurteilte Gefahr weiterer Beeinträchtigungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "13",
+      "xmlDocumentId": "BJNR001950896BJNE244602360",
+      "sha256": "37afe311d4eb7197120454f4f73600e85533e5ecf13123082ca734dc2fde30bc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.13.1.consumer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt, die überwiegend weder ihrer gewerblichen noch ihrer selbständigen beruflichen Tätigkeit zugerechnet werden können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.statusRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.legalRoleDependsOnTheSpecificTransaction"
+          ],
+          "caseIds": [
+            "ci-private",
+            "ci-private-open",
+            "ci-business"
+          ],
+          "premises": [
+            "Natürliche Person und überwiegend privater Zweck des konkret bezeichneten Rechtsgeschäfts."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "14",
+      "xmlDocumentId": "BJNR001950896BJNE244701377",
+      "sha256": "c72b4bb33a75aafd2fda05e1940907d917efa3bf28dbdf7427745f0e52b85b3a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.14.1.1.business-actor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unternehmer ist eine natürliche oder juristische Person oder eine rechtsfähige Personengesellschaft, die bei Abschluss eines Rechtsgeschäfts in Ausübung ihrer gewerblichen oder selbständigen beruflichen Tätigkeit handelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.statusRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.legalRoleDependsOnTheSpecificTransaction",
+            "GermanLegalLean.BGB.CivilIdentity.partnershipNeedsRightsAndLiabilities"
+          ],
+          "caseIds": [
+            "ci-private",
+            "ci-business",
+            "ci-juridical",
+            "ci-partnership",
+            "ci-partnership-open"
+          ],
+          "premises": [
+            "Unternehmerfähiger Beteiligter und Abschluss des konkret bezeichneten Rechtsgeschäfts in Ausübung der einschlägigen Tätigkeit."
+          ]
+        },
+        {
+          "id": "bgb.14.2.1.legally-capable-partnership",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine rechtsfähige Personengesellschaft ist eine Personengesellschaft, die mit der Fähigkeit ausgestattet ist, Rechte zu erwerben und Verbindlichkeiten einzugehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CivilIdentity.statusRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CivilIdentity.partnershipNeedsRightsAndLiabilities"
+          ],
+          "caseIds": [
+            "ci-partnership",
+            "ci-partnership-open"
+          ],
+          "premises": [
+            "Personengesellschaft und belegte Fähigkeiten zum Rechtserwerb und zum Eingehen von Verbindlichkeiten."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "schemaVersion": 1,
+  "id": "creditor-default",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CreditorDefault",
+  "limits": [
+    "Erfasst ist der Eintritt des Annahmeverzugs aus §§ 293–299 bei einem konkret bezeichneten Bezugspunkt. Das Leistungsschuldverhältnis, gehörige Leistungsweise, Leistungsfähigkeit und Zugehörigkeit zu den geprüften Tatsachen sind Fallbefunde. Das Verschulden des Gläubigers testet der Tatbestand nicht.",
+    "Ein Bezugspunkt bezeichnet eine rechtlich bestimmte Leistungs- oder Mitwirkungszeit. Die kalendermäßige Zuordnung, Angemessenheit, Zugang von Erklärung oder Aufforderung und Zuordnung der rechtzeitig vorgenommenen Handlung sind Eingaben. Allgemeine Berechnung von Frist und Zeitpunkt bleibt dem Fristenmodul und der rechtlichen Fallbeurteilung überlassen.",
+    "Vorläufige Teil- oder Mehrfachangebote werden über verschieden bezeichnete Prüfgegenstände erfasst. Untertägige und gleich datierte Reihenfolgen müssen als verschiedene Zeitmarker rechtlich geeignet vorliegen, soweit sie entscheidend sind.",
+    "Ein Eintrittsbeleg trägt Kennung, Beteiligte, Leistungsgegenstand und Zeitpunkt. Für den späteren Fortbestand müssen die Beendigung und ihre zeitliche Zuordnung eigenständig belegt sein. Folgen nach §§ 300–304 und der Risikoübergang nach § 446 Satz 3 sind eigene Folgefragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "293",
+      "xmlDocumentId": "BJNR001950896BJNE028602377",
+      "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.293.1.nonacceptance-of-offered-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger kommt in Verzug, wenn er die ihm angebotene Leistung nicht annimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entryGuard",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entryRule",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entry",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.atTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.actualOfferAndReceiptAreIndependent",
+            "GermanLegalLean.BGB.CreditorDefault.Examples.anEndToTheEpisodeDoesNotChangeTheEntryTime",
+            "GermanLegalLean.BGB.CreditorDefault.projectedEntryHasSupportedRule",
+            "GermanLegalLean.BGB.CreditorDefault.projectedEntryKeepsIdentityAndTime"
+          ],
+          "caseIds": [
+            "cd-actual",
+            "cd-actual-accepted",
+            "cd-actual-wrong",
+            "cd-ended",
+            "cd-contradictory-acceptance"
+          ],
+          "premises": [
+            "Rechtlich einschlägiges Leistungsverhältnis, konkretes Angebot oder dessen gesetzlicher Ersatz, Nichtannahme und Ausnahmen sind getrennt erfasst. Eintritt und Beendigung haben eigene Ereignisse. Eine vollständige Akte über die Beendigung ist erforderlich, wenn späterer Fortbestand bejaht wird."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "294",
+      "xmlDocumentId": "BJNR001950896BJNE028702377",
+      "sha256": "ab7afc247e5ee77bb089514ddd2d9c9bbc8180fa1d17a854a3dbef006847a9c2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.294.1.actual-proper-offer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Leistung muss dem Gläubiger so, wie sie zu bewirken ist, tatsächlich angeboten werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.actual",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.eventAt",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.actualOfferAndReceiptAreIndependent"
+          ],
+          "caseIds": [
+            "cd-actual",
+            "cd-actual-wrong"
+          ],
+          "premises": [
+            "Tatsächliches Angebot und seine rechtliche Entsprechung zur geschuldeten Leistung sind eigene Befunde. Das Ereignis gehört zu derselben Leistung, demselben Schuldverhältnis und dem geprüften Zeitpunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "295",
+      "xmlDocumentId": "BJNR001950896BJNE028802377",
+      "sha256": "09f54bdef2c75bc88e48425d658ba89c69c2c6e45aea33ac735572ef3c906ad7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.295.1.1.prior-refusal-allows-verbal-offer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein wörtliches Angebot des Schuldners genügt, wenn der Gläubiger ihm erklärt hat, dass er die Leistung nicht annehmen werde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.earlierRefusal",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.offered",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.verbalTenderAndInvitationRequireDistinctLegalGrounds"
+          ],
+          "caseIds": [
+            "cd-verbal-after-refusal",
+            "cd-verbal-refusal-later"
+          ],
+          "premises": [
+            "Die Mitteilung der Nichtannahme betrifft dieselbe Leistung, erfolgt gegenüber dem Schuldner und liegt nach den festgestellten Zeitpunkten vor dem gehörigen wörtlichen Angebot."
+          ]
+        },
+        {
+          "id": "bgb.295.1.2.required-cooperation-allows-verbal-offer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn zur Bewirkung der Leistung eine Handlung des Gläubigers erforderlich ist, insbesondere wenn der Gläubiger die geschuldete Sache abzuholen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.CooperationRecord.needed",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.verbal",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.verbalTenderAndInvitationRequireDistinctLegalGrounds"
+          ],
+          "caseIds": [
+            "cd-verbal-needed-action"
+          ],
+          "premises": [
+            "Die tatsächliche Abgabe eines gehörigen wörtlichen Angebots und die rechtliche Erforderlichkeit der einzeln bezeichneten Gläubigerhandlung sind verschiedene Belege."
+          ]
+        },
+        {
+          "id": "bgb.295.2.invitation-equivalent-to-offer",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dem Angebot der Leistung steht die Aufforderung an den Gläubiger gleich, die erforderliche Handlung vorzunehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.invitation",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.verbalTenderAndInvitationRequireDistinctLegalGrounds"
+          ],
+          "caseIds": [
+            "cd-invitation"
+          ],
+          "premises": [
+            "Die wirksame Aufforderung ist der erforderlichen Handlung, derselben Leistung und dem Prüftakt zugeordnet. Ihre Wirksamkeit wird im Fall rechtlich eingeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "296",
+      "xmlDocumentId": "BJNR001950896BJNE028902377",
+      "sha256": "093c4a7b4381a2bebdf11f4b24178a9e33f280624cc837d5e2e90f99ac340a60",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.296.1.calendar-fixed-cooperation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist für die von dem Gläubiger vorzunehmende Handlung eine Zeit nach dem Kalender bestimmt, so bedarf es des Angebots nur, wenn der Gläubiger die Handlung rechtzeitig vornimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.CooperationTiming.qualifies",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.cooperationMissed",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.qualifiedCalendarOmissionDispensesWithTender"
+          ],
+          "caseIds": [
+            "cd-fixed-omission",
+            "cd-fixed-timely",
+            "cd-fixed-late",
+            "cd-fixed-open"
+          ],
+          "premises": [
+            "Der Zeitpunkt der erforderlichen Gläubigerhandlung ist rechtlich festgelegt. Eine abgeschlossene Akte kann die rechtzeitige Vornahme widerlegen. Andernfalls bleibt die Frage offen. Die Prüfung umfasst die bis zum gegebenen Zeitmarker beurteilte rechtzeitige Erfüllung."
+          ]
+        },
+        {
+          "id": "bgb.296.2.calendar-interval-after-event",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn der Handlung ein Ereignis vorauszugehen hat und eine angemessene Zeit für die Handlung in der Weise bestimmt ist, dass sie sich von dem Ereignis an nach dem Kalender berechnen lässt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.CooperationTiming.qualifies",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.cooperationMissed",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.qualifiedCalendarOmissionDispensesWithTender"
+          ],
+          "caseIds": [
+            "cd-fixed-after-event"
+          ],
+          "premises": [
+            "Der passende Auslöser liegt vor dem bezeichneten Zeitpunkt. Angemessenheit, kalendermäßige Bestimmbarkeit und der rechtlich ermittelte Zeitmarker bleiben getrennte Fallbefunde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "297",
+      "xmlDocumentId": "BJNR001950896BJNE029002377",
+      "sha256": "e8ddbc400e2a3ce654ed2a2b8a0b03fbddf02ac80fc4aa51681b6ae3a397e8e3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.297.1.debtor-must-be-able-to-perform",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger kommt nicht in Verzug, wenn der Schuldner zur Zeit des Angebots oder im Falle des § 296 zu der für die Handlung des Gläubigers bestimmten Zeit außerstande ist, die Leistung zu bewirken.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.able",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entryGuard",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.inabilityAndProofAtAnotherTimeRemainDistinct"
+          ],
+          "caseIds": [
+            "cd-inability-at-tender",
+            "cd-fixed-inability",
+            "cd-ability-other-time"
+          ],
+          "premises": [
+            "Fähigkeit oder Unfähigkeit beziehen sich auf dieselbe Leistung und genau den Zeitmarker des Angebots beziehungsweise der kalendermäßig angesetzten Mitwirkung. Ein zeitfremder Beleg lässt die Fähigkeit offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "298",
+      "xmlDocumentId": "BJNR001950896BJNE029102377",
+      "sha256": "1498dca7d2b09c7271bd7cc4313a1f69fb6d2fb8bd8750b5897e88caa8ebce54",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.298.1.missing-demanded-counterperformance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Schuldner nur gegen eine Leistung des Gläubigers zu leisten verpflichtet, so kommt der Gläubiger in Verzug, wenn er zwar die angebotene Leistung anzunehmen bereit ist, die verlangte Gegenleistung aber nicht anbietet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.reciprocalNonOffer",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entryGuard",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.countertenderAndTemporaryPreventionUseDifferentConditions"
+          ],
+          "caseIds": [
+            "cd-reciprocal-without-tender",
+            "cd-reciprocal-tendered"
+          ],
+          "premises": [
+            "Gehöriges Angebot der Hauptleistung, Bereitschaft zur Annahme, rechtliche Abhängigkeit von der konkret bezeichneten Gegenleistung, Verlangen und fehlendes Angebot der Gegenleistung werden getrennt geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "299",
+      "xmlDocumentId": "BJNR001950896BJNE029202377",
+      "sha256": "d5855478a3fd09b19e10cc04d87b783c0af67a3b41af56538f7f24cf174367ef",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.299.1.temporary-impediment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Leistungszeit nicht bestimmt oder ist der Schuldner berechtigt, vor der bestimmten Zeit zu leisten, so kommt der Gläubiger nicht dadurch in Verzug, dass er vorübergehend an der Annahme der angebotenen Leistung verhindert ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.TenderTime.isProtected",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.temporaryObstacle",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entryGuard",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.countertenderAndTemporaryPreventionUseDifferentConditions"
+          ],
+          "caseIds": [
+            "cd-temporary-exclusion",
+            "cd-announced",
+            "cd-announcement-open",
+            "cd-fixed-time-temporary"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der Leistungszeit und kurze Annahmeverhinderung betreffen dieses Angebot. § 299 wird auf den Eintritt durch Nichtannahme der angebotenen Leistung angewendet. Der Zug-um-Zug-Zweig setzt als eigene Entstehungsgrundlage ein ausbleibendes Angebot der verlangten Gegenleistung voraus."
+          ]
+        },
+        {
+          "id": "bgb.299.1.adequate-advance-notice-exception",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, dass der Schuldner ihm die Leistung eine angemessene Zeit vorher angekündigt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CreditorDefault.Facts.advanceNotice",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.entryGuard",
+            "GermanLegalLean.BGB.CreditorDefault.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CreditorDefault.Examples.countertenderAndTemporaryPreventionUseDifferentConditions"
+          ],
+          "caseIds": [
+            "cd-announced",
+            "cd-temporary-exclusion",
+            "cd-announcement-open"
+          ],
+          "premises": [
+            "Zugang, leistungsbezogene Zuordnung und Angemessenheit des Vorlaufs werden belegt. Eine offene Ankündigungsakte lässt die Ausnahme offen."
+          ]
+        }
+      ]
+    }
+  ]
+}

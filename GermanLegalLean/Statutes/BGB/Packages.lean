@@ -1,0 +1,197 @@
+import GermanLegalLean.Examples.AvoidanceIntegration
+import GermanLegalLean.Examples.CapacityIntegrations
+import GermanLegalLean.Statutes.BGB.AccessionAndProcessing
+import GermanLegalLean.Statutes.BGB.AcquisitionOfProducts
+import GermanLegalLean.Statutes.BGB.AcquisitivePrescription
+import GermanLegalLean.Statutes.BGB.AdditionalFormation
+import GermanLegalLean.Statutes.BGB.AdoptionEligibilityAndChildConsent
+import GermanLegalLean.Statutes.BGB.AdoptionConsentsAndProcedure
+import GermanLegalLean.Statutes.BGB.AdoptionStatusAndName
+import GermanLegalLean.Statutes.BGB.AdoptionDissolution
+import GermanLegalLean.Statutes.BGB.PartnerChildAdoption
+import GermanLegalLean.Statutes.BGB.AdultAdoption
+import GermanLegalLean.Statutes.BGB.GuardianshipAppointment
+import GermanLegalLean.Statutes.BGB.GuardianshipSelectionAndOfficial
+import GermanLegalLean.Statutes.BGB.AppropriationAndAbandonment
+import GermanLegalLean.Statutes.BGB.AssociationDecisions
+import GermanLegalLean.Statutes.BGB.AssociationDissolution
+import GermanLegalLean.Statutes.BGB.AssociationLiquidation
+import GermanLegalLean.Statutes.BGB.AssociationOffices
+import GermanLegalLean.Statutes.BGB.AssociationRegisterAccess
+import GermanLegalLean.Statutes.BGB.AssociationRegisterChanges
+import GermanLegalLean.Statutes.BGB.AssociationRegisterProcedure
+import GermanLegalLean.Statutes.BGB.AssociationRegistration
+import GermanLegalLean.Statutes.BGB.Associations
+import GermanLegalLean.Statutes.BGB.AvoidanceGrounds
+import GermanLegalLean.Statutes.BGB.AvoidanceDeadlineAdjustments
+import GermanLegalLean.Statutes.BGB.BoundaryRelations
+import GermanLegalLean.Statutes.BGB.CareAdministration
+import GermanLegalLean.Statutes.BGB.CareAdministrationSafeguards
+import GermanLegalLean.Statutes.BGB.CivilIdentity
+import GermanLegalLean.Statutes.BGB.ConditionalActs
+import GermanLegalLean.Statutes.BGB.ContractAdaptationAndTermination
+import GermanLegalLean.Statutes.BGB.ConsumerContractDuties
+import GermanLegalLean.Statutes.BGB.ConsumerContractScope
+import GermanLegalLean.Statutes.BGB.ConsumerTerminationAndPlatforms
+import GermanLegalLean.Statutes.BGB.ContractObligations
+import GermanLegalLean.Statutes.BGB.ConveyanceByAgreement
+import GermanLegalLean.Statutes.BGB.CustodyContactAndCare
+import GermanLegalLean.Statutes.BGB.CustodyDecisionsAndTransition
+import GermanLegalLean.Statutes.BGB.CustodyDuringSeparation
+import GermanLegalLean.Statutes.BGB.Deadlines
+import GermanLegalLean.Statutes.BGB.DigitalProductScope
+import GermanLegalLean.Statutes.BGB.DigitalProductConformity
+import GermanLegalLean.Statutes.BGB.DigitalProductDefectRemedies
+import GermanLegalLean.Statutes.BGB.DigitalProductSettlement
+import GermanLegalLean.Statutes.BGB.CreditorDefault
+import GermanLegalLean.Statutes.BGB.CreditorDefaultEffects
+import GermanLegalLean.Statutes.BGB.ElectronicConsumerContracts
+import GermanLegalLean.Statutes.BGB.EstateAdministration
+import GermanLegalLean.Statutes.BGB.EstateAdministrationConclusion
+import GermanLegalLean.Statutes.BGB.EstateCommunity
+import GermanLegalLean.Statutes.BGB.EstateInterimAdministration
+import GermanLegalLean.Statutes.BGB.EstateInventory
+import GermanLegalLean.Statutes.BGB.EstateInventoryAndDefenses
+import GermanLegalLean.Statutes.BGB.EstatePartition
+import GermanLegalLean.Statutes.BGB.EstateEqualization
+import GermanLegalLean.Statutes.BGB.CoheirLiabilityAfterPartition
+import GermanLegalLean.Statutes.BGB.EstateLiabilities
+import GermanLegalLean.Statutes.BGB.FindAndCustody
+import GermanLegalLean.Statutes.BGB.FindCompletion
+import GermanLegalLean.Statutes.BGB.Form
+import GermanLegalLean.Statutes.BGB.Formation
+import GermanLegalLean.Statutes.BGB.FoundationConstitutionAndCapital
+import GermanLegalLean.Statutes.BGB.FoundationCharterAmendment
+import GermanLegalLean.Statutes.BGB.FoundationCombination
+import GermanLegalLean.Statutes.BGB.FoundationCombinationDocuments
+import GermanLegalLean.Statutes.BGB.FoundationCombinationEffects
+import GermanLegalLean.Statutes.BGB.FoundationDutiesAndEmergency
+import GermanLegalLean.Statutes.BGB.FoundationEnding
+import GermanLegalLean.Statutes.BGB.FoundationAssetSuccession
+import GermanLegalLean.Statutes.BGB.ChurchAndPublicInstitutions
+import GermanLegalLean.Statutes.BGB.FoundationOrgans
+import GermanLegalLean.Statutes.BGB.FoundationRecognition
+import GermanLegalLean.Statutes.BGB.InheritanceAcceptance
+import GermanLegalLean.Statutes.BGB.InheritanceAvoidance
+import GermanLegalLean.Statutes.BGB.InheritanceRecovery
+import GermanLegalLean.Statutes.BGB.InheritanceRecoveryExtensions
+import GermanLegalLean.Statutes.BGB.InvalidityEffects
+import GermanLegalLean.Statutes.BGB.IntestateSuccession
+import GermanLegalLean.Statutes.BGB.KinshipAndParentage
+import GermanLegalLean.Statutes.BGB.LandEasements
+import GermanLegalLean.Statutes.BGB.LandOwnershipAndImmissions
+import GermanLegalLean.Statutes.BGB.LandRegisterCorrection
+import GermanLegalLean.Statutes.BGB.LandRegisterPresumptions
+import GermanLegalLean.Statutes.BGB.LandRegisterRank
+import GermanLegalLean.Statutes.BGB.LandRegisterTransactions
+import GermanLegalLean.Statutes.BGB.Limitation
+import GermanLegalLean.Statutes.BGB.LimitationEffects
+import GermanLegalLean.Statutes.BGB.LimitationSuspension
+import GermanLegalLean.Statutes.BGB.JustificationAndSelfHelp
+import GermanLegalLean.Statutes.BGB.SecurityPerformance
+import GermanLegalLean.Statutes.BGB.MovablesTitle
+import GermanLegalLean.Statutes.BGB.Objects
+import GermanLegalLean.Statutes.BGB.FruitAndBurdenAllocation
+import GermanLegalLean.Statutes.BGB.ParentalCustody
+import GermanLegalLean.Statutes.BGB.PaternityProceedings
+import GermanLegalLean.Statutes.BGB.Obligations
+import GermanLegalLean.Statutes.BGB.OwnershipClaims
+import GermanLegalLean.Statutes.BGB.OwnershipExpenseClaims
+import GermanLegalLean.Statutes.BGB.OwnershipProtectionAndCoownership
+import GermanLegalLean.Statutes.BGB.PerformanceBreach
+import GermanLegalLean.Statutes.BGB.PerformanceDetermination
+import GermanLegalLean.Statutes.BGB.PerformanceRescission
+import GermanLegalLean.Statutes.BGB.PerformanceStandards
+import GermanLegalLean.Statutes.BGB.PersonalCustodyScope
+import GermanLegalLean.Statutes.BGB.PersonalServitudeAndResidence
+import GermanLegalLean.Statutes.BGB.Possession
+import GermanLegalLean.Statutes.BGB.PriorityNotice
+import GermanLegalLean.Statutes.BGB.Prohibitions
+import GermanLegalLean.Statutes.BGB.Receipt
+import GermanLegalLean.Statutes.BGB.RealRightOfPreemption
+import GermanLegalLean.Statutes.BGB.RealCharges
+import GermanLegalLean.Statutes.BGB.MortgageEstablishmentAndScope
+import GermanLegalLean.Statutes.BGB.MortgageAdditionalCollateral
+import GermanLegalLean.Statutes.BGB.MortgageProtection
+import GermanLegalLean.Statutes.BGB.MortgageOnMultipleParcels
+import GermanLegalLean.Statutes.BGB.MortgageDefensesAndRegister
+import GermanLegalLean.Statutes.BGB.MortgageOwnerSatisfaction
+import GermanLegalLean.Statutes.BGB.MortgageRealizationAndRedemption
+import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
+import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
+import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
+import GermanLegalLean.Statutes.BGB.PurchaseTitleRetention
+import GermanLegalLean.Statutes.BGB.PurchaseDefectRemediesAndLimitation
+import GermanLegalLean.Statutes.BGB.PurchaseCureAndDeadlines
+import GermanLegalLean.Statutes.BGB.RestrictedSales
+import GermanLegalLean.Statutes.BGB.ReciprocalDefences
+import GermanLegalLean.Statutes.BGB.Representation
+import GermanLegalLean.Statutes.BGB.RepresentationWithoutAuthority
+import GermanLegalLean.Statutes.BGB.StandardTerms
+import GermanLegalLean.Statutes.BGB.StandardTermsReview
+import GermanLegalLean.Statutes.BGB.StandardTermsScope
+import GermanLegalLean.Statutes.BGB.StandardTermsStrictReview
+import GermanLegalLean.Statutes.BGB.SuccessionArrangements
+import GermanLegalLean.Statutes.BGB.UsufructDutiesAndEnd
+import GermanLegalLean.Statutes.BGB.UsufructEstablishmentAndDuties
+import GermanLegalLean.Statutes.BGB.UsufructOfRights
+import GermanLegalLean.Statutes.BGB.UsufructOfAssetsAndInheritances
+import GermanLegalLean.Statutes.BGB.UsufructTransferAndSpecialCases
+import GermanLegalLean.Statutes.BGB.WillDefects
+import GermanLegalLean.Statutes.BGB.YouthOfficeAssistance
+
+namespace GermanLegalLean.BGB
+
+def packages : List Package := [
+  CivilIdentity.package, Associations.package, AssociationOffices.package, AssociationDecisions.package,
+  AssociationDissolution.package, AssociationLiquidation.package, AssociationRegistration.package,
+  AssociationRegisterChanges.package, AssociationRegisterProcedure.package, AssociationRegisterAccess.package,
+  FoundationRecognition.package, FoundationConstitutionAndCapital.package, FoundationOrgans.package,
+  FoundationDutiesAndEmergency.package, FoundationCharterAmendment.package, FoundationCombination.package,
+  FoundationCombinationDocuments.package, FoundationCombinationEffects.package, FoundationEnding.package,
+  FoundationAssetSuccession.package, ChurchAndPublicInstitutions.package,
+  Objects.package, FruitAndBurdenAllocation.package, Examples.CapacityIntegrations.package,
+  WillDefects.package, AvoidanceGrounds.package, AvoidanceDeadlineAdjustments.package,
+  Form.package, Receipt.package, Prohibitions.package,
+  { InvalidityEffects.package with cases := InvalidityEffects.package.cases ++ Examples.AvoidanceIntegration.cases },
+  Formation.package, AdditionalFormation.package,
+  ConditionalActs.package, Representation.package, RepresentationWithoutAuthority.package,
+  Deadlines.package, Limitation.package, LimitationSuspension.package, LimitationEffects.package,
+  JustificationAndSelfHelp.package, SecurityPerformance.package,
+  Obligations.package, PerformanceStandards.package, PerformanceBreach.package, StandardTerms.package,
+  StandardTermsReview.package, StandardTermsStrictReview.package, StandardTermsScope.package,
+  ContractObligations.package, ConsumerContractScope.package, ConsumerContractDuties.package,
+  ElectronicConsumerContracts.package, ConsumerTerminationAndPlatforms.package, ContractAdaptationAndTermination.package,
+  PerformanceDetermination.package, ReciprocalDefences.package, PerformanceRescission.package, DigitalProductScope.package,
+  DigitalProductConformity.package, DigitalProductDefectRemedies.package, DigitalProductSettlement.package,
+  CreditorDefault.package, CreditorDefaultEffects.package,
+  PurchaseObligationsAndLegalDefects.package, PurchaseProductConformity.package, PurchaseRiskAndCosts.package,
+  PurchaseDefectRemediesAndLimitation.package, PurchaseCureAndDeadlines.package, PurchaseTitleRetention.package,
+  RestrictedSales.package,
+  Possession.package,
+  LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
+  LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
+  ConveyanceByAgreement.package,
+  MovablesTitle.package, AcquisitivePrescription.package, AccessionAndProcessing.package, AcquisitionOfProducts.package,
+  AppropriationAndAbandonment.package, FindAndCustody.package, FindCompletion.package,
+  OwnershipClaims.package, OwnershipExpenseClaims.package, OwnershipProtectionAndCoownership.package,
+  LandEasements.package, UsufructEstablishmentAndDuties.package, UsufructDutiesAndEnd.package,
+  UsufructTransferAndSpecialCases.package, UsufructOfRights.package, UsufructOfAssetsAndInheritances.package,
+  PersonalServitudeAndResidence.package, RealRightOfPreemption.package, RealCharges.package,
+  MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
+  MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
+  MortgageRealizationAndRedemption.package,
+  KinshipAndParentage.package,
+  PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
+  CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,
+  CustodyDecisionsAndTransition.package, YouthOfficeAssistance.package,
+  AdoptionEligibilityAndChildConsent.package, AdoptionConsentsAndProcedure.package, AdoptionStatusAndName.package,
+  AdoptionDissolution.package, PartnerChildAdoption.package, AdultAdoption.package, GuardianshipAppointment.package,
+  GuardianshipSelectionAndOfficial.package,
+  IntestateSuccession.package, SuccessionArrangements.package, InheritanceAcceptance.package,
+  InheritanceAvoidance.package, EstateInterimAdministration.package, EstateLiabilities.package,
+  EstateAdministration.package, EstateAdministrationConclusion.package, EstateInventory.package,
+  EstateInventoryAndDefenses.package, InheritanceRecovery.package, InheritanceRecoveryExtensions.package,
+  EstateCommunity.package, EstatePartition.package, EstateEqualization.package, CoheirLiabilityAfterPartition.package]
+
+end GermanLegalLean.BGB

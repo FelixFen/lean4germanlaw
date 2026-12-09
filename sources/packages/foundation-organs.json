@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "id": "foundation-organs",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FoundationOrgans",
+  "limits": [
+    "Bestehen der konkreten rechtsfähigen Stiftung, Organbesetzung, ordnungsgemäße Bestellung und wirksame Satzungsabweichung sind zugeordnete Eingabebefunde.",
+    "Der Prüfpfad zur Vertretung weist die rechtlich relevante Mitgliedermehrheit oder satzungsmäßige Ausnahme aus. Zugang der Erklärung, Drittwirkung einer Vertretungsbeschränkung und weitere Geschäfts- und Verfahrensvoraussetzungen werden eigenständig beurteilt.",
+    "Die entsprechende Anwendung von §§ 30, 31, 32 und 42 Abs. 2 greift auf bereits vorhandene Vorprüfungen zurück. Rollen und Objekt sind auf die Stiftung bezogen. Fehlende Grundlagen beispielsweise zur Insolvenzreife bleiben als Fallprämissen sichtbar.",
+    "Der Beschlussbefund umfasst die bezeichneten Verfahrens-, Mehrheits-, Beteiligungs- und Formfragen. Weitere Voraussetzungen der Satzungsänderung oder ihrer Genehmigung bilden eigene Regelbereiche."
+  ],
+  "sections": [
+    {
+      "paragraph": "84",
+      "xmlDocumentId": "BJNR001950896BJNE007504360",
+      "sha256": "eb23297b09adbbde0f5cfdfc168d74e3eab093cc99b8c864663bf3c161472d96",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.84.1.1.required-board",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Stiftung muss einen Vorstand haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.organizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.boardRequirementAndDefaultManagementDoNotBlockCharterVariation"
+          ],
+          "caseIds": [
+            "fo-organs",
+            "fo-vacancy"
+          ],
+          "premises": [
+            "Die institutionelle Pflicht der rechtsfähigen Stiftung und die aktuell belegte Besetzung sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.84.1.2.default-board-management",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Vorstand führt die Geschäfte der Stiftung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.organizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.boardRequirementAndDefaultManagementDoNotBlockCharterVariation"
+          ],
+          "caseIds": [
+            "fo-organs",
+            "fo-management-departure",
+            "fo-vacancy"
+          ],
+          "premises": [
+            "Der bezeichnete Geschäftsbereich fällt in die Geschäftsführung. Wirksame satzungsmäßige Abweichung wird gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.84.2.1.statutory-representation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vorstand vertritt die Stiftung gerichtlich und außergerichtlich; er hat die Stellung eines gesetzlichen Vertreters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.BoardAct.outgoing",
+            "GermanLegalLean.BGB.FoundationOrgans.BoardAct.soleMemberAct",
+            "GermanLegalLean.BGB.FoundationOrgans.representationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.representationChecksActualMembersAndThirdPartyLimits"
+          ],
+          "caseIds": [
+            "fo-majority",
+            "fo-single-board",
+            "fo-minority",
+            "fo-external-limit"
+          ],
+          "premises": [
+            "Rechtsfähige Stiftung und Bezug der konkreten gerichtlichen oder außergerichtlichen Handlung. Weitere Wirksamkeitsfragen des konkreten Geschäfts werden separat geprüft."
+          ]
+        },
+        {
+          "id": "bgb.84.2.2.representative-majority",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Besteht der Vorstand aus mehreren Personen, so wird die Stiftung durch die Mehrheit der Vorstandsmitglieder vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.BoardAct.boardMembership",
+            "GermanLegalLean.BGB.FoundationOrgans.BoardAct.memberMajority",
+            "GermanLegalLean.BGB.FoundationOrgans.representationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.representationChecksActualMembersAndThirdPartyLimits"
+          ],
+          "caseIds": [
+            "fo-majority",
+            "fo-single-board",
+            "fo-minority",
+            "fo-duplicate-actor"
+          ],
+          "premises": [
+            "Vollständiger aktbezogener Organbestand und eindeutig identifizierte Handelnde. Für den Einpersonen-Vorstand wird Satz 1 separat ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.84.2.3.declaration-to-one-member",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist eine Willenserklärung gegenüber der Stiftung abzugeben, so genügt die Abgabe gegenüber einem Mitglied des Vorstands.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.BoardAct.incoming",
+            "GermanLegalLean.BGB.FoundationOrgans.representationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.oneServingMemberSufficesForIncomingDeclaration"
+          ],
+          "caseIds": [
+            "fo-one-recipient",
+            "fo-no-membership-at-receipt"
+          ],
+          "premises": [
+            "Der bezeichnete Empfänger ist zum rechtlich relevanten Empfangszeitpunkt Vorstandsmitglied. Der Zugang der Erklärung bleibt eigenständig nach §§ 130–131 und den einschlägigen Verfahrensregeln zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.84.3.1.charter-deviation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch die Satzung kann von Absatz 1 Satz 2 und Absatz 2 Satz 2 abgewichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.organizationRules",
+            "GermanLegalLean.BGB.FoundationOrgans.representationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.boardRequirementAndDefaultManagementDoNotBlockCharterVariation",
+            "GermanLegalLean.BGB.FoundationOrgans.representationChecksActualMembersAndThirdPartyLimits"
+          ],
+          "caseIds": [
+            "fo-management-departure",
+            "fo-charter-single-representative",
+            "fo-majority"
+          ],
+          "premises": [
+            "Die jeweils wirksame abweichende Regel der Satzung zur Geschäftsführung oder aktiven Vertretung ist ein eigener, auf diese Handlung bezogener Rechtsbefund."
+          ]
+        },
+        {
+          "id": "bgb.84.3.1.externally-effective-restriction",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und der Umfang der Vertretungsmacht des Vorstands mit Wirkung gegen Dritte beschränkt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.representationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.representationChecksActualMembersAndThirdPartyLimits"
+          ],
+          "caseIds": [
+            "fo-external-limit",
+            "fo-majority",
+            "fo-charter-single-representative"
+          ],
+          "premises": [
+            "Wirksamkeit gegenüber Dritten und Reichweite der Beschränkung sind als Rechtsbefunde für dieses Geschäft eingegeben."
+          ]
+        },
+        {
+          "id": "bgb.84.4.1.additional-organ",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In der Satzung können neben dem Vorstand weitere Organe vorgesehen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.organizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.additionalBodiesRequireSpecificProvisions"
+          ],
+          "caseIds": [
+            "fo-organs",
+            "fo-missing-additional-powers"
+          ],
+          "premises": [
+            "Das tatsächlich vorgesehene zusätzliche Organ ist von der abstrakten Satzungsbefugnis zu unterscheiden."
+          ]
+        },
+        {
+          "id": "bgb.84.4.2.additional-organ-provisions",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In der Satzung sollen für ein weiteres Organ auch die Bestimmungen über die Bildung, die Aufgaben und die Befugnisse enthalten sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.organizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.additionalBodiesRequireSpecificProvisions"
+          ],
+          "caseIds": [
+            "fo-organs",
+            "fo-missing-additional-powers"
+          ],
+          "premises": [
+            "Die drei Satzungsbestandteile werden einzeln festgestellt. Die Unvollständigkeit der Satzung entscheidet hier keine weitergehenden Wirksamkeitsfragen."
+          ]
+        },
+        {
+          "id": "bgb.84.5.1.special-representation-analogy",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 30, 31 und 42 Absatz 2 sind entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremises",
+            "GermanLegalLean.BGB.FoundationOrgans.specialRepresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremisesPreserveSupport",
+            "GermanLegalLean.BGB.FoundationOrgans.associationAnalogiesRetainOwnScopeAndTiming"
+          ],
+          "caseIds": [
+            "fo-special-representative",
+            "fo-special-scope-open"
+          ],
+          "premises": [
+            "Der Verweis auf § 30 verwendet genau den Prüfpfad zur Satzungsgrundlage, fortgeltenden Bestellung und Üblichkeit des bezeichneten Geschäfts im zugewiesenen Geschäftskreis."
+          ]
+        },
+        {
+          "id": "bgb.84.5.1.organ-liability-analogy",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 30, 31 und 42 Absatz 2 sind entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremises",
+            "GermanLegalLean.BGB.FoundationOrgans.organizationalLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremisesPreserveSupport",
+            "GermanLegalLean.BGB.FoundationOrgans.associationAnalogiesRetainOwnScopeAndTiming"
+          ],
+          "caseIds": [
+            "fo-organ-damage",
+            "fo-organ-private-act"
+          ],
+          "premises": [
+            "Für § 31 sind Drittbezogenheit, Rollenbefund, pflichtbegründende Handlung in Ausführung zugewiesener Verrichtungen und kausaler Schaden eigene Voraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.84.5.1.insolvency-duties-analogy",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 30, 31 und 42 Absatz 2 sind entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremises",
+            "GermanLegalLean.BGB.FoundationOrgans.insolvency"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremisesPreserveSupport",
+            "GermanLegalLean.BGB.FoundationOrgans.associationAnalogiesRetainOwnScopeAndTiming"
+          ],
+          "caseIds": [
+            "fo-insolvency-delay",
+            "fo-without-insolvency-delay"
+          ],
+          "premises": [
+            "Die bestehende §-42-Abs.-2-Prüfung übernimmt festgestellte Zahlungsunfähigkeit oder Überschuldung, Antragspflicht, zeitlich zugeordneten schuldhaften Verzug und konkreten Gläubigerschaden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "84b",
+      "xmlDocumentId": "BJNR001950896BJNE287200360",
+      "sha256": "01b02ba92d8094102d672002596ca32a38c5ed465753bdc6ba6dc640039498e3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.84b.1.section-32-analogy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht ein Organ aus mehreren Mitgliedern, erfolgt die Beschlussfassung entsprechend § 32, wenn in der Satzung nichts Abweichendes geregelt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.OrganDecision",
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremises",
+            "GermanLegalLean.BGB.FoundationOrgans.decisionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremisesPreserveSupport",
+            "GermanLegalLean.BGB.FoundationOrgans.decisionExcludesInterestedMembersAndRequiresMajority",
+            "GermanLegalLean.BGB.FoundationOrgans.textAndCharterAlternativesRemainSeparateFromVotingExclusion",
+            "GermanLegalLean.BGB.FoundationOrgans.virtualOrganMeetingNeedsEarlierAuthorizingDecision"
+          ],
+          "caseIds": [
+            "fo-meeting",
+            "fo-vote-exclusion",
+            "fo-no-subject-in-notice",
+            "fo-text-resolution",
+            "fo-virtual-meeting",
+            "fo-virtual-authority-late",
+            "fo-charter-with-exclusion"
+          ],
+          "premises": [
+            "Die Analogie verwendet § 32 für zuständige mehrgliedrige Organe. Bei einer tatsächlich wirksamen Satzungsabweichung bleibt der Stimmrechtsausschluss gesondert zu beachten."
+          ]
+        },
+        {
+          "id": "bgb.84b.2.member-exclusion",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein Organmitglied ist nicht stimmberechtigt, wenn die Beschlussfassung die Vornahme eines Rechtsgeschäfts mit ihm oder die Einleitung oder Erledigung eines Rechtsstreits zwischen ihm und der Stiftung betrifft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationOrgans.adaptedPremises",
+            "GermanLegalLean.BGB.FoundationOrgans.decisionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationOrgans.decisionExcludesInterestedMembersAndRequiresMajority",
+            "GermanLegalLean.BGB.FoundationOrgans.textAndCharterAlternativesRemainSeparateFromVotingExclusion"
+          ],
+          "caseIds": [
+            "fo-vote-exclusion",
+            "fo-charter-with-exclusion",
+            "fo-charter-illegal-count"
+          ],
+          "premises": [
+            "Die gesetzliche Sperre setzt den konkreten Kontakt zwischen Stiftungsbeschluss und Rechtsgeschäft oder Rechtsstreit gerade mit diesem Mitglied voraus. Bei der Mehrheitsberechnung zählt seine Stimme nicht."
+          ]
+        }
+      ]
+    }
+  ]
+}

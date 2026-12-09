@@ -1,0 +1,945 @@
+{
+  "schemaVersion": 1,
+  "id": "intestate-succession",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.IntestateSuccession",
+  "limits": [
+    "Erbfall, gesetzliche Erbfolge und der konkrete Vermögensgegenstand bleiben identifiziert. Testamentarische und erbvertragliche Erbfolge, Enterbung, Erbverzicht, Erbunwürdigkeit, Ausschlagung, Fiskuserbrecht, Ausgleichung und Pflichtteilsrecht brauchen eigene Module.",
+    "Eine definitive Quote verlangt einen geprüften endlichen Familienbestand mit eindeutigen Personen und den relevanten rechtlichen Eltern- und Großelternpositionen. Die Wurzelpositionen einer Paargruppe sind verschieden. Rechtlich mehrfach verwandte Personen können in getrennten unteren Stammpfaden derselben ersten drei Ordnungen auftreten.",
+    "Vollständigkeit und gesetzliche Familienzugehörigkeit, einschließlich § 1756, kommen als ausdrückliche Familienprämissen. Das Paket berechnet den Verwandtschaftsgrad nach § 1589 nicht. Offene frühere Ordnungen erlauben keine Auswahl einer späteren Ordnung.",
+    "Die Stammrekursion folgt Baum und Kinderliste strukturell. Leere Stämme fließen nur bei geprüfter Ausschöpfung in die Verteilung ein. Bei der zweiten Ordnung wird ein leerer Elternstamm dem belegten anderen Stamm zugeteilt. Falls beide Eltern vorverstorben sind, ist dies eine ausgewiesene Modellannahme zur restlichen Stammzuteilung.",
+    "Bei vorgegebener §-1371-Endquote wird der Rest im Verhältnis der nach § 1931 verbleibenden Verwandtenstämme verteilt. Ein positiver Fallbefund zur Ausgangsquote ist von der endgültigen Verteilung getrennt.",
+    "§ 1923 Abs. 2 wird für eine beim Erbfall bereits gezeugte Person mit später belegter Lebendgeburt ausgewertet. Das Paket übernimmt die zeitlichen und rechtlichen Befunde hierzu als Fallprämissen.",
+    "Haushaltszugehörigkeit, Grundstückszubehör, Hochzeitsgeschenk und konkreter Bedarf im Sinn des § 1932 werden getrennt belegt. Aus der Unterhaltsverweisung des § 1933 folgt ohne die referenzierten Feststellungen keine bestimmte Leistungspflicht."
+  ],
+  "sections": [
+    {
+      "paragraph": "1922",
+      "xmlDocumentId": "BJNR001950896BJNE186902377",
+      "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1922.1.1.universal-succession",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit dem Tode einer Person (Erbfall) geht deren Vermögen (Erbschaft) als Ganzes auf eine oder mehrere andere Personen (Erben) über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Context.death",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.findings",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.universalAndCapacityChecked",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shares_sum_one"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1923-birth-not-yet",
+            "E1930-no-fiction"
+          ],
+          "premises": [
+            "Tod und Erbfallzeit sind festgestellt. Der Nachlass geht als Ganzes über. Die Erbenverteilung wird getrennt nach vollständigen Familien- und Ehegattenprämissen ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.1922.2.1.coheir-share",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den Anteil eines Miterben (Erbteil) finden die sich auf die Erbschaft beziehenden Vorschriften Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.universalAndCapacityChecked",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shares_sum_one"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1927-double-stem"
+          ],
+          "premises": [
+            "Miterben sind verschiedene Personen. Mehrere Gelegenheiten derselben Person in einem Familienpfad erzeugen keine zusätzliche Person."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1923",
+      "xmlDocumentId": "BJNR001950896BJNE187003301",
+      "sha256": "8261d1be98d4a2ee9ab4b7b90b5e80fa160a78ba1a7e12ca016b1bbc570734d0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1923.1.1.alive-at-death",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erbe kann nur werden, wer zur Zeit des Erbfalls lebt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Person.status",
+            "GermanLegalLean.BGB.IntestateSuccession.Person.capable",
+            "GermanLegalLean.BGB.IntestateSuccession.Person.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.universalAndCapacityChecked"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1923-live-birth"
+          ],
+          "premises": [
+            "Das Leben der konkreten Person zum Zeitpunkt des Erbfalls wird als eigene Fallfeststellung geführt."
+          ]
+        },
+        {
+          "id": "bgb.1923.2.1.conceived-before-death",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zur Zeit des Erbfalls noch nicht lebte, aber bereits gezeugt war, gilt als vor dem Erbfall geboren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Person.conceived",
+            "GermanLegalLean.BGB.IntestateSuccession.Person.laterBirth",
+            "GermanLegalLean.BGB.IntestateSuccession.Person.birthFiction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.universalAndCapacityChecked"
+          ],
+          "caseIds": [
+            "E1923-live-birth",
+            "E1923-birth-not-yet",
+            "E1923-conceived-after"
+          ],
+          "premises": [
+            "Zeugung bis zum Erbfall wird zeitlich festgestellt. Das Modell verlangt für die endgültige Zuweisung zudem die später belegte Lebendgeburt (§ 1 BGB als externe Voraussetzung)."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1924",
+      "xmlDocumentId": "BJNR001950896BJNE187102377",
+      "sha256": "3fe9e840e00e450e4fdfbad07a254f9011c67c3b29321eeb1cf15340bbd218b4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1924.1.1.descendants",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesetzliche Erben der ersten Ordnung sind die Abkömmlinge des Erblassers.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.tree",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.first",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.orderRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.firstOrderChecked"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1924-open-family"
+          ],
+          "premises": [
+            "Die rechtlichen Abstammungsbeziehungen und die Erbfähigkeit sind benannte Fallprämissen."
+          ]
+        },
+        {
+          "id": "bgb.1924.2.1.living-descendant-representation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein zur Zeit des Erbfalls lebender Abkömmling schließt die durch ihn mit dem Erblasser verwandten Abkömmlinge von der Erbfolge aus.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.tree"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.firstOrderChecked"
+          ],
+          "caseIds": [
+            "E1924-stems"
+          ],
+          "premises": [
+            "Der belegte erbfähige lebende Abkömmling besetzt diesen Stamm. Die Aussage ist auf Verwandtschaft über diese Person bezogen."
+          ]
+        },
+        {
+          "id": "bgb.1924.3.1.substitution-by-stem",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "An die Stelle eines zur Zeit des Erbfalls nicht mehr lebenden Abkömmlings treten die durch ihn mit dem Erblasser verwandten Abkömmlinge (Erbfolge nach Stämmen).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.tree",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.trees"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.firstOrderChecked",
+            "GermanLegalLean.BGB.IntestateSuccession.spousalSharesChecked"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1931-separation"
+          ],
+          "premises": [
+            "Vorversterben und der rechtlich abgegrenzte Nachkommenbestand werden geprüft. Die rekursive Zuteilung folgt dem bezeichneten Stamm."
+          ]
+        },
+        {
+          "id": "bgb.1924.4.1.equal-child-stems",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kinder erben zu gleichen Teilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.first",
+            "GermanLegalLean.BGB.IntestateSuccession.Pool.split"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.firstOrderChecked",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shares_sum_one"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1923-live-birth"
+          ],
+          "premises": [
+            "Gleichteilung unter den besetzten Kinderstämmen. Leere Stämme werden nur bei belegtem Fehlen erbfähiger Nachkommen ausgeschieden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1925",
+      "xmlDocumentId": "BJNR001950896BJNE187202377",
+      "sha256": "a757608f710f8ed839dd27ba4efaee4a353c465613fd681beffa18f140a903e9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1925.1.1.parents-and-descendants",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesetzliche Erben der zweiten Ordnung sind die Eltern des Erblassers und deren Abkömmlinge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.second",
+            "GermanLegalLean.BGB.IntestateSuccession.selectOrder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.secondOrderChecked"
+          ],
+          "caseIds": [
+            "E1925-parents",
+            "E1925-replacement"
+          ],
+          "premises": [
+            "Die Elternpositionen und ihre Abkömmlinge sind als rechtliche Familienpfade benannt."
+          ]
+        },
+        {
+          "id": "bgb.1925.2.1.living-parents",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leben zur Zeit des Erbfalls die Eltern, so erben sie allein und zu gleichen Teilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.second",
+            "GermanLegalLean.BGB.IntestateSuccession.Pool.split"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.secondOrderChecked"
+          ],
+          "caseIds": [
+            "E1925-parents"
+          ],
+          "premises": [
+            "Bei zwei lebenden Eltern werden die Anteile der zweiten Ordnung gleich verteilt."
+          ]
+        },
+        {
+          "id": "bgb.1925.3.1.parent-substitution",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Lebt zur Zeit des Erbfalls der Vater oder die Mutter nicht mehr, so treten an die Stelle des Verstorbenen dessen Abkömmlinge nach den für die Beerbung in der ersten Ordnung geltenden Vorschriften.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.second",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.tree"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.secondOrderChecked"
+          ],
+          "caseIds": [
+            "E1925-replacement",
+            "E1927-double-stem"
+          ],
+          "premises": [
+            "Abkömmlinge treten in den jeweiligen vorverstorbenen Elternstamm nach den Regeln für die erste Ordnung ein."
+          ]
+        },
+        {
+          "id": "bgb.1925.3.2.sole-surviving-parent",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind Abkömmlinge nicht vorhanden, so erbt der überlebende Teil allein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.second"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.secondOrderChecked"
+          ],
+          "caseIds": [
+            "E1925-sole-parent",
+            "E1925-adoption"
+          ],
+          "premises": [
+            "Der überlebende Elternteil erhält den gesamten Anteil dieser Ordnung, wenn der andere Elternstamm ausgeschöpft leer ist."
+          ]
+        },
+        {
+          "id": "bgb.1925.4.1.adoption-exclusion",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des § 1756 sind das angenommene Kind und die Abkömmlinge der leiblichen Eltern oder des anderen Elternteils des Kindes im Verhältnis zueinander nicht Erben der zweiten Ordnung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.AdoptionExclusion.rule",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.adoptionFits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.secondOrderChecked"
+          ],
+          "caseIds": [
+            "E1925-adoption",
+            "E1925-adoption-conflict"
+          ],
+          "premises": [
+            "Der §-1756-Tatbestand und die konkrete ausgeschlossene Beziehung werden gesondert beurteilt. Die betroffenen Pfade müssen in der Familienstruktur widerspruchsfrei erfasst sein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1926",
+      "xmlDocumentId": "BJNR001950896BJNE187302377",
+      "sha256": "95546f65926ac5350c6f9d77b839348c5a292f55da63576d801316fec7bafa7c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1926.1.1.grandparents-and-descendants",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesetzliche Erben der dritten Ordnung sind die Großeltern des Erblassers und deren Abkömmlinge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.third",
+            "GermanLegalLean.BGB.IntestateSuccession.selectOrder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked"
+          ],
+          "caseIds": [
+            "E1926-grandparents",
+            "E1926-redistribution"
+          ],
+          "premises": [
+            "Großeltern werden in zwei ausdrücklich belegten rechtlichen Paaren erfasst. Ihre Abkömmlinge werden als getrennte Stammpfade zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1926.2.1.all-grandparents-alive",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leben zur Zeit des Erbfalls die Großeltern, so erben sie allein und zu gleichen Teilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.third",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.grandparentPair"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked"
+          ],
+          "caseIds": [
+            "E1926-grandparents"
+          ],
+          "premises": [
+            "Vier lebende Großeltern teilen gleichen Anteil in ihrer Ordnung."
+          ]
+        },
+        {
+          "id": "bgb.1926.3.1.grandparent-substitution",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Lebt zur Zeit des Erbfalls von einem Großelternpaar der Großvater oder die Großmutter nicht mehr, so treten an die Stelle des Verstorbenen dessen Abkömmlinge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.tree",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.grandparentPair"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked"
+          ],
+          "caseIds": [
+            "E1926-redistribution",
+            "E1931-mixed-grandparents"
+          ],
+          "premises": [
+            "Vorverstorbenen Teil des Großelternpaars ersetzen die rechtlich zugeordneten Abkömmlinge des Stamms."
+          ]
+        },
+        {
+          "id": "bgb.1926.3.2.same-grandparent-pair",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind Abkömmlinge nicht vorhanden, so fällt der Anteil des Verstorbenen dem anderen Teil des Großelternpaars und, wenn dieser nicht mehr lebt, dessen Abkömmlingen zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.grandparentPair"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked"
+          ],
+          "caseIds": [
+            "E1926-redistribution"
+          ],
+          "premises": [
+            "Belegt leerer Stamm fällt innerhalb desselben Großelternpaars zunächst dem anderen Teil oder seinen Abkömmlingen zu."
+          ]
+        },
+        {
+          "id": "bgb.1926.4.1.other-grandparent-pair",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Lebt zur Zeit des Erbfalls ein Großelternpaar nicht mehr und sind Abkömmlinge der Verstorbenen nicht vorhanden, so erben die anderen Großeltern oder ihre Abkömmlinge allein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.third"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked"
+          ],
+          "caseIds": [
+            "E1926-redistribution",
+            "E1931-mixed-grandparents"
+          ],
+          "premises": [
+            "Ist ein ganzes Großelternpaar vorverstorben und ohne geeignete Abkömmlinge, erhält das andere Paar oder seine Abkömmlinge die Zuweisung."
+          ]
+        },
+        {
+          "id": "bgb.1926.5.1.first-order-rules",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit Abkömmlinge an die Stelle ihrer Eltern oder ihrer Voreltern treten, finden die für die Beerbung in der ersten Ordnung geltenden Vorschriften Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.grandparentPair",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.tree"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked"
+          ],
+          "caseIds": [
+            "E1926-redistribution",
+            "E1931-mixed-grandparents"
+          ],
+          "premises": [
+            "Beim Eintritt von Abkömmlingen wird derselbe Stammalgorithmus wie in der ersten Ordnung verwendet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1927",
+      "xmlDocumentId": "BJNR001950896BJNE187402377",
+      "sha256": "f71a5f61c87537cecb41e35cc420b7d37ee96d893afe09e6593fe51916f3acf0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1927.1.multiple-stems",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der ersten, der zweiten oder der dritten Ordnung verschiedenen Stämmen angehört, erhält den in jedem dieser Stämme ihm zufallenden Anteil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Pool.split",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.multipleStemsChecked"
+          ],
+          "caseIds": [
+            "E1927-double-stem"
+          ],
+          "premises": [
+            "Der kanonische Personenbestand erlaubt dieselbe Person in mehreren getrennt bezeichneten rechtlichen Stämmen der ersten drei Ordnungen."
+          ]
+        },
+        {
+          "id": "bgb.1927.2.separate-shares",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Jeder Anteil gilt als besonderer Erbteil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.multipleStemsChecked"
+          ],
+          "caseIds": [
+            "E1927-double-stem"
+          ],
+          "premises": [
+            "Jeder über einen gesonderten Stamm erworbene Erbteil bleibt im Quotenplan einzeln erhalten."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1928",
+      "xmlDocumentId": "BJNR001950896BJNE187502377",
+      "sha256": "506c6abb5c8023da8afbb64f015863c7062e363ed6d5122b213829a76830075a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1928.1.1.great-grandparents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesetzliche Erben der vierten Ordnung sind die Urgroßeltern des Erblassers und deren Abkömmlinge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Family.ordinalPools",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.distant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.distantOrdersChecked"
+          ],
+          "caseIds": [
+            "E1928-living-ancestors",
+            "E1928-nearest"
+          ],
+          "premises": [
+            "Urgroßeltern und rechtlich einschlägige Abkömmlinge werden als belegte Kandidaten der vierten Ordnung erfasst."
+          ]
+        },
+        {
+          "id": "bgb.1928.2.1.living-great-grandparents",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leben zur Zeit des Erbfalls Urgroßeltern, so erben sie allein; mehrere erben zu gleichen Teilen, ohne Unterschied, ob sie derselben Linie oder verschiedenen Linien angehören.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.distant",
+            "GermanLegalLean.BGB.IntestateSuccession.Pool.split"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.distantOrdersChecked"
+          ],
+          "caseIds": [
+            "E1928-living-ancestors"
+          ],
+          "premises": [
+            "Lebende Urgroßeltern gehen Abkömmlingen dieser Ordnung vor und erben ungeachtet der Linie zu gleichen Teilen."
+          ]
+        },
+        {
+          "id": "bgb.1928.3.1.nearest-degree",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leben zur Zeit des Erbfalls Urgroßeltern nicht mehr, so erbt von ihren Abkömmlingen derjenige, welcher mit dem Erblasser dem Grade nach am nächsten verwandt ist; mehrere gleich nahe Verwandte erben zu gleichen Teilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.direct",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.distant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.distantOrdersChecked"
+          ],
+          "caseIds": [
+            "E1928-nearest",
+            "E1928-degree-open"
+          ],
+          "premises": [
+            "Voreltern sind als nicht vorhanden belegt. Bei vollständigem Abkömmlingsbestand entscheidet die als Fallprämisse gelieferte rechtlich maßgebliche Nähe nach § 1589. Gleich nahe Personen teilen gleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1929",
+      "xmlDocumentId": "BJNR001950896BJNE187602377",
+      "sha256": "e46cfcd2937307692f90d210afc1b67bd778221819929f7e52a75cdfa571f95e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1929.1.1.further-ancestors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gesetzliche Erben der fünften Ordnung und der ferneren Ordnungen sind die entfernteren Voreltern des Erblassers und deren Abkömmlinge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Family.ordinalPools",
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.distant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.distantOrdersChecked"
+          ],
+          "caseIds": [
+            "E1929-nearest"
+          ],
+          "premises": [
+            "Fernere Voreltern und ihre Abkömmlinge werden in lückenloser Ordnungsfolge ab Ordnung vier zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1929.2.1.fourth-order-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 1928 Abs. 2, 3 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.ForestContext.distant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.distantOrdersChecked"
+          ],
+          "caseIds": [
+            "E1929-nearest"
+          ],
+          "premises": [
+            "Vorrang lebender Voreltern und andernfalls der rechtlich nächste Grad werden wie in Ordnung vier ausgewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1930",
+      "xmlDocumentId": "BJNR001950896BJNE187703377",
+      "sha256": "bc1a8ff11f57dafc57f7c5c197e6df5b6ca165d9087909c25c28927d77f08b54",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1930.1.earlier-order-precedence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Verwandter ist nicht zur Erbfolge berufen, solange ein Verwandter einer vorhergehenden Ordnung vorhanden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Pool.split",
+            "GermanLegalLean.BGB.IntestateSuccession.selectOrder",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.orderRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.firstOrderChecked"
+          ],
+          "caseIds": [
+            "E1924-stems",
+            "E1924-open-family",
+            "E1930-prior-open",
+            "E1930-no-fiction"
+          ],
+          "premises": [
+            "Jede frühere Stufe muss ausdrücklich leer sein, bevor die nächste als vorrangig ausgewählt wird. Belegte Anwesenheit mindestens eines geeigneten Verwandten reicht für den Vorrang dieser Ordnung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1931",
+      "xmlDocumentId": "BJNR001950896BJNE187802377",
+      "sha256": "60817a301712cd45c8f3e291d200afe77c5018b4c24c614bf3b5aea868918ae3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1931.1.1.spousal-share",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der überlebende Ehegatte des Erblassers ist neben Verwandten der ersten Ordnung zu einem Viertel, neben Verwandten der zweiten Ordnung oder neben Großeltern zur Hälfte der Erbschaft als gesetzlicher Erbe berufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.entitled",
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.firstBase",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.spouseBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spousalSharesChecked"
+          ],
+          "caseIds": [
+            "E1931-one-quarter",
+            "E1931-one-half",
+            "E1931-mixed-grandparents"
+          ],
+          "premises": [
+            "Gesetzliche Ausgangsquote neben der konkret belegten Verwandtengruppe. Der Ausschluss nach § 1933 und die Quotenwirkung nach § 1371 werden getrennt beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1931.1.2.grandparent-descendant-share",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Treffen mit Großeltern Abkömmlinge von Großeltern zusammen, so erhält der Ehegatte auch von der anderen Hälfte den Anteil, der nach § 1926 den Abkömmlingen zufallen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.spouseBase",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.rawShares"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.thirdOrderChecked",
+            "GermanLegalLean.BGB.IntestateSuccession.spousalSharesChecked"
+          ],
+          "caseIds": [
+            "E1931-mixed-grandparents"
+          ],
+          "premises": [
+            "Bei gleichzeitig lebenden Großeltern und eintretenden Großelternabkömmlingen erhält der Ehegatte neben der Hälfte den Anteil dieser Abkömmlinge aus der anderen Hälfte."
+          ]
+        },
+        {
+          "id": "bgb.1931.2.1.spouse-alone",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind weder Verwandte der ersten oder der zweiten Ordnung noch Großeltern vorhanden, so erhält der überlebende Ehegatte die ganze Erbschaft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Family.livingGrandparent",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.spouseBase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spousalSharesChecked"
+          ],
+          "caseIds": [
+            "E1931-sole"
+          ],
+          "premises": [
+            "Gesicherte Abwesenheit früherer Ordnungen und lebender Großeltern. Nur vorhandene Großelternabkömmlinge hindern den alleinigen Erbteil des Ehegatten nicht."
+          ]
+        },
+        {
+          "id": "bgb.1931.3.1.community-gains-undisturbed",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 1371 bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.adjustedQuota",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.spouseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spousalSharesChecked"
+          ],
+          "caseIds": [
+            "E1931-external-adjustment",
+            "E1931-adjustment-open"
+          ],
+          "premises": [
+            "§ 1371 bleibt ausdrücklich vorgelagerte externe Rechtsfrage. Eine ermittelte Endquote wird geprüft und ein offener familienrechtlicher Befund blockiert die endgültige Aufteilung."
+          ]
+        },
+        {
+          "id": "bgb.1931.4.1.separation-and-equal-shares",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bestand beim Erbfall Gütertrennung und sind als gesetzliche Erben neben dem überlebenden Ehegatten ein oder zwei Kinder des Erblassers berufen, so erben der überlebende Ehegatte und jedes Kind zu gleichen Teilen; § 1924 Abs. 3 gilt auch in diesem Falle.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.firstBase",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.spouseBase",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.rawShares"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spousalSharesChecked"
+          ],
+          "caseIds": [
+            "E1931-separation"
+          ],
+          "premises": [
+            "Gütertrennung und ein oder zwei aktive Kinderstämme. Eintritt nach § 1924 Abs. 3 gilt auch innerhalb des so bestimmten Stammesanteils."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1932",
+      "xmlDocumentId": "BJNR001950896BJNE187902377",
+      "sha256": "ba78bdd036b3d3abae2b78612895e53c664a5be6fe9cc08fd7df86333dcb3cf8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1932.1.1.advance-second-order-grandparents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der überlebende Ehegatte neben Verwandten der zweiten Ordnung oder neben Großeltern gesetzlicher Erbe, so gebühren ihm außer dem Erbteil die zum ehelichen Haushalt gehörenden Gegenstände, soweit sie nicht Zubehör eines Grundstücks sind, und die Hochzeitsgeschenke als Voraus.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.HouseholdItem.category",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.advanceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.advanceChecked"
+          ],
+          "caseIds": [
+            "E1932-second",
+            "E1932-grandparent",
+            "E1932-sole"
+          ],
+          "premises": [
+            "Der überlebende Ehegatte erbt neben der zweiten Ordnung oder Großeltern. Haushaltszugehörigkeit, Grundstückszubehör, Hochzeitsgeschenk und Zugehörigkeit zum Nachlass sind gesonderte Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1932.1.2.advance-first-order-need",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der überlebende Ehegatte neben Verwandten der ersten Ordnung gesetzlicher Erbe, so gebühren ihm diese Gegenstände, soweit er sie zur Führung eines angemessenen Haushalts benötigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.HouseholdItem.category",
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.advanceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.advanceChecked"
+          ],
+          "caseIds": [
+            "E1932-first"
+          ],
+          "premises": [
+            "Neben der ersten Ordnung muss der bezeichnete Gegenstand für einen angemessenen Haushalt benötigt werden. Der Bedarf bleibt eine Gegenstandsfrage im Einzelfall."
+          ]
+        },
+        {
+          "id": "bgb.1932.2.1.advance-legacy-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den Voraus sind die für Vermächtnisse geltenden Vorschriften anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Facts.advanceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.advanceChecked"
+          ],
+          "caseIds": [
+            "E1932-first",
+            "E1932-grandparent"
+          ],
+          "premises": [
+            "Auf einen getragenen Vorausanspruch wird Vermächtnisrecht angewandt. Die einzelnen Vermächtnisregeln sind gesondert zu prüfen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1933",
+      "xmlDocumentId": "BJNR001950896BJNE188003377",
+      "sha256": "bc98f9975843017760d4171851e5d1c323a9ae21254cc2f3a38365c6572ca424",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1933.1.divorce-exclusion",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Erbrecht des überlebenden Ehegatten sowie das Recht auf den Voraus ist ausgeschlossen, wenn zur Zeit des Todes des Erblassers die Voraussetzungen für die Scheidung der Ehe gegeben waren und der Erblasser die Scheidung beantragt oder ihr zugestimmt hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.divorce",
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.excluded",
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.entitled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spouseExclusionChecked"
+          ],
+          "caseIds": [
+            "E1933-divorce",
+            "E1933-divorce-open"
+          ],
+          "premises": [
+            "Materielle Scheidungsvoraussetzungen beim Tod und Antrag oder Zustimmung des Erblassers sind voneinander getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1933.2.annulment-exclusion",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn der Erblasser berechtigt war, die Aufhebung der Ehe zu beantragen, und den Antrag gestellt hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.annulment",
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.exclusionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spouseExclusionChecked"
+          ],
+          "caseIds": [
+            "E1933-annulment"
+          ],
+          "premises": [
+            "Beim Tod bestand eine Aufhebungsberechtigung des Erblassers, und er hatte einen entsprechenden Antrag gestellt."
+          ]
+        },
+        {
+          "id": "bgb.1933.3.maintenance",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In diesen Fällen ist der Ehegatte nach Maßgabe der §§ 1569 bis 1586b unterhaltsberechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IntestateSuccession.Spouse.exclusionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IntestateSuccession.spouseExclusionChecked"
+          ],
+          "caseIds": [
+            "E1933-annulment",
+            "E1933-divorce"
+          ],
+          "premises": [
+            "Die Ausschlusslage eröffnet die gesonderte Unterhaltsprüfung nach §§ 1569 bis 1586b. Anspruchsvoraussetzungen und Höhe werden hier nicht bestimmt."
+          ]
+        }
+      ]
+    }
+  ]
+}

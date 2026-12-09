@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "id": "movables-title",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MovablesTitle",
+  "limits": [
+    "Eigentum, unmittelbarer und mittelbarer Besitz, Sachenidentität, Rechtsinhaberschaft, Besitzherkunft sowie Kenntnis und grobe Fahrlässigkeit sind getrennte, auf Objekt und maßgeblichen Zeitpunkt bezogene Belege. Ein fehlender Beleg bleibt offen.",
+    "Die besitzrechtlichen Gegenstände werden mit dem Typ aus dem Paket §§ 854–864 bezeichnet. Die den Tatbestand erfüllende Übergabe, Rechtswirksamkeit und Reichweite der dinglichen Einigung, Besitzmittlungsvereinbarung, Forderungsabtretung, Besitzherkunft und der Verkehrserwerb sind eigenständige Fallprämissen. §§ 185, 398 ff., 868, 985, 986 und besondere Schiffsregisterregeln sind gesondert zu prüfen.",
+    "Die Fälle verwenden die ausdrücklich vorgesehene Reihenfolge Einigung und anschließender oder gleichzeitiger Vollzug. Bei bereits erlangtem Besitz wird § 929 Satz 2 geprüft. Sonstige chronologische Konstellationen und mittelbare Geheiß- oder Mehrpersonenübergaben bedürfen eigener Qualifikation.",
+    "Für § 935 werden rechtliches Abhandenkommen, Zuordnung zur historischen Besitzlage, Geld- oder Papierqualität und Versteigerungsart vorausgesetzt. § 979 Abs. 1a und das Versteigerungsrecht werden als Schnittstellen behandelt.",
+    "§ 936 prüft ausdrücklich das bezeichnete Recht am identischen Erwerbsgegenstand zur maßgeblichen Zeit. Bei gestaffeltem Erwerb wird seine Zugehörigkeit zur ursprünglich belasteten Position und seine Fortdauer bis zum Besitzerwerb vorausgesetzt. Der für § 936 ausreichende Besitzerwerb ist eine eigene Fallprämisse.",
+    "Ein nicht gestützter Erwerbsweg entscheidet weder über andere Verfügungsgrundlagen noch über die Wirksamkeit des Verpflichtungsgeschäfts oder über späteren Rechtsverlust."
+  ],
+  "sections": [
+    {
+      "paragraph": "929",
+      "xmlDocumentId": "BJNR001950896BJNE095902377",
+      "sha256": "c4abe19dafadf379e35d0b787d90604c887cfe119f15e2b8155fe86d3088d71d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.929.1.agreement-and-delivery",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass der Eigentümer die Sache dem Erwerber übergibt und beide darüber einig sind, dass das Eigentum übergehen soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byDelivery",
+            "GermanLegalLean.BGB.MovablesTitle.factAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.deliveryAndExistingPossessionChecked"
+          ],
+          "caseIds": [
+            "M-929-OWNER",
+            "M-929-WRONG-THING"
+          ],
+          "premises": [
+            "Bewegliche identische Sache und feststehende Beteiligte. Wirksame dingliche Einigung, Besitzverschaffung und Eigentum des Veräußerers zum maßgeblichen Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.929.2.agreement-with-prior-possession",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Erwerber im Besitz der Sache, so genügt die Einigung über den Übergang des Eigentums.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byExistingPossession"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.deliveryAndExistingPossessionChecked"
+          ],
+          "caseIds": [
+            "M-929-PRIOR-OWNER",
+            "M-929-POSSESSION-ONLY"
+          ],
+          "premises": [
+            "Bereits bestehender Besitz des Erwerbers und wirksame dingliche Einigung. Die Herkunft dieses Besitzes wird für §§ 932 und 936 gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "929a",
+      "xmlDocumentId": "BJNR001950896BJNE096002377",
+      "sha256": "6c88e856938abffe1a99ef090f07f1c3637d17626cc8cf212894efc083cc5948",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.929a.1.1.unregistered-ship-or-share",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "an einem Seeschiff, das nicht im Schiffsregister eingetragen ist, oder an einem Anteil an einem solchen Schiff ist die Übergabe nicht erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byShip"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.shipAndCertificateChecked"
+          ],
+          "caseIds": [
+            "M-929A-SHIP",
+            "M-929A-SHARE",
+            "M-929A-REGISTERED",
+            "M-929A-NONOWNER"
+          ],
+          "premises": [
+            "Nicht eingetragenes Seeschiff oder bezeichneter Anteil, feststehendes Eigentum und dingliche Einigung über sofortigen Übergang."
+          ]
+        },
+        {
+          "id": "bgb.929a.2.1.certified-document",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Teil kann verlangen, dass ihm auf seine Kosten eine öffentlich beglaubigte Urkunde über die Veräußerung erteilt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.shipDocumentClaims"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.shipAndCertificateChecked"
+          ],
+          "caseIds": [
+            "M-929A-SHIP",
+            "M-929A-SHARE"
+          ],
+          "premises": [
+            "Übertragung nach § 929a Abs. 1. Anspruch steht jeder Partei auf eigene Kosten zu."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "930",
+      "xmlDocumentId": "BJNR001950896BJNE096102377",
+      "sha256": "a3c846e97391066db1e828f3b5fd0878bffcdcfa8372758d5485285318a55f76",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.930.1.constitutum",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ein Rechtsverhältnis vereinbart wird, vermöge dessen der Erwerber den mittelbaren Besitz erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byConstitutum"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.constitutumRoutesChecked"
+          ],
+          "caseIds": [
+            "M-930-OWNER",
+            "M-930-NO-INDIRECT"
+          ],
+          "premises": [
+            "Besitz des Veräußerers, dingliche Einigung und vereinbartes Rechtsverhältnis, aus dem gerade der mittelbare Besitzerwerb folgt. Eigentum für den unmittelbaren Eigentümerzweig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "931",
+      "xmlDocumentId": "BJNR001950896BJNE096202377",
+      "sha256": "734e569317a3fbc8f8a80f9728527359eb83cc19dc8f9a8489fdc84eec16cbb9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.931.1.assignment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein Dritter im Besitz der Sache, so kann die Übergabe dadurch ersetzt werden, dass der Eigentümer dem Erwerber den Anspruch auf Herausgabe der Sache abtritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byAssignment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.assignmentRoutesChecked"
+          ],
+          "caseIds": [
+            "M-931-OWNER",
+            "M-934-THIRD"
+          ],
+          "premises": [
+            "Konkret benannter dritter Besitzer und wirksamer Ersatz der Übergabe durch die Abtretung des einschlägigen Anspruchs. Abtretungs- und Herausgaberecht sind externe Qualifikationen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "932",
+      "xmlDocumentId": "BJNR001950896BJNE096302377",
+      "sha256": "9e0f26c40043fe15793d14133aa6738352701392f3fa31291c69992587ab070d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.932.1.1.good-faith-929",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Sache nicht dem Veräußerer gehört, es sei denn, dass er zu der Zeit, zu der er nach diesen Vorschriften das Eigentum erwerben würde, nicht in gutem Glauben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byDelivery",
+            "GermanLegalLean.BGB.MovablesTitle.byExistingPossession"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.ordinaryGoodFaithChecked"
+          ],
+          "caseIds": [
+            "M-932-DELIVERY",
+            "M-932-GROSS",
+            "M-932-OPEN",
+            "M-932-OTHER-TIME"
+          ],
+          "premises": [
+            "Veräußerung nach § 929, ausdrücklich fehlendes Eigentum und guter Glaube zum tatsächlich maßgeblichen Erwerbszeitpunkt. § 935 wird gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.932.1.2.prior-possession-from-transferor",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn der Erwerber den Besitz von dem Veräußerer erlangt hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byExistingPossession"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.ordinaryGoodFaithChecked"
+          ],
+          "caseIds": [
+            "M-932-PRIOR-GOOD",
+            "M-932-PRIOR-DIFFERENT"
+          ],
+          "premises": [
+            "Im Fall des Satzes 2 von § 929 stammt der noch bestehende Besitz vom bezeichneten Veräußerer."
+          ]
+        },
+        {
+          "id": "bgb.932.2.1.knowledge-and-gross-negligence",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn ihm bekannt oder infolge grober Fahrlässigkeit unbekannt ist, dass die Sache nicht dem Veräußerer gehört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.titleBadFaith",
+            "GermanLegalLean.BGB.MovablesTitle.factAt",
+            "GermanLegalLean.BGB.MovablesTitle.goodFaithBarriers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.ordinaryGoodFaithChecked",
+            "GermanLegalLean.BGB.MovablesTitle.missingAndDisputedKnowledgeChecked",
+            "GermanLegalLean.BGB.MovablesTitle.goodFaithBarriersChecked"
+          ],
+          "caseIds": [
+            "M-932-GROSS",
+            "M-932-OPEN",
+            "M-932-DISPUTED",
+            "M-932-OTHER-TIME"
+          ],
+          "premises": [
+            "Getrennte Feststellungen zu Kenntnis und grober Fahrlässigkeit für Käufer, Verkäufer, konkreten Gegenstand und gesetzlichen Zeitpunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "933",
+      "xmlDocumentId": "BJNR001950896BJNE096502377",
+      "sha256": "3dad53c77b8dc6963ec9b197d993727773d30a741add2d41c06e69c1faa52844",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.933.1.good-faith-at-later-delivery",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn ihm die Sache von dem Veräußerer übergeben wird, es sei denn, dass er zu dieser Zeit nicht in gutem Glauben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byConstitutum"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.constitutumRoutesChecked",
+            "GermanLegalLean.BGB.MovablesTitle.acquisitionTimeCasesChecked"
+          ],
+          "caseIds": [
+            "M-933-FIRST-ONLY",
+            "M-933-AFTER-GOOD",
+            "M-933-AFTER-KNOWS",
+            "M-933-BEFORE"
+          ],
+          "premises": [
+            "Veräußerung nach § 930 vom Nichteigentümer, spätere Übergabe vom bezeichneten Veräußerer und guter Glaube bei dieser Übergabe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "934",
+      "xmlDocumentId": "BJNR001950896BJNE096602377",
+      "sha256": "c35c572ca44da714be5a419c9970c1af9ffb1847fc54d9b277a8217f7b3a9e9c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.934.1.assignment-with-indirect-possession",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Veräußerer mittelbarer Besitzer der Sache ist, mit der Abtretung des Anspruchs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byAssignment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.assignmentRoutesChecked",
+            "GermanLegalLean.BGB.MovablesTitle.acquisitionTimeCasesChecked"
+          ],
+          "caseIds": [
+            "M-934-MEDIATE"
+          ],
+          "premises": [
+            "Veräußerung nach § 931 vom mittelbar besitzenden Nichteigentümer und guter Glaube bei Abtretung."
+          ]
+        },
+        {
+          "id": "bgb.934.1.possession-from-third-party",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "anderenfalls dann Eigentümer, wenn er den Besitz der Sache von dem Dritten erlangt, es sei denn, dass er zur Zeit der Abtretung oder des Besitzerwerbs nicht in gutem Glauben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.byAssignment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.assignmentRoutesChecked",
+            "GermanLegalLean.BGB.MovablesTitle.acquisitionTimeCasesChecked"
+          ],
+          "caseIds": [
+            "M-934-THIRD",
+            "M-934-WRONG-GIVER",
+            "M-934-THIRD-OPEN"
+          ],
+          "premises": [
+            "Veräußerung nach § 931 vom Nichteigentümer ohne mittelbaren Besitz. Besitzerwerb vom konkret bezeichneten Dritten und guter Glaube zu diesem späteren Zeitpunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "935",
+      "xmlDocumentId": "BJNR001950896BJNE096703140",
+      "sha256": "6da81b10b079c5b0d23598d472282beba247e3d512969b07561f1a66729bd9a7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.935.1.1.loss-from-owner",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Sache dem Eigentümer gestohlen worden, verloren gegangen oder sonst abhanden gekommen war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.loss935",
+            "GermanLegalLean.BGB.MovablesTitle.clear935",
+            "GermanLegalLean.BGB.MovablesTitle.goodFaithBarriers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.lossAndExceptionsChecked",
+            "GermanLegalLean.BGB.MovablesTitle.goodFaithBarriersChecked"
+          ],
+          "caseIds": [
+            "M-935-OWNER-LOST"
+          ],
+          "premises": [
+            "Rechtlich festgestelltes Abhandenkommen beim Eigentümer in der zugehörigen Vorgeschichte der Sache."
+          ]
+        },
+        {
+          "id": "bgb.935.1.2.loss-from-possessor",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "falls der Eigentümer nur mittelbarer Besitzer war, dann, wenn die Sache dem Besitzer abhanden gekommen war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.loss935",
+            "GermanLegalLean.BGB.MovablesTitle.clear935",
+            "GermanLegalLean.BGB.MovablesTitle.goodFaithBarriers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.lossAndExceptionsChecked",
+            "GermanLegalLean.BGB.MovablesTitle.goodFaithBarriersChecked"
+          ],
+          "caseIds": [
+            "M-935-INDIRECT-LOST"
+          ],
+          "premises": [
+            "Nur mittelbarer Besitz des Eigentümers und Abhandenkommen bei dem dieser Besitzlage zugeordneten Besitzer."
+          ]
+        },
+        {
+          "id": "bgb.935.2.1.money-or-bearer-paper",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Diese Vorschriften finden keine Anwendung auf Geld oder Inhaberpapiere",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.Exceptions935.guard",
+            "GermanLegalLean.BGB.MovablesTitle.clear935"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.lossAndExceptionsChecked"
+          ],
+          "caseIds": [
+            "M-935-CASH",
+            "M-935-BEARER"
+          ],
+          "premises": [
+            "Rechtliche Einordnung als Geld oder Inhaberpapier. Übrige Voraussetzungen des Erwerbswegs bleiben erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.935.2.1.public-or-statutory-auction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die im Wege öffentlicher Versteigerung oder in einer Versteigerung nach § 979 Absatz 1a veräußert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.Exceptions935.guard",
+            "GermanLegalLean.BGB.MovablesTitle.clear935"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.lossAndExceptionsChecked"
+          ],
+          "caseIds": [
+            "M-935-AUCTION",
+            "M-935-979"
+          ],
+          "premises": [
+            "Gesicherte rechtliche Qualifikation der Versteigerung als öffentlich oder nach § 979 Abs. 1a."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "936",
+      "xmlDocumentId": "BJNR001950896BJNE096802377",
+      "sha256": "1069b54c6148d5ea8d91f6b9f128b5730b0c54febd72dc7df86be659178be784",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.936.1.1.extinction-on-acquisition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine veräußerte Sache mit dem Recht eines Dritten belastet, so erlischt das Recht mit dem Erwerb des Eigentums.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyEffects",
+            "GermanLegalLean.BGB.MovablesTitle.rightTriggers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByDeliveryChecked"
+          ],
+          "caseIds": [
+            "M-936-DELIVERY",
+            "M-936-KNOWN"
+          ],
+          "premises": [
+            "Eigentumserwerb und genau dieselbe Sache mit bezeichnetem Recht eines Dritten. Zusätzliche Anforderungen der folgenden Sätze und Absätze."
+          ]
+        },
+        {
+          "id": "bgb.936.1.2.prior-possession-origin",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In dem Falle des § 929 Satz 2 gilt dies jedoch nur dann, wenn der Erwerber den Besitz von dem Veräußerer erlangt hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyEffects",
+            "GermanLegalLean.BGB.MovablesTitle.rightTriggers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByPriorPossessionChecked"
+          ],
+          "caseIds": [
+            "M-936-PRIOR-ORIGIN",
+            "M-936-PRIOR-OTHER"
+          ],
+          "premises": [
+            "Besitz gerade vom Veräußerer in der Konstellation des § 929 Satz 2."
+          ]
+        },
+        {
+          "id": "bgb.936.1.3.possession-required",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "so erlischt das Recht des Dritten erst dann, wenn der Erwerber auf Grund der Veräußerung den Besitz der Sache erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyEffects",
+            "GermanLegalLean.BGB.MovablesTitle.rightTriggers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByLaterPossessionChecked",
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByAssignmentChecked"
+          ],
+          "caseIds": [
+            "M-936-930-WAIT",
+            "M-936-930-LATER-GOOD",
+            "M-936-SHIP-LATER",
+            "M-936-931-NONMEDIATED",
+            "M-936-930-WRONG-THING"
+          ],
+          "premises": [
+            "Erwerb nach § 929a, § 930 oder § 931 ohne mittelbaren Besitz des Veräußerers. Für die Lastenwirkung ausreichender Besitzerwerb gerade aufgrund der Veräußerung."
+          ]
+        },
+        {
+          "id": "bgb.936.2.1.good-faith-as-to-right",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Erwerber zu der nach Absatz 1 maßgebenden Zeit in Ansehung des Rechts nicht in gutem Glauben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyEffects"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByDeliveryChecked",
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByLaterPossessionChecked"
+          ],
+          "caseIds": [
+            "M-936-KNOWN",
+            "M-936-NEGLIGENT",
+            "M-936-930-LATER-KNOWN"
+          ],
+          "premises": [
+            "Eigenständige Feststellungen zur Kenntnis und groben Fahrlässigkeit für das bezeichnete Recht in der maßgebenden Zeit des Absatzes 1."
+          ]
+        },
+        {
+          "id": "bgb.936.3.1.protection-of-third-possessor",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht im Falle des § 931 das Recht dem dritten Besitzer zu, so erlischt es auch dem gutgläubigen Erwerber gegenüber nicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyEffects"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MovablesTitle.thirdPartyRightByAssignmentChecked"
+          ],
+          "caseIds": [
+            "M-936-931-THIRD-HOLDER",
+            "M-936-931-OTHER-RIGHT",
+            "M-936-931-THIRD-HOLDER-WAIT"
+          ],
+          "premises": [
+            "Abtretungsweg und Identität des bezeichneten Rechtsinhabers mit dem dafür maßgeblichen dritten Besitzer."
+          ]
+        }
+      ]
+    }
+  ]
+}

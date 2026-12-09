@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "id": "ownership-expense-claims",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.OwnershipExpenseClaims",
+  "limits": [
+    "Die Sache, Anspruchsgegner, aktueller Anspruchsteller, verwendender Besitzer und jeweilige Eigentums- und Besitzposition werden zeit- und gegenstandsbezogen erfasst. Vindikationslage bei Verwendung und gegenwärtiges Anspruchsverhältnis sind separate Feststellungen. Inhalt und Zeitpunkt einer Rechtsnachfolge oder eines späteren Eigentumserwerbs sind rechtsbezogene Prämissen.",
+    "Notwendige Verwendung, gewöhnliche Erhaltung, außerordentliche stammwertbezogene Last, ordnungsmäßige Agrarwirtschaft und vorhandene Werterhöhung sind getrennte Beurteilungen. Bei mehreren arbeitsteilig geprüften Anspruchsgrundlagen für dieselbe Ausgabe darf aus mehreren gestützten Zweigen kein doppelter Ersatzbetrag gebildet werden.",
+    "Der zeitliche Beginn der Rechtshängigkeit und der in § 990 bezeichneten Haftung nutzt die Besitzgeschichte aus §§ 985–993. § 994 Abs. 2 verlangt eine gesonderte rechtliche Beurteilung nach den Vorschriften über die Geschäftsführung ohne Auftrag. Ihre Voraussetzungen und etwaige durch die Geschäftsführung entstandene Bereicherung sind keine automatisch aus der Notwendigkeit folgenden Tatsachen.",
+    "Bei § 996 ist die zurechenbare Werterhöhung gegen den Vergleichszustand im Zeitpunkt der Wiedererlangung maßgeblich. § 997 Abs. 2 vergleicht den belegten Wert des Bestandteils nach Abtrennung für den Besitzer mit dem tatsächlich geleisteten Ersatz. § 998 begrenzt die Kosten auf den ordnungsmäßigen Teil und den Fruchtwert. Geldwerte werden als vergleichbare Centbeträge ausgewiesen.",
+    "Anschluss § 258 ist im selben BGB-XML unter BJNR001950896BJNE025102377 belegt. Rechte zur Abtrennung und Aneignung, tatsächliche Ausübung, Wiederherstellung und Sicherheitsleistung sind getrennt. Ob die Sache zum wesentlichen Bestandteil wurde, ist gegenstandsbezogen nach §§ 93–95 oder den konkreten Verbindungsregeln zu beurteilen.",
+    "Für § 1002 wird das gemeinsam verwendete Kalenderverfahren für Verwendungsansprüche genutzt. Hier werden je nach Sache ein Monat oder sechs Monate angesetzt. § 1002 Abs. 2 verweist auf §§ 206, 210, 211. Vorliegen der Schutzvorschriften und ein rechtlich bestimmtes angepasstes Fristende bleiben ausdrückliche zeitbezogene Eingaben. Die anschließende Prüfung gerichtlicher Geltendmachung oder Genehmigung bezieht sich genau auf diese Frist.",
+    "Für § 1003 werden rechtlich bestimmte exklusive Erklärungsgrenzen wie bei § 974 verwendet. Zugangszeitpunkt, Angabe des Betrags, angemessene Frist, Bestreiten, rechtskräftige Betragsfeststellung und Genehmigung beziehen sich auf dieselbe Verwendung. § 1003 liefert eine Befugnis zur Befriedigung aus der Sache. Der Eigentumserwerb nach § 974, eine tatsächlich durchgeführte Verwertung und die vollständige Befriedigung bleiben eigenständige Vorgänge."
+  ],
+  "sections": [
+    {
+      "paragraph": "994",
+      "xmlDocumentId": "BJNR001950896BJNE102602377",
+      "sha256": "5a41ea5b840a011f3f2cf5a09c0c6b6ca7f30cf1533d3d8d361dcf1e19d62cd0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.994.1.1.necessary-expenses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitzer kann für die auf die Sache gemachten notwendigen Verwendungen von dem Eigentümer Ersatz verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.Expenditure.base",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.ordinaryAndHeightenedNecessaryExpensesChecked"
+          ],
+          "caseIds": [
+            "V-994-NECESSARY",
+            "V-994-ORDINARY-RETAINED"
+          ],
+          "premises": [
+            "Kosten sind tatsächlich angefallen, der Sache zugeordnet und als notwendige Verwendung eingeordnet. Eigentums- und Besitzverhältnis zum Zeitpunkt der Verwendung sind von der aktuellen Anspruchsbeziehung getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.994.1.2.ordinary-maintenance-exclusion",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die gewöhnlichen Erhaltungskosten sind ihm jedoch für die Zeit, für welche ihm die Nutzungen verbleiben, nicht zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.ordinaryAndHeightenedNecessaryExpensesChecked",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalPermissionRestorationSecurityAndPaymentChecked"
+          ],
+          "caseIds": [
+            "V-994-ORDINARY-RETAINED",
+            "V-997-MAINTENANCE-EXCLUSION"
+          ],
+          "premises": [
+            "Gewöhnliche Erhaltungskosten, auf die der gesetzliche Ausschnitt des Absatzes 1 Satz 2 zutrifft, und Verbleib der Nutzungen während desselben Zeitraums."
+          ]
+        },
+        {
+          "id": "bgb.994.2.1.management-without-mandate",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Macht der Besitzer nach dem Eintritt der Rechtshängigkeit oder nach dem Beginn der in § 990 bestimmten Haftung notwendige Verwendungen, so bestimmt sich die Ersatzpflicht des Eigentümers nach den Vorschriften über die Geschäftsführung ohne Auftrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.ordinaryAndHeightenedNecessaryExpensesChecked",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retainedBurdenRequiresBothCharacteristics"
+          ],
+          "caseIds": [
+            "V-994-AFTER-LITIGATION",
+            "V-994-AFTER-KNOWLEDGE",
+            "V-994-MANDATE-OPEN"
+          ],
+          "premises": [
+            "Notwendige Verwendung nach Rechtshängigkeit oder nach Beginn der Haftung nach § 990. Ersatzgrundlage und Betrag nach den Vorschriften über die Geschäftsführung ohne Auftrag werden gesondert beurteilt, einschließlich §§ 677, 683 und 684."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "995",
+      "xmlDocumentId": "BJNR001950896BJNE102702377",
+      "sha256": "bf3127aa6ba5ff11108b7684a71d734807d6f4aae983187eb153abbee47e8aee",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.995.1.expenses-for-burdens",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zu den notwendigen Verwendungen im Sinne des § 994 gehören auch die Aufwendungen, die der Besitzer zur Bestreitung von Lasten der Sache macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retainedBurdenRequiresBothCharacteristics"
+          ],
+          "caseIds": [
+            "V-995-ORDINARY-BURDEN",
+            "V-995-CAPITAL-BURDEN"
+          ],
+          "premises": [
+            "Die Aufwendung dient der Bestreitung einer konkret identifizierten und der Sache rechtlich zugeordneten Last."
+          ]
+        },
+        {
+          "id": "bgb.995.2.extraordinary-capital-burdens",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für die Zeit, für welche dem Besitzer die Nutzungen verbleiben, sind ihm nur die Aufwendungen für solche außerordentliche Lasten zu ersetzen, die als auf den Stammwert der Sache gelegt anzusehen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retainedBurdenRequiresBothCharacteristics"
+          ],
+          "caseIds": [
+            "V-995-ORDINARY-BURDEN",
+            "V-995-CAPITAL-BURDEN",
+            "V-995-NOT-CAPITAL",
+            "V-995-BURDEN-AFTER-LITIGATION"
+          ],
+          "premises": [
+            "Zeitliche Zuordnung zu den dem Besitzer verbleibenden Nutzungen, außerordentliche Last und Belastung des Stammwerts. Letztere sind zwei eigenständige Feststellungen zur bezeichneten Last."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "996",
+      "xmlDocumentId": "BJNR001950896BJNE102802377",
+      "sha256": "6bacd70b99e78825fc30c98f349f1136d2c046087f224e323fb5f238aed0bc3f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.996.1.residual-value-increase",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für andere als notwendige Verwendungen kann der Besitzer Ersatz nur insoweit verlangen, als sie vor dem Eintritt der Rechtshängigkeit und vor dem Beginn der in § 990 bestimmten Haftung gemacht werden und der Wert der Sache durch sie noch zu der Zeit erhöht ist, zu welcher der Eigentümer die Sache wiedererlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.usefulReimbursement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.usefulValueAndCultivationAreLimitedAtTheirOwnTimes"
+          ],
+          "caseIds": [
+            "V-996-INCREASE",
+            "V-996-TIME-MISMATCH",
+            "V-996-NO-REMAINING-INCREASE"
+          ],
+          "premises": [
+            "Die Verwendung war nicht notwendig und liegt vor beiden zeitlichen Schwellen. Verglichen wird die zurechenbare Werterhöhung im exakten Zeitpunkt der Wiedererlangung. Ersatz höchstens im belegten Kosten- und Mehrwertumfang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "997",
+      "xmlDocumentId": "BJNR001950896BJNE102902377",
+      "sha256": "90a8c4d70131c91d65de439ff90be0d7279b5a03d2c8645b019ea3918235c113",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.997.1.1.sever-and-appropriate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Besitzer mit der Sache eine andere Sache als wesentlichen Bestandteil verbunden, so kann er sie abtrennen und sich aneignen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalPermissionRestorationSecurityAndPaymentChecked",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.priorValueCompensationBarsSeparationWithoutBackwardEffect"
+          ],
+          "caseIds": [
+            "V-997-SECURITY",
+            "V-997-DETACHED",
+            "V-997-LOWER-PAYMENT",
+            "V-997-PAYMENT-BEFORE-DETACHMENT",
+            "V-997-PAYMENT-AFTER-DETACHMENT",
+            "V-997-PAYMENT-TIMING-OPEN"
+          ],
+          "premises": [
+            "Verbindung gerade durch den Besitzer zu einem wesentlichen Bestandteil der bezeichneten Hauptsache. Abtrennungsrecht und Eigentumserwerb durch nachfolgende rechtlich maßgebliche Aneignung werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.997.1.2.corresponding-restoration-security",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 258 findet Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalPermissionRestorationSecurityAndPaymentChecked",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.priorValueCompensationBarsSeparationWithoutBackwardEffect"
+          ],
+          "caseIds": [
+            "V-997-SECURITY",
+            "V-997-DETACHED",
+            "V-997-PAYMENT-BEFORE-DETACHMENT",
+            "V-997-PAYMENT-AFTER-DETACHMENT",
+            "V-997-PAYMENT-TIMING-OPEN"
+          ],
+          "premises": [
+            "Wiederherstellung nach tatsächlich vorgenommener Wegnahme, Pflicht zur Gestattung bei Besitz des Eigentümers und Sicherheitsleistung für Schäden durch die konkrete Wegnahme."
+          ]
+        },
+        {
+          "id": "bgb.997.2.1.severance-exclusion",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht zur Abtrennung ist ausgeschlossen, wenn der Besitzer nach § 994 Abs. 1 Satz 2 für die Verwendung Ersatz nicht verlangen kann oder die Abtrennung für ihn keinen Nutzen hat oder ihm mindestens der Wert ersetzt wird, den der Bestandteil nach der Abtrennung für ihn haben würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.removalPermissionRestorationSecurityAndPaymentChecked",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.priorValueCompensationBarsSeparationWithoutBackwardEffect"
+          ],
+          "caseIds": [
+            "V-997-PAID-VALUE",
+            "V-997-LOWER-PAYMENT",
+            "V-997-NO-BENEFIT",
+            "V-997-MAINTENANCE-EXCLUSION",
+            "V-997-PAYMENT-BEFORE-DETACHMENT",
+            "V-997-PAYMENT-AFTER-DETACHMENT",
+            "V-997-PAYMENT-TIMING-OPEN"
+          ],
+          "premises": [
+            "Für jeden Ausschluss gibt es eine gesonderte Feststellung. Wert nach Abtrennung für den Besitzer und tatsächlicher Ersatz werden bezogen auf denselben Bestandteil verglichen. Für § 994 Abs. 1 Satz 2 ist die Verwendungszuordnung ausdrücklich belegt.",
+            "Bei einer tatsächlich vorgenommenen Abtrennung wird ein Wertersatz nur berücksichtigt, wenn er ihr nachweisbar vorausging. Spätere Zahlung greift nicht in den früher festgestellten Erwerb ein. Eine zeitlich nicht auflösbare Reihenfolge bleibt offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "998",
+      "xmlDocumentId": "BJNR001950896BJNE103002377",
+      "sha256": "22d7a3fad4f504209c55356c5d3360b11bb19b8f01282f1895f924d5be881332",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.998.1.cultivation-costs",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein landwirtschaftliches Grundstück herauszugeben, so hat der Eigentümer die Kosten, die der Besitzer auf die noch nicht getrennten, jedoch nach den Regeln einer ordnungsmäßigen Wirtschaft vor dem Ende des Wirtschaftsjahrs zu trennenden Früchte verwendet hat, insoweit zu ersetzen, als sie einer ordnungsmäßigen Wirtschaft entsprechen und den Wert dieser Früchte nicht übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.cultivationReimbursement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.usefulValueAndCultivationAreLimitedAtTheirOwnTimes"
+          ],
+          "caseIds": [
+            "V-998-CROP-COSTS",
+            "V-998-CROP-SEPARATED"
+          ],
+          "premises": [
+            "Herauszugebendes landwirtschaftliches Grundstück, noch nicht getrennte Früchte und wirtschaftlich vorgesehene Trennung vor dem belegten Wirtschaftsjahresende. Der Ersatz ist durch die tatsächlich anfallenden und ordnungsmäßigen Kosten sowie durch den Fruchtwert begrenzt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "999",
+      "xmlDocumentId": "BJNR001950896BJNE103102377",
+      "sha256": "371df20d9c178dbaa72370661f7746529899846feac0431b4b0087a8c5908f89",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.999.1.1.predecessor-expenses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitzer kann für die Verwendungen eines Vorbesitzers, dessen Rechtsnachfolger er geworden ist, in demselben Umfang Ersatz verlangen, in welchem ihn der Vorbesitzer fordern könnte, wenn er die Sache herauszugeben hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.predecessorAndNewOwnerAreDifferentConsistentPositions"
+          ],
+          "caseIds": [
+            "V-999-PREDECESSOR"
+          ],
+          "premises": [
+            "Wirksame Rechtsnachfolge in der konkreten Besitzposition. Der hypothetisch beim herausgabepflichtigen Vorbesitzer verbleibende Anspruch ist gerade in diesem Umfang belegt."
+          ]
+        },
+        {
+          "id": "bgb.999.2.1.expenses-before-new-owner",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verpflichtung des Eigentümers zum Ersatz von Verwendungen erstreckt sich auch auf die Verwendungen, die gemacht worden sind, bevor er das Eigentum erworben hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseClaims",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.predecessorAndNewOwnerAreDifferentConsistentPositions"
+          ],
+          "caseIds": [
+            "V-999-NEW-OWNER"
+          ],
+          "premises": [
+            "Festgestellter späterer Eigentumserwerb an derselben Sache und Kostenereignis davor. Ursprüngliches Besitzverhältnis und heutiger Anspruchsgegner bleiben getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1000",
+      "xmlDocumentId": "BJNR001950896BJNE103202377",
+      "sha256": "88d53d57b0f9fc911bcdb5609e09185acba85701b53e2d7ae0853a612c02e0e9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1000.1.retain-thing-until-satisfied",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitzer kann die Herausgabe der Sache verweigern, bis er wegen der ihm zu ersetzenden Verwendungen befriedigt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retentionApprovalAndReacquisitionRemainSeparate"
+          ],
+          "caseIds": [
+            "V-1000-RETENTION",
+            "V-1000-CLAIM-SATISFIED"
+          ],
+          "premises": [
+            "Offener, noch nicht vollständig befriedigter Verwendungsanspruch und Besitz gerade der herauszugebenden Sache. Zurückbehaltung setzt keine bereits erlangte Geltendmachungsreife nach § 1001 voraus."
+          ]
+        },
+        {
+          "id": "bgb.1000.2.intentional-tort-exception",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Zurückbehaltungsrecht steht ihm nicht zu, wenn er die Sache durch eine vorsätzlich begangene unerlaubte Handlung erlangt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retentionApprovalAndReacquisitionRemainSeparate"
+          ],
+          "caseIds": [
+            "V-1000-INTENTIONAL-TORT"
+          ],
+          "premises": [
+            "Rechtlich qualifizierte vorsätzliche unerlaubte Handlung verursachte die konkrete Besitzverschaffung. § 992 und sein eigener Deliktsmaßstab ersetzen diese Beurteilung nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1001",
+      "xmlDocumentId": "BJNR001950896BJNE103302377",
+      "sha256": "2556553ee164f36ed0ff6067f99c9ede5863a4d72ac94b9952bec0016c65e370",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1001.1.regained-or-approved",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitzer kann den Anspruch auf den Ersatz der Verwendungen nur geltend machen, wenn der Eigentümer die Sache wiedererlangt oder die Verwendungen genehmigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retentionApprovalAndReacquisitionRemainSeparate"
+          ],
+          "caseIds": [
+            "V-1001-RECOVERY",
+            "V-1001-RESERVED-ACCEPTANCE",
+            "V-1000-RETENTION"
+          ],
+          "premises": [
+            "Rechtlich wirksame Wiedererlangung derselben Sache durch den Eigentümer oder wirksame Genehmigung derselben Verwendung ist belegt. Der Anspruch besteht im übrigen fort."
+          ]
+        },
+        {
+          "id": "bgb.1001.2.release-by-return-before-approval",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bis zur Genehmigung der Verwendungen kann sich der Eigentümer von dem Anspruch dadurch befreien, dass er die wiedererlangte Sache zurückgibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retentionApprovalAndReacquisitionRemainSeparate"
+          ],
+          "caseIds": [
+            "V-1001-RETURNED"
+          ],
+          "premises": [
+            "Eigentümer gab die wiedererlangte Sache vor ausdrücklicher oder fingierter Genehmigung zurück."
+          ]
+        },
+        {
+          "id": "bgb.1001.3.reserved-acceptance-is-approval",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Genehmigung gilt als erteilt, wenn der Eigentümer die ihm von dem Besitzer unter Vorbehalt des Anspruchs angebotene Sache annimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.retentionApprovalAndReacquisitionRemainSeparate"
+          ],
+          "caseIds": [
+            "V-1001-RESERVED-ACCEPTANCE"
+          ],
+          "premises": [
+            "Vorbehaltenes Angebot der Sache und die diesem Angebot zuzuordnende, spätere Annahme durch den Eigentümer werden als getrennte Ereignisse erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1002",
+      "xmlDocumentId": "BJNR001950896BJNE103402377",
+      "sha256": "6cb307e78144638de54ef2e713527a2abdfb1e585bd2bf22a10855dedf0ea531",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1002.1.1.expiry-after-release",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gibt der Besitzer die Sache dem Eigentümer heraus, so erlischt der Anspruch auf den Ersatz der Verwendungen mit dem Ablauf eines Monats, bei einem Grundstück mit dem Ablauf von sechs Monaten nach der Herausgabe, wenn nicht vorher die gerichtliche Geltendmachung erfolgt oder der Eigentümer die Verwendungen genehmigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseExpiryBoundary",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.claimExpiryUsesSeparateCalendarPeriods"
+          ],
+          "caseIds": [
+            "V-1002-ONE-MONTH",
+            "V-1002-SIX-MONTHS",
+            "V-1002-PROTECTED"
+          ],
+          "premises": [
+            "Tatsächliche Herausgabe des Besitzers an den Eigentümer, rechtlich maßgebliche Art der Sache und Ausschlussfrist. Vorherige gerichtliche Geltendmachung oder Genehmigung verhindert das Erlöschen auf diesem Pfad."
+          ]
+        },
+        {
+          "id": "bgb.1002.2.1.corresponding-protection-periods",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf diese Fristen finden die für die Verjährung geltenden Vorschriften der §§ 206, 210, 211 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.expenseExpiryBoundary",
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.procedureRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.claimExpiryUsesSeparateCalendarPeriods"
+          ],
+          "caseIds": [
+            "V-1002-PROTECTED",
+            "V-1002-PROTECTION-OPEN",
+            "V-1002-ONE-MONTH"
+          ],
+          "premises": [
+            "Für die auf die bestimmte Herausgabe bezogene Frist liegt eine belegte Anwendung der §§ 206, 210, 211 oder deren belegtes Nichtvorliegen vor. Bei einschlägiger Schutzwirkung geht die angepasste Grenze als rechtlich bestimmte Eingabe ein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1003",
+      "xmlDocumentId": "BJNR001950896BJNE103502377",
+      "sha256": "571928e0d5e8af8ba0f44a81e8be118519a139251953cb4a523fe2e880c7bc8a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1003.1.1.demand-approval-with-specified-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitzer kann den Eigentümer unter Angabe des als Ersatz verlangten Betrags auffordern, sich innerhalb einer von ihm bestimmten angemessenen Frist darüber zu erklären, ob er die Verwendungen genehmige.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.realizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.satisfactionRoutesRequireTheirOwnDemandAndApproval"
+          ],
+          "caseIds": [
+            "V-1003-MOVABLE",
+            "V-1003-LAND"
+          ],
+          "premises": [
+            "Offener und dieser Sache zugeordneter Verwendungsanspruch des Besitzers. Die wirksame bezifferte Aufforderung mit rechtlich angemessener Frist ist eine eigenständige Handlung."
+          ]
+        },
+        {
+          "id": "bgb.1003.1.2.realization-from-the-thing",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach dem Ablauf der Frist ist der Besitzer berechtigt, Befriedigung aus der Sache nach den Vorschriften über den Pfandverkauf, bei einem Grundstück nach den Vorschriften über die Zwangsvollstreckung in das unbewegliche Vermögen zu suchen, wenn nicht die Genehmigung rechtzeitig erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.realizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.satisfactionRoutesRequireTheirOwnDemandAndApproval"
+          ],
+          "caseIds": [
+            "V-1003-MOVABLE",
+            "V-1003-LAND",
+            "V-1003-TIMELY-APPROVAL"
+          ],
+          "premises": [
+            "Ablauf der wirksam gesetzten Frist ohne rechtzeitige Genehmigung und ohne rechtzeitiges Bestreiten. Die Art der Sache bestimmt den rechtlich bezeichneten Verwertungspfad. Tatsächlicher Pfandverkauf oder Zwangsvollstreckung sind gesonderte Verfahren."
+          ]
+        },
+        {
+          "id": "bgb.1003.2.1.renewed-demand-after-final-determination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bestreitet der Eigentümer den Anspruch vor dem Ablauf der Frist, so kann sich der Besitzer aus der Sache erst dann befriedigen, wenn er nach rechtskräftiger Feststellung des Betrags der Verwendungen den Eigentümer unter Bestimmung einer angemessenen Frist zur Erklärung aufgefordert hat und die Frist verstrichen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.realizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.satisfactionRoutesRequireTheirOwnDemandAndApproval"
+          ],
+          "caseIds": [
+            "V-1003-CONTESTED",
+            "V-1003-RENEWED"
+          ],
+          "premises": [
+            "Rechtzeitig bestrittene konkrete Forderung, rechtskräftige Betragsfeststellung und erneute angemessene bezifferte Aufforderung mit eigenem Fristablauf."
+          ]
+        },
+        {
+          "id": "bgb.1003.2.1.approval-bars-realization",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Recht auf Befriedigung aus der Sache ist ausgeschlossen, wenn die Genehmigung rechtzeitig erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.realizationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OwnershipExpenseClaims.satisfactionRoutesRequireTheirOwnDemandAndApproval"
+          ],
+          "caseIds": [
+            "V-1003-RENEWED-APPROVAL"
+          ],
+          "premises": [
+            "Die Genehmigung bezieht sich auf die genau bezeichnete Verwendung und liegt vor Ablauf der maßgeblichen Frist. Die Geltendmachung des Anspruchs und ein Recht auf Befriedigung aus der Sache bleiben unterschiedliche Rechtsfolgen."
+          ]
+        }
+      ]
+    }
+  ]
+}

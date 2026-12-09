@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "id": "succession-arrangements",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SuccessionArrangements",
+  "limits": [
+    "Der gepinnte Volltext führt §§ 1934 bis 1941 als acht eigenständige Paragraphen mit Normtext. Dazwischen enthält diese Fassung keinen Wegfallmarker oder Sammelmarker. Historische nicht enthaltene Nummern werden nicht als geltende Normen rekonstruiert.",
+    "§§ 1934 und 1935 verwenden die endlichen geprüften Quotenpläne der gesetzlichen Erbfolge aus dem Nachbarmodul. Die Vergleichsrechnung zu § 1935 verwendet zwei ausdrücklich bezeichnete Szenarien und eine zugeordnete erhöhte Quote. Sie prüft das Vorliegen eines Wegfalls oder dessen Grund, etwa eine Ausschlagung nach § 1953, nur anhand einer Fallprämisse.",
+    "§ 1936 behandelt die materiellrechtliche Staatserbfolge bei belegtem Fehlen privater Erben. Gerichtliche Vermutung, Erbenermittlung und Geltendmachung nach §§ 1964 bis 1966 bleiben getrennte Fragen. Kollisionsrechtliche Anwendbarkeit und rechtlich einschlägige territoriale Daten sind beurteilte Eingaben.",
+    "Die Anordnungstypen werden für jeweils eine bezeichnete Verfügung in einem ausgewählten Instrument geprüft. Testierfähigkeit, eindeutige Erbeinsetzung, Form, Widerruf, Anfechtung, Vertragsbindung, weitere Verfügungen, tatsächlicher Anfall und Erbfolgerecht des Bedachten werden gesondert festgestellt.",
+    "Vermächtnis und Auflage werden in ihren gesetzlichen Grundformen unterschieden. Leistungsanspruch nach § 2174, Vollziehungsfragen in §§ 2192 ff und tatsächliche Übertragung dürfen nur aufgrund gesonderter Befunde als gesichert ausgewiesen werden.",
+    "Die Zulässigkeit der Rechtswahl, etwa nach den einschlägigen Regeln der EuErbVO, ist ein eigener externer Befund. § 1941 begründet hier die Anordnungskategorie. Pflichten und Ansprüche aus Pflichtteilsrecht bleiben gesondert."
+  ],
+  "sections": [
+    {
+      "paragraph": "1934",
+      "xmlDocumentId": "BJNR001950896BJNE188102377",
+      "sha256": "02eb4ed9dbf77d18ae5ec9e5f68358e20f307a639921281ba9646e72817ec7c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1934.1.spouse-relative-dual-basis",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gehört der überlebende Ehegatte zu den erbberechtigten Verwandten, so erbt er zugleich als Verwandter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.DualHeir.Facts.comparison",
+            "GermanLegalLean.BGB.SuccessionArrangements.DualHeir.Facts.dual",
+            "GermanLegalLean.BGB.SuccessionArrangements.DualHeir.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.dualBasisChecked"
+          ],
+          "caseIds": [
+            "E1934-dual",
+            "E1934-spouse-only-basis",
+            "E1934-family-open",
+            "E1934-wrong-estate"
+          ],
+          "premises": [
+            "Die geprüfte Familienverteilung gehört genau zu diesem Erbfall und diesem Bewertungszeitpunkt. Für die bezeichnete Eheperson müssen darin ein positiver Ehegattenanteil und ein positiver Verwandtenanteil belegt sein."
+          ]
+        },
+        {
+          "id": "bgb.1934.2.separate-relative-share",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Erbteil, der ihm auf Grund der Verwandtschaft zufällt, gilt als besonderer Erbteil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.DualHeir.Facts.comparison",
+            "GermanLegalLean.BGB.SuccessionArrangements.DualHeir.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.dualBasisChecked"
+          ],
+          "caseIds": [
+            "E1934-dual",
+            "E1934-spouse-only-basis"
+          ],
+          "premises": [
+            "Die bestehende Stammquotenrechnung liefert Erbteile mit den einzelnen Verwandtschaftspfaden und einem getrennten Ehegattenteil. Ein Teil aus Verwandtschaft bleibt besonders."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1935",
+      "xmlDocumentId": "BJNR001950896BJNE188702377",
+      "sha256": "a93d4783c4c3b0577f074d0a541605b1c493fcb1a4d0da40b86dc96393fae912",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1935.1.increase-special-share",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Fällt ein gesetzlicher Erbe vor oder nach dem Erbfall weg und erhöht sich infolgedessen der Erbteil eines anderen gesetzlichen Erben, so gilt der Teil, um welchen sich der Erbteil erhöht, in Ansehung der Vermächtnisse und Auflagen, mit denen dieser Erbe oder der wegfallende Erbe beschwert ist, sowie in Ansehung der Ausgleichungspflicht als besonderer Erbteil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Increase.Facts.plansMatch",
+            "GermanLegalLean.BGB.SuccessionArrangements.Increase.Facts.comparison",
+            "GermanLegalLean.BGB.SuccessionArrangements.Increase.Facts.qualifies",
+            "GermanLegalLean.BGB.SuccessionArrangements.Increase.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.shareIncreaseChecked"
+          ],
+          "caseIds": [
+            "E1935-before-fall",
+            "E1935-after-fall",
+            "E1935-substitute-only",
+            "E1935-causation-open",
+            "E1935-plan-open"
+          ],
+          "premises": [
+            "Rechtlicher Wegfall und kausale Erhöhung eines bezeichneten gesetzlichen Erbteils sind getrennt festgestellt. Der Anteil wird in zwei vollständigen Szenarien desselben Erbfalls verglichen. Vermächtnis, Auflage und Ausgleichungspflicht werden jeweils ihrer Belastung zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1936",
+      "xmlDocumentId": "BJNR001950896BJNE188804140",
+      "sha256": "394c8f2203818c4f71d1cfc3343f8f82295435227b8c465ded757ac7e2646337",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1936.1.land-and-residence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist zur Zeit des Erbfalls kein Verwandter, Ehegatte oder Lebenspartner des Erblassers vorhanden, erbt das Land, in dem der Erblasser zur Zeit des Erbfalls seinen letzten Wohnsitz oder, wenn ein solcher nicht feststellbar ist, seinen gewöhnlichen Aufenthalt hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.externalPrivateHeir",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.noPrivateHeir",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.territory",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.result"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.stateSuccessionChecked",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.result_needs_explicit_absence"
+          ],
+          "caseIds": [
+            "E1936-domicile",
+            "E1936-residence",
+            "E1936-domicile-open",
+            "E1936-heirs-open",
+            "E1936-partner",
+            "E1936-conflicting-family"
+          ],
+          "premises": [
+            "Verwandte, Ehegatte und Lebenspartner müssen als erbberechtigte Personen ausdrücklich ausgeschlossen sein. Gewöhnlicher Aufenthalt dient erst nach festgestellter fehlender Feststellbarkeit des letzten Wohnsitzes als Ersatzanknüpfung."
+          ]
+        },
+        {
+          "id": "bgb.1936.2.federal-residual-heir",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Übrigen erbt der Bund.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.territory",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.territorialEvidence",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.result"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.stateSuccessionChecked",
+            "GermanLegalLean.BGB.SuccessionArrangements.StateHeir.Facts.result_needs_explicit_absence"
+          ],
+          "caseIds": [
+            "E1936-foreign-domicile",
+            "E1936-no-connection",
+            "E1936-domicile-open",
+            "E1936-heirs-open"
+          ],
+          "premises": [
+            "Die territoriale Restzuständigkeit des Bundes erfordert einen abgeschlossenen Befund zu fehlender Anknüpfung an ein Bundesland sowie die Voraussetzungen der gesetzlichen Staatserbfolge."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1937",
+      "xmlDocumentId": "BJNR001950896BJNE188902377",
+      "sha256": "813ca31658b1db3091d0ce7e43bd5610d15d612486b45450454b7ee811b0a0e8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1937.1.appointment-by-will",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch einseitige Verfügung von Todes wegen (Testament, letztwillige Verfügung) den Erben bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Directive.testamentSource",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.willMode",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.declaration",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.testamentAndDisinheritanceChecked"
+          ],
+          "caseIds": [
+            "E1937-appoints",
+            "E1937-effective",
+            "E1937-before-fall"
+          ],
+          "premises": [
+            "Die einseitige Verfügung kann eine bezeichnete andere Person als Erben bestimmen. Errichtung, wirksame Berufung und anschließender Anfall sind eigenständige Feststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1938",
+      "xmlDocumentId": "BJNR001950896BJNE189003377",
+      "sha256": "082e8f0ac5e5abd913c8a74bd47d2d72412ec16764104dda8f2c51884633a96c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1938.1.disinheritance-without-appointment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch Testament einen Verwandten, den Ehegatten oder den Lebenspartner von der gesetzlichen Erbfolge ausschließen, ohne einen Erben einzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Directive.content",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.willMode",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.testamentAndDisinheritanceChecked"
+          ],
+          "caseIds": [
+            "E1938-excludes-relative",
+            "E1938-outsider"
+          ],
+          "premises": [
+            "Verwandtschaft, Ehegatten- oder Lebenspartnerstellung und der auf Ausschluss gerichtete Inhalt genau dieser Anordnung sind getrennt belegt. Andere Anordnungen und der weitere Erbgang sind gesonderte Rechtsfragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1939",
+      "xmlDocumentId": "BJNR001950896BJNE189102377",
+      "sha256": "e6db551cee736a036a180d281a843910bd406e7bbb9fc93e798a96d35a24eee0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1939.1.legacy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch Testament einem anderen, ohne ihn als Erben einzusetzen, einen Vermögensvorteil zuwenden (Vermächtnis).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Directive.content",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.willMode",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.legaciesAndChargesChecked"
+          ],
+          "caseIds": [
+            "E1939-legacy-claim",
+            "E1939-legacy-transfer",
+            "E1939-appointment-in-content"
+          ],
+          "premises": [
+            "Vermögensvorteil und Auslegung als Zuwendung ohne Erbeinsetzung gerade durch diese Anordnung sind zu belegen. Vermächtnisanspruch und tatsächliche Übertragung werden gesondert beurteilt und datiert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1940",
+      "xmlDocumentId": "BJNR001950896BJNE189202377",
+      "sha256": "49360ec9ad0833322095c72b083c60fe56f10316b3775a84f9cf20728b796d9f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1940.1.charge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch Testament den Erben oder einen Vermächtnisnehmer zu einer Leistung verpflichten, ohne einem anderen ein Recht auf die Leistung zuzuwenden (Auflage).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Directive.content",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.willMode",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.legaciesAndChargesChecked"
+          ],
+          "caseIds": [
+            "E1940-charge",
+            "E1940-claim-open",
+            "E1940-legatee"
+          ],
+          "premises": [
+            "Beschwerter ist Erbe oder Vermächtnisnehmer. Die bezeichnete Leistung wird ohne Zuwendung eines eigenen Leistungsrechts an einen anderen angeordnet. Wirksame Pflicht und Vollziehung werden gesondert bewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1941",
+      "xmlDocumentId": "BJNR001950896BJNE189303360",
+      "sha256": "6060a6a70a33e20cbc714ae3bc3770c8017f9e036019412fe803d3641643a9d5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1941.1.1.contractual-dispositions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch Vertrag einen Erben einsetzen, Vermächtnisse und Auflagen anordnen sowie das anzuwendende Erbrecht wählen (Erbvertrag).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Directive.contractSource",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.contractMode",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.methodRules",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.inheritanceContractChecked"
+          ],
+          "caseIds": [
+            "E1941-appointed-counterparty",
+            "E1941-legacy-third",
+            "E1941-charge",
+            "E1941-choice-open",
+            "E1941-choice-assessed"
+          ],
+          "premises": [
+            "Erbeinsetzung, Vermächtnis, Auflage und die Wahl des anzuwendenden Erbrechts sind eigenständige Anordnungstypen. Rechtswahl bleibt auf ihre kollisionsrechtliche Zulässigkeit und Wirksamkeit gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.1941.2.1.contracting-party-or-third",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Erbe (Vertragserbe) oder als Vermächtnisnehmer kann sowohl der andere Vertragschließende als ein Dritter bedacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Directive.contractBeneficiary",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.counterparty",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.targetRole",
+            "GermanLegalLean.BGB.SuccessionArrangements.Dispositions.Facts.methodRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessionArrangements.inheritanceContractChecked"
+          ],
+          "caseIds": [
+            "E1941-appointed-counterparty",
+            "E1941-appointed-third",
+            "E1941-legacy-counterparty",
+            "E1941-legacy-third",
+            "E1941-party-open"
+          ],
+          "premises": [
+            "Für Erbeinsetzung und Vermächtnis werden andere Vertragspartei und Dritter getrennt anhand der Identität geprüft. Die Regel betrifft den konkreten Bedachten, nicht die tatsächliche Wirksamkeit der Zuwendung."
+          ]
+        }
+      ]
+    }
+  ]
+}

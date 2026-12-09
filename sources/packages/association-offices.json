@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "association-offices",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AssociationOffices",
+  "limits": [
+    "§ 29 unterscheidet Voraussetzungen der gerichtlichen Pflicht und eine bereits wirksam ergangene Notbestellung. Zuständigkeit nach dem maßgeblichen Vereinssitz, Verfahrenswirksamkeit und Dauer sind rechtlich festgestellte Belege.",
+    "§ 30 setzt für die konkrete Vertretungsmacht eine wirksame Bestellung und eine beurteilte Üblichkeit zum Zeitpunkt des Geschäfts voraus. Andere nachgewiesene Vollmachten und besondere Reichweite bleiben eigenständig.",
+    "§ 31 bindet die Zurechnung an genau die bezeichnete Handlung, ausgewiesene Aufgaben und den Drittschaden. Die zugrunde liegende Ersatzpflicht ist ein Fallbeleg, ebenso die Bestimmung eines konkreten Betrages.",
+    "Die Jahresgrenze 3.300 Euro wird in Cent als 330.000 geprüft. Art und rechtlich einschlägige Jahreshöhe der Vergütung müssen belegt sein. Widersprechende Vergütungsakte bleiben ein Eingabeproblem.",
+    "Die Beweislast bei qualifizierter Streitfrage sowie das materielle Haftungsprivileg und die Befreiung von einer externen Verbindlichkeit sind eigenständige Aussagen. Der Beweislastbefund entscheidet die streitige Haftung nicht von selbst."
+  ],
+  "sections": [
+    {
+      "paragraph": "29",
+      "xmlDocumentId": "BJNR001950896BJNE002002377",
+      "sha256": "ce380bbe44bd112293a4206bbeca057b6df4f737fa7c8314509eecf5d1037a61",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.29.1.emergency-appointment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die erforderlichen Mitglieder des Vorstands fehlen, sind sie in dringenden Fällen für die Zeit bis zur Behebung des Mangels auf Antrag eines Beteiligten von dem Amtsgericht zu bestellen, das für den Bezirk, in dem der Verein seinen Sitz hat, das Vereinsregister führt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.emergencyRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.emergencyCourtDutySeparateFromOrder"
+          ],
+          "caseIds": [
+            "ao-vacancy",
+            "ao-vacancy-before-order",
+            "ao-vacancy-court-open"
+          ],
+          "premises": [
+            "Fehlendes erforderliches Mitglied, Dringlichkeit und Antrag eines Beteiligten.",
+            "Belegtes zuständiges Amtsgericht des Sitzbezirks. Eine wirksame gerichtliche Entscheidung ist gesondert datiert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "30",
+      "xmlDocumentId": "BJNR001950896BJNE002102377",
+      "sha256": "aab2926e272b514cb3a82f4c78ba819ae0863903663108ab9ff781d8e91c121e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.30.1.special-representation-bylaws",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch die Satzung kann bestimmt werden, dass neben dem Vorstand für gewisse Geschäfte besondere Vertreter zu bestellen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.representativeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.specialRepresentativeActsWithinOrdinaryAssignedSector"
+          ],
+          "caseIds": [
+            "ao-special-office",
+            "ao-special-absent"
+          ],
+          "premises": [
+            "Bezeichneter Verein. Eine konkrete Bestimmung bleibt Voraussetzung der tatsächlichen Vertretungsmacht."
+          ]
+        },
+        {
+          "id": "bgb.30.2.special-representative-scope",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vertretungsmacht eines solchen Vertreters erstreckt sich im Zweifel auf alle Rechtsgeschäfte, die der ihm zugewiesene Geschäftskreis gewöhnlich mit sich bringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.representativeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.specialRepresentativeActsWithinOrdinaryAssignedSector"
+          ],
+          "caseIds": [
+            "ao-special-office",
+            "ao-special-stranger",
+            "ao-special-late"
+          ],
+          "premises": [
+            "Satzung, wirksame Bestellung und Geschäftskreis am maßgeblichen Geschäft.",
+            "Üblichkeit und fehlende abweichende Bestimmung für dieses Geschäft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "31",
+      "xmlDocumentId": "BJNR001950896BJNE002202377",
+      "sha256": "dd7d0f3c4d2b46ad83f07f3f232081b9df005c883a4eca082931ef383ee937a1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.31.1.association-liable-for-organ",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verein ist für den Schaden verantwortlich, den der Vorstand, ein Mitglied des Vorstands oder ein anderer verfassungsmäßig berufener Vertreter durch eine in Ausführung der ihm zustehenden Verrichtungen begangene, zum Schadensersatz verpflichtende Handlung einem Dritten zufügt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.organizationLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.associationLiabilityTracksAssignedActivityAndDamage"
+          ],
+          "caseIds": [
+            "ao-organization",
+            "ao-organization-private",
+            "ao-organization-date"
+          ],
+          "premises": [
+            "Organ oder verfassungsmäßig berufener Vertreter.",
+            "Zum Ersatz verpflichtende Handlung in Ausführung der Aufgaben, kausaler Drittschaden und zulässige Zeitordnung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "31a",
+      "xmlDocumentId": "BJNR001950896BJNE270403129",
+      "sha256": "7eeef789e44f5713f40c1195dab3bac7fd8752246dd797728f1daf24eaf0ae7d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.31a.1.1.organ-liability-limitation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind Organmitglieder oder besondere Vertreter unentgeltlich tätig oder erhalten sie für ihre Tätigkeit eine Vergütung, die 3 300 Euro jährlich nicht übersteigt, haften sie dem Verein für einen bei der Wahrnehmung ihrer Pflichten verursachten Schaden nur bei Vorliegen von Vorsatz oder grober Fahrlässigkeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.statutoryCompensationLimitAndProtectedClaimants",
+            "GermanLegalLean.BGB.AssociationOffices.inconsistentCompensationEvidenceDoesNotSupportProtection"
+          ],
+          "caseIds": [
+            "ao-organ-threshold",
+            "ao-organ-over-threshold",
+            "ao-compensation-disputed"
+          ],
+          "premises": [
+            "Organmitglied oder besonderer Vertreter; Wahrnehmung der Pflichten.",
+            "Unentgeltlichkeit oder rechtlich festgestellte Jahresvergütung bis 3.300 Euro."
+          ]
+        },
+        {
+          "id": "bgb.31a.1.2.member-as-claimant",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt auch für die Haftung gegenüber den Mitgliedern des Vereins.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.statutoryCompensationLimitAndProtectedClaimants"
+          ],
+          "caseIds": [
+            "ao-organ-member-claimant"
+          ],
+          "premises": [
+            "Haftung des geschützten Organs oder Vertreters gegenüber einem Mitglied."
+          ]
+        },
+        {
+          "id": "bgb.31a.1.3.organ-burden-of-proof",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist streitig, ob ein Organmitglied oder ein besonderer Vertreter einen Schaden vorsätzlich oder grob fahrlässig verursacht hat, trägt der Verein oder das Vereinsmitglied die Beweislast.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.burdenAndElevatedFaultAreIndependentFindings"
+          ],
+          "caseIds": [
+            "ao-organ-threshold",
+            "ao-organ-member-claimant",
+            "ao-organ-causation-disputed"
+          ],
+          "premises": [
+            "Disput über vorsätzliche oder grob fahrlässige Verursachung des Schadens.",
+            "Verein oder Vereinsmitglied als innerer Anspruchsteller."
+          ]
+        },
+        {
+          "id": "bgb.31a.2.1.organ-release",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind Organmitglieder oder besondere Vertreter nach Absatz 1 Satz 1 einem anderen zum Ersatz eines Schadens verpflichtet, den sie bei der Wahrnehmung ihrer Pflichten verursacht haben, so können sie von dem Verein die Befreiung von der Verbindlichkeit verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.releaseRequiresDutyToAnotherAndExcusableConduct"
+          ],
+          "caseIds": [
+            "ao-organ-release",
+            "ao-organ-release-open"
+          ],
+          "premises": [
+            "Entsprechende Pflichtenwahrnehmung und konkret belegte Ersatzpflicht gegenüber einer anderen Partei.",
+            "Die Ausnahme des Satzes 2 ist gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.31a.2.2.organ-release-exception",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn der Schaden vorsätzlich oder grob fahrlässig verursacht wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.releaseRequiresDutyToAnotherAndExcusableConduct"
+          ],
+          "caseIds": [
+            "ao-organ-release-except",
+            "ao-organ-release-open"
+          ],
+          "premises": [
+            "Vorsätzliche oder grob fahrlässige Verursachung desselben Schadens."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "31b",
+      "xmlDocumentId": "BJNR001950896BJNE272902129",
+      "sha256": "2b76a07cbb16ec217b68aab8f69571846050a492e0db6b1157823126f32320fc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.31b.1.1.member-liability-limitation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind Vereinsmitglieder unentgeltlich für den Verein tätig oder erhalten sie für ihre Tätigkeit eine Vergütung, die 3 300 Euro jährlich nicht übersteigt, haften sie dem Verein für einen Schaden, den sie bei der Wahrnehmung der ihnen übertragenen satzungsgemäßen Vereinsaufgaben verursachen, nur bei Vorliegen von Vorsatz oder grober Fahrlässigkeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.statutoryCompensationLimitAndProtectedClaimants"
+          ],
+          "caseIds": [
+            "ao-member-unpaid",
+            "ao-member-burden-open"
+          ],
+          "premises": [
+            "Mitglied und übertragene satzungsgemäße Aufgabe.",
+            "Unentgeltlichkeit oder rechtlich festgestellte Jahresvergütung bis 3.300 Euro."
+          ]
+        },
+        {
+          "id": "bgb.31b.1.2.member-burden-of-proof",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 31a Absatz 1 Satz 3 ist entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.burdenAndElevatedFaultAreIndependentFindings"
+          ],
+          "caseIds": [
+            "ao-member-unpaid",
+            "ao-member-burden-open"
+          ],
+          "premises": [
+            "Entsprechende Streitfrage zur qualifizierten Verursachung und Anspruch des Vereins gegen das Mitglied."
+          ]
+        },
+        {
+          "id": "bgb.31b.2.1.member-release",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind Vereinsmitglieder nach Absatz 1 Satz 1 einem anderen zum Ersatz eines Schadens verpflichtet, den sie bei der Wahrnehmung der ihnen übertragenen satzungsgemäßen Vereinsaufgaben verursacht haben, so können sie von dem Verein die Befreiung von der Verbindlichkeit verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.releaseRequiresDutyToAnotherAndExcusableConduct"
+          ],
+          "caseIds": [
+            "ao-member-release"
+          ],
+          "premises": [
+            "Übertragene satzungsgemäße Aufgabe und konkret belegte Ersatzpflicht gegenüber einer anderen Partei."
+          ]
+        },
+        {
+          "id": "bgb.31b.2.2.member-release-exception",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn die Vereinsmitglieder den Schaden vorsätzlich oder grob fahrlässig verursacht haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssociationOffices.protectedConductRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssociationOffices.releaseRequiresDutyToAnotherAndExcusableConduct"
+          ],
+          "caseIds": [
+            "ao-member-release-except"
+          ],
+          "premises": [
+            "Vorsätzliche oder grob fahrlässige Verursachung desselben Schadens."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "id": "foundation-ending",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FoundationEnding",
+  "limits": [
+    "Die dargestellten Gründe betreffen jeweils die bezeichnete rechtsfähige Stiftung. Die Lage vor dem Beendigungsakt, tatsächlicher Beschluss, Genehmigung, Aufhebung und Insolvenzeröffnung werden getrennt geführt.",
+    "Zweckprognose, rechtliche Möglichkeit einer Satzungsänderung, Gemeinwohlgefährdung und Beurteilung einer geeigneten Gegenmaßnahme bleiben fallbezogene Rechtsprämissen.",
+    "Zeitpunkt des Verbrauchsendes, Angemessenheit der Frist und rechtlich einschlägige Wirksamkeit oder Rechtskraft sind Eingaben. Weitere Verfahrens- oder Rechtsmittelvoraussetzungen werden als Rechtsbefunde übernommen.",
+    "Vermögensanfall, Liquidation und weitere Folgen nach § 87c sind eigenständige anschließende Prüfungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "87",
+      "xmlDocumentId": "BJNR001950896BJNE007804360",
+      "sha256": "e14da8310cf1af3405049b156036ac911428dc442d6bf53db1655287104125a9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.87.1.1.soll-dissolution-for-final-purpose-failure",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vorstand soll die Stiftung auflösen, wenn die Stiftung ihren Zweck endgültig nicht mehr dauernd und nachhaltig erfüllen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.finalFailure",
+            "GermanLegalLean.BGB.FoundationEnding.OrganDissolution.competence",
+            "GermanLegalLean.BGB.FoundationEnding.organRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.finalPurposeFailureRequiresExcludingAnAvailableAmendment"
+          ],
+          "caseIds": [
+            "fe-purpose-failure",
+            "fe-amendment-available",
+            "fe-amendment-open",
+            "fe-shifted-organ"
+          ],
+          "premises": [
+            "Endgültiger Wegfall dauerhaft und nachhaltig möglicher Zweckerfüllung getrennt von einer rechtswirksam möglichen Satzungsänderung. Die Soll-Anordnung ist vom tatsächlichen Beschluss getrennt."
+          ]
+        },
+        {
+          "id": "bgb.87.1.2.charter-amendment-avoids-final-failure",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Voraussetzungen des Satzes 1 liegen nicht endgültig vor, wenn die Stiftung durch eine Satzungsänderung so umgestaltet werden kann, dass sie ihren Zweck wieder dauernd und nachhaltig erfüllen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.possibleAmendment",
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.finalFailure",
+            "GermanLegalLean.BGB.FoundationEnding.organRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.finalPurposeFailureRequiresExcludingAnAvailableAmendment"
+          ],
+          "caseIds": [
+            "fe-purpose-failure",
+            "fe-amendment-available",
+            "fe-amendment-open"
+          ],
+          "premises": [
+            "Die Möglichkeit einer zulässigen Umgestaltung mit erneuter dauernder und nachhaltiger Zweckerfüllung ist ein eigener, insbesondere nach §§ 85 und 85a zu gewinnender Rechtsbefund."
+          ]
+        },
+        {
+          "id": "bgb.87.1.3.another-organ-by-charter",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In der Satzung kann geregelt werden, dass ein anderes Organ über die Auflösung entscheidet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.CompetentOrgan",
+            "GermanLegalLean.BGB.FoundationEnding.OrganDissolution.competence",
+            "GermanLegalLean.BGB.FoundationEnding.organRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.finalPurposeFailureRequiresExcludingAnAvailableAmendment"
+          ],
+          "caseIds": [
+            "fe-purpose-failure",
+            "fe-shifted-organ"
+          ],
+          "premises": [
+            "Zuständigkeit des Vorstands oder eines für denselben Beschluss durch die Satzung bestimmten Organs ist einzeln zu belegen."
+          ]
+        },
+        {
+          "id": "bgb.87.2.1.must-dissolve-expired-consumption-foundation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Verbrauchsstiftung ist aufzulösen, wenn die Zeit, für die sie errichtet wurde, abgelaufen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.expiredConsumption",
+            "GermanLegalLean.BGB.FoundationEnding.organRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.expiryAndValidOrganApprovalHaveSeparateTimes"
+          ],
+          "caseIds": [
+            "fe-consumption-expired",
+            "fe-consumption-not-expired"
+          ],
+          "premises": [
+            "Typisierung als Verbrauchsstiftung, rechtlich bestimmtes Ende der Errichtungszeit und Zugehörigkeit des Fristendes zu genau dieser Stiftung. Das Ende der Zeit ist der Auflösungsgrund."
+          ]
+        },
+        {
+          "id": "bgb.87.3.1.approved-organ-dissolution",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Auflösung einer Stiftung bedarf der Genehmigung der nach Landesrecht zuständigen Behörde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.OrganDissolution.resolvedAt",
+            "GermanLegalLean.BGB.FoundationEnding.organRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.expiryAndValidOrganApprovalHaveSeparateTimes"
+          ],
+          "caseIds": [
+            "fe-purpose-failure",
+            "fe-approved",
+            "fe-approval-wrong-order"
+          ],
+          "premises": [
+            "Getrennt zugeordnete Beschluss- und Genehmigungsereignisse. Verfahrenswirksamkeit, zuständige Behörde und Bezug derselben Beschlussfassung sind Rechtsbefunde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "87a",
+      "xmlDocumentId": "BJNR001950896BJNE288300360",
+      "sha256": "630a42b8595f72d3b26454697ad18def95c257fef18cb6784339bb5521bd2d0a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.87a.1.1.subsidiary-soll-annulment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die nach Landesrecht zuständige Behörde soll eine Stiftung aufheben, wenn die Voraussetzungen des § 87 Absatz 1 Satz 1 vorliegen und ein Tätigwerden der Behörde erforderlich ist, weil das zuständige Organ über die Auflösung nicht rechtzeitig entscheidet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.finalFailure",
+            "GermanLegalLean.BGB.FoundationEnding.AuthorityAnnulment.subsidiary",
+            "GermanLegalLean.BGB.FoundationEnding.annulmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.annulmentForFailureAndExpiryRequiresSpecificOrganInaction"
+          ],
+          "caseIds": [
+            "fe-authority-subsidiary",
+            "fe-authority-open",
+            "fe-annulled"
+          ],
+          "premises": [
+            "Endgültige Zweckverfehlung, erforderliches Tätigwerden und unterbliebene rechtzeitige Entscheidung werden eigenständig bewertet. Ein tragender gesetzlicher Grund und ein tatsächlicher wirksamer Aufhebungsakt sind separate Befunde."
+          ]
+        },
+        {
+          "id": "bgb.87a.2.1.1.required-annulment-after-expiry",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Voraussetzungen des § 87 Absatz 2 vorliegen und ein Tätigwerden der Behörde erforderlich ist, weil das zuständige Organ über die Auflösung nicht unverzüglich entscheidet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.expiredConsumption",
+            "GermanLegalLean.BGB.FoundationEnding.AuthorityAnnulment.expiryGroundAt",
+            "GermanLegalLean.BGB.FoundationEnding.annulmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.annulmentForFailureAndExpiryRequiresSpecificOrganInaction"
+          ],
+          "caseIds": [
+            "fe-authority-consumption",
+            "fe-authority-consumption-timely"
+          ],
+          "premises": [
+            "Verbrauchsstiftung mit belegtem Ende der Dauer. Behördliches Eingreifen ist wegen des Ausbleibens der unverzüglichen Entscheidung erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.87a.2.1.2.required-annulment-for-unavoidable-danger",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Stiftung das Gemeinwohl gefährdet und die Gefährdung des Gemeinwohls nicht auf andere Weise beseitigt werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.dangerGround",
+            "GermanLegalLean.BGB.FoundationEnding.annulmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.unavoidableRiskAndForeignManagementAreIndependentGrounds"
+          ],
+          "caseIds": [
+            "fe-public-risk",
+            "fe-public-risk-remediable"
+          ],
+          "premises": [
+            "Gefährdung durch diese Stiftung und fehlende andere Möglichkeit zur Beseitigung als eigenständige Rechtsbeurteilungen."
+          ]
+        },
+        {
+          "id": "bgb.87a.2.1.3.required-annulment-for-administration-abroad",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der Verwaltungssitz der Stiftung im Ausland begründet wurde und die Behörde die Verlegung des Verwaltungssitzes ins Inland nicht innerhalb angemessener Zeit erreichen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.Grounds.foreignGround",
+            "GermanLegalLean.BGB.FoundationEnding.annulmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.unavoidableRiskAndForeignManagementAreIndependentGrounds"
+          ],
+          "caseIds": [
+            "fe-administration-abroad",
+            "fe-can-restore-domestic-management"
+          ],
+          "premises": [
+            "Beurteilter ausländischer Verwaltungssitz und fehlende Durchsetzbarkeit der Verlegung ins Inland innerhalb angemessener Zeit."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "87b",
+      "xmlDocumentId": "BJNR001950896BJNE288400360",
+      "sha256": "6f724c766df39a1f8fdc1f053925a7dfad3801add72985aca38b602f51963577",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.87b.1.insolvency-opened",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Stiftung wird durch die Eröffnung des Insolvenzverfahrens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.insolvencyRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.insolvencyOpeningAndFinalInsufficientAssetsRefusalAreDifferentEvents"
+          ],
+          "caseIds": [
+            "fe-insolvency-open"
+          ],
+          "premises": [
+            "Die wirksame Eröffnung des Insolvenzverfahrens ist mit Zeitpunkt und Bezug zur konkreten Stiftung festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.87b.1.final-refusal-for-insufficient-assets",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und mit der Rechtskraft des Beschlusses, durch den die Eröffnung des Insolvenzverfahrens mangels Masse abgewiesen worden ist, aufgelöst.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FoundationEnding.InsolvencyDismissal",
+            "GermanLegalLean.BGB.FoundationEnding.insolvencyRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FoundationEnding.insolvencyOpeningAndFinalInsufficientAssetsRefusalAreDifferentEvents"
+          ],
+          "caseIds": [
+            "fe-insolvency-final-refusal",
+            "fe-insolvency-before-final-refusal"
+          ],
+          "premises": [
+            "Abweisung mangels Masse und Rechtskraft genau dieses Beschlusses haben eigene Zeitbelege. Der Rechtseintritt hängt im zweiten Weg an der Rechtskraft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "inso-gii-xml-20261204-215518",
+      "statute": "InsO",
+      "url": "https://www.gesetze-im-internet.de/inso/xml.zip",
+      "path": "sources/originals/inso-gii-xml-20261204-215518/inso.zip",
+      "retrievedAt": "2026-12-09T09:56:03Z",
+      "retrievalEvidence": "Direktabruf des archivierten ZIP im Arbeitsverzeichnis. UTC-Dateizeit beim abgeschlossenen Download.",
+      "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+      "xmlSha256": "0d9d8900a42f7a597979a82f32652bf8ffb6f2c5c52ad03c0f3c75ac8582e9e7",
+      "xmlMember": "BJNR286600994.xml",
+      "documentId": "BJNR286600994",
+      "providerBuildDate": "20261204215518",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 6 G v. 15.7.2024 I Nr. 236",
+        "Mittelbare Änderung durch Art. 33 G v. 8.12.2025 I Nr. 319 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Noch nicht ermittelt. Die in Bezug genommenen Tatbestände und Beschlüsse werden rechtlich vorgeprüft eingegeben.",
+      "promulgationEvidence": "Fundstelle der Insolvenzordnung nach GiI-Metadaten BGBl. I 1994 S. 2866. Das Verkündungsoriginal und die Übergangsregelungen sind für diese Schnittstelle nicht erschlossen.",
+      "sections": [
+        {
+          "paragraph": "26",
+          "xmlDocumentId": "BJNR286600994BJNE002807308",
+          "sha256": "a99298891e0e321d93931cfbe9e95ef4aeb11f645a74d2d746445c17acef77e6",
+          "pinpoint": "Absatz 1 zur Abweisung der Eröffnung mangels Masse",
+          "usedBy": [
+            "bgb.87b.1.final-refusal-for-insufficient-assets"
+          ]
+        },
+        {
+          "paragraph": "27",
+          "xmlDocumentId": "BJNR286600994BJNE002905125",
+          "sha256": "655da30116b08cc289b9e15d0d79cb587c35d2783b5a6895e6215eee0d63fb00",
+          "pinpoint": "Absätze 1 bis 3 zum Eröffnungsbeschluss und dem Eröffnungszeitpunkt",
+          "usedBy": [
+            "bgb.87b.1.insolvency-opened"
+          ]
+        }
+      ]
+    }
+  ]
+}

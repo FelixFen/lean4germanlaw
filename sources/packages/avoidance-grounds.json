@@ -1,0 +1,506 @@
+{
+  "schemaVersion": 1,
+  "id": "avoidance-grounds",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AvoidanceGrounds",
+  "limits": [
+    "Das Paket prüft Anfechtungsgründe, Fristen und den Ersatz des Vertrauensschadens. Das Wirksamwerden der Anfechtung beim zuständigen Gegner und die Rechtsfolgen nach §§ 142–144 sind gesonderte Rechtsfragen.",
+    "Der materielle Anfechtungsgrund, insbesondere Irrtum, Verkehrswesentlichkeit, Arglist, Drohung, Kausalität und das Vorliegen schuldhaften Zögerns, wird anhand rechtlich qualifizierter Fallprämissen geprüft.",
+    "Die Wahl des Täuschungs- oder Drohungsgrundes bestimmt den jeweils untersuchten Beginn. Bei feststehend fortdauernder Zwangslage kann eine Anfechtung bereits vor Beginn der Jahresfrist rechtzeitig sein.",
+    "Das reguläre Kalenderende nutzt die in Deadlines modellierten Rechenregeln. Der Fall belegt, ob dieses Ende maßgeblich ist oder welches abweichende Ende nach den anwendbaren Vorschriften gilt. Ungeklärte Wirkungen von §§ 206, 210, 211 oder § 193 bleiben offene Fallinformationen. Die absolute Zehnjahresgrenze wird zusätzlich und getrennt geprüft.",
+    "Der Anspruch nach § 122 setzt einen bezeichneten Haftungstatbestand voraus. Die Wirksamkeit einer Anfechtung nach §§ 119, 120 und der rechtlich bewertete Netto-Vertrauensschaden sowie das Nettogültigkeitsinteresse werden als Fallprämissen erfasst.",
+    "Für § 123 Abs. 2 Satz 2 betrachtet das Modell die Erklärung an einen bestimmten Empfänger und das bezeichnete, unmittelbar aus der Erklärung erworbene Recht einer anderen Person."
+  ],
+  "sections": [
+    {
+      "paragraph": "119",
+      "xmlDocumentId": "BJNR001950896BJNE011002377",
+      "sha256": "ad166413b03ff1a275023b6eb3f1d8038c0932465eaa1f3354402d4f5f2a3c34",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.119.1.1.content-error",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei der Abgabe einer Willenserklärung über deren Inhalt im Irrtum war",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.errorGroundCases"
+          ],
+          "caseIds": [
+            "AG-INHALT",
+            "AG-KONTRAFAKTISCH-NEG",
+            "AG-KONTRAFAKTISCH-OFFEN"
+          ],
+          "premises": [
+            "Die Verständnissituation der erklärenden Person am Abgabezeitpunkt wird festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.119.1.1.declaration-error",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder eine Erklärung dieses Inhalts überhaupt nicht abgeben wollte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.errorGroundCases"
+          ],
+          "caseIds": [
+            "AG-ERKLAERUNG"
+          ],
+          "premises": [
+            "Die erklärende Person wollte beim Abgeben keine Erklärung dieses Inhalts setzen."
+          ]
+        },
+        {
+          "id": "bgb.119.1.1.counterfactual",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn anzunehmen ist, dass er sie bei Kenntnis der Sachlage und bei verständiger Würdigung des Falles nicht abgegeben haben würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.Counterfactual.guard",
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.errorGroundCases"
+          ],
+          "caseIds": [
+            "AG-INHALT",
+            "AG-KONTRAFAKTISCH-NEG",
+            "AG-KONTRAFAKTISCH-OFFEN"
+          ],
+          "premises": [
+            "Mutmaßliches Verhalten bei Kenntnis der Sachlage und verständige Würdigung sind gesonderte Fallbewertungen."
+          ]
+        },
+        {
+          "id": "bgb.119.2.1.essential-property",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Irrtum über den Inhalt der Erklärung gilt auch der Irrtum über solche Eigenschaften der Person oder der Sache, die im Verkehr als wesentlich angesehen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.ErrorFacts.essentialProperty",
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.errorGroundCases"
+          ],
+          "caseIds": [
+            "AG-EIGENSCHAFT",
+            "AG-EIGENSCHAFT-UNWESENTLICH"
+          ],
+          "premises": [
+            "Irrtum über die bezeichnete Eigenschaft einer Person oder Sache und deren Verkehrswesentlichkeit werden festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "120",
+      "xmlDocumentId": "BJNR001950896BJNE011103377",
+      "sha256": "a815fefb64b31f53e605a67d46fb46943556fe720fc0afce203a5233d2129dda",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.120.1.wrong-transmission",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Willenserklärung, welche durch die zur Übermittlung verwendete Person oder Einrichtung unrichtig übermittelt worden ist, kann unter der gleichen Voraussetzung angefochten werden wie nach § 119 eine irrtümlich abgegebene Willenserklärung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.ErrorFacts.wrongTransmission",
+            "GermanLegalLean.BGB.AvoidanceGrounds.Counterfactual.guard",
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.errorGroundCases"
+          ],
+          "caseIds": [
+            "AG-UEBERMITTLUNG",
+            "AG-KEIN-BOTE"
+          ],
+          "premises": [
+            "Die Eigenschaft als Übermittler der ausgewählten Erklärung und die fehlerhafte Weitergabe sind Fallfeststellungen.",
+            "Die Kausalvoraussetzung des § 119 Abs. 1 wird auf die unrichtig übermittelte Erklärung bezogen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "121",
+      "xmlDocumentId": "BJNR001950896BJNE011202377",
+      "sha256": "cdfeb0022e1e357f9cd6b82ccb582237f66983a4e58108e99f0c89b3b85796c0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.121.1.1.unverzueglich",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung muss in den Fällen der §§ 119, 120 ohne schuldhaftes Zögern (unverzüglich) erfolgen, nachdem der Anfechtungsberechtigte von dem Anfechtungsgrund Kenntnis erlangt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.errorTimelyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.promptAndEndCases"
+          ],
+          "caseIds": [
+            "AG-KENNTNIS-RECHTZEITIG",
+            "AG-KENNTNIS-OFFEN"
+          ],
+          "premises": [
+            "Tatsächliche Kenntnis wird als Ereignis erfasst. Ob schuldhaft gezögert wurde, bleibt eine Fallbewertung."
+          ]
+        },
+        {
+          "id": "bgb.121.1.2.prompt-dispatch",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die einem Abwesenden gegenüber erfolgte Anfechtung gilt als rechtzeitig erfolgt, wenn die Anfechtungserklärung unverzüglich abgesendet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.promptDispatchGuard",
+            "GermanLegalLean.BGB.AvoidanceGrounds.dispatchRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.promptAndEndCases",
+            "GermanLegalLean.BGB.AvoidanceGrounds.dispatchNeedsEffectiveReceipt",
+            "GermanLegalLean.BGB.AvoidanceGrounds.dispatchCannotPassTenYears"
+          ],
+          "caseIds": [
+            "AG-ABSENDEN",
+            "AG-ABSENDEN-VERLOREN",
+            "AG-ABSOLUT-IRRTUM"
+          ],
+          "premises": [
+            "Anfechtung gegenüber einem Abwesenden, wirksamer Zugang und unverzügliche Absendung sind verschiedene Fallmerkmale."
+          ]
+        },
+        {
+          "id": "bgb.121.2.1.ten-year-bar",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung ist ausgeschlossen, wenn seit der Abgabe der Willenserklärung zehn Jahre verstrichen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.tenYearBarRule",
+            "GermanLegalLean.BGB.AvoidanceGrounds.tenYearEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.promptAndEndCases",
+            "GermanLegalLean.BGB.AvoidanceGrounds.dispatchCannotPassTenYears"
+          ],
+          "caseIds": [
+            "AG-ABSOLUT-IRRTUM",
+            "AG-ABSENDEN",
+            "AG-ENDTAG-OFFEN"
+          ],
+          "premises": [
+            "Die Dauer beginnt mit Abgabe der angefochtenen Erklärung. Die rechtlich maßgebliche Kalendergrenze wird ausdrücklich belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "122",
+      "xmlDocumentId": "BJNR001950896BJNE011302377",
+      "sha256": "4d9257eeea148a6f71fe54817470cf673055e4e4814764471e75fd825515afbf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.122.1.1.reliance-liability",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Willenserklärung nach § 118 nichtig oder auf Grund der §§ 119, 120 angefochten, so hat der Erklärende, wenn die Erklärung einem anderen gegenüber abzugeben war, diesem, andernfalls jedem Dritten den Schaden zu ersetzen, den der andere oder der Dritte dadurch erleidet, dass er auf die Gültigkeit der Erklärung vertraut",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.damagesGround",
+            "GermanLegalLean.BGB.AvoidanceGrounds.liableRecipient",
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceCases",
+            "GermanLegalLean.BGB.AvoidanceGrounds.knowledgeBlocksRelianceLiability"
+          ],
+          "caseIds": [
+            "AG-HAFTUNG-DECKEL",
+            "AG-HAFTUNG-UEBERMITTLUNG",
+            "AG-HAFTUNG-DRITTER",
+            "AG-HAFTUNG-FALSCHER-EMPFAENGER",
+            "AG-HAFTUNG-GRUND-123",
+            "AG-HAFTUNG-KAUSALITAET-NEG"
+          ],
+          "premises": [
+            "Nichtigkeit nach § 118 oder wirksame Anfechtung aus §§ 119 oder 120 liegt als typisierter Haftungsgrund vor.",
+            "Empfangsbedürftigkeit, Anspruchsteller, Vertrauensursache und rechtliche Zurechnung des Vermögensschadens werden festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.122.1.1.validity-interest-cap",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "jedoch nicht über den Betrag des Interesses hinaus, welches der andere oder der Dritte an der Gültigkeit der Erklärung hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.lossCap",
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceCapRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.lossCapBounds",
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceCases"
+          ],
+          "caseIds": [
+            "AG-HAFTUNG-DECKEL",
+            "AG-HAFTUNG-HOEHE-OFFEN"
+          ],
+          "premises": [
+            "Der Nettobetrag des zurechenbaren Vertrauensschadens und das Gültigkeitsinteresse sind in derselben Währung bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.122.2.1.knowledge-exclusion",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Schadensersatzpflicht tritt nicht ein, wenn der Beschädigte den Grund der Nichtigkeit oder der Anfechtbarkeit kannte oder infolge von Fahrlässigkeit nicht kannte (kennen musste).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceExclusionRule",
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.knowledgeBlocksRelianceLiability",
+            "GermanLegalLean.BGB.AvoidanceGrounds.relianceCases"
+          ],
+          "caseIds": [
+            "AG-HAFTUNG-GEGENKENNTNIS",
+            "AG-HAFTUNG-GEGENKENNTNIS-OFFEN",
+            "AG-HAFTUNG-DECKEL"
+          ],
+          "premises": [
+            "Kenntnis und fahrlässige Unkenntnis des Nichtigkeits- oder Anfechtungsgrunds werden für den rechtlich maßgeblichen Zeitpunkt festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "123",
+      "xmlDocumentId": "BJNR001950896BJNE011402377",
+      "sha256": "8b34c15b272b977218141bf78548e6130cfc220916948af2e964ebe9b1cf1c22",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.123.1.1.fraud",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch arglistige Täuschung oder widerrechtlich durch Drohung bestimmt worden ist, kann die Erklärung anfechten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.FraudFacts.causalFraud",
+            "GermanLegalLean.BGB.AvoidanceGrounds.ordinaryFraudGuard",
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.fraudAndThreatCases"
+          ],
+          "caseIds": [
+            "AG-TAEUSCHUNG",
+            "AG-DRITTAEUSCHUNG",
+            "AG-DRITTAEUSCHUNG-OFFEN"
+          ],
+          "premises": [
+            "Täuschung, Arglist und Ursächlichkeit für gerade die abgegebene Erklärung sind gesonderte Fallfeststellungen."
+          ]
+        },
+        {
+          "id": "bgb.123.1.1.threat",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder widerrechtlich durch Drohung bestimmt worden ist, kann die Erklärung anfechten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.groundRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.fraudAndThreatCases"
+          ],
+          "caseIds": [
+            "AG-DROHUNG-ENDE",
+            "AG-DROHUNG-RECHTMAESSIG"
+          ],
+          "premises": [
+            "Drohung, Widerrechtlichkeit und Ursächlichkeit für die Abgabe werden festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.123.2.1.third-party-fraud",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein Dritter die Täuschung verübt, so ist eine Erklärung, die einem anderen gegenüber abzugeben war, nur dann anfechtbar, wenn dieser die Täuschung kannte oder kennen musste.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.thirdFraudRestriction",
+            "GermanLegalLean.BGB.AvoidanceGrounds.ordinaryFraudGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.thirdPartyFraudNeedsRecipientKnowledge",
+            "GermanLegalLean.BGB.AvoidanceGrounds.fraudAndThreatCases"
+          ],
+          "caseIds": [
+            "AG-DRITTAEUSCHUNG",
+            "AG-DRITTAEUSCHUNG-OFFEN",
+            "AG-DRITTAEUSCHUNG-UNBEKANNT"
+          ],
+          "premises": [
+            "Drittstellung des Täuschenden ist eine rechtlich festgestellte Fallrolle.",
+            "Kenntnis oder Kennenmüssen werden für den erforderlichen Empfänger bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.123.2.2.directly-acquired-right",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Soweit ein anderer als derjenige, welchem gegenüber die Erklärung abzugeben war, aus der Erklärung unmittelbar ein Recht erworben hat, ist die Erklärung ihm gegenüber anfechtbar, wenn er die Täuschung kannte oder kennen musste.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.directAcquirerGuard",
+            "GermanLegalLean.BGB.AvoidanceGrounds.directAcquirerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.indirectAcquisitionInsufficient",
+            "GermanLegalLean.BGB.AvoidanceGrounds.fraudAndThreatCases"
+          ],
+          "caseIds": [
+            "AG-DIREKTRECHT",
+            "AG-INDIREKTRECHT",
+            "AG-DIREKTRECHT-GUTGLAEUBIG"
+          ],
+          "premises": [
+            "Bezeichneter unmittelbarer Rechtserwerb und persönliche Kenntnis oder persönliches Kennenmüssen werden für den anderen Rechtserwerber gesondert festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "124",
+      "xmlDocumentId": "BJNR001950896BJNE011502377",
+      "sha256": "000612a00cd73c90d0ecddb7d9f6a5215e1bae8a2f086d57d09384046b8fb302",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.124.1.1.one-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung einer nach § 123 anfechtbaren Willenserklärung kann nur binnen Jahresfrist erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualEnd",
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualTimelyRule",
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualBarRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualWindowCases"
+          ],
+          "caseIds": [
+            "AG-JAHRESENDE",
+            "AG-JAHR-VERSPAETET",
+            "AG-JAHR-HEMMUNG-OFFEN",
+            "AG-DROHUNG-FORTDAUER"
+          ],
+          "premises": [
+            "Die Kalenderdaten des Fristbeginns und wirksamen Zugangs sind fallbezogen belegt. Die Frist bildet keine Wartepflicht."
+          ]
+        },
+        {
+          "id": "bgb.124.2.1.discovery",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt im Falle der arglistigen Täuschung mit dem Zeitpunkt, in welchem der Anfechtungsberechtigte die Täuschung entdeckt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualStart",
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualStartRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualWindowCases"
+          ],
+          "caseIds": [
+            "AG-JAHRESENDE"
+          ],
+          "premises": [
+            "Tatsächliche Entdeckung der arglistigen Täuschung durch den Anfechtungsberechtigten."
+          ]
+        },
+        {
+          "id": "bgb.124.2.1.coercion-ends",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Falle der Drohung mit dem Zeitpunkt, in welchem die Zwangslage aufhört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualStart",
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualStartRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualWindowCases"
+          ],
+          "caseIds": [
+            "AG-DROHUNG-ENDE",
+            "AG-DROHUNG-FORTDAUER",
+            "AG-DROHUNG-ENDE-OFFEN"
+          ],
+          "premises": [
+            "Maßgeblich ist das Ende der konkreten Zwangslage und nicht die bloße Beendigung des Drohverhaltens."
+          ]
+        },
+        {
+          "id": "bgb.124.3.1.ten-year-bar",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung ist ausgeschlossen, wenn seit der Abgabe der Willenserklärung zehn Jahre verstrichen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.tenYearBarRule",
+            "GermanLegalLean.BGB.AvoidanceGrounds.tenYearEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AvoidanceGrounds.annualWindowCases"
+          ],
+          "caseIds": [
+            "AG-ABSOLUT-TÄUSCHUNG",
+            "AG-JAHRESENDE"
+          ],
+          "premises": [
+            "Die absolute Grenze ab Abgabe ist unabhängig von späterer Entdeckung oder vom Ende der Zwangslage belegt."
+          ]
+        }
+      ]
+    }
+  ]
+}

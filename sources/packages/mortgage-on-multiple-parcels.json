@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "id": "mortgage-on-multiple-parcels",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MortgageOnMultipleParcels",
+  "limits": [
+    "Die Aufnahme bezieht sich auf den tatsächlich gespeicherten konsolidierten BGB-Wortlaut der §§ 1131–1132. Abrufstand, Einzelverkündung und zeitliche Anwendbarkeit für den Einzelfall sind getrennte Angaben.",
+    "Für § 1131 verwendet das Paket den geprüften Zuschreibungsvorgang nach § 890 Abs. 2 und gleicht ihn mit der konkreten Hypothekenakte sowie der gemeinsamen Ereigniszeit ab. Der verknüpfte Zeitbereich verwendet die Epochendarstellung des Kernmodells. Bestehende Rechte am zugeschriebenen Grundstück begründen nur den auf diese Hypothek und diesen Vorgang bezogenen Vorrang. Eine nicht vollständig geklärte Reihenfolge bei gleicher Zeitmarke bleibt offen.",
+    "§ 1132 unterscheidet den gemeinsamen Haftungsverband von mehreren selbständigen Grundpfandrechten. Aktives Grundpfandrecht in der Ausgangslage und der jeweilige Haftungsausschnitt nach einem wirksamen Teilvollzug sind getrennt. Es handelt sich bei Haftung aus mehreren Grundstücken um dieselbe Forderung. Forderungsstand, vorangegangene Befriedigungen und die rechtlichen Vollstreckungsvoraussetzungen werden für den konkreten Fall eingegeben.",
+    "Die vollständige Verteilung erfasst jedes Grundstück und denselben rechtlich angegebenen Gesamtbetrag. Bereits wirksame Minderungsakte an einzelnen Grundstücken sind separat erkennbar. Ein unverändert mit dem gesamten Betrag haftendes Grundstück benötigt in dieser Modellierung keine eigene Teilfreigabe. Ein numerisch oder in der Grundstücksliste unvollständiger Plan beweist keine abgeschlossene Verteilung.",
+    "Die entsprechende Anwendung der §§ 875, 876 und 878 ist für genau die Teilfreigaben mit zugeordneter Erklärung und Löschung implementiert. Die rechtliche Feststellung, welchen Anteil eine Erklärung und Registereintragung tatsächlich erfassen, ist Fallprämisse. Drittzustimmungen werden bis zum Vollzug berücksichtigt; die mögliche Rückwirkung einer späteren Genehmigung und andere inhaltliche Einwendungen bleiben eigene Anschlussfragen.",
+    "Die Lean-Tests betreffen synthetische Sachverhalte mit vorgegebenem Normenstand auch bei künftigen Beispieldaten. Die Quellzuordnung und das formale Prüfergebnis bilden ein anderes Prüfniveau als eine fachkundige juristische Prüfung."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf. Das ZIP enthält bytegleich das XML des gepinnten BGB.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zeitliche Anwendbarkeit der Anschlussvorschriften wird für den jeweiligen Fall gesondert beurteilt.",
+      "promulgationEvidence": "Verkündungsnachweise des BGB werden im Hauptquellenmanifest geführt. Einzelverkündung der hier zitierten Anschlussnormen bleibt gesondert zu prüfen.",
+      "sections": [
+        {
+          "paragraph": "182",
+          "xmlDocumentId": "BJNR001950896BJNE017402377",
+          "sha256": "54665d4b2edf17f0c9f263573dd0075cff334974020ace51329e1c32572361d8",
+          "pinpoint": "Stellung und Empfang einer Zustimmung als Anschlussfrage",
+          "usedBy": [
+            "bgb.1132.2.2.release-procedural-analogy"
+          ],
+          "excerpts": [
+            "(1) Hängt die Wirksamkeit eines Vertrags oder eines einseitigen Rechtsgeschäfts, das einem anderen gegenüber vorzunehmen ist, von der Zustimmung eines Dritten ab, so kann die Erteilung sowie die Verweigerung der Zustimmung sowohl dem einen als dem anderen Teil gegenüber erklärt werden.(2) Die Zustimmung bedarf nicht der für das Rechtsgeschäft bestimmten Form.(3) Wird ein einseitiges Rechtsgeschäft, dessen Wirksamkeit von der Zustimmung eines Dritten abhängt, mit Einwilligung des Dritten vorgenommen, so finden die Vorschriften des § 111 Satz 2, 3 entsprechende Anwendung."
+          ]
+        },
+        {
+          "paragraph": "184",
+          "xmlDocumentId": "BJNR001950896BJNE017603377",
+          "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+          "pinpoint": "Mögliche rechtliche Rückwirkung einer späteren Genehmigung",
+          "usedBy": [
+            "bgb.1132.2.2.release-procedural-analogy"
+          ],
+          "excerpts": [
+            "(1) Die nachträgliche Zustimmung (Genehmigung) wirkt auf den Zeitpunkt der Vornahme des Rechtsgeschäfts zurück, soweit nicht ein anderes bestimmt ist.(2) Durch die Rückwirkung werden Verfügungen nicht unwirksam, die vor der Genehmigung über den Gegenstand des Rechtsgeschäfts von dem Genehmigenden getroffen worden oder im Wege der Zwangsvollstreckung oder der Arrestvollziehung oder durch den Insolvenzverwalter erfolgt sind."
+          ]
+        },
+        {
+          "paragraph": "875",
+          "xmlDocumentId": "BJNR001950896BJNE090403129",
+          "sha256": "48dcd1efc8fa5374407d7b81eeacf54e555cc029ba5db97d758904dda4326439",
+          "pinpoint": "Aufgabeerklärung, Löschung und Bindung bei dem konkret bezeichneten Haftungsausschnitt",
+          "usedBy": [
+            "bgb.1132.2.2.release-procedural-analogy"
+          ],
+          "excerpts": [
+            "(1) Zur Aufhebung eines Rechts an einem Grundstück ist, soweit nicht das Gesetz ein anderes vorschreibt, die Erklärung des Berechtigten, dass er das Recht aufgebe, und die Löschung des Rechts im Grundbuch erforderlich. Die Erklärung ist dem Grundbuchamt oder demjenigen gegenüber abzugeben, zu dessen Gunsten sie erfolgt.(2) Vor der Löschung ist der Berechtigte an seine Erklärung nur gebunden, wenn er sie dem Grundbuchamt gegenüber abgegeben oder demjenigen, zu dessen Gunsten sie erfolgt, eine den Vorschriften der Grundbuchordnung entsprechende Löschungsbewilligung überlassen hat."
+          ]
+        },
+        {
+          "paragraph": "876",
+          "xmlDocumentId": "BJNR001950896BJNE090502377",
+          "sha256": "823fbbef20e87db0e2f7a509beb73027f62373d547e7c8acf995db3e6b8eb408",
+          "pinpoint": "Zustimmung bei zugeordnetem Drittrecht und ihre Wirksamkeit",
+          "usedBy": [
+            "bgb.1132.2.2.release-procedural-analogy"
+          ],
+          "excerpts": [
+            "Ist ein Recht an einem Grundstück mit dem Recht eines Dritten belastet, so ist zur Aufhebung des belasteten Rechts die Zustimmung des Dritten erforderlich. Steht das aufzuhebende Recht dem jeweiligen Eigentümer eines anderen Grundstücks zu, so ist, wenn dieses Grundstück mit dem Recht eines Dritten belastet ist, die Zustimmung des Dritten erforderlich, es sei denn, dass dessen Recht durch die Aufhebung nicht berührt wird. Die Zustimmung ist dem Grundbuchamt oder demjenigen gegenüber zu erklären, zu dessen Gunsten sie erfolgt; sie ist unwiderruflich."
+          ]
+        },
+        {
+          "paragraph": "878",
+          "xmlDocumentId": "BJNR001950896BJNE090702377",
+          "sha256": "b9082600b77199b7d4d7bfd2a5d333d15171de82b38bf0d20ec831aad1e31982",
+          "pinpoint": "Schutz nach Bindung und Antrag bei späterer Verfügungsbeschränkung",
+          "usedBy": [
+            "bgb.1132.2.2.release-procedural-analogy"
+          ],
+          "excerpts": [
+            "Eine von dem Berechtigten in Gemäßheit der §§ 873, 875, 877 abgegebene Erklärung wird nicht dadurch unwirksam, dass der Berechtigte in der Verfügung beschränkt wird, nachdem die Erklärung für ihn bindend geworden und der Antrag auf Eintragung bei dem Grundbuchamt gestellt worden ist."
+          ]
+        },
+        {
+          "paragraph": "890",
+          "xmlDocumentId": "BJNR001950896BJNE091902377",
+          "sha256": "bda8860ba4fc8b08e8ede687bb13ba0b237506e957b4e49e32b6a029c7d426c4",
+          "pinpoint": "Abs. 2 zur gerichteten Grundbuchzuschreibung, im Gegensatz zur Vereinigung nach Abs. 1",
+          "usedBy": [
+            "bgb.1131.1.extends-to-added-parcel",
+            "bgb.1131.2.prior-rights-on-added-parcel"
+          ],
+          "excerpts": [
+            "(1) Mehrere Grundstücke können dadurch zu einem Grundstück vereinigt werden, dass der Eigentümer sie als ein Grundstück in das Grundbuch eintragen lässt.(2) Ein Grundstück kann dadurch zum Bestandteil eines anderen Grundstücks gemacht werden, dass der Eigentümer es diesem im Grundbuch zuschreiben lässt."
+          ]
+        },
+        {
+          "paragraph": "1113",
+          "xmlDocumentId": "BJNR001950896BJNE115002377",
+          "sha256": "cd24bcd857c234370b6d52738b86693e66e769cb0c372f8a428b3fa4152e14b6",
+          "pinpoint": "Hypothek als Sicherung einer konkret bezeichneten Forderung",
+          "usedBy": [
+            "bgb.1131.1.extends-to-added-parcel",
+            "bgb.1132.1.1.whole-debt-on-each-parcel"
+          ],
+          "excerpts": [
+            "(1) Ein Grundstück kann in der Weise belastet werden, dass an denjenigen, zu dessen Gunsten die Belastung erfolgt, eine bestimmte Geldsumme zur Befriedigung wegen einer ihm zustehenden Forderung aus dem Grundstück zu zahlen ist (Hypothek).(2) Die Hypothek kann auch für eine künftige oder eine bedingte Forderung bestellt werden."
+          ]
+        },
+        {
+          "paragraph": "1147",
+          "xmlDocumentId": "BJNR001950896BJNE118402377",
+          "sha256": "0595d14d258e1761c48d487b65f99312fd804b3152749ea91d00bf22b25333a5",
+          "pinpoint": "Konkrete Zwangsvollstreckung als eigenständige Anschlussfrage",
+          "usedBy": [
+            "bgb.1132.1.2.choose-parcel-whole-or-part"
+          ],
+          "excerpts": [
+            "Die Befriedigung des Gläubigers aus dem Grundstück und den Gegenständen, auf die sich die Hypothek erstreckt, erfolgt im Wege der Zwangsvollstreckung."
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "paragraph": "1131",
+      "xmlDocumentId": "BJNR001950896BJNE116802377",
+      "sha256": "31bfde6238845668e00d0d6134d04325582057988c23ad0c8581d974ce0a79b1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1131.1.extends-to-added-parcel",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Grundstück nach § 890 Abs. 2 einem anderen Grundstück im Grundbuch zugeschrieben, so erstrecken sich die an diesem Grundstück bestehenden Hypotheken auf das zugeschriebene Grundstück.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.Attribution.scope",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.mortgageExtendsAfterAttributionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.attributionAndPriorityCases"
+          ],
+          "caseIds": [
+            "GM-BESTEHENDE-HYPOTHEK-ERSTRECKT",
+            "GM-FALSCHE-HAUPTPARZELLE",
+            "GM-FALSCHE-ZEITMARKE"
+          ],
+          "premises": [
+            "Konkrete wirksame gerichtete Zuschreibung nach § 890 Abs. 2 und zum maßgeblichen Zeitpunkt bereits bestehende Hypothek auf dem bezeichneten Hauptgrundstück. Akte und Kalenderzeit sind für dieselbe Eintragung verknüpft."
+          ]
+        },
+        {
+          "id": "bgb.1131.2.prior-rights-on-added-parcel",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Rechte, mit denen das zugeschriebene Grundstück belastet ist, gehen diesen Hypotheken im Range vor.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.existingRightKeepsRankRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.attributionAndPriorityCases"
+          ],
+          "caseIds": [
+            "GM-DRITTRECHT-AUF-B-HAT-VORRANG",
+            "GM-DRITTRECHT-AUF-A",
+            "GM-DRITTRECHT-SPAETER",
+            "GM-DRITTRECHT-GLEICHE-ZEITMARKE"
+          ],
+          "premises": [
+            "Konkret festgestelltes dingliches Recht auf dem zugeschriebenen Grundstück, das im Zeitpunkt der Zuschreibung bereits bestand. Prüfumfang ist genau die durch die Zuschreibung erstreckte andere Hypothek."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1132",
+      "xmlDocumentId": "BJNR001950896BJNE116902377",
+      "sha256": "bc90d8930b28ae40428794e739ca859d4562b27c614d569b5385c406a4f5467c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1132.1.1.whole-debt-on-each-parcel",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht für die Forderung eine Hypothek an mehreren Grundstücken (Gesamthypothek), so haftet jedes Grundstück für die ganze Forderung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.ParcelSecurity.scope",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.WholeMortgage.scope",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.WholeMortgage.containsParcel",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.PortfolioReview.hasEffectiveAllocation",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.PortfolioReview.hasEffectiveReduction",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.wholeLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.oneDebtMultipleParcelsCases",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationAndParticularReductionCases"
+          ],
+          "caseIds": [
+            "GM-EINE-FORDERUNG-ZWEI-GRUNDSTUECKE",
+            "GM-VERTEILUNG-UNGEKLAERT",
+            "GM-VERTEILUNG-600-400",
+            "GM-VERTEILUNG-TEILVOLLZUG"
+          ],
+          "premises": [
+            "Rechtlich dieselbe Gesamthypothek an mehreren Grundstücken für genau eine bezifferte Forderung. Wirksame spätere Verteilung beziehungsweise bereits eingetretene wirksame Reduzierung wird für das geprüfte Grundstück berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.1132.1.2.choose-parcel-whole-or-part",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Gläubiger kann die Befriedigung nach seinem Belieben aus jedem der Grundstücke ganz oder zu einem Teil suchen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.choiceOfParcelRule",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.pursuitWithinAllocatedLimitRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.oneDebtMultipleParcelsCases",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationAndParticularReductionCases"
+          ],
+          "caseIds": [
+            "GM-GANZES-ODER-TEIL",
+            "GM-MEHR-ALS-DIE-EINE-FORDERUNG",
+            "GM-VERTEILUNG-HAFTUNGSGRENZE"
+          ],
+          "premises": [
+            "Begehren des genau bezeichneten Hypothekengläubigers aus dem konkret zugeordneten Grundstück. Die begehrte Befriedigung bleibt in der einen tatsächlich noch offenen Forderung und ihrem jeweils zutreffenden dinglichen Haftungsausschnitt."
+          ]
+        },
+        {
+          "id": "bgb.1132.2.1.distribute-liability",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger ist berechtigt, den Betrag der Forderung auf die einzelnen Grundstücke in der Weise zu verteilen, dass jedes Grundstück nur für den zugeteilten Betrag haftet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.AllocationCase.planGuard",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.AllocationCase.effective",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationPowerRule",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationLimitRule",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.reducedLiabilityRule",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.pursuitWithinAllocatedLimitRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationAndParticularReductionCases"
+          ],
+          "caseIds": [
+            "GM-VERTEILUNG-600-400",
+            "GM-VERTEILUNG-FALSCHE-SUMME",
+            "GM-VERTEILUNG-1000-0",
+            "GM-VERTEILUNG-TEILVOLLZUG",
+            "GM-VERTEILUNG-HAFTUNGSGRENZE"
+          ],
+          "premises": [
+            "Einheitlicher Verteilungsplan des konkreten Hypothekengläubigers für dieselbe Forderung und alle erfassten Grundstücke. Die zugeteilten Beträge ergeben genau deren offenen Betrag, und die jeweiligen rechtsändernden Wirkungen sind gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1132.2.2.release-procedural-analogy",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf die Verteilung finden die Vorschriften der §§ 875, 876, 878 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.ParcelAllocation.protectionFacts",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.ParcelAllocation.restrictionsClearedAt",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.ParcelAllocation.effectiveGuard",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationProtectionRule",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationLimitRule",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.reducedLiabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.allocationAndParticularReductionCases",
+            "GermanLegalLean.BGB.MortgageOnMultipleParcels.thirdConsentAndProtectionCases"
+          ],
+          "caseIds": [
+            "GM-VERTEILUNG-600-400",
+            "GM-VERTEILUNG-1000-0",
+            "GM-VERTEILUNG-TEILVOLLZUG",
+            "GM-VERTEILUNG-DRITTES-RECHT-ZUSTIMMUNG",
+            "GM-VERTEILUNG-DRITTES-RECHT-FEHLENDE-ZUSTIMMUNG",
+            "GM-VERTEILUNG-BESCHRAENKUNG-NACH-BINDUNG-UND-ANTRAG",
+            "GM-VERTEILUNG-ANTRAG-NACH-BESCHRAENKUNG",
+            "GM-VERTEILUNG-SCHUTZ-OHNE-LOESCHUNG"
+          ],
+          "premises": [
+            "Genau zugeordnete Grundbuchakte für jeden ausscheidenden Haftungsausschnitt. Erklärung, gegebenenfalls betroffene Drittrechte, Löschung und Schutz bei späterer, konkret einschlägiger Verfügungsbeschränkung sind getrennt festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

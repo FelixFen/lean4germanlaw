@@ -1,0 +1,689 @@
+{
+  "schemaVersion": 1,
+  "id": "estate-liabilities",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.EstateLiabilities",
+  "limits": [
+    "§ 1967 prüft den Bestand einer gegebenen Nachlassverbindlichkeit und die Haftung des Erben dem Grunde nach. Die Verpflichtung einer anderen Person, Umfang der persönlichen Haftungsmasse, Gerichtszugang und unmittelbarer Zugriff auf einzelne Vermögensgegenstände sind getrennte Rechtsfragen.",
+    "§ 1968 betrifft die spezifische Kostentragung für eine rechtlich zugeordnete Beerdigung. Erstattung oder eigener Zahlungsanspruch einer bestimmten Person benötigen einen eigenen Rechtsgrund und Befund.",
+    "Zeitfenster für den Dreißigsten und die Fünfjahreszeit sind rechtsgeprüfte Kalenderprämissen. Das Paket vergleicht belegte Zeitpunkte mit passend gebundenen Grenzen. Einzelne Wirkungen analog anwendbarer Vermächtnisregeln und abweichender Verfügungen bleiben gesondert.",
+    "Gerichtszuständigkeit, Aufgebotsverfahrensrecht, wirksame Anmeldung und Ausschluss, Berechtigung und Rang von Gläubigern im Insolvenzverfahren sowie der auf genau einen Gegenstand bezogene Schutz sind eigenständige Rechtsbefunde. Eine unvollständige Akte ersetzt keine Feststellung über das Fehlen dieser Tatsachen.",
+    "Das Wortlautprofil in § 1974 Abs. 1 bindet den Bezug auf die Zeit vor Ablauf der fünf Jahre an die Kenntnis. Für die Anmeldealternative ist ihre Wirksamkeit im Aufgebotsverfahren maßgeblich. Eine beim Ablauf liegende Geltendmachung ist im formalisierten Zeitmodell nicht später als der Ablauf.",
+    "Für § 1973 werden rechnerische Teilbeträge nur unter nach rechtlicher Rang- und Umfangsprüfung geschlossenen Salden ermittelt. Regeln der ungerechtfertigten Bereicherung und konkrete Vollstreckung werden als Anschlussfragen ausgewiesen. Die Wirkung einer rechtskräftigen Verurteilung ist auf das Verhältnis zum anderen Gläubiger beschränkt.",
+    "§ 1975 betrachtet rechtlich fortwirkende Anordnung der Nachlassverwaltung oder Eröffnung der Nachlassinsolvenz. Einfache Sicherungspflegschaft, bloßer Antrag und Rechtsfolgen nach Beendigung gehören zu anderen Rechtsfragen. § 2013 und § 2060 Nr. 1 sind als Schnittstellen erfasst; §§ 1958, 2014, 2015, 2058 und die Dürftigkeitseinrede aus § 1990 bleiben eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "1967",
+      "xmlDocumentId": "BJNR001950896BJNE191902377",
+      "sha256": "54be1a7c9caae80330d3feb1f5ebf02e2f3df5058addb7e3a3b10f38b6cfbaac",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1967.1.1.heir-liability",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe haftet für die Nachlassverbindlichkeiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Party.qualified",
+            "GermanLegalLean.BGB.EstateLiabilities.Debt.inEstate",
+            "GermanLegalLean.BGB.EstateLiabilities.Basic.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.debtsAndFuneralChecked"
+          ],
+          "caseIds": [
+            "E1967-decedent-debt",
+            "E1967-heir-as-such",
+            "E1967-personal-debt",
+            "E1967-origin-open"
+          ],
+          "premises": [
+            "Erbenstellung und konkrete Nachlassverbindlichkeit sind festgestellt. Die Haftung dem Grunde nach beantwortet Reichweite, Rang, persönliche Haftungsmasse und gerichtliche Geltendmachung gesondert."
+          ]
+        },
+        {
+          "id": "bgb.1967.2.1.classes-of-estate-liabilities",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zu den Nachlassverbindlichkeiten gehören außer den vom Erblasser herrührenden Schulden die den Erben als solchen treffenden Verbindlichkeiten, insbesondere die Verbindlichkeiten aus Pflichtteilsrechten, Vermächtnissen und Auflagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Origin.isEstateLiability",
+            "GermanLegalLean.BGB.EstateLiabilities.Debt.inEstate",
+            "GermanLegalLean.BGB.EstateLiabilities.Basic.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.debtsAndFuneralChecked"
+          ],
+          "caseIds": [
+            "E1967-decedent-debt",
+            "E1967-heir-as-such",
+            "E1967-personal-debt",
+            "E1967-origin-open"
+          ],
+          "premises": [
+            "Die Schuld des Erblassers, den Erben als solchen treffende Verbindlichkeiten und private Eigenverbindlichkeiten werden für denselben Nachlass getrennt eingeordnet. Pflichtteil, Vermächtnis und Auflage sind ausgewiesene Untergruppen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1968",
+      "xmlDocumentId": "BJNR001950896BJNE192003377",
+      "sha256": "a1f9e61f1d6a9a71421ca69a8a1554bf065d62c2372e903f7c2cd6dd36dcf322",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1968.1.funeral-costs",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe trägt die Kosten der Beerdigung des Erblassers.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Basic.Funeral.costs",
+            "GermanLegalLean.BGB.EstateLiabilities.Basic.Funeral.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.debtsAndFuneralChecked"
+          ],
+          "caseIds": [
+            "E1968-funeral-payment",
+            "E1968-unrelated-expense",
+            "E1968-cost-scope-open"
+          ],
+          "premises": [
+            "Entstehung und rechtliche Zuordnung der konkreten Kosten zur Beerdigung desselben Erblassers sind belegt. Ein etwaiger Anspruch eines Zahlenden, Gläubigers oder Bestattungspflichtigen wird gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1969",
+      "xmlDocumentId": "BJNR001950896BJNE192102377",
+      "sha256": "5809a36ebcf3c55d7d5c84cc212c88336a9114296e24eab9fdc58fcb25e735b8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1969.1.1.thirty-day-support-and-use",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe ist verpflichtet, Familienangehörigen des Erblassers, die zur Zeit des Todes des Erblassers zu dessen Hausstand gehören und von ihm Unterhalt bezogen haben, in den ersten 30 Tagen nach dem Eintritt des Erbfalls in demselben Umfang, wie der Erblasser es getan hat, Unterhalt zu gewähren und die Benutzung der Wohnung und der Haushaltsgegenstände zu gestatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.ThirtyDays.Window.contains",
+            "GermanLegalLean.BGB.EstateLiabilities.ThirtyDays.Facts.ordinary",
+            "GermanLegalLean.BGB.EstateLiabilities.ThirtyDays.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.thirtyDaysChecked"
+          ],
+          "caseIds": [
+            "E1969-usual-maintenance",
+            "E1969-dwelling",
+            "E1969-household-goods",
+            "E1969-outside-household",
+            "E1969-no-prior-maintenance",
+            "E1969-period-ended"
+          ],
+          "premises": [
+            "Familienverhältnis, Zugehörigkeit zum Hausstand und bestehender Unterhaltsbezug zur Todeszeit sowie konkrete Leistung im bisherigen Umfang sind geprüft. Unterhalt, Wohnung und Haushaltsgegenstände haben eigene Gegenstände. Fristgrenzen werden als Rechtsbefunde übernommen."
+          ]
+        },
+        {
+          "id": "bgb.1969.1.2.testamentary-variation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch letztwillige Verfügung eine abweichende Anordnung treffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.ThirtyDays.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.thirtyDaysChecked"
+          ],
+          "caseIds": [
+            "E1969-usual-maintenance",
+            "E1969-testamentary-variation",
+            "E1969-variation-open"
+          ],
+          "premises": [
+            "Eine rechtlich geprüfte wirksame letztwillige Anordnung kann die konkrete gesetzliche Leistung ändern. Bei offener Wirksamkeit oder Reichweite bleibt die betroffene Leistung offen."
+          ]
+        },
+        {
+          "id": "bgb.1969.2.1.legacy-rules-by-analogy",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften über Vermächtnisse finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.ThirtyDays.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.thirtyDaysChecked"
+          ],
+          "caseIds": [
+            "E1969-usual-maintenance",
+            "E1969-dwelling",
+            "E1969-testamentary-variation"
+          ],
+          "premises": [
+            "Verweisung für den einschlägigen gesetzlichen Dreißigsten. Der konkrete Anwendungszweig der Vermächtnisvorschriften ist eigenständig zu beurteilen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1970",
+      "xmlDocumentId": "BJNR001950896BJNE192202377",
+      "sha256": "ee1c901ccfde5af7c651afc091db7a62b86fd4f861bf00ad27aaeaee9013b341",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1970.1.creditor-public-summons",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Nachlassgläubiger können im Wege des Aufgebotsverfahrens zur Anmeldung ihrer Forderungen aufgefordert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Proceeding.actual",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.summonsChecked"
+          ],
+          "caseIds": [
+            "E1971-pledge",
+            "E1972-compulsory-share"
+          ],
+          "premises": [
+            "Die gesetzliche Möglichkeit zum Aufgebot besteht im bezeichneten Nachlass. Wirksame gerichtliche Aufforderung und tatsächliche spätere Anmeldung oder Ausschließung werden gesondert geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1971",
+      "xmlDocumentId": "BJNR001950896BJNE192303377",
+      "sha256": "e320cd50d06ce181d0d5bf532952efff1a6629568e740f789f56cae62074d7a6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1971.1.proceeds-of-secured-property",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Pfandgläubiger und Gläubiger, die im Insolvenzverfahren den Pfandgläubigern gleichstehen, sowie Gläubiger, die bei der Zwangsvollstreckung in das unbewegliche Vermögen ein Recht auf Befriedigung aus diesem Vermögen haben, werden, soweit es sich um die Befriedigung aus den ihnen haftenden Gegenständen handelt, durch das Aufgebot nicht betroffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.InterestKind.satisfaction",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Interest.protects",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.InterestRecord.withKind",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.summonsChecked"
+          ],
+          "caseIds": [
+            "E1971-pledge",
+            "E1971-insolvency-equivalent",
+            "E1971-immovable-execution",
+            "E1971-wrong-asset",
+            "E1971-general-unsecured-rest",
+            "E1971-unverified-security"
+          ],
+          "premises": [
+            "Pfandrecht, Gleichstellung im Insolvenzverfahren und Befriedigungsrecht bei Immobiliarzwangsvollstreckung werden getrennt belegt. Die Ausnahme folgt nur für Befriedigung aus dem betreffenden Gegenstand."
+          ]
+        },
+        {
+          "id": "bgb.1971.2.reservation-or-separation-object",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt von Gläubigern, deren Ansprüche durch eine Vormerkung gesichert sind oder denen im Insolvenzverfahren ein Aussonderungsrecht zusteht, in Ansehung des Gegenstands ihres Rechts.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Interest.protects",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.InterestRecord.withKind",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.summonsChecked"
+          ],
+          "caseIds": [
+            "E1971-priority-notice",
+            "E1971-separation",
+            "E1971-general-unsecured-rest"
+          ],
+          "premises": [
+            "Gegenstandsbezogene Vormerkung oder insolvenzrechtliches Aussonderungsrecht sind rechtlich festgestellt und Forderung, Gläubiger und geschütztem Gegenstand genau zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1972",
+      "xmlDocumentId": "BJNR001950896BJNE192402377",
+      "sha256": "5ad8dcad1747410b4a5a4102ca68395e9e02e466d0dbada52c2365f9ad5af29c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1972.1.compulsory-share-legacy-charge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Pflichtteilsrechte, Vermächtnisse und Auflagen werden durch das Aufgebot nicht betroffen, unbeschadet der Vorschrift des § 2060 Nr. 1.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Origin.protectedDebt",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.DivisionReservation.concerns",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.summonsChecked"
+          ],
+          "caseIds": [
+            "E1972-compulsory-share",
+            "E1972-legacy",
+            "E1972-charge",
+            "E1972-coheir-reservation"
+          ],
+          "premises": [
+            "Der Schutz vor dem allgemeinen Aufgebot betrifft die bezeichneten gesetzlichen Gruppen. § 2060 Nr. 1 bleibt als Vorbehalt nach belegter Teilung und gesondert geprüftem Ausschluss sichtbar."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1973",
+      "xmlDocumentId": "BJNR001950896BJNE192502377",
+      "sha256": "7114fade1997e7cda2ba3f621f5a62a178aab6c7d14afb54899a8e09c83255fe",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1973.1.1.exhaustion-limited-refusal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe kann die Befriedigung eines im Aufgebotsverfahren ausgeschlossenen Nachlassgläubigers insoweit verweigern, als der Nachlass durch die Befriedigung der nicht ausgeschlossenen Gläubiger erschöpft wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Exclusion.scope",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.excludedBy",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.restrictionByExclusion",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.refusable",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.certifiedComparison",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.amounts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.settlementChecked",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.surplus_and_refusal_partition_claim"
+          ],
+          "caseIds": [
+            "E1973-partial-refusal",
+            "E1973-total-exhaustion",
+            "E1973-no-registration-without-exclusion",
+            "E1973-exclusion-before-summons",
+            "E1973-balances-open",
+            "E1973-incomplete-account",
+            "E1973-unrestricted-before-protection",
+            "E1973-earlier-restriction-preserved",
+            "E1974-late"
+          ],
+          "premises": [
+            "Ausschließung im maßgeblichen Verfahren oder wirksame Gleichstellung sowie rechtlich geprüfte Salden des Nachlasses und vorrangiger nicht ausgeschlossener Gläubiger sind gesondert zu prüfen. Das Verweigerungsrecht ist auf den errechneten ungedeckten Teil begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.1973.1.2.priority-over-protected-claims",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Erbe hat jedoch den ausgeschlossenen Gläubiger vor den Verbindlichkeiten aus Pflichtteilsrechten, Vermächtnissen und Auflagen zu befriedigen, es sei denn, dass der Gläubiger seine Forderung erst nach der Berichtigung dieser Verbindlichkeiten geltend macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Competitor.qualified",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Competitor.notDischargedBefore",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.priority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.settlementChecked",
+            "GermanLegalLean.BGB.EstateLiabilities.lateCreditorChecked",
+            "GermanLegalLean.BGB.EstateLiabilities.insolvencyRankChecked"
+          ],
+          "caseIds": [
+            "E1973-priority-before-legacy",
+            "E1973-legacy-already-paid",
+            "E1973-priority-after-exclusion",
+            "E1974-late",
+            "E1974-protected-superior-rank"
+          ],
+          "premises": [
+            "Konkrete andere Verbindlichkeit aus Pflichtteil, Vermächtnis oder Auflage und die Reihenfolge ihrer Berichtigung und der ersten maßgeblichen Geltendmachung sind zu prüfen. Der Vorrangbefund setzt sowohl Geltendmachung als auch Ausschluss voraus. Bei ungeklärter Reihenfolge bleibt der Zweig offen."
+          ]
+        },
+        {
+          "id": "bgb.1973.2.1.surplus-for-enforcement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einen Überschuss hat der Erbe zum Zwecke der Befriedigung des Gläubigers im Wege der Zwangsvollstreckung nach den Vorschriften über die Herausgabe einer ungerechtfertigten Bereicherung herauszugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.surplus",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.enforceableFromSurplus",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.certifiedComparison",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.amounts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.settlementChecked",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Account.surplus_and_refusal_partition_claim"
+          ],
+          "caseIds": [
+            "E1973-partial-refusal",
+            "E1973-total-exhaustion",
+            "E1973-balances-open",
+            "E1973-incomplete-account",
+            "E1973-value-paid"
+          ],
+          "premises": [
+            "Der rechtlich bewertete Überschuss wird zum Zweck der Befriedigung im Wege der Zwangsvollstreckung herausgegeben. Einzelne bereicherungsrechtliche und vollstreckungsrechtliche Voraussetzungen bleiben Vorbefunde."
+          ]
+        },
+        {
+          "id": "bgb.1973.2.2.payment-in-lieu-of-surrender",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann die Herausgabe der noch vorhandenen Nachlassgegenstände durch Zahlung des Wertes abwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.ValuePayment.qualified",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.amounts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.settlementChecked"
+          ],
+          "caseIds": [
+            "E1973-value-paid",
+            "E1973-value-payment-insufficient"
+          ],
+          "premises": [
+            "Noch vorhandener Gegenstand, bestehende Herausgabepflicht, rechtlich maßgeblicher Wert und eine wirksame, gerade auf diesen Wert bezogene Zahlung sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1973.2.3.judgment-as-satisfaction",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die rechtskräftige Verurteilung des Erben zur Befriedigung eines ausgeschlossenen Gläubigers wirkt einem anderen Gläubiger gegenüber wie die Befriedigung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Judgment.qualified",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.settlementChecked"
+          ],
+          "caseIds": [
+            "E1973-final-judgment",
+            "E1973-finality-open"
+          ],
+          "premises": [
+            "Rechtskräftige Verurteilung zur Befriedigung eines bestimmten ausgeschlossenen Gläubigers wird in der Verhältnisprüfung gegenüber einem anderen Nachlassgläubiger wie Befriedigung behandelt. Tatsächlicher Zahlungsvorgang und Rechtskraft bleiben getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1974",
+      "xmlDocumentId": "BJNR001950896BJNE192603377",
+      "sha256": "8d7a4f7edc61bf5d87920da447dbce1f7e18ade6c86cfebc9052d235228b0ae2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1974.1.1.late-creditor-equivalence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Nachlassgläubiger, der seine Forderung später als fünf Jahre nach dem Erbfall dem Erben gegenüber geltend macht, steht einem ausgeschlossenen Gläubiger gleich, es sei denn, dass die Forderung dem Erben vor dem Ablauf der fünf Jahre bekannt geworden oder im Aufgebotsverfahren angemeldet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Assertion.qualified",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Clock.boundary",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Knowledge.before",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Registration.applies",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Facts.equivalentBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.lateCreditorChecked"
+          ],
+          "caseIds": [
+            "E1974-late",
+            "E1974-at-expiry",
+            "E1974-early-knowledge",
+            "E1974-knowledge-open",
+            "E1974-registered-in-summons",
+            "E1974-registration-of-other-claim",
+            "E1974-general-unsecured-rest"
+          ],
+          "premises": [
+            "Erste Geltendmachung gegenüber diesem Erben erfolgt strikt nach der rechtlich bestimmten Fünfjahreszeit. Kenntnis vor Ablauf oder wirksame Anmeldung nach ihrem Verfahrensrecht sind Gegenausnahmen. Das Wortlautprofil verlangt für die Anmeldung keine zusätzliche Fünfjahresgrenze."
+          ]
+        },
+        {
+          "id": "bgb.1974.1.2.final-death-determination",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird der Erblasser für tot erklärt oder wird seine Todeszeit nach den Vorschriften des Verschollenheitsgesetzes festgestellt, so beginnt die Frist nicht vor dem Eintritt der Rechtskraft des Beschlusses über die Todeserklärung oder die Feststellung der Todeszeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Late.DeathOrder.valid",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Anchor.start",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Facts.endOfFiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.lateCreditorChecked"
+          ],
+          "caseIds": [
+            "E1974-death-declared",
+            "E1974-death-time-determined",
+            "E1974-wrong-clock-anchor"
+          ],
+          "premises": [
+            "Rechtskraft ist für den ausgewählten Beschluss zum selben Erblasser belegt. Die übernommene Kalendergrenze muss zum dadurch bestimmten gesetzlichen Fristanlass passen."
+          ]
+        },
+        {
+          "id": "bgb.1974.2.1.insolvency-rank-among-protected-claims",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die dem Erben nach § 1973 Abs. 1 Satz 2 obliegende Verpflichtung tritt im Verhältnis von Verbindlichkeiten aus Pflichtteilsrechten, Vermächtnissen und Auflagen zueinander nur insoweit ein, als der Gläubiger im Falle des Nachlassinsolvenzverfahrens im Range vorgehen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Competitor.rankAllowsPriority",
+            "GermanLegalLean.BGB.EstateLiabilities.Settlement.Facts.priority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.insolvencyRankChecked",
+            "GermanLegalLean.BGB.EstateLiabilities.lateCreditorChecked"
+          ],
+          "caseIds": [
+            "E1974-late",
+            "E1974-protected-inferior-rank",
+            "E1974-protected-superior-rank",
+            "E1974-protected-rank-open"
+          ],
+          "premises": [
+            "Die Rangkorrektur greift nur zwischen zwei Verbindlichkeiten aus Pflichtteilsrecht, Vermächtnis oder Auflage. Positives Vorgehen des Gläubigers im hypothetischen Nachlassinsolvenzverfahren ist für das konkret betrachtete Paar rechtlich belegt."
+          ]
+        },
+        {
+          "id": "bgb.1974.3.1.object-based-exception",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit ein Gläubiger nach § 1971 von dem Aufgebot nicht betroffen wird, finden die Vorschriften des Absatzes 1 auf ihn keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.InterestRecord.exempt",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Facts.equivalentBy",
+            "GermanLegalLean.BGB.EstateLiabilities.Late.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.lateCreditorChecked"
+          ],
+          "caseIds": [
+            "E1974-secured-slice",
+            "E1974-general-unsecured-rest"
+          ],
+          "premises": [
+            "Der § 1971 unterfallende Ausschnitt wird vor der Gleichstellung geschützt. Der nicht geschützte andere Ausschnitt derselben Forderung bleibt gesondert zu prüfen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1975",
+      "xmlDocumentId": "BJNR001950896BJNE192703377",
+      "sha256": "b1c9527a0a747417db3722362ca5f77e7e76326e6b11d0398a76212d76466bd8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1975.1.estate-only-liability",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Haftung des Erben für die Nachlassverbindlichkeiten beschränkt sich auf den Nachlass, wenn eine Nachlasspflegschaft zum Zwecke der Befriedigung der Nachlassgläubiger (Nachlassverwaltung) angeordnet oder das Nachlassinsolvenzverfahren eröffnet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Administration.Event.triggered",
+            "GermanLegalLean.BGB.EstateLiabilities.Administration.Facts.limitation",
+            "GermanLegalLean.BGB.EstateLiabilities.AccessToRestriction.general"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.EstateLiabilities.administrationChecked",
+            "GermanLegalLean.BGB.EstateLiabilities.Administration.Event.trigger_requires_estate_separation"
+          ],
+          "caseIds": [
+            "E1975-administration",
+            "E1975-opened-insolvency",
+            "E1975-application-only",
+            "E1975-security-curator",
+            "E1975-personal-debt",
+            "E1975-before-order",
+            "E1975-individual-bar",
+            "E1975-continuing-effect-open"
+          ],
+          "premises": [
+            "Tatsächliche Anordnung der Nachlassverwaltung zur Gläubigerbefriedigung oder gerichtliche Eröffnung der Nachlassinsolvenz für denselben Nachlass sind erforderlich. Maßnahme wirkt zur Bewertung fort und die gesetzliche Beschränkung ist für gerade diese Forderung zulässig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2013",
+      "xmlDocumentId": "BJNR001950896BJNE196502377",
+      "sha256": "08b7533bdf7195e1f0aa300c2b971290b90530058df1e3e7f808d890cdf0d69f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2013.1.1.external-unrestricted-bar",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haftet der Erbe für die Nachlassverbindlichkeiten unbeschränkt, so finden die Vorschriften der §§ 1973 bis 1975, 1977 bis 1980, 1989 bis 1992 keine Anwendung; der Erbe ist nicht berechtigt, die Anordnung einer Nachlassverwaltung zu beantragen.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.AccessToRestriction.general"
+          ],
+          "leanTheorems": [],
+          "caseIds": [
+            "E1973-unrestricted-before-protection",
+            "E1975-administration"
+          ],
+          "premises": [
+            "Allgemeine unbeschränkte Haftung und deren Zeitpunkt werden nach dem einschlägigen Anschlussrecht übernommen. Die tatsächliche Existenz eines Ausschlusses aus dem Aufgebotsverfahren ist davon verschieden."
+          ]
+        },
+        {
+          "id": "bgb.2013.1.2.external-preservation-of-restriction",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf eine nach § 1973 oder nach § 1974 eingetretene Beschränkung der Haftung kann sich der Erbe jedoch berufen, wenn später der Fall des § 1994 Abs. 1 Satz 2 oder des § 2005 Abs. 1 eintritt.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.AccessToRestriction.byExclusion",
+            "GermanLegalLean.BGB.EstateLiabilities.AccessToRestriction.byLateness"
+          ],
+          "leanTheorems": [],
+          "caseIds": [
+            "E1973-earlier-restriction-preserved"
+          ],
+          "premises": [
+            "Der Bestandsschutz für eine bereits eingetretene Beschränkung setzt nach gesonderter Rechtsprüfung einen späteren Fall des § 1994 Abs. 1 Satz 2 oder § 2005 Abs. 1 voraus. Beide Ursachen sind hier geprüfte Anschlusseingaben."
+          ]
+        },
+        {
+          "id": "bgb.2013.2.1.external-individual-restriction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der §§ 1977 bis 1980 und das Recht des Erben, die Anordnung einer Nachlassverwaltung zu beantragen, werden nicht dadurch ausgeschlossen, dass der Erbe einzelnen Nachlassgläubigern gegenüber unbeschränkt haftet.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.AccessToRestriction.general"
+          ],
+          "leanTheorems": [],
+          "caseIds": [
+            "E1975-individual-bar"
+          ],
+          "premises": [
+            "Die gegebenenfalls entgegenstehende Haftung gegenüber genau einem Gläubiger ist ein gesonderter Befund. Das Paket folgert daraus weder allgemeine unbeschränkte Haftung noch einen pauschalen Ausschluss des Antragsrechts."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2060",
+      "xmlDocumentId": "BJNR001950896BJNE201303377",
+      "sha256": "593608181ce5a27abd4d03d78bf99e099fcaa6b10145c4ae65b66122fb2ac377",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2060.1.1.external-reservation-after-division",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn der Gläubiger im Aufgebotsverfahren ausgeschlossen ist; das Aufgebot erstreckt sich insoweit auch auf die in § 1972 bezeichneten Gläubiger sowie auf die Gläubiger, denen der Miterbe unbeschränkt haftet;",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.DivisionReservation.concerns",
+            "GermanLegalLean.BGB.EstateLiabilities.Summons.Facts.findings"
+          ],
+          "leanTheorems": [],
+          "caseIds": [
+            "E1972-coheir-reservation"
+          ],
+          "premises": [
+            "Nach Teilung kommt die anteilige Miterbenhaftung für einen rechtlich wirksam ausgeschlossenen Gläubiger gesondert in Betracht. In diesem Umfang erfasst das Aufgebot auch die in § 1972 bezeichneten Gläubiger. Die genaue Quote und die übrigen Zweige von § 2060 bleiben gesondert."
+          ]
+        }
+      ]
+    }
+  ]
+}

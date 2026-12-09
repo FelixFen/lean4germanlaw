@@ -1,0 +1,813 @@
+{
+  "schemaVersion": 1,
+  "id": "representation-without-authority",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.RepresentationWithoutAuthority",
+  "limits": [
+    "Die Auswertung betrifft bezeichnete Geschäfte, Erklärungen und Vollmachtsurkunden. Rechtliche Anwendbarkeit des Normenstands, tatsächlicher Zugang, wirksames Erlöschen der Vollmacht und befugte Rollen sind gegebenenfalls gesonderte beurteilte Eingaben.",
+    "§ 174 behandelt die belegte Kenntnissetzung bis zur Vornahme und die fehlende einschlägige Kenntnissetzung. Ihre Reichweite bei späterer Kenntnissetzung vor Zurückweisung ist eine gesonderte Auslegungsprämisse.",
+    "§ 176 übernimmt ZPO-konforme Bewilligung, Veröffentlichung und Monatsgrenze als Feststellungen. Es werden weder Gerichtsbezirke aus Adressen noch Monatsfristen aus synthetischen Zeitmarken berechnet.",
+    "§§ 177–180 untersuchen eine eindeutig geordnete Ereignisfolge mit einem ausgewählten Geschäft und höchstens einer Aufforderung. Vorgänge mit entscheidend ungesicherter Reihenfolge werden offen oder als Eingabeproblem angezeigt. Die erste Marke nach Fristablauf ist eine rechtlich ermittelte Fristeingabe.",
+    "§ 179 übernimmt die Beurteilung zu Kenntnis, Kennenmüssen, gesetzlicher Zustimmung, Vertretungsmachtnachweis, Schaden und Wirksamkeitsinteresse als gesonderte Prämissen. Das Paket berechnet den gesetzlichen Deckel für zwei bereits in derselben Einheit ermittelte Beträge.",
+    "§§ 182–184 verwenden die bestehenden Zustimmungs- und Zwischenverfügungstypen, einschließlich der Zurückweisungslogik aus § 111 Satz 2 und 3. Die Schutzwirkung nach § 184 Abs. 2 betrifft ausschließlich das Hindernis durch die Rückwirkung.",
+    "§ 185 behandelt Verfügungen getrennt von Verpflichtungsgeschäften. Rechte aus anderen Erwerbs- oder Genehmigungstatbeständen sowie grundbuch-, insolvenz- und erbrechtliche Einzelvoraussetzungen werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "174",
+      "xmlDocumentId": "BJNR001950896BJNE016602377",
+      "sha256": "d27fd395f64e0d23217dfe75f60942661e0e1838b4b85f269fedb5b4cdad9ff0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.174.1.document-rejection",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein einseitiges Rechtsgeschäft, das ein Bevollmächtigter einem anderen gegenüber vornimmt, ist unwirksam, wenn der Bevollmächtigte eine Vollmachtsurkunde nicht vorlegt und der andere das Rechtsgeschäft aus diesem Grunde unverzüglich zurückweist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.Facts.act",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.Facts.rejectionGuard",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.documentRejectionChecked"
+          ],
+          "caseIds": [
+            "V174-rejection",
+            "V174-missing-only",
+            "V174-rejection-delay"
+          ],
+          "premises": [
+            "Bevollmächtigung, einseitiges Rechtsgeschäft gegenüber einem anderen, fehlende Vorlage, Zurückweisungsgrund und Unverzüglichkeit sind getrennte Fallmerkmale."
+          ]
+        },
+        {
+          "id": "bgb.174.2.prior-notification",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zurückweisung ist ausgeschlossen, wenn der Vollmachtgeber den anderen von der Bevollmächtigung in Kenntnis gesetzt hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.Facts.priorNotice",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.documentRejectionChecked"
+          ],
+          "caseIds": [
+            "V174-informed",
+            "V174-rejection",
+            "V174-notice-late-open",
+            "V174-notice-late-accepted",
+            "V174-notice-late-rejected"
+          ],
+          "premises": [
+            "Kenntnissetzung stammt vom Vollmachtgeber und betrifft genau diese Vollmacht. Die Reichweite einer Mitteilung erst nach Vornahme ist eine ausdrücklich offene oder vorgegebene Auslegungsprämisse."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "175",
+      "xmlDocumentId": "BJNR001950896BJNE016702377",
+      "sha256": "2cc96fe84226fed2b0e6b82a1f40dc25bb52824faeec08c23398d1ff20c214df",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.175.1.return-and-no-retention",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach dem Erlöschen der Vollmacht hat der Bevollmächtigte die Vollmachtsurkunde dem Vollmachtgeber zurückzugeben; ein Zurückbehaltungsrecht steht ihm nicht zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.ReturnFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.deedReturnChecked"
+          ],
+          "caseIds": [
+            "V175-return",
+            "V175-still-existing"
+          ],
+          "premises": [
+            "Die ausgewählte Urkunde und das Erlöschen der zugehörigen Vollmacht sind zu belegen. Rückgabepflicht, ausgeschlossenes Zurückbehaltungsrecht und tatsächliche Rückgabe werden getrennt ausgewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "176",
+      "xmlDocumentId": "BJNR001950896BJNE016802377",
+      "sha256": "97d248d9b12ac8e9ff1d22bcb2b713870b611cf76eac4277b135708d65d27e81",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.176.1.1.publication",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vollmachtgeber kann die Vollmachtsurkunde durch eine öffentliche Bekanntmachung für kraftlos erklären; die Kraftloserklärung muss nach den für die öffentliche Zustellung einer Ladung geltenden Vorschriften der Zivilprozessordnung veröffentlicht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.publication",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.deedPublicationChecked"
+          ],
+          "caseIds": [
+            "V176-after-month",
+            "V176-return-forum",
+            "V176-irrevocable"
+          ],
+          "premises": [
+            "Qualifizierte Urkunde, Kraftloserklärung des Vollmachtgebers, Bewilligung und wirksames Publikationsverfahren nach den ZPO-Vorschriften für öffentliche Zustellung einer Ladung sind Prüfmerkmale."
+          ]
+        },
+        {
+          "id": "bgb.176.1.2.one-month",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Mit dem Ablauf eines Monats nach der letzten Einrückung in die öffentlichen Blätter wird die Kraftloserklärung wirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.monthEnded",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.invalidationGuard",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.deedPublicationChecked",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.invalidationTime_sound"
+          ],
+          "caseIds": [
+            "V176-after-month",
+            "V176-month-pending",
+            "V176-month-open"
+          ],
+          "premises": [
+            "Letzte Einrückung und rechtlich ermittelter Ablauf des anschließenden Monats sind getrennte Zeitprämissen."
+          ]
+        },
+        {
+          "id": "bgb.176.2.1.publication-court",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zuständig für die Bewilligung der Veröffentlichung ist sowohl das Amtsgericht, in dessen Bezirk der Vollmachtgeber seinen allgemeinen Gerichtsstand hat, als das Amtsgericht, welches für die Klage auf Rückgabe der Urkunde, abgesehen von dem Wert des Streitgegenstands, zuständig sein würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.venue",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.deedPublicationChecked"
+          ],
+          "caseIds": [
+            "V176-after-month",
+            "V176-return-forum"
+          ],
+          "premises": [
+            "Das Gericht muss Amtsgericht sein. Allgemeiner Gerichtsstand des Vollmachtgebers und Zuständigkeit für die Rückgabeklage ohne Rücksicht auf den Streitwert sind alternative Anknüpfungen."
+          ]
+        },
+        {
+          "id": "bgb.176.3.1.not-revocable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kraftloserklärung ist unwirksam, wenn der Vollmachtgeber die Vollmacht nicht widerrufen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.revocability",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Document.PublicationFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.deedPublicationChecked"
+          ],
+          "caseIds": [
+            "V176-irrevocable",
+            "V176-after-month"
+          ],
+          "premises": [
+            "Widerrufbarkeit der zugehörigen Vollmacht ist für dieses Grundverhältnis gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "177",
+      "xmlDocumentId": "BJNR001950896BJNE016902377",
+      "sha256": "bd7f72edf4202b10bdbe9eb9205918ad7188282abc91b9882a04a9062fad3214",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.177.1.1.approval-dependency",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schließt jemand ohne Vertretungsmacht im Namen eines anderen einen Vertrag, so hängt die Wirksamkeit des Vertrags für und gegen den Vertretenen von dessen Genehmigung ab.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.initial",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.replay",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.dealRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.approvalChronologyChecked"
+          ],
+          "caseIds": [
+            "V177-pending",
+            "V177-before-request",
+            "V177-earlier-refusal"
+          ],
+          "premises": [
+            "Vornahme im geprüften Ausschnitt, Handeln für den Vertretenen, fehlende Vertretungsmacht und Genehmigung oder Verweigerung sind gesonderte Befunde."
+          ]
+        },
+        {
+          "id": "bgb.177.2.1.request-and-recipients",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Fordert der andere Teil den Vertretenen zur Erklärung über die Genehmigung auf, so kann die Erklärung nur ihm gegenüber erfolgen; eine vor der Aufforderung dem Vertreter gegenüber erklärte Genehmigung oder Verweigerung der Genehmigung wird unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.requested",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.eventGuard",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.invalidated",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.live"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.approvalChronologyChecked"
+          ],
+          "caseIds": [
+            "V177-earlier-invalidated",
+            "V177-earlier-refusal",
+            "V177-earlier-other-party",
+            "V177-wrong-recipient",
+            "V177-wrong-contract"
+          ],
+          "premises": [
+            "Der andere Teil fordert den Vertretenen wirksam zur Erklärung über dieses Geschäft auf. Frühere Entscheidungen an den Vertreter verlieren dann ihre Wirkung. Frühere an den anderen Teil gerichtete Entscheidungen behalten sie innerhalb der modellierten Spur."
+          ]
+        },
+        {
+          "id": "bgb.177.2.2.two-weeks-and-refusal",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Genehmigung kann nur bis zum Ablauf von zwei Wochen nach dem Empfang der Aufforderung erklärt werden; wird sie nicht erklärt, so gilt sie als verweigert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.deadlinePassed",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.noTerminal",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.deemedRefusal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.approvalChronologyChecked"
+          ],
+          "caseIds": [
+            "V177-earlier-invalidated",
+            "V177-late-approval",
+            "V177-deadline-open"
+          ],
+          "premises": [
+            "Die rechtlich ermittelte erste Zeitmarke nach Ablauf von zwei Wochen knüpft an den Empfang der Aufforderung an. Vollständigkeit des maßgeblichen Verlaufs ist ausdrücklich belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "178",
+      "xmlDocumentId": "BJNR001950896BJNE017002377",
+      "sha256": "8f5c22ca530a086881c56ebe905e12b49e4b13c85002c94f37c6f9061ae0e148",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.178.1.counterparty-withdrawal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bis zur Genehmigung des Vertrags ist der andere Teil zum Widerruf berechtigt, es sei denn, dass er den Mangel der Vertretungsmacht bei dem Abschluss des Vertrags gekannt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.otherKnew",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.eventGuard",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.dealRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.withdrawalChecked"
+          ],
+          "caseIds": [
+            "V177-pending",
+            "V178-to-representative",
+            "V178-known-defect",
+            "V178-negligent-ignorance"
+          ],
+          "premises": [
+            "Rechtzeitige Erklärung des anderen Teils und dessen tatsächliche Kenntnis des Mangels bei Abschluss werden getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.178.2.withdrawal-recipient",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Widerruf kann auch dem Vertreter gegenüber erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.eventGuard",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.terminalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.withdrawalChecked"
+          ],
+          "caseIds": [
+            "V177-pending",
+            "V178-to-representative",
+            "V178-negligent-ignorance"
+          ],
+          "premises": [
+            "Widerruf durch den anderen Teil kann dem Vertretenen oder dem Vertreter gegenüber erklärt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "179",
+      "xmlDocumentId": "BJNR001950896BJNE017102377",
+      "sha256": "6f5298d1a36ee3a2d35a861e02313ddb6262f10fb9a58fc76bb429a11e95c7c2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.179.1.1.performance-or-damages",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Vertreter einen Vertrag geschlossen hat, ist, sofern er nicht seine Vertretungsmacht nachweist, dem anderen Teil nach dessen Wahl zur Erfüllung oder zum Schadensersatz verpflichtet, wenn der Vertretene die Genehmigung des Vertrags verweigert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.refusal",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.liabilityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.liabilityChecked"
+          ],
+          "caseIds": [
+            "V179-election",
+            "V177-pending",
+            "V179-limited-consent"
+          ],
+          "premises": [
+            "Verweigerung der Genehmigung, fehlender Vollmachtsnachweis und Voraussetzungen der Vertreterhaftung sind getrennt belegt. Die Wahl des anderen Teils wird als Wahlrecht ausgegeben."
+          ]
+        },
+        {
+          "id": "bgb.179.2.1.reliance-damages-and-cap",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Vertreter den Mangel der Vertretungsmacht nicht gekannt, so ist er nur zum Ersatz desjenigen Schadens verpflichtet, welchen der andere Teil dadurch erleidet, dass er auf die Vertretungsmacht vertraut, jedoch nicht über den Betrag des Interesses hinaus, welches der andere Teil an der Wirksamkeit des Vertrags hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.liabilityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.liabilityChecked"
+          ],
+          "caseIds": [
+            "V179-reliance",
+            "V179-election"
+          ],
+          "premises": [
+            "Unkenntnis des Vertreters begrenzt die Haftung. Der konkrete Ersatzbetrag setzt ursächlichen Vertrauensschaden und zwei in derselben Geldeinheit festgestellte Beträge voraus."
+          ]
+        },
+        {
+          "id": "bgb.179.3.1.counterparty-knowledge",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vertreter haftet nicht, wenn der andere Teil den Mangel der Vertretungsmacht kannte oder kennen musste.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.otherKnew",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.liabilityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.liabilityChecked",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.withdrawalChecked"
+          ],
+          "caseIds": [
+            "V179-should-know",
+            "V179-election",
+            "V178-negligent-ignorance"
+          ],
+          "premises": [
+            "Kenntnis und Kennenmüssen werden unterschieden. Kennenmüssen allein trägt den Haftungsausschluss nach § 179 Abs. 3 Satz 1."
+          ]
+        },
+        {
+          "id": "bgb.179.3.2.limited-representative",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Vertreter haftet auch dann nicht, wenn er in der Geschäftsfähigkeit beschränkt war, es sei denn, dass er mit Zustimmung seines gesetzlichen Vertreters gehandelt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.liabilityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.liabilityChecked"
+          ],
+          "caseIds": [
+            "V179-limited",
+            "V179-limited-consent",
+            "V179-limited-consent-open"
+          ],
+          "premises": [
+            "Beschränkte Geschäftsfähigkeit und Zustimmung des gesetzlichen Vertreters zum konkreten Handeln sind getrennte Befunde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "180",
+      "xmlDocumentId": "BJNR001950896BJNE017202377",
+      "sha256": "ed2a7540f1ae60fa9b704f7d78baff7da8d1ab12a5e13304abcf56a3157b5843",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.180.1.unilateral-prohibition",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem einseitigen Rechtsgeschäft ist Vertretung ohne Vertretungsmacht unzulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.representation",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.exception",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.unilateralRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.unilateralExceptionsChecked"
+          ],
+          "caseIds": [
+            "V180-unilateral",
+            "V180-objection-open"
+          ],
+          "premises": [
+            "Die Unzulässigkeit im Vertretungsausschnitt setzt ein einseitiges Geschäft ohne Vertretungsmacht und das Fehlen der einschlägigen Ausnahme voraus."
+          ]
+        },
+        {
+          "id": "bgb.180.2.outgoing-exceptions",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat jedoch derjenige, welchem gegenüber ein solches Rechtsgeschäft vorzunehmen war, die von dem Vertreter behauptete Vertretungsmacht bei der Vornahme des Rechtsgeschäfts nicht beanstandet oder ist er damit einverstanden gewesen, dass der Vertreter ohne Vertretungsmacht handele, so finden die Vorschriften über Verträge entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.noObjection",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.agreedOutgoing",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.initial"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.unilateralExceptionsChecked"
+          ],
+          "caseIds": [
+            "V180-unilateral",
+            "V180-unchallenged",
+            "V180-outgoing-agreed",
+            "V180-objection-open"
+          ],
+          "premises": [
+            "Unterlassene Beanstandung trägt die Ausnahme nur bei behaupteter Vertretungsmacht. Einverständnis mit Handeln ohne Vertretungsmacht ist ein eigener Weg."
+          ]
+        },
+        {
+          "id": "bgb.180.3.incoming-exception",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn ein einseitiges Rechtsgeschäft gegenüber einem Vertreter ohne Vertretungsmacht mit dessen Einverständnis vorgenommen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.agreedIncoming",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.initial",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.Deal.Facts.unilateralRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.unilateralExceptionsChecked"
+          ],
+          "caseIds": [
+            "V180-incoming-agreed"
+          ],
+          "premises": [
+            "Die Erklärung wird gegenüber dem Vertreter ohne Vertretungsmacht vorgenommen. Dessen Einverständnis mit der Vornahme ist gesondert zu belegen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "181",
+      "xmlDocumentId": "BJNR001950896BJNE017302377",
+      "sha256": "0329df8b327016a8f14ae09fda8a276125dd5c00b4fe12fd758c85648b3d11f9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.181.1.self-dealing-and-exceptions",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Vertreter kann, soweit nicht ein anderes ihm gestattet ist, im Namen des Vertretenen mit sich im eigenen Namen oder als Vertreter eines Dritten ein Rechtsgeschäft nicht vornehmen, es sei denn, dass das Rechtsgeschäft ausschließlich in der Erfüllung einer Verbindlichkeit besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.SelfDealing.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.selfDealingChecked"
+          ],
+          "caseIds": [
+            "V181-own-name",
+            "V181-permission",
+            "V181-dual-agent",
+            "V181-permission-open"
+          ],
+          "premises": [
+            "Selbstkontrahieren und Mehrvertretung werden unterschieden. Gestattung und ausschließliche Erfüllung einer Verbindlichkeit sind alternative Ausnahmen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "182",
+      "xmlDocumentId": "BJNR001950896BJNE017402377",
+      "sha256": "54665d4b2edf17f0c9f263573dd0075cff334974020ace51329e1c32572361d8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.182.1.1.consent-recipients",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann die Erteilung sowie die Verweigerung der Zustimmung sowohl dem einen als dem anderen Teil gegenüber erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.prior",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.priorRules",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.validDecision"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.consentChecked",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.retroactivityChecked"
+          ],
+          "caseIds": [
+            "V182-prior-to-party",
+            "V182-refusal-to-other",
+            "V184-retroactive"
+          ],
+          "premises": [
+            "Zustimmungsabhängigkeit, erklärende Person, genaue Zuordnung und Empfangsrolle sind zu belegen. Die allgemeine Regel verwendet dieselben Rollenprüfungen wie das Geschäftsfähigkeitsmodul."
+          ]
+        },
+        {
+          "id": "bgb.182.2.1.no-same-form",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Zustimmung bedarf nicht der für das Rechtsgeschäft bestimmten Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.priorRules",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.laterRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.consentChecked"
+          ],
+          "caseIds": [
+            "V182-prior-to-party",
+            "V184-retroactive"
+          ],
+          "premises": [
+            "Formfreiheit hinsichtlich der Form des Hauptgeschäfts wird für die Einwilligung und für die Genehmigung ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.182.3.1.rejection-cross-reference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so finden die Vorschriften des § 111 Satz 2, 3 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.unrevokedPrior",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.priorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.consentChecked"
+          ],
+          "caseIds": [
+            "V182-rejection",
+            "V182-notified",
+            "V183-revoked"
+          ],
+          "premises": [
+            "Einseitiges Geschäft mit fortbestehender Einwilligung. Vorlage, Zurückweisung und Kenntnissetzung werden mit den bestehenden §-111-Regeln ausgewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "183",
+      "xmlDocumentId": "BJNR001950896BJNE017502377",
+      "sha256": "a279bbaa240ff29375ef68b136e5db2c7385d9930fa9facd495c420b6b8e437f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.183.1.prior-consent-and-revocation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die vorherige Zustimmung (Einwilligung) ist bis zur Vornahme des Rechtsgeschäfts widerruflich, soweit nicht aus dem ihrer Erteilung zugrunde liegenden Rechtsverhältnis sich ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.prior",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.unrevokedPrior",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.priorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.consentChecked"
+          ],
+          "caseIds": [
+            "V183-revoked",
+            "V183-not-revocable",
+            "V183-after-act"
+          ],
+          "premises": [
+            "Zustimmung muss vor Vornahme erteilt sein. Rechtzeitiger Widerruf und etwaiger Ausschluss aus dem zugrunde liegenden Rechtsverhältnis werden nach den vorhandenen Zustimmungsregeln ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.183.2.revocation-recipients",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Widerruf kann sowohl dem einen als dem anderen Teil gegenüber erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.priorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.consentChecked"
+          ],
+          "caseIds": [
+            "V183-revoked",
+            "V183-after-act"
+          ],
+          "premises": [
+            "Die vorhandenen Zustimmungsregeln prüfen beide Empfängerrollen. Der Widerruf muss vor Vornahme zugegangen sein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "184",
+      "xmlDocumentId": "BJNR001950896BJNE017603377",
+      "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.184.1.1.later-approval-and-retroactivity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die nachträgliche Zustimmung (Genehmigung) wirkt auf den Zeitpunkt der Vornahme des Rechtsgeschäfts zurück, soweit nicht ein anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.validDecision",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.laterRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.retroactivityChecked"
+          ],
+          "caseIds": [
+            "V184-retroactive",
+            "V184-different",
+            "V184-timing-open"
+          ],
+          "premises": [
+            "Tatsächliche spätere Erklärung und der rechtliche Wirkungsbeginn bleiben getrennt. Eine abweichende Bestimmung ist als eigener Befund zu belegen."
+          ]
+        },
+        {
+          "id": "bgb.184.2.1.protected-dispositions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch die Rückwirkung werden Verfügungen nicht unwirksam, die vor der Genehmigung über den Gegenstand des Rechtsgeschäfts von dem Genehmigenden getroffen worden oder im Wege der Zwangsvollstreckung oder der Arrestvollziehung oder durch den Insolvenzverwalter erfolgt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.ThirdParty.Facts.laterRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.retroactivityChecked"
+          ],
+          "caseIds": [
+            "V184-retroactive",
+            "V184-different"
+          ],
+          "premises": [
+            "Zwischenverfügung über denselben Gegenstand vor Genehmigung. Genehmigender, Vollstreckung, Arrest und Insolvenzverwalter sind getrennte Typwerte des vorhandenen MVP-Modells."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "185",
+      "xmlDocumentId": "BJNR001950896BJNE017702377",
+      "sha256": "98ef5e369e6d592ee92c9cea8ac19e10389b7d35cccc24c5cf94c0c43801d7bf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.185.1.1.authorized-disposition-by-consent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Verfügung, die ein Nichtberechtigter über einen Gegenstand trifft, ist wirksam, wenn sie mit Einwilligung des Berechtigten erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.base",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.priorOwnerConsent",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.unauthorizedDispositionChecked"
+          ],
+          "caseIds": [
+            "V185-prior-consent"
+          ],
+          "premises": [
+            "Untersuchungsgegenstand ist die Verfügung eines Nichtberechtigten. Der Berechtigte hat gerade in diese Verfügung eingewilligt und die Einwilligung besteht bei Vornahme fort."
+          ]
+        },
+        {
+          "id": "bgb.185.2.1.ratification-acquisition-inheritance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verfügung wird wirksam, wenn der Berechtigte sie genehmigt oder wenn der Verfügende den Gegenstand erwirbt oder wenn er von dem Berechtigten beerbt wird und dieser für die Nachlassverbindlichkeiten unbeschränkt haftet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.ratified",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.acquired",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.inheritedByEntitled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.unauthorizedDispositionChecked"
+          ],
+          "caseIds": [
+            "V185-acquisition",
+            "V185-ratified",
+            "V185-inheritance",
+            "V185-inheritance-limited",
+            "V185-inheritance-reversed"
+          ],
+          "premises": [
+            "Nachträgliche Genehmigung des Berechtigten, Erwerb durch Verfügenden und dessen Beerbung durch den unbeschränkt haftenden Berechtigten sind getrennte Wege."
+          ]
+        },
+        {
+          "id": "bgb.185.2.2.earlier-incompatible-disposition",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In den beiden letzteren Fällen wird, wenn über den Gegenstand mehrere miteinander nicht in Einklang stehende Verfügungen getroffen worden sind, nur die frühere Verfügung wirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.earlierConflict",
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.DispositionEffect.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RepresentationWithoutAuthority.unauthorizedDispositionChecked"
+          ],
+          "caseIds": [
+            "V185-earlier",
+            "V185-inheritance-earlier",
+            "V185-later-competing",
+            "V185-order-open",
+            "V185-ratified"
+          ],
+          "premises": [
+            "Frühvorrang gilt für Erwerb und Erbgang. Identität des Gegenstands, Unvereinbarkeit, zeitliche Reihenfolge und der Bestand möglicher konkurrierender Verfügungen sind gesondert erfasst."
+          ]
+        }
+      ]
+    }
+  ]
+}

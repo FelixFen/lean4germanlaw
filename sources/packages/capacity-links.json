@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "id": "capacity-links",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Examples.CapacityIntegrations",
+  "limits": [
+    "Das Paket verknüpft bestehende Regeln des § 108 mit dem Zugangspaket und der kalenderbasierten Fristberechnung anhand bezeichneter Fälle.",
+    "Ein Zugangsstempel wird für den bisherigen Auswerter nur bei belegtem Erstzugang und passenden Erklärungs- und Adressatkennungen übernommen.",
+    "Die lokalen Feiertagsbefunde stammen aus der Fallakte. Die Beispieltage sind auf eine ausdrücklich definierte Zeitachse abgebildet.",
+    "Übrige Wirksamkeitsmängel und eine etwaige abweichende zeitliche Anwendbarkeit bleiben eigene Prüfungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "108",
+      "xmlDocumentId": "BJNR001950896BJNE009902377",
+      "sha256": "9024241d9ecd7cbbf95a37eaf84b21eb6e5aabc7286d3da4855d8f7fab116fe2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.108.1.1.pending",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schließt der Minderjährige einen Vertrag ohne die erforderliche Einwilligung des gesetzlichen Vertreters, so hängt die Wirksamkeit des Vertrags von der Genehmigung des Vertreters ab.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.Examples.CapacityIntegrations.approvalThroughReceipt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.Examples.CapacityIntegrations.exactReceiptSupportsApproval",
+            "GermanLegalLean.Examples.CapacityIntegrations.openOrWrongReceiptCannotSupplyExactTime"
+          ],
+          "caseIds": [
+            "C-genehmigung-zugang",
+            "C-genehmigung-zugang-offen"
+          ],
+          "premises": [
+            "Der Empfänger ist der bezeichnete voll geschäftsfähige Vertragspartner.",
+            "Vertretungsbefugnis und sonstiges Zustandekommen bleiben Fallprämissen."
+          ]
+        },
+        {
+          "id": "bgb.108.2.2.two-weeks",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Genehmigung kann nur bis zum Ablauf von zwei Wochen nach dem Empfang der Aufforderung erklärt werden;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.Examples.CapacityIntegrations.computedRequest"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.Examples.CapacityIntegrations.calendarDeadlineControlsDeemedRefusal"
+          ],
+          "caseIds": [
+            "C-frist-letzter-tag",
+            "C-frist-abgelaufen",
+            "C-frist-feiertag-offen"
+          ],
+          "premises": [
+            "Der wirksame Empfang der Aufforderung am 3. Januar und der maßgebliche Ort sind vorgegeben.",
+            "Der 19. Januar ist im geschlossenen Fall als allgemeiner Feiertag ausdrücklich verneint."
+          ]
+        },
+        {
+          "id": "bgb.108.2.2.deemed-refusal",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wird sie nicht erklärt, so gilt sie als verweigert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.Examples.CapacityIntegrations.refusalCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.Examples.CapacityIntegrations.calendarDeadlineControlsDeemedRefusal"
+          ],
+          "caseIds": [
+            "C-frist-letzter-tag",
+            "C-frist-abgelaufen",
+            "C-frist-feiertag-offen"
+          ],
+          "premises": [
+            "Die Akte erfasst Genehmigung oder Verweigerung bis zum jeweiligen Bezugspunkt vollständig."
+          ]
+        }
+      ]
+    }
+  ]
+}

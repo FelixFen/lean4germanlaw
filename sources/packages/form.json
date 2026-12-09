@@ -1,0 +1,662 @@
+{
+  "schemaVersion": 1,
+  "id": "form",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Form",
+  "limits": [
+    "Pro Aufruf wird eine gesetzliche oder vereinbarte Formanforderung einer einzelnen Erklärung oder eines Vertrags mit zwei Erklärungen geprüft. Weitere gleichzeitig einschlägige Formpflichten sind gesondert anzuwenden.",
+    "Dokumentidentität, Signaturmerkmale und Beglaubigung sind Belege. Die Prüfung umfasst keine technische Signaturprüfung oder Prüfung der BeurkG-, ZPO- und eIDAS-Schnittstellen.",
+    "Die Zusammensetzung verschiedener Schriftformäquivalente zu einem Vertragsurkundenverbund ist als Fallprämisse offen. Anforderungen in mehrseitigen Vertragskonstellationen sind gesondert zu prüfen.",
+    "Eigener Parteiwille zur Form und eigener Parteiwille zur Rechtsfolge werden unabhängig belegt. Die Konformität einer eigenen Formgestaltung ist extern festgestellt. Der gesetzliche Zweifelsmaßstab für vereinbarte Formen erfasst Schriftform, elektronische Form und Textform.",
+    "Formmangel, Nichtigkeit nach § 125 und ein Nachholungsverlangen werden getrennt ausgewertet. Spezielle gesetzliche Mängelfolgen, Heilung, Vertragsschluss und Zugang werden eigenständig geprüft.",
+    "Die Fassung des BGB aus dem gepinnten XML wird vorausgesetzt. § 126 Absatz 4 und § 129 Absatz 3 beruhen auf Artikel 1 Nummern 1 und 2 des Gesetzes in BGBl. 2025 I Nr. 320. Artikel 12 Satz 1 setzte sie am 29. Dezember 2025 in Kraft. Abweichende Übergangs- und Anwendungsregeln werden außerhalb dieses Pakets geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "125",
+      "xmlDocumentId": "BJNR001950896BJNE011602377",
+      "sha256": "0d9c6d00416ecf64c60bb886f3a80ed85473b292a209a4693378645bf532c4d6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.125.1.statutory-form-invalidity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Rechtsgeschäft, welches der durch Gesetz vorgeschriebenen Form ermangelt, ist nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.formDefect",
+            "GermanLegalLean.BGB.Form.nullity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.defectExcludesCompliance",
+            "GermanLegalLean.BGB.Form.paperAndCounterpartCases",
+            "GermanLegalLean.BGB.Form.specialAndOpenCases"
+          ],
+          "caseIds": [
+            "F-UNSIGNED",
+            "F-OPEN",
+            "F-SPECIAL"
+          ],
+          "premises": [
+            "Die gesetzliche Formpflicht und eine mögliche speziellere gesetzliche Mängelfolge werden für den Fall festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.125.2.agreed-form-doubt-invalidity",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Mangel der durch Rechtsgeschäft bestimmten Form hat im Zweifel gleichfalls Nichtigkeit zur Folge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.formDefect",
+            "GermanLegalLean.BGB.Form.nullity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.defectExcludesCompliance",
+            "GermanLegalLean.BGB.Form.agreedWrittenCases"
+          ],
+          "caseIds": [
+            "F-AGREED-STRICT",
+            "F-AGREED-EFFECT",
+            "F-AGREED-TELECOM"
+          ],
+          "premises": [
+            "Die Auslegung ergibt, ob die Parteien die Rechtsfolge eines Formmangels eigenständig geregelt haben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "126",
+      "xmlDocumentId": "BJNR001950896BJNE011704129",
+      "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.126.1.1.signed-document",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "von dem Aussteller eigenhändig durch Namensunterschrift oder mittels notariell beglaubigten Handzeichens unterzeichnet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.signedPaper",
+            "GermanLegalLean.BGB.Form.writtenPaper"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.paperAndCounterpartCases"
+          ],
+          "caseIds": [
+            "F-PAPER",
+            "F-UNSIGNED"
+          ],
+          "premises": [
+            "Urkunde, eigenhändige Namensunterschrift und notariell beglaubigtes Handzeichen werden je Aussteller belegt."
+          ]
+        },
+        {
+          "id": "bgb.126.2.1.same-document",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem Vertrag muss die Unterzeichnung der Parteien auf derselben Urkunde erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.writtenPaper"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.paperAndCounterpartCases"
+          ],
+          "caseIds": [
+            "F-PAPER",
+            "F-UNSIGNED"
+          ],
+          "premises": [
+            "Die Identität der Urkunde ist eine Tatsachenfeststellung."
+          ]
+        },
+        {
+          "id": "bgb.126.2.2.reciprocal-counterparts",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Werden über den Vertrag mehrere gleichlautende Urkunden aufgenommen, so genügt es, wenn jede Partei die für die andere Partei bestimmte Urkunde unterzeichnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.paperCounterparts",
+            "GermanLegalLean.BGB.Form.writtenPaper"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.paperAndCounterpartCases"
+          ],
+          "caseIds": [
+            "F-COUNTERPART"
+          ],
+          "premises": [
+            "Gleichlaut und Unterzeichnung des vorgesehenen Gegenstücks sind gesondert belegt."
+          ]
+        },
+        {
+          "id": "bgb.126.3.1.electronic-replacement",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die schriftliche Form kann durch die elektronische Form ersetzt werden, wenn sich nicht aus dem Gesetz ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.electronicWrittenReplacement",
+            "GermanLegalLean.BGB.Form.writtenForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.equivalentWrittenCases"
+          ],
+          "caseIds": [
+            "F-QES",
+            "F-QES-EXCLUDED"
+          ],
+          "premises": [
+            "Der Ausschluss dieses elektronischen Ersatzes wird aus der anwendbaren Spezialnorm als Fallbeleg ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.126.4.1.public-authentication",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Erklärung in schriftlicher Form gilt auch eine öffentlich beglaubigte Erklärung nach § 129 Absatz 1 Satz 1 Nummer 2 oder eine Erklärung nach § 129 Absatz 3.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticatedEquivalentWriting",
+            "GermanLegalLean.BGB.Form.writtenForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.equivalentWrittenCases"
+          ],
+          "caseIds": [
+            "F-CERTIFIED-QES-WRITTEN",
+            "F-CERTIFIED-HAND-WRITTEN"
+          ],
+          "premises": [
+            "Bei mehreren Erklärungen ist das Zusammenpassen der Schriftformäquivalente und gegebenenfalls Papierurkunden im konkreten Vertragszuschnitt gesondert belegt."
+          ]
+        },
+        {
+          "id": "bgb.126.5.1.notarial-replacement",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die schriftliche Form wird durch die notarielle Beurkundung ersetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.notarialForm",
+            "GermanLegalLean.BGB.Form.writtenForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.equivalentWrittenCases"
+          ],
+          "caseIds": [
+            "F-WRITTEN-NOTARIAL"
+          ],
+          "premises": [
+            "Tatsächliche notarielle Beurkundung wird belegt. §§ 127a und 128 finden als eigene Zweige Anwendung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "126a",
+      "xmlDocumentId": "BJNR001950896BJNE249305360",
+      "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.126a.1.1.name-and-qualified-signature",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "seinen Namen hinzufügen und das elektronische Dokument mit seiner qualifizierten elektronischen Signatur versehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.qualifiedElectronic",
+            "GermanLegalLean.BGB.Form.electronicForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.qualifiedContractCases",
+            "GermanLegalLean.BGB.Form.equivalentWrittenCases"
+          ],
+          "caseIds": [
+            "F-QES",
+            "F-QES-CONTRACT",
+            "F-QES-NAME-MISSING"
+          ],
+          "premises": [
+            "Namenszusatz, elektronisches Dokument und Wirksamkeit der eigenen QES sind je Aussteller belegt."
+          ]
+        },
+        {
+          "id": "bgb.126a.2.1.matching-electronic-documents",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem Vertrag müssen die Parteien jeweils ein gleichlautendes Dokument in der in Absatz 1 bezeichneten Weise elektronisch signieren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.electronicForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.qualifiedContractCases"
+          ],
+          "caseIds": [
+            "F-QES-CONTRACT",
+            "F-QES-NAME-MISSING"
+          ],
+          "premises": [
+            "Gleichlaut elektronischer Dokumente schließt ein, dass die beiden signierten Erklärungen zusammenpassen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "126b",
+      "xmlDocumentId": "BJNR001950896BJNE249403360",
+      "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.126b.1.readable-named-durable-medium",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine lesbare Erklärung, in der die Person des Erklärenden genannt ist, auf einem dauerhaften Datenträger abgegeben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.textForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.durableMediumCases"
+          ],
+          "caseIds": [
+            "F-TEXT",
+            "F-TEXT-ALTERABLE",
+            "F-TEXT-NO-MEDIUM",
+            "F-TEXT-ADDRESS-OPEN"
+          ],
+          "premises": [
+            "Lesbarkeit, Nennung des Erklärenden und die Abgabe gerade auf dem geprüften Datenträger sind getrennte Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.126b.2.1.personal-retention",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "eine auf dem Datenträger befindliche, an ihn persönlich gerichtete Erklärung so aufzubewahren oder zu speichern, dass sie ihm während eines für ihren Zweck angemessenen Zeitraums zugänglich ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.retention",
+            "GermanLegalLean.BGB.Form.textForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.durableMediumCases"
+          ],
+          "caseIds": [
+            "F-TEXT",
+            "F-TEXT-ADDRESS-OPEN"
+          ],
+          "premises": [
+            "Persönliche Adressierung und zweckangemessener Speicher- und Zugriffszeitraum werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.126b.2.2.unchanged-reproduction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "geeignet ist, die Erklärung unverändert wiederzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.reproduction",
+            "GermanLegalLean.BGB.Form.textForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.durableMediumCases"
+          ],
+          "caseIds": [
+            "F-TEXT",
+            "F-TEXT-ALTERABLE"
+          ],
+          "premises": [
+            "Die Eignung des konkreten Mediums zur unveränderten Wiedergabe wird belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "127",
+      "xmlDocumentId": "BJNR001950896BJNE011803377",
+      "sha256": "f9eb6415dba92c45802a14c3089382fa04dc7a7307fc4f0fd2afd4aadc5aae64",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.127.1.1.agreed-standard-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 126, des § 126a oder des § 126b gelten im Zweifel auch für die durch Rechtsgeschäft bestimmte Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.agreedStandardOpen",
+            "GermanLegalLean.BGB.Form.agreedForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.agreedWrittenCases"
+          ],
+          "caseIds": [
+            "F-AGREED-STRICT",
+            "F-AGREED-CUSTOM"
+          ],
+          "premises": [
+            "Auslegung der Vereinbarung ergibt, ob sie den Formstandard offenlässt oder einen eigenen Standard setzt."
+          ]
+        },
+        {
+          "id": "bgb.127.2.1.written-relaxations",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Wahrung der durch Rechtsgeschäft bestimmten schriftlichen Form genügt, soweit nicht ein anderer Wille anzunehmen ist, die telekommunikative Übermittlung und bei einem Vertrag der Briefwechsel.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.relaxedWriting",
+            "GermanLegalLean.BGB.Form.agreedForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.agreedWrittenCases"
+          ],
+          "caseIds": [
+            "F-AGREED-TELECOM",
+            "F-AGREED-LETTERS",
+            "F-AGREED-STRICT"
+          ],
+          "premises": [
+            "Erklärungen sind mittels Telekommunikation oder beim Vertrag im Briefwechsel übermittelt. Abweichender Wille wird gesondert ausgelegt."
+          ]
+        },
+        {
+          "id": "bgb.127.2.2.subsequent-written-documentation",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird eine solche Form gewählt, so kann nachträglich eine dem § 126 entsprechende Beurkundung verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.chosenWrittenRelaxation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.agreedWrittenCases",
+            "GermanLegalLean.BGB.Form.exportedBranchesWitnessed"
+          ],
+          "caseIds": [
+            "F-AGREED-TELECOM",
+            "F-AGREED-LETTERS"
+          ],
+          "premises": [
+            "Die erleichterte Form wurde tatsächlich gewählt. Das Verlangen wird als Befugnis ohne zusätzliche Nichtigkeitsfolge modelliert."
+          ]
+        },
+        {
+          "id": "bgb.127.3.1.electronic-relaxations",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auch eine andere als die in § 126a bestimmte elektronische Signatur und bei einem Vertrag der Austausch von Angebots- und Annahmeerklärung, die jeweils mit einer elektronischen Signatur versehen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.relaxedElectronic",
+            "GermanLegalLean.BGB.Form.agreedForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.agreedElectronicCases"
+          ],
+          "caseIds": [
+            "F-AGREED-SIGNED",
+            "F-AGREED-EXCHANGE",
+            "F-AGREED-EXCHANGE-UNSIGNED",
+            "F-AGREED-EXCHANGE-EXCLUDED"
+          ],
+          "premises": [
+            "Andere elektronische Signatur oder tatsächlicher Austausch jeweils signierter Erklärungen und kein entgegenstehender Wille."
+          ]
+        },
+        {
+          "id": "bgb.127.3.2.subsequent-electronic-or-written",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird eine solche Form gewählt, so kann nachträglich eine dem § 126a entsprechende elektronische Signierung oder, wenn diese einer der Parteien nicht möglich ist, eine dem § 126 entsprechende Beurkundung verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.chosenElectronicRelaxation",
+            "GermanLegalLean.BGB.Form.mayDemandElectronic",
+            "GermanLegalLean.BGB.Form.mayDemandWrittenSubstitute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.agreedElectronicCases",
+            "GermanLegalLean.BGB.Form.exportedBranchesWitnessed"
+          ],
+          "caseIds": [
+            "F-AGREED-SIGNED",
+            "F-AGREED-EXCHANGE"
+          ],
+          "premises": [
+            "Das Modell liest die Unmöglichkeit als Wechsel zur Beurkundungsalternative. Die tatsächliche Wahl der Form und Unmöglichkeit sind Fallbelege."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "127a",
+      "xmlDocumentId": "BJNR001950896BJNE011902377",
+      "sha256": "2b245232f83600887acde7270e6d26f7cc2975ac4b145e2e59906406e032948d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.127a.1.judicial-settlement-record",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die notarielle Beurkundung wird bei einem gerichtlichen Vergleich durch die Aufnahme der Erklärungen in ein nach den Vorschriften der Zivilprozessordnung errichtetes Protokoll ersetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.courtSettlementSubstitution",
+            "GermanLegalLean.BGB.Form.notarialForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.notarialCases"
+          ],
+          "caseIds": [
+            "F-JUDICIAL",
+            "F-JUDICIAL-DEFECT"
+          ],
+          "premises": [
+            "Gerichtlicher Vergleich, Aufnahme der Erklärungen und Einhaltung der einschlägigen ZPO-Protokollvorschriften sind getrennt festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "128",
+      "xmlDocumentId": "BJNR001950896BJNE012002377",
+      "sha256": "c25652ffd5c7145a604abc23a91b97f9f9d479a37e400f108c8336e0c5af1801",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.128.1.sequential-notarial-records",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist durch Gesetz notarielle Beurkundung eines Vertrags vorgeschrieben, so genügt es, wenn zunächst der Antrag und sodann die Annahme des Antrags von einem Notar beurkundet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.sequentialNotarization",
+            "GermanLegalLean.BGB.Form.notarialForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.notarialCases"
+          ],
+          "caseIds": [
+            "F-NOTARIAL-SEQUENCE",
+            "F-NOTARIAL-REVERSE"
+          ],
+          "premises": [
+            "Beurkundung und belegte Reihenfolge des Antrags und der Annahme. Der Vertragsschluss wird getrennt geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "129",
+      "xmlDocumentId": "BJNR001950896BJNE012104129",
+      "sha256": "3e28fcb2c7a1f5d283e2b0be764d1c481a3fed3e67791eacfb83adc4f9b7f0ae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.129.1.1.1.paper-authentication",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in schriftlicher Form abgefasst und die Unterschrift des Erklärenden von einem Notar beglaubigt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticatedPaperSignature",
+            "GermanLegalLean.BGB.Form.authenticationForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.authenticatingCases"
+          ],
+          "caseIds": [
+            "F-PUBLIC-PAPER",
+            "F-PUBLIC-PAPER-EXCLUDED"
+          ],
+          "premises": [
+            "Schriftliche Abfassung, notarielle Beglaubigung der Unterschrift und zugelassener Beglaubigungsweg werden belegt."
+          ]
+        },
+        {
+          "id": "bgb.129.1.1.2.qualified-electronic-authentication",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in elektronischer Form abgefasst und die qualifizierte elektronische Signatur des Erklärenden von einem Notar beglaubigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticatedQualifiedElectronic",
+            "GermanLegalLean.BGB.Form.authenticationForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.authenticatingCases",
+            "GermanLegalLean.BGB.Form.equivalentWrittenCases"
+          ],
+          "caseIds": [
+            "F-PUBLIC-QES",
+            "F-CERTIFIED-QES-WRITTEN"
+          ],
+          "premises": [
+            "Elektronische Abfassung und notarielle Beglaubigung der eigenen QES werden belegt."
+          ]
+        },
+        {
+          "id": "bgb.129.1.2.choice-restriction",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In dem Gesetz kann vorgesehen werden, dass eine Erklärung nur nach Satz 1 Nummer 1 oder nach Satz 1 Nummer 2 öffentlich beglaubigt werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticationForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.authenticatingCases"
+          ],
+          "caseIds": [
+            "F-PUBLIC-PAPER",
+            "F-PUBLIC-PAPER-EXCLUDED",
+            "F-PUBLIC-QES"
+          ],
+          "premises": [
+            "Die nach der anwendbaren Spezialnorm zulässigen Beglaubigungswege sind als Fallprämisse ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.129.2.1.certified-paper-mark",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wurde eine Erklärung in schriftlicher Form von dem Erklärenden mittels notariell beglaubigten Handzeichens unterzeichnet, so erfüllt die Erklärung auch die Anforderungen nach Absatz 1 Satz 1 Nummer 1.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticatedPaperMark",
+            "GermanLegalLean.BGB.Form.authenticationForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.authenticatingCases"
+          ],
+          "caseIds": [
+            "F-PUBLIC-MARK"
+          ],
+          "premises": [
+            "Schriftliche Abfassung und notarielle Beglaubigung des Handzeichens sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.129.3.1.certified-handwritten-electronic",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit einer notariell beglaubigten eigenhändigen elektronischen Namensunterschrift oder einem notariell beglaubigten eigenhändigen elektronischen Handzeichen versehen, so gilt sie als öffentlich beglaubigte Erklärung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticatedHandwrittenElectronic",
+            "GermanLegalLean.BGB.Form.authenticationForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.authenticatingCases",
+            "GermanLegalLean.BGB.Form.equivalentWrittenCases"
+          ],
+          "caseIds": [
+            "F-PUBLIC-HAND-ELECTRONIC",
+            "F-PUBLIC-NAME-ELECTRONIC",
+            "F-CERTIFIED-HAND-WRITTEN"
+          ],
+          "premises": [
+            "Einschlägiges elektronisches Dokument und jeweils beglaubigte eigenhändige elektronische Unterschrift oder eigenhändiges elektronisches Handzeichen sind getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.129.4.1.notarial-replacement",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die öffentliche Beglaubigung wird durch die notarielle Beurkundung ersetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Form.authenticationForm",
+            "GermanLegalLean.BGB.Form.notarialForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Form.authenticatingCases"
+          ],
+          "caseIds": [
+            "F-PUBLIC-REPLACED"
+          ],
+          "premises": [
+            "Notarielle Beurkundung oder ein nach §§ 127a, 128 anerkannter Weg ist belegt."
+          ]
+        }
+      ]
+    }
+  ]
+}

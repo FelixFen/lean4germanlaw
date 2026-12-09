@@ -1,0 +1,700 @@
+{
+  "schemaVersion": 1,
+  "id": "inheritance-avoidance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InheritanceAvoidance",
+  "limits": [
+    "Die Auswertung bindet Erbfall, Nachlass, Person, Bewertungszeit und Berufungsgrund an die vorangegangene Erbschaftsakte. Tatsächliche Annahme oder Ausschlagung werden aus deren gestützten Ereignissen mit gesondert geklärtem Umfang übernommen. § 1956 bezieht die ausgewählte ausgewiesene Annahmefiktion ein.",
+    "§§ 1950–1951 prüfen einen bezeichneten Erbteil oder zwei ausgewählte volle Erbteile. Vertragsmäßige Bindung, rechtliche Zuordnung zu den Erbteilen und gegebenenfalls rechtliche Gleichheit des Berufungsgrundes bleiben belegte Fallmerkmale. Anlage oder Anzahl von Urkunden bestimmt den Berufungsgrund nur in den dargestellten gesetzlichen Konstellationen.",
+    "§ 1952 verbindet zwei bezeichnete Erbfälle. Die Berufung des weiteren Erben und sein Anteil sind vorgelagerte Feststellungen. Der Ablauf wird unter vollständigen Kalenderdaten aus dem späteren der beiden Fristenden bestimmt.",
+    "Der kontrafaktische Nachrücker aus § 1953 wird als separat überprüfter Befund aufgenommen. Fiktions- und Rückwirkungsfolgen sowie tatsächliche Erklärung, gerichtliche Mitteilung und Einsicht sind eigenständige Befunde. Eine neue vollständige Nachlassverteilung wird dadurch nicht automatisch ausgeführt.",
+    "Relative Kalendergrenzen nach §§ 186–188 und 193 und Schutzwirkung nach §§ 206, 210, 211 werden als rechtlich bestimmte Eingaben übernommen. Die absolute Dreißigjahresgrenze ist separat und mit gesetzlich passendem Ausgangszeitpunkt belegt. Bei § 1956 wird dafür im Modell die erste Zeitmarke nach wirksam versäumter Frist als zu prüfender Ausgangspunkt verwendet.",
+    "Anfechtungsgrund, Berechtigung und Wirksamkeit der Bezugserklärung im Übrigen müssen gesondert festgestellt sein. Voraussetzungen der §§ 119 oder 123 sowie andere anfechtungsrechtliche Gründe werden hier nicht automatisch geprüft.",
+    "Die Formteile der Ausschlagungsprüfung werden für § 1955 wiederverwendet. Erforderliche Nachreichung des Vollmachtsnachweises wird hier gegen die relative Anfechtungsfrist geprüft. Die Dreißigjahresgrenze betrifft den Eingang der Anfechtungserklärung selbst."
+  ],
+  "sections": [
+    {
+      "paragraph": "1950",
+      "xmlDocumentId": "BJNR001950896BJNE190202377",
+      "sha256": "7e7fb49c9c3f2dc9afffcba8b426b8d3d3ed1cbd4262075dcf9a0f8751090efc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1950.1.no-partial-decision",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Annahme und die Ausschlagung können nicht auf einen Teil der Erbschaft beschränkt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.partialDeclaration",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.successorException",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.partialInvalid",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.sharesChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.successorShareExceptionChecked"
+          ],
+          "caseIds": [
+            "E1950-partial",
+            "E1950-successor-portion",
+            "E1950-successor-acceptance"
+          ],
+          "premises": [
+            "Erklärung und bereits identifizierter voller Erbteil sind gebunden. Die Ausnahme für einen Erben des Erben greift nur bei Ausschlagung hinsichtlich des eigenen Miterbenanteils am vererbten Ausschlagungsrecht."
+          ]
+        },
+        {
+          "id": "bgb.1950.2.partial-decision-invalid",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Annahme oder Ausschlagung eines Teils ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.partialInvalid",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.sharesChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.successorShareExceptionChecked"
+          ],
+          "caseIds": [
+            "E1950-partial",
+            "E1950-successor-portion",
+            "E1950-successor-acceptance"
+          ],
+          "premises": [
+            "Die unzulässige Beschränkung führt zur Unwirksamkeit der ausgewählten Annahme oder Ausschlagung. Sonstige Wirkungen werden nicht aus der bloßen eingetragenen Handlung übernommen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1951",
+      "xmlDocumentId": "BJNR001950896BJNE190302377",
+      "sha256": "9765983ef791bdc940ebb6ecfdc2dd108df357a4fd7d678bd8050da6604134c9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1951.1.1.different-grounds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer zu mehreren Erbteilen berufen ist, kann, wenn die Berufung auf verschiedenen Gründen beruht, den einen Erbteil annehmen und den anderen ausschlagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.pair",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.sameGround",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.sharesChecked"
+          ],
+          "caseIds": [
+            "E1951-different",
+            "E1951-other-parties-open"
+          ],
+          "premises": [
+            "Mehrere ganze Erbteile sind gesondert bezeichnet. Die Verschiedenheit ihres Berufungsgrundes ist rechtlich positiv beurteilt beziehungsweise die Gleichheit ausdrücklich ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.1951.2.1.same-ground-extension",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beruht die Berufung auf demselben Grund, so gilt die Annahme oder Ausschlagung des einen Erbteils auch für den anderen, selbst wenn der andere erst später anfällt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Link.decision",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.sameGround",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.sharesChecked"
+          ],
+          "caseIds": [
+            "E1951-two-wills",
+            "E1951-same-contract-parties",
+            "E1951-testators-permission"
+          ],
+          "premises": [
+            "Geprüfte Annahme oder Ausschlagung eines vollen Erbteils wirkt bei gleichem Berufungsgrund ohne abweichende Gestattung auch für den anderen. Sein gegebenenfalls späterer Anfall ist ein eigener Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.1951.2.2.same-ground-several-instruments",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Berufung beruht auf demselben Grund auch dann, wenn sie in verschiedenen Testamenten oder vertragsmäßig in verschiedenen zwischen denselben Personen geschlossenen Erbverträgen angeordnet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Source.documentedSameGround",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.sameGround",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.sharesChecked"
+          ],
+          "caseIds": [
+            "E1951-two-wills",
+            "E1951-same-contract-parties",
+            "E1951-other-parties-open"
+          ],
+          "premises": [
+            "Mehrere Testamente sowie mehrere vertragsmäßige Zuweisungen aus Erbverträgen derselben eindeutig bestimmten Personen werden als derselbe Berufungsgrund erfasst. Eine andere Parteienliste allein bestimmt den Grund noch nicht."
+          ]
+        },
+        {
+          "id": "bgb.1951.3.1.testator-permits-split",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Setzt der Erblasser einen Erben auf mehrere Erbteile ein, so kann er ihm durch Verfügung von Todes wegen gestatten, den einen Erbteil anzunehmen und den anderen auszuschlagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Source.appointed",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.splitPermission",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.shareRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.sharesChecked"
+          ],
+          "caseIds": [
+            "E1951-testators-permission",
+            "E1951-two-wills"
+          ],
+          "premises": [
+            "Beide Erbteile sind durch Verfügung eingesetzt. Die Gestattung des Erblassers muss gerade die beiden betrachteten Erbteile betreffen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1952",
+      "xmlDocumentId": "BJNR001950896BJNE190402377",
+      "sha256": "fc55a381e65e013ee691e5838f61b72d469cbc2e0254936df600f01779ff4dfc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1952.1.1.inheritable-renunciation-right",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht des Erben, die Erbschaft auszuschlagen, ist vererblich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.successor",
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.stillOpen",
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.inheritedRightChecked"
+          ],
+          "caseIds": [
+            "E1952-inherited",
+            "E1952-already-accepted",
+            "E1952-already-expired",
+            "E1952-secondary-end-open"
+          ],
+          "premises": [
+            "Das Ausschlagungsrecht muss beim Tod des zuerst Berufenen fortbestehen. Der weitere Erbfall und die Berufung der nachfolgenden Person im zweiten Nachlass sind gesondert nachgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.1952.2.1.deadline-minimum",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stirbt der Erbe vor dem Ablauf der Ausschlagungsfrist, so endigt die Frist nicht vor dem Ablauf der für die Erbschaft des Erben vorgeschriebenen Ausschlagungsfrist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.stillOpen",
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.secondaryEnd",
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.finalEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.inheritedRightChecked"
+          ],
+          "caseIds": [
+            "E1952-inherited",
+            "E1952-original-end-later",
+            "E1952-already-expired",
+            "E1952-secondary-end-open"
+          ],
+          "premises": [
+            "Vor Ablauf ist Tod des früher Berufenen belegt. Bei vollständigen Daten wird die spätere der rechtsgeprüften Ablaufgrenzen aus Erst- und Zweiterbfall verwendet. Die gesetzliche Untergrenze bleibt eigenständig sichtbar."
+          ]
+        },
+        {
+          "id": "bgb.1952.3.1.successor-share",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von mehreren Erben des Erben kann jeder den seinem Erbteil entsprechenden Teil der Erbschaft ausschlagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.InheritedRight.Facts.findings",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.successorException",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Shares.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.inheritedRightChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.successorShareExceptionChecked"
+          ],
+          "caseIds": [
+            "E1952-inherited",
+            "E1952-already-accepted",
+            "E1950-successor-portion",
+            "E1950-successor-acceptance"
+          ],
+          "premises": [
+            "Es gibt mehrere Erben des zuvor Berufenen. Die selbständige Ausschlagung betrifft nur den seinem Anteil im zweiten Nachlass entsprechenden Teil der ursprünglichen Erbschaft. Dieselbe Quote lässt eine beschränkte Annahme nicht zu."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1953",
+      "xmlDocumentId": "BJNR001950896BJNE190502377",
+      "sha256": "8a55aa9a8f54625b370bb55714fcca6d1c79eb581586b708050ace339eaa7e60",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1953.1.1.devolution-deemed-not-to-occur",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Erbschaft ausgeschlagen, so gilt der Anfall an den Ausschlagenden als nicht erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Link.decision",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Transfer.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.renunciationEffectsChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1953-transfer",
+            "E1953-successor-open",
+            "E1953-wrong-action"
+          ],
+          "premises": [
+            "Die tatsächliche Ausschlagung und die rechtliche Fiktion des nicht erfolgten Anfalls werden zeitlich getrennt im ausgewählten Berufungsgrund geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1953.2.1.heir-as-if-renouncer-predeceased",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Erbschaft fällt demjenigen an, welcher berufen sein würde, wenn der Ausschlagende zur Zeit des Erbfalls nicht gelebt hätte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Successor.qualified",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Transfer.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.renunciationEffectsChecked"
+          ],
+          "caseIds": [
+            "E1953-transfer",
+            "E1953-successor-open"
+          ],
+          "premises": [
+            "Nachrückende Person wäre nach vorweggenommener Prüfung berufen, wenn der Ausschlagende den Erbfall nicht erlebt hätte. Die kontrafaktische Erbenbestimmung ist ein gesonderter Befund."
+          ]
+        },
+        {
+          "id": "bgb.1953.2.1.effect-at-death",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Anfall gilt als mit dem Erbfall erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Successor.qualified",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Transfer.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.renunciationEffectsChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1953-transfer",
+            "E1953-notice",
+            "E1954-coercion"
+          ],
+          "premises": [
+            "Nachrücken aufgrund der Ausschlagung wird getrennt von der rechtlich angeordneten Wirkung zurück auf den Erbfallzeitpunkt dargestellt."
+          ]
+        },
+        {
+          "id": "bgb.1953.3.1.notify-successor",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Nachlassgericht soll die Ausschlagung demjenigen mitteilen, welchem die Erbschaft infolge der Ausschlagung angefallen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Transfer.Facts.findings",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Notice.delivered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.renunciationEffectsChecked"
+          ],
+          "caseIds": [
+            "E1953-transfer",
+            "E1953-notice",
+            "E1953-successor-open"
+          ],
+          "premises": [
+            "Adressat der Soll-Mitteilung ist der durch die Ausschlagung berufene Erbe. Tatsächliche gerichtliche Mitteilung ist ein unabhängiges Ereignis und keine Voraussetzung der Anfallsfiktion."
+          ]
+        },
+        {
+          "id": "bgb.1953.3.2.inspection-on-legal-interest",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es hat die Einsicht der Erklärung jedem zu gestatten, der ein rechtliches Interesse glaubhaft macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Inspection.eligible",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Transfer.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.renunciationEffectsChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1953-transfer",
+            "E1957-disclaimer-avoided"
+          ],
+          "premises": [
+            "Einsicht in die bezeichnete Erklärung setzt Glaubhaftmachung eines rechtlichen Interesses durch die interessierte Person voraus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1954",
+      "xmlDocumentId": "BJNR001950896BJNE190602377",
+      "sha256": "2582c4702af7313f8f764d87e6e36b09ee110a5f4f523af84c488a5c2d85bdbd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1954.1.1.six-weeks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Annahme oder die Ausschlagung anfechtbar, so kann die Anfechtung nur binnen sechs Wochen erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.period",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.expiredBy",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.eligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceClockChecked"
+          ],
+          "caseIds": [
+            "E1954-coercion",
+            "E1954-knowledge",
+            "E1954-expired-relative"
+          ],
+          "premises": [
+            "Die ausgewählte Annahme oder Ausschlagung ist anfechtbar. Reguläre Dauer beträgt bei geprüft fehlender Auslandsausnahme sechs Wochen."
+          ]
+        },
+        {
+          "id": "bgb.1954.2.1.coercion-ends-or-knowledge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt im Falle der Anfechtbarkeit wegen Drohung mit dem Zeitpunkt, in welchem die Zwangslage aufhört, in den übrigen Fällen mit dem Zeitpunkt, in welchem der Anfechtungsberechtigte von dem Anfechtungsgrund Kenntnis erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.trigger",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.start",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceClockChecked"
+          ],
+          "caseIds": [
+            "E1954-coercion",
+            "E1954-knowledge",
+            "E1954-expired-absolute"
+          ],
+          "premises": [
+            "Bei Drohung entscheidet das festgestellte Ende der Zwangslage. In anderen Fällen entscheidet die festgestellte Kenntnis vom Anfechtungsgrund."
+          ]
+        },
+        {
+          "id": "bgb.1954.2.2.suspension-reference",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf den Lauf der Frist finden die für die Verjährung geltenden Vorschriften der §§ 206, 210, 211 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.protection",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.finalEnd",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.expiredBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceClockChecked"
+          ],
+          "caseIds": [
+            "E1954-estate-protection",
+            "E1954-knowledge"
+          ],
+          "premises": [
+            "Die entsprechende Anwendung von §§ 206, 210 und 211 wird durch getrennte Fallbefunde und eine dazu rechtlich bestimmte Endgrenze abgebildet. Der reguläre Ablauf begrenzt die endgültige Frist nach unten."
+          ]
+        },
+        {
+          "id": "bgb.1954.3.1.six-months-abroad",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beträgt sechs Monate, wenn der Erblasser seinen letzten Wohnsitz nur im Ausland gehabt hat oder wenn sich der Erbe bei dem Beginn der Frist im Ausland aufhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.abroad",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.RelativeClock.period",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceClockChecked"
+          ],
+          "caseIds": [
+            "E1954-abroad",
+            "E1954-foreign-domicile",
+            "E1954-later-stay"
+          ],
+          "premises": [
+            "Ausschließlich ausländischer letzter Wohnsitz des Erblassers oder Aufenthalt des Erben im Ausland beim rechtlich festgestellten Fristbeginn tragen die Sechsmonatsfrist alternativ."
+          ]
+        },
+        {
+          "id": "bgb.1954.4.1.thirty-year-limit",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung ist ausgeschlossen, wenn seit der Annahme oder der Ausschlagung 30 Jahre verstrichen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.AbsoluteClock.boundary",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.AbsoluteClock.expiredBy",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.eligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceClockChecked",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.absoluteExpiryRefutes"
+          ],
+          "caseIds": [
+            "E1954-expired-absolute",
+            "E1954-anchor-open",
+            "E1954-outer-limit-uncertified"
+          ],
+          "premises": [
+            "Die rechtlich ermittelte Dreißigjahresgrenze muss zum Zeitpunkt der tatsächlich ausgewählten Annahme oder Ausschlagung passen. Die relative Frist bleibt eine eigenständige Voraussetzung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1955",
+      "xmlDocumentId": "BJNR001950896BJNE190702377",
+      "sha256": "1d88403a8d80b8e6b6a40389d8fa6b3878e1eaec378793e8e67276a2060333a7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1955.1.probate-court",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung der Annahme oder der Ausschlagung erfolgt durch Erklärung gegenüber dem Nachlassgericht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.form",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.eligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceFormChecked"
+          ],
+          "caseIds": [
+            "E1954-knowledge",
+            "E1955-court-negative",
+            "E1957-target-mismatch"
+          ],
+          "premises": [
+            "Die Anfechtung ist dem rechtlich zuständigen Nachlassgericht gegenüber tatsächlich und für den exakt bezeichneten Vorgang erklärt."
+          ]
+        },
+        {
+          "id": "bgb.1955.2.section-1945-form",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für die Erklärung gelten die Vorschriften des § 1945.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.form",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.proxy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceFormChecked"
+          ],
+          "caseIds": [
+            "E1954-knowledge",
+            "E1955-form-negative",
+            "E1955-proxy-later",
+            "E1955-proxy-expired"
+          ],
+          "premises": [
+            "Gerichtliche Niederschrift oder öffentliche Beglaubigung und gegebenenfalls öffentlich beglaubigte Vollmacht samt beigefügtem oder rechtzeitig nachgereichtem Nachweis werden gesondert geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1956",
+      "xmlDocumentId": "BJNR001950896BJNE190802377",
+      "sha256": "6248d433633732e92fe45a06285b2d503b083ba181d6446c45088757370acc8f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1956.1.avoidance-of-lapse",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Versäumung der Ausschlagungsfrist kann in gleicher Weise wie die Annahme angefochten werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Link.deemedAcceptance",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.original",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.originalTime",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1956-avoided-lapse",
+            "E1956-no-lapse-after-acceptance"
+          ],
+          "premises": [
+            "Eine aus der geprüften Fristversäumung folgende Annahmefiktion ist als Ausgangspunkt nachgewiesen. Die Zeit der Fiktion ist die im Modell gesondert geführte Ausgangszeit der Anfechtung dieser Versäumung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1957",
+      "xmlDocumentId": "BJNR001950896BJNE190902377",
+      "sha256": "6650dc9f9545ad122db0b817be5155ed290f196b494bdcd1062fa1e583947c48",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1957.1.1.avoidance-as-renunciation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anfechtung der Annahme gilt als Ausschlagung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.eligible",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1954-coercion",
+            "E1956-avoided-lapse",
+            "E1957-original-never-accepted"
+          ],
+          "premises": [
+            "Eine gültige Anfechtung der Annahme oder nach § 1956 gleichgestellten Versäumung erzeugt die Fiktion der Ausschlagung. Sie ist von tatsächlicher Ausschlagung und anschließender Wirkung auf den Anfall getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1957.1.1.avoidance-as-acceptance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Anfechtung der Ausschlagung gilt als Annahme.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Link.decision",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.eligible",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1957-disclaimer-avoided",
+            "E1957-notice",
+            "E1957-target-mismatch"
+          ],
+          "premises": [
+            "Der ausgewählte Ausgangsvorgang ist eine wirksame tatsächliche Ausschlagung. Die gültige Anfechtung führt zur Annahmefiktion als eigener Rechtsfolge."
+          ]
+        },
+        {
+          "id": "bgb.1957.2.1.notify-former-successor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Nachlassgericht soll die Anfechtung der Ausschlagung demjenigen mitteilen, welchem die Erbschaft infolge der Ausschlagung angefallen war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Notice.delivered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1957-disclaimer-avoided",
+            "E1957-notice",
+            "E1954-coercion"
+          ],
+          "premises": [
+            "Nachlassgericht soll dem ursprünglich infolge der Ausschlagung Berufenen deren Anfechtung mitteilen. Die gerichtliche Mitteilung wird als tatsächliches Ereignis gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1957.2.2.inspection-reference",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 1953 Abs. 3 Satz 2 findet Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.Inspection.eligible",
+            "GermanLegalLean.BGB.InheritanceAvoidance.Avoidance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAvoidance.avoidanceEffectsChecked"
+          ],
+          "caseIds": [
+            "E1957-disclaimer-avoided",
+            "E1957-notice"
+          ],
+          "premises": [
+            "Die Einsicht nach § 1953 Abs. 3 Satz 2 wird bei glaubhaft gemachtem rechtlichen Interesse entsprechend für die Ausschlagungsanfechtung ausgewertet."
+          ]
+        }
+      ]
+    }
+  ]
+}

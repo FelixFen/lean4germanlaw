@@ -1,0 +1,622 @@
+{
+  "schemaVersion": 1,
+  "id": "possession",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Possession",
+  "limits": [
+    "Das Paket behandelt benannte Sachen, Besitzlagen und Einzelereignisse. Eigentum, mittelbarer Besitz, Teil- und Mitbesitz, wiederholte Nachfolgeketten und weitere materiellrechtliche Anspruchsgrundlagen sind eigenständige Rechtsfragen.",
+    "Tatsächliche Gewalt, Einigung, Besitzdienerstellung und Erbfolge werden zeitbezogen festgestellt. Die Rollenprüfung unterscheidet selbständige Besitzstellung von ausschließlicher Ausübung für einen Besitzherrn.",
+    "Die Befugnisse aus §§ 859–860 werden ausschließlich als abstrakte Tatbestände und Rechtsfolgen ausgewertet. Zeitliche Merkmale wie sofort und auf frischer Tat stehen als rechtlich eingeordnete Fallinformationen zur Verfügung. Die konkrete Ausübungsmaßnahme ist nicht Gegenstand der Befugnisfeststellung.",
+    "Die Klageansprüche unterscheiden Grundvoraussetzungen vom Fortbestand nach § 864. Die rechtliche Untergrenze für das letzte Jahr vor der Beeinträchtigung und deren Einschluss sind Fallinformationen. Das gesetzliche Kalenderende nach § 864 wird mit dem vorhandenen Fristenmodell berechnet, wenn seine unveränderte Anwendung feststeht.",
+    "Für § 864 sind eine im Klageweg rechtlich wirksame Geltendmachung, mögliche verfahrensrechtliche Zeitregeln und die Rechtskraft eines Urteils eigenständige Feststellungen. Fehlende Klage- oder Urteilseinträge belegen erst bei ausgewiesener Vollständigkeit das Fehlen eines Ereignisses."
+  ],
+  "sections": [
+    {
+      "paragraph": "854",
+      "xmlDocumentId": "BJNR001950896BJNE088302377",
+      "sha256": "a395eb4190595aa98a7b758560e99e1788b0dbc1cbbf397117a612d4c5a48aef",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.854.1.1.actual-control",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitz einer Sache wird durch die Erlangung der tatsächlichen Gewalt über die Sache erworben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.controlAcquisitionRule",
+            "GermanLegalLean.BGB.Possession.controlAcquisitionWithServantRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.acquisitionAndServiceCases",
+            "GermanLegalLean.BGB.Possession.sameServantControlBlocksAcquisition"
+          ],
+          "caseIds": [
+            "BS-GEWALT",
+            "BS-GEWALT-OFFEN",
+            "BS-BESITZDIENER"
+          ],
+          "premises": [
+            "Die Erlangung der tatsächlichen Gewalt und eine ausschließliche Besitzdienerrolle sind eigenständige Feststellungen. Derselbe belegte Besitzdienervorgang sperrt die konkurrierende Erwerbszuordnung."
+          ]
+        },
+        {
+          "id": "bgb.854.2.1.agreement-and-capacity",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Einigung des bisherigen Besitzers und des Erwerbers genügt zum Erwerb, wenn der Erwerber in der Lage ist, die Gewalt über die Sache auszuüben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.agreementAcquisitionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.acquisitionAndServiceCases"
+          ],
+          "caseIds": [
+            "BS-EINIGUNG",
+            "BS-EINIGUNG-OHNE-MOEGLICHKEIT"
+          ],
+          "premises": [
+            "Bisheriger Besitz, konkrete Einigung, Fähigkeit zur Ausübung der tatsächlichen Gewalt und die Besitzrolle des Erwerbers werden fallbezogen bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "855",
+      "xmlDocumentId": "BJNR001950896BJNE088402377",
+      "sha256": "723d5b93123267bd57106542e073b48066be2e11aebbf158d95731045457992c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.855.1.possession-servant",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Übt jemand die tatsächliche Gewalt über eine Sache für einen anderen in dessen Haushalt oder Erwerbsgeschäft oder in einem ähnlichen Verhältnis aus, vermöge dessen er den sich auf die Sache beziehenden Weisungen des anderen Folge zu leisten hat, so ist nur der andere Besitzer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.ServantFacts.guard",
+            "GermanLegalLean.BGB.Possession.servantPossessionRule",
+            "GermanLegalLean.BGB.Possession.sameControlThroughServant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.acquisitionAndServiceCases",
+            "GermanLegalLean.BGB.Possession.sameServantControlBlocksAcquisition"
+          ],
+          "caseIds": [
+            "BS-BESITZDIENER",
+            "BS-BESITZDIENER-OFFEN"
+          ],
+          "premises": [
+            "Tatsächliche Gewalt für den anderen, Art des Verhältnisses und sachbezogene Weisungsabhängigkeit werden getrennt ermittelt. Die ausschließliche Zuordnung bezieht sich auf dieses Verhältnis."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "856",
+      "xmlDocumentId": "BJNR001950896BJNE088502377",
+      "sha256": "871c56cb1036cbad048a19f5e304115262c7d9346935607e10973c249dd436ce",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.856.1.1.relinquishment-or-loss",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitz wird dadurch beendigt, dass der Besitzer die tatsächliche Gewalt über die Sache aufgibt oder in anderer Weise verliert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.endOfPossessionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.cessationAndInheritanceCases",
+            "GermanLegalLean.BGB.Possession.temporaryObstacleDoesNotEndPossession"
+          ],
+          "caseIds": [
+            "BS-AUFGABE",
+            "BS-VERLUST",
+            "BS-VORUEBERGEHEND"
+          ],
+          "premises": [
+            "Bisheriger Besitz und Art der festgestellten Veränderung der tatsächlichen Gewalt sind Falltatsachen."
+          ]
+        },
+        {
+          "id": "bgb.856.2.1.temporary-obstacle",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch eine ihrer Natur nach vorübergehende Verhinderung in der Ausübung der Gewalt wird der Besitz nicht beendigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.temporaryImpedimentRule",
+            "GermanLegalLean.BGB.Possession.endOfPossessionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.cessationAndInheritanceCases",
+            "GermanLegalLean.BGB.Possession.temporaryObstacleDoesNotEndPossession"
+          ],
+          "caseIds": [
+            "BS-VORUEBERGEHEND"
+          ],
+          "premises": [
+            "Die Hinderung in der Ausübung der Gewalt ist ihrer Natur nach vorübergehend."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "857",
+      "xmlDocumentId": "BJNR001950896BJNE088602377",
+      "sha256": "7cb76d5eb483a320b378d965a1e7de5b65a0b04768853ae9e34e7690056e866e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.857.1.heir-possession",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitz geht auf den Erben über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.inheritedPossessionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.cessationAndInheritanceCases"
+          ],
+          "caseIds": [
+            "BS-ERBE",
+            "BS-ERBE-OFFEN"
+          ],
+          "premises": [
+            "Erbfall, Besitz des Erblassers bei Eintritt des Erbfalls und Erbenstellung werden festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "858",
+      "xmlDocumentId": "BJNR001950896BJNE088702377",
+      "sha256": "aebab1435810e513812ba270a9802aaf3096c799dc5957bb5d6479e31f521892",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.858.1.1.unauthorized-interference",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer dem Besitzer ohne dessen Willen den Besitz entzieht oder ihn im Besitz stört, handelt, sofern nicht das Gesetz die Entziehung oder die Störung gestattet, widerrechtlich (verbotene Eigenmacht).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.unauthorizedGuard",
+            "GermanLegalLean.BGB.Possession.unauthorizedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.statutoryPermissionBlocksUnauthorizedAct",
+            "GermanLegalLean.BGB.Possession.interferenceAndSuccessorCases"
+          ],
+          "caseIds": [
+            "BS-ENTZIEHUNG",
+            "BS-WILLE",
+            "BS-GESETZ-ERLAUBT",
+            "BS-ERLAUBNIS-OFFEN"
+          ],
+          "premises": [
+            "Bisheriger Besitz, Entziehung oder Störung, Wille und konkrete gesetzliche Gestattung werden gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.858.2.1.defective-possession",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der durch verbotene Eigenmacht erlangte Besitz ist fehlerhaft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.originalDefectGuard",
+            "GermanLegalLean.BGB.Possession.originalDefectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.interferenceAndSuccessorCases"
+          ],
+          "caseIds": [
+            "BS-ENTZIEHUNG"
+          ],
+          "premises": [
+            "Der Erwerb gerade durch diese verbotene Eigenmacht ist festgestellt. Die Fehlerhaftigkeit wird zu dem betroffenen Besitzer in Beziehung gesetzt."
+          ]
+        },
+        {
+          "id": "bgb.858.2.2.successor-deference",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Fehlerhaftigkeit muss der Nachfolger im Besitz gegen sich gelten lassen, wenn er Erbe des Besitzers ist oder die Fehlerhaftigkeit des Besitzes seines Vorgängers bei dem Erwerb kennt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.successorDefectGuard",
+            "GermanLegalLean.BGB.Possession.successorDefectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.successorWithoutHeirshipOrPriorKnowledge",
+            "GermanLegalLean.BGB.Possession.interferenceAndSuccessorCases"
+          ],
+          "caseIds": [
+            "BS-NACHFOLGE-KENNTNIS",
+            "BS-NACHFOLGE-ERBE",
+            "BS-NACHFOLGE-SPAETER-KENNTNIS"
+          ],
+          "premises": [
+            "Vorgängerbesitz, konkreter Besitzerwerb und Erbenstellung oder Kenntnis beim Erwerb sind getrennt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "859",
+      "xmlDocumentId": "BJNR001950896BJNE088802377",
+      "sha256": "255d24a9b8b44b4249c055f064f0d8300c6a9d6913f5f5644929d129bdf69f3b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.859.1.1.defensive-power",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besitzer darf sich verbotener Eigenmacht mit Gewalt erwehren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.PowerFacts.timing",
+            "GermanLegalLean.BGB.Possession.powerGuard",
+            "GermanLegalLean.BGB.Possession.powerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionPowerCases"
+          ],
+          "caseIds": [
+            "BS-BESITZWEHR",
+            "BS-BESITZWEHR-BEENDET"
+          ],
+          "premises": [
+            "Fortbestehender Besitz und andauernde verbotene Eigenmacht im konkret geprüften Zeitpunkt sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.859.2.1.movable-recovery",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird eine bewegliche Sache dem Besitzer mittels verbotener Eigenmacht weggenommen, so darf er sie dem auf frischer Tat betroffenen oder verfolgten Täter mit Gewalt wieder abnehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.powerGuard",
+            "GermanLegalLean.BGB.Possession.powerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionPowerCases"
+          ],
+          "caseIds": [
+            "BS-MOBIL-FRISCH",
+            "BS-MOBIL-FRISCH-FEHLT"
+          ],
+          "premises": [
+            "Bewegliche Sache, Besitzentziehung und rechtlich einschlägiges Betroffensein oder Verfolgtsein auf frischer Tat sind fallbezogen belegt."
+          ]
+        },
+        {
+          "id": "bgb.859.3.1.land-recovery",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird dem Besitzer eines Grundstücks der Besitz durch verbotene Eigenmacht entzogen, so darf er sofort nach der Entziehung sich des Besitzes durch Entsetzung des Täters wieder bemächtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.powerGuard",
+            "GermanLegalLean.BGB.Possession.powerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.noLandRecoveryAfterImmediatePhase",
+            "GermanLegalLean.BGB.Possession.possessionPowerCases"
+          ],
+          "caseIds": [
+            "BS-GRUNDSTUECK-SOFORT",
+            "BS-GRUNDSTUECK-OFFEN"
+          ],
+          "premises": [
+            "Verbotene Besitzentziehung am Grundstück und rechtliche Einordnung der geprüften Phase als sofort danach werden gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.859.4.1.successor-powers",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die gleichen Rechte stehen dem Besitzer gegen denjenigen zu, welcher nach § 858 Abs. 2 die Fehlerhaftigkeit des Besitzes gegen sich gelten lassen muss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.PowerFacts.base",
+            "GermanLegalLean.BGB.Possession.PowerFacts.timing",
+            "GermanLegalLean.BGB.Possession.powerGuard",
+            "GermanLegalLean.BGB.Possession.powerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionPowerCases"
+          ],
+          "caseIds": [
+            "BS-KEHR-NACHFOLGER",
+            "BS-NACHFOLGER-KEINE-FRISCHE-TAT"
+          ],
+          "premises": [
+            "Gegen den konkreten Nachfolger müssen relative Fehlerhaftigkeit und die Voraussetzungen der jeweils geprüften Befugnis gleichzeitig belegt sein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "860",
+      "xmlDocumentId": "BJNR001950896BJNE088902377",
+      "sha256": "558f72277d7a110b731d409febb78f0c713f87c93d5fd0b8bc9df7632583786a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.860.1.servant-powers",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Ausübung der dem Besitzer nach § 859 zustehenden Rechte ist auch derjenige befugt, welcher die tatsächliche Gewalt nach § 855 für den Besitzer ausübt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.servantPowerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionPowerCases"
+          ],
+          "caseIds": [
+            "BS-DIENER-BEFUGNIS",
+            "BS-DIENER-ANDERE-SACHE"
+          ],
+          "premises": [
+            "Die dem Besitzer zustehende Befugnis und einschlägige Besitzdienerstellung für dieselbe Sache werden geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "861",
+      "xmlDocumentId": "BJNR001950896BJNE089002377",
+      "sha256": "e7db9240f1d9d9952fe452338dfe1e2449b847ef1e56832c05d9b1a3a3b78a84",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.861.1.1.possession-restoration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Besitz durch verbotene Eigenmacht dem Besitzer entzogen, so kann dieser die Wiedereinräumung des Besitzes von demjenigen verlangen, welcher ihm gegenüber fehlerhaft besitzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.remedyBase",
+            "GermanLegalLean.BGB.Possession.remedyGround",
+            "GermanLegalLean.BGB.Possession.remedyOriginRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionProtectionCases"
+          ],
+          "caseIds": [
+            "BS-WIEDEREINRAEUMUNG",
+            "BS-WIEDER-GUTGLAEUBIGER"
+          ],
+          "premises": [
+            "Besitzentziehung, Bezug des fehlerhaften Besitzes zum Kläger und Besitzstellung des Anspruchsgegners werden geprüft."
+          ]
+        },
+        {
+          "id": "bgb.861.2.1.claimant-recent-defect",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch ist ausgeschlossen, wenn der entzogene Besitz dem gegenwärtigen Besitzer oder dessen Rechtsvorgänger gegenüber fehlerhaft war und in dem letzten Jahre vor der Entziehung erlangt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.precedingYearGuard",
+            "GermanLegalLean.BGB.Possession.recentDefectGuard",
+            "GermanLegalLean.BGB.Possession.priorDefectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.recentRelativeDefectBlocksRemedy",
+            "GermanLegalLean.BGB.Possession.possessionProtectionCases"
+          ],
+          "caseIds": [
+            "BS-861-VORFEHLER",
+            "BS-861-VORFEHLER-ALT",
+            "BS-861-VORFEHLER-GRENZE-OFFEN"
+          ],
+          "premises": [
+            "Eigene Fehlerhaftigkeit muss sich gerade auf den gegenwärtigen Besitzer oder dessen Rechtsvorgänger beziehen. Erwerbszeitpunkt sowie Untergrenze und deren Einschluss im letzten Jahr sind eigenständige Feststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "862",
+      "xmlDocumentId": "BJNR001950896BJNE089102377",
+      "sha256": "194add8ea4167f11170ce352ee112983632979d6c0fec36d8ad8580de8af2177",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.862.1.1.removal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Besitzer durch verbotene Eigenmacht im Besitz gestört, so kann er von dem Störer die Beseitigung der Störung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.remedyBase",
+            "GermanLegalLean.BGB.Possession.remedyGround",
+            "GermanLegalLean.BGB.Possession.remedyOriginRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionProtectionCases"
+          ],
+          "caseIds": [
+            "BS-STOERUNG",
+            "BS-STOERUNG-BEENDET"
+          ],
+          "premises": [
+            "Verbotene Besitzstörung und eine fortbestehende beseitigungsfähige Störung werden für den konkreten Gegner festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.862.1.2.injunction",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind weitere Störungen zu besorgen, so kann der Besitzer auf Unterlassung klagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.remedyBase",
+            "GermanLegalLean.BGB.Possession.remedyGround",
+            "GermanLegalLean.BGB.Possession.remedyOriginRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.possessionProtectionCases"
+          ],
+          "caseIds": [
+            "BS-STOERUNG",
+            "BS-STOERUNG-BEENDET",
+            "BS-STOERUNG-WIEDERHOLUNG-OFFEN"
+          ],
+          "premises": [
+            "Die konkrete Besorgnis weiterer Störungen wird unabhängig von der Fortdauer der ersten Störung bewertet."
+          ]
+        },
+        {
+          "id": "bgb.862.2.1.claimant-recent-defect",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch ist ausgeschlossen, wenn der Besitzer dem Störer oder dessen Rechtsvorgänger gegenüber fehlerhaft besitzt und der Besitz in dem letzten Jahre vor der Störung erlangt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.precedingYearGuard",
+            "GermanLegalLean.BGB.Possession.recentDefectGuard",
+            "GermanLegalLean.BGB.Possession.priorDefectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.recentRelativeDefectBlocksRemedy",
+            "GermanLegalLean.BGB.Possession.possessionProtectionCases"
+          ],
+          "caseIds": [
+            "BS-862-VORFEHLER",
+            "BS-STOERUNG"
+          ],
+          "premises": [
+            "Eigener Besitz ist relativ zum Störer oder dessen Rechtsvorgänger fehlerhaft. Die rechtlich maßgebliche Grenze des letzten Jahres vor der Störung wird vorgegeben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "863",
+      "xmlDocumentId": "BJNR001950896BJNE089202377",
+      "sha256": "43eb6329dd644fc55be38274f529a837ca59eff43a685cc9b0de236230569d17",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.863.1.restricted-objection",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegenüber den in den §§ 861, 862 bestimmten Ansprüchen kann ein Recht zum Besitz oder zur Vornahme der störenden Handlung nur zur Begründung der Behauptung geltend gemacht werden, dass die Entziehung oder die Störung des Besitzes nicht verbotene Eigenmacht sei.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.objectionScope",
+            "GermanLegalLean.BGB.Possession.independentRightExcludedRule",
+            "GermanLegalLean.BGB.Possession.objectionWithinScopeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.objectionCases"
+          ],
+          "caseIds": [
+            "BS-863-TITEL",
+            "BS-863-EIGENMACHT",
+            "BS-863-ZWECK-OFFEN"
+          ],
+          "premises": [
+            "Art und Zweck der konkreten Einwendung im Besitzschutzstreit werden festgestellt. Die Prüfungsfähigkeit des Vorbringens begründet keine materielle Berechtigung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "864",
+      "xmlDocumentId": "BJNR001950896BJNE089302377",
+      "sha256": "e0e5d63aea14dc0f5f7351eaea7c17178f8280d90f32412cb9a65609a50fc9ed",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.864.1.1.lapse-and-suit",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein nach den §§ 861, 862 begründeter Anspruch erlischt mit dem Ablauf eines Jahres nach der Verübung der verbotenen Eigenmacht, wenn nicht vorher der Anspruch im Wege der Klage geltend gemacht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.ExtinctionFacts.endDate",
+            "GermanLegalLean.BGB.Possession.timelySuitGuard",
+            "GermanLegalLean.BGB.Possession.extByYearRule",
+            "GermanLegalLean.BGB.Possession.timelySuitRule",
+            "GermanLegalLean.BGB.Possession.persistingClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.legalInvocationBlocksYearExpiry",
+            "GermanLegalLean.BGB.Possession.extinctionCases"
+          ],
+          "caseIds": [
+            "BS-JAHRESABLAUF",
+            "BS-LETZTER-TAG",
+            "BS-KLAGE-PUENKTLICH",
+            "BS-KLAGE-VERSPAETET",
+            "BS-NUR-MAHNUNG",
+            "BS-KLAGE-OFFEN",
+            "BS-URTEIL-TROTZ-KLAGE"
+          ],
+          "premises": [
+            "Das gesetzliche Kalenderjahr wird ab der Verübung berechnet. Rechtlich maßgebliche Fristgrenze und rechtlich maßgeblicher Zeitpunkt der Klagegeltendmachung werden fallbezogen belegt. Vollständigkeit des Klageverlaufs wird unabhängig von einzelnen Ereignissen festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.864.2.1.final-title-judgment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Erlöschen tritt auch dann ein, wenn nach der Verübung der verbotenen Eigenmacht durch rechtskräftiges Urteil festgestellt wird, dass dem Täter ein Recht an der Sache zusteht, vermöge dessen er die Herstellung eines seiner Handlungsweise entsprechenden Besitzstands verlangen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Possession.matchingJudgmentGuard",
+            "GermanLegalLean.BGB.Possession.extByJudgmentRule",
+            "GermanLegalLean.BGB.Possession.persistingClaimRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Possession.nonFinalJudgmentCannotExtinguish",
+            "GermanLegalLean.BGB.Possession.extinctionCases"
+          ],
+          "caseIds": [
+            "BS-URTEIL-QUALIFIZIERT",
+            "BS-URTEIL-ANDERER-BESITZSTAND",
+            "BS-URTEIL-NICHT-RECHTSKRAEFTIG",
+            "BS-URTEIL-VOR-EINGRIFF",
+            "BS-URTEIL-TROTZ-KLAGE"
+          ],
+          "premises": [
+            "Rechtskraft nach der Tat, Subjekt und Gegenstand der Feststellung sowie der von diesem Recht getragene entsprechende Besitzstand werden getrennt belegt."
+          ]
+        }
+      ]
+    }
+  ]
+}

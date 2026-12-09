@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "id": "representation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Representation",
+  "limits": [
+    "Jede Prüfung bezieht sich auf eine bezeichnete Willenserklärung, einen Vollmachtgeber, eine Vertretungsperson, einen betrachteten Dritten sowie eine ausgewählte Vollmacht oder Kundgebung. Abgabe, Empfang und Gesamtwirksamkeit eines Vertrags werden gesondert beurteilt.",
+    "Wirksamwerden der Vollmachtserklärungen und Empfangserklärungen einschließlich gesetzlicher Formsonderregeln werden aus geeignetem Fallbeleg oder einem Anschlussmodul übernommen. Normbedingungen des § 164 werden nur im geprüften Vertretungsausschnitt ausgewertet.",
+    "Rechtsverhältnis und Erlöschensgrund, Erwerb und Dauer der gesetzlichen Fortbestandsfiktion, Umfang der Kundgebung, Wirksamwerden der Anzeigen und Kraftloserklärung bleiben belegpflichtig. Die Modellzeitpunkte bezeichnen die jeweiligen rechtlich maßgeblichen Ereignisse.",
+    "Die Abgrenzung des § 169 in Bezug auf die §§ 729 und 730 im gepinnten Stand bleibt eine offene Auslegungsschnittstelle. Ein gesellschaftsrechtlicher Fortbestand folgt im Modell ausschließlich aus einer ausdrücklich belegten, konkret anwendbaren Fortbestandsgrundlage.",
+    "Die Rückgabepflicht, das Verfahren der Kraftloserklärung, Zurückweisung bei fehlender Urkunde sowie Genehmigung oder Haftung bei fehlender Vertretungsmacht werden nach §§ 174–179 gesondert beurteilt. Der §-173-Filter betrifft die dort ausdrücklich bezeichneten Fortdauerwege.",
+    "Die Fortdauer nach § 171 und § 172 wird von der Begründung der Außenmacht unterschieden. Beim Aufeinandertreffen mehrerer Kundgebungen oder verschiedener Vollmachten erfolgt die sachliche Zuordnung im Fall."
+  ],
+  "sections": [
+    {
+      "paragraph": "164",
+      "xmlDocumentId": "BJNR001950896BJNE015602377",
+      "sha256": "1d2f6426cd16f57c113a9e8d70327321d3354ca1b1821b90033837cd381408e1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.164.1.1.effect-for-principal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Willenserklärung, die jemand innerhalb der ihm zustehenden Vertretungsmacht im Namen des Vertretenen abgibt, wirkt unmittelbar für und gegen den Vertretenen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.directEffect",
+            "GermanLegalLean.BGB.Representation.directPower",
+            "GermanLegalLean.BGB.Representation.powerAt",
+            "GermanLegalLean.BGB.Representation.actBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.disclosureAndScopeCases",
+            "GermanLegalLean.BGB.Representation.deniedDisclosureBlocksDirectEffect"
+          ],
+          "caseIds": [
+            "REP-ACT-EXPRESS",
+            "REP-ACT-IMPLICIT",
+            "REP-POWER-OUT"
+          ],
+          "premises": [
+            "Die Abgabe der konkreten Erklärung, der Umfang der Vertretungsmacht und die Offenlegung des Handelns für den Vertretenen werden getrennt geprüft. Andere gesetzliche Verteidigungen, Wirksamkeitshindernisse und Vertragsschluss werden gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.164.1.2.express-or-apparent",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es macht keinen Unterschied, ob die Erklärung ausdrücklich im Namen des Vertretenen erfolgt oder ob die Umstände ergeben, dass sie in dessen Namen erfolgen soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.disclosedAgency",
+            "GermanLegalLean.BGB.Representation.directEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.disclosureAndScopeCases",
+            "GermanLegalLean.BGB.Representation.deniedDisclosureBlocksDirectEffect"
+          ],
+          "caseIds": [
+            "REP-ACT-EXPRESS",
+            "REP-ACT-IMPLICIT",
+            "REP-DISCLOSURE-OPEN",
+            "REP-ACT-HIDDEN"
+          ],
+          "premises": [
+            "Ausdrückliche Fremdnamigkeit und objektive Erkennbarkeit aus den Umständen sind alternative Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.164.2.1.undisclosed-agency",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Tritt der Wille, in fremdem Namen zu handeln, nicht erkennbar hervor, so kommt der Mangel des Willens, im eigenen Namen zu handeln, nicht in Betracht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.undisclosedDisregardsOwnIntent",
+            "GermanLegalLean.BGB.Representation.actBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.disclosureAndScopeCases",
+            "GermanLegalLean.BGB.Representation.deniedDisclosureBlocksDirectEffect"
+          ],
+          "caseIds": [
+            "REP-ACT-HIDDEN"
+          ],
+          "premises": [
+            "Die Fremdnamigkeit ist weder erklärt noch erkennbar. Fehlender Wille zur eigenen Erklärung ist festgestellt. Die Schlussfolgerung betrifft allein die Unbeachtlichkeit dieses Willensmangels."
+          ]
+        },
+        {
+          "id": "bgb.164.3.1.representative-receipt",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des Absatzes 1 finden entsprechende Anwendung, wenn eine gegenüber einem anderen abzugebende Willenserklärung dessen Vertreter gegenüber erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.representativeReceiptEffect",
+            "GermanLegalLean.BGB.Representation.receiptBranches",
+            "GermanLegalLean.BGB.Representation.powerAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.receiptAndMinorCases",
+            "GermanLegalLean.BGB.Representation.exportedFindingsWitnessed"
+          ],
+          "caseIds": [
+            "REP-RECEIVING-MINOR",
+            "REP-RECEIVING-OUT",
+            "REP-RECEIVING-OPEN"
+          ],
+          "premises": [
+            "Eine an den Vertretenen zu richtende Erklärung wurde gegenüber dessen Vertreter abgegeben. Tatsächlicher Empfang, sonstige Zugangsmerkmale und Empfangsvollmacht für diese Erklärung sind getrennt festzustellen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "165",
+      "xmlDocumentId": "BJNR001950896BJNE015702377",
+      "sha256": "939fad8e5947dc0133688ec9203eed778cfcabea991fbf6aaab48c8a013ad751",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.165.1.representative-limited-capacity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wirksamkeit einer von oder gegenüber einem Vertreter abgegebenen Willenserklärung wird nicht dadurch beeinträchtigt, dass der Vertreter in der Geschäftsfähigkeit beschränkt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.actingMinorNoImpairment",
+            "GermanLegalLean.BGB.Representation.receivingMinorNoImpairment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.receiptAndMinorCases",
+            "GermanLegalLean.BGB.Representation.exportedFindingsWitnessed"
+          ],
+          "caseIds": [
+            "REP-ACT-MINOR",
+            "REP-RECEIVING-MINOR"
+          ],
+          "premises": [
+            "Die Vertretung liegt im Abgabe- oder Empfangsausschnitt vor. Beschränkte Geschäftsfähigkeit wird als eigenes Merkmal beurteilt. Etwaige Geschäftsunfähigkeit oder andere Hindernisse sind gesondert zu prüfen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "166",
+      "xmlDocumentId": "BJNR001950896BJNE015802377",
+      "sha256": "5a769b01cdb7fc244e238f39fc58bb3535701a497e151ac731ed9cb2c08dd05e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.166.1.1.mental-attribution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die rechtlichen Folgen einer Willenserklärung durch Willensmängel oder durch die Kenntnis oder das Kennenmüssen gewisser Umstände beeinflusst werden, kommt nicht die Person des Vertretenen, sondern die des Vertreters in Betracht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.applyMentalAttribution",
+            "GermanLegalLean.BGB.Representation.mindBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.knowledgeAndInstructionCases"
+          ],
+          "caseIds": [
+            "REP-MIND-ORDINARY",
+            "REP-MIND-INSTRUCTED",
+            "REP-MIND-DILIGENCE"
+          ],
+          "premises": [
+            "Anknüpfung eines Willensmangels, einer Kenntnis oder des Kennenmüssens im maßgeblichen Sachrecht ist eine gesonderte Feststellung. Die Regel bestimmt den maßgeblichen Wissens- oder Erklärungsträger."
+          ]
+        },
+        {
+          "id": "bgb.166.2.1.instructions-principal-knowledge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat im Falle einer durch Rechtsgeschäft erteilten Vertretungsmacht (Vollmacht) der Vertreter nach bestimmten Weisungen des Vollmachtgebers gehandelt, so kann sich dieser in Ansehung solcher Umstände, die er selbst kannte, nicht auf die Unkenntnis des Vertreters berufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.actedByPrincipalInstructions",
+            "GermanLegalLean.BGB.Representation.principalKnowledgeBarsDefense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.knowledgeAndInstructionCases"
+          ],
+          "caseIds": [
+            "REP-MIND-INSTRUCTED",
+            "REP-MIND-ORDINARY",
+            "REP-MIND-OPEN",
+            "REP-MIND-LEGAL-AUTHORITY"
+          ],
+          "premises": [
+            "Rechtsgeschäftlich erteilte Vertretungsmacht, bestimmte und befolgte Weisungen sowie tatsächliche Kenntnis des Vollmachtgebers gerade der erheblichen Umstände sind eigene Belege."
+          ]
+        },
+        {
+          "id": "bgb.166.2.2.instructions-principal-diligence",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dasselbe gilt von Umständen, die der Vollmachtgeber kennen musste, sofern das Kennenmüssen der Kenntnis gleichsteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.actedByPrincipalInstructions",
+            "GermanLegalLean.BGB.Representation.principalDiligenceBarsDefense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.knowledgeAndInstructionCases"
+          ],
+          "caseIds": [
+            "REP-MIND-DILIGENCE",
+            "REP-MIND-DILIGENCE-DIFFERENT"
+          ],
+          "premises": [
+            "Hat der Vollmachtgeber die Umstände kennen müssen, wird die Berufung auf Vertreterunkenntnis nur bei der für diese Rechtsfolge belegten Gleichstellung gesperrt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "167",
+      "xmlDocumentId": "BJNR001950896BJNE015902377",
+      "sha256": "fca644920e1086eb97ee671f89ff2985c1ebfd3bc689be01447dc52f79fd3716",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.167.1.1.grant-and-addressee",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Erteilung der Vollmacht erfolgt durch Erklärung gegenüber dem zu Bevollmächtigenden oder dem Dritten, dem gegenüber die Vertretung stattfinden soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.principalDeclaration",
+            "GermanLegalLean.BGB.Representation.permissibleRecipient",
+            "GermanLegalLean.BGB.Representation.grantAt",
+            "GermanLegalLean.BGB.Representation.grantBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.grantAndRevocationCases"
+          ],
+          "caseIds": [
+            "REP-ACT-EXPRESS",
+            "REP-OUTER-GRANT",
+            "REP-GRANT-WRONG-THIRD"
+          ],
+          "premises": [
+            "Dem Vollmachtgeber zurechenbare Erklärung, richtige Adressatenrolle, genauer Umfang und erforderliches Wirksamwerden der Erteilung werden belegt."
+          ]
+        },
+        {
+          "id": "bgb.167.2.1.no-main-transaction-form",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Erklärung bedarf nicht der Form, welche für das Rechtsgeschäft bestimmt ist, auf das sich die Vollmacht bezieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.grantAt",
+            "GermanLegalLean.BGB.Representation.grantBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.grantAndRevocationCases"
+          ],
+          "caseIds": [
+            "REP-ACT-EXPRESS",
+            "REP-OUTER-GRANT"
+          ],
+          "premises": [
+            "Die Form des Hauptgeschäfts wird nicht in den Eingangstest der Vollmacht übernommen. Eigenständige Formanforderungen oder anerkannte Sonderfälle bleiben gesonderte Voraussetzungen für das Wirksamwerden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "168",
+      "xmlDocumentId": "BJNR001950896BJNE016002377",
+      "sha256": "ef420c7b994c1b6c156d581f488aff74b9da60bfe7c516abc384a15166c37f65",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.168.1.underlying-relationship",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Erlöschen der Vollmacht bestimmt sich nach dem ihrer Erteilung zugrunde liegenden Rechtsverhältnis.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.relationshipEnded",
+            "GermanLegalLean.BGB.Representation.extinct",
+            "GermanLegalLean.BGB.Representation.directPower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.grantAndRevocationCases"
+          ],
+          "caseIds": [
+            "REP-END-RELATIONSHIP",
+            "REP-OUTER-GRANT"
+          ],
+          "premises": [
+            "Der nach dem zugrunde liegenden Rechtsverhältnis maßgebliche Erlöschensgrund und Zeitpunkt werden als Fallbelege übernommen."
+          ]
+        },
+        {
+          "id": "bgb.168.2.revocability",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vollmacht ist auch bei dem Fortbestehen des Rechtsverhältnisses widerruflich, sofern sich nicht aus diesem ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.revocable",
+            "GermanLegalLean.BGB.Representation.revocationAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.grantAndRevocationCases"
+          ],
+          "caseIds": [
+            "REP-REVOKE-REPRESENTATIVE",
+            "REP-REVOKE-EXCLUDED",
+            "REP-REVOKE-LATE"
+          ],
+          "premises": [
+            "Die vorher erteilte Vollmacht ist grundsätzlich widerruflich. Ob sich im individuellen Grundverhältnis ein Ausschluss ergibt, wird gesondert ausgelegt."
+          ]
+        },
+        {
+          "id": "bgb.168.3.revocation-addressee",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Auf die Erklärung des Widerrufs findet die Vorschrift des § 167 Abs. 1 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.permissibleRecipient",
+            "GermanLegalLean.BGB.Representation.revocationAt",
+            "GermanLegalLean.BGB.Representation.extinct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.grantAndRevocationCases"
+          ],
+          "caseIds": [
+            "REP-REVOKE-REPRESENTATIVE",
+            "REP-REVOKE-THIRD",
+            "REP-REVOKE-WRONG-THIRD",
+            "REP-REVOKE-LATE"
+          ],
+          "premises": [
+            "Erklärung, Wirksamwerden und Zuordnung zum vorgesehenen Empfänger sind getrennt belegt. Der Zeitpunkt ist für die fragliche Vertretungshandlung maßgeblich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "169",
+      "xmlDocumentId": "BJNR001950896BJNE016102377",
+      "sha256": "26399d11463f295246ed8705d53d49fa5bfd6665c85648e8ab5dcfaab3168bb6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.169.1.statutory-continuation-exception",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit nach den §§ 674, 729 die erloschene Vollmacht eines Beauftragten oder eines geschäftsführenden Gesellschafters als fortbestehend gilt, wirkt sie nicht zugunsten eines Dritten, der bei der Vornahme eines Rechtsgeschäfts das Erlöschen kennt oder kennen muss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.fictionEstablished",
+            "GermanLegalLean.BGB.Representation.fictionalAuthorityForThird",
+            "GermanLegalLean.BGB.Representation.fictionBarredForThird"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.fictionalContinuationCases",
+            "GermanLegalLean.BGB.Representation.exportedFindingsWitnessed"
+          ],
+          "caseIds": [
+            "REP-FICTION",
+            "REP-FICTION-KNOWS",
+            "REP-FICTION-DILIGENCE",
+            "REP-FICTION-PARTNER-OPEN"
+          ],
+          "premises": [
+            "Die Fortbestandsgrundlage ist gesondert belegt. § 674 regelt die Auftragsfiktion. Der gepinnte § 729 regelt Auflösungsgründe, während § 730 Absatz 1 Satz 3 einen eng begrenzten Fortbestand regelt. Die Zuordnung für Gesellschafter bleibt eine offene Auslegungsfrage."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "170",
+      "xmlDocumentId": "BJNR001950896BJNE016202377",
+      "sha256": "71ab96197e4eef3004d04302175eb5039be50f7a2e9813969d9cd3b47c6a46e2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.170.1.third-party-grant-continuation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Vollmacht durch Erklärung gegenüber einem Dritten erteilt, so bleibt sie diesem gegenüber in Kraft, bis ihm das Erlöschen von dem Vollmachtgeber angezeigt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.thirdGrantAppearance",
+            "GermanLegalLean.BGB.Representation.continuingAppearance",
+            "GermanLegalLean.BGB.Representation.outwardPower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.outerGrantTimingAndKnowledgeCases",
+            "GermanLegalLean.BGB.Representation.exportedFindingsWitnessed"
+          ],
+          "caseIds": [
+            "REP-OUTER-GRANT",
+            "REP-OUTER-INDICATED",
+            "REP-OUTER-INDICATED-LATE",
+            "REP-OUTER-KNOWS",
+            "REP-OUTER-KNOWS-LATE"
+          ],
+          "premises": [
+            "Die Außenvollmacht wurde gerade gegenüber dem betrachteten Dritten erteilt. Anzeige durch den Vollmachtgeber, Zeitpunkt und Bezug zum konkreten Erlöschen werden gesondert belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "171",
+      "xmlDocumentId": "BJNR001950896BJNE016302377",
+      "sha256": "dd53c58a94c9338c06e2c16420eb40844752fcc3a78279e9b72e1197fe445cbc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.171.1.1.announcement-appearance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand durch besondere Mitteilung an einen Dritten oder durch öffentliche Bekanntmachung kundgegeben, dass er einen anderen bevollmächtigt habe, so ist dieser auf Grund der Kundgebung im ersteren Falle dem Dritten gegenüber, im letzteren Falle jedem Dritten gegenüber zur Vertretung befugt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.validNotice",
+            "GermanLegalLean.BGB.Representation.specialAppearance",
+            "GermanLegalLean.BGB.Representation.publicAppearance",
+            "GermanLegalLean.BGB.Representation.initialNoticePower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.announcementCases"
+          ],
+          "caseIds": [
+            "REP-SPECIAL-NOTICE",
+            "REP-PUBLIC-NOTICE",
+            "REP-SPECIAL-CONTINUES",
+            "REP-PUBLIC-CONTINUES"
+          ],
+          "premises": [
+            "Besondere Mitteilung an den betrachteten Dritten und öffentliche Bekanntmachung sind getrennte, zurechenbare Kundgebungen der gewählten Bevollmächtigung."
+          ]
+        },
+        {
+          "id": "bgb.171.2.1.same-mode-revocation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vertretungsmacht bleibt bestehen, bis die Kundgebung in derselben Weise, wie sie erfolgt ist, widerrufen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.effectiveCounterNotice",
+            "GermanLegalLean.BGB.Representation.continuingAppearance",
+            "GermanLegalLean.BGB.Representation.outwardPower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.announcementCases",
+            "GermanLegalLean.BGB.Representation.exportedFindingsWitnessed"
+          ],
+          "caseIds": [
+            "REP-SPECIAL-CONTINUES",
+            "REP-PUBLIC-CONTINUES",
+            "REP-NOTICE-END-OPEN",
+            "REP-NOTICE-WRONG-MODE",
+            "REP-NOTICE-SAME-MODE"
+          ],
+          "premises": [
+            "Widerruf, Bezug zur bezeichneten Kundgebung, Zurechnung und dieselbe Weise des Widerrufs sind eigenständige Fallbelege. § 173 wird für den Fortdauerweg geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "172",
+      "xmlDocumentId": "BJNR001950896BJNE016402377",
+      "sha256": "6c4d7169362d578a878f27fc75f092f003f10807dca51d1cc7d9c72aa49b89e7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.172.1.1.document-presentation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der besonderen Mitteilung einer Bevollmächtigung durch den Vollmachtgeber steht es gleich, wenn dieser dem Vertreter eine Vollmachtsurkunde ausgehändigt hat und der Vertreter sie dem Dritten vorlegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.presentedAuthorityDocument",
+            "GermanLegalLean.BGB.Representation.documentAppearance",
+            "GermanLegalLean.BGB.Representation.appearanceBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.documentCases"
+          ],
+          "caseIds": [
+            "REP-DOCUMENT",
+            "REP-DOCUMENT-NOT-PRESENTED",
+            "REP-DOCUMENT-OTHER"
+          ],
+          "premises": [
+            "Vollmachtsurkunde, Aushändigung durch den Vollmachtgeber und Vorlage derselben Urkunde an den betrachteten Dritten innerhalb der wirksamen Zeitgrenzen sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.172.2.1.return-or-invalidated",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vertretungsmacht bleibt bestehen, bis die Vollmachtsurkunde dem Vollmachtgeber zurückgegeben oder für kraftlos erklärt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.documentProtectionEnded",
+            "GermanLegalLean.BGB.Representation.documentAppearance",
+            "GermanLegalLean.BGB.Representation.continuingAppearance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.documentCases"
+          ],
+          "caseIds": [
+            "REP-DOCUMENT-CONTINUES",
+            "REP-DOCUMENT-RETURNED",
+            "REP-DOCUMENT-INVALID",
+            "REP-DOCUMENT-INVALID-LATE",
+            "REP-DOCUMENT-DILIGENCE"
+          ],
+          "premises": [
+            "Rückgabe gerade dieser Urkunde an den Vollmachtgeber und wirksame Kraftloserklärung sind eigenständige, zeitlich berichtete Ereignisse. Verfahrens- und Warteanforderungen des § 176 bleiben gesondert zu prüfen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "173",
+      "xmlDocumentId": "BJNR001950896BJNE016502377",
+      "sha256": "3a671e2db01405e25567a5d63cb0d3d7b4e05001dfce11abe600fc52e4825682",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.173.1.knowledge-and-diligence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 170, des § 171 Abs. 2 und des § 172 Abs. 2 finden keine Anwendung, wenn der Dritte das Erlöschen der Vertretungsmacht bei der Vornahme des Rechtsgeschäfts kennt oder kennen muss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Representation.badFaithAt",
+            "GermanLegalLean.BGB.Representation.continuingAppearance",
+            "GermanLegalLean.BGB.Representation.appearanceBarred",
+            "GermanLegalLean.BGB.Representation.outwardPower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Representation.diligenceBlocksAppearanceContinuation",
+            "GermanLegalLean.BGB.Representation.outerGrantTimingAndKnowledgeCases",
+            "GermanLegalLean.BGB.Representation.announcementCases",
+            "GermanLegalLean.BGB.Representation.documentCases",
+            "GermanLegalLean.BGB.Representation.exportedFindingsWitnessed"
+          ],
+          "caseIds": [
+            "REP-OUTER-KNOWS",
+            "REP-OUTER-KNOWS-LATE",
+            "REP-OUTER-DILIGENCE",
+            "REP-OUTER-KNOWLEDGE-OPEN",
+            "REP-PUBLIC-KNOWLEDGE",
+            "REP-DOCUMENT-DILIGENCE"
+          ],
+          "premises": [
+            "Kenntnis oder Kennenmüssen des betrachteten Dritten wird beim konkreten Geschäft festgestellt. Geprüft werden genau die Fortdauerwege nach §§ 170, 171 Absatz 2 und 172 Absatz 2. Die Sperre der Fiktion nach § 169 hat ihre eigene Grundlage."
+          ]
+        }
+      ]
+    }
+  ]
+}

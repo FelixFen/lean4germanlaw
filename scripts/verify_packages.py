@@ -1,0 +1,670 @@
+#!/usr/bin/env python3
+"""Bind additive BGB packages to archived text, Lean proofs and run results."""
+
+import argparse
+from collections import Counter, defaultdict
+from datetime import datetime, timedelta
+import gzip
+import json
+from pathlib import Path
+import re
+import sys
+from xml.etree import ElementTree as ET
+from zipfile import BadZipFile, ZipFile
+
+from bgb_inventory import load_inventory
+from fetch_sources import (MANIFEST, ROOT, matches_excerpt, normalized_text, read_bgb, section_digest, sections,
+                           sha256, snapshot, stand)
+
+
+PACKAGE_DIR = ROOT / "sources/packages"
+LEAN_NAME = r"GermanLegalLean(?:\.[A-Za-z_][A-Za-z0-9_']*)+"
+STATUS = ("modeled", "premise", "open")
+FINDING_STATUS = ("supported", "refuted", "open")
+ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
+
+
+def unique_object(fields):
+    value = dict(fields)
+    if len(value) != len(fields):
+        raise ValueError("Ein JSON-Objekt enthält einen doppelten Schlüssel.")
+    return value
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
+
+
+def nonempty_string(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def require_list(value, context):
+    if not isinstance(value, list):
+        raise ValueError(f"{context} muss eine Liste sein.")
+    return value
+
+
+def require_strings(value, context):
+    if not all(nonempty_string(item) for item in require_list(value, context)):
+        raise ValueError(f"{context} enthält einen ungültigen Textwert.")
+    return value
+
+
+def identifiers(value, context, pattern=r"[^\s]+"):
+    items = require_strings(value, context)
+    if any(not re.fullmatch(pattern, item) for item in items) or len(items) != len(set(items)):
+        raise ValueError(f"{context} enthält ungültige oder doppelte Kennungen.")
+    return set(items)
+
+
+def statement_location(section, statement):
+    return (section, statement["absatz"], statement["satz"], statement["nummer"],
+            statement.get("buchstabe"), statement.get("doppelbuchstabe"))
+
+
+def import_modules(package):
+    context = f"Lean-Module für {package['id']}"
+    extra = require_strings(package.get("proofModules", []), context)
+    return identifiers([package["leanModule"], *extra], context, LEAN_NAME)
+
+
+def verify_statement(statement, number, node, legacy, seen):
+    identity = statement["id"]
+    if not nonempty_string(identity) or re.search(r"\s", identity) or identity in seen:
+        raise ValueError(f"Doppelte oder ungültige Aussagekennung für § {number}.")
+    seen.add(identity)
+    _, paragraph, sentence, item, letter, subletter = statement_location(number, statement)
+    if paragraph is not None and not (isinstance(paragraph, str) and re.fullmatch(r"[1-9][0-9]*[a-z]?", paragraph)):
+        raise ValueError(f"Ungültige Absatzangabe für {identity}.")
+    if sentence is not None and (type(sentence) is not int or sentence < 1):
+        raise ValueError(f"Ungültige Satzangabe für {identity}.")
+    if item is not None and not (type(item) is int and item > 0 or
+            isinstance(item, str) and re.fullmatch(r"[1-9][0-9]*[a-z]", item)):
+        raise ValueError(f"Ungültige Nummernangabe für {identity}.")
+    if letter is not None and (item is None or not isinstance(letter, str) or not re.fullmatch(r"[a-z]", letter)):
+        raise ValueError(f"Ungültiger Buchstabe für {identity}.")
+    if subletter is not None and (letter is None or not isinstance(subletter, str) or not re.fullmatch(r"[a-z]{2}", subletter)):
+        raise ValueError(f"Ungültiger Doppelbuchstabe für {identity}.")
+    excerpt = statement["excerpt"]
+    if not nonempty_string(excerpt) or not matches_excerpt(node, statement):
+        raise ValueError(f"Quellausschnitt für {identity} fehlt im angegebenen Absatz beziehungsweise der Nummer.")
+    if identity in legacy:
+        old_number, old = legacy[identity]
+        if (statement_location(number, statement) != statement_location(old_number, old)
+                or not (excerpt in old["excerpt"] or old["excerpt"] in excerpt)):
+            raise ValueError(f"Die Wiederverwendung von {identity} weicht vom bisherigen Quellenanker ab.")
+    status = statement["status"]
+    if status not in STATUS:
+        raise ValueError(f"Unbekannter Modellierungsstatus für {identity}.")
+    rules = identifiers(statement["leanRules"], f"Lean-Regeln für {identity}", LEAN_NAME)
+    theorems = identifiers(statement["leanTheorems"], f"Lean-Nachweise für {identity}", LEAN_NAME)
+    cases = identifiers(statement["caseIds"], f"Fallzuordnungen für {identity}")
+    require_strings(statement["premises"], f"Fallprämissen für {identity}")
+    if status == "modeled" and not (rules and theorems and cases):
+        raise ValueError(f"Regel, Lean-Nachweis und ausführbarer Fall fehlen für {identity}.")
+
+
+def archived_package_source(record, extension, url_pattern):
+    identity = record["id"]
+    path = (ROOT / record["path"]).resolve()
+    timestamp = datetime.fromisoformat(record["retrievedAt"].replace("Z", "+00:00"))
+    if (not path.is_relative_to(ROOT / "sources/originals") or path.parent.name != identity
+            or path.suffix != extension or not re.fullmatch(url_pattern, record["url"])
+            or timestamp.utcoffset() != timedelta()):
+        raise ValueError(f"Archivpfad oder Abrufdaten für {identity} sind ungültig.")
+    if sha256(path.read_bytes()) != record["sha256"]:
+        raise ValueError(f"Abweichender Archivhash für {identity}.")
+    return path
+
+
+def verify_external_sources(package):
+    records = require_list(package.get("externalSources", []), f"Anschlussquellen für {package['id']}")
+    identifiers([record["id"] for record in records], f"Anschlussquellen für {package['id']}", r"[a-z0-9][a-z0-9-]*")
+    claims = {claim["id"] for claim in claims_of(package)}
+    for record in records:
+        identity = record["id"]
+        path = archived_package_source(record, ".zip", r"https://www\.gesetze-im-internet\.de/[a-z_0-9]+/xml\.zip")
+        if not all(nonempty_string(record[key]) for key in ("statute", "retrievalEvidence")):
+            raise ValueError(f"Gesetzesbezeichnung oder Abrufnachweis für {identity} fehlt.")
+        with ZipFile(path) as archive:
+            data = archive.read(record["xmlMember"])
+        if sha256(data) != record["xmlSha256"]:
+            raise ValueError(f"Abweichender XML-Hash für {identity}.")
+        root = ET.fromstring(data)
+        if (root.tag != "dokumente" or root.get("doknr") != record["documentId"]
+                or root.get("builddate") != record["providerBuildDate"] or stand(root) != record["providerStand"]
+                or record["status"] != "external-premise"
+                or not nonempty_string(record["temporalApplicability"])
+                or not nonempty_string(record["promulgationEvidence"])):
+            raise ValueError(f"Abweichende Fassungsangaben oder fehlende Prüfgrenze für {identity}.")
+        entries = require_list(record["sections"], f"Fundstellen für {identity}")
+        identifiers([entry["paragraph"] for entry in entries], f"Fundstellen für {identity}", r"[0-9]+[a-z]?")
+        available = sections(root)
+        for entry in entries:
+            node = available.get(entry["paragraph"])
+            linked = identifiers(entry["usedBy"], f"Aussagen für {identity} § {entry['paragraph']}")
+            if (node is None or node.get("doknr") != entry["xmlDocumentId"] or section_digest(node) != entry["sha256"]
+                    or not nonempty_string(entry["pinpoint"]) or not linked or not linked <= claims):
+                raise ValueError(f"Quellenanker für {identity} § {entry['paragraph']} weicht ab.")
+        if not entries:
+            raise ValueError(f"Für {identity} fehlen zugeordnete Fundstellen.")
+
+
+def verify_interpretive_sources(package):
+    context = f"Auslegungsquellen für {package['id']}"
+    records = require_list(package.get("interpretiveSources", []), context)
+    identifiers([entry["id"] for entry in records], context, r"[a-z0-9][a-z0-9-]*")
+    claims = {claim["id"] for claim in claims_of(package)}
+    for entry in records:
+        identity = entry["id"]
+        archived_package_source(entry, ".pdf", r"https://dserver\.bundestag\.de/[a-z0-9/]+\.pdf")
+        datetime.fromisoformat(entry["issuedAt"])
+        locations = require_list(entry["locations"], f"Fundstellen für {identity}")
+        if (entry["type"] != "legislative-material" or entry["normativeTemporalApplicability"] is not None
+                or not nonempty_string(entry["title"]) or not locations):
+            raise ValueError(f"Quellenrolle oder Fundstellen für {identity} sind ungültig.")
+        for item in locations:
+            linked = identifiers(item["usedBy"], f"Aussagen für {identity}")
+            if not linked or not linked <= claims or not all(nonempty_string(item[key]) for key in ("pages", "context")):
+                raise ValueError(f"Fehlender Fundstellenbezug für {identity}.")
+
+
+def verify_cross_references(package, archived_sources):
+    context = f"Archivierte Anschlussquellen für {package['id']}"
+    references = require_list(package.get("crossReferences", []), context)
+    identifiers([reference["sourceId"] for reference in references], context, r"[a-z0-9][a-z0-9-]*")
+    claims = {claim["id"] for claim in claims_of(package)}
+    for reference in references:
+        identity = reference["sourceId"]
+        source = archived_sources.get(identity)
+        download = archived_sources.get(reference["originalDownloadSourceId"])
+        if (source is None or download is None or download.get("snapshotSourceId") != identity
+                or source["law"] != download["law"] or not nonempty_string(reference["temporalApplicability"])
+                or (source["path"], source["sha256"], source["providerBuildDate"], source["providerStand"])
+                != (reference["xmlPath"], reference["xmlSha256"], reference["providerBuildDate"], reference["providerStand"])
+                or (download["url"], download["retrievedAt"]) != (reference["url"], reference["retrievedAt"])):
+            raise ValueError(f"Abweichender Archiv- oder Abrufbezug für {identity}.")
+        data = (ROOT / source["path"]).read_bytes()
+        archive = ROOT / download["path"]
+        with ZipFile(archive) as original:
+            if (sha256(archive.read_bytes()) != download["sha256"] or sha256(data) != source["sha256"]
+                    or original.read(f'{source["providerDocumentId"]}.xml') != data):
+                raise ValueError(f"XML und ursprünglicher ZIP-Abruf weichen für {identity} voneinander ab.")
+        root = ET.fromstring(data)
+        if (root.tag != "dokumente" or root.get("doknr") != source["providerDocumentId"]
+                or root.get("builddate") != source["providerBuildDate"] or stand(root) != source["providerStand"]):
+            raise ValueError(f"Abweichende Fassungsangaben für {identity}.")
+        nodes = {node.attrib["doknr"]: node for node in root.findall("norm")}
+        provisions = require_list(reference["provisions"], f"Fundstellen für {identity}")
+        citations = require_strings([entry["citation"] for entry in provisions], f"Fundstellen für {identity}")
+        if not citations or len(citations) != len(set(citations)):
+            raise ValueError(f"Fehlende oder doppelte Fundstellen für {identity}.")
+        for entry in provisions:
+            node = nodes.get(entry["xmlDocumentId"])
+            linked = identifiers(entry["usedBy"], f"Bezüge zu {entry['citation']}")
+            if node is None or not linked or not linked <= claims or entry["status"] != "external-premise":
+                raise ValueError(f"Fehlende Fundstellen- oder Prämissenzuordnung zu {entry['citation']}.")
+            article = node.findtext("metadaten/gliederungseinheit/gliederungsbez")
+            provision = node.findtext("metadaten/enbez") or article
+            body = node.find("textdaten/text")
+            if (entry["law"] != source["law"] or (entry["article"], entry["provision"]) != (article, provision)
+                    or entry["sha256"] != section_digest(node) or body is None
+                    or not nonempty_string(entry["excerpt"]) or entry["excerpt"] not in normalized_text(body)):
+                raise ValueError(f"Abweichender Fundstellenanker für {entry['citation']}.")
+
+
+def load_packages():
+    source, _, rows, bound_sections, _ = load_inventory()
+    archived_sources = {item["id"]: item for item in read_json(MANIFEST)["sources"]}
+    nodes = sections(snapshot(source))
+    legacy = {claim["id"]: (number, claim) for number, (_, entry) in bound_sections.items()
+              for claim in entry["statements"]}
+    normative = {row.paragraphKey for row in rows if row.sourceStatus == "text"}
+    packages, seen = [], set()
+    for path in sorted(PACKAGE_DIR.glob("*.json")):
+        package = read_json(path)
+        if (type(package["schemaVersion"]) is not int or package["schemaVersion"] != 1
+                or package["id"] != path.stem or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", path.stem)):
+            raise ValueError(f"Ungültiges Schema oder Paketkennung in {path.name}.")
+        if package["normSet"] != source["id"]:
+            raise ValueError(f"Abweichender Normenstand in {path.name}.")
+        for module in import_modules(package):
+            module_path = ROOT.joinpath(*module.split(".")).with_suffix(".lean")
+            if not module_path.is_file():
+                raise ValueError(f"Lean-Modul {module} für {path.stem} fehlt.")
+        require_strings(package["limits"], f"Modellgrenzen für {path.stem}")
+        paragraph_ids = set()
+        for section in require_list(package["sections"], f"Paragraphen für {path.stem}"):
+            number = section["paragraph"]
+            if number not in normative or number in paragraph_ids:
+                raise ValueError(f"Doppelter oder fehlender Paragraph mit Normtext in {path.name}.")
+            paragraph_ids.add(number)
+            node = nodes[number]
+            if section["xmlDocumentId"] != node.get("doknr") or section["sha256"] != section_digest(node):
+                raise ValueError(f"XML-Dokumentkennung oder Abschnittshash für § {number} weicht ab.")
+            claims = require_list(section["statements"], f"Aussagen § {number}")
+            if type(section["inventoryComplete"]) is not bool or not claims:
+                raise ValueError(f"Ungültiger Inventurstatus oder fehlende Aussagen für § {number}.")
+            for statement in claims:
+                verify_statement(statement, number, node, legacy, seen)
+        if not paragraph_ids:
+            raise ValueError(f"{path.name} enthält keine Paragraphen.")
+        verify_external_sources(package)
+        verify_interpretive_sources(package)
+        verify_cross_references(package, archived_sources)
+        packages.append(package)
+    if not packages:
+        raise ValueError("Es sind keine Normpakete im Quellenarchiv eingetragen.")
+    return source, rows, bound_sections, legacy, packages
+
+
+def claims_of(package):
+    return (claim for section in package["sections"] for claim in section["statements"])
+
+
+def audit_names(packages):
+    rules, theorems = set(), set()
+    for package in packages:
+        for claim in claims_of(package):
+            rules.update(claim["leanRules"])
+            theorems.update(claim["leanTheorems"])
+    return rules, theorems
+
+
+def write_audit(modules, rules, theorems, axiom_names, output):
+    lines = [*(f"import {name}" for name in sorted(modules)), "",
+             "set_option pp.fullNames true",
+             "private def gllRule {α : Sort u} (_ : α) : Unit := ()",
+             "private def gllProof {p : Prop} (_ : p) : Unit := ()", "",
+             *(f"#check gllRule (@{name})" for name in sorted(rules)),
+             *(f"#check gllProof (@{name})" for name in sorted(theorems)),
+             *(f"#print axioms {name}" for name in sorted(axiom_names)), ""]
+    output.write_text("\n".join(lines), encoding="utf-8")
+
+
+def prepare_audit(packages, output):
+    rules, theorems = audit_names(packages)
+    modules = {name for package in packages for name in import_modules(package)}
+    write_audit(modules, rules, theorems, rules | theorems, output)
+
+
+def prepare_audit_shards(packages, output):
+    # Keep compilation units bounded even when many packages share audited definitions.
+    packages_per_group = 8
+    names_per_file = 256
+    seen_rules, seen_theorems, seen_axioms = set(), set(), set()
+    output.mkdir()
+    file_number = 0
+    for start in range(0, len(packages), packages_per_group):
+        group = packages[start:start + packages_per_group]
+        rules, theorems = audit_names(group)
+        modules = {name for package in group for name in import_modules(package)}
+        rules -= seen_rules
+        theorems -= seen_theorems
+        names = sorted(rules | theorems)
+        for offset in range(0, len(names), names_per_file):
+            part = set(names[offset:offset + names_per_file])
+            write_audit(modules, rules & part, theorems & part, part - seen_axioms,
+                        output / f"Part{file_number:04d}.lean")
+            seen_axioms.update(part)
+            file_number += 1
+        seen_rules.update(rules)
+        seen_theorems.update(theorems)
+
+
+def verify_audit(packages, audit_path):
+    rules, theorems = audit_names(packages)
+    audit = audit_path.read_text(encoding="utf-8")
+    rule_checks = re.findall(rf"^gllRule\s+@?({LEAN_NAME})\s+: Unit$", audit, re.M)
+    proofs = re.findall(rf"^gllProof\s+@?({LEAN_NAME})\s+: Unit$", audit, re.M)
+    axiom_lines = re.findall(
+        rf"^'({LEAN_NAME})' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$", audit, re.M)
+    if sorted(rule_checks) != sorted(rules) or sorted(proofs) != sorted(theorems):
+        raise ValueError("Regel- oder Prop-Nachweise im Lean-Audit weichen von den Paketangaben ab.")
+    if sorted(name for name, _ in axiom_lines) != sorted(rules | theorems):
+        raise ValueError("Axiomnachweise im Lean-Audit weichen von den Paketangaben ab.")
+    axioms = {name: sorted(item.strip() for item in used.split(",") if item.strip())
+              for name, used in sorted(axiom_lines)}
+    for name, used in axioms.items():
+        if set(used) - ALLOWED_AXIOMS:
+            raise ValueError(f"Unzulässige Axiome bei {name}.")
+    return {"ruleNames": sorted(rules), "proofNames": sorted(theorems), "axiomDependencies": axioms}
+
+
+def known_sources(values, known, context):
+    sources = set(require_strings(values, context))
+    if missing := sources - known:
+        raise ValueError(f"Unbekannte Quellenkennungen in {context}: {', '.join(sorted(missing))}.")
+    return sources
+
+
+def check_witnesses(values, known, context):
+    cited = set()
+    for item in require_list(values, context):
+        if isinstance(item, dict) and "sources" in item:
+            cited.update(known_sources(item["sources"], known, context))
+    return cited
+
+
+def verify_runtime(packages, source, legacy, path):
+    runtime = read_json(path)
+    if type(runtime["schemaVersion"]) is not int or runtime["schemaVersion"] != 1 or runtime["normSet"] != source["id"]:
+        raise ValueError("Normenstand oder Schema im Paketlauf weicht von der Quelle ab.")
+    profile = runtime.get("profile")
+    if profile is not None and not nonempty_string(profile):
+        raise ValueError("Ungültiges Auslegungsprofil im Paketlauf.")
+    run_list = require_list(runtime["packages"], "Pakete im Laufbericht")
+    runs = {run["id"]: run for run in run_list}
+    if len(runs) != len(run_list) or runs.keys() != {package["id"] for package in packages}:
+        raise ValueError("Paketkennungen im Laufbericht weichen von den Quellenpaketen ab.")
+    known = set(legacy) | {claim["id"] for package in packages for claim in claims_of(package)}
+    for package in packages:
+        package_id = package["id"]
+        run = runs[package_id]
+        if not nonempty_string(run["title"]):
+            raise ValueError(f"Titel im Laufbericht für {package_id} fehlt.")
+        case_links, annotated = {}, []
+        for case in require_list(run["cases"], f"Fälle für {package_id}"):
+            case_id = case["id"]
+            identifiers([case_id], f"Fallkennung in {package_id}")
+            if case_id in case_links or not nonempty_string(case["description"]):
+                raise ValueError(f"Doppelte Fallkennung oder fehlende Beschreibung für {case_id}.")
+            if "asOf" not in case:
+                raise ValueError(f"Fehlender Bewertungszeitpunkt für {case_id}.")
+            require_list(case["issues"], f"Hinweise im Fall {case_id}")
+            cited = check_witnesses(case["premises"], known, f"Prämissen im Fall {case_id}")
+            supported = set()
+            for finding in require_list(case["findings"], f"Feststellungen im Fall {case_id}"):
+                context = f"Feststellung {finding['id']} in {case_id}"
+                refs = known_sources(finding["sources"], known, context)
+                if finding["status"] not in FINDING_STATUS or not all(
+                        field in finding for field in ("subject", "outcome", "eventAt")):
+                    raise ValueError(f"Ungültiges Format für {context}.")
+                for field in ("witness", "refutedBy", "gaps"):
+                    cited.update(check_witnesses(finding[field], known, context))
+                cited.update(refs)
+                if finding["status"] == "supported":
+                    supported.update(refs)
+            case_links[case_id] = cited, supported
+            annotated.append(dict(case, normSet=source["id"], profile=profile, sourceIds=sorted(cited)))
+        for claim in claims_of(package):
+            identity, case_ids = claim["id"], claim["caseIds"]
+            if any(case_id not in case_links or identity not in case_links[case_id][0] for case_id in case_ids):
+                raise ValueError(f"Ein angegebener Fallbezug für {identity} fehlt im Laufbericht.")
+            if claim["status"] == "modeled" and not any(identity in case_links[case_id][1] for case_id in case_ids):
+                raise ValueError(f"Für {identity} fehlt ein Fall mit gestützter Feststellung.")
+        runs[package_id] = dict(run, profile=profile, cases=annotated)
+    return runs
+
+
+def locations_for(source, entries):
+    result = {}
+    for section in entries:
+        for claim in section["statements"]:
+            result[claim["id"]] = {
+                "id": claim["id"],
+                "sourceId": source["id"],
+                "sourcePath": source["path"],
+                "xmlDocumentId": section["xmlDocumentId"],
+                "paragraph": section["paragraph"],
+                "absatz": claim["absatz"],
+                "satz": claim["satz"],
+                "nummer": claim["nummer"],
+                "buchstabe": claim.get("buchstabe"),
+                "doppelbuchstabe": claim.get("doppelbuchstabe"),
+                "excerpt": claim["excerpt"],
+            }
+    return result
+
+
+def make_report(source, rows, bound, packages, audit, runs):
+    legacy_rules = {number for number, (_, item) in bound.items()
+                    if any(claim["formalizationLinks"]["rules"] for claim in item["statements"])}
+    package_sections = [section for package in packages for section in package["sections"]]
+    modeled = {section["paragraph"] for section in package_sections
+               if any(claim["status"] == "modeled" for claim in section["statements"])}
+    complete_inventories = {section["paragraph"] for section in package_sections if section["inventoryComplete"]}
+    complete_models = {section["paragraph"] for section in package_sections if section["inventoryComplete"]
+                       and all(claim["status"] == "modeled" for claim in section["statements"])}
+    text_rows = [row for row in rows if row.sourceStatus == "text"]
+    text_count = len(text_rows)
+    covered = legacy_rules | modeled
+    packages_by_paragraph = defaultdict(list)
+    for package in packages:
+        for section in package["sections"]:
+            packages_by_paragraph[section["paragraph"]].append(package["id"])
+    paragraph_coverage = [{
+        "paragraph": row.paragraphKey, "book": row.book, "xmlDocumentId": row.xmlId, "title": row.title,
+        "linkedRules": row.paragraphKey in covered,
+        "legacyRuleBindings": row.paragraphKey in legacy_rules,
+        "packageInventoryComplete": row.paragraphKey in complete_inventories,
+        "allInventoriedPackageStatementsModeled": row.paragraphKey in complete_models,
+        "packages": packages_by_paragraph.get(row.paragraphKey, []),
+    } for row in text_rows]
+    books = []
+    for heading in (row for row in rows if row.kind == "book"):
+        paragraphs = {row.paragraphKey for row in text_rows if row.book == heading.book}
+        books.append({
+            "book": heading.book, "title": heading.title,
+            "paragraphsWithSourceText": len(paragraphs),
+            "paragraphsWithAnyLinkedRules": len(paragraphs & covered),
+            "paragraphsWithoutLinkedRules": len(paragraphs - covered),
+        })
+    status_counts = Counter(claim["status"] for package in packages for claim in claims_of(package))
+    locations = locations_for(source, [*(entry for _, entry in bound.values()), *package_sections])
+    reported_packages = []
+    for package in packages:
+        run = runs[package["id"]]
+        case_theorems = defaultdict(set)
+        for claim in claims_of(package):
+            for case_id in claim["caseIds"]:
+                case_theorems[case_id].update(claim["leanTheorems"])
+        cases = [dict(case, sourceLocations=[locations[identity] for identity in case["sourceIds"]],
+                      relatedAuditedTheorems=sorted(case_theorems[case["id"]])) for case in run["cases"]]
+        reported_packages.append(dict(package, title=run["title"], profile=run["profile"], cases=cases))
+    return {
+        "schemaVersion": 1,
+        "normSet": source["id"],
+        "sourceSha256": source["sha256"],
+        "scope": "Quellen- und modellgebundene Nachweise je registrierter Aussage",
+        "summary": {
+            "paragraphsWithSourceText": text_count,
+            "legacyParagraphsWithDirectRules": len(legacy_rules),
+            "paragraphsWithModeledPackageStatements": len(modeled),
+            "paragraphsWithDeclaredCompleteInventories": len(complete_inventories),
+            "paragraphsWithModeledCompleteInventories": len(complete_models),
+            "paragraphsWithAnyLinkedRules": len(covered),
+            "paragraphsWithoutLinkedRules": text_count - len(covered),
+            "packageStatementsByStatus": {status: status_counts[status] for status in STATUS},
+            "executedCases": sum(len(run["cases"]) for run in runs.values()),
+        },
+        "books": books,
+        "paragraphCoverage": paragraph_coverage,
+        "audit": audit,
+        "packages": reported_packages,
+    }
+
+
+def md_cell(value):
+    return " ".join(str(value).split()).replace("|", "\\|")
+
+
+def report_index(report, case_archive):
+    packages = []
+    for package in report["packages"]:
+        cases = []
+        for case in package["cases"]:
+            counts = Counter(finding["status"] for finding in case["findings"])
+            cases.append({
+                "id": case["id"], "description": case["description"], "asOf": case["asOf"],
+                "normSet": case["normSet"], "profile": case["profile"],
+                "sourceIds": case["sourceIds"],
+                "relatedAuditedTheorems": case["relatedAuditedTheorems"],
+                "findingCounts": {status: counts[status] for status in FINDING_STATUS},
+            })
+        packages.append(dict(package, cases=cases))
+    return dict(report, schemaVersion=2, fullReportArchive=case_archive.name, packages=packages)
+
+
+def json_report(report):
+    return json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n"
+
+
+def markdown(report, json_path, case_archive=None):
+    summary, audit = report["summary"], report["audit"]
+    counts = summary["packageStatementsByStatus"]
+    links = f"[Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht]({json_path.name})"
+    if case_archive:
+        links += f" · [Vollständige Fallbelege als JSON-Archiv]({case_archive.name})"
+    lines = [
+        "# Modellierungsstand der BGB-Normpakete", "",
+        f"Die Quellenprüfung bindet jede Paketaussage an `{report['normSet']}` und an ihren "
+        "Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die "
+        "fachlich zugeordneten Sätze des Wortlauts. " + links, "",
+        f"{summary['paragraphsWithAnyLinkedRules']} der {summary['paragraphsWithSourceText']} "
+        "Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. "
+        f"{summary['legacyParagraphsWithDirectRules']} sind im bisherigen MVP nachgewiesen. Die Normpakete "
+        f"enthalten {counts['modeled']} modellierte Aussagen. Der Prämissenstatus ist {counts['premise']} "
+        f"Aussagen zugeordnet. Offen sind {counts['open']}. Für {summary['paragraphsWithDeclaredCompleteInventories']} "
+        "Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei "
+        f"{summary['paragraphsWithModeledCompleteInventories']} Paragraphen alle inventarisierten Aussagen "
+        "im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. "
+        "Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist "
+        "die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.", "",
+        f"Lean prüfte {len(audit['proofNames'])} Beweisterme und {len(audit['ruleNames'])} "
+        f"Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus "
+        f"{summary['executedCases']} ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten "
+        "Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt "
+        "der jeweilige Satz in Lean.", "",
+        "| Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |",
+        "|---|---:|---:|---:|",
+    ]
+    for book in report["books"]:
+        lines.append(f"| {book['book']} · {md_cell(book['title'])} | {book['paragraphsWithSourceText']} "
+                     f"| {book['paragraphsWithAnyLinkedRules']} | {book['paragraphsWithoutLinkedRules']} |")
+    lines.append("")
+    for package in report["packages"]:
+        module_path = package["leanModule"].replace(".", "/") + ".lean"
+        lines += [f"## {package['title']}", "",
+                  f"[Quellenzuordnung](../sources/packages/{package['id']}.json) · [Lean-Modul](../{module_path})", "",
+                  "| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |",
+                  "|---|---:|---:|---:|---|"]
+        for section in package["sections"]:
+            counts = Counter(claim["status"] for claim in section["statements"])
+            complete = "als vollständig ausgewiesen" if section["inventoryComplete"] else "Teilinventar"
+            lines.append(f"| § {section['paragraph']} | {counts['modeled']} | {counts['premise']} | {counts['open']} | {complete} |")
+        if package["limits"]:
+            lines += ["", "### Modellgrenzen", "", *(f"- {limit}" for limit in package["limits"])]
+        if package.get("externalSources") or package.get("crossReferences"):
+            lines += ["", "### Gelesene Quellen für externe Prämissen", ""]
+            for entry in package.get("externalSources", []):
+                locators = ", ".join(f"§ {item['paragraph']} ({item['pinpoint']})" for item in entry["sections"])
+                lines.append(f"- {entry['statute']} {locators}. [Archiv](../{entry['path']}) · [Gesetze im Internet]({entry['url']})")
+            for entry in package.get("crossReferences", []):
+                locators = ", ".join(item["citation"] for item in entry["provisions"])
+                lines.append(f"- {locators}. [Archiv](../{entry['xmlPath']}) · [Gesetze im Internet]({entry['url']})")
+        if package.get("interpretiveSources"):
+            lines += ["", "### Gesetzgebungsmaterial zur Auslegung", ""]
+            for entry in package["interpretiveSources"]:
+                pages = ", ".join(dict.fromkeys(item["pages"] for item in entry["locations"]))
+                lines.append(f"- {entry['title']}, S. {pages}. [Archiv](../{entry['path']}) · [Bundestag]({entry['url']})")
+        lines += ["", "| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |",
+                  "|---|---|---|---:|---:|"]
+        for case in package["cases"]:
+            counts = Counter(finding["status"] for finding in case["findings"])
+            outcomes = dict.fromkeys(md_cell(finding["outcome"]) for finding in case["findings"]
+                                     if finding["status"] == "supported")
+            displayed = " · ".join(outcomes) or "—"
+            lines.append(f"| `{md_cell(case['id'])}` | {md_cell(case['description'])} | "
+                         f"{displayed} | {counts['refuted']} | {counts['open']} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def compare_candidate(source, packages, candidate):
+    data = candidate.read_bytes()
+    root = read_bgb(data)
+    labels = [node.findtext("metadaten/enbez", "") for node in root.findall("norm")]
+    if any(count > 1 for label, count in Counter(labels).items() if label.startswith("§ ")):
+        raise ValueError("Das Kandidaten-XML enthält einer Nummer mehrfach zugeordnete Paragraphen.")
+    indexed = sections(root)
+    scope, changed = set(), []
+    for package in packages:
+        for section in package["sections"]:
+            number = section["paragraph"]
+            scope.add(number)
+            node = indexed.get(number)
+            parts = []
+            if node is None:
+                parts.append("individualParagraphMissing")
+            else:
+                if section_digest(node) != section["sha256"]:
+                    parts.append("textOrMarkupOrNotes")
+                if node.get("doknr") != section["xmlDocumentId"]:
+                    parts.append("documentLocator")
+            if parts:
+                claims = section["statements"]
+                changed.append({
+                    "paragraph": number, "package": package["id"],
+                    "status": "review_required", "changedParts": parts,
+                    "affectedStatements": [claim["id"] for claim in claims],
+                    **{key: sorted({value for claim in claims for value in claim[key]})
+                       for key in ("leanRules", "leanTheorems", "caseIds")},
+                })
+    return {
+        "baseline": source["id"],
+        "candidate": {"xmlSha256": sha256(data), "providerBuildDate": root.get("builddate"),
+                      "providerStand": stand(root)},
+        "scopeParagraphCount": len(scope), "changes": changed,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    prepare = commands.add_parser("prepare-audit")
+    prepare.add_argument("output", type=Path)
+    shards = commands.add_parser("prepare-audit-shards")
+    shards.add_argument("output", type=Path)
+    verify = commands.add_parser("verify")
+    for field in ("audit", "runtime", "json", "markdown"):
+        verify.add_argument(field, type=Path)
+    verify.add_argument("--case-archive", type=Path,
+                        help="Vollständigen JSON-Bericht als reproduzierbares gzip-Archiv ausgeben")
+    compare = commands.add_parser("compare", help="Auswirkungsprüfung für entpacktes BGB-XML")
+    compare.add_argument("candidate", type=Path)
+    args = parser.parse_args()
+    try:
+        source, rows, bound, legacy, packages = load_packages()
+        if args.command == "prepare-audit":
+            prepare_audit(packages, args.output)
+        elif args.command == "prepare-audit-shards":
+            prepare_audit_shards(packages, args.output)
+        elif args.command == "compare":
+            print(json.dumps(compare_candidate(source, packages, args.candidate), ensure_ascii=False, indent=2))
+        else:
+            audit = verify_audit(packages, args.audit)
+            runs = verify_runtime(packages, source, legacy, args.runtime)
+            report = make_report(source, rows, bound, packages, audit, runs)
+            output = report
+            if args.case_archive:
+                if args.case_archive.resolve() in {args.json.resolve(), args.markdown.resolve()}:
+                    raise ValueError("Für das Fallarchiv einen anderen Ausgabepfad verwenden.")
+                with args.case_archive.open("wb") as target, gzip.GzipFile(
+                    filename="", mode="wb", fileobj=target, mtime=0
+                ) as archive:
+                    archive.write(json_report(report).encode("utf-8"))
+                output = report_index(report, args.case_archive)
+            args.json.write_text(json_report(output), encoding="utf-8")
+            args.markdown.write_text(markdown(report, args.json, args.case_archive), encoding="utf-8")
+            print(f"{len(packages)} BGB-Normpakete mit {len(audit['proofNames'])} Lean-Nachweisen und "
+                  f"{report['summary']['executedCases']} ausgeführten Fällen geprüft.")
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, BadZipFile) as error:
+        print(str(error), file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

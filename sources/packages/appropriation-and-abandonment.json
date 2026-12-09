@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "id": "appropriation-and-abandonment",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AppropriationAndAbandonment",
+  "limits": [
+    "Das Paket behandelt konkrete Rechtsgegenstände und zeitlich bestimmte Besitz-, Eigentums- und Verfolgungsvorgänge. § 958 verknüpft die belegte Eigenbesitznahme mit einer festgestellten oder anhand der zugeordneten Regel hergeleiteten Herrenlosigkeit. Die Analogie auf Tiere nach § 90a, ein anderweitig rechtlich festgestellter Besitzerwerb und weiterer Rechtsverlust vor der Besitzergreifung sind gesonderte Beurteilungen.",
+    "Eintritt und Zulässigkeit der Besitzergreifung sind getrennt. Nur ausdrücklich verneinte Sperren ermöglichen ein gestütztes Ergebnis nach § 958 Abs. 1. Artenschutz, Jagdrecht und weitere Verbots- oder Rechtequellen bleiben über den bezeichneten konkreten Feststellungstyp angebunden. Fundrecht und nachfolgende Regeln sind eigenständige Module.",
+    "§ 959 verwendet einen ausdrücklich belegten Verzichtswillen des Eigentümers im Zeitpunkt der Besitzaufgabe. Das Besitzpaket liefert Aufgabe oder Verlust der tatsächlichen Gewalt. Einzelheiten des mittelbaren Besitzes und Wirksamkeit der Verfügung werden hier nicht selbständig ermittelt.",
+    "§§ 960 und 961 unterscheiden natürliche Freiheit, Tiergarten und Privatgewässer, Wiedererlangung der Freiheit, Rückkehrgewohnheit und Schwarmabgang. Die Einstufungen zum Wildtier, gezähmten Tier und geschlossenen Privatgewässer gehen als Fallfeststellungen ein.",
+    "Unverzüglichkeit ist eine rechtlich bewertete Eingabe. Ein feststehender Grenzzeitpunkt markiert im Modell bei ausgebliebener unverzüglicher Verfolgung das Verlustereignis. Vor diesem Zeitpunkt folgt daraus noch kein anerkanntes Verlustereignis. Begonnene und später aufgegebene Verfolgung haben eigene Zeiten. Aussagen zu zwischenzeitlicher Wiedererlangung oder anderem zwischenzeitlichem Eigentumswechsel erfordern zusätzliche Feststellungen. Bei belegter Aufgabe der begonnenen Verfolgung bleibt der genaue frühere Verlustzeitpunkt offen, solange sich die Unverzüglichkeit des Beginns nicht feststellen lässt. Herrenlosigkeit ist in diesem Auszugsvorgang spätestens bei Aufgabe gestützt.",
+    "§ 962 ermittelt aufgrund der konkreten Verfolgung zwei eng umrissene Befugnisse und einen eigenständigen Ersatzanspruch. Maßgeblicher Fremdbezug, Belegung der Wohnung, Zweck der Maßnahme und Schaden werden getrennt geprüft. Andere Eingriffsrechte, allgemeine Ersatzgrundlagen und Schadenshöhe bleiben eigenständige Rechtsfragen.",
+    "Bei § 963 kann eine belegte Eigentumsposition auch dann gestützt sein, wenn die Quote wegen einer offenen Verfolgung noch nicht bestimmt werden kann. Voraussetzung bleibt die Mehrpersonenvoraussetzung der Vereinigung. Ausgezogene Schwärme werden nach individueller Kennung gezählt. § 964 verknüpft vier Rechtswirkungen für Eigentum und sonstige Rechte am Altbesatz beziehungsweise am hinzugekommenen Schwarm mit dem konkreten Einzug."
+  ],
+  "sections": [
+    {
+      "paragraph": "958",
+      "xmlDocumentId": "BJNR001950896BJNE099002377",
+      "sha256": "e2ca1947cf1f60e92567658748b5ca10218cd728fd949096acfc770bab0dcaed",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.958.1.1.appropriation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine herrenlose bewegliche Sache in Eigenbesitz nimmt, erwirbt das Eigentum an der Sache.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.appropriationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.appropriationRequiresSeparatePrerequisites",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.abandonmentAndTimingChecked",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.swarmAppropriationUsesOwnershipStatus"
+          ],
+          "caseIds": [
+            "V-958-CHAIN",
+            "V-958-SWARM",
+            "V-958-OPEN",
+            "V-958-FOREIGN-POSSESSION",
+            "V-959-LOST"
+          ],
+          "premises": [
+            "Bewegliche Sache oder im konkreten Fall entsprechende Anwendung auf das Tier, Herrenlosigkeit bei der Besitzergreifung und Erwerb von Eigenbesitz. Fortdauer der zuvor hergeleiteten Herrenlosigkeit bis zu diesem Ereignis ist gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.958.2.1.statutory-prohibition",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Eigentum wird nicht erworben, wenn die Aneignung gesetzlich verboten ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.appropriationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.appropriationRequiresSeparatePrerequisites"
+          ],
+          "caseIds": [
+            "V-958-BAN",
+            "V-958-OPEN"
+          ],
+          "premises": [
+            "Ein gesetzliches Aneignungsverbot muss bezogen auf die konkret geprüfte Besitzergreifung rechtlich festgestellt sein. Der positive Test verwendet eine synthetische Fallprämisse."
+          ]
+        },
+        {
+          "id": "bgb.958.2.1.another-appropriation-right",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn durch die Besitzergreifung das Aneignungsrecht eines anderen verletzt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.appropriationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.appropriationRequiresSeparatePrerequisites"
+          ],
+          "caseIds": [
+            "V-958-THIRD-RIGHT",
+            "V-958-WRONG-THIRD-RIGHT",
+            "V-958-SINGLE-RIGHT-CLEARED"
+          ],
+          "premises": [
+            "Das besondere Recht, sein anderes Rechtssubjekt, Sache und Verletzung bei Besitzergreifung sind zugeordnet. Die Verneinung einer einzelnen Verletzung genügt bei unvollständiger Prüfung anderer Rechte nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "959",
+      "xmlDocumentId": "BJNR001950896BJNE099102377",
+      "sha256": "658c9e328cc70275dc840393c2b4c995227e7bf2150d353076cf99077d7940f7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.959.1.abandonment-of-title",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine bewegliche Sache wird herrenlos, wenn der Eigentümer in der Absicht, auf das Eigentum zu verzichten, den Besitz der Sache aufgibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.abandonRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.supportedAbandonmentUsesRenunciation",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.abandonmentAndTimingChecked"
+          ],
+          "caseIds": [
+            "V-958-CHAIN",
+            "V-959-LOST",
+            "V-959-NO-INTENT"
+          ],
+          "premises": [
+            "Besitzaufgabe durch den bisherigen Eigentümer. Der Verzichtswille besteht im Zeitpunkt der Aufgabe. Rechtliche Voraussetzungen der Aufgabe bleiben eigenständige Fallfeststellungen. § 856 liefert den Besitzbezug."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "960",
+      "xmlDocumentId": "BJNR001950896BJNE099202377",
+      "sha256": "00641d0e7c2affce615cc456883eadd5973154ed88b9be8a65e14797da8e0103",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.960.1.1.wild-in-freedom",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wilde Tiere sind herrenlos, solange sie sich in der Freiheit befinden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.wildResidenceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.wildHabitatAndTamedHabitChecked"
+          ],
+          "caseIds": [
+            "V-960-FREE",
+            "V-960-ZOO"
+          ],
+          "premises": [
+            "Das Tier ist wild und befindet sich in natürlicher Freiheit außerhalb eines konkret zu prüfenden Falles des § 960 Abs. 2."
+          ]
+        },
+        {
+          "id": "bgb.960.1.2.wild-in-enclosure",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wilde Tiere in Tiergärten und Fische in Teichen oder anderen geschlossenen Privatgewässern sind nicht herrenlos.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.wildResidenceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.wildHabitatAndTamedHabitChecked"
+          ],
+          "caseIds": [
+            "V-960-ZOO",
+            "V-960-FISH"
+          ],
+          "premises": [
+            "Die konkrete Haltung des Wildtiers im Tiergarten oder die Zuordnung eines Fischs zum rechtlich einschlägigen Privatgewässer ist belegt. Ein bestimmter Eigentümer folgt aus der Abgrenzung allein nicht."
+          ]
+        },
+        {
+          "id": "bgb.960.2.1.escaped-wild-animal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erlangt ein gefangenes wildes Tier die Freiheit wieder, so wird es herrenlos, wenn nicht der Eigentümer das Tier unverzüglich verfolgt oder wenn er die Verfolgung aufgibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.escapedWildRules",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitRetained"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitStopsOwnershipLossOnlyWithinItsTimes"
+          ],
+          "caseIds": [
+            "V-960-PURSUED",
+            "V-960-NOT-PURSUED",
+            "V-960-PURSUIT-OPEN",
+            "V-960-PURSUIT-GIVEN-UP"
+          ],
+          "premises": [
+            "Wiedererlangte Freiheit, zuständiger Eigentümer und zeitlicher Verlauf konkret festgestellt. Das Modell prüft unmittelbare Verfolgung nach dokumentierter rechtlicher Bewertung und spätere Aufgabe als eigenen Rechtsverlustgrund."
+          ]
+        },
+        {
+          "id": "bgb.960.3.1.loss-of-return-habit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein gezähmtes Tier wird herrenlos, wenn es die Gewohnheit ablegt, an den ihm bestimmten Ort zurückzukehren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.tamedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.wildHabitatAndTamedHabitChecked"
+          ],
+          "caseIds": [
+            "V-960-HABIT-ENDED",
+            "V-960-HABIT-STILL"
+          ],
+          "premises": [
+            "Gezähmtes Tier, bestimmter Rückkehrort und Abstellen der Gewohnheit festgestellt. Einzelnes Ausbleiben belegt die Aufgabe der Gewohnheit für sich genommen nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "961",
+      "xmlDocumentId": "BJNR001950896BJNE099302377",
+      "sha256": "33b2f3613b60db5a88fde01cc8ec27f173cfcd1082b5b2d89be8e16a5badda78",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.961.1.departure-of-swarm",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zieht ein Bienenschwarm aus, so wird er herrenlos, wenn nicht der Eigentümer ihn unverzüglich verfolgt oder wenn der Eigentümer die Verfolgung aufgibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.swarmExitRules",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitRetained"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitStopsOwnershipLossOnlyWithinItsTimes",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.swarmAppropriationUsesOwnershipStatus",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.provedAbandonmentDoesNotRequireInitialTimeliness"
+          ],
+          "caseIds": [
+            "V-958-SWARM",
+            "V-961-PURSUED",
+            "V-961-PROMPT-WINDOW",
+            "V-961-NOT-PURSUED",
+            "V-961-PURSUIT-GIVEN-UP",
+            "V-961-ABANDONMENT-WITH-TIMING-OPEN"
+          ],
+          "premises": [
+            "Bezeichneter Schwarm ist ausgezogen. Eigentum, rechtlich maßgeblicher Verfolgungsbeginn oder ausgebliebene unverzügliche Verfolgung, spätere Aufgabe und die relevanten Zeiten sind getrennte Feststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "962",
+      "xmlDocumentId": "BJNR001950896BJNE099402377",
+      "sha256": "ad7892bfd62520a908fd5f304a48cfa26966becebf03ad5338de8c086fa872e2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.962.1.pursuit-on-foreign-land",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eigentümer des Bienenschwarms darf bei der Verfolgung fremde Grundstücke betreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.landEntryRule",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitRetained"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitPermissionAndDamageChecked"
+          ],
+          "caseIds": [
+            "V-962-PERMISSIONS",
+            "V-962-OCCUPIED",
+            "V-962-PURSUIT-ENDED"
+          ],
+          "premises": [
+            "Der rechtlich weiterhin berechtigte Eigentümer des bezeichneten Schwarms übt die Verfolgung aus. Grundstück, Fremdheit und Verfolgungsbezug sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.962.2.vacant-foreign-dwelling",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Schwarm in eine fremde nicht besetzte Bienenwohnung eingezogen, so darf der Eigentümer des Schwarmes zum Zwecke des Einfangens die Wohnung öffnen und die Waben herausnehmen oder herausbrechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.vacantDwellingRule",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitRetained"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitPermissionAndDamageChecked"
+          ],
+          "caseIds": [
+            "V-962-PERMISSIONS",
+            "V-962-DWELLING-DAMAGE",
+            "V-962-OCCUPIED",
+            "V-962-PURSUIT-ENDED"
+          ],
+          "premises": [
+            "Einzug genau dieses Schwarms in eine bezeichnete fremde unbesetzte Bienenwohnung, Fortbestand der maßgeblichen Nichtbelegung zum Zeitpunkt der Maßnahme und deren gesetzlicher Zweck. Modelliert ist die rechtliche Befugnis."
+          ]
+        },
+        {
+          "id": "bgb.962.3.damage-compensation",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Er hat den entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.damageRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.pursuitPermissionAndDamageChecked"
+          ],
+          "caseIds": [
+            "V-962-PERMISSIONS",
+            "V-962-DWELLING-DAMAGE",
+            "V-962-OCCUPIED"
+          ],
+          "premises": [
+            "Nach § 962 zugelassene Maßnahme wurde tatsächlich vorgenommen. Ein konkreter entstehender Schaden ist ihr kausal und rechtlich zugeordnet. Schadenshöhe und andere Anspruchsgrundlagen sind eigenständige Fragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "963",
+      "xmlDocumentId": "BJNR001950896BJNE099502377",
+      "sha256": "67fac8738ba454dcdacd7cfd2471c1fd6a90fadc3376e5a433df8bac25d9f36c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.963.1.co-ownership-after-union",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vereinigen sich ausgezogene Bienenschwärme mehrerer Eigentümer, so werden die Eigentümer, welche ihre Schwärme verfolgt haben, Miteigentümer des eingefangenen Gesamtschwarms",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.unionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.mergerCountsPursuedSwarms",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.mergerUnknownPursuitDoesNotRenormalize"
+          ],
+          "caseIds": [
+            "V-963-EXACT",
+            "V-963-INCOMPLETE",
+            "V-963-NOT-YET-TAKEN"
+          ],
+          "premises": [
+            "Bezeichnete, einzeln identifizierte ausgezogene Schwärme vereinigen sich zu diesem Gesamtschwarm. Die Mehrpersonenvoraussetzung bei Vereinigung und das anschließende Einfangen sind belegt. Verfolgung der eigenen Schwärme wird gegenstands- und personenscharf geprüft."
+          ]
+        },
+        {
+          "id": "bgb.963.1.shares-by-number-pursued",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Anteile bestimmen sich nach der Zahl der verfolgten Schwärme.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.unionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.mergerCountsPursuedSwarms",
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.mergerUnknownPursuitDoesNotRenormalize"
+          ],
+          "caseIds": [
+            "V-963-EXACT",
+            "V-963-INCOMPLETE",
+            "V-963-NOT-YET-TAKEN"
+          ],
+          "premises": [
+            "Zähler und Nenner bestimmen sich nach Zahl der verfolgten Schwärme je Eigentümer sowie insgesamt. Der Sachverhalt muss hierfür alle Schwärme und deren Verfolgungsstatus geklärt enthalten."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "964",
+      "xmlDocumentId": "BJNR001950896BJNE099602377",
+      "sha256": "4b1a5345ff381158778e6b0e564ada48eae90fd2ee4572e81b1353d066f404fc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.964.1.extension-of-resident-rights",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein Bienenschwarm in eine fremde besetzte Bienenwohnung eingezogen, so erstrecken sich das Eigentum und die sonstigen Rechte an den Bienen, mit denen die Wohnung besetzt war, auf den eingezogenen Schwarm.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.occupiedDwellingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.dwellingExtensionsAndExtinctionsFollowDifferentSwarms"
+          ],
+          "caseIds": [
+            "V-964-OCCUPIED",
+            "V-964-VACANT",
+            "V-964-OCCUPANCY-OPEN"
+          ],
+          "premises": [
+            "Das einzelne Recht besteht bereits im Einzugszeitpunkt am Altbesatz der fremden Bienenwohnung. Altbesatz und einziehender Schwarm sind individuell gekennzeichnet."
+          ]
+        },
+        {
+          "id": "bgb.964.2.extinction-of-incoming-rights",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Eigentum und die sonstigen Rechte an dem eingezogenen Schwarme erlöschen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.occupiedDwellingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AppropriationAndAbandonment.dwellingExtensionsAndExtinctionsFollowDifferentSwarms"
+          ],
+          "caseIds": [
+            "V-964-OCCUPIED",
+            "V-964-VACANT",
+            "V-964-OCCUPANCY-OPEN"
+          ],
+          "premises": [
+            "Die Wohnung war fremd und bereits im Einzugszeitpunkt mit anderen Bienen besetzt. Die bisherige Rechtsposition bestand gerade an dem nun eingezogenen Schwarm."
+          ]
+        }
+      ]
+    }
+  ]
+}

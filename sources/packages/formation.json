@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 1,
+  "id": "formation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Formation",
+  "limits": [
+    "Eine einzelne bezeichnete Antragsspur mit einem wirksamen Antrag sowie höchstens einer maßgeblichen Antwort und einer ausgewählten Anzeige wird untersucht. Mehrere potenziell wirksame Antworten, Anzeigen oder weitere konkurrierende Ereignisse werden gesondert untersucht.",
+    "Antragsqualität, Inhalt und Zurechnung der Erklärung, wirksamer Zugang nach §§ 130–132 sowie weitere Anforderungen wie Geschäftsfähigkeit, Vertretung und Form sind externe Fallfeststellungen.",
+    "Für ein Erlöschen ohne rechtzeitige Annahme muss der Antwortbestand auch für möglicherweise § 149-relevante nachlaufende Antworten abgeschlossen sein. Ein fehlender Datensatz allein entscheidet keine Abwesenheit.",
+    "Die Zeitmarken bilden eine geordnete Einzelfallfolge. Die rechtlich letzte zulässige Marke der jeweiligen Frist wird mitgeliefert und liegt frühestens beim Zugang des Antrags. Sofortigkeit, regelmäßige Umstände, hypothetische Beförderung, Erkennenmüssen und unverzügliche Absendung werden einzelfallbezogen festgestellt. §§ 186–193 werden hier nicht für die Fristberechnung ausgeführt.",
+    "Bei § 149 werden der Zeitpunkt des rechtlich wirksamen Zugangs einer früheren Anzeige und die rechtzeitige Absendung einer Anzeige getrennt geprüft. Für Satz 2 trägt die Absendung an den Annehmenden auch bei offenem Zugang. Die Fiktion wird für eine inhaltlich unveränderte Annahme ausgewertet.",
+    "Der Prüfgegenstand ist der zugangsabhängige Standardfall. §§ 151–153, anderweitige Beendigungstatbestände, Einigungsmängel und besondere Vertragsschlussformen werden eigenständig geprüft. Die Befunde zur Rechtzeitigkeit und Umdeutung treffen keine Aussage über den Vertragsschluss im Übrigen oder die Wirksamkeit eines neuen Antrags.",
+    "Die Anwendung des gepinnten Normenstands ist pro Fall belegt. Zeitliches Übergangsrecht sowie eine individuelle juristische Prüfung werden separat ausgewiesen."
+  ],
+  "sections": [
+    {
+      "paragraph": "145",
+      "xmlDocumentId": "BJNR001950896BJNE013702377",
+      "sha256": "6b2fdbb658bad2ced5e4df6f00841c6d60fd995e7b4ff194fcd56b115077cb8e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.145.1.binding",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einem anderen die Schließung eines Vertrags anträgt, ist an den Antrag gebunden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Offer.active",
+            "GermanLegalLean.BGB.Formation.Facts.bindingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.binding_and_exclusion"
+          ],
+          "caseIds": [
+            "A-unanswered",
+            "A-offer-quality-open"
+          ],
+          "premises": [
+            "Wirksame Erklärung eines auf den untersuchten Vertrag gerichteten Antrags gegenüber dem Angebotsempfänger.",
+            "Die Gebundenheit wurde ausdrücklich als nicht ausgeschlossen festgestellt. Die Rechtsfolge bezieht sich auf die Ausgangslage des Antrags."
+          ]
+        },
+        {
+          "id": "bgb.145.1.binding-exclusion",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, dass er die Gebundenheit ausgeschlossen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Facts.bindingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.binding_and_exclusion"
+          ],
+          "caseIds": [
+            "A-binding-opt-out"
+          ],
+          "premises": [
+            "Nach Einordnung der Erklärung liegt weiterhin ein Antrag vor und der Antragende hat die Bindung ausgeschlossen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "146",
+      "xmlDocumentId": "BJNR001950896BJNE013802377",
+      "sha256": "5bde5884cbe9b8fed019a99206ba7518505f42fd3b093e5108aca77f5077d89b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.146.1.refusal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag erlischt, wenn er dem Antragenden gegenüber abgelehnt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Reply.refusal",
+            "GermanLegalLean.BGB.Formation.Facts.expiryRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.refusal_and_silent_lapse",
+            "GermanLegalLean.BGB.Formation.changed_reply_refuses_and_makes_offer"
+          ],
+          "caseIds": [
+            "A-refusal",
+            "A-expanded"
+          ],
+          "premises": [
+            "Wirksame Ablehnung gegenüber dem Antragenden und abgeschlossene maßgebliche Antwortfolge.",
+            "Der Zeitpunkt der Ablehnung ist die äußerste Grenze des Bestehens. Ein zeitlich früheres Erlöschen bleibt möglich."
+          ]
+        },
+        {
+          "id": "bgb.146.1.deadline-expiry",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn er nicht diesem gegenüber nach den §§ 147 bis 149 rechtzeitig angenommen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Facts.noTimelyReply",
+            "GermanLegalLean.BGB.Formation.Facts.expiryRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.refusal_and_silent_lapse",
+            "GermanLegalLean.BGB.Formation.fictional_timeliness_prevents_late_conversion_and_expiry",
+            "GermanLegalLean.BGB.Formation.required_reply_recipient_and_scope",
+            "GermanLegalLean.BGB.Formation.later_events_leave_expiry_open"
+          ],
+          "caseIds": [
+            "A-unanswered",
+            "A-reply-record-open",
+            "A-late-fiction",
+            "A-wrong-reply-recipient",
+            "A-events-after-assessment"
+          ],
+          "premises": [
+            "Der rechtlich bestimmte letzte Annahmezeitpunkt ist überschritten. Der Antwortbestand ist auch hinsichtlich einer möglicherweise nach § 149 fingierten Rechtzeitigkeit abgeschlossen.",
+            "Erlöschen durch Ablauf wird bei einer vor oder bei Fristende wirksamen Ablehnung nicht als selbständiger Erlöschensgrund gemeldet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "147",
+      "xmlDocumentId": "BJNR001950896BJNE013903377",
+      "sha256": "d6484da0efcf322fab1a746303f5ca5bf32a62528addd30d697a2bd0e3d3234a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.147.1.1.immediate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der einem Anwesenden gemachte Antrag kann nur sofort angenommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Offer.deadlines",
+            "GermanLegalLean.BGB.Formation.Facts.deadlineRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.immediate_channels_and_late_reply"
+          ],
+          "caseIds": [
+            "A-present",
+            "A-present-too-late"
+          ],
+          "premises": [
+            "Antrag unter Anwesenden und ausdrückliche Feststellung, dass keine bestimmte Frist gesetzt wurde.",
+            "Der letzte rechtlich noch als sofort anzuerkennende Zugang wird als Fallprämisse angegeben."
+          ]
+        },
+        {
+          "id": "bgb.147.1.2.live-communication",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch von einem mittels Fernsprechers oder einer sonstigen technischen Einrichtung von Person zu Person gemachten Antrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Offer.deadlines",
+            "GermanLegalLean.BGB.Formation.Facts.deadlineRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.immediate_channels_and_late_reply"
+          ],
+          "caseIds": [
+            "A-telephone",
+            "A-other-live"
+          ],
+          "premises": [
+            "Die Kommunikation erfolgte unmittelbar über einen Fernsprecher oder eine sonstige technische Einrichtung von Person zu Person. Die Einordnung der konkreten Technik ist Fallprämisse."
+          ]
+        },
+        {
+          "id": "bgb.147.2.1.regular-expectation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der einem Abwesenden gemachte Antrag kann nur bis zu dem Zeitpunkt angenommen werden, in welchem der Antragende den Eingang der Antwort unter regelmäßigen Umständen erwarten darf.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Offer.deadlines",
+            "GermanLegalLean.BGB.Formation.Facts.deadlineRules",
+            "GermanLegalLean.BGB.Formation.Facts.withinDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.expected_access_boundary",
+            "GermanLegalLean.BGB.Formation.specified_period_overrides_and_stays_open"
+          ],
+          "caseIds": [
+            "A-ordinary-edge",
+            "A-ordinary-cutoff-open",
+            "A-fixed-shorter"
+          ],
+          "premises": [
+            "Antrag unter Abwesenden ohne bestimmte Frist. Die Beurteilung der regelmäßigen Umstände ergibt den letzten rechtzeitig erwartbaren Zugang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "148",
+      "xmlDocumentId": "BJNR001950896BJNE014002377",
+      "sha256": "445fb608f4abc364363624a3e9bd6451e6444d65b6340b4c70a1c50e7933a3a3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.148.1.fixed-period",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Antragende für die Annahme des Antrags eine Frist bestimmt, so kann die Annahme nur innerhalb der Frist erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Offer.deadlines",
+            "GermanLegalLean.BGB.Formation.Facts.deadlineRules",
+            "GermanLegalLean.BGB.Formation.Facts.withinDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.specified_period_overrides_and_stays_open"
+          ],
+          "caseIds": [
+            "A-fixed-shorter",
+            "A-fixed-cutoff-open"
+          ],
+          "premises": [
+            "Das Vorliegen einer wirksam bestimmten Annahmefrist und der letzte nach dieser Bestimmung zulässige Zugang werden gesondert belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "149",
+      "xmlDocumentId": "BJNR001950896BJNE014102377",
+      "sha256": "ec2652554bf61a34fb6697c82d3aa5a61fcfc30e2cf225013ad41b2b52faa16f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.149.1.notice-duty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine dem Antragenden verspätet zugegangene Annahmeerklärung dergestalt abgesendet worden, dass sie bei regelmäßiger Beförderung ihm rechtzeitig zugegangen sein würde, und musste der Antragende dies erkennen, so hat er die Verspätung dem Annehmenden unverzüglich nach dem Empfang der Erklärung anzuzeigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Facts.regularTransport",
+            "GermanLegalLean.BGB.Formation.Facts.noticeRules",
+            "GermanLegalLean.BGB.Formation.Notice.dispatchGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.fictional_timeliness_prevents_late_conversion_and_expiry",
+            "GermanLegalLean.BGB.Formation.prior_notice_and_timely_dispatch_prevent_fiction",
+            "GermanLegalLean.BGB.Formation.delayed_and_wrong_recipient_notice",
+            "GermanLegalLean.BGB.Formation.open_notice_or_recognizability"
+          ],
+          "caseIds": [
+            "A-late-fiction",
+            "A-notice-prompt-dispatch",
+            "A-delay-not-recognizable",
+            "A-recognizability-disputed"
+          ],
+          "premises": [
+            "Verspäteter Zugang der unveränderten Annahme, rechtzeitige hypothetische Beförderung und Erkennenmüssen des Antragenden.",
+            "Die Pflicht wird auf ihren Entstehungszeitpunkt beim Empfang bezogen. Eine frühere einschlägige Anzeige wurde ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.149.1.prior-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern es nicht schon vorher geschehen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Notice.priorGuard",
+            "GermanLegalLean.BGB.Formation.Facts.priorNotice",
+            "GermanLegalLean.BGB.Formation.Facts.noticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.prior_notice_and_timely_dispatch_prevent_fiction",
+            "GermanLegalLean.BGB.Formation.later_events_leave_expiry_open"
+          ],
+          "caseIds": [
+            "A-notice-already-given",
+            "A-notice-prompt-dispatch",
+            "A-events-after-assessment"
+          ],
+          "premises": [
+            "Eine dem Antragenden zurechenbare Anzeige der konkreten Verzögerung ist dem Annehmenden vor Empfang der Annahmeerklärung wirksam zugegangen."
+          ]
+        },
+        {
+          "id": "bgb.149.2.delayed-dispatch-fiction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Verzögert er die Absendung der Anzeige, so gilt die Annahme als nicht verspätet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Facts.promptDispatch",
+            "GermanLegalLean.BGB.Formation.Facts.fictionApplies",
+            "GermanLegalLean.BGB.Formation.Facts.noticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.fiction_excludes_late_offer",
+            "GermanLegalLean.BGB.Formation.fictional_timeliness_prevents_late_conversion_and_expiry",
+            "GermanLegalLean.BGB.Formation.delayed_and_wrong_recipient_notice",
+            "GermanLegalLean.BGB.Formation.open_notice_or_recognizability"
+          ],
+          "caseIds": [
+            "A-late-fiction",
+            "A-notice-dispatched-late",
+            "A-notice-wrong-recipient",
+            "A-notice-window-running",
+            "A-notice-record-open"
+          ],
+          "premises": [
+            "Die rechtlich beurteilte letzte unverzügliche Absendemarke ist in der betrachteten Antragsspur überschritten.",
+            "Eine frühere wirksame Anzeige und eine rechtzeitige Absendung der einschlägigen Anzeige an den Annehmenden sind anhand des abgeschlossenen Bestands ausgeschlossen.",
+            "Der tatsächliche Empfangszeitpunkt der Annahmeerklärung bleibt als Ereignis erhalten. Die Fiktion betrifft die Verspätung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "150",
+      "xmlDocumentId": "BJNR001950896BJNE014202377",
+      "sha256": "8092dbcfcf3ac910780b9f8921f62312df984701ef985fc6049bf7f55a5133d0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.150.1.1.late-as-offer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die verspätete Annahme eines Antrags gilt als neuer Antrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Facts.fictionPrevented",
+            "GermanLegalLean.BGB.Formation.Facts.lateAsOffer",
+            "GermanLegalLean.BGB.Formation.Facts.reclassificationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.fiction_excludes_late_offer",
+            "GermanLegalLean.BGB.Formation.prior_notice_and_timely_dispatch_prevent_fiction",
+            "GermanLegalLean.BGB.Formation.open_notice_or_recognizability"
+          ],
+          "caseIds": [
+            "A-notice-prompt-dispatch",
+            "A-delay-not-recognizable",
+            "A-late-fiction",
+            "A-notice-window-running"
+          ],
+          "premises": [
+            "Verspäteter Zugang der auf den ursprünglichen Inhalt gerichteten Erklärung. Die Rechtzeitigkeitsfiktion des § 149 ist im konkreten Fall belegbar ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.150.2.1.modified-as-refusal-and-offer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Annahme unter Erweiterungen, Einschränkungen oder sonstigen Änderungen gilt als Ablehnung verbunden mit einem neuen Antrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Formation.Reply.modified",
+            "GermanLegalLean.BGB.Formation.Facts.reclassificationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Formation.changed_reply_refuses_and_makes_offer"
+          ],
+          "caseIds": [
+            "A-expanded",
+            "A-restricted",
+            "A-other-change"
+          ],
+          "premises": [
+            "Die Erklärung bezieht sich auf den untersuchten Antrag und verändert seinen Inhalt als Erweiterung, Einschränkung oder sonstige Änderung. Die Einordnung folgt aus der rechtlich bestimmten Bedeutung des Inhalts."
+          ]
+        }
+      ]
+    }
+  ]
+}

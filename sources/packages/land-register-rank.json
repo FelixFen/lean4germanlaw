@@ -1,0 +1,529 @@
+{
+  "schemaVersion": 1,
+  "id": "land-register-rank",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandRegisterRank",
+  "limits": [
+    "Geprüft sind die bezeichneten Vorgänge und Rechtsfolgen des gepinnten BGB-Texts. Die Auswertung arbeitet mit einem Rangpaar und gegebenenfalls einem separat bezeichneten Zwischenrecht. Sie rekonstruiert keine vollständige Rangliste eines Grundbuchblatts.",
+    "Der gesetzliche Ausgangsrang nach § 879 wird aus der Eintragungsfolge innerhalb einer Abteilung oder aus den im Grundbuch vermerkten Tagen verschiedener Abteilungen gewonnen. Tage, verfahrensrechtlich zugeordnete Einträge und rechtlich bestimmte Chronologie gehen als Fallprämissen ein. Eine eingetragene abweichende Rangbestimmung sowie der spätere Rangwechsel sind als eigene Fragen ausgewiesen.",
+    "§ 879 Abs. 2 betrifft die Bestimmung des Ranges anhand der Eintragung. Die Entstehung der Rechte und die Zugehörigkeit zur Grundstücksbelastung im Bewertungszeitpunkt sind eigene Prämissen. Das Paket berechnet dabei weder eine Kalenderfolge noch sämtliche GBO-Voraussetzungen.",
+    "Zu § 880 werden die Beteiligten der Rangeinigung, die Eigentümerrolle und die Drittrechtsinhaber getrennt festgestellt. Die Verfahren nach § 873 Abs. 2, § 876 und § 878 knüpfen an die im Paket land-register-transactions geprüften Tatbestandszweige an. Verfügungsberechtigung, Grundbuchamt, Verfahrensstatus und rechtliche Einordnung der Restriktion bleiben fallbezogene Belege.",
+    "Für zusammengeführte § 880-Ergebnisse sind erforderliche bis zum sonstigen Vollzug wirksame Zustimmungen und eine vollständige Erhebung einschlägiger Drittbelastungen vorausgesetzt. Spätere Genehmigung, ihre Wirkung nach §§ 182–184 BGB und weitere Rechtsgrundlagen bleiben einzeln prüfbar.",
+    "Zur § 881-Prüfung gehören ein konkret bestimmter und richtig eingetragener Vorbehalt, gegebenenfalls ein unmittelbar modellierter Eigentumsübergang sowie genau eine bezeichnete Zwischenbelastung. Welche Teilumfänge die Zwischenbelastung kausal über den Vorbehalt hinaus beeinträchtigt, ist eine rechtlich zu belegende Eingabe. Das Paket berechnet die rechtliche Betroffenheit und die Gesamtpriorität mehrerer Zwischenrechte nicht.",
+    "Zu § 882 bleibt die ZVG-Voraussetzung des Wertersatzes nach Erlöschen durch Zuschlag eine offene rechtliche Schnittstelle. Der modellierte Höchstbetrag ist in Eurocent bestimmt. Erlösverteilung, Schätzung des Werts und Ansprüche am Erlös werden eigenständig geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "879",
+      "xmlDocumentId": "BJNR001950896BJNE090802377",
+      "sha256": "70b6cc08fb95dce33440193571ea2de9733602e44081ea3abc6b6dd6d4a5d306",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.879.1.1.same-section-entry-order",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Rangverhältnis unter mehreren Rechten, mit denen ein Grundstück belastet ist, bestimmt sich, wenn die Rechte in derselben Abteilung des Grundbuchs eingetragen sind, nach der Reihenfolge der Eintragungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.sameDivisionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.priorityOrderCases"
+          ],
+          "caseIds": [
+            "GRA-ABTEILUNG-REIHENFOLGE",
+            "GRA-ABTEILUNG-GLEICHER-TAG",
+            "GRA-ABTEILUNG-WIDERSPRUCH"
+          ],
+          "premises": [
+            "Zwei am Bewertungszeitpunkt bestehende eingetragene Rechte am gleichen Grundstück und festgestellte Eintragungsfolge in derselben Abteilung."
+          ]
+        },
+        {
+          "id": "bgb.879.1.2.different-sections-earlier-day",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind die Rechte in verschiedenen Abteilungen eingetragen, so hat das unter Angabe eines früheren Tages eingetragene Recht den Vorrang",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.differentDivisionsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.priorityOrderCases"
+          ],
+          "caseIds": [
+            "GRA-TAG-FRUEHER",
+            "GRA-TAG-GLEICH",
+            "GRA-TAG-OFFEN"
+          ],
+          "premises": [
+            "Verschiedene Abteilungen und vergleichbare im Grundbuch angegebene Eintragungstage. Die Rangfolge innerhalb der jeweiligen Abteilung beantwortet diese paarweise Frage nicht."
+          ]
+        },
+        {
+          "id": "bgb.879.1.2.equal-day",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Rechte, die unter Angabe desselben Tages eingetragen sind, haben gleichen Rang.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.differentDivisionsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.priorityOrderCases",
+            "GermanLegalLean.BGB.LandRegisterRank.sameRecordedDayEqual"
+          ],
+          "caseIds": [
+            "GRA-TAG-GLEICH",
+            "GRA-TAG-FRUEHER",
+            "GRA-TAG-OFFEN"
+          ],
+          "premises": [
+            "Nach Satz 2 verschiedene Abteilungen. Das Grundbuch gibt für beide Rechte denselben Tag an."
+          ]
+        },
+        {
+          "id": "bgb.879.2.1.later-agreement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Eintragung ist für das Rangverhältnis auch dann maßgebend, wenn die nach § 873 zum Erwerb des Rechts erforderliche Einigung erst nach der Eintragung zustande gekommen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.laterAgreementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.priorityOrderCases"
+          ],
+          "caseIds": [
+            "GRA-EINIGUNG-SPAETER",
+            "GRA-EINIGUNG-FREMD"
+          ],
+          "premises": [
+            "Rechtlich einschlägige dingliche Einigung nach § 873 zu gerade diesem Recht nach dessen Eintragung."
+          ]
+        },
+        {
+          "id": "bgb.879.3.1.deviation-entry",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine abweichende Bestimmung des Rangverhältnisses bedarf der Eintragung in das Grundbuch.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.deviationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.priorityOrderCases"
+          ],
+          "caseIds": [
+            "GRA-ABWEICHUNG-EINGETRAGEN",
+            "GRA-ABWEICHUNG-NICHT-EINGETRAGEN"
+          ],
+          "premises": [
+            "Abweichende Rangbestimmung für genau das geprüfte Paar rechtlich festgestellt und passender Eintrag belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "880",
+      "xmlDocumentId": "BJNR001950896BJNE090902377",
+      "sha256": "ec7de153b307699c260071676fce0d5235e65084ac093fdfa37ca86787464762",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.880.1.1.subsequent-change",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Rangverhältnis kann nachträglich geändert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeOptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeAndAgreementCases"
+          ],
+          "caseIds": [
+            "GRA-WECHSEL-VOLLZOGEN",
+            "GRA-WECHSEL-OHNE-EINTRAG"
+          ],
+          "premises": [
+            "Bestimmtes bereits bestehendes Rangverhältnis zwischen zwei Rechten an dem Grundstück."
+          ]
+        },
+        {
+          "id": "bgb.880.2.1.agreement-and-registration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zu der Rangänderung ist die Einigung des zurücktretenden und des vortretenden Berechtigten und die Eintragung der Änderung in das Grundbuch erforderlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeConcurrenceRule",
+            "GermanLegalLean.BGB.LandRegisterRank.completedChangeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeAndAgreementCases"
+          ],
+          "caseIds": [
+            "GRA-WECHSEL-VOLLZOGEN",
+            "GRA-WECHSEL-OHNE-EINTRAG",
+            "GRA-WECHSEL-OHNE-EINIGUNG",
+            "GRA-WECHSEL-878"
+          ],
+          "premises": [
+            "Einigung der richtig zugeordneten beiden Rechtsinhaber und passende Eintragung. Zeitliche Deckung und Fortbestand der Einigung sind fallbezogen bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.880.2.1.binding-reference",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorschriften des § 873 Abs. 2 und des § 878 finden Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeBindingRule",
+            "GermanLegalLean.BGB.LandRegisterRank.RankChange.formAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeAndAgreementCases"
+          ],
+          "caseIds": [
+            "GRA-WECHSEL-BINDUNG-NOTAR",
+            "GRA-WECHSEL-BINDUNG-AMT",
+            "GRA-WECHSEL-BINDUNG-EINGEREICHT",
+            "GRA-WECHSEL-BINDUNG-BEWILLIGUNG",
+            "GRA-WECHSEL-BINDUNG-OFFEN"
+          ],
+          "premises": [
+            "Belegte dingliche Rangeinigung und eine passende gesetzliche Bindungsform des § 873 Abs. 2 vor nachweislich noch ausstehender Eintragung."
+          ]
+        },
+        {
+          "id": "bgb.880.2.1.restriction-reference",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorschriften des § 873 Abs. 2 und des § 878 finden Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeProtectionRule",
+            "GermanLegalLean.BGB.LandRegisterRank.changeProtectionGuard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeProtectionCases"
+          ],
+          "caseIds": [
+            "GRA-WECHSEL-878",
+            "GRA-WECHSEL-878-ANTRAG-ZUERST",
+            "GRA-WECHSEL-878-GLEICHZEITIG",
+            "GRA-WECHSEL-878-ANTRAG-OFFEN"
+          ],
+          "premises": [
+            "Bindungsgrund, fortbestehende Erklärung und wirksamer Antrag für genau die Rangänderung, jeweils zum Zeitpunkt vor der konkreten Beschränkung."
+          ]
+        },
+        {
+          "id": "bgb.880.2.2.owner-consent",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Soll eine Hypothek, eine Grundschuld oder eine Rentenschuld zurücktreten, so ist außerdem die Zustimmung des Eigentümers erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.ownerConsentRequiredRule",
+            "GermanLegalLean.BGB.LandRegisterRank.completedChangeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.ownerConsentCases"
+          ],
+          "caseIds": [
+            "GRA-EIGENTUEMER-HYPOTHEK",
+            "GRA-WECHSEL-VOLLZOGEN",
+            "GRA-EIGENTUEMER-RENTE",
+            "GRA-EIGENTUEMER-ANDERES-RECHT",
+            "GRA-EIGENTUEMER-FEHLT"
+          ],
+          "premises": [
+            "Entscheidend ist die Art des zurücktretenden Rechts. Eigentümerzustimmung ist für das konkrete Grundstück ein eigenständiges Tatbestandsmerkmal."
+          ]
+        },
+        {
+          "id": "bgb.880.2.3.owner-consent-recipient",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Zustimmung ist dem Grundbuchamt oder einem der Beteiligten gegenüber zu erklären",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.ownerConsentRecipientRule",
+            "GermanLegalLean.BGB.LandRegisterRank.RankChange.ownerConsentAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.ownerConsentCases"
+          ],
+          "caseIds": [
+            "GRA-EIGENTUEMER-HYPOTHEK",
+            "GRA-EIGENTUEMER-RENTE",
+            "GRA-EIGENTUEMER-EMPFAENGER-FALSCH",
+            "GRA-EIGENTUEMER-EMPFAENGER-OFFEN"
+          ],
+          "premises": [
+            "Zustimmung des Eigentümers zum bezeichneten Vorgang gegenüber dem zuständigen Grundbuchamt oder einem der Beteiligten."
+          ]
+        },
+        {
+          "id": "bgb.880.2.3.owner-consent-irrevocability",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "sie ist unwiderruflich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.ownerConsentIrrevocableRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.ownerConsentCases"
+          ],
+          "caseIds": [
+            "GRA-EIGENTUEMER-HYPOTHEK",
+            "GRA-EIGENTUEMER-RENTE",
+            "GRA-EIGENTUEMER-EMPFAENGER-FALSCH"
+          ],
+          "premises": [
+            "Rechtswirksam gegenüber dem vorgesehenen Empfänger erklärte Eigentümerzustimmung."
+          ]
+        },
+        {
+          "id": "bgb.880.3.1.third-rights",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das zurücktretende Recht mit dem Recht eines Dritten belastet, so findet die Vorschrift des § 876 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.changeThirdPartyConsentRule",
+            "GermanLegalLean.BGB.LandRegisterRank.changeThirdConsentExceptedRule",
+            "GermanLegalLean.BGB.LandRegisterRank.changeThirdConsentEffectRule",
+            "GermanLegalLean.BGB.LandRegisterRank.RankChange.thirdRightsClearedAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.thirdConsentCases"
+          ],
+          "caseIds": [
+            "GRA-DRITTRECHT-FEHLT",
+            "GRA-DRITTRECHT-ZUGESTIMMT",
+            "GRA-DRITTRECHT-UNBERUEHRT",
+            "GRA-DRITTRECHT-BETROFFENHEIT-OFFEN"
+          ],
+          "premises": [
+            "Konkret festgestellte Drittbelastung des zurücktretenden Rechts, gegebenenfalls des herrschenden Grundstücks und Berührtheit des Drittrechts.",
+            "Anforderung, Ausnahme, geeigneter Empfänger und Unwiderruflichkeit der entsprechend § 876 wirksam erklärten Zustimmung."
+          ]
+        },
+        {
+          "id": "bgb.880.4.1.rank-survives-release",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der dem vortretenden Recht eingeräumte Rang geht nicht dadurch verloren, dass das zurücktretende Recht durch Rechtsgeschäft aufgehoben wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.retainedRankRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.relativeChangeCases"
+          ],
+          "caseIds": [
+            "GRA-RANG-BLEIBT",
+            "GRA-RANG-FREMDER-WEGFALL"
+          ],
+          "premises": [
+            "Vollzogene Rangänderung. Erst danach wirksame rechtsgeschäftliche Aufhebung gerade des zurückgetretenen Rechts."
+          ]
+        },
+        {
+          "id": "bgb.880.5.1.intermediate-right",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Rechte, die den Rang zwischen dem zurücktretenden und dem vortretenden Recht haben, werden durch die Rangänderung nicht berührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.protectedIntermediateRankRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.relativeChangeCases"
+          ],
+          "caseIds": [
+            "GRA-ZWISCHENRANG",
+            "GRA-ZWISCHENRANG-FEHLT"
+          ],
+          "premises": [
+            "Das identifizierte dritte Recht lag unmittelbar vor dem Vollzug im Rang zwischen dem zurücktretenden und vortretenden Recht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "881",
+      "xmlDocumentId": "BJNR001950896BJNE091002377",
+      "sha256": "2af320f7464560e455a29f794678ac4449fe2d0ea5020e3c2b452cb5e6243b1c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.881.1.1.reserve-priority",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eigentümer kann sich bei der Belastung des Grundstücks mit einem Recht die Befugnis vorbehalten, ein anderes, dem Umfang nach bestimmtes Recht mit dem Rang vor jenem Recht eintragen zu lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.reservationOptionRule",
+            "GermanLegalLean.BGB.LandRegisterRank.Reservation.exercised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.reservationCases",
+            "GermanLegalLean.BGB.LandRegisterRank.prioritySlicesCases"
+          ],
+          "caseIds": [
+            "GRA-VORBEHALT",
+            "GRA-VORBEHALT-UMFANG-OFFEN"
+          ],
+          "premises": [
+            "Berechtigter Grundstückseigentümer erklärt den Vorbehalt bei der Belastung. Das künftige Recht ist dem Umfang nach rechtlich bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.881.2.1.reservation-entry",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vorbehalt bedarf der Eintragung in das Grundbuch; die Eintragung muss bei dem Recht erfolgen, das zurücktreten soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.reservationEntryRule",
+            "GermanLegalLean.BGB.LandRegisterRank.Reservation.registeredAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.reservationCases"
+          ],
+          "caseIds": [
+            "GRA-VORBEHALT",
+            "GRA-VORBEHALT-FAKULTATIV-OHNE-EINTRAGUNG",
+            "GRA-VORBEHALT-FALSCHE-STELLE"
+          ],
+          "premises": [
+            "Vorbehalt im zuständigen Grundbuch mit genau diesem Umfang beim zurücktretenden Recht eingetragen."
+          ]
+        },
+        {
+          "id": "bgb.881.3.1.reservation-transfer",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Grundstück veräußert, so geht die vorbehaltene Befugnis auf den Erwerber über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.reservationTransferRule",
+            "GermanLegalLean.BGB.LandRegisterRank.OwnershipTransfer.transfersReservedPower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.reservationCases"
+          ],
+          "caseIds": [
+            "GRA-VORBEHALT-ERWERBER",
+            "GRA-VORBEHALT-KAUF-ALLEIN"
+          ],
+          "premises": [
+            "Der bezeichnete Vorbehalt besteht beim festgestellten Eigentumsübergang an diesem Grundstück."
+          ]
+        },
+        {
+          "id": "bgb.881.4.1.limit-priority",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das Grundstück vor der Eintragung des Rechts, dem der Vorrang beigelegt ist, mit einem Recht ohne einen entsprechenden Vorbehalt belastet worden, so hat der Vorrang insoweit keine Wirkung, als das mit dem Vorbehalt eingetragene Recht infolge der inzwischen eingetretenen Belastung eine über den Vorbehalt hinausgehende Beeinträchtigung erleiden würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.limitReservedPriorityRule",
+            "GermanLegalLean.BGB.LandRegisterRank.unaffectedReservedPriorityRule",
+            "GermanLegalLean.BGB.LandRegisterRank.LimitFacts.inScope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.prioritySlicesCases"
+          ],
+          "caseIds": [
+            "GRA-VORBEHALT-TEILUMFANG",
+            "GRA-VORBEHALT-ZWISCHENRECHT-GEDECKT",
+            "GRA-VORBEHALT-ZWISCHENRECHT-ZEITGLEICH",
+            "GRA-VORBEHALT-MEHRBEEINTRAECHTIGUNG-OFFEN"
+          ],
+          "premises": [
+            "Wirksame Zwischenbelastung ohne entsprechenden Vorbehalt vor Eintragung des Vorrangs. Kausale Mehrbeeinträchtigung des vorbehaltsbelasteten Rechts für den konkret bezeichneten Teilumfang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "882",
+      "xmlDocumentId": "BJNR001950896BJNE091102377",
+      "sha256": "0f76ece325a80b0cd13bef401e3bf4fc7577c0aa2b763209a10749979c8cfd8d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.882.1.compensation-cap",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Grundstück mit einem Recht belastet, für welches nach den für die Zwangsversteigerung geltenden Vorschriften dem Berechtigten im Falle des Erlöschens durch den Zuschlag der Wert aus dem Erlös zu ersetzen ist, so kann der Höchstbetrag des Ersatzes bestimmt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.compensationOptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.compensationCases"
+          ],
+          "caseIds": [
+            "GRA-WERTERSATZ",
+            "GRA-WERTERSATZ-ZVG-OFFEN"
+          ],
+          "premises": [
+            "Bezeichnete Grundstücksbelastung und Wertersatzvoraussetzung nach den Zwangsversteigerungsvorschriften als externe rechtliche Feststellung."
+          ]
+        },
+        {
+          "id": "bgb.882.2.cap-entry",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Bestimmung bedarf der Eintragung in das Grundbuch.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandRegisterRank.compensationCapRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandRegisterRank.compensationCases"
+          ],
+          "caseIds": [
+            "GRA-WERTERSATZ",
+            "GRA-WERTERSATZ-EINTRAG-FEHLT",
+            "GRA-WERTERSATZ-EINTRAG-ANDERER-BETRAG",
+            "GRA-WERTERSATZ-ZVG-OFFEN"
+          ],
+          "premises": [
+            "Identischer, rechtlich bestimmter Höchstbetrag für dieses Recht und passende Grundbucheintragung."
+          ]
+        }
+      ]
+    }
+  ]
+}

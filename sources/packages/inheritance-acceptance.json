@@ -1,0 +1,586 @@
+{
+  "schemaVersion": 1,
+  "id": "inheritance-acceptance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InheritanceAcceptance",
+  "limits": [
+    "Das Paket bewertet die ausgewählte Erbschaft einer identifizierten Person. Der Erbanfall aus unmittelbarer Berufung und die Berufung ohne Verfügung sind rechtlich geprüfte Fallprämissen. Die Rechtsfolgen nach § 1953 und eine Neuverteilung von Erbteilen sind gesonderte Prüfgegenstände.",
+    "Erbfall, Abgabe, rechtlich maßgeblicher Zugang, Kenntnis und Bekanntgabe werden zeitlich getrennt. Es wird ein Berufungsgrund je Kategorie (gesetzliche Erbfolge, Testament, Erbvertrag) ausgewertet. Zusammenfassung mehrerer Erbteile oder Verfügungstitel nach §§ 1950–1951 und anfechtungsrechtliche Korrektur bleiben gesonderte Rechtsfragen.",
+    "Die sechs Wochen oder sechs Monate werden aus dem ausgeführten gesetzlichen Tatbestand gewählt. Die rechtlich berechnete reguläre Ablaufgrenze einschließlich §§ 186–188 und 193 und die überprüfte endgültige Grenze im Schutzfall werden als zu Beginn und Dauer passende Fristdaten geliefert. Die Zeitwerte sind Ereignismarken und bilden keine pauschalen Sekunden- oder Tagessummen ab.",
+    "Hemmung nach § 206 und Schutz nach § 210 sind gesonderte vorgelagerte Beurteilungen. Vor einer bestätigten regulären Grenze kann sich eine noch offene Schutzwirkung nicht nachteilig auswirken. Diese Schutzprüfung setzt keine nur vermutete Fristverkürzung voraus.",
+    "Zurechnung, wirksamer Zugang beim zuständigen Nachlassgericht, öffentlich beglaubigte Form, Errichtung der Niederschrift und Eignung des Vollmachtsnachweises kommen als rechtlich geprüfte Fallprämissen. Das Paket berechnet keine gerichtlichen Zuständigkeiten und bewertet keine Urkunden direkt.",
+    "Bei einer nachgebrachten Vollmacht werden Eingangszeit der Ausschlagung und Nachreichungszeit getrennt. Eine konkurrierende Wirkung anderer Erklärungen desselben Berufungsgrundes während dieses Nachreichungsfensters wird offengehalten. Es wird eine eindeutig geordnete Ereignisfolge vorausgesetzt.",
+    "Ein Irrtum über den Berufungsgrund und die Anwendbarkeit der Zweifelsregel zur Reichweite sind Auslegungs- und Tatsachenbefunde. Eine offene Reichweite ist keine automatisch umfassende Ausschlagung."
+  ],
+  "sections": [
+    {
+      "paragraph": "1942",
+      "xmlDocumentId": "BJNR001950896BJNE189402377",
+      "sha256": "7d05a4917ab0cbad0c8d24b9f4bff668866240bc87ec027adef4152e9abf3905",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1942.1.1.devolution-and-renunciation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Erbschaft geht auf den berufenen Erben unbeschadet des Rechts über, sie auszuschlagen (Anfall der Erbschaft).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.directCall",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.groundOutcome"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.devolutionAndFiscusChecked"
+          ],
+          "caseIds": [
+            "E1942-devolution",
+            "E1942-treasury",
+            "E1942-treasury-appointed"
+          ],
+          "premises": [
+            "Der Erbfall und die Berufung der bezeichneten Person aus diesem Grund sind belegt. Der Anfall aus unmittelbarer Berufung erfolgt im Modell unabhängig von einer Annahmeerklärung."
+          ]
+        },
+        {
+          "id": "bgb.1942.2.1.treasury-cannot-renounce",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Fiskus kann die ihm als gesetzlichem Erben angefallene Erbschaft nicht ausschlagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.treasuryBan",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.actionConditions",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.groundOutcome"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.devolutionAndFiscusChecked"
+          ],
+          "caseIds": [
+            "E1942-treasury",
+            "E1942-treasury-appointed"
+          ],
+          "premises": [
+            "Der Fiskusstatus und die Berufung als gesetzlicher Erbe sind getrennte Tatbestandsmerkmale. Eine gewillkürte Berufung erfüllt dieses Ausschlussmerkmal nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1943",
+      "xmlDocumentId": "BJNR001950896BJNE189502377",
+      "sha256": "bd6c3e9378a2746e73e99e02df7a5b2b62859dd768cef85b50111528ee4bfff1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1943.1.renunciation-bar",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe kann die Erbschaft nicht mehr ausschlagen, wenn er sie angenommen hat oder wenn die für die Ausschlagung vorgeschriebene Frist verstrichen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.noPriorDecision",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.actionConditions",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.groundOutcome"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.acceptanceAndExpiryChecked",
+            "GermanLegalLean.BGB.InheritanceAcceptance.timeProtectionChecked"
+          ],
+          "caseIds": [
+            "E1943-after-acceptance",
+            "E1943-first-after-deadline",
+            "E1944-protection-open"
+          ],
+          "premises": [
+            "Eine frühere wirksame Annahme oder der nachgewiesene Fristablauf sperrt die Ausschlagung. Der Annahmeakt wird nicht an die für die Ausschlagung vorgesehene Gerichtsform gebunden."
+          ]
+        },
+        {
+          "id": "bgb.1943.1.deemed-acceptance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit dem Ablauf der Frist gilt die Erbschaft als angenommen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.noPriorDecision",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.deemed",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.groundOutcome"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.acceptanceAndExpiryChecked",
+            "GermanLegalLean.BGB.InheritanceAcceptance.timeProtectionChecked"
+          ],
+          "caseIds": [
+            "E1943-lapse",
+            "E1943-first-after-deadline",
+            "E1944-protection-open"
+          ],
+          "premises": [
+            "Die Fristfiktion erfordert den bestätigten endgültigen Ablauf und den Ausschluss einer bereits wirksamen Entscheidung in einem ausdrücklich vollständigen Verlauf."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1944",
+      "xmlDocumentId": "BJNR001950896BJNE189603140",
+      "sha256": "3f2581f5ea0e18dc5eed16944cffbc82a7025a9dc7e3fe9b8ef7be81bb4849c0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1944.1.1.six-weeks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ausschlagung kann nur binnen sechs Wochen erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.duration",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.regularBoundaryGuard",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.expiredBy",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.timingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.commencementAndDurationChecked",
+            "GermanLegalLean.BGB.InheritanceAcceptance.acceptanceAndExpiryChecked"
+          ],
+          "caseIds": [
+            "E1944-six-weeks",
+            "E1943-first-after-deadline"
+          ],
+          "premises": [
+            "Regeldauer ohne gesetzlichen Auslandsgrund: sechs Wochen. Die erste Zeitmarke nach Ablauf beruht auf einer gesonderten Kalenderfeststellung zu Beginn und Dauer."
+          ]
+        },
+        {
+          "id": "bgb.1944.2.1.knowledge-and-start",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt mit dem Zeitpunkt, in welchem der Erbe von dem Anfall und dem Grunde der Berufung Kenntnis erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.startedBy",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.start",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.timingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.commencementAndDurationChecked"
+          ],
+          "caseIds": [
+            "E1944-six-weeks",
+            "E1944-knowledge-later",
+            "E1944-no-knowledge"
+          ],
+          "premises": [
+            "Tatsächliche Kenntnis vom Erbanfall und vom genau bezeichneten Berufungsgrund wird jeweils mit Zeitbeleg geführt."
+          ]
+        },
+        {
+          "id": "bgb.1944.2.2.probate-notification",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Erbe durch Verfügung von Todes wegen berufen, beginnt die Frist nicht vor Bekanntgabe der Verfügung von Todes wegen durch das Nachlassgericht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.notification",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.startedBy",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.start"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.commencementAndDurationChecked",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.voluntary_start_not_before_notice"
+          ],
+          "caseIds": [
+            "E1944-announcement",
+            "E1944-knowledge-later",
+            "E1944-announcement-open"
+          ],
+          "premises": [
+            "Bei Testament oder Erbvertrag wird die gerichtliche Bekanntgabe gerade dieser Verfügung vorausgesetzt und ihre Zeit als früheste Grenze behandelt."
+          ]
+        },
+        {
+          "id": "bgb.1944.2.3.suspension-and-protection",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Auf den Lauf der Frist finden die für die Verjährung geltenden Vorschriften der §§ 206, 210 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.protection",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.finalBoundary",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.expiredBy",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.timingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.timeProtectionChecked"
+          ],
+          "caseIds": [
+            "E1944-force-majeure",
+            "E1944-representation-protection",
+            "E1944-protection-open",
+            "E1944-early-despite-open-protection"
+          ],
+          "premises": [
+            "Entsprechende Anwendung von §§ 206 und 210 wird anhand getrennter externer Rechtsbefunde berücksichtigt. Der bekannte reguläre Fristablauf ist bei ausstehendem Schutzbefund nur die früheste mögliche Ablaufgrenze."
+          ]
+        },
+        {
+          "id": "bgb.1944.3.1.six-months-abroad",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beträgt sechs Monate, wenn der Erblasser seinen letzten Wohnsitz nur im Ausland gehabt hat oder wenn sich der Erbe bei dem Beginn der Frist im Ausland aufhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.inForeignCountry",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.duration",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Ground.timingRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.commencementAndDurationChecked"
+          ],
+          "caseIds": [
+            "E1944-decedent-abroad",
+            "E1944-heir-abroad",
+            "E1944-wrong-stay-time"
+          ],
+          "premises": [
+            "Ausschließlich ausländischer letzter Wohnsitz des Erblassers oder Auslandaufenthalt des Erben beim genau ermittelten Fristbeginn tragen alternativ die sechsmonatige Frist."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1945",
+      "xmlDocumentId": "BJNR001950896BJNE189703129",
+      "sha256": "fb99dadd852d65d119eb5286a071d958a90a43ba283d0a33ef9a1b51a07929ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1945.1.1.declaration-to-probate-court",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ausschlagung erfolgt durch Erklärung gegenüber dem Nachlassgericht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.address",
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.disclaimerForm",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.declarationAndPowerChecked"
+          ],
+          "caseIds": [
+            "E1945-record",
+            "E1945-certified",
+            "E1945-wrong-court"
+          ],
+          "premises": [
+            "Bezeichnete Ausschlagung, richtiger Berufungsgrund und rechtserheblicher Zugang zum zuständigen Nachlassgericht sind getrennte Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.1945.1.1.declaration-form",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Erklärung ist zur Niederschrift des Nachlassgerichts oder in öffentlich beglaubigter Form abzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.probateForm",
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.disclaimerForm",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.declarationAndPowerChecked"
+          ],
+          "caseIds": [
+            "E1945-record",
+            "E1945-certified",
+            "E1945-wrong-form"
+          ],
+          "premises": [
+            "Niederschrift des Nachlassgerichts und öffentlich beglaubigte Erklärung sind alternative Formen. Die Einhaltung ihrer Einzelvoraussetzungen ist eine Fallprämisse."
+          ]
+        },
+        {
+          "id": "bgb.1945.2.1.recording-procedure",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Niederschrift des Nachlassgerichts wird nach den Vorschriften des Beurkundungsgesetzes errichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.probateForm",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.declarationAndPowerChecked"
+          ],
+          "caseIds": [
+            "E1945-record",
+            "E1945-wrong-form"
+          ],
+          "premises": [
+            "Errichtung der bezeichneten Niederschrift nach dem Beurkundungsgesetz wird ausdrücklich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1945.3.1.certified-power",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Bevollmächtigter bedarf einer öffentlich beglaubigten Vollmacht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.proxyDocument",
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.actorDocument"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.declarationAndPowerChecked"
+          ],
+          "caseIds": [
+            "E1945-power-attached",
+            "E1945-certificate-later",
+            "E1945-uncertified-power"
+          ],
+          "premises": [
+            "Die Rolle des Bevollmächtigten und die öffentliche Beglaubigung seiner tatsächlichen Vollmacht werden unabhängig von der Art des vorgelegten Nachweises belegt."
+          ]
+        },
+        {
+          "id": "bgb.1945.3.2.production-of-power",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vollmacht muss der Erklärung beigefügt oder innerhalb der Ausschlagungsfrist nachgebracht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.proxyDocument",
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.disclaimerForm",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.noConcurrentProofIssue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.declarationAndPowerChecked"
+          ],
+          "caseIds": [
+            "E1945-power-attached",
+            "E1945-certificate-later",
+            "E1945-certificate-pending",
+            "E1945-certificate-expired"
+          ],
+          "premises": [
+            "Beifügung zur Erklärung oder Nachreichung des geeigneten Nachweises vor Fristablauf werden zeitlich getrennt geprüft. Konkurrierende Erklärungen während der offenen Nachreichung bleiben einer eigenständigen Prüfung vorbehalten."
+          ]
+        },
+        {
+          "id": "bgb.1945.3.3.notarial-certificate",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Nachweis der Vollmacht kann auch durch beigefügte oder nachgebrachte notarielle Bescheinigung erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.proxyDocument",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.declarationAndPowerChecked"
+          ],
+          "caseIds": [
+            "E1945-certificate-later",
+            "E1945-certificate-pending",
+            "E1945-certificate-expired",
+            "E1945-uncertified-power"
+          ],
+          "premises": [
+            "Notarielle Bescheinigung ist ein alternativer Vollmachtsnachweis, dessen Beifügung oder rechtzeitige Nachreichung festzustellen ist. Sie ersetzt nicht die als solche erforderliche öffentlich beglaubigte Vollmacht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1946",
+      "xmlDocumentId": "BJNR001950896BJNE189802377",
+      "sha256": "746a0dcbf5bb1e427efe2f8a2ac403055de4a602e2ecb897f126890a7c9a1515",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1946.1.after-death",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erbe kann die Erbschaft annehmen oder ausschlagen, sobald der Erbfall eingetreten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.afterDeath",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.actionConditions",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.afterDeathAndUnqualifiedChecked"
+          ],
+          "caseIds": [
+            "E1942-devolution",
+            "E1945-record",
+            "E1946-prior-death"
+          ],
+          "premises": [
+            "Tod und Handlungszeit werden getrennt erfasst. Der deklarierte Akt muss ab Erbfall liegen und die übrigen Voraussetzungen erfüllen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1947",
+      "xmlDocumentId": "BJNR001950896BJNE189902377",
+      "sha256": "2ed1fa1dcff1c21a33eb679cd1f4e250ae71e0849417f45c7d5dc2d855ae0985",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1947.1.no-condition-or-fixed-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Annahme und die Ausschlagung können nicht unter einer Bedingung oder einer Zeitbestimmung erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.qualifications",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.actionConditions",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.afterDeathAndUnqualifiedChecked"
+          ],
+          "caseIds": [
+            "E1947-conditional",
+            "E1943-after-acceptance"
+          ],
+          "premises": [
+            "Bedingung und Zeitbestimmung sind eigenständige Beurteilungen des Inhalts der jeweiligen Erklärung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1948",
+      "xmlDocumentId": "BJNR001950896BJNE190002377",
+      "sha256": "bda7f1d4244476aeb39254800214e56f8bef82a27cee54441a056a319176e640",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1948.1.1.appointed-and-statutory",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Verfügung von Todes wegen als Erbe berufen ist, kann, wenn er ohne die Verfügung als gesetzlicher Erbe berufen sein würde, die Erbschaft als eingesetzter Erbe ausschlagen und als gesetzlicher Erbe annehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.fallback",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.record",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.splitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.separatedGroundsChecked",
+            "GermanLegalLean.BGB.InheritanceAcceptance.mistakeAndKnownScopeChecked"
+          ],
+          "caseIds": [
+            "E1948-appointed-statutory",
+            "E1948-fallback-fails",
+            "E1949-known-fallback"
+          ],
+          "premises": [
+            "Die gesetzliche Berufung ohne Verfügung ist gesondert positiv festzustellen. Ausschlagung als eingesetzter Erbe und Erklärung zur gesetzlichen Berufung werden aus der zeitlich geordneten Verlaufsspur ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.1948.2.1.will-and-inheritance-contract",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Testament und durch Erbvertrag als Erbe berufen ist, kann die Erbschaft aus dem einen Berufungsgrund annehmen und aus dem anderen ausschlagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.splitRules",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.actionConditions",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.record"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.separatedGroundsChecked"
+          ],
+          "caseIds": [
+            "E1948-will-contract"
+          ],
+          "premises": [
+            "Tatsächliche Berufung aus Testament und Erbvertrag sind zwei bezeichnete Gründe. Erklärungsreichweite und Wirkung bleiben je Grund getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1949",
+      "xmlDocumentId": "BJNR001950896BJNE190102377",
+      "sha256": "989c9924ada34026755845618e71c2332bbdaa0d57baf071109f9ea89c175564",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1949.1.1.mistake-as-to-basis",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Annahme gilt als nicht erfolgt, wenn der Erbe über den Berufungsgrund im Irrtum war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.actionConditions",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.mistakeAndKnownScopeChecked"
+          ],
+          "caseIds": [
+            "E1949-mistaken-ground",
+            "E1949-mistake-open",
+            "E1949-misidentified-title"
+          ],
+          "premises": [
+            "Irrtum über den Berufungsgrund bei versuchter Annahme ist ein eigener rechtlich zugeordneter Befund. Andere Irrtumsarten und Anfechtung bleiben gesonderte Rechtsfragen."
+          ]
+        },
+        {
+          "id": "bgb.1949.2.1.default-known-grounds",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ausschlagung erstreckt sich im Zweifel auf alle Berufungsgründe, die dem Erben zur Zeit der Erklärung bekannt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.ActionEvent.scopeFor",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.record",
+            "GermanLegalLean.BGB.InheritanceAcceptance.Facts.formAndScopeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceAcceptance.mistakeAndKnownScopeChecked"
+          ],
+          "caseIds": [
+            "E1949-known-fallback",
+            "E1949-both-known",
+            "E1949-later-knowledge",
+            "E1949-scope-open"
+          ],
+          "premises": [
+            "Der Anwendungsfall der Zweifelsregel ist als ausgewertete Erklärungsauslegung bezeichnet. Maßgeblich ist Kenntnis des jeweiligen Berufungsgrundes bei Abgabe der Ausschlagung. Spätere Kenntnis und ausdrücklich begrenzte Erklärungen bleiben davon getrennt."
+          ]
+        }
+      ]
+    }
+  ]
+}

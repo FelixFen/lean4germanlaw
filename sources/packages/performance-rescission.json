@@ -1,0 +1,802 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-rescission",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PerformanceRescission",
+  "limits": [
+    "Bindung des gegenseitigen Vertrags, fällige und durchsetzbare Leistung, Art und maßgeblicher Zeitraum der Leistungsstörung sowie sonstige Ausschlüsse und spezielle Regime sind gesonderte Fallprämissen. Das Paket deckt einen genau bezeichneten synallagmatischen Leistungsausschnitt und eine zugeordnete Leistungsbefreiung ab.",
+    "Das Paket übernimmt den rechtlich bestimmten Fälligkeits- und Fristzeitpunkt. Ungeeignetheit der Fristsetzung, Angemessenheit, Ernsthaftigkeit und Endgültigkeit einer Verweigerung, Wesentlichkeit des Leistungstermins und Unzumutbarkeit sind getrennte rechtliche Beurteilungen.",
+    "Bei einem Teilausfall muss die sachliche Beziehung zwischen dem betroffenen §-275-Leistungsteil und der daneben geltend gemachten Leistungsstörung belegt sein. Bei belegter Trennung bleibt der gewöhnliche Rücktrittsweg für einen separaten Mangel eigenständig prüfbar.",
+    "Die Prognose nach § 323 Abs. 4 dokumentiert zukünftige Durchsetzbarkeit, konkret antizipierten Leistungsstand und die offensichtlich bevorstehenden Voraussetzungen des gewählten künftigen Rücktrittswegs. Sie entscheidet keine tatsächlich ungewisse Zukunft als Gesetzeswirkung.",
+    "Die Teilprüfung zu § 323 kann nur bei gleicher Vertragspflicht, identischem Zeitraum und vertauschten Parteien und Leistungspflichten an § 321 gespiegelt werden. Dort bleibt die entsprechende Anwendung des jeweiligen Wegs auf die konkrete Gefährdung eine eigenständige rechtliche Prüfung.",
+    "Schadensersatz und dessen Umfang, sonstige Wirkung eines Rücktritts sowie Rückgewährmodalitäten nach §§ 346 bis 348 kommen aus gesonderten Prüfungen. Die §-325-Erhaltung greift im Modell nur nach einer wirksam zugegangenen Erklärung und dem Beleg einer einschlägigen Rücktrittsgrundlage.",
+    "Geldrechnungen verwenden vergleichbare Werte derselben Einheit und einen positiven Bezugswert. Schätzung und rechtlich einschlägige Bewertungszeitpunkte stammen aus ausgewiesenen Vorfeststellungen. Die Reduktion nach § 326 Abs. 3 erhöht die ursprünglich geschuldete Gegenleistung nie.",
+    "Bei zugleich tragendem § 326 Abs. 2 und 3 sind nur einzelne rechnerische Wirkungen dokumentiert. Die Abstimmung, Gesamthöhe und davon abhängige Rückforderung bleiben offen, soweit beide Erhaltungsgründe greifen.",
+    "Die gepinnte konsolidierte Fassung ist vom Anbieter als nichtamtlich bezeichnet. Historische Geltung, spezielle Übergangsregeln und unabhängige juristische Prüfung sind für dieses Paket noch nicht ermittelt."
+  ],
+  "sections": [
+    {
+      "paragraph": "323",
+      "xmlDocumentId": "BJNR001950896BJNE031603360",
+      "sha256": "bfbe30e0e84c821b2adfa030d124315ac98e38d4bed0651bce0a8c236d8c4fae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.323.1.1.due-breach-and-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erbringt bei einem gegenseitigen Vertrag der Schuldner eine fällige Leistung nicht oder nicht vertragsgemäß, so kann der Gläubiger, wenn er dem Schuldner erfolglos eine angemessene Frist zur Leistung oder Nacherfüllung bestimmt hat, vom Vertrag zurücktreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.performanceBreach",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.ordinaryCause",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.ordinaryExit",
+            "GermanLegalLean.BGB.PerformanceRescission.CureDemand.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.PerformanceView.atTime",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.reliefOverlapsOrdinary"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.ordinary_requires_due_failure_and_cure_period",
+            "GermanLegalLean.BGB.PerformanceRescission.separate_defect_and_relief_can_coexist"
+          ],
+          "caseIds": [
+            "RS-ordinary-deadline",
+            "RS-last-day-of-deadline",
+            "RS-performed-in-time",
+            "RS-deadline-performance-cured",
+            "RS-deadline-misdirected"
+          ],
+          "premises": [
+            "Zugrunde liegender gegenseitiger Vertrag, konkrete fällige und durchsetzbare Leistung, zugehöriger Leistungsstand und rechtlich einschlägige erfolglose Fristsetzung."
+          ]
+        },
+        {
+          "id": "bgb.323.2.1.final-refusal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Schuldner die Leistung ernsthaft und endgültig verweigert,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Remedies.route",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.ordinaryExit",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.analogousCondition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.distinct_exceptions_to_deadline",
+            "GermanLegalLean.BGB.PerformanceRescission.analogous_route_keeps_caller_assessment"
+          ],
+          "caseIds": [
+            "RS-definitive-refusal",
+            "RS-immaterial-refusal"
+          ],
+          "premises": [
+            "Ernsthafte endgültige Leistungsverweigerung ist für den Schuldner und genau diese Pflicht festgestellt. Bei Spiegelung zu § 321 bleibt die entsprechende Anwendung eigenständig zu beurteilen."
+          ]
+        },
+        {
+          "id": "bgb.323.2.2.essential-contractual-date",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Schuldner die Leistung bis zu einem im Vertrag bestimmten Termin oder innerhalb einer im Vertrag bestimmten Frist nicht bewirkt, obwohl die termin- oder fristgerechte Leistung nach einer Mitteilung des Gläubigers an den Schuldner vor Vertragsschluss oder auf Grund anderer den Vertragsabschluss begleitenden Umstände für den Gläubiger wesentlich ist, oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.EssentialDate.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Remedies.route",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.ordinaryExit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.distinct_exceptions_to_deadline"
+          ],
+          "caseIds": [
+            "RS-essential-date",
+            "RS-essential-date-circumstances",
+            "RS-essential-date-late-message",
+            "RS-nonessential-date"
+          ],
+          "premises": [
+            "Vertraglich bestimmter und versäumter Leistungszeitpunkt. Für den Gläubiger wesentlich aufgrund rechtzeitiger Mitteilung an den Schuldner oder sonstiger Abschlussumstände."
+          ]
+        },
+        {
+          "id": "bgb.323.2.3.special-defective-performance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "im Falle einer nicht vertragsgemäß erbrachten Leistung besondere Umstände vorliegen, die unter Abwägung der beiderseitigen Interessen den sofortigen Rücktritt rechtfertigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.defectivePerformance",
+            "GermanLegalLean.BGB.PerformanceRescission.Remedies.route",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.ordinaryExit",
+            "GermanLegalLean.BGB.PerformanceRescission.ReliefRelation.overlaps"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.distinct_exceptions_to_deadline",
+            "GermanLegalLean.BGB.PerformanceRescission.separate_defect_and_relief_can_coexist"
+          ],
+          "caseIds": [
+            "RS-special-if-defective",
+            "RS-special-not-omission",
+            "RS-separate-defect-and-relief",
+            "RS-overlap-between-defect-and-relief",
+            "RS-relation-between-defect-and-relief-open"
+          ],
+          "premises": [
+            "Nicht vertragsgemäß bewirkte Leistung und besonders begründete Interessenabwägung. Bloße quantitative Nichtleistung bildet einen eigenen Leistungszustand."
+          ]
+        },
+        {
+          "id": "bgb.323.3.1.warning-instead",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kommt nach der Art der Pflichtverletzung eine Fristsetzung nicht in Betracht, so tritt an deren Stelle eine Abmahnung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Warning.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Remedies.route",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.ordinaryExit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.distinct_exceptions_to_deadline"
+          ],
+          "caseIds": [
+            "RS-warning-instead",
+            "RS-warning-without-necessity"
+          ],
+          "premises": [
+            "Ungeeignetheit von Fristsetzung wegen der Pflichtverletzungsart und konkrete wirksame erfolglose Abmahnung dieser Pflicht beim richtigen Schuldner."
+          ]
+        },
+        {
+          "id": "bgb.323.4.1.apparent-anticipated-breach",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger kann bereits vor dem Eintritt der Fälligkeit der Leistung zurücktreten, wenn offensichtlich ist, dass die Voraussetzungen des Rücktritts eintreten werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Prediction.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.earlyExit",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.analogousCondition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.anticipation_is_before_maturity"
+          ],
+          "caseIds": [
+            "RS-obvious-anticipation",
+            "RS-anticipation-open"
+          ],
+          "premises": [
+            "Künftiger Fälligkeitszeitpunkt und erwartete Durchsetzbarkeit, beurteilte offensichtliche Nicht- oder Schlechtleistung sowie getrennt erfasste Vorbereitungsvoraussetzungen eines konkreten künftigen Rechtswegs."
+          ]
+        },
+        {
+          "id": "bgb.323.5.1.interest-in-part",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner eine Teilleistung bewirkt, so kann der Gläubiger vom ganzen Vertrag nur zurücktreten, wenn er an der Teilleistung kein Interesse hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.partialPerformance",
+            "GermanLegalLean.BGB.PerformanceRescission.ExitScope.permits",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.limitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.part_interest_and_minor_defect_differ"
+          ],
+          "caseIds": [
+            "RS-whole-with-interest-in-part",
+            "RS-separable-part-with-interest",
+            "RS-part-performance-ratio"
+          ],
+          "premises": [
+            "Teilbewirkung und Interesse des Gläubigers daran sind konkret beurteilt. Teilrücktritt setzt eine gesondert festgestellte Abgrenzbarkeit voraus."
+          ]
+        },
+        {
+          "id": "bgb.323.5.2.insignificant-defect",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner die Leistung nicht vertragsgemäß bewirkt, so kann der Gläubiger vom Vertrag nicht zurücktreten, wenn die Pflichtverletzung unerheblich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.defectivePerformance",
+            "GermanLegalLean.BGB.PerformanceRescission.ExitScope.permits",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.limitRules",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.impossibilityExit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.part_interest_and_minor_defect_differ"
+          ],
+          "caseIds": [
+            "RS-insignificant-nonconformity-part",
+            "RS-cure-only-minor-defect",
+            "RS-cure-only-exempt"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der Unerheblichkeit der bezeichneten Schlechtleistung. Der Ausschluss greift auch beim geprüft abtrennbaren Teil."
+          ]
+        },
+        {
+          "id": "bgb.323.6.1.creditor-responsibility",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Rücktritt ist ausgeschlossen, wenn der Gläubiger für den Umstand, der ihn zum Rücktritt berechtigen würde, allein oder weit überwiegend verantwortlich ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Responsibility.creditorRisk",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.riskPermits",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.limitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.creditor_risk_uses_the_cause_time"
+          ],
+          "caseIds": [
+            "RS-creditor-responsible",
+            "RS-ordinary-deadline",
+            "RS-creditor-risk-offsets"
+          ],
+          "premises": [
+            "Alleinige oder weit überwiegende Verantwortung für gerade den rechtsbegründenden Umstand ist eine eigenständige Fallwürdigung."
+          ]
+        },
+        {
+          "id": "bgb.323.6.1.acceptance-default",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der vom Schuldner nicht zu vertretende Umstand zu einer Zeit eintritt, zu welcher der Gläubiger im Verzug der Annahme ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.AcceptanceWindow.atCause",
+            "GermanLegalLean.BGB.PerformanceRescission.Responsibility.acceptanceRisk",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.riskPermits",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.limitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.creditor_risk_uses_the_cause_time"
+          ],
+          "caseIds": [
+            "RS-acceptance-default-when-cause",
+            "RS-acceptance-default-after-cause"
+          ],
+          "premises": [
+            "Festgestellte Nichtzurechenbarkeit des konkreten Umstands und Annahmeverzug des Gläubigers beim Eintritt dieses Umstands."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "324",
+      "xmlDocumentId": "BJNR001950896BJNE031702377",
+      "sha256": "d3d213ddb3e3867f4c8767adaef9f3657dcc450643213bb3fcc5fa7e9a501bc2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.324.1.protective-duty-and-intolerability",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verletzt der Schuldner bei einem gegenseitigen Vertrag eine Pflicht nach § 241 Abs. 2, so kann der Gläubiger zurücktreten, wenn ihm ein Festhalten am Vertrag nicht mehr zuzumuten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.ProtectiveBreach.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.protectiveExit",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.anyExit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.protective_and_damages_require_separate_facts"
+          ],
+          "caseIds": [
+            "RS-protective-breach",
+            "RS-protective-still-tolerable"
+          ],
+          "premises": [
+            "Konkrete Rücksichtnahmepflichtverletzung und Unzumutbarkeit weiterer Vertragsbindung werden für diesen Gläubiger getrennt festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "325",
+      "xmlDocumentId": "BJNR001950896BJNE031802377",
+      "sha256": "09ac419bf17639efe6010e61585147e3aad6236f5b9e84dbab6f018b47bb066f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.325.1.damages-preserved",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht, bei einem gegenseitigen Vertrag Schadensersatz zu verlangen, wird durch den Rücktritt nicht ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.DamageClaim.assessed",
+            "GermanLegalLean.BGB.PerformanceRescission.ExitNotice.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.exercised",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.exitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.protective_and_damages_require_separate_facts"
+          ],
+          "caseIds": [
+            "RS-exit-without-notice",
+            "RS-exit-notice",
+            "RS-exit-wrong-notice-recipient",
+            "RS-damages-independently-established",
+            "RS-damages-no-independent-claim"
+          ],
+          "premises": [
+            "Wirksame Ausübung eines Rücktrittsrechts und gegebenenfalls davon unabhängig bestehender konkret bezeichneter Schadensersatzanspruch."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "326",
+      "xmlDocumentId": "BJNR001950896BJNE031902377",
+      "sha256": "7c0b00b85dec1ab2010d5dac154bf3d4f3ed981e0b017c8172cf99e7796b460a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.326.1.1.counterperformance-lapses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Braucht der Schuldner nach § 275 Abs. 1 bis 3 nicht zu leisten, entfällt der Anspruch auf die Gegenleistung;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Relief.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Relief.contradicts",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.rawReliefAt",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.reliefAt",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.counterLapses"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.primary_relief_and_cure_exception_differ",
+            "GermanLegalLean.BGB.PerformanceRescission.price_lapse_needs_unavailable_retention"
+          ],
+          "caseIds": [
+            "RS-payment-lapses",
+            "RS-whole-relief-contradiction",
+            "RS-initial-impossibility",
+            "RS-refusal-not-exercised",
+            "RS-refusal-exercised",
+            "RS-creditor-risk-offsets"
+          ],
+          "premises": [
+            "§ 275 Abs. 1 unmittelbar oder wirksam ausgeübte Einrede nach Abs. 2 oder 3. Bezeichneter primärer Leistungsumfang und mögliche Verdrängung durch die Erhaltungswege nach Abs. 2 oder 3."
+          ]
+        },
+        {
+          "id": "bgb.326.1.1.partial-performance-ratio",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei einer Teilleistung findet § 441 Abs. 3 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.reductionByPartial",
+            "GermanLegalLean.BGB.PerformanceRescission.Valuation.valid",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.amountFor",
+            "GermanLegalLean.BGB.PerformanceRescission.proportional"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.exact_value_ratios_and_offsets",
+            "GermanLegalLean.BGB.PerformanceRescission.proportional_price_does_not_increase"
+          ],
+          "caseIds": [
+            "RS-part-performance-ratio",
+            "RS-part-value-open",
+            "RS-part-value-wrong-date",
+            "RS-return-overpayment"
+          ],
+          "premises": [
+            "Rechtlich bewirkte Teilleistung und Wertermittlung zum Vertragsschluss. Geldquote ist als exakter Bruch aus vergleichbaren Werten berechnet."
+          ]
+        },
+        {
+          "id": "bgb.326.1.2.cure-only-exception",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn der Schuldner im Falle der nicht vertragsgemäßen Leistung die Nacherfüllung nach § 275 Abs. 1 bis 3 nicht zu erbringen braucht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.exclusion326",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.impossibilityExit",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.priceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.primary_relief_and_cure_exception_differ",
+            "GermanLegalLean.BGB.PerformanceRescission.part_interest_and_minor_defect_differ"
+          ],
+          "caseIds": [
+            "RS-cure-only-exempt",
+            "RS-cure-only-minor-defect",
+            "RS-whole-relief-contradiction"
+          ],
+          "premises": [
+            "Primär wurde nicht vertragsgemäß geleistet. Die wirksame Befreiung betrifft genau die Nacherfüllung. Der Rücktritt nach Abs. 5 bleibt eine eigene Rechtsfrage."
+          ]
+        },
+        {
+          "id": "bgb.326.2.1.creditor-risk-retains-price",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Gläubiger für den Umstand, auf Grund dessen der Schuldner nach § 275 Abs. 1 bis 3 nicht zu leisten braucht, allein oder weit überwiegend verantwortlich oder tritt dieser vom Schuldner nicht zu vertretende Umstand zu einer Zeit ein, zu welcher der Gläubiger im Verzug der Annahme ist, so behält der Schuldner den Anspruch auf die Gegenleistung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.retention326",
+            "GermanLegalLean.BGB.PerformanceRescission.Responsibility.creditorRisk",
+            "GermanLegalLean.BGB.PerformanceRescission.Responsibility.acceptanceRisk",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.counterLapses"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.creditor_risk_uses_the_cause_time",
+            "GermanLegalLean.BGB.PerformanceRescission.price_lapse_needs_unavailable_retention"
+          ],
+          "caseIds": [
+            "RS-creditor-risk-offsets",
+            "RS-creditor-risk-default-before-cause",
+            "RS-creditor-risk-default-too-late",
+            "RS-both-retention-grounds"
+          ],
+          "premises": [
+            "Gläubigerverantwortlichkeit oder mit Eintritt zeitgleicher bestehender Annahmeverzug neben fehlendem Vertretenmüssen. Zuordnung zum selben Befreiungsumstand."
+          ]
+        },
+        {
+          "id": "bgb.326.2.2.savings-and-work",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er muss sich jedoch dasjenige anrechnen lassen, was er infolge der Befreiung von der Leistung erspart oder durch anderweitige Verwendung seiner Arbeitskraft erwirbt oder zu erwerben böswillig unterlässt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Deductions.total",
+            "GermanLegalLean.BGB.PerformanceRescission.Deductions.assessed",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.deductUnderRisk",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.riskAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.exact_value_ratios_and_offsets",
+            "GermanLegalLean.BGB.PerformanceRescission.recovery_requires_undue_paid_performance"
+          ],
+          "caseIds": [
+            "RS-creditor-risk-offsets",
+            "RS-return-after-risk-offsets",
+            "RS-both-retention-grounds"
+          ],
+          "premises": [
+            "Drei eigenständig bewertete, kausal zugeordnete und nicht doppelt gezählte Abzugsbeträge in derselben Einheit."
+          ]
+        },
+        {
+          "id": "bgb.326.3.1.substitute-demand-retains-price",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verlangt der Gläubiger nach § 285 Herausgabe des für den geschuldeten Gegenstand erlangten Ersatzes oder Abtretung des Ersatzanspruchs, so bleibt er zur Gegenleistung verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.surrogateExercised",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.retentionOverlap",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.counterLapses"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.substitute_needs_a_timely_exercise",
+            "GermanLegalLean.BGB.PerformanceRescission.price_lapse_needs_unavailable_retention"
+          ],
+          "caseIds": [
+            "RS-substitute-low-value",
+            "RS-substitute-assignment",
+            "RS-substitute-no-exercise",
+            "RS-substitute-before-receipt",
+            "RS-substitute-before-exercised-refusal",
+            "RS-both-retention-grounds"
+          ],
+          "premises": [
+            "Vom Schuldner aus demselben Grund bereits erlangter Ersatz oder entsprechender Anspruch. Konkretes rechtlich wirksames Herausgabe- oder Abtretungsverlangen im zulässigen Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.326.3.2.substitute-value-ratio",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Diese mindert sich jedoch nach Maßgabe des § 441 Abs. 3 insoweit, als der Wert des Ersatzes oder des Ersatzanspruchs hinter dem Wert der geschuldeten Leistung zurückbleibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.belowSurrogateValue",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.surrogateAmount",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.amountFor",
+            "GermanLegalLean.BGB.PerformanceRescission.proportional"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.exact_value_ratios_and_offsets",
+            "GermanLegalLean.BGB.PerformanceRescission.proportional_price_does_not_increase"
+          ],
+          "caseIds": [
+            "RS-substitute-low-value",
+            "RS-substitute-high-value",
+            "RS-return-after-surrogate-ratio",
+            "RS-both-retention-grounds"
+          ],
+          "premises": [
+            "Rechtlich vergleichbare Werte, rechtlich maßgeblicher Bewertungszeitpunkt und wirksame Ausübung der Surrogatbefugnis. Ein höherer Surrogatwert erhöht die Gegenleistung nicht."
+          ]
+        },
+        {
+          "id": "bgb.326.4.1.recover-undue-counterperformance",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die nach dieser Vorschrift nicht geschuldete Gegenleistung bewirkt ist, kann das Geleistete nach den §§ 346 bis 348 zurückgefordert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.PaidCounter.qualifies",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.recoverWhole",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.recoverAfterComputation",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.paidAbove",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.recoveryRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.recovery_requires_undue_paid_performance"
+          ],
+          "caseIds": [
+            "RS-return-entire-payment",
+            "RS-return-overpayment",
+            "RS-no-overpayment",
+            "RS-return-after-risk-offsets",
+            "RS-return-after-surrogate-ratio",
+            "RS-both-retention-grounds"
+          ],
+          "premises": [
+            "Tatsächliche Gegenleistungsbewirkung, vollständiges oder betragsmäßig verglichenes Nichtgeschuldetsein nach § 326 und gegebenenfalls getrennt geprüfte Rückgewährmodalitäten nach §§ 346 bis 348."
+          ]
+        },
+        {
+          "id": "bgb.326.5.1.rescission-without-period",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Braucht der Schuldner nach § 275 Abs. 1 bis 3 nicht zu leisten, kann der Gläubiger zurücktreten; auf den Rücktritt findet § 323 mit der Maßgabe entsprechende Anwendung, dass die Fristsetzung entbehrlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.impossibilityExit",
+            "GermanLegalLean.BGB.PerformanceRescission.ExitScope.permits",
+            "GermanLegalLean.BGB.PerformanceRescission.ExitScope.appliesTo",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.riskPermits",
+            "GermanLegalLean.BGB.PerformanceRescission.Facts.anyExit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceRescission.primary_relief_and_cure_exception_differ",
+            "GermanLegalLean.BGB.PerformanceRescission.part_interest_and_minor_defect_differ",
+            "GermanLegalLean.BGB.PerformanceRescission.separate_defect_and_relief_can_coexist"
+          ],
+          "caseIds": [
+            "RS-payment-lapses",
+            "RS-initial-impossibility",
+            "RS-refusal-not-exercised",
+            "RS-cure-only-exempt",
+            "RS-cure-only-minor-defect",
+            "RS-relief-not-this-portion"
+          ],
+          "premises": [
+            "Wirksame Leistungsbefreiung für den bezeichneten Umfang. Bezug zu § 323 Abs. 5 und 6 mit belegtem Umfang und ohne Erfordernis der Fristsetzung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches Direktangebot. Das XML ist bytegleich mit dem gepinnten Normenstand.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Rechtlicher zeitlicher Anwendungsbereich der einzelnen Anschlussnorm bleibt Fallprämisse.",
+      "promulgationEvidence": "Hauptquellenmanifest dokumentiert die Verkündung der BGB-Gesamtfassung und die Änderungen von § 130.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "rechtliches Wirksamwerden der Erklärungen",
+          "excerpts": [
+            "in dem Zeitpunkt wirksam, in welchem sie ihm zugeht"
+          ],
+          "usedBy": [
+            "bgb.323.1.1.due-breach-and-period",
+            "bgb.325.1.damages-preserved"
+          ]
+        },
+        {
+          "paragraph": "241",
+          "xmlDocumentId": "BJNR001950896BJNE023402377",
+          "sha256": "ebb137672d3010a48fe63626630b82cd8cc0d353afd49c45884be30b461a96c3",
+          "pinpoint": "Abs. 2: Schutz- und Rücksichtnahmepflicht",
+          "excerpts": [
+            "zur Rücksicht auf die Rechte, Rechtsgüter und Interessen des anderen Teils verpflichten"
+          ],
+          "usedBy": [
+            "bgb.324.1.protective-duty-and-intolerability"
+          ]
+        },
+        {
+          "paragraph": "275",
+          "xmlDocumentId": "BJNR001950896BJNE026802377",
+          "sha256": "4b294572e2afcce6510d914e4f695277e5cce8951639cb79373dd6851d9393b4",
+          "pinpoint": "Abs. 1 bis 3: Ausschluss und ausgeübte Leistungsverweigerung",
+          "excerpts": [
+            "Der Anspruch auf Leistung ist ausgeschlossen, soweit diese für den Schuldner oder für jedermann unmöglich ist."
+          ],
+          "usedBy": [
+            "bgb.326.1.1.counterperformance-lapses",
+            "bgb.326.1.2.cure-only-exception",
+            "bgb.326.5.1.rescission-without-period"
+          ]
+        },
+        {
+          "paragraph": "280",
+          "xmlDocumentId": "BJNR001950896BJNE027302377",
+          "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+          "pinpoint": "eigenständige Schadensersatzgrundlage",
+          "excerpts": [
+            "kann der Gläubiger Ersatz des hierdurch entstehenden Schadens verlangen"
+          ],
+          "usedBy": [
+            "bgb.325.1.damages-preserved"
+          ]
+        },
+        {
+          "paragraph": "285",
+          "xmlDocumentId": "BJNR001950896BJNE027802377",
+          "sha256": "3b8562915d3d2e318cc466d1e6e69df904f06d6f1ad0a68ef4d6043c8814e230",
+          "pinpoint": "Abs. 1: Ersatzherausgabe und Abtretung des Ersatzanspruchs",
+          "excerpts": [
+            "Herausgabe des als Ersatz Empfangenen oder Abtretung des Ersatzanspruchs verlangen"
+          ],
+          "usedBy": [
+            "bgb.326.3.1.substitute-demand-retains-price"
+          ]
+        },
+        {
+          "paragraph": "293",
+          "xmlDocumentId": "BJNR001950896BJNE028602377",
+          "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+          "pinpoint": "Annahmeverzug als rechtliche Schnittstelle",
+          "excerpts": [
+            "wenn er die ihm angebotene Leistung nicht annimmt"
+          ],
+          "usedBy": [
+            "bgb.323.6.1.acceptance-default",
+            "bgb.326.2.1.creditor-risk-retains-price"
+          ]
+        },
+        {
+          "paragraph": "298",
+          "xmlDocumentId": "BJNR001950896BJNE029102377",
+          "sha256": "1498dca7d2b09c7271bd7cc4313a1f69fb6d2fb8bd8750b5897e88caa8ebce54",
+          "pinpoint": "Annahmeverzug bei Leistung Zug um Zug",
+          "excerpts": [
+            "die verlangte Gegenleistung aber nicht anbietet"
+          ],
+          "usedBy": [
+            "bgb.323.6.1.acceptance-default",
+            "bgb.326.2.1.creditor-risk-retains-price"
+          ]
+        },
+        {
+          "paragraph": "311a",
+          "xmlDocumentId": "BJNR001950896BJNE260601377",
+          "sha256": "53a94421496c8a8cdefa1d12508cdc8f12f36019bc9e12a2fb37dfd43e50ecfb",
+          "pinpoint": "Abs. 1: Wirksamkeit bei anfänglichem Leistungshindernis",
+          "excerpts": [
+            "Der Wirksamkeit eines Vertrags steht es nicht entgegen"
+          ],
+          "usedBy": [
+            "bgb.326.1.1.counterperformance-lapses",
+            "bgb.326.5.1.rescission-without-period"
+          ]
+        },
+        {
+          "paragraph": "321",
+          "xmlDocumentId": "BJNR001950896BJNE031402377",
+          "sha256": "1fa927ad81870c8f1dc8098549c1be9b0a04fd73c5d4d16784ef91bf854a74fb",
+          "pinpoint": "Abs. 2 Satz 3: entsprechende Anwendung von § 323",
+          "excerpts": [
+            "§ 323 findet entsprechende Anwendung."
+          ],
+          "usedBy": [
+            "bgb.323.2.1.final-refusal",
+            "bgb.323.4.1.apparent-anticipated-breach"
+          ]
+        },
+        {
+          "paragraph": "346",
+          "xmlDocumentId": "BJNR001950896BJNE033903377",
+          "sha256": "9b840898701b7dad44da833cc55f67b98d012d9ce5a2ef7170dde75603bf574e",
+          "pinpoint": "Rückgewähr und gezogene Nutzungen als Anschlussprüfung",
+          "excerpts": [
+            "die empfangenen Leistungen zurückzugewähren und die gezogenen Nutzungen herauszugeben"
+          ],
+          "usedBy": [
+            "bgb.326.4.1.recover-undue-counterperformance"
+          ]
+        },
+        {
+          "paragraph": "347",
+          "xmlDocumentId": "BJNR001950896BJNE034002377",
+          "sha256": "0338abd0298e5f28841f7033cfb13e20ee6b37d3cdaafe6feb19e2c3e837fb38",
+          "pinpoint": "Nutzungen und Verwendungen als Anschlussprüfung",
+          "excerpts": [
+            "so sind ihm notwendige Verwendungen zu ersetzen"
+          ],
+          "usedBy": [
+            "bgb.326.4.1.recover-undue-counterperformance"
+          ]
+        },
+        {
+          "paragraph": "348",
+          "xmlDocumentId": "BJNR001950896BJNE034102377",
+          "sha256": "914f5c02744e74d7dcc526794c511783cf193fe10412876145ca37fd6dc4b8ec",
+          "pinpoint": "Erfüllung Zug um Zug als Anschlussprüfung",
+          "excerpts": [
+            "Verpflichtungen der Parteien sind Zug um Zug zu erfüllen"
+          ],
+          "usedBy": [
+            "bgb.326.4.1.recover-undue-counterperformance"
+          ]
+        },
+        {
+          "paragraph": "349",
+          "xmlDocumentId": "BJNR001950896BJNE034202377",
+          "sha256": "61cea5e6bd8342f5c01f0dab8f637743409d6f46a82096db3afbd5d6e943e18a",
+          "pinpoint": "Rücktrittserklärung gegenüber dem anderen Teil",
+          "excerpts": [
+            "Der Rücktritt erfolgt durch Erklärung gegenüber dem anderen Teil."
+          ],
+          "usedBy": [
+            "bgb.325.1.damages-preserved",
+            "bgb.326.5.1.rescission-without-period"
+          ]
+        },
+        {
+          "paragraph": "441",
+          "xmlDocumentId": "BJNR001950896BJNE043402377",
+          "sha256": "de9338cdd4331ef5fc45760c545dc3e7e882d999baf7ce5bb35a2e07ecde3ae2",
+          "pinpoint": "Abs. 3: relative Wertquote und Schätzung",
+          "excerpts": [
+            "Bei der Minderung ist der Kaufpreis in dem Verhältnis herabzusetzen"
+          ],
+          "usedBy": [
+            "bgb.326.1.1.partial-performance-ratio",
+            "bgb.326.3.2.substitute-value-ratio"
+          ]
+        }
+      ]
+    }
+  ]
+}

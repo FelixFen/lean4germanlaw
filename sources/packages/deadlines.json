@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "id": "deadlines",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.Deadlines",
+  "limits": [
+    "Proleptisch gregorianische örtliche Kalendertage aus Std.Time.PlainDate. Maßgebliche Ereignisse, Zugänge, Zeitzone, Fristart und historische Kalendereinführung sind externe Feststellungen.",
+    "Der Anwendungsbereich nach § 186 wird nach der Herkunft der Bestimmung geprüft. Abweichende Sondervorschriften, die bei § 187 und § 188 genannten Verweise auf § 31 Abs. 5 KVBG sowie Übergangsrecht bedürfen eigener Prüfung.",
+    "Ende eines Kalendertags und Beginn des Folgetags werden als dieselbe Tagesgrenze verwendet. Die Schnittstelle berechnet keine Uhrzeit, Sekundenfrist oder Zuordnung zum abstrakten Tick früherer Pakete.",
+    "§ 190 setzt den rechtlich feststehenden Ablauf der vorigen Frist sowie die wirksame Verlängerung voraus. Das Modell berechnet die neue Frist ab dem Beginn des Folgetags.",
+    "§ 191 liefert einen Tagesrechenwert. Welche konkreten Tage einem nicht zusammenhängenden Zeitraum zuzurechnen sind, bleibt eine eigene Frage.",
+    "Bei § 193 werden örtliche Feiertage als ausdrückliche Fallbelege übernommen. Die Beispieldaten für Fallort A und Fallort B sind synthetisch. Die Werktagssuche ist im Rahmen der angegebenen Schrittzahl vollständig. Fehlende oder widersprüchliche Feiertagsbelege und eine ausgeschöpfte Grenze ergeben offene Resultate.",
+    "Geprüft sind die angegebenen Fallrechnungen und die Korrektheit und Vollständigkeit der begrenzten Werktagssuche für ihre ausdrücklich definierte Semantik."
+  ],
+  "sections": [
+    {
+      "paragraph": "186",
+      "xmlDocumentId": "BJNR001950896BJNE017802377",
+      "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.186.1.scope",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten die Auslegungsvorschriften der §§ 187 bis 193.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.evaluate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.scopeCasesChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-EREIGNIS",
+            "B-FRIST-TAGESBEGINN",
+            "B-TERMIN-MONATSANFANG"
+          ],
+          "premises": [
+            "Gesetz, gerichtliche Verfügung oder Rechtsgeschäft als Herkunft der jeweiligen Bestimmung. Besondere Zeitvorschriften sind gesondert zu prüfen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "187",
+      "xmlDocumentId": "BJNR001950896BJNE017902377",
+      "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.187.1.1.event-day",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird bei der Berechnung der Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.dayAndWeekCasesChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-EREIGNIS",
+            "B-FRIST-TAGESLAUF",
+            "B-FRIST-ZWEIWOCHEN"
+          ],
+          "premises": [
+            "Maßgebliches Ereignis oder maßgeblicher Zeitpunkt im Laufe eines bekannten Kalendertags."
+          ]
+        },
+        {
+          "id": "bgb.187.2.1.start-of-day",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird dieser Tag bei der Berechnung der Frist mitgerechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.dayAndWeekCasesChecked",
+            "GermanLegalLean.BGB.Deadlines.monthEndCasesChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-TAGESBEGINN",
+            "B-FRIST-MONATSERSTER"
+          ],
+          "premises": [
+            "Der Beginn des feststehenden Kalendertags ist rechtlich maßgebend."
+          ]
+        },
+        {
+          "id": "bgb.187.2.2.age",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt von dem Tage der Geburt bei der Berechnung des Lebensalters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.ageEnd",
+            "GermanLegalLean.BGB.Deadlines.DayResult.exclusiveBoundary"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.leapAgeBoundaryChecked"
+          ],
+          "caseIds": [
+            "B-ALTER-SCHALTTAG"
+          ],
+          "premises": [
+            "Feststehender Geburtstag und zu vollendende ganze Lebensjahre."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "188",
+      "xmlDocumentId": "BJNR001950896BJNE018002377",
+      "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.188.1.1.last-day",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine nach Tagen bestimmte Frist endigt mit dem Ablauf des letzten Tages der Frist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd",
+            "GermanLegalLean.BGB.Deadlines.DayResult.exclusiveBoundary"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.dayAndWeekCasesChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-EREIGNIS",
+            "B-FRIST-TAGESBEGINN"
+          ],
+          "premises": [
+            "Positive Tageszahl und feststehender Beginn."
+          ]
+        },
+        {
+          "id": "bgb.188.2.1.weeks-and-months",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd",
+            "GermanLegalLean.BGB.Deadlines.DayResult.exclusiveBoundary"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.dayAndWeekCasesChecked",
+            "GermanLegalLean.BGB.Deadlines.monthEndCasesChecked",
+            "GermanLegalLean.BGB.Deadlines.adjustedApprovalBoundaryChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-ZWEIWOCHEN",
+            "B-FRIST-TAGESLAUF",
+            "B-FRIST-MONATSWECHSEL",
+            "B-FRIST-MONATSERSTER"
+          ],
+          "premises": [
+            "Frist nach Kalenderwochen oder Monaten. Ganze Jahre, Halbjahre und Vierteljahre als Kalendermonate."
+          ]
+        },
+        {
+          "id": "bgb.188.3.1.missing-calendar-day",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so endigt die Frist mit dem Ablauf des letzten Tages dieses Monats.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.monthEndCasesChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-MONATSWECHSEL",
+            "B-FRIST-SCHALTJAHR"
+          ],
+          "premises": [
+            "Der nach § 188 Abs. 2 maßgebliche Tag fehlt im maßgeblichen Zielmonat. Bei Tagesbeginn wird zuerst der Vortag bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "189",
+      "xmlDocumentId": "BJNR001950896BJNE018102377",
+      "sha256": "62c4cbff074f986e37f8138fa7c7bf9ca26554360996b58698067e3950def258",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.189.1.1.half-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unter einem halben Jahr wird eine Frist von sechs Monaten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.halfPeriodsChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-HALBJAHR"
+          ],
+          "premises": [
+            "Die Frist ist auf ein halbes Jahr bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.189.1.1.quarter-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter einem Vierteljahr eine Frist von drei Monaten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.halfPeriodsChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-VIERTELJAHR"
+          ],
+          "premises": [
+            "Die Frist ist auf ein Vierteljahr bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.189.1.1.half-month",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter einem halben Monat eine Frist von 15 Tagen verstanden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.halfPeriodsChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-HALBMONAT"
+          ],
+          "premises": [
+            "Die Frist ist auf einen halben Monat bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.189.2.1.half-month-last",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so sind die 15 Tage zuletzt zu zählen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.periodEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.halfPeriodsChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-MONATE-UND-HALB"
+          ],
+          "premises": [
+            "Mindestens ein ganzer und zusätzlich ein halber Monat."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "190",
+      "xmlDocumentId": "BJNR001950896BJNE018202377",
+      "sha256": "6289a09e7ca85b8310306d295a2268828e2b9eeec53bd8330a6572ec3345306b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.190.1.extension",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird die neue Frist von dem Ablauf der vorigen Frist an berechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.extendedEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.extensionCaseChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-VERLAENGERUNG"
+          ],
+          "premises": [
+            "Feststehender letzter Tag der vorigen Frist und wirksam gewährte Verlängerung. Der Ablauf des letzten Tags wird als Beginn des Folgetags behandelt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "191",
+      "xmlDocumentId": "BJNR001950896BJNE018302377",
+      "sha256": "3a6ae4bd3d70326a536f25f5809bcf3ffd623fa33654c565c742523f252968a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.191.1.noncontiguous-month",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird der Monat zu 30",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.noncontiguousMonths",
+            "GermanLegalLean.BGB.Deadlines.evaluate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.noncontiguousCasesChecked"
+          ],
+          "caseIds": [
+            "B-ZEITRAUM-MONATE"
+          ],
+          "premises": [
+            "Nach Monaten bestimmter Zeitraum, der nicht zusammenhängend zu verlaufen braucht."
+          ]
+        },
+        {
+          "id": "bgb.191.1.noncontiguous-year",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Jahr zu 365 Tagen gerechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.noncontiguousYears",
+            "GermanLegalLean.BGB.Deadlines.evaluate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.noncontiguousCasesChecked"
+          ],
+          "caseIds": [
+            "B-ZEITRAUM-JAHRE"
+          ],
+          "premises": [
+            "Nach Jahren bestimmter Zeitraum, der nicht zusammenhängend zu verlaufen braucht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "192",
+      "xmlDocumentId": "BJNR001950896BJNE018402377",
+      "sha256": "a136f66d241883c0048f2ac354aefc9d68b7614ec9ce986b42159ece6973d4c2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.192.1.start-of-month",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unter Anfang des Monats wird der erste",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.interpretMonthTerm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.monthTermCasesChecked"
+          ],
+          "caseIds": [
+            "B-TERMIN-MONATSANFANG"
+          ],
+          "premises": [
+            "Bekanntes Bezugsjahr und bekannter Bezugsmonat."
+          ]
+        },
+        {
+          "id": "bgb.192.1.mid-month",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter Mitte des Monats der 15.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.interpretMonthTerm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.monthTermCasesChecked"
+          ],
+          "caseIds": [
+            "B-TERMIN-MONATSMITTE"
+          ],
+          "premises": [
+            "Bekanntes Bezugsjahr und bekannter Bezugsmonat."
+          ]
+        },
+        {
+          "id": "bgb.192.1.end-of-month",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter Ende des Monats der letzte Tag des Monats verstanden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.interpretMonthTerm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.monthTermCasesChecked"
+          ],
+          "caseIds": [
+            "B-TERMIN-MONATSENDE"
+          ],
+          "premises": [
+            "Bekanntes Bezugsjahr und bekannter Bezugsmonat."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "193",
+      "xmlDocumentId": "BJNR001950896BJNE018502377",
+      "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.193.1.next-working-day",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so tritt an die Stelle eines solchen Tages der nächste Werktag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.Deadlines.adjustEnd",
+            "GermanLegalLean.BGB.Deadlines.dayStatus",
+            "GermanLegalLean.BGB.Deadlines.firstWorkday"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.Deadlines.firstWorkdaySound",
+            "GermanLegalLean.BGB.Deadlines.firstWorkdayComplete",
+            "GermanLegalLean.BGB.Deadlines.adjustedApprovalBoundaryChecked",
+            "GermanLegalLean.BGB.Deadlines.localHolidayAndPurposeChecked",
+            "GermanLegalLean.BGB.Deadlines.calendarOpenCasesChecked"
+          ],
+          "caseIds": [
+            "B-FRIST-ZWEIWOCHEN",
+            "B-TERMIN-ORT-A",
+            "B-TERMIN-ORT-B",
+            "B-TERMIN-ANDERER-ZWECK",
+            "B-FRIST-FEIERTAG-OFFEN",
+            "B-FRIST-FEIERTAG-WIDERSPRUCH",
+            "B-FRIST-ORT-OFFEN",
+            "B-FRIST-SUCHGRENZE"
+          ],
+          "premises": [
+            "Abzugebende Willenserklärung oder zu bewirkende Leistung, rechtlich maßgeblicher Ort und örtliche Feiertagsbelege.",
+            "Sonnabende und Sonntage ergeben sich aus dem Kalender. Der erste unsichere Kandidat hält die Ableitung offen."
+          ]
+        }
+      ]
+    }
+  ]
+}

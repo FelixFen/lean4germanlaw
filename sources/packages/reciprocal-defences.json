@@ -1,0 +1,676 @@
+{
+  "schemaVersion": 1,
+  "id": "reciprocal-defences",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ReciprocalDefences",
+  "limits": [
+    "Das Paket behandelt einen konkret bezeichneten gegenseitigen Vertrag, eine Leistung und ihre zugeordnete Gegenleistung. Gegenseitigkeitsverhältnis, Vorleistungspflicht, Anspruchsvoraussetzungen und Bewirkungsumfang beruhen jeweils auf ausgewiesenen Fallprämissen.",
+    "§ 320 Abs. 2 setzt den rechtlich bewirkten Teil und eine gesonderte Würdigung des beanspruchten Verweigerungsumfangs voraus. Verhältnismäßige Geringfügigkeit und Treu und Glauben werden als Beurteilung eingegeben, ohne Betragsgrenze.",
+    "Erkennbare konkrete Gefährdung, ihre Ursache und zeitlicher Fortbestand bei ausbleibender Gegenleistung oder Sicherheit sind getrennte Fallprämissen. Sicherheiten müssen rechtlich ausreichend und tatsächlich geleistet sein. Der als sicher eingetragene Beobachtungszeitraum erzeugt keine positive Fortwirkung über seinen Rand hinaus.",
+    "§ 321 Abs. 2 übernimmt das rechtlich bestimmte Fristende. Fristsetzung und Erfolglosigkeit werden anhand der jeweils maßgeblichen Zeit geprüft. Spätere Entwicklungen können eine eigene Aussage zum Fortbestand oder Umfang des bereits entstandenen Rechts erfordern.",
+    "§ 323 wird in der für die konkrete §-321-Lage gebotenen entsprechenden Anwendung herangezogen. Die Voraussetzungen einzelner Anschlusswege, die Wirkungen nach §§ 346 ff. und die sonstigen Voraussetzungen der Rücktrittserklärung sind eigenständige Prüfungen.",
+    "§ 322 Abs. 1 gibt die Rechtsfolge für die Verurteilung aus. Das tatsächlich ergangene Urteil wird für Abs. 3 gesondert als Tatsache belegt. Bei Abs. 2 wird Annahmeverzug für die Klage des Vorleistungspflichtigen geprüft.",
+    "Annahmeverzug nach §§ 293 ff. BGB sowie Titel, Klausel, Zustellung und die je nach Vollstreckungsorgan verschiedenen Nachweis- und Angebotswege nach ZPO werden als qualifizierte externe Prämissen geführt. Die Vollstreckungsentscheidung eines Gerichts oder Gerichtsvollziehers ist kein Paketresultat.",
+    "Historische Anwendungsgrenzen des Normenblocks und juristische Abnahme sind noch nicht ermittelt. Die nachgewiesenen Aussagen beziehen sich auf das gepinnte Konsolidat, die Eingabeprämissen und die Modellregeln."
+  ],
+  "sections": [
+    {
+      "paragraph": "320",
+      "xmlDocumentId": "BJNR001950896BJNE031302377",
+      "sha256": "d2dabc024053d8fe253f0177a91603d6e1a93d3d64ae5b7414f08414c4c7d853",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.320.1.1.reciprocal-defence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer aus einem gegenseitigen Vertrag verpflichtet ist, kann die ihm obliegende Leistung bis zur Bewirkung der Gegenleistung verweigern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Context.validAt",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.basic320",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.defence320",
+            "GermanLegalLean.BGB.ReciprocalDefences.CounterHistory.shows"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.defence_needs_order_and_nonfulfilment"
+          ],
+          "caseIds": [
+            "GS-reciprocal-no-performance",
+            "GS-reciprocal-uncoupled",
+            "GS-reciprocal-fulfilled",
+            "GS-reciprocal-fulfilment-open"
+          ],
+          "premises": [
+            "Gegenseitiger Vertrag, konkrete Beziehung beider Leistungspflichten, fällige durchsetzbare Gegenforderung und nicht vollständig bewirkte Gegenleistung."
+          ]
+        },
+        {
+          "id": "bgb.320.1.1.prior-performance-exception",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, dass er vorzuleisten verpflichtet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Order.firstByExamined",
+            "GermanLegalLean.BGB.ReciprocalDefences.Context.preperformanceOfExamined",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.basic320"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.defence_needs_order_and_nonfulfilment",
+            "GermanLegalLean.BGB.ReciprocalDefences.same_role_cannot_support_both_defences"
+          ],
+          "caseIds": [
+            "GS-reciprocal-prior-performance",
+            "GS-reciprocal-no-performance"
+          ],
+          "premises": [
+            "Rechtliche Vorleistungspflicht ist einem Teil für diese Leistungsbeziehung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.320.1.2.multiple-recipients",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat die Leistung an mehrere zu erfolgen, so kann dem einzelnen der ihm gebührende Teil bis zur Bewirkung der ganzen Gegenleistung verweigert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.RefusalPortion.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.RefusalPortion.several",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.multiple320"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.recipients_and_good_faith_are_scope_bound"
+          ],
+          "caseIds": [
+            "GS-recipient-several",
+            "GS-recipient-outsider",
+            "GS-partial-several-scope-barred"
+          ],
+          "premises": [
+            "Mehrere rechtlich zugeordnete Empfänger und genau der dem bezeichneten Empfänger zustehende Leistungsteil."
+          ]
+        },
+        {
+          "id": "bgb.320.1.3.no-273-security",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 273 Abs. 3 findet keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.noGeneralCollateral320",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.refusalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.security_differs_under_320_and_321"
+          ],
+          "caseIds": [
+            "GS-security-under-320",
+            "GS-reciprocal-no-performance"
+          ],
+          "premises": [
+            "Der Umfang der Nichtanwendung betrifft die Abwendung dieser Einrede durch § 273 Abs. 3. Weitere Rechtsgrundlagen einer Sicherheit sind gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.320.2.1.partial-performance-good-faith",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist von der einen Seite teilweise geleistet worden, so kann die Gegenleistung insoweit nicht verweigert werden, als die Verweigerung nach den Umständen, insbesondere wegen verhältnismäßiger Geringfügigkeit des rückständigen Teils, gegen Treu und Glauben verstoßen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.CounterHistory.onlyPart",
+            "GermanLegalLean.BGB.ReciprocalDefences.RefusalPortion.unfair",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.partial320",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.defence320"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.recipients_and_good_faith_are_scope_bound"
+          ],
+          "caseIds": [
+            "GS-partial-in-good-faith",
+            "GS-partial-bad-faith",
+            "GS-partial-good-faith-open",
+            "GS-partial-several-scope-barred"
+          ],
+          "premises": [
+            "Teilbewirkung und Treuwidrigkeit sind rechtlich gewürdigt. Beurteilung insbesondere der relativen Geringfügigkeit erfolgt für den bezeichneten Verweigerungsumfang und ohne starre Betragsgrenze."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "321",
+      "xmlDocumentId": "BJNR001950896BJNE031402377",
+      "sha256": "1fa927ad81870c8f1dc8098549c1be9b0a04fd73c5d4d16784ef91bf854a74fb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.321.1.1.insecurity-defence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer aus einem gegenseitigen Vertrag vorzuleisten verpflichtet ist, kann die ihm obliegende Leistung verweigern, wenn nach Abschluss des Vertrags erkennbar wird, dass sein Anspruch auf die Gegenleistung durch mangelnde Leistungsfähigkeit des anderen Teils gefährdet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.ObservedPeriod.atTime",
+            "GermanLegalLean.BGB.ReciprocalDefences.FinancialDanger.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.dangerAt",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.defence321"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.danger_needs_later_recognizability_and_cause",
+            "GermanLegalLean.BGB.ReciprocalDefences.same_role_cannot_support_both_defences"
+          ],
+          "caseIds": [
+            "GS-late-visible-danger",
+            "GS-danger-already-visible",
+            "GS-danger-other-cause",
+            "GS-danger-cause-open",
+            "GS-danger-ended"
+          ],
+          "premises": [
+            "Vorleistungspflicht, erkennbares Risiko gerade für diesen Anspruch nach Vertragsschluss und mangelnde Leistungsfähigkeit des anderen Teils als Ursache. Bewirkte Leistung und Sicherheit werden anhand der Ereignisse getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.321.1.2.counterperformance-cures-risk",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Leistungsverweigerungsrecht entfällt, wenn die Gegenleistung bewirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.CounterEvent.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.completion",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.defence321",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.insecurityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.security_differs_under_320_and_321"
+          ],
+          "caseIds": [
+            "GS-insecurity-fulfilled",
+            "GS-deadline-counter-at-last-mark",
+            "GS-late-performance-effect-open"
+          ],
+          "premises": [
+            "Gegenleistung ist im gesamten geschuldeten Umfang bei dem betreffenden zeitlichen Bezugspunkt bewirkt."
+          ]
+        },
+        {
+          "id": "bgb.321.1.2.security-cures-risk",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder Sicherheit für sie geleistet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.SecurityEvent.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.securityAt",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.defence321",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.insecurityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.security_differs_under_320_and_321"
+          ],
+          "caseIds": [
+            "GS-insecurity-secured",
+            "GS-insecurity-security-offered",
+            "GS-deadline-secured-before-expiry"
+          ],
+          "premises": [
+            "Tatsächliche, rechtlich hinreichende und wirksame Sicherheitsleistung für die bezeichnete Forderung."
+          ]
+        },
+        {
+          "id": "bgb.321.2.1.deadline-with-debtor-choice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vorleistungspflichtige kann eine angemessene Frist bestimmen, in welcher der andere Teil Zug um Zug gegen die Leistung nach seiner Wahl die Gegenleistung zu bewirken oder Sicherheit zu leisten hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.SafetyDemand.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.set321",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.insecurityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.deadline_preserves_choice_and_timing"
+          ],
+          "caseIds": [
+            "GS-deadline-two-choices",
+            "GS-deadline-without-security-choice",
+            "GS-deadline-without-concurrent-offer",
+            "GS-deadline-before-risk",
+            "GS-deadline-secured-before-expiry"
+          ],
+          "premises": [
+            "Rechtlich zugegangene angemessene Fristsetzung in bestehender Gefährdungslage, Wahlrecht des anderen Teils und die Zug-um-Zug-Verknüpfung."
+          ]
+        },
+        {
+          "id": "bgb.321.2.2.rescission-after-deadline",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach erfolglosem Ablauf der Frist kann der Vorleistungspflichtige vom Vertrag zurücktreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.frustrated321",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.rescissionMatured",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.rescission321",
+            "GermanLegalLean.BGB.ReciprocalDefences.RescissionAct.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.exercised321"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.rescission_maturity_and_exercise_are_distinct",
+            "GermanLegalLean.BGB.ReciprocalDefences.deadline_preserves_choice_and_timing"
+          ],
+          "caseIds": [
+            "GS-deadline-two-choices",
+            "GS-deadline-expires-later",
+            "GS-deadline-secured-before-expiry",
+            "GS-late-performance-effect-open",
+            "GS-late-partial-performance",
+            "GS-late-partial-effect-assessed",
+            "GS-rescission-announced",
+            "GS-rescission-wrong-recipient",
+            "GS-rescission-premature"
+          ],
+          "premises": [
+            "Ablauf nach rechtlich bestimmter letzter Zeitmarke und beide fristgemäßen Erfüllungsalternativen bleiben aus. Historisches Entstehen bei Fristende, spätere Reichweite und tatsächliche Ausübung werden getrennt beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.321.2.3.analogous-323",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "§ 323 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.AnalogousGround.citation",
+            "GermanLegalLean.BGB.ReciprocalDefences.CorrespondingCase.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.RescissionLimits.within",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.limitsOfRescission",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.analogy321"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.corresponding_section_323_is_separate_and_limited"
+          ],
+          "caseIds": [
+            "GS-analogy-definitive-refusal",
+            "GS-analogy-essential-date",
+            "GS-analogy-special-facts",
+            "GS-analogy-warning",
+            "GS-analogy-anticipated",
+            "GS-analogy-open",
+            "GS-rescission-responsibility-bar",
+            "GS-rescission-interest-in-part"
+          ],
+          "premises": [
+            "Beurteilter Einzelweg aus § 323 Abs. 2 Nr. 1 bis 3, Abs. 3 oder 4 und seine entsprechende Anwendung auf das konkrete Gefährdungsverhältnis. Teilinteresse, unerhebliche Pflichtverletzung und Ausschlüsse des § 323 Abs. 5 und 6 sind gesondert zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "322",
+      "xmlDocumentId": "BJNR001950896BJNE031502377",
+      "sha256": "c34bae34180a15977af51804762e5682394d5bfebf2c9d176e5d21fddd3d1900",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.322.1.1.concurrent-judgment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erhebt aus einem gegenseitigen Vertrag der eine Teil Klage auf die ihm geschuldete Leistung, so hat die Geltendmachung des dem anderen Teil zustehenden Rechts, die Leistung bis zur Bewirkung der Gegenleistung zu verweigern, nur die Wirkung, dass der andere Teil zur Erfüllung Zug um Zug zu verurteilen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Lawsuit.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.DefenceInvocation.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.concurrentJudgment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.lawsuit_invocation_and_prior_performance"
+          ],
+          "caseIds": [
+            "GS-concurrent-judgment",
+            "GS-no-defence-invoked",
+            "GS-invocation-open",
+            "GS-invocation-other-scope",
+            "GS-enforcement-no-judgment"
+          ],
+          "premises": [
+            "Erhobene zulässige Klage auf fällige Leistung, bestehende §-320-Einrede des Beklagten und tatsächliche Geltendmachung in genau diesem Klageumfang."
+          ]
+        },
+        {
+          "id": "bgb.322.2.1.action-after-receipt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der klagende Teil vorzuleisten, so kann er, wenn der andere Teil im Verzug der Annahme ist, auf Leistung nach Empfang der Gegenleistung klagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Context.preperformanceOfOther",
+            "GermanLegalLean.BGB.ReciprocalDefences.AcceptanceDefault.applies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.acceptanceAt",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.suesAfterReceiving"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.lawsuit_invocation_and_prior_performance"
+          ],
+          "caseIds": [
+            "GS-preperforming-plaintiff",
+            "GS-preperforming-no-acceptance-default",
+            "GS-claimant-not-prior-debtor"
+          ],
+          "premises": [
+            "Vorleistungspflicht des Klägers, Annahmeverzug des Beklagten hinsichtlich dieser Vorleistung und auf Empfang der Gegenleistung bezogener Antrag."
+          ]
+        },
+        {
+          "id": "bgb.322.3.1.enforcement-reference",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf die Zwangsvollstreckung findet die Vorschrift des § 274 Abs. 2 Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReciprocalDefences.Judgment.qualifies",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.withoutOwnPerformance",
+            "GermanLegalLean.BGB.ReciprocalDefences.Execution.proceduralRequirements",
+            "GermanLegalLean.BGB.ReciprocalDefences.Facts.executionRequirementsMet"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReciprocalDefences.enforcement_needs_judgment_and_default"
+          ],
+          "caseIds": [
+            "GS-enforcement-proof-open",
+            "GS-enforcement-proven",
+            "GS-enforcement-proof-no",
+            "GS-enforcement-no-judgment",
+            "GS-enforcement-default-unrelated"
+          ],
+          "premises": [
+            "Tatsächlich ergangenes einschlägiges Urteil und zugeordneter Annahmeverzug. Weitere prozessuale Voraussetzungen einschließlich Titel, Klausel, Zustellung und einschlägigem qualifiziertem Nachweis sind eine getrennte Schnittstelle."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Passender zeitlicher Bezug der jeweiligen Anschlussnorm bleibt im Fall festzustellen.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung und Änderungen von § 130 werden im Hauptquellenmanifest nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "rechtlicher Zugang von Fristsetzung und Rücktritt",
+          "excerpts": [
+            "in dem Zeitpunkt wirksam, in welchem sie ihm zugeht"
+          ],
+          "usedBy": [
+            "bgb.321.2.1.deadline-with-debtor-choice",
+            "bgb.321.2.2.rescission-after-deadline"
+          ]
+        },
+        {
+          "paragraph": "242",
+          "xmlDocumentId": "BJNR001950896BJNE023502377",
+          "sha256": "d788c8ccd64e700dc57bc602c1ea481764dd6b576a6b87e7d9f29fe1c9c2e2b6",
+          "pinpoint": "Treu und Glauben als Wertungsmaßstab",
+          "excerpts": [
+            "wie Treu und Glauben mit Rücksicht auf die Verkehrssitte es erfordern"
+          ],
+          "usedBy": [
+            "bgb.320.2.1.partial-performance-good-faith"
+          ]
+        },
+        {
+          "paragraph": "273",
+          "xmlDocumentId": "BJNR001950896BJNE026602377",
+          "sha256": "0589111bc70b41ac9932746b00be54520ef6e03e514dbd36838c05511091c7c3",
+          "pinpoint": "Abs. 3: ausdrücklich ausgenommene Abwendungsregel",
+          "excerpts": [
+            "Der Gläubiger kann die Ausübung des Zurückbehaltungsrechts durch Sicherheitsleistung abwenden."
+          ],
+          "usedBy": [
+            "bgb.320.1.3.no-273-security"
+          ]
+        },
+        {
+          "paragraph": "274",
+          "xmlDocumentId": "BJNR001950896BJNE026702377",
+          "sha256": "ca9708423886b2d0da839a6a7d7538b7450fa804fecc3d62290cb473a710b0b9",
+          "pinpoint": "Abs. 2: Vollstreckung bei Annahmeverzug",
+          "excerpts": [
+            "seinen Anspruch ohne Bewirkung der ihm obliegenden Leistung im Wege der Zwangsvollstreckung verfolgen"
+          ],
+          "usedBy": [
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "293",
+          "xmlDocumentId": "BJNR001950896BJNE028602377",
+          "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+          "pinpoint": "Grundtatbestand des Annahmeverzugs",
+          "excerpts": [
+            "wenn er die ihm angebotene Leistung nicht annimmt"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt",
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "294",
+          "xmlDocumentId": "BJNR001950896BJNE028702377",
+          "sha256": "ab7afc247e5ee77bb089514ddd2d9c9bbc8180fa1d17a854a3dbef006847a9c2",
+          "pinpoint": "tatsächliches Angebot",
+          "excerpts": [
+            "so, wie sie zu bewirken ist, tatsächlich angeboten werden"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt"
+          ]
+        },
+        {
+          "paragraph": "295",
+          "xmlDocumentId": "BJNR001950896BJNE028802377",
+          "sha256": "09f54bdef2c75bc88e48425d658ba89c69c2c6e45aea33ac735572ef3c906ad7",
+          "pinpoint": "wörtliches Angebot",
+          "excerpts": [
+            "Ein wörtliches Angebot des Schuldners genügt"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt"
+          ]
+        },
+        {
+          "paragraph": "296",
+          "xmlDocumentId": "BJNR001950896BJNE028902377",
+          "sha256": "093c4a7b4381a2bebdf11f4b24178a9e33f280624cc837d5e2e90f99ac340a60",
+          "pinpoint": "Entbehrlichkeit des Angebots",
+          "excerpts": [
+            "so bedarf es des Angebots nur, wenn der Gläubiger die Handlung rechtzeitig vornimmt"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt"
+          ]
+        },
+        {
+          "paragraph": "297",
+          "xmlDocumentId": "BJNR001950896BJNE029002377",
+          "sha256": "e8ddbc400e2a3ce654ed2a2b8a0b03fbddf02ac80fc4aa51681b6ae3a397e8e3",
+          "pinpoint": "Unvermögen des Leistenden",
+          "excerpts": [
+            "außerstande ist, die Leistung zu bewirken"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt"
+          ]
+        },
+        {
+          "paragraph": "298",
+          "xmlDocumentId": "BJNR001950896BJNE029102377",
+          "sha256": "1498dca7d2b09c7271bd7cc4313a1f69fb6d2fb8bd8750b5897e88caa8ebce54",
+          "pinpoint": "Annahmeverzug bei Zug-um-Zug-Leistungen",
+          "excerpts": [
+            "die verlangte Gegenleistung aber nicht anbietet"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt",
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "299",
+          "xmlDocumentId": "BJNR001950896BJNE029202377",
+          "sha256": "d5855478a3fd09b19e10cc04d87b783c0af67a3b41af56538f7f24cf174367ef",
+          "pinpoint": "vorübergehende Annahmeverhinderung",
+          "excerpts": [
+            "dass er vorübergehend an der Annahme der angebotenen Leistung verhindert ist"
+          ],
+          "usedBy": [
+            "bgb.322.2.1.action-after-receipt"
+          ]
+        },
+        {
+          "paragraph": "323",
+          "xmlDocumentId": "BJNR001950896BJNE031603360",
+          "sha256": "bfbe30e0e84c821b2adfa030d124315ac98e38d4bed0651bce0a8c236d8c4fae",
+          "pinpoint": "Abs. 2 bis 6: entsprechende Rücktrittswege und -grenzen",
+          "excerpts": [
+            "Der Rücktritt ist ausgeschlossen, wenn der Gläubiger für den Umstand, der ihn zum Rücktritt berechtigen würde, allein oder weit überwiegend verantwortlich ist"
+          ],
+          "usedBy": [
+            "bgb.321.2.3.analogous-323"
+          ]
+        },
+        {
+          "paragraph": "349",
+          "xmlDocumentId": "BJNR001950896BJNE034202377",
+          "sha256": "61cea5e6bd8342f5c01f0dab8f637743409d6f46a82096db3afbd5d6e943e18a",
+          "pinpoint": "Rücktrittserklärung gegenüber dem anderen Teil",
+          "excerpts": [
+            "Der Rücktritt erfolgt durch Erklärung gegenüber dem anderen Teil."
+          ],
+          "usedBy": [
+            "bgb.321.2.2.rescission-after-deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zeitliche Anwendbarkeit der prozessrechtlichen Fassungen für den konkreten Vollstreckungsweg bleibt Fallprämisse.",
+      "promulgationEvidence": "Anbieter nennt die Bekanntmachung vom 5.12.2005, BGBl. I S. 3202, und die letzte Änderung durch Art. 3 G vom 20.5.2026, BGBl. 2026 I Nr. 152. Einzelverkündung der hier zitierten Vollstreckungsvorschriften noch nicht untersucht.",
+      "sections": [
+        {
+          "paragraph": "704",
+          "xmlDocumentId": "BJNR005330950BJNE089604160",
+          "sha256": "e012b1ea3956cabaa73e8162680a093639243dbf89ea783313dac74eb2f79d41",
+          "pinpoint": "vollstreckbares Endurteil",
+          "excerpts": [
+            "Endurteilen, die rechtskräftig oder für vorläufig vollstreckbar erklärt sind"
+          ],
+          "usedBy": [
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "724",
+          "xmlDocumentId": "BJNR005330950BJNE091703125",
+          "sha256": "027113dadd1ad44a72eab4dfec5d244aa14bcc63352922ccafd45f75b4f0d3c7",
+          "pinpoint": "Abs. 1: vollstreckbare Ausfertigung",
+          "excerpts": [
+            "mit der Vollstreckungsklausel versehenen Ausfertigung des Urteils"
+          ],
+          "usedBy": [
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "750",
+          "xmlDocumentId": "BJNR005330950BJNE094303126",
+          "sha256": "632820d4f619e713f0867e0777f891bff888848839ca6a8f3cc3d98d13714a22",
+          "pinpoint": "Abs. 1: personelle Zuordnung und Zustellung",
+          "excerpts": [
+            "in dem Urteil oder in der ihm beigefügten Vollstreckungsklausel namentlich bezeichnet sind"
+          ],
+          "usedBy": [
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "756",
+          "xmlDocumentId": "BJNR005330950BJNE094903301",
+          "sha256": "6d571be365162dc7f1272cc1f458ab47048ca0b19906d067408fab90ba40b5c9",
+          "pinpoint": "Abs. 1 und 2: Durchführung durch den Gerichtsvollzieher mit Nachweis- und Angebotswegen",
+          "excerpts": [
+            "den Verzug der Annahme begründenden Weise angeboten hat"
+          ],
+          "usedBy": [
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        },
+        {
+          "paragraph": "765",
+          "xmlDocumentId": "BJNR005330950BJNE095803301",
+          "sha256": "9d96e9b305649bac569e654eb743cbeca1765cb2e3809a466d1a628e12e5828b",
+          "pinpoint": "Nr. 1 und 2: Nachweis für das Vollstreckungsgericht",
+          "excerpts": [
+            "der Beweis, dass der Schuldner befriedigt oder im Verzug der Annahme ist, durch öffentliche oder öffentlich beglaubigte Urkunden geführt wird"
+          ],
+          "usedBy": [
+            "bgb.322.3.1.enforcement-reference"
+          ]
+        }
+      ]
+    }
+  ]
+}

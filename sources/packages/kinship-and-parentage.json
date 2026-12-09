@@ -1,0 +1,1683 @@
+{
+  "schemaVersion": 1,
+  "id": "kinship-and-parentage",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.KinshipAndParentage",
+  "limits": [
+    "Der gepinnte Stand enthält die eingeschobenen §§ 1595a und 1598a. § 1597a ist in diesem Bestand nicht enthalten. § 1589 Absatz 2 und § 1597 Absatz 3 sind mit weggefallen gekennzeichnet. Die eingelesenen Normen enthalten keine eigenen verfahrensrelevanten Fußnoten oder Inline-Hinweise.",
+    "Abstammungswege beruhen auf bereits festgestellten rechtlichen Eltern-Kind-Kanten. Die Feststellung der maßgeblich vermittelnden Wege und der Ausschluss einer geraden Linie im Seitenlinienfall sind offene Fallfragen. Schwägerschaft setzt die festgestellte Beziehung zwischen den genau bezeichneten Ehegatten voraus.",
+    "Die Paketzweige beurteilen einzelne Zuordnungsgründe, eine bestimmte Anerkennung und den jeweils betrachteten früheren oder neuen Vater. Registerkonflikte, weitere Anfechtungsvoraussetzungen und die Rangfolge mehrerer außerhalb dieser Vorschriften geltend gemachter Beziehungen werden gesondert beurteilt.",
+    "Zulässigkeit einer vorgeburtlichen Erklärung, Statuswirkungen, Geltendmachbarkeit, Eintritt der Rechtskraft und Rückwirkung ab Geburt werden unterschieden. Zeitpunkte sind synthetische Ereignismarken. Die extern berechnete Fünfjahresfrist wird mit ihrem richtigen Anker und allen Hemmungszeiten belegt und auf Chronologie geprüft.",
+    "Die externen Verweise betreffen insbesondere § 1600d, § 1626a Absatz 1, § 1673 Absatz 1, §§ 1773 Absatz 1 und 1781 Absatz 1, § 1825 BGB, §§ 180 Absatz 2 und 182 Absatz 1 FamFG, §§ 85a, 85c und 85d AufenthG sowie § 80 Absatz 5 VwGO. Verfahrensdetails, Kindeswohl und Aufenthaltsstatus bleiben fachlich belegte Schnittstellen.",
+    "Die Anwendung von § 1598a beschränkt sich auf rechtlichen Anspruch, gerichtliche Einwilligungsersetzung und Duldungsanordnung, Kindeswohlprüfung, Zugang zum Gutachten und Gerichtszuständigkeit. Es werden ausschließlich synthetische Fälle verwendet."
+  ],
+  "sections": [
+    {
+      "paragraph": "1589",
+      "xmlDocumentId": "BJNR001950896BJNE153702377",
+      "sha256": "13938dac8270daec22a34fc4b6300d2c168907d88f2edca1f3b6fe5751a1d6e6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1589.1.1.straight-line",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Personen, deren eine von der anderen abstammt, sind in gerader Linie verwandt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.Ancestry.support",
+            "GermanLegalLean.BGB.KinshipAndParentage.lineal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.kinshipCases"
+          ],
+          "caseIds": [
+            "KIN-LINEAL",
+            "KIN-LOOP"
+          ],
+          "premises": [
+            "Die einzelnen Eltern-Kind-Kanten des vorgelegten, zyklenfreien rechtlichen Abstammungswegs sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.1589.1.2.collateral-line",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Personen, die nicht in gerader Linie verwandt sind, aber von derselben dritten Person abstammen, sind in der Seitenlinie verwandt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.Ancestry.support",
+            "GermanLegalLean.BGB.KinshipAndParentage.collateral"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.kinshipCases"
+          ],
+          "caseIds": [
+            "KIN-COLLATERAL",
+            "KIN-LINE-OPEN"
+          ],
+          "premises": [
+            "Zwei rechtliche Abstammungswege führen zu derselben dritten Person. Der Ausschluss der geraden Linie ist eigens belegt."
+          ]
+        },
+        {
+          "id": "bgb.1589.1.3.birth-count-degree",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Grad der Verwandtschaft bestimmt sich nach der Zahl der sie vermittelnden Geburten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.relevantDegreePath",
+            "GermanLegalLean.BGB.KinshipAndParentage.linealDegree",
+            "GermanLegalLean.BGB.KinshipAndParentage.collateralDegree"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.kinshipCases"
+          ],
+          "caseIds": [
+            "KIN-LINEAL",
+            "KIN-COLLATERAL"
+          ],
+          "premises": [
+            "Die Kanten des maßgeblichen Vermittlungswegs werden gezählt. Seine Maßgeblichkeit bei mehreren möglichen Wegen ist eine eigene Feststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1590",
+      "xmlDocumentId": "BJNR001950896BJNE153802377",
+      "sha256": "2d054ff92a3ffb49207cea3d0522114f75d8898a1601db883ef6e1d302dcb861",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1590.1.1.affinity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verwandten eines Ehegatten sind mit dem anderen Ehegatten verschwägert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.affinityBase",
+            "GermanLegalLean.BGB.KinshipAndParentage.affinity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.affinityCases"
+          ],
+          "caseIds": [
+            "KIN-AFFINITY",
+            "KIN-AFFINITY-DISSOLVED"
+          ],
+          "premises": [
+            "Ehe zwischen dem vermittelnden und dem anderen Ehegatten sowie die rechtlich relevante Verwandtschaft während der Ehe sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.1590.1.2.affinity-degree",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Linie und der Grad der Schwägerschaft bestimmen sich nach der Linie und dem Grade der sie vermittelnden Verwandtschaft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.affinityBranches",
+            "GermanLegalLean.BGB.KinshipAndParentage.linealDegree",
+            "GermanLegalLean.BGB.KinshipAndParentage.collateralDegree"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.affinityCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.kinshipCases"
+          ],
+          "caseIds": [
+            "KIN-AFFINITY",
+            "KIN-AFFINITY-DISSOLVED"
+          ],
+          "premises": [
+            "Linie und Grad der nachgewiesenen vermittelnden Verwandtschaft werden auf die Schwägerschaft bezogen."
+          ]
+        },
+        {
+          "id": "bgb.1590.2.1.affinity-persists",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Schwägerschaft dauert fort, auch wenn die Ehe, durch die sie begründet wurde, aufgelöst ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.affinityPersists"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.affinityCases"
+          ],
+          "caseIds": [
+            "KIN-AFFINITY-DISSOLVED"
+          ],
+          "premises": [
+            "Die schon während der Ehe begründete Schwägerschaft und die Auflösung der genau so bezeichneten Ehe sind belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1591",
+      "xmlDocumentId": "BJNR001950896BJNE153903377",
+      "sha256": "553189dfc8c50cb1be597ffd32c6708af56cc83db3d5f9617921a949703145a7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1591.1.maternity-by-birth",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mutter eines Kindes ist die Frau, die es geboren hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.maternity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.parentageCases"
+          ],
+          "caseIds": [
+            "KIN-BIRTH-AND-MARRIAGE"
+          ],
+          "premises": [
+            "Die Geburt dieses Kindes durch die bezeichnete Frau ist ein Fallbeleg."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1592",
+      "xmlDocumentId": "BJNR001950896BJNE154005140",
+      "sha256": "34fca4610747ee3d3bf28ebc2648a7b615024a96284679fbd31a7ce0e1cbeb1a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1592.1.1.married-at-birth",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der zum Zeitpunkt der Geburt mit der Mutter des Kindes verheiratet ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.maritalPaternityGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.parentageCases"
+          ],
+          "caseIds": [
+            "KIN-BIRTH-AND-MARRIAGE"
+          ],
+          "premises": [
+            "Geburt und Ehe der Mutter mit dem bezeichneten Mann im Zeitpunkt der Geburt sind belegt. Spätere Änderungen werden eigenständig bewertet."
+          ]
+        },
+        {
+          "id": "bgb.1592.1.2.paternity-by-acknowledgment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der die Vaterschaft anerkannt hat oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.acknowledgmentPaternity",
+            "GermanLegalLean.BGB.KinshipAndParentage.effectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-PRENATAL"
+          ],
+          "premises": [
+            "Die Anerkennung ist zum Bewertungszeitpunkt wirksam und die Geburt des Kindes ist festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1592.1.3.judicial-paternity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "dessen Vaterschaft nach § 1600d oder § 182 Abs. 1 des Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit gerichtlich festgestellt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.judicialPaternity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.parentageCases"
+          ],
+          "caseIds": [
+            "KIN-COURT-BGB",
+            "KIN-COURT-FAMFG"
+          ],
+          "premises": [
+            "Die positive gerichtliche Feststellung für dieses Kind und diesen Mann muss auf einer der benannten Grundlagen belegt sein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1593",
+      "xmlDocumentId": "BJNR001950896BJNE154104377",
+      "sha256": "fb257ade2aa40df252a5daad679282ac2f23e6fadf4149dec708a402aad0eceb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1593.1.death-and-300-days",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1592 Nr. 1 gilt entsprechend, wenn die Ehe durch Tod aufgelöst wurde und innerhalb von 300 Tagen nach der Auflösung ein Kind geboren wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formerCandidate",
+            "GermanLegalLean.BGB.KinshipAndParentage.withinDeathWindow",
+            "GermanLegalLean.BGB.KinshipAndParentage.formerFather"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.deathAndRemarriageCases"
+          ],
+          "caseIds": [
+            "KIN-DEATH-300",
+            "KIN-DEATH-301",
+            "KIN-DEATH-LONGER"
+          ],
+          "premises": [
+            "Auflösung der bezeichneten Ehe durch Tod vor der Geburt und die rechtlich relevanten Tage seit Auflösung sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.1593.2.longer-proven-period",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Steht fest, dass das Kind mehr als 300 Tage vor seiner Geburt empfangen wurde, so ist dieser Zeitraum maßgebend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.withinDeathWindow",
+            "GermanLegalLean.BGB.KinshipAndParentage.formerCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.deathAndRemarriageCases"
+          ],
+          "caseIds": [
+            "KIN-DEATH-LONGER",
+            "KIN-DEATH-PERIOD-OPEN"
+          ],
+          "premises": [
+            "Ob der längere Zeitraum feststeht und wie lange er ist, wird als externe Beurteilung angegeben."
+          ]
+        },
+        {
+          "id": "bgb.1593.3.later-husband-preferred",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wird von einer Frau, die eine weitere Ehe geschlossen hat, ein Kind geboren, das sowohl nach den Sätzen 1 und 2 Kind des früheren Ehemanns als auch nach § 1592 Nr. 1 Kind des neuen Ehemanns wäre, so ist es nur als Kind des neuen Ehemanns anzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.laterHusbandPriority",
+            "GermanLegalLean.BGB.KinshipAndParentage.formerFather"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.deathAndRemarriageCases"
+          ],
+          "caseIds": [
+            "KIN-NEW-MARRIAGE"
+          ],
+          "premises": [
+            "Der frühere und der neue Ehemann erfüllen zunächst jeweils ihren gesetzlichen Zuordnungsgrund."
+          ]
+        },
+        {
+          "id": "bgb.1593.4.former-after-contest",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Wird die Vaterschaft angefochten und wird rechtskräftig festgestellt, dass der neue Ehemann nicht Vater des Kindes ist, so ist es Kind des früheren Ehemanns.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formerAfterContest",
+            "GermanLegalLean.BGB.KinshipAndParentage.formerFather"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.deathAndRemarriageCases"
+          ],
+          "caseIds": [
+            "KIN-FORMER-AFTER-CONTEST"
+          ],
+          "premises": [
+            "Die erfolgreiche Anfechtung und Rechtskraft zum Bewertungszeitpunkt betreffen die Vaterschaft des neuen Ehemanns."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1594",
+      "xmlDocumentId": "BJNR001950896BJNE154204360",
+      "sha256": "a05596fb3567e981ab968fb5a93d4c335e1785e9e94443fa232c8c85f5eba994",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1594.1.1.effects-claimable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Rechtswirkungen der Anerkennung können, soweit sich nicht aus dem Gesetz anderes ergibt, erst von dem Zeitpunkt an geltend gemacht werden, zu dem die Anerkennung wirksam wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.assertionOfEffects",
+            "GermanLegalLean.BGB.KinshipAndParentage.effectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-PRENATAL"
+          ],
+          "premises": [
+            "Die bisher wirksame Anerkennung und das Fehlen einer abweichenden gesetzlichen Geltendmachungsregel werden geprüft. Die Ausgabe bezieht sich auf den Bewertungszeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.1594.2.1.existing-father",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Anerkennung der Vaterschaft ist nicht wirksam, solange die Vaterschaft eines anderen Mannes besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.civilRequirements",
+            "GermanLegalLean.BGB.KinshipAndParentage.lawfulReplacement",
+            "GermanLegalLean.BGB.KinshipAndParentage.ineffectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-EXISTING-FATHER",
+            "KIN-REPLACEMENT",
+            "KIN-JUDICIALLY-EXISTING"
+          ],
+          "premises": [
+            "Eine andere Vaterschaft, der abweichende Zweig § 1595a und gegebenenfalls Heilung nach § 1598 werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1594.3.1.condition-or-time-limit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Anerkennung unter einer Bedingung oder Zeitbestimmung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.unconditional",
+            "GermanLegalLean.BGB.KinshipAndParentage.civilRequirements",
+            "GermanLegalLean.BGB.KinshipAndParentage.ineffectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases"
+          ],
+          "caseIds": [
+            "KIN-CONDITIONAL",
+            "KIN-TIME-LIMIT"
+          ],
+          "premises": [
+            "Bedingung und Zeitbestimmung sind eigene Merkmale der abgegebenen Erklärung."
+          ]
+        },
+        {
+          "id": "bgb.1594.4.1.prenatal",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anerkennung ist schon vor der Geburt des Kindes zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.recognitionBranches",
+            "GermanLegalLean.BGB.KinshipAndParentage.effectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases"
+          ],
+          "caseIds": [
+            "KIN-PRENATAL"
+          ],
+          "premises": [
+            "Abgabe vor der Geburt ist zulässig. Geburt bleibt eine gesonderte Voraussetzung für die Wirkungen und Vaterschaftszuordnung."
+          ]
+        },
+        {
+          "id": "bgb.1594.5.1.pending-competing-procedure",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Anerkennung, die nach Einleitung eines Verfahrens erfolgt, in dem die Vaterschaft eines anderen Mannes als des Anerkennenden für das Kind festgestellt werden soll, ist nicht wirksam, solange das Verfahren anhängig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.competingProcedureBlock",
+            "GermanLegalLean.BGB.KinshipAndParentage.civilRequirements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consentAndProcedureCases"
+          ],
+          "caseIds": [
+            "KIN-PENDING",
+            "KIN-LATE-PROCEEDING"
+          ],
+          "premises": [
+            "Das Verfahren betrifft einen anderen Mann. Einleitungsreihenfolge und fortdauernde Anhängigkeit sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.1594.5.2.court-record-exception",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn der Anerkennende die Anerkennung zur Niederschrift des Gerichts nach § 180 Absatz 2 des Gesetzes über das Verfahren in Familiensachen und in den Angelegenheiten der freiwilligen Gerichtsbarkeit erklärt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.recordedPendingException",
+            "GermanLegalLean.BGB.KinshipAndParentage.competingProcedureBlock"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consentAndProcedureCases"
+          ],
+          "caseIds": [
+            "KIN-COURT-RECORD",
+            "KIN-PENDING"
+          ],
+          "premises": [
+            "Die qualifizierte Niederschrift im anders anhängigen Feststellungsverfahren ist einschließlich ihrer Verfahrensvoraussetzungen extern belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1595",
+      "xmlDocumentId": "BJNR001950896BJNE154304360",
+      "sha256": "4321004421527a0b0a661279adb3bac49b0ed9442340a7991c3c78a381459b52",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1595.1.1.mother-consent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anerkennung bedarf der Zustimmung der Mutter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.motherActuallyConsented",
+            "GermanLegalLean.BGB.KinshipAndParentage.motherConsentSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consentAndProcedureCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-CONSENT-TIME-LIMIT",
+            "KIN-REPRESENTED-MOTHER"
+          ],
+          "premises": [
+            "Die formgerechte Zustimmung oder die sie ersetzende gesetzliche Ausnahme wird beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1595.1.2.deceased-mother",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn die Mutter verstorben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.motherConsentSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consentAndProcedureCases"
+          ],
+          "caseIds": [
+            "KIN-DECEASED-MOTHER"
+          ],
+          "premises": [
+            "Der Tod der Mutter zum Bewertungszeitpunkt ist festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1595.2.1.child-consent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anerkennung bedarf auch der Zustimmung des Kindes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.recognitionRequirements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-FOURTEEN",
+            "KIN-FOURTEEN-NO-APPROVAL"
+          ],
+          "premises": [
+            "Die Kindzustimmung wird für die festgestellte Geschäftsfähigkeit und bei beschränkter Geschäftsfähigkeit das maßgebliche Alter ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.1595.3.1.consent-condition-and-timing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Zustimmungen nach den Absätzen 1 und 2 gilt § 1594 Absatz 3 und 4 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.unconditional",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.recognitionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.consentAndProcedureCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-PRENATAL",
+            "KIN-CONSENT-TIME-LIMIT"
+          ],
+          "premises": [
+            "Bedingungs- und Zeitbestimmungsfreiheit werden für Zustimmungen gesondert geprüft. Der vorgeburtliche Zeitpunkt steht einer Abgabe für sich genommen nicht entgegen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1595a",
+      "xmlDocumentId": "BJNR001950896BJNE293200360",
+      "sha256": "f3633e0e73baff1db7d5766d3f612f1017f974520fb0500a0fd9cf59d959584c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1595a.1.1.biological-father-replacement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anerkennung der Vaterschaft durch den leiblichen Vater ist entgegen § 1594 Absatz 2 wirksam, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.lawfulReplacement",
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementFromBirth"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-REPLACEMENT",
+            "KIN-DECEASED-FORMER-FATHER",
+            "KIN-JUDICIALLY-EXISTING"
+          ],
+          "premises": [
+            "Leibliche Vaterschaft und bestehende Vaterschaft werden für denselben Sachverhalt als rechtliche bzw. fachliche Fallfeststellungen übernommen."
+          ]
+        },
+        {
+          "id": "bgb.1595a.1.1.1.eligible-existing-origin",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Vaterschaft des anderen Mannes nach § 1592 Nummer 1 oder 2 oder nach § 1593 besteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.eligibleNonJudicialOrigin",
+            "GermanLegalLean.BGB.KinshipAndParentage.lawfulReplacement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-REPLACEMENT",
+            "KIN-DECEASED-FORMER-FATHER",
+            "KIN-JUDICIALLY-EXISTING"
+          ],
+          "premises": [
+            "Der Rechtsgrund der bisherigen Vaterschaft ist festgestellt. Gerichtliche Feststellung ist in dieser Ausnahme nicht aufgezählt."
+          ]
+        },
+        {
+          "id": "bgb.1595a.1.1.2.other-father-consent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der andere Mann der Anerkennung des leiblichen Vaters zustimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.otherFatherApproval",
+            "GermanLegalLean.BGB.KinshipAndParentage.lawfulReplacement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-REPLACEMENT",
+            "KIN-REPLACEMENT-PRENATAL-CONSENT"
+          ],
+          "premises": [
+            "Die gesondert abgegebene Zustimmung des bisherigen Vaters erfüllt Anforderungen an Abgabe, Unbedingtheit, persönliche oder entsprechend zulässige Vertretererklärung und Form."
+          ]
+        },
+        {
+          "id": "bgb.1595a.2.1.replacement-back-to-birth",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Anerkennung des leiblichen Vaters nach Absatz 1 wirksam, ist dieser statt des anderen Mannes rückwirkend ab Geburt des Kindes dessen Vater.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementFromBirth"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-REPLACEMENT",
+            "KIN-DECEASED-FORMER-FATHER"
+          ],
+          "premises": [
+            "Die im Zweig des Absatzes 1 wirksame Anerkennung ändert den Zuordnungszeitraum ab Geburt."
+          ]
+        },
+        {
+          "id": "bgb.1595a.3.1.other-father-consent-timing",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Zustimmung nach Absatz 1 Nummer 2 gilt § 1594 Absatz 3 und 4 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.otherFatherApproval",
+            "GermanLegalLean.BGB.KinshipAndParentage.unconditional",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-REPLACEMENT-PRENATAL-CONSENT",
+            "KIN-REPLACEMENT"
+          ],
+          "premises": [
+            "Eine vorgeburtliche Zustimmung ist möglich. Bedingung und Zeitbestimmung werden als eigenständige Beurteilungspunkte erfasst."
+          ]
+        },
+        {
+          "id": "bgb.1595a.3.2.deceased-other-father",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zustimmung ist nicht erforderlich, wenn der andere Mann verstorben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.otherFatherApproval",
+            "GermanLegalLean.BGB.KinshipAndParentage.lawfulReplacement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-DECEASED-FORMER-FATHER"
+          ],
+          "premises": [
+            "Der bisherige Vater ist verstorben. Die übrigen Bedingungen der Ersetzungsregel bleiben zu prüfen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1596",
+      "xmlDocumentId": "BJNR001950896BJNE154507360",
+      "sha256": "33219d230017135b9438052b48f34e393b62bb4da99d6dd254a94d4685d35589",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1596.1.1.personal-declaration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Mann kann die Vaterschaft nur persönlich anerkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.compliantPersonal",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-INCAPABLE-FAMILY"
+          ],
+          "premises": [
+            "Persönliche Erklärung und eigene Geschäftsfähigkeit werden getrennt von der gesetzlichen Ausnahme für Geschäftsunfähigkeit geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1596.1.2.consent-reservation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 1825 bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.compliantPersonal",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-RESERVATION"
+          ],
+          "premises": [
+            "Ob im konkreten Fall ein Einwilligungsvorbehalt besteht und seine Anforderungen erfüllt sind, ist eine gesonderte Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.1596.2.1.incapable-family-approval",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von Absatz 1 Satz 1 kann der gesetzliche Vertreter eines geschäftsunfähigen Mannes für diesen die Vaterschaft mit Genehmigung des Familiengerichts anerkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationMode",
+            "GermanLegalLean.BGB.KinshipAndParentage.familyCourtApproval"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-INCAPABLE-FAMILY",
+            "KIN-WRONG-COURT"
+          ],
+          "premises": [
+            "Geschäftsunfähigkeit, Vertretungsbefugnis und Genehmigung des einschlägigen Gerichts sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1596.2.2.care-court-approval",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der gesetzliche Vertreter ein Betreuer, ist die Genehmigung des Betreuungsgerichts erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.careCourtApproval",
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-INCAPABLE-CARE",
+            "KIN-WRONG-COURT"
+          ],
+          "premises": [
+            "Bei handelndem Betreuer muss gerade die Genehmigung des Betreuungsgerichts vorliegen."
+          ]
+        },
+        {
+          "id": "bgb.1596.3.1.mother-and-other-father",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Zustimmung der Mutter und die etwa erforderliche Zustimmung des anderen Mannes nach § 1595a Absatz 1 Nummer 2 gelten die Absätze 1 und 2 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.motherActuallyConsented",
+            "GermanLegalLean.BGB.KinshipAndParentage.otherFatherApproval"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultDeclarationCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.replacementCases"
+          ],
+          "caseIds": [
+            "KIN-REPRESENTED-MOTHER",
+            "KIN-REPLACEMENT"
+          ],
+          "premises": [
+            "Soweit Zustimmungen der Mutter und des bisherigen Vaters erforderlich sind, gelten persönliche Erklärung oder die gesetzlich vorgesehene Vertretung im passenden Einzelfall."
+          ]
+        },
+        {
+          "id": "bgb.1596.4.1.child-no-court-approval",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Zustimmung des Kindes gelten die Absätze 1 und 2 entsprechend mit der Maßgabe, dass die Zustimmung des gesetzlichen Vertreters der Genehmigung des Familien- oder Betreuungsgerichts nicht bedarf.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-INCAPABLE-CHILD",
+            "KIN-UNDER-FOURTEEN"
+          ],
+          "premises": [
+            "Die Kindzustimmung durch einen hierzu befugten gesetzlicher Vertreter wird ohne zusätzliches gerichtliches Genehmigungserfordernis dieses Satzes geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1596.4.2.child-under-fourteen",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für das beschränkt geschäftsfähige Kind, das das 14. Lebensjahr noch nicht vollendet hat, kann die Zustimmung nur durch den gesetzlichen Vertreter abgegeben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.childCompetenceAge"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-UNDER-FOURTEEN"
+          ],
+          "premises": [
+            "Beschränkte Geschäftsfähigkeit, tatsächliches vollendetes Lebensalter und Befugnis des gesetzlichen Vertreters sind getrennte Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.1596.4.3.child-fourteen-and-over",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Hat das beschränkt geschäftsfähige Kind das 14. Lebensjahr vollendet, kann es nur selbst zustimmen; es bedarf dazu der Zustimmung des gesetzlichen Vertreters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.childCompetenceAge"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-FOURTEEN",
+            "KIN-FOURTEEN-NO-APPROVAL",
+            "KIN-MOTHER-FICTION"
+          ],
+          "premises": [
+            "Persönliche Kindzustimmung und Zustimmung des gesetzlichen Vertreters sind eigenständige Voraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.1596.4.4.child-consent-fiction",
+          "absatz": "4",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Steht der Mutter insoweit die elterliche Sorge für das Kind zu, gilt die Zustimmung des gesetzlichen Vertreters in Vertretung für das Kind oder die Zustimmung zur Zustimmung des Kindes als abgegeben, wenn die Mutter ihre Zustimmung zu der Anerkennung nach § 1595 Absatz 1 Satz 1 erteilt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsentFiction",
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.childDeclarationCases"
+          ],
+          "caseIds": [
+            "KIN-MOTHER-FICTION",
+            "KIN-FOURTEEN-NO-APPROVAL"
+          ],
+          "premises": [
+            "Die Mutter ist gerade insoweit sorgeberechtigt und hat wirksam zugestimmt. Ersetzt wird die Vertretererklärung oder Vertreterzustimmung des betreffenden Kindeszweigs."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1597",
+      "xmlDocumentId": "BJNR001950896BJNE154605360",
+      "sha256": "1f8cb06f597f54522822b2aa78ee5a8ec6176cb189877cd83d1ee7a9c6b81990",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1597.1.1.public-recording",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anerkennung und die Zustimmungen müssen öffentlich beurkundet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.adultConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.childConsent",
+            "GermanLegalLean.BGB.KinshipAndParentage.civilRequirements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-FORM-DEFECT"
+          ],
+          "premises": [
+            "Öffentliche Beurkundung wird für die jeweilige erforderliche Erklärung festgestellt. Gesetzliche Fiktionen ohne eigene Erklärung werden gesondert angewandt."
+          ]
+        },
+        {
+          "id": "bgb.1597.2.1.transmission-of-copies",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beglaubigte Abschriften der Anerkennung und aller Erklärungen, die für die Wirksamkeit der Anerkennung bedeutsam sind, sind dem Vater, der Mutter und dem Kind sowie dem Standesamt zu übersenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.recognitionBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT"
+          ],
+          "premises": [
+            "Die Übersendungspflicht für beglaubigte Abschriften wird als eigene Folge nach öffentlicher Beurkundung ausgewiesen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1598",
+      "xmlDocumentId": "BJNR001950896BJNE154707311",
+      "sha256": "64f853918d29a093d3f6245870898d8581e2856a83f5f2ca1a1ac1cafef466de",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1598.1.1.listed-defects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anerkennung und Zustimmung sind nur dann unwirksam, wenn sie den Erfordernissen nach § 1594 Absatz 2, 3 und 5 und den §§ 1595 bis 1597 nicht genügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.civilRequirements",
+            "GermanLegalLean.BGB.KinshipAndParentage.recognitionRequirements",
+            "GermanLegalLean.BGB.KinshipAndParentage.ineffectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.ordinaryAndPrenatalCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.consentAndProcedureCases",
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-ACKNOWLEDGMENT",
+            "KIN-CONDITIONAL",
+            "KIN-FORM-DEFECT"
+          ],
+          "premises": [
+            "Verstoß gegen die bezeichneten Anforderungen wird für die konkrete Anerkennung oder ihre Zustimmungsvoraussetzung geprüft. Heilung bleibt eine eigene Frage."
+          ]
+        },
+        {
+          "id": "bgb.1598.1.2.immigration-consent",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Anerkennung und Zustimmung sind auch unwirksam, wenn die nach § 85a des Aufenthaltsgesetzes erforderliche Zustimmung der Ausländerbehörde nicht erteilt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.requiredForeignConsentMet",
+            "GermanLegalLean.BGB.KinshipAndParentage.recognitionRequirements",
+            "GermanLegalLean.BGB.KinshipAndParentage.ineffectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-AUTHORITY-MISSING",
+            "KIN-AUTHORITY-FICTION"
+          ],
+          "premises": [
+            "Erforderlichkeit, wirksame Erteilung und gesetzliche Zustimmungsfiktion sind externe aufenthaltsrechtliche Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.1.five-year-cure",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind seit der Eintragung in ein deutsches Personenstandsregister fünf Jahre verstrichen, so ist die Anerkennung wirksam, auch wenn sie den Erfordernissen der vorstehenden Vorschriften nicht genügt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.healedByDelay",
+            "GermanLegalLean.BGB.KinshipAndParentage.effectiveRecognition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-REGISTER-CURE",
+            "KIN-REGISTER-EARLY"
+          ],
+          "premises": [
+            "Eintragung, maßgebliche Fristgrundlage und unter Berücksichtigung aller Hemmungen bestimmter Ablaufzeitpunkt sind Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.2.withdrawal-tolling",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Zustimmung der Ausländerbehörde nach § 85d des Aufenthaltsgesetzes zurückgenommen und die Eintragung in einem deutschen Personenstandsregister dadurch unrichtig, wird die Frist nach Satz 1 gehemmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.withdrawalTollingFacts",
+            "GermanLegalLean.BGB.KinshipAndParentage.tolling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.tollingAndReliefCases"
+          ],
+          "caseIds": [
+            "KIN-TOLLING",
+            "KIN-TOLLING-SUSPENDED"
+          ],
+          "premises": [
+            "Wirksame Rücknahme nach § 85d und Kausalität für die Registerunrichtigkeit sind extern festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.3.suspensive-effect",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Hemmung gilt nicht, solange die aufschiebende Wirkung eines Rechtsbehelfs gegen die Rücknahme nach § 80 Absatz 5 der Verwaltungsgerichtsordnung angeordnet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.tolling",
+            "GermanLegalLean.BGB.KinshipAndParentage.tollingSuspended"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.tollingAndReliefCases"
+          ],
+          "caseIds": [
+            "KIN-TOLLING-SUSPENDED"
+          ],
+          "premises": [
+            "Anordnung und Fortdauer der aufschiebenden Wirkung nach § 80 Absatz 5 VwGO sind zeitbezogene Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.4.consular-start",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Existiert noch kein Eintrag in einem deutschen Personenstandsregister und wird die Anerkennung der Vaterschaft oder die Zustimmung der Mutter zur Anerkennung der Vaterschaft in einer deutschen Auslandsvertretung beurkundet, so beginnt die Frist nach Satz 1 mit der Beurkundung, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consularStart",
+            "GermanLegalLean.BGB.KinshipAndParentage.healedByDelay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-CONSULAR-NOTE",
+            "KIN-CONSULAR-INSTRUCTION",
+            "KIN-CONSULAR-IMPOSSIBLE-END"
+          ],
+          "premises": [
+            "Es gab bei Beurkundung noch keinen deutschen Registereintrag. Die konkrete Anerkennung oder Mutterzustimmung ist in der deutschen Auslandsvertretung beurkundet."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.4.1.false-consent-note",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": 1,
+          "excerpt": "in der Urkunde fehlerhaft vermerkt ist, dass die Zustimmung der Ausländerbehörde zur Anerkennung der Vaterschaft erteilt wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consularStart",
+            "GermanLegalLean.BGB.KinshipAndParentage.healedByDelay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-CONSULAR-NOTE"
+          ],
+          "premises": [
+            "Der falsche Vermerk betrifft die für die konkrete Anerkennung erforderliche Zustimmung."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.4.2.no-authority-instruction",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": 2,
+          "excerpt": "der oder die Beteiligte über die Erforderlichkeit dieser Zustimmung nicht von der Ausländerbehörde belehrt wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.consularStart",
+            "GermanLegalLean.BGB.KinshipAndParentage.healedByDelay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.formAuthorityAndHealingCases"
+          ],
+          "caseIds": [
+            "KIN-CONSULAR-INSTRUCTION"
+          ],
+          "premises": [
+            "Die ausbleibende Belehrung durch die Ausländerbehörde über die Erforderlichkeit ist gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1598.2.4.consular-tolling",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "die Sätze 2 und 3 gelten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.withdrawalTollingFacts",
+            "GermanLegalLean.BGB.KinshipAndParentage.tolling",
+            "GermanLegalLean.BGB.KinshipAndParentage.tollingSuspended"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.tollingAndReliefCases"
+          ],
+          "caseIds": [
+            "KIN-CONSULAR-TOLLING"
+          ],
+          "premises": [
+            "Die sachlich entsprechenden Voraussetzungen der Hemmung im Konsularfall sind separat festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1598.3.1.interim-representation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist der Anerkennende zur Vertretung des Kindes in allen persönlichen und vermögensrechtlichen Angelegenheiten berechtigt, wenn die Mutter verstorben ist oder die elterliche Sorge gemäß § 1673 Absatz 1 ruht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.interimProtectionBasis",
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.temporaryRepresentationCases"
+          ],
+          "caseIds": [
+            "KIN-INTERIM-DEATH",
+            "KIN-INTERIM-SUSPENDED-CUSTODY"
+          ],
+          "premises": [
+            "Anwendbarkeit des § 85a Absatz 1, wirksame Sorgeerklärungen beider Beteiligten und Tod oder rechtlich belegtes Ruhen der Sorge sind getrennte Voraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.1598.3.2.final-decision",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Vertretungsrecht endet im Zeitpunkt der bestandskräftigen Entscheidung der Ausländerbehörde nach § 85c Absatz 1 Satz 1 des Aufenthaltsgesetzes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentationEnded",
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.temporaryRepresentationCases"
+          ],
+          "caseIds": [
+            "KIN-INTERIM-DECISION"
+          ],
+          "premises": [
+            "Bestandskraft der Entscheidung ist mit ihrem Wirksamkeitszeitpunkt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1598.3.2.decision-fiction",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "durch Eintritt der Fiktionswirkung gemäß § 85c Absatz 3 des Aufenthaltsgesetzes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentationEnded",
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.temporaryRepresentationCases"
+          ],
+          "caseIds": [
+            "KIN-INTERIM-FICTION"
+          ],
+          "premises": [
+            "Eintritt der gesetzlich vorgesehenen Fiktionswirkung ist mit seinem Zeitpunkt extern festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1598.3.2.guardian-appointed",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn das Familiengericht gemäß § 1773 Absatz 1 oder § 1781 Absatz 1 einen Vormund für das Kind bestellt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentationEnded",
+            "GermanLegalLean.BGB.KinshipAndParentage.interimRepresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.temporaryRepresentationCases"
+          ],
+          "caseIds": [
+            "KIN-INTERIM-GUARDIAN"
+          ],
+          "premises": [
+            "Das Familiengericht hat einen Vormund nach einer der bezeichneten Vorschriften bestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1598a",
+      "xmlDocumentId": "BJNR001950896BJNE264000140",
+      "sha256": "501dc320323f52b854f34ff9db50ce9cfb2a270341d99e98bff1be02ef5cbbbe",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1598a.1.1.consent-and-tolerance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "verlangen, dass diese in eine genetische Abstammungsuntersuchung einwilligen und die Entnahme einer für die Untersuchung geeigneten genetischen Probe dulden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationClaim",
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-CLARIFY-FATHER",
+            "KIN-CLARIFY-MOTHER",
+            "KIN-CLARIFY-CHILD",
+            "KIN-CLARIFY-STRANGER"
+          ],
+          "premises": [
+            "Zweck der Klärung und rechtliche Rollen sind festgestellt. Gegenstand sind allein die gesetzlichen Einwilligungs- und Duldungsansprüche."
+          ]
+        },
+        {
+          "id": "bgb.1598a.1.1.1.father-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Vater jeweils von Mutter und Kind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationPair",
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-CLARIFY-FATHER"
+          ],
+          "premises": [
+            "Der rechtliche Vater ist Anspruchsteller und Mutter oder Kind ist Anspruchsgegner."
+          ]
+        },
+        {
+          "id": "bgb.1598a.1.1.2.mother-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Mutter jeweils von Vater und Kind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationPair",
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-CLARIFY-MOTHER"
+          ],
+          "premises": [
+            "Die rechtliche Mutter ist Anspruchstellerin und Vater oder Kind ist Anspruchsgegner."
+          ]
+        },
+        {
+          "id": "bgb.1598a.1.1.3.child-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "das Kind jeweils von beiden Elternteilen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationPair",
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-CLARIFY-CHILD"
+          ],
+          "premises": [
+            "Das Kind ist Anspruchsteller und einer seiner rechtlichen Elternteile ist Anspruchsgegner."
+          ]
+        },
+        {
+          "id": "bgb.1598a.1.2.scientific-standards",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Probe muss nach den anerkannten Grundsätzen der Wissenschaft entnommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-CLARIFY-FATHER",
+            "KIN-CLARIFY-MOTHER",
+            "KIN-CLARIFY-CHILD"
+          ],
+          "premises": [
+            "Die Vorschrift wird als rechtliche Anforderung ausgewiesen. Fachliche Eignung und Einhaltung werden gegebenenfalls extern beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1598a.2.1.court-replacement-and-tolerance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Antrag eines Klärungsberechtigten hat das Familiengericht eine nicht erteilte Einwilligung zu ersetzen und die Duldung einer Probeentnahme anzuordnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.courtReplacement",
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-CLARIFY-FATHER",
+            "KIN-WELFARE-STAY",
+            "KIN-WELFARE-OPEN"
+          ],
+          "premises": [
+            "Antrag eines Klärungsberechtigten, nicht erteilte Einwilligung und ein nicht ausgesetztes Verfahren werden gesondert bewertet."
+          ]
+        },
+        {
+          "id": "bgb.1598a.3.1.welfare-stay",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht setzt das Verfahren aus, wenn und solange die Klärung der leiblichen Abstammung eine erhebliche Beeinträchtigung des Wohls des minderjährigen Kindes begründen würde, die auch unter Berücksichtigung der Belange des Klärungsberechtigten für das Kind unzumutbar wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.welfareStay",
+            "GermanLegalLean.BGB.KinshipAndParentage.courtReplacement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-WELFARE-STAY",
+            "KIN-WELFARE-OPEN"
+          ],
+          "premises": [
+            "Anhängigkeit, Minderjährigkeit, erhebliche Kindeswohlbeeinträchtigung und Unzumutbarkeit nach der Abwägung werden rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1598a.4.1.report-access",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in eine genetische Abstammungsuntersuchung eingewilligt und eine genetische Probe abgegeben hat, kann von dem Klärungsberechtigten, der eine Abstammungsuntersuchung hat durchführen lassen, Einsicht in das Abstammungsgutachten oder Aushändigung einer Abschrift verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.reportAccess"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-REPORT-ACCESS",
+            "KIN-REPORT-NO-SAMPLE"
+          ],
+          "premises": [
+            "Einwilligung, tatsächliche Beteiligung und die Zuordnung zum Klärungsberechtigten, der die Untersuchung veranlasst hat, sind rechtliche Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.1598a.4.2.report-dispute-forum",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Über Streitigkeiten aus dem Anspruch nach Satz 1 entscheidet das Familiengericht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.clarificationAndReportCases"
+          ],
+          "caseIds": [
+            "KIN-REPORT-ACCESS",
+            "KIN-REPORT-NO-SAMPLE"
+          ],
+          "premises": [
+            "Eine Streitigkeit aus dem Anspruch auf Gutachtenzugang ist festgestellt. Die Zuständigkeit wird getrennt von der Berechtigung in der Sache behandelt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1599",
+      "xmlDocumentId": "BJNR001950896BJNE154805360",
+      "sha256": "f28ffaa27c1eafcfd99f717baad4b9cb36cc92f785456ada210ce2a80ccdb312",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1599.1.1.paternity-contest-retroactivity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stellt das Familiengericht auf Grund einer Anfechtung rechtskräftig fest, dass der dem Kind nach § 1592 Nummer 1 oder 2 oder nach § 1593 als Vater zugeordnete Mann nicht der leibliche Vater des Kindes ist, entfällt die Vaterschaft rückwirkend ab Geburt des Kindes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.paternityContestedEffect",
+            "GermanLegalLean.BGB.KinshipAndParentage.finalContestFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.parentageCases"
+          ],
+          "caseIds": [
+            "KIN-CONTEST",
+            "KIN-CONTEST-JUDICIAL-ORIGIN"
+          ],
+          "premises": [
+            "Einschlägiger Zuordnungsgrund und zum Bewertungszeitpunkt rechtskräftige Feststellung sind belegt. Nur die Rechtsfolge reicht bis Geburt zurück."
+          ]
+        },
+        {
+          "id": "bgb.1599.2.1.maternity-not-contestable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Mutterschaft ist unanfechtbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.KinshipAndParentage.maternity",
+            "GermanLegalLean.BGB.KinshipAndParentage.parentageBranches"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.KinshipAndParentage.parentageCases"
+          ],
+          "caseIds": [
+            "KIN-BIRTH-AND-MARRIAGE"
+          ],
+          "premises": [
+            "Das Modell behandelt die Mutterschaft der rechtlich festgestellten Gebärenden. Andere Berichtigungs- oder Feststellungsfragen sind gesondert zu prüfen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "aufenthg-gii-xml-20261027-220042",
+      "statute": "AufenthG",
+      "path": "sources/originals/aufenthg-gii-xml-20261027-220042/aufenthg_2004.zip",
+      "url": "https://www.gesetze-im-internet.de/aufenthg_2004/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.384+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "b35c0a5c7cca92a57c745e103fdacb226c9506ef4850e9cabc017f60a6cff83e",
+      "xmlSha256": "10c7246cd575d364e1eea85556a7f468f5a28b2408ca5b7a7007c223182fdb90",
+      "xmlMember": "BJNR195010004.xml",
+      "documentId": "BJNR195010004",
+      "providerBuildDate": "20261027220042",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 25.2.2008 I 162;",
+        "zuletzt geändert durch Art. 5 G v. 22.10.2026 I Nr. 318",
+        "Mittelbare Änderung durch Art. 4 G v. 20.12.2023 I Nr. 390 betreffend § 104 Abs. 17 ist nicht mehr ausführbar"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "85a",
+          "pinpoint": "Absätze 1–3",
+          "xmlDocumentId": "BJNR195010004BJNE020201311",
+          "sha256": "37cff0b5b99eb093a56badc2106befc88f11be1c8ffa606d93fa342e9bd61631",
+          "usedBy": [
+            "bgb.1598.1.2.immigration-consent",
+            "bgb.1598.2.4.1.false-consent-note",
+            "bgb.1598.2.4.2.no-authority-instruction",
+            "bgb.1598.3.1.interim-representation"
+          ]
+        },
+        {
+          "paragraph": "85c",
+          "pinpoint": "Absätze 1–6, insbesondere 1 und 3",
+          "xmlDocumentId": "BJNR195010004BJNE024000311",
+          "sha256": "58a3d457189eef9d7f8789b4200c406b2daa1697822f5607ff8e78e24bfcc07b",
+          "usedBy": [
+            "bgb.1598.3.2.final-decision",
+            "bgb.1598.3.2.decision-fiction"
+          ]
+        },
+        {
+          "paragraph": "85d",
+          "pinpoint": "Absätze 1–5",
+          "xmlDocumentId": "BJNR195010004BJNE024100311",
+          "sha256": "4543946f35cd6cb601b4312aebd92e9aeaa873e602fc83dcb553181b1ecbf6b8",
+          "usedBy": [
+            "bgb.1598.2.2.withdrawal-tolling",
+            "bgb.1598.2.4.consular-tolling"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "180",
+          "pinpoint": "Absätze 1 und 2, insbesondere 2",
+          "xmlDocumentId": "BJNR258700008BJNE018501126",
+          "sha256": "ecc0bf008d30483c59b674131eee128e0f99cd2a16ed25c46c511a3cbafcb8e7",
+          "usedBy": [
+            "bgb.1594.5.2.court-record-exception"
+          ]
+        },
+        {
+          "paragraph": "182",
+          "pinpoint": "Absätze 1 und 2, insbesondere 1",
+          "xmlDocumentId": "BJNR258700008BJNE018701126",
+          "sha256": "6a784399f15e3234579f248e27c8a6ac268db48e4ad98fc228f8d981914d79e7",
+          "usedBy": [
+            "bgb.1592.1.3.judicial-paternity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vwgo-gii-xml-20261109-215502",
+      "statute": "VwGO",
+      "path": "sources/originals/vwgo-gii-xml-20261109-215502/vwgo.zip",
+      "url": "https://www.gesetze-im-internet.de/vwgo/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:28.223+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "3dee2ecc48c09f677de95b67d95d14202ea7f0d8204d8059314b77da6cf55118",
+      "xmlSha256": "e76cbf736a136024eac2ef22e81ccc74515c0d54c197189c6517db76ce584e3c",
+      "xmlMember": "BJNR000170960.xml",
+      "documentId": "BJNR000170960",
+      "providerBuildDate": "20261109215502",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 19.3.1991 I 686;",
+        "zuletzt geändert durch Art. 13 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "80",
+          "pinpoint": "Absatz 5",
+          "xmlDocumentId": "BJNR000170960BJNE010206125",
+          "sha256": "10708a898bab96e4b3758d2f36a8c83b61b5c9db3c39261374b399b8aa4ae8ce",
+          "usedBy": [
+            "bgb.1598.2.3.suspensive-effect",
+            "bgb.1598.2.4.consular-tolling"
+          ]
+        }
+      ]
+    }
+  ]
+}

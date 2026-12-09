@@ -1,0 +1,452 @@
+{
+  "schemaVersion": 1,
+  "id": "accession-and-processing",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AccessionAndProcessing",
+  "limits": [
+    "Bezeichnete Ausgangssachen, Ergebnissache und die Sachveränderung zur maßgeblichen Zeit bestimmen den Wirkungsbereich. Die Eingangsposition ist ein rechtlich feststehender Alleineigentümer je Ausgangssache, soweit diese Feststellung für die konkrete Folge erforderlich ist. Bereits bestehende Bruchteilsgemeinschaften an Ausgangssachen sind ein eigener Anwendungsfall.",
+    "Die Prüfung von Bestandteilen verwendet die Regeln aus §§ 93–95. Bei Grundstücksbauten und anderen mehrstufigen Bestandteilsverhältnissen wird die Zuordnung zum konkret bezeichneten Grundstück vorausgesetzt. Für die neu beschriebene Sachgesamtheit dient eine eigene Fallkennung. Die Fortsetzung einer gekennzeichneten Titelposition der Hauptsache ist separat abgebildet.",
+    "Hauptsache, Untrennbarkeit, unverhältnismäßige Kosten, erheblicher Minderwert, Herstellung einer neuen Sache und Herstellerstellung sind eigenständige Beurteilungen. Es werden keine Geldgrenzen oder feststehenden Verhältnisse dafür angesetzt. Positive Anteile benötigen positive Ausgangswerte und genaue Quoten vergleichbare Beträge in einer Einheit zum Ereigniszeitpunkt.",
+    "Der Fortbestand nach § 949 betrifft den rechtlich zugeordneten Herkunftsanteil der belasteten Ausgangssache. Die Ausdehnung auf eine hinzutretende Sache setzt die Eignung des konkreten Rechtsinhalts voraus. § 950 Abs. 2 folgt seiner eigenen Regel zur Erlöschung der Stoffrechte.",
+    "§ 951 verlangt belegten Rechtsverlust, Begünstigung und eigenständige Voraussetzungen des Bereicherungsrechts, darunter rechtlicher Grund und Anspruchsbegrenzungen. Das Paket berechnet keine Vergütungshöhe und keine zivilrechtliche Rückabwicklung.",
+    "Deliktsrecht, Verwendungsersatz und Wegnahme nach §§ 997, 258 und weiteren einschlägigen Regeln bleiben als eigenständige Beurteilungen oder Prämissen sichtbar. Eine mögliche entsprechende Anwendung von § 951 Abs. 2 Satz 2 auf § 948 wird nicht vorausgesetzt."
+  ],
+  "sections": [
+    {
+      "paragraph": "946",
+      "xmlDocumentId": "BJNR001950896BJNE097802377",
+      "sha256": "9195908f863a5f78072a93274fb951e3f57acd67e2f8354628282d14c2cd3bc5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.946.1.land-accession",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so erstreckt sich das Eigentum an dem Grundstück auf diese Sache.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.landAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.landComponentCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-946-TEMPORARY",
+            "V-946-FOREIGN-RIGHT"
+          ],
+          "premises": [
+            "Bewegliche Sache, Grundstückseigentum und wesentlicher Bestandteil dieses Grundstücks. Bestandteilsqualifikation nach §§ 93–95 ist gegenstandsscharf verbunden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "947",
+      "xmlDocumentId": "BJNR001950896BJNE097902377",
+      "sha256": "daa6d71ecc093ee8626361aabc591ff237559af8bb0d6ffb1d4575839b0f680c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.947.1.1.ownership-shares",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so werden die bisherigen Eigentümer Miteigentümer dieser Sache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.connectionAllocations"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.sharesAndValuationCasesChecked",
+            "GermanLegalLean.BGB.AccessionAndProcessing.principalIsSeparateFromValuation"
+          ],
+          "caseIds": [
+            "V-947-SHARES",
+            "V-947-VALUES-UNKNOWN",
+            "V-947-SINGLE-PREVIOUS-OWNER",
+            "V-947-NONESSENTIAL"
+          ],
+          "premises": [
+            "Bewegliche Ausgangssachen werden zu wesentlichen Bestandteilen derselben Gesamtsache. Frühere Eigentümer und Fehlen einer Hauptsache sind festgestellt, soweit diese Unterscheidung das Ergebnis beeinflusst."
+          ]
+        },
+        {
+          "id": "bgb.947.1.1.value-at-connection",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Anteile bestimmen sich nach dem Verhältnis des Wertes, den die Sachen zur Zeit der Verbindung haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.calculateShares",
+            "GermanLegalLean.BGB.AccessionAndProcessing.exactDistribution"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.sharesAndValuationCasesChecked",
+            "GermanLegalLean.BGB.AccessionAndProcessing.replacementShareIsNotOwnersAggregate"
+          ],
+          "caseIds": [
+            "V-947-SHARES",
+            "V-947-VALUES-UNKNOWN",
+            "V-947-WRONG-DATE"
+          ],
+          "premises": [
+            "Positiver Wert jeder Ausgangssache. Für genaue Quoten vergleichbare Beträge zur Zeit der Verbindung. Derselben Person zugeordnete Gewichte werden für die Eigentümerquote addiert."
+          ]
+        },
+        {
+          "id": "bgb.947.2.1.principal-thing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine der Sachen als die Hauptsache anzusehen, so erwirbt ihr Eigentümer das Alleineigentum.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.connectionAllocations"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.principalIsSeparateFromValuation"
+          ],
+          "caseIds": [
+            "V-947-PRINCIPAL",
+            "V-947-PRINCIPAL-UNKNOWN"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der Hauptsache und Eigentum an diesem Ausgangsstück. Wertgröße liefert die Einordnung nicht automatisch."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "948",
+      "xmlDocumentId": "BJNR001950896BJNE098002377",
+      "sha256": "7a587326b4b6f046c438f1ad2a25b3a67b7638888a01065baf0526a00f3553d1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.948.1.1.inseparable-mixture",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Werden bewegliche Sachen miteinander untrennbar vermischt oder vermengt, so finden die Vorschriften des § 947 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.mixtureAllocations",
+            "GermanLegalLean.BGB.AccessionAndProcessing.mixtureQualifying"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.mixtureCasesChecked"
+          ],
+          "caseIds": [
+            "V-948-INSEPARABLE",
+            "V-948-PRINCIPAL"
+          ],
+          "premises": [
+            "Vermischung oder Vermengung beweglicher Sachen, Untrennbarkeit oder Gleichstellung gemäß Abs. 2. Die Voraussetzungen des § 947 werden entsprechend geprüft."
+          ]
+        },
+        {
+          "id": "bgb.948.2.1.disproportionate-separation-cost",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Untrennbarkeit steht es gleich, wenn die Trennung der vermischten oder vermengten Sachen mit unverhältnismäßigen Kosten verbunden sein würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.mixtureQualifying",
+            "GermanLegalLean.BGB.AccessionAndProcessing.mixtureAllocations"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.mixtureCasesChecked"
+          ],
+          "caseIds": [
+            "V-948-COSTS",
+            "V-948-COSTS-OPEN",
+            "V-948-SEPARABLE"
+          ],
+          "premises": [
+            "Unverhältnismäßigkeit ist eine beurteilte Fallvoraussetzung. Technische Trennbarkeit schließt diesen Tatbestand nicht aus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "949",
+      "xmlDocumentId": "BJNR001950896BJNE098102377",
+      "sha256": "af849731d9330624b7888b4683600f61b1a5fdd0de0e05bd75dce72be8b99427",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.949.1.extinction-of-prior-rights",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erlischt nach den §§ 946 bis 948 das Eigentum an einer Sache, so erlöschen auch die sonstigen an der Sache bestehenden Rechte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.propertyRightEffects"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.otherRightsCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-947-PRINCIPAL"
+          ],
+          "premises": [
+            "Konkretes vorher bestehendes Recht an derselben Ausgangssache und durch die geprüfte Verbindung oder Vermischung verlorene Eigentumsposition."
+          ]
+        },
+        {
+          "id": "bgb.949.2.replacement-share",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so bestehen die Rechte an dem Anteil fort, der an die Stelle der Sache tritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.propertyRightEffects",
+            "GermanLegalLean.BGB.AccessionAndProcessing.calculateShares"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.replacementShareIsNotOwnersAggregate"
+          ],
+          "caseIds": [
+            "V-947-SHARES",
+            "V-951-RIGHT-RETAINED"
+          ],
+          "premises": [
+            "Bisheriger Eigentümer der belasteten Sache erwirbt Miteigentum. Der Herkunftsanteil dieses Gegenstands ist von der aggregierten Eigentümerquote getrennt."
+          ]
+        },
+        {
+          "id": "bgb.949.3.right-extends-to-addition",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wird der Eigentümer der belasteten Sache Alleineigentümer, so erstrecken sich die Rechte auf die hinzutretende Sache.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.propertyRightEffects"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.otherRightsCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-947-PRINCIPAL"
+          ],
+          "premises": [
+            "Eigentümer der belasteten Ausgangssache erhält Alleineigentum. Herkunft, Rechtsinhalt und Zuordnung der hinzutretenden Sache werden gesondert geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "950",
+      "xmlDocumentId": "BJNR001950896BJNE098202377",
+      "sha256": "6d2218e26c47c2f61ac11376ba974b2e66d8e53fb4095552a9c8c6ce97ff01a2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.950.1.1.manufacturer-ownership",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Verarbeitung oder Umbildung eines oder mehrerer Stoffe eine neue bewegliche Sache herstellt, erwirbt das Eigentum an der neuen Sache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingCasesChecked",
+            "GermanLegalLean.BGB.AccessionAndProcessing.surfaceDoesNotReplaceNewThing"
+          ],
+          "caseIds": [
+            "V-950-NEW",
+            "V-950-SURFACE-ONLY",
+            "V-950-TRANSFORMATION"
+          ],
+          "premises": [
+            "Neue bewegliche Sache, verwendete Stoffe, tatsächliche Verarbeitung oder Umbildung und rechtlich zugerechnete Herstellereigenschaft."
+          ]
+        },
+        {
+          "id": "bgb.950.1.1.significantly-lower-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht der Wert der Verarbeitung oder der Umbildung erheblich geringer ist als der Wert des Stoffes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.lowerProcessingValue",
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingAllocation",
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingQualifications"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingCasesChecked"
+          ],
+          "caseIds": [
+            "V-950-NEW",
+            "V-950-LOWER",
+            "V-950-LOWER-OPEN",
+            "V-950-VALUE-DISPUTED"
+          ],
+          "premises": [
+            "Erheblichkeit als rechtlich eingeordnete Voraussetzung. Vergleichbare Beträge können die bloße Frage klären, welcher Wert niedriger ist."
+          ]
+        },
+        {
+          "id": "bgb.950.1.2.surface-treatment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Als Verarbeitung gilt auch das Schreiben, Zeichnen, Malen, Drucken, Gravieren oder eine ähnliche Bearbeitung der Oberfläche.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingQualifications",
+            "GermanLegalLean.BGB.AccessionAndProcessing.Method.isSurface"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.surfaceDoesNotReplaceNewThing"
+          ],
+          "caseIds": [
+            "V-950-WRITING",
+            "V-950-DRAWING",
+            "V-950-PAINTING",
+            "V-950-PRINTING",
+            "V-950-ENGRAVING",
+            "V-950-ANALOG",
+            "V-950-SURFACE-ONLY"
+          ],
+          "premises": [
+            "Bezeichnete Oberflächenbearbeitung und gegebenenfalls rechtliche Vergleichbarkeit. Herstellung einer neuen beweglichen Sache als weitere Voraussetzung gesondert."
+          ]
+        },
+        {
+          "id": "bgb.950.2.1.extinction-of-material-rights",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit dem Erwerb des Eigentums an der neuen Sache erlöschen die an dem Stoffe bestehenden Rechte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.propertyRightEffects",
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.processingCasesChecked"
+          ],
+          "caseIds": [
+            "V-950-NEW",
+            "V-950-LOWER"
+          ],
+          "premises": [
+            "Eigentumserwerb nach § 950 Abs. 1 und bezeichnetes Recht am identischen Stoff. Die Fortbestandsregeln des § 949 werden nicht übertragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "951",
+      "xmlDocumentId": "BJNR001950896BJNE098302377",
+      "sha256": "c89216998bf6da7e2ee8d1d0ea8f199ba17fa2101b44d5914aade4a53c64f33f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.951.1.1.monetary-compensation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann von demjenigen, zu dessen Gunsten die Rechtsänderung eintritt, Vergütung in Geld nach den Vorschriften über die Herausgabe einer ungerechtfertigten Bereicherung fordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.compensationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.compensationCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-947-PRINCIPAL",
+            "V-951-LEGAL-GROUND",
+            "V-951-WRONG-BENEFICIARY",
+            "V-951-RIGHT-RETAINED"
+          ],
+          "premises": [
+            "Konkreter Rechtsverlust durch §§ 946–950, tatsächlicher Begünstigter und selbständig geprüfte Bereicherungsvoraussetzungen. Keine Betragsableitung aus den Anteilswerten."
+          ]
+        },
+        {
+          "id": "bgb.951.1.2.no-restoration-under-this-rule",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Wiederherstellung des früheren Zustands kann nicht verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.compensationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.compensationCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-951-LEGAL-GROUND"
+          ],
+          "premises": [
+            "Konkreter Rechtsverlust. Die Aussage betrifft die Anspruchsgrundlage des § 951 Abs. 1."
+          ]
+        },
+        {
+          "id": "bgb.951.2.1.delict-expenses-and-removal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften über die Verpflichtung zum Schadensersatz wegen unerlaubter Handlungen sowie die Vorschriften über den Ersatz von Verwendungen und über das Recht zur Wegnahme einer Einrichtung bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.compensationRules",
+            "GermanLegalLean.BGB.AccessionAndProcessing.removalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.compensationCasesChecked",
+            "GermanLegalLean.BGB.AccessionAndProcessing.removalCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-951-LEGAL-GROUND",
+            "V-951-REMOVAL-OTHER-PERSON"
+          ],
+          "premises": [
+            "Delikt, Verwendungsersatz und Wegnahme bleiben eigenständige Anspruchsgrundlagen mit eigenen Voraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.951.2.2.removal-even-by-other-person",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "auch dann zulässig, wenn die Verbindung nicht von dem Besitzer der Hauptsache bewirkt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.removalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccessionAndProcessing.removalCasesChecked"
+          ],
+          "caseIds": [
+            "V-946-LAND",
+            "V-951-REMOVAL-OTHER-PERSON",
+            "V-951-MIXTURE-REMOVAL"
+          ],
+          "premises": [
+            "Fall der §§ 946 oder 947, bezeichneter Besitzer, Einrichtung, Eigentümer und Voraussetzungen des Wegnahmerechts. Wer die Verbindung bewirkt hat, ist für die Ausdehnung des Satzes 2 unerheblich."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "purchase-title-retention",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PurchaseTitleRetention",
+  "limits": [
+    "Die Zweifelsregel des § 449 Abs. 1 konkretisiert die bereits angelegte Übereignung durch §§ 158 und 162. Wirksamkeit des Kaufs, Wirksamkeit und Reichweite des Vorbehalts, die schuldrechtliche Preisforderung und die übrigen Übereignungsvoraussetzungen werden eigenständig festgestellt. Aktuelle Tilgung wird bezogen auf dieselbe Kaufpreisforderung eingegeben.",
+    "Eine durch § 162 fingierte Bedingung benötigt eine dem konkreten Vorbehalt zugeordnete Feststellung von Ursächlichkeit, Einwirkungsrichtung und Treuwidrigkeit. Eintrag und Eigentumsposition in anderen Erwerbswegen werden nicht automatisch aus der Zahlung abgeleitet.",
+    "Die Sperre bis zum Rücktritt und die teilweise Unwirksamkeit einer konkreten Drittforderungsbedingung lassen jeweils andere Voraussetzungen nach Kauf-, Eigentums- und Vertragsrecht offen."
+  ],
+  "sections": [
+    {
+      "paragraph": "449",
+      "xmlDocumentId": "BJNR001950896BJNE044202377",
+      "sha256": "ba3b0d9d588dc4cfd9b5518929c88d3cc565d4efafab64ea2682ee0ce4d716aa",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.449.1.1.suspensive-condition-of-full-purchase-price",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat sich der Verkäufer einer beweglichen Sache das Eigentum bis zur Zahlung des Kaufpreises vorbehalten, so ist im Zweifel anzunehmen, dass das Eigentum unter der aufschiebenden Bedingung vollständiger Zahlung des Kaufpreises übertragen wird (Eigentumsvorbehalt).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseTitleRetention.Retention.conditioned",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.PricePayment.qualifies",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.Conveyance.facts",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.Conveyance.alreadyFulfilled",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.titleRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseTitleRetention.fullPaymentActivatesOnlyTheActuallyUndertakenConditionalTransfer",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.conditionalPaymentRequiresSaleAndPriceIdentityAndCannotBeAssumed",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.badFaithPreventionUsesExistingConditionalSemantics",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.priorFullPaymentDoesNotMoveOwnershipBeforeTheDisposition"
+          ],
+          "caseIds": [
+            "ptr-last-installment",
+            "ptr-installment-only",
+            "ptr-payment-open",
+            "ptr-no-disposition",
+            "ptr-different-contract-payment",
+            "ptr-unambiguous-other-transfer",
+            "ptr-determined-condition",
+            "ptr-deemed-payment",
+            "ptr-paid-before-disposition"
+          ],
+          "premises": [
+            "Bezeichneter beweglicher Gegenstand und Kaufpreisvorbehalt. Zweifel, abweichende Regelung und bereits ausdrücklich festgestellte Bedingung bleiben unterschieden. Der tatsächliche Zahlungserfolg und die übrigen Voraussetzungen der Übereignung sind getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.449.2.1.recovery-only-after-withdrawal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Auf Grund des Eigentumsvorbehalts kann der Verkäufer die Sache nur herausverlangen, wenn er vom Vertrag zurückgetreten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseTitleRetention.RecoveryCase.exercised",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.recoveryRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseTitleRetention.reservedTitleRequiresEffectiveWithdrawalOfSameSellerAndSaleForRecovery"
+          ],
+          "caseIds": [
+            "ptr-recovery-without-withdrawal",
+            "ptr-recovery-withdrawal-open",
+            "ptr-recovery-after-withdrawal",
+            "ptr-recovery-wrong-withdrawal"
+          ],
+          "premises": [
+            "Ein wirksamer Rücktritt gerade dieses Verkäufers von genau diesem Kauf ist selbständig festzustellen. § 449 Absatz 2 regelt die Rücktrittsvoraussetzung, während weitere Merkmale des Herausgabeanspruchs gesondert beurteilt werden."
+          ]
+        },
+        {
+          "id": "bgb.449.3.1.extended-retention-for-third-party-debts-invalid",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Vereinbarung eines Eigentumsvorbehalts ist nichtig, soweit der Eigentumsübergang davon abhängig gemacht wird, dass der Käufer Forderungen eines Dritten, insbesondere eines mit dem Verkäufer verbundenen Unternehmens, erfüllt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PurchaseTitleRetention.ThirdPartyCondition",
+            "GermanLegalLean.BGB.PurchaseTitleRetention.thirdPartyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PurchaseTitleRetention.thirdPartyConditionInvalidityDoesNotRequireCorporateAffiliation"
+          ],
+          "caseIds": [
+            "ptr-third-party-title-condition",
+            "ptr-seller-own-claim",
+            "ptr-third-party-obligation-without-property-condition"
+          ],
+          "premises": [
+            "Zugeordnete Klausel, konkrete Drittforderung und bestimmte rechtliche Abhängigkeit der Übereignung von ihrer Erfüllung. Die Nichtigkeit betrifft den Drittforderungszusatz. Die Wirkung anderer Regelungen bleibt getrennt."
+          ]
+        }
+      ]
+    }
+  ]
+}
