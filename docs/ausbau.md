@@ -12,7 +12,7 @@ Historische Einzelrecherche folgt dem Bedarf eines konkreten Fall- oder Änderun
 
 ## Pilotprüfung für Rechtsverordnungen der Länder
 
-Der Pilot verbindet eine Rechtsverordnung eines Landes mit der konkreten gesetzlichen Ermächtigung. Er hält fest, wer die Verordnung erlassen durfte, welchen Inhalt, Zweck und Umfang die Ermächtigung vorgibt und welche Fassungen für den geprüften Sachverhalt gelten. Bei einer Ermächtigung durch Bundesgesetz gelten die Anforderungen des Art. 80 GG. Dazu gehören die Angabe der Rechtsgrundlage in der Verordnung und bei einer Weiterübertragung der Befugnis der dafür erforderliche Verordnungsakt. Beruht die Verordnung auf Landesrecht, bestimmen die einschlägige Landesverfassung und das Landesgesetz den Prüfmaßstab. Zuständigkeit, Erlassverfahren und höherrangiges Recht können weitere Fragen aufwerfen. [Art. 80 GG](https://www.gesetze-im-internet.de/gg/art_80.html)
+Der Pilot verbindet eine Rechtsverordnung eines Landes mit der konkreten gesetzlichen Ermächtigung. Er hält fest, wer die Verordnung erlassen durfte, welchen Inhalt, Zweck und Umfang die Ermächtigung vorgibt und welche Fassungen für den geprüften Sachverhalt gelten. Bei einer Ermächtigung durch Bundesgesetz gelten die Anforderungen des Art. 80 GG. Dazu gehören die Angabe der Rechtsgrundlage in der Verordnung und bei vorgesehener Weiterübertragung der Befugnis der dafür erforderliche Verordnungsakt. Art. 80 Abs. 4 erlaubt den Ländern in diesem Rahmen auch eine Regelung durch Landesgesetz. Beruht die Befugnis auf Landesrecht, bestimmen die einschlägige Landesverfassung und das Landesgesetz den Prüfmaßstab. [Art. 80 GG](https://www.gesetze-im-internet.de/gg/art_80.html)
 
 Die erste Prüfung untersucht einen einzelnen Regelzweig. Für jede daraus formal abgeleitete Pflicht wird geprüft, ob dieselbe Personengruppe, derselbe Sachverhalt und dieselbe Rechtsfolge von der ausgewiesenen Ermächtigung gedeckt sind. Lässt sich das nicht zeigen, liefert die Auswertung einen belegten Gegenfall oder weist aus, welche Voraussetzungen oder Beweise offenbleiben. Ein Gegenfall enthält die maßgeblichen Fassungen und die konkrete Regel, die über die modellierte Ermächtigung hinausreicht.
 
@@ -22,6 +22,14 @@ Die Auswertung rechnet die Grenze für eine fiktive Anfangsmiete centgenau aus. 
 
 ```bash
 lake exe legal-demo --package rent-cap-and-designation
+```
+
+§ 577a BGB liefert einen zweiten Anwendungsfall. Nach einem erfassten Verkauf oder einer Belastung kann der Erwerber sich für eine gewisse Zeit unter anderem nicht auf Eigenbedarf berufen. Eine Landesverordnung kann die Schutzfrist für bestimmte Gebiete auf bis zu zehn Jahre verlängern. Die Verordnung selbst darf für das Gebiet ebenfalls jeweils höchstens zehn Jahre gelten. Lean prüft beide Grenzen getrennt. Ein fiktiver Verordnungstext mit 121 Monaten Kündigungsschutz überschreitet die erste Grenze trotz ordnungsgemäßer Geltungsdauer. Ein anderer Entwurf scheitert allein an einem zusätzlichen Geltungstag. [§ 577a BGB](https://www.gesetze-im-internet.de/bgb/__577a.html) · [Quellenakte](../sources/packages/tenant-conversion-protection.json)
+
+Wenn der gesetzlich maßgebliche Veräußerungs- oder Belastungszeitpunkt feststeht, lässt sich der Ablauf der längstmöglichen Schutzfrist auch bei unbekannter Landesfassung prüfen. Eine spätere Begründung von Wohnungseigentum kann den schon früher begonnenen Fristlauf fortbestehen lassen. Die Demo setzt für jede örtliche Anwendung voraus, dass die rechtlich maßgebliche Fassung und der räumliche Bezug festgestellt sind. Die Länderfalltexte in beiden Demos sind fiktiv. [Lean-Modul](../GermanLegalLean/Statutes/BGB/TenantConversionProtection.lean)
+
+```bash
+lake exe legal-demo --package tenant-conversion-protection
 ```
 
 ## Anstehende BGB-Anschlüsse

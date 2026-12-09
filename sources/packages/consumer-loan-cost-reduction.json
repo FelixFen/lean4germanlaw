@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-cost-reduction",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanCostReduction",
+  "limits": [
+    "Der Wortlaut stammt aus dem archivierten BGB-Pin. BGBl. 2026 I Nr. 139, Art. 1 Nr. 20, ersetzt Absatz 1 und ändert den Wortlaut in Absatz 2. Die ab 20. November 2026 geltende Normfassung und der Bestandsschutz nach Art. 229 § 71 EGBGB sind getrennt.",
+    "Die Ermäßigung nach Absatz 1 knüpft direkt an den geschuldeten und tatsächlich erfüllten Darlehensteil aus dem §500-Paket an. Absatz 2 knüpft gesondert an die rechtlich wirksame vorgezogene Fälligkeit durch Kündigung an. Die materielle Beurteilung dieser Kündigung und anderer Wirksamkeitsgründe bleibt eigenständig.",
+    "Die Aufteilung einer über die Zeitgrenze laufenden Gebühr oder eines gemischten Zinspostens ist eine bezeugte rechtlich zugeordnete Eingabe. Ausschließlich Abschnitte ganz innerhalb der jeweiligen Restlaufzeit werden als Beitrag gerechnet. Unaufgeteilte überlappende Abschnitte, unbekannte Gebührenherkunft und identische Positionskennungen können die Summe offen lassen. Zuvor abgelaufene Zeitabschnitte werden ausgeschieden.",
+    "Die nach Art. 247 § 3 Abs. 2 EGBGB und § 16 PAngV einzuordnenden Teilbeträge sind in Eurocent angegeben. Die Fallakte belegt ihre Zuordnung zum tatsächlich erfassten Darlehensteil, ihre Disjunktheit und Vollständigkeit. Die Ermittlung einer universellen Aufteilungsformel, eines Tilgungsplans oder einer Vorfälligkeitsentschädigung ist eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "501",
+      "xmlDocumentId": "BJNR001950896BJNE265102360",
+      "sha256": "2d1fd2d6920e7adc540e833f0ee5140b9b1aa29b659d1a6d3d86a0da7ecbec6c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit der Darlehensnehmer seine Verbindlichkeiten aus einem Verbraucherdarlehensvertrag nach § 500 Absatz 2 vorzeitig erfüllt, ermäßigen sich die Gesamtkosten des Darlehens entsprechend der verbleibenden Laufzeit des Vertrags.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.PlannedHorizon.scope",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.ReductionBasis.applicable",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostSlice.withinRemainingTime",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostSlice.eligible",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostLedger.complete",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostLedger.totalCent",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.costReductionBasisRule",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.costTotalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.Examples.actualPrepaymentAndAttributedLenderCostsDetermineTheVerifiedTotal"
+          ],
+          "caseIds": [
+            "KE-ERFUELLTER-TEIL-RESTLAUFZEIT",
+            "KE-ZAHLUNG-NUR-ERWOGEN",
+            "KE-AUFERLEGTE-UND-FREI-GEWAEHLTE-KOSTEN",
+            "KE-ZEITABSCHNITT-BEREITS-ABGELAUFEN",
+            "KE-ZEITGRENZE-NOCH-ZU-TEILEN",
+            "KE-DOPPELTE-EINZELPOSITION-STREITIG"
+          ],
+          "premises": [
+            "§ 500 Abs. 2 und belegte tatsächliche Erfüllung für gerade diesen Darlehensteil; bezeugter maßgeblicher restlicher Laufzeitabschnitt. Für die gesamte Ermäßigung sind rechtlich abgegrenzte Teilpositionen in einer vollständigen überschneidungsfreien Akte erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei der Berechnung der Ermäßigung werden neben den Zinsen nur Kosten berücksichtigt, die dem Darlehensnehmer vom Darlehensgeber auferlegt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostSlice.category",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostSlice.eligible",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.costShareRule",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostLedger.totalCent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.Examples.actualPrepaymentAndAttributedLenderCostsDetermineTheVerifiedTotal"
+          ],
+          "caseIds": [
+            "KE-ERFUELLTER-TEIL-RESTLAUFZEIT",
+            "KE-AUFERLEGTE-UND-FREI-GEWAEHLTE-KOSTEN",
+            "KE-ZUORDNUNG-DER-KOSTENHERKUNFT-OFFEN"
+          ],
+          "premises": [
+            "Zinsen und weitere Teilkosten sind gesondert eingeordnet. Bei sonstigen Kosten ist das tatsächliche Auferlegen durch den Darlehensgeber als eigener Befund nötig, unabhängig davon, wer die Zahlung entgegennahm."
+          ]
+        },
+        {
+          "id": "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Soweit die Restschuld eines Verbraucherdarlehens vor der vereinbarten Zeit durch Kündigung fällig wird, ermäßigen sich die Gesamtkosten des Darlehens um die Zinsen und die sonstigen laufzeitabhängigen Kosten, die bei gestaffelter Berechnung auf die Zeit nach der Fälligkeit entfallen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.EarlyMaturity.scope",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.ReductionBasis.boundaries",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostSlice.category",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.CostSlice.withinRemainingTime",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.costReductionBasisRule",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.costShareRule",
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.costTotalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCostReduction.Examples.earlierMaturityNeedsTheTerminationLinkButNoPaymentAndUsesTimeDependentCosts"
+          ],
+          "caseIds": [
+            "KE-KUENDIGUNG-RUECKT-RESTSCHULDFRUEHER",
+            "KE-FAELLIGKEIT-NICHT-DURCH-DIESE-KUENDIGUNG",
+            "KE-GLEICHE-FAELLIGKEIT-WIE-VEREINBART",
+            "KE-KOSTENAKTE-ZUM-ANDEREN-EREIGNIS"
+          ],
+          "premises": [
+            "Wirksame Kündigung, dadurch tatsächlich frühere Fälligkeit des genau bezeichneten Restschuldbetrags sowie gesetzlich beachtliche gestaffelte Zuordnung der Teilzinsen und übrigen laufzeitabhängigen Kosten zu Zeitabschnitten nach dieser Fälligkeit."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gelesene Anschlussvorschriften und bezeugter Bezug des konkret geprüften Vertrags und Vorgangs.",
+      "promulgationEvidence": "Maßgebliche Verbraucherkreditnovelle BGBl. 2026 I Nr. 139. Eigenständige Einzelverkündungen älterer Anschlussvorschriften hier noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "488",
+          "xmlDocumentId": "BJNR001950896BJNE048203140",
+          "sha256": "0b88f03d92334fd314552a351f0e94ee607d3db05a6dd2774e86452c05165b0d",
+          "pinpoint": "Vertragliche Restschuld, Fälligkeit und Zinsen als eigenständiger rechtlicher Befund",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Verbraucherdarlehens-Kategorien und Bereichsausnahmen",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        },
+        {
+          "paragraph": "500",
+          "xmlDocumentId": "BJNR001950896BJNE265002360",
+          "sha256": "f59adfde4c9f3674287bba7769b8c098de0afd05bc3865259e1f99f7357b7e4a",
+          "pinpoint": "Abs. 2 einschließlich bezeugter tatsächlicher frühzeitiger Erfüllung",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Abs. 4 Satz 1, Ausschluss im Bereich bezeugter geduldeter Überziehungen",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pangv-gii-xml-20261119-215532",
+      "statute": "PAngV",
+      "path": "sources/originals/pangv-gii-xml-20261119-215532/pangv.zip",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/xml.zip",
+      "retrievedAt": "2026-12-09T17:00:07Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "a6ec863ea58faf0d437c630ef6dee8f5509ae3372d934cfd5d8dbe71221e77f1",
+      "xmlSha256": "45d7719009286003f2be9494143159f56fc129a24d480d4c72f493d0f1e8e43c",
+      "xmlMember": "BJNR492110021.xml",
+      "documentId": "BJNR492110021",
+      "providerBuildDate": "20261119215532",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 19.10.2026 I Nr. 314",
+        "Ersetzt V 720-17-1 v. 14.3.1985 I 580 (PAngV)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "§ 16 und Anlage in der archivierten Fassung. Der Effektivzins für Vertrag und Vergleichsgruppe ist eine rechtlich bezeugte Eingabe.",
+      "promulgationEvidence": "Änderung in Art. 8 Nr. 2 und Nr. 7 sowie Inkrafttreten nach Art. 16 Abs. 1 des Gesetzes vom 12. Mai 2026, BGBl. 2026 I Nr. 139. Der gesamte Verordnungsstand nennt Art. 3 des Gesetzes vom 19. Oktober 2026, BGBl. 2026 I Nr. 314.",
+      "sections": [
+        {
+          "paragraph": "16",
+          "xmlDocumentId": "BJNR492110021BJNE001701128",
+          "sha256": "87c1bd53b866944b807466f6f2f4bb15e73ed1fc293cc91de105c3d49ba8da74",
+          "pinpoint": "§ 16, rechtliche Einordnung der Gesamtkosten. Die objektbezogene Zeitaufteilung ist eine eigene Falleingabe.",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 71 EGBGB regelt ab 20. November 2026 zeitliche Geltung und Altvertragsausnahmen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 3",
+          "citation": "Art. 247 § 3 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE232804360",
+          "sha256": "3c003a6803ec3a3e4bb70465f15356fd31e227183896967cf0235dca208eaac6",
+          "excerpt": "Die Gesamtkosten und der effektive Jahreszins sind nach § 16 der Preisangabenverordnung zu berechnen.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "§ 492 Absatz 1 und 5 in Verbindung mit § 493 Absatz 3, § 499 Absatz 1 und 2 und § 504 Absatz 1 Satz 1 und 3",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 20 und Art. 2 Nr. 2 gelten nach Art. 16 Abs. 1 ab 20. November 2026. Art. 229 § 71 EGBGB bestimmt den Übergang.",
+      "locations": [
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 20, Neuregelung des § 501",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ],
+          "excerpts": [
+            "§ 501 wird wie folgt geändert",
+            "Bei der Berechnung der Ermäßigung werden neben den Zinsen nur Kosten berücksichtigt",
+            "In Absatz 2 wird die Angabe „Kredits“ durch die Angabe „Darlehens“ ersetzt"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.501.1.1.cost-reduction-after-actual-prepayment",
+            "bgb.501.1.2.interest-and-only-costs-imposed-by-lender",
+            "bgb.501.2.reduce-interest-and-time-dependent-cost-after-accelerated-maturity"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ]
+}

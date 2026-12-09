@@ -1,0 +1,483 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-prepayment-compensation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanPrepaymentCompensation",
+  "limits": [
+    "§ 502 wird anhand des archivierten Pin und der konkreten Änderung des Versicherungszweigs in BGBl. 2026 I Nr. 139, Art. 1 Nr. 21, geprüft. Der Übergang nach Art. 229 § 71 EGBGB ist eigenständig. § 502 wird von dessen Absatz 2 für Altverhältnisse nicht neu anwendbar.",
+    "Tatsächlich erfüllter Darlehensteil, präzise zugeordnete Sollzinsbindung, bei Allgemein-Verbraucherdarlehen Vereinbarung bei Vertragsschluss und rechtlich bewerteter unmittelbarer Rückzahlungsschaden werden getrennt geprüft. Dieselbe Zahlung kann aus dem §500-Modell oder mit gesondert bezeugter anderer rechtlich qualifizierender Grundlage übernommen werden.",
+    "Ob die Vertragsangaben ausreichend sind, ob eine zur Rückzahlungssicherung vereinbarungsgemäß abgeschlossene Versicherung tatsächlich gerade den Teilbetrag bezahlt und wie hoch ein angemessener unmittelbarer Schaden ist, bleibt in genau bezeichnetem Umfang ein Fallbeleg. Die eigenen Bereiche nach §§ 504 und 505 werden fallgebunden geprüft.",
+    "Der genaue gesetzliche prozentuale Höchstbetrag in Cent wird durch ganzzahligen Vergleich mit dem entsprechenden Promillewert bestimmt. Das Jahr folgt dem §§186–188-Kalender und wird nicht in Sekunden geschätzt. Hypothetische Sollzinsen sind selbständige bezifferte Belege für denselben zurückgezahlten Darlehensteil zwischen genau denselben Zeitmarken. Die Berechnung eines allgemeinen Zins- oder Schadensmodells bleibt eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "502",
+      "xmlDocumentId": "BJNR001950896BJNE265203360",
+      "sha256": "2f38c1dc697ba19eac4eb0f52d76e951f936290d0eed8722d862ca749e2bd7e9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.502.1.1.compensate-appropriate-immediate-loss",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber kann im Fall der vorzeitigen Rückzahlung eine angemessene Vorfälligkeitsentschädigung für den unmittelbar mit der vorzeitigen Rückzahlung zusammenhängenden Schaden verlangen, wenn der Darlehensnehmer zum Zeitpunkt der Rückzahlung Zinsen zu einem gebundenen Sollzinssatz schuldet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.RepaymentBasis.completed",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.InterestOwed.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.InterestOwed.compatibleWithPaymentBasis",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.LossAssessment.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.claimGround",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.claimGroundRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.damagesCeiling",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.specificAmountRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.actualRepaymentCausalLossAndOriginalRateHaveSeparateRequirements"
+          ],
+          "caseIds": [
+            "VE-URSPRUENGLICHER-FESTZINS-UND-UNMITTELBARER-SCHADEN",
+            "VE-IMMOBILIAR-FESTZINS-SPAETER-VEREINBART",
+            "VE-ABWEICHENDE-BINDUNGSAKTEN-STREITIG",
+            "VE-KEIN-SCHADEN-AUS-GERADE-DIESER-RUECKZAHLUNG",
+            "VE-ANGEMESSENHEIT-DER-ENTSCHAEDIGUNG-OFFEN",
+            "VE-ZUGESAGTE-ZAHLUNG-NOCH-NICHT-BEWIRKT",
+            "VE-UEBERZIEHUNGSMOEGLICHKEIT-AUSSCHLUSS"
+          ],
+          "premises": [
+            "Rechtlich konkret bezeugte und tatsächlich bewirkte vorzeitige Rückzahlung; zum identischen Zeitpunkt geschuldeter bereits gebundener Sollzinssatz. Unmittelbar gerade hierdurch verursachter und als angemessen bezifferter Schaden. Absätze 2 und 3 und § 504 Abs. 1 Satz 2 sind gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei Allgemein-Verbraucherdarlehensverträgen gilt Satz 1 nur, wenn der gebundene Sollzinssatz bei Vertragsabschluss vereinbart wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.InterestOwed.originalAgreement",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.fixedAgreedAtConclusionRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.claimGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.actualRepaymentCausalLossAndOriginalRateHaveSeparateRequirements"
+          ],
+          "caseIds": [
+            "VE-URSPRUENGLICHER-FESTZINS-UND-UNMITTELBARER-SCHADEN",
+            "VE-EINVERNEHMLICH-SPAETER-VEREINBARTER-FESTZINS",
+            "VE-IMMOBILIAR-FESTZINS-SPAETER-VEREINBART"
+          ],
+          "premises": [
+            "Qualifikation als Allgemein-Verbraucherdarlehen und dieselbe bezeugte rechtliche Vertragsabschluss- und Vereinbarungsmarke für genau den bei Rückzahlung geschuldeten Festzins."
+          ]
+        },
+        {
+          "id": "bgb.502.2.1.exclusion-of-compensation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf Vorfälligkeitsentschädigung ist ausgeschlossen, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.insuranceBars",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.informationBars",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.claimGround",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.insuranceExclusionRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.informationExclusionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.eitherSpecificStatutoryExclusionSuffices"
+          ],
+          "caseIds": [
+            "VE-VEREINBARTE-VERSICHERUNG-BEWIRKT-RUECKZAHLUNG",
+            "VE-UNZUREICHENDE-ANGABE-ZUR-LAUFZEIT",
+            "VE-VERSICHERUNG-AKTE-OFFEN"
+          ],
+          "premises": [
+            "Einer der beiden konkret zugeordneten gesetzlichen Ausschlussgründe genügt. Unbekannte Ausschlusslage wird nicht durch fehlende Aktenevidenz verneint."
+          ]
+        },
+        {
+          "id": "bgb.502.2.1.1.repayment-from-agreed-insurance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Rückzahlung aus den Mitteln einer Versicherung bewirkt wird, die vereinbarungsgemäß abgeschlossen wurde, um die Rückzahlung zu sichern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.InsuranceRepayment.applies",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.insuranceBars",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.insuranceExclusionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.eitherSpecificStatutoryExclusionSuffices"
+          ],
+          "caseIds": [
+            "VE-VEREINBARTE-VERSICHERUNG-BEWIRKT-RUECKZAHLUNG",
+            "VE-VERSICHERUNG-OHNE-ENTSPRECHENDE-SICHERUNGSABREDE",
+            "VE-VERSICHERUNG-AKTE-OFFEN"
+          ],
+          "premises": [
+            "Konkret bezeichneter Abschluss der Versicherung entsprechend der Sicherungsvereinbarung und tatsächlich aus ihren Mitteln bewirkte Rückzahlung für denselben Betrag. Die Deckung eines Teilbetrags wird fallbezogen zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.502.2.1.2.insufficient-contract-information",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "im Vertrag die Angaben über die Laufzeit des Vertrags, das Kündigungsrecht des Darlehensnehmers oder die Berechnung der Vorfälligkeitsentschädigung unzureichend sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.ContractInformation.deficient",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationCase.informationBars",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.informationExclusionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.eitherSpecificStatutoryExclusionSuffices"
+          ],
+          "caseIds": [
+            "VE-UNZUREICHENDE-ANGABE-ZUR-LAUFZEIT",
+            "VE-UNZUREICHENDE-ANGABE-ZUM-KUENDIGUNGSRECHT",
+            "VE-UNZUREICHENDE-ANGABE-ZUR-BERECHNUNG"
+          ],
+          "premises": [
+            "Beurteilte tatsächliche Vertragsurkunde und rechtlich festgestellte Unzulänglichkeit mindestens einer der drei ausdrücklich bezeichneten Angaben."
+          ]
+        },
+        {
+          "id": "bgb.502.3.1.both-ceilings-for-general-loans",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Allgemein-Verbraucherdarlehensverträgen darf die Vorfälligkeitsentschädigung folgende Beträge jeweils nicht überschreiten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.allows",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.proportionalCeilingRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.foregoneInterestCeilingRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.specificAmountRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim"
+          ],
+          "caseIds": [
+            "VE-GENAU-EIN-KALENDERJAHR-HALBPROZENT",
+            "VE-EIN-JAHR-UND-EIN-TAG-EINPROZENT",
+            "VE-SOLLZINSEN-SETZEN-ENGERE-GRENZE"
+          ],
+          "premises": [
+            "Beide voneinander unabhängigen Obergrenzen und der bezifferte angemessene direkte Schaden begrenzen die konkrete Forderung beim Allgemein-Verbraucherdarlehen."
+          ]
+        },
+        {
+          "id": "bgb.502.3.1.1.one-or-half-percent-ceiling",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "1 Prozent des vorzeitig zurückgezahlten Betrags oder, wenn der Zeitraum zwischen der vorzeitigen und der vereinbarten Rückzahlung ein Jahr nicht überschreitet, 0,5 Prozent des vorzeitig zurückgezahlten Betrags",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.AgreedMaturity.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.AgreedMaturity.perMille",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.proportionCeiling",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.proportionalCeilingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim"
+          ],
+          "caseIds": [
+            "VE-GENAU-EIN-KALENDERJAHR-HALBPROZENT",
+            "VE-EIN-JAHR-UND-EIN-TAG-EINPROZENT",
+            "VE-ABWEICHENDER-VERTRAGSTERMIN-STREITIG"
+          ],
+          "premises": [
+            "Rechtlich bezeugter tatsächlicher und vereinbarter Rückzahlungstermin desselben Betrags. Kalenderjahr mit Ereignisanfang. Die Quotenschranke für in Cent bezifferte Beträge wird exakt verglichen."
+          ]
+        },
+        {
+          "id": "bgb.502.3.1.2.foregone-borrowing-interest-ceiling",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "den Betrag der Sollzinsen, den der Darlehensnehmer in dem Zeitraum zwischen der vorzeitigen und der vereinbarten Rückzahlung entrichtet hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.ForegoneInterest.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.interestCeiling",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.foregoneInterestCeilingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim"
+          ],
+          "caseIds": [
+            "VE-GENAU-EIN-KALENDERJAHR-HALBPROZENT",
+            "VE-SOLLZINSEN-SETZEN-ENGERE-GRENZE",
+            "VE-ABWEICHENDER-VERTRAGSTERMIN-STREITIG"
+          ],
+          "premises": [
+            "Bezeugte hypothetische vertragsgemäße Sollzinszahlung in Eurocent für exakt denselben Darlehensteil und dieselbe Laufzeit zwischen tatsächlicher und vereinbarter Rückzahlung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gelesene Anschlussvorschriften und bezeugter Bezug des konkret geprüften Vertrags und Vorgangs.",
+      "promulgationEvidence": "Maßgebliche Verbraucherkreditnovelle BGBl. 2026 I Nr. 139. Eigenständige Einzelverkündungen älterer Anschlussvorschriften hier noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Allgemeiner Anwendungsbereich für die kalendarische Jahresgrenze",
+          "usedBy": [
+            "bgb.502.3.1.1.one-or-half-percent-ceiling"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1: maßgeblicher Ereignistag der tatsächlichen Rückzahlung",
+          "usedBy": [
+            "bgb.502.3.1.1.one-or-half-percent-ceiling"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2: Beginn und Ende des Vergleichs eines Kalenderjahres",
+          "usedBy": [
+            "bgb.502.3.1.1.one-or-half-percent-ceiling"
+          ]
+        },
+        {
+          "paragraph": "489",
+          "xmlDocumentId": "BJNR001950896BJNE048303140",
+          "sha256": "162cdae4fdc100252808de9f0bcafcf951491e042a7b0bf4ab8488f4dcf4881f",
+          "pinpoint": "Abs. 5 für den zum Rückzahlungszeitpunkt bezeugten gebundenen Sollzins",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss",
+            "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Allgemein- und Immobiliar-Verbraucherdarlehen und die gesetzlichen Geltungsbereiche",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss",
+            "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion",
+            "bgb.502.2.1.exclusion-of-compensation",
+            "bgb.502.2.1.1.repayment-from-agreed-insurance",
+            "bgb.502.2.1.2.insufficient-contract-information",
+            "bgb.502.3.1.both-ceilings-for-general-loans",
+            "bgb.502.3.1.1.one-or-half-percent-ceiling",
+            "bgb.502.3.1.2.foregone-borrowing-interest-ceiling"
+          ]
+        },
+        {
+          "paragraph": "500",
+          "xmlDocumentId": "BJNR001950896BJNE265002360",
+          "sha256": "f59adfde4c9f3674287bba7769b8c098de0afd05bc3865259e1f99f7357b7e4a",
+          "pinpoint": "Abs. 2 und bezeugte tatsächlich bewirkte vorzeitige Erfüllung",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss",
+            "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion"
+          ]
+        },
+        {
+          "paragraph": "504",
+          "xmlDocumentId": "BJNR001950896BJNE265404360",
+          "sha256": "4b78476e2897124c2da3c593d3dbd2b5c33a4bc451d3442e37747baeffc33ead",
+          "pinpoint": "Abs. 1 Satz 2, selbständiger Ausschluss bei passender Überziehungsmöglichkeit",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Abs. 4, eigene Bereichsausnahme für bezeugte geduldete Überziehung",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 71 EGBGB regelt ab 20. November 2026 zeitliche Geltung und Altvertragsausnahmen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 3",
+          "citation": "Art. 247 § 3 Abs. 1 Satz 1 Nr. 21 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE232804360",
+          "sha256": "3c003a6803ec3a3e4bb70465f15356fd31e227183896967cf0235dca208eaac6",
+          "excerpt": "Informationen zur Art der Berechnung des Anspruchs auf Vorfälligkeitsentschädigung des Darlehensgebers",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.502.2.1.2.insufficient-contract-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 6",
+          "citation": "Art. 247 § 6 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE233105360",
+          "sha256": "600ee00f9e6feeb95faf07105bf5a1b3166c1f71e371ea346435cbdec96d99d8",
+          "excerpt": "Der Verbraucherdarlehensvertrag muss klar und prägnant folgende Angaben enthalten:",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.502.2.1.2.insufficient-contract-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 7",
+          "citation": "Art. 247 § 7 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE233202360",
+          "sha256": "f6e42b4df61fce9990b2b0e16b18c13a10c0fd020f63953fd339673d8fee8bda",
+          "excerpt": "Der Immobiliar-Verbraucherdarlehensvertrag muss folgende klar und verständlich formulierte weitere Angaben enthalten",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.502.2.1.2.insufficient-contract-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss",
+            "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion",
+            "bgb.502.2.1.exclusion-of-compensation",
+            "bgb.502.2.1.1.repayment-from-agreed-insurance",
+            "bgb.502.2.1.2.insufficient-contract-information",
+            "bgb.502.3.1.both-ceilings-for-general-loans",
+            "bgb.502.3.1.1.one-or-half-percent-ceiling",
+            "bgb.502.3.1.2.foregone-borrowing-interest-ceiling"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "§ 492 Absatz 1 und 5 in Verbindung mit § 493 Absatz 3, § 499 Absatz 1 und 2 und § 504 Absatz 1 Satz 1 und 3",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss",
+            "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion",
+            "bgb.502.2.1.exclusion-of-compensation",
+            "bgb.502.2.1.1.repayment-from-agreed-insurance",
+            "bgb.502.2.1.2.insufficient-contract-information",
+            "bgb.502.3.1.both-ceilings-for-general-loans",
+            "bgb.502.3.1.1.one-or-half-percent-ceiling",
+            "bgb.502.3.1.2.foregone-borrowing-interest-ceiling"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 21 und Art. 2 Nr. 2 gelten nach Art. 16 Abs. 1 ab 20. November 2026. Art. 229 § 71 EGBGB bestimmt den Übergang.",
+      "locations": [
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 21, Änderung des § 502 Abs. 2 Nr. 1",
+          "usedBy": [
+            "bgb.502.2.1.1.repayment-from-agreed-insurance"
+          ],
+          "excerpts": [
+            "In § 502 Absatz 2 Nummer 1 wird die Angabe",
+            "durch die Angabe „vereinbarungsgemäß“ ersetzt"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.502.1.1.compensate-appropriate-immediate-loss",
+            "bgb.502.1.2.general-loan-fixed-rate-agreed-at-conclusion",
+            "bgb.502.2.1.exclusion-of-compensation",
+            "bgb.502.2.1.1.repayment-from-agreed-insurance",
+            "bgb.502.2.1.2.insufficient-contract-information",
+            "bgb.502.3.1.both-ceilings-for-general-loans",
+            "bgb.502.3.1.1.one-or-half-percent-ceiling",
+            "bgb.502.3.1.2.foregone-borrowing-interest-ceiling"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 import GermanLegalLean.Statutes.BGB.ConsumerLoanFormAndContent
+import GermanLegalLean.Statutes.BGB.ConsumerLoanForbearance
 
 namespace GermanLegalLean.BGB.ConsumerLoanDefaultTermination
 
@@ -284,6 +285,69 @@ def forbearanceOfferedRule (r : Review) (b : ForbearanceAtDemand) (o : Assessmen
       o.guard forbearanceSource "Die nach § 497a rechtlich geschuldete geeignete Maßnahme wurde dem Darlehensnehmer angeboten"
         (·.noLaterThanDemand r forbearanceSource)]) (mark r.demand.notice.communication.received)
 
+structure ForbearanceModelAtDemand where
+  facts : ConsumerLoanForbearance.Facts
+  procedure : String
+  warningId : String
+  connectsThisWarningToThatProcedure : Evidence := .unknown
+  deriving Repr
+
+def ForbearanceModelAtDemand.scope (m : ForbearanceModelAtDemand) (r : Review) : Guard :=
+  let c := r.credit.context
+  let other := m.facts.loan.context
+  let sr := forbearanceSource
+  c.sameLoan other.reference sr "Anschlussakte aus § 497a" (
+    if m.warningId != r.demand.notice.communication.id then
+      fact sr "§ 497a-Anschluss für genau diese Fristsetzung ist offen" .unknown
+    else
+      let matchesConclusion := match (observedConclusion c).when?, (observedConclusion other).when? with
+        | some x, some y =>
+          if x.noLaterThan y && y.noLaterThan x then .top
+          else fact sr "Darlehensakte und Nachsichtsakte bezeichnen widersprüchliche Abschlusszeiten für dasselbe Darlehen" .disputed
+        | _, _ => fact sr "Identische rechtliche Abschlussmarke in beiden Akten ist offen" .unknown
+      .all [r.scope, r.demand.communicated r.credit r.plan, matchesConclusion,
+        .check "Konkrete Durchsetzungsakte der Nachsichtsprüfung ist bezeichnet" !m.procedure.isEmpty,
+        fact sr "Das Durchsetzungsverfahren nach § 497a ist rechtlich genau dieser Fristsetzung zugeordnet"
+          m.connectsThisWarningToThatProcedure])
+
+def ForbearanceModelAtDemand.owed (m : ForbearanceModelAtDemand) (r : Review) : Guard :=
+  .all [m.scope r,
+    match r.demand.notice.communication.received.when? with
+    | some t => m.facts.dutyForSection498 r.credit.context.reference m.procedure t
+    | none => fact forbearanceSource "Rechtlich maßgebliche Fristsetzung ist zeitlich offen" .unknown]
+
+def ForbearanceModelAtDemand.offered (m : ForbearanceModelAtDemand) (r : Review) : Guard :=
+  .all [m.owed r,
+    match r.demand.notice.communication.received.when? with
+    | some t => m.facts.timelyOfferForSection498 r.credit.context.reference m.procedure t m.warningId
+    | none => fact forbearanceSource "Rechtlich maßgebliche Fristsetzung ist zeitlich offen" .unknown]
+
+def ForbearanceModelAtDemand.granted (m : ForbearanceModelAtDemand) (r : Review) : Guard :=
+  let sr := ConsumerLoanForbearance.forbearanceSource
+  .all [m.scope r,
+    m.facts.enforcement.guard sr "Zugeordnete Einleitung der Zwangsvollstreckung" (fun e =>
+      if m.procedure == e.procedure then .all [
+        e.initiated.seen r.credit.context.asOf "Einleitung des zugeordneten Verfahrens lag bereits zum Prüfzeitpunkt der Fristsetzungsakte vor" [sr],
+        m.facts.forbearanceProvided e]
+      else fact sr "Ob zu gerade diesem Verfahren eine Nachsichtsmaßnahme gewährt wurde, ist offen" .unknown)]
+
+def modelForbearanceDutyRule (r : Review) (m : ForbearanceModelAtDemand) : Branch String :=
+  branch "duty-derived-under-section-497a" "Die für diese Fristsetzung nach § 497a Abs. 2 bis 4 ermittelte Nachsichtsmaßnahme ist spätestens mit der Fristsetzung anzubieten."
+    r [forbearanceSource, ConsumerLoanForbearance.forbearanceSource, ConsumerLoanForbearance.repeatedSource]
+    (m.owed r) (mark r.demand.notice.communication.received)
+
+def modelForbearanceOfferedRule (r : Review) (m : ForbearanceModelAtDemand) : Branch String :=
+  branch "qualified-offer-for-this-deadline-notice"
+    "Die nach § 497a geprüfte konkrete Nachsichtsmaßnahme ist spätestens mit der genau zugeordneten Fristsetzung angeboten worden."
+    r [forbearanceSource, ConsumerLoanForbearance.forbearanceSource]
+    (m.offered r) (mark r.demand.notice.communication.received)
+
+def modelForbearanceGrantedRule (r : Review) (m : ForbearanceModelAtDemand) : Branch String :=
+  let providedAt := match m.facts.currentOffer with | .recorded o => mark o.provided | _ => none
+  branch "adequate-forbearance-actually-granted"
+    "Die Prüfung nach § 497a Abs. 2 belegt, dass für dieses Verfahren angemessene Nachsicht vor seiner tatsächlichen Einleitung gewährt wurde."
+    r [ConsumerLoanForbearance.forbearanceSource, ConsumerLoanForbearance.tailoredSource] (m.granted r) providedAt
+
 namespace Examples
 
 private def date (month : Std.Time.Month.Ordinal) (day : Std.Time.Day.Ordinal) : Moment :=
@@ -336,6 +400,44 @@ private def immovable : Review :=
 private def offer (id : String) (day : Std.Time.Day.Ordinal) : OfferFact :=
   ⟨send id day, media.communication.id, .yes⟩
 private def owed : ForbearanceAtDemand := ⟨loan, media.communication.id, observed 2, .yes⟩
+private def enforcement : ConsumerLoanForbearance.Enforcement :=
+  ⟨loan, "Zwangsvollstreckungsakte N-1", loan.lender, loan.borrower, ⟨date 3 1, date 3 26, .yes⟩, .yes, observed 24⟩
+private def actuallyGranted : ConsumerLoanForbearance.Offer := {
+  loan := loan
+  procedure := enforcement.procedure
+  id := "Nachsichtsmaßnahme N-1/B"
+  measure := .changeTerms [.deferSomeInPeriod]
+  issuer := loan.lender
+  recipient := loan.borrower
+  received := .absent
+  addressesIndividualCircumstances := .yes
+  appropriateScope := .yes
+  adequateForbearanceActuallyProvided := .yes
+  provided := observed 4 }
+private def appliedForbearance : ConsumerLoanForbearance.Facts := {
+  loan := standard
+  enforcement := .recorded enforcement
+  suitability := .recorded ⟨loan, enforcement.procedure, enforcement.period, .yes, .no⟩
+  earlierOffers := ⟨[], some (date 3 26), .yes⟩
+  currentOffer := .recorded actuallyGranted
+  offerRecordCompleteForDeadline := .yes }
+private def model : ForbearanceModelAtDemand :=
+  ⟨appliedForbearance, enforcement.procedure, media.communication.id, .yes⟩
+private def sameMarkOffer : ConsumerLoanForbearance.Offer :=
+  { actuallyGranted with
+    received := observed 2
+    seriousAndAvailable := .yes
+    noLaterAtSharedNoticeTime := .yes
+    sharedDeadlineNotice := some media.communication.id }
+private def offeredInTime : ForbearanceModelAtDemand :=
+  { model with facts := { appliedForbearance with currentOffer := .recorded sameMarkOffer } }
+private def otherWarning : Review :=
+  { regular with demand := { demand with notice := { media with
+    communication := { media.communication with id := "Zahlungsaufforderung 30" } } } }
+private def checkedOtherWarning : ForbearanceModelAtDemand :=
+  { offeredInTime with warningId := otherWarning.demand.notice.communication.id }
+private def earlierView : Review :=
+  { regular with credit := { standard with context := { scope with asOf := date 3 20 } } }
 private def isOpen (b : Branch String) : Bool := !b.supported && !(b.guard.established false)
 
 set_option maxHeartbeats 7000000 in
@@ -387,6 +489,22 @@ theorem discussionAndOwedForbearanceAreDifferentFromSectionOnePreconditions :
     isOpen (forbearanceOfferedRule regular owed
       (.recorded { offer "Angebot für anderen Vorgang" 2 with forWarning := "Andere Fristsetzung" })) = true ∧
     (terminationPreconditionsRule regular).supported = true := by decide
+
+set_option maxHeartbeats 11000000 in
+set_option maxRecDepth 8192 in
+theorem section497aBridgeKeepsActualForbearanceAndSpecificDeadlineOfferSeparate :
+    (modelForbearanceDutyRule regular model).supported = true ∧
+    (modelForbearanceGrantedRule regular model).eventAt = (date 3 4).tick? ∧
+    (modelForbearanceDutyRule earlierView model).supported = true ∧
+    (modelForbearanceGrantedRule earlierView model).guard.established false = true ∧
+    (modelForbearanceGrantedRule earlierView model).eventAt = none ∧
+    (modelForbearanceOfferedRule regular model).guard.established false = true ∧
+    (modelForbearanceOfferedRule regular offeredInTime).supported = true ∧
+    isOpen (modelForbearanceOfferedRule otherWarning checkedOtherWarning) = true ∧
+    isOpen (modelForbearanceDutyRule otherWarning offeredInTime) = true ∧
+    (modelForbearanceOfferedRule otherWarning { checkedOtherWarning with
+      facts := { appliedForbearance with currentOffer := .recorded { sameMarkOffer with received := observed 1 } }
+    }).supported = true := by decide
 
 private def demo (id description : String) (r : Review) (findings : List (Branch String))
     (issues : List String := []) : PackageCase :=
@@ -451,6 +569,20 @@ def package : Package := {
       regular [forbearanceDutyRule regular { owed with qualifiesUnder497aTwoThroughFour := .unknown },
         forbearanceOfferedRule regular { owed with qualifiesUnder497aTwoThroughFour := .unknown }
           (.recorded (offer "Mögliche Nachsichtsmaßnahme" 2))],
+    demo "MODELL-NACHSICHT-GEWAEHRT-ANGEBOT-FEHLT"
+      "Der konkrete Aufschub ist vor der Zwangsvollstreckung tatsächlich gewährt. Laut vollständiger Akte wurde anlässlich der qualifizierten Fristsetzung kein vorheriges Nachsichtsangebot unterbreitet."
+      regular [modelForbearanceDutyRule regular model, modelForbearanceOfferedRule regular model,
+        modelForbearanceGrantedRule regular model],
+    demo "MODELL-NACH-SACHLICHEM-BEWERTUNGSHORIZONT"
+      "Die vollständigere Nachsichtsakte erfasst eine spätere Zwangsvollstreckung. Zum früheren Bewertungszeitpunkt der Fristsetzungsakte wurde das Verfahren noch nicht eingeleitet."
+      earlierView [modelForbearanceDutyRule earlierView model, modelForbearanceGrantedRule earlierView model],
+    demo "MODELL-GLEICHE-MARKE-EXAKTE-FRISTSETZUNG"
+      "Ein Angebot wird an der groben Zeitmarke der ersten Fristsetzung mit einem genau auf diese Fristsetzung bezogenen Reihenfolgebeleg ausgewiesen."
+      regular [modelForbearanceDutyRule regular offeredInTime, modelForbearanceOfferedRule regular offeredInTime],
+    demo "MODELL-GLEICHE-MARKE-ANDERE-FRISTSETZUNG"
+      "Eine zweite Fristsetzung hat dieselbe grobe Zeitmarke und betrifft dieselbe Durchsetzung. Ihr genauer zeitlicher Bezug zum Angebot bleibt offen."
+      otherWarning [modelForbearanceDutyRule otherWarning checkedOtherWarning,
+        modelForbearanceOfferedRule otherWarning checkedOtherWarning],
     let r := { regular with credit := old }
     demo "VOR-REFORM-BESTEHENDES-DARLEHEN" "Das Darlehen bestand bereits vor dem 20. November 2026. Bewertet wird die Anwendbarkeit der ab diesem Datum geltenden Gesamtfassung."
       r [terminationPreconditionsRule r, forbearanceDutyRule r owed]

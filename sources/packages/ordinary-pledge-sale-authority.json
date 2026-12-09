@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "id": "ordinary-pledge-sale-authority",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.OrdinaryPledgeSaleAuthority",
+  "limits": [
+    "Die Pfandbeziehung, das konkrete Pfandrecht, die gesicherte Forderung und die Rechtsstellung am gewählten Zeitpunkt sind fallbezogen festgestellt. Frühere oder spätere Gläubigerrollen werden als eigene Sachverhaltsbelege geführt.",
+    "Fälligkeit, Umfang und Rechtswirkung der Umwandlung in eine Geldforderung werden eigenständig belegt. Der erste Zeitpunkt der gewöhnlichen Verwertungsbefugnis setzt einen rechtlich vollständig geprüften Verlauf voraus. Der eigenständige Notverkauf nach § 1219 wurde gesondert formalisiert.",
+    "Die Nichtigkeit nach § 1229 betrifft den konkret geregelten vorzeitigen Verfall. Andere Wirksamkeitsfragen von Vereinbarungen werden getrennt beurteilt.",
+    "Erforderlichkeit im Sinne von § 1230 Satz 2, wirksame Auswahlbestimmungen und Schätzungen von erzielbaren Beträgen sind fallbezogene rechtliche und tatsächliche Belege. Eine pauschale Optimierung allein nach erwarteten Verkaufserlösen findet nicht statt.",
+    "Verwahrungsverlangen werden hier anhand rechtlich zugeordneter Erklärungen an den Pfandgläubiger beurteilt. Der konkrete Anspruchsgegner, etwaige Drittrechte und Besitzlagen sind eigene Belege. Rangprüfung kann § 1209 wiederverwenden oder auf eine gesondert rechtlich festgestellte Rangbeziehung zurückgreifen. Eine unabhängige Pflicht zur Ablieferung an einen gemeinsamen Verwahrer bei feststehendem Rangvorrang wird als eigene rechtliche Voraussetzung geführt.",
+    "Die Art der Verwertung und die Voraussetzungen ihrer rechtmäßigen Durchführung nach §§ 1233 ff. sind getrennte Anschlussfragen. Die festgestellte Verkaufsberechtigung ist eine Voraussetzung und kein Gesamtwirksamkeitsnachweis."
+  ],
+  "sections": [
+    {
+      "paragraph": "1228",
+      "xmlDocumentId": "BJNR001950896BJNE126702377",
+      "sha256": "62791b22c62da200c2841599ec836b03cfcd7e0f2bf4df6df15a4aff72fb4d98",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1228.1.1.satisfaction-from-pledge-by-sale",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Befriedigung des Pfandgläubigers aus dem Pfande erfolgt durch Verkauf.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.saleAuthorityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.salePowerRequiresMatureMoneyAndComputesItsFirstKnownTime"
+          ],
+          "caseIds": [
+            "OS-1228-SALE-ON-PARTLY-MATURE-CLAIM",
+            "OS-1228-CANNOT-SELL-BEFORE-MATURITY"
+          ],
+          "premises": [
+            "Pfandrecht für die bezeichnete konkrete Forderung ist belegt. Der Verkauf als gesetzliche Verwertungsweise begründet für sich allein keine Erlaubnis zum Verkauf zum gewählten Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.1228.2.1.sale-if-claim-mature-in-whole-or-in-part",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pfandgläubiger ist zum Verkauf berechtigt, sobald die Forderung ganz oder zum Teil fällig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.SaleAuthority.guard",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.saleAuthorityRules",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.firstAuthorityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.salePowerRequiresMatureMoneyAndComputesItsFirstKnownTime"
+          ],
+          "caseIds": [
+            "OS-1228-SALE-ON-PARTLY-MATURE-CLAIM",
+            "OS-1228-SALE-ON-FULLY-MATURE-CLAIM",
+            "OS-1228-CANNOT-SELL-BEFORE-MATURITY",
+            "OS-1228-CONVERSION-OF-MATURE-NONMONEY-CLAIM"
+          ],
+          "premises": [
+            "Die ganz oder teilweise fällige Forderung muss zu genau dieser Pfandsicherheit gehören. Die persönliche Fälligkeit wird anhand ihrer ausdrücklich belegten relevanten Zeitmarken und ihres konkreten Umfangs übernommen.",
+            "Wenn rechtlich feststeht, dass alle maßgeblichen Ereignisse für den ersten Eintritt erfasst sind, nimmt die Auswertung ihre späteste Zeitmarke."
+          ]
+        },
+        {
+          "id": "bgb.1228.2.2.nonmonetary-debt-must-convert-to-money",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Besteht der geschuldete Gegenstand nicht in Geld, so ist der Verkauf erst zulässig, wenn die Forderung in eine Geldforderung übergegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.SaleAuthority.guard",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.saleAuthorityRules",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.firstAuthorityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.salePowerRequiresMatureMoneyAndComputesItsFirstKnownTime"
+          ],
+          "caseIds": [
+            "OS-1228-CONVERSION-OF-MATURE-NONMONEY-CLAIM",
+            "OS-1228-CLAIM-REMAINS-NONMONETARY",
+            "OS-1228-CONVERSION-OCCURS-ONLY-LATER",
+            "OS-1228-EARLIER-MATURITY-OF-SUBSTITUTE-CLAIM-OPEN"
+          ],
+          "premises": [
+            "Umwandlung, genaue rechtliche Zuordnung der Geldforderung zur bisherigen Sicherung und ihre Fälligkeit sind getrennte Belege. Fälligkeit vor Umwandlung wird nur bei gesondert belegter Fortgeltung berücksichtigt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1229",
+      "xmlDocumentId": "BJNR001950896BJNE126802377",
+      "sha256": "163dac06dd7e00404819802ff2931d37a66909da343361e211859c19db6930ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1229.1.pre-authority-forfeiture-agreement-void",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine vor dem Eintritt der Verkaufsberechtigung getroffene Vereinbarung, nach welcher dem Pfandgläubiger, falls er nicht oder nicht rechtzeitig befriedigt wird, das Eigentum an der Sache zufallen oder übertragen werden soll, ist nichtig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.forfeitureRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.forfeitureDependsOnOwnershipEffectAndTheFirstSaleAuthority"
+          ],
+          "caseIds": [
+            "OS-1229-FORFEITURE-AGREEMENT-BEFORE-SALE-POWER",
+            "OS-1229-PRE-PLEDGE-AGREEMENT-MUST-CONVEY-TITLE",
+            "OS-1229-CLAUSE-LATER-THAN-SALE-POWER",
+            "OS-1229-SHARED-DATE-WITH-UNORDERED-LEGAL-EVENTS",
+            "OS-1229-AGREEMENT-WITHOUT-OWNERSHIP-CONSEQUENCE"
+          ],
+          "premises": [
+            "Konkrete Abrede, rechtlich begünstigter Pfandgläubiger und Rechtsfolge bei Nichtbefriedigung oder verspäteter Befriedigung sind festgestellt. Eigentumszufall und Übertragungspflicht sind ausdrücklich erfasst.",
+            "Die zeitliche Voraussetzung kann unabhängig durch den belegten fehlenden vorherigen Eintritt der Verkaufsberechtigung festgestellt sein. Bei gleichlautenden Zeitstempeln ist ihre rechtliche Reihenfolge gesondert zu belegen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1230",
+      "xmlDocumentId": "BJNR001950896BJNE126902377",
+      "sha256": "816ed93cc0ab3fb4cc64d2c03efde6fcd503c72648f806d4ca8854e27e0dba8e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1230.1.creditor-may-select-pledges-for-sale",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unter mehreren Pfändern kann der Pfandgläubiger, soweit nicht ein anderes bestimmt ist, diejenigen auswählen, welche verkauft werden sollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.selectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.selectionMayFollowSpecialTermsButAlwaysRespectsTheNecessaryNumber"
+          ],
+          "caseIds": [
+            "OS-1230-DEFAULT-CHOICE-WITHIN-THE-NECESSARY-COUNT",
+            "OS-1230-VALID-SPECIAL-SELECTION-RULE",
+            "OS-1230-SPECIAL-SELECTION-RULE-OPEN",
+            "OS-1230-SAME-OBJECT-CONFLICTING-ROSTER",
+            "OS-1230-CONFLICT-ABOUT-ONLY-UNSELECTED-SECOND-OBJECT"
+          ],
+          "premises": [
+            "Die für dieselbe Forderung relevante Pfandmehrheit, die ausgewählten Sachen und das Fehlen einer abweichenden Bestimmung sind für dieselbe Zeit geprüft. Die Zugehörigkeit auch einer nicht ausgewählten Sache folgt den nach gleichen Identitäten zusammengeführten Belegen aus § 1222. Gegensätzliche Belege derselben Frage tragen weder die Pfandmehrheit noch die Wahl, wenn alle weiteren einschlägigen Sachen fehlen."
+          ]
+        },
+        {
+          "id": "bgb.1230.1.different-selection-rules-qualify-discretion",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht ein anderes bestimmt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.selectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.selectionMayFollowSpecialTermsButAlwaysRespectsTheNecessaryNumber"
+          ],
+          "caseIds": [
+            "OS-1230-VALID-SPECIAL-SELECTION-RULE",
+            "OS-1230-SPECIAL-TERMS-DO-NOT-DISPLACE-QUANTITY-LIMIT",
+            "OS-1230-SPECIAL-SELECTION-RULE-OPEN"
+          ],
+          "premises": [
+            "Wirksame abweichende Bestimmung und Reichweite für genau diese Auswahl werden gesondert festgestellt. Die gesetzliche Erforderlichkeitsgrenze bleibt einschlägig."
+          ]
+        },
+        {
+          "id": "bgb.1230.2.only-as-many-pledges-as-necessary-for-satisfaction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann nur so viele Pfänder zum Verkauf bringen, als zu seiner Befriedigung erforderlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.selectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.selectionMayFollowSpecialTermsButAlwaysRespectsTheNecessaryNumber"
+          ],
+          "caseIds": [
+            "OS-1230-DEFAULT-CHOICE-WITHIN-THE-NECESSARY-COUNT",
+            "OS-1230-PROPOSED-COUNT-EXCEEDS-THE-NECESSARY-NUMBER",
+            "OS-1230-SPECIAL-TERMS-DO-NOT-DISPLACE-QUANTITY-LIMIT"
+          ],
+          "premises": [
+            "Die zur konkret beabsichtigten Befriedigung rechtlich erforderliche Zahl von Pfändern ist fallbezogen festgestellt. Eine gesetzte Beschränkung auf weniger Gegenstände kann eingehalten sein, auch wenn sie den Gläubiger nur teilweise befriedigt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1231",
+      "xmlDocumentId": "BJNR001950896BJNE127002377",
+      "sha256": "22e90bfa2aad27161040f751c6b9db3fb40a580110c3185f067f929687acb1b8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1231.1.creditor-without-sole-possession-may-demand-delivery",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Pfandgläubiger nicht im Alleinbesitz des Pfandes, so kann er nach dem Eintritt der Verkaufsberechtigung die Herausgabe des Pfandes zum Zwecke des Verkaufs fordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.surrenderRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.jointCustodyDisplacesDirectSurrenderAndNeedsAContemporaneousUndertaking"
+          ],
+          "caseIds": [
+            "OS-1231-CO-POSSESSION-RETURN-TO-CREDITOR",
+            "OS-1231-ALREADY-IN-SOLE-POSSESSION",
+            "OS-1231-DELIVERY-FOR-SALE-NOT-YET-DUE",
+            "OS-1231-REQUEST-FOR-DELIVERY-TO-JOINT-CUSTODIAN",
+            "OS-1231-1232-SENIOR-DOES-NOT-OWE-DIRECT-RELEASE",
+            "OS-1231-1232-POTENTIAL-SENIOR-OBSTACLE-OPEN"
+          ],
+          "premises": [
+            "Verkaufsberechtigung, rechtlich bestimmter Besitz des Pfandgläubigers und richtige Anspruchsgegner sind für dieselbe Sache und Zeit festgestellt. Ein möglicher Vorrang des konkret in Anspruch genommenen Besitzers ist eine eigene Beurteilung. Bei belegtem Vorrang für das identische Herausgabeverlangen sperrt § 1232 die unmittelbare Herausgabe an den Nachrangigen. Fehlende Rangprüfung lässt die betroffene Herausgabe offen. Art der zu erfüllenden Herausgabe und tatsächliche Bewirkung werden getrennt beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1231.2.pledger-may-demand-delivery-to-joint-custodian-instead",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf Verlangen des Verpfänders hat anstelle der Herausgabe die Ablieferung an einen gemeinschaftlichen Verwahrer zu erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.surrenderRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.jointCustodyDisplacesDirectSurrenderAndNeedsAContemporaneousUndertaking"
+          ],
+          "caseIds": [
+            "OS-1231-REQUEST-FOR-DELIVERY-TO-JOINT-CUSTODIAN",
+            "OS-1231-DEMAND-REFERS-TO-DIFFERENT-PLEDGE",
+            "OS-1231-1232-JOINT-CUSTODY-IN-THE-RANK-CASE-OPEN"
+          ],
+          "premises": [
+            "Ein für dieses Herausgabeverhältnis wirksames Verlangen ist dem Verpfänder zugeordnet. An die Stelle der unmittelbaren Herausgabe tritt Ablieferung an den gemeinschaftlich bestimmten Verwahrer. Im Anwendungsfall des § 1232 hängt der rechtlich eigenständige Verwahrerweg von einem weiteren Beleg ab."
+          ]
+        },
+        {
+          "id": "bgb.1231.2.custodian-commits-to-availability-for-sale-at-delivery",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der Verwahrer hat sich bei der Ablieferung zu verpflichten, das Pfand zum Verkauf bereitzustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.surrenderRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.jointCustodyDisplacesDirectSurrenderAndNeedsAContemporaneousUndertaking"
+          ],
+          "caseIds": [
+            "OS-1231-REQUEST-FOR-DELIVERY-TO-JOINT-CUSTODIAN",
+            "OS-1231-UNDERTAKING-ONLY-AFTER-DELIVERY"
+          ],
+          "premises": [
+            "Bestimmung des gemeinschaftlichen Verwahrers, rechtlich beachtliche Ablieferung, Gegenstand der übernommenen Verpflichtung und ihr Zeitpunkt sind eigene Belege."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1232",
+      "xmlDocumentId": "BJNR001950896BJNE127102377",
+      "sha256": "3c831417846c03525b8748f94a77e0760d4c0ec368cedb0bb3d57a1c9a486b88",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1232.1.senior-need-not-deliver-to-junior-for-sale",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pfandgläubiger ist nicht verpflichtet, einem ihm im Range nachstehenden Pfandgläubiger das Pfand zum Zwecke des Verkaufs herauszugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.subordinateSaleRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.seniorSurrenderDutyAndObjectionDependOnDifferentConditions"
+          ],
+          "caseIds": [
+            "OS-1232-SENIOR-NOT-POSSESSING-NOT-SELLING",
+            "OS-1232-SENIOR-CURRENTLY-POSSESSES",
+            "OS-1232-RANK-NOT-YET-DETERMINED",
+            "OS-1231-1232-SENIOR-DOES-NOT-OWE-DIRECT-RELEASE"
+          ],
+          "premises": [
+            "Gegenstand, wirksam bestehende Pfandrechte und begründeter Nachrang sind gemeinsam festgestellt. Das konkret geprüfte Herausgabeverlangen dient dem Verkauf gerade durch den nachrangigen Gläubiger."
+          ]
+        },
+        {
+          "id": "bgb.1232.2.senior-out-of-possession-and-not-selling-cannot-object",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist er nicht im Besitz des Pfandes, so kann er, sofern er nicht selbst den Verkauf betreibt, dem Verkauf durch einen nachstehenden Pfandgläubiger nicht widersprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.subordinateSaleRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleAuthority.seniorSurrenderDutyAndObjectionDependOnDifferentConditions"
+          ],
+          "caseIds": [
+            "OS-1232-SENIOR-NOT-POSSESSING-NOT-SELLING",
+            "OS-1232-SENIOR-CURRENTLY-POSSESSES",
+            "OS-1232-SENIOR-CURRENTLY-CONDUCTS-OWN-SALE",
+            "OS-1232-OWN-SALE-OPEN"
+          ],
+          "premises": [
+            "Der vorrangige Gläubiger besitzt die konkrete Pfandsache zum maßgeblichen Zeitpunkt ausdrücklich nicht und betreibt den Verkauf auch nicht selbst. Andere Voraussetzungen des nachrangigen Verkaufs bleiben eigenständig."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konkrete Rechtslage im Fall gemäß zeitlich anwendbarem BGB-Wortlaut. Die gepinnte Fassung ist ein gesonderter Fallbeleg.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "1209",
+          "xmlDocumentId": "BJNR001950896BJNE124802377",
+          "sha256": "ad150b89070c5742db4eb33096463a1c3e17e6dd7de1807fdd40914598ae9610",
+          "pinpoint": "Zeitliche Rangfolge nach Vollzug der Pfandbestellung. Etwaige Rangänderungen werden rechtlich gesondert überprüft.",
+          "usedBy": [
+            "bgb.1232.1.senior-need-not-deliver-to-junior-for-sale",
+            "bgb.1232.2.senior-out-of-possession-and-not-selling-cannot-object"
+          ]
+        },
+        {
+          "paragraph": "1219",
+          "xmlDocumentId": "BJNR001950896BJNE125802377",
+          "sha256": "7d4321e757769237053961f4c1c8db228a1c39600b9ff6ee6b605448471167f3",
+          "pinpoint": "Eigenständige Verwertungsbefugnis bei besonderer Gefährdung des Pfandgläubigers.",
+          "usedBy": [
+            "bgb.1228.1.1.satisfaction-from-pledge-by-sale",
+            "bgb.1228.2.1.sale-if-claim-mature-in-whole-or-in-part"
+          ]
+        },
+        {
+          "paragraph": "1222",
+          "xmlDocumentId": "BJNR001950896BJNE126102377",
+          "sha256": "b3712ea542fb8734445ab25a2331a70b2e90605a2ff79c8aa1a8fa7506f793d8",
+          "pinpoint": "Gemeinsame Haftung mehrerer Sachen für die konkrete Forderung. Die Auswahlfrage folgt § 1230.",
+          "usedBy": [
+            "bgb.1230.1.creditor-may-select-pledges-for-sale",
+            "bgb.1230.2.only-as-many-pledges-as-necessary-for-satisfaction"
+          ]
+        },
+        {
+          "paragraph": "1233",
+          "xmlDocumentId": "BJNR001950896BJNE127202377",
+          "sha256": "2c00e2229c6f6791be6cb25ab286e8b7c38c5c99eadec247c63c5f4d97375108",
+          "pinpoint": "Anschließende rechtmäßige Gestaltung des Pfandverkaufs oder Verkauf aufgrund vollstreckbaren Titels.",
+          "usedBy": [
+            "bgb.1228.1.1.satisfaction-from-pledge-by-sale",
+            "bgb.1228.2.1.sale-if-claim-mature-in-whole-or-in-part"
+          ]
+        },
+        {
+          "paragraph": "1234",
+          "xmlDocumentId": "BJNR001950896BJNE127302377",
+          "sha256": "9612b1086e593b5e5e8fa862714429bc5abe76c6715ca9ea399628b213047192",
+          "pinpoint": "Eintritt der Verkaufsberechtigung als zeitlicher Bezug für Androhung und Frist.",
+          "usedBy": [
+            "bgb.1228.2.1.sale-if-claim-mature-in-whole-or-in-part",
+            "bgb.1228.2.2.nonmonetary-debt-must-convert-to-money"
+          ]
+        },
+        {
+          "paragraph": "1243",
+          "xmlDocumentId": "BJNR001950896BJNE128202377",
+          "sha256": "f3f5336e81327c9cc3215fe42a95a16fc6ecb0d92db06c017def8f0bd9ad81d1",
+          "pinpoint": "Absatz 1. Verkauf entgegen § 1228 Absatz 2 oder § 1230 Satz 2 als Grund fehlender Rechtmäßigkeit.",
+          "usedBy": [
+            "bgb.1228.2.1.sale-if-claim-mature-in-whole-or-in-part",
+            "bgb.1228.2.2.nonmonetary-debt-must-convert-to-money",
+            "bgb.1230.2.only-as-many-pledges-as-necessary-for-satisfaction"
+          ]
+        }
+      ]
+    }
+  ]
+}

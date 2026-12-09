@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-legacy-choice",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryLegacyChoice",
+  "limits": [
+    "Der nichtamtlich konsolidierte BGB-Wortlaut wird als am jeweiligen Stichtag anwendbar vorausgesetzt. Akten unterscheiden normbezogene Aufgabe, tatsächlichen Erbfall, Vermächtnis, Gegenstand und Umfang.",
+    "§ 2153 prüft die vollständige Aufteilung an mehrere feststehende Bedachte durch eine einzelne bestellte Person. Die vollständige Bestimmung wird jeweils für ideelle Anteile oder eindeutig abgegrenzte Teile des Gegenstands geprüft. Eine selbständig fortbestehende Teilzuteilung und gemischte Aufteilungen bleiben gesonderte Rechtsfragen.",
+    "Die gerichtliche Frist nach § 2151 Abs. 3 Satz 2 ist in § 2153, § 2154 und mittelbar in § 2155 ein Verfahrensanschluss. Bei jeder Aufgabe bleibt die jeweils eigene Rechtsfolge maßgeblich. Stichtag, rechtlich geprüfte Grenze und relevante Erklärungsakten werden zugeordnet. Bei Abgabe vor der Frist und Zugang danach verlangt das Modell einen eigenständigen rechtlichen Zeitbefund.",
+    "§ 2154 setzt die Fallakte mit abschließend festgelegten Alternativen voraus. Die §§ 262 und 263 werden unter bezeugter Anwendbarkeit nur an einen eigenständig bestimmten einschlägigen Leistungsanspruch und die nachgewiesene Parteiwahl angeknüpft. Vollstreckung und nachträgliche Unmöglichkeit nach §§ 264 und 265 werden außerhalb dieses Pakets geprüft.",
+    "§ 2155 hält die wirklich ausgeübte Bestimmungsbefugnis und den rechtlichen Maßstab der offenbaren Abweichung getrennt. Eignung, Gattungsmerkmale und tatsächliche Verhältnisse werden fallbezogen beurteilt. Die Normfolgen betreffen die Auswahl und den geschuldeten Gegenstand im bezeichneten Ausschnitt.",
+    "Fälle mit verschiedenen Personen als Beschwertem und Bedachtem werden geprüft. Das Modul nimmt den Vollzug, den Eintritt dinglicher Wirkungen und die materiell-rechtliche Durchsetzbarkeit über die modellierten Zweige hinaus als eigene Fragen auf."
+  ],
+  "sections": [
+    {
+      "paragraph": "2153",
+      "xmlDocumentId": "BJNR001950896BJNE210602377",
+      "sha256": "f0ee8dcdb0084b995b8c09404ce5a6216a70528ebcd1a39a74047205a62ff743",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2153.1.1.determination-of-what-each-nominee-receives",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann mehrere mit einem Vermächtnis in der Weise bedenken, dass der Beschwerte oder ein Dritter zu bestimmen hat, was jeder von dem vermachten Gegenstand erhalten soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Facts.authorized",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Choice.content",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.operates",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.different_recipient_sets_for_complete_distribution"
+          ],
+          "caseIds": [
+            "V2153-beschwerte-an-alle-beguenstigten",
+            "V2153-dritte-an-beschwerte",
+            "V2153-nur-einer-erreicht"
+          ],
+          "premises": [
+            "Ein Gegenstand ist für einen vollständig bezeichneten Kreis vorgesehen. Die testamentarische Befugnis bezieht sich auf die Verteilung dieses Gegenstands und auf den festgestellten Beschwerten oder Dritten. Gegenständliche oder ideelle Anteile werden auf Zuordnung und Gesamtumfang geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2153.1.2.corresponding-recipients-for-determination",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Bestimmung erfolgt nach § 2151 Abs. 2.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Facts.addressees",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Notice.effective",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Completion.reception",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Choice.effective",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.operates"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.different_recipient_sets_for_complete_distribution"
+          ],
+          "caseIds": [
+            "V2153-beschwerte-an-alle-beguenstigten",
+            "V2153-dritte-an-beschwerte",
+            "V2153-nur-einer-erreicht"
+          ],
+          "premises": [
+            "Der Beschwerte erklärt die vollständige Verteilung jeweils gegenüber den Bedachten. Der Dritte erklärt sie gegenüber dem Beschwerten. Inhalt, Abgabe und wirksamer Zugang sind für die konkret zugeordneten Erklärungen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2153.2.1.equal-parts-if-nominee-allocation-impossible",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kann der Beschwerte oder der Dritte die Bestimmung nicht treffen, so sind die Bedachten zu gleichen Teilen berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Failure.guard",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Fallback.byInability",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.inability",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.equalParts",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.statutoryShares"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.adjudged_expiry_and_inability_yield_equal_parts_and_preserve_prior_distribution"
+          ],
+          "caseIds": [
+            "V2153-gleiche-anteile-bei-unvermoegen",
+            "V2153-gleiche-anteile-nach-frist"
+          ],
+          "premises": [
+            "Rechtlich maßgebliches Unvermögen ist für die tatsächlich eingesetzte Person und die konkrete Aufgabe festgestellt. Rechtlich beachtliche frühere Bestimmungen werden aus einer vollständigen Akte geprüft. Die Rechtsfolge besteht in gleichen Anteilen am selben Gegenstand."
+          ]
+        },
+        {
+          "id": "bgb.2153.2.2.equal-parts-after-corresponding-judicial-time-limit",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 2151 Abs. 3 Satz 2 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.CourtOrder.guard",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Completion.timely",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Fallback.noneQualifies",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Fallback.byDeadline",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.expiry",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Apportionment.Review.statutoryShares"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.adjudged_expiry_and_inability_yield_equal_parts_and_preserve_prior_distribution"
+          ],
+          "caseIds": [
+            "V2153-gleiche-anteile-nach-frist",
+            "V2153-frist-ohne-vollstaendige-akte",
+            "V2153-fruehere-aufteilung-bleibt"
+          ],
+          "premises": [
+            "Nachlassgericht, zulässiger Antrag, wirksame Fristsetzung und Ende werden gesondert festgestellt. Eine vollständig und rechtzeitig erklärte Bestimmung sperrt die Auffangregel. Die gesetzliche Folge sind gleiche Teile."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2154",
+      "xmlDocumentId": "BJNR001950896BJNE210702377",
+      "sha256": "611caa189663df2300afef8fc32c2332a7a0f39d9bb02cd10f7b8d3cfeda6383",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2154.1.1.alternative-legacy-items-designated",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann ein Vermächtnis in der Art anordnen, dass der Bedachte von mehreren Gegenständen nur den einen oder den anderen erhalten soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.design",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.relatedOrdinary",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.defaultBearer",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Choice.selectedItem",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.exclusiveFromOrigin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.only_a_designated_item_can_be_chosen_by_third_party_before_transfer",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.lapse_transfers_specific_authority_and_ordinary_choice_needs_its_own_basis"
+          ],
+          "caseIds": [
+            "V2154-dritte-waehlt-rechtzeitig",
+            "V2154-keine-wahl-ausserhalb-alternativen",
+            "V2154-allgemeines-wahlrecht-belegt",
+            "V2154-nicht-nur-ein-gegenstand"
+          ],
+          "premises": [
+            "Bedachter, exklusiver Charakter und vollständiger Kreis verschiedener Gegenstände sind festgestellt. Die allgemeine Wahlregel und deren mögliche Rückbeziehung verlangen daneben den Nachweis derselben rechtlich einschlägigen Wahlschuld."
+          ]
+        },
+        {
+          "id": "bgb.2154.1.2.third-party-chooses-by-declaration-to-bearer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist in einem solchen Falle die Wahl einem Dritten übertragen, so erfolgt sie durch Erklärung gegenüber dem Beschwerten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.assigned",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.recipient",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Choice.declared",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.competentFor",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.selected"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.only_a_designated_item_can_be_chosen_by_third_party_before_transfer"
+          ],
+          "caseIds": [
+            "V2154-dritte-waehlt-rechtzeitig",
+            "V2154-keine-wahl-ausserhalb-alternativen",
+            "V2154-fristwechsel-und-spaetere-wahl"
+          ],
+          "premises": [
+            "Der eingesetzte Dritte kann nur einen der bezeichneten Gegenstände wählen. Bestimmungsbefugnis, Erklärung an den Beschwerten, wirksamer Zugang und mögliche frühere Ablösung der Befugnis werden gesondert zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.2154.2.1.choice-transfers-to-bearer-if-third-party-cannot-choose",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kann der Dritte die Wahl nicht treffen, so geht das Wahlrecht auf den Beschwerten über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Failure.guard",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.transferByInability",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.transferAt",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.newBearerAt",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.competentFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.inability_transfers_choice_only_without_an_earlier_effective_determination"
+          ],
+          "caseIds": [
+            "V2154-dritte-unfaehig-uebergang"
+          ],
+          "premises": [
+            "Die bereits erklärte maßgebliche Wahl geht vor. Rechtlich erhebliches Unvermögen genau des Dritten führt zum Übergang der Befugnis. Eine tatsächliche neue Wahl des Beschwerten benötigt eine eigenständige Erklärung."
+          ]
+        },
+        {
+          "id": "bgb.2154.2.2.choice-transfers-after-corresponding-judicial-time-limit",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 2151 Abs. 3 Satz 2 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.CourtOrder.guard",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Completion.timely",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Fallback.byDeadline",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.transferByExpiry",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.selected"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.lapse_transfers_specific_authority_and_ordinary_choice_needs_its_own_basis"
+          ],
+          "caseIds": [
+            "V2154-fristwechsel-und-spaetere-wahl"
+          ],
+          "premises": [
+            "Eine operativ verstrichene gerichtliche Frist ohne rechtlich maßgebliche Wahl verschiebt die Auswahlzuständigkeit auf den Beschwerten. Die mögliche spätere Auswahl wird mit eigener vollständiger Erklärungsakte geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2155",
+      "xmlDocumentId": "BJNR001950896BJNE210802377",
+      "sha256": "d428f8131fd83b1485534cd6b8c29cf403b0de033041a1c40ea7a3322f18a07f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2155.1.1.genus-item-suited-to-legatees-circumstances",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser die vermachte Sache nur der Gattung nach bestimmt, so ist eine den Verhältnissen des Bedachten entsprechende Sache zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.design",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Candidate.assessed",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Suitability.checked",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.ordinaryPerformanceRequired",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.conformingStatutoryItem"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.genus_manifest_threshold_and_actual_scope_are_separate"
+          ],
+          "caseIds": [
+            "V2155-passendes-gattungsexemplar",
+            "V2155-dritter-waehlt-offenbar-unpassend"
+          ],
+          "premises": [
+            "Gattung und Person des Bedachten werden konkret festgestellt. Die fachliche Eignung eines bestimmten Exemplars wird für genau diese Person, Sache und Bewertung rechtlich bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.2155.2.1.legatee-or-third-party-subject-to-2154-choice-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Bestimmung der Sache dem Bedachten oder einem Dritten übertragen, so finden die nach § 2154 für die Wahl des Dritten geltenden Vorschriften Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Facts.delegatedRole",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Choice.declared",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.transferByInability",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.ObjectChoice.Review.transferByExpiry",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.choiceAssigned",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.selectionAcceptedInThisScope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.genus_manifest_threshold_and_actual_scope_are_separate",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.genus_delegated_legatee_loses_choice_on_qualified_inability"
+          ],
+          "caseIds": [
+            "V2155-bedachte-waehlt",
+            "V2155-vermaechtnisnehmerin-kann-nicht-bestimmen",
+            "V2155-verstrichene-frist-des-dritten"
+          ],
+          "premises": [
+            "Der Bedachte oder eingesetzte Dritte bestimmt durch zugeordnete Erklärung gegenüber dem Beschwerten. Erfolgloser Ablauf der gerichtlich gesetzten Frist und rechtlich erhebliche Unmöglichkeit lassen das Bestimmungsrecht jeweils auf den Beschwerten übergehen."
+          ]
+        },
+        {
+          "id": "bgb.2155.3.1.manifest-mismatch-restores-ordinary-genus-performance",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Entspricht die von dem Bedachten oder dem Dritten getroffene Bestimmung den Verhältnissen des Bedachten offenbar nicht, so hat der Beschwerte so zu leisten, wie wenn der Erblasser über die Bestimmung der Sache keine Anordnung getroffen hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Candidate.assessed",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Suitability.checked",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.manifestOutlier",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.ordinaryPerformanceRequired",
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.GenusLegacy.Facts.conformingStatutoryItem"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyChoice.Examples.genus_manifest_threshold_and_actual_scope_are_separate"
+          ],
+          "caseIds": [
+            "V2155-dritter-waehlt-offenbar-unpassend",
+            "V2155-fehlende-eignungspruefung",
+            "V2155-nur-einfache-abweichung"
+          ],
+          "premises": [
+            "Die offenbare Abweichung ist an die konkret wirksam erklärte Sonderbestimmung gebunden. Eine einfache Abweichung unterhalb dieser Schwelle oder ein tatsächlich offener Befund tragen den Rückfall auf die allgemeine Leistungspflicht nicht."
+          ]
+        }
+      ]
+    }
+  ]
+}
