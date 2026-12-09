@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1431 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5490 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1416 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1401 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1441 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5525 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1426 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1411 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11554 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11656 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 363 | 526 |
+| 2 · Recht der Schuldverhältnisse | 889 | 367 | 522 |
 | 3 · Sachenrecht | 434 | 393 | 41 |
-| 4 · Familienrecht | 477 | 180 | 297 |
-| 5 · Erbrecht | 436 | 247 | 189 |
+| 4 · Familienrecht | 477 | 185 | 292 |
+| 5 · Erbrecht | 436 | 248 | 188 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -1345,6 +1345,77 @@ Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt d
 | `FREIHEITSSCHUTZ-WRONG-EXPRESS-COURT-ASSIGNMENT` | Mitgeteilt wird allein der ausdrückliche Aufgabenbereich zur Unterbringung. Geprüft wird eine andere freiheitsentziehende Maßnahme nach Absatz 4. | — | 5 | 0 |
 | `FREIHEITSSCHUTZ-PROXY-AUTHORIZED` | Die schriftliche Vollmacht erfasst ausdrücklich die Entscheidung zu genau der freiheitsentziehenden Maßnahme. | Die Freiheitsentziehung ist im Prüfzeitpunkt wegen der gesetzlich bezeichneten Selbstgefährdung materiell erforderlich. · Die konkrete Maßnahme fällt in den Anwendungsbereich des gerichtlichen Genehmigungserfordernisses. · Materielle Voraussetzungen und wirksame gerichtliche Genehmigung für den Prüfzeitpunkt sind belegt. | 2 | 0 |
 | `FREIHEITSSCHUTZ-PROXY-FOR-DIFFERENT-KIND` | Die dem Fall zugeordnete schriftliche Vollmacht enthält nur den anderen gesetzlichen Entscheidungsbereich. | — | 5 | 0 |
+
+## Verwaltung von Geld und Wertpapieren nach §§ 1839–1843 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-liquidity-and-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareLiquidityAndCustody.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1839 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1840 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1841 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1842 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1843 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 899–900, Art. 1 Nr. 21, enthält §§ 1839–1843 unverändert in der geprüften gepinnten Fassung (Archiv bgbl-2021-i-21-s882, PDF-Seiten 18–19). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.
+- Geldbestände werden einzeln zum sachlich zugewiesenen Aufgabenbereich und Prüfzeitpunkt betrachtet. Kein gesetzlicher Pauschalbetrag für Ausgabenbedarf, Deckung oder Verwahrungskosten. Bankrechtliche Voraussetzungen und Einlagenschutz werden für das bestimmte Institut, Konto, Sicherungsschema und den Geldbestand eingegeben.
+- § 1840 prüft Zahlungsverkehr für die betreute Person einschließlich empfangener Drittzahlungen. Bei Barausnahmen sind rechtlich festgestellte Üblichkeit bzw. Auszahlung an die betreute Person gezielt einzugeben. Die bloße elektronische Zahlungsweise weist keine Girokontonutzung nach.
+- DepotG § 1 wird für die maßgeblichen Kategorien und den Verwahrer verarbeitet. Rechtliche Klassifizierung des konkreten Instruments und Zulassung der Wertpapiersammelbank einschließlich externer Regelungen bleiben zugelieferte Erkenntnisse. Kein Modell zur Wertpapieremission, Buchung oder tatsächlichen Kontoverwaltung.
+- Diese Befunde behandeln die Grundsätze aus §§ 1839–1843. § 1838 verarbeitet sie für die exakt zugeordnete Frage. Weitere Zulässigkeitsfragen, Sperrvereinbarungen, Anzeigen und Genehmigungserfordernisse nach §§ 1844 ff. bleiben gesonderte Anschlüsse.
+
+### Gelesene Quellen für externe Prämissen
+
+- DepotG § 1 (Absätze 1 und 2. Definition der Wertpapierklassen und der gewerblichen unverschlossenen Verwahrung. Absatz 3 zur gesondert beurteilten Zulassung der Wertpapiersammelbank.). [Archiv](../sources/originals/depotg-gii-xml-20260506-174719/depot.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/wpapg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 273–275, 275–276, 276–278. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GELD-UND-VERWAHRUNG-DISPOSAL-GIRO-ACCOUNT` | Der für laufende Ausgaben benötigte Betrag liegt auf dem Girokonto der betreuten Person bei einem Kreditinstitut. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Für das bezeichnete Verfügungsgeld gilt die Bereithaltung auf einem Girokonto des Betreuten bei einem Kreditinstitut. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. · Angehörigkeit zu einer für genau diese Einlage ausreichenden Sicherungseinrichtung ist festgestellt. | 6 | 0 |
+| `GELD-UND-VERWAHRUNG-DISPOSAL-INTEREST-RESERVE` | Das Verfügungsgeld wird auf einem gesonderten geeigneten Zinskonto der betreuten Person bereitgehalten. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Der Geldbestand wird auf einem gesonderten, zur verzinslichen Anlage geeigneten Konto der betreuten Person bereitgehalten. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. · Angehörigkeit zu einer für genau diese Einlage ausreichenden Sicherungseinrichtung ist festgestellt. | 6 | 0 |
+| `GELD-UND-VERWAHRUNG-DISPOSAL-INTEREST-ACCOUNT-NOT-SEPARATE` | Das Zinskonto der betreuten Person ist vom Konto für Anlagegeld nicht gesondert. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Für das bezeichnete Verfügungsgeld gilt die Bereithaltung auf einem Girokonto des Betreuten bei einem Kreditinstitut. | 9 | 0 |
+| `GELD-UND-VERWAHRUNG-CARETAKER-NAMED-AS-ACCOUNT-HOLDER` | Das für die betreute Person eingerichtete Girokonto lautet auf den persönlich handelnden Betreuer. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Für das bezeichnete Verfügungsgeld gilt die Bereithaltung auf einem Girokonto des Betreuten bei einem Kreditinstitut. | 9 | 0 |
+| `GELD-UND-VERWAHRUNG-KEEP-CASH-FOR-CUSTOMARY-PAYMENT` | Ein konkret zugeordneter Bargeldbestand wird für eine im Geschäftsverkehr übliche Barausgabe bereitgehalten. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Der konkrete Bargeldbestand dient einer nach § 1840 Absatz 2 ausgenommenen Zahlung. | 8 | 0 |
+| `GELD-UND-VERWAHRUNG-KEEP-CASH-FOR-PERSONAL-PAYOUT` | Der konkrete Bargeldbestand wird für eine nachweislich zugeordnete Auszahlung an die betreute Person bereitgehalten. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Der konkrete Bargeldbestand dient einer nach § 1840 Absatz 2 ausgenommenen Zahlung. | 8 | 0 |
+| `GELD-UND-VERWAHRUNG-UNRELATED-CASH-PURPOSE` | Die vorgesehene Barausgabe ist im Geschäftsverkehr üblich, betrifft aber einen anderen Bargeldbestand. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. | 7 | 3 |
+| `GELD-UND-VERWAHRUNG-ACCOUNT-LINK-OPEN` | Ein Konto lautet auf den Betreuer. Der Beleg betrifft den geprüften Geldbestand nachweislich nicht. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. | 4 | 6 |
+| `GELD-UND-VERWAHRUNG-SPENDING-NEED-UNKNOWN` | Ob der Betrag zur Deckung der Ausgaben der betreuten Person gebraucht wird, ist ungeklärt. | — | 4 | 7 |
+| `GELD-UND-VERWAHRUNG-INCOMING-GIRO-PAYMENT` | Ein Drittschuldner zahlt an die betreute Person. Der Betreuer nimmt die Zahlung über das zugeordnete Girokonto entgegen. | Der Betreuer hat die Zahlung bargeldlos über das nach § 1839 unterhaltene Girokonto durchzuführen. · Durchführung der konkret bezeichneten Zahlung nach dem vorgesehenen Zahlungsweg ist belegt. | 3 | 0 |
+| `GELD-UND-VERWAHRUNG-OUTGOING-GIRO-PAYMENT` | Der Betreuer zahlt für die betreute Person über deren im Zahlungsverkehr unterhaltenes Girokonto an einen Dienstleister. | Der Betreuer hat die Zahlung bargeldlos über das nach § 1839 unterhaltene Girokonto durchzuführen. · Durchführung der konkret bezeichneten Zahlung nach dem vorgesehenen Zahlungsweg ist belegt. | 3 | 0 |
+| `GELD-UND-VERWAHRUNG-CUSTOMARY-CASH-PAYMENT` | Die für die betreute Person geleistete Barzahlung ist im maßgeblichen Geschäftsverkehr üblich. | Durchführung der konkret bezeichneten Zahlung nach dem vorgesehenen Zahlungsweg ist belegt. · Die Zahlung ist von der Pflicht zur bargeldlosen Abwicklung ausgenommen. · Die konkrete Barzahlung ist im einschlägigen Geschäftsverkehr üblich. | 2 | 0 |
+| `GELD-UND-VERWAHRUNG-CASH-PAID-TO-RESIDENT` | Der Betreuer zahlt der betreuten Person den konkret zugeordneten Betrag in bar aus. | Durchführung der konkret bezeichneten Zahlung nach dem vorgesehenen Zahlungsweg ist belegt. · Die Zahlung ist von der Pflicht zur bargeldlosen Abwicklung ausgenommen. · Es handelt sich um eine Auszahlung von Bargeld an die betreute Person. | 2 | 0 |
+| `GELD-UND-VERWAHRUNG-CASH-AND-ACCOUNT-FOR-ONE-PAYMENT` | Für denselben belegten Vollzug sind eine übliche Barzahlung und die Abwicklung über ein Konto angegeben. | § 1821 bestimmt die Wahrnehmung der konkret zugewiesenen Vermögensangelegenheit. | 1 | 10 |
+| `GELD-UND-VERWAHRUNG-CASH-TRANSFER-WITHOUT-EXCEPTION` | Die an einen Dritten geleistete Barzahlung ist nachweislich unüblich und keine Auszahlung an die betreute Person. | Der Betreuer hat die Zahlung bargeldlos über das nach § 1839 unterhaltene Girokonto durchzuführen. | 4 | 0 |
+| `GELD-UND-VERWAHRUNG-PRACTICE-FOR-CASH-TRANSFER-UNKNOWN` | Die Zahlung ist bar erfolgt. Ein nachgewiesener Befund zur Üblichkeit fehlt. | — | 1 | 4 |
+| `GELD-UND-VERWAHRUNG-GIRO-PAYMENT-FOR-OTHER-ACCOUNT` | Der Zahlungsbeleg weist ein anderes als das für die Prüfung zugeordnete Girokonto aus. | Der Betreuer hat die Zahlung bargeldlos über das nach § 1839 unterhaltene Girokonto durchzuführen. | 4 | 0 |
+| `GELD-UND-VERWAHRUNG-ELECTRONIC-PAYMENT-WITHOUT-GIRO` | Die Zahlung erfolgte elektronisch mit einem anderen Zahlungsmittel und ohne Nutzung des vorgesehenen Girokontos. | Der Betreuer hat die Zahlung bargeldlos über das nach § 1839 unterhaltene Girokonto durchzuführen. | 4 | 0 |
+| `GELD-UND-VERWAHRUNG-UNVERIFIED-BOOKING-FOR-FINANCIAL-DECISION` | Der Zahlungsweg ist vorgegeben. Die Buchung für die Vermögensentscheidung ist noch ungeklärt. | Der Betreuer hat die Zahlung bargeldlos über das nach § 1839 unterhaltene Girokonto durchzuführen. · § 1821 bestimmt die Wahrnehmung der konkret zugewiesenen Vermögensangelegenheit. | 4 | 6 |
+| `GELD-UND-VERWAHRUNG-INVESTMENT-MONEY-LEFT-IDLE` | Geld, das nicht für Ausgaben gebraucht wird, liegt auf dem Girokonto und wird dort nicht angelegt. | Die Anlage des für Ausgaben nicht benötigten Gelds ist geboten. · Eine Anlage auf einem geeigneten verzinslichen Konto der betreuten Person ist gesetzlich vorgesehen. | 9 | 0 |
+| `GELD-UND-VERWAHRUNG-ORDINARY-INVESTMENT-ACCOUNT` | Anlagegeld ist rechtswirksam auf einem geeigneten Anlagekonto der betreuten Person bei einem Kreditinstitut angelegt. | Die Anlage des für Ausgaben nicht benötigten Gelds ist geboten. · Die rechtswirksame Anlegung gerade dieses Geldbestands ist festgestellt. · Eine Anlage auf einem geeigneten verzinslichen Konto der betreuten Person ist gesetzlich vorgesehen. · Der Geldbestand liegt auf dem vorgesehenen Anlagekonto der betreuten Person. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. · Angehörigkeit zu einer für genau diese Einlage ausreichenden Sicherungseinrichtung ist festgestellt. | 5 | 0 |
+| `GELD-UND-VERWAHRUNG-OTHER-LAWFUL-INVESTMENT` | Eine andere Anlegung ist im konkreten Fall rechtswirksam festgestellt. Sie benutzt kein Anlagekonto nach § 1841 Absatz 2. | Die Anlage des für Ausgaben nicht benötigten Gelds ist geboten. · Die rechtswirksame Anlegung gerade dieses Geldbestands ist festgestellt. · Eine Anlage auf einem geeigneten verzinslichen Konto der betreuten Person ist gesetzlich vorgesehen. | 8 | 0 |
+| `GELD-UND-VERWAHRUNG-NONSTANDARD-INVESTMENT-ACCOUNT` | Die Anlegung ist rechtswirksam festgestellt. Das dafür tatsächlich verwendete Konto ist nicht zur verzinslichen Anlage geeignet. | Die Anlage des für Ausgaben nicht benötigten Gelds ist geboten. · Die rechtswirksame Anlegung gerade dieses Geldbestands ist festgestellt. · Eine Anlage auf einem geeigneten verzinslichen Konto der betreuten Person ist gesetzlich vorgesehen. | 8 | 0 |
+| `GELD-UND-VERWAHRUNG-ACCOUNT-WITH-BOTH-QUALIFICATIONS` | Dasselbe Konto wird ausdrücklich sowohl als Girokonto als auch als zur verzinslichen Anlage geeignetes Konto eingeordnet. Die Anlage gerade dieses Geldbestands ist festgestellt. | Die Anlage des für Ausgaben nicht benötigten Gelds ist geboten. · Die rechtswirksame Anlegung gerade dieses Geldbestands ist festgestellt. · Eine Anlage auf einem geeigneten verzinslichen Konto der betreuten Person ist gesetzlich vorgesehen. · Der Geldbestand liegt auf dem vorgesehenen Anlagekonto der betreuten Person. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. · Angehörigkeit zu einer für genau diese Einlage ausreichenden Sicherungseinrichtung ist festgestellt. | 5 | 0 |
+| `GELD-UND-VERWAHRUNG-PROTECTION-INSUFFICIENT-FOR-THIS-DEPOSIT` | Das Institut gehört einer Sicherungseinrichtung an. Diese reicht für die konkrete Einlage nicht aus. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Der Geldbestand wird auf einem gesonderten, zur verzinslichen Anlage geeigneten Konto der betreuten Person bereitgehalten. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. | 7 | 0 |
+| `GELD-UND-VERWAHRUNG-PROTECTION-BELONGS-TO-OTHER-DEPOSIT` | Einlagensicherung ist ausschließlich für einen anderen Geldbestand belegt. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Der Geldbestand wird auf einem gesonderten, zur verzinslichen Anlage geeigneten Konto der betreuten Person bereitgehalten. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. | 6 | 1 |
+| `GELD-UND-VERWAHRUNG-DEPOSIT-PROTECTION-OPEN` | Angehörigkeit ist belegt. Die konkrete Deckung für diese Einlage ist noch nicht ermittelt. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Der Geldbestand wird auf einem gesonderten, zur verzinslichen Anlage geeigneten Konto der betreuten Person bereitgehalten. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. | 6 | 1 |
+| `GELD-UND-VERWAHRUNG-INDIVIDUAL-DEPOT-CUSTODY` | Eine Aktie befindet sich fortdauernd seit t15 in Einzelverwahrung bei einem Kreditinstitut. Die Betreuung wurde bei t25 wirksam. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. · Dieses Wertpapier ist bei einem Kreditinstitut in Einzel- oder Sammelverwahrung zu geben. · Die zugeordnete Einzel- oder Sammelverwahrung bei einem Kreditinstitut ist festgestellt. | 3 | 0 |
+| `GELD-UND-VERWAHRUNG-COLLECTIVE-DEPOT-CUSTODY` | Das dem Betreuten gehörende depotfähige Wertpapier wird bei einem Kreditinstitut in Sammelverwahrung gehalten. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. · Dieses Wertpapier ist bei einem Kreditinstitut in Einzel- oder Sammelverwahrung zu geben. · Die zugeordnete Einzel- oder Sammelverwahrung bei einem Kreditinstitut ist festgestellt. | 3 | 0 |
+| `GELD-UND-VERWAHRUNG-DEPOT-CUSTODY-IS-NEEDED-BUT-ABSENT` | Eine Aktie benötigt nach rechtlicher Feststellung Depotverwahrung und wird gleichwohl privat aufbewahrt. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. · Dieses Wertpapier ist bei einem Kreditinstitut in Einzel- oder Sammelverwahrung zu geben. | 4 | 0 |
+| `GELD-UND-VERWAHRUNG-OTHER-SECURITY-IN-BANK-SAFE` | Die Namensschuldverschreibung wurde nicht auf den Namen einer Wertpapiersammelbank ausgestellt und wird im Bank-Schließfach hinterlegt. | Dieses sonstige Wertpapier ist im Schließfach eines Kreditinstituts zu hinterlegen. · Die zugeordnete Hinterlegung im Schließfach eines Kreditinstituts ist festgestellt. | 4 | 0 |
+| `GELD-UND-VERWAHRUNG-SAFE-RECORD-FOR-WRONG-SECURITY` | Der Hinterlegungsbeleg weist ein anderes als das konkret geprüfte Wertpapier aus. | Dieses sonstige Wertpapier ist im Schließfach eines Kreditinstituts zu hinterlegen. | 4 | 1 |
+| `GELD-UND-VERWAHRUNG-DEPOT-RECORD-NOT-YET-VERIFIED` | Die Aktie benötigt Depotverwahrung. Der angegebene Verwahrvorgang ist noch nicht bestätigt. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. · Dieses Wertpapier ist bei einem Kreditinstitut in Einzel- oder Sammelverwahrung zu geben. | 3 | 1 |
+| `GELD-UND-VERWAHRUNG-CUSTODY-NEED-UNKNOWN` | Die Aktie ist depotfähig. Ob die Verwahrung zum Schutz des Vermögens geboten ist, bleibt offen. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. | 3 | 2 |
+| `GELD-UND-VERWAHRUNG-DEPOT-CUSTODY-NOT-NEEDED` | Die Depotverwahrung ist für dieses depotfähige Wertpapier nach rechtlicher Würdigung nicht zur Sicherung des Vermögens geboten. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. · Die einschlägige Depotverwahrung oder Hinterlegung ist zur Sicherung des Vermögens in diesem Fall nicht geboten. | 4 | 0 |
+| `GELD-UND-VERWAHRUNG-BANK-SAFE-CUSTODY-NOT-NEEDED` | Bei diesem nicht depotfähigen Wertpapier ist die Schließfachhinterlegung nach rechtlicher Würdigung nicht zur Sicherung des Vermögens geboten. | Die einschlägige Depotverwahrung oder Hinterlegung ist zur Sicherung des Vermögens in diesem Fall nicht geboten. | 5 | 0 |
+| `GELD-UND-VERWAHRUNG-PAPER-MONEY-IS-NOT-A-DEPOT-SECURITY` | Der vorgelegte Gegenstand ist eine Banknote. Die beiden Wertpapierverwahrungspflichten greifen dafür nicht. | — | 6 | 0 |
+| `GELD-UND-VERWAHRUNG-FUNGIBLE-ELECTRONIC-SECURITY` | Es handelt sich um ein rechtlich als vertretbar eingeordnetes elektronisch begebenes Wertpapier. | Die konkrete Anlage fällt in die Wertpapierabgrenzung des § 1 Absatz 1 DepotG. · Dieses Wertpapier ist bei einem Kreditinstitut in Einzel- oder Sammelverwahrung zu geben. · Die zugeordnete Einzel- oder Sammelverwahrung bei einem Kreditinstitut ist festgestellt. | 3 | 0 |
+| `GELD-UND-VERWAHRUNG-ELECTRONIC-SECURITY-FUNGIBILITY-OPEN` | Elektronisch begebenes Wertpapier ist belegt. Die rechtliche Vertretbarkeit wurde noch nicht eingeordnet. | — | 2 | 4 |
+| `GELD-UND-VERWAHRUNG-QUALIFIED-STANDARD-IN-SECTION-1838` | Die Girobereithaltung ist für denselben Geldbestand, dieselbe Angelegenheit und Zeit bestätigt. Der konkrete Befund geht bei abgeschlossen erfolgloser Wunscherhebung in die Vermutungsprüfung nach § 1838 ein. | Der bezeichnete Geldbestand ist als Verfügungsgeld für Ausgaben der betreuten Person bestimmt. · Für das bezeichnete Verfügungsgeld gilt die Bereithaltung auf einem Girokonto des Betreuten bei einem Kreditinstitut. · Das Verfügungsgeld wird auf einer nach § 1839 vorgesehenen Grundlage bereitgehalten. · Das Kreditinstitut muss für diese Einlage einer ausreichenden Sicherungseinrichtung angehören. · Angehörigkeit zu einer für genau diese Einlage ausreichenden Sicherungseinrichtung ist festgestellt. · § 1821 bestimmt die Wahrnehmung der konkret zugewiesenen Vermögensangelegenheit. · Die gesetzesgemäße Wahrnehmung wird bei diesem Prüfstand als dem mutmaßlichen Willen entsprechend vermutet. | 9 | 2 |
 
 ## Erörterung des Patientenwillens und gerichtliche Genehmigung nach §§ 1828–1829 BGB
 
@@ -3570,6 +3641,35 @@ Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt d
 | `KB-IMMOBILIAR-DAUERHAFTER-TRAEGER` | Für dieses Immobiliar-Verbraucherdarlehen liegt das konkrete Ergebnis auf einem dauerhaften Datenträger vor. Eine Wahl oder Benennung im Beratungsvertrag wird hierfür nicht benötigt. | Das konkrete Beratungsergebnis wurde auf dem für diese Kreditart zulässigen und rechtlich zugeordneten Datenträger zur Verfügung gestellt. | 0 | 0 |
 | `KB-SPEZIFISCHES-RISIKO-UND-GEEIGNETE-WARNUNG` | Der finanziellen Situation des Darlehensnehmers ist ein mögliches besonderes Währungsrisiko zugeordnet. Die rechtlich einschlägige Warnung ist bezeugt. | Wegen des konkret festgestellten möglichen besonderen Risikos muss der Darlehensgeber diesen Darlehensnehmer warnen. · Die bezeugte Warnung erfasst das für diesen Darlehensnehmer konkret bezeichnete Risiko. | 0 | 0 |
 | `KB-SPEZIFISCHES-RISIKO-AUSGESCHLOSSEN` | Für diesen Darlehensnehmer ist das als Warngegenstand bezeichnete besondere Risiko bezeugt ausgeschlossen. | — | 1 | 0 |
+
+## § 512 BGB: Abweichung und Umgehung konkret einschlägiger Verbraucherschutzregeln
+
+[Quellenzuordnung](../sources/packages/consumer-credit-mandatory-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditMandatoryProtection.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 512 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die zum gepinnten Wortlaut passende zeitliche Anwendbarkeit ist in der genau bezeichneten Akte zu belegen. Aktueller Schutzbereich sind §§ 491 bis 511 einschließlich der im Pin vorhandenen Buchstabenzusätze. § 509 ist weggefallen.
+- Die Auswertung bindet Abrede, Parteien, Prüfungstermin, konkrete Schutzvorschrift und ihre gesetzlichen Öffnungen. Über § 510 wird die Schriftformpflicht im Ratenlieferungsfall im selben Modell berechnet. Für andere Schutzvorschriften ist die konkrete Einschlägigkeit des exakt geprüften Ausschnitts eine eigene Prämisse.
+- Die Wirkungen des Satzes 1 werden als Abweichungsverbot ausgewiesen. Weitergehende Wirksamkeits- und Rückabwicklungsfragen richten sich nach den konkret einschlägigen Regeln.
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2026 I Nr. 139, Art. 1 Nr. 33, § 512 Satz 1, Art. 16 Abs. 1, Inkrafttreten. Geprüfter Wortlaut ab 20. November 2026 nach Art. 16 Abs. 1. Für Beratungsleistungen und die konkret erfassten Vertragsarten bleibt Art. 229 § 71 EGBGB gesondert maßgeblich. [Archiv](../sources/originals/bgbl-2026-i-139/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `KS-SCHRIFTFORMABREDE-ZUM-NACHTEIL` | Die aus § 510 ermittelte Schriftform wird im konkreten Ratenlieferungsvertrag zum Nachteil des Verbrauchers abbedungen. Eine gesetzliche Öffnung ist geprüft und ausgeschlossen. | Die nachteilige Abweichung von der konkret einschlägigen Schutzregel ist nach § 512 Satz 1 BGB unzulässig. | 0 | 0 |
+| `KS-KEIN-NACHTEIL` | Für die genau bezeichnete Abrede steht fest, dass sie die durch die geprüfte Regel gewährte Stellung des Verbrauchers nicht verschlechtert. | — | 1 | 0 |
+| `KS-GESETZLICHE-OEFFNUNG-GEPRUEFT` | Eine für die konkrete Klausel einschlägige gesetzliche Ausnahme ist in der Fallannahme positiv beurteilt. | — | 1 | 0 |
+| `KS-GESETZLICHE-OEFFNUNG-OFFEN` | Ob eine andere gesetzliche Vorschrift die konkret beanstandete Abrede zulässt, bleibt offen. | — | 0 | 1 |
+| `KS-FREMDER-VERTRAGSBELEG` | Die vorgelegte Abrede betrifft einen anderen Vertrag. Die Einschätzung zu dieser Klausel bleibt offen. | — | 0 | 1 |
+| `KS-ALTGESTALTUNG-UMGEHT-KONKRETE-SCHUTZREGEL` | Die konkret benannte Aufteilung umgeht nach bezeugter rechtlicher Prüfung die für das gemeinsame Geschäft errechnete Schriftform. | Die konkret bezeichnete Schutzregel ist auch auf die ihr zugeordnete Umgehungsgestaltung anzuwenden. | 0 | 0 |
+| `KS-UMGEHUNG-OFFEN` | Die Aufteilung ist belegt. Ihre Umgehungswirkung zur konkreten Schutzregel bleibt noch zu beurteilen. | — | 0 | 1 |
+| `KS-WEGGEFALLENER-PARAGRAPH` | Der vorgelegte Schutztest beruft sich auf den weggefallenen § 509. | — | 1 | 0 |
 
 ## Rechtsfolgen fehlerhafter Kreditwürdigkeitsprüfung (§ 505d BGB)
 
@@ -11013,6 +11113,47 @@ Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt d
 | `GB-878-LOESCHUNG` | Die Aufgabeerklärung bindet seit ihrer wirksamen Abgabe gegenüber dem Amt zu t=10. Der einschlägige Löschungsantrag ist zu t=12 gestellt und die Beschränkung tritt zu t=13 ein. | Die nach Bindung und Antrag eingetretene Beschränkung lässt diese Erklärung aus diesem Grund wirksam. | 0 | 0 |
 | `GB-878-AENDERUNG` | Die Erklärungen zur Inhaltsänderung binden zu t=11. Der passende Antrag ist zu t=12 gestellt und die Beschränkung tritt zu t=13 ein. | Die nach Bindung und Antrag eingetretene Beschränkung lässt diese Erklärung aus diesem Grund wirksam. | 0 | 0 |
 
+## Mietvertragsform und Kündigungssperre nach § 550 BGB
+
+[Quellenzuordnung](../sources/packages/lease-contract-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseContractForm.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 550 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Vollprüfung betrifft rechtlich eingeordnete Fälle von Wohnraummiete und entsprechend erfasster Miete nach § 578. Die unmittelbare Zuordnung der Absätze 1 bis 3 des § 578 bleibt aktengebundene Beurteilung.
+- Für die EGBGB-Übergangsregel wird die bis einschließlich 31. Dezember 2024 geltende Schriftform der Grundstücks- und Gewerberaumbindung in der Zeitschiene 2025 und bis einschließlich 1. Januar 2026 angewandt. Die Verweisung auf § 550 war im archivierten § 578 Abs. 1 vom 20. Dezember 2022 bereits enthalten. Vor 2025 ausgeübte Rechtsgeschäfte werden nicht mit den heutigen Formerfüllungsvorschriften bewertet.
+- Die rechtlich einschlägige Mietdauer ist auf kalenderbelegte Tagesgrenzen begrenzt. Wesentliche Vertragsbestandteile, Nachträge, Dokumentenzusammenhang und tatbestandliche Wirksamkeit der Vertragsänderung bleiben einzelfallbezogene Belege.
+- Ein bereits vor einer Änderung zugegangener Kündigungsversuch wird anhand seines rechtlich maßgeblichen Prüfzeitpunkts bewertet. Die Zeitschiene dokumentiert keine Rückwirkung späterer Erklärungen.
+- Die Jahresgrenze des Satzes 2 ist eine Sperre für den Beendigungstermin. Gesetzliche Kündigungsfrist, erforderliche Form der Kündigung und sonstige Voraussetzungen der tatsächlichen Beendigung werden von diesem Paket nicht hergeleitet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 125 (Gesetzliche Grundregel für Formmängel. § 550 bestimmt für genau diesen Mangel eine besondere Dauerfolge.), § 126 (Absätze 1 bis 5. Gesetzliche Schriftform des Vertrags und eigenständige Ersatzrouten im geltenden Formmodell.), § 126a (Absätze 1 und 2. Bedingungen einer elektronischen Ersatzform und beidseitige gleichlautende Dokumente.), § 126b (Sätze 1 und 2. Lesbare, personell bezeichnete Erklärung auf einem dauerhaften Datenträger.), § 127a (Gerichtlicher Vergleich als qualifiziertes Formäquivalent im vorhandenen Formmodell.), § 128 (Qualifizierte getrennte Beurkundung von Antrag und Annahme als eigene Prüfvoraussetzung.), § 129 (Öffentliche Beglaubigung und eigenhändige beglaubigte elektronische Erklärung nach § 126 Abs. 4.), § 187 (Absätze 1 und 2. Jahresberechnung ab tatsächlicher Überlassung und Prüfung einer rechtsverbindlichen Mietdauer an Tagesgrenzen.), § 188 (Absätze 2 und 3. Ende des Kalenderjahrs ab dem einschlägigen Beginn und gegebenenfalls verkürzter Monatsendtag.), § 535 (Tatsächliche Gebrauchsüberlassung für genau die bezeichnete Mietsache.), § 542 (Ordentliche Beendigung des unbefristeten Mietverhältnisses nach den hierfür einschlägigen Vorschriften.), § 578 (Absatz 1 Satz 2, Absatz 2 Satz 1 und Absatz 3 Satz 1. Verweist für die erfassten Mietverhältnisse auf § 550 mit Textform als besonderer Formanforderung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 70 Abs. 1 Satz 1 EGBGB, Art. 229 § 70 Abs. 1 Satz 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 323, Art. 14 Nr. 7 Buchstaben a und b, Änderung von § 578 Abs. 1 BGB, Art. 15 Nr. 1, Art. 229 § 70 Abs. 1 EGBGB, Art. 74 Abs. 1, Inkrafttreten. Art. 14 Nr. 7 und Art. 15 Nr. 1 am 1. Januar 2025 nach Art. 74 Abs. 1 in Kraft getreten; Fortgeltung der bisherigen Form für die von Art. 229 § 70 Abs. 1 EGBGB betroffenen Altverträge je nach späterer Änderungsvereinbarung. [Archiv](../sources/originals/bgbl-2024-i-323/bgbl-2024-323.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/323/regelungstext.pdf?__blob=publicationFile&v=2)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LF-WOHNRAUM-NUR-TEXTFORM` | Zwei Jahre Wohnraummiete stehen in lesbaren, dauerhaft speicherbaren Erklärungen ohne Schriftform. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. · Der über ein Jahr vereinbarte Mietvertrag gilt wegen des festgestellten Formmangels für unbestimmte Zeit. | 1 | 0 |
+| `LF-WOHNRAUM-SCHRIFTFORM-EINGEHALTEN` | Beide Parteien haben die inhaltlich vollständige Urkunde eigenhändig unterschrieben. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. | 2 | 0 |
+| `LF-GENAU-EIN-MIETJAHR` | Die rechtlich abgrenzbare Tagesdauer entspricht genau einem Jahr. | — | 3 | 0 |
+| `LF-WOHNRAUM-FORMBELEG-OFFEN` | Der für diesen längerfristigen Wohnraumvertrag einschlägige Formbeleg bleibt offen. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. | 1 | 1 |
+| `LF-ALTVERTRAG-AM-LETZTEN-UEBERGANGSTAG` | Das gewerbliche Altverhältnis wurde rechtlich vor 2025 begründet und bis zum letzten Übergangstag nicht geändert. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. · Der über ein Jahr vereinbarte Mietvertrag gilt wegen des festgestellten Formmangels für unbestimmte Zeit. | 1 | 0 |
+| `LF-ALTVERTRAG-NACH-UEBERGANG` | Am ersten Tag nach dem Übergang ist derselbe Textbeleg durchgeprüft. | Bei der geprüften entsprechenden Anwendung nach § 578 ist die maßgebliche Form Textform. | 2 | 0 |
+| `LF-ALTVERTRAG-WIRKSAME-AENDERUNG` | Die Parteien trafen im Mai 2025 eine rechtlich maßgebliche Vertragsänderung. | Bei der geprüften entsprechenden Anwendung nach § 578 ist die maßgebliche Form Textform. | 2 | 0 |
+| `LF-NEUVERTRAG-ALS-GEWERBERAUM` | Das die Räume betreffende Mietverhältnis entstand erst nach dem Reformtag. | Bei der geprüften entsprechenden Anwendung nach § 578 ist die maßgebliche Form Textform. | 2 | 0 |
+| `LF-GRUNDSTUECK-OHNE-TEXTFORM` | Die Mietdauer für ein Grundstück ist auf mehr als ein Jahr festgelegt. Die verfügbare Dokumentation wahrt die Textform nachweislich nicht. | Bei der geprüften entsprechenden Anwendung nach § 578 ist die maßgebliche Form Textform. · Der über ein Jahr vereinbarte Mietvertrag gilt wegen des festgestellten Formmangels für unbestimmte Zeit. | 1 | 0 |
+| `LF-ALTVERTRAG-ENTSTEHEN-OFFEN` | Der zur Formfrage maßgebliche rechtliche Ursprung des gewerblichen Mietverhältnisses bleibt während der Übergangszeit ungeklärt. | — | 0 | 3 |
+| `LF-WARTESCHUTZ-VOR-UEBERLASSUNGSJAHRESENDE` | Wegen verspäteter tatsächlicher Überlassung fällt das vorgeschlagene Kündigungsende vor den gesetzlichen Ablauf eines Jahres. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. · Der über ein Jahr vereinbarte Mietvertrag gilt wegen des festgestellten Formmangels für unbestimmte Zeit. · Die Kündigung ist aufgrund dieser Vorschrift frühestens zum Ablauf eines Jahres nach der Überlassung zulässig. · Die Kündigung ist zum konkret vorgeschlagenen früheren Termin nach dieser Wartezeitregel nicht zulässig. | 1 | 0 |
+| `LF-WARTESCHUTZ-JAHRESABLAUF` | Der vorgeschlagene Endtermin liegt genau am ersten Zeitpunkt nach dem Überlassungsjahr. Sonstige Voraussetzungen bleiben unabhängig. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. · Der über ein Jahr vereinbarte Mietvertrag gilt wegen des festgestellten Formmangels für unbestimmte Zeit. · Die Kündigung ist aufgrund dieser Vorschrift frühestens zum Ablauf eines Jahres nach der Überlassung zulässig. | 2 | 0 |
+| `LF-WARTESCHUTZ-TATSAECHLICHE-UEBERLASSUNG-OFFEN` | Die rechtlich eindeutige Überlassung der beurteilten Mietsache fehlt. | Für den auf längere Zeit geschlossenen Mietvertrag ist hier gesetzliche Schriftform maßgeblich. · Der über ein Jahr vereinbarte Mietvertrag gilt wegen des festgestellten Formmangels für unbestimmte Zeit. | 1 | 2 |
+
 ## Mietmängel, Schadensersatz, Selbstbeseitigung und Anzeigen
 
 [Quellenzuordnung](../sources/packages/lease-defect-remedies-and-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseDefectRemediesAndNotice.lean)
@@ -11340,6 +11481,40 @@ Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt d
 | `LS-VORAUSZAHLUNG-FREMDER-MIETZEITRAUM` | Der bezeichnete Mietabschnitt beginnt noch vor Beendigung. Der Beleg grenzt bislang keinen rechtlich relevanten späteren Anteil aus. | — | 5 | 0 |
 | `LS-VORAUSZAHLUNG-NACHTEILIGE-WOHNRAUMKLAUSEL` | Ein vertraglicher Ausschluss der Rückerstattung zum Nachteil des Mieters ist bei der konkret zugeordneten Wohnraummiete vereinbart. | Die konkret geprüfte nachteilige Abweichung vom Recht auf Rückerstattung ist im Wohnraummietverhältnis unwirksam. | 0 | 0 |
 | `LS-VORAUSZAHLUNG-GEWERBLICHE-KLAUSEL` | Dieselbe geprüfte Klausel ist hier in einem Gewerberaummietvertrag vereinbart. Ihre Wirksamkeit nach weiteren Vorschriften bleibt eine eigene Frage. | — | 1 | 0 |
+
+## Begrenzung, Teilzahlungen und Anlage der Mietsicherheit nach § 551 BGB
+
+[Quellenzuordnung](../sources/packages/lease-security.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseSecurity.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 551 | 11 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Im unmittelbaren Anwendungsbereich wird eine Wohnraummiete erfasst. § 578 verweist allgemein weder auf § 551 noch auf § 553. Das Ableitungsmodell prüft eine mögliche gesonderte Rechtsgrundlage außerhalb seines Ausschnitts nicht.
+- Anwendungsgrund, rechtlich maßgebliche Miete, vollständig berücksichtigte Sicherheiten und Betriebskostenausweise sind aktengebundene Beurteilungen. Abweichende gefestigte Rechtsprechung über Sicherheiten Dritter wird nicht beurteilt.
+- § 551 Abs. 2 trennt den exakten rechnerischen Anteil von den nach dem Mietverhältnis bewerteten Fälligkeiten. Nicht in ganzen Cent darstellbare Anteile werden nicht willkürlich gerundet.
+- Die Verwaltung einer tatsächlich erhaltenen Geldsumme wird außerhalb des unmittelbar in den Paketfällen gesetzten Wohnraums über eigene Guard-Funktionen verwendet, wenn die Verweisprämisse gesondert hergeleitet wird. Die rechtliche Entstehung der Sicherheit bleibt eigenständig.
+- Der übliche Zinssatz, Vertragsqualität der anderen Anlageform, tatsächliche Trennung, Wohnheimstatus und tatsächlich erworbene Erträge werden konkret zum Vertrags- und Sicherheitenumfang belegt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LS-KAPPUNG-AUSGEWIESENE-KOSTEN` | Von 850 Euro Monatsmiete entfallen 150 Euro auf ausgewiesene Betriebskosten. Verlangte 2.100 Euro erreichen die Höchstgrenze. | Die gesetzliche Obergrenze des verlangten Grundbetrags beträgt 210000 Cent. · Die im konkreten Umfang verlangte Sicherheit liegt innerhalb der gesetzlichen Höchstgrenze. | 1 | 0 |
+| `LS-KAPPUNG-KOSTEN-NICHT-AUSGEWIESEN` | Keine als Pauschale oder Vorauszahlung ausgewiesenen Betriebskosten. Daher bildet die volle Monatsmiete den Ausgangsbetrag. | Die gesetzliche Obergrenze des verlangten Grundbetrags beträgt 255000 Cent. · Die im konkreten Umfang verlangte Sicherheit liegt innerhalb der gesetzlichen Höchstgrenze. | 1 | 0 |
+| `LS-KAPPUNG-GESAMTSICHERHEIT` | Für Wohnraum wird eine Sicherheit außerhalb der Geldsumme verlangt. Die Gesamthöhe von 2.300 Euro kann die Grenze überschreiten. | Die gesetzliche Obergrenze des verlangten Grundbetrags beträgt 210000 Cent. · Der insgesamt verlangte Grundbetrag übersteigt die gesetzliche Höchstgrenze. | 1 | 0 |
+| `LS-KAPPUNG-BETRIEBSKOSTEN-OFFEN` | Die rechtlich ausgewiesenen Betriebskosten fehlen in der Akte. | — | 0 | 3 |
+| `LS-RATEN-UND-FAELLIGKEIT` | Eine Geldsumme ist geschuldet. Drei gleich große rechnerische Teilbeträge und die Fälligkeiten sind Gegenstand der Prüfung. | Der Mieter darf die zu stellende Geldsicherheit in drei gleichen monatlichen Teilzahlungen leisten. · Jede der drei Teilzahlungen ist in der Modellrechnung genau 209999/3 Cent. · Die erste Teilzahlung ist zu Beginn dieses Mietverhältnisses fällig. · Die zweite Teilzahlung ist zusammen mit der unmittelbar folgenden Mietzahlung fällig. · Die dritte Teilzahlung ist zusammen mit der darauf unmittelbar folgenden Mietzahlung fällig. | 0 | 0 |
+| `LS-RATEN-SPAETERE-TERMINE-OFFEN` | Das Recht auf Teilzahlungen besteht. Die späteren Mietzahlungstermine sind noch ungeklärt. | Der Mieter darf die zu stellende Geldsicherheit in drei gleichen monatlichen Teilzahlungen leisten. · Jede der drei Teilzahlungen ist in der Modellrechnung genau 209999/3 Cent. · Die erste Teilzahlung ist zu Beginn dieses Mietverhältnisses fällig. | 0 | 2 |
+| `LS-KEINE-GELDSICHERHEIT` | Die geschuldete Sicherheit ist keine Geldsumme. | — | 5 | 0 |
+| `LS-KREDITINSTITUT-GETRENNT-ERTRAEGE` | Tatsächlich erhaltene Geldsicherheit ist bei einem Kreditinstitut zu üblichem Zinssatz getrennt angelegt. Belegte Erträge erhöhen den Betrag. | Für die erhaltene Geldsicherheit gilt die gesetzliche Anlage bei einem Kreditinstitut. · Der Vermieter muss zum üblichen Zinssatz für Spareinlagen mit dreimonatiger Kündigungsfrist anlegen. · Die tatsächliche Anlage beim Kreditinstitut erfüllt den geprüften gesetzlichen Zinsmaßstab. · Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen. · Die erhaltene Geldsicherheit ist in der geprüften Anlage vom Vermögen des Vermieters getrennt. · Die tatsächlich erzielten Erträge aus der Anlage dieser Geldsumme stehen dem Mieter zu. · Die Erträge erhöhen die konkret überlassene Sicherheit auf 210600 Cent. | 3 | 0 |
+| `LS-ANLAGEFORM-ABWEICHEND` | Die Vertragsparteien haben wirksam eine bestimmte andere Anlageform vereinbart und die Gelder getrennt angelegt. | Die Parteien haben für diese Sicherheit wirksam eine andere Anlageform vereinbart. · Die nachgewiesene Anlage entspricht der vereinbarten anderen Anlageform. · Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen. · Die erhaltene Geldsicherheit ist in der geprüften Anlage vom Vermögen des Vermieters getrennt. | 4 | 2 |
+| `LS-VERMOEGEN-VERMISCHT` | Auch die wirksam abweichende Anlageform unterliegt der Vermögenstrennung. Die tatsächliche Anlage ist vermischt. | Die Parteien haben für diese Sicherheit wirksam eine andere Anlageform vereinbart. · Die nachgewiesene Anlage entspricht der vereinbarten anderen Anlageform. · Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen. | 5 | 2 |
+| `LS-ERTRAG-FREMDE-ANLAGE` | Ein ausgewiesener Ertrag ist einer anderen Geldanlage zugeordnet. | Für die erhaltene Geldsicherheit gilt die gesetzliche Anlage bei einem Kreditinstitut. · Der Vermieter muss zum üblichen Zinssatz für Spareinlagen mit dreimonatiger Kündigungsfrist anlegen. · Die tatsächliche Anlage beim Kreditinstitut erfüllt den geprüften gesetzlichen Zinsmaßstab. · Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen. · Die erhaltene Geldsicherheit ist in der geprüften Anlage vom Vermögen des Vermieters getrennt. | 3 | 2 |
+| `LS-STUDENTENWOHNHEIM-ZINS-UND-TRENNUNG` | Ein Studentenzimmer ist im Studentenwohnheim belegt. Aus der tatsächlich getrennt angelegten Sicherheit sind Erträge entstanden. | Für die erhaltene Geldsicherheit gilt die gesetzliche Anlage bei einem Kreditinstitut. · Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen. · Die erhaltene Geldsicherheit ist in der geprüften Anlage vom Vermögen des Vermieters getrennt. · Die tatsächlich erzielten Erträge aus der Anlage dieser Geldsumme stehen dem Mieter zu. · Die Erträge erhöhen die konkret überlassene Sicherheit auf 210600 Cent. · Für den Wohnraum im Studenten- oder Jugendwohnheim besteht die gesetzliche Verzinsungspflicht für diese Sicherheit nicht. | 4 | 0 |
+| `LS-WOHNHEIM-RECHTLICH-OFFEN` | Die rechtliche Wohnheimeinordnung ist nicht geklärt. | Für die erhaltene Geldsicherheit gilt die gesetzliche Anlage bei einem Kreditinstitut. · Die Anlage muss vom Vermögen des Vermieters getrennt erfolgen. · Die erhaltene Geldsicherheit ist in der geprüften Anlage vom Vermögen des Vermieters getrennt. · Die tatsächlich erzielten Erträge aus der Anlage dieser Geldsumme stehen dem Mieter zu. · Die Erträge erhöhen die konkret überlassene Sicherheit auf 210600 Cent. | 2 | 3 |
+| `LS-KLAUSEL-NACHTEILIG` | Die konkret vereinbarte Klausel schließt die Teilzahlungen bei einer Geldsicherheit zugunsten des Vermieters aus. | Die zum Nachteil des Mieters getroffene Abweichung zu Teilzahlungsrecht und Fälligkeit ist unwirksam. | 0 | 0 |
+| `LS-KLAUSEL-NACHTEIL-OFFEN` | Die für genau diese Sicherheit vereinbarte Abweichung ist bekannt. Ihre nachteilige Wirkung bleibt ungeklärt. | — | 0 | 1 |
 
 ## Überlange Bindung und stillschweigende Verlängerung des Mietverhältnisses
 
@@ -17757,6 +17932,40 @@ Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt d
 | `G-external-incorporation` | Die Bedingungen sind im Unternehmerverkehr nach dem dafür einschlägigen Regime wirksam einbezogen. | Allgemeine Geschäftsbedingung nach § 305 Abs. 1 · Platzierung, Umfang, Schriftart und Vertragsform sind für die AGB-Einordnung unbeachtlich (§ 305 Abs. 1 Satz 2) · Einbeziehungsweg für die bezeichnete Fassung gestützt durch gesondert geprüfter Einbeziehungsweg · Die bezeichnete Bestimmung ist im geprüften Einbeziehungsumfang Vertragsbestandteil | 26 | 0 |
 | `G-section-exclusion` | Der konkrete Vertrag gehört zu einem ausgenommenen gesellschaftsrechtlichen Sachbereich nach gesonderter Prüfung von § 310 Abs. 4. | — | 30 | 0 |
 
+## § 513 BGB: Schutzumfang für Existenzgründer
+
+[Quellenzuordnung](../sources/packages/startup-credit-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StartupCreditProtection.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 513 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die persönliche Erweiterung erstreckt sich auf die im aktuellen Pin vorhandenen §§ 491 bis 512. §§ 514 und 515 sind im Pin gemeinsam als weggefallen ausgewiesen. Das Bundesgesetzblatt belegt die Streichung ihres Untertitels in Art. 1 Nr. 34.
+- Das Modell erfasst konkret gewährte Kredite und Finanzierungshilfen sowie geschlossene Ratenlieferungsverträge. Die Prüfung vor dem Vertragsschluss ist in anderen Regelpaketen eigenständig. Das Ausgabeergebnis einer persönlichen Erweiterung ist stets auf die sachliche Reichweite der Zielvorschrift bezogen.
+- Für Ratenlieferungen prüft eine ausgeführte Normverknüpfung die Schriftform und die Abrufausnahme des § 510 Abs. 1. Die natürliche Person wird bei dieser Verknüpfung anhand von § 513 geschützt.
+- Eigenschaft als natürliche Person, Aufnahmezweck, tatsächliche Gewährung, zutreffende Betragsgrundlage und Wirksamkeit der maßgeblichen Fassung sind zugeordnete Eingaben. Die Anwendung der Verordnung (EU) 2020/1503 auf den konkreten Abschluss ist eine typisierte juristische Prüfprämisse zum ausdrücklichen Verweis im BGB.
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2026 I Nr. 139, Art. 1 Nr. 34 und Art. 16 Abs. 1, Ende des nachfolgenden Untertitels und aktuell anwendbarer Verweisungsbestand. Geprüfter Wortlaut ab 20. November 2026 nach Art. 16 Abs. 1. Für Beratungsleistungen und die konkret erfassten Vertragsarten bleibt Art. 229 § 71 EGBGB gesondert maßgeblich. [Archiv](../sources/originals/bgbl-2026-i-139/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `EX-EXAKT-75000-EURO` | Der natürlichen Person wurde zur erstmaligen Aufnahme selbständiger Tätigkeit ein Darlehen von genau 75 000 Euro gewährt. Eine gesonderte Prüfung schließt die Anwendbarkeit der EU-Verordnung aus. | Die geprüfte Vertragsart und der Abschluss zum Zweck der Aufnahme der bezeichneten Tätigkeit sind der Gründungsperson zugeordnet. · Die Schutzvorschrift § 512 Satz 1 ist für dieses Gründungsgeschäft nach § 513 in ihrer konkreten gesetzlichen Reichweite heranzuziehen. · Der konkret festgestellte Betrag übersteigt die gesetzliche Grenze von 75 000 Euro nicht. | 0 | 0 |
+| `EX-EIN-CENT-OBERHALB` | Bei sonst gleichen Prämissen liegt der festgestellte Nettodarlehensbetrag einen Cent oberhalb der Höchstgrenze. | Der Nettodarlehensbetrag oder Barzahlungspreis des Gründungsgeschäfts übersteigt 75 000 Euro. § 513 erweitert die Schutzvorschriften hierfür nicht. | 1 | 0 |
+| `EX-EIN-CENT-UNTERHALB` | Bei sonst gleichen Prämissen liegt der Betrag einen Cent unter der Grenze. | Die Schutzvorschrift § 512 Satz 1 ist für dieses Gründungsgeschäft nach § 513 in ihrer konkreten gesetzlichen Reichweite heranzuziehen. · Der konkret festgestellte Betrag übersteigt die gesetzliche Grenze von 75 000 Euro nicht. | 0 | 0 |
+| `EX-RECHTSFORM-KEINE-NATUERLICHE-PERSON` | Darlehensnehmer ist nach der Prämisse eine Gesellschaft. Die Unterstützung der aufnehmenden natürlichen Person ist nicht einschlägig. | — | 1 | 0 |
+| `EX-SCHON-LAUFENDE-TAETIGKEIT` | Die Tätigkeit ist schon aufgenommen. Der Zweck einer Neuaufnahme ist für diesen Kredit widerlegt. | — | 1 | 0 |
+| `EX-FINANZIERUNGSHILFE-ZUR-AUFNAHME` | Der entsprechend bezeichnete Zahlungsaufschub und sein maßgeblicher Betrag dienen der erstmaligen selbständigen Tätigkeit. | Die geprüfte Vertragsart und der Abschluss zum Zweck der Aufnahme der bezeichneten Tätigkeit sind der Gründungsperson zugeordnet. · Die Schutzvorschrift § 512 Satz 1 ist für dieses Gründungsgeschäft nach § 513 in ihrer konkreten gesetzlichen Reichweite heranzuziehen. | 0 | 0 |
+| `EX-RATENLIEFERUNG-BARZAHLUNGSPREIS` | Der zur Aufnahme geschlossene Vertrag erfüllt einen der Ratenlieferungstatbestände. Der konkret maßgebliche Barzahlungspreis ist unterhalb der Grenze. | Die geprüfte Vertragsart und der Abschluss zum Zweck der Aufnahme der bezeichneten Tätigkeit sind der Gründungsperson zugeordnet. · Die Schutzvorschrift § 510 Abs. 1 Satz 1 ist für dieses Gründungsgeschäft nach § 513 in ihrer konkreten gesetzlichen Reichweite heranzuziehen. · Aus § 513 in Verbindung mit § 510 Abs. 1 folgt für diesen Ratenlieferungsvertrag die Schriftformpflicht. | 0 | 0 |
+| `EX-VOLLSTAENDIGER-ABRUF-BEI-GRUENDUNGSVERTRAG` | Die persönliche Erweiterung greift. Abruf der vollständigen Bedingungen und deren Speicherung sind bei Abschluss belegt. | Die Schutzvorschrift § 510 Abs. 1 Satz 1 ist für dieses Gründungsgeschäft nach § 513 in ihrer konkreten gesetzlichen Reichweite heranzuziehen. | 1 | 0 |
+| `EX-BETRAGSGRUNDLAGE-RATENLIEFERUNG-OFFEN` | Für denselben Vertrag weist die Akte einen Darlehensbetrag aus. Der rechtlich maßgebliche Barzahlungspreis bleibt offen. | — | 0 | 1 |
+| `EX-EU-SCHWARMFINANZIERUNG` | Die Verordnung (EU) 2020/1503 ist nach der genau zugeordneten Prüfung einschlägig. Der Betrag allein wäre im Geltungsbereich. | Die Anwendbarkeit der Verordnung (EU) 2020/1503 auf dieses konkrete Gründungsgeschäft sperrt die Erweiterung nach § 513. · Der konkret festgestellte Betrag übersteigt die gesetzliche Grenze von 75 000 Euro nicht. | 1 | 0 |
+| `EX-EU-PRUEFUNG-FREMDER-VERTRAG` | Das Gutachten zur Schwarmfinanzierungsverordnung bezeichnet einen anderen Vertrag. | — | 0 | 1 |
+| `EX-BETRAG-OFFEN` | Der rechtlich maßgebliche Betrag für die Grenze ist noch nicht festgestellt. | — | 0 | 1 |
+
 ## Erbteilserhöhung, Staatserbfolge und Verfügungen von Todes wegen
 
 [Quellenzuordnung](../sources/packages/succession-arrangements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessionArrangements.lean)
@@ -18976,6 +19185,38 @@ Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt d
 | `V2163-geschwistergeburt-selbstaendiger-anfangstermin-offen` | Die Klausel begünstigt eine später geborene Schwester. Für ihren gesonderten festen Anfangstermin fehlt ein Nachweis, dass die Geburtsanordnung die Fristfrage auch für diesen Termin rechtlich erfasst. | Die Ausschlussgrenze ist eine eigene Rechtsfrage neben dem tatsächlichen Anfall beim späteren Eintritt der Bedingung oder des Anfangstermins. | 2 | 5 |
 | `V2163-geschwistergeburt-fremdes-ereignis` | Ein Beleg zur Geburt betrifft ein anderes Ereignis. Ob die für Noras Zuwendung angedachte Geschwistergeburt dieselbe Bedingung erfüllt, bleibt ungeklärt. | Der mögliche Anfall bei Bestimmung der Person ist gesondert von der Entscheidung über die gesetzliche Ausschlussgrenze zu prüfen. | 3 | 4 |
 | `V2163-geschwistergeburt-und-juristische-person-streitig` | Dieselbe Belastete ist als juristische Person nachgewiesen. Die Akte behauptet daneben eine Geschwisterzuordnung zu genau dieser Person innerhalb derselben Klausel. | Die juristische Person als bezeichneter Ereignisträger begründet keine Verlängerung der Dreißigjahresgrenze. · Die Ausschlussgrenze ist eine eigene Rechtsfrage neben dem tatsächlichen Anfall beim späteren Eintritt der Bedingung oder des Anfangstermins. | 2 | 4 |
+
+## Gesamtgrundschuld und Gesamtrentenschuld beim Vermächtnis (§ 2168 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-legacy-joint-charges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyJointCharges.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2168 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die geltende BGB-Fassung, das konkrete Vermächtnis und die Bestellung und Identität des Gesamtrechts sind belegt. Typisierte Eingaben tragen die rechtliche Bewertung der Auslegung, des Grundstückseigentums und des inneren Verpflichtungsgrunds. Die Zahlung an den Gläubiger und ein eigener Direktanspruch sind nicht Gegenstand der Ergebnisregeln.
+- Bei der unmittelbaren Absatz-1-Auswertung werden ausschließlich vollständig erfasste Nachlassgruppen bewertet. Der Nettowert des vermachten Grundstücks und die Summe der Nettowerte aller Grundstücke ergeben die Quote. Die Rechenwerte sind exakt rational. Bei negativem Rohwert, einer Gesamtsumme von null oder einer offenen Werteinheit bleibt die Bezifferung offen.
+- Absatz 2 setzt eine konkrete beim Erbfall bestehende Pflicht gegenüber dem Eigentümer eines anderen, nicht zur Erbschaft gehörenden Grundstücks oder dessen Rechtsvorgänger voraus. Für die Rechnung wird der rechtlich bestimmte Umfang der entsprechenden Anwendung ausdrücklich angegeben. Der Text allein wird hier nicht als Aussage darüber ausgewertet, welche nicht zur Erbschaft gehörenden Grundstücke in den jeweiligen Nenner einfließen. § 2166 Abs. 2 und 3 sind nicht Teil des ausdrücklichen Verweises.
+- Ein gleichrangiges oder nachrangiges Recht wird bei der Ermittlung des einzelnen Werts nicht abgezogen. Bewertung und Fortbestand des Gesamtrechts werden genau vom tatsächlichen Eigentumsvollzug am vermachten Grundstück aus geprüft. Die Valuta einer Grundschuld, eine besondere Teilforderung oder die Wahl zwischen Rentenleistung und Ablösung erfordert eine rechtliche Betragsgrundlage für den konkreten Fall.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V2168-zwei-nachlassgrundstuecke-grundschuld` | Zwei Nachlassgrundstücke tragen eine Gesamtgrundschuld. Der Vorrang senkt den Wert des vermachten Grundstücks von 45000 auf 35000 Cent. Die Quote von 35000 zu 100000 ergibt 21000 Cent. | Im Verhältnis zu Farid schuldet Jelena die Befriedigung von Stadtsparkasse im berechneten Anteil: 21000 Cent. · Die Grundstückswerte für die Quote verwenden den Eigentumsübergang und den jeweiligen Rangabzug. | 1 | 1 |
+| `V2168-zwei-nachlassgrundstuecke-rentenschuld` | Dieselbe Wertstruktur wird für eine rechtlich zugeordnete bezifferte Leistung auf die Gesamtrentenschuld geprüft. | Im Verhältnis zu Farid schuldet Jelena die Befriedigung von Stadtsparkasse im berechneten Anteil: 21000 Cent. · Die Grundstückswerte für die Quote verwenden den Eigentumsübergang und den jeweiligen Rangabzug. | 1 | 1 |
+| `V2168-nachlassquote-ohne-deckungsgrenze` | Der Anteil nach Absatz 1 beträgt 42000 Cent. Die Einzelwertgrenze gehört zur entsprechenden Anwendung des Absatzes 2. | Im Verhältnis zu Farid schuldet Jelena die Befriedigung von Stadtsparkasse im berechneten Anteil: 42000 Cent. · Die Grundstückswerte für die Quote verwenden den Eigentumsübergang und den jeweiligen Rangabzug. | 1 | 1 |
+| `V2168-wertakte-am-falschen-tag` | Eine frühere Bewertungsakte liegt vor. Der rechtlich relevante Wert zum späteren Eigentumsübergang ist offen. | — | 1 | 3 |
+| `V2168-gleicher-stichtag-fremder-eigentuemer` | Am gleichen Stichtag weist die Wertakte eine andere Eigentümerperson für das vermachte Grundstück aus. | — | 1 | 3 |
+| `V2168-ausserhalb-pflicht-gegen-eigentuemer` | Das andere Grundstück gehört Oona. Der Erblasser ist ihr gegenüber beim Erbfall zur Befriedigung verpflichtet. Im ausdrücklich beurteilten Grundstückskreis ist die Quote 21000 Cent. | Die Befriedigungspflicht am anderen Grundstück trägt die entsprechende Anwendung von § 2166 Abs. 1 und § 2167. · Im Verhältnis zu Farid schuldet Jelena die rechtzeitige Befriedigung von Stadtsparkasse nach den entsprechend angewandten Grenzen: 21000 Cent. | 2 | 0 |
+| `V2168-ausserhalb-pflicht-gegen-rechtsvorgaenger` | Bei einer Gesamtrentenschuld ist der Erblasser nachweislich noch der Rechtsvorgängerin der anderen Grundstückseigentümerin gegenüber verpflichtet. | Die Befriedigungspflicht am anderen Grundstück trägt die entsprechende Anwendung von § 2166 Abs. 1 und § 2167. · Im Verhältnis zu Farid schuldet Jelena die rechtzeitige Befriedigung von Stadtsparkasse nach den entsprechend angewandten Grenzen: 21000 Cent. | 2 | 0 |
+| `V2168-ausserhalb-falscher-stichtag` | Die Pflicht ist für einen späteren Zeitpunkt beurteilt. Ihr rechtlich maßgeblicher Bestand beim Erbfall bleibt offen. | — | 2 | 2 |
+| `V2168-ausserhalb-pflicht-ausgeschlossen` | Eine beim Erbfall bestehende Pflicht gegenüber der Grundstückseigentümerin ist ausdrücklich ausgeschlossen. | — | 4 | 0 |
+| `V2168-widerspruch-zum-selben-aussengrundstueck` | Zwei Akten enthalten gegensätzliche Befunde zur Nachlasszugehörigkeit desselben Grundstücks beim Erbfall. Beide Anwendungswege bleiben offen. | — | 2 | 2 |
+| `V2168-widerspruch-zur-selben-wertposition` | Zwei Akten bewerten dasselbe Grundstück zum belegten Vollzugsstichtag unterschiedlich. Ein bestimmter Betrag kann daraus nicht abgeleitet werden. | — | 1 | 3 |
+| `V2168-ausserhalb-umfang-offen` | Der Weg nach Absatz 2 ist eröffnet. Die Auswahl der Grundstücke für § 2167 entsprechend ist rechtlich noch nicht bestimmt. | Die Befriedigungspflicht am anderen Grundstück trägt die entsprechende Anwendung von § 2166 Abs. 1 und § 2167. | 2 | 1 |
+| `V2168-ausserhalb-zusaetzliche-deckungsgrenze` | Bei entsprechender Anwendung von § 2166 Abs. 1 gelten im ausgewiesenen Ausschnitt Quote und Deckungswert als gesonderte Obergrenzen. Die Deckung von 35000 Cent greift vor dem Quotenteil von 42000 Cent. | Die Befriedigungspflicht am anderen Grundstück trägt die entsprechende Anwendung von § 2166 Abs. 1 und § 2167. · Im Verhältnis zu Farid schuldet Jelena die rechtzeitige Befriedigung von Stadtsparkasse nach den entsprechend angewandten Grenzen: 35000 Cent. | 2 | 0 |
+| `V2168-ausserhalb-nur-einzelwert` | Die Akte stellt rechtlich getrennt fest, dass hier nur die Einzelwertgrenze anzuwenden ist. | Die Befriedigungspflicht am anderen Grundstück trägt die entsprechende Anwendung von § 2166 Abs. 1 und § 2167. · Im Verhältnis zu Farid schuldet Jelena die rechtzeitige Befriedigung von Stadtsparkasse nach den entsprechend angewandten Grenzen: 35000 Cent. | 2 | 0 |
 
 ## BGB §§ 2164–2167 · Zubehör, Belastungen und Hypothekenschuld beim Vermächtnis
 

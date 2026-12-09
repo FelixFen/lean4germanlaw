@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-legacy-joint-charges",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryLegacyJointCharges",
+  "limits": [
+    "Die geltende BGB-Fassung, das konkrete Vermächtnis und die Bestellung und Identität des Gesamtrechts sind belegt. Typisierte Eingaben tragen die rechtliche Bewertung der Auslegung, des Grundstückseigentums und des inneren Verpflichtungsgrunds. Die Zahlung an den Gläubiger und ein eigener Direktanspruch sind nicht Gegenstand der Ergebnisregeln.",
+    "Bei der unmittelbaren Absatz-1-Auswertung werden ausschließlich vollständig erfasste Nachlassgruppen bewertet. Der Nettowert des vermachten Grundstücks und die Summe der Nettowerte aller Grundstücke ergeben die Quote. Die Rechenwerte sind exakt rational. Bei negativem Rohwert, einer Gesamtsumme von null oder einer offenen Werteinheit bleibt die Bezifferung offen.",
+    "Absatz 2 setzt eine konkrete beim Erbfall bestehende Pflicht gegenüber dem Eigentümer eines anderen, nicht zur Erbschaft gehörenden Grundstücks oder dessen Rechtsvorgänger voraus. Für die Rechnung wird der rechtlich bestimmte Umfang der entsprechenden Anwendung ausdrücklich angegeben. Der Text allein wird hier nicht als Aussage darüber ausgewertet, welche nicht zur Erbschaft gehörenden Grundstücke in den jeweiligen Nenner einfließen. § 2166 Abs. 2 und 3 sind nicht Teil des ausdrücklichen Verweises.",
+    "Ein gleichrangiges oder nachrangiges Recht wird bei der Ermittlung des einzelnen Werts nicht abgezogen. Bewertung und Fortbestand des Gesamtrechts werden genau vom tatsächlichen Eigentumsvollzug am vermachten Grundstück aus geprüft. Die Valuta einer Grundschuld, eine besondere Teilforderung oder die Wahl zwischen Rentenleistung und Ablösung erfordert eine rechtliche Betragsgrundlage für den konkreten Fall."
+  ],
+  "sections": [
+    {
+      "paragraph": "2168",
+      "xmlDocumentId": "BJNR001950896BJNE212102377",
+      "sha256": "b236b3fccbf0f03c215b1604ff43ef6b26555f00c8b94e4418049c34f7807a22",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2168.1.1.satisfaction-for-estate-parcel-in-proportion-to-whole-charge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht an mehreren zur Erbschaft gehörenden Grundstücken eine Gesamtgrundschuld oder eine Gesamtrentenschuld und ist eines dieser Grundstücke vermacht, so ist der Vermächtnisnehmer im Zweifel dem Erben gegenüber zur Befriedigung des Gläubigers in Höhe des Teils der Grundschuld oder der Rentenschuld verpflichtet, der dem Verhältnis des Wertes des vermachten Grundstücks zu dem Wert der sämtlichen Grundstücke entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Group.qualified",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Group.subjectParcel",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Group.completeEntries",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Group.estateOnly",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.pathGuard",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.defaultBasis",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.proportion",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.amount",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.estate_proportion_uses_two_net_values_with_no_additional_land_cap",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.reported_amount_has_justified_context",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.matched_duplicate_parcels_cannot_choose_a_path_by_row_order"
+          ],
+          "caseIds": [
+            "V2168-zwei-nachlassgrundstuecke-grundschuld",
+            "V2168-zwei-nachlassgrundstuecke-rentenschuld",
+            "V2168-nachlassquote-ohne-deckungsgrenze",
+            "V2168-ausserhalb-pflicht-gegen-eigentuemer",
+            "V2168-widerspruch-zum-selben-aussengrundstueck"
+          ],
+          "premises": [
+            "Die beim Erbfall mit demselben Gesamtrecht belastete Grundstücksgruppe ist vollständig belegt. Grundstücke, einzelner Rechtsinhaber und konkrete Erben- und Vermächtnisnehmerrollen sind derselben Verfügung zugeordnet.",
+            "Die Zweifelsregel stützt sich auf die dokumentierte Einzelfallauslegung. Betrag und maßgebliche Leistung auf die Gesamtrentenschuld sind rechtsbezogene Eingaben. Sie entstehen nicht aus der bloßen Bezeichnung einer Rentenschuld."
+          ]
+        },
+        {
+          "id": "bgb.2168.1.2.rank-adjusted-value-at-transfer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Wert wird nach § 2166 Abs. 1 Satz 2 berechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Transfer.qualified",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.ValueAtTransfer.seniorSum",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.ValueAtTransfer.net",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.ValueAtTransfer.qualified",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.valueReview",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.amount",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.values_need_exact_title_date_and_matched_ranking",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.estate_proportion_uses_two_net_values_with_no_additional_land_cap",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.reported_amount_has_justified_context",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.inconsistent_value_rows_remain_disputed_in_either_order"
+          ],
+          "caseIds": [
+            "V2168-zwei-nachlassgrundstuecke-grundschuld",
+            "V2168-wertakte-am-falschen-tag",
+            "V2168-gleicher-stichtag-fremder-eigentuemer",
+            "V2168-widerspruch-zur-selben-wertposition"
+          ],
+          "premises": [
+            "Die Wertakte jeder erfassten Rechtsposition gehört zum Zeitpunkt des belegten tatsächlichen Eigentumsübergangs am vermachten Grundstück. Jede vorrangige Belastung wird in derselben Werteinheit von ihrem eigenen Grundstückswert abgezogen.",
+            "Ein unbestätigter Vollzugszeitpunkt, ein nicht identifizierter Bestand des Gesamtrechts oder widersprüchliche Eigentümerakten zum selben Stichtag lassen die jeweilige Bewertung offen."
+          ]
+        },
+        {
+          "id": "bgb.2168.2.1.corresponding-rules-with-qualified-duty-to-outside-parcel-owner",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist neben dem vermachten Grundstück ein nicht zur Erbschaft gehörendes Grundstück mit einer Gesamtgrundschuld oder einer Gesamtrentenschuld belastet, so finden, wenn der Erblasser zur Zeit des Erbfalls gegenüber dem Eigentümer des anderen Grundstücks oder einem Rechtsvorgänger des Eigentümers zur Befriedigung des Gläubigers verpflichtet ist, die Vorschriften des § 2166 Abs. 1 und des § 2167 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.OutsideDuty.qualified",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.pathGuard",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.defaultBasis",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.amountGuard",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.amount",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.outside_duty_requires_exact_owner_or_predecessor_and_opening",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.outside_uses_deckung_and_proved_scope_of_corresponding_application",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Facts.reported_amount_has_justified_context",
+            "GermanLegalLean.BGB.TestamentaryLegacyJointCharges.Examples.matched_duplicate_parcels_cannot_choose_a_path_by_row_order"
+          ],
+          "caseIds": [
+            "V2168-ausserhalb-pflicht-gegen-eigentuemer",
+            "V2168-ausserhalb-pflicht-gegen-rechtsvorgaenger",
+            "V2168-ausserhalb-falscher-stichtag",
+            "V2168-ausserhalb-pflicht-ausgeschlossen",
+            "V2168-ausserhalb-umfang-offen",
+            "V2168-ausserhalb-zusaetzliche-deckungsgrenze",
+            "V2168-ausserhalb-nur-einzelwert",
+            "V2168-widerspruch-zum-selben-aussengrundstueck"
+          ],
+          "premises": [
+            "Der beim Erbfall bestehende Verpflichtungsgrund, das fremde Grundstück und sein Eigentümer oder der belegte Rechtsvorgänger gehören genau zu demselben Gesamtrecht und Gläubiger. Für dasselbe Grundstück, Gesamtrecht und denselben Erbfall mehrfach zugeordnete Akten werden als widersprüchliche Eingabe behandelt und lassen den Befund offen.",
+            "Die eigenständige Prüfung des Umfangs der entsprechenden Anwendung bestimmt den Quotenbestand oder die Rechtfertigung einer Einzelwertgrenze. Ein offener Umfang hindert die Bezifferung. Für einen belegten Quotenbestand werden Deckung des vermachten Grundstücks und Quotenteil als unabhängige Obergrenzen desselben bezifferten Befriedigungsbetrags geprüft."
+          ]
+        }
+      ]
+    }
+  ]
+}

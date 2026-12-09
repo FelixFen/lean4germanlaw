@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "id": "lease-security",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LeaseSecurity",
+  "limits": [
+    "Im unmittelbaren Anwendungsbereich wird eine Wohnraummiete erfasst. § 578 verweist allgemein weder auf § 551 noch auf § 553. Das Ableitungsmodell prüft eine mögliche gesonderte Rechtsgrundlage außerhalb seines Ausschnitts nicht.",
+    "Anwendungsgrund, rechtlich maßgebliche Miete, vollständig berücksichtigte Sicherheiten und Betriebskostenausweise sind aktengebundene Beurteilungen. Abweichende gefestigte Rechtsprechung über Sicherheiten Dritter wird nicht beurteilt.",
+    "§ 551 Abs. 2 trennt den exakten rechnerischen Anteil von den nach dem Mietverhältnis bewerteten Fälligkeiten. Nicht in ganzen Cent darstellbare Anteile werden nicht willkürlich gerundet.",
+    "Die Verwaltung einer tatsächlich erhaltenen Geldsumme wird außerhalb des unmittelbar in den Paketfällen gesetzten Wohnraums über eigene Guard-Funktionen verwendet, wenn die Verweisprämisse gesondert hergeleitet wird. Die rechtliche Entstehung der Sicherheit bleibt eigenständig.",
+    "Der übliche Zinssatz, Vertragsqualität der anderen Anlageform, tatsächliche Trennung, Wohnheimstatus und tatsächlich erworbene Erträge werden konkret zum Vertrags- und Sicherheitenumfang belegt."
+  ],
+  "sections": [
+    {
+      "paragraph": "551",
+      "xmlDocumentId": "BJNR001950896BJNE054803377",
+      "sha256": "764a5e4f05e52dbfaa03c7175b153da6e83e75470619946e3d02f8488e43317c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.551.1.1.cap-on-aggregate-principal-excludes-designated-operating-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Mieter dem Vermieter für die Erfüllung seiner Pflichten Sicherheit zu leisten, so darf diese vorbehaltlich des Absatzes 3 Satz 4 höchstens das Dreifache der auf einen Monat entfallenden Miete ohne die als Pauschale oder als Vorauszahlung ausgewiesenen Betriebskosten betragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.SecurityCommitment.qualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.MonthlyRentReview.cap",
+            "GermanLegalLean.BGB.LeaseSecurity.MonthlyRentReview.net",
+            "GermanLegalLean.BGB.LeaseSecurity.PrincipalReview.withinCap",
+            "GermanLegalLean.BGB.LeaseSecurity.principalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.onlySeparatelyDeclaredOperatingCostsReduceTheCeiling",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.ceilingCoversAggregatePrincipalWithoutAttributingForeignEvidence",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.hallExemptsInterestDutyAndRetainsTenantOwnershipOfActualEarnings"
+          ],
+          "caseIds": [
+            "LS-KAPPUNG-AUSGEWIESENE-KOSTEN",
+            "LS-KAPPUNG-KOSTEN-NICHT-AUSGEWIESEN",
+            "LS-KAPPUNG-GESAMTSICHERHEIT",
+            "LS-KAPPUNG-BETRIEBSKOSTEN-OFFEN"
+          ],
+          "premises": [
+            "Auf den Monat entfällt die rechtlich festgestellte Miete mit genau den als Pauschale oder Vorauszahlung ausgewiesenen Betriebskosten.",
+            "Bewertet wird der vollständige verlangte Grundbetrag zusammengehöriger Sicherheiten. Tatsächlich erzielte Anlageerträge werden über Absatz 3 Satz 4 gesondert behandelt."
+          ]
+        },
+        {
+          "id": "bgb.551.2.1.three-equal-monthly-installments-for-money-security",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist als Sicherheit eine Geldsumme bereitzustellen, so ist der Mieter zu drei gleichen monatlichen Teilzahlungen berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.SecurityCommitment.moneyQualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.installmentShare",
+            "GermanLegalLean.BGB.LeaseSecurity.installmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.cashSharesAndTheThreeNamedPaymentTimesAreSeparate"
+          ],
+          "caseIds": [
+            "LS-RATEN-UND-FAELLIGKEIT",
+            "LS-RATEN-SPAETERE-TERMINE-OFFEN",
+            "LS-KEINE-GELDSICHERHEIT"
+          ],
+          "premises": [
+            "Eine Geldsumme ist geschuldet. Für den bezifferten Teilbetrag muss der rechtlich geschuldete Grundbetrag dieser Sicherheit belegt sein.",
+            "Bruchteile von Cent bleiben exakt ausgewiesen. Eine konkrete gesetzeskonforme Rundung ist außerhalb der Modellrechnung zu beurteilen."
+          ]
+        },
+        {
+          "id": "bgb.551.2.2.first-installment-due-when-tenancy-begins",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die erste Teilzahlung ist zu Beginn des Mietverhältnisses fällig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.SecurityCommitment.moneyQualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.installmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.cashSharesAndTheThreeNamedPaymentTimesAreSeparate"
+          ],
+          "caseIds": [
+            "LS-RATEN-UND-FAELLIGKEIT",
+            "LS-KEINE-GELDSICHERHEIT"
+          ],
+          "premises": [
+            "Der maßgebliche Mietbeginn der genau zugeordneten Vertragsbeziehung ist belegt."
+          ]
+        },
+        {
+          "id": "bgb.551.2.3.other-installments-due-with-next-two-rent-payments",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die weiteren Teilzahlungen werden zusammen mit den unmittelbar folgenden Mietzahlungen fällig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.InstallmentPlan.identifies",
+            "GermanLegalLean.BGB.LeaseSecurity.InstallmentPlan.dates",
+            "GermanLegalLean.BGB.LeaseSecurity.installmentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.cashSharesAndTheThreeNamedPaymentTimesAreSeparate"
+          ],
+          "caseIds": [
+            "LS-RATEN-UND-FAELLIGKEIT",
+            "LS-RATEN-SPAETERE-TERMINE-OFFEN",
+            "LS-KEINE-GELDSICHERHEIT"
+          ],
+          "premises": [
+            "Die unmittelbar auf den Beginn folgenden Mietzahlungstermine sind rechtlich festgestellt und derselben Verpflichtung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.551.3.1.standard-investment-and-three-month-savings-rate",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vermieter hat eine ihm als Sicherheit überlassene Geldsumme bei einem Kreditinstitut zu dem für Spareinlagen mit dreimonatiger Kündigungsfrist üblichen Zinssatz anzulegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.receivedMoney",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.noEffectiveAlternative",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.defaultBankDuty",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.normalRateDuty",
+            "GermanLegalLean.BGB.LeaseSecurity.CashPlacement.qualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.standardAndAgreedInvestmentRoutesLeaveSegregationIntact",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.actualReceiptYieldsAndPurchaserIdentityAreDistinctPreconditions",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.hallExemptsInterestDutyAndRetainsTenantOwnershipOfActualEarnings"
+          ],
+          "caseIds": [
+            "LS-KREDITINSTITUT-GETRENNT-ERTRAEGE",
+            "LS-ANLAGEFORM-ABWEICHEND",
+            "LS-WOHNHEIM-RECHTLICH-OFFEN"
+          ],
+          "premises": [
+            "Eine dem rechtlich passenden Vermieter tatsächlich als Sicherheit überlassene Geldsumme ist festgestellt.",
+            "Kreditinstitut, übliches Zinsniveau und gegebenenfalls wirksame abweichende Anlageabrede werden einzeln für diese Anlage festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.551.3.2.parties-may-agree-another-investment",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vertragsparteien können eine andere Anlageform vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.effectiveAlternative",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.standardAndAgreedInvestmentRoutesLeaveSegregationIntact"
+          ],
+          "caseIds": [
+            "LS-ANLAGEFORM-ABWEICHEND",
+            "LS-VERMOEGEN-VERMISCHT"
+          ],
+          "premises": [
+            "Die rechtlich wirksame konkrete Anlageabrede und ihr tatsächlicher Vollzug werden derselben Sicherheit zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.551.3.3.separation-from-landlord-assets",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In beiden Fällen muss die Anlage vom Vermögen des Vermieters getrennt erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.CashPlacement.qualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.receivedMoney",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.standardAndAgreedInvestmentRoutesLeaveSegregationIntact",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.hallExemptsInterestDutyAndRetainsTenantOwnershipOfActualEarnings"
+          ],
+          "caseIds": [
+            "LS-KREDITINSTITUT-GETRENNT-ERTRAEGE",
+            "LS-VERMOEGEN-VERMISCHT",
+            "LS-STUDENTENWOHNHEIM-ZINS-UND-TRENNUNG"
+          ],
+          "premises": [
+            "Die Trennung bleibt unabhängig von der Wahl der Anlageform und vom Entstehen einer konkreten Verzinsungspflicht beachtlich."
+          ]
+        },
+        {
+          "id": "bgb.551.3.3.investment-earnings-belong-to-the-tenant",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "stehen die Erträge dem Mieter zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.EarnedProceeds.qualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.hallExemptsInterestDutyAndRetainsTenantOwnershipOfActualEarnings",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.actualReceiptYieldsAndPurchaserIdentityAreDistinctPreconditions"
+          ],
+          "caseIds": [
+            "LS-KREDITINSTITUT-GETRENNT-ERTRAEGE",
+            "LS-ERTRAG-FREMDE-ANLAGE",
+            "LS-STUDENTENWOHNHEIM-ZINS-UND-TRENNUNG"
+          ],
+          "premises": [
+            "Die tatsächlich entstandenen Erträge sind auf die konkret überlassene Geldsicherheit und ihren Anlagebeleg zurückgeführt."
+          ]
+        },
+        {
+          "id": "bgb.551.3.4.earnings-increase-security",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Sie erhöhen die Sicherheit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.EarnedProceeds.qualifies",
+            "GermanLegalLean.BGB.LeaseSecurity.EarnedProceeds.increasedCents",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.hallExemptsInterestDutyAndRetainsTenantOwnershipOfActualEarnings",
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.actualReceiptYieldsAndPurchaserIdentityAreDistinctPreconditions",
+            "GermanLegalLean.BGB.LeaseSecurity.theIncreaseIsExactlyTheEarnedAmount"
+          ],
+          "caseIds": [
+            "LS-KREDITINSTITUT-GETRENNT-ERTRAEGE",
+            "LS-ERTRAG-FREMDE-ANLAGE",
+            "LS-STUDENTENWOHNHEIM-ZINS-UND-TRENNUNG"
+          ],
+          "premises": [
+            "Tatsächlich überlassener Grundbetrag und konkret erzielte Erträge sind miteinander rechtlich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.551.3.5.no-statutory-interest-duty-for-student-or-youth-hall",
+          "absatz": "3",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Bei Wohnraum in einem Studenten- oder Jugendwohnheim besteht für den Vermieter keine Pflicht, die Sicherheitsleistung zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.hallException",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.normalRateDuty",
+            "GermanLegalLean.BGB.LeaseSecurity.DepositAdministration.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.hallExemptsInterestDutyAndRetainsTenantOwnershipOfActualEarnings"
+          ],
+          "caseIds": [
+            "LS-STUDENTENWOHNHEIM-ZINS-UND-TRENNUNG",
+            "LS-WOHNHEIM-RECHTLICH-OFFEN"
+          ],
+          "premises": [
+            "Die rechtliche Wohnheimqualifikation ist genau dem Mietverhältnis und Prüfzeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.551.4.1.adverse-departure-is-ineffective",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseSecurity.AdverseTerm.ineffective",
+            "GermanLegalLean.BGB.LeaseSecurity.adverseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseSecurity.Examples.adverseInstallmentWaiverRequiresTheSameResidentialCashSecurity"
+          ],
+          "caseIds": [
+            "LS-KLAUSEL-NACHTEILIG",
+            "LS-KLAUSEL-NACHTEIL-OFFEN"
+          ],
+          "premises": [
+            "Die konkrete Vertragsklausel und ihre rechtlich festgestellte nachteilige Abweichung vom jeweils einschlägigen Schutz sind identifiziert."
+          ]
+        }
+      ]
+    }
+  ]
+}
