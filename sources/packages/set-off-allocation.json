@@ -1,0 +1,239 @@
+{
+  "schemaVersion": 1,
+  "id": "set-off-allocation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SetOffAllocation",
+  "limits": [
+    "§ 396 Abs. 1 erfasst rechtlich wirksam erklärte Aufrechnung und mindestens zwei geeignete Paare. Erklärungsinhalt, wirksamer Widerspruch und gesetzliche Ausweichzuordnung werden getrennt beurteilt. Die §-387-Befunde müssen für jede bewertete konkrete Paarung und den Zugang vorhanden sein.",
+    "Die rechnerische Ausweichzuordnung wendet den gemeinsamen Rang aus § 366 Abs. 2 je Seite bei vollständig bezifferten und durchgängig zulässigen Paarungen an. Bei gemischter Eignung, Währungskonflikten oder unvollständiger Akte bleibt der entsprechende Zuordnungsumfang offen. Die Rechnung ist keine Feststellung eines weiteren tatsächlichen Zahlungsvorgangs. Die Quotierung wird exakt und ohne Rundung ausgegeben. Der endgültige Erlöschenszeitpunkt der einzelnen zugeordneten Forderungen ist gesondert zu prüfen.",
+    "Die gewählte Mehrforderungszuordnung benennt Paare. Mehrfachbelegung derselben Forderung, Zuordnung konkreter Teilbeträge entlang mehrerer getrennter Erklärungen und materielles Gesamterlöschen sind zusätzliche Prüfungen.",
+    "§ 396 Abs. 2 verwendet die nach §§ 387–390 tatsächlich gestützte Aufrechnung für genau dieselbe Hauptschuld und ihre bezeugten Komponenten. Die angemessene und wirksame Reaktion auf eine abweichende Reihenfolge und deren genaue Rechtsfolge sind gesonderte Rechtsbeurteilungen. Aus einer Zurückweisung wird ohne entsprechenden Beleg kein Fortbestand der Aufrechnung hergeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "396",
+      "xmlDocumentId": "BJNR001950896BJNE038902377",
+      "sha256": "31c396ae48c09925936d1698e8595f7dfa0133b524980acf1bb9ed60474764cf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.396.1.1.designation-among-multiple-claims-eligible-for-setoff",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der eine oder der andere Teil mehrere zur Aufrechnung geeignete Forderungen, so kann der aufrechnende Teil die Forderungen bestimmen, die gegeneinander aufgerechnet werden sollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffAllocation.Exercise.valid",
+            "GermanLegalLean.BGB.SetOffAllocation.Side.member",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.pairAvailable",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.multiple",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.designated",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.choiceGoverns",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.designationAndTheOtherPartysActualPromptObjectionRemainDistinct",
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.onlyProperPairAndOperativeCommunicatedDeclarationSupportSelection"
+          ],
+          "caseIds": [
+            "soa-determined-pair",
+            "soa-conditional-declaration",
+            "soa-objection-status-open",
+            "soa-determined-pair-with-unquantified-amounts"
+          ],
+          "premises": [
+            "Die mit der rechtlich zugegangenen Erklärung bestimmte Zuordnung bezieht sich auf genau die angegebenen Forderungen und geeigneten Paare. Mindestens auf einer Seite bestehen mehrere für die Aufrechnung geeignete Forderungen. Der Bestand einer Bestimmung und ihre rechtliche Wirkung trotz möglichem späteren Widerspruch sind gesondert dargestellt. Die rechtlich bezeichneten Forderungen müssen für diesen Schritt noch nicht beziffert sein."
+          ]
+        },
+        {
+          "id": "bgb.396.1.2.apply-shared-order-when-no-designation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Aufrechnung ohne eine solche Bestimmung erklärt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.noDesignation",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.defaultRoute",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.simpleCompleteMatrix",
+            "GermanLegalLean.BGB.SetOffAllocation.Side.order",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.compute",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.sharedRankingUsesEligibilityCompatibleSidesAndExactShares"
+          ],
+          "caseIds": [
+            "soa-no-determination",
+            "soa-both-sides-ranked",
+            "soa-equal-rank-exact-shares",
+            "soa-mixed-cross-eligibility",
+            "soa-unknown-roster",
+            "soa-default-order-with-unquantified-amounts"
+          ],
+          "premises": [
+            "Das Fehlen einer Bestimmung in der beachtlichen Aufrechnungserklärung ist ausdrücklich bezeugt. Die konkrete Zuordnung rechnet über den entsprechenden Rang nach Fälligkeit, Sicherheit, Belastung und Alter aus § 366 Abs. 2 sowie mit exakten Anteilen. Sie setzt einen vollständigen, bezifferten Kreis mit durchgehend rechtlich aufrechnungsgeeigneten Paaren voraus."
+          ]
+        },
+        {
+          "id": "bgb.396.1.2.apply-shared-order-on-prompt-objection",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder widerspricht der andere Teil unverzüglich, so findet die Vorschrift des § 366 Abs. 2 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffAllocation.Objection.applies",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.objection",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.choiceGoverns",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.defaultRoute",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.compute",
+            "GermanLegalLean.BGB.SetOffAllocation.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.designationAndTheOtherPartysActualPromptObjectionRemainDistinct",
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.sharedRankingUsesEligibilityCompatibleSidesAndExactShares"
+          ],
+          "caseIds": [
+            "soa-prompt-objection",
+            "soa-late-objection",
+            "soa-wrong-objection-recipient",
+            "soa-objection-same-time-open-order"
+          ],
+          "premises": [
+            "Die Gegenerklärung richtet sich gegen genau diese Wahl, stammt vom anderen Teil und ist wirksam sowie nach rechtlicher Einordnung unverzüglich zugegangen. Bei gemeinsamer Zeitmarke ist die Reihenfolge zu belegen. Eine negative Widerspruchsakte gilt nur bei nachweislich vollständiger Erhebung über die gesamte maßgebliche Gelegenheit zum Widerspruch."
+          ]
+        },
+        {
+          "id": "bgb.396.2.1.apply-cost-interest-and-principal-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schuldet der aufrechnende Teil dem anderen Teil außer der Hauptleistung Zinsen und Kosten, so findet die Vorschrift des § 367 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.scope",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.standard",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.allocation",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.partialCoverageGoesToCostsThenInterestThenPrincipal"
+          ],
+          "caseIds": [
+            "soa-statutory-components",
+            "soa-component-restored-order"
+          ],
+          "premises": [
+            "Hauptleistung sowie bezifferte Zinsen oder Kosten sind Teile der konkret geprüften eigenen Schuld des Aufrechnenden. Die tatsächlich unterstützte Aufrechnung tilgt entsprechend § 367 Abs. 1 die rechtlich zugeordneten Komponenten in der Reihenfolge Kosten, Zinsen und Hauptleistung."
+          ]
+        },
+        {
+          "id": "bgb.396.2.1.corresponding-rejection-of-deviating-component-order",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so findet die Vorschrift des § 367 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.scope",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.rejectionRight",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.rejected",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.standard",
+            "GermanLegalLean.BGB.SetOffAllocation.ComponentReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffAllocation.Examples.deviatingComponentOrderAndItsRejectionNeedSeparateProofs"
+          ],
+          "caseIds": [
+            "soa-component-right-vs-actual-objection",
+            "soa-component-other-objection",
+            "soa-component-objection-actual",
+            "soa-component-restored-order"
+          ],
+          "premises": [
+            "Für die entsprechende Anwendung von § 367 Abs. 2 werden die rechtlich abweichende Anrechnung, die entsprechende Zurückweisungsbefugnis und ihr tatsächlicher wirksamer Zugang getrennt geprüft. Ob anschließend eine im gesetzlichen Komponentenrang fortbestehende Aufrechnung vorliegt, bleibt ohne belegte rechtliche Feststellung offen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten Normenstand mit rechtlich bezeugten maßgeblichen Zeitpunkten des konkreten Aufrechnungsvorgangs.",
+      "promulgationEvidence": "Verkündungsnachweise für die gepinnte Sammlung stehen im Hauptquellenmanifest.",
+      "sections": [
+        {
+          "paragraph": "366",
+          "xmlDocumentId": "BJNR001950896BJNE035902377",
+          "sha256": "79f8acb864256a671368c1b4bca9c21b688598ebf504ac9017d50e6487378e96",
+          "pinpoint": "Abs. 2: Fälligkeit, Sicherheit, Belastung, Alter und verhältnismäßige Anrechnung. Entsprechende Anwendung nach § 396 Abs. 1 Satz 2.",
+          "usedBy": [
+            "bgb.396.1.2.apply-shared-order-when-no-designation",
+            "bgb.396.1.2.apply-shared-order-on-prompt-objection"
+          ]
+        },
+        {
+          "paragraph": "367",
+          "xmlDocumentId": "BJNR001950896BJNE036002377",
+          "sha256": "f64301c8d2b13805bc65086a1ece36cce15688355d48935dcad1f6ac76cd0e0f",
+          "pinpoint": "Abs. 1: Reihenfolge der Kosten, Zinsen und Hauptleistung. Abs. 2: Ablehnung einer anders bestimmten Anrechnung als gesonderter entsprechender Rechtszweig.",
+          "usedBy": [
+            "bgb.396.2.1.apply-cost-interest-and-principal-rules",
+            "bgb.396.2.1.corresponding-rejection-of-deviating-component-order"
+          ]
+        },
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Aufrechnungslage für die konkret bezeichneten Forderungspaare nach der vom Modul § 387 geleisteten Einzelprüfung.",
+          "usedBy": [
+            "bgb.396.1.1.designation-among-multiple-claims-eligible-for-setoff",
+            "bgb.396.1.2.apply-shared-order-when-no-designation",
+            "bgb.396.1.2.apply-shared-order-on-prompt-objection",
+            "bgb.396.2.1.apply-cost-interest-and-principal-rules"
+          ]
+        },
+        {
+          "paragraph": "388",
+          "xmlDocumentId": "BJNR001950896BJNE038102377",
+          "sha256": "0515f9da5697c7a55defb89ea0e9be70210488d28f55d70b6d02497531780910",
+          "pinpoint": "Gegenüber dem anderen Teil erklärte, nicht bedingte und nicht zeitbestimmte Aufrechnung.",
+          "usedBy": [
+            "bgb.396.1.1.designation-among-multiple-claims-eligible-for-setoff",
+            "bgb.396.1.2.apply-shared-order-when-no-designation",
+            "bgb.396.1.2.apply-shared-order-on-prompt-objection",
+            "bgb.396.2.1.corresponding-rejection-of-deviating-component-order"
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Tatsächlich für das Paar gestützte Aufrechnung im Umfang der Deckung als Grundlage für die Anrechnung auf die Komponenten.",
+          "usedBy": [
+            "bgb.396.2.1.apply-cost-interest-and-principal-rules"
+          ]
+        }
+      ]
+    }
+  ]
+}

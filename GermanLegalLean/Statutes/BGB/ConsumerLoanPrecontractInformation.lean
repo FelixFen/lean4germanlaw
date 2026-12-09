@@ -398,9 +398,19 @@ structure Personalization where
   precedesConclusionAtSameMark : Evidence := .unknown
   deriving Repr
 
+def Personalization.modernEvent (p : Personalization) : Guard :=
+  let src := personalizationSource
+  match p.document.received with
+  | .occurred t => .check "Personalisiertes Angebot oder personalisierter Entwurf wurde ab dem 20. November 2026 unterbreitet"
+      (ConsumerLoanScope.reformCutoff.noLaterThan t)
+  | .absent => fact src "Tatsächlich unterbreitetes Angebot oder übermittelter Entwurf ab Gesetzesbeginn" .no
+  | .unknown => fact src "Maßgeblicher Unterbreitungs- oder Übermittlungszeitpunkt" .unknown
+  | .disputed => fact src "Maßgeblicher Unterbreitungs- oder Übermittlungszeitpunkt" .disputed
+
 def Personalization.guard (p : Personalization) (f : Facts) : Guard :=
   let src := personalizationSource
   .all [p.document.guard f.context .lenderToBorrower src,
+    p.modernEvent,
     beforeConclusion p.document.received f.context p.precedesConclusionAtSameMark src,
     fact src "Angebot des Darlehensgebers oder dem Verbraucher übermittelter Entwurf bestimmter Bedingungen"
       (match p.kind with
@@ -485,6 +495,10 @@ private def special : PreferentialInformation := ⟨sent "Förderkredit-Merkmale
     unchangedReproduction := .yes }, .yes, .yes, .yes, .yes, .unknown⟩
 private def personalized : Personalization := ⟨sent "Personalisierter Bedingungsentwurf" (day 1),
   .transmittedTermsDraft, .yes, .yes, .yes, .unknown⟩
+private def beforeReformPersonalized : Personalization :=
+  { personalized with document := sent "Personalisierter Entwurf vom 19. November" (dated 2026 11 19) }
+private def onReformPersonalized : Personalization :=
+  { personalized with document := sent "Personalisierter Entwurf vom 20. November" (dated 2026 11 20) }
 private def notification : PersonalizationNotice := ⟨sent "Hinweis auf Personalisierung" (day 2),
   personalized.document.id, .yes, .yes⟩
 private def isOpen (b : Branch String) : Bool := !b.supported && !(b.guard.established false)
@@ -565,6 +579,18 @@ theorem automatedPersonalizationRequiresTheConcreteConsumerDraftOrOffer :
     (personalizationNoticeGivenRule ordinary personalized { notification with documentId := "Fremder Entwurf" }).guard.established false = true ∧
     isOpen (personalizationNoticeRule ordinary { personalized with basedOnAutomatedProcessingOfPersonalData := .unknown }) = true := by decide
 
+set_option maxHeartbeats 4200000 in
+set_option maxRecDepth 8192 in
+theorem personalizationDutyStartsWithTheActualOfferOrDraftEvent :
+    (personalizationNoticeRule ordinary beforeReformPersonalized).guard.established false = true ∧
+    (personalizationNoticeRule ordinary onReformPersonalized).eventAt = (dated 2026 11 20).tick? ∧
+    isOpen (personalizationNoticeRule ordinary { personalized with document := { personalized.document with
+      received := .unknown } }) = true ∧
+    isOpen (personalizationNoticeRule ordinary { personalized with document := { personalized.document with
+      received := .disputed } }) = true ∧
+    (personalizationNoticeRule ordinary { personalized with document := { personalized.document with
+      received := .disputed } }).guard.gaps.any (·.evidence == .disputed) = true := by decide
+
 private def demo (id description : String) (f : Facts) (findings : List (Branch String))
     (issues : List String := []) : PackageCase :=
   ⟨"VI-" ++ id, description, findings, f.context.evaluationMark, [], issues⟩
@@ -624,6 +650,13 @@ def package : Package := {
     demo "AUTOMATISCH-PERSONALISIERTER-ENTWURF" "Der konkrete übermittelte Bedingungsentwurf beruht nachweislich auf automatisierter Verarbeitung personenbezogener Daten. Der Hinweis ist verständlich erteilt."
       ordinary [personalizationNoticeRule ordinary personalized, personalizationNoticeGivenRule ordinary personalized notification,
         privacyDutiesPreservedRule ordinary personalized],
+    demo "PERSONALISIERTER-ENTWURF-VOR-REFORMSTICHTAG" "Der personalisierte Entwurf wurde vor dem 20. November 2026 übermittelt. Der bezeichnete Darlehensvertrag kam später zustande."
+      ordinary [personalizationNoticeRule ordinary beforeReformPersonalized],
+    demo "PERSONALISIERTER-ENTWURF-AM-REFORMSTICHTAG" "Der personalisierte Entwurf wurde am 20. November 2026 tatsächlich an den Darlehensnehmer übermittelt."
+      ordinary [personalizationNoticeRule ordinary onReformPersonalized],
+    demo "ZEITPUNKT-DES-PERSONALISIERTEN-ENTWURFS-STREITIG" "Unterschiedliche Datierungen der Übermittlung lassen offen, ob die neue Informationspflicht bereits galt."
+      ordinary [personalizationNoticeRule ordinary { personalized with document := { personalized.document with
+        received := .disputed } }],
     demo "ALLGEMEINES-VERTRAGSPRODUKT-NICHT-PERSONALISIERT" "Daten wurden verarbeitet, doch der an die Verbraucherin übermittelte Entwurf ist gerade nicht aufgrund dieser Daten personalisiert."
       ordinary [personalizationNoticeRule ordinary { personalized with personalizedForThisBorrower := .no }],
     demo "DATENVERARBEITUNG-AUTOMATISIERT-OFFEN" "Das individualisierte Angebot wurde übermittelt. Die Bezugnahme auf eine automatisierte Verarbeitung personenbezogener Daten ist offen."

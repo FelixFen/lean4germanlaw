@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "id": "assignment-debtor-protection",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AssignmentDebtorProtection",
+  "limits": [
+    "Der Wechsel zum ersten Erwerber wird anhand des konkreten §-398-Pakets für denselben Anspruchsumfang geprüft. Die Schnittstelle für einen anderweitig belegten gesetzlichen Übergang erfasst Rechtsgrund, dieselbe Forderung und Zeitpunkt als getrennte Rechtsbefunde. Die allgemeine entsprechende Anwendung nach § 412 ist ein eigener Anschluss.",
+    "§ 406 prüft die grundsätzliche Befugnis unter den beiden Ausnahmen. Die Kriterien aus § 387 verwenden das tatsächliche Paar zwischen dem Schuldner und dem bisherigen Gläubiger. Sonderfragen aus §§ 390–396, die wirksame Ausübung gegenüber dem neuen Gläubiger und möglicher genauer Erlöschensumfang bleiben gesonderte Befunde.",
+    "Kenntnis betrifft die genau bezeichnete erste Abtretung. Wissen beim Erwerb der Gegenforderung, späterer erstmaliger Kenntniserwerb, Fälligkeit, Rechtshängigkeit und Rechtskraft sind getrennte Zeitpunkte. Bei gleicher Zeitmarke ist ein gesicherter Ablauf eigens zu belegen.",
+    "Anhängigkeit und Rechtshängigkeit stammen aus demselben rechtlich zugeordneten Verfahren. Zeitpunkt der Rechtshängigkeit kann aus der geprüften ZPO ermittelt oder als Rechtsprämisse bereitgestellt werden. Rechtliche Voraussetzungen der konkreten Leistung, des Rechtsgeschäfts, der Rechtskraft und der Dreiwege nach § 408 bleiben ausgewiesene Einzelfallfeststellungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "406",
+      "xmlDocumentId": "BJNR001950896BJNE039902377",
+      "sha256": "9bcc6d4f12f0d811fc18942075e8e2c856e23715d915795d9babdbd6c5e789ad",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.406.1.set-off-against-new-creditor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Schuldner kann eine ihm gegen den bisherigen Gläubiger zustehende Forderung auch dem neuen Gläubiger gegenüber aufrechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Transfer.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.protectedRight",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.setOffRequiresAbsenceOfBothKnowledgeExceptions"
+          ],
+          "caseIds": [
+            "abtretungsschutz-gegenforderung-frueher-faellig",
+            "abtretungsschutz-unkenntnis-bis-faelligkeit"
+          ],
+          "premises": [
+            "Bezugsgegenstand ist genau die Gegenforderung gegen den Altgläubiger sowie dieselbe abgetretene Hauptforderung. Die an der Schnittstelle bezeichneten allgemeinen Aufrechnungsvoraussetzungen sind geprüft."
+          ]
+        },
+        {
+          "id": "bgb.406.1.knowledge-when-counterclaim-acquired",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "es sei denn, dass er bei dem Erwerb der Forderung von der Abtretung Kenntnis hatte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.KnowledgeAt.establishedFor",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.knownAtAcquisition",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.protectedRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.setOffRequiresAbsenceOfBothKnowledgeExceptions"
+          ],
+          "caseIds": [
+            "abtretungsschutz-kenntnis-beim-erwerb",
+            "abtretungsschutz-kenntnisstand-offen"
+          ],
+          "premises": [
+            "Kenntnis gerade von dieser Abtretung ist beim Erwerb der zugeordneten Gegenforderung zu beurteilen. Fehlender Wissensbefund ist offen."
+          ]
+        },
+        {
+          "id": "bgb.406.1.counterclaim-due-after-learning-and-after-assigned-claim",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "oder dass die Forderung erst nach der Erlangung der Kenntnis und später als die abgetretene Forderung fällig geworden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.precedes",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.FirstKnowledge.beforeMaturity",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.laterMaturity",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.SetOffFacts.protectedRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.setOffRequiresAbsenceOfBothKnowledgeExceptions"
+          ],
+          "caseIds": [
+            "abtretungsschutz-gegenforderung-frueher-faellig",
+            "abtretungsschutz-gegenforderung-doppelt-spaeter",
+            "abtretungsschutz-spaetere-kenntnis-ohne-nachweis-fruehester-kenntnis"
+          ],
+          "premises": [
+            "Beide zeitlichen Bedingungen müssen für denselben Gegenanspruch erfüllt sein. Ein nach seiner Fälligkeit belegtes Wissen klärt ohne Beleg der ersten Kenntnis keinen früheren Zeitpunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "407",
+      "xmlDocumentId": "BJNR001950896BJNE040002377",
+      "sha256": "76bba8a8677182e7fe6b17262bed2d26418a6f9cad41d564aec2859316610a92",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.407.1.1.effect-of-performing-to-former-creditor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der neue Gläubiger muss eine Leistung, die der Schuldner nach der Abtretung an den bisherigen Gläubiger bewirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.protectedAgainstAcquirer",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.actionApplicantsAndKnowledgeAreBoundAtTheActualLegalEvent"
+          ],
+          "caseIds": [
+            "abtretungsschutz-leistung-an-altglaeubiger",
+            "abtretungsschutz-leistung-an-falsche-person",
+            "abtretungsschutz-leistung-an-altglaeubiger-bekannt"
+          ],
+          "premises": [
+            "Die dem bisherigen Gläubiger tatsächlich bewirkte Leistung ist der übertragenen Forderung und dem Zeitpunkt nach Übergang zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.407.1.1.effect-of-a-transaction-with-former-creditor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "sowie jedes Rechtsgeschäft, das nach der Abtretung zwischen dem Schuldner und dem bisherigen Gläubiger in Ansehung der Forderung vorgenommen wird, gegen sich gelten lassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.protectedAgainstAcquirer",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.actionApplicantsAndKnowledgeAreBoundAtTheActualLegalEvent"
+          ],
+          "caseIds": [
+            "abtretungsschutz-rechtsgeschaeft-mit-altglaeubiger"
+          ],
+          "premises": [
+            "Das Rechtsgeschäft zwischen Schuldner und bisherigem Gläubiger ist rechtlich auf die konkret übertragene Forderung bezogen."
+          ]
+        },
+        {
+          "id": "bgb.407.1.1.knowledge-at-performance-or-transaction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "es sei denn, dass der Schuldner die Abtretung bei der Leistung oder der Vornahme des Rechtsgeschäfts kennt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.excludedByKnowledge",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.protectedAgainstAcquirer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.actionApplicantsAndKnowledgeAreBoundAtTheActualLegalEvent"
+          ],
+          "caseIds": [
+            "abtretungsschutz-leistung-an-altglaeubiger",
+            "abtretungsschutz-leistung-an-altglaeubiger-bekannt",
+            "abtretungsschutz-rechtsgeschaeft-mit-altglaeubiger"
+          ],
+          "premises": [
+            "Der tatsächliche Wissensstand muss gerade zum festgestellten Leistungs- oder Geschäftszeitpunkt belegt sein."
+          ]
+        },
+        {
+          "id": "bgb.407.2.1.final-judgment-against-former-creditor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist in einem nach der Abtretung zwischen dem Schuldner und dem bisherigen Gläubiger anhängig gewordenen Rechtsstreit ein rechtskräftiges Urteil über die Forderung ergangen, so muss der neue Gläubiger das Urteil gegen sich gelten lassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.filedAfter",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.result",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.protectedAgainstAcquirer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.judgmentRequiresFinalityButUsesKnowledgeWhenProceedingBecamePending"
+          ],
+          "caseIds": [
+            "abtretungsschutz-rechtskraft-nach-unkenntnis-bei-rechtshaengigkeit",
+            "abtretungsschutz-rechtskraft-offen",
+            "abtretungsschutz-anhaengig-vor-gläubigerwechsel",
+            "abtretungsschutz-anhaengigkeit-offen"
+          ],
+          "premises": [
+            "Eintritt der Anhängigkeit, Rechtshängigkeit und spätere Rechtskraft sind eigenständig datiert. Der Urteilsspruch ist genau diesem Anspruch und Verfahrensgegenstand zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.407.2.1.knowledge-when-litigation-pending",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "es sei denn, dass der Schuldner die Abtretung bei dem Eintritt der Rechtshängigkeit gekannt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.excludedByKnowledge",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Action.protectedAgainstAcquirer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.judgmentRequiresFinalityButUsesKnowledgeWhenProceedingBecamePending"
+          ],
+          "caseIds": [
+            "abtretungsschutz-rechtskraft-nach-unkenntnis-bei-rechtshaengigkeit",
+            "abtretungsschutz-kenntnis-erst-zum-urteilstag",
+            "abtretungsschutz-kenntnis-bei-rechtshaengigkeit"
+          ],
+          "premises": [
+            "Der Eintritt der Rechtshängigkeit ist für den Kenntnisausschluss maßgeblich. Eine spätere Kenntnisakte allein ist für diesen Zeitpunkt offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "408",
+      "xmlDocumentId": "BJNR001950896BJNE040102377",
+      "sha256": "4433310fd3b6cfc95f088f71452f29d0c050d1feceb19c3f2d4bc419173d9e8e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.408.1.1.protection-on-subsequent-assignment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Wird eine abgetretene Forderung von dem bisherigen Gläubiger nochmals an einen Dritten abgetreten, so findet, wenn der Schuldner an den Dritten leistet oder wenn zwischen dem Schuldner und dem Dritten ein Rechtsgeschäft vorgenommen oder ein Rechtsstreit anhängig wird, zugunsten des Schuldners die Vorschrift des § 407 dem früheren Erwerber gegenüber entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.protectedAgainstEarlierAcquirer",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.subsequentAssignmentsAndEquivalentActsProtectOnlyAgainstTheEarlierAcquirerInScope"
+          ],
+          "caseIds": [
+            "abtretungsschutz-zweite-abtretung-mit-leistung",
+            "abtretungsschutz-zweite-abtretung-kenntnis",
+            "abtretungsschutz-beteiligter-vorgang-fremd"
+          ],
+          "premises": [
+            "Der spätere Vorgang betrifft dieselbe Forderung und einen anderen Adressaten. Wissen betrifft beim Anlass die erste Abtretung."
+          ]
+        },
+        {
+          "id": "bgb.408.2.1.protection-on-subsequent-court-transfer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Das Gleiche gilt, wenn die bereits abgetretene Forderung durch gerichtlichen Beschluss einem Dritten überwiesen wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterBasis.source",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.protectedAgainstEarlierAcquirer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.subsequentAssignmentsAndEquivalentActsProtectOnlyAgainstTheEarlierAcquirerInScope"
+          ],
+          "caseIds": [
+            "abtretungsschutz-gerichtliche-ueberweisung-mit-leistung"
+          ],
+          "premises": [
+            "Die gerichtliche Überweisung nach der ersten Abtretung ist in ihrem materiellen und prozessualen Anwendungsbereich rechtlich belegt."
+          ]
+        },
+        {
+          "id": "bgb.408.2.1.protection-on-subsequent-acknowledgment-of-legal-transfer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "oder wenn der bisherige Gläubiger dem Dritten gegenüber anerkennt, dass die bereits abgetretene Forderung kraft Gesetzes auf den Dritten übergegangen sei.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterBasis.source",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.scope",
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.LaterAct.protectedAgainstEarlierAcquirer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AssignmentDebtorProtection.Examples.subsequentAssignmentsAndEquivalentActsProtectOnlyAgainstTheEarlierAcquirerInScope"
+          ],
+          "caseIds": [
+            "abtretungsschutz-anerkenntnis-gesetzesuebergang-mit-prozess"
+          ],
+          "premises": [
+            "Der konkrete Anerkenntnistatbestand ist an den bisherigen Gläubiger, dieselbe bereits abgetretene Forderung und den bezeichneten Dritten gebunden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Aufrechnungslage mit der Gegenforderung gegen den bisherigen Gläubiger.",
+          "usedBy": [
+            "bgb.406.1.set-off-against-new-creditor"
+          ],
+          "excerpts": [
+            "Schulden zwei Personen einander Leistungen, die ihrem Gegenstand nach gleichartig sind, so kann jeder Teil seine Forderung gegen die Forderung des anderen Teils aufrechnen, sobald er die ihm gebührende Leistung fordern und die ihm obliegende Leistung bewirken kann."
+          ]
+        },
+        {
+          "paragraph": "398",
+          "xmlDocumentId": "BJNR001950896BJNE039102377",
+          "sha256": "9d1d8b738238a712e6dd7c7e5d2384377ee4e3808f0137171247bfcdda2e8c7e",
+          "pinpoint": "Tatsächlicher anfänglicher Gläubigerwechsel im konkret bezeichneten Umfang.",
+          "usedBy": [
+            "bgb.406.1.set-off-against-new-creditor",
+            "bgb.407.1.1.effect-of-performing-to-former-creditor",
+            "bgb.408.1.1.protection-on-subsequent-assignment"
+          ],
+          "excerpts": [
+            "Eine Forderung kann von dem Gläubiger durch Vertrag mit einem anderen auf diesen übertragen werden (Abtretung). Mit dem Abschluss des Vertrags tritt der neue Gläubiger an die Stelle des bisherigen Gläubigers."
+          ]
+        },
+        {
+          "paragraph": "412",
+          "xmlDocumentId": "BJNR001950896BJNE040502377",
+          "sha256": "7707cfe335653dc04f12b6cf3d5e18de33b3957c448480f481a4f317e0fb3f09",
+          "pinpoint": "Eigenständige Anknüpfung beim gesetzlich belegten Forderungsübergang.",
+          "usedBy": [
+            "bgb.406.1.set-off-against-new-creditor",
+            "bgb.407.1.1.effect-of-performing-to-former-creditor",
+            "bgb.408.1.1.protection-on-subsequent-assignment"
+          ],
+          "excerpts": [
+            "Auf die Übertragung einer Forderung kraft Gesetzes finden die Vorschriften der §§ 399 bis 404, 406 bis 410 entsprechende Anwendung."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "GiI nennt die Bekanntmachung vom 5.12.2005, BGBl. I S. 3202. Die Einzelverkündung von § 292 Satz 1 ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "253",
+          "xmlDocumentId": "BJNR005330950BJNE030005125",
+          "sha256": "e2dd50a5baca5a4991135cdcd75f55e269c44b76d9ae4472824364728ab5db79",
+          "pinpoint": "Klageerhebung und Zuordnung der beim Gericht anhängigen Rechtsfrage.",
+          "usedBy": [
+            "bgb.407.2.1.final-judgment-against-former-creditor",
+            "bgb.408.1.1.protection-on-subsequent-assignment"
+          ],
+          "excerpts": [
+            "(1) Die Erhebung der Klage erfolgt durch Zustellung eines Schriftsatzes (Klageschrift).(2) Die Klageschrift muss enthalten: 1.die Bezeichnung der Parteien und des Gerichts;2.die bestimmte Angabe des Gegenstandes und des Grundes des erhobenen Anspruchs, sowie einen bestimmten Antrag.(3) Die Klageschrift soll ferner enthalten:1.die Angabe, ob der Klageerhebung der Versuch einer Mediation oder eines anderen Verfahrens der außergerichtlichen Konfliktbeilegung vorausgegangen ist, sowie eine Äußerung dazu, ob einem solchen Verfahren Gründe entgegenstehen;2.die Angabe des Wertes des Streitgegenstandes, wenn hiervon die Zuständigkeit des Gerichts abhängt und der Streitgegenstand nicht in einer bestimmten Geldsumme besteht;3.eine Äußerung dazu, ob einer Entscheidung der Sache durch den Einzelrichter Gründe entgegenstehen;4.eine Äußerung dazu, ob gegen die Durchführung einer Videoverhandlung (§ 128a) Bedenken bestehen.(4) Außerdem sind die allgemeinen Vorschriften über die vorbereitenden Schriftsätze auch auf die Klageschrift anzuwenden.(5) Die Klageschrift sowie sonstige Anträge und Erklärungen einer Partei, die zugestellt werden sollen, sind bei dem Gericht schriftlich unter Beifügung der für ihre Zustellung oder Mitteilung erforderlichen Zahl von Abschriften einzureichen. Einer Beifügung von Abschriften bedarf es nicht, soweit die Klageschrift elektronisch eingereicht wird."
+          ]
+        },
+        {
+          "paragraph": "261",
+          "xmlDocumentId": "BJNR005330950BJNE030803301",
+          "sha256": "65655127dc100339c61e55e2eeaf840c98ed8bd630249bd56f97f7eb29e80ddd",
+          "pinpoint": "Eintritt der Rechtshängigkeit als gesonderter Kenntniszeitpunkt.",
+          "usedBy": [
+            "bgb.407.2.1.knowledge-when-litigation-pending",
+            "bgb.408.1.1.protection-on-subsequent-assignment"
+          ],
+          "excerpts": [
+            "(1) Durch die Erhebung der Klage wird die Rechtshängigkeit der Streitsache begründet.(2) Die Rechtshängigkeit eines erst im Laufe des Prozesses erhobenen Anspruchs tritt mit dem Zeitpunkt ein, in dem der Anspruch in der mündlichen Verhandlung geltend gemacht oder ein den Erfordernissen des § 253 Abs. 2 Nr. 2 entsprechender Schriftsatz zugestellt wird.(3) Die Rechtshängigkeit hat folgende Wirkungen: 1.während der Dauer der Rechtshängigkeit kann die Streitsache von keiner Partei anderweitig anhängig gemacht werden; 2.die Zuständigkeit des Prozessgerichts wird durch eine Veränderung der sie begründenden Umstände nicht berührt."
+          ]
+        },
+        {
+          "paragraph": "705",
+          "xmlDocumentId": "BJNR005330950BJNE089703301",
+          "sha256": "e0a59bc2eb99505c0543fbc1280158843eef4c0bfc9956ee8cdc09498893d0a6",
+          "pinpoint": "Rechtskraft des der Forderung zugeordneten Urteils.",
+          "usedBy": [
+            "bgb.407.2.1.final-judgment-against-former-creditor"
+          ],
+          "excerpts": [
+            "Die Rechtskraft der Urteile tritt vor Ablauf der für die Einlegung des zulässigen Rechtsmittels oder des zulässigen Einspruchs bestimmten Frist nicht ein. Der Eintritt der Rechtskraft wird durch rechtzeitige Einlegung des Rechtsmittels oder des Einspruchs gehemmt."
+          ]
+        }
+      ]
+    }
+  ]
+}

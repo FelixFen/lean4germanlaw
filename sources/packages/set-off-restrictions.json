@@ -1,0 +1,444 @@
+{
+  "schemaVersion": 1,
+  "id": "set-off-restrictions",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SetOffRestrictions",
+  "limits": [
+    "Die Prüfung bindet Sperren an das konkrete Forderungspaar, den rechtlich festgestellten Zeitpunkt und den vollständigen oder bezifferten Ausschnitt. Die Moduleingabe kann nach Zuordnungsprüfung eine aktuelle oder getrennte historische Aufrechnungslage ergänzen.",
+    "§ 391 Abs. 2 beurteilt die auf die Hauptleistung bezogene feste Orts- und Zeitvereinbarung. Weiter reichende vertragliche Verbote, ausländische Leistungslagen und Auslegung bleiben rechtlich bezeugte Eingaben. Schadenshöhe und konkurrierende Anspruchsgrundlagen sind eigenständig.",
+    "§ 392 kennt rechtlich beurteilte Beschlagnahme einschließlich Zeit und Umfang. Vollstreckungsvorgänge, Drittwirkung und Übertragungsfragen bleiben verfahrensrechtlich zu belegen.",
+    "§ 393 verlangt den deliktischen Rechtsgrund und Vorsatz im geprüften Umfang. § 394 berechnet keinen ZPO-Pfändungsfreibetrag, klassifiziert keine Versorgung selbständig und prüft keine allgemeinen sozialrechtlichen Aufrechnungsregeln. § 395 verlangt die konkreten Kassenidentitäten als rechtliche Einordnung."
+  ],
+  "sections": [
+    {
+      "paragraph": "391",
+      "xmlDocumentId": "BJNR001950896BJNE038402377",
+      "sha256": "d498142e8a7f7dadc649dc5733f94bbb446dfc161ac37fec852815a643905f0a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.391.1.1.different-places-alone-do-not-bar-setoff",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Aufrechnung wird nicht dadurch ausgeschlossen, dass für die Forderungen verschiedene Leistungs- oder Ablieferungsorte bestehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.PlaceReview.differentLegalPerformancePlaces",
+            "GermanLegalLean.BGB.SetOffRestrictions.PlaceReview.different",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.clearance",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.distinctPlacesClearThisRuleUnlessBothFixedTermsAndDoubtAreEstablished"
+          ],
+          "caseIds": [
+            "sor-places-differ",
+            "sor-only-delivery-places-differ"
+          ],
+          "premises": [
+            "Leistungs- und Ablieferungsorte sind rechtlich für beide Forderungen und genau den maßgeblichen Zeitpunkt bestimmt. Die Folge betrifft nur das Fehlen dieser Sperre. Andere Voraussetzungen und Verbote der Aufrechnung werden eigenständig geprüft."
+          ]
+        },
+        {
+          "id": "bgb.391.1.2.compensation-for-loss-caused-by-missing-place-performance",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der aufrechnende Teil hat jedoch den Schaden zu ersetzen, den der andere Teil dadurch erleidet, dass er infolge der Aufrechnung die Leistung nicht an dem bestimmten Orte erhält oder bewirken kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.PlaceLoss.applies",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.applyTo",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.compensationNeedsActualOffsetAndLossFromTheMissedPlace"
+          ],
+          "caseIds": [
+            "sor-actual-place-loss",
+            "sor-earlier-loss",
+            "sor-no-place-causation"
+          ],
+          "premises": [
+            "Tatsächliche Aufrechnung, abweichender Leistungs- oder Ablieferungsort, Unmöglichkeit von Empfang oder Bewirkung dort und konkreter kausaler Schaden des anderen Teils sind gesondert belegt. Das Paket berechnet keinen Ersatzbetrag."
+          ]
+        },
+        {
+          "id": "bgb.391.2.1.presumed-exclusion-for-particular-time-and-place",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist vereinbart, dass die Leistung zu einer bestimmten Zeit an einem bestimmten Orte erfolgen soll, so ist im Zweifel anzunehmen, dass die Aufrechnung einer Forderung, für die ein anderer Leistungsort besteht, ausgeschlossen sein soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Appointment.presumedBan",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.appointedPlaceBars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.clearance",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.distinctPlacesClearThisRuleUnlessBothFixedTermsAndDoubtAreEstablished",
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.foreignTimingDoesNotDisproveAProperlyBoundAppointmentOrSeizure"
+          ],
+          "caseIds": [
+            "sor-fixed-time-place-silent",
+            "sor-fixed-but-explicitly-permitted",
+            "sor-only-time-place-not-both",
+            "sor-fixed-time-still-open",
+            "sor-places-from-another-pair"
+          ],
+          "premises": [
+            "Die geprüfte Orts- und Zeitvereinbarung betrifft im Modell die vom anderen Teil geschützte Hauptleistung. Bestimmter Ort und bestimmte Zeit werden gesondert erfasst. Eine Auslegungsfrage bleibt nur dann ein gesetzlicher Zweifelsfall, wenn sie nach der konkreten Vertragsauslegung entsprechend bezeugt ist."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "392",
+      "xmlDocumentId": "BJNR001950896BJNE038502377",
+      "sha256": "f950794a6daa49714cf4fff4b1e12dcb0075a24d13ab2c764e1e98c5f1aacd73",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.392.1.acquisition-after-seizure-of-passive-claim",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch die Beschlagnahme einer Forderung wird die Aufrechnung einer dem Schuldner gegen den Gläubiger zustehenden Forderung nur dann ausgeschlossen, wenn der Schuldner seine Forderung nach der Beschlagnahme erworben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Seizure.bound",
+            "GermanLegalLean.BGB.SetOffRestrictions.Seizure.laterAcquisition",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.lateAcquisitionBars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.seizureHasTwoIndependentAndStrictChronologicalPaths",
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.foreignTimingDoesNotDisproveAProperlyBoundAppointmentOrSeizure"
+          ],
+          "caseIds": [
+            "sor-seizure-later-acquisition",
+            "sor-seizure-after-exercise",
+            "sor-seizure-active-facts-from-another-pair"
+          ],
+          "premises": [
+            "Die wirksame Beschlagnahme gerade der passiven Forderung samt Reichweite ist rechtlich bezeugt. Ein bezogen darauf späterer Erwerb der Gegenforderung reicht für diesen Zweig unabhängig von den Fälligkeitsterminen."
+          ]
+        },
+        {
+          "id": "bgb.392.1.active-maturity-after-seizure-and-passive-maturity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wenn seine Forderung erst nach der Beschlagnahme und später als die in Beschlag genommene Forderung fällig geworden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Seizure.bound",
+            "GermanLegalLean.BGB.SetOffRestrictions.Seizure.laterMaturity",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.lateMaturityBars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.seizureHasTwoIndependentAndStrictChronologicalPaths",
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.foreignTimingDoesNotDisproveAProperlyBoundAppointmentOrSeizure"
+          ],
+          "caseIds": [
+            "sor-seizure-active-matures-later",
+            "sor-seizure-same-maturity",
+            "sor-seizure-passive-maturity-missing",
+            "sor-seizure-active-facts-from-another-pair"
+          ],
+          "premises": [
+            "Der rechtlich bestimmte Fälligkeitstermin der Gegenforderung muss nach der Beschlagnahme sowie nach dem Fälligkeitstermin der Hauptforderung liegen. Gleiche Marken stehen für rechtlich gleiche Zeitpunkte."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "393",
+      "xmlDocumentId": "BJNR001950896BJNE038602377",
+      "sha256": "6381ece0d3f4178386b1cd952f8a64dfe1088bb24d583d78fe6b6ca54ccbbd6e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.393.1.passive-claim-from-intentional-tort",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegen eine Forderung aus einer vorsätzlich begangenen unerlaubten Handlung ist die Aufrechnung nicht zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.TortReview.bars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.bars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.intentionalTortGuardReadsThePassiveClaimAndTheSpecifiedExtent"
+          ],
+          "caseIds": [
+            "sor-intentional-passive",
+            "sor-negligent-passive",
+            "sor-intentional-only-on-other-side"
+          ],
+          "premises": [
+            "Der deliktische Rechtsgrund und Vorsatz sind für den rechtlich abgegrenzten Umfang der Hauptforderung bezeugt. Ein Rechtsgrund allein auf der Seite der Gegenforderung wird nicht übertragen. Das Deliktsrecht wird hier nicht materiell geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "394",
+      "xmlDocumentId": "BJNR001950896BJNE038702377",
+      "sha256": "41c24fe678b174ac539748e40f6f1a13e459a456539011e364d4689272aba955",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.394.1.unattachable-scope-of-passive-claim",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit eine Forderung der Pfändung nicht unterworfen ist, findet die Aufrechnung gegen die Forderung nicht statt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.AttachmentReview.unattachable",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.attachabilityBars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.matchesExtent",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.applyTo",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.contributionExceptionIsLimitedToTheCorrectBenefitsAndClaimScope",
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.certificateAdapterKeepsDifferentAmountsAndLaterDocketsOpen"
+          ],
+          "caseIds": [
+            "sor-unattachable-part",
+            "sor-benefit-other-counterclaim",
+            "sor-contribution-exception",
+            "sor-fund-payment-open"
+          ],
+          "premises": [
+            "Pfändungsschutz ist in genauer Höhe für die konkrete Hauptforderung als rechtliche Prämisse festgestellt. Die Ausnahme für einen Kassenbeitrag kommt in Betracht. Eine Entscheidung zu einem Teilbetrag entscheidet die Pfändbarkeit des übrigen Anspruchs nicht."
+          ]
+        },
+        {
+          "id": "bgb.394.2.contribution-exception-for-qualifying-fund-benefits",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gegen die aus Kranken-, Hilfs- oder Sterbekassen, insbesondere aus Knappschaftskassen und Kassen der Knappschaftsvereine, zu beziehenden Hebungen können jedoch geschuldete Beiträge aufgerechnet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.FundKind.qualifies",
+            "GermanLegalLean.BGB.SetOffRestrictions.AttachmentReview.exception",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.attachabilityBars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.contributionExceptionIsLimitedToTheCorrectBenefitsAndClaimScope"
+          ],
+          "caseIds": [
+            "sor-contribution-exception",
+            "sor-benefit-other-counterclaim",
+            "sor-fund-payment-open"
+          ],
+          "premises": [
+            "Kassenkategorie, konkrete Hebung und geschuldete zugehörige Beitragsforderung sind eigenständig bezeugt. Der Ausnahmepfad hebt nur die Sperre des § 394 Satz 1 auf."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "395",
+      "xmlDocumentId": "BJNR001950896BJNE038803377",
+      "sha256": "d6b5836666e229f602943cee1610a9b30b3d018d11c5d28ea27441178350ee25",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.395.1.same-treasury-for-listed-public-creditor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gegen eine Forderung des Bundes oder eines Landes sowie gegen eine Forderung einer Gemeinde oder eines anderen Kommunalverbands ist die Aufrechnung nur zulässig, wenn die Leistung an dieselbe Kasse zu erfolgen hat, aus der die Forderung des Aufrechnenden zu berichtigen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SetOffRestrictions.PublicCreditor.enumerated",
+            "GermanLegalLean.BGB.SetOffRestrictions.TreasuryReview.applicable",
+            "GermanLegalLean.BGB.SetOffRestrictions.TreasuryReview.sameTreasury",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.treasuryBars",
+            "GermanLegalLean.BGB.SetOffRestrictions.Review.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SetOffRestrictions.Examples.listedPublicCreditorsRequireLegallyIdenticalTreasuries"
+          ],
+          "caseIds": [
+            "sor-same-municipal-treasury",
+            "sor-different-municipal-treasuries",
+            "sor-public-cash-office-open"
+          ],
+          "premises": [
+            "Der Gläubiger der Hauptforderung ist konkret als Bund, Land, Gemeinde oder anderer Kommunalverband zugeordnet. Kassenidentität bezieht sich auf rechtliche Zuständigkeit für den Empfang der Hauptleistung und die Berichtigung der Gegenforderung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anwendungszeitpunkte der konkreten Ansprüche und ihrer Querverbindungen sind rechtlich bezeugt.",
+      "promulgationEvidence": "Verkündungsnachweise für die gepinnte Sammlung stehen im Hauptquellenmanifest.",
+      "sections": [
+        {
+          "paragraph": "269",
+          "xmlDocumentId": "BJNR001950896BJNE026202377",
+          "sha256": "c7edf0b3448e78d1e9e3378a97b58490f6d84bd9e00e87a004aaa6320758a67d",
+          "pinpoint": "Rechtlicher Leistungsort und gesonderte Prüfung von Versendungskosten.",
+          "usedBy": [
+            "bgb.391.1.1.different-places-alone-do-not-bar-setoff",
+            "bgb.391.2.1.presumed-exclusion-for-particular-time-and-place"
+          ]
+        },
+        {
+          "paragraph": "270",
+          "xmlDocumentId": "BJNR001950896BJNE026302377",
+          "sha256": "20c31985c049f235d05f871b8e55efe8c8bfb3ee442a4441b19dbb0098102ebf",
+          "pinpoint": "Übermittlung von Geld und Fortbestand der eigenständigen Regeln über den Leistungsort.",
+          "usedBy": [
+            "bgb.391.1.1.different-places-alone-do-not-bar-setoff"
+          ]
+        },
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Gegenseitige forderbare und bewirkbare Leistung unter Aufnahme der konkreten Aufrechnungssperren.",
+          "usedBy": [
+            "bgb.391.1.1.different-places-alone-do-not-bar-setoff",
+            "bgb.395.1.same-treasury-for-listed-public-creditor"
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Tatsächliches Erlöschen für die nachgelagerte Prüfung des Schadens wegen fehlender Ortsleistung.",
+          "usedBy": [
+            "bgb.391.1.2.compensation-for-loss-caused-by-missing-place-performance"
+          ]
+        },
+        {
+          "paragraph": "823",
+          "xmlDocumentId": "BJNR001950896BJNE085202377",
+          "sha256": "fb9acbbf8f807f3c6d4a1774e46f0e4d294a257109555b716078680c5991581b",
+          "pinpoint": "Deliktischer Anspruchsgrund und Qualifikation der Tat werden für die geprüfte Hauptforderung getrennt bezeugt.",
+          "usedBy": [
+            "bgb.393.1.passive-claim-from-intentional-tort"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zustellung, Reichweite der Beschlagnahme und Pfändbarkeit werden nach dem auf die konkrete Forderung im bezeugten Zeitraum anwendbaren Recht festgestellt. Die Höhe von Pfändungsfreigrenzen ist hier nicht berechnet.",
+      "promulgationEvidence": "Anbieter nennt die Bekanntmachung vom 5.12.2005, BGBl. I S. 3202, und die letzte Änderung durch Art. 3 G vom 20.5.2026, BGBl. 2026 I Nr. 152. Einzelverkündung der hier zitierten Vollstreckungsvorschriften noch nicht untersucht.",
+      "sections": [
+        {
+          "paragraph": "829",
+          "xmlDocumentId": "BJNR005330950BJNE103310126",
+          "sha256": "4420b5380f048ebd11cf198371a72bd03e7c9866d94722d791d1109945676426",
+          "pinpoint": "Abs. 3: Zustellung an den Drittschuldner für die rechtliche Bewirkung der Forderungspfändung.",
+          "usedBy": [
+            "bgb.392.1.acquisition-after-seizure-of-passive-claim",
+            "bgb.392.1.active-maturity-after-seizure-and-passive-maturity"
+          ]
+        },
+        {
+          "paragraph": "850",
+          "xmlDocumentId": "BJNR005330950BJNE105702301",
+          "sha256": "86d93b08ab795e41235da0a7a56ad755b6ff7bfedcd302174d22e8fe25acb010",
+          "pinpoint": "Abs. 1: Eingrenzung des pfändbaren Arbeitseinkommens durch §§ 850a bis 850i.",
+          "usedBy": [
+            "bgb.394.1.unattachable-scope-of-passive-claim"
+          ]
+        },
+        {
+          "paragraph": "850a",
+          "xmlDocumentId": "BJNR005330950BJNE105807125",
+          "sha256": "cb0534b97a994ca9f5becb34c10880903e73a61b6659f9f2404742497c958cea",
+          "pinpoint": "Unpfändbare Bezüge und jeweilige gesetzliche Grenzen.",
+          "usedBy": [
+            "bgb.394.1.unattachable-scope-of-passive-claim"
+          ]
+        },
+        {
+          "paragraph": "850b",
+          "xmlDocumentId": "BJNR005330950BJNE105906125",
+          "sha256": "961fca0709ca90d13d255b508592892ef1d1532d5c2ea305124dfa76684ace5a",
+          "pinpoint": "Bedingt pfändbare Bezüge und mögliche gerichtliche Abweichungen für die konkrete Forderung.",
+          "usedBy": [
+            "bgb.394.1.unattachable-scope-of-passive-claim"
+          ]
+        },
+        {
+          "paragraph": "850c",
+          "xmlDocumentId": "BJNR005330950BJNE106011125",
+          "sha256": "c3658d6b625ad5378dcca52b0de8e46330c83fc6bdb549433a6a4d21c4a9a975",
+          "pinpoint": "Abs. 1 und 4: Betragsgrenzen und Änderungsverfahren. Eine Bezifferung in Beispielakten stammt aus deren fiktiver Fallannahme.",
+          "usedBy": [
+            "bgb.394.1.unattachable-scope-of-passive-claim"
+          ]
+        },
+        {
+          "paragraph": "851",
+          "xmlDocumentId": "BJNR005330950BJNE106802301",
+          "sha256": "dadab91a5a93543deb73bce88a2af179399bcad43c8a9ef68c9d33082d60748e",
+          "pinpoint": "Forderungspfändung im Rahmen der Übertragbarkeit und Rückausnahme.",
+          "usedBy": [
+            "bgb.394.1.unattachable-scope-of-passive-claim"
+          ]
+        },
+        {
+          "paragraph": "899",
+          "xmlDocumentId": "BJNR005330950BJNE112104125",
+          "sha256": "835e2c23106684685a4af0afc1e0ea443b0271bb922f05fb133485b65e4d508d",
+          "pinpoint": "Schutz des konkreten Guthabens auf einem Pfändungsschutzkonto innerhalb des maßgeblichen Zeitraums.",
+          "usedBy": [
+            "bgb.394.1.unattachable-scope-of-passive-claim"
+          ]
+        }
+      ]
+    }
+  ]
+}
