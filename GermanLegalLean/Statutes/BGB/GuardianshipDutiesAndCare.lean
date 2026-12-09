@@ -817,18 +817,47 @@ structure ApprovalHistory where
   adulthood : MatterAct := {}
   adultApproval : MatterAct := {}
   adultApprovesFormerMatterEffectively : Evidence := .unknown
+  scopeAtUnderlyingAct : Option MatterScope := none
+  scopeAtGrant : Option MatterScope := none
+  ownApprovalOfFormerRelocationAvailable : Evidence := .unknown
   deriving Repr
 
 private def approvalReviewCase (f : ApprovalHistory) : WardCase :=
   { f.approval.care.scope.office.case with asOf := f.asOf }
 
-def correspondingApprovalProcedure (f : ApprovalHistory) : Guard :=
-  .all [familyCourtApprovalRequired f.approval,
-    fact correspondingApprovalId "Verfahrensweg für den konkreten Genehmigungsgegenstand ist bestimmt"
-      (match f.regime with | .unknown => .unknown | .disputed => .disputed | _ => .yes),
+def personalCareApprovalProcedureMatchesSubject (f : ApprovalHistory) : Guard :=
+  let source := correspondingApprovalId
+  let judged (isAppropriate : Bool) : Guard :=
+    .check "Der festgestellte Verfahrensweg gehört zum Vertragsabschluss oder zum tatsächlichen Aufenthaltswechsel nach § 1795 Absatz 2" isAppropriate
+  match f.approval.subject, f.regime with
+  | .disputed, _ | _, .disputed => fact source "Gegenstand oder Verfahrensart der Genehmigung ist streitig" .disputed
+  | .unknown, _ | _, .unknown => fact source "Gegenstand und Verfahrensart der Genehmigung sind bestimmt" .unknown
+  | .apprenticeship _, .courtStatementToGuardian | .apprenticeship _, .subsequentContract
+  | .serviceOrEmployment _ _, .courtStatementToGuardian | .serviceOrEmployment _ _, .subsequentContract
+  | .residenceAbroad _, .authorizationOfResidenceMove => judged true
+  | _, _ => judged false
+
+private def personalCareProcedureRequirements (f : ApprovalHistory) : Guard :=
+  .all [personalCareApprovalProcedureMatchesSubject f,
     fact correspondingApprovalId
-      "Rechtlich maßgebliche Voraussetzungen nach §§ 1855 bis 1856 Absatz 2, §§ 1857 und 1858 sind für den gewählten Weg festgestellt"
+      "Rechtlich maßgebliche Voraussetzungen des dem konkreten Gegenstand zugeordneten Genehmigungsverfahrens sind festgestellt"
       f.correspondingProcedureSatisfied]
+
+def correspondingApprovalProcedure (f : ApprovalHistory) : Guard :=
+  .all [familyCourtApprovalRequired f.approval, personalCareProcedureRequirements f]
+
+private def requiredInHistoricalCare (f : ApprovalHistory) (historical : Option MatterScope)
+    (event : MatterAct) (source : String) : Guard :=
+  let original := f.approval.care.scope
+  let label := "Amt und Personensorge sind mit demselben Mündel, Amtsträger, Antrag, Sorgegegenstand und Ereigniszeitpunkt verbunden"
+  match historical, event.act.event.time with
+  | some past, some t =>
+    if past.office.case.asOf == t && past.office.holder.id == original.office.holder.id &&
+        past.office.holder.kind == original.office.holder.kind && past.matter == original.matter &&
+        (sameWardCase original.office.case past.office.case).established then
+      familyCourtApprovalRequired { f.approval with care := { f.approval.care with scope := past } }
+    else fact source label .unknown
+  | _, _ => fact source label .unknown
 
 private def grantBeforeMajority (f : ApprovalHistory) : Guard :=
   let c := approvalReviewCase f
@@ -846,26 +875,46 @@ private def grantBeforeMajority (f : ApprovalHistory) : Guard :=
 def effectiveFamilyCourtApproval (f : ApprovalHistory) : Guard :=
   let c := approvalReviewCase f
   let guardian := f.approval.care.scope.office.holder.id
-  .all [familyCourtApprovalRequired f.approval,
-    correspondingApprovalProcedure f, grantBeforeMajority f,
+  .all [personalCareProcedureRequirements f, grantBeforeMajority f,
     f.grant.by c guardian f.approval.requestId correspondingApprovalId
       "Rechtlich wirksame gerichtliche Genehmigung erfasst genau den bezeichneten Gegenstand und Adressaten",
+    requiredInHistoricalCare f f.scopeAtGrant f.grant correspondingApprovalId,
     match f.regime with
-    | .subsequentContract | .unilateralToCourtOrAuthority =>
-      .all [f.underlyingAct.by c guardian f.approval.requestId correspondingApprovalId "Zugeordneter Vorgang ging der nachträglichen Genehmigung voraus",
+    | .subsequentContract =>
+      .all [f.underlyingAct.by c guardian f.approval.requestId correspondingApprovalId "Zugeordneter Vertrag ging der nachträglichen Genehmigung voraus",
+        requiredInHistoricalCare f f.scopeAtUnderlyingAct f.underlyingAct correspondingApprovalId,
         chronological f.underlyingAct.act.event f.grant.act.event correspondingApprovalId "Nachträglichkeit ist zeitlich belegt"]
-    | .unilateralToOther =>
-      .all [f.underlyingAct.by c guardian f.approval.requestId correspondingApprovalId "Die zugeordnete einseitige Erklärung ist erfolgt",
-        chronological f.grant.act.event f.underlyingAct.act.event correspondingApprovalId "Wirksame gerichtliche Genehmigung lag vor dem einseitigen Geschäft vor"]
+    | .courtStatementToGuardian =>
+      match f.underlyingAct.act.event.time with
+      | some _ =>
+        .all [f.underlyingAct.by c guardian f.approval.requestId correspondingApprovalId
+            "Der Vertrag gehört zur bezeichneten vorherigen Genehmigung",
+          chronological f.grant.act.event f.underlyingAct.act.event correspondingApprovalId
+            "Als vorherige Genehmigung geprüfte gerichtliche Erklärung lag vor dem zugeordneten Vertrag"]
+      | none => .top
     | _ => .top]
+
+def adultApprovalHasPersonalCareProcedure (f : ApprovalHistory) : Guard :=
+  .all [personalCareApprovalProcedureMatchesSubject f,
+    match f.regime with
+    | .subsequentContract => .top
+    | .authorizationOfResidenceMove => fact adultApprovalId
+        "Die entsprechende Ersetzung ist für diesen tatsächlich früher vollzogenen Aufenthaltswechsel rechtlich vorgesehen"
+        f.ownApprovalOfFormerRelocationAvailable
+    | .courtStatementToGuardian => fact adultApprovalId
+        "Für das konkrete frühere Vertragsgeschäft ist ein nachträglicher Genehmigungsweg geklärt" .unknown
+    | .unknown => fact adultApprovalId "Zulässiger Weg der eigenen Genehmigung ist geklärt" .unknown
+    | .disputed => fact adultApprovalId "Zulässigkeit des Wegs der eigenen Genehmigung ist streitig" .disputed
+    | _ => .bottom]
 
 def ownAdultApprovalSubstitutesForCourt (f : ApprovalHistory) : Guard :=
   let c := approvalReviewCase f
   let guardian := f.approval.care.scope.office.holder.id
-  .all [familyCourtApprovalRequired f.approval,
+  .all [adultApprovalHasPersonalCareProcedure f,
     f.adulthood.by c c.ward c.ward adultApprovalId "Der bezeichnete frühere Mündel ist jetzt volljährig",
     f.underlyingAct.by c guardian f.approval.requestId adultApprovalId
       "Der frühere genehmigungsbedürftige Vorgang ist dem damaligen Vormund zugeordnet",
+    requiredInHistoricalCare f f.scopeAtUnderlyingAct f.underlyingAct adultApprovalId,
     chronological f.underlyingAct.act.event f.adulthood.act.event adultApprovalId
       "Genehmigungsbedürftiger Vorgang ging dem Eintritt der Volljährigkeit voraus",
     f.adultApproval.by c c.ward f.approval.requestId adultApprovalId
@@ -1226,15 +1275,56 @@ private def protectiveReferral : CareReference := ⟨ordinaryMatter, .temporaryS
 private def apprenticeship : ApprovalFacts :=
   ⟨personalCare, "Vertrag A", .apprenticeship .longer, .yes, .no⟩
 
+private def personalMatterAt (t : Tick) (continued : Evidence := .yes) : MatterScope :=
+  { ordinaryMatter with office := { officeAt office t with stillInOffice := continued } }
+
 private def approvalHistory : ApprovalHistory := {
   approval := apprenticeship, asOf := 60, regime := .subsequentContract, underlyingAct := act "V" "Vertrag A" 33,
   grant := act "V" "Vertrag A" 44, correspondingProcedureSatisfied := .yes,
-  adulthood := act "K" "K" 51, adultApproval := noAct "K" "Vertrag A", adultApprovesFormerMatterEffectively := .no }
+  adulthood := act "K" "K" 51, adultApproval := noAct "K" "Vertrag A", adultApprovesFormerMatterEffectively := .no,
+  scopeAtUnderlyingAct := some (personalMatterAt 33), scopeAtGrant := some (personalMatterAt 44) }
 
 private def adultApproves : ApprovalHistory := {
   approvalHistory with
-  grant := noAct "V" "Vertrag A", correspondingProcedureSatisfied := .unknown,
+  grant := noAct "V" "Vertrag A", correspondingProcedureSatisfied := .unknown, scopeAtGrant := none,
   adultApproval := act "K" "Vertrag A" 54, adultApprovesFormerMatterEffectively := .yes }
+
+private def beforeOfficeContract : ApprovalHistory :=
+  { adultApproves with
+    underlyingAct := act "V" "Vertrag A" 5
+    scopeAtUnderlyingAct := some (personalMatterAt 5 .no) }
+
+private def declarationInsteadOfContract : ApprovalHistory :=
+  { adultApproves with regime := .unilateralToOther, correspondingProcedureSatisfied := .yes }
+
+private def priorContractApproval : ApprovalHistory :=
+  { approvalHistory with
+    regime := .courtStatementToGuardian
+    grant := act "V" "Vertrag A" 29
+    scopeAtGrant := some (personalMatterAt 29) }
+
+private def relocationsApproval : ApprovalHistory :=
+  let whereTo := "Gewöhnlicher Aufenthaltswechsel W"
+  let matterAt (t : Tick) : MatterScope := { personalMatterAt t with matter := whereTo }
+  { adultApproves with
+    approval := ⟨{ personalCare with scope := matterAt ward.asOf }, whereTo, .residenceAbroad .yes, .yes, .no⟩
+    regime := .authorizationOfResidenceMove
+    underlyingAct := act "V" whereTo 35
+    scopeAtUnderlyingAct := some (matterAt 35)
+    grant := noAct "V" whereTo
+    adultApproval := act "K" whereTo 54 }
+
+private def scheduledRelocation : ApprovalHistory :=
+  let t := relocationsApproval.approval.requestId
+  let scope := relocationsApproval.approval.care.scope
+  { relocationsApproval with
+    underlyingAct := noAct "V" t
+    scopeAtUnderlyingAct := none
+    grant := act "V" t 44
+    scopeAtGrant := some { scope with office := officeAt office 44 }
+    correspondingProcedureSatisfied := .yes
+    adultApproval := noAct "K" t
+    adultApprovesFormerMatterEffectively := .no }
 
 private def yes (g : Guard) : Prop := g.established true = true
 private def no (g : Guard) : Prop := g.established false = true
@@ -1352,6 +1442,25 @@ theorem application_of_rules_effective_court_approval_and_adult_approval_are_dif
     no (ownAdultApprovalSubstitutesForCourt { adultApproves with adultApproval := act "K" "Vertrag B" 54 }) ∧
     openBy (ownAdultApprovalSubstitutesForCourt { adultApproves with adultApproval := act "K" "Vertrag A" 51 }) ∧
     openBy (ownAdultApprovalSubstitutesForCourt { adultApproves with underlyingAct := act "V" "Vertrag A" 53 }) := by decide
+
+theorem personal_care_approval_binds_underlying_contract_and_grant_to_historical_care :
+    yes (effectiveFamilyCourtApproval priorContractApproval) ∧
+    openBy (effectiveFamilyCourtApproval { approvalHistory with scopeAtGrant := none }) ∧
+    openBy (effectiveFamilyCourtApproval { approvalHistory with scopeAtUnderlyingAct := none }) ∧
+    no (ownAdultApprovalSubstitutesForCourt beforeOfficeContract) ∧
+    openBy (ownAdultApprovalSubstitutesForCourt { adultApproves with scopeAtUnderlyingAct := some (personalMatterAt 34) }) ∧
+    yes (ownAdultApprovalSubstitutesForCourt { adultApproves with approval := {
+      apprenticeship with care := { personalCare with scope := personalMatterAt 60 .no } } }) := by decide
+
+theorem personal_care_approval_distinguishes_contract_declaration_and_actual_relocation :
+    no (correspondingApprovalProcedure declarationInsteadOfContract) ∧
+    no (ownAdultApprovalSubstitutesForCourt declarationInsteadOfContract) ∧
+    yes (effectiveFamilyCourtApproval scheduledRelocation) ∧
+    no (personalCareApprovalProcedureMatchesSubject { relocationsApproval with regime := .subsequentContract }) ∧
+    no (ownAdultApprovalSubstitutesForCourt { relocationsApproval with regime := .subsequentContract }) ∧
+    openBy (ownAdultApprovalSubstitutesForCourt relocationsApproval) ∧
+    no (ownAdultApprovalSubstitutesForCourt { relocationsApproval with ownApprovalOfFormerRelocationAvailable := .no }) ∧
+    yes (ownAdultApprovalSubstitutesForCourt { relocationsApproval with ownApprovalOfFormerRelocationAvailable := .yes }) := by decide
 
 private def demo (id description : String) (asOf : Tick) (findings : List (Branch String)) : PackageCase :=
   { id := "VORMUNDAMT-" ++ id, description, findings, asOf := some asOf }
@@ -1481,10 +1590,11 @@ def cases : List PackageCase := [
     (approvalBranches { approvalHistory with approval := { apprenticeship with subject := .serviceOrEmployment .yes .longer } }),
   demo "APPROVAL-EMPLOYMENT-NO-PERSONAL-SERVICE" "Der Vertrag hat zwar eine Dauer von über einem Jahr. Persönliche Leistungen von K sind ausdrücklich nicht geschuldet." 60
     (approvalBranches { approvalHistory with approval := { apprenticeship with subject := .serviceOrEmployment .no .longer } }),
-  demo "APPROVAL-FOREIGN-RESIDENCE" "Der gewöhnliche Aufenthalt von K soll nach bestätigter Beurteilung ins Ausland wechseln." 60
-    (approvalBranches { approvalHistory with approval := { apprenticeship with subject := .residenceAbroad .yes } }),
+  demo "APPROVAL-FOREIGN-RESIDENCE" "Der gewöhnliche Aufenthalt von K soll nach bestätigter Beurteilung ins Ausland wechseln. Die dazu wirksame gerichtliche Genehmigung t44 wird im eigenen Aufenthaltsverfahren geprüft." 60
+    (approvalBranches scheduledRelocation),
   demo "APPROVAL-FOREIGN-VISIT" "Die Reise ins Ausland ändert nach bestätigter Beurteilung den gewöhnlichen Aufenthalt von K nicht." 60
-    (approvalBranches { approvalHistory with approval := { apprenticeship with subject := .residenceAbroad .no } }),
+    (approvalBranches { relocationsApproval with
+      approval := { relocationsApproval.approval with subject := .residenceAbroad .no } }),
   demo "APPROVAL-WELFARE-BAR" "Der genehmigungsbedürftige Ausbildungsvertrag widerspricht nach Beurteilung unter Berücksichtigung der Rechte von K seinem Wohl. Eine Genehmigung wurde nicht erteilt." 60
     (approvalBranches { approvalHistory with
       approval := { apprenticeship with contradictsWardsWelfare := .yes },
@@ -1496,7 +1606,17 @@ def cases : List PackageCase := [
   demo "APPROVAL-ADULT-ABSENT" "K wird t51 volljährig. Es liegt weder eine wirksame gerichtliche Genehmigung noch eine eigene Genehmigung von K vor." 60
     (approvalBranches { approvalHistory with grant := noAct "V" "Vertrag A", correspondingProcedureSatisfied := .unknown }),
   demo "APPROVAL-ADULT-SAME-MARKER" "K wird t51 volljährig. Die behauptete Genehmigung trägt dieselbe Zeitmarke. Die Reihenfolge ist offen." 60
-    (approvalBranches { adultApproves with adultApproval := act "K" "Vertrag A" 51 })
+    (approvalBranches { adultApproves with adultApproval := act "K" "Vertrag A" 51 }),
+  demo "APPROVAL-ADULT-ACT-BEFORE-OFFICE" "V gibt t5 eine Erklärung zum Ausbildungsvertrag ab. Sein Amt beginnt t6. Die persönliche Erklärung von K bei t54 wird auf ihre Ersatzwirkung für die gerichtliche Genehmigung geprüft." 60
+    (approvalBranches beforeOfficeContract),
+  demo "APPROVAL-HISTORICAL-CONTRACT-SCOPE-OPEN" "Der Ausbildungsvertrag t33 und die nachträgliche Genehmigung t44 sind aktenkundig. Der Beleg zur Zuständigkeit von V für die Angelegenheit beim Vertragsschluss fehlt." 60
+    (approvalBranches { approvalHistory with scopeAtUnderlyingAct := none }),
+  demo "APPROVAL-WRONG-UNILATERAL-PROCEDURE" "Die Genehmigungsfrage betrifft einen Ausbildungsvertrag. Die Akte ordnet ihr die Verfahrensart einer einseitigen Erklärung gegenüber einer anderen Person zu." 60
+    (approvalBranches declarationInsteadOfContract),
+  demo "APPROVAL-RELOCATION-OWN-PROCEDURE-OPEN" "V veranlasst t35 den Wechsel des gewöhnlichen Aufenthalts von K ins Ausland. K gibt t54 persönlich eine Erklärung ab. Die rechtliche Möglichkeit der nachträglichen eigenen Genehmigung für den umgesetzten Wechsel bleibt offen." 60
+    (approvalBranches relocationsApproval),
+  demo "APPROVAL-RELOCATION-CONTRACT-PROCEDURE-INAPPLICABLE" "Die Genehmigungsfrage betrifft den tatsächlichen Wechsel des gewöhnlichen Aufenthalts. Die Akte ordnet ihm das Verfahren der nachträglichen Genehmigung eines Vertrags zu." 60
+    (approvalBranches { relocationsApproval with regime := .subsequentContract })
 ]
 
 def package : Package := {
