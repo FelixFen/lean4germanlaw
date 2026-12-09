@@ -1,0 +1,438 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-asset-notices",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareAssetNotices",
+  "limits": [
+    "BGBl. I 2021 Nr. 21 S. 882, 900, Art. 1 Nr. 21, enthält die geprüften Vorschriften wortgleich (Archiv bgbl-2021-i-21-s882, PDF-Seite 19). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.",
+    "Für § 1846 werden tatsächliche Verwaltungsvorgänge und ihre konkret zugeordneten Anzeigen innerhalb eines sachlich festgelegten Betreuungsauftrags geprüft. Das Modell nutzt geordnete Fallzeitpunkte. Rechtliche Unverzüglichkeit ist ein eigener, zugeordneter Befund. Das Minimum ist auf die gesetzlich ausdrücklich aufgezählten Angaben beschränkt.",
+    "Die Anwendung des § 1846 Absatz 1 Nummer 4 folgt dem in der Drucksache beschriebenen Aufsichtszweck in Verbindung mit Absatz 2 Nummer 4. Die rechtliche Rechtfertigung der Verwahrung oder Nichtverwahrung bleibt eine gesonderte Feststellung zu § 1843.",
+    "Für § 1847 werden tatsächliche Aufnahme und tatsächliche Aufgabe registriert. Weitere Anforderungen an das Erwerbsgeschäft und Aufsichtsbefugnisse nach § 1862 sind außerhalb des Pakets.",
+    "§ 1848 prüft Genehmigungspflicht und wirksame gerichtliche Genehmigung für dieselbe Anlage. Befreiungen nach § 1860 und einzelne verfahrensrechtliche Wirksamkeits- und Rechtskraftbefunde werden konkret eingegeben. Die weiteren Rechtsfolgen nach §§ 1855–1858 sowie die Rechtskraftermittlung bleiben offen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1846",
+      "xmlDocumentId": "BJNR001950896BJNE181405360",
+      "sha256": "171c38b403c3b21cd0db543643d1e068b90ca79a30b6bc5d383d943673b6866b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1846.1.1.immediate-financial-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer hat dem Betreuungsgericht unverzüglich anzuzeigen, wenn er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.ActionOccurrence.verified",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.CourtNotice.arrivedFor",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.TimelinessCheck.assessedFor",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.owed",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.delivered",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.prompt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.account_opening_not_inflows_and_distinct_notice_anchors"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-CURRENT-ACCOUNT-OPENED",
+            "VERMOEGENSANZEIGE-WRONG-COURT",
+            "VERMOEGENSANZEIGE-NOTICE-TOO-EARLY",
+            "VERMOEGENSANZEIGE-NOTICE-LEGAL-TIMELINESS-DISPUTED",
+            "VERMOEGENSANZEIGE-NOTICE-WITH-CULPABLE-DELAY"
+          ],
+          "premises": [
+            "Pflicht, Eingang beim zuständigen Gericht und Unverzüglichkeit sind getrennte Befunde. Die konkrete rechtliche Beurteilung der Unverzüglichkeit wird fallgebunden vorgegeben. Die Zeitwerte bilden die belegte Reihenfolge ab."
+          ]
+        },
+        {
+          "id": "bgb.1846.1.1.1.open-resident-current-account",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Girokonto für den Betreuten eröffnet,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialAction.qualifies",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.account_opening_not_inflows_and_distinct_notice_anchors"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-CURRENT-ACCOUNT-OPENED",
+            "VERMOEGENSANZEIGE-LATER-INFLOW-ON-CURRENT-ACCOUNT",
+            "VERMOEGENSANZEIGE-ACCOUNT-OPENING-BEFORE-APPOINTMENT",
+            "VERMOEGENSANZEIGE-ACCOUNT-OPENING-UNCONFIRMED"
+          ],
+          "premises": [
+            "Die Eröffnung durch den Betreuer während seiner Zuständigkeit ist belegt. Ein gewöhnlicher Zufluss und die Aufnahme eines vorgefundenen Kontos in das Vermögensverzeichnis sind andere Vorgänge."
+          ]
+        },
+        {
+          "id": "bgb.1846.1.1.2.open-resident-investment-account",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Anlagekonto für den Betreuten eröffnet,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialAction.qualifies",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.investment_notice_checks_all_three_details_and_discloses_blocking_status"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-INTEREST-ACCOUNT-FOR-RESERVE"
+          ],
+          "premises": [
+            "Berichtet wird die Eröffnung für die betreute Person. Grundlage ist der geltende Wortlaut über die Eröffnung. Die Begründung beschreibt an dieser Stelle eine erstmalige Einlage. Fortlaufende Einlagen auf einem bestehenden Konto lösen nach der modellierten Vorschrift keine neue Eröffnungsanzeige aus."
+          ]
+        },
+        {
+          "id": "bgb.1846.1.1.3.open-depot-or-deposit-securities",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "ein Depot eröffnet oder Wertpapiere des Betreuten hinterlegt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialAction.qualifies",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.empty_depot_and_deposit_are_independent_notice_triggers"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-EMPTY-DEPOT-OPENED",
+            "VERMOEGENSANZEIGE-SECURITIES-DEPOSITED"
+          ],
+          "premises": [
+            "Die tatsächliche, dem Betreuungsbereich zugeordnete Depoteröffnung und die zugeordnete Hinterlegung von Wertpapieren sind alternative Anlässe. Das Depot kann bei seiner Eröffnung leer sein."
+          ]
+        },
+        {
+          "id": "bgb.1846.1.1.4.omit-securities-custody",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Wertpapiere des Betreuten gemäß § 1843 Absatz 3 nicht in einem Depot verwahrt oder hinterlegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialAction.qualifies",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.owed",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.reporting_an_omission_is_distinct_from_its_objective_justification"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-CUSTODY-DECISION-REPORTED",
+            "VERMOEGENSANZEIGE-OMISSION-DECISION-UNCONFIRMED",
+            "VERMOEGENSANZEIGE-OTHER-SECURITIES-MATTER"
+          ],
+          "premises": [
+            "Auslegung für die gerichtliche Aufsicht. Das konkrete Unterlassen auf Grundlage der Beurteilung des Betreuers löst die Anzeige aus. Ob § 1843 Absatz 3 die anderweitige Verwahrung rechtfertigt, wird mit getrennten Voraussetzungen ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.1846.2.1.notice-content",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anzeige hat insbesondere Angaben zu enthalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Reported.matches",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.ContentReview.forNotice",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.relevantDetails",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.explicitMinimum"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.account_opening_not_inflows_and_distinct_notice_anchors",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.investment_notice_checks_all_three_details_and_discloses_blocking_status"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-CURRENT-ACCOUNT-OPENED",
+            "VERMOEGENSANZEIGE-INTEREST-ACCOUNT-FOR-RESERVE",
+            "VERMOEGENSANZEIGE-STARTING-BALANCE-INCORRECT",
+            "VERMOEGENSANZEIGE-COMPARISON-FACTS-FOR-OTHER-NOTICE"
+          ],
+          "premises": [
+            "Die Prüfung bezeichnet die für den jeweiligen Anlass ausdrücklich aufgezählten Mindestangaben. Unabhängige Vergleichsdaten müssen genau die zugegangene Anzeige, den auslösenden Vorgang und die Verhältnisse bei der Anzeige betreffen. Weitere aufsichtsrechtlich gebotene Angaben bleiben außerhalb der Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.1846.2.1.1.current-account-balance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zur Höhe des Guthabens auf dem Girokonto nach Absatz 1 Nummer 1,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialContents.balance",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.relevantDetails"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.account_opening_not_inflows_and_distinct_notice_anchors"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-CURRENT-ACCOUNT-OPENED",
+            "VERMOEGENSANZEIGE-STARTING-BALANCE-INCORRECT"
+          ],
+          "premises": [
+            "Das Anfangsguthaben des eröffneten Girokontos ist in ganzen Eurocent festgestellt. Null ist ein ausdrücklich angegebener Betrag."
+          ]
+        },
+        {
+          "id": "bgb.1846.2.1.2.investment-amount-interest-and-purpose",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "zu Höhe und Verzinsung der Anlage gemäß Absatz 1 Nummer 2 sowie ihrer Bestimmung als Anlage- oder Verfügungsgeld,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialContents.allocation",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.relevantDetails"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.investment_notice_checks_all_three_details_and_discloses_blocking_status"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-INTEREST-ACCOUNT-FOR-RESERVE",
+            "VERMOEGENSANZEIGE-WRONG-MONEY-PURPOSE",
+            "VERMOEGENSANZEIGE-INTEREST-RATE-OMITTED"
+          ],
+          "premises": [
+            "Der Anlagebetrag wird in Cent geführt. Verzinsung kann als fester Satz in Basispunkten, anhand belegter variabler Konditionen oder als ausdrücklich fehlende Verzinsung angegeben werden. Die zugeordnete Zweckbestimmung ist unabhängig von der Kontobezeichnung festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1846.2.1.3.securities-kind-extent-value-costs-and-returns",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "zu Art, Umfang und Wert der depotverwahrten oder hinterlegten Wertpapiere gemäß Absatz 1 Nummer 3 sowie zu den sich aus ihnen ergebenden Aufwendungen und Nutzungen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialContents.securities",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.relevantDetails"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.empty_depot_and_deposit_are_independent_notice_triggers"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-EMPTY-DEPOT-OPENED",
+            "VERMOEGENSANZEIGE-SECURITIES-DEPOSITED",
+            "VERMOEGENSANZEIGE-CUSTODY-COSTS-OMITTED"
+          ],
+          "premises": [
+            "Das endliche Bestandsmodell vergleicht Arten, Anzahl, Wert, Aufwendungen und Nutzungen unabhängig voneinander. Die zusammengefassten Geldwerte wurden in der beurteilten Bestandsaufnahme in ganzen Eurocent angegeben."
+          ]
+        },
+        {
+          "id": "bgb.1846.2.1.4.omission-reasons-and-planned-custody",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "zu den Gründen, aus denen der Betreuer die Depotverwahrung oder Hinterlegung gemäß Absatz 1 Nummer 4 für nicht geboten erachtet, und wie die Wertpapiere verwahrt werden sollen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialContents.omission",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.relevantDetails"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.reporting_an_omission_is_distinct_from_its_objective_justification"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-CUSTODY-DECISION-REPORTED",
+            "VERMOEGENSANZEIGE-OMISSION-REASON-NOT-GIVEN",
+            "VERMOEGENSANZEIGE-WRONG-PLANNED-CUSTODY-DESCRIBED"
+          ],
+          "premises": [
+            "Bezeichnungen für die tatsächlichen Gründe des Betreuers und die von ihm konkret vorgesehene Verwahrung sind vorab geprüft und unabhängig der Anzeige zugeordnet. Reine Textgleichheit ersetzt die Prüfung der Rechtfertigung nach § 1843 nicht."
+          ]
+        },
+        {
+          "id": "bgb.1846.2.1.5.blocking-agreement-information",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "zur Sperrvereinbarung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialContents.blockingDisclosure",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.FinancialNotice.explicitMinimum"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.investment_notice_checks_all_three_details_and_discloses_blocking_status"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-INTEREST-ACCOUNT-FOR-RESERVE",
+            "VERMOEGENSANZEIGE-SECURITIES-DEPOSITED",
+            "VERMOEGENSANZEIGE-BLOCKING-INFORMATION-UNKNOWN"
+          ],
+          "premises": [
+            "Die Anzeige benennt die für die gemeldete Position vereinbarte Sperre oder gibt zutreffend an, dass keine Vereinbarung besteht. Ob eine Sperre nach § 1845 erforderlich oder wirksam ist, wird gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1847",
+      "xmlDocumentId": "BJNR001950896BJNE181504360",
+      "sha256": "1f7bf0ccadd950dd834de6e7ddf86430e68ad473f47f2d6eaee00eebafe946c7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1847.1.start-business-date-kind-and-extent",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer hat Beginn, Art und Umfang eines neuen Erwerbsgeschäfts im Namen des Betreuten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.BusinessNotice.owed",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.BusinessNotice.delivered",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.BusinessNotice.startDetails"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.acquisition_and_closure_notices_check_separate_business_facts"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-BUSINESS-STARTS-FOR-RESIDENT",
+            "VERMOEGENSANZEIGE-BUSINESS-STARTS-IN-OWN-NAME",
+            "VERMOEGENSANZEIGE-BUSINESS-UNREALIZED-PLAN",
+            "VERMOEGENSANZEIGE-WRONG-BUSINESS-START"
+          ],
+          "premises": [
+            "Die Aufnahme, ihre Zuordnung zur betreuten Person und die rechtliche Einordnung als Erwerbsgeschäft sind belegt. Die Nachricht an das zuständige Gericht wird mit der tatsächlichen Aufnahme, Tätigkeitsart und Tätigkeitsumfang verglichen."
+          ]
+        },
+        {
+          "id": "bgb.1847.1.end-existing-business",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Aufgabe eines bestehenden Erwerbsgeschäfts des Betreuten beim Betreuungsgericht anzuzeigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.BusinessNotice.owed",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.BusinessNotice.delivered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.acquisition_and_closure_notices_check_separate_business_facts"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-BUSINESS-CLOSURE-REPORTED",
+            "VERMOEGENSANZEIGE-BUSINESS-CLOSURE-ATTRIBUTION-OPEN"
+          ],
+          "premises": [
+            "Die ausgeführte Aufgabe und der Bestand genau des betroffenen Erwerbsgeschäfts der betreuten Person sind belegt. Andere gerichtliche Kontrollmöglichkeiten und Erfordernisse des Vermögensrechts bleiben gesondert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1848",
+      "xmlDocumentId": "BJNR001950896BJNE181602360",
+      "sha256": "6097a046d6422ace54b23cf8f4f1586daf026474328f42009f4e11dec04dcef3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1848.1.approval-of-alternative-investment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer bedarf der Genehmigung des Betreuungsgerichts, wenn er Anlagegeld anders als auf einem Anlagekonto gemäß § 1841 Absatz 2 anlegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.CoverageReview.adequateFor",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Protection.adequateFor",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.InvestmentRoute.alternative",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.InvestmentSelection.chosen",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.InvestmentApproval.establishedFor",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.AlternativeInvestment.otherInvestment",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.AlternativeInvestment.approvalRequired",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.AlternativeInvestment.approvalEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.alternative_investment_distinguishes_plan_effective_approval_and_scope",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.bank_coverage_is_bound_to_the_actual_money_and_legal_route",
+            "GermanLegalLean.BGB.AdultCareAssetNotices.Examples.effective_approval_requires_the_appointed_caretaker_as_addressee"
+          ],
+          "caseIds": [
+            "VERMOEGENSANZEIGE-ALTERNATIVE-INVESTMENT-SELECTED",
+            "VERMOEGENSANZEIGE-ALTERNATIVE-INVESTMENT-APPROVED",
+            "VERMOEGENSANZEIGE-ALTERNATIVE-INVESTMENT-EXECUTED",
+            "VERMOEGENSANZEIGE-ALTERNATIVE-INVESTMENT-APPROVAL-ABSENT",
+            "VERMOEGENSANZEIGE-APPROVAL-OF-ANOTHER-TRANSACTION",
+            "VERMOEGENSANZEIGE-APPROVAL-EFFECT-UNCONFIRMED",
+            "VERMOEGENSANZEIGE-APPROVAL-ADDRESSED-TO-DEPOT-BANK",
+            "VERMOEGENSANZEIGE-APPROVAL-ADDRESSEE-UNKNOWN",
+            "VERMOEGENSANZEIGE-MONEY-NEEDED-FOR-EXPENSES",
+            "VERMOEGENSANZEIGE-EXISTING-INVESTMENT-RETAINED",
+            "VERMOEGENSANZEIGE-RELIEF-COVERS-ALTERNATIVE-INVESTMENT",
+            "VERMOEGENSANZEIGE-RELIEF-DOES-NOT-ESTABLISH-ALTERNATIVE-INVESTMENT-EXEMPTION",
+            "VERMOEGENSANZEIGE-ORDINARY-PROTECTED-ACCOUNT",
+            "VERMOEGENSANZEIGE-ACCOUNT-WITHOUT-REQUIRED-SECURITY",
+            "VERMOEGENSANZEIGE-ACCOUNT-PROTECTION-UNKNOWN",
+            "VERMOEGENSANZEIGE-ACCOUNT-PROTECTION-OF-OTHER-FUNDS"
+          ],
+          "premises": [
+            "Festgestelltes Anlagegeld, ausstehende oder ausgeführte Neuanlage, konkrete Anlageart und Wirkungsumfang einer gerichtlichen Befreiung werden getrennt geführt. Nach der Gesetzesbegründung zählt auch die nach § 1842 unzureichend gesicherte Einlage auf einem Anlagekonto als andere Anlage. Ein wirksamer gerichtlicher Beschluss muss genau die geprüfte Anlage betreffen. Nach § 1855 BGB kann das Gericht die Genehmigung nur dem Betreuer gegenüber erklären. Der Wirksamkeitsdatensatz bezeichnet den Empfänger dieser Erklärung. Ein davon abweichender belegter Empfänger lässt die behauptete Wirksamkeit streitig. Rechtskraft und weitere Voraussetzungen der zivilrechtlichen Wirksamkeit sind Gegenstand gesonderter Prüfungen."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "280–281",
+          "context": "Gerichtliche Aufsicht, Anlässe und Inhalt der Anzeigen für Vermögensvorgänge nach § 1846. Gegenüberstellung des geltenden Eröffnungstatbestands und der Begründung zur erstmaligen Einlage.",
+          "usedBy": [
+            "bgb.1846.1.1.immediate-financial-notice",
+            "bgb.1846.1.1.1.open-resident-current-account",
+            "bgb.1846.1.1.2.open-resident-investment-account",
+            "bgb.1846.1.1.3.open-depot-or-deposit-securities",
+            "bgb.1846.1.1.4.omit-securities-custody",
+            "bgb.1846.2.1.notice-content",
+            "bgb.1846.2.1.1.current-account-balance",
+            "bgb.1846.2.1.2.investment-amount-interest-and-purpose",
+            "bgb.1846.2.1.3.securities-kind-extent-value-costs-and-returns",
+            "bgb.1846.2.1.4.omission-reasons-and-planned-custody",
+            "bgb.1846.2.1.5.blocking-agreement-information"
+          ]
+        },
+        {
+          "pages": "281",
+          "context": "§ 1847. Aufnahme und Aufgabe von Erwerbsgeschäften und Anlass zur gerichtlichen Aufsicht.",
+          "usedBy": [
+            "bgb.1847.1.start-business-date-kind-and-extent",
+            "bgb.1847.1.end-existing-business"
+          ]
+        },
+        {
+          "pages": "281–282",
+          "context": "§ 1848 und weitere Voraussetzungen. Bezug auf andere Anlagen und auf unzureichend geschützte Einlagen im Sinne des § 1842.",
+          "usedBy": [
+            "bgb.1848.1.approval-of-alternative-investment"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "schemaVersion": 1,
+  "id": "gifts-with-obligations",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.GiftsWithObligations",
+  "limits": [
+    "Die Schenkung, die rechtliche Bindung an die konkrete Auflage und ihr beanspruchter Umfang werden für denselben Vorgang belegt. Nachfolge, behördliche Zuständigkeit und öffentliches Interesse sind eigene Prüfgegenstände.",
+    "Das Verlangen der Behörde wird aus dem Wort auch als Zugang zur Vollziehung nach erfüllter Leistungsvoraussetzung gelesen. Der Todesbefund wird für beide Wege auf dieselbe Zeit und Schenkung bezogen.",
+    "Der auf den Mangel zurückgeführte Fehlbetrag ist der tatsächliche Fehlbetrag abzüglich des Fehlbetrags bei Wegdenken genau dieses Mangels. Die hierfür notwendigen tatsächlichen und kontrafaktischen Bewertungen, die Betragsgrundlage und der rechtlich relevante Stichtag bleiben beurteilte Eingaben.",
+    "Erforderliche Aufwendungen für das Verweigerungsrecht und durch tatsächliche Vollziehung verursachte Aufwendungen für den Ersatzanspruch werden gesondert zugeordnet. Der Ersatzbetrag bezeichnet den gesetzlichen Umfang zum konkret geprüften Vollzug. Weitere Einreden und Erfüllung sind eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "525",
+      "xmlDocumentId": "BJNR001950896BJNE051902377",
+      "sha256": "186cec0593270b10d9511588f71bd6c118954ec9c8f9c7103ae8d75bacc1adfa",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.525.1.1.donor-performance-enables-demand-for-charge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Schenkung unter einer Auflage macht, kann die Vollziehung der Auflage verlangen, wenn er seinerseits geleistet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.baseline",
+            "GermanLegalLean.BGB.GiftsWithObligations.DonorPerformance.proven",
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.deathObservation",
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.donorMayDemand",
+            "GermanLegalLean.BGB.GiftsWithObligations.donorRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftsWithObligations.Examples.actualDonorPerformanceAndAuthoritiesWithPublicInterestAreSeparate"
+          ],
+          "caseIds": [
+            "SA-SCHENKER-LEISTET",
+            "SA-VOR-EIGENER-LEISTUNG",
+            "SA-BEHOERDE-NACH-TOD"
+          ],
+          "premises": [
+            "Wirksame Schenkung und Auflage, Leistung des Schenkers für genau diesen Auflagenumfang sowie fortbestehende Person für die eigene Geltendmachung."
+          ]
+        },
+        {
+          "id": "bgb.525.2.1.competent-authority-after-death-for-public-interest",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Liegt die Vollziehung der Auflage im öffentlichen Interesse, so kann nach dem Tod des Schenkers auch die zuständige Behörde die Vollziehung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.baseline",
+            "GermanLegalLean.BGB.GiftsWithObligations.DonorPerformance.proven",
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.deathObservation",
+            "GermanLegalLean.BGB.GiftsWithObligations.AuthorityReview.conditions",
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.authorityMayDemand",
+            "GermanLegalLean.BGB.GiftsWithObligations.authorityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftsWithObligations.Examples.actualDonorPerformanceAndAuthoritiesWithPublicInterestAreSeparate"
+          ],
+          "caseIds": [
+            "SA-BEHOERDE-NACH-TOD",
+            "SA-BEHOERDE-VOR-TOD",
+            "SA-BEHOERDE-ZUSTAENDIGKEIT-OFFEN",
+            "SA-BEHOERDE-PRIVATZWECK"
+          ],
+          "premises": [
+            "Tod des Schenkers, tatsächliche Leistung, Zuständigkeit der bezeichneten Behörde und öffentliches Interesse an der Vollziehung gerade dieser Auflage."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "526",
+      "xmlDocumentId": "BJNR001950896BJNE052002377",
+      "sha256": "8eb6e444d523ee9baef252683dc222a8fb1247f80a6fab326e8a36f33c36f39e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.526.1.refusal-until-compensation-of-defect-caused-shortfall",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist der Beschenkte berechtigt, die Vollziehung der Auflage zu verweigern, bis der durch den Mangel entstandene Fehlbetrag ausgeglichen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftsWithObligations.Valuation.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.ExpenseReview.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.attributableGap",
+            "GermanLegalLean.BGB.GiftsWithObligations.Shortfall.proven",
+            "GermanLegalLean.BGB.GiftsWithObligations.Outstanding.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.SettlementReview.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.mayRefuse",
+            "GermanLegalLean.BGB.GiftsWithObligations.refusalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftsWithObligations.Examples.defectShortfallRemainsScopedAndEndsWhenSettled",
+            "GermanLegalLean.BGB.GiftsWithObligations.deficitCannotExceedUncoveredExpenses",
+            "GermanLegalLean.BGB.GiftsWithObligations.theCounterfactualUnrelatedShortfallStaysOutsideTheDefectAmount"
+          ],
+          "caseIds": [
+            "SA-SACHMANGEL-FEHLBETRAG",
+            "SA-AUSGLEICH-BIS-AUF-EINEN-CENT",
+            "SA-MANGEL-FEHLBETRAG-AUSGEGLICHEN",
+            "SA-AUSGLEICH-OFFEN",
+            "SA-AUSGLEICHSERHEBUNG-NACHWEISLICH-UNVOLLSTAENDIG",
+            "SA-RECHTSMANGEL-MIT-BESTEHENDER-DECKUNGSLUECKE",
+            "SA-KEIN-FEHLBETRAG"
+          ],
+          "premises": [
+            "Rechts- oder Sachmangel, gleichzeitige auf denselben Mangel bezogene Bewertung, erforderliche Aufwendungen im konkreten Umfang und vollständiger Nachweis des rechtlich anzurechnenden bisherigen Ausgleichs."
+          ]
+        },
+        {
+          "id": "bgb.526.2.unknown-defect-reimbursement-of-caused-excess-expense",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Vollzieht der Beschenkte die Auflage ohne Kenntnis des Mangels, so kann er von dem Schenker Ersatz der durch die Vollziehung verursachten Aufwendungen insoweit verlangen, als sie infolge des Mangels den Wert der Zuwendung übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftsWithObligations.Execution.proven",
+            "GermanLegalLean.BGB.GiftsWithObligations.AwarenessAtExecution.withoutKnowledge",
+            "GermanLegalLean.BGB.GiftsWithObligations.ExecutionValuationLink.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.Shortfall.bindsExecution",
+            "GermanLegalLean.BGB.GiftsWithObligations.Valuation.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.ExpenseReview.applies",
+            "GermanLegalLean.BGB.GiftsWithObligations.attributableGap",
+            "GermanLegalLean.BGB.GiftsWithObligations.Shortfall.proven",
+            "GermanLegalLean.BGB.GiftsWithObligations.ChargeCase.reimbursement",
+            "GermanLegalLean.BGB.GiftsWithObligations.reimbursementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftsWithObligations.Examples.reimbursementUsesActualExpensesAndKnowledgeWhenTheDoneePerformed",
+            "GermanLegalLean.BGB.GiftsWithObligations.deficitCannotExceedUncoveredExpenses",
+            "GermanLegalLean.BGB.GiftsWithObligations.theCounterfactualUnrelatedShortfallStaysOutsideTheDefectAmount"
+          ],
+          "caseIds": [
+            "SA-AUFWENDUNGEN-OHNE-KENNTNIS",
+            "SA-VOLLZUG-MIT-KENNTNIS",
+            "SA-SPAETERER-MANGELBEFUND-OHNE-VOLLZUGSBEZUG",
+            "SA-KENNTNIS-ZUM-VOLLZUG-OFFEN",
+            "SA-ERFORDERLICHE-AUFWENDUNGEN-ALLEIN"
+          ],
+          "premises": [
+            "Tatsächlicher Vollzug durch den Beschenkten in belegter Unkenntnis genau dieses Mangels, durch den konkreten Vollzug verursachte Aufwendungen sowie auf den Vollzugszustand bezogene Vergleichsbewertung. Später erstellte Gutachten benötigen einen belegten Rückbezug auf den Vollzug."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Geprüft ist die Anwendung des gepinnten Normtexts auf konkret zugeordnete Sachverhalte mit bestätigter zeitlicher Anwendbarkeit.",
+      "promulgationEvidence": "Grundfassung und Änderungen werden als gesonderte amtliche Quellen geführt. Für die verwendeten Anschlussnormen wird hier der gelesene konsolidierte BGB-Pin mit seiner Archividentität nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "516",
+          "xmlDocumentId": "BJNR001950896BJNE051002377",
+          "sha256": "02849e9a4972a002af51ba0f852215b6375908f3833b47b252445686b1dcff18",
+          "pinpoint": "Absatz 1 und Absatz 2. Festgestellte Schenkung nach Einigung oder Annahmefiktion.",
+          "usedBy": [
+            "bgb.525.1.1.donor-performance-enables-demand-for-charge",
+            "bgb.525.2.1.competent-authority-after-death-for-public-interest",
+            "bgb.526.1.refusal-until-compensation-of-defect-caused-shortfall",
+            "bgb.526.2.unknown-defect-reimbursement-of-caused-excess-expense"
+          ]
+        },
+        {
+          "paragraph": "518",
+          "xmlDocumentId": "BJNR001950896BJNE051202377",
+          "sha256": "c946e7f653eb20215d912a13b05298c309ddfebc6b3bddb321dc76f72ab1765d",
+          "pinpoint": "Absätze 1 und 2. Beurkundung des Schenkungsversprechens sowie Heilung durch bewirkte Leistung.",
+          "usedBy": [
+            "bgb.525.1.1.donor-performance-enables-demand-for-charge",
+            "bgb.525.2.1.competent-authority-after-death-for-public-interest",
+            "bgb.526.1.refusal-until-compensation-of-defect-caused-shortfall",
+            "bgb.526.2.unknown-defect-reimbursement-of-caused-excess-expense"
+          ]
+        },
+        {
+          "paragraph": "523",
+          "xmlDocumentId": "BJNR001950896BJNE051702377",
+          "sha256": "85737b9769f54990eebdb12a43234c33fa2a0db6688b54550d2b09d18628bc95",
+          "pinpoint": "Rechtsmangel als Sachgrund. Eigenständige Voraussetzungen der dort geregelten Schadensersatzansprüche werden für § 526 nicht übernommen.",
+          "usedBy": [
+            "bgb.526.1.refusal-until-compensation-of-defect-caused-shortfall",
+            "bgb.526.2.unknown-defect-reimbursement-of-caused-excess-expense"
+          ]
+        },
+        {
+          "paragraph": "524",
+          "xmlDocumentId": "BJNR001950896BJNE051802377",
+          "sha256": "1d38a2729492636660be9c8644bc1549964b42f3bfcaac2a6e5811e7a5cbc550",
+          "pinpoint": "Sachmangel als Sachgrund. Arglist und Austauschanspruch sind eigenständige Rechtsfragen.",
+          "usedBy": [
+            "bgb.526.1.refusal-until-compensation-of-defect-caused-shortfall",
+            "bgb.526.2.unknown-defect-reimbursement-of-caused-excess-expense"
+          ]
+        },
+        {
+          "paragraph": "435",
+          "xmlDocumentId": "BJNR001950896BJNE042802377",
+          "sha256": "ef11b61728248d7db26a63128636bd5d60ef2836a6f0f686232c57e01a525a81",
+          "pinpoint": "Sätze 1 und 2. Drittrecht und inhaltsunrichtiges Grundbuch als mögliche rechtliche Mangelbefunde.",
+          "usedBy": [
+            "bgb.526.1.refusal-until-compensation-of-defect-caused-shortfall",
+            "bgb.526.2.unknown-defect-reimbursement-of-caused-excess-expense"
+          ]
+        }
+      ]
+    }
+  ]
+}
