@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-transaction-approvals",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareTransactionApprovals",
+  "limits": [
+    "BGBl. I 2021 Nr. 21 S. 882, 900–901, Art. 1 Nr. 21 (Archiv bgbl-2021-i-21-s882, PDF-Seiten 19–20). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.",
+    "Der qualifizierte Vollzugszeitpunkt und ein sachlich dazu passender Vermögens- und Vertretungsbefund sind Eingaben. Bei bereits eingegangener Verpflichtung ist der Genehmigungsbeschluss genau dem Geschäft zugeordnet und muss zuvor wirksam geworden sein. Die Ermittlung der Rechtskraft und die allgemeinen Wirksamkeitsfolgen der §§ 1855–1858 bleiben gesondert.",
+    "Die Befreiungen werden nach dem geltenden Wortlaut der §§ 1859 und 1860 berücksichtigt. Die dort bezeichneten Eingehungen von Verpflichtungen sowie die Beschränkungen nach § 1849 Absatz 1 Satz 1 Nummern 1 und 2 sind unterscheidbar. Die konkrete wirksame Befreiung ist belegt. Die anders lautende Entwurfsbegründung zu § 1859 ersetzt den geltenden Wortlaut nicht.",
+    "Sperrvereinbarungen werden für die geprüfte Vermögensposition und den bezeichneten abgrenzbaren Teil des Geschäfts erfasst. Die Zustimmungspflicht aus einer Sperrvereinbarung und weitere Wirksamkeitsvoraussetzungen bleiben gesondert."
+  ],
+  "sections": [
+    {
+      "paragraph": "1849",
+      "xmlDocumentId": "BJNR001950896BJNE181703360",
+      "sha256": "781ffa38d305aea093a9e69e6f21dd53d2697f85a3b9d3ad7254c5a47fe35dba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1849.1.1.approval-for-asset-dispositions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer bedarf der Genehmigung des Betreuungsgerichts zu einer Verfügung über",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.ReviewedTransaction.scoped",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionScope.covered",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.base",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.approvalRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.exact_amount_scope_and_legal_action_are_separate"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-PAYMENT-ABOVE-LIMIT-PARTIAL",
+            "GENEHMIGUNG-1849-OTHER-MONEY-RIGHT",
+            "GENEHMIGUNG-1849-REVIEW-DOES-NOT-COVER-EXECUTION-TIME"
+          ],
+          "premises": [
+            "Geprüft sind ein bezeichnetes Geschäft, ein Wirkungsumfang und der zugeordnete Vertretungs- und Vermögensbefund am Vollzugszeitpunkt oder an dem für die geplante Maßnahme betrachteten Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.1849.1.1.1.right-to-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein Recht, kraft dessen der Betreute eine Geldleistung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.isRight",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionTarget.covered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.exact_amount_scope_and_legal_action_are_separate"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-PAYMENT-LIMIT-EXACT",
+            "GENEHMIGUNG-1849-PAYMENT-ABOVE-LIMIT-PARTIAL",
+            "GENEHMIGUNG-1849-OTHER-MONEY-RIGHT"
+          ],
+          "premises": [
+            "Der rechtlich bestehende Geldanspruch wird dem betroffenen Vermögensrecht zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1849.1.1.1.right-to-delivery-of-securities",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "oder die Leistung eines Wertpapiers verlangen kann,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionTarget.covered",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.base"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.paper_delivery_use_and_name_change_are_distinct"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-RIGHT-TO-DELIVERY"
+          ],
+          "premises": [
+            "Das Recht auf Lieferung oder Rückgabe des Wertpapiers ist von der Verfügung über das Papier selbst unterschieden."
+          ]
+        },
+        {
+          "id": "bgb.1849.1.1.2.resident-securities",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Wertpapier des Betreuten,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionTarget.covered",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.base"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.paper_delivery_use_and_name_change_are_distinct"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-SECURITY-SOLD",
+            "GENEHMIGUNG-1849-SECURITY-USE",
+            "GENEHMIGUNG-1849-RENAMING-TO-RESIDENT"
+          ],
+          "premises": [
+            "Instrument und Zuordnung zum Vermögen werden konkret ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.1849.1.1.3.resident-deposited-valuables",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "einen hinterlegten Wertgegenstand des Betreuten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionTarget.covered",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionRelief.premise",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.approvalRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.custody_and_relief_do_not_replace_the_correct_subject"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-DEPOSITED-VALUABLE-SALE",
+            "GENEHMIGUNG-1849-VALUABLE-NO-LONGER-DEPOSITED",
+            "GENEHMIGUNG-1849-DEPOSITED-VALUABLE-REQUIRES-APPROVAL-DESPITE-HOLDER-STATUS"
+          ],
+          "premises": [
+            "Die noch bestehende gerichtliche Hinterlegung genau dieses Gegenstands nach § 1844 wird geprüft. §§ 1859 und 1860 erfassen eine Verfügung über diesen Gegenstand nicht."
+          ]
+        },
+        {
+          "id": "bgb.1849.1.2.commitment-to-dispose",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das gleiche gilt für die Eingehung der Verpflichtung zu einer solchen Verfügung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionMode.base",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionMode.onRight",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.base"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.exact_amount_scope_and_legal_action_are_separate"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-COMMITMENT-TO-ASSIGN-SMALL",
+            "GENEHMIGUNG-1849-COMMITMENT-TO-RENAME-TO-RESIDENT"
+          ],
+          "premises": [
+            "Das Verpflichtungsgeschäft und die Verfügung oder entsprechende Leistungsannahme sind verschiedene Gegenstände. Die ausdrückliche Erstreckung in Absatz 2 Satz 2 betrifft die dort genannte Nummer 2."
+          ]
+        },
+        {
+          "id": "bgb.1849.2.1.statutory-approval-exceptions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einer Genehmigung bedarf es nicht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exempt",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.approvalRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.exact_amount_scope_and_legal_action_are_separate"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-PAYMENT-LIMIT-EXACT",
+            "GENEHMIGUNG-1849-PAYMENT-AMOUNT-UNKNOWN"
+          ],
+          "premises": [
+            "Alle im Modell einschlägigen Ausnahmen werden eigenständig ausgewertet. Fehlender Nachweis einer Ausnahme beweist deren Nichtbestehen nicht."
+          ]
+        },
+        {
+          "id": "bgb.1849.2.1.1.monetary-right-exceptions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "im Fall einer Geldleistung nach Absatz 1 Satz 1 Nummer 1, wenn der aus dem Recht folgende Zahlungsanspruch",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionMode.onRight",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.accounts_asset_benefits_and_incidental_claims_are_independent"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-PAYMENT-LIMIT-EXACT",
+            "GENEHMIGUNG-1849-GIRO-CREDIT-ABOVE-LIMIT",
+            "GENEHMIGUNG-1849-OPEN-RESERVE-CREDIT-ABOVE-LIMIT"
+          ],
+          "premises": [
+            "Die Befreiung betrifft eine Verfügung über das bezeichnete Recht oder die entsprechende Annahme der Leistung."
+          ]
+        },
+        {
+          "id": "bgb.1849.2.1.1.a.payment-claim-up-to-3000-euro",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "nicht mehr als 3 000 Euro beträgt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.smallTotal",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.smallExempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.exact_amount_scope_and_legal_action_are_separate",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.amountComparisonChecksTheEntireBound"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-PAYMENT-LIMIT-EXACT",
+            "GENEHMIGUNG-1849-PAYMENT-ABOVE-LIMIT-PARTIAL",
+            "GENEHMIGUNG-1849-PAYMENT-AMOUNT-UNKNOWN",
+            "GENEHMIGUNG-1849-SMALL-BLOCKED-INVESTMENT-CLAIM"
+          ],
+          "premises": [
+            "Der gesamte aus diesem Recht folgende Anspruch wird in ganzen Cent mit 3000 Euro einschließlich verglichen. Ein geringer Teilbetrag genügt bei einem größeren Anspruch nicht."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "bgb.1849.2.1.1.b.current-account-credit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "das Guthaben auf einem Girokonto des Betreuten betrifft,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.AccountCredit.onCurrentAccount",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.accounts_asset_benefits_and_incidental_claims_are_independent"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-GIRO-CREDIT-ABOVE-LIMIT",
+            "GENEHMIGUNG-1849-UNRELATED-GIRO-ACCOUNT"
+          ],
+          "premises": [
+            "Das betroffene Guthaben liegt auf dem Konto der betreuten Person. Es gibt keine Betragsgrenze nach diesem Buchstaben."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "bgb.1849.2.1.1.c.unblocked-disposal-money-investment-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "das Guthaben auf einem vom Betreuer für Verfügungsgeld ohne Sperrvereinbarung eröffneten Anlagekonto betrifft,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.AccountCredit.openReserve",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.blockingInScope",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.accounts_asset_benefits_and_incidental_claims_are_independent"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-OPEN-RESERVE-CREDIT-ABOVE-LIMIT",
+            "GENEHMIGUNG-1849-RESERVE-IS-NOW-BLOCKED"
+          ],
+          "premises": [
+            "Guthaben, Verfügungsgeld, Eröffnung durch einen hierfür zuständigen Betreuer und das für den konkreten Teil fehlende Sperrmerkmal sind eigenständig verankert."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "bgb.1849.2.1.1.d.benefits-of-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zu den Nutzungen des Vermögens des Betreuten gehört oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.benefitExempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.accounts_asset_benefits_and_incidental_claims_are_independent",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.back_exceptions_preserve_the_claim_portion_and_performance_scope"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-ASSET-BENEFIT-RENT",
+            "GENEHMIGUNG-1849-UNRESTRICTED-INTEREST",
+            "GENEHMIGUNG-1849-BLOCKED-CAPITAL-BENEFIT"
+          ],
+          "premises": [
+            "Die Vermögensnutzung und eine etwa gleichzeitig erfasste Kapitalnutzung sind Sachverhaltsqualifikationen."
+          ],
+          "buchstabe": "d"
+        },
+        {
+          "id": "bgb.1849.2.1.1.e.incidental-money-claims",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "auf Nebenleistungen gerichtet ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.accounts_asset_benefits_and_incidental_claims_are_independent"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-INCIDENTAL-PAYMENT"
+          ],
+          "premises": [
+            "Der konkrete Geldanspruch ist rechtlich als Nebenleistung eingeordnet."
+          ],
+          "buchstabe": "e"
+        },
+        {
+          "id": "bgb.1849.2.1.2.security-exceptions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "im Fall von Absatz 1 Satz 1 Nummer 2, wenn die Verfügung über das Wertpapier",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaperUse.asBenefit",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaperUse.asReregistration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.paper_delivery_use_and_name_change_are_distinct"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-SECURITY-USE",
+            "GENEHMIGUNG-1849-RENAMING-TO-RESIDENT"
+          ],
+          "premises": [
+            "Die zwei eigenständigen Ausnahmen betreffen das konkrete Wertpapier und gelten entsprechend im gesetzlich bezeichneten Verpflichtungs- und Annahmekontext."
+          ]
+        },
+        {
+          "id": "bgb.1849.2.1.2.a.use-of-security-asset",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine Nutzung des Vermögens des Betreuten darstellt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaperUse.asBenefit",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.paper_delivery_use_and_name_change_are_distinct"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-SECURITY-USE",
+            "GENEHMIGUNG-1849-SECURITY-SOLD"
+          ],
+          "premises": [
+            "Der konkrete Wertpapiervorgang ist als Nutzung des Vermögens qualifiziert."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "bgb.1849.2.1.2.b.reregister-in-residents-name",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine Umschreibung des Wertpapiers auf den Namen des Betreuten darstellt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaperUse.asReregistration",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.paper_delivery_use_and_name_change_are_distinct"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-RENAMING-TO-RESIDENT",
+            "GENEHMIGUNG-1849-RENAMING-TO-ANOTHER-PERSON"
+          ],
+          "premises": [
+            "Die beabsichtigte oder vollzogene Umschreibung lautet auf die betreute Person."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "bgb.1849.2.1.3.approved-underlying-commitment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "im Fall einer Verfügung nach Absatz 1 Satz 1, wenn die Eingehung der Verpflichtung zu einer solchen Verfügung bereits durch das Betreuungsgericht genehmigt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PriorApproval.alreadyEffective",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.ApprovalHistory.premise",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.already_effective_approval_must_cover_the_underlying_commitment"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-SAME-COMMITMENT-APPROVED-BEFORE",
+            "GENEHMIGUNG-1849-ORDER-AND-DISPOSITION-SAME-TIME",
+            "GENEHMIGUNG-1849-EFFECT-OF-PRIOR-APPROVAL-UNCONFIRMED",
+            "GENEHMIGUNG-1849-APPROVAL-ADDRESS-DISPUTED"
+          ],
+          "premises": [
+            "Die wirksame gerichtliche Genehmigung derselben Verpflichtung, der zugeordnete Erklärungsempfänger nach § 1855 und der genaue Wirkungsumfang der Erfüllung sind belegt. Bei gleichem Zeitwert ist die rechtlich einschlägige Reihenfolge ausdrücklich zu belegen."
+          ]
+        },
+        {
+          "id": "bgb.1849.2.2.security-exceptions-for-commitments",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 Nummer 2 gilt entsprechend für die Eingehung einer Verpflichtung zu einer solchen Verfügung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.paper_delivery_use_and_name_change_are_distinct"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-COMMITMENT-TO-RENAME-TO-RESIDENT"
+          ],
+          "premises": [
+            "Vermögensnutzung oder Umschreibung nach Nummer 2 kann die Eingehung der entsprechenden Verpflichtung befreien."
+          ]
+        },
+        {
+          "id": "bgb.1849.3.1.small-claim-exception-excludes-blocked-investments",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Absatz 2 Nummer 1 Buchstabe a ist nicht anzuwenden auf eine Verfügung über einen sich aus einer Geldanlage ergebenden Zahlungsanspruch, soweit er einer Sperrvereinbarung unterliegt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.blockingInScope",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.blocksSmallInvestment",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.smallExempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.back_exceptions_preserve_the_claim_portion_and_performance_scope"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-SMALL-BLOCKED-INVESTMENT-CLAIM",
+            "GENEHMIGUNG-1849-SMALL-INVESTMENT-WITH-OTHER-BLOCK"
+          ],
+          "premises": [
+            "Die wirksame Sperrvereinbarung erfasst den genau geprüften Teil des Anspruchs aus der Anlage. Rückausnahme allein zu Buchstabe a."
+          ]
+        },
+        {
+          "id": "bgb.1849.3.1.small-claim-exception-excludes-redemption-claims",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sowie über den sich aus der Einlösung eines Wertpapiers ergebenden Zahlungsanspruch.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.blocksSmallRedemption",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.smallExempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.back_exceptions_preserve_the_claim_portion_and_performance_scope"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-ACCEPTING-SECURITY-REDEMPTION"
+          ],
+          "premises": [
+            "Der Zahlungsanspruch entsteht aus der Einlösung eines Wertpapiers. Die Rückausnahme zu Buchstabe a benötigt keine zusätzliche Sperrvereinbarung."
+          ]
+        },
+        {
+          "id": "bgb.1849.3.2.asset-benefit-exception-excludes-blocked-capital-benefits",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Absatz 2 Nummer 1 Buchstabe d ist nicht anzuwenden auf eine Verfügung über einen Zahlungsanspruch, der einer Sperrvereinbarung unterliegt und eine Kapitalnutzung betrifft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.blocksCapitalBenefit",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.PaymentClaim.benefitExempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.back_exceptions_preserve_the_claim_portion_and_performance_scope"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-BLOCKED-CAPITAL-BENEFIT",
+            "GENEHMIGUNG-1849-UNRESTRICTED-INTEREST"
+          ],
+          "premises": [
+            "Die Kapitalnutzung und eine wirksame Sperre gerade dieses Teilanspruchs müssen zusammentreffen. Die Rückausnahme verdrängt Buchstabe d innerhalb dieses Wirkungsumfangs."
+          ]
+        },
+        {
+          "id": "bgb.1849.4.1.corresponding-application-to-acceptance",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die vorstehenden Absätze gelten entsprechend für die Annahme der Leistung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionMode.base",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionMode.onRight",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.base",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.DispositionReview.exceptions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.exact_amount_scope_and_legal_action_are_separate",
+            "GermanLegalLean.BGB.AdultCareTransactionApprovals.Examples.back_exceptions_preserve_the_claim_portion_and_performance_scope"
+          ],
+          "caseIds": [
+            "GENEHMIGUNG-1849-ACCEPTING-ORDINARY-PAYMENT",
+            "GENEHMIGUNG-1849-ACCEPTING-SECURITY-REDEMPTION"
+          ],
+          "premises": [
+            "Die Leistungsannahme ist eigenständig erfasst. Genehmigungspflichten, Ausnahmen und Rückausnahmen werden entsprechend angewandt."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "282–286",
+          "context": "Gegenstand der Genehmigung, Zusammenspiel von Verpflichtung, Verfügung und Annahme, Gesamtbetrag des Geldanspruchs sowie Sperr- und Einlösungsrückausnahmen.",
+          "usedBy": [
+            "bgb.1849.1.1.approval-for-asset-dispositions",
+            "bgb.1849.1.1.1.right-to-payment",
+            "bgb.1849.1.1.1.right-to-delivery-of-securities",
+            "bgb.1849.1.1.2.resident-securities",
+            "bgb.1849.1.1.3.resident-deposited-valuables",
+            "bgb.1849.1.2.commitment-to-dispose",
+            "bgb.1849.2.1.statutory-approval-exceptions",
+            "bgb.1849.2.1.1.monetary-right-exceptions",
+            "bgb.1849.2.1.1.a.payment-claim-up-to-3000-euro",
+            "bgb.1849.2.1.1.b.current-account-credit",
+            "bgb.1849.2.1.1.c.unblocked-disposal-money-investment-account",
+            "bgb.1849.2.1.1.d.benefits-of-assets",
+            "bgb.1849.2.1.1.e.incidental-money-claims",
+            "bgb.1849.2.1.2.security-exceptions",
+            "bgb.1849.2.1.2.a.use-of-security-asset",
+            "bgb.1849.2.1.2.b.reregister-in-residents-name",
+            "bgb.1849.2.1.3.approved-underlying-commitment",
+            "bgb.1849.2.2.security-exceptions-for-commitments",
+            "bgb.1849.3.1.small-claim-exception-excludes-blocked-investments",
+            "bgb.1849.3.1.small-claim-exception-excludes-redemption-claims",
+            "bgb.1849.3.2.asset-benefit-exception-excludes-blocked-capital-benefits",
+            "bgb.1849.4.1.corresponding-application-to-acceptance"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-legacy-claims-and-substitution",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryLegacyClaimsAndSubstitution",
+  "limits": [
+    "§ 2173 wertet je Eingabe eine einzelne Leistung auf einen eindeutig bezeichneten Umfang der Forderung aus. Erfüllung durch andere Personen, Anrechnung, Teilleistungen und besondere Währungen brauchen eine rechtliche Zuordnung zu diesem Umfang. Die Sachleistung in Erfüllung einer Geldforderung braucht eine gesonderte Prüfung. Die Zuordnung beider Ersatzpositionen ist eine Auslegung und kein Übergang des Eigentums durch das Vermächtnis.",
+    "Im Zweifelsfall ersetzt bei einer nominalen Geldforderung die gleich zugeordnete Geldsumme den in diesem Umfang erfüllten Anspruch. Bei einem nicht auf Geld gerichteten Gegenstand wird seine konkrete Anwesenheit in der Erbschaft geprüft. Ereignisse mit gleicher Zeitmarke werden ohne bestimmte Reihenfolge offengelassen.",
+    "§ 2175 bildet eine auf dieses Vermächtnis begrenzte Fiktion. Der Eintritt und die Ursache der Vereinigung sind rechtlich geprüfte Einzelfallprämissen. Eine vom Erbfall unabhängige Erlöschensursache trägt die Fiktion nicht. Ob ein bestimmtes Recht überhaupt durch Vereinigung erlöschen kann, ergibt sich aus dem jeweiligen Recht und den konkret belegten Verhältnissen. Aus der Fiktion wird keine Wiederbelebung gegenüber Dritten hergeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "2173",
+      "xmlDocumentId": "BJNR001950896BJNE212702377",
+      "sha256": "eb2731cce6c1019bba59d70701b2aa41e91451d8e7fa465d2b5979d531f16657",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2173.1.delivered-object-in-estate-included-in-doubt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser eine ihm zustehende Forderung vermacht, so ist, wenn vor dem Erbfall die Leistung erfolgt und der geleistete Gegenstand noch in der Erbschaft vorhanden ist, im Zweifel anzunehmen, dass dem Bedachten dieser Gegenstand zugewendet sein soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Claim.guard",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Performance.beforeOpening",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.EstateItem.contains",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.DirectionReview.includes",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Facts.objectIncluded",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Examples.the_object_must_be_the_very_one_delivered_before_opening_and_retained"
+          ],
+          "caseIds": [
+            "V2173-drehbank-geleistet-und-im-nachlass",
+            "V2173-drehbank-nicht-mehr-im-nachlass",
+            "V2173-leistung-erst-nach-erbfall",
+            "V2173-reihenfolge-der-leistung-offen"
+          ],
+          "premises": [
+            "Ursprüngliche Forderungsinhaberschaft, Umfang und Erfüllung gerade dieser Forderung sind geprüft. Identität des geleisteten Gegenstands und sein Verbleib beim Erbfall müssen bezeichnet sein. Die Auslegung ist für genau die Ersatzposition festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.2173.2.corresponding-money-included-in-doubt-without-estate-cash-requirement",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "War die Forderung auf die Zahlung einer Geldsumme gerichtet, so gilt im Zweifel die entsprechende Geldsumme als vermacht, auch wenn sich eine solche in der Erbschaft nicht vorfindet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Claim.guard",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Performance.beforeOpening",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.DirectionReview.includes",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Facts.moneyIncluded",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.PaymentSubstitute.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Examples.money_replaces_a_paid_monetary_claim_without_cash_in_the_estate",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Examples.contrary_intent_blocks_the_presumption_for_the_same_substitute"
+          ],
+          "caseIds": [
+            "V2173-geldsumme-ohne-bargeld-im-nachlass",
+            "V2173-geldforderung-unbezahlt",
+            "V2173-fremde-auslegung-der-geldsumme"
+          ],
+          "premises": [
+            "Satz 2 wird als Sonderfall der geprüften Erfüllung einer vermachten Geldforderung vor dem Erbfall ausgewertet. Für die nominale Geldsumme ist kein Bestand an Geld in der Erbschaft erforderlich. Der geprüfte Forderungsausschnitt und der ihm entsprechend zugeordnete Teil der Leistung müssen in Betrag und Währung bestimmt sein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2175",
+      "xmlDocumentId": "BJNR001950896BJNE212902377",
+      "sha256": "b51304be6670683981e66dac0c98d3e401e27e9a887e9f5fc822dff531e87c4e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2175.1.claim-against-heir-deemed-to-survive-merger-for-legacy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser eine ihm gegen den Erben zustehende Forderung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.Facts.claimRetained",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.ExtinctionReview.throughDeath",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.Facts.retainedForLegacy",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Examples.merger_must_be_caused_by_this_death_in_the_heirs_own_legal_relation"
+          ],
+          "caseIds": [
+            "V2175-vereinigung-von-forderung-und-schuld",
+            "V2175-schuldner-ist-eine-andere-person",
+            "V2175-erloeschen-aus-anderem-grund"
+          ],
+          "premises": [
+            "Die dem Erblasser zustehende Forderung richtet sich gegen genau den beim Erbfall identifizierten Erben. Der Erbfall muss im geprüften Ausschnitt das Erlöschen durch Vereinigung von Recht und Verbindlichkeit rechtlich verursacht haben."
+          ]
+        },
+        {
+          "id": "bgb.2175.1.right-over-heirs-thing-or-right-deemed-to-survive-merger-for-legacy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder hat er ein Recht vermacht, mit dem eine Sache oder ein Recht des Erben belastet ist, so gelten die infolge des Erbfalls durch Vereinigung von Recht und Verbindlichkeit oder von Recht und Belastung erloschenen Rechtsverhältnisse in Ansehung des Vermächtnisses als nicht erloschen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.Facts.encumbranceRetained",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.ExtinctionReview.throughDeath",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.Facts.retainedForLegacy",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Merger.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Examples.merger_must_be_caused_by_this_death_in_the_heirs_own_legal_relation",
+            "GermanLegalLean.BGB.TestamentaryLegacyClaimsAndSubstitution.Examples.merger_of_a_right_can_qualify_for_a_thing_or_a_right_of_the_heir"
+          ],
+          "caseIds": [
+            "V2175-vereinigung-mit-belasteter-sache",
+            "V2175-vereinigung-mit-belastetem-recht",
+            "V2175-vereinigung-zeitlich-offen"
+          ],
+          "premises": [
+            "Das Recht des Erblassers belastete die konkret bezeichnete Sache oder das konkret bezeichnete Recht dieses Erben. Die Rechtsakte ordnet das Erlöschen der Vereinigung von Recht und Belastung bei diesem Erbfall zu."
+          ]
+        }
+      ]
+    }
+  ]
+}

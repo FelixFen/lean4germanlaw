@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "id": "modernisation-follow-up",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ModernisationFollowUp",
+  "limits": [
+    "Die aktuelle konsolidierte Fassung kommt in den Modellfällen zur Anwendung. Historische Übergangsfälle und künftige Änderungen werden nicht ermittelt. Zugang, Mieterstellung, Identität der Erklärung und rechtliche Erkennbarkeit bleiben belegte Fallmerkmale.",
+    "Bei der Auslegung von § 555e Abs. 1 eröffnet eine rechtlich als Modernisierungsankündigung erkennbare und zugegangene Mitteilung das Sonderkündigungsrecht. Einzelne Mängel nach § 555c bewirken im Modell keinen automatischen Ausschluss. Eine vorab erklärte Kündigung wird ohne spätere rechtlich zugeordnete Ausübung nicht erfasst.",
+    "Die Frist zur Ausübung wird von der Wirkung der Kündigung unterschieden. Im verwendeten Modell wird bei der Erklärungsfrist eine einschlägige Verschiebung nach § 193 mit lokalen Feiertagsdaten geprüft. Die Ausgabe des Mietendes verwendet den unverschobenen Ablauf des übernächsten Kalendermonats. Ausschöpfung des Suchlimits oder unbestimmte Feiertage lassen eine davon abhängige Prüfung offen.",
+    "§ 568 Abs. 1 und die Formvorschriften sind für dieselbe Wohnraumkündigung angebunden. Bei Nichtwohnraum setzt § 578 Abs. 3 eine gesondert positiv festgestellte besondere Anmietung voraus. Für sonstige Nichtwohnräume werden im Fall bestehende Formerfordernisse als eigene Prämisse übernommen.",
+    "§ 555f erfasst typisierte spätere Vereinbarungen aus konkretem Anlass und weitere nicht aufgezählte Gegenstände. Die Inhaltskontrolle, mögliche Abweichungen von Schutzvorschriften und die Wirksamkeit einzelner Klauseln bleiben eigenständige Fragen. Die ausgegebene Befugnis schafft keinen feststehenden Mietbetrag."
+  ],
+  "sections": [
+    {
+      "paragraph": "555e",
+      "xmlDocumentId": "BJNR001950896BJNE272600377",
+      "sha256": "51d1c770cae724d9f792031b59db756598bcce5b3e87e9e98b7dba608f6c464e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.555e.1.1.special-termination-after-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Zugang der Modernisierungsankündigung kann der Mieter das Mietverhältnis außerordentlich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Announcement.received",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.rightOpened",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.mayTerminate",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationDeclaration.effective",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.right_opens_with_identified_announcement_and_carries_separate_form_and_access_limits",
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.statutory_trigger_and_document_compliance_have_distinct_grounds"
+          ],
+          "caseIds": [
+            "MFO-555E-WERKTAGSENDE",
+            "MFO-555E-ANKUENDIGUNG-MANGELHAFT",
+            "MFO-555E-NUR-TEXTFORM",
+            "MFO-555E-MIETE-SCHON-BEENDET"
+          ],
+          "premises": [
+            "Die rechtliche Erkennbarkeit der zugegangenen Erklärung als Modernisierungsankündigung ist ein eigener Beleg. Für die tatsächliche Ausübung werden dieselbe Ankündigung und dasselbe Mietverhältnis, Abgabe, Zugang und Form der Kündigung geprüft."
+          ]
+        },
+        {
+          "id": "bgb.555e.1.1.end-of-second-following-month",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zum Ablauf des übernächsten Monats kündigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.rawTerminationDate",
+            "GermanLegalLean.BGB.ModernisationFollowUp.closeOfFollowingMonth",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationDeclaration.effective",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.the_declaration_cutoff_and_the_end_of_the_lease_are_distinct"
+          ],
+          "caseIds": [
+            "MFO-555E-WERKTAGSENDE",
+            "MFO-555E-VERSPAETETE-KUENDIGUNG"
+          ],
+          "premises": [
+            "Anknüpfungspunkt ist der Kalendermonat des Zugangs der Modernisierungsankündigung. Monatsablauf als Endzeitpunkt des Mietverhältnisses und Verschiebung der Erklärungsfrist sind getrennte Berechnungen."
+          ]
+        },
+        {
+          "id": "bgb.555e.1.2.declaration-by-end-of-following-month",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigung muss bis zum Ablauf des Monats erfolgen, der auf den Zugang der Modernisierungsankündigung folgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.rawExerciseDeadline",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.lastDay",
+            "GermanLegalLean.BGB.ModernisationFollowUp.DeadlineWindow.timely",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationDeclaration.effective",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.the_declaration_cutoff_and_the_end_of_the_lease_are_distinct"
+          ],
+          "caseIds": [
+            "MFO-555E-WERKTAGSENDE",
+            "MFO-555E-VERSPAETETE-KUENDIGUNG",
+            "MFO-555E-WERKTAG-OFFEN",
+            "MFO-555E-WAEHREND-FRIST-OHNE-KALENDER"
+          ],
+          "premises": [
+            "Wirksamer Zugang der bestimmten Kündigung beim Vermieter und Ort sind belegte Eingaben. Die Daten der gegebenenfalls nötigen Werktagsprüfung stammen aus dem konkreten Fall. Der Fristablauf bleibt offen, wenn dafür entscheidende Feiertagsinformationen fehlen."
+          ]
+        },
+        {
+          "id": "bgb.555e.2.1.corresponding-minor-modernisation-exception",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 555c Absatz 4 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.minorException",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.rightOpened",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.minor_exception_requires_both_small_effects_and_avoidance_clause_has_its_own_scope"
+          ],
+          "caseIds": [
+            "MFO-555E-BEIDE-AUSWIRKUNGEN-GERING",
+            "MFO-555E-EINE-AUSWIRKUNG-GERING"
+          ],
+          "premises": [
+            "Unerheblichkeit der Einwirkung auf die Mietsache und der Mieterhöhung sind getrennt zu beurteilen. Nur ihr gemeinsamer Beleg erfüllt die Ausnahme."
+          ]
+        },
+        {
+          "id": "bgb.555e.3.1.adverse-termination-agreement-ineffective",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.RestrictiveTerminationClause.ineffective",
+            "GermanLegalLean.BGB.ModernisationFollowUp.RestrictiveTerminationClause.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.minor_exception_requires_both_small_effects_and_avoidance_clause_has_its_own_scope"
+          ],
+          "caseIds": [
+            "MFO-555E-WOHNRAUMKLAUSEL",
+            "MFO-555E-NICHTWOHNRAUMKLAUSEL"
+          ],
+          "premises": [
+            "Abgeschlossen ist eine konkrete nachteilige Abweichung vom Sonderkündigungsrecht. § 578 Abs. 2 verweist für Nichtwohnräume auf § 555e Abs. 1 und 2."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "555f",
+      "xmlDocumentId": "BJNR001950896BJNE272700377",
+      "sha256": "fa1d6bf1023dc5d655ad5577704556b667b79f33cc3bd25c58ec673b07b0bdda",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.555f.1.post-contractual-measure-agreements",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vertragsparteien können nach Abschluss des Mietvertrags aus Anlass von Erhaltungs- oder Modernisierungsmaßnahmen Vereinbarungen treffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.AgreementWorks.hasStatutoryOccasion",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.postdatesLease",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.permitted",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.both_types_of_works_can_ground_a_later_agreement",
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.agreement_subjects_are_independent_and_the_list_is_not_exhaustive"
+          ],
+          "caseIds": [
+            "MFO-555F-ERHALTUNGSVEREINBARUNG",
+            "MFO-555F-MODERNISIERUNGSVEREINBARUNG",
+            "MFO-555F-ANDERER-GEGENSTAND",
+            "MFO-555F-GLEICHZEITIG-MIT-MIETVERTRAG",
+            "MFO-555F-GLEICHE-ZEITMARKE-OFFEN",
+            "MFO-555F-KEIN-ANLASS",
+            "MFO-555F-VERTRAGSABSCHLUSS-OFFEN"
+          ],
+          "premises": [
+            "Derselbe Mietvertrag und dieselben Vertragsparteien, ein eigenständig bezeichneter, zeitlich späterer Vertragsschluss und die konkrete Erhaltungs- oder Modernisierungsmaßnahme als Anlass sind festgestellt. Bei gleicher Zeitmarke ist die Abschlussreihenfolge ein eigener Fallbeleg. Die Aufzählung der Gegenstände ist beispielhaft."
+          ]
+        },
+        {
+          "id": "bgb.555f.1.1.timing-of-the-works",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zeitliche und technische Durchführung der Maßnahmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.covers",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.agreement_subjects_are_independent_and_the_list_is_not_exhaustive"
+          ],
+          "caseIds": [
+            "MFO-555F-ERHALTUNGSVEREINBARUNG",
+            "MFO-555F-MODERNISIERUNGSVEREINBARUNG",
+            "MFO-555F-ANDERER-GEGENSTAND"
+          ],
+          "premises": [
+            "Die konkrete Anlassvereinbarung betrifft die zeitliche Durchführung der Maßnahme."
+          ]
+        },
+        {
+          "id": "bgb.555f.1.1.technical-execution",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "technische Durchführung der Maßnahmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.covers",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.agreement_subjects_are_independent_and_the_list_is_not_exhaustive"
+          ],
+          "caseIds": [
+            "MFO-555F-ERHALTUNGSVEREINBARUNG",
+            "MFO-555F-MODERNISIERUNGSVEREINBARUNG",
+            "MFO-555F-ANDERER-GEGENSTAND"
+          ],
+          "premises": [
+            "Die konkrete Anlassvereinbarung betrifft die technische Durchführung der Maßnahme."
+          ]
+        },
+        {
+          "id": "bgb.555f.1.2.tenant-warranty-rights",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Gewährleistungsrechte und Aufwendungsersatzansprüche des Mieters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.covers",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.agreement_subjects_are_independent_and_the_list_is_not_exhaustive"
+          ],
+          "caseIds": [
+            "MFO-555F-ERHALTUNGSVEREINBARUNG",
+            "MFO-555F-MODERNISIERUNGSVEREINBARUNG",
+            "MFO-555F-ANDERER-GEGENSTAND"
+          ],
+          "premises": [
+            "Die konkrete Anlassvereinbarung betrifft Gewährleistungsrechte des Mieters. Inhalt und Reichweite der einzelnen Gewährleistungsregel bleiben eine eigene Beurteilung."
+          ]
+        },
+        {
+          "id": "bgb.555f.1.2.tenant-expense-reimbursement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Aufwendungsersatzansprüche des Mieters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.covers",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.agreement_subjects_are_independent_and_the_list_is_not_exhaustive"
+          ],
+          "caseIds": [
+            "MFO-555F-ERHALTUNGSVEREINBARUNG",
+            "MFO-555F-MODERNISIERUNGSVEREINBARUNG",
+            "MFO-555F-ANDERER-GEGENSTAND"
+          ],
+          "premises": [
+            "Die konkrete Anlassvereinbarung betrifft Aufwendungsersatzansprüche des Mieters. Die Feststellung des Gegenstands beziffert keinen Aufwendungsersatz."
+          ]
+        },
+        {
+          "id": "bgb.555f.1.3.future-rent",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "künftige Höhe der Miete",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.covers",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Examples.agreement_subjects_are_independent_and_the_list_is_not_exhaustive"
+          ],
+          "caseIds": [
+            "MFO-555F-ERHALTUNGSVEREINBARUNG",
+            "MFO-555F-MODERNISIERUNGSVEREINBARUNG",
+            "MFO-555F-ANDERER-GEGENSTAND"
+          ],
+          "premises": [
+            "Die konkrete Anlassvereinbarung betrifft die künftige Miethöhe. Ihr tatsächlicher Betrag und ihre Reichweite bleiben fallbezogen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten BGB-Stand und die rechtlich bezeugten maßgeblichen Zeitbezüge des konkreten Falls.",
+      "promulgationEvidence": "Das Hauptquellenmanifest verzeichnet die Verkündungsnachweise. Hier ist der Wortlaut der gelesenen Anschlussnormen an die GiI-Abschnittshashes gebunden.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1 Satz 1, rechtlich maßgeblicher Zugang der jeweiligen Erklärung.",
+          "usedBy": [
+            "bgb.555e.1.1.special-termination-after-notice",
+            "bgb.555e.1.2.declaration-by-end-of-following-month"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Announcement.received",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationDeclaration.effective"
+          ]
+        },
+        {
+          "paragraph": "555c",
+          "xmlDocumentId": "BJNR001950896BJNE272401360",
+          "sha256": "4944062c9db7ed5520c767c918720adde0a084b61213de069e080a0978071f7d",
+          "pinpoint": "§ 555c Abs. 1 für den bezeichneten Anlass und Abs. 4 für die entsprechende Anwendung der beiden Unerheblichkeitsmerkmale.",
+          "usedBy": [
+            "bgb.555e.1.1.special-termination-after-notice",
+            "bgb.555e.2.1.corresponding-minor-modernisation-exception"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.Announcement.received",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.minorException"
+          ]
+        },
+        {
+          "paragraph": "568",
+          "xmlDocumentId": "BJNR001950896BJNE057902377",
+          "sha256": "4c6e76dbbbb5b39d826370cd2a8e1f3a1b1a701fafaee2a2cffeeedcc2aadffb",
+          "pinpoint": "§ 568 Abs. 1, Schriftform im Wohnraummietverhältnis, für die besondere Anmietung nach § 578 Abs. 3 entsprechend.",
+          "usedBy": [
+            "bgb.555e.1.1.special-termination-after-notice"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.statutoryWrittenFormApplies",
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationDeclaration.formMet"
+          ]
+        },
+        {
+          "paragraph": "578",
+          "xmlDocumentId": "BJNR001950896BJNE059206125",
+          "sha256": "5975ad23b8968cd82c07b152874730cc10752ea3df84c463b4cdfd57f44c9e93",
+          "pinpoint": "§ 578 Abs. 2 und 3, entsprechende Anwendung von § 555e Abs. 1 und 2 und § 555f bei Nichtwohnräumen. Besondere Anmietung nach Abs. 3 bezieht § 568 Abs. 1 ein.",
+          "usedBy": [
+            "bgb.555e.1.1.special-termination-after-notice",
+            "bgb.555e.3.1.adverse-termination-agreement-ineffective",
+            "bgb.555f.1.post-contractual-measure-agreements"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.ModernisationFollowUp.TerminationReview.statutoryWrittenFormApplies",
+            "GermanLegalLean.BGB.ModernisationFollowUp.RestrictiveTerminationClause.ineffective",
+            "GermanLegalLean.BGB.ModernisationFollowUp.MeasureAgreement.permitted"
+          ]
+        }
+      ]
+    }
+  ]
+}
