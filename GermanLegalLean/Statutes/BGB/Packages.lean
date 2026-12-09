@@ -22,6 +22,10 @@ import GermanLegalLean.Statutes.BGB.AdultCareRolesAndAcceptance
 import GermanLegalLean.Statutes.BGB.AdultCarePowerOversight
 import GermanLegalLean.Statutes.BGB.AdultCareDutiesAndWishes
 import GermanLegalLean.Statutes.BGB.AdultCareRepresentation
+import GermanLegalLean.Statutes.BGB.AdultCareConsentReservation
+import GermanLegalLean.Statutes.BGB.AdultCareLiability
+import GermanLegalLean.Statutes.BGB.AdultCarePatientDirectives
+import GermanLegalLean.Statutes.BGB.AdultCareMedicalDecision
 import GermanLegalLean.Statutes.BGB.AppropriationAndAbandonment
 import GermanLegalLean.Statutes.BGB.AssociationDecisions
 import GermanLegalLean.Statutes.BGB.AssociationDissolution
@@ -76,6 +80,8 @@ import GermanLegalLean.Statutes.BGB.AssignmentSpecialApplications
 import GermanLegalLean.Statutes.BGB.DebtAssumption
 import GermanLegalLean.Statutes.BGB.DebtAssumptionEffects
 import GermanLegalLean.Statutes.BGB.MultipleObligors
+import GermanLegalLean.Statutes.BGB.JointDebtorContribution
+import GermanLegalLean.Statutes.BGB.MultipleCreditorsAndIndivisiblePerformance
 import GermanLegalLean.Statutes.BGB.CreditorDefault
 import GermanLegalLean.Statutes.BGB.CreditorDefaultEffects
 import GermanLegalLean.Statutes.BGB.DebtorDefaultEffects
@@ -184,6 +190,7 @@ import GermanLegalLean.Statutes.BGB.GroundChargeEffects
 import GermanLegalLean.Statutes.BGB.RentCharges
 import GermanLegalLean.Statutes.BGB.MovablePledges
 import GermanLegalLean.Statutes.BGB.PledgeIncidentsAndCare
+import GermanLegalLean.Statutes.BGB.PledgeProtectionAndSubstitution
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -262,7 +269,7 @@ def packages : List Package := [
   PerformanceDetermination.package, ReciprocalDefences.package, PerformanceRescission.package, DigitalProductScope.package,
   DigitalProductConformity.package, DigitalProductDefectRemedies.package, DigitalProductSettlement.package,
   DigitalProductChanges.package, DigitalProductRecourse.package, ThirdPartyBeneficiary.package, EarnestAndContractualPenalty.package,
-  RescissionEffects.package, RescissionExercise.package, PerformanceAndSubstitution.package, PaymentAllocation.package, PaymentReceipts.package, PerformanceDeposit.package, PerformanceDepositEffects.package, SelfHelpSale.package, SetOff.package, SetOffRestrictions.package, SetOffAllocation.package, ClaimReleaseAndAssignment.package, AssignmentConsequences.package, AssignmentDebtorProtection.package, AssignmentNoticeAndCertificate.package, AssignmentSpecialApplications.package, DebtAssumption.package, DebtAssumptionEffects.package, MultipleObligors.package,
+  RescissionEffects.package, RescissionExercise.package, PerformanceAndSubstitution.package, PaymentAllocation.package, PaymentReceipts.package, PerformanceDeposit.package, PerformanceDepositEffects.package, SelfHelpSale.package, SetOff.package, SetOffRestrictions.package, SetOffAllocation.package, ClaimReleaseAndAssignment.package, AssignmentConsequences.package, AssignmentDebtorProtection.package, AssignmentNoticeAndCertificate.package, AssignmentSpecialApplications.package, DebtAssumption.package, DebtAssumptionEffects.package, MultipleObligors.package, JointDebtorContribution.package, MultipleCreditorsAndIndivisiblePerformance.package,
   DebtorDefaultEffects.package, CreditorDefault.package, CreditorDefaultEffects.package,
   PurchaseObligationsAndLegalDefects.package, PurchaseProductConformity.package, PurchaseRiskAndCosts.package,
   PurchaseDefectRemediesAndLimitation.package, PurchaseCureAndDeadlines.package, PurchaseTitleRetention.package,
@@ -284,7 +291,7 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
-  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package, PledgeProtectionAndSubstitution.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,
@@ -292,7 +299,7 @@ def packages : List Package := [
   AdoptionEligibilityAndChildConsent.package, AdoptionConsentsAndProcedure.package, AdoptionStatusAndName.package,
   AdoptionDissolution.package, PartnerChildAdoption.package, AdultAdoption.package, GuardianshipAppointment.package,
   GuardianshipSelectionAndOfficial.package, GuardianshipDutiesAndCare.package,
-  GuardianshipFosterAndAssets.package, GuardianshipExemptionsAndRemoval.package, GuardianshipReplacementAndClose.package, MinorCuratorship.package, AdultCareAppointment.package, AdultCareRolesAndAcceptance.package, AdultCarePowerOversight.package, AdultCareDutiesAndWishes.package, AdultCareRepresentation.package,
+  GuardianshipFosterAndAssets.package, GuardianshipExemptionsAndRemoval.package, GuardianshipReplacementAndClose.package, MinorCuratorship.package, AdultCareAppointment.package, AdultCareRolesAndAcceptance.package, AdultCarePowerOversight.package, AdultCareDutiesAndWishes.package, AdultCareRepresentation.package, AdultCareConsentReservation.package, AdultCareLiability.package, AdultCarePatientDirectives.package, AdultCareMedicalDecision.package,
   IntestateSuccession.package, SuccessionArrangements.package, InheritanceAcceptance.package,
   InheritanceAvoidance.package, EstateInterimAdministration.package, EstateLiabilities.package,
   EstateAdministration.package, EstateAdministrationConclusion.package, EstateInventory.package,

@@ -1,0 +1,367 @@
+{
+  "schemaVersion": 1,
+  "id": "joint-debtor-contribution",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.JointDebtorContribution",
+  "limits": [
+    "§ 426 Absatz 1 setzt eine für genau die Verpflichtung belegte Gesamtschuld voraus. Gleichheit zwischen belegten Schuldnern und eine exakte numerische Quote werden getrennt ausgewiesen. Abweichende Bestimmungen und die Zusammensetzung der Gruppe werden vor der Bezifferung geprüft.",
+    "Die Ausfallpflicht nach § 426 Absatz 1 Satz 2 betrifft konkret nicht erlangbare Beiträge und die jeweils übrigen zur Ausgleichung Verpflichteten. Höhe und besondere interne Neuverteilung des Ausfalls bleiben eine eigene Rechtsfrage.",
+    "§ 426 Absatz 2 nutzt einen ausdrücklich beurteilten Befriedigungsvorgang oder den zugeordneten Tilgungsbeleg nach § 422. Berechnung ist auf positiv festgestellte Geldbeträge in derselben Einheit und den einzeln betrachteten Ausgleichsanspruch begrenzt. Gesamtverteilung mehrerer Teilzahlungen, Auswirkungen besonderer Erlasse und Umfang konkurrierender Rückgriffsrechte sind eigenständig zu prüfen. Ausgleich und übergegangene Forderung werden nicht als doppelt einziehbare Beträge gezählt.",
+    "§ 427 liefert eine Zweifelsregel für die gemeinsam vertraglich übernommene teilbare Leistung. Eine andere tragfähige Qualifikation als Gesamtschuld beurteilen die dafür zuständigen Vorschriften. Die Regel wird strukturiert an die JointDebt-Schnittstelle weitergegeben.",
+    "Die verwendete Fassung ist der gepinnte konsolidierte nichtamtliche Wortlaut. Die §§ 426–432 wurden zusätzlich in der archivierten Bekanntmachung vom 2. Januar 2002, BGBl. I Nr. 2 S. 122 (PDF-Seite 81, Quellen-ID bgbl-2002-i-2-s42), gelesen. Der genaue historische Anwendungsbereich ist noch nicht ermittelt."
+  ],
+  "sections": [
+    {
+      "paragraph": "426",
+      "xmlDocumentId": "BJNR001950896BJNE041902377",
+      "sha256": "478d61b81e5cee7c75a887ea2482754436214970962d2c0714c5d8570d64245e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.426.1.1.equal-internal-contribution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesamtschuldner sind im Verhältnis zueinander zu gleichen Anteilen verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Pair.sameDebt",
+            "GermanLegalLean.BGB.JointDebtorContribution.ContributionReview.equal",
+            "GermanLegalLean.BGB.JointDebtorContribution.ContributionReview.knownEquality",
+            "GermanLegalLean.BGB.JointDebtorContribution.ContributionReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.equalAllocationAndExactSharesUseSeparateEvidence"
+          ],
+          "caseIds": [
+            "JD-AUSGLEICH-GLEICH",
+            "JD-GLEICH-BEI-OFFENER-LISTE",
+            "JD-SONDERBESTIMMUNG",
+            "JD-SONDERBESTIMMUNG-FREMDER-ZEITPUNKT",
+            "JD-VERTEILUNGSABREDE-OFFEN"
+          ],
+          "premises": [
+            "Gesamtschuld und Beteiligung beider konkret geprüfter Personen sind nachgewiesen. Für deren Gleichheit ist der Ausschluss einer abweichenden Bestimmung belegt. Für die Bezifferung mit 1/n ist die Liste vollständig. Befriedigung des Gläubigers und eigener durchsetzbarer Zahlungsanspruch sind davon getrennt."
+          ]
+        },
+        {
+          "id": "bgb.426.1.1.exception-for-different-allocation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht ein anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.JointDebtorContribution.SpecificAllocation.valid",
+            "GermanLegalLean.BGB.JointDebtorContribution.SpecificAllocation.quantified",
+            "GermanLegalLean.BGB.JointDebtorContribution.ContributionReview.otherwise",
+            "GermanLegalLean.BGB.JointDebtorContribution.ContributionReview.otherQuotaFor",
+            "GermanLegalLean.BGB.JointDebtorContribution.ContributionReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.equalAllocationAndExactSharesUseSeparateEvidence"
+          ],
+          "caseIds": [
+            "JD-SONDERBESTIMMUNG",
+            "JD-SONDERBESTIMMUNG-NULLQUOTE",
+            "JD-SONDERBESTIMMUNG-FREMDER-ZEITPUNKT",
+            "JD-SONDERBESTIMMUNG-SUMME-INKONSISTENT",
+            "JD-VERTEILUNGSABREDE-OFFEN"
+          ],
+          "premises": [
+            "Rechtsgrund und konkreter Anwendungsbereich der anderweitigen Bestimmung sind zugeordnet. Vollständig bestimmte Quoten müssen sich auf genau die maßgeblichen Personen beziehen und zusammen den ganzen Beitrag ergeben. Eine durch die besondere Bestimmung rechtlich belegte Nullquote ist möglich."
+          ]
+        },
+        {
+          "id": "bgb.426.1.2.remaining-contributors-bear-irrecoverable-shortfall",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kann von einem Gesamtschuldner der auf ihn entfallende Beitrag nicht erlangt werden, so ist der Ausfall von den übrigen zur Ausgleichung verpflichteten Schuldnern zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.JointDebtorContribution.UnrecoverableContribution.failure",
+            "GermanLegalLean.BGB.JointDebtorContribution.BurdenBearer.bears",
+            "GermanLegalLean.BGB.JointDebtorContribution.shortfallRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.shortfallRequiresActualUnrecoverabilityAndAnotherObligedMember"
+          ],
+          "caseIds": [
+            "JD-AUSFALL-NICHT-ERLANGBAR",
+            "JD-BEITRAG-NUR-ZU-SPAET",
+            "JD-AUSFALL-OFFEN",
+            "JD-AUSFALL-TRAEGER-SELBST",
+            "JD-AUSFALL-NICHT-PFLICHTIG"
+          ],
+          "premises": [
+            "Der genau bezeichnete Beitrag ist im rechtlich bestimmten Umfang geschuldet und kann nicht erlangt werden. Der andere Schuldner gehört für den konkreten Ausfall zu den Ausgleichungspflichtigen. Zahlungsverspätung beweist die Uneinbringlichkeit nicht."
+          ]
+        },
+        {
+          "id": "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit ein Gesamtschuldner den Gläubiger befriedigt und von den übrigen Schuldnern Ausgleichung verlangen kann, geht die Forderung des Gläubigers gegen die übrigen Schuldner auf ihn über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.JointDebtorContribution.CreditorSatisfaction.matchesClearance",
+            "GermanLegalLean.BGB.JointDebtorContribution.CreditorSatisfaction.completes",
+            "GermanLegalLean.BGB.JointDebtorContribution.InternalRecourse.available",
+            "GermanLegalLean.BGB.JointDebtorContribution.TransferReview.trigger",
+            "GermanLegalLean.BGB.JointDebtorContribution.TransferReview.numericCap",
+            "GermanLegalLean.BGB.JointDebtorContribution.TransferReview.quantified",
+            "GermanLegalLean.BGB.JointDebtorContribution.AssignedPrincipalExtent.mapping",
+            "GermanLegalLean.BGB.JointDebtorContribution.TransferReview.succession",
+            "GermanLegalLean.BGB.JointDebtorContribution.TransferReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointDebtorContribution.numericCapDoesNotExceedSatisfactionOrRecourse",
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.statutoryTransferNeedsBothActualSatisfactionAndRecourseAgainstThatMember",
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.creditorSatisfactionAdapterPreservesPartyAmountAndOperativeTime",
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.computedTransitionCarriesTheSameClaimExtentIntoSection412"
+          ],
+          "caseIds": [
+            "JD-ZAHLUNG-UND-INNENAUSGLEICH",
+            "JD-TILGUNGSBELEG-UND-INNENAUSGLEICH",
+            "JD-TILGUNGSBELEG-MIT-ANDERER-WIRKUNGSZEIT",
+            "JD-INNENAUSGLEICH-HOEHER-ALS-ZAHLUNG",
+            "JD-BLOSS-BEREIT-LEISTUNG",
+            "JD-KEIN-INNENANSPRUCH",
+            "JD-INNENBETRAG-OFFEN",
+            "JD-INNENBETRAG-NULL",
+            "JD-ANDERER-MITSCHULDNER",
+            "JD-UEBERGANG-VERWEIS-404"
+          ],
+          "premises": [
+            "Tatsächliche qualifizierte Befriedigung des Gläubigers durch einen Gesamtschuldner und rechtlich einschlägiger Ausgleichsanspruch gegen genau den anderen Schuldner wegen dieses bestimmten Vorgangs. Geldumfang ist bei Bezifferung in derselben Einheit durch beide Grenzen bestimmt.",
+            "Ein Befund nach § 422 ist für dasselbe Befriedigungsereignis, die Beteiligten und den bezeichneten Umfang geprüft. Ein abweichender Tilgungswirkungsbeginn lässt den maßgeblichen § 426-Übergangszeitpunkt als eigene Rechtsfrage offen.",
+            "Bei der Übergabe an § 412 ist die konkret übergehende Teilforderung mit existierender Hauptschuld, bisherigem Gläubiger, Schuldner, Erwerber, Zeitpunkt und rechnerischem Betrag identifiziert."
+          ]
+        },
+        {
+          "id": "bgb.426.2.2.transfer-cannot-be-enforced-to-creditor-prejudice",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Übergang kann nicht zum Nachteil des Gläubigers geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.JointDebtorContribution.RequestedEnforcement.scoped",
+            "GermanLegalLean.BGB.JointDebtorContribution.RequestedEnforcement.prejudicial",
+            "GermanLegalLean.BGB.JointDebtorContribution.RequestedEnforcement.allowedByNoPrejudice",
+            "GermanLegalLean.BGB.JointDebtorContribution.TransferReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.limitationOnEnforcementDoesNotCancelHistoricalLegalTransfer"
+          ],
+          "caseIds": [
+            "JD-NACHTEIL-TROTZ-UEBERGANG",
+            "JD-KEIN-NACHTEIL",
+            "JD-NACHTEIL-OFFEN",
+            "JD-GELTENDMACHUNG-VOR-UEBERGANG"
+          ],
+          "premises": [
+            "Konkrete Geltendmachung mit festgestelltem Bezug zu der tatsächlich übergeleiteten Forderung. Beeinträchtigung der verbliebenen Rechtsposition des bisherigen Gläubigers ist eigenständig beurteilt. Die Regel begrenzt die konkrete Geltendmachung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "427",
+      "xmlDocumentId": "BJNR001950896BJNE042002377",
+      "sha256": "864036848505be96179b6b4311eecce37dd555bbd943f00796c22bc9307d02a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.427.1.joint-contractual-commitment-to-divisible-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verpflichten sich mehrere durch Vertrag gemeinschaftlich zu einer teilbaren Leistung, so haften sie im Zweifel als Gesamtschuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Construction.useDefault",
+            "GermanLegalLean.BGB.JointDebtorContribution.CommonContract.presumption",
+            "GermanLegalLean.BGB.JointDebtorContribution.CommonContract.toJointDebt",
+            "GermanLegalLean.BGB.JointDebtorContribution.CommonContract.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointDebtorContribution.Examples.commonContractDefaultDoesNotFollowFromDocumentOrDivisibilityAlone"
+          ],
+          "caseIds": [
+            "JD-GEMEINSAMER-VERTRAG",
+            "JD-NUR-GLEICHE-URKUNDE",
+            "JD-UNTEILBARER-VERTRAG",
+            "JD-VERTRAGLICH-ANDERE-HAFTUNG",
+            "JD-VERTRAGSAUSLEGUNG-OFFEN",
+            "JD-DOPPELTE-PERSONENLISTE"
+          ],
+          "premises": [
+            "Wirksamer Vertrag und gemeinsam übernommene rechtlich teilbare Leistung sind nachgewiesen. Die rechtlich gewürdigte verbleibende Unklarheit über die Haftungsform ist von einer bloßen Lücke in der Vertragsakte zu unterscheiden. Die Auslegung anhand §§ 133 und 157 bleibt als bezeichneter Fallbefund erhalten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "133",
+          "xmlDocumentId": "BJNR001950896BJNE012502377",
+          "sha256": "2a83f890e6ef9bbdf1c2cc21ddebad3d21f6d6dbabfdd508bb016007e460fa7d",
+          "pinpoint": "Auslegung der Willenserklärungen zu gemeinsamer Verpflichtung und gewollter Haftungsform.",
+          "usedBy": [
+            "bgb.427.1.joint-contractual-commitment-to-divisible-performance",
+            "bgb.426.1.1.exception-for-different-allocation"
+          ]
+        },
+        {
+          "paragraph": "157",
+          "xmlDocumentId": "BJNR001950896BJNE014902377",
+          "sha256": "b3c0381da83c2911d18b40de84778c1d32ebe65a116a59bb4baedc911c8d17a9",
+          "pinpoint": "Vertragsauslegung gemäß Treu und Glauben mit Rücksicht auf Verkehrssitte.",
+          "usedBy": [
+            "bgb.427.1.joint-contractual-commitment-to-divisible-performance",
+            "bgb.426.1.1.exception-for-different-allocation"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Tatsächliche Leistung zur Erfüllung und Reichweite des Erlöschens.",
+          "usedBy": [
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse"
+          ]
+        },
+        {
+          "paragraph": "364",
+          "xmlDocumentId": "BJNR001950896BJNE035702377",
+          "sha256": "c6ec91e049139a1955c5bbd221a2512f4c5af9aef282b87cf1bc6231945bced4",
+          "pinpoint": "Leistung an Erfüllungs statt und eigenständig zu bewertende Übernahme einer neuen Verbindlichkeit.",
+          "usedBy": [
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse"
+          ]
+        },
+        {
+          "paragraph": "378",
+          "xmlDocumentId": "BJNR001950896BJNE037102377",
+          "sha256": "c507ca652c1d8cb5b6281997cd7eb691c921c0c26ded4da621ed83661fcacedf",
+          "pinpoint": "Wirkung rechtlich qualifizierter Hinterlegung auf die Befreiung des Schuldners.",
+          "usedBy": [
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse"
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Zeitlicher Beginn der Aufrechnungswirkung im Gegensatz zur späteren tatsächlich erklärten Aufrechnung.",
+          "usedBy": [
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse"
+          ]
+        },
+        {
+          "paragraph": "412",
+          "xmlDocumentId": "BJNR001950896BJNE040502377",
+          "sha256": "7707cfe335653dc04f12b6cf3d5e18de33b3957c448480f481a4f317e0fb3f09",
+          "pinpoint": "Entsprechende Anwendung der bezeichneten Abtretungsnormen auf den konkret belegten Forderungsübergang nach § 426.",
+          "usedBy": [
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse",
+            "bgb.426.2.2.transfer-cannot-be-enforced-to-creditor-prejudice"
+          ]
+        },
+        {
+          "paragraph": "420",
+          "xmlDocumentId": "BJNR001950896BJNE041302377",
+          "sha256": "4356a7de040d1c2ed1637955010ecae344c06d10e1ae716a51155f7dead93b28",
+          "pinpoint": "Teilung einer teilbaren Leistung bei mehreren Beteiligten als gesonderte Zweifelsregel außerhalb der besonderen § 427-Voraussetzungen.",
+          "usedBy": [
+            "bgb.427.1.joint-contractual-commitment-to-divisible-performance"
+          ]
+        },
+        {
+          "paragraph": "421",
+          "xmlDocumentId": "BJNR001950896BJNE041402377",
+          "sha256": "21b03dc217b731bf39d83717f2164ccc0ab7946b022657e5958670b14d75c29a",
+          "pinpoint": "Bezeichnung exakt derselben Gesamtschuld und Unterscheidung zwischen Außenrecht und Innenlast.",
+          "usedBy": [
+            "bgb.426.1.1.equal-internal-contribution",
+            "bgb.426.1.1.exception-for-different-allocation",
+            "bgb.426.1.2.remaining-contributors-bear-irrecoverable-shortfall",
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse",
+            "bgb.427.1.joint-contractual-commitment-to-divisible-performance"
+          ]
+        },
+        {
+          "paragraph": "422",
+          "xmlDocumentId": "BJNR001950896BJNE041502377",
+          "sha256": "629eeb6741cc6cff48269c043e8cdc8845083321a1da86b6d26cfc41d6c3f016",
+          "pinpoint": "Absatz 1. Erfüllung, Erfüllung an Erfüllungs statt, Hinterlegung und Aufrechnung. Der vorhandene Tilgungsbeleg wird ohne Änderung von Umfang und Beteiligten übernommen.",
+          "usedBy": [
+            "bgb.426.2.1.statutory-transfer-up-to-satisfaction-and-recourse"
+          ]
+        },
+        {
+          "paragraph": "431",
+          "xmlDocumentId": "BJNR001950896BJNE042402377",
+          "sha256": "7947fb54fa2b621dc1ba7a3877e5a7395f736b6cb49685e9c9a23004ae22de6e",
+          "pinpoint": "Gesamtschuld aufgrund unteilbarer Leistung als gesonderter Pfad.",
+          "usedBy": [
+            "bgb.427.1.joint-contractual-commitment-to-divisible-performance"
+          ]
+        },
+        {
+          "paragraph": "774",
+          "xmlDocumentId": "BJNR001950896BJNE080202377",
+          "sha256": "38cbf74135f8e0999e3b9d9890e533f090cd1d938e2f772f76ffddc62fe6f51b",
+          "pinpoint": "Absatz 2. Haftung der Mitbürgen untereinander nach § 426 als gesondert begründete Anwendungsfrage.",
+          "usedBy": [
+            "bgb.426.1.1.equal-internal-contribution",
+            "bgb.426.1.1.exception-for-different-allocation",
+            "bgb.426.1.2.remaining-contributors-bear-irrecoverable-shortfall"
+          ]
+        },
+        {
+          "paragraph": "840",
+          "xmlDocumentId": "BJNR001950896BJNE086902377",
+          "sha256": "e2cfee0496ca2dd55dbfaaff474c508ddbad59b6090eac8da271da8ca3a3d0c1",
+          "pinpoint": "Absätze 2 und 3. Abweichende gesetzliche Innenzuordnungen für bestimmte deliktische Gesamtschuldverhältnisse.",
+          "usedBy": [
+            "bgb.426.1.1.exception-for-different-allocation"
+          ]
+        },
+        {
+          "paragraph": "841",
+          "xmlDocumentId": "BJNR001950896BJNE087002377",
+          "sha256": "857a6ff7e9ce947c7e713f21424aaf789eac49abb7f1dcb0b6ce0f014d7ae924",
+          "pinpoint": "Gesonderte gesetzliche Innenzuordnung bei Aufsichtspflichtverletzungen im bezeichneten Amt.",
+          "usedBy": [
+            "bgb.426.1.1.exception-for-different-allocation"
+          ]
+        }
+      ]
+    }
+  ]
+}

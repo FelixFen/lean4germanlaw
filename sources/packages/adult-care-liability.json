@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-liability",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareLiability",
+  "limits": [
+    "Die Prüfung betrifft die Haftung des Betreuers oder des selbst bestellten Betreuungsvereins gegenüber genau der betreuten Person nach § 1826 BGB.",
+    "Andere Anspruchsgrundlagen, konkrete Schadensberechnung, Verjährung, Leistung der Gesamtschuld und interner Ausgleich benötigen eigene Prüfungen.",
+    "Modellannahmen zum Schadenszusammenhang und zur Entlastung ersetzen keine Beweisaufnahme. Der Verfahrensstand der Entlastungsprüfung ist rechtlich vorgegeben.",
+    "Die tatsächliche Bewertung von Pflichten und Vertretenmüssen bleibt ein Fallbefund. Die Gesetzesbegründung ist als Auslegungsmaterial archiviert."
+  ],
+  "sections": [
+    {
+      "paragraph": "1826",
+      "xmlDocumentId": "BJNR001950896BJNE179404360",
+      "sha256": "8723ca702dc9d3ebab029fbc2b68cfda538198023953e9bb9d0836a169b65b01",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1826.1.1.care-duty-damage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer ist dem Betreuten für den aus einer Pflichtverletzung entstehenden Schaden verantwortlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareLiability.Loss.recorded",
+            "GermanLegalLean.BGB.AdultCareLiability.DutyBasis.applies",
+            "GermanLegalLean.BGB.AdultCareLiability.DutyIncident.historicalCapacity",
+            "GermanLegalLean.BGB.AdultCareLiability.DutyIncident.conductRecorded",
+            "GermanLegalLean.BGB.AdultCareLiability.CausalFinding.forIncident",
+            "GermanLegalLean.BGB.AdultCareLiability.PersonalClaim.damageFromDutyBreach",
+            "GermanLegalLean.BGB.AdultCareLiability.PersonalClaim.liable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareLiability.Examples.damage_liability_uses_office_at_breach_and_bound_causation",
+            "GermanLegalLean.BGB.AdultCareLiability.Examples.absence_of_defense_evidence_differs_from_completed_exoneration_review"
+          ],
+          "caseIds": [
+            "BETREUERHAFTUNG-PAST-BREACH",
+            "BETREUERHAFTUNG-PAST-OFFICE-OPEN",
+            "BETREUERHAFTUNG-CAUSATION-REFUTED",
+            "BETREUERHAFTUNG-EXONERATION-REVIEW-OPEN"
+          ],
+          "premises": [
+            "Amt und Aufgabenbereich oder allgemeine Amtspflicht werden zum Verhaltenszeitpunkt geprüft. Pflichtverletzung, Schadensereignis und Ursächlichkeit sind identitäts- und zeitgebundene Fallbefunde."
+          ]
+        },
+        {
+          "id": "bgb.1826.1.2.not-responsible-for-breach-defense",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Betreuer die Pflichtverletzung nicht zu vertreten hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareLiability.DefenseFinding.exculpates",
+            "GermanLegalLean.BGB.AdultCareLiability.PersonalClaim.exoneration",
+            "GermanLegalLean.BGB.AdultCareLiability.PersonalClaim.liable",
+            "GermanLegalLean.BGB.AdultCareLiability.PersonalClaim.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareLiability.Examples.absence_of_defense_evidence_differs_from_completed_exoneration_review",
+            "GermanLegalLean.BGB.AdultCareLiability.Examples.damage_liability_uses_office_at_breach_and_bound_causation"
+          ],
+          "caseIds": [
+            "BETREUERHAFTUNG-PAST-BREACH",
+            "BETREUERHAFTUNG-EXONERATED",
+            "BETREUERHAFTUNG-EXONERATION-REVIEW-OPEN",
+            "BETREUERHAFTUNG-EXONERATION-FAILED-AFTER-REVIEW"
+          ],
+          "premises": [
+            "Maßgebliches Vertretenmüssen nach § 276 BGB oder rechtlich abgeschlossene Entlastungsprüfung wird zur konkreten Pflichtverletzung belegt. § 280 Abs. 1 Satz 2 BGB und die Begründung zur Beweislast dienen als gesetzgeberischer Zusammenhang. Fehlende Daten lassen den Befund offen."
+          ]
+        },
+        {
+          "id": "bgb.1826.2.1.concurrent-joint-and-several-liability",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind für den Schaden mehrere Betreuer nebeneinander verantwortlich, so haften sie als Gesamtschuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareLiability.Claim.incident",
+            "GermanLegalLean.BGB.AdultCareLiability.Claim.liable",
+            "GermanLegalLean.BGB.AdultCareLiability.JointClaim.jointAndSeveral",
+            "GermanLegalLean.BGB.AdultCareLiability.JointClaim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareLiability.Examples.joint_liability_requires_the_same_loss_for_distinct_liable_caretakers"
+          ],
+          "caseIds": [
+            "BETREUERHAFTUNG-CONCURRENT-LIABILITY",
+            "BETREUERHAFTUNG-DIFFERENT-LOSSES",
+            "BETREUERHAFTUNG-CONCURRENCE-OPEN"
+          ],
+          "premises": [
+            "Zwei verschiedene Betreuer haften zum selben Prüfstand für dasselbe Schadensereignis derselben Person. Die Deckung und das Nebeneinander sind belegt. Einzelheiten des § 421 BGB und der interne Ausgleich bleiben gesonderte Rechtsfragen."
+          ]
+        },
+        {
+          "id": "bgb.1826.3.1.appointed-association-attribution",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist ein Betreuungsverein als Betreuer bestellt, so ist er dem Betreuten für ein Verschulden des Mitglieds oder des Mitarbeiters in gleicher Weise verantwortlich wie für ein Verschulden eines verfassungsmäßig berufenen Vertreters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareLiability.AssociationRole.qualifies",
+            "GermanLegalLean.BGB.AdultCareLiability.AttributionFinding.qualifies",
+            "GermanLegalLean.BGB.AdultCareLiability.AssociationClaim.liable",
+            "GermanLegalLean.BGB.AdultCareLiability.AssociationClaim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareLiability.Examples.attribution_requires_the_actual_association_appointment_and_the_same_worker"
+          ],
+          "caseIds": [
+            "BETREUERHAFTUNG-ASSOCIATION-APPOINTED",
+            "BETREUERHAFTUNG-PERSONAL-APPOINTMENT",
+            "BETREUERHAFTUNG-UNRELATED-WORKER",
+            "BETREUERHAFTUNG-ASSOCIATION-ATTRIBUTION-OPEN"
+          ],
+          "premises": [
+            "Bestellung des Vereins selbst, Zugehörigkeit des konkret Handelnden und funktionaler Bezug der Pflichtverletzung zu seinen Aufgaben werden für denselben Vorgang geprüft. Verschulden und Zurechnungsmaßstab entsprechend § 31 BGB sind rechtlich eingeordnet. Einer persönlichen Bestellung wird keine Vereinsbestellung entnommen."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "259–260",
+          "context": "Zu § 1826. Entlastungsbeweis, einheitlicher Verantwortlichkeitsmaßstab, Außenhaftung mehrerer Betreuer und Abgrenzung der persönlichen Bestellung vom Amt des Betreuungsvereins.",
+          "usedBy": [
+            "bgb.1826.1.2.not-responsible-for-breach-defense",
+            "bgb.1826.2.1.concurrent-joint-and-several-liability",
+            "bgb.1826.3.1.appointed-association-attribution"
+          ]
+        }
+      ]
+    }
+  ]
+}

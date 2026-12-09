@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-patient-directives",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCarePatientDirectives",
+  "limits": [
+    "Das Modell untersucht gesetzliche Zuständigkeit, Vorrang und hinreichend belegt zugeordneten Willen im beschriebenen Entscheidungsfall. Es bestimmt keine medizinischen Tatsachen und enthält keine klinische Vorgehensweise.",
+    "Einwilligungsfähigkeit, genaue Behandlungssituation, rechtlicher Anwendungsbereich und Einordnung des konkreten Willens sind Fallbefunde. Die Modellbeispiele sind synthetisch und verwenden keine personenbezogenen Daten.",
+    "Gespräch und Ermittlung nach § 1828 BGB, gerichtliche Genehmigung nach § 1829 BGB und Durchführung einer ärztlichen Maßnahme sind gesonderte Rechts- und Tatsachenfragen.",
+    "Wenn widersprechende Dokumente als fortgeltend und anwendbar eingegeben sind, bleibt die maßgebliche Richtung offen. Die Bewertung etwaiger Vorrangbeziehungen und die rechtlichen Folgen einer unzulässigen Vertragsbedingung werden gesondert behandelt."
+  ],
+  "sections": [
+    {
+      "paragraph": "1827",
+      "xmlDocumentId": "BJNR001950896BJNE179502360",
+      "sha256": "71957a35d49004c63d37378d8f92c7b684427e55c29aeac809166981b975e907",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1827.1.1.patient-directive-and-review",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat ein einwilligungsfähiger Volljähriger für den Fall seiner Einwilligungsunfähigkeit schriftlich festgelegt, ob er in bestimmte, zum Zeitpunkt der Festlegung noch nicht unmittelbar bevorstehende Untersuchungen seines Gesundheitszustands, Heilbehandlungen oder ärztliche Eingriffe einwilligt oder sie untersagt (Patientenverfügung), prüft der Betreuer, ob diese Festlegungen auf die aktuelle Lebens- und Behandlungssituation des Betreuten zutreffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.MeasureKind.covered",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DecisionKey.identified",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DecisionRole.authorized",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Situation.applies",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Directive.recorded",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.ApplicabilityFinding.matches",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveRecord.needsMatchReview",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveRecord.applicable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.enforceable_directive_uses_current_and_then_present_capacity_and_exact_match"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-EXACT-APPLICABLE-DIRECTIVE",
+            "PATIENTENVERFUEGUNG-CURRENT-CAPACITY",
+            "PATIENTENVERFUEGUNG-WRONG-SITUATION",
+            "PATIENTENVERFUEGUNG-REVOCATION-DOSSIER-INCOMPLETE"
+          ],
+          "premises": [
+            "Errichtung, Volljährigkeit, Einwilligungsfähigkeit, Schriftform, rechtlich bestimmte und damals noch nicht unmittelbar bevorstehende Maßnahme sowie Bezug auf spätere Einwilligungsunfähigkeit werden unabhängig beurteilt. Die Passung bindet konkrete Festlegung, Maßnahme, Person, aktuelle Situation und Stichtag."
+          ]
+        },
+        {
+          "id": "bgb.1827.1.2.give-effect-to-applicable-will",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist dies der Fall, hat der Betreuer dem Willen des Betreuten Ausdruck und Geltung zu verschaffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveDossier.supports",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveDossier.governs",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveDossier.opposedInstructions",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.enforceable_directive_uses_current_and_then_present_capacity_and_exact_match",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.revocation_is_form_free_document_specific_and_assessed_in_time",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.proxy_and_contract_terms_keep_their_own_scope"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-EXACT-APPLICABLE-DIRECTIVE",
+            "PATIENTENVERFUEGUNG-SAME-WILL-IN-OTHER-DISEASE-AND-STAGE",
+            "PATIENTENVERFUEGUNG-OPPOSED-DIRECTIVES",
+            "PATIENTENVERFUEGUNG-WRONG-SITUATION",
+            "PATIENTENVERFUEGUNG-FOREIGN-DOCUMENT-REVOCATION"
+          ],
+          "premises": [
+            "Für ein Ergebnis über den maßgeblichen Willen wird die Suche nach gegebenenfalls weiteren einschlägigen Festlegungen für abgeschlossen vorausgesetzt. Konkret kollidierende anwendbare Festlegungen werden als Eingabeproblem angezeigt. Die Pflicht zur Umsetzung bleibt getrennt von tatsächlichem Handeln und der gerichtlichen Genehmigung nach § 1829 BGB."
+          ]
+        },
+        {
+          "id": "bgb.1827.1.3.informal-revocation",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine Patientenverfügung kann jederzeit formlos widerrufen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Revocation.forDirective",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveRecord.revoked",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.revocation_is_form_free_document_specific_and_assessed_in_time"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-INFORMAL-REVOCATION",
+            "PATIENTENVERFUEGUNG-FOREIGN-DOCUMENT-REVOCATION",
+            "PATIENTENVERFUEGUNG-PURPORTED-REVOCATION-BEFORE-MAKING"
+          ],
+          "premises": [
+            "Für den Widerruf gibt es keine Formvoraussetzung. Eindeutigkeit, persönliche Zuordnung, übrige Wirksamkeitsvoraussetzungen und zeitlicher Bezug zur konkreten früheren Verfügung werden als rechtlich eingeordnete Belege getrennt aufgenommen."
+          ]
+        },
+        {
+          "id": "bgb.1827.2.1.treatment-wishes-or-presumed-will",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Liegt keine Patientenverfügung vor oder treffen die Festlegungen einer Patientenverfügung nicht auf die aktuelle Lebens- und Behandlungssituation des Betreuten zu, hat der Betreuer die Behandlungswünsche oder den mutmaßlichen Willen des Betreuten festzustellen und auf dieser Grundlage zu entscheiden, ob er in eine ärztliche Maßnahme nach Absatz 1 einwilligt oder sie untersagt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveDossier.definitivelyNoApplicable",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.WillFinding.determined",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.fallbackOwed",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.fallbackDirection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.alternative_will_needs_an_established_gap_and_concrete_evidence",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.revocation_is_form_free_document_specific_and_assessed_in_time"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-NONMATCHING-DIRECTIVE-AND-MEASURE-WISH",
+            "PATIENTENVERFUEGUNG-NO-DIRECTIVE-PRESUMED-WILL",
+            "PATIENTENVERFUEGUNG-INFORMAL-REVOCATION",
+            "PATIENTENVERFUEGUNG-INCOMPLETE-SEARCH-FOR-OTHER-DIRECTIVE"
+          ],
+          "premises": [
+            "Nach abgeschlossener Aufklärung fehlt eine anwendbare Verfügung. Tatsächlicher Behandlungswunsch und aus Anhaltspunkten ermittelter mutmaßlicher Wille werden getrennt erfasst und auf die konkrete Maßnahme bezogen."
+          ]
+        },
+        {
+          "id": "bgb.1827.2.2.concrete-indicia",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der mutmaßliche Wille ist aufgrund konkreter Anhaltspunkte zu ermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Indicium.relevant",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Presumption.concreteIndicia",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.presumptionGrounded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.alternative_will_needs_an_established_gap_and_concrete_evidence"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-NO-DIRECTIVE-PRESUMED-WILL",
+            "PATIENTENVERFUEGUNG-NO-CONCRETE-INDICIA"
+          ],
+          "premises": [
+            "Mindestens ein individuell bezeichneter und zu dieser Entscheidung qualifiziert festgestellter Anhaltspunkt ist nötig. Seine rechtliche Gewichtung bleibt ein eigener Befund."
+          ]
+        },
+        {
+          "id": "bgb.1827.2.3.earlier-statements-beliefs-and-values",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Zu berücksichtigen sind insbesondere frühere Äußerungen, ethische oder religiöse Überzeugungen und sonstige persönliche Wertvorstellungen des Betreuten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Presumption.requiredCategoriesConsidered",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.presumptionGrounded",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.fallbackDirection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.alternative_will_needs_an_established_gap_and_concrete_evidence"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-NO-DIRECTIVE-PRESUMED-WILL",
+            "PATIENTENVERFUEGUNG-NO-CONCRETE-INDICIA"
+          ],
+          "premises": [
+            "Die Prüfung der besonders genannten Kategorien und ihre Berücksichtigung bei entsprechendem Befund bleiben separat sichtbar."
+          ]
+        },
+        {
+          "id": "bgb.1827.3.1.independent-of-disease-and-stage",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 und 2 gelten unabhängig von Art und Stadium einer Erkrankung des Betreuten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Situation.applies",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveDossier.governs",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.fallbackOwed",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.fallbackDirection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.enforceable_directive_uses_current_and_then_present_capacity_and_exact_match",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.alternative_will_needs_an_established_gap_and_concrete_evidence"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-EXACT-APPLICABLE-DIRECTIVE",
+            "PATIENTENVERFUEGUNG-SAME-WILL-IN-OTHER-DISEASE-AND-STAGE",
+            "PATIENTENVERFUEGUNG-NO-DIRECTIVE-PRESUMED-WILL"
+          ],
+          "premises": [
+            "Erkrankungsart und Stadium sind als Beschreibung optional. Keine bestimmte Art oder Phase ist gesetzliche Anwendungsvoraussetzung. Die auf die Situation bezogene Anwendbarkeitsprüfung bleibt eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.1827.4.1.information-and-support-on-request",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer soll den Betreuten in geeigneten Fällen auf die Möglichkeit einer Patientenverfügung hinweisen und ihn auf dessen Wunsch bei der Errichtung einer Patientenverfügung unterstützen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Guidance.shouldInform",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Guidance.shouldHelp",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Guidance.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.proxy_and_contract_terms_keep_their_own_scope"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-SUITABLE-GUIDANCE-AND-EXPRESS-REQUEST",
+            "PATIENTENVERFUEGUNG-GUIDANCE-REQUEST-OPEN"
+          ],
+          "premises": [
+            "Geeignetheit des Hinweises sowie tatsächlich geäußerter Wunsch nach Unterstützung samt eigenem Umfangsbeleg sind getrennte Befunde. Die Regeln gelten im konkret zugeordneten Aufgabenbereich des Betreuers."
+          ]
+        },
+        {
+          "id": "bgb.1827.5.1.no-duty-to-create",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Niemand kann zur Errichtung einer Patientenverfügung verpflichtet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.RequestedCondition.identified",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.RequestedCondition.cannotObligeCreation",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.RequestedCondition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.proxy_and_contract_terms_keep_their_own_scope"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-CREATION-OBLIGATION-AND-CONTRACT-CONDITION",
+            "PATIENTENVERFUEGUNG-PRODUCTION-CONDITION"
+          ],
+          "premises": [
+            "Tatsächlich erhobene Pflichtbehauptung betrifft genau die Errichtung; eine aktuelle Betreuung ist hierfür keine Voraussetzung."
+          ]
+        },
+        {
+          "id": "bgb.1827.5.2.no-contractual-creation-or-production-condition",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Errichtung oder Vorlage einer Patientenverfügung darf nicht zur Bedingung eines Vertragsschlusses gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.ConditionKind.is",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.RequestedCondition.cannotConditionContract",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.RequestedCondition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.proxy_and_contract_terms_keep_their_own_scope"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-CREATION-OBLIGATION-AND-CONTRACT-CONDITION",
+            "PATIENTENVERFUEGUNG-PRODUCTION-CONDITION",
+            "PATIENTENVERFUEGUNG-UNRELATED-CONTRACT-CONDITION"
+          ],
+          "premises": [
+            "Errichtung und Vorlage werden als verschiedene Bedingungen geprüft. Die nach anderen Regeln zu beantwortende Frage der Vertragsgesamtwirksamkeit bleibt offen."
+          ]
+        },
+        {
+          "id": "bgb.1827.6.1.corresponding-application-to-proxy",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 bis 3 gelten für Bevollmächtigte entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DecisionRole.authorized",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Situation.applies",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.DirectiveDossier.governs",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.fallbackDirection",
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCarePatientDirectives.Examples.proxy_and_contract_terms_keep_their_own_scope"
+          ],
+          "caseIds": [
+            "PATIENTENVERFUEGUNG-AUTHORIZED-PROXY",
+            "PATIENTENVERFUEGUNG-SPECIAL-PROXY-CORRECT-DIRECTION",
+            "PATIENTENVERFUEGUNG-SPECIAL-PROXY-DIFFERENT-DIRECTION"
+          ],
+          "premises": [
+            "Die konkret bezeichnete Vollmacht und ihre Reichweite werden stichtagsbezogen geprüft. Bei den besonderen medizinischen Entscheidungen wird die entsprechende Anforderung des § 1820 Absatz 2 Nr. 1 an dieselbe Maßnahme und Entscheidungsrichtung gebunden. Der Verweis erfasst die Absätze 1 bis 3."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "260",
+          "context": "Zu § 1827. Neben der Patientenverfügung sind Behandlungswünsche und mutmaßlicher Wille der aktuell nicht einwilligungsfähigen Person vorgesehen.",
+          "usedBy": [
+            "bgb.1827.1.1.patient-directive-and-review",
+            "bgb.1827.2.1.treatment-wishes-or-presumed-will"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-medical-decision",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareMedicalDecision",
+  "limits": [
+    "Das Modell untersucht rechtliche Zuständigkeit, Beteiligung und Genehmigung für bestimmte abstrakt bezeichnete ärztliche Maßnahmen. Medizinische Indikation, Prognosen und Gefahr sind ausdrücklich rechtlich beurteilte Fallbefunde.",
+    "Bei einer Befugnis werden der Zeitpunkt der Erklärung und bei Einvernehmen und Bekanntgabe die dort jeweils maßgeblichen Rollen getrennt beurteilt. Die offene Akte bleibt offen.",
+    "Die dargestellte Reichweite bei gefährlichem Aufschub betrifft § 1829 Absatz 1 Satz 2. Die übrigen Durchführungsvoraussetzungen benötigen eigene Feststellungen.",
+    "Ausgewählte FamFG-Voraussetzungen sind Typ- und Fallbefunde. Das Modell prüft insbesondere nicht sämtliche Anhörungspflichten und Zustellungsvorschriften des FamFG. Fristberechnung und vollständiger verfahrensrechtlicher Status erfordern eigene qualifizierte Nachweise."
+  ],
+  "sections": [
+    {
+      "paragraph": "1828",
+      "xmlDocumentId": "BJNR001950896BJNE179604360",
+      "sha256": "edcc7badd9ea0695e274d04b8889014860c703be2e742edbe55a259dc602a136",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1828.1.1.medical-indication-assessment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der behandelnde Arzt prüft, welche ärztliche Maßnahme im Hinblick auf den Gesamtzustand und die Prognose des Patienten indiziert ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.TreatingPhysician.identified",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ClinicalAssessment.owed",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ClinicalAssessment.assessed",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ClinicalAssessment.indicated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.indication_discussion_and_hearing_have_distinct_participants_and_timing",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.consent_and_adverse_decisions_use_separate_risk_and_urgency_conditions"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-CLINICAL-DISCUSSION",
+            "MEDIZINENTSCHEIDUNG-CAPABLE-PATIENT",
+            "MEDIZINENTSCHEIDUNG-CLINICAL-DISCUSSION-WITH-PROXY"
+          ],
+          "premises": [
+            "Behandelnder Arzt und konkrete Maßnahme sind zugeordnet. Prüfung von Gesamtzustand und Prognose sowie Ergebnis zur medizinischen Indikation sind getrennte Evidenzen."
+          ]
+        },
+        {
+          "id": "bgb.1828.1.2.joint-discussion-of-patient-will",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er und der Betreuer erörtern diese Maßnahme unter Berücksichtigung des Patientenwillens als Grundlage für die nach § 1827 zu treffende Entscheidung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.key",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.required",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.occurred",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.indication_discussion_and_hearing_have_distinct_participants_and_timing"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-CLINICAL-DISCUSSION",
+            "MEDIZINENTSCHEIDUNG-CAPABLE-PATIENT",
+            "MEDIZINENTSCHEIDUNG-CLINICAL-DISCUSSION-WITH-PROXY"
+          ],
+          "premises": [
+            "Betreuer oder Bevollmächtigter und behandelnder Arzt sind für die bestimmte Maßnahme zur Erörterung im Kontext einer konkreten Entscheidung nach § 1827 zugeordnet. Tatsächlicher Austausch und Berücksichtigung des Willens werden einzeln festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1828.2.1.opportunity-to-express-views",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Feststellung des Patientenwillens nach § 1827 Absatz 1 oder der Behandlungswünsche oder des mutmaßlichen Willens nach § 1827 Absatz 2 soll nahen Angehörigen und sonstigen Vertrauenspersonen des Betreuten Gelegenheit zur Äußerung gegeben werden, sofern dies ohne erhebliche Verzögerung möglich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.WillInquiry.relevant",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Opportunity.shouldOffer",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Opportunity.timely",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Opportunity.offered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.indication_discussion_and_hearing_have_distinct_participants_and_timing"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-RELATIVE-OR-TRUSTED-PERSON-HEARD",
+            "MEDIZINENTSCHEIDUNG-SIGNIFICANT-DELAY-EXCEPTION",
+            "MEDIZINENTSCHEIDUNG-OTHER-WILL-INVESTIGATION"
+          ],
+          "premises": [
+            "Einschlägige Willensermittlung, Nahverhältnis, Fehlen erheblicher Verzögerung und rechtzeitiges Angebot gegenüber dieser Person werden konkret geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1828.3.1.corresponding-application-to-proxy",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 und 2 gelten für Bevollmächtigte entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.required",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.occurred",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Discussion.findings",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Opportunity.shouldOffer",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Opportunity.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.indication_discussion_and_hearing_have_distinct_participants_and_timing",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.proxy_requires_written_power_covering_this_exact_decision"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-CLINICAL-DISCUSSION-WITH-PROXY"
+          ],
+          "premises": [
+            "Die für diese Entscheidung zuständige Vollmacht ist unabhängig vom ärztlichen Aufgabenbereich rechtlich auszuweisen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1829",
+      "xmlDocumentId": "BJNR001950896BJNE179704360",
+      "sha256": "698d5f45b03c209d0ebba28b5559e19b1427cfb9c7b5f9f387658a3185791e9b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1829.1.1.approval-of-risk-bearing-consent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Einwilligung des Betreuers in eine Untersuchung des Gesundheitszustands, eine Heilbehandlung oder einen ärztlichen Eingriff bedarf der Genehmigung des Betreuungsgerichts, wenn die begründete Gefahr besteht, dass der Betreute aufgrund der Maßnahme stirbt oder einen schweren und länger dauernden gesundheitlichen Schaden erleidet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.recorded",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.authority",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.RiskFinding.qualifies",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.threshold",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.needsApproval"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.consent_and_adverse_decisions_use_separate_risk_and_urgency_conditions",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.judicial_announcement_period_and_hearing_use_the_correct_procedure"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-CONSENT-DANGER-DURING-PERFORMANCE",
+            "MEDIZINENTSCHEIDUNG-HARMS-NOT-LASTING",
+            "MEDIZINENTSCHEIDUNG-RISK-DURATION-OPEN",
+            "MEDIZINENTSCHEIDUNG-HISTORICAL-AUTHORITY-BEFORE-APPOINTMENT"
+          ],
+          "premises": [
+            "Begründete Todesgefahr oder begründete Gefahr schwerer und länger dauernder gesundheitlicher Schädigung müssen gerade aufgrund der Maßnahme und für dieselbe Einwilligung eingeordnet sein. Zuständigkeit wird am Abgabezeitpunkt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1829.1.2.danger-in-postponement",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ohne die Genehmigung darf die Maßnahme nur durchgeführt werden, wenn mit dem Aufschub Gefahr verbunden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.emergencyPermission",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.consent_and_adverse_decisions_use_separate_risk_and_urgency_conditions"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-CONSENT-DANGER-DURING-PERFORMANCE",
+            "MEDIZINENTSCHEIDUNG-WITHHOLD-INDICATED-AND-RISK",
+            "MEDIZINENTSCHEIDUNG-WITHDRAW-PREVIOUS-EFFECTIVE-CONSENT"
+          ],
+          "premises": [
+            "Gefahr bei Aufschub ist ein eigener qualifizierter Rechtsbefund zur Durchführung vor Genehmigung. Diese Ausnahme gehört zur Einwilligung nach Absatz 1."
+          ]
+        },
+        {
+          "id": "bgb.1829.2.1.approval-of-withholding-or-withdrawal",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Nichteinwilligung oder der Widerruf der Einwilligung des Betreuers in eine Untersuchung des Gesundheitszustands, eine Heilbehandlung oder einen ärztlichen Eingriff bedarf der Genehmigung des Betreuungsgerichts, wenn die Maßnahme medizinisch angezeigt ist und die begründete Gefahr besteht, dass der Betreute aufgrund des Unterbleibens oder des Abbruchs der Maßnahme stirbt oder einen schweren und länger dauernden gesundheitlichen Schaden erleidet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.precedingConsent",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ClinicalAssessment.indicated",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.RiskFinding.qualifies",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.threshold",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.needsApproval"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.consent_and_adverse_decisions_use_separate_risk_and_urgency_conditions",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.judicial_announcement_period_and_hearing_use_the_correct_procedure"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-WITHHOLD-INDICATED-AND-RISK",
+            "MEDIZINENTSCHEIDUNG-WITHDRAW-PREVIOUS-EFFECTIVE-CONSENT",
+            "MEDIZINENTSCHEIDUNG-NO-INDICATION-FOR-ADVERSE-PATH"
+          ],
+          "premises": [
+            "Nichteinwilligung und Widerruf, bei Letzterem das einschlägige frühere wirksame Einwilligungsereignis, medizinische Indikation und die rechtlich bestimmte Gefahr gerade durch Unterbleiben beziehungsweise Abbruch werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.1829.3.1.grant-if-in-accordance-with-will",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Genehmigung nach den Absätzen 1 und 2 ist zu erteilen, wenn die Einwilligung, die Nichteinwilligung oder der Widerruf der Einwilligung dem Willen des Betreuten entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.willSupports",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.matchesPatientsWill",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.mustGrant",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ApprovalOrder.issued",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ApprovalOrder.validNotice",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ApprovalOrder.effective",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ApprovalOrder.effectTime",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ProceduralReview.hardPrerequisites",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ProceduralReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.concurrence_binds_exact_will_doctor_measure_and_direction",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.judicial_announcement_period_and_hearing_use_the_correct_procedure"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-WITHHOLD-INDICATED-AND-RISK",
+            "MEDIZINENTSCHEIDUNG-CONSENT-DANGER-DURING-PERFORMANCE",
+            "MEDIZINENTSCHEIDUNG-COURT-ORDER-ISSUED-WAITING-PERIOD",
+            "MEDIZINENTSCHEIDUNG-WRONG-START-FOR-WAITING-PERIOD"
+          ],
+          "premises": [
+            "Willenszuordnung nach § 1827, materieller Maßstab der Genehmigung, tatsächlich erlassener Beschluss und verfahrensrechtliches Wirksamwerden sind getrennte Befunde. Die Zweiwochenfrist nach § 287 Absatz 3 FamFG setzt beide wirksamen Bekanntgaben voraus und wird an den späteren maßgeblichen Zugang gebunden."
+          ]
+        },
+        {
+          "id": "bgb.1829.4.1.concurrence-exception",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Genehmigung nach den Absätzen 1 und 2 ist nicht erforderlich, wenn zwischen Betreuer und behandelndem Arzt Einvernehmen darüber besteht, dass die Erteilung, die Nichterteilung oder der Widerruf der Einwilligung dem nach § 1827 festgestellten Willen des Betreuten entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Agreement.between",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.concurrence",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.needsApproval",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.agreementDispenses"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.concurrence_binds_exact_will_doctor_measure_and_direction"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-CONCURRENCE-REPLACES-APPROVAL",
+            "MEDIZINENTSCHEIDUNG-FOREIGN-CONCURRENCE",
+            "MEDIZINENTSCHEIDUNG-WITHHOLD-INDICATED-AND-RISK"
+          ],
+          "premises": [
+            "Das aktuell bestehende Einvernehmen zwischen den konkret Zuständigen betrifft dieselbe Maßnahme, Erklärung und Richtung. Die Übereinstimmung mit dem rechtlich festgestellten Patientenwillen nach § 1827 bleibt ein eigener Befund."
+          ]
+        },
+        {
+          "id": "bgb.1829.5.1.corresponding-application-with-special-power",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 bis 4 gelten nach Maßgabe des § 1820 Absatz 2 Nummer 1 für einen Bevollmächtigten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.DecisionKind.form",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.authority",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Proposal.recorded",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.needsApproval",
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.ReviewFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareMedicalDecision.Examples.proxy_requires_written_power_covering_this_exact_decision"
+          ],
+          "caseIds": [
+            "MEDIZINENTSCHEIDUNG-PROXY-SPECIAL-WRITTEN-POWER",
+            "MEDIZINENTSCHEIDUNG-PROXY-WRITTEN-POWER-FOR-DIFFERENT-DECLARATION"
+          ],
+          "premises": [
+            "Die schriftliche und auf genau diese medizinische Entscheidungsart bezogene Vollmacht wird im maßgeblichen Abgabezeitpunkt unter Verwendung der Regeln zu § 1820 geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "40",
+          "xmlDocumentId": "BJNR258700008BJNE004200000",
+          "sha256": "d3ce84fc148c110f48f7c28eb129c5ad81fd0b6be344af5b6d166567d096be21",
+          "pinpoint": "Absatz 1 zur allgemeinen verfahrensrechtlichen Bekanntgabe",
+          "usedBy": [
+            "bgb.1829.3.1.grant-if-in-accordance-with-will"
+          ]
+        },
+        {
+          "paragraph": "287",
+          "xmlDocumentId": "BJNR258700008BJNE029302125",
+          "sha256": "5d1d0fbdf31e9124f52fb8cb32d4c651ce5fa509411764026cbc81d5456642ab",
+          "pinpoint": "Absatz 3 zu den beiden Bekanntgaben und zwei Wochen bei Genehmigung nach § 1829 Absatz 2 BGB",
+          "usedBy": [
+            "bgb.1829.3.1.grant-if-in-accordance-with-will"
+          ]
+        },
+        {
+          "paragraph": "298",
+          "xmlDocumentId": "BJNR258700008BJNE030403125",
+          "sha256": "5107f7283e158131f61335f5c5be38e22bbe6e11fe6f562219cbaf59bcac0ae2",
+          "pinpoint": "Absätze 1 bis 3 zur persönlichen Anhörung, Verfahrenspflegerbestellung und Gutachtenerfordernis",
+          "usedBy": [
+            "bgb.1829.3.1.grant-if-in-accordance-with-will"
+          ]
+        }
+      ]
+    }
+  ]
+}

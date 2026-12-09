@@ -1,0 +1,691 @@
+{
+  "schemaVersion": 1,
+  "id": "multiple-creditors-and-indivisible-performance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MultipleCreditorsAndIndivisiblePerformance",
+  "limits": [
+    "§ 428 unterscheidet rechtliches Auswahlrecht, wirksam bewirkte Leistung und die mit gesondert belegter Klageerhebung eintretende Verfahrenslage. Das Paket prüft die Wahl bei bereits erhobener Klage, nicht prozessuale Vollstreckungsfolgen.",
+    "§ 429 Absatz 3 bucht die Verweiswirkungen der §§ 422, 423 und 425 entsprechend der jeweils bezeichneten Rolle eines Gesamtgläubigers und des Schuldners. Eigene Regeln für Gläubigerverzug, Vereinigung und Forderungsübertragung bleiben abgrenzbar. Die erfassten Tilgungsarten, Einzelfakten und Aufrechnungsvorgänge erfordern einen konkreten zugeordneten Rechtsbeleg. Forderungsübertragung benutzt die tatsächlich einschlägige Erwerbsprüfung aus §§ 398–405.",
+    "§ 430 trennt Gleichheit und exakte Quote im Innenverhältnis von einer gesonderten Bemessung der intern geschuldeten Auszahlung. Besondere Verteilungsbestimmungen werden mit zeitlicher und sachlicher Bindung ausgewiesen.",
+    "§ 431 ordnet Gesamtschuld bei nachgewiesener Unteilbarkeit an und übergibt die begründete Außenrechtsqualifikation an JointDebt. Bei § 432 wird nicht gesamtgläubigerische Berechtigung als Fallprämisse ausgewiesen. Die Voraussetzungen einer tatsächlichen Hinterlegung oder gerichtlichen Verwahrerbestellung werden nicht vorweggenommen. Die beiden Begehren um Hinterlegung oder Verwahrung hängen von demselben rechtlich gewürdigten Eignungsbefund ab.",
+    "Die verwendete Fassung ist der gepinnte konsolidierte nichtamtliche Wortlaut. Die §§ 426–432 wurden zusätzlich in der archivierten Bekanntmachung vom 2. Januar 2002, BGBl. I Nr. 2 S. 122 (PDF-Seite 81, Quellen-ID bgbl-2002-i-2-s42), gelesen. Der genaue historische Anwendungsbereich ist noch nicht ermittelt."
+  ],
+  "sections": [
+    {
+      "paragraph": "428",
+      "xmlDocumentId": "BJNR001950896BJNE042102377",
+      "sha256": "eebab6087fdc59a778e6328d0710c33da541ecb7b772e90bc5031065e92f4f44",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.428.1.debtor-chooses-joint-creditor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere eine Leistung in der Weise zu fordern berechtigt, dass jeder die ganze Leistung fordern kann, der Schuldner aber die Leistung nur einmal zu bewirken verpflichtet ist (Gesamtgläubiger), so kann der Schuldner nach seinem Belieben an jeden der Gläubiger leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CreditorGroup.scope",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CreditorGroup.member",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.JointCreditors.scope",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.JointCreditors.canChoose",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.choiceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.choiceRetainedWhenAnotherCreditorSuesForSamePerformance"
+          ],
+          "caseIds": [
+            "MC-WAHL-GESAMTGLAEUBIGER",
+            "MC-WAHL-GESAMTGLAEUBIGERSCHAFT-FEHLT",
+            "MC-WAHL-TROTZ-KLAGE"
+          ],
+          "premises": [
+            "Mehrere Gläubiger, Vollforderungsrecht jedes erfassten Gesamtgläubigers und einmal geschuldete konkrete Leistung sind bestimmt. Auswahl eines belegten Gläubigers und tatsächliche wirksame Leistung werden getrennt."
+          ]
+        },
+        {
+          "id": "bgb.428.2.choice-remains-despite-action",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch dann, wenn einer der Gläubiger bereits Klage auf die Leistung erhoben hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CreditorAction.despite",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.choiceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.choiceRetainedWhenAnotherCreditorSuesForSamePerformance"
+          ],
+          "caseIds": [
+            "MC-WAHL-TROTZ-KLAGE",
+            "MC-WAHL-VOR-KLAGE",
+            "MC-WAHL-FREMDE-KLAGE",
+            "MC-WAHL-EINGEREICHT-NOCH-NICHT-ERHOBEN"
+          ],
+          "premises": [
+            "Rechtliche Erhebung der konkreten Leistungsklage, richtige Parteien und genaue zeitliche Zuordnung sind gesondert festgestellt. Wirksamkeit des Urteils und Vollstreckung sind davon unabhängig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "429",
+      "xmlDocumentId": "BJNR001950896BJNE042202377",
+      "sha256": "e915d34fb44d782fe9edebb1192451d0c9047fbce0674dda83911e21e8e225b5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.429.1.1.effect-of-joint-creditor-default-on-others",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verzug eines Gesamtgläubigers wirkt auch gegen die übrigen Gläubiger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CreditorDelay.affects",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.creditorDelayRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.individualCreditorDefaultAndMergerRequireDifferentActualEvents"
+          ],
+          "caseIds": [
+            "MC-VERZUG-WIRKT-GEGEN-ANDERE",
+            "MC-VERZUG-NACH-BEWERTUNG",
+            "MC-VERZUG-GEGENSTAND-OFFEN"
+          ],
+          "premises": [
+            "Tatsächlicher Eintritt des Gläubigerverzugs im bezeichneten Schuldverhältnis und anderer im Ereigniszeitpunkt miterfasster Gesamtgläubiger. Das Paket setzt das unter §§ 293 ff. rechtlich beurteilte Angebot und die einschlägigen Voraussetzungen als zugeordneten Befund voraus."
+          ]
+        },
+        {
+          "id": "bgb.429.2.1.merger-in-one-joint-creditor-extinguishes-others-rights",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vereinigen sich Forderung und Schuld in der Person eines Gesamtgläubigers, so erlöschen die Rechte der übrigen Gläubiger gegen den Schuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Unification.affects",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.mergerRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.individualCreditorDefaultAndMergerRequireDifferentActualEvents"
+          ],
+          "caseIds": [
+            "MC-VEREINIGUNG-IM-GEPRUEFTEN-UMFANG",
+            "MC-VEREINIGUNG-ANDERE-SCHULD",
+            "MC-VEREINIGUNG-NUR-HAFTUNG-OFFEN"
+          ],
+          "premises": [
+            "Konkrete rechtlich eingetretene Vereinigung in derselben Person und in Bezug auf dieselbe gemeinsame Verpflichtung. Der Erwerbsgrund für die andere Position und sein Umfang bleiben eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.429.3.1.corresponding-satisfaction-effects-section-422",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Übrigen finden die Vorschriften der §§ 422, 423, 425 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.SettlementKind.description",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.SettlementForCreditor.affects",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.satisfactionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.analogueOfSection422PreservesActualDischargeAndIndividualSetoffLimit"
+          ],
+          "caseIds": [
+            "MC-BEFRIEDIGUNG-ERFUELLUNG",
+            "MC-BEFRIEDIGUNG-AN-ERFUELLUNGS-STATT",
+            "MC-BEFRIEDIGUNG-HINTERLEGUNG",
+            "MC-BEFRIEDIGUNG-AUFRECHNUNG",
+            "MC-BEFRIEDIGUNG-UMFANG-OFFEN"
+          ],
+          "premises": [
+            "Die vier Tatbestände des § 422 Absatz 1 werden entsprechend auf die Befriedigung gegenüber einem Gesamtgläubiger bezogen. Das tatsächlich verwirklichte und rechtlich qualifizierte Ereignis ist mit Zeitpunkt, Wirksamkeitsbeginn und Wirkung dieses Vorgangs bezogen auf die Schuld ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.429.3.1.corresponding-individual-setoff-limits-section-422",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Übrigen finden die Vorschriften der §§ 422, 423, 425 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.ForeignSetoff.excluded",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.foreignSetoffRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.analogueOfSection422PreservesActualDischargeAndIndividualSetoffLimit"
+          ],
+          "caseIds": [
+            "MC-AUFRECHNUNG-NUR-GEGEN-ANDERE",
+            "MC-AUFRECHNUNG-MIT-RICHTIGER-PERSON"
+          ],
+          "premises": [
+            "Bei entsprechendem Rollenbezug des § 422 Absatz 2 wird eine nur gegen einen Gesamtgläubiger bestehende Gegenforderung des Schuldners gegenüber einem anderen Gesamtgläubiger nicht als gegenseitig zugeordnet. Die sonstigen Aufrechnungsvoraussetzungen werden eigenständig festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.429.3.1.corresponding-remission-effect-section-423",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Übrigen finden die Vorschriften der §§ 422, 423, 425 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.SingleRemission.affects",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.remissionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.remissionNeedsCommonIntentAndSection425LeavesSpecialEffectsOutside"
+          ],
+          "caseIds": [
+            "MC-ERLASS-GANZES-SCHULDVERHAELTNIS",
+            "MC-ERLASS-NUR-IM-EINZELVERHAELTNIS",
+            "MC-ERLASS-UMFANG-OFFEN"
+          ],
+          "premises": [
+            "Wirksamer Erlass zwischen einem Gesamtgläubiger und dem konkreten Schuldner. Der Wille beider Erlassvertragsparteien zur Aufhebung des ganzen Schuldverhältnisses wird als eigenständige Voraussetzung geprüft."
+          ]
+        },
+        {
+          "id": "bgb.429.3.1.corresponding-individual-effects-section-425",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Übrigen finden die Vorschriften der §§ 422, 423, 425 entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.PersonalKind.fallsUnderJointCreditorResidual",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.PersonalFact.scope",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.PersonalFact.staysIndividual",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.individualFactRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.remissionNeedsCommonIntentAndSection425LeavesSpecialEffectsOutside"
+          ],
+          "caseIds": [
+            "MC-URTEIL-WIRKT-INDIVIDUELL",
+            "MC-PERSONALREGEL-DECKT-VERZUG-NICHT",
+            "MC-INDIVIDUALWIRKUNG-ABWEICHENDE-REGEL"
+          ],
+          "premises": [
+            "Die bezeichnete andere persönliche Tatsache ist in der Person dieses Gesamtgläubigers eingetreten. Die besonderen Wirkungen gemäß § 429 Absätze 1 und 2 sowie Absatz 3 Satz 2 und §§ 422 und 423 bleiben getrennte Pfade. Eine abweichende Wirkung aus dem Schuldverhältnis wird individuell ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.429.3.2.transfer-leaves-other-creditors-rights-unaffected",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Insbesondere bleiben, wenn ein Gesamtgläubiger seine Forderung auf einen anderen überträgt, die Rechte der übrigen Gläubiger unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.TransferOfOneCreditorsClaim.otherRightUnaffected",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.individualTransferRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.actualAssignmentLeavesTheOtherCreditorOnlyInTheCorrectRelationship"
+          ],
+          "caseIds": [
+            "MC-ABTRETUNG-RECHT-DER-ANDEREN",
+            "MC-ABTRETUNG-VORHER-BEWERTET",
+            "MC-ABTRETUNG-OBJEKT-FREMD",
+            "MC-ABTRETUNG-ZUORDNUNG-OFFEN"
+          ],
+          "premises": [
+            "Tatsächlicher Übergang der genau zugeordneten individuellen Position eines Gesamtgläubigers an einen anderen. Das geprüfte Recht eines anderen Gesamtgläubigers wird in genau diesem Schuldverhältnis unabhängig von diesem Erwerb beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "430",
+      "xmlDocumentId": "BJNR001950896BJNE042302377",
+      "sha256": "e32fb5a1f8f44b10a3d9e932d2e7d03f2530d08bb5a10d128d7efa489a0cb88b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.430.1.equal-entitlement-among-joint-creditors",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesamtgläubiger sind im Verhältnis zueinander zu gleichen Anteilen berechtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.scoped",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.equal",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.quota",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.equalEntitlementDoesNotInventCompleteListOrOverlookDifferentAllocation"
+          ],
+          "caseIds": [
+            "MC-INTERNE-GLEICHBERECHTIGUNG",
+            "MC-INTERNE-GLEICHHEIT-LISTE-OFFEN",
+            "MC-INTERNE-SPAETERE-SONDERBESTIMMUNG"
+          ],
+          "premises": [
+            "Die entsprechende Gesamtgläubigerposition beider Personen und das Fehlen einer abweichenden Bestimmung sind festgestellt. Zur Bestimmung der Quote muss die Gruppe zusätzlich vollständig geprüft sein."
+          ]
+        },
+        {
+          "id": "bgb.430.1.exception-for-other-allocation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht ein anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.otherwise",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.equal",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.EntitlementReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.equalEntitlementDoesNotInventCompleteListOrOverlookDifferentAllocation"
+          ],
+          "caseIds": [
+            "MC-INTERNE-SONDERBESTIMMUNG",
+            "MC-INTERNE-SPAETERE-SONDERBESTIMMUNG"
+          ],
+          "premises": [
+            "Anderweitige, für genau diese Teilfrage des Innenverhältnisses und den konkret bestimmten Zeitpunkt geltende Regelung. Ihre konkrete Entschädigungs- oder Auszahlungsrechnung ist gesondert zu beurteilen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "431",
+      "xmlDocumentId": "BJNR001950896BJNE042402377",
+      "sha256": "7947fb54fa2b621dc1ba7a3877e5a7395f736b6cb49685e9c9a23004ae22de6e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.431.1.joint-debtors-for-indivisible-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schulden mehrere eine unteilbare Leistung, so haften sie als Gesamtschuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.IndivisibleDebtorRelation.jointLiability",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.IndivisibleDebtorRelation.toJointDebt",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.IndivisibleDebtorRelation.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.indivisiblePerformanceEstablishesJointDebtorsForTheSameObligation"
+          ],
+          "caseIds": [
+            "MC-SCHULDNER-UNTEILBAR",
+            "MC-SCHULDNER-TEILBAR",
+            "MC-SCHULDNER-TEILBARKEIT-OFFEN"
+          ],
+          "premises": [
+            "Mehrere eindeutig bestimmte Personen schulden tatsächlich dieselbe Leistung. Rechtliche Unteilbarkeit ist im konkret bezeichneten Verhältnis geprüft. Ein besonderer Vertrag oder Zweifel über die Haftungsform ist hier keine zusätzliche Voraussetzung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "432",
+      "xmlDocumentId": "BJNR001950896BJNE042502377",
+      "sha256": "a15995b905304875b2391d93cd7ab541cc5b4b5cfdd891365096decf14b7ba32",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.432.1.1.debtor-can-perform-only-to-creditors-jointly",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben mehrere eine unteilbare Leistung zu fordern, so kann, sofern sie nicht Gesamtgläubiger sind, der Schuldner nur an alle gemeinschaftlich leisten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CommonNonJointCreditors.scope",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CollectiveReceipt.permitted",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.receiptRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.nonJointCreditorsRequireCommonReceiptButPermitIndividualDemandForAll"
+          ],
+          "caseIds": [
+            "MC-LEISTUNG-AN-ALLE",
+            "MC-LEISTUNG-AN-EINEN",
+            "MC-LEISTUNG-EMPFANGSGRUPPE-OFFEN"
+          ],
+          "premises": [
+            "Mehrere an unteilbarer Leistung Berechtigte sind für die konkrete Schuld keine Gesamtgläubiger. Leistung an die vollständig festgestellte Empfängergruppe muss als gemeinschaftliche Leistung zugeordnet sein."
+          ]
+        },
+        {
+          "id": "bgb.432.1.1.each-creditor-can-demand-performance-for-all",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und jeder Gläubiger nur die Leistung an alle fordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CommonNonJointCreditors.scope",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CommonDemand.power",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.commonDemandRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.nonJointCreditorsRequireCommonReceiptButPermitIndividualDemandForAll"
+          ],
+          "caseIds": [
+            "MC-KLAGE-ALLER-LEISTUNG",
+            "MC-KLAGE-EIGENER-EMPFANG",
+            "MC-KLAGE-TATSAECHLICH-GESAMTGLAEUBIGER"
+          ],
+          "premises": [
+            "Einzelner Gläubiger verlangt in der nicht gesamtgläubigerischen Gruppe die Leistung ausschließlich an alle gemeinschaftlich."
+          ]
+        },
+        {
+          "id": "bgb.432.1.2.each-creditor-can-request-deposit-for-all",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Jeder Gläubiger kann verlangen, dass der Schuldner die geschuldete Sache für alle Gläubiger hinterlegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CustodyQuestion.request",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CustodyQuestion.canDemandDeposit",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CustodyQuestion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.suitabilityCannotLicenseBothCustodyRoutes",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.judicialCustodyAndDepositSeparateSuitabilityAndNeverPresumeIt"
+          ],
+          "caseIds": [
+            "MC-SACHE-HINTERLEGUNGSFAEHIG",
+            "MC-SACHE-NUR-VERWAHRER",
+            "MC-SACHE-EIGNUNG-OFFEN"
+          ],
+          "premises": [
+            "Die bestimmte geschuldete Sache eignet sich rechtlich zur Hinterlegung. Das Verlangen betrifft alle Gläubiger. Der tatsächliche Hinterlegungsakt und seine Befreiungswirkung werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.432.1.2.request-delivery-to-court-appointed-custodian",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder, wenn sie sich nicht zur Hinterlegung eignet, an einen gerichtlich zu bestellenden Verwahrer abliefert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CustodyQuestion.request",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CustodyQuestion.canDemandCourtCustodian",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.CustodyQuestion.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.suitabilityCannotLicenseBothCustodyRoutes",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.judicialCustodyAndDepositSeparateSuitabilityAndNeverPresumeIt"
+          ],
+          "caseIds": [
+            "MC-SACHE-NUR-VERWAHRER",
+            "MC-SACHE-HINTERLEGUNGSFAEHIG",
+            "MC-SACHE-EIGNUNG-OFFEN"
+          ],
+          "premises": [
+            "Die bestimmte geschuldete Sache eignet sich nach einem ausdrücklichen Befund nicht zur Hinterlegung. Das Verlangen ist auf Ablieferung an einen gerichtlich zu bestellenden Verwahrer für alle gerichtet. Die gerichtliche Bestellung und tatsächliche Ablieferung sind getrennte Schritte."
+          ]
+        },
+        {
+          "id": "bgb.432.2.1.other-personal-facts-have-no-effect-on-other-creditors",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Übrigen wirkt eine Tatsache, die nur in der Person eines der Gläubiger eintritt, nicht für und gegen die übrigen Gläubiger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.PersonalFact.scope",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.PersonalFact.noCrossEffect",
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.commonPersonalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleCreditorsAndIndivisiblePerformance.Examples.nonJointCreditorsRequireCommonReceiptButPermitIndividualDemandForAll"
+          ],
+          "caseIds": [
+            "MC-PERSOENLICHE-TATSACHE-WIRKT-KEINEM-ANDEREN",
+            "MC-PERSOENLICHE-TATSACHE-RESTREGEL-OFFEN"
+          ],
+          "premises": [
+            "Rechtlich erhebliche nur persönliche Tatsache, für die die Restregel in der konkret bezeichneten nicht gesamtgläubigerischen Gemeinschaft greift."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "293",
+          "xmlDocumentId": "BJNR001950896BJNE028602377",
+          "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+          "pinpoint": "Gläubigerverzug erst bei erfüllten sachlichen Voraussetzungen.",
+          "usedBy": [
+            "bgb.429.1.1.effect-of-joint-creditor-default-on-others"
+          ]
+        },
+        {
+          "paragraph": "294",
+          "xmlDocumentId": "BJNR001950896BJNE028702377",
+          "sha256": "ab7afc247e5ee77bb089514ddd2d9c9bbc8180fa1d17a854a3dbef006847a9c2",
+          "pinpoint": "Tatsächliches gehöriges Angebot der geschuldeten Leistung als eigenständiger Gläubigerverzugsbeleg.",
+          "usedBy": [
+            "bgb.429.1.1.effect-of-joint-creditor-default-on-others"
+          ]
+        },
+        {
+          "paragraph": "295",
+          "xmlDocumentId": "BJNR001950896BJNE028802377",
+          "sha256": "09f54bdef2c75bc88e48425d658ba89c69c2c6e45aea33ac735572ef3c906ad7",
+          "pinpoint": "Wörtliches Angebot in den gesetzlich beschriebenen Fällen.",
+          "usedBy": [
+            "bgb.429.1.1.effect-of-joint-creditor-default-on-others"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Erfüllung an die richtige Person mit eigenem zeitlichem Wirkungseintritt.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422",
+            "bgb.432.1.1.debtor-can-perform-only-to-creditors-jointly"
+          ]
+        },
+        {
+          "paragraph": "364",
+          "xmlDocumentId": "BJNR001950896BJNE035702377",
+          "sha256": "c6ec91e049139a1955c5bbd221a2512f4c5af9aef282b87cf1bc6231945bced4",
+          "pinpoint": "Annahme der anderen Leistung an Erfüllungs statt als eigene Tilgungsart.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422"
+          ]
+        },
+        {
+          "paragraph": "372",
+          "xmlDocumentId": "BJNR001950896BJNE036502377",
+          "sha256": "872189e03fbcee8f645468220f1b1bf83148dd820d93aff858b88e623eb8e1a0",
+          "pinpoint": "Hinterlegungsfähige Gegenstände und Voraussetzungen der tatsächlichen Hinterlegung als gesonderter Vorgang.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422",
+            "bgb.432.1.2.each-creditor-can-request-deposit-for-all",
+            "bgb.432.1.2.request-delivery-to-court-appointed-custodian"
+          ]
+        },
+        {
+          "paragraph": "378",
+          "xmlDocumentId": "BJNR001950896BJNE037102377",
+          "sha256": "c507ca652c1d8cb5b6281997cd7eb691c921c0c26ded4da621ed83661fcacedf",
+          "pinpoint": "Hinterlegung ohne Rücknahmerecht mit Befreiungswirkung unter den dortigen Voraussetzungen.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422",
+            "bgb.432.1.2.each-creditor-can-request-deposit-for-all"
+          ]
+        },
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Aufrechnungslage mit Gegenseitigkeit und Gleichartigkeit als gesonderte Voraussetzung.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422",
+            "bgb.429.3.1.corresponding-individual-setoff-limits-section-422"
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Beurteilung des Wirksamkeitsbeginns einer tatsächlich wirksam erklärten Aufrechnung.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422"
+          ]
+        },
+        {
+          "paragraph": "397",
+          "xmlDocumentId": "BJNR001950896BJNE039002377",
+          "sha256": "9991765b25ad19de48bb667d9d8e538c7277f1cede288f999ebbd122526ace03",
+          "pinpoint": "Eigenständiger Erlassvertrag und seine Voraussetzungen.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-remission-effect-section-423"
+          ]
+        },
+        {
+          "paragraph": "398",
+          "xmlDocumentId": "BJNR001950896BJNE039102377",
+          "sha256": "9d1d8b738238a712e6dd7c7e5d2384377ee4e3808f0137171247bfcdda2e8c7e",
+          "pinpoint": "Wirksame Abtretung der konkret übertragenen Einzelposition. Die Rechte der anderen Gesamtgläubiger werden gesondert geprüft.",
+          "usedBy": [
+            "bgb.429.3.2.transfer-leaves-other-creditors-rights-unaffected"
+          ]
+        },
+        {
+          "paragraph": "420",
+          "xmlDocumentId": "BJNR001950896BJNE041302377",
+          "sha256": "4356a7de040d1c2ed1637955010ecae344c06d10e1ae716a51155f7dead93b28",
+          "pinpoint": "Teilbare Leistung und personengebundene Quotenfrage als eigene Vorschrift gegenüber der unteilbaren Leistung.",
+          "usedBy": [
+            "bgb.431.1.joint-debtors-for-indivisible-performance",
+            "bgb.432.1.1.debtor-can-perform-only-to-creditors-jointly",
+            "bgb.432.1.1.each-creditor-can-demand-performance-for-all"
+          ]
+        },
+        {
+          "paragraph": "421",
+          "xmlDocumentId": "BJNR001950896BJNE041402377",
+          "sha256": "21b03dc217b731bf39d83717f2164ccc0ab7946b022657e5958670b14d75c29a",
+          "pinpoint": "Begriff und Außenwirkung der durch § 431 angeordneten Gesamtschuld.",
+          "usedBy": [
+            "bgb.431.1.joint-debtors-for-indivisible-performance"
+          ]
+        },
+        {
+          "paragraph": "422",
+          "xmlDocumentId": "BJNR001950896BJNE041502377",
+          "sha256": "629eeb6741cc6cff48269c043e8cdc8845083321a1da86b6d26cfc41d6c3f016",
+          "pinpoint": "Absätze 1 und 2. Entsprechende Zuordnung der Tilgungswirkung und der Grenzen bei Gegenforderungen eines anderen Beteiligten.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-satisfaction-effects-section-422",
+            "bgb.429.3.1.corresponding-individual-setoff-limits-section-422"
+          ]
+        },
+        {
+          "paragraph": "423",
+          "xmlDocumentId": "BJNR001950896BJNE041602377",
+          "sha256": "b72512da48fa80a2268e54046e4ac43fcd1dd2608a6965290c7db95a742563bc",
+          "pinpoint": "Entsprechende Gesamtwirkung eines Erlasses nur mit dem genau bestimmten Aufhebungswillen.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-remission-effect-section-423"
+          ]
+        },
+        {
+          "paragraph": "425",
+          "xmlDocumentId": "BJNR001950896BJNE041802377",
+          "sha256": "7a503dd2e83183855c378062c343a4f13b567f1a5070d4713fc5c8234c51fad0",
+          "pinpoint": "Restregel für individuelle Tatsachen und gesonderte Normzweige einschließlich ausdrücklich bezeichneter Ausnahmen.",
+          "usedBy": [
+            "bgb.429.3.1.corresponding-individual-effects-section-425"
+          ]
+        },
+        {
+          "paragraph": "427",
+          "xmlDocumentId": "BJNR001950896BJNE042002377",
+          "sha256": "864036848505be96179b6b4311eecce37dd555bbd943f00796c22bc9307d02a0",
+          "pinpoint": "Vertragliche Zweifelsregel nur bei teilbaren Leistungen, gesondert von der gesetzlichen Anordnung in § 431.",
+          "usedBy": [
+            "bgb.431.1.joint-debtors-for-indivisible-performance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die konkrete zeitliche Anwendbarkeit der ausgewerteten Prozessregeln ist eine externe Fallprämisse.",
+      "promulgationEvidence": "Der Anbieter nennt die Bekanntmachung vom 5.12.2005 in BGBl. I S. 3202 und Art. 3 des Gesetzes vom 20.5.2026 in BGBl. 2026 I Nr. 152. Einzelverkündung und Geltungszeitraum der verwendeten Vorschriften wurden noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "253",
+          "xmlDocumentId": "BJNR005330950BJNE030005125",
+          "sha256": "e2dd50a5baca5a4991135cdcd75f55e269c44b76d9ae4472824364728ab5db79",
+          "pinpoint": "Absatz 1 Erhebung durch Zustellung der Klageschrift, Absatz 2 Bestimmtheit der Parteien und des geltend gemachten Anspruchs.",
+          "usedBy": [
+            "bgb.428.2.choice-remains-despite-action"
+          ]
+        },
+        {
+          "paragraph": "261",
+          "xmlDocumentId": "BJNR005330950BJNE030803301",
+          "sha256": "65655127dc100339c61e55e2eeaf840c98ed8bd630249bd56f97f7eb29e80ddd",
+          "pinpoint": "Absätze 1 und 2. Zeitlicher Eintritt der Rechtshängigkeit und eigener Fall für erst während des Prozesses erhobenen Anspruch.",
+          "usedBy": [
+            "bgb.428.2.choice-remains-despite-action",
+            "bgb.429.3.1.corresponding-individual-effects-section-425"
+          ]
+        }
+      ]
+    }
+  ]
+}
