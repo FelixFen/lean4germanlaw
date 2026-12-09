@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1441 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5525 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1426 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1411 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1460 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5601 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1445 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1430 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11656 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2491 Beweisterme und 9482 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11807 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 367 | 522 |
-| 3 · Sachenrecht | 434 | 393 | 41 |
-| 4 · Familienrecht | 477 | 185 | 292 |
-| 5 · Erbrecht | 436 | 248 | 188 |
+| 2 · Recht der Schuldverhältnisse | 889 | 375 | 514 |
+| 3 · Sachenrecht | 434 | 398 | 36 |
+| 4 · Familienrecht | 477 | 187 | 290 |
+| 5 · Erbrecht | 436 | 252 | 184 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -1166,6 +1166,45 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `VORBEHALT-RECEIPT-BY-PROTECTED-PERSON-LEGAL-ADVANTAGE` | Die konkrete eingehende Willenserklärung ist rechtlich lediglich vorteilhaft und erreicht die betreute Person selbst. | Der persönliche Empfang genügt bei dem belegten rechtlichen Vorteil oder vorheriger Einwilligung. | 1 | 0 |
 | `VORBEHALT-LIMITATION-UNTIL-LEGAL-BOUNDARY` | Die Schutzlage endete t62. Die für den Anspruch rechtlich festgestellte Mindestfrist reicht über den Stichtag hinaus. | Der Verjährungsablauf ist für diesen Anspruch im entsprechend geschützten Zeitraum gehemmt. | 0 | 0 |
 | `VORBEHALT-LIMITATION-PROCEDURAL-CAPACITY` | Prozessfähigkeit in genau dieser Angelegenheit ist festgestellt. | — | 1 | 0 |
+
+## Hinterlegungsanordnung und Sperrvereinbarungen nach §§ 1844–1845 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-deposit-blocking.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareDepositBlocking.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1844 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1845 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 900, Art. 1 Nr. 21, enthält die geprüften Vorschriften wortgleich (Archiv bgbl-2021-i-21-s882, PDF-Seite 19). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.
+- Für Sperrvereinbarungen werden bestehende konkrete Anlagen, Depots, Bank-Schließfächer und Hinterlegungen modelliert. Rechtsgeschäftliche Folgen nach §§ 137, 1849 und Haftungsfolgen sind eigenständige Prüfungen.
+- § 1859 Absätze 1 bis 3 und § 1860 Absätze 1 bis 5 sind als aktuelle Anschlüsse gelesen. Die Kategorie bestimmt hier, welche Sperrpflicht überhaupt erfasst werden kann. Rechtliche Voraussetzungen, Wirkungsumfang und etwaige Aufhebung der konkreten Befreiung werden fallbezogen geprüft und eingegeben.
+- Für den nichtbanklichen Verwahrer im Grenzfall des § 1844 sind Wortlaut und Gesetzesbegründung zu § 1845 Abs. 2 Satz 2 getrennt modelliert. Die Prüfung vermittelt keine abschließende Entscheidung über einen Auslegungsstreit.
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 278–279, 279–280. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SPERRABREDE-ORDER-POSSIBLE` | Geeignete Lagerung eines Gemäldes ist geboten. Eine gerichtliche Entscheidung ist noch ungeklärt. | Das Betreuungsgericht kann die konkret benötigte und geeignete Hinterlegung anordnen. | 0 | 2 |
+| `SPERRABREDE-ORDER-AND-DEPOSIT` | Ein Gemälde wird nach wirksamer gerichtlicher Anordnung bei einer geeigneten Lagerei hinterlegt. | Das Betreuungsgericht kann die konkret benötigte und geeignete Hinterlegung anordnen. · Die Hinterlegung ist für den Wertgegenstand wirksam angeordnet. · Der Wertgegenstand ist entsprechend der gerichtlichen Anordnung hinterlegt. | 0 | 0 |
+| `SPERRABREDE-UNSUITABLE-LOCATION` | Die vorgeschlagene Stelle ist für das konkret betrachtete Gemälde ungeeignet. | — | 3 | 0 |
+| `SPERRABREDE-FOREIGN-ORDER` | Der Eingangsbeleg nennt einen Beschluss über ein anderes Gemälde. | Das Betreuungsgericht kann die konkret benötigte und geeignete Hinterlegung anordnen. | 0 | 2 |
+| `SPERRABREDE-ORDER-TIME-OPEN` | Der Vermerk zum Wirksamwerden des Beschlusses ist noch ungeklärt. | Das Betreuungsgericht kann die konkret benötigte und geeignete Hinterlegung anordnen. | 0 | 2 |
+| `SPERRABREDE-NEW-INVESTMENT-AGREEMENT` | Für das konkrete Anlagekonto wurde eine Sperrabrede geschlossen und angezeigt. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. · Die zugeordnete gesetzliche Sperrvereinbarung ist wirksam geschlossen. · Diese Sperrvereinbarung ist dem Betreuungsgericht anzuzeigen. · Die Anzeige genau dieser Sperrvereinbarung beim Betreuungsgericht ist belegt. | 2 | 0 |
+| `SPERRABREDE-SEPARATE-DISPOSAL-RESERVE` | Das gesonderte Zinskonto enthält Verfügungsgeld. | Die gesonderte Anlage dieses Verfügungsgelds bleibt von § 1845 Absatz 1 unberührt. | 5 | 0 |
+| `SPERRABREDE-RELIEF-COVERS-THIS-INVESTMENT` | Ein Befreiungsbefund betrifft diese angeordnete Vermögensposition und diese Sperrpflicht. | — | 6 | 0 |
+| `SPERRABREDE-SECURITIES-AND-RIGHTS` | Die Sperre für ein Depot umfasst Wertpapiere und Vertragsrechte. Zinsen und Ausschüttungen sind ausgenommen. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. · Die zugeordnete gesetzliche Sperrvereinbarung ist wirksam geschlossen. · Diese Sperrvereinbarung ist dem Betreuungsgericht anzuzeigen. · Die Sperrabrede muss Verfügungen über die Wertpapiere und Depotvertragsrechte mit Ausnahme von Zinsen und Ausschüttungen erfassen. | 1 | 1 |
+| `SPERRABREDE-DEPOT-RETURNS-IMPROPERLY-INCLUDED` | Der Vertrag schließt Zinsen und Ausschüttungen in die geprüfte Sperrabrede ein. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. · Die Sperrabrede muss Verfügungen über die Wertpapiere und Depotvertragsrechte mit Ausnahme von Zinsen und Ausschüttungen erfassen. | 4 | 0 |
+| `SPERRABREDE-BANK-SAFE-OPENING` | Ein sonstiges Wertpapier liegt nachgewiesen im Schließfach des Kreditinstituts. Die Sperre bezieht sich auf das Öffnungsverlangen. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. | 1 | 3 |
+| `SPERRABREDE-NON-BANK-CUSTODIAN-MATERIALS` | Die Auslegung anhand der Gesetzesbegründung erfasst die Lagerei als konkret bezeichnete Verwahrerin des Gemäldes. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. | 1 | 3 |
+| `SPERRABREDE-NON-BANK-CUSTODIAN-WORDING` | Die Wortlaut-Auslegung prüft die Vereinbarung mit einem Kreditinstitut. Die Lagerei ist kein Kreditinstitut. | — | 5 | 0 |
+| `SPERRABREDE-FOUND-UNBLOCKED-AT-APPOINTMENT` | Genau dieses Anlagekonto ist bei der Bestellung des Betreuers unversperrt. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. · Auch für den bei Bestellung vorhandenen unversperrten Bestand besteht die entsprechende Pflicht. · Die zugeordnete gesetzliche Sperrvereinbarung ist wirksam geschlossen. · Diese Sperrvereinbarung ist dem Betreuungsgericht anzuzeigen. · Die Anzeige genau dieser Sperrvereinbarung beim Betreuungsgericht ist belegt. | 1 | 0 |
+| `SPERRABREDE-FOUND-ALREADY-BLOCKED` | Für das bei Bestellung bereits gesperrte Konto gilt die Nachholpflicht nicht. | — | 6 | 0 |
+| `SPERRABREDE-NOTICE-OCCURRENCE-OPEN` | Die Sperrvereinbarung ist geschlossen; ob sie dem Gericht angezeigt wurde, bleibt offen. | Eine Sperrvereinbarung für die genau bezeichnete Position ist geboten. · Die zugeordnete gesetzliche Sperrvereinbarung ist wirksam geschlossen. · Diese Sperrvereinbarung ist dem Betreuungsgericht anzuzeigen. | 2 | 1 |
 
 ## Betreuerpflichten, Wünsche und Auskunft nach §§ 1821–1822 BGB
 
@@ -8968,6 +9007,46 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `gift-requirements-for-independent-debt-promise` | Die notarielle Form des als Schenkung erteilten selbständigen Schuldversprechens ist zu prüfen. Die Formakte stützt ihren konkreten Mangel. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Bei Vertragsschluss fehlt die vorgeschriebene Form der bezeichneten Erklärung. · Die tatsächlich bewirkte versprochene Leistung heilt in dem geprüften Umfang den konkreten Formmangel. | 1 | 0 |
 | `gift-notarial-debt-acknowledgment` | Das schenkweise erteilte, rechtlich zugeordnete Schuldanerkenntnis wurde in notarieller Form abgegeben. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Die besondere Form dieser Erklärung ist zum Vertragsschluss gewahrt. | 2 | 0 |
 
+## Notbedarf, Unterstützung und Haftung nach §§ 519–522 BGB
+
+[Quellenzuordnung](../sources/packages/gift-needs-and-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftNeedsAndLiability.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 519 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 520 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 521 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 522 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell untersucht die bezeichneten Schenkungspflichten nach der gepinnten Fassung. Der Rechtsgrund der konkreten Schenkungspflicht ist ein zugeordneter Befund. Einrede, Rang, Erlöschen, Verschuldensmaßstab und Zinsgrund betreffen getrennte Rechtsfragen.
+- § 519 Abs. 1 erlaubt die Leistungsverweigerung nur im Umfang des belegten Notbedarfs. Die Schenkungsforderung bleibt als eigener Gegenstand erhalten. Die Zahlenprüfung legt eine vollständig bestimmte und nachvollziehbar getrennte Budgetbewertung für denselben Zeitpunkt zugrunde.
+- Angemessener Unterhalt und die gesetzlichen Unterhaltspflichten einschließlich der familiären Voraussetzungen etwa nach §§ 1601 und 1602 werden für die konkrete Akte als eigenständig beurteilte Eingaben übernommen. Zwei gleichzeitige Forderungen bestimmen ohne bezeugte rechtliche Konkurrenz keinen Vorrang.
+- § 520 betrifft die Verpflichtung zur fortlaufenden Unterstützung. Der Umgang mit bereits entstandenen Einzelforderungen und die konkrete Auslegung eines abweichenden Fortsetzungsversprechens bleiben gesonderte Rechtsfragen.
+- § 521 gibt den eingeschränkten Haftungsmaßstab vor. Die Verschuldensbeurteilung nach ihrem Rechtsmaßstab, spezielle Haftungszweige wie §§ 523 und 524 sowie das Bestehen und der Umfang eines konkreten Ersatzanspruchs bleiben eigenständig.
+- § 522 prüft den Ausschluss der zugeordneten Verzugszinsen nach ihrem gesetzlichen Rechtsgrund. Andere Zinsen einschließlich einer möglichen Prüfung nach § 291 werden gesondert beurteilt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `gift-effects-own-maintenance-endangered` | Die genau bezeichnete Zahlung würde nach Prüfung der übrigen Verpflichtungen den angemessenen Unterhalt des Schenkers gefährden. | Der Schenker kann die Erfüllung im beurteilten Umfang (angefragte Restzahlung) wegen nachgewiesenen Notbedarfs verweigern. | 0 | 0 |
+| `gift-effects-statutory-maintenance-endangered` | Der eigene Unterhalt ist gesichert. Die Zahlung würde eine zugeordnete gesetzliche Unterhaltspflicht gefährden. | Der Schenker kann die Erfüllung im beurteilten Umfang (angefragte Restzahlung) wegen nachgewiesenen Notbedarfs verweigern. | 0 | 0 |
+| `gift-effects-danger-unresolved` | Die Unterhaltspflicht ist tragbar. Ob die Zahlung den angemessenen eigenen Unterhalt gefährdet, bleibt offen. | — | 0 | 1 |
+| `gift-effects-part-of-money-demand-refusable` | Verlangt werden 600 Euro. Nach sonstigen Verpflichtungen sind 1.500 Euro verfügbar. Für angemessenen eigenen und gesetzlichen Unterhalt sind insgesamt 1.050 Euro zu sichern. | Das vollständig beurteilte Budget trägt für 60000 Cent verlangte Leistung eine Einrede im Umfang von 15000 Cent. | 0 | 0 |
+| `gift-effects-payment-within-protected-budget` | Die konkret verlangten 450 Euro können bei derselben vollständigen Mittelprüfung ohne Unterhaltsgefährdung geleistet werden. | — | 1 | 0 |
+| `gift-effects-competing-gifts` | Die Ansprüche zweier Beschenkter gegen denselben Schenker treffen zusammen. Der erste ist früher entstanden. | Der frühere Anspruch (S43 · Leistungsanspruch) geht dem konkret konkurrierenden späteren Anspruch (S46 · Leistungsanspruch) vor. | 0 | 0 |
+| `gift-effects-later-demand-has-no-priority` | Dieselbe Konkurrenz wird aus Sicht des später entstandenen Anspruchs untersucht. | — | 1 | 0 |
+| `gift-effects-tied-claim-times` | Die zwei tatsächlich konkurrierenden Ansprüche haben dieselbe rechtlich ermittelte Entstehungszeit. | — | 1 | 0 |
+| `gift-effects-recurring-support-on-death` | Der Schenker hat fortlaufende Unterstützung versprochen und ist verstorben. Der Inhalt des Versprechens schließt eine Fortsetzung nach seinem Tod aus. | Die Verpflichtung zur wiederkehrenden Unterstützung erlischt mit dem Tod des Schenkers. | 1 | 0 |
+| `gift-effects-promise-provides-continuation` | Beim festgestellten Tod des Schenkers liegt eine wirksame Bestimmung zur Fortsetzung der wiederkehrenden Unterstützung vor. | Der andere Inhalt des Versprechens verdrängt den gesetzlichen Erlöschenstatbestand beim Tod. | 1 | 0 |
+| `gift-effects-meaning-of-promise-open` | Der Tod des Schenkers ist belegt. Der rechtliche Inhalt der Abrede für die Zeit danach bleibt offen. | — | 0 | 2 |
+| `gift-effects-accrued-support-demand-is-separate` | Nach dem Tod des Schenkers wird eine gesonderte bereits entstandene Einzelforderung geprüft. Ihre Behandlung bleibt offen. | — | 1 | 1 |
+| `gift-effects-intent` | Für das konkrete Verhalten des Schenkers steht Vorsatz fest. | Das konkret festgestellte Verhalten fällt unter den Haftungsmaßstab des § 521 BGB. | 0 | 0 |
+| `gift-effects-gross-negligence` | Für das konkrete Verhalten des Schenkers steht grobe Fahrlässigkeit fest. | Das konkret festgestellte Verhalten fällt unter den Haftungsmaßstab des § 521 BGB. | 0 | 0 |
+| `gift-effects-ordinary-negligence` | Für das konkrete Verhalten des Schenkers steht einfache Fahrlässigkeit fest. | — | 1 | 0 |
+| `gift-effects-default-interest` | Verlangt werden Verzugszinsen aus genau diesem Schenkungsversprechen. | Für diese Zinsforderung gilt der Ausschluss von Verzugszinsen des Schenkers. | 0 | 0 |
+| `gift-effects-another-interest-ground` | Die geprüfte Zinsforderung beruht auf einer anderen Anspruchsgrundlage. | — | 1 | 0 |
+
 ## Entsprechende Anwendung, Fälligkeit, Eigentümergrundschuld und Umwandlung nach §§ 1192–1198 BGB
 
 [Quellenzuordnung](../sources/packages/ground-charge-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GroundChargeEffects.lean)
@@ -11434,6 +11513,57 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `LV-MIETER-FORTSETZUNG-OFFEN` | Die Villa wurde bereits tatsächlich zurückerhalten. Die rechtliche Wirkung einer möglichen Vertragsfortsetzung auf das Mietende ist noch offen. | — | 1 | 3 |
 | `LV-MIETER-FEIERTAGE-OFFEN` | Das bisherige Mietende und der Sonnabend als kalendarischer Anfangsbefund für die Verschiebung sind belegt. Für den nächsten in Betracht kommenden Werktag ist die Feiertagslage noch offen. | Der gesetzliche Auslöser der Sechsmonatsfrist ist für genau diesen Anspruch belegt. | 1 | 2 |
 
+## Wegnahmerecht und Gestattung der Teilüberlassung §§ 552–553 BGB
+
+[Quellenzuordnung](../sources/packages/lease-removal-and-subletting.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRemovalAndSubletting.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 552 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 553 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Wegnahmerecht wird aus dem bestehenden § 539 Abs. 2 importiert. Angemessene Entschädigung, berechtigtes Wegnahmeinteresse, rechtlich noch mögliche Abwendung und Angemessenheit des vereinbarten Ausgleichs bleiben fallbezogen qualifiziert.
+- Die Rechtsfolge einer tatsächlich geleisteten und rechtlich einschlägigen Entschädigung wird für den bezeichneten Zahlungsvorgang bewertet. Eigentumsübergang, Vollstreckung, sonstige Erlöschensgründe und Gesamtwirksamkeit anderer Vereinbarungen bleiben eigene Fragen.
+- § 552 Abs. 1 kann für bestimmte andere Raumfälle entsprechend gelten. Die Voraussetzungen und zeitliche Anwendbarkeit von § 578 Abs. 2 und 3 werden anhand der zugeordneten Geltungsprämissen übernommen. § 552 Abs. 2 und § 553 werden unmittelbar für rechtlich eingeordnete Wohnraummietverhältnisse geprüft.
+- Die §§ 552 und 553 liefern keine festen Beträge, Ausgleichsquoten, Formeln zur Angemessenheit oder Personen- und Flächengrenzen. Die offene rechtliche Würdigung wird in jeder Fallakte gesondert abgefragt.
+- Der Anspruch auf Gestattung betrifft die bezeichnete Teilüberlassung und umfasst bei entsprechender Zumutbarkeit auch die gesetzlich vorgesehene bedingte Erlaubnis. Für den tatsächlichen Drittgebrauch wird die Erlaubnisakte nach § 540 eigenständig geprüft. Ein Preisvorschlag ersetzt weder einen Vertrag über die Erhöhung noch eine Erlaubnis.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 539 (Absatz 2. Bezeichnet das Wegnahmerecht an einer vom Mieter angebrachten Einrichtung als Grundlage der Prüfung in § 552.), § 540 (Absatz 1 Satz 1. Erforderlichkeit tatsächlicher Erlaubnis; der Anspruch auf Erlaubnis darf nicht als bereits erteilte Erlaubnis ausgewiesen werden.), § 549 (Absatz 1 ordnet das Verhältnis der allgemeinen und wohnraumspezifischen Vorschriften. Die sachlich bestimmten Ausnahmen der Absätze 2 und 3 enthalten weder § 552 noch § 553.), § 578 (Absatz 1 erfasst § 552 und § 553 nicht. Absatz 2 Satz 1 bezieht § 552 Abs. 1 für sonstige Räume ein, Absatz 3 Satz 1 verweist beim erfassten Trägervertrag auf den Regelungsbereich des Absatzes 2.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 49 Abs. 3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LS-ENTSCHAEDIGUNG-GEZAHLT` | Der Mieter hat das Regal in der Wohnung angebracht. Die Vermieterin zahlt beim geprüften Vorgang 275 EUR als ausdrücklich angemessene Entschädigung. Ein berechtigtes Wegnahmeinteresse besteht nach der Akte ausdrücklich nicht. | Der Vermieter kann die Ausübung dieses Wegnahmerechts durch Zahlung einer angemessenen Entschädigung abwenden. · Die Zahlung der angemessenen Entschädigung hat die Ausübung dieses Wegnahmerechts beim geprüften Vorgang abgewendet. | 1 | 0 |
+| `LS-ENTSCHAEDIGUNG-NUR-ANGEBOTEN` | Die Vermieterin kann das Wegnahmerecht durch geeignete Zahlung abwenden. Sie hat einen Betrag bisher lediglich angeboten. Ein belegter Abwendungserfolg fehlt. | Der Vermieter kann die Ausübung dieses Wegnahmerechts durch Zahlung einer angemessenen Entschädigung abwenden. | 2 | 0 |
+| `LS-WEGNAHMEINTERESSE` | Der Mieter hat ein rechtlich berechtigtes Interesse, genau das Regal selbst wegzunehmen. Die Zahlung beseitigt das Interesse beim konkret geprüften Vorgang nicht. | Das berechtigte Interesse des Mieters an der konkreten Wegnahme sperrt die Abwendung nach § 552 Abs. 1. | 2 | 0 |
+| `LS-WEGNAHMEINTERESSE-OFFEN` | Die Höhe und Zahlung der Entschädigung stehen fest. Die Bewertung des Mieterinteresses an gerade dieser Einrichtung steht aus. | — | 0 | 3 |
+| `LS-GEWERBERAUM-ENTSPRECHEND` | Die Einrichtung befindet sich in einer Gewerbewerkstatt. § 578 Abs. 2 Satz 1 ist als Anwendungsgrundlage festgestellt. Die rechtlich angemessene Entschädigung wurde bezahlt. | Der Vermieter kann die Ausübung dieses Wegnahmerechts durch Zahlung einer angemessenen Entschädigung abwenden. · Die Zahlung der angemessenen Entschädigung hat die Ausübung dieses Wegnahmerechts beim geprüften Vorgang abgewendet. | 1 | 0 |
+| `LS-TRAEGER-ENTSPRECHEND` | Ein anerkannter Wohlfahrtsträger hat Räume für dringenden Wohnbedarf angemietet. Die Anwendbarkeit des § 578 Abs. 3 Satz 1 ist für den Zeitbezug festgestellt. Er erhält die rechtlich angemessene Zahlung für die fest verbundene Einrichtung. | Der Vermieter kann die Ausübung dieses Wegnahmerechts durch Zahlung einer angemessenen Entschädigung abwenden. · Die Zahlung der angemessenen Entschädigung hat die Ausübung dieses Wegnahmerechts beim geprüften Vorgang abgewendet. | 1 | 0 |
+| `LS-GRUNDSTUECK-OHNE-VERWEIS` | Ein unbebautes Grundstück ist vermietet. Die Grundstücksverweisung des § 578 Abs. 1 eröffnet keine entsprechende Anwendung des § 552 Abs. 1. | — | 3 | 0 |
+| `LS-AUSSCHLUSS-OHNE-AUSGLEICH` | Eine wirksame Abrede zum Wegnahmerecht würde einen angemessenen Ausgleich voraussetzen. Die wohnraummietvertragliche Bestimmung schließt die Wegnahme aus und sieht ausdrücklich keinen angemessenen Ausgleich vor. | Die Ausschlussvereinbarung ist nach § 552 Abs. 2 mangels vorgesehenen angemessenen Ausgleichs unwirksam. | 1 | 0 |
+| `LS-AUSSCHLUSS-MIT-AUSGLEICH` | Die wohnraummietvertragliche Ausschlussvereinbarung sieht einen für dieses Wegnahmerecht angemessenen Ausgleich vor. Der Anspruch auf den vereinbarten Ausgleich und sonstige Klauselgrenzen bleiben eigenständige Fragen. | Der vorgesehene angemessene Ausgleich erfüllt die notwendige Wirksamkeitsvoraussetzung des § 552 Abs. 2. | 1 | 0 |
+| `LS-AUSSCHLUSS-AUSGLEICH-OFFEN` | Der wohnraummietvertragliche Ausschluss ist vereinbart. Es ist offen, ob die Vereinbarung dafür einen rechtlich angemessenen Ausgleich vorsieht. | — | 0 | 2 |
+| `LS-AUSSCHLUSS-GEWERBERAUM` | Der Ausschluss betrifft eine Gewerbewerkstatt. Die Regel über den vertraglichen Ausschluss gilt im direkten Wohnraumfall. § 578 Abs. 2 Satz 1 verweist auf die Zahlungsabwendung nach Absatz 1. | — | 2 | 0 |
+| `LS-TEIL-NACH-VERTRAG` | Luan will Kian das Zimmer zum Innenhof mit Flurmitbenutzung überlassen. Das berechtigte Interesse entsteht am Zeitpunkt 16 nach dem Vertragsschluss 10. Die drei belegten Bewertungen schließen Hindernisse aus. | Der Mieter kann die Erlaubnis zur konkret bezeichneten Teilüberlassung ohne Zustimmung zu einer Mieterhöhung verlangen. | 5 | 0 |
+| `LS-TEIL-VOR-MIETBEGINN` | Am Zeitpunkt 18 begehrt Luan die Erlaubnis für die künftige vertragsgemäße Teilnutzung. Vertragsschluss und spätere Interessenentstehung sind bereits belegt. Der vereinbarte Mietbeginn liegt bei 20. | Der Mieter kann die Erlaubnis zur konkret bezeichneten Teilüberlassung ohne Zustimmung zu einer Mieterhöhung verlangen. | 5 | 0 |
+| `LS-INTERESSE-VORABSCHLUSS` | Das rechtlich erhebliche Interesse an diesem Zimmer besteht schon am Zeitpunkt 9. Der Mietvertrag wird erst zum Zeitpunkt 10 geschlossen. | — | 6 | 0 |
+| `LS-WOHNUNG-INSGESAMT` | Der bezeichnete Nutzungsumfang ist rechtlich als Überlassung der ganzen Wohnung eingeordnet. | — | 6 | 0 |
+| `LS-ZEITREIHENFOLGE-OFFEN` | Vertragsschluss und Entstehung des Interesses haben dieselbe gespeicherte Zeitmarke. Welche Tatsache früher eintrat, geht aus der Akte noch nicht hervor. | — | 5 | 1 |
+| `LS-PERSOENLICHER-GRUND` | Für genau Kian und diese Teilüberlassung ist ein wichtiger rechtlicher Grund in seiner Person festgestellt. | Ein wichtiger Grund in der Person des Dritten schließt den Anspruch auf Erlaubnis zu dieser Teilüberlassung aus. | 5 | 0 |
+| `LS-UEBERBELEGUNG` | Bei Kians Einzug würde der bezeichnete Wohnraum gerade durch diese zusätzliche Nutzung übermäßig belegt. Das ist ausdrücklich als rechtliche Beurteilungsprämisse angegeben. | Die durch die geplante Teilüberlassung entstehende Überbelegung schließt den Anspruch auf Erlaubnis aus. | 5 | 0 |
+| `LS-SONSTIGE-UNZUMUTBARKEIT` | Ein sonstiger konkret bezeichneter und rechtlich einschlägiger Grund macht die Überlassung auch bei höherer Miete unzumutbar. | Der belegte sonstige Unzumutbarkeitsgrund schließt den Anspruch auf diese Erlaubnis aus. | 5 | 0 |
+| `LS-BELEGUNG-OFFEN` | Die Belegung nach der geplanten Teilüberlassung ist rechtlich noch nicht eingeordnet. Die Bewertungen zu den übrigen Zweigen liegen vor. | — | 4 | 2 |
+| `LS-ZUSCHLAG-OHNE-ERLAUBNIS` | Die Teilüberlassung ist bei einem rechtlich angemessenen Zuschlag von 18 EUR zumutbar. Die Erlaubnisakte hat bis zum Prüfzeitpunkt keine Erlaubnis für Kian ergeben und ist für diesen Umfang vollständig. | Der Vermieter kann die Erlaubnis dem Grunde nach vom Einverständnis mit einer angemessenen Mieterhöhung abhängig machen. · Der Vermieter kann die Erlaubnis zu dieser Teilüberlassung vom Einverständnis des Mieters mit der bezeichneten angemessenen Mieterhöhung abhängig machen. · Der Mieter ist im geprüften Fall ohne entsprechende Erlaubnis des Vermieters zur konkret beschriebenen Drittüberlassung nicht berechtigt. · Die konkret geprüfte Untervermietung ist ohne die erforderliche Erlaubnis des Vermieters unzulässig. | 5 | 0 |
+| `LS-ZUSCHLAGSHOEHE-OFFEN` | Die Zumutbarkeit setzt einen angemessenen Zuschlag voraus. Der Betrag des Vorschlags ist noch offen. | Der Vermieter kann die Erlaubnis dem Grunde nach vom Einverständnis mit einer angemessenen Mieterhöhung abhängig machen. | 4 | 1 |
+| `LS-ZUSCHLAG-UNANGEMESSEN` | Der bezeichnete Zuschlag von 18 EUR ist im konkret geänderten Sachverhalt ausdrücklich unangemessen. Die dem Grunde nach erforderliche angemessene Erhöhung ist davon getrennt bewertet. | Der Vermieter kann die Erlaubnis dem Grunde nach vom Einverständnis mit einer angemessenen Mieterhöhung abhängig machen. | 5 | 0 |
+| `LS-NACHTEILIGE-KLAUSEL` | Eine belegt vereinbarte Klausel schließt jede Teilüberlassung aus. Die Klausel weicht in diesem Wohnraummietverhältnis nach ausdrücklicher rechtlicher Einordnung zum Nachteil des Mieters von § 553 ab. | Die zum Nachteil des Mieters von § 553 abweichende Vereinbarung ist nach Absatz 3 unwirksam. | 0 | 0 |
+| `LS-KLAUSEL-OHNE-NACHTEIL` | Die für genau dieses Mietverhältnis festgestellte Klausel ist ausdrücklich als nicht zum Nachteil des Mieters von § 553 abweichend eingeordnet. | — | 1 | 0 |
+| `LS-KLAUSEL-AUS-ANDEREM-VERTRAG` | Das einzige vorgelegte Klauseldokument gehört zu einem anderen Vertrag. Die Wirksamkeit einer möglichen Klausel dieses Vertrags bleibt offen. | — | 0 | 1 |
+
 ## Rückgabe, Vorenthaltung und vorausbezahlte Miete nach Mietende
 
 [Quellenzuordnung](../sources/packages/lease-return-and-settlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseReturnAndSettlement.lean)
@@ -11968,6 +12098,59 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `DK-KUENDIGUNGSRECHT-DARF-NICHT-ERSCHWERT-WERDEN` | Der private Darlehensnehmer unterliegt einer genau bezeichneten Klausel, die nachweislich sein gesetzliches ordentliches Kündigungsrecht erschwert. | Die konkret bezeichnete Abrede kann nach § 489 Abs. 4 das gesetzliche ordentliche Kündigungsrecht des Darlehensnehmers weder ausschließen noch erschweren. | 1 | 0 |
 | `DK-GESETZLICHE-AUSNAHME-FUER-GEMEINDE` | Genau der bezeichnete Darlehensnehmer ist in rechtlich geprüfter Stellung eine Gemeinde. | Bei diesem Darlehen an den konkret bezeichneten gesetzlichen Rechtsträger gilt die Unabdingbarkeitsanordnung aus § 489 Abs. 4 Satz 1 nicht. Die Wirksamkeit einer bestimmten Klausel ist gesondert zu prüfen. | 1 | 0 |
 | `DK-RECHTSTRAEGERSCHAFT-OFFEN` | Ob der vertragsbezogene Darlehensnehmer einer der gesetzlich aufgezählten Rechtsträger ist, ist ungeklärt. | — | 0 | 2 |
+
+## Erhaltung, Aufwendungen und Einordnung baulicher Maßnahmen (§§ 555a–555b BGB)
+
+[Quellenzuordnung](../sources/packages/maintenance-and-modernisation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MaintenanceAndModernisation.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 555a | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 555b | 13 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Prüfung bindet sich an Maßnahme, Mietsache und den historischen Bezug im laufenden Mietvertrag. Ersatz und Vorschuss besitzen einen getrennten Prüfzeitpunkt innerhalb des Aktenhorizonts. Der Maßnahmebezug kann für die spätere Prüfung nach Mietende fortverwendet werden. Die Anwendbarkeit der gepinnten Fassung im Fall bleibt eine Prämisse. § 578 Absatz 2 bezieht § 555a Absatz 1 bis 3 und § 555b für Nichtwohnräume ein. Das wird als ausdrückliche Mietbereichsklassifikation erfasst.
+- § 555a Abs. 2 sieht zwei getrennte Ankündigungsausnahmen vor. Rechtzeitigkeit für eine Erhaltungsmaßnahme ist fallabhängig. § 555a Abs. 4 schützt die Ankündigung und Aufwandsposten aus Abs. 2 und 3 bei Wohnraum.
+- Aufwendungsersatz prüft die Entstehung der zugeordneten Aufwendung. Vorschuss prüft das zugeordnete Verlangen. Angemessenheitsbeträge dürfen den belegten vollen Betrag des jeweiligen Aufwands nicht überschreiten. Weitere Rechtsfolgen, Durchsetzung und Verjährung sind separate Fragen.
+- § 555b klassifiziert die bauliche Veränderung. Konkrete Energie-, Klima- oder Wasserwirkung, Dauerhaftigkeit, Netzqualität und Vertretenmüssen bleiben typisierte Sachverhaltsbewertungen. Die technische Prüfung nach § 42 GModG und Voraussetzungen der in Bezug genommenen §§ 43 bis 46 GModG erfolgen außerhalb des Pakets.
+- Die Neufassung des § 555b Nr. 1a gilt seit 29. Juli 2026. Die historische Einzelanwendbarkeit der übrigen Zweige ist im Paket nicht ermittelt. Die §§ 555c–555f und insbesondere Duldung und Mieterhöhung haben eigene Voraussetzungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- GModG § 42 (§ 42 Absätze 1 bis 3). [Archiv](../sources/originals/gmodg-gii-xml-20260928-220007/geg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/geg/xml.zip)
+- TKG § 3 (§ 3 Nummer 33). [Archiv](../sources/originals/tkg-gii-xml-20261125-215511/tkg_2021.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/tkg_2021/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2026 I Nr. 226, Art. 1 Nr. 22, Neufassung des § 42 GModG, Art. 6 Nr. 1, Neufassung des § 555b Nr. 1a BGB, Art. 9 Abs. 1 und 4, gestaffeltes Inkrafttreten. Art. 1 Nr. 22 und Art. 6 Nr. 1 gelten nach Art. 9 Abs. 1 seit dem 29. Juli 2026. [Archiv](../sources/originals/bgbl-2026-i-226/bgbl-2026-226.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2026/226/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `BAU-555A-INSTANDSETZUNG` | Die erforderliche Reparatur wurde dem Mieter rechtzeitig angekündigt. | Die erforderliche Erhaltungsmaßnahme unterliegt der gesetzlichen Duldungspflicht nach § 555a Abs. 1. · Die Erhaltungsmaßnahme muss dem Mieter rechtzeitig angekündigt werden. · Die gebotene Ankündigung ist für diese Arbeiten rechtzeitig erfolgt. | 2 | 0 |
+| `BAU-555A-INSTANDHALTUNG-GERINGER-EINGRIFF` | Die Wartung ist erforderlich und greift nur unerheblich in die Mietsache ein. | Die erforderliche Erhaltungsmaßnahme unterliegt der gesetzlichen Duldungspflicht nach § 555a Abs. 1. · Die unerhebliche Einwirkung lässt die Ankündigungspflicht für die Erhaltungsmaßnahme entfallen. | 2 | 0 |
+| `BAU-555A-ZWINGENDE-SOFORTMASSNAHME` | Die Einwirkung ist nicht gering. Die sofortige Ausführung ist zwingend. | Die erforderliche Erhaltungsmaßnahme unterliegt der gesetzlichen Duldungspflicht nach § 555a Abs. 1. · Die zwingend erforderliche sofortige Durchführung lässt die Ankündigungspflicht entfallen. | 2 | 0 |
+| `BAU-555A-AUSNAHME-OFFEN` | Eine unerhebliche Einwirkung ist nicht festgestellt. Die zwingende sofortige Ausführung ist widerlegt. | Die erforderliche Erhaltungsmaßnahme unterliegt der gesetzlichen Duldungspflicht nach § 555a Abs. 1. | 1 | 2 |
+| `BAU-555A-ERSTATTUNG` | Die nötige Aufwendung beträgt 100 Euro. 85 Euro sind rechtlich angemessen. | Die notwendige Aufwendung ist nach § 555a Abs. 3 in angemessenem Umfang zu ersetzen. · Die angemessene Erstattung beträgt 8500 Cent. | 0 | 0 |
+| `BAU-555A-ERSTATTUNG-NACH-MIETENDE` | Die Aufwendung und die historische Zuordnung der Erhaltung sind belegt. Bei der späteren Prüfung ist das Mietverhältnis beendet. | Die notwendige Aufwendung ist nach § 555a Abs. 3 in angemessenem Umfang zu ersetzen. · Die angemessene Erstattung beträgt 8500 Cent. | 0 | 0 |
+| `BAU-555A-VORSCHUSS` | Der Mieter verlangt vor Entstehung der Aufwendung einen zugeordneten Vorschuss. | Das zugeordnete Verlangen begründet die Vorschusspflicht für diese notwendige Aufwendung. · Der angemessene Vorschuss beträgt 8500 Cent. | 0 | 0 |
+| `BAU-555A-VORSCHUSS-ANDERER-AUFWAND` | Das Verlangen ist ausdrücklich einer anderen Aufwendung zugeordnet. | — | 2 | 0 |
+| `BAU-555A-KLAUSEL` | Eine Klausel schränkt den Aufwendungsersatz bei Wohnraummiete zum Nachteil des Mieters ein. | Die nachteilige Abrede über eine Ankündigung oder Aufwendung ist nach § 555a Abs. 4 unwirksam. | 0 | 0 |
+| `BAU-555A-KLAUSEL-GEWERBE` | Geprüft wird dieselbe Klausel unter § 555a Absatz 4 bei Nichtwohnraum. | — | 1 | 0 |
+| `BAU-555B-ENDENERGIE` | Die wirkungsbezogene Prüfung weist nachhaltige Endenergieeinsparung für die Mietsache nach. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme ist energetische Modernisierung wegen nachhaltiger Endenergieeinsparung. | 8 | 0 |
+| `BAU-555B-HEIZUNG` | Eine nach einschlägigem § 42 rechtlich eingeordnete Heizungsanlage wird eingebaut. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme erfasst den Einbau oder die Aufstellung der einschlägigen Heizungsanlage. | 8 | 0 |
+| `BAU-555B-HEIZUNG-OFFEN` | Die technische Einordnung der eingebauten Anlage nach § 42 ist offen. | — | 8 | 2 |
+| `BAU-555B-PRIMAERENERGIE` | Die Maßnahme spart nachhaltig nicht erneuerbare Primärenergie. Nr. 1 ist widerlegt. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme spart nachhaltig nicht erneuerbare Primärenergie oder schützt nachhaltig das Klima. Nr. 1 ist ausgeschlossen. | 8 | 0 |
+| `BAU-555B-KLIMASCHUTZ` | Die Maßnahme schützt nachhaltig das Klima. Nr. 1 ist widerlegt. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme spart nachhaltig nicht erneuerbare Primärenergie oder schützt nachhaltig das Klima. Nr. 1 ist ausgeschlossen. | 8 | 0 |
+| `BAU-555B-ENDENERGIE-OFFEN` | Klimaschutz ist belegt. Der vorrangige Tatbestand der energetischen Modernisierung ist offen. | — | 7 | 3 |
+| `BAU-555B-WASSER` | Die bauliche Änderung reduziert den Wasserverbrauch nachhaltig. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme reduziert nachhaltig den Wasserverbrauch. | 8 | 0 |
+| `BAU-555B-GEBRAUCHSWERT` | Die bauliche Änderung erhöht den Gebrauchswert der Mietsache nachhaltig. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme erhöht nachhaltig den Gebrauchswert der Mietsache. | 8 | 0 |
+| `BAU-555B-GLASFASER` | Erstmaliger Anschluss mittels Glasfaser an ein öffentliches Netz mit rechtlich festgestellter sehr hoher Kapazität. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Mietsache wird erstmalig mittels Glasfaser an ein öffentliches Netz mit sehr hoher Kapazität angeschlossen. | 8 | 0 |
+| `BAU-555B-GLASFASER-BESTAND` | Für die Mietsache ist ein solcher erstmaliger Anschluss ausdrücklich widerlegt. | — | 10 | 0 |
+| `BAU-555B-WOHNVERHAELTNISSE` | Die bauliche Änderung verbessert die allgemeinen Wohnverhältnisse auf Dauer. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme verbessert die allgemeinen Wohnverhältnisse auf Dauer. | 8 | 0 |
+| `BAU-555B-FREMDUMSTAND` | Die bauliche Veränderung beruht auf einer nicht zu vertretenden Auflage. Eine gleichzeitige Erhaltungsbeurteilung schließt Erhaltung aus. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Modernisierung beruht auf einem vom Vermieter nicht zu vertretenden Umstand. Erhaltung ist ausgeschlossen. | 8 | 0 |
+| `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
+| `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
 
 ## Pflegschaft für Minderjährige nach §§ 1809–1813 BGB
 
@@ -15180,6 +15363,63 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `PD-WOHNUNGSRECHT-ANZEIGE-BEI-SPAETERER-ZERSTOERUNG` | Das Recht ist durch einen anderen Vorgang t29 beendet. Das Gebäude wird erst t30 zerstört. | — | 1 | 0 |
 | `PD-WOHNUNGSRECHT-ANZEIGE-REIHENFOLGE-OFFEN` | Eigenständiges Ende und Zerstörung des Gebäudes sind beide auf t30 datiert. Ihre rechtliche Reihenfolge ist offen. | — | 0 | 1 |
 | `PD-WOHNUNGSRECHT-ABNUTZUNG` | Die konkret bezeichnete Verschlechterung wurde gerade durch ordnungsmäßige Ausübung des Wohnungsrechts verursacht. | Die konkret bezeichnete Veränderung oder Verschlechterung durch ordnungsmäßige Rechtsausübung hat die wohnungsberechtigte Person entsprechend § 1050 nicht zu vertreten. | 0 | 0 |
+
+## Erlöschen und Aufhebung des Pfandrechts §§ 1252–1256 BGB
+
+[Quellenzuordnung](../sources/packages/pledge-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgeEnding.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1252 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1253 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1254 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1255 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1256 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell knüpft beim Forderungserlöschen an eine vorher wirksam bestellte Sicherheitsposition und die bereits entstandene konkrete Forderung an. Andere mögliche Pfandobjekte, das endgültige Ausbleiben einer erst künftigen Forderung und eine spätere Rechtsnachfolge jenseits der jeweils geprüften Personen- und Zeitposition werden eigenständig beurteilt.
+- Die Rückgabevermutung liefert keine exakte tatsächliche Rückgabezeit. Ein Durchgreifen oder Erlöschen aufgrund der Beweisvermutung im konkreten Verfahren wird nur bei selbständig festgestellter fehlender Widerlegung für diesen Befund ausgewiesen.
+- Rechtliche Einredequalifikation, Zugang der Erklärung, Drittrechtsbestand, Begünstigung und Wirkungszeit unter anderem nach § 184 werden als zugeordnete Fallprämissen dokumentiert. Bei Drittbelastung wird der Bestand zum Zeitpunkt der Aufgabeerklärung geprüft. Rechtsänderungen bis zum Wirksamwerden und ihre Schutzwirkung beim späteren Konsens sind zusammen mit dessen Wirkungszeit rechtlich zu beurteilen.
+- Beim erstmaligen Zusammenfallen werden beide Ausnahmen an demselben historischen Ereignis beurteilt. Die Prüfung eines Verlaufs braucht einen positiven Nachweis der Schutzkontinuität für den konkreten Umfang. Später eingetretenes Interesse berechtigt innerhalb dieser Regeln zu keinem Wiederaufleben.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Absatz 1 zum Wirksamwerden gegenüber Abwesenden. Zugang und sonstige Empfangslage werden ausdrücklich beurteilt.), § 182 (Allgemeine Zustimmungsvorschriften im Verhältnis zur Sonderregel für Empfänger und Unwiderruflichkeit.), § 183 (Allgemeine Widerruflichkeit der Einwilligung im Verhältnis zur besonderen Unwiderruflichkeit des § 1255 Abs. 2 Satz 2.), § 184 (Rechtlich erhebliche zeitliche Wirkung nachträglicher Zustimmung einschließlich etwaiger Schutzrechte. Wird gesondert beurteilt.), § 216 (Absatz 1 und 3 zur Abgrenzung der bloßen Anspruchsverjährung von einer Einrede gegen die dingliche Geltendmachung.), § 362 (Absatz 1. Vollständige Erfüllung in der dafür bestehenden Formalisierung mit Tätigkeit und Empfänger.), § 1204 (Gegebene anfängliche Pfandstellung und Bindung an die konkrete Sicherungsforderung.), § 1223 (Gesonderter Rückgabeanspruch nach Erlöschen. § 1254 erfasst eigenständig die dauernde Einrede.), § 1250 (Eigenständiger Übergang der Forderung und des Pfandrechts. Gläubigerwechsel ist vom vollständigen Erlöschen der Forderung zu unterscheiden.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 292 (Satz 1. Gesetzliche Vermutung ist dem Gegenbeweis zugänglich. Die Beweiswürdigung bleibt eigenständig.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `PE-1252-FULL-PERFORMANCE` | Die Leistung tilgt vollständig die durch P45 gesicherte Forderung. Der Vollzahlungsbefund stammt aus § 362. | Mit dem vollständigen Erlöschen der konkret gesicherten Forderung erlischt das bezeichnete Pfandrecht. | 0 | 0 |
+| `PE-1252-PARTIAL-REMAINDER` | Die Zahlung lässt einen von P45 weiterhin gesicherten Restbetrag bestehen. | — | 1 | 0 |
+| `PE-1252-ASSIGNMENT-NO-EXTINCTION` | Dieselbe Forderung besteht nach ihrer Übertragung auf die Erwerberin fort. | — | 1 | 0 |
+| `PE-1252-UNPROVED-REMAINDER` | Die Aussage zum angeblichen Teilzahlungsrest trifft nicht zu. Ob die gesamte Sicherungsforderung erlosch, bleibt offen. | — | 0 | 1 |
+| `PE-1252-FOREIGN-PERFORMANCE` | Der vollständige Leistungsnachweis betrifft eine andere Forderung. | — | 0 | 1 |
+| `PE-1252-CONFLICTING-TIME` | Der Erfüllungsbefund ordnet die vollständige Leistung einem anderen Tag zu. | — | 1 | 0 |
+| `PE-1253-RETURN-WITH-RESERVATION` | Tara überträgt den rechtlich relevanten Besitz an Ilay zurück. Sie erklärt die beanspruchte Fortdauer des Pfandrechts. | Die nachgewiesene Rückgabe durch den Pfandgläubiger an den Verpfänder oder Eigentümer lässt das Pfandrecht erlöschen. · Der für die tatsächlich erfolgte Rückgabe erklärte Fortdauervorbehalt ist unwirksam. | 0 | 0 |
+| `PE-1253-RETURN-OWNER` | Die rechtlich wirksame Rückgabe geht an den für diese Sache festgestellten Eigentümer Yun. | Die nachgewiesene Rückgabe durch den Pfandgläubiger an den Verpfänder oder Eigentümer lässt das Pfandrecht erlöschen. | 0 | 0 |
+| `PE-1253-FOREIGN-RETURN-ROLE` | Der Rückgabeempfänger und der Empfänger im Eigentumsnachweis sind verschieden. | — | 0 | 1 |
+| `PE-1253-PLEDGOR-IN-POSSESSION` | Der Verpfänder hat den geprüften Besitz. Die spätere Entscheidung zugunsten der Vermutung trifft keinen Feststellungszeitpunkt der tatsächlichen Rückgabe. | Der belegte Besitz beim Verpfänder oder Eigentümer löst die gesetzliche Rückgabevermutung aus. · Aufgrund der in dieser Prüfung unwiderlegten Rückgabevermutung wird das Pfandrecht als erloschen behandelt. Der genaue Rückgabezeitpunkt bleibt offen. | 1 | 0 |
+| `PE-1253-THIRD-ACQUIRED-AFTER-ORIGIN` | Nach Entstehung des Pfandrechts erwirbt Ren den geprüften Besitz von Ilay. Die Verfahrensakte zum Gegenbeweis ist offen. | Der Besitz des Dritten löst die Vermutung aus, weil er ihn nach der Pfandentstehung vom Verpfänder oder Eigentümer erlangte. | 1 | 1 |
+| `PE-1253-THIRD-ACQUIRED-BEFORE-ORIGIN` | Der Besitzübergang auf Ren ist bereits vor der Pfandentstehung belegt. | — | 3 | 0 |
+| `PE-1253-THIRD-SAME-TIME-OPEN` | Besitzübergang und Pfandentstehung teilen eine Zeitmarke. Die rechtlich maßgebliche Reihenfolge ist offen. | — | 1 | 2 |
+| `PE-1253-REBUTTED-PRESUMPTION` | Die Besitzherkunft trägt die Vermutung. Für genau diesen Besitzbefund ist rechtlich durchgreifender Gegenbeweis belegt. | Der Besitz des Dritten löst die Vermutung aus, weil er ihn nach der Pfandentstehung vom Verpfänder oder Eigentümer erlangte. | 2 | 0 |
+| `PE-1254-PROTECTED-PARTIES` | Eine dauernde Einrede gegen P45 steht fest. Verpfänder und vom Verpfänder verschiedener Eigentümer sind nachgewiesen. | Ilay kann aufgrund der dauerhaft durchgreifenden Einrede die Rückgabe des bezeichneten Pfandes verlangen. · Yun kann aufgrund der dauerhaft durchgreifenden Einrede die Rückgabe des bezeichneten Pfandes verlangen. | 0 | 0 |
+| `PE-1254-ONLY-PERSONAL-DEFENCE` | Eine Einrede trifft nur die persönliche Forderung. Die Geltendmachung des Pfandrechts bleibt von dieser Einrede unberührt. | — | 1 | 0 |
+| `PE-1254-QUALIFICATION-OPEN` | Die Reichweite einer geltend gemachten Einrede ist rechtlich noch ungeklärt. | — | 0 | 1 |
+| `PE-1255-UNBURDENED` | Dem Eigentümer Yun geht Taras Aufgabeerklärung zu. Die vollständige Rechtsakte belegt keine Belastung des Pfandrechts. | Der Pfandgläubiger hat dem Verpfänder oder Eigentümer die Aufgabe dieses Pfandrechts erklärt. · Die Erklärung des Pfandgläubigers hebt das Pfandrecht rechtsgeschäftlich auf, weil etwaig erforderliche Zustimmungen vorliegen. | 1 | 0 |
+| `PE-1255-VALID-CONSENT` | Alma hält ein Unterpfandrecht an P45 und erklärt die nötige Zustimmung gegenüber dem Begünstigten. | Der Pfandgläubiger hat dem Verpfänder oder Eigentümer die Aufgabe dieses Pfandrechts erklärt. · Der Inhaber des festgestellten Drittrechts muss der konkreten Aufhebung zustimmen. · Die Erklärung des Pfandgläubigers hebt das Pfandrecht rechtsgeschäftlich auf, weil etwaig erforderliche Zustimmungen vorliegen. · Die konkret zugeordnete Zustimmung ist der Person erklärt, zu deren Gunsten sie erfolgt. · Die wirksam erteilte Zustimmung des betroffenen Dritten ist unwiderruflich. | 0 | 0 |
+| `PE-1255-WRONG-RECIPIENT` | Alma erklärt Zustimmung gegenüber einer Person, deren Begünstigtenstellung für diese Zustimmung ausdrücklich ausgeschlossen ist. | Der Pfandgläubiger hat dem Verpfänder oder Eigentümer die Aufgabe dieses Pfandrechts erklärt. · Der Inhaber des festgestellten Drittrechts muss der konkreten Aufhebung zustimmen. | 3 | 0 |
+| `PE-1255-MISSING-SECOND-CONSENT` | Die vollständige Akte belegt zwei Drittbelastungen. Ordnungsgemäß zugestimmt hat nur Alma. | Der Pfandgläubiger hat dem Verpfänder oder Eigentümer die Aufgabe dieses Pfandrechts erklärt. · Der Inhaber des festgestellten Drittrechts muss der konkreten Aufhebung zustimmen. · Die konkret zugeordnete Zustimmung ist der Person erklärt, zu deren Gunsten sie erfolgt. · Die wirksam erteilte Zustimmung des betroffenen Dritten ist unwiderruflich. | 1 | 0 |
+| `PE-1255-UNRESOLVED-BURDEN-CLOSURE` | Der Inhaber erklärt die Aufgabe. Die Prüfung zur Vollständigkeit des Drittrechtsbestands steht noch aus. | Der Pfandgläubiger hat dem Verpfänder oder Eigentümer die Aufgabe dieses Pfandrechts erklärt. | 0 | 2 |
+| `PE-1255-LATER-CONSENT` | Die abschließende Zustimmung geht nach Zugang der Aufgabeerklärung zu. Eine eigenständige Prüfung belegt ihre zeitlich rückbezogene Rechtswirkung. | Der Pfandgläubiger hat dem Verpfänder oder Eigentümer die Aufgabe dieses Pfandrechts erklärt. · Der Inhaber des festgestellten Drittrechts muss der konkreten Aufhebung zustimmen. · Die Erklärung des Pfandgläubigers hebt das Pfandrecht rechtsgeschäftlich auf, weil etwaig erforderliche Zustimmungen vorliegen. · Die konkret zugeordnete Zustimmung ist der Person erklärt, zu deren Gunsten sie erfolgt. · Die wirksam erteilte Zustimmung des betroffenen Dritten ist unwiderruflich. | 0 | 0 |
+| `PE-1256-NO-PROTECTIONS` | Tara ist Eigentümerin geworden, während ihr dieselbe Pfandsicherheit zusteht. Rechtsakte und Rangprüfung schließen die beiden Schutzgründe aus. | Beim festgestellten Zusammentreffen erlischt das Pfandrecht im geprüften Umfang, weil zu diesem Zeitpunkt keiner der Schutzgründe greift. | 2 | 0 |
+| `PE-1256-CLAIM-BURDEN` | Die mit P45 gesicherte Forderung ist rechtlich mit dem Recht eines Dritten belastet. | Das Pfandrecht erlischt beim Zusammentreffen im geprüften Umfang wegen des Rechts eines Dritten an der gesicherten Forderung noch nicht. | 2 | 0 |
+| `PE-1256-QUALIFYING-LEGAL-INTEREST` | Ein vorgelagerter Rang ist in dem bezeichneten Umfang nach dem geprüften Sachverhalt nur bei Fortgeltung der Pfandposition gewahrt. | Das Pfandrecht gilt beim Zusammentreffen in dem Umfang als nicht erloschen, in dem das dort festgestellte rechtliche Interesse des Eigentümers reicht. | 2 | 0 |
+| `PE-1256-INTEREST-FOR-ANOTHER-EXTENT` | Das rechtliche Interesse betrifft einen anderen Teil der Sicherungsposition. Der konkret untersuchte Teil muss noch beurteilt werden. | — | 1 | 2 |
+| `PE-1256-LATER-INTEREST-OPEN-AT-COINCIDENCE` | Beim Zusammenfallen am 10. Juni ist die Belastungsfreiheit der Forderung belegt. Ein rangwahrendes Interesse ist erst für den 11. Juli festgestellt. Ob es beim Zusammenfallen vorlag, ist offen. | — | 1 | 2 |
+| `PE-1256-CONTINUOUS-PROTECTION` | Beim Zusammenfallen am 10. Juni ist die gesicherte Forderung mit einem Drittrecht belastet. Für denselben Umfang und dieselbe Person ist der ununterbrochene Schutz bis zum 11. Juli nachgewiesen. | Das Pfandrecht erlischt beim Zusammentreffen im geprüften Umfang wegen des Rechts eines Dritten an der gesicherten Forderung noch nicht. · Seit dem Zusammentreffen verhindert der belegte durchgängige Schutz das Erlöschen nach § 1256 bis zum späteren Beurteilungszeitpunkt. | 2 | 0 |
+| `PE-1256-PROTECTION-ENDS-LATER` | Die Belastung der gesicherten Forderung schützt das Pfandrecht ab dem Zusammenfallen am 10. Juni bis unmittelbar vor dem 11. Juli. An diesem Tag fällt sie weg. Beim Wegfall liegt kein schutzwürdiges rechtliches Interesse vor. | Das Pfandrecht erlischt beim Zusammentreffen im geprüften Umfang wegen des Rechts eines Dritten an der gesicherten Forderung noch nicht. · Als der letzte Schutzgrund nach einem durchgehend geschützten Verlauf entfällt, erlischt das Pfandrecht im geprüften Umfang. | 2 | 0 |
 
 ## Pfandhaftung, Einreden, Nutzungen und Verwahrung nach §§ 1210–1215 BGB
 
@@ -19186,6 +19426,45 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `V2163-geschwistergeburt-fremdes-ereignis` | Ein Beleg zur Geburt betrifft ein anderes Ereignis. Ob die für Noras Zuwendung angedachte Geschwistergeburt dieselbe Bedingung erfüllt, bleibt ungeklärt. | Der mögliche Anfall bei Bestimmung der Person ist gesondert von der Entscheidung über die gesetzliche Ausschlussgrenze zu prüfen. | 3 | 4 |
 | `V2163-geschwistergeburt-und-juristische-person-streitig` | Dieselbe Belastete ist als juristische Person nachgewiesen. Die Akte behauptet daneben eine Geschwisterzuordnung zu genau dieser Person innerhalb derselben Klausel. | Die juristische Person als bezeichneter Ereignisträger begründet keine Verlängerung der Dreißigjahresgrenze. · Die Ausschlussgrenze ist eine eigene Rechtsfrage neben dem tatsächlichen Anfall beim späteren Eintritt der Bedingung oder des Anfangstermins. | 2 | 4 |
 
+## Unmöglichkeit und Sachveränderung beim Vermächtnis (§§ 2171–2172 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-legacy-impossibility.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyImpossibility.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2171 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2172 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Untersuchung bezieht sich auf dieselbe Zuwendung, Leistung, Erbfallzeit und geprüfte Rechtsfassung. Tatsächliche objektive Unmöglichkeit, die gesetzliche Fiktion und ein gesetzliches Verbot werden getrennt ermittelt. Die Absätze 2 und 3 beheben nur die Folge der Unmöglichkeit. Ein sonstiger Wirksamkeitsmangel, Anfall und Erfüllbarkeit bleiben eigenständige Prüfungen.
+- Die Rechtsart der Bedingung oder des Anfangstermins, der Zuwendungswille, die Behebbarkeit und der erstmalige vollständige Eintritt der Behebung stammen aus einer zugeordneten Prüfung. Zwei Ereignisse mit gleicher Zeitmarke werden ohne feinere Zeitordnung offengelassen. Erfordert der Fall die Beurteilung verschiedener unabhängiger Hindernisse, bleibt die Ausnahme offen, wenn mehrere unterschiedliche Hindernisse zugleich belegt sind. Eine gemeinsame Behebungsakte für diese Konstellation ist außerhalb dieses Ausschnitts.
+- § 2172 nutzt die ausgeführten Regeln zum Eigentumserwerb nach §§ 946 bis 948 und § 950. Der Ausschnitt führt einen zugeordneten Vorgang je bezeichneter Leistung aus. Für eine negative Aussage über die gesetzliche Fiktion ist die ausdrückliche Prüfung auf weitere einschlägige Vorgänge erforderlich. Die gesamte Geschichte mehrerer wechselnder Berechtigungen wird in diesem Paket nicht rekonstruiert.
+- Eine nach § 2172 beachtliche Zugehörigkeit von Anteil, Wegnahmerecht oder Anspruch ist eine eigene Einbeziehungsfolge. Die rechtliche Prüfung der Wegnahmebefugnis und der Reichweite der Alternative sind typisierte Eingaben. Die Anspruchszweige nutzen § 2169 Abs. 3. Im Ausschnitt wird der Anschluss nach § 2172 Abs. 2 Satz 2 für einen Vorgang mit §-950-Erwerb geprüft.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V2171-allgemeine-unmoeglichkeit` | Die vermachte Leistung ist für jedermann unmöglich. Die Ausnahmetatbestände sind ausdrücklich ausgeschlossen. | Unmöglichkeit der zugewendeten Leistung zum Erbfall trägt im bezeichneten Umfang die Unwirksamkeit nach der Prüfung der vorgesehenen Ausnahmen. | 9 | 0 |
+| `V2171-behebbare-unmoeglichkeit-und-bedingter-wille` | Das Hindernis kann behoben werden. Die Verfügung erfasst genau den Fall der späteren Möglichkeit. | Die anfängliche Unmöglichkeit steht der Gültigkeit nach § 2171 Abs. 2 bei belegter Behebbarkeit und diesem Zuwendungswillen nicht entgegen. · Im geprüften Ausschnitt steht § 2171 der Gültigkeit nicht entgegen. Andere Wirksamkeitsfragen und Anfall sind gesondert. | 8 | 0 |
+| `V2171-verbot-trotz-behebbarkeit` | Die Behebbarkeit schützt vor der Unmöglichkeitsfolge. Beim Erbfall gilt zusätzlich ein eigenständig geprüftes gesetzliches Verbot für diese Leistung. | Das gesetzliche Verbot zum Erbfall trägt die Unwirksamkeit für genau diese Leistung. · Die anfängliche Unmöglichkeit steht der Gültigkeit nach § 2171 Abs. 2 bei belegter Behebbarkeit und diesem Zuwendungswillen nicht entgegen. | 8 | 0 |
+| `V2171-verbot-erst-nach-erbfall-beurteilt` | Das Verbot ist erst für einen späteren Zeitpunkt beurteilt. Der Befund zum Erbfall bleibt offen. | Die anfängliche Unmöglichkeit steht der Gültigkeit nach § 2171 Abs. 2 bei belegter Behebbarkeit und diesem Zuwendungswillen nicht entgegen. | 7 | 2 |
+| `V2171-eine-verbotsnorm-greift-nicht` | Eine einzelne denkbare Verbotsnorm ist ausgeschlossen. Die Prüfung weiterer Verbote zum Erbfall steht noch aus. | Die anfängliche Unmöglichkeit steht der Gültigkeit nach § 2171 Abs. 2 bei belegter Behebbarkeit und diesem Zuwendungswillen nicht entgegen. | 7 | 2 |
+| `V2171-freigabe-vor-anfangstermin` | Das Hindernis fällt vor dem konkret bestimmten Anfangstermin weg. | Tatsächliche Behebung vor der anderen aufschiebenden Bedingung oder dem Anfangstermin trägt § 2171 Abs. 3. · Im geprüften Ausschnitt steht § 2171 der Gültigkeit nicht entgegen. Andere Wirksamkeitsfragen und Anfall sind gesondert. | 8 | 0 |
+| `V2171-freigabe-nach-anfangstermin` | Das Hindernis wird erst nach dem konkret bestimmten Anfangstermin vollständig beseitigt. | Unmöglichkeit der zugewendeten Leistung zum Erbfall trägt im bezeichneten Umfang die Unwirksamkeit nach der Prüfung der vorgesehenen Ausnahmen. | 9 | 0 |
+| `V2171-gleiche-zeitmarke-keine-ordnung` | Freigabe und Anfangstermin haben im Aktenmaß dieselbe Zeitmarke. Die strenge Reihenfolge ist offen. | — | 7 | 3 |
+| `V2171-freigabe-vor-anderer-bedingung` | Eine andere aufschiebende Bedingung wird erst nach der festgestellten Behebung erfüllt. | Tatsächliche Behebung vor der anderen aufschiebenden Bedingung oder dem Anfangstermin trägt § 2171 Abs. 3. · Im geprüften Ausschnitt steht § 2171 der Gültigkeit nicht entgegen. Andere Wirksamkeitsfragen und Anfall sind gesondert. | 8 | 0 |
+| `V2171-bedingungseintritt-offen` | Die Zeitmarke des möglichen Bedingungseintritts ist vorläufig. Der Eintritt ist noch nicht belegt. | — | 7 | 3 |
+| `V2172-vermengung-durch-anderen-miteigentum` | Bei einer untrennbaren Vermengung durch eine andere Person erwirbt die Erblasserin nach §§ 947 und 948 Miteigentum. Die Klausel erfasst nach der Zweifelsregel diese Position. | Unmöglichkeit der zugewendeten Leistung zum Erbfall trägt im bezeichneten Umfang die Unwirksamkeit nach der Prüfung der vorgesehenen Ausnahmen. · Eine für die vermachte Sache festgestellte Eigentumserstreckung oder Miteigentumslage nach §§ 946–948 trägt die Unmöglichkeitsfiktion. · Das aufgrund der konkreten Handlung eines anderen erworbene Miteigentum des Erblassers gilt im geprüften Ausschnitt als vermacht. | 6 | 1 |
+| `V2172-eigene-vermengung` | Die Erblasserin handelt selbst. Die festgestellte Unmöglichkeitsfiktion bleibt von der Zuordnung der Miteigentumsvariante getrennt. | Unmöglichkeit der zugewendeten Leistung zum Erbfall trägt im bezeichneten Umfang die Unwirksamkeit nach der Prüfung der vorgesehenen Ausnahmen. · Eine für die vermachte Sache festgestellte Eigentumserstreckung oder Miteigentumslage nach §§ 946–948 trägt die Unmöglichkeitsfiktion. | 7 | 1 |
+| `V2172-wegnahmerecht-bei-verbindung` | Die Maschine wird wesentlicher Bestandteil des anderen Grundstücks. Der Erblasserin steht ein genau zugeordnetes Recht zur Wegnahme zu. | Eine für die vermachte Sache festgestellte Eigentumserstreckung oder Miteigentumslage nach §§ 946–948 trägt die Unmöglichkeitsfiktion. · Das dem Erblasser zur Wegnahme der verbundenen Sache zustehende Recht gilt als vermacht. | 4 | 4 |
+| `V2172-wegnahmerecht-fehlt` | Eine qualifizierte Verbindung ist belegt. Ein Recht zur Wegnahme gerade dieser Sache ist ausgeschlossen. | Eine für die vermachte Sache festgestellte Eigentumserstreckung oder Miteigentumslage nach §§ 946–948 trägt die Unmöglichkeitsfiktion. | 5 | 4 |
+| `V2172-umbildung-durch-anderen-wertersatz` | Die Umbildung durch einen anderen führt zum Erwerb nach § 950. Der Wertersatzanspruch ist derselben Umbildung zugeordnet. | Der für dieselbe vermachte Sache nach § 950 festgestellte Erwerb durch den Hersteller trägt die Unmöglichkeitsfiktion. · Bei Verarbeitung durch einen anderen ist ein konkret belegter Leistungs- oder Wertersatzanspruch nach § 2169 Abs. 3 einbezogen. | 5 | 3 |
+| `V2172-umbildung-anspruch-aus-anderem-ereignis` | Der Eigentumserwerb des Herstellers ist belegt. Der angegebene Wertersatzanspruch stammt aus einem anderen Ereignis. | Der für dieselbe vermachte Sache nach § 950 festgestellte Erwerb durch den Hersteller trägt die Unmöglichkeitsfiktion. | 5 | 4 |
+| `V2172-umbildung-ohne-herstellererwerb` | Der festgestellte erheblich geringere Verarbeitungswert schließt den Eigentumserwerb des Herstellers aus. | Im geprüften Ausschnitt steht § 2171 der Gültigkeit nicht entgegen. Andere Wirksamkeitsfragen und Anfall sind gesondert. | 9 | 0 |
+| `V2172-umbildung-fremden-eisens` | Die Umbildung betrifft eine andere Ausgangssache. Die Prüfung derselben vermachten Maschine ist offen. | — | 5 | 5 |
+| `V2172-weitere-vorgaenge-nicht-geprueft` | Der Hersteller erwirbt aus dem bekannten Vorgang kein Eigentum. Weitere Vorgänge am selben Vermächtnisgegenstand bleiben offen. | — | 2 | 8 |
+| `V2171-zwei-eigenstaendige-hindernisse` | Eine tatsächliche Unmöglichkeit und eine getrennte Sachveränderung sind belegt. Die vorliegende Freigabe betrifft nur das erste Hindernis. | Eine für die vermachte Sache festgestellte Eigentumserstreckung oder Miteigentumslage nach §§ 946–948 trägt die Unmöglichkeitsfiktion. · Das aufgrund der konkreten Handlung eines anderen erworbene Miteigentum des Erblassers gilt im geprüften Ausschnitt als vermacht. | 3 | 5 |
+
 ## Gesamtgrundschuld und Gesamtrentenschuld beim Vermächtnis (§ 2168 BGB)
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-joint-charges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyJointCharges.lean)
@@ -19270,6 +19549,43 @@ Lean prüfte 2440 Beweisterme und 9342 Regelbezeichner. Der Bericht bestätigt d
 | `V2167-zweites-grundstueck-unbewertet` | Das zweite Grundstück ist demselben Nachlass und derselben Hypothek zugeordnet. Sein rechtlich maßgeblicher Wert ist noch nicht belegt. | Die persönliche und sachliche Grundlage der Befriedigungspflicht gegenüber dem Erben ist im geprüften Ausschnitt belegt. Der Betrag hängt von den gesetzlichen Grenzen ab. · Für die Bewertung gilt der festgestellte Zeitpunkt, in dem der Vermächtnisnehmer Eigentum erlangte. | 1 | 2 |
 | `V2167-gesamthypothekenakte-widerspricht-eigentumsvollzug` | Samiras belegter Eigentumserwerb und die Einzelakte stimmen überein. Die Gesamthypothekenakte führt für ihr Grundstück zum selben Stichtag nach Vollzug Meral als Eigentümerin. | Die persönliche und sachliche Grundlage der Befriedigungspflicht gegenüber dem Erben ist im geprüften Ausschnitt belegt. Der Betrag hängt von den gesetzlichen Grenzen ab. · Für die Bewertung gilt der festgestellte Zeitpunkt, in dem der Vermächtnisnehmer Eigentum erlangte. | 1 | 2 |
 | `V2167-gemischtes-grundstuecksportfolio-offen` | Zur selben Gesamthypothek gehört neben dem vermachten Nachlassgrundstück ein Grundstück außerhalb des Nachlasses. Die Quote für diese gemischte Konstellation bleibt offen. | Die persönliche und sachliche Grundlage der Befriedigungspflicht gegenüber dem Erben ist im geprüften Ausschnitt belegt. Der Betrag hängt von den gesetzlichen Grenzen ab. · Für die Bewertung gilt der festgestellte Zeitpunkt, in dem der Vermächtnisnehmer Eigentum erlangte. | 1 | 2 |
+
+## Fremde Gegenstände und Verschaffungsvermächtnis (§§ 2169–2170 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-legacy-procurement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyProcurement.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2169 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 2170 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Bewertet wird der exakt bezeichnete Ausschnitt eines bestimmten Vermächtnisgegenstands. Rechtsinhaberschaft, Nachlasszugehörigkeit, Auslegung und der Rechtsgrund einer Veräußerungspflicht bleiben belegpflichtig. § 2169 Abs. 4 wirkt für Absatz 1 und verändert die sonstige Nachlasszugehörigkeit nicht.
+- Besitz und die beiden Anspruchsarten sind eigene Einbeziehungsbefunde. Der rechtliche Vorteil ist eine zugeordnete Einzelfallprämisse. Für einen Wertersatzanspruch unterscheidet der Zeitbezug die Anordnung der konkreten Zuwendung, das belegte Verlustereignis und den Erbfall. In diesem Ausschnitt ist die Anordnung mit der belegten Errichtung der bezeichneten Verfügung verknüpft. Ereignisse mit unbestimmter Reihenfolge lassen die Ableitung offen.
+- Der §-2170-Anschluss prüft die konkrete Ausnahme nach § 2169 Abs. 1 und den Beschwerten nach § 2147. Rechtlich erhebliche allgemeine Wirksamkeitshindernisse, der Wert und der Wertstichtag sind separate zugeordnete Eingaben. Die persönliche Verschaffungsmöglichkeit unterscheidet sich von der allgemeinen Unmöglichkeit nach § 2171.
+- Die aus § 2170 folgenden Voraussetzungen der einzelnen Erfüllungswege werden für eine noch bestehende Verschaffungspflicht ausgewiesen. Die Befreiung durch Wertzahlung ist für die konkret zugeordnete eigene Leistung des Beschwerten an den Bedachten ausführbar. Die gesonderte Zahlungsprämisse betrifft Leistung und Empfänger. Die Befreiung ergibt sich aus den geprüften Regeln. Erfüllung durch einen Dritten, Verrechnung, eine Abrede über Leistung an einen anderen Empfänger oder andere besondere Erfüllungsformen sind selbständige rechtliche Prüfungen.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V2169-fremde-sache-ausgeschlossen` | Die Geige gehört nicht zum Nachlass. Der ermittelte Wille erfasst diesen Fall nicht. | Die Zuwendung dieses bestimmten Gegenstands ist im bezeichneten nicht zur Erbschaft gehörenden Ausschnitt unwirksam. | 2 | 3 |
+| `V2169-ausdruecklich-fremde-geige` | Die Geige soll der bedachten Person auch im Fall der Fremdheit verschafft werden. Der Beschwerte kann sie mit verhältnismäßigem Aufwand verschaffen. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. | 5 | 4 |
+| `V2169-erblasser-zur-veraeusserung-verpflichtet` | Die Geige gehört tatsächlich zum Nachlass. Der Erblasser war zum Erbfall rechtlich zu ihrer Veräußerung verpflichtet. | Für § 2169 Abs. 1 gilt der Gegenstand im geprüften Ausschnitt wegen der belegten Veräußerungspflicht als nicht zur Erbschaft gehörend. · Die Zuwendung dieses bestimmten Gegenstands ist im bezeichneten nicht zur Erbschaft gehörenden Ausschnitt unwirksam. | 1 | 3 |
+| `V2169-wille-bei-fremdheit-offen` | Die Fremdheit ist festgestellt. Der Wille für diesen Fall ist noch nicht ermittelt. | — | 1 | 5 |
+| `V2169-nur-vorteilhafter-besitz` | Die Sache selbst fällt aus der Zuwendung. Der allein vorhandene Besitz gewährt dem Bedachten einen festgestellten rechtlichen Vorteil. | Die Zuwendung dieses bestimmten Gegenstands ist im bezeichneten nicht zur Erbschaft gehörenden Ausschnitt unwirksam. · Die konkrete Besitzposition Mittelbarer Besitz M9 gilt im untersuchten Ausschnitt als vermacht. | 3 | 2 |
+| `V2169-besitz-ohne-vorteil` | Der bloße Besitz ist belegt. Ein rechtlicher Vorteil für den Bedachten ist ausdrücklich ausgeschlossen. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Der fehlende rechtliche Vorteil für die bedachte Person schließt die gesetzliche Besitzfiktion aus. | 3 | 2 |
+| `V2169-rechtlicher-vorteil-offen` | Die rechtliche Vorteilhaftigkeit der belegten Besitzposition bleibt offen. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. | 2 | 4 |
+| `V2169-anspruch-auf-konkrete-geige` | Ein beim Erbfall bestehender Anspruch des Erblassers auf Leistung gerade der vermachten Geige liegt vor. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Der konkret festgestellte Leistungsanspruch (Verschaffungsanspruch K8) ist im geprüften Ausschnitt vermacht. | 2 | 2 |
+| `V2169-wertersatz-nach-der-anordnung` | Die Geige ist nach der Anordnung und vor dem Erbfall entzogen worden. Der belegte Wertersatzanspruch betrifft genau dieses Ereignis. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Der auf das belegte Ereignis bezogene Wertersatzanspruch (Wertersatz W9) ist im geprüften Ausschnitt vermacht. | 2 | 2 |
+| `V2169-wertersatzverlust-vor-anordnung` | Die Entziehung lag schon vor der Anordnung. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. | 3 | 2 |
+| `V2169-wertersatzanspruch-fremdes-ereignis` | Der angegebene Anspruch gehört zu einem anderen Ereignis. Eine Zuordnung zum Verlust des vermachten Gegenstands ist offen. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. | 2 | 3 |
+| `V2170-beschwerter-ausserstande` | Der konkret Beschwerte kann den wirksam für den Fremdheitsfall vermachten Gegenstand persönlich nicht verschaffen. Der zu entrichtende Wert ist bestimmt. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Verpflichtung führt die fehlende Verschaffungsmöglichkeit gerade des Beschwerten zur Pflicht, den Wert zu entrichten. · Der rechtlich bestimmte Wertbetrag für die bei fehlender Verschaffungsmöglichkeit zu erfüllende Pflicht ist 85000 Cent. | 3 | 4 |
+| `V2170-beschwerter-ausserstande-wert-offen` | Der konkrete Wert der durch den Beschwerten nicht beschaffbaren Sache ist noch nicht festgestellt. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Verpflichtung führt die fehlende Verschaffungsmöglichkeit gerade des Beschwerten zur Pflicht, den Wert zu entrichten. | 3 | 5 |
+| `V2170-unverhaeltnismaessige-kosten` | Verschaffung ist möglich und nur mit unverhältnismäßigen Aufwendungen. Ein Zahlungsvorgang ist noch nicht belegt. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Pflicht kann sich der Beschwerte durch Wertentrichtung befreien, wenn Verschaffung nur mit unverhältnismäßigen Aufwendungen möglich ist. | 4 | 4 |
+| `V2170-befreiende-wertzahlung` | Der Beschwerte hat bei unverhältnismäßigen Aufwendungen den rechtlich bestimmten Wert für genau dieses Verhältnis entrichtet. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Pflicht kann sich der Beschwerte durch Wertentrichtung befreien, wenn Verschaffung nur mit unverhältnismäßigen Aufwendungen möglich ist. · Der Beschwerte hat sich infolge der bestätigten Wertentrichtung im bezeichneten Verschaffungsverhältnis befreit. | 4 | 3 |
+| `V2170-wertzahlung-durch-fremde-person` | Eine andere Person ist mit einer Zahlung angegeben. Die befreiende Leistung des Beschwerten ist damit weiterhin offen. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Pflicht kann sich der Beschwerte durch Wertentrichtung befreien, wenn Verschaffung nur mit unverhältnismäßigen Aufwendungen möglich ist. | 4 | 4 |
+| `V2170-kosten-erst-nach-zahlung-unverhaeltnismaessig` | Beim späteren Bewertungszeitpunkt ist die Verschaffung nur noch unverhältnismäßig teuer. An der früheren Zahlung bestand diese Voraussetzung nachweislich noch nicht. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Pflicht kann sich der Beschwerte durch Wertentrichtung befreien, wenn Verschaffung nur mit unverhältnismäßigen Aufwendungen möglich ist. | 5 | 3 |
+| `V2170-kosten-bei-zahlung-unverhaeltnismaessig` | Zur Zeit der Wertzahlung war die Verschaffung nur mit unverhältnismäßigem Aufwand möglich. Später wäre sie zu gewöhnlichen Kosten möglich. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Der Beschwerte hat sich infolge der bestätigten Wertentrichtung im bezeichneten Verschaffungsverhältnis befreit. | 5 | 3 |
 
 ## BGB § 2156 · Zweckvermächtnis und billige Leistungsbestimmung
 

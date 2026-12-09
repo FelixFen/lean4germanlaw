@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "id": "gift-needs-and-liability",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.GiftNeedsAndLiability",
+  "limits": [
+    "Das Modell untersucht die bezeichneten Schenkungspflichten nach der gepinnten Fassung. Der Rechtsgrund der konkreten Schenkungspflicht ist ein zugeordneter Befund. Einrede, Rang, Erlöschen, Verschuldensmaßstab und Zinsgrund betreffen getrennte Rechtsfragen.",
+    "§ 519 Abs. 1 erlaubt die Leistungsverweigerung nur im Umfang des belegten Notbedarfs. Die Schenkungsforderung bleibt als eigener Gegenstand erhalten. Die Zahlenprüfung legt eine vollständig bestimmte und nachvollziehbar getrennte Budgetbewertung für denselben Zeitpunkt zugrunde.",
+    "Angemessener Unterhalt und die gesetzlichen Unterhaltspflichten einschließlich der familiären Voraussetzungen etwa nach §§ 1601 und 1602 werden für die konkrete Akte als eigenständig beurteilte Eingaben übernommen. Zwei gleichzeitige Forderungen bestimmen ohne bezeugte rechtliche Konkurrenz keinen Vorrang.",
+    "§ 520 betrifft die Verpflichtung zur fortlaufenden Unterstützung. Der Umgang mit bereits entstandenen Einzelforderungen und die konkrete Auslegung eines abweichenden Fortsetzungsversprechens bleiben gesonderte Rechtsfragen.",
+    "§ 521 gibt den eingeschränkten Haftungsmaßstab vor. Die Verschuldensbeurteilung nach ihrem Rechtsmaßstab, spezielle Haftungszweige wie §§ 523 und 524 sowie das Bestehen und der Umfang eines konkreten Ersatzanspruchs bleiben eigenständig.",
+    "§ 522 prüft den Ausschluss der zugeordneten Verzugszinsen nach ihrem gesetzlichen Rechtsgrund. Andere Zinsen einschließlich einer möglichen Prüfung nach § 291 werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "519",
+      "xmlDocumentId": "BJNR001950896BJNE051302377",
+      "sha256": "85471c34b65403c2ef8c336eca5e5ca5b8b6ea49a7645bc86b8311c1338b24b4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.519.1.1.performance-refusal-for-protected-maintenance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schenker ist berechtigt, die Erfüllung eines schenkweise erteilten Versprechens zu verweigern, soweit er bei Berücksichtigung seiner sonstigen Verpflichtungen außerstande ist, das Versprechen zu erfüllen, ohne dass sein angemessener Unterhalt oder die Erfüllung der ihm kraft Gesetzes obliegenden Unterhaltspflichten gefährdet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Claim.scope",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.NeedExtent.defence",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.MoneyNeed.qualifies",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.MoneyNeed.defence",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.ProtectedBudget.payableWithoutDanger",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.ProtectedBudget.refusable",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.defenceRule",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.budgetRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.independentlyProtectedSupportsCanEstablishTheSameExtentOfDefence",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.theExactRefusablePartUsesBothReservesAndTheSameMoneyDebt",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.wholeMoneyDemandSplitsAtTheProtectedBudget",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.moneyDefenceExactlyMatchesPositiveRefusablePart"
+          ],
+          "caseIds": [
+            "gift-effects-own-maintenance-endangered",
+            "gift-effects-statutory-maintenance-endangered",
+            "gift-effects-danger-unresolved",
+            "gift-effects-part-of-money-demand-refusable",
+            "gift-effects-payment-within-protected-budget"
+          ],
+          "premises": [
+            "Das konkrete schenkweise Versprechen, der beurteilte Leistungsumfang und der zeitliche Bezug sind belegt. Sonstige Verpflichtungen werden berücksichtigt.",
+            "Angemessener Eigenunterhalt und gesetzlich geschuldeter Unterhalt bleiben rechtlich und wirtschaftlich zu beurteilende Größen. Die gesetzlichen Unterhaltspflichten sind der konkreten Akte zugeordnet.",
+            "Ein exakter Centbetrag verlangt einen vollständigen Budgetbefund einschließlich verfügbarer Mittel nach anderen Verpflichtungen, sämtlicher geschützter Beträge und einer getrennten, fälligen Forderung."
+          ]
+        },
+        {
+          "id": "bgb.519.2.1.prior-arisen-competing-gift-claim",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Treffen die Ansprüche mehrerer Beschenkten zusammen, so geht der früher entstandene Anspruch vor.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Competition.preferred",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.priorityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.competitionUsesTheEarlierArisingCoveredClaimAgainstThisDonor",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.oppositePrioritiesCannotBeEstablished"
+          ],
+          "caseIds": [
+            "gift-effects-competing-gifts",
+            "gift-effects-later-demand-has-no-priority",
+            "gift-effects-tied-claim-times"
+          ],
+          "premises": [
+            "Zwei konkret konkurrierende und noch unbefriedigte Ansprüche verschiedener Beschenkter gegen denselben Schenker sind gleichzeitig zu beurteilen.",
+            "Die beiden rechtlichen Entstehungsereignisse sind bezeugt. Ein Gleichstand genügt für den behaupteten Vorrang nach § 519 Abs. 2 nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "520",
+      "xmlDocumentId": "BJNR001950896BJNE051402377",
+      "sha256": "66c791d8ad591ad4176b00e2981f599dfe4ff013ab215eaf0862d3a3e753e0f6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.520.1.extinction-of-recurring-support-on-donors-death",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verspricht der Schenker eine in wiederkehrenden Leistungen bestehende Unterstützung, so erlischt die Verbindlichkeit mit seinem Tode",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.RecurringSupport.deathInScope",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.RecurringSupport.deathExtinguishes",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.supportRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.recurringSupportRequiresActualDeathAndIsSubjectToThePromise"
+          ],
+          "caseIds": [
+            "gift-effects-recurring-support-on-death",
+            "gift-effects-promise-provides-continuation",
+            "gift-effects-meaning-of-promise-open",
+            "gift-effects-accrued-support-demand-is-separate"
+          ],
+          "premises": [
+            "Die untersuchte Verbindlichkeit ist das Versprechen der laufenden Unterstützung. Die Behandlung bereits entstandener Einzelansprüche bleibt gesondert.",
+            "Der Tod genau des Schenkers und der Anschluss an das zuvor belegte Versprechen sind zeitlich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.520.1.different-content-of-the-promise",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht aus dem Versprechen sich ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.RecurringSupport.deathInScope",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.RecurringSupport.deathExtinguishes",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.RecurringSupport.deathRuleDisplaced",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.supportRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.recurringSupportRequiresActualDeathAndIsSubjectToThePromise"
+          ],
+          "caseIds": [
+            "gift-effects-recurring-support-on-death",
+            "gift-effects-promise-provides-continuation",
+            "gift-effects-meaning-of-promise-open"
+          ],
+          "premises": [
+            "Auslegung und rechtlich maßgeblicher Inhalt des konkreten Versprechens für die Zeit nach dem Tod. Ein offener Inhalt ergibt eine offene Folge."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "521",
+      "xmlDocumentId": "BJNR001950896BJNE051502377",
+      "sha256": "467a3244b0cb7c60380abb33cc65b3bb6eeb71fd7cdd62184862c9fc5d7b6424",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.521.1.intent-and-gross-negligence-only",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schenker hat nur Vorsatz und grobe Fahrlässigkeit zu vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.GiftFault.responsibleUnderSection521",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.faultRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.donorFaultIsNarrowerThanOrdinaryNegligence"
+          ],
+          "caseIds": [
+            "gift-effects-intent",
+            "gift-effects-gross-negligence",
+            "gift-effects-ordinary-negligence"
+          ],
+          "premises": [
+            "Verschuldensgrad und Zurechnung des genau bezeichneten Verhaltens im Schenkungsverhältnis sind eigenständig beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "522",
+      "xmlDocumentId": "BJNR001950896BJNE051602377",
+      "sha256": "44662dbe0674db9dd7049040c99ccca850664525a12f0549b795f8051a7d0f3f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.522.1.no-default-interest-from-donor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Entrichtung von Verzugszinsen ist der Schenker nicht verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.InterestDemand.excluded",
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.interestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftNeedsAndLiability.Examples.theInterestExclusionIsLimitedToDefaultInterestFromThisDonor"
+          ],
+          "caseIds": [
+            "gift-effects-default-interest",
+            "gift-effects-another-interest-ground"
+          ],
+          "premises": [
+            "Beurteilter Rechtsgrund des Zinsanspruchs, genau bezeichnete Pflicht und richtige Person des Schenkers."
+          ]
+        }
+      ]
+    }
+  ]
+}

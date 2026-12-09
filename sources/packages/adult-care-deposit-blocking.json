@@ -1,0 +1,263 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-deposit-blocking",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareDepositBlocking",
+  "limits": [
+    "BGBl. I 2021 Nr. 21 S. 882, 900, Art. 1 Nr. 21, enthält die geprüften Vorschriften wortgleich (Archiv bgbl-2021-i-21-s882, PDF-Seite 19). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.",
+    "Für Sperrvereinbarungen werden bestehende konkrete Anlagen, Depots, Bank-Schließfächer und Hinterlegungen modelliert. Rechtsgeschäftliche Folgen nach §§ 137, 1849 und Haftungsfolgen sind eigenständige Prüfungen.",
+    "§ 1859 Absätze 1 bis 3 und § 1860 Absätze 1 bis 5 sind als aktuelle Anschlüsse gelesen. Die Kategorie bestimmt hier, welche Sperrpflicht überhaupt erfasst werden kann. Rechtliche Voraussetzungen, Wirkungsumfang und etwaige Aufhebung der konkreten Befreiung werden fallbezogen geprüft und eingegeben.",
+    "Für den nichtbanklichen Verwahrer im Grenzfall des § 1844 sind Wortlaut und Gesetzesbegründung zu § 1845 Abs. 2 Satz 2 getrennt modelliert. Die Prüfung vermittelt keine abschließende Entscheidung über einen Auslegungsstreit."
+  ],
+  "sections": [
+    {
+      "paragraph": "1844",
+      "xmlDocumentId": "BJNR001950896BJNE181203360",
+      "sha256": "abfc22064e1fe81400af693895106ca194c224603d61fb8fa543923562ee12cc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1844.1.court-order-to-deposit-valuables",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Betreuungsgericht kann anordnen, dass der Betreuer Wertgegenstände des Betreuten bei einer Hinterlegungsstelle oder einer anderen geeigneten Stelle hinterlegt, wenn dies zur Sicherung des Vermögens des Betreuten geboten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.DepositVenue.eligible",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.ValuableDeposit.applies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.ValuableDeposit.mayOrder",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.CourtAct.inForce",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.ValuableDeposit.ordered",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.ValuableDeposit.complied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.order_power_effect_and_actual_delivery_have_distinct_anchors"
+          ],
+          "caseIds": [
+            "SPERRABREDE-ORDER-POSSIBLE",
+            "SPERRABREDE-ORDER-AND-DEPOSIT",
+            "SPERRABREDE-UNSUITABLE-LOCATION",
+            "SPERRABREDE-FOREIGN-ORDER",
+            "SPERRABREDE-ORDER-TIME-OPEN"
+          ],
+          "premises": [
+            "Die Einordnung als Wertgegenstand und die Eignung der anderen Stelle werden am konkreten Gegenstand geprüft. § 1821 Absätze 2 bis 4 wirken über die zugeordnete Wunschprüfung. Die erlaubte gerichtliche Anordnung, die belegte rechtliche Wirksamkeit genau dieses Beschlusses und die Ausführung haben getrennte Belege."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1845",
+      "xmlDocumentId": "BJNR001950896BJNE181304360",
+      "sha256": "724d7c7a23ee381eee5ee49d76bab024f05fe394e99d482f68e55f539955f7f6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1845.1.1.restrict-disposal-of-investments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Geldanlagen des Betreuten im Sinne von § 1841 Absatz 2 hat der Betreuer mit dem Kreditinstitut zu vereinbaren, dass er über die Anlage nur mit Genehmigung des Betreuungsgerichts verfügen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.relation",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.qualifies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.ReliefOrigin.covers",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Relief.applies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.owed",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.requiresClauseFor",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingAgreement.terms",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.agreementSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.separate_reserve_and_applicable_relief_block_the_investment_agreement_duty"
+          ],
+          "caseIds": [
+            "SPERRABREDE-NEW-INVESTMENT-AGREEMENT",
+            "SPERRABREDE-SEPARATE-DISPOSAL-RESERVE",
+            "SPERRABREDE-RELIEF-COVERS-THIS-INVESTMENT"
+          ],
+          "premises": [
+            "Die Anlegung im Sinne von § 1841 Absatz 2 sowie die behördliche oder gesetzliche Befreiung nach §§ 1859 und 1860 sind auf die konkrete Anlage und Bestellung bezogen. § 1849 und die Wirkungen einer Verfügung gehören zu einer eigenen Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.1845.1.2.separate-disposal-reserve-unaffected",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Anlagen von Verfügungsgeld gemäß § 1839 Absatz 2 bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.qualifies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.owed",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.separate_reserve_and_applicable_relief_block_the_investment_agreement_duty"
+          ],
+          "caseIds": [
+            "SPERRABREDE-SEPARATE-DISPOSAL-RESERVE"
+          ],
+          "premises": [
+            "Die Ausnahme betrifft das nach § 1839 Absatz 2 gesondert gehaltene Verfügungsgeld. Dieselbe Bezeichnung als Zinskonto genügt nicht für die Gleichbehandlung von Anlagegeld und Verfügungsgeld."
+          ]
+        },
+        {
+          "id": "bgb.1845.2.1.restrict-securities-and-depot-rights-excluding-returns",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Wertpapiere im Sinne von § 1843 Absatz 1 hat der Betreuer mit dem Verwahrer zu vereinbaren, dass er über die Wertpapiere und die Rechte aus dem Depotvertrag mit Ausnahme von Zinsen und Ausschüttungen nur mit Genehmigung des Betreuungsgerichts verfügen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.qualifies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.covers",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.requiresClauseFor",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingAgreement.terms",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.agreementSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.depot_rights_and_returns_are_not_the_same_restriction_subject"
+          ],
+          "caseIds": [
+            "SPERRABREDE-SECURITIES-AND-RIGHTS",
+            "SPERRABREDE-DEPOT-RETURNS-IMPROPERLY-INCLUDED"
+          ],
+          "premises": [
+            "Die drei vertraglichen Reichweiten werden getrennt geprüft. Das konkret genutzte Depot, das Wertpapier und der Verwahrer sind gebunden. Die Pflicht zur Hinterlegung nach § 1843 ist von der tatsächlichen gewählten Depotverwahrung zu unterscheiden."
+          ]
+        },
+        {
+          "id": "bgb.1845.2.2.restrict-opening-bank-safe",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die Öffnung des Schließfachs für Wertpapiere im Sinne des § 1843 Absatz 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.qualifies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.covers",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.requiresClauseFor",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingAgreement.terms"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.depot_rights_and_returns_are_not_the_same_restriction_subject"
+          ],
+          "caseIds": [
+            "SPERRABREDE-BANK-SAFE-OPENING"
+          ],
+          "premises": [
+            "Das eröffnete Schließfach, das Institut und das betroffene sonstige Wertpapier müssen zusammenpassen. Gegenstand der Klausel ist das Öffnungsverlangen."
+          ]
+        },
+        {
+          "id": "bgb.1845.2.2.restrict-release-of-court-deposited-valuables",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die Herausgabe von nach § 1844 hinterlegten Wertgegenständen nur mit Genehmigung des Betreuungsgerichts verlangen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.qualifies",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.relation",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingTarget.covers",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.requiresClauseFor",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingAgreement.terms"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.both_readings_of_the_valuables_release_bind_the_same_deposit_record"
+          ],
+          "caseIds": [
+            "SPERRABREDE-NON-BANK-CUSTODIAN-MATERIALS",
+            "SPERRABREDE-NON-BANK-CUSTODIAN-WORDING"
+          ],
+          "premises": [
+            "Für die Herausgabesperre an einer anderen geeigneten Stelle weist der Wortlaut auf das Kreditinstitut und die Gesetzesbegründung auf den Verwahrer. Beide Auslegungen werden ausdrücklich ausgewählt. Die Hinterlegung muss derselben wirksamen §-1844-Anordnung zugeordnet sein."
+          ]
+        },
+        {
+          "id": "bgb.1845.3.1.extend-to-preexisting-unblocked-arrangements",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 und 2 sind entsprechend anzuwenden, wenn ein Anlagekonto, ein Depot oder eine Hinterlegung des Betreuten bei der Bestellung des Betreuers unversperrt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.ArrangementOrigin.enables",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.owed",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.initial_unblocked_state_and_notification_have_separate_triggering_facts"
+          ],
+          "caseIds": [
+            "SPERRABREDE-FOUND-UNBLOCKED-AT-APPOINTMENT",
+            "SPERRABREDE-FOUND-ALREADY-BLOCKED"
+          ],
+          "premises": [
+            "Die rechtlich wirksame Bestellung, die konkret zugeordnete Position und ein genau zum Beginn erhobener Befund der fehlenden Sperre sind erforderlich. Eine aktuelle Akte beweist den Anfangszustand nicht."
+          ]
+        },
+        {
+          "id": "bgb.1845.3.2.notify-court-of-blocking-agreement",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Betreuer hat dem Betreuungsgericht die Sperrvereinbarung anzuzeigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.noticeOwed",
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.BlockingCase.notified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareDepositBlocking.Examples.initial_unblocked_state_and_notification_have_separate_triggering_facts"
+          ],
+          "caseIds": [
+            "SPERRABREDE-NEW-INVESTMENT-AGREEMENT",
+            "SPERRABREDE-NOTICE-OCCURRENCE-OPEN"
+          ],
+          "premises": [
+            "Die abgeschlossene Sperrvereinbarung und ihre zugeordnete Anzeige bei dem zuständigen Gericht werden getrennt geprüft. Die Formulierung dieser Vorschrift enthält keine eigene ausdrückliche Unverzüglichkeitsfrist."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "278–279",
+          "context": "§ 1844 und zugeordnete Beurteilung anhand von § 1821. Geeignete andere Stelle, beispielsweise zur Substanzerhaltung.",
+          "usedBy": [
+            "bgb.1844.1.court-order-to-deposit-valuables"
+          ]
+        },
+        {
+          "pages": "279–280",
+          "context": "§ 1845. Abgrenzung Anlage- und Verfügungsgeld, Depotvertragsrechte, Schließfachöffnung, Herausgabesperre gegenüber dem Verwahrer sowie entsprechende Anwendung auf Anfangsbestand.",
+          "usedBy": [
+            "bgb.1845.1.1.restrict-disposal-of-investments",
+            "bgb.1845.1.2.separate-disposal-reserve-unaffected",
+            "bgb.1845.2.1.restrict-securities-and-depot-rights-excluding-returns",
+            "bgb.1845.2.2.restrict-opening-bank-safe",
+            "bgb.1845.2.2.restrict-release-of-court-deposited-valuables",
+            "bgb.1845.3.1.extend-to-preexisting-unblocked-arrangements",
+            "bgb.1845.3.2.notify-court-of-blocking-agreement"
+          ]
+        }
+      ]
+    }
+  ]
+}
