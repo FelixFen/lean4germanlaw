@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "loan-for-use",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LoanForUse",
+  "limits": [
+    "Das Modell bindet Vertrag, Sache, Beteiligte und konkreten Zeitpunkt. Vertragsschluss und vereinbarte Unentgeltlichkeit werden gesondert beurteilt. Die Gestattungspflicht ist eine rechtliche Pflicht und beweist keine tatsächlich verschaffte Nutzung.",
+    "Verschuldensgrad, konkrete Arglist, Mangelart und rechtliche Schadensursache sind eingeordnete Tatsachen. § 599 bestimmt den Haftungsmaßstab. § 600 betrifft die genau zugeordnete Schadensfolge eines arglistig verschwiegenen Mangels im Leihverhältnis.",
+    "§ 601 prüft zugeordnete entstandene Kosten und Verwendungen. Zu gewöhnlichen Kosten gehören die Fütterungskosten des konkret verliehenen Tieres. Die gesonderte Geschäftsführung ohne Auftrag und die Höhe des möglichen Ersatzanspruchs bleiben als Anschluss ausgewiesen.",
+    "Die Prüfung der Gebrauchsgrenzen und Erlaubnis unterscheidet den bezeichneten Dritten, das konkrete Überlassungsereignis und den zeitlich passenden Erlaubnisbefund. Rückgabe, Kündigung und Verjährung gehören zu §§ 604 bis 606 und sind außerhalb dieses Pakets gesondert umzusetzen."
+  ],
+  "sections": [
+    {
+      "paragraph": "598",
+      "xmlDocumentId": "BJNR001950896BJNE061302377",
+      "sha256": "05235bd3263fdcfd1c7907cf08f2cacefb1195bf5440df41418d3dc1ff7c35f9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.598.1.lender-must-permit-gratuitous-use",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch den Leihvertrag wird der Verleiher einer Sache verpflichtet, dem Entleiher den Gebrauch der Sache unentgeltlich zu gestatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.ObjectKind.qualifies",
+            "GermanLegalLean.BGB.LoanForUse.Review.scope",
+            "GermanLegalLean.BGB.LoanForUse.dutyToPermitUse"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.gratuitousUseAndAggravatedFaultHaveIndependentRequirements"
+          ],
+          "caseIds": [
+            "loan-for-use-agreed-gratuitous-permission",
+            "loan-for-use-priced-use"
+          ],
+          "premises": [
+            "Vertragsschluss zwischen genau bezeichnetem Verleiher und Entleiher und Vereinbarung über den unentgeltlichen Gebrauch der Sache. Die Rechtseinordnung als Sache oder entsprechend erfasstes Tier wird fallbezogen bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "599",
+      "xmlDocumentId": "BJNR001950896BJNE061402377",
+      "sha256": "14e7e1767b5de0c0e51ff9b50defa3cf7f0c4db63bf6a160a99d5e51ff62f1f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.599.1.intent-and-gross-negligence-only",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verleiher hat nur Vorsatz und grobe Fahrlässigkeit zu vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.LenderConduct.responsible",
+            "GermanLegalLean.BGB.LoanForUse.LenderConduct.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.gratuitousUseAndAggravatedFaultHaveIndependentRequirements"
+          ],
+          "caseIds": [
+            "loan-for-use-gross-negligence-of-lender",
+            "loan-for-use-ordinary-negligence-of-lender"
+          ],
+          "premises": [
+            "Verschuldensgrad und rechtliche Zurechnung des genau bezeichneten Verhaltens im Leihverhältnis sind eigenständig beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "600",
+      "xmlDocumentId": "BJNR001950896BJNE061502377",
+      "sha256": "d8a2a245d10f01a4ee662a4428a900e2bbb3fcace37e3d44dd42270f7c59bd0c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.600.1.damages-from-fraudulently-concealed-legal-defect",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen Mangel im Recht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.DefectKind.source",
+            "GermanLegalLean.BGB.LoanForUse.ConcealedDefect.replacementOwed",
+            "GermanLegalLean.BGB.LoanForUse.ConcealedDefect.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.lossHasToBeCausedByFraudAboutTheActualLentThing"
+          ],
+          "caseIds": [
+            "loan-for-use-fraudulently-concealed-legal-defect"
+          ],
+          "premises": [
+            "Art und konkrete Zuordnung des Mangels in Bezug auf die geliehene Sache, Arglist des Verleihers, tatsächlicher Schadenseintritt und rechtlich einschlägiger Ursachenzusammenhang."
+          ]
+        },
+        {
+          "id": "bgb.600.1.damages-from-fraudulently-concealed-physical-defect",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen Fehler der verliehenen Sache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.DefectKind.source",
+            "GermanLegalLean.BGB.LoanForUse.ConcealedDefect.replacementOwed",
+            "GermanLegalLean.BGB.LoanForUse.ConcealedDefect.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.lossHasToBeCausedByFraudAboutTheActualLentThing"
+          ],
+          "caseIds": [
+            "loan-for-use-fraudulently-concealed-physical-defect"
+          ],
+          "premises": [
+            "Art und konkrete Zuordnung des Mangels in Bezug auf die geliehene Sache, Arglist des Verleihers, tatsächlicher Schadenseintritt und rechtlich einschlägiger Ursachenzusammenhang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "601",
+      "xmlDocumentId": "BJNR001950896BJNE061602377",
+      "sha256": "f8b197d068182af7736232f14e58372e03df4b8b722df125bc1d9b8a50b8e1d9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.601.1.1.ordinary-maintenance-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Entleiher hat die gewöhnlichen Kosten der Erhaltung der geliehenen Sache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.Expense.scope",
+            "GermanLegalLean.BGB.LoanForUse.Expense.ordinary",
+            "GermanLegalLean.BGB.LoanForUse.Expense.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.feedingAndFurtherExpensesAndRemovalHaveDifferentConditions"
+          ],
+          "caseIds": [
+            "loan-for-use-ordinary-maintenance-expense",
+            "loan-for-use-feeding-the-lent-animal",
+            "loan-for-use-expense-under-management-rules"
+          ],
+          "premises": [
+            "Tatsächlich entstandener Aufwand für die konkret bezeichnete Sache und seine rechtliche Einordnung als gewöhnlicher Erhaltungsaufwand."
+          ]
+        },
+        {
+          "id": "bgb.601.1.1.feeding-of-loaned-animal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei der Leihe eines Tieres insbesondere die Fütterungskosten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.Expense.ordinary",
+            "GermanLegalLean.BGB.LoanForUse.Expense.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.feedingAndFurtherExpensesAndRemovalHaveDifferentConditions"
+          ],
+          "caseIds": [
+            "loan-for-use-feeding-the-lent-animal"
+          ],
+          "premises": [
+            "Fütterung des konkret ausgeliehenen Tieres ist in der erfassten Weise gewöhnlicher Erhaltungsaufwand."
+          ]
+        },
+        {
+          "id": "bgb.601.2.1.other-expenses-under-management-without-mandate",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verpflichtung des Verleihers zum Ersatz anderer Verwendungen bestimmt sich nach den Vorschriften über die Geschäftsführung ohne Auftrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.Expense.scope",
+            "GermanLegalLean.BGB.LoanForUse.Expense.recoveryByManagement",
+            "GermanLegalLean.BGB.LoanForUse.Expense.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.feedingAndFurtherExpensesAndRemovalHaveDifferentConditions"
+          ],
+          "caseIds": [
+            "loan-for-use-ordinary-maintenance-expense",
+            "loan-for-use-expense-under-management-rules"
+          ],
+          "premises": [
+            "Konkrete andere Verwendung ist festgestellt. Die Ausgabe verweist auf §§ 677 ff. BGB. Der einzelne Ersatzanspruch und seine Höhe bleiben gesonderte Rechtsfragen."
+          ]
+        },
+        {
+          "id": "bgb.601.2.2.borrower-may-remove-installed-fixture",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Entleiher ist berechtigt, eine Einrichtung, mit der er die Sache versehen hat, wegzunehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.Fixture.removable",
+            "GermanLegalLean.BGB.LoanForUse.Fixture.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.feedingAndFurtherExpensesAndRemovalHaveDifferentConditions"
+          ],
+          "caseIds": [
+            "loan-for-use-borrower-added-fixture"
+          ],
+          "premises": [
+            "Die bestimmte Einrichtung wurde an genau dieser Sache durch diesen Entleiher angebracht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "602",
+      "xmlDocumentId": "BJNR001950896BJNE061702377",
+      "sha256": "394e280fc2775da0a8ccf2620aa944221463a9dbfb7bc92b7e5918d5d04663f8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.602.1.changes-from-use-in-accordance-with-the-agreement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Veränderungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.EffectOfUse.source",
+            "GermanLegalLean.BGB.LoanForUse.Wear.notResponsible",
+            "GermanLegalLean.BGB.LoanForUse.Wear.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.allowedUseCanExcuseWearButExcessAndThirdPartyTransferAreSeparate"
+          ],
+          "caseIds": [
+            "loan-for-use-agreed-use-causes-change"
+          ],
+          "premises": [
+            "Der bezeichnete Gebrauch ist von der Vereinbarung erfasst und hat die konkrete Zustandsfolge der geliehenen Sache herbeigeführt."
+          ]
+        },
+        {
+          "id": "bgb.602.1.deterioration-from-use-in-accordance-with-the-agreement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verschlechterungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.EffectOfUse.source",
+            "GermanLegalLean.BGB.LoanForUse.Wear.notResponsible",
+            "GermanLegalLean.BGB.LoanForUse.Wear.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.allowedUseCanExcuseWearButExcessAndThirdPartyTransferAreSeparate"
+          ],
+          "caseIds": [
+            "loan-for-use-agreed-use-causes-wear"
+          ],
+          "premises": [
+            "Der bezeichnete Gebrauch ist von der Vereinbarung erfasst und hat die konkrete Zustandsfolge der geliehenen Sache herbeigeführt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "603",
+      "xmlDocumentId": "BJNR001950896BJNE061802377",
+      "sha256": "abed7f1b61b7005119c8871b0cd5a6c92cc5562ba88537abe4766043c855dedf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.603.1.no-use-beyond-agreement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Entleiher darf von der geliehenen Sache keinen anderen als den vertragsmäßigen Gebrauch machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.Use.violatesScope",
+            "GermanLegalLean.BGB.LoanForUse.Use.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.allowedUseCanExcuseWearButExcessAndThirdPartyTransferAreSeparate"
+          ],
+          "caseIds": [
+            "loan-for-use-other-than-agreed-use"
+          ],
+          "premises": [
+            "Konkreter tatsächlicher Gebrauch und rechtliche Einordnung der ihm durch die Vereinbarung gesetzten Grenzen."
+          ]
+        },
+        {
+          "id": "bgb.603.2.no-transfer-of-use-without-lenders-permission",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er ist ohne die Erlaubnis des Verleihers nicht berechtigt, den Gebrauch der Sache einem Dritten zu überlassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanForUse.ThirdUse.actualTransfer",
+            "GermanLegalLean.BGB.LoanForUse.PermissionReview.applies",
+            "GermanLegalLean.BGB.LoanForUse.ThirdUse.unauthorized",
+            "GermanLegalLean.BGB.LoanForUse.ThirdUse.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanForUse.Examples.allowedUseCanExcuseWearButExcessAndThirdPartyTransferAreSeparate",
+            "GermanLegalLean.BGB.LoanForUse.establishedPermissionRefutesTheAllegedUnauthorizedTransfer"
+          ],
+          "caseIds": [
+            "loan-for-use-permission-granted-to-third-party",
+            "loan-for-use-permission-absent-for-third-party",
+            "loan-for-use-permission-record-different-time"
+          ],
+          "premises": [
+            "Tatsächliche Gebrauchsüberlassung durch genau diesen Entleiher an einen Dritten. Erlaubnis ist für denselben Vorgang und Zeitpunkt belegt, verneint oder offen."
+          ]
+        }
+      ]
+    }
+  ]
+}

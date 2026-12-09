@@ -420,6 +420,10 @@ Sechs getrennte Probegruppen zu §§ 1273–1278 prüfen die konkrete Übertragb
 
 Fünf axiomfreie Gruppen zu §§ 2178–2181 prüfen späteren Anfall, Schwebezeit, Fälligkeit, tatsächlichen Zugang beim Beschwerten und eine frühere Annahme. Der nachgeprüfte §-2179-Gegenfall zeichnet ein Ereignis auf, das die bedachte Person ausdrücklich noch nicht bestimmt. Anfall und Schwebezeit werden anhand der einschlägigen Prüfung bewertet. Die bloße Aufzeichnung dieses Ereignisses erledigt die Schwebezeit im Modell nicht. [Spätere Bestimmung und Fälligkeit](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyDeferredRecipient.lean) · [Annahme und Ausschlagung](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyElection.lean)
 
+Zwei unabhängige Gruppen zu § 556c prüfen Kostenneutralität von 845 Euro und den Gegenfall mit 845,01 Euro, die Schwelle von 80 Prozent Jahresnutzungsgrad und die zeitliche Zuordnung zur vorhandenen Anlage. Die Fristprobe nach § 11 Abs. 3 WärmeLV verwendet bei Rechnungseingang am 20. August und nachgeholter ordnungsgemäßer Anzeige am 10. September den späteren 10. September als frühesten Bezugspunkt. Die Anwendung der Verordnung ist an den archivierten Wortlaut und die ausgewiesenen Prämissen gebunden. [Wärmelieferwechsel](../GermanLegalLean/Statutes/BGB/LeaseHeatSupplyChange.lean) · [Quellenakte](../sources/packages/lease-heat-supply-change.json)
+
+Die wiederholte Gegenprüfung zu §§ 581 und 585 trennt den Ertrag des Pachtobjekts vom Ertrag eines davon verschiedenen Rechts. Fehlt bei der Eingangsklassifikation die Zuordnung zur konkreten Sache oder zum konkreten Recht, bleibt das Fruchtziehungsrecht offen. Die Proben unterscheiden zudem die überwiegend landwirtschaftliche Grundstücksnutzung und den sachlich bestimmten Verweis auf eine Mietvorschrift. Drei unabhängig geschriebene Gruppen zu §§ 598–603 bestätigen die Anknüpfung an die konkrete Leihsache, den tatsächlich verursachten Schaden und die Erlaubnis für denselben Empfänger zum Überlassungszeitpunkt. [Pachtvertrag](../GermanLegalLean/Statutes/BGB/PachtContracts.lean) · [Leihe und Gebrauch](../GermanLegalLean/Statutes/BGB/LoanForUse.lean)
+
 ## Wiederholung
 
 ```bash

@@ -2,14 +2,14 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1506 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5836 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1490 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1475 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1515 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5864 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1499 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1484 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2635 Beweisterme und 9973 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12314 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2649 Beweisterme und 10043 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12368 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 395 | 494 |
+| 2 · Recht der Schuldverhältnisse | 889 | 404 | 485 |
 | 3 · Sachenrecht | 434 | 407 | 27 |
 | 4 · Familienrecht | 477 | 195 | 282 |
 | 5 · Erbrecht | 436 | 261 | 175 |
@@ -11925,6 +11925,52 @@ Lean prüfte 2635 Beweisterme und 9973 Regelbezeichner. Der Bericht bestätigt d
 | `LT-RUECKSTAND-AUFRECHNUNGSPAAR-NICHT-GEDECKT` | Nur eine teilweise Aufrechnung oder eine fremde Forderung würde den geprüften Rückstand nicht nach der konkreten § 543-Schnittstelle vollständig begleichen. | Der konkret ausgewiesene Tatbestand eines wichtigen Kündigungsgrundes ist erfüllt. · Das Recht zur außerordentlichen fristlosen Kündigung trägt für den konkret geprüften Erklärungszeitpunkt. · Die rechtlich beurteilte Kündigung ist bei Zugang aus dem konkret geprüften Grund zunächst wirksam. · Die Kündigung bleibt zum Prüfzeitpunkt als wirksam gestützt. · Für den geprüften Zahlungsverzugstatbestand sind Abhilfefrist und Abmahnung entbehrlich. | 6 | 0 |
 | `LT-KUENDIGUNG-ZUGANG-NOCH-OFFEN` | Der materielle Kündigungsgrund ist belegt. Ob die Kündigungserklärung wirksam zugegangen ist, bleibt in der Fallakte offen. | Der konkret ausgewiesene Tatbestand eines wichtigen Kündigungsgrundes ist erfüllt. · Das Recht zur außerordentlichen fristlosen Kündigung trägt für den konkret geprüften Erklärungszeitpunkt. | 4 | 2 |
 
+## Umstellung auf gewerbliche Wärmelieferung § 556c BGB
+
+[Quellenzuordnung](../sources/packages/lease-heat-supply-change.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseHeatSupplyChange.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 556c | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Vergleichsdossier liefert die rechtlich vergleichbar ermittelten Kosten gemäß §§ 8 bis 10 WärmeLV. Die Rekonstruktion der historischen Endenergie, Modernisierungsfälle und der vorgeschriebenen Preisindexierung ist eine eigene Prüfaufgabe.
+- Der zum Umstellungszeitpunkt maßgebliche Jahresnutzungsgrad beruht auf rechtlich zugeordneten Energiemengen für dieselbe Anlage. Die Schwelle und der Vergleich gleicher Kosten werden rechnerisch geprüft. Tatsächliche Betriebsverbesserung, Effizienzsteigerung und richtiger Wärmelieferant sind sachverhaltsbezogene Nachweise.
+- Der Dreimonatsvorlauf enthält eine nach rechtlicher Bestimmung eingegebene Zeitgrenze. Das gesamte Zugangsverfahren ist aus einem zugeordneten § 130-Fall oder aus einer getrennt erklärungs- und adressatengebundenen externen Feststellung ableitbar.
+- Das Modell untersucht für § 11 Abs. 3 WärmeLV bei qualifizierter nachträglicher Mitteilung den frühestmöglichen Beginn der Einwendungsfrist. Die rechtliche Eignung der Nachholung und die tatsächlich maßgebliche Fristberechnung bleiben eigene Prüfungen.
+- Bei entsprechender Raumvermietung werden § 578 und die konkret maßgeblichen Vereinbarungen rechtlich eingeordnet. Bei der Ermächtigung der Bundesregierung wird die Angemessenheit der Interessenberücksichtigung anhand rechtlicher Belege untersucht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Sätze 1 und 2. Textform und dauerhafter Datenträger für die Umstellungsankündigung.), § 130 (Absatz 1. Zugang der konkret bezeichneten Umstellungsankündigung unter Abwesenden.), § 131 (Absätze 1 und 2. Besondere Empfangsrollen beim rechtlich zugeordneten Zugang.), § 556 (Absatz 1 und Absatz 3 Satz 5. Rahmen der Umlage und an den Abrechnungszugang anknüpfende Einwendungsfrist.), § 555c (Absatz 3. Entsprechende Angabe im Rahmen von § 11 Abs. 2 Nr. 2 WärmeLV bleibt fachlich zugeordnet.), § 578 (Absatz 2 Satz 2. Entsprechende Anwendung von § 556c Abs. 1 und 2 sowie der Verordnung mit Möglichkeit abweichender Vereinbarung. Absatz 3 Satz 1 erfasst entsprechende Anknüpfung bei einschlägiger Trägeranmietung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- WärmeLV § 1 (Nummern 1 und 2. Gegenstände der Verordnung entsprechend der gesetzlichen Verordnungsermächtigung.), § 8 (Nummern 1 und 2. Vergleich für dieselbe Wärmemenge des Mietwohngebäudes.), § 9 (Absätze 1 und 2. Ermittlung der bisherigen Betriebskosten aus Abrechnungszeiträumen, Energie und Preisen.), § 10 (Absätze 1 bis 3. Ermittlung der Wärmemenge und Wärmelieferkosten einschließlich Jahresnutzungsgrad und Preisindexierung.), § 11 (Absätze 1 und 2. Zugang, Textform, drei Monate und die fünf Inhaltsgruppen. Absatz 3 begrenzt den frühestmöglichen Laufbeginn der Einwendungsfrist bei unzureichender Ankündigung und nachgeholter rechtlich geeigneter Mitteilung.). [Archiv](../sources/originals/waermelv-gii-xml-20131028-220559/waermelv.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/w_rmelv/xml.zip)
+- Art. 229 § 49 Abs. 3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LH-NEUE-ANLAGE-KOSTENGLEICH` | Der Vermieter hat das Gebäude bisher selbst mit Wärme versorgt. Die neue vom Wärmelieferanten errichtete Anlage verbessert die Effizienz. Für dieselbe Wärmemenge betragen beide rechtlich ermittelten Vergleichsbeträge 1.200 EUR. | Die qualifizierte Lieferung aus der bezeichneten neuen Anlage oder aus dem Wärmenetz erfolgt mit verbesserter Effizienz. · Die vergleichbar ermittelten Wärmelieferkosten überschreiten die Betriebskosten der Eigenversorgung nicht. · Der Mieter hat die Kosten dieser qualifizierten Wärmelieferung als Betriebskosten zu tragen. | 1 | 1 |
+| `LH-WAERMENETZ-KOSTENGLEICH` | Das gewerbliche Wärmenetz liefert effizienter. Die im selben Umfang verglichenen Kosten bleiben gleich. | Die qualifizierte Lieferung aus der bezeichneten neuen Anlage oder aus dem Wärmenetz erfolgt mit verbesserter Effizienz. · Die vergleichbar ermittelten Wärmelieferkosten überschreiten die Betriebskosten der Eigenversorgung nicht. · Der Mieter hat die Kosten dieser qualifizierten Wärmelieferung als Betriebskosten zu tragen. | 1 | 1 |
+| `LH-EIN-CENT-MEHR` | Die qualifizierte effizientere Lieferung kostet im richtigen Vergleich 1.200,01 EUR. Die bisherige Eigenversorgung kostete im gleichen Umfang 1.200 EUR. | Die qualifizierte Lieferung aus der bezeichneten neuen Anlage oder aus dem Wärmenetz erfolgt mit verbesserter Effizienz. · Die festgestellte Überschreitung der bisherigen Betriebskosten hindert die Umlage nach § 556c Abs. 1. | 2 | 1 |
+| `LH-KOSTEN-NICHT-VERGLEICHBAR` | Die zwei Kostenbeträge beruhen auf einer unterschiedlichen Wärmemenge und sind als rechtlich nicht vergleichbar festgestellt. | Die qualifizierte Lieferung aus der bezeichneten neuen Anlage oder aus dem Wärmenetz erfolgt mit verbesserter Effizienz. | 0 | 4 |
+| `LH-BETRIEBSFUEHRUNG-GENAU-80` | Der für die bestehende Anlage vor Umstellung festgestellte Jahresnutzungsgrad beträgt genau 80 Prozent. Der Lieferant verbessert nachweislich deren Betriebsführung und die Kosten bleiben gleich. | Bei nachgewiesenem Jahresnutzungsgrad von mindestens 80 Prozent darf der Lieferant stattdessen die Betriebsführung verbessern. · Die vergleichbar ermittelten Wärmelieferkosten überschreiten die Betriebskosten der Eigenversorgung nicht. · Der Mieter hat die Kosten dieser qualifizierten Wärmelieferung als Betriebskosten zu tragen. | 2 | 0 |
+| `LH-BETRIEBSFUEHRUNG-UNTER-80` | Für die bestehende Anlage sind 79.999 Einheiten Nutzenergie bei 100.000 Einheiten Bezugsenergie festgestellt. Die anderen Effizienzwege greifen in diesem Fall ausdrücklich nicht. | Die vergleichbar ermittelten Wärmelieferkosten überschreiten die Betriebskosten der Eigenversorgung nicht. | 4 | 0 |
+| `LH-BETRIEBSFUEHRUNG-ENERGIEMENGE-OFFEN` | Für die vorhandene Anlage fehlt noch die rechtlich einschlägige Bezugsenergie. Die Betriebsführung ist verbessert und die Kosten sind vergleichbar. | Die vergleichbar ermittelten Wärmelieferkosten überschreiten die Betriebskosten der Eigenversorgung nicht. | 2 | 2 |
+| `LH-BETRIEBSFUEHRUNG-MIT-MEHRKOSTEN` | 80 Prozent Jahresnutzungsgrad und verbesserte Betriebsführung sind belegt. Die vergleichbaren Wärmelieferkosten überschreiten die bisherige Eigenversorgung um einen Cent. | Bei nachgewiesenem Jahresnutzungsgrad von mindestens 80 Prozent darf der Lieferant stattdessen die Betriebsführung verbessern. · Die festgestellte Überschreitung der bisherigen Betriebskosten hindert die Umlage nach § 556c Abs. 1. | 3 | 0 |
+| `LH-GEWERBERAUM-ENTSPRECHEND` | Eine Mietwerkstatt wechselt von der Eigenversorgung auf rechtlich qualifizierte Wärmelieferung aus einem effizienteren Wärmenetz. Der Kostenvergleich ist neutral. Die Regel gilt hier entsprechend § 578 Abs. 2 Satz 2. | Die qualifizierte Lieferung aus der bezeichneten neuen Anlage oder aus dem Wärmenetz erfolgt mit verbesserter Effizienz. · Die vergleichbar ermittelten Wärmelieferkosten überschreiten die Betriebskosten der Eigenversorgung nicht. · Der Mieter hat die Kosten dieser qualifizierten Wärmelieferung als Betriebskosten zu tragen. | 1 | 1 |
+| `LH-GEWERBERAUM-ZULAESSIG-ABWEICHEND` | Die sonst entsprechend erfasste Gewerberaummiete enthält nach rechtlicher Prüfung eine konkret wirksam abweichende Abrede zur Umstellung. | — | 5 | 0 |
+| `LH-ANKUENDIGUNG-RECHTZEITIG` | Die als vollständig qualifizierte Ankündigung geht Sonia in Textform mit gesetzlichem Vorlauf zu. Der für diesen Fall rechtlich bestimmte letzte Zugang liegt vor der geplanten Umstellung. | Der Vermieter muss diese Umstellung spätestens drei Monate vorher in Textform ankündigen. · Die bezeichnete Umstellungsankündigung erfüllt Textform, Monatsvorlauf und die zugeordneten Inhaltsanforderungen. | 0 | 0 |
+| `LH-ANKUENDIGUNG-ZU-SPAET` | Die im Übrigen belegte Textformankündigung geht Sonia erst nach der rechtlich bestimmten Grenze für den erforderlichen Vorlauf zu. | Der Vermieter muss diese Umstellung spätestens drei Monate vorher in Textform ankündigen. | 1 | 0 |
+| `LH-ANKUENDIGUNG-OHNE-KOSTENVERGLEICH` | Die rechtzeitige Textformankündigung enthält ausdrücklich keine rechtlich hinreichenden Angaben zum Kostenvergleich und zu dessen Grundlagen. | Der Vermieter muss diese Umstellung spätestens drei Monate vorher in Textform ankündigen. | 1 | 0 |
+| `LH-ANKUENDIGUNG-ZUGANG-OFFEN` | Das Dokument und sein Inhalt sind belegt. Der rechtlich maßgebliche Zugang der Ankündigung beim Mieter ist offen. | Der Vermieter muss diese Umstellung spätestens drei Monate vorher in Textform ankündigen. | 0 | 1 |
+| `LH-EINWENDUNGSFRIST-NACH-NACHHOLUNG` | Die Abrechnung geht Sonia am 19. März zu. Erst am 20. Mai erhält sie die rechtlich anforderungsgerechte Mitteilung zur zuvor unzureichend angekündigten Umstellung. Die Wärme-Einwendungsfrist kann deshalb frühestens am 20. Mai beginnen. | Nach unzureichender Ankündigung beginnt die Einwendungsfrist für diese Wärmelieferkosten frühestens nach Zugang sowohl der Abrechnung als auch der rechtlich anforderungsgerechten Mitteilung. | 0 | 0 |
+| `LH-EINWENDUNGSFRIST-NACHHOLUNG-OFFEN` | Die Abrechnung ist zugegangen, die ursprünglich unzureichende Ankündigung festgestellt. Eine rechtlich hinreichende nachgeholte Mitteilung ist noch offen. | — | 0 | 1 |
+| `LH-BUNDESVERORDNUNG-DREI-INTERESSEN` | Eine fiktive Vorschrift der Bundesregierung regelt Wärmelieferverträge bei der Umstellung und die Umstellungsankündigung. Die Belange aller drei gesetzlich genannten Gruppen sind als angemessen berücksichtigt eingeordnet. | Die Bundesregierung darf über den bezeichneten Wärmeliefergegenstand eine Rechtsverordnung ohne Zustimmung des Bundesrates erlassen. · Bei dieser Verordnung sind die Belange der Vermieter, Mieter und Wärmelieferanten angemessen zu berücksichtigen. · Für die bezeichnete Regel sind die Belange aller drei Gruppen nach rechtlicher Prüfung angemessen berücksichtigt. | 0 | 0 |
+| `LH-BUNDESVERORDNUNG-LIEFERANTENINTERESSE` | Die gleiche fiktive Vorschrift fällt sachlich unter die Ermächtigung. Bei der fachlichen Beurteilung bleiben die Lieferanteninteressen ausdrücklich unangemessen berücksichtigt. | Die Bundesregierung darf über den bezeichneten Wärmeliefergegenstand eine Rechtsverordnung ohne Zustimmung des Bundesrates erlassen. · Bei dieser Verordnung sind die Belange der Vermieter, Mieter und Wärmelieferanten angemessen zu berücksichtigen. | 1 | 0 |
+| `LH-LANDESVERORDNUNG` | Eine hypothetische Landesregierung stützt die Vorschrift über die Umstellung und deren Ankündigung auf § 556c Abs. 3 Satz 1. | — | 3 | 0 |
+| `LH-NACHTEILIGE-KLAUSEL-WOHNRAUM` | Eine vereinbarte Klausel weicht in diesem Wohnraummietverhältnis zulasten der Mieterin vom Schutz nach § 556c ab. | Die nachteilige Abweichung ist nach § 556c Abs. 4 unwirksam. | 0 | 0 |
+| `LH-KLAUSEL-GEWERBERAUM` | Die Vereinbarung betrifft einen Gewerberaummietvertrag und die entsprechende Anknüpfung nach § 578 Abs. 2 Satz 2. Die Unwirksamkeit nach § 556c Abs. 4 wird für diesen Fall geprüft. | — | 1 | 0 |
+
 ## Pflichten aus dem Mietvertrag und zeitbezogene Mietminderung
 
 [Quellenzuordnung](../sources/packages/lease-obligations-and-rent-reduction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseObligationsAndRentReduction.lean)
@@ -12683,6 +12729,46 @@ Lean prüfte 2635 Beweisterme und 9973 Regelbezeichner. Der Bericht bestätigt d
 | `DA-SCHADENSURSACHE-OFFEN` | Die vorzeitige Kündigung ist belegbar. Es bleibt offen, ob der bezifferte Schaden gerade durch sie verursacht wurde. | Der Darlehensnehmer darf das konkret gesicherte Festzinsdarlehen aus dem belegten berechtigten Interesse zum bezeichneten Termin vorzeitig kündigen. Wartezeit und Kündigungsfrist sind geprüft. | 0 | 1 |
 | `DA-313-ANPASSUNG-DESSELBEN-DARLEHENS` | Die Voraussetzungen einer Anpassung nach § 313 sind in der eindeutig zugeordneten Darlehensakte gesondert geprüft. Der Titel der Aufnahme des Abschlussereignisses unterscheidet sich in beiden Akten. | Die Vorschriften der §§ 313 und 314 bleiben für dieses Darlehen im jeweils rechtlich einschlägigen Umfang unberührt. · Für das konkrete Darlehen trägt die gesondert geprüfte Grundlage (Vertragsanpassung nach § 313). | 0 | 0 |
 | `DA-314-GRUND-NOCH-OFFEN` | Die allgemeine Kündigung des konkreten Dauerschuldverhältnisses wird gesondert betrachtet. Ein wirksam zugeordneter wichtiger Grund nach § 314 bleibt ungeklärt. | Die Vorschriften der §§ 313 und 314 bleiben für dieses Darlehen im jeweils rechtlich einschlägigen Umfang unberührt. | 0 | 1 |
+
+## Leihe, Vertragspflichten, Haftung und Gebrauch nach §§ 598–603 BGB
+
+[Quellenzuordnung](../sources/packages/loan-for-use.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LoanForUse.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 598 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 599 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 600 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 601 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 602 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 603 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell bindet Vertrag, Sache, Beteiligte und konkreten Zeitpunkt. Vertragsschluss und vereinbarte Unentgeltlichkeit werden gesondert beurteilt. Die Gestattungspflicht ist eine rechtliche Pflicht und beweist keine tatsächlich verschaffte Nutzung.
+- Verschuldensgrad, konkrete Arglist, Mangelart und rechtliche Schadensursache sind eingeordnete Tatsachen. § 599 bestimmt den Haftungsmaßstab. § 600 betrifft die genau zugeordnete Schadensfolge eines arglistig verschwiegenen Mangels im Leihverhältnis.
+- § 601 prüft zugeordnete entstandene Kosten und Verwendungen. Zu gewöhnlichen Kosten gehören die Fütterungskosten des konkret verliehenen Tieres. Die gesonderte Geschäftsführung ohne Auftrag und die Höhe des möglichen Ersatzanspruchs bleiben als Anschluss ausgewiesen.
+- Die Prüfung der Gebrauchsgrenzen und Erlaubnis unterscheidet den bezeichneten Dritten, das konkrete Überlassungsereignis und den zeitlich passenden Erlaubnisbefund. Rückgabe, Kündigung und Verjährung gehören zu §§ 604 bis 606 und sind außerhalb dieses Pakets gesondert umzusetzen.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `loan-for-use-agreed-gratuitous-permission` | Der Vertrag gewährt den Gebrauch des bezeichneten Hobels unentgeltlich. | Der Verleiher muss dem Entleiher den vereinbarten unentgeltlichen Gebrauch gestatten. | 0 | 0 |
+| `loan-for-use-priced-use` | Für den Gebrauch des Hobels ist ein Entgelt vereinbart. | — | 1 | 0 |
+| `loan-for-use-gross-negligence-of-lender` | Der Verleiher handelt in der zugeordneten Angelegenheit grob fahrlässig. | Das konkret festgestellte Verhalten liegt im Verschuldensmaßstab des § 599 BGB. | 0 | 0 |
+| `loan-for-use-ordinary-negligence-of-lender` | Die Akte stellt einfache Fahrlässigkeit fest. | — | 1 | 0 |
+| `loan-for-use-fraudulently-concealed-physical-defect` | Der Verleiher verschweigt den tatsächlichen Fehler des ausgeliehenen Hobels arglistig. Genau dies verursacht einen festgestellten Schaden. | Der Verleiher muss den durch das arglistige Verschweigen verursachten Schaden ersetzen. | 0 | 0 |
+| `loan-for-use-fraudulently-concealed-legal-defect` | Mit demselben zeitlichen Ablauf wird ein rechtlich festgestellter Rechtsmangel der verliehenen Sache arglistig verschwiegen. | Der Verleiher muss den durch das arglistige Verschweigen verursachten Schaden ersetzen. | 0 | 0 |
+| `loan-for-use-loss-of-another-defect` | Die vorhandene Schadensakte betrifft einen anderen Mangel. | — | 0 | 1 |
+| `loan-for-use-ordinary-maintenance-expense` | Zum gewöhnlichen Erhalt des Hobels entstehen konkret zugeordnete Kosten. | Der Entleiher trägt die konkret bezeichneten gewöhnlichen Kosten (Erhaltungsaufwand 8). | 1 | 0 |
+| `loan-for-use-feeding-the-lent-animal` | Für das ausgeliehene Pferd entstehen gewöhnliche Fütterungskosten. | Der Entleiher trägt die konkret bezeichneten gewöhnlichen Kosten (Fütterung P9). | 1 | 0 |
+| `loan-for-use-expense-under-management-rules` | Der Entleiher trägt eine konkret zugeordnete andere Verwendung auf die Sache. | Für den anderen Aufwand (Weitere Verwendung 8) gelten die Vorschriften der Geschäftsführung ohne Auftrag. | 1 | 0 |
+| `loan-for-use-borrower-added-fixture` | Der Entleiher hat die Sache selbst mit der bezeichneten Einrichtung versehen. | Der Entleiher darf die bezeichnete Einrichtung (Einrichtung F8) wegnehmen. | 0 | 0 |
+| `loan-for-use-agreed-use-causes-wear` | Der vereinbarte Gebrauch bringt die festgestellte Verschlechterung mit sich. | Der Entleiher hat diese Folge des vertragsmäßigen Gebrauchs nicht zu vertreten. | 0 | 0 |
+| `loan-for-use-agreed-use-causes-change` | Die festgestellte Veränderung wurde durch den vereinbarten Gebrauch herbeigeführt. | Der Entleiher hat diese Folge des vertragsmäßigen Gebrauchs nicht zu vertreten. | 0 | 0 |
+| `loan-for-use-other-than-agreed-use` | Der Entleiher hat die Sache nachweislich außerhalb des vereinbarten Gebrauchs verwendet. | Der ausgeübte Gebrauch geht über die vertragliche Gebrauchsbefugnis hinaus. | 0 | 0 |
+| `loan-for-use-permission-granted-to-third-party` | Die Erlaubnis ist für denselben Dritten und zum maßgeblichen Zeitpunkt festgestellt. | — | 1 | 0 |
+| `loan-for-use-permission-absent-for-third-party` | Die Akte verneint die Erlaubnis für genau diese Gebrauchsüberlassung. | Der Entleiher hat den Gebrauch an diesen Dritten ohne die erforderliche Erlaubnis überlassen. | 0 | 0 |
+| `loan-for-use-permission-record-different-time` | Die Prüfung der Erlaubnis bezieht sich auf einen anderen Zeitpunkt als die zu bewertende Überlassung. | — | 0 | 1 |
 
 ## Gelddarlehen, Leistungs- und Fälligkeitsregeln (§ 488 BGB)
 
@@ -15006,6 +15092,45 @@ Lean prüfte 2635 Beweisterme und 9973 Regelbezeichner. Der Bericht bestätigt d
 | `ES-HERAUSGABE-VERWAHRER` | Die Sache eignet sich nicht zur Hinterlegung. A verlangt Ablieferung an die hierfür gerichtlich bestellte Person. | Die beantragte Leistungsrichtung (Ablieferung an den gerichtlich bestellten Verwahrer) ist nach § 432 zulässig. | 1 | 0 |
 | `ES-HERAUSGABE-VERWAHRER-NOCH-ZU-BESTELLEN` | Die Sache ist zur Hinterlegung ungeeignet. A verlangt Ablieferung an einen erst gerichtlich zu bestellenden Verwahrer. | Die beantragte Leistungsrichtung (Ablieferung an einen gerichtlich zu bestellenden Verwahrer) ist nach § 432 zulässig. | 1 | 0 |
 | `ES-HERAUSGABE-PERSONENBEZOGEN` | Bei A tritt ein Umstand ein, der rechtlich allein seine Person betrifft. Geprüft wird die Wirkung gegenüber B. | Die beantragte Leistungsrichtung (Herausgabe an alle Miteigentümer gemeinschaftlich) ist nach § 432 zulässig. · Die allein bei A eingetretene Tatsache wirkt weder für noch gegen B. | 1 | 0 |
+
+## Pachtvertrag und Landpachtrecht nach §§ 581 und 585 BGB
+
+[Quellenzuordnung](../sources/packages/pacht-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtContracts.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 581 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 585 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rechtlicher Abschluss, Pachtgegenstand, sachlicher Zweck und geprüfter Geltungszeitraum werden vertragsgebunden festgestellt. Gebrauch, Genuss der Früchte und Schuld der Pacht sind eigene Aussagen.
+- Früchte werden mit der Prüfung nach § 99 verbunden. Die Zuordnung zum ordnungsmäßigen Ertrag bleibt eine fachlich beurteilte Voraussetzung des konkreten Pachtfalls.
+- Gewöhnliche Pacht, direkte Landpacht und entsprechende Anwendung bei Forstgrundstücken sind getrennt. Das Paket verwendet keine pauschalen Flächen- oder Ertragsgrenzen für den überwiegenden Betrieb.
+- Die mietrechtliche Entsprechung wird für die konkrete Rechtsfrage und mit negativer Beurteilung einer verdrängenden Pachtregel geprüft. Fälligkeit, Gewährleistung und Sonderregeln aus dem Landpachtrecht sind eigene Pfade.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 99 (Absätze 1 bis 3. Früchte einer Sache, eines Rechts und eines Rechtsverhältnisses.), § 535 (Absatz 1 Satz 2. Zuordnungsfall der Entsprechung bei gewöhnlicher Pacht.), § 546a (Absatz 1. Mietrechtliche Rückgabeentschädigung als Gegenprobe zur besonderen Pachtregel.), § 584b (Besondere Beurteilung der Rückgabeentschädigung bei Pacht.), § 584 (Ordentliche Pachtkündigung mit gesetzlicher Frist und Abgrenzung zur Landpacht.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `PT-GEWINNUNGSRECHT` | Aus dem verpachteten Gewinnungsrecht wird bestimmungsgemäß Kies gewonnen. Ordnungsmäßiger Ertrag, Gebrauch und vereinbarte Pacht sind geprüft. | Während der Pachtzeit hat der Verpächter den Gebrauch des Pachtgegenstands zu gewähren. · Der Verpächter hat den Genuss des belegten ordnungsmäßigen Ertrags Kies aus R19 zu gewähren. · Der Pächter schuldet die vereinbarte Pacht. Ihre Fälligkeit hat eigene Voraussetzungen. | 0 | 0 |
+| `PT-ERTRAG-NICHT-ORDNUNGSMAESSIG` | Die reguläre Bewirtschaftung umfasst den konkret geprüften Ertrag nicht. | — | 1 | 0 |
+| `PT-FREMDER-ERTRAG` | Der Ertragsbeleg betrifft ein anderes Gewinnungsrecht. | — | 0 | 1 |
+| `PT-WIDERSPRUCH-ERTRAGSGRUNDLAGE` | Bei demselben Pachtgegenstand nennt die Pachtakte ein Grundstück und der Ertragsbeleg ein Gewinnungsrecht. | — | 0 | 1 |
+| `PT-MIETRECHT-ENTSPRECHEND` | Zur Überlassungspflicht ist die konkrete Entsprechung einer mietrechtlichen Regel in gewöhnlicher Pacht belegt. | Die bezeichnete mietrechtliche Regel § 535 Abs. 1 Satz 2 wird in der geprüften gewöhnlichen Pachtfrage entsprechend angewandt. | 0 | 0 |
+| `PT-BESONDERE-PACHTREGEL` | Eine besondere Pachtvorschrift regelt die Rückgabeentschädigung in dieser gewöhnlichen Pachtfrage eigenständig. | — | 1 | 0 |
+| `PT-MIETVERWEIS-OFFEN` | Ob eine genau einschlägige besondere Pachtvorschrift die mietrechtliche Bewertung verdrängt, ist offen. | — | 0 | 1 |
+| `PT-MIETVORSCHRIFT-NICHT-ZUGEORDNET` | Zur behaupteten Entsprechung fehlt eine gültige und im Pachtpaket zugeordnete mietrechtliche Fundstelle. | — | 0 | 1 |
+| `PT-LANDPACHT-MIT-GEBAEUDEN` | Grundstück und zu seiner Bewirtschaftung dienende Gebäude werden überwiegend für bezeugte landwirtschaftliche Bodennutzung verpachtet. | Der Vertrag ist nach Gegenstand und landwirtschaftlichem Hauptzweck im geprüften Ausschnitt als Landpacht erfasst. · Die §§ 582 bis 583a gelten für diese Landpacht. | 0 | 0 |
+| `PT-GARTENBAU-OHNE-GEBAEUDE` | Das Grundstück ohne solche Gebäude wird überwiegend für gartenbauliche Erzeugung verpachtet. | Der Vertrag ist nach Gegenstand und landwirtschaftlichem Hauptzweck im geprüften Ausschnitt als Landpacht erfasst. · § 581 Absatz 1 gilt für diese Landpacht. | 0 | 0 |
+| `PT-TIERHALTUNG-MIT-BODENBEZUG` | Tierhaltung zur Erzeugung tierischer Produkte ist mit der Bodennutzung verbunden. | Der Vertrag ist nach Gegenstand und landwirtschaftlichem Hauptzweck im geprüften Ausschnitt als Landpacht erfasst. | 0 | 0 |
+| `PT-TIERHALTUNG-OHNE-BODENBEZUG` | Die konkret geprüfte Tierhaltung hat nach den Fallprämissen keine Verbindung zur Bodennutzung. | — | 1 | 0 |
+| `PT-TIERHALTUNG-BODENBEZUG-OFFEN` | Die Verbindung der bezeichneten Tierhaltung zur Bodennutzung ist noch nicht geprüft. | — | 0 | 1 |
+| `PT-FORSTFLAECHE-IM-LANDBETRIEB` | Die Forstfläche ist zur Nutzung im nachgewiesenen überwiegend landwirtschaftlichen Betrieb verpachtet. | Die Landpachtvorschriften sind auf das forstwirtschaftliche Grundstück im bezeichneten landwirtschaftlichen Betrieb anzuwenden. · Die besonderen Landpachtvorschriften gelten für diese Landpacht. | 0 | 0 |
+| `PT-FORSTFLAECHE-OHNE-LANDBETRIEB` | Die Forstfläche ist nach der Vereinbarung außerhalb eines überwiegend landwirtschaftlichen Betriebs vorgesehen. | — | 1 | 0 |
+| `PT-LANDPACHT-UND-ALLGEMEINE-KUENDIGUNG` | Die Kündigungsfristen für diese Landpacht haben ihre besondere Rechtsgrundlage. | — | 1 | 0 |
 
 ## Elterliche Sorge, Vertretung und Minderjährigenhaftung nach §§ 1626–1629a BGB
 
