@@ -1,0 +1,404 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-duties",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtDuties",
+  "limits": [
+    "Rechtlich belegte Landpacht und ein bestimmter aktiver Zeitraum sind an die konkrete Sache gebunden. Die allgemeine Erhaltungspflicht des Verpächters und die gewöhnlichen Ausbesserungen des Pächters werden je betrachteter Arbeit geprüft.",
+    "Der Verweis auf § 536 Abs. 1 bis 3 und §§ 536a bis 536d prüft die konkret betrachtete Vorschrift. Die entsprechend angepasste Sachmängel- oder Rechtsmängelbeurteilung bleibt für den Einzelfall ausgewiesen.",
+    "Fälligkeit bei rechtlichem Pachtende und nach Zeitabschnitten sind eigene Pfade. Das Modell zählt rechtlich vorgeprüfte Werktage für die besondere Pachtzahlungsfrage.",
+    "Persönliche Verhinderung liefert für sich keinen Befreiungsgrund. Tatsächliche Ersparnisse, tatsächlich erlangte anderweitige Vorteile und die Unmöglichkeit der Gebrauchsgewährung bei Überlassung an einen Dritten werden separat geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "586",
+      "xmlDocumentId": "BJNR001950896BJNE060104377",
+      "sha256": "dfbb29bc78b8468486b5fe00c405a4d7acc8005daf3c68b735a227e8cda113f7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.586.1.1.landlord-handover-fit-for-contractual-use",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter hat die Pachtsache dem Pächter in einem zu der vertragsmäßigen Nutzung geeigneten Zustand zu überlassen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.handoverRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.ordinaryRepairsAndOtherMaintenanceKeepTheirRespectiveScope"
+          ],
+          "caseIds": [
+            "LP-GEBRAUCHSTAUGLICHE-UEBERLASSUNG"
+          ],
+          "premises": [
+            "Konkret bezeichnete rechtlich qualifizierte Landpacht."
+          ]
+        },
+        {
+          "id": "bgb.586.1.1.landlord-maintenance-of-fitness",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sie während der Pachtzeit in diesem Zustand zu erhalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.during",
+            "GermanLegalLean.BGB.LandPachtDuties.RepairReview.landlordOwes",
+            "GermanLegalLean.BGB.LandPachtDuties.maintainRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.ordinaryRepairsAndOtherMaintenanceKeepTheirRespectiveScope"
+          ],
+          "caseIds": [
+            "LP-GEWOEHNLICHE-AUSBESSERUNG",
+            "LP-ANDERE-ERHALTUNGSMASSNAHME",
+            "LP-AUSBESSERUNGSART-OFFEN",
+            "LP-NEUBAU-OHNE-ERHALTUNGSBEZUG"
+          ],
+          "premises": [
+            "Rechtlich relevante Erhaltung während der Pachtzeit und Abgrenzung zur gewöhnlichen Ausbesserung.",
+            "Die bezeichnete Arbeit muss den für den vertragsgemäßen Gebrauch geeigneten Zustand erhalten."
+          ]
+        },
+        {
+          "id": "bgb.586.1.2.tenant-performs-ordinary-repairs-at-own-cost",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Pächter hat jedoch die gewöhnlichen Ausbesserungen der Pachtsache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.RepairKind.label",
+            "GermanLegalLean.BGB.LandPachtDuties.RepairReview.ordinary",
+            "GermanLegalLean.BGB.LandPachtDuties.RepairReview.tenantOwes",
+            "GermanLegalLean.BGB.LandPachtDuties.repairRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.ordinaryRepairsAndOtherMaintenanceKeepTheirRespectiveScope"
+          ],
+          "caseIds": [
+            "LP-GEWOEHNLICHE-AUSBESSERUNG"
+          ],
+          "premises": [
+            "Gewöhnliche Ausbesserung dieser Pachtsache im bezeichneten Umfang. Gebäudearbeiten, Wege, Gräben, Dränungen und Einfriedigungen sind kenntlich."
+          ]
+        },
+        {
+          "id": "bgb.586.1.3.tenant-manages-properly",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Er ist zur ordnungsmäßigen Bewirtschaftung der Pachtsache verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.during",
+            "GermanLegalLean.BGB.LandPachtDuties.ManagementReview.complies",
+            "GermanLegalLean.BGB.LandPachtDuties.managementRule",
+            "GermanLegalLean.BGB.LandPachtDuties.managementComplianceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.ordinaryRepairsAndOtherMaintenanceKeepTheirRespectiveScope"
+          ],
+          "caseIds": [
+            "LP-GEBRAUCHSTAUGLICHE-UEBERLASSUNG",
+            "LP-BEWIRTSCHAFTUNGSPFLICHT-VERLETZT"
+          ],
+          "premises": [
+            "Auf konkreten Pachtzeitraum bezogene Pflicht und getrennte rechtliche Beurteilung einer tatsächlichen Bewirtschaftung."
+          ]
+        },
+        {
+          "id": "bgb.586.2.1.corresponding-defects-rules-and-limits",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gelten die Vorschriften des § 536 Abs. 1 bis 3 und der §§ 536a bis 536d entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.DefectsTarget.inScope",
+            "GermanLegalLean.BGB.LandPachtDuties.DefectsTarget.label",
+            "GermanLegalLean.BGB.LandPachtDuties.DefectsReview.applies",
+            "GermanLegalLean.BGB.LandPachtDuties.defectsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.ordinaryRepairsAndOtherMaintenanceKeepTheirRespectiveScope"
+          ],
+          "caseIds": [
+            "LP-SACHMANGEL-MIETRECHTSVERWEIS",
+            "LP-WOHNRAUMABWEICHUNG-AUSSERHALB-VERWEIS"
+          ],
+          "premises": [
+            "Konkrete Prüfung des bezeichneten Mangels und der hierfür sachlich entsprechenden verwiesenen Vorschrift."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "586a",
+      "xmlDocumentId": "BJNR001950896BJNE234802377",
+      "sha256": "fc434d4ffa1bed1adcdbab9edb22aa3316555612ac3b852caa85dee4bd2617b5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.586a.1.landlord-bears-burdens-on-leased-object",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter hat die auf der Pachtsache ruhenden Lasten zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.LandBurden.owed",
+            "GermanLegalLean.BGB.LandPachtDuties.burdenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.ordinaryRepairsAndOtherMaintenanceKeepTheirRespectiveScope"
+          ],
+          "caseIds": [
+            "LP-LAST-AUF-PACHTSACHE"
+          ],
+          "premises": [
+            "Die konkrete Last ruht rechtlich genau auf der bezeichneten Pachtsache."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "587",
+      "xmlDocumentId": "BJNR001950896BJNE060203377",
+      "sha256": "bc7b958e224414048687aff159c0167c5a2c090acc6fd53c4d6a166a989423ec",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.587.1.1.pacht-payable-at-end",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Pacht ist am Ende der Pachtzeit zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.EndPayment.due",
+            "GermanLegalLean.BGB.LandPachtDuties.endPaymentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.paymentTimingAndObstaclesUseSeparateRules"
+          ],
+          "caseIds": [
+            "LP-FAELLIG-AN-PACHTENDE"
+          ],
+          "premises": [
+            "Wirksames Pachtende und keine Zeitabschnittsbemessung für die konkret vereinbarte Pacht."
+          ]
+        },
+        {
+          "id": "bgb.587.1.2.periodic-rent-first-workday-after-period",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so ist sie am ersten Werktag nach dem Ablauf der einzelnen Zeitabschnitte zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.PachtInstallment.applies",
+            "GermanLegalLean.BGB.LandPachtDuties.PachtInstallment.dueAt",
+            "GermanLegalLean.BGB.LandPachtDuties.periodPaymentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.paymentTimingAndObstaclesUseSeparateRules"
+          ],
+          "caseIds": [
+            "LP-FAELLIG-NACH-ZEITABSCHNITT",
+            "LP-WERKTAGSBEFUND-OFFEN",
+            "LP-WERKTAGSBEFUND-STREITIG"
+          ],
+          "premises": [
+            "Rechtlich bemessene Periode, ihr erstes Folgedatum und für diese Leistung konkret beurteilte Werktage.",
+            "Widersprechende Befunde für dasselbe Datum werden unabhängig von der Reihenfolge als streitig behandelt."
+          ]
+        },
+        {
+          "id": "bgb.587.2.1.personal-inability-does-not-exempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass er durch einen in seiner Person liegenden Grund an der Ausübung des ihm zustehenden Nutzungsrechts verhindert ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.PreventedUse.personal",
+            "GermanLegalLean.BGB.LandPachtDuties.personalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.paymentTimingAndObstaclesUseSeparateRules"
+          ],
+          "caseIds": [
+            "LP-PERSOENLICHE-VERHINDERUNG-UND-ANRECHNUNG"
+          ],
+          "premises": [
+            "Persönlicher, landpachtbezogener Nutzungsverhinderungsgrund und konkret vereinbarte Pacht."
+          ]
+        },
+        {
+          "id": "bgb.587.2.2.credit-landlord-savings-and-other-benefits",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 537 Abs. 1 Satz 2 und Abs. 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.LandlordOffset.credit",
+            "GermanLegalLean.BGB.LandPachtDuties.LandlordOffset.applies",
+            "GermanLegalLean.BGB.LandPachtDuties.creditRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.paymentTimingAndObstaclesUseSeparateRules"
+          ],
+          "caseIds": [
+            "LP-PERSOENLICHE-VERHINDERUNG-UND-ANRECHNUNG"
+          ],
+          "premises": [
+            "Tatsächliche Einsparungen und Vorteile aus anderweitiger Verwertung im selben beurteilten Zeitabschnitt."
+          ]
+        },
+        {
+          "id": "bgb.587.2.2.no-rent-while-third-party-possession-prevents-grant",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 537 Abs. 1 Satz 2 und Abs. 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtDuties.ThirdPartyPossession.exempts",
+            "GermanLegalLean.BGB.LandPachtDuties.thirdPartyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtDuties.Examples.paymentTimingAndObstaclesUseSeparateRules"
+          ],
+          "caseIds": [
+            "LP-UEBERLASSUNG-AN-DRITTEN"
+          ],
+          "premises": [
+            "Überlassung der Nutzung an konkret bezeichneten Dritten und dadurch verursachte gegenwärtige Unmöglichkeit der Gebrauchsgewährung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte Fassung wird mit einer zugeordneten Feststellung der sachlichen und zeitlichen Anwendbarkeit verwendet.",
+      "promulgationEvidence": "Amtliche Verkündungen und konsolidierter BGB-Quellstand werden gesondert geführt. Hier sind die konkret verwendeten Anschlussnormen im gelesenen konsolidierten Pin mit Archividentität nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Für Werktage rechtlich gebundene Aktenfeststellung. Die Regel zur Fristverschiebung wird nicht automatisch auf die Bemessung der Pacht angewendet.",
+          "usedBy": [
+            "bgb.587.1.2.periodic-rent-first-workday-after-period"
+          ]
+        },
+        {
+          "paragraph": "536",
+          "xmlDocumentId": "BJNR001950896BJNE053004377",
+          "sha256": "b3f8bddad47099cd7359775a0b944a9c4b9f75d17063469610d996e18505e6f0",
+          "pinpoint": "Absätze 1 bis 3. Mangelbedingte Beeinträchtigung, zugesicherte Eigenschaft, Recht Dritter.",
+          "usedBy": [
+            "bgb.586.2.1.corresponding-defects-rules-and-limits"
+          ]
+        },
+        {
+          "paragraph": "536a",
+          "xmlDocumentId": "BJNR001950896BJNE245502377",
+          "sha256": "ced5fb2fb1eaa70698a87149611c34bb2fbfa5af203a189c29b9ea90db7ea259",
+          "pinpoint": "Schaden und Aufwendungsersatz bei Sach- oder Rechtsmängeln.",
+          "usedBy": [
+            "bgb.586.2.1.corresponding-defects-rules-and-limits"
+          ]
+        },
+        {
+          "paragraph": "536b",
+          "xmlDocumentId": "BJNR001950896BJNE245601377",
+          "sha256": "d9d2566c8eba61d240baa217054363212825a67883cee0c5657fa8ba3d4cc48e",
+          "pinpoint": "Kenntnis vom Mangel bei Vertragsschluss oder Annahme.",
+          "usedBy": [
+            "bgb.586.2.1.corresponding-defects-rules-and-limits"
+          ]
+        },
+        {
+          "paragraph": "536c",
+          "xmlDocumentId": "BJNR001950896BJNE245702377",
+          "sha256": "0c3eacb55fc0a399e41eff08663ce7e98d4c7b2eedfe20ecadec83e40686672d",
+          "pinpoint": "Mängelanzeige und ihre Wirkungen.",
+          "usedBy": [
+            "bgb.586.2.1.corresponding-defects-rules-and-limits"
+          ]
+        },
+        {
+          "paragraph": "536d",
+          "xmlDocumentId": "BJNR001950896BJNE245801377",
+          "sha256": "010f75c8f23330410d20380b5dbb365a6528d1b99ce34219d7eddb2abb308ce9",
+          "pinpoint": "Beschränkung des vertraglichen Ausschlusses von Gewährleistungsrechten.",
+          "usedBy": [
+            "bgb.586.2.1.corresponding-defects-rules-and-limits"
+          ]
+        },
+        {
+          "paragraph": "537",
+          "xmlDocumentId": "BJNR001950896BJNE053102377",
+          "sha256": "edd81be62a34e15a0d5ff8eea68e4193c41ed6919e36396d6905d3ffab52cbd5",
+          "pinpoint": "Absatz 1 Satz 2 und Absatz 2. Die zwei entsprechend anzuwendenden Folgefragen sind ausgeführt.",
+          "usedBy": [
+            "bgb.587.2.2.credit-landlord-savings-and-other-benefits",
+            "bgb.587.2.2.no-rent-while-third-party-possession-prevents-grant"
+          ]
+        },
+        {
+          "paragraph": "581",
+          "xmlDocumentId": "BJNR001950896BJNE059604377",
+          "sha256": "0ac178a2411d26681139e2eaa233accea8491a8f52a060f56cef19c29346eeee",
+          "pinpoint": "Absatz 1. Rechtsgrund für die konkret beurteilte Pachtschuld.",
+          "usedBy": [
+            "bgb.587.1.1.pacht-payable-at-end",
+            "bgb.587.1.2.periodic-rent-first-workday-after-period",
+            "bgb.587.2.1.personal-inability-does-not-exempt"
+          ]
+        },
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Absätze 1 bis 3. Sachlicher Anwendungsbereich der Landpacht.",
+          "usedBy": [
+            "bgb.586.1.1.landlord-handover-fit-for-contractual-use",
+            "bgb.586.1.1.landlord-maintenance-of-fitness",
+            "bgb.586.1.2.tenant-performs-ordinary-repairs-at-own-cost",
+            "bgb.586.1.3.tenant-manages-properly",
+            "bgb.586.2.1.corresponding-defects-rules-and-limits",
+            "bgb.586a.1.landlord-bears-burdens-on-leased-object",
+            "bgb.587.1.1.pacht-payable-at-end",
+            "bgb.587.1.2.periodic-rent-first-workday-after-period",
+            "bgb.587.2.1.personal-inability-does-not-exempt",
+            "bgb.587.2.2.credit-landlord-savings-and-other-benefits",
+            "bgb.587.2.2.no-rent-while-third-party-possession-prevents-grant"
+          ]
+        }
+      ]
+    }
+  ]
+}

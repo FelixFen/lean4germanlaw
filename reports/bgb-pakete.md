@@ -2,14 +2,14 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1543 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5977 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1527 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1512 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1549 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6007 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1533 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1518 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2713 Beweisterme und 10314 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12607 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2720 Beweisterme und 10392 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12651 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 418 | 471 |
+| 2 · Recht der Schuldverhältnisse | 889 | 424 | 465 |
 | 3 · Sachenrecht | 434 | 411 | 23 |
 | 4 · Familienrecht | 477 | 200 | 277 |
 | 5 · Erbrecht | 436 | 266 | 170 |
@@ -11592,6 +11592,78 @@ Lean prüfte 2713 Beweisterme und 10314 Regelbezeichner. Der Bericht bestätigt 
 | `LN-FRUCHT-OEFFENTLICHER-GEBRAUCH` | Die Früchte fallen auf P. P dient im maßgeblichen Zeitpunkt nach der Fallprämisse dem öffentlichen Gebrauch. | Für das Grundstück im öffentlichen Gebrauch gilt die gesetzliche Fruchtzuordnung des § 911 Satz 1 nicht. | 1 | 0 |
 | `LN-FRUCHT-OEFFENTLICHER-GEBRAUCH-OFFEN` | Die Früchte sind auf P hinübergefallen. Ob P damals dem öffentlichen Gebrauch diente, bleibt offen. | — | 0 | 2 |
 
+## Beschreibung der Landpachtsache nach § 585b BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-description.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtDescription.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 585b | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Beschreibung ist dem konkreten Zustand bei Überlassung oder bei Beendigung zugeordnet. Anfertigungstag, Unterschriften und Geltung der Vermutung haben jeweils eigene Eingaben.
+- Für die sachverständige Beschreibung werden die kalenderbezogenen neun und drei Monate ab dem bezeugten Ausgangsereignis berechnet. Die rechtliche Maßgeblichkeit des verwendeten Verlangens und seiner Fristbewertung ist gesondert belegt.
+- Befugnis, Antrag, Ernennung und Kosten sind eigene Ereignisse. Verlässliche Angaben zur Rechtsqualität der Beschreibung und gerichtlichen Zuständigkeit bleiben fallbezogene Belege.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 187 (Absatz 1. Ereignisbezogener Beginn mit Ausklammerung des Überlassungs- oder Beendigungstags.), § 188 (Absätze 2 und 3. Ende des maßgeblichen Kalenderzeitraums.), § 585 (Landpacht und entsprechende Geltung für den bezeichneten Forstfall.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LB-GEMEINSAME-BESCHREIBUNG-ANFANG` | Die Beschreibung erfasst Umfang und Zustand bei Überlassung. Anfertigungstag und beide Unterschriften sind überprüft. | Die Pachtparteien sollen Umfang und Zustand der Pachtsache zum maßgeblichen Anlass gemeinsam beschreiben. · Die Beschreibung soll ihren Anfertigungstag angeben. Die konkrete Angabe ist geprüft. · Die konkret bezeichnete Beschreibung ist wie gesetzlich vorgesehen von beiden Seiten unterschrieben. · Für genau die beurteilte Beschreibung gilt zwischen den Pachtparteien die Vermutung ihrer Richtigkeit. | 0 | 0 |
+| `LB-GEMEINSAME-BESCHREIBUNG-ENDE` | Für das rechtlich festgestellte Pachtende gilt die Empfehlung zur gemeinsamen Beschreibung entsprechend. | Die Pachtparteien sollen Umfang und Zustand der Pachtsache zum maßgeblichen Anlass gemeinsam beschreiben. | 0 | 0 |
+| `LB-UNTERSCHRIFT-FEHLT` | Die Beschreibung wurde angefertigt. Die Unterschrift des Pächters fehlt belegt. | — | 1 | 0 |
+| `LB-AELTERES-PAPIER-OHNE-BESTAETIGUNG` | Eine ältere Beschreibung nennt den späteren Stichtag. Eine den tatsächlichen Zustand erfassende Bestätigung fehlt in den Fallbelegen. | — | 0 | 1 |
+| `LB-AELTERES-PAPIER-BESTAETIGT` | Die ältere gemeinsame Beschreibung ist seit Beginn von den Parteien für den tatsächlichen Stichtagszustand bestätigt. | Für genau die beurteilte Beschreibung gilt zwischen den Pachtparteien die Vermutung ihrer Richtigkeit. | 0 | 0 |
+| `LB-SACHVERSTAENDIGER-NEUN-MONATE` | Die tatsächliche Meinungsverschiedenheit ist belegt. Das Verlangen wird am letzten Tag des Neunmonatszeitraums ausgeübt. | Die Vertragspartei kann nach dem bezeugten Anlass innerhalb der Höchstzeit eine sachverständige Beschreibung verlangen. | 0 | 0 |
+| `LB-SACHVERSTAENDIGER-DREI-MONATE` | Das tatsächliche Verlangen geht am letzten Tag des Dreimonatszeitraums seit Beendigung ein. | Die Vertragspartei kann nach dem bezeugten Anlass innerhalb der Höchstzeit eine sachverständige Beschreibung verlangen. | 0 | 0 |
+| `LB-SACHVERSTAENDIGER-VERSPAETET` | Das Verlangen wählt den ersten Tag nach Ablauf des einschlägigen Dreimonatszeitraums. | — | 1 | 0 |
+| `LB-GERICHTLICHE-ERNENNUNG` | Das Verlangen ist rechtzeitig. Der auf dieselbe Beschreibung bezogene Antrag beim Landwirtschaftsgericht ist belegt. | Auf den konkret zugeordneten Antrag hat das Landwirtschaftsgericht den Sachverständigen zu ernennen. | 0 | 0 |
+| `LB-GERICHT-ZUSTAENDIGKEIT-OFFEN` | Der Name des Gerichts ist bekannt. Ob es als Landwirtschaftsgericht im konkreten Fall zuständig ist, ist noch zu klären. | — | 0 | 1 |
+| `LB-SACHVERSTAENDIGENKOSTEN-HALBIERT` | Die rechtlich zugeordneten Sachverständigenkosten sind als konkreter Geldbetrag belegt. | Jede Vertragspartei trägt die Hälfte der rechtlich festgestellten Kosten in Höhe von genau 12301/2 Cent. | 0 | 0 |
+| `LB-DRITTER-KEINE-VERMUTUNG` | Ein Dritter möchte sich in eigenem Verhältnis auf die Beschreibung berufen. | — | 1 | 0 |
+
+## Landpachtpflichten, Lasten und Zahlung nach §§ 586–587 BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtDuties.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 586 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 586a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 587 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rechtlich belegte Landpacht und ein bestimmter aktiver Zeitraum sind an die konkrete Sache gebunden. Die allgemeine Erhaltungspflicht des Verpächters und die gewöhnlichen Ausbesserungen des Pächters werden je betrachteter Arbeit geprüft.
+- Der Verweis auf § 536 Abs. 1 bis 3 und §§ 536a bis 536d prüft die konkret betrachtete Vorschrift. Die entsprechend angepasste Sachmängel- oder Rechtsmängelbeurteilung bleibt für den Einzelfall ausgewiesen.
+- Fälligkeit bei rechtlichem Pachtende und nach Zeitabschnitten sind eigene Pfade. Das Modell zählt rechtlich vorgeprüfte Werktage für die besondere Pachtzahlungsfrage.
+- Persönliche Verhinderung liefert für sich keinen Befreiungsgrund. Tatsächliche Ersparnisse, tatsächlich erlangte anderweitige Vorteile und die Unmöglichkeit der Gebrauchsgewährung bei Überlassung an einen Dritten werden separat geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 193 (Für Werktage rechtlich gebundene Aktenfeststellung. Die Regel zur Fristverschiebung wird nicht automatisch auf die Bemessung der Pacht angewendet.), § 536 (Absätze 1 bis 3. Mangelbedingte Beeinträchtigung, zugesicherte Eigenschaft, Recht Dritter.), § 536a (Schaden und Aufwendungsersatz bei Sach- oder Rechtsmängeln.), § 536b (Kenntnis vom Mangel bei Vertragsschluss oder Annahme.), § 536c (Mängelanzeige und ihre Wirkungen.), § 536d (Beschränkung des vertraglichen Ausschlusses von Gewährleistungsrechten.), § 537 (Absatz 1 Satz 2 und Absatz 2. Die zwei entsprechend anzuwendenden Folgefragen sind ausgeführt.), § 581 (Absatz 1. Rechtsgrund für die konkret beurteilte Pachtschuld.), § 585 (Absätze 1 bis 3. Sachlicher Anwendungsbereich der Landpacht.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LP-GEBRAUCHSTAUGLICHE-UEBERLASSUNG` | Die konkrete Landpacht und die Überlassungspflicht sind zugeordnet. | Der Verpächter hat die Pachtsache in für den Vertragsgebrauch geeignetem Zustand zu überlassen. · Der Pächter ist zur ordnungsmäßigen Bewirtschaftung der Pachtsache verpflichtet. | 0 | 0 |
+| `LP-BEWIRTSCHAFTUNGSPFLICHT-VERLETZT` | Die Bewirtschaftungspflicht besteht. Das konkret beobachtete Verhalten verfehlt nach der bezeugten Beurteilung die Pflicht. | Der Pächter ist zur ordnungsmäßigen Bewirtschaftung der Pachtsache verpflichtet. | 1 | 0 |
+| `LP-GEWOEHNLICHE-AUSBESSERUNG` | Die Zaunreparatur ist im konkreten Umfang als gewöhnliche Ausbesserung beurteilt. | Der Pächter hat die konkret eingeordnete gewöhnliche Ausbesserung auf eigene Kosten durchzuführen. | 1 | 0 |
+| `LP-ANDERE-ERHALTUNGSMASSNAHME` | Die betrachtete Erhaltung betrifft eine Arbeit außerhalb der gewöhnlichen Ausbesserung. | Der Verpächter schuldet die Erhaltung des vertragsgemäß geeigneten Zustands im geprüften Umfang. | 0 | 0 |
+| `LP-NEUBAU-OHNE-ERHALTUNGSBEZUG` | Der Neubau einer privaten Sauna dient nach dem Fallbefund nicht der Erhaltung des vertragsmäßigen Zustands. | — | 2 | 0 |
+| `LP-AUSBESSERUNGSART-OFFEN` | Ob die genau bezeichnete Ausbesserung als gewöhnlich einzuordnen ist, bleibt zu prüfen. | — | 0 | 1 |
+| `LP-SACHMANGEL-MIETRECHTSVERWEIS` | Der Sachmangel ist rechtlich bezeichnet und die konkrete Regel zu § 536 Abs. 1 steht im Verweis. | § 536 Abs. 1 wird in der genau bezeichneten Pachtmangelfrage entsprechend angewendet. | 0 | 0 |
+| `LP-WOHNRAUMABWEICHUNG-AUSSERHALB-VERWEIS` | Die ausgewählte Wohnraumspezialregel steht nicht im genannten Gewährleistungsverweis. | — | 1 | 0 |
+| `LP-LAST-AUF-PACHTSACHE` | Die rechtlich ausgewiesene Last ruht gerade auf der Pachtsache. | Der Verpächter trägt die auf der bezeichneten Pachtsache ruhende konkrete Last. | 0 | 0 |
+| `LP-FAELLIG-AN-PACHTENDE` | Die Pacht ist ohne periodische Bemessung vereinbart und das konkrete rechtliche Pachtende ist erreicht. | Die nach dieser Regel zu bewertende vereinbarte Pacht ist bei Beendigung zu entrichten. | 0 | 0 |
+| `LP-FAELLIG-NACH-ZEITABSCHNITT` | Die erste maßgebliche Werktagsbewertung ergibt für die periodische Pacht den 4. Januar. | Für den geprüften Bemessungsabschnitt ist die anteilige Pacht am ersten rechtlich maßgeblichen Werktag danach zu zahlen. | 0 | 0 |
+| `LP-WERKTAGSBEFUND-OFFEN` | Für den Anfang der möglichen Werktagsfolge fehlt eine rechtliche Einordnung. | — | 0 | 1 |
+| `LP-WERKTAGSBEFUND-STREITIG` | Die Akte enthält gegensätzliche Werktagsbefunde für denselben Tag. | — | 0 | 1 |
+| `LP-PERSOENLICHE-VERHINDERUNG-UND-ANRECHNUNG` | Der Pächter kann aus einem persönlichen Grund nicht nutzen. Tatsächliche Ersparnis und anderweitiger Vorteil sind belegt. | Der persönlich bedingte Nutzungsausfall befreit den Pächter für sich genommen nicht von der Pacht. · Für den bezeichneten Zeitraum rechnet der Verpächter ersparte Aufwendungen und anderweitige Vorteile von insgesamt 3900 Cent an. | 0 | 0 |
+| `LP-UEBERLASSUNG-AN-DRITTEN` | Der Verpächter ist während der Überlassung an einen Dritten aktuell außerstande, dem Pächter die Nutzung zu gewähren. | Für die Dauer der konkret durch anderweitige Überlassung verursachten Unmöglichkeit der Gebrauchsgewährung ist die Pacht nicht zu entrichten. | 0 | 0 |
+
 ## Form der Landpacht nach § 585a BGB
 
 [Quellenzuordnung](../sources/packages/land-pacht-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtForm.lean)
@@ -11623,6 +11695,46 @@ Lean prüfte 2713 Beweisterme und 10314 Regelbezeichner. Der Bericht bestätigt 
 | `LF-MEHR-ALS-ZWEI-JAHRE-FORMMANGEL` | Eine über zwei Jahre feste Landpacht ist nach geprüftem Aktenbestand ohne Textform abgeschlossen. | Für den über zwei Jahre geschlossenen Landpachtvertrag ist in dieser konkreten Falllage Textform maßgeblich. · Der Landpachtvertrag gilt wegen des bezeugten Formmangels für unbestimmte Zeit. | 0 | 0 |
 | `LF-GENAU-ZWEI-JAHRE` | Die rechtlich beurteilte Festzeit beträgt genau zwei Jahre. | — | 1 | 0 |
 | `LF-DOKUMENTENLAGE-OFFEN` | Die vorgesehene gesetzliche Form ist festgestellt. Die Unterlagen zu ihrem tatsächlichen Vollzug bleiben offen. | — | 0 | 1 |
+
+## Erhaltung, Verbesserung und Drittüberlassung bei Landpacht nach §§ 588 und 589 BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-measures-and-use.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtMeasuresAndUse.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 588 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 589 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Erhaltungs- und Verbesserungscharakter derselben Einwirkung sind jeweils gesondert beurteilt. Die Härteausnahme des Verbesserungsrechts wird auf die dort bezeichnete Folge bezogen.
+- Für die Erhöhung werden vergleichbare tatsächliche oder bei ordnungsmäßiger Bewirtschaftung mögliche Mehrerträge berechnet. Der angemessene Erhöhungsbetrag und betriebliche Zumutbarkeit bleiben eigene Beurteilungen.
+- Antrag, Zuständigkeit und Weigerung werden nach der konkreten Maßnahme zugeordnet. Die gerichtliche Befugnis zur Ersetzung enthält noch keine Feststellung einer erfolgten gerichtlichen Ersetzung.
+- Eine rechtlich dazu passende Erlaubnis betrifft dieselbe Nutzungsüberlassung. Der Verschuldensbefund setzt einen tatsächlichen Überlassungsvorgang und die konkret zugeordnete Handlung oder Unterlassung des Dritten voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 585 (Landpacht und entsprechender Forstfall als Anwendungsbereich.), § 586 (Landpachtpflichten zur Erhaltung und Bewirtschaftung als eigenständige Rechtsfolgen zur Duldung und Pachterhöhung.), § 540 (Mietrechtliche Parallelvorschrift zur Drittüberlassung. § 589 enthält für Landpacht einen eigenen Anwendungsumfang.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LN-ERHALTUNG-UND-VERBESSERUNG` | Die Einwirkung ist sowohl für die Erhaltung erforderlich als auch eine Verbesserung. Die beurteilte Härte sperrt die Verbesserungspflicht. | Der Pächter hat die notwendige Einwirkung zur Erhaltung der Pachtsache zu dulden. | 1 | 0 |
+| `LN-VERBESSERUNG-UND-ERSATZ` | Die Verbesserung führt zu bezeugten Aufwendungen und entgangenen Erträgen. Der angemessene Ersatzumfang ist bewertet. | Der Pächter hat die geprüfte Verbesserung unter Berücksichtigung der Härteausnahme zu dulden. · Der Verpächter schuldet im angemessenen Umfang 12110 Cent aus Aufwendungen und entgangenen Erträgen. | 0 | 0 |
+| `LN-ERSATZUMFANG-OFFEN` | Die Ausführung ist belegt. Der angemessene und zurechenbare Ersatzumfang ist offen. | — | 0 | 1 |
+| `LN-VORSCHUSS-VERLANGT` | Der Pächter hat für dieselbe Verbesserung Vorschuss in beurteiltem Umfang verlangt. | Der Verpächter hat auf das festgestellte Verlangen den beurteilten Vorschuss zu leisten. | 0 | 0 |
+| `LN-VORSCHUSS-NICHT-VERLANGT` | Ein Verlangen des Pächters nach Vorschuss ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `LN-MOEGLICHER-MEHRERTRAG` | Die bezifferte Steigerung wäre bei ordnungsmäßiger Bewirtschaftung der Maßnahme zuzurechnen. Die angemessene Erhöhung ist eingeordnet. | Der Verpächter kann Einwilligung in die angemessene Pachterhöhung wegen der beurteilten Mehrerträge verlangen. | 0 | 0 |
+| `LN-BETRIEBLICH-UNZUMUTBARE-ERHOEHUNG` | Der Mehrertrag ist belegt. Die konkrete Pachterhöhung ist nach den Betriebsverhältnissen unzumutbar. | Die Erhöhung kann der Pächter wegen der konkreten Betriebsverhältnisse ablehnen. | 1 | 0 |
+| `LN-GERICHT-ERHALTUNG` | Der auf Antrag zu entscheidende Streit betrifft eine Erhaltungsmaßnahme. | Das Landwirtschaftsgericht entscheidet den beurteilten Streit nach Abs. 1 oder 2 auf Antrag. | 0 | 0 |
+| `LN-GERICHT-ANDERER-STREIT` | Der Antrag betrifft eine eigenständige Frage außerhalb von Erhaltung und Verbesserung nach dieser Vorschrift. | — | 1 | 0 |
+| `LN-ERSETZUNG-NACH-WEIGERUNG` | Die Einwilligung in die konkret zulässige Erhöhung wurde verweigert. Der Verpächter hat die Ersetzung beantragt. | Das Landwirtschaftsgericht kann auf den Antrag des Verpächters die verweigerte Einwilligung ersetzen. | 0 | 0 |
+| `LN-ERSETZUNG-WEIGERUNG-OFFEN` | Der Antrag liegt vor. Ob die konkret begehrte Einwilligung verweigert wurde, ist offen. | — | 0 | 1 |
+| `LN-UNTERPACHT-OHNE-ERLAUBNIS` | Die bezeichnete Unterpacht erfolgt an einen Dritten und ohne Erlaubnis. | Die konkret bezeichnete Nutzungsüberlassung ist mangels Erlaubnis des Verpächters untersagt. | 0 | 0 |
+| `LN-GEMEINSAME-NUTZUNG-OHNE-ERLAUBNIS` | Ein Teil des Grundstücks soll ohne Erlaubnis für den konkret bezeichneten landwirtschaftlichen Zusammenschluss genutzt werden. | Die konkret bezeichnete Nutzungsüberlassung ist mangels Erlaubnis des Verpächters untersagt. | 0 | 0 |
+| `LN-ERLAUBT-UND-DRITTES-VERSCHULDEN` | Die Erlaubnis reicht für diese Unterpacht. Ein konkret zugeordnetes Verschulden des Nutzers ist trotzdem gesondert belegt. | Der Pächter hat das zugeordnete Verschulden des Dritten bei der Nutzung zu vertreten. | 1 | 0 |
+| `LN-ERLAUBNIS-OFFEN` | Für genau die beurteilte Unterpacht fehlt ein belegter Befund über die Erlaubnis. | — | 0 | 1 |
+| `LN-DRITTES-VERSCHULDEN-FREMDER-NUTZER` | Der Verschuldensbefund nennt einen anderen Nutzer. | — | 0 | 1 |
+| `LN-DRITTES-VERSCHULDEN-VOR-PACHTBEGINN` | Überlassung und Verschulden sind im November belegt. Der geprüfte Pachtvertrag beginnt erst im Dezember. | — | 1 | 0 |
 
 ## Berichtigung, Widerspruch, Buchersitzung und Verjährung (§§ 895–902 BGB)
 

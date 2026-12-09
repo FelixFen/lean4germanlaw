@@ -31,3 +31,13 @@ Angenommen, eine betreute Person lebt bereits in einer Pflegeeinrichtung. Bei ei
 ### Welche Regel bis zur Neuregelung gilt
 
 Das Gericht ordnete die Weitergeltung der bisherigen Vorschrift bis zum **Inkrafttreten einer Neuregelung** an. Dem Gesetzgeber setzte es dafür eine Frist bis zum **31. Dezember 2026**. Der gespeicherte BGB-Wortlaut enthält die Krankenhausvorgabe und einen Hinweis auf das Urteil. Welche Fassung in einem konkreten Fall gilt, hängt vom Inkrafttreten der Neuregelung und vom maßgeblichen Zeitpunkt ab. [Tenor Nr. 2 und 3](../sources/originals/bgbl-2024-i-416/regelungstext.pdf) · [§ 1832 BGB einschließlich Fußnote](https://www.gesetze-im-internet.de/bgb/__1832.html)
+
+## Fehlendes Wort bei der gerichtlichen Anhörung in Betreuungssachen
+
+Im Bundesgesetzblatt vom **12. Mai 2021** fehlt in § 1862 Abs. 2 BGB ein Verb. Die Verkündung enthält die Worte „den Wünschen des Betreuten nicht oder nicht in geeigneter Weise oder seinen Pflichten“. Der gespeicherte konsolidierte Wortlaut vom **2. Dezember 2026** enthält vor „oder seinen Pflichten“ das Wort „entspricht“. Damit lässt sich der erste Anlass für die Anhörung eigenständig lesen. Er betrifft Anhaltspunkte dafür, dass der Betreuer den Wünschen der betreuten Person pflichtwidrig nicht oder nicht in geeigneter Weise entspricht. [Bundesgesetzblatt 2021 I S. 903](../sources/originals/bgbl-2021-i-21-s882/bgbl121s0882.pdf#page=22) · [§ 1862 BGB bei Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/__1862.html)
+
+### Was das für eine betreute Person bedeutet
+
+Angenommen, das Gericht erhält konkrete Hinweise, dass ein Betreuer den Wunsch der betreuten Person nach Kontakt mit einer nahen Angehörigen pflichtwidrig übergeht. Der heutige Wortlaut sieht eine persönliche Anhörung vor, sofern sie zur Aufklärung geeignet und erforderlich ist. Die Anhörung gibt der betreuten Person Gelegenheit, ihren Wunsch und die Vorgänge aus ihrer Sicht zu schildern. Ob der Betreuer eine Pflicht verletzt hat, beurteilt das Gericht anhand der Umstände. [§ 1862 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__1862.html)
+
+Der Unterschied zwischen den beiden Texten ist belegt. Der amtliche Nachweis der Ergänzung und eine etwaige Auswirkung des fehlenden Worts auf konkrete Verfahren sind noch zu ermitteln. [Archivierter konsolidierter BGB-Stand](../sources/originals/bgb-gii-xml-20261202-215508/BJNR001950896.xml)

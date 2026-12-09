@@ -436,6 +436,8 @@ Die unabhängige Wiederholung zu §§ 556e–556f stellt die gesetzlich erheblic
 
 Die Nachprüfungen zu §§ 1281–1282 halten eine konkret bezifferte Geldforderung bei zugleich nachgewiesener Sachleistung sowohl vor als auch nach Pfandreife streitig. Bei stimmiger Sachleistungsakte bleiben die Einziehungszweige gestützt. Die fünf Gruppen zu §§ 2184–2186 unterscheiden Anfall, Erbfall, Erträge, Aufwendungen und die erste rechtliche Verlangbarkeit. Eine belegte frühere Befugnis beendet den Aufschub auch nach tatsächlicher Erfüllung. Fehlt bei aktueller fehlender Verlangbarkeit die erforderliche Vorgeschichte, bleibt der Aufschub offen. [Einziehung des Forderungspfands](../GermanLegalLean/Statutes/BGB/PledgedClaimCollection.lean) · [Erträge und Verlangbarkeit beim Vermächtnis](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyProceedsAndPerformance.lean)
 
+Die unabhängige Wiederholung zu §§ 585b–589 prüft den Zusammenhang zwischen Zustandsbeschreibung und tatsächlichem Überlassungsstichtag, eine konkret erforderliche Erhaltungsarbeit im Gegenfall zum sachfremden Saunaneubau und denselben Werktag mit entgegengesetzten Belegen in beiden Reihenfolgen. Die Prüfung der Zurechnung nach § 589 Abs. 2 unterscheidet Überlassung und Verschulden im konkreten Pachtzeitraum von einem zuvor liegenden Vorgang. Die wiederholten Regel- und Gegenfälle liefen unter Lean 4.19.0. [Zustandsbeschreibung](../GermanLegalLean/Statutes/BGB/LandPachtDescription.lean) · [Pflichten und Fälligkeit](../GermanLegalLean/Statutes/BGB/LandPachtDuties.lean) · [Maßnahmen und Gebrauchsüberlassung](../GermanLegalLean/Statutes/BGB/LandPachtMeasuresAndUse.lean)
+
 ## Wiederholung
 
 ```bash
