@@ -50,6 +50,8 @@ import GermanLegalLean.Statutes.BGB.DigitalProductChanges
 import GermanLegalLean.Statutes.BGB.DigitalProductRecourse
 import GermanLegalLean.Statutes.BGB.ThirdPartyBeneficiary
 import GermanLegalLean.Statutes.BGB.EarnestAndContractualPenalty
+import GermanLegalLean.Statutes.BGB.RescissionEffects
+import GermanLegalLean.Statutes.BGB.RescissionExercise
 import GermanLegalLean.Statutes.BGB.CreditorDefault
 import GermanLegalLean.Statutes.BGB.CreditorDefaultEffects
 import GermanLegalLean.Statutes.BGB.DebtorDefaultEffects
@@ -116,6 +118,8 @@ import GermanLegalLean.Statutes.BGB.PerformanceBreach
 import GermanLegalLean.Statutes.BGB.PerformanceDetermination
 import GermanLegalLean.Statutes.BGB.PerformanceRescission
 import GermanLegalLean.Statutes.BGB.PerformanceStandards
+import GermanLegalLean.Statutes.BGB.PerformancePlaceAndTime
+import GermanLegalLean.Statutes.BGB.RetentionAndEnforcement
 import GermanLegalLean.Statutes.BGB.PersonalCustodyScope
 import GermanLegalLean.Statutes.BGB.PersonalServitudeAndResidence
 import GermanLegalLean.Statutes.BGB.Possession
@@ -134,6 +138,7 @@ import GermanLegalLean.Statutes.BGB.MortgageRealizationAndRedemption
 import GermanLegalLean.Statutes.BGB.MortgageTransferAndLetterReliance
 import GermanLegalLean.Statutes.BGB.MortgageDefensesAndDocumentRequirements
 import GermanLegalLean.Statutes.BGB.MortgageOwnerAndDebtorProtection
+import GermanLegalLean.Statutes.BGB.MortgageDispositionAndExclusion
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -145,8 +150,10 @@ import GermanLegalLean.Statutes.BGB.SpecialPurchaseSubjects
 import GermanLegalLean.Statutes.BGB.ConsumerGoodsDelivery
 import GermanLegalLean.Statutes.BGB.ConsumerGoodsDigitalElements
 import GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitation
+import GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitationFromDigital
 import GermanLegalLean.Statutes.BGB.ConsumerPurchasePresumptions
 import GermanLegalLean.Statutes.BGB.ConsumerSupplierRecourse
+import GermanLegalLean.Statutes.BGB.ConsumerGuarantees
 import GermanLegalLean.Statutes.BGB.PurchasePriceReductionAndWarranties
 import GermanLegalLean.Statutes.BGB.PurchaseSupplierRecourse
 import GermanLegalLean.Statutes.BGB.PurchaseOnApproval
@@ -185,18 +192,23 @@ def packages : List Package := [
   ConditionalActs.package, Representation.package, RepresentationWithoutAuthority.package,
   Deadlines.package, Limitation.package, LimitationSuspension.package, LimitationEffects.package,
   JustificationAndSelfHelp.package, SecurityPerformance.package,
-  Obligations.package, PerformanceStandards.package, PerformanceBreach.package, StandardTerms.package,
+  Obligations.package, PerformanceStandards.package,
+  PerformancePlaceAndTime.package, RetentionAndEnforcement.package, PerformanceBreach.package, StandardTerms.package,
   StandardTermsReview.package, StandardTermsStrictReview.package, StandardTermsScope.package,
   ContractObligations.package, ConsumerContractScope.package, ConsumerContractDuties.package,
   ElectronicConsumerContracts.package, ConsumerTerminationAndPlatforms.package, ContractAdaptationAndTermination.package,
   PerformanceDetermination.package, ReciprocalDefences.package, PerformanceRescission.package, DigitalProductScope.package,
   DigitalProductConformity.package, DigitalProductDefectRemedies.package, DigitalProductSettlement.package,
   DigitalProductChanges.package, DigitalProductRecourse.package, ThirdPartyBeneficiary.package, EarnestAndContractualPenalty.package,
+  RescissionEffects.package, RescissionExercise.package,
   DebtorDefaultEffects.package, CreditorDefault.package, CreditorDefaultEffects.package,
   PurchaseObligationsAndLegalDefects.package, PurchaseProductConformity.package, PurchaseRiskAndCosts.package,
   PurchaseDefectRemediesAndLimitation.package, PurchaseCureAndDeadlines.package, PurchaseTitleRetention.package,
   PurchasePriceReductionAndWarranties.package, PurchaseSupplierRecourse.package, RestrictedSales.package, SpecialPurchaseSubjects.package,
-  PurchaseOnApproval.package, RepurchaseRights.package, ConsumerGoodsDelivery.package, ConsumerGoodsDigitalElements.package, ConsumerPurchaseLimitation.package, ConsumerPurchasePresumptions.package, ConsumerSupplierRecourse.package,
+  PurchaseOnApproval.package, RepurchaseRights.package, ConsumerGoodsDelivery.package, ConsumerGoodsDigitalElements.package,
+  { ConsumerPurchaseLimitation.package with
+    cases := ConsumerPurchaseLimitation.package.cases ++ ConsumerPurchaseLimitationFromDigital.Examples.cases },
+  ConsumerPurchasePresumptions.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package,
   Possession.package,
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
@@ -210,7 +222,7 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
-  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,

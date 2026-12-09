@@ -4,10 +4,11 @@
   "normSet": "bgb-gii-xml-20261202-215508",
   "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitation",
   "limits": [
-    "Das aktuelle Recht und der betroffene Mängelanspruch des konkreten Verbrauchsgüterkaufs sind bestimmt. Enden der Dauerbereitstellung und Aktualisierungspflicht bleiben eigenständige Anschlussbelege aus §§ 475b und 475c.",
+    "Das aktuelle Recht und der betroffene Mängelanspruch des konkreten Verbrauchsgüterkaufs sind bestimmt. Enden der Dauerbereitstellung und Aktualisierungspflicht können aus §§ 475b und 475c mit fallbezogener Datumszuordnung übernommen werden. Beide Zeitbereiche und die zugeordnete Updatepflichtverletzung bleiben getrennt.",
     "Der Zeitpunkt des ersten Auftretens, das Ende der zunächst einschlägigen Verjährungsfrist und die tatsächlich geleistete Nachbesserung sind getrennt. Das ursprüngliche Fristende gehört zu genau demselben Anspruch und bezeichnet die Grenze vor der einmaligen Verlängerung.",
     "Die Berechnungen verwenden kalendarische Monate. Die Fallakte gibt den rechtlich relevanten Fristzweck und, falls § 193 Anwendung findet, die nötigen Orts- und Feiertagsbelege vor. Jeder belegte Mindestzeitraum bleibt als eigene Folge sichtbar.",
-    "Der kombinierte Endtermin setzt eine aus den sonst anwendbaren Vorschriften rechtlich bestimmte Grenze und beurteilte Sondertatbestände voraus. Die bindende Rechtswirkung einer Einrede oder eines Fristablaufs wird gesondert beurteilt."
+    "Der kombinierte Endtermin setzt eine aus den sonst anwendbaren Vorschriften rechtlich bestimmte Grenze und beurteilte Sondertatbestände voraus. Die bindende Rechtswirkung einer Einrede oder eines Fristablaufs wird gesondert beurteilt.",
+    "Eine ältere Updateakte mit bereits belegter Verletzung kann die historische Feststellung tragen. Offen bleibt die spätere Pflichtverletzung, wenn die frühere Akte dafür noch keine Entscheidung erlaubt. Das Enddatum muss zum Kalendertag der exklusiven Grenze oder bei einer Mitternachtsgrenze unmittelbar zum vorausgehenden Tag passen. Die Bindung des richtigen Tages an den Fristzweck wird in der Akte bestätigt."
   ],
   "sections": [
     {
@@ -27,15 +28,27 @@
           "leanRules": [
             "GermanLegalLean.BGB.ConsumerPurchaseLimitation.Facts.continuousBound",
             "GermanLegalLean.BGB.ConsumerPurchaseLimitation.ClaimAnchor.scope",
-            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.Facts.rules"
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.Facts.rules",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.continuous",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Link.scope",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.CalendarEnd.links"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.digitalSupplyAndUpdatePeriodsHaveDifferentBoundaries"
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.digitalSupplyAndUpdatePeriodsHaveDifferentBoundaries",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.samePurchaseAndDifferentStatutoryPeriodsProduceDifferentMinimumDates",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.unrelatedElementAndOpenUpdatePerformanceDoNotSupplyAConfirmedMinimum",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.calendarEndDayMustMatchItsExclusiveBoundary"
           ],
           "caseIds": [
             "consumer-limitation-ongoing",
             "consumer-limitation-different-digital-part",
-            "consumer-limitation-several-bounds"
+            "consumer-limitation-several-bounds",
+            "consumer-limitation-lean-link-durations",
+            "consumer-limitation-lean-link-swapped",
+            "consumer-limitation-lean-link-open-availability",
+            "consumer-limitation-lean-link-earlier-review",
+            "consumer-limitation-lean-link-wrong-calendar-day",
+            "consumer-limitation-lean-link-unrelated"
           ],
           "premises": [
             "Ende der konkret zugeordneten Dauerbereitstellung nach § 475c Abs. 1 Satz 1, Mangel derselben digitalen Elemente und Anspruchsidentität."
@@ -52,15 +65,29 @@
           "leanRules": [
             "GermanLegalLean.BGB.ConsumerPurchaseLimitation.Facts.updateBound",
             "GermanLegalLean.BGB.ConsumerPurchaseLimitation.ClaimAnchor.scope",
-            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.Facts.rules"
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.Facts.rules",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.updating",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Link.breachOfUpdate",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Link.scope",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.CalendarEnd.links"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.digitalSupplyAndUpdatePeriodsHaveDifferentBoundaries"
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitation.digitalSupplyAndUpdatePeriodsHaveDifferentBoundaries",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.samePurchaseAndDifferentStatutoryPeriodsProduceDifferentMinimumDates",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.unrelatedElementAndOpenUpdatePerformanceDoNotSupplyAConfirmedMinimum",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.calendarEndDayMustMatchItsExclusiveBoundary",
+            "GermanLegalLean.BGB.ConsumerPurchaseLimitationFromDigital.Examples.earlyReviewBeforeDueDateLeavesLaterUpdateBreachOpen"
           ],
           "caseIds": [
             "consumer-limitation-update-breach",
             "consumer-limitation-wrong-update",
-            "consumer-limitation-several-bounds"
+            "consumer-limitation-several-bounds",
+            "consumer-limitation-lean-link-durations",
+            "consumer-limitation-lean-link-swapped",
+            "consumer-limitation-lean-link-open-availability",
+            "consumer-limitation-lean-link-earlier-review",
+            "consumer-limitation-lean-link-wrong-calendar-day",
+            "consumer-limitation-lean-link-unrelated"
           ],
           "premises": [
             "Verletzung der für diesen Anspruch geltenden Aktualisierungspflicht nach § 475b Abs. 3 oder 4 und deren eigenständig belegter Endtermin."
@@ -145,5 +172,8 @@
         }
       ]
     }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitationFromDigital"
   ]
 }

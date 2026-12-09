@@ -476,6 +476,7 @@ structure ApprovalHistory where
   hasApplicableStatutoryPeriod : Evidence := .unknown
   proceedingForApprovalOngoing : Evidence := .unknown
   courtNoticeToOtherCourtOrAuthority : Event := {}
+  adultApprovalEffectiveInAuthorityProceeding : Evidence := .unknown
   deriving Repr
 
 private def formIs (f : ApprovalHistory) (expected : TransactionForm) (source : String) : Guard :=
@@ -549,7 +550,13 @@ def courtApprovalCommunicatedInTime (f : ApprovalHistory) (t : Tick) : Guard :=
       .all [applicableNoticePeriod f t, approvalNoticeByPeriodEnd f t]]]
 
 def legallyEffectiveAdultConsent (f : ApprovalHistory) (t : Tick) : Guard :=
+  let source := approvalByAdultId
   .all [lackedPriorApproval f t,
+    .any [formIs f .contract source,
+      .all [formIs f .unilateralToCourtOrAuthority source,
+        fact unilateralToAuthorityId "Die eigene Genehmigung ist im konkreten Verfahren für das einseitige Geschäft gegenüber dem Gericht oder der Behörde rechtlich zugeordnet"
+          f.adultApprovalEffectiveInAuthorityProceeding]],
+    strictlyPrecedes source "Das durch die Eltern vorgenommene Geschäft ging der Volljährigkeit voraus" f.actAt f.reachedMajority,
     f.adultPersonallyApprovedEffectively.byCutoff approvalByAdultId "Eigene Genehmigungserklärung nach Volljährigkeit ist im Übrigen wirksam" t,
     strictlyPrecedes approvalByAdultId "Eigene wirksame Genehmigung folgt auf Eintritt der Volljährigkeit"
       f.reachedMajority f.adultPersonallyApprovedEffectively]
@@ -605,10 +612,22 @@ def rejectedUnilateralDespiteApproval (f : ApprovalHistory) (t : Tick) : Guard :
 def authorityActWaitsForApproval (f : ApprovalHistory) (t : Tick) : Guard :=
   .all [lackedPriorApproval f t, formIs f .unilateralToCourtOrAuthority unilateralToAuthorityId]
 
+private def finalAuthorityDecisionBy (f : ApprovalHistory) (t : Tick) (source : String) : Guard :=
+  .all [courtDecisionApplicable f t,
+    f.courtDecisionLegallyFinal.byCutoff source "Der dem einseitigen Geschäft zugeordnete Beschluss ist rechtskräftig" t,
+    strictlyPrecedes source "Die Rechtskraft des nachträglichen Beschlusses folgte dem einseitigen Geschäft"
+      f.actAt f.courtDecisionLegallyFinal,
+    match f.courtDecisionToParents.time, f.courtDecisionLegallyFinal.time with
+    | some decisionAt, some finalAt => .all [
+        .check "Rechtskraft liegt bei oder nach der Erklärung gerade dieses Beschlusses" (decisionAt ≤ finalAt),
+        if f.reachedMajority.time == some finalAt then
+          fact source "Reihenfolge von Rechtskraft und Volljährigkeit bei gleicher Zeitmarke ist geklärt" .unknown
+        else .deny (f.reachedMajority.byCutoff source "Volljährigkeit war bei Eintritt der Rechtskraft bereits eingetreten" finalAt)]
+    | _, _ => fact source "Zeitliche Einordnung der Rechtskraft zur Beschlusserklärung und Volljährigkeit" .unknown]
+
 def authorityActApproved (f : ApprovalHistory) (t : Tick) : Guard :=
   .all [authorityActWaitsForApproval f t,
-    .any [.all [decisionIs f .approval approvalFinalOrderId, courtDecisionApplicable f t,
-        f.courtDecisionLegallyFinal.byCutoff approvalFinalOrderId "Genehmigungsbeschluss ist rechtskräftig" t],
+    .any [.all [decisionIs f .approval approvalFinalOrderId, finalAuthorityDecisionBy f t approvalFinalOrderId],
       adultApprovalInPlaceOfCourt f t]]
 
 def statutoryPeriodSuspended (f : ApprovalHistory) (t : Tick) : Guard :=
@@ -616,12 +635,12 @@ def statutoryPeriodSuspended (f : ApprovalHistory) (t : Tick) : Guard :=
     fact suspendStatutoryPeriodId "Für das Rechtsgeschäft gilt eine gesetzliche Frist" f.hasApplicableStatutoryPeriod,
     fact suspendStatutoryPeriodId "Maßgebliches Genehmigungsverfahren dauert an" f.proceedingForApprovalOngoing,
     .deny (.all [decisionIs f .approval suspendStatutoryPeriodId,
-      f.courtDecisionLegallyFinal.byCutoff suspendStatutoryPeriodId "Genehmigungsbeschluss ist rechtskräftig" t])]
+      finalAuthorityDecisionBy f t suspendStatutoryPeriodId])]
 
 def courtOwesNoticeOfFinalDecision (f : ApprovalHistory) (t : Tick) : Guard :=
   .all [authorityActWaitsForApproval f t,
     .any [decisionIs f .approval courtCommunicationId, decisionIs f .refusal courtCommunicationId],
-    f.courtDecisionLegallyFinal.byCutoff courtCommunicationId "Gerichtliche Entscheidung ist rechtskräftig" t]
+    finalAuthorityDecisionBy f t courtCommunicationId]
 
 structure BusinessNoticeFacts where
   parentsOperateNewBusinessForChild : Evidence := .unknown
@@ -977,6 +996,20 @@ private def authorityUnilateral : ApprovalHistory := {
   hasApplicableStatutoryPeriod := .yes, proceedingForApprovalOngoing := .yes,
   courtNoticeToOtherCourtOrAuthority := Event.known 19 }
 
+private def privateChildApproval : ApprovalHistory := {
+  approvalByFormerChild with
+  requirements := {
+    emptyReferredGrounds with
+    estate1851Number1Ground := .yes
+    inheritanceAct := .disclaimerOfInheritanceOrLegacy },
+  kind := .unilateralToPrivatePerson }
+
+private def courtChildApproval : ApprovalHistory :=
+  { privateChildApproval with kind := .unilateralToCourtOrAuthority }
+
+private def earlyCourtFinality : ApprovalHistory :=
+  { authorityUnilateral with courtDecisionLegallyFinal := Event.known 9 }
+
 private def reportedBusiness : BusinessNoticeFacts := {
   parentsOperateNewBusinessForChild := .yes, filedWithFamilyCourt := Event.known 14,
   includesBeginning := .yes, includesKind := .yes, includesExtent := .yes }
@@ -1091,6 +1124,28 @@ theorem withdrawalAndUnilateralCases :
     (statutoryPeriodSuspended authorityUnilateral 18).established false = true ∧
     (courtOwesNoticeOfFinalDecision authorityUnilateral 18).established = true := by decide
 
+theorem ownApprovalAndAuthorityFinalityRequireTheExactProceduralPath :
+    (priorApprovalEffective beforeActApproved).established = true ∧
+    (adultApprovalInPlaceOfCourt { approvalByFormerChild with priorCourtApprovalToParents := Event.known 8 }
+      18).established false = true ∧
+    (adultApprovalInPlaceOfCourt { approvalByFormerChild with actAt := Event.known 17 }
+      18).established false = true ∧
+    (unilateralInvalidWithoutCourt privateChildApproval 18).established = true ∧
+    (adultApprovalInPlaceOfCourt privateChildApproval 18).established false = true ∧
+    (adultApprovalInPlaceOfCourt { privateChildApproval with kind := .unilateralWithoutPrivateAddressee }
+      18).established false = true ∧
+    unresolved (authorityActApproved courtChildApproval 18) = true ∧
+    (authorityActApproved { courtChildApproval with adultApprovalEffectiveInAuthorityProceeding := .yes }
+      18).established = true ∧
+    (authorityActApproved { courtChildApproval with adultApprovalEffectiveInAuthorityProceeding := .no }
+      18).established false = true ∧
+    (authorityActApproved earlyCourtFinality 19).established false = true ∧
+    (authorityActApproved { authorityUnilateral with courtDecisionLegallyFinal := Event.known 14 }
+      19).established false = true ∧
+    (authorityActApproved { authorityUnilateral with reachedMajority := Event.known 16 }
+      19).established false = true ∧
+    unresolved (authorityActApproved { authorityUnilateral with reachedMajority := Event.known 18 } 19) = true := by decide
+
 theorem businessAndChildFundsCases :
     (businessReportComplied reportedBusiness 18).established = true ∧
     (businessReportComplied { reportedBusiness with includesExtent := .no } 18).established false = true ∧
@@ -1202,16 +1257,24 @@ def package : Package := {
     historyCase "VERM-HISTORY-ADULT" "Die volljährig gewordene frühere Minderjährige erklärt anschließend die eigene wirksame Genehmigung." approvalByFormerChild 18,
     historyCase "VERM-HISTORY-ADULT-BEFORE-DEADLINE" "Nach Volljährigkeit erteilt die betroffene Person noch innerhalb der laufenden Mitteilungsfrist selbst eine wirksame Genehmigung." adultApprovesDuringDemand 31,
     historyCase "VERM-HISTORY-ADULT-AFTER-DEADLINE" "Die eigene Genehmigung wird erst abgegeben, nachdem die wirksame Mitteilungsfrist ohne Mitteilung ablief." adultApprovesAfterDemand 31,
+    historyCase "VERM-HISTORY-ADULT-ACT-AFTER-MAJORITY" "Die Person ist schon t16 volljährig. In der Akte ist gleichwohl eine elterliche Erklärung zum Geschäft t17 und eine eigene Erklärung derselben Person verzeichnet."
+      { approvalByFormerChild with actAt := Event.known 17 } 18,
     historyCase "VERM-HISTORY-WITHDRAWAL" "Genehmigung wurde wahrheitswidrig behauptet. Der andere Teil kannte ihr Fehlen bei Abschluss nicht. Die Mitteilung liegt noch nicht vor." timedContract 17,
     historyCase "VERM-HISTORY-KNOWLEDGE" "Bei wahrheitswidriger Behauptung kannte der andere Teil das Fehlen der Genehmigung bei Abschluss."
       { timedContract with counterpartyKnewAtContractFormation := .yes } 17,
     historyCase "VERM-HISTORY-UNILATERAL" "Genehmigungspflichtige einseitige Erklärung an einen privaten Empfänger ist ohne vorherige Genehmigung abgegeben." privateUnilateral 18,
+    historyCase "VERM-HISTORY-PRIVATE-ADULT-APPROVAL" "Die Eltern erklären die Ausschlagung des Vermächtnisses gegenüber dem Beschwerten ohne vorherige Genehmigung. In der Akte ist eine eigene Erklärung der volljährig Gewordenen als wirksame Genehmigung bezeichnet." privateChildApproval 18,
     historyCase "VERM-HISTORY-UNILATERAL-REJECTED" "Genehmigung liegt vorher vor, wurde aber nicht vorgelegt. Empfänger weist die Erklärung aus diesem Grund unverzüglich zurück." refusedUnilateral 18,
     historyCase "VERM-HISTORY-UNILATERAL-NOT-REJECTED" "Genehmigung liegt vorher vor und wurde nicht vorgelegt. Eine Zurückweisung ist ausdrücklich ausgeblieben."
       { refusedUnilateral with immediateRejectionForNonPresentation := noEvent } 18,
     historyCase "VERM-HISTORY-AUTHORITY-PENDING" "Genehmigungspflichtige einseitige Erklärung ist gegenüber Gericht oder Behörde abgegeben. Das Verfahren dauert an, Rechtskraft ist noch nicht eingetreten." authorityUnilateral 17,
     historyCase "VERM-HISTORY-AUTHORITY-FINAL" "Genehmigungsbeschluss ist rechtskräftig. Das Familiengericht teilt die wirksame Entscheidung anschließend mit."
       { authorityUnilateral with proceedingForApprovalOngoing := .no } 19,
+    historyCase "VERM-HISTORY-AUTHORITY-FINALITY-BEFORE-ACT" "Einseitige Erklärung und Beschluss sind mit t10 und t15 belegt. Die dazu vermerkte Rechtskraft bei t9 liegt bereits vor dem erklärten Geschäft."
+      earlyCourtFinality 19,
+    historyCase "VERM-HISTORY-AUTHORITY-ADULT-PROCEDURE-OPEN" "Die Erklärung gegenüber der Behörde fällt unter das Genehmigungserfordernis. Die Verfahrenszuordnung der eigenen Erklärung nach Volljährigkeit bleibt offen." courtChildApproval 18,
+    historyCase "VERM-HISTORY-AUTHORITY-ADULT-APPROVED" "Zu der Erklärung gegenüber dem Gericht ist die eigene Genehmigung nach Volljährigkeit im konkreten Verfahren rechtlich bestätigt."
+      { courtChildApproval with adultApprovalEffectiveInAuthorityProceeding := .yes } 18,
     demo "VERM-BUSINESS-REPORTED" "Eltern zeigen ein neues Erwerbsgeschäft im Namen des Kindes mit Beginn, Art und Umfang an."
       (businessBranches "Erwerbsgeschäft für das Kind K" reportedBusiness 20),
     demo "VERM-BUSINESS-INCOMPLETE" "Die Anzeige für das neue Erwerbsgeschäft enthält keinen Umfang."

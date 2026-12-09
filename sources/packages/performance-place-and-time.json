@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-place-and-time",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PerformancePlaceAndTime",
+  "limits": [
+    "Die Akte ordnet Leistungsort und Leistungszeit ganz bestimmten Sachverhalten zu. Wohnsitz, gewerbliche Niederlassung, Bedeutung der Umstände und Bedingungen des Zweifelsfalls bleiben juristische Fallbefunde.",
+    "Der Ort der Übermittlung einer Geldschuld, der maßgebliche Leistungsort und die Gefahrenfolge bleiben getrennte Fragen. Die ursprüngliche Weg- oder Kostenvereinbarung und bankrechtliche Zahlungsvorgänge werden als getrennte Rechtsfragen geführt.",
+    "Die §§ 269–271 werden für den gepinnten Normenstand ausgewertet. § 271a ist ein gesondertes Schutzprogramm für tatsächlich bezeichnete Zahlungs- und Prüfungsabreden. Berechnung einer anderweitig bestimmten Frist und ihre Wirksamkeit werden nur nach zugeordnetem Beleg berücksichtigt.",
+    "Der Nachweis zu § 272 betrifft Zwischenzinsen bei vorzeitiger tatsächlicher Zahlung. Andere Geldleistungen und gesetzliche Verzinsung sind eigenständige Fragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "269",
+      "xmlDocumentId": "BJNR001950896BJNE026202377",
+      "sha256": "c7edf0b3448e78d1e9e3378a97b58490f6d84bd9e00e87a004aaa6320758a67d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.269.1.1.debtors-domicile-at-inception",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist ein Ort für die Leistung weder bestimmt noch aus den Umständen, insbesondere aus der Natur des Schuldverhältnisses, zu entnehmen, so hat die Leistung an dem Orte zu erfolgen, an welchem der Schuldner zur Zeit der Entstehung des Schuldverhältnisses seinen Wohnsitz hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.defaultScope",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.location",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.inceptionAndActualBusinessConnectionDetermineTheFallbackLocation"
+          ],
+          "caseIds": [
+            "performance-place-time-residence",
+            "performance-place-time-circumstances",
+            "performance-place-time-foreign-seat-at-later-date"
+          ],
+          "premises": [
+            "Gesonderte Prüfung, ob eine Ortsbestimmung oder Ableitung aus Umständen einschließlich der Natur des Schuldverhältnisses vorliegt, und historischer Wohnsitz des Schuldners."
+          ]
+        },
+        {
+          "id": "bgb.269.2.1.debtors-business-location",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist die Verbindlichkeit im Gewerbebetrieb des Schuldners entstanden, so tritt, wenn der Schuldner seine gewerbliche Niederlassung an einem anderen Orte hatte, der Ort der Niederlassung an die Stelle des Wohnsitzes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Site.businessReplaces",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Site.sameResultForOpenResidence",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Site.selected",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.inceptionAndActualBusinessConnectionDetermineTheFallbackLocation"
+          ],
+          "caseIds": [
+            "performance-place-time-business",
+            "performance-place-time-residence",
+            "performance-place-time-foreign-seat-at-later-date",
+            "performance-place-time-unknown-residence-known-business"
+          ],
+          "premises": [
+            "Verbindlichkeit entstand rechtlich in diesem Betrieb. Der andere Betriebsort ist im Entstehungszeitpunkt belegt."
+          ]
+        },
+        {
+          "id": "bgb.269.3.1.shipping-costs-alone-do-not-determine-place",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Aus dem Umstand allein, dass der Schuldner die Kosten der Versendung übernommen hat, ist nicht zu entnehmen, dass der Ort, nach welchem die Versendung zu erfolgen hat, der Leistungsort sein soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.location",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.inceptionAndActualBusinessConnectionDetermineTheFallbackLocation"
+          ],
+          "caseIds": [
+            "performance-place-time-residence",
+            "performance-place-time-circumstances"
+          ],
+          "premises": [
+            "Versandkostentragung ist für den bezeichneten Versandweg positiv belegt. Andere Rechtsgründe für den Leistungsort sind eigenständig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "270",
+      "xmlDocumentId": "BJNR001950896BJNE026302377",
+      "sha256": "20c31985c049f235d05f871b8e55efe8c8bfb3ee442a4441b19dbb0098102ebf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.270.1.1.money-transmission-to-creditor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Geld hat der Schuldner im Zweifel auf seine Gefahr und seine Kosten dem Gläubiger an dessen Wohnsitz zu übermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.gate",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.destination",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.changingTheDestinationDoesNotChangeThePlaceOfPerformance"
+          ],
+          "caseIds": [
+            "performance-place-time-money-home",
+            "performance-place-time-money-different-business",
+            "performance-place-time-unknown-change"
+          ],
+          "premises": [
+            "Geldschuld und einschlägiger Zweifelsfall. Übermittlungsziel, gewöhnliche Kosten und grundsätzlich zugeordnete Übermittlungsgefahr."
+          ]
+        },
+        {
+          "id": "bgb.270.2.1.creditors-business-location",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist die Forderung im Gewerbebetrieb des Gläubigers entstanden, so tritt, wenn der Gläubiger seine gewerbliche Niederlassung an einem anderen Orte hat, der Ort der Niederlassung an die Stelle des Wohnsitzes.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Site.businessReplaces",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Site.sameResultForOpenResidence",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.destination",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.changingTheDestinationDoesNotChangeThePlaceOfPerformance"
+          ],
+          "caseIds": [
+            "performance-place-time-money-different-business",
+            "performance-place-time-money-home",
+            "performance-place-time-money-known-business-residence-open"
+          ],
+          "premises": [
+            "Zuordnung der Forderung zur Gläubigerniederlassung und wirklicher Unterschied zum Wohnsitz."
+          ]
+        },
+        {
+          "id": "bgb.270.3.1.creditor-bears-additional-costs-caused-by-move",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "so hat der Gläubiger im ersteren Falle die Mehrkosten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.ChangeOfSeat.applies",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.changingTheDestinationDoesNotChangeThePlaceOfPerformance"
+          ],
+          "caseIds": [
+            "performance-place-time-money-different-business",
+            "performance-place-time-money-before-incurrence",
+            "performance-place-time-money-costs-without-risk-increase"
+          ],
+          "premises": [
+            "Nachträglicher rechtlich erheblicher Wechsel und nur die dadurch verursachten positiven Mehrkosten."
+          ]
+        },
+        {
+          "id": "bgb.270.3.1.creditor-bears-transmission-risk-increased-by-move",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "im letzteren Falle die Gefahr zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.ChangeOfSeat.applies",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.changingTheDestinationDoesNotChangeThePlaceOfPerformance"
+          ],
+          "caseIds": [
+            "performance-place-time-money-different-business",
+            "performance-place-time-money-costs-without-risk-increase",
+            "performance-place-time-unknown-change"
+          ],
+          "premises": [
+            "Konkrete Erhöhung der Übermittlungsgefahr durch den Ortswechsel. Ein möglicher anderer Wechsel bleibt bei offener Akte gesondert sichtbar."
+          ]
+        },
+        {
+          "id": "bgb.270.4.1.performance-place-rules-remain-applicable",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Vorschriften über den Leistungsort bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.PlaceFacts.location",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TransmissionFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.changingTheDestinationDoesNotChangeThePlaceOfPerformance"
+          ],
+          "caseIds": [
+            "performance-place-time-money-home",
+            "performance-place-time-money-different-business"
+          ],
+          "premises": [
+            "Für die Geldschuld wird der Leistungsort aus eigenständigen Leistungsortregeln beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "271",
+      "xmlDocumentId": "BJNR001950896BJNE026402377",
+      "sha256": "418e1a8eccf48f8e0a6b75fad40be90ab29165a7df4f4113e2b1f2dbfd361104",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.271.1.1.immediate-demand-and-performance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist eine Zeit für die Leistung weder bestimmt noch aus den Umständen zu entnehmen, so kann der Gläubiger die Leistung sofort verlangen, der Schuldner sie sofort bewirken.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.noTime",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.dueAt",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.performanceCanPrecedeDemandAndEarlyMoneyPaymentDoesNotPermitARebate"
+          ],
+          "caseIds": [
+            "performance-place-time-immediate",
+            "performance-place-time-unequal-early-rights"
+          ],
+          "premises": [
+            "Rechtlich geprüfte Abwesenheit einer bestimmten oder aus den Umständen bestimmbaren Leistungszeit."
+          ]
+        },
+        {
+          "id": "bgb.271.2.1.no-demand-before-determined-time-in-doubt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist eine Zeit bestimmt, so ist im Zweifel anzunehmen, dass der Gläubiger die Leistung nicht vor dieser Zeit verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.dueAt",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.early",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.performanceCanPrecedeDemandAndEarlyMoneyPaymentDoesNotPermitARebate"
+          ],
+          "caseIds": [
+            "performance-place-time-unequal-early-rights",
+            "performance-place-time-doubt-unproved"
+          ],
+          "premises": [
+            "Bestimmte Leistungszeit und ausdrücklich geprüfte Zweifelsregel zum vorzeitigen Verlangen."
+          ]
+        },
+        {
+          "id": "bgb.271.2.1.early-performance-permitted-in-doubt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "der Schuldner aber sie vorher bewirken kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.early",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.performanceCanPrecedeDemandAndEarlyMoneyPaymentDoesNotPermitARebate"
+          ],
+          "caseIds": [
+            "performance-place-time-unequal-early-rights",
+            "performance-place-time-doubt-unproved"
+          ],
+          "premises": [
+            "Zweifelsregel und wirksam bestimmter, noch ausstehender Zeitpunkt für genau die Schuld."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "272",
+      "xmlDocumentId": "BJNR001950896BJNE026502377",
+      "sha256": "8fd8c4f74b90650225d2effbadcda40bbb122b21c190148a66f7aea1e70d37e8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.272.1.no-interim-interest-deduction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Bezahlt der Schuldner eine unverzinsliche Schuld vor der Fälligkeit, so ist er zu einem Abzug wegen der Zwischenzinsen nicht berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.EarlySettlement.rule",
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.TimeFacts.early"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformancePlaceAndTime.Examples.performanceCanPrecedeDemandAndEarlyMoneyPaymentDoesNotPermitARebate"
+          ],
+          "caseIds": [
+            "performance-place-time-early-uninterest-bearing",
+            "performance-place-time-on-due-date",
+            "performance-place-time-early-time-open"
+          ],
+          "premises": [
+            "Tatsächliche Zahlung der konkret unverzinslichen Schuld und belegte Fälligkeit nach der Zahlung."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,649 @@
+{
+  "schemaVersion": 1,
+  "id": "rescission-effects",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.RescissionEffects",
+  "limits": [
+    "Vertragliches oder gesetzliches Rücktrittsrecht und seine wirksame Ausübung werden zunächst als konkret identifizierter Aktivierungsbefund übernommen. Die unter §§ 349 bis 354 fallenden Entstehungs- und Ausübungsfragen sind ein eigener Prüfungsschritt. §§ 281 Abs. 5, 439 Abs. 6 und 441 Abs. 4 können Relevanz der Regelungsfolgen auch ohne einen Rücktritt begründen und bleiben gesonderte Anschlusswege.",
+    "Jeder Rechen- und Prüfteil bezieht sich auf genau eine Pflicht, den empfangenen Gegenstand oder die Nutzung und einen bezeichneten sachlichen Umfang. Andere Arten der Rückabwicklung oder Summierungen mehrerer Teilpflichten werden eigenständig beurteilt. Die vertragliche Gegenleistung für einen Teil und etwaige niedrigere Darlehensvorteile erhalten eigene rechtliche Wertbelege.",
+    "Verschlechterung durch bestimmungsgemäße Ingebrauchnahme und gesetzliche Rückausnahmen werden nur dem jeweils konkret ausgelösten Wertersatzgrund zugeordnet. Bei eindeutig rückgabefähigem Rest bleibt dessen Rückgabe neben Ersatz für die konkrete Wertbeeinträchtigung prüfbar. Die Herausgabe einer verbleibenden Bereicherung ist eine gesonderte Pflicht.",
+    "Die eigene Sorgfalt, grobe Fahrlässigkeit, Erzielbarkeit und ordnungsmäßige Wirtschaft sowie Notwendigkeit und Bereicherungsumfang sind Fallprämissen. Für andere Aufwendungen wird die im Paket dokumentierte Beziehung zu den Voraussetzungen des § 347 Abs. 2 Satz 1 verwendet.",
+    "§ 348 beurteilt die konkrete gegenseitige Zuordnung. Für einzelne Einreden und Prozessfolgen wird der bestehende § 320/322-Prüfer verwendet. Der Modellbefund enthält keinen tatsächlichen Vollzug. Rückgabekosten und der bloße Rücksendungsnachweis des Verbrauchers gehören zum eigenen Sonderweg aus § 475 Abs. 7. Der Nachweis fließt ausschließlich in die dafür vorgesehene rechtliche Gegenleistungsprüfung und begründet keine Annahme eines bereits eingetretenen Besitzwechsels."
+  ],
+  "sections": [
+    {
+      "paragraph": "346",
+      "xmlDocumentId": "BJNR001950896BJNE033903377",
+      "sha256": "9b840898701b7dad44da833cc55f67b98d012d9ce5a2ef7170dde75603bf574e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.346.1.1.return-received-performance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat sich eine Vertragspartei vertraglich den Rücktritt vorbehalten oder steht ihr ein gesetzliches Rücktrittsrecht zu, so sind im Falle des Rücktritts die empfangenen Leistungen zurückzugewähren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Activation.guard",
+            "GermanLegalLean.BGB.RescissionEffects.Slice.receipt",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.inKind",
+            "GermanLegalLean.BGB.RescissionEffects.Change.blocksReturn",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.actualReceiptAndEffectiveWithdrawalAreIndependent",
+            "GermanLegalLean.BGB.RescissionEffects.Examples.returnedRemainderAndValueLossAreDifferent"
+          ],
+          "caseIds": [
+            "rse-receipt-and-return",
+            "rse-receipt-absent",
+            "rse-withdrawal-effect-open",
+            "rse-deterioration-returnable",
+            "rse-deterioration-returnable-creditor-caused"
+          ],
+          "premises": [
+            "Vertragliches oder gesetzliches Recht, seine wirksame Ausübung für den bezeichneten Vertragsteil und der tatsächliche Empfang dieser Vertragsleistung werden gesondert bestätigt. Die Rückgewähr in Natur erfordert die Prüfung einschlägiger Wertersatzgründe für diesen Teil."
+          ]
+        },
+        {
+          "id": "bgb.346.1.1.surrender-actual-uses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und die gezogenen Nutzungen herauszugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Slice.receipt",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.actualReceiptAndEffectiveWithdrawalAreIndependent"
+          ],
+          "caseIds": [
+            "rse-actual-use",
+            "rse-naturally-nonreturnable"
+          ],
+          "premises": [
+            "Die konkrete Nutzung muss dem bezeichneten Teil zugeordnet und tatsächlich gezogen worden sein. Eine kraft Natur ausgeschlossene Herausgabe führt gegebenenfalls zur Wertersatzprüfung."
+          ]
+        },
+        {
+          "id": "bgb.346.2.1.1.in-kind-naturally-excluded",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Rückgewähr oder die Herausgabe nach der Natur des Erlangten ausgeschlossen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.nature",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.effectiveValue",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.actualReceiptAndEffectiveWithdrawalAreIndependent"
+          ],
+          "caseIds": [
+            "rse-naturally-nonreturnable",
+            "rse-receipt-and-return"
+          ],
+          "premises": [
+            "Die Natur des tatsächlich Erlangten lässt für den konkret bezeichneten Umfang die Rückgewähr oder Herausgabe in Natur nicht zu. Die Wertersatzpflicht und ihre Bezifferung sind verschiedene Ergebnisse."
+          ]
+        },
+        {
+          "id": "bgb.346.2.1.2.consumption-disposition-processing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "er den empfangenen Gegenstand verbraucht, veräußert, belastet, verarbeitet oder umgestaltet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Change.base",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.effectiveValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.intendedUseDoesNotBecomeAValueGround"
+          ],
+          "caseIds": [
+            "rse-consumption",
+            "rse-sale",
+            "rse-charge",
+            "rse-process",
+            "rse-remodel",
+            "rse-defect-with-independent-charge"
+          ],
+          "premises": [
+            "Fünf getrennte, tatsächlich belegte Ereignistypen betreffen die empfangene Sache und den konkreten Teilumfang. Mehrere Gründe werden parallel geprüft. Einschlägige Rückausnahmen wirken pro Wertersatzgrund."
+          ]
+        },
+        {
+          "id": "bgb.346.2.1.3.deterioration-or-loss",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der empfangene Gegenstand sich verschlechtert hat oder untergegangen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Change.scope",
+            "GermanLegalLean.BGB.RescissionEffects.Change.base",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.effectiveValue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.intendedUseDoesNotBecomeAValueGround"
+          ],
+          "caseIds": [
+            "rse-deterioration",
+            "rse-destroyed",
+            "rse-intended-first-use"
+          ],
+          "premises": [
+            "Verschlechterung und Untergang der konkret empfangenen Sache sind verschiedene Ereignisse. Eine durch bestimmungsgemäße Ingebrauchnahme verursachte Verschlechterung bleibt gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.346.2.1.3.intended-use-excluded",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "jedoch bleibt die durch die bestimmungsgemäße Ingebrauchnahme entstandene Verschlechterung außer Betracht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Change.base",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.intendedUseDoesNotBecomeAValueGround"
+          ],
+          "caseIds": [
+            "rse-intended-first-use",
+            "rse-deterioration"
+          ],
+          "premises": [
+            "Die Zweckgemäßheit der Ingebrauchnahme und ihre Kausalität für gerade die bezeichnete Verschlechterung werden rechtlich bestätigt vorgegeben. Andere Wertersatzgründe bleiben sachlich getrennt."
+          ]
+        },
+        {
+          "id": "bgb.346.2.2.agreed-consideration-basis",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist im Vertrag eine Gegenleistung bestimmt, ist sie bei der Berechnung des Wertersatzes zugrunde zu legen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.valuationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.considerationAndProvedLowerLoanValueAreDistinct"
+          ],
+          "caseIds": [
+            "rse-deterioration",
+            "rse-lower-loan-value",
+            "rse-lower-loan-value-open",
+            "rse-loan-counteramount"
+          ],
+          "premises": [
+            "Rechtlich vereinbarte Gegenleistung für diesen Anspruchsteil wird als Berechnungsbasis übernommen. Die Zuteilung bei aufgeteilten Gegenleistungen oder unbeziffertem Sachwert ist eine eigenständige Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.346.2.2.proved-lower-loan-use",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist Wertersatz für den Gebrauchsvorteil eines Darlehens zu leisten, kann nachgewiesen werden, dass der Wert des Gebrauchsvorteils niedriger war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.valuationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.considerationAndProvedLowerLoanValueAreDistinct"
+          ],
+          "caseIds": [
+            "rse-lower-loan-value",
+            "rse-lower-loan-value-open",
+            "rse-loan-counteramount"
+          ],
+          "premises": [
+            "Der Gebrauchsvorteil gerade eines tatsächlich genutzten Darlehens, ein rechtlich bestätigter Nachweis und sein bezifferter niedrigerer Wert werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.346.3.1.1.defect-first-apparent-during-alteration",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn sich der zum Rücktritt berechtigende Mangel erst während der Verarbeitung oder Umgestaltung des Gegenstandes gezeigt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Change.exception1",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.eachValueExceptionKeepsItsOwnScope"
+          ],
+          "caseIds": [
+            "rse-late-defect",
+            "rse-defect-before-processing",
+            "rse-defect-with-independent-charge"
+          ],
+          "premises": [
+            "Derselbe den Rücktritt tragende Mangel muss sich erstmals während der sachlich und zeitlich bezeichneten Verarbeitung oder Umgestaltung gezeigt haben. Eine davon unabhängige Veräußerung oder Belastung bleibt separat prüfbar."
+          ]
+        },
+        {
+          "id": "bgb.346.3.1.2.creditor-responsibility-or-same-loss",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "soweit der Gläubiger die Verschlechterung oder den Untergang zu vertreten hat oder der Schaden bei ihm gleichfalls eingetreten wäre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Change.exception2",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.baseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.eachValueExceptionKeepsItsOwnScope"
+          ],
+          "caseIds": [
+            "rse-creditor-responsibility",
+            "rse-identical-loss-with-creditor"
+          ],
+          "premises": [
+            "Verantwortlichkeit des Rückgewährgläubigers und hypothetischer Eintritt desselben Schadens bei ihm sind getrennt belegbare Alternativen. Bezug ist die konkrete Verschlechterung oder der konkrete Untergang."
+          ]
+        },
+        {
+          "id": "bgb.346.3.1.3.statutory-holder-own-care",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn im Falle eines gesetzlichen Rücktrittsrechts die Verschlechterung oder der Untergang beim Berechtigten eingetreten ist, obwohl dieser diejenige Sorgfalt beobachtet hat, die er in eigenen Angelegenheiten anzuwenden pflegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.Change.exception3",
+            "GermanLegalLean.BGB.RescissionEffects.OwnCare.met",
+            "GermanLegalLean.BGB.RescissionEffects.Slice.statutoryHolder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.eachValueExceptionKeepsItsOwnScope"
+          ],
+          "caseIds": [
+            "rse-statutory-own-care",
+            "rse-contractual-own-care",
+            "rse-statutory-gross-negligence"
+          ],
+          "premises": [
+            "Gesetzliches Rücktrittsrecht, Verlust beim davon Berechtigten, selbstübliche Sorgfalt und Fehlen grober Fahrlässigkeit werden getrennt erfüllt. Die Identität des Berechtigten ist von der Richtung der Rückgewährpflicht abhängig."
+          ]
+        },
+        {
+          "id": "bgb.346.3.2.remaining-enrichment",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine verbleibende Bereicherung ist herauszugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.valuationRules",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.exceptionAny",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.enrichmentDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.eachValueExceptionKeepsItsOwnScope"
+          ],
+          "caseIds": [
+            "rse-statutory-own-care",
+            "rse-remaining-enrichment-open"
+          ],
+          "premises": [
+            "Verbleibender Vorteil ist im selben von der Wertersatzpflicht befreiten Teil nachgewiesen und konkret bestimmt. Sein Umfang und der bereicherungsrechtliche Befund sind eigene Fallprämissen."
+          ]
+        },
+        {
+          "id": "bgb.346.4.1.damages-for-restitution-breach",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger kann wegen Verletzung einer Pflicht aus Absatz 1 nach Maßgabe der §§ 280 bis 283 Schadensersatz verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.returnBreachRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.damageLinkRequiresBreachOfTheActualPostWithdrawalDuty"
+          ],
+          "caseIds": [
+            "rse-return-duty-breach",
+            "rse-prewithdrawal-event",
+            "rse-foreign-breach-duty"
+          ],
+          "premises": [
+            "Vorhandener Prüfer für §§ 280 bis 283 wird nur mit der zugeordneten Rückgewähr- oder Herausgabepflicht aus § 346 Abs. 1 benutzt. Der wirksame Rücktritt, die Pflichtverletzung und der dadurch ausgelöste Schaden haben getrennte Zeitpunkte und Belege."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "347",
+      "xmlDocumentId": "BJNR001950896BJNE034002377",
+      "sha256": "0338abd0298e5f28841f7033cfb13e20ee6b37d3cdaafe6feb19e2c3e837fb38",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.347.1.1.omitted-realizable-uses",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zieht der Schuldner Nutzungen entgegen den Regeln einer ordnungsmäßigen Wirtschaft nicht, obwohl ihm das möglich gewesen wäre, so ist er dem Gläubiger zum Wertersatz verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.OmittedUseCase.settings",
+            "GermanLegalLean.BGB.RescissionEffects.OmittedUseCase.liability",
+            "GermanLegalLean.BGB.RescissionEffects.OmittedUseCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.omittedYieldUsesPossibilityAndTheSpecificStandardOfCare"
+          ],
+          "caseIds": [
+            "rse-omitted-realizable-use",
+            "rse-omitted-not-proved-obtainable",
+            "rse-omitted-contractual-own-care"
+          ],
+          "premises": [
+            "Gerade diese Nutzung ist nachweislich nicht gezogen worden, wäre tatsächlich erzielbar gewesen und nach ordnungsmäßiger Wirtschaft erforderlich. Sorgfaltsmaßstab und etwaige Privilegierung werden für diesen Schuldner getrennt bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.347.1.2.own-care-for-statutory-holder",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle eines gesetzlichen Rücktrittsrechts hat der Berechtigte hinsichtlich der Nutzungen nur für diejenige Sorgfalt einzustehen, die er in eigenen Angelegenheiten anzuwenden pflegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.OmittedUseCase.liability",
+            "GermanLegalLean.BGB.RescissionEffects.OwnCare.met",
+            "GermanLegalLean.BGB.RescissionEffects.Slice.statutoryHolder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.omittedYieldUsesPossibilityAndTheSpecificStandardOfCare"
+          ],
+          "caseIds": [
+            "rse-omitted-own-care",
+            "rse-omitted-own-care-gross",
+            "rse-omitted-contractual-own-care"
+          ],
+          "premises": [
+            "Die Sorgfalt in eigenen Angelegenheiten gilt hier für die konkrete Rolle des gesetzlichen Rücktrittsberechtigten. § 277 sperrt die Entlastung bei grober Fahrlässigkeit. Beide Einordnungen werden für denselben Vorgang rechtlich bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.347.2.1.necessary-expenses",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gibt der Schuldner den Gegenstand zurück, leistet er Wertersatz oder ist seine Wertersatzpflicht gemäß § 346 Abs. 3 Nr. 1 oder 2 ausgeschlossen, so sind ihm notwendige Verwendungen zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ExpenseCase.qualifies",
+            "GermanLegalLean.BGB.RescissionEffects.ExpenseCase.necessary",
+            "GermanLegalLean.BGB.RescissionEffects.Settlement.actual",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnCase.exception12"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.expensesNeedActualSettlementOrOneOfTwoListedExceptions"
+          ],
+          "caseIds": [
+            "rse-essential-after-return",
+            "rse-essential-after-value-paid",
+            "rse-essential-because-late-defect",
+            "rse-essential-because-creditor",
+            "rse-essential-no-settlement-or-exception",
+            "rse-essential-no-third-exception"
+          ],
+          "premises": [
+            "Aufwendung und Notwendigkeit sind sachlich bezeugt. Tatsächliche Rückgabe, tatsächliche Wertersatzleistung und Ausschluss der Wertersatzpflicht nach Nr. 1 oder 2 sind eigenständige Alternativen. Die Nr. 3 trägt für sich diesen Ersatzweg nicht."
+          ]
+        },
+        {
+          "id": "bgb.347.2.2.other-enriching-expenditure",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Andere Aufwendungen sind zu ersetzen, soweit der Gläubiger durch diese bereichert wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ExpenseCase.other",
+            "GermanLegalLean.BGB.RescissionEffects.ExpenseCase.rules",
+            "GermanLegalLean.BGB.RescissionEffects.cappedExpense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.expensesNeedActualSettlementOrOneOfTwoListedExceptions",
+            "GermanLegalLean.BGB.RescissionEffects.cappedExpenseWithinBothAmounts"
+          ],
+          "caseIds": [
+            "rse-other-expenditure-quantified",
+            "rse-other-expenditure-no-enrichment"
+          ],
+          "premises": [
+            "Andere Aufwendungen knüpfen an denselben Rückgewährzusammenhang an. Kausal zurechenbare Bereicherung des konkreten Rückgewährgläubigers bestimmt die Ersatzgrenze. Höhe und positive Beträge werden getrennt bestätigt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "348",
+      "xmlDocumentId": "BJNR001950896BJNE034102377",
+      "sha256": "914f5c02744e74d7dcc526794c511783cf193fe10412876145ca37fd6dc4b8ec",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.348.1.concurrent-return",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die sich aus dem Rücktritt ergebenden Verpflichtungen der Parteien sind Zug um Zug zu erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ReciprocalPair.concurrency",
+            "GermanLegalLean.BGB.RescissionEffects.ReciprocalPair.rules",
+            "GermanLegalLean.BGB.RescissionEffects.ReturnDuty.owed",
+            "GermanLegalLean.BGB.RescissionEffects.ReciprocalPair.discharged"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.concurrentDutiesDoNotCreateEnforcementOrSubstituteForeignObligations",
+            "GermanLegalLean.BGB.RescissionEffects.Examples.matchedCompleteSettlementBarsTheClaimedConcurrentDuty"
+          ],
+          "caseIds": [
+            "rse-reciprocal",
+            "rse-only-one-received",
+            "rse-procedural-defense",
+            "rse-already-returned-same-duty",
+            "rse-returned-remainder-still-value",
+            "rse-remaining-enrichment-paired"
+          ],
+          "premises": [
+            "Zwei tatsächlich gestützte, noch offene Pflichten stehen im selben Rückgewährverhältnis in gegensätzlichen Richtungen. Der rechtliche Gegenleistungsbezug ist im bezeichneten Teil bezeugt. Tatsächlich vollständige Tilgung derselben Pflicht wird gegenseitig abgeglichen. Die Anordnung ist eine Rechtsfolge und bewirkt keine Leistung."
+          ]
+        },
+        {
+          "id": "bgb.348.2.corresponding-320-322",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der §§ 320, 322 finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RescissionEffects.ReciprocalPair.correspondingRules",
+            "GermanLegalLean.BGB.RescissionEffects.ReciprocalPair.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RescissionEffects.Examples.concurrentDutiesDoNotCreateEnforcementOrSubstituteForeignObligations"
+          ],
+          "caseIds": [
+            "rse-reciprocal",
+            "rse-procedural-defense",
+            "rse-foreign-counterclaim"
+          ],
+          "premises": [
+            "Der bestehende § 320- und § 322-Prüfer wird mit identifizierten Rückgewährpflichten, demselben Anspruchszeitraum und passenden Prozessdaten aufgerufen. Ausgewertete Einrede, gerichtliche Folge und Vollstreckung bleiben verschiedene Fragen. Für Verbrauchsgüterkäufe kann § 475 Abs. 7 Satz 2 eine eigene Beweisanordnung für die Rücksendung tragen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die zeitliche Anwendbarkeit der ausgewerteten Anschlussnormen bleibt im konkreten Rückgewährverhältnis gesondert zu beurteilen.",
+      "promulgationEvidence": "Die bytegleiche nichtamtliche Konsolidierung und die untersuchten BGB-Verkündungsnachweise stehen im Hauptquellenmanifest. Die historische Einzelgeltung sämtlicher Anschlussnormen wurde nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "277",
+          "xmlDocumentId": "BJNR001950896BJNE027002377",
+          "sha256": "26271c6df03049b4a389a8c6d5c0f85b4a54079d32f8026c2e1a9814bb5303b5",
+          "pinpoint": "Keine Befreiung von grober Fahrlässigkeit bei Sorgfalt in eigenen Angelegenheiten",
+          "excerpts": [
+            "ist von der Haftung wegen grober Fahrlässigkeit nicht befreit."
+          ],
+          "usedBy": [
+            "bgb.346.3.1.3.statutory-holder-own-care",
+            "bgb.347.1.2.own-care-for-statutory-holder"
+          ]
+        },
+        {
+          "paragraph": "280",
+          "xmlDocumentId": "BJNR001950896BJNE027302377",
+          "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+          "pinpoint": "Allgemeine Vertragsverletzung und eigenständige Voraussetzungen für Verzögerungsschadensersatz und Ersatz statt der Leistung",
+          "excerpts": [
+            "unter der zusätzlichen Voraussetzung des § 286",
+            "unter den zusätzlichen Voraussetzungen des § 281, des § 282 oder des § 283 verlangen"
+          ],
+          "usedBy": [
+            "bgb.346.4.1.damages-for-restitution-breach"
+          ]
+        },
+        {
+          "paragraph": "281",
+          "xmlDocumentId": "BJNR001950896BJNE027402377",
+          "sha256": "b1c60c5791e6a812e29b8d4fe2640219564da65dcb3b9ea3f005d27716ec2445",
+          "pinpoint": "Schadensersatz statt der Leistung wegen nicht oder nicht gehöriger Erfüllung",
+          "excerpts": [
+            "eine angemessene Frist zur Leistung oder Nacherfüllung bestimmt hat"
+          ],
+          "usedBy": [
+            "bgb.346.4.1.damages-for-restitution-breach"
+          ]
+        },
+        {
+          "paragraph": "282",
+          "xmlDocumentId": "BJNR001950896BJNE027502377",
+          "sha256": "7ceda9bdcd0798913baf0f204350c7a837aa572b1d6f27ae25bb03f2fbdfcf98",
+          "pinpoint": "Schadensersatz statt der Leistung wegen Schutzpflichtverletzung",
+          "excerpts": [
+            "wenn ihm die Leistung durch den Schuldner nicht mehr zuzumuten ist"
+          ],
+          "usedBy": [
+            "bgb.346.4.1.damages-for-restitution-breach"
+          ]
+        },
+        {
+          "paragraph": "283",
+          "xmlDocumentId": "BJNR001950896BJNE027602377",
+          "sha256": "6e75ff78eec7b3fe3f41140ee3d8e9cb47eb8d133cd6fa3f903e6152d5b5685c",
+          "pinpoint": "Schadensersatz statt der Leistung bei Ausschluss der Leistungspflicht",
+          "excerpts": [
+            "Braucht der Schuldner nach § 275 Abs. 1 bis 3 nicht zu leisten"
+          ],
+          "usedBy": [
+            "bgb.346.4.1.damages-for-restitution-breach"
+          ]
+        },
+        {
+          "paragraph": "320",
+          "xmlDocumentId": "BJNR001950896BJNE031302377",
+          "sha256": "d2dabc024053d8fe253f0177a91603d6e1a93d3d64ae5b7414f08414c4c7d853",
+          "pinpoint": "Abs. 1 und 2: Gegenleistungseinrede einschließlich Treu und Glauben bei Teilbewirkung",
+          "excerpts": [
+            "bis zur Bewirkung der Gegenleistung verweigern",
+            "gegen Treu und Glauben verstoßen würde"
+          ],
+          "usedBy": [
+            "bgb.348.2.corresponding-320-322"
+          ]
+        },
+        {
+          "paragraph": "322",
+          "xmlDocumentId": "BJNR001950896BJNE031502377",
+          "sha256": "c34bae34180a15977af51804762e5682394d5bfebf2c9d176e5d21fddd3d1900",
+          "pinpoint": "Verurteilung, Klage des Vorleistungspflichtigen und Vollstreckungsanschluss",
+          "excerpts": [
+            "zur Erfüllung Zug um Zug zu verurteilen ist.",
+            "Auf die Zwangsvollstreckung findet die Vorschrift des § 274 Abs. 2 Anwendung."
+          ],
+          "usedBy": [
+            "bgb.348.2.corresponding-320-322"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Tatsächliche Bewirkung der geschuldeten Leistung als eigenständige Erfüllungsvoraussetzung",
+          "excerpts": [
+            "wenn die geschuldete Leistung an den Gläubiger bewirkt wird."
+          ],
+          "usedBy": [
+            "bgb.347.2.1.necessary-expenses",
+            "bgb.348.1.concurrent-return"
+          ]
+        },
+        {
+          "paragraph": "441",
+          "xmlDocumentId": "BJNR001950896BJNE043402377",
+          "sha256": "de9338cdd4331ef5fc45760c545dc3e7e882d999baf7ce5bb35a2e07ecde3ae2",
+          "pinpoint": "Abs. 4: Mehrbetrag und entsprechende Rückgewähr- sowie Nutzungsfolge bei Minderung",
+          "excerpts": [
+            "§ 346 Abs. 1 und § 347 Abs. 1 finden entsprechende Anwendung."
+          ],
+          "usedBy": [
+            "bgb.346.1.1.return-received-performance",
+            "bgb.347.1.1.omitted-realizable-uses"
+          ]
+        },
+        {
+          "paragraph": "475",
+          "xmlDocumentId": "BJNR001950896BJNE276102360",
+          "sha256": "e3ddccb54b1190c811f415fac478333f13730a5b9b1c342fc17ab32e3e5907f2",
+          "pinpoint": "Abs. 7: Rückgabekosten und rechtlicher Rücksendungsnachweis im Verbrauchsgüterkauf",
+          "excerpts": [
+            "dass der Unternehmer die Kosten der Rückgabe der Ware trägt.",
+            "dass der Nachweis des Verbrauchers über die Rücksendung der Rückgewähr der Ware gleichsteht."
+          ],
+          "usedBy": [
+            "bgb.346.1.1.return-received-performance",
+            "bgb.348.2.corresponding-320-322"
+          ]
+        }
+      ]
+    }
+  ]
+}
