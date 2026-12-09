@@ -10,6 +10,14 @@ Rechtsprechung und Rechtsfortbildung erfordern eine eigene quellengebundene Eben
 
 Historische Einzelrecherche folgt dem Bedarf eines konkreten Fall- oder Änderungsvergleichs. Die archivierten Fassungen und Verkündungsnachweise bleiben dafür verfügbar. [Fassungsvergleich](fassungsvergleich.md)
 
+## Pilotprüfung für Rechtsverordnungen der Länder
+
+Der Pilot verbindet eine Rechtsverordnung eines Landes mit der konkreten gesetzlichen Ermächtigung. Er hält fest, wer die Verordnung erlassen durfte, welchen Inhalt, Zweck und Umfang die Ermächtigung vorgibt und welche Fassungen für den geprüften Sachverhalt gelten. Bei einer Ermächtigung durch Bundesgesetz gelten die Anforderungen des Art. 80 GG. Dazu gehören die Angabe der Rechtsgrundlage in der Verordnung und bei einer Weiterübertragung der Befugnis der dafür erforderliche Verordnungsakt. Beruht die Verordnung auf Landesrecht, bestimmen die einschlägige Landesverfassung und das Landesgesetz den Prüfmaßstab. Zuständigkeit, Erlassverfahren und höherrangiges Recht können weitere Fragen aufwerfen. [Art. 80 GG](https://www.gesetze-im-internet.de/gg/art_80.html)
+
+Die erste Prüfung untersucht einen einzelnen Regelzweig. Für jede daraus formal abgeleitete Pflicht wird geprüft, ob dieselbe Personengruppe, derselbe Sachverhalt und dieselbe Rechtsfolge von der ausgewiesenen Ermächtigung gedeckt sind. Lässt sich das nicht zeigen, liefert die Auswertung einen belegten Gegenfall oder weist aus, welche Voraussetzungen oder Beweise offenbleiben. Ein Gegenfall enthält die maßgeblichen Fassungen und die konkrete Regel, die über die modellierte Ermächtigung hinausreicht.
+
+In einem fiktiven Beispiel erlaubt das Gesetz Auflagen nur für gewerbliche Betriebe. Erfasst die Verordnung auch einen Verein ohne Gewerbebetrieb, kann Lean diesen Fall als Abweichung für die untersuchte Rechtsgrundlage prüfen. Eine weitere Ermächtigung oder eine anders begründete Auslegung wird mit eigenen Quellen bewertet. Nach dem Pilot lassen sich weitere Länder mit derselben Prüfsemantik aufnehmen, jeweils mit ihrem eigenen Zuständigkeits- und Geltungsbereich.
+
 ## Anstehende BGB-Anschlüsse
 
 - **Schuldrecht.** Die laufenden Pakete verbinden §§ 293–304 mit § 446 Satz 3 und bearbeiten kaufrechtliche Nacherfüllung, Minderung, Garantien und den Verbrauchsgüterkauf. Die Anschlussregeln zu digitalen Produkten unterscheiden mangelhafte Bereitstellung, Abwicklung und nachträgliche Produktänderung. [Gefahrübergang](../sources/packages/purchase-risk-and-costs.json) · [Digitale Mängelrechte](../sources/packages/digital-product-defect-remedies.json)
