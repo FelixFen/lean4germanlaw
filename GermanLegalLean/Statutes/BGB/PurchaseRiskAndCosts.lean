@@ -57,9 +57,11 @@ def BuyerDefault.qualification (d : BuyerDefault) (sale : Sale) : Guard := match
       .check "Annahmeverzug, Verkauf, Sache, Käufer, Verkäufer, Lieferung und Bezugspunkt sind eindeutig zugeordnet"
         (facts.key.obligation == sale.id && facts.key.subject == sale.thing && facts.key.debtor == sale.seller &&
           facts.key.creditor == sale.buyer && facts.key.item == delivery && !delivery.isEmpty &&
-          facts.time == d.event.happened.atTime && facts.asOf == sale.asOf),
+          facts.time == d.event.happened.atTime),
       .fact "Die konkret bezeichnete Leistung ist die Übergabe aus demselben Kauf" qualifies [buyerDefaultSource],
-      facts.entryGuard]
+      if facts.asOf ≤ sale.asOf then facts.entryGuard
+      else .fact "Die Annahmeverzugsakte wurde erst nach dem hier verwendeten Bewertungsstand beurteilt"
+        .unknown [buyerDefaultSource, CreditorDefault.entrySource]]
 
 inductive Carrier where
   | forwardingAgent | freightCarrier | designatedPersonOrInstitution | other | unknown | disputed
@@ -331,6 +333,11 @@ theorem creditorDefaultSuppliesTheMatchingPurchaseRiskEvent :
     (riskWithTender { exampleTender with key := { exampleTender.key with item := "Andere Leistung im selben Kauf" } }).transferTime = .known 27 ∧
     (riskWithTender exampleTender .unknown).transferTime = .unknown := by decide
 
+theorem earlierCreditorDefaultAssessmentKeepsItsHistoricalEffect :
+    (riskWithTender { exampleTender with asOf := 26 }).transferTime = .known 25 ∧
+    (riskWithTender { exampleTender with asOf := exampleSale.asOf + 1 }).transferTime = .unknown ∧
+    (riskWithTender { exampleTender with asOf := 24 }).transferTime = .known 27 := by decide
+
 theorem carrierAppointmentByConsumerAndAbsenceOfSellerNamingAreCumulative :
     ({ exampleRisk with setting := .consumerGoodsSale } : RiskCase).transferTime = .known 27 ∧
     ({ exampleRisk with setting := .consumerGoodsSale, dispatch := only { exampleDispatch with
@@ -399,6 +406,10 @@ def cases : List PackageCase := [
     (riskRules (riskWithTender { exampleTender with key := { exampleTender.key with item := "Andere Leistung im selben Kauf" } })),
   sample "derived-acceptance-default-ability-open" "Angebot t=25 und Auslieferung t=27 sind belegt. Leistungsfähigkeit t=25 ist offen."
     (riskRules (riskWithTender { exampleTender with ability := none })),
+  sample "derived-acceptance-default-reviewed-earlier" "Die Eintrittsakte t=25 ist bereits t=26 beurteilt. Der Kauf wird später bewertet."
+    (riskRules (riskWithTender { exampleTender with asOf := 26 })),
+  sample "derived-acceptance-default-reviewed-later" "Die zugeordnete Eintrittsakte wird erst nach dem betrachteten Bewertungsstand beurteilt."
+    (riskRules (riskWithTender { exampleTender with asOf := exampleSale.asOf + 1 })),
   sample "consumer-own-carrier" "Der Verbraucher hat den vorher vom Verkäufer nicht benannten Spediteur selbst beauftragt."
     (riskRules { exampleRisk with setting := .consumerGoodsSale }),
   sample "consumer-carrier-appointed-by-seller" "Bei diesem Verbrauchsgüterkauf beauftragt der Verkäufer die Beförderungsperson."

@@ -1,0 +1,902 @@
+{
+  "schemaVersion": 1,
+  "id": "debtor-default-effects",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.DebtorDefaultEffects",
+  "limits": [
+    "§ 286 wird für eine genau bezeichnete einzelne Schuld, ihre Beteiligten und den maßgeblichen Zeitpunkt übergeben und mit PerformanceBreach ausgewertet. Fehlende oder fremde Momentaufnahmen ersetzen keine Verneinung des Verzugs. § 287 prüft tatsächliche und hypothetische Schadensursachen als getrennte Belege.",
+    "Verbraucherstellung, Entgeltcharakter, Vollständigkeit der Beteiligten und die rechtliche Vorausvereinbarung sind Fallbelege. Der rechtlich festgestellte Zweifelsfall des § 288 Abs. 6 Satz 3 wird als eigener Beurteilungstatbestand verwendet. Offenheit der Akte bleibt erhalten.",
+    "Zinssatz als jährlicher Wert in Basispunkten für einen rechtlich zugeordneten Kalendertag. Synthetische Beträge im Fallkatalog sind keine Daten zum tatsächlich geltenden Basiszins. Keine tageweise Zinsberechnung, Halbjahresaggregation oder doppelte Verzinsung derselben Forderung.",
+    "§ 290 bestimmt Zinsgrundlage und Anfangszeit. Die Zinshöhe für diese eigenständige Ersatzschuld bleibt außerhalb dieses Prüfpfads. Hierfür kann der gesetzliche oder ein vorrangiger individuell bestimmter Satz gesondert geprüft werden.",
+    "Klageschriftzustellung, späterer Rechtsstreiteintritt und rechtliche Fortwirkung der Rechtshängigkeit werden aus dem bezeugten Prozessvorgang übernommen. Heilungs- und Rückwirkungsregeln einschließlich Klagerücknahme sind keine selbständigen prozessrechtlichen Ableitungen dieses Pakets.",
+    "§ 292 prüft die entsprechende Eigentümer-Besitzer-Haftung für den bezeichneten Schaden, gezogene oder schuldhaft unterbliebene Nutzungen und den Verwendungsersatz. Titel, Besitzgeschichte, Bewertung von Lasten im Sinne des § 995 und das Geschäftsführungsrecht bleiben für weitergehende Rechtsfragen eigenständige Prämissen. Das Paket berechnet keine Bereicherungs- oder Verwendungsersatzbeträge. Ein günstigerer Rechtsgrund wird nur im angegebenen Teilumfang berücksichtigt."
+  ],
+  "sections": [
+    {
+      "paragraph": "287",
+      "xmlDocumentId": "BJNR001950896BJNE028002377",
+      "sha256": "15e32d4c3f856f76149bba4e2cc253fa29705d0fd2bd273e54a35a08f6b72c88",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.287.1.all-negligence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner hat während des Verzugs jede Fahrlässigkeit zu vertreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.faultRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Claim.defaultAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.negligenceUsesTheSameTimeAndDuty"
+          ],
+          "caseIds": [
+            "dde-fault-negligence",
+            "dde-fault-before-default",
+            "dde-fault-other-claim"
+          ],
+          "premises": [
+            "Die § 286-Akte betrifft dieselbe Schuld, dieselben Parteien und genau den Zeitpunkt des Verhaltens. Fahrlässigkeit wird rechtlich bestimmt vorgegeben."
+          ]
+        },
+        {
+          "id": "bgb.287.2.fortuity",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er haftet wegen der Leistung auch für Zufall",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.faultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.fortuityDependsOnTheActualCounterfactual"
+          ],
+          "caseIds": [
+            "dde-fortuity",
+            "dde-fortuity-same-loss",
+            "dde-fortuity-open"
+          ],
+          "premises": [
+            "Zufall, Leistungsbezug und kausaler Schaden sind festgestellt. Der Eintritt des Zufalls fällt in den konkreten Schuldnerverzug."
+          ]
+        },
+        {
+          "id": "bgb.287.2.same-loss-with-timely-performance",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "es sei denn, dass der Schaden auch bei rechtzeitiger Leistung eingetreten sein würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.faultRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.fortuityDependsOnTheActualCounterfactual"
+          ],
+          "caseIds": [
+            "dde-fortuity",
+            "dde-fortuity-same-loss",
+            "dde-fortuity-open"
+          ],
+          "premises": [
+            "Die kontrafaktische Frage betrifft gerade denselben Schaden. Fehlende Feststellung zum hypothetischen Ablauf lässt die Ausnahme und die davon abhängige Haftung offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "288",
+      "xmlDocumentId": "BJNR001950896BJNE028104360",
+      "sha256": "53489d46087d4f125f2e774ade029dd195987854bfeda481ed6cdefaf0cb52c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.288.1.1.interest-during-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Geldschuld ist während des Verzugs zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Claim.defaultAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.marginsDependOnRemunerationAndAllParties"
+          ],
+          "caseIds": [
+            "dde-interest-business",
+            "dde-interest-consumer-creditor",
+            "dde-interest-participant-open",
+            "dde-interest-on-interest"
+          ],
+          "premises": [
+            "Der § 286-Befund gilt für die konkrete Geldschuld am ausgewerteten Stichtag. Beteiligtenstatus und Art der Forderung betreffen den gesonderten Bemessungszweig."
+          ]
+        },
+        {
+          "id": "bgb.288.1.2.five-point-rate",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Verzugszinssatz beträgt für das Jahr fünf Prozentpunkte über dem Basiszinssatz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.BasisReview.value"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.basisRequiresTheMatchingPeriodAndNoDisagreement"
+          ],
+          "caseIds": [
+            "dde-interest-consumer-creditor",
+            "dde-interest-not-remuneration",
+            "dde-interest-participant-open"
+          ],
+          "premises": [
+            "Basismarge als genauer gesetzlicher Zuschlag ohne belegte Spezialvoraussetzungen des Absatzes 2. Die exakte Marge bleibt offen, wenn Absatz 2 mangels Aufklärung weiterhin möglich ist. Der dynamische Basiszins wird für das rechtlich zugeordnete Halbjahr ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.288.2.1.nine-point-rate",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Rechtsgeschäften, an denen ein Verbraucher nicht beteiligt ist, beträgt der Zinssatz für Entgeltforderungen neun Prozentpunkte über dem Basiszinssatz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Claim.specialMargin",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.marginsDependOnRemunerationAndAllParties"
+          ],
+          "caseIds": [
+            "dde-interest-business",
+            "dde-interest-not-remuneration",
+            "dde-interest-participant-open",
+            "dde-process-later-due"
+          ],
+          "premises": [
+            "Entgeltcharakter, Rechtsgeschäft, Verbraucherstatus sämtlicher Beteiligter und Vollständigkeit des Parteienkreises werden getrennt geprüft. Kenntnis des Basiszinssatzes ist nur für die Bezifferung erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.288.3.1.higher-rate",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger kann aus einem anderen Rechtsgrund höhere Zinsen verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.higherInterestAndFurtherDamageHaveIndependentRequirements"
+          ],
+          "caseIds": [
+            "dde-interest-higher",
+            "dde-interest-higher-counter"
+          ],
+          "premises": [
+            "Ein konkret zugeordneter eigener Rechtsgrund und ein belastbarer Vergleich mit dem einschlägigen gesetzlichen Satz werden benötigt. Doppelte Verzinsung desselben Betrags wird nicht aggregiert."
+          ]
+        },
+        {
+          "id": "bgb.288.4.1.additional-default-loss",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.higherInterestAndFurtherDamageHaveIndependentRequirements"
+          ],
+          "caseIds": [
+            "dde-interest-other-damage"
+          ],
+          "premises": [
+            "Für den weiteren Schaden werden die zugeordnete Verzugsakte zur Schadenszeit, die bestätigte Kausalität und eigene Ersatzvoraussetzungen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.288.5.1.flat-recovery-costs",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger einer Entgeltforderung hat bei Verzug des Schuldners, wenn dieser kein Verbraucher ist, außerdem einen Anspruch auf Zahlung einer Pauschale in Höhe von 40 Euro.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.flatRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.recoveryFlatCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.recoveryFlatKeepsPartiesInstalmentsAndCostsSeparate"
+          ],
+          "caseIds": [
+            "dde-flat-instalment",
+            "dde-flat-consumer-debtor"
+          ],
+          "premises": [
+            "Die Entgeltforderung ist im bezeichneten Zeitpunkt im Schuldnerverzug. Der Schuldner ist dabei kein Verbraucher. Die Verbraucherstellung des Gläubigers sperrt die Pauschale nicht."
+          ]
+        },
+        {
+          "id": "bgb.288.5.2.interim-instalments",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch, wenn es sich bei der Entgeltforderung um eine Abschlagszahlung oder sonstige Ratenzahlung handelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.flatRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.PaymentSchedule.interim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.recoveryFlatKeepsPartiesInstalmentsAndCostsSeparate"
+          ],
+          "caseIds": [
+            "dde-flat-instalment"
+          ],
+          "premises": [
+            "Der Regelzweig unterscheidet rechtlich bestimmte Abschlags- und sonstige Ratenzahlungen von der Gesamtzahlung. Eine Aufteilung mehrerer Forderungen oder selbständige Mehrfachberechnung erfolgt nicht."
+          ]
+        },
+        {
+          "id": "bgb.288.5.3.offset-recovery-cost-damages",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Pauschale nach Satz 1 ist auf einen geschuldeten Schadensersatz anzurechnen, soweit der Schaden in Kosten der Rechtsverfolgung begründet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.flatRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.effectiveCreditCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.recoveryFlatKeepsPartiesInstalmentsAndCostsSeparate",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.creditDoesNotExceedFlatOrCost"
+          ],
+          "caseIds": [
+            "dde-flat-instalment",
+            "dde-flat-offset-different-loss"
+          ],
+          "premises": [
+            "Der erstattungsfähige Rechtsverfolgungskostenanteil der geschuldeten Schadensposition muss positiv und beziffert sein. Die Anrechnung ist von beiden Beträgen begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.288.6.1.advance-interest-exclusion",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine im Voraus getroffene Vereinbarung, die den Anspruch des Gläubigers einer Entgeltforderung auf Verzugszinsen ausschließt, ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.agreementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.advanceAgreementUsesItsOperationAndEstablishedDoubt"
+          ],
+          "caseIds": [
+            "dde-clause-excludes-interest",
+            "dde-clause-future-payment",
+            "dde-clause-limits-interest",
+            "dde-clause-consumer-debtor"
+          ],
+          "premises": [
+            "Konkret vereinbarte Klausel für eine bezeichnete Entgeltforderung, vollständiger Zinsausschluss und rechtlich beurteilte Vorausvereinbarung. Der Zeitpunkt der Entstehung der Entgeltforderung entscheidet nicht über deren im Voraus vereinbarten Schutz."
+          ]
+        },
+        {
+          "id": "bgb.288.6.2.grossly-unfair-limits",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt für eine Vereinbarung, die diesen Anspruch beschränkt oder den Anspruch des Gläubigers einer Entgeltforderung auf die Pauschale nach Absatz 5 oder auf Ersatz des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ausschließt oder beschränkt, wenn sie im Hinblick auf die Belange des Gläubigers grob unbillig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.agreementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.advanceAgreementUsesItsOperationAndEstablishedDoubt"
+          ],
+          "caseIds": [
+            "dde-clause-limits-interest",
+            "dde-clause-excludes-flat",
+            "dde-clause-doubt-unresolved"
+          ],
+          "premises": [
+            "Eine Beschränkung der Verzugszinsen oder ein Ausschluss oder eine Beschränkung der Pauschale oder der Rechtsverfolgungskosten fällt insoweit unter Satz 2. Die grobe Unbilligkeit wird grundsätzlich im Einzelfall beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.288.6.3.exclusions-presumed-unfair",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung über den Ausschluss der Pauschale nach Absatz 5 oder des Ersatzes des Schadens, der in Kosten der Rechtsverfolgung begründet ist, ist im Zweifel als grob unbillig anzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.agreementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.advanceAgreementUsesItsOperationAndEstablishedDoubt"
+          ],
+          "caseIds": [
+            "dde-clause-excludes-flat",
+            "dde-clause-doubt-unresolved"
+          ],
+          "premises": [
+            "Rechtlich einschlägiger Zweifel ist im Modell ein positiv belegter Beurteilungstatbestand. Ein widerlegter Befund oder eine bloße Aktenlücke ersetzt ihn nicht."
+          ]
+        },
+        {
+          "id": "bgb.288.6.4.consumer-debtor-exception",
+          "absatz": "6",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 bis 3 sind nicht anzuwenden, wenn sich der Anspruch gegen einen Verbraucher richtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.agreementRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Claim.debtorIsNotConsumer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.advanceAgreementUsesItsOperationAndEstablishedDoubt"
+          ],
+          "caseIds": [
+            "dde-clause-consumer-debtor",
+            "dde-clause-excludes-interest"
+          ],
+          "premises": [
+            "Maßgeblich ist die Verbraucherstellung des konkret in Anspruch genommenen Schuldners. Andere Unwirksamkeitsgründe der Klausel bleiben eigenständige Prüfungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "289",
+      "xmlDocumentId": "BJNR001950896BJNE028202377",
+      "sha256": "d42e2dd0ce1a12cc05cac70deb4d1a4c9cb7968ab1e50c5892a5ddc63665476d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.289.1.no-interest-on-interest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von Zinsen sind Verzugszinsen nicht zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.noInterestOnInterestDoesNotRemoveOtherLoss"
+          ],
+          "caseIds": [
+            "dde-interest-on-interest"
+          ],
+          "premises": [
+            "Die konkret bezeichnete Geldschuld besteht selbst in Zinsen. Für Prozesszinsen folgt die entsprechende Anwendung aus § 291 Satz 2."
+          ]
+        },
+        {
+          "id": "bgb.289.2.delay-loss-remains",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Recht des Gläubigers auf Ersatz des durch den Verzug entstehenden Schadens bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.defaultInterestRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.noInterestOnInterestDoesNotRemoveOtherLoss"
+          ],
+          "caseIds": [
+            "dde-interest-on-interest"
+          ],
+          "premises": [
+            "Zinseszinsen und ein konkret begründeter kausaler Verzögerungsschaden werden getrennt geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "290",
+      "xmlDocumentId": "BJNR001950896BJNE028302377",
+      "sha256": "af1c794ea3102b11b5ac3f8fb133a22d36753a48695cacca501ed6d79abbc9cf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.290.1.full-value-interest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Schuldner zum Ersatz des Wertes eines Gegenstands verpflichtet, der während des Verzugs untergegangen ist oder aus einem während des Verzugs eingetretenen Grund nicht herausgegeben werden kann, so kann der Gläubiger Zinsen des zu ersetzenden Betrags von dem Zeitpunkt an verlangen, welcher der Bestimmung des Wertes zugrunde gelegt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.valuationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.valuationStartIsTheValueBasis"
+          ],
+          "caseIds": [
+            "dde-value-destruction",
+            "dde-value-impossibility",
+            "dde-value-date-unknown"
+          ],
+          "premises": [
+            "Eine zugeordnete § 286-Akte belegt Verzug zum Untergang oder zum Eintritt des Grundes. Wertersatzpflicht und der maßgebende Wertermittlungsstichtag werden getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.290.2.diminished-value-interest",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn der Schuldner zum Ersatz der Minderung des Wertes eines während des Verzugs verschlechterten Gegenstands verpflichtet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.valuationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.valuationStartIsTheValueBasis"
+          ],
+          "caseIds": [
+            "dde-value-deterioration"
+          ],
+          "premises": [
+            "Der Schuldner schuldet den Ersatz der Wertminderung. Zeitpunkt der Verschlechterung während des Verzugs und der rechtlich festgelegte maßgebliche Bewertungsstichtag können auseinanderfallen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "291",
+      "xmlDocumentId": "BJNR001950896BJNE028402377",
+      "sha256": "e8cc65fa1d5a52e0d782d9480e24bfa7cd4b95326b91b3b418eea2f5107e317b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.291.1.money-pendency-interest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Geldschuld hat der Schuldner von dem Eintritt der Rechtshängigkeit an zu verzinsen, auch wenn er nicht im Verzug ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Proceeding.anchor",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.InterestFacts.processStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.processInterestUsesTheLaterLegalAnchor"
+          ],
+          "caseIds": [
+            "dde-process-early-due",
+            "dde-process-later-due",
+            "dde-process-filing-only",
+            "dde-process-other-claim",
+            "dde-process-other-claim-open"
+          ],
+          "premises": [
+            "Rechtshängigkeit und ihre maßgebliche Fortwirkung sind für die gerichtlich verfolgte konkrete Forderung bezeugt. Das Modell benötigt hierfür keinen § 286-Befund."
+          ]
+        },
+        {
+          "id": "bgb.291.1.later-maturity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird die Schuld erst später fällig, so ist sie von der Fälligkeit an zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.InterestFacts.processStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.processInterestUsesTheLaterLegalAnchor"
+          ],
+          "caseIds": [
+            "dde-process-later-due",
+            "dde-process-early-due"
+          ],
+          "premises": [
+            "Die nach der Rechtshängigkeit liegende Fälligkeit wird als eigenes belegtes Ereignis beschrieben. Die spätere gesetzliche Anknüpfungszeit bestimmt den Beginn."
+          ]
+        },
+        {
+          "id": "bgb.291.2.corresponding-interest-rules",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 288 Abs. 1 Satz 2, Abs. 2, Abs. 3 und des § 289 Satz 1 finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.processInterestRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Claim.specialMargin",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.BasisReview.value"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.noInterestOnInterestDoesNotRemoveOtherLoss"
+          ],
+          "caseIds": [
+            "dde-process-later-due",
+            "dde-process-early-due",
+            "dde-interest-on-interest"
+          ],
+          "premises": [
+            "Entsprechende Zinshöhe, höherer eigenständiger Zinsgrund und Zinseszinsverbot werden bei Prozesszinsen geprüft. Die Rechtshängigkeit allein trägt keine Verzugspauschale."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "292",
+      "xmlDocumentId": "BJNR001950896BJNE028502377",
+      "sha256": "a332cb9b49def7a5e7608aa170141ce331b9b82a79f645239b83fdeea842fd38",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.292.1.1.specific-object-damages",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner einen bestimmten Gegenstand herauszugeben, so bestimmt sich von dem Eintritt der Rechtshängigkeit an der Anspruch des Gläubigers auf Schadensersatz wegen Verschlechterung, Untergangs oder einer aus einem anderen Grunde eintretenden Unmöglichkeit der Herausgabe nach den Vorschriften, welche für das Verhältnis zwischen dem Eigentümer und dem Besitzer von dem Eintritt der Rechtshängigkeit des Eigentumsanspruchs an gelten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.pendencyReturnRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Proceeding.require"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.returnDamagesKeepAnalogAndFavourableGroundsSeparate"
+          ],
+          "caseIds": [
+            "dde-return-damage",
+            "dde-return-default-better",
+            "dde-return-favourable-open"
+          ],
+          "premises": [
+            "Konkrete Herausgabepflicht, wirksame Rechtshängigkeit, vom Schuldner verschuldetes Ereignis und kausal verbundener ersatzfähiger Schaden müssen zusammenpassen. Die entsprechende Anwendung prüft § 989 ohne Fiktion eines Eigentumsanspruchs."
+          ]
+        },
+        {
+          "id": "bgb.292.1.1.creditor-favourable-rule",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht aus dem Schuldverhältnis oder dem Verzug des Schuldners sich zugunsten des Gläubigers ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.pendencyReturnRules",
+            "GermanLegalLean.BGB.DebtorDefaultEffects.FavorableGround.review"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.returnDamagesKeepAnalogAndFavourableGroundsSeparate"
+          ],
+          "caseIds": [
+            "dde-return-damage",
+            "dde-return-contract-better",
+            "dde-return-default-better",
+            "dde-return-favourable-open"
+          ],
+          "premises": [
+            "Der günstige andere Rechtsgrund und sein sachlicher Teilumfang sind rechtlich festgestellt. Der Schuldnerverzugszweig prüft zusätzlich dieselbe Schuld zum einschlägigen Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.292.2.1.uses",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt von dem Anspruch des Gläubigers auf Herausgabe oder Vergütung von Nutzungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.pendencyReturnRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.useAndExpenseHaveTheirOwnThresholds"
+          ],
+          "caseIds": [
+            "dde-return-drawn",
+            "dde-return-omitted"
+          ],
+          "premises": [
+            "Der entsprechende § 987 unterscheidet gezogene von schuldhaft unterbliebenen, nach ordnungsmäßiger Wirtschaft erzielbaren Nutzungen. Beide knüpfen an einen Vorgang nach Rechtshängigkeit an."
+          ]
+        },
+        {
+          "id": "bgb.292.2.1.expenses",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und von dem Anspruch des Schuldners auf Ersatz von Verwendungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.pendencyReturnRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtorDefaultEffects.Examples.useAndExpenseHaveTheirOwnThresholds"
+          ],
+          "caseIds": [
+            "dde-return-expense",
+            "dde-return-expense-nonnecessary",
+            "dde-return-expense-goa-open"
+          ],
+          "premises": [
+            "Die entsprechende Prüfung des § 994 Abs. 2 setzt eine notwendige Verwendung und den materiellen Anspruch nach GoA voraus. Für andere Verwendungen greift der bezeichnete zeitliche Ausschluss entsprechend § 996. Die GoA-Prüfung selbst bleibt eine rechtlich typisierte Fallprämisse."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "§§ 247 und 286 verwenden die selbständig formalisierten Normen in der gepinnten Fassung. Der gesetzliche Basiszinswert für ein konkretes Halbjahr ist ein eigener Beleg. Für die weiteren Anschlussnormen bleibt die fallbezogene Anwendbarkeit eine Prämisse.",
+      "promulgationEvidence": "Die bytegleiche nichtamtliche Konsolidierung und die untersuchten BGB-Verkündungsnachweise stehen im Hauptquellenmanifest. Die Einzelgeltung sämtlicher hier zugeordneten Anschlussnormen wurde nicht historisch ermittelt.",
+      "sections": [
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR001950896BJNE244602360",
+          "sha256": "37afe311d4eb7197120454f4f73600e85533e5ecf13123082ca734dc2fde30bc",
+          "pinpoint": "Verbraucherbegriff für das konkrete Rechtsgeschäft",
+          "excerpts": [
+            "Verbraucher ist jede natürliche Person, die ein Rechtsgeschäft zu Zwecken abschließt"
+          ],
+          "usedBy": [
+            "bgb.288.2.1.nine-point-rate",
+            "bgb.288.5.1.flat-recovery-costs",
+            "bgb.288.6.4.consumer-debtor-exception"
+          ]
+        },
+        {
+          "paragraph": "246",
+          "xmlDocumentId": "BJNR001950896BJNE023902377",
+          "sha256": "fcd93f8af8e592abf88659037e0e83ba4e4f8c09438da5b9c0a3363ef8041b10",
+          "pinpoint": "Subsidiärer gesetzlicher Zinssatz bei eigenständiger Zinsgrundlage",
+          "excerpts": [
+            "so sind vier vom Hundert für das Jahr zu entrichten, sofern nicht ein anderes bestimmt ist."
+          ],
+          "usedBy": [
+            "bgb.290.1.full-value-interest",
+            "bgb.290.2.diminished-value-interest"
+          ]
+        },
+        {
+          "paragraph": "247",
+          "xmlDocumentId": "BJNR001950896BJNE024003377",
+          "sha256": "86c74fedeeaae344118248d14f8f34502fa99e118fdfdc88f5a15b0e40e5e6b4",
+          "pinpoint": "Halbjahresfortschreibung, Bezugsgröße und amtliche Veröffentlichung",
+          "excerpts": [
+            "Er verändert sich zum 1. Januar und 1. Juli eines jeden Jahres",
+            "im Bundesanzeiger bekannt."
+          ],
+          "usedBy": [
+            "bgb.288.1.2.five-point-rate",
+            "bgb.288.2.1.nine-point-rate",
+            "bgb.291.2.corresponding-interest-rules"
+          ]
+        },
+        {
+          "paragraph": "286",
+          "xmlDocumentId": "BJNR001950896BJNE027903360",
+          "sha256": "7f24bfc003e5b694fafd8a89eea8d716958506363f71887217df8da64da195e6",
+          "pinpoint": "Wiederverwendete gesetzliche Verzugsprüfung im für die Folge maßgeblichen Zeitpunkt",
+          "excerpts": [
+            "so kommt er durch die Mahnung in Verzug.",
+            "solange die Leistung infolge eines Umstands unterbleibt, den er nicht zu vertreten hat."
+          ],
+          "usedBy": [
+            "bgb.287.1.all-negligence",
+            "bgb.287.2.fortuity",
+            "bgb.288.1.1.interest-during-default",
+            "bgb.288.5.1.flat-recovery-costs",
+            "bgb.289.2.delay-loss-remains",
+            "bgb.290.1.full-value-interest",
+            "bgb.290.2.diminished-value-interest",
+            "bgb.292.1.1.creditor-favourable-rule"
+          ]
+        },
+        {
+          "paragraph": "677",
+          "xmlDocumentId": "BJNR001950896BJNE070402377",
+          "sha256": "e59559530247d1f434f4fd89d5733d6ed74f803c54702d8a159a356ca22f8461",
+          "pinpoint": "Einordnung der Geschäftsführung als Führung eines Geschäfts für einen anderen",
+          "excerpts": [
+            "Wer ein Geschäft für einen anderen besorgt"
+          ],
+          "usedBy": [
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "683",
+          "xmlDocumentId": "BJNR001950896BJNE071002377",
+          "sha256": "198fc1eed9b0b67362cfccd2260a2674f834cd0198dfd91a28c19a9a92983ba9",
+          "pinpoint": "Ersatzanspruch für Aufwendungen bei relevanter Geschäftsführung",
+          "excerpts": [
+            "so kann der Geschäftsführer wie ein Beauftragter Ersatz seiner Aufwendungen verlangen."
+          ],
+          "usedBy": [
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "684",
+          "xmlDocumentId": "BJNR001950896BJNE071102377",
+          "sha256": "345ac13d11a027b5950d7a1800c528fbbbb64457ef582b90e126aaf83e9c37d4",
+          "pinpoint": "Hilfswege bei fehlenden Voraussetzungen des § 683 und bei nachträglicher Genehmigung",
+          "excerpts": [
+            "Liegen die Voraussetzungen des § 683 nicht vor",
+            "Genehmigt der Geschäftsherr die Geschäftsführung"
+          ],
+          "usedBy": [
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "987",
+          "xmlDocumentId": "BJNR001950896BJNE101902377",
+          "sha256": "2c6b16e586c4ae400fc4787601cbb43ce94b970ddc006455db93c3edcdb8b173",
+          "pinpoint": "Abs. 1 und 2: gezogene und schuldhaft nicht gezogene Nutzungen nach Rechtshängigkeit",
+          "excerpts": [
+            "die er nach dem Eintritt der Rechtshängigkeit zieht",
+            "soweit ihm ein Verschulden zur Last fällt."
+          ],
+          "usedBy": [
+            "bgb.292.2.1.uses"
+          ]
+        },
+        {
+          "paragraph": "989",
+          "xmlDocumentId": "BJNR001950896BJNE102102377",
+          "sha256": "82a983f449cb733184fc954ca4a8828aae0bbab8584ce17e72580f8a4855387f",
+          "pinpoint": "Schadensersatz für verschuldete Leistungshindernisse ab Rechtshängigkeit",
+          "excerpts": [
+            "infolge seines Verschuldens die Sache verschlechtert wird, untergeht"
+          ],
+          "usedBy": [
+            "bgb.292.1.1.specific-object-damages"
+          ]
+        },
+        {
+          "paragraph": "994",
+          "xmlDocumentId": "BJNR001950896BJNE102602377",
+          "sha256": "5a41ea5b840a011f3f2cf5a09c0c6b6ca7f30cf1533d3d8d361dcf1e19d62cd0",
+          "pinpoint": "Abs. 2: Notwendige Verwendungen nach Rechtshängigkeit, Verweis auf die GoA",
+          "excerpts": [
+            "so bestimmt sich die Ersatzpflicht des Eigentümers nach den Vorschriften über die Geschäftsführung ohne Auftrag."
+          ],
+          "usedBy": [
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "995",
+          "xmlDocumentId": "BJNR001950896BJNE102702377",
+          "sha256": "bf3127aa6ba5ff11108b7684a71d734807d6f4aae983187eb153abbee47e8aee",
+          "pinpoint": "Aufwendungen für Lasten als notwendige Verwendungen mit eigener Abgrenzung",
+          "excerpts": [
+            "Zu den notwendigen Verwendungen im Sinne des § 994 gehören auch die Aufwendungen"
+          ],
+          "usedBy": [
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "996",
+          "xmlDocumentId": "BJNR001950896BJNE102802377",
+          "sha256": "6bacd70b99e78825fc30c98f349f1136d2c046087f224e323fb5f238aed0bc3f",
+          "pinpoint": "Ausschluss nicht notwendiger Verwendungen ab Rechtshängigkeit",
+          "excerpts": [
+            "als sie vor dem Eintritt der Rechtshängigkeit"
+          ],
+          "usedBy": [
+            "bgb.292.2.1.expenses"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die konkrete zeitliche Anwendbarkeit der ausgewerteten Prozessregeln ist eine externe Fallprämisse.",
+      "promulgationEvidence": "Der Anbieter nennt die Bekanntmachung vom 5.12.2005 in BGBl. I S. 3202 und Art. 3 des Gesetzes vom 20.5.2026 in BGBl. 2026 I Nr. 152. Einzelverkündung und Geltungszeitraum der verwendeten Vorschriften wurden noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "253",
+          "xmlDocumentId": "BJNR005330950BJNE030005125",
+          "sha256": "e2dd50a5baca5a4991135cdcd75f55e269c44b76d9ae4472824364728ab5db79",
+          "pinpoint": "Abs. 1 und Abs. 2 Nr. 2: Zustellung der Klageschrift und Bezeichnung des erhobenen Anspruchs",
+          "excerpts": [
+            "Die Erhebung der Klage erfolgt durch Zustellung eines Schriftsatzes (Klageschrift).",
+            "die bestimmte Angabe des Gegenstandes und des Grundes des erhobenen Anspruchs"
+          ],
+          "usedBy": [
+            "bgb.291.1.money-pendency-interest",
+            "bgb.291.1.later-maturity",
+            "bgb.292.1.1.specific-object-damages",
+            "bgb.292.2.1.uses",
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "261",
+          "xmlDocumentId": "BJNR005330950BJNE030803301",
+          "sha256": "65655127dc100339c61e55e2eeaf840c98ed8bd630249bd56f97f7eb29e80ddd",
+          "pinpoint": "Abs. 1 und 2: Eintritt der Rechtshängigkeit und später erhobener Anspruch",
+          "excerpts": [
+            "Durch die Erhebung der Klage wird die Rechtshängigkeit der Streitsache begründet.",
+            "in dem der Anspruch in der mündlichen Verhandlung geltend gemacht"
+          ],
+          "usedBy": [
+            "bgb.291.1.money-pendency-interest",
+            "bgb.291.1.later-maturity",
+            "bgb.292.1.1.specific-object-damages",
+            "bgb.292.2.1.uses",
+            "bgb.292.2.1.expenses"
+          ]
+        },
+        {
+          "paragraph": "269",
+          "xmlDocumentId": "BJNR005330950BJNE031905311",
+          "sha256": "ad5150c61f51c047022a663a3494060e21a84a3cbd4083b22a338ede6da6135d",
+          "pinpoint": "Abs. 3 Satz 1: Auswirkung rechtlich wirksamer Klagerücknahme",
+          "excerpts": [
+            "Wird die Klage zurückgenommen, so ist der Rechtsstreit als nicht anhängig geworden anzusehen"
+          ],
+          "usedBy": [
+            "bgb.291.1.money-pendency-interest",
+            "bgb.291.1.later-maturity",
+            "bgb.292.1.1.specific-object-damages",
+            "bgb.292.2.1.uses",
+            "bgb.292.2.1.expenses"
+          ]
+        }
+      ]
+    }
+  ]
+}
