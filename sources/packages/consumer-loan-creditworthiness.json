@@ -1,0 +1,617 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-creditworthiness",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanCreditworthiness",
+  "limits": [
+    "Der archivierte aktuelle Wortlaut und die Verkündung von Art. 1 Nr. 25 in BGBl. 2026 I Nr. 139 werden abgeglichen. Die Novelle ändert Abs. 1 und 2. § 505a erscheint in Art. 229 § 71 Abs. 2 nicht als vom Bestandsschutz ausgenommene Norm.",
+    "Rechtlich angemessene Datengrundlage, qualifizierte Einschätzung der Wahrscheinlichkeit und Zeitpunkt der Prüfung werden einzeln belegt. Die materiellen Eingaben nach § 505b und ggf. weiteren Vorgaben bleiben als eigene Prüffragen sichtbar. § 505 Abs. 4 Satz 2 wird direkt mit dem tatsächlichen Abschluss der zugeordneten Entgeltvereinbarung berücksichtigt.",
+    "Die Ablehnungsmitteilung und die gegebenenfalls erforderliche Verweisung sind selbständige Pflichten. Die Stelle muss unter das SchuBerDG fallen und für den jeweiligen Darlehensnehmer tatsächlich leicht zugänglich sein.",
+    "Wann eine Veränderung deutlich ist, ob ihre Beträge rechtlich vergleichbar sind und ob der Betrag ursprünglich tatsächlich einbezogen war, ist ein zugeordneter Rechtsbefund. Die gesonderte Ausnahme nach § 497a Abs. 3 bei allgemeinen Darlehen wird fallbezogen belegt, keine pauschale Befreiung.",
+    "Bei den qualifizierten Anschlussfällen werden ein erneuter bezeugter Prüfbedarf, die gegebenenfalls aktualisierte Prognose, positive Kenntnis dauerhafter Leistungsunfähigkeit und tatsächlicher späterer Vertragsschluss getrennt. Der Verweis auf § 505d entscheidet noch keine konkrete Rechtsfolge einschließlich der Gesamtwirksamkeit.",
+    "Das Ende der Frist für die aktualisierte Prüfung liegt spätestens beim konkreten Erhöhungsereignis; ob die Prüfung bei gleicher Marke bereits rechtzeitig vorlag, bleibt ausdrücklich zu belegen. Die Wiederholungsprüfung beim qualifizierten Anschluss berücksichtigt nur die diesem Neuabschluss zeitlich zugeordnete Erhöhung.",
+    "Der Entgeltanker des § 505 Abs. 4 Satz 2 ist im ausgeführten Pfad historisch an die bezeugte echte Entgeltabrede gebunden. Eine bevorstehende Entgeltvereinbarung ohne bereits abgeschlossenen Allgemein-Verbraucherdarlehensvertrag nach § 505 Abs. 1 bleibt eine separate prospektive Schnittstelle."
+  ],
+  "sections": [
+    {
+      "paragraph": "505a",
+      "xmlDocumentId": "BJNR001950896BJNE274902360",
+      "sha256": "7ed75173befd3b2a126979c10f4f093a83d6cbe41e27dac8f59320c6a0cb6a01",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber hat vor dem Abschluss eines Verbraucherdarlehensvertrags die Kreditwürdigkeit des Darlehensnehmers eingehend zu prüfen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.LoanCase.scope",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.LoanCase.operationalDeadline",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.LoanCase.ordinaryInitialScope",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.ReviewRecord.scope",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.ReviewRecord.timely",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.initialDutyRule",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.initialReviewRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.actualReviewTimeAndProbabilityAreNotAssumedFromClosing",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-EINGEHENDE-PRUEFUNG-VOR-VERTRAG",
+            "KW-PRUEFUNG-ERST-NACH-VERTRAG",
+            "KW-GLEICHE-ZEITMARKE-OHNE-REIHENFOLGENACHWEIS",
+            "KW-ABWEICHENDE-ENTGELTABREDE-TATSAECHLICHER-ZEITANKER",
+            "KW-ANSCHLUSSVERTRAG-GLEICHER-ZWECK-NEUES-KAPITAL",
+            "KW-VERTRAG-BESTAND-VOR-REFORM"
+          ],
+          "premises": [
+            "Aktueller einschlägiger Verbraucherdarlehensvertrag, angelegte oder tatsächlich bewirkte rechtliche Abschlussmarke und konkret bezeugte eingehende Prüfung. Bei § 505 Abs. 4 wird der früher liegende tatsächliche Abschluss der Entgeltabrede geprüft. Der qualifizierte Anschluss nach Absatz 3 wird als eigene Fallgruppe behandelt."
+          ]
+        },
+        {
+          "id": "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber darf den Verbraucherdarlehensvertrag nur abschließen, wenn aus der Kreditwürdigkeitsprüfung hervorgeht, dass es wahrscheinlich ist, dass der Darlehensnehmer seinen Verpflichtungen, die im Zusammenhang mit dem Darlehensvertrag stehen, vertragsgemäß nachkommen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.ReviewRecord.probable",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.LoanCase.ordinaryInitialScope",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.probabilityConditionRule",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.RenewalReview.satisfies",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.renewalPrognosisRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.actualReviewTimeAndProbabilityAreNotAssumedFromClosing",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-EINGEHENDE-PRUEFUNG-VOR-VERTRAG",
+            "KW-ERFUELLUNGSWAHRSCHEINLICHKEIT-OFFEN",
+            "KW-UNGUENSTIGE-PROGNOSE",
+            "KW-ERNEUTE-PRUEFUNG-IM-QUALIFIZIERTEN-ANSCHLUSS",
+            "KW-VERTRAG-BESTAND-VOR-REFORM"
+          ],
+          "premises": [
+            "Beobachtete rechtzeitige eingehende oder für den qualifizierten Anschluss aktualisierte Prüfung und rechtlich bezeugte positive Prognose für die konkreten Verpflichtungen. Eine bloß vorhandene Prüfung, fehlende Gegenbelege oder positive Sachverhaltsangaben setzen diese Prognose nicht automatisch."
+          ]
+        },
+        {
+          "id": "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wenn der Darlehensgeber entscheidet, den Darlehensvertrag nicht abzuschließen, muss er dies dem Darlehensnehmer unverzüglich mitteilen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.RefusalDecision.scope",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.RefusalNotice.satisfies",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.refusedNoticeDutyRule",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.refusedNoticeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.refusalNotificationAndAccessibleDebtCounsellingAreSeparate"
+          ],
+          "caseIds": [
+            "KW-ABLEHNUNG-MIT-SCHULDBERATUNG",
+            "KW-IMMOBILIAR-ABLEHNUNG-GESONDERT"
+          ],
+          "premises": [
+            "Tatsächliche Ablehnung des bezeichneten Darlehensvertrags, Empfang beim rechtlich maßgeblichen Adressaten und bezeugte Unverzüglichkeit. Tatsächlicher Vertragsschluss und spätere Änderung der Entscheidung werden anhand der gesicherten zeitlichen Bezüge getrennt."
+          ]
+        },
+        {
+          "id": "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "und ihn im Falle eines Allgemein-Verbraucherdarlehensvertrags gegebenenfalls an Schuldnerberatungsdienste nach dem Gesetz über den Zugang zu Schuldnerberatungsdiensten für Verbraucher verweisen, die für den Darlehensnehmer leicht zugänglich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.RefusalDecision.referralDue",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.AdviceReferral.satisfies",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.adviceDutyRule",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.adviceReferralRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.refusalNotificationAndAccessibleDebtCounsellingAreSeparate"
+          ],
+          "caseIds": [
+            "KW-ABLEHNUNG-MIT-SCHULDBERATUNG",
+            "KW-BERATUNG-NICHT-LEICHT-ZUGAENGLICH",
+            "KW-IMMOBILIAR-ABLEHNUNG-GESONDERT"
+          ],
+          "premises": [
+            "Bezeichnetes beabsichtigtes Allgemein-Verbraucherdarlehen, bezeugter rechtlich geeigneter Verweisungsanlass, konkrete zugängliche Stelle nach dem geltenden SchuBerDG und zugegangene Verweisung."
+          ]
+        },
+        {
+          "id": "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Wird der Nettodarlehensbetrag nach Abschluss des Darlehensvertrags deutlich erhöht, so ist die Kreditwürdigkeit auf aktualisierter Grundlage neu zu prüfen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.IncreaseRecord.scope",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.IncreaseRecord.significant",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.IncreasedContract.duty",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.UpdatedReview.satisfies",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.increaseDutyRule",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.updatedReviewRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.increasedContractAndMortgageOnlyExceptionHaveDistinctOperativeConditions"
+          ],
+          "caseIds": [
+            "KW-NETTODARLEHEN-DEUTLICH-ERHOEHT",
+            "KW-IMMOBILIAR-ERHOEHUNG-SCHON-UNTERSUCHT",
+            "KW-ALLGEMEIN-ERHOEHUNG-SCHON-UNTERSUCHT",
+            "KW-AKTUALISIERUNG-ERST-NACH-ERHOEHUNG"
+          ],
+          "premises": [
+            "Vergleichbare rechtlich feststehende Nettobeträge, bezeugte Deutlichkeit, Erhöhung nach dem Abschluss desselben Darlehens, ggf. § 497a Abs. 3, noch nicht einschlägig vorgeprüfte Erhöhung und aktualisierte rechtzeitige bezeugte Prüfung."
+          ]
+        },
+        {
+          "id": "bgb.505a.2.exception-for-mortgage-increase-already-reviewed",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "es sei denn, der Erhöhungsbetrag des Nettodarlehens wurde bei einem Immobiliar-Verbraucherdarlehensvertrag bereits in die ursprüngliche Kreditwürdigkeitsprüfung einbezogen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.IncreaseRecord.alreadyReviewed",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.IncreasedContract.duty",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.alreadyIncludedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.increasedContractAndMortgageOnlyExceptionHaveDistinctOperativeConditions"
+          ],
+          "caseIds": [
+            "KW-IMMOBILIAR-ERHOEHUNG-SCHON-UNTERSUCHT",
+            "KW-ALLGEMEIN-ERHOEHUNG-SCHON-UNTERSUCHT",
+            "KW-IMMOBILIAR-ANGEGEBENE-ERHOEHUNG-LIEGT-VOR-VERTRAG"
+          ],
+          "premises": [
+            "Rechtlich feststehendes Immobiliar-Verbraucherdarlehen und Aufnahme genau des konkret bezeichneten Erhöhungsbetrags in die ursprüngliche Kreditwürdigkeitsprüfung."
+          ]
+        },
+        {
+          "id": "bgb.505a.3.1.special-mortgage-renewal-only-reassess-under-subsection-2",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bedarf es einer erneuten Kreditwürdigkeitsprüfung nur unter den Voraussetzungen des Absatzes 2.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.base",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.qualified",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.reassessmentCondition",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.repeatRequired",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.renewalRepeatRule",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.renewalPrognosisRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-ANSCHLUSSVERTRAG-GLEICHER-ZWECK-NEUES-KAPITAL",
+            "KW-ANSCHLUSS-ZUR-ABWENDUNG-DER-VOLLSTRECKUNG",
+            "KW-ERNEUTE-PRUEFUNG-IM-QUALIFIZIERTEN-ANSCHLUSS",
+            "KW-ERNEUTE-PRUEFUNG-OBWOHL-ERFORDERLICH-AUSGEBLIEBEN",
+            "KW-SPAETERE-ERHOEHUNG-IST-KEIN-ANSCHLUSSANLASS"
+          ],
+          "premises": [
+            "Derselbe Darlehensgeber und Darlehensnehmer im bezeugt früheren und konkreten qualifizierten neuen Immobiliar-Verbraucherdarlehen. Ein erneuter Prüfbedarf setzt die in Absatz 2 bezeichnete höhere Nettosumme und keine einschlägige vorangegangene Prüfung voraus."
+          ]
+        },
+        {
+          "id": "bgb.505a.3.1.1.new-capital-right-for-same-purpose",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "im Anschluss an einen zwischen den Vertragsparteien abgeschlossenen Darlehensvertrag ein neues Kapitalnutzungsrecht zur Erreichung des von dem Darlehensnehmer mit dem vorangegangenen Darlehensvertrag verfolgten Zweckes einräumen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.samePurpose",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.samePurposeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-ANSCHLUSSVERTRAG-GLEICHER-ZWECK-NEUES-KAPITAL"
+          ],
+          "premises": [
+            "Bereits abgeschlossener früherer Vertrag derselben Parteien, rechtlich konkretes neues Kapitalnutzungsrecht und bezeugter weiterverfolgter Zweck dieses Darlehensnehmers."
+          ]
+        },
+        {
+          "id": "bgb.505a.3.1.2.avoid-default-termination-or-enforcement",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einen anderen Darlehensvertrag zwischen den Vertragsparteien zur Vermeidung von Kündigungen wegen Zahlungsverzugs des Darlehensnehmers oder zur Vermeidung von Zwangsvollstreckungsmaßnahmen gegen den Darlehensnehmer ersetzen oder ergänzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.avoidsDefaultOrEnforcement",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.avoidsDefaultRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-ANSCHLUSS-ZUR-ABWENDUNG-DER-VOLLSTRECKUNG"
+          ],
+          "premises": [
+            "Tatsächlich zugeordneter anderer Vertrag derselben Parteien und rechtlich bezeugte Ersetzung oder Ergänzung zur Vermeidung der genau einschlägigen Verzugs­kündigung oder Vollstreckung."
+          ]
+        },
+        {
+          "id": "bgb.505a.3.2.no-renewal-with-known-lasting-inability",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist danach keine Kreditwürdigkeitsprüfung erforderlich, darf der Darlehensgeber den neuen Immobiliar-Verbraucherdarlehensvertrag nicht abschließen, wenn ihm bereits bekannt ist, dass der Darlehensnehmer seinen Verpflichtungen, die im Zusammenhang mit diesem Darlehensvertrag stehen, dauerhaft nicht nachkommen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.InabilityKnowledge.bars",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.conclusionBarred",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.knownInabilityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-DAUERHAFTE-UNFAEHIGKEIT-BEREITS-BEKANNT",
+            "KW-KENNTNIS-ERST-NACH-ABSCHLUSS",
+            "KW-SPAETERE-ERHOEHUNG-IST-KEIN-ANSCHLUSSANLASS"
+          ],
+          "premises": [
+            "Qualifizierter Anschluss, bezeugt fehlende Pflicht zur erneuten Prüfung und beim maßgeblichen Zeitpunkt bereits bestehende Kenntnis gerade von dauerhafter Unfähigkeit zu vertragsgemäßer Erfüllung im neuen Darlehen."
+          ]
+        },
+        {
+          "id": "bgb.505a.3.3.apply-section-505d-correspondingly",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Bei Verstößen gilt § 505d entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.MortgageRenewal.correspondingRemedy",
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.remediesCorrespondenceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanCreditworthiness.Examples.renewalExcludesAutomaticReviewButRetainsSpecificProtectionAndCorrespondence"
+          ],
+          "caseIds": [
+            "KW-DAUERHAFTE-UNFAEHIGKEIT-BEREITS-BEKANNT",
+            "KW-ERNEUTE-PRUEFUNG-OBWOHL-ERFORDERLICH-AUSGEBLIEBEN"
+          ],
+          "premises": [
+            "Tatsächlicher Abschluss des konkret bezeichneten qualifizierten Anschlussdarlehens trotz bezeugter Verletzung eines einschlägigen gesetzlichen Gebots. Die materiellen Folgen nach § 505d bleiben als gesonderter Anschluss zu prüfen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gelesene Anschlussvorschriften und bezeugter Bezug des konkret geprüften Vertrags und Vorgangs.",
+      "promulgationEvidence": "Maßgebliche Verbraucherkreditnovelle BGBl. 2026 I Nr. 139. Eigenständige Einzelverkündungen älterer Anschlussvorschriften hier noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Tatsächlicher Zugang der konkret bezeugten Ablehnungsmitteilung",
+          "usedBy": [
+            "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Anwendungsbereich und konkrete Ausschlüsse nach Abs. 3 bis 5",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+            "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate",
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed",
+            "bgb.505a.3.1.special-mortgage-renewal-only-reassess-under-subsection-2",
+            "bgb.505a.3.1.1.new-capital-right-for-same-purpose",
+            "bgb.505a.3.1.2.avoid-default-termination-or-enforcement",
+            "bgb.505a.3.2.no-renewal-with-known-lasting-inability",
+            "bgb.505a.3.3.apply-section-505d-correspondingly"
+          ]
+        },
+        {
+          "paragraph": "497a",
+          "xmlDocumentId": "BJNR001950896BJNE293300360",
+          "sha256": "dfa570d4043b799c7a1741ef445c220ba98f5c60b545ac774ef831af9880589f",
+          "pinpoint": "Abs. 3, Ausnahme bei bezeugter Nachsichtsänderung des fortbestehenden Darlehens",
+          "usedBy": [
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Abs. 4 Satz 2, genau dieser tatsächlichen Entgeltabrede zugeordneter frühzeitiger Prüfzeitpunkt",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable"
+          ]
+        },
+        {
+          "paragraph": "505b",
+          "xmlDocumentId": "BJNR001950896BJNE275002360",
+          "sha256": "7b73475a0b1fe3c84b99545a4537d23eff4a685111f023fc7dc6c002f7d86407",
+          "pinpoint": "Materielle Prüfungsausgestaltung als getrennt bezeugter rechtlicher Befund",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed",
+            "bgb.505a.3.1.special-mortgage-renewal-only-reassess-under-subsection-2"
+          ]
+        },
+        {
+          "paragraph": "505d",
+          "xmlDocumentId": "BJNR001950896BJNE275201360",
+          "sha256": "73747231bf29802061ac1c692019d1f6a6fd2f83c333952304ad6781e2e3ff0f",
+          "pinpoint": "Entsprechend zu prüfende Rechtsfolgen bei der konkret festgestellten Verletzung des Anschlussregimes",
+          "usedBy": [
+            "bgb.505a.3.3.apply-section-505d-correspondingly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gii-schuberdg-direkt-20261209",
+      "statute": "SchuBerDG",
+      "path": "sources/originals/gii-schuberdg-direkt-20261209/schuberdg.zip",
+      "url": "https://www.gesetze-im-internet.de/schuberdg/xml.zip",
+      "retrievedAt": "2026-12-09T19:02:25Z",
+      "sha256": "547ed6d1c0935f8bbcd75ff6c42122ca57d5ac8bbfb18bab506e68f272ca13f0",
+      "xmlMember": "BJNR1250A0026.xml",
+      "xmlSha256": "9fbe5b3b8419e46e0c315641d9593155714216612236a58e9fd62ed15b8fa235",
+      "documentId": "BJNR1250A0026",
+      "providerBuildDate": "20261119215523",
+      "providerStand": [],
+      "retrievalEvidence": "Gesetze im Internet, amtlicher Anbieter einer nichtamtlichen konsolidierten Fassung. Der XML-Header enthält kein Standangabe-Feld, aber Ausfertigungsdatum und Verkündungsfundstelle in den Metadaten.",
+      "status": "external-premise",
+      "temporalApplicability": "§§ 1 und 2 ab 20. November 2026 gemäß § 6 Satz 1 SchuBerDG. Der Normbezug gilt für den geprüften BGB-Verweis.",
+      "promulgationEvidence": "Gesetz vom 12. Oktober 2026, verkündet am 15. Oktober 2026, BGBl. 2026 I Nr. 293.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR1250A0026BJNE000201000",
+          "sha256": "f7d2a8f7c50a436124e2d2a3fb4d1cab28b329f8d4f861f8f62451427a03310d",
+          "pinpoint": "Abs. 1 in Verbindung mit § 3 Überschuldungsstatistikgesetz und Abs. 2 zum Landesrecht. Zugangsperspektive und Status der Beratungsstellen.",
+          "usedBy": [
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR1250A0026BJNE000300000",
+          "sha256": "f91d523346e91fd72631164f29a4bb48b9b6957a9eb6839772abe37bdaa7fcdd",
+          "pinpoint": "Abs. 1 bis 3. Unabhängigkeit, individueller Bezug und Ausschluss der Beratung durch Kreditgeber, -vermittler, -käufer und -dienstleister.",
+          "usedBy": [
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate"
+          ]
+        },
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR1250A0026BJNE000700000",
+          "sha256": "c3c939a923f31572590788edf7b646ed32e1cf50f2c0bc9194cf449cf153cc98",
+          "pinpoint": "Satz 1. Inkrafttreten der prüfungsrelevanten §§ 1 und 2 am 20. November 2026.",
+          "usedBy": [
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 71 EGBGB regelt ab 20. November 2026 zeitliche Geltung und Altvertragsausnahmen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+            "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate",
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed",
+            "bgb.505a.3.1.special-mortgage-renewal-only-reassess-under-subsection-2",
+            "bgb.505a.3.1.1.new-capital-right-for-same-purpose",
+            "bgb.505a.3.1.2.avoid-default-termination-or-enforcement",
+            "bgb.505a.3.2.no-renewal-with-known-lasting-inability",
+            "bgb.505a.3.3.apply-section-505d-correspondingly"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "§ 492 Absatz 1 und 5 in Verbindung mit § 493 Absatz 3, § 499 Absatz 1 und 2 und § 504 Absatz 1 Satz 1 und 3",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+            "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate",
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed",
+            "bgb.505a.3.1.special-mortgage-renewal-only-reassess-under-subsection-2",
+            "bgb.505a.3.1.1.new-capital-right-for-same-purpose",
+            "bgb.505a.3.1.2.avoid-default-termination-or-enforcement",
+            "bgb.505a.3.2.no-renewal-with-known-lasting-inability",
+            "bgb.505a.3.3.apply-section-505d-correspondingly"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 25 und Art. 2 Nr. 2 gelten nach Art. 16 Abs. 1 ab 20. November 2026. Art. 229 § 71 EGBGB bestimmt den Übergang.",
+      "locations": [
+        {
+          "pdfPages": [
+            7
+          ],
+          "pinpoint": "Art. 1 Nr. 25, Änderung des § 505a Abs. 1 und 2",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+            "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate",
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed"
+          ],
+          "excerpts": [
+            "§ 505a wird wie folgt geändert",
+            "nach der Angabe „Darlehensnehmers“ die Angabe „eingehend“ eingefügt",
+            "muss er dies dem Darlehensnehmer unverzüglich mitteilen",
+            "nach der Angabe „wurde“ die Angabe „bei einem Immobiliar-Verbraucherdarlehensvertrag“ eingefügt"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.505a.1.1.thorough-creditworthiness-review-before-conclusion",
+            "bgb.505a.1.2.conclude-only-if-contractual-performance-probable",
+            "bgb.505a.1.3.prompt-notice-of-refusal-to-conclude",
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate",
+            "bgb.505a.2.repeat-review-on-updated-basis-after-significant-increase",
+            "bgb.505a.2.exception-for-mortgage-increase-already-reviewed",
+            "bgb.505a.3.1.special-mortgage-renewal-only-reassess-under-subsection-2",
+            "bgb.505a.3.1.1.new-capital-right-for-same-purpose",
+            "bgb.505a.3.1.2.avoid-default-termination-or-enforcement",
+            "bgb.505a.3.2.no-renewal-with-known-lasting-inability",
+            "bgb.505a.3.3.apply-section-505d-correspondingly"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgbl-2026-i-293",
+      "type": "promulgation",
+      "path": "sources/originals/bgbl-2026-i-293/regelungstext.pdf",
+      "title": "Gesetz über den Zugang zu Schuldnerberatungsdiensten für Verbraucher (Schuldnerberatungsdienstegesetz – SchuBerDG)",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/293/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T19:05:52Z",
+      "sha256": "ab60a3e09a2fdbccb762dbf34b1ea3959b15cfe336fefa8007da4fd77bda9e4d",
+      "issuedAt": "2026-10-12",
+      "promulgatedAt": "2026-10-15",
+      "citation": "BGBl. 2026 I Nr. 293",
+      "temporalApplicability": "§§ 1 und 2 treten nach § 6 Satz 1 am 20. November 2026 in Kraft.",
+      "textPath": "sources/extracts/bgbl-2026-i-293.txt",
+      "textSha256": "51d3125150e06a8d160f7942079987091f6acef84de82bcecc793fccd79fe596",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            1
+          ],
+          "pinpoint": "§ 1 Abs. 1–2 und § 2 Abs. 1–3 SchuBerDG.",
+          "usedBy": [
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate"
+          ],
+          "excerpts": [
+            "eine unabhängige und individuelle Unterstützung von Verbrauchern.",
+            "durch einen Kreditgeber oder Kreditvermittler",
+            "durch einen Kreditkäufer oder Kreditdienstleister"
+          ]
+        },
+        {
+          "pdfPages": [
+            2
+          ],
+          "pinpoint": "§ 6 Satz 1 SchuBerDG.",
+          "usedBy": [
+            "bgb.505a.1.3.refer-to-accessible-debt-counselling-when-appropriate"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Satzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    }
+  ]
+}

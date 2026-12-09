@@ -32,6 +32,12 @@ Wenn der gesetzlich maßgebliche Veräußerungs- oder Belastungszeitpunkt festst
 lake exe legal-demo --package tenant-conversion-protection
 ```
 
+Der Anschluss an § 549 prüft die Ausnahmen für den konkreten Wohnraummietvertrag vor der Anwendung von § 556d oder § 577a. In der Demo liegen 900 Euro Anfangsmiete bei 800 Euro Vergleichsmiete über der gesetzlichen Grenze von 880 Euro, wenn die Wohnraumprüfung greift. Für das qualifizierte möblierte Zimmer in der selbst bewohnten Wohnung der Vermieterin nimmt § 549 Abs. 2 Nr. 2 den Vertrag aus dem Anwendungsbereich. Dauerhafter Gebrauch mit der Familie oder einem auf Dauer angelegten gemeinsamen Haushalt lässt die Ausnahme entfallen. Fehlt der Haushaltsbefund, bleibt diese Anwendung offen. [Wohnraumprüfung](../sources/packages/residential-lease-scope.json) · [Verbundregeln und Nachweise](../GermanLegalLean/Statutes/BGB/ResidentialLeaseScope.lean)
+
+```bash
+lake exe legal-demo --package residential-lease-scope
+```
+
 ## Anstehende BGB-Anschlüsse
 
 - **Schuldrecht.** Die laufenden Pakete verbinden §§ 293–304 mit § 446 Satz 3 und bearbeiten kaufrechtliche Nacherfüllung, Minderung, Garantien und den Verbrauchsgüterkauf. Die Anschlussregeln zu digitalen Produkten unterscheiden mangelhafte Bereitstellung, Abwicklung und nachträgliche Produktänderung. [Gefahrübergang](../sources/packages/purchase-risk-and-costs.json) · [Digitale Mängelrechte](../sources/packages/digital-product-defect-remedies.json)
