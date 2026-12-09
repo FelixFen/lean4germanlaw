@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "id": "payment-term-review",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentTermReview",
+  "limits": [
+    "Der aktuelle § 271a wird auf eine konkret bezeichnete vereinbarte Klausel für eine Entgeltforderung angewendet. Der Befund bestimmt weder die spätere Fälligkeit der Forderung im Übrigen noch den Eintritt des Verzugs oder die Gesamtwirksamkeit des Vertrags.",
+    "Rechtlich einschlägiger Empfang (bei Werkleistung Bereitstellung eines abnahmereifen Werks), Zugang eines konkreten Dokuments beim Schuldner, Anwendbarkeit der Vermutung, rechtlich erhebliche spätere Benennung sowie ein prozessual als geführt beurteilter Gegenbeweis sind typisierte Belege. Ein abstrakt vereinbartes oder bloß behauptetes Datum ersetzt keinen tatsächlichen Zugang. Zugangs- und Leistungsvorschriften bleiben eigenständig.",
+    "Die §§ 187 und 188 BGB werden durch Deadlines tatsächlich für die kalendertägigen Vergleichsschwellen verwendet. § 193 wird für den gesetzlichen Maßstab der Längenprüfung nicht automatisch angewendet. Ein rechtlich abweichend bestimmter Endpunkt der konkreten Vertragsabrede oder tatsächlichen Erfüllungsfrist braucht einen eigenen Beleg. Kaufmännische Kalender und Tageszeiten außerhalb sicher geordneter Ereignisse am selben Tag sind nicht Gegenstand dieses Pakets.",
+    "Art. 229 § 34 EGBGB wird auf eine rechtlich zugeordnete Entstehungs- und gegebenenfalls Gegenleistungshistorie angewendet. Die konkrete Fassungsauswahl über diesen Übergang hinaus bleibt ausdrückliche Eingabe. Bewertungsstand bezeichnet den Abschluss des angegebenen Kalendertags.",
+    "Die Nummern des § 99 GWB, Verbraucherstellung, Ausdrücklichkeit, grobe Unbilligkeit und sachliche Rechtfertigung werden als rechtlich eingeordnete Tatsachen übergeben. Die Schwellen sind daraus unabhängig berechenbar. Bei Absatz 3 ist Empfang der Gegenleistung nach geltendem Wortlaut maßgeblich.",
+    "Andere Grenzen, insbesondere §§ 307, 308 Nr. 1a und 1b sowie die entsprechende Anwendung in § 286 Abs. 5, bleiben eigene Prüfungen. Die § 271a-Einstufung darf nicht ohne sachliche Zuordnung in einen anderen Rechtsgegenstand übernommen werden."
+  ],
+  "sections": [
+    {
+      "paragraph": "271a",
+      "xmlDocumentId": "BJNR001950896BJNE274001123",
+      "sha256": "8f80f135097d9e12061b0c03a7f2d0ce4cf383b7dcf686977d3db673dba469c4",
+      "statements": [
+        {
+          "id": "bgb.271a.1.1.private-sixty-day-conditions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "erst nach mehr als 60 Tagen nach Empfang der Gegenleistung verlangen kann, ist nur wirksam, wenn sie ausdrücklich getroffen und im Hinblick auf die Belange des Gläubigers nicht grob unbillig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.base",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.inScope",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.limitRules",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentTests",
+            "GermanLegalLean.BGB.PaymentTermReview.PaymentTests.privatePass",
+            "GermanLegalLean.BGB.PaymentTermReview.PaymentTests.privateFail",
+            "GermanLegalLean.BGB.PaymentTermReview.Anchor.beyond",
+            "GermanLegalLean.BGB.PaymentTermReview.threshold",
+            "GermanLegalLean.BGB.PaymentTermReview.TransitionFacts.applicable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.eventDayAndLastDayCountAccordingTo187And188",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.privateThresholdAndQualifiers",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.noSupportedThresholdFromUnqualifiedOrConflictingDates",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.transitionalDateBoundariesAreSeparate"
+          ],
+          "caseIds": [
+            "ptr-private-exactly-sixty",
+            "ptr-private-day-sixty-one",
+            "ptr-private-express-fair",
+            "ptr-private-express-unfair",
+            "ptr-private-fairness-open",
+            "ptr-private-unqualified-end",
+            "ptr-transition-performance-after-cutoff"
+          ],
+          "premises": [
+            "Die konkrete Entgeltforderung, der Schuldner, der rechtlich relevante Empfang der Gegenleistung und der Endpunkt der Abrede werden getrennt belegt.",
+            "Die kalendertägige Schwelle beginnt nach dem Ereignistag. Für echte Endtermine wird die einschlägige rechtliche Einordnung der Abrede vorausgesetzt. Für angegebene vertragliche Tagesfristen rechnet das Modul §§ 187 und 188 über Deadlines.",
+            "Ausdrücklichkeit und grobe Unbilligkeit hinsichtlich der Interessen des konkreten Gläubigers sind keine vom Programm berechneten Wertungen."
+          ]
+        },
+        {
+          "id": "bgb.271a.1.2.later-invoice-access",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Geht dem Schuldner nach Empfang der Gegenleistung eine Rechnung oder gleichwertige Zahlungsaufstellung zu, tritt der Zeitpunkt des Zugangs dieser Rechnung oder Zahlungsaufstellung an die Stelle des in Satz 1 genannten Zeitpunkts des Empfangs der Gegenleistung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.BillAccess.bound",
+            "GermanLegalLean.BGB.PaymentTermReview.Billing.proofs",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.counterGuard",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentAnchor",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.anchorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.invoiceDateCanReplaceButNotPrecedeCounterperformance",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.noSupportedThresholdFromUnqualifiedOrConflictingDates"
+          ],
+          "caseIds": [
+            "ptr-invoice-early",
+            "ptr-invoice-late",
+            "ptr-later-equivalent-statement",
+            "ptr-invoice-same-day-order-open",
+            "ptr-invoice-same-day-after-receipt",
+            "ptr-billing-record-unbound"
+          ],
+          "premises": [
+            "Der nachgewiesene Zugang ist der tatsächliche rechtlich relevante Zugang genau dieser Rechnung oder gleichwertigen Aufstellung beim Entgeltschuldner. Bloße Rechnungsstellung oder im Vertrag vorgestellter Zugang reicht nicht.",
+            "Sind Zugang und Gegenleistung am selben Kalendertag belegt, bleibt bei unbekannter innerer Reihenfolge der Kalendertag bestimmbar. Die Subsumtion des späteren Zugangs bleibt dann gesondert offen."
+          ]
+        },
+        {
+          "id": "bgb.271a.1.3.rebuttable-counterperformance-date",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Es wird bis zum Beweis eines anderen Zeitpunkts vermutet, dass der Zeitpunkt des Zugangs der Rechnung oder Zahlungsaufstellung auf den Zeitpunkt des Empfangs der Gegenleistung fällt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Billing.active",
+            "GermanLegalLean.BGB.PaymentTermReview.Billing.absence",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentAnchor",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.anchorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.legalPresumptionAndNominationBothYieldToProvedAccess",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.noSupportedThresholdFromUnqualifiedOrConflictingDates"
+          ],
+          "caseIds": [
+            "ptr-invoice-presumed-coincidence",
+            "ptr-invoice-presumption-open",
+            "ptr-coincidence-disproved",
+            "ptr-conflicting-proved-access"
+          ],
+          "premises": [
+            "Belegte Rechnungsstellung und rechtlich einschlägige Vermutung werden bei nicht festgestellter Zugangszeit unterschieden. Eine abgeschlossene Akte kann fehlende gesetzlich wirksame Benennung belegen.",
+            "Eine festgestellte andere Zugangszeit für exakt dieses Dokument wird vor der widerlegbaren Vermutung geprüft. Ein bestätigter Beweismittelwiderspruch bleibt offen."
+          ]
+        },
+        {
+          "id": "bgb.271a.1.3.creditor-names-later-date",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "hat der Gläubiger einen späteren Zeitpunkt benannt, so tritt dieser an die Stelle des Zeitpunkts des Empfangs der Gegenleistung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Nomination.bound",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentAnchor",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.anchorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.legalPresumptionAndNominationBothYieldToProvedAccess"
+          ],
+          "caseIds": [
+            "ptr-creditor-names-later",
+            "ptr-nomination-disproved",
+            "ptr-counterproof-for-other-recipient"
+          ],
+          "premises": [
+            "Spätere Gläubigerbenennung betrifft dieselbe Rechnung und Forderung mit belegter rechtlicher Erheblichkeit. BT-Drs. 18/1309 S. 15–16 liest auch die so konkretisierte Zugangszeit als widerlegbar."
+          ]
+        },
+        {
+          "id": "bgb.271a.2.1.1.public-thirty-day-conditions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "nur wirksam, wenn die Vereinbarung ausdrücklich getroffen und aufgrund der besonderen Natur oder der Merkmale des Schuldverhältnisses sachlich gerechtfertigt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.GwbClass.covers",
+            "GermanLegalLean.BGB.PaymentTermReview.PublicReview.applies",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.publicPayer",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.justified",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.limitRules",
+            "GermanLegalLean.BGB.PaymentTermReview.PaymentTests.publicPass",
+            "GermanLegalLean.BGB.PaymentTermReview.PaymentTests.publicFail"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.publicThirtyAndSixtyAreDifferentThresholds",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.scopeUsesExactDebtorAndGwbCategories"
+          ],
+          "caseIds": [
+            "ptr-public-exactly-thirty",
+            "ptr-public-day-thirty-one",
+            "ptr-public-exactly-sixty-justified",
+            "ptr-public-unsupported-reason",
+            "ptr-gwb-number-four-alone",
+            "ptr-gwb-debtor-not-classified",
+            "ptr-shared-thirty-boundary-payer-open"
+          ],
+          "premises": [
+            "Die rechtlich bestätigte Einordnung nach § 99 Nr. 1 bis 3 GWB bezieht sich auf genau den Schuldner der konkret geprüften Forderung. Eine Einordnung ausschließlich als Nr. 4 fällt nicht unter Absatz 2.",
+            "Bei mehr als 30 Tagen werden ausdrückliche Vereinbarung und sachliche Rechtfertigung aus der besonderen Natur oder aus konkreten Merkmalen dieses Schuldverhältnisses separat geprüft. Mehr als 60 Tage sperrt auch ein positiver Befund hierzu."
+          ]
+        },
+        {
+          "id": "bgb.271a.2.1.2.public-absolute-sixty-day-cap",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "erst nach mehr als 60 Tagen nach Empfang der Gegenleistung verlangen kann, unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentTests",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.limitRules",
+            "GermanLegalLean.BGB.PaymentTermReview.PaymentTests.publicFail"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.eventDayAndLastDayCountAccordingTo187And188",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.publicThirtyAndSixtyAreDifferentThresholds",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.scopeUsesExactDebtorAndGwbCategories"
+          ],
+          "caseIds": [
+            "ptr-public-exactly-sixty-justified",
+            "ptr-public-absolute-cap",
+            "ptr-gwb-qualifying-legal-person",
+            "ptr-gwb-public-entity-association"
+          ],
+          "premises": [
+            "Die längere Frist beim öffentlichen Auftraggeber ist nach § 271a Abs. 2 Satz 1 Nr. 2 unwirksam, auch wenn sie ausdrücklich und sachlich gerechtfertigt ist. Bei unbekannter Einordnung werden gemeinsame Folgen nur bei übereinstimmenden Regimen gezogen."
+          ]
+        },
+        {
+          "id": "bgb.271a.2.2.corresponding-invoice-rules",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Absatz 1 Satz 2 und 3 ist entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentAnchor",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.anchorRules",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.paymentTests"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.invoiceDateCanReplaceButNotPrecedeCounterperformance",
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.legalPresumptionAndNominationBothYieldToProvedAccess"
+          ],
+          "caseIds": [
+            "ptr-public-invoice-late",
+            "ptr-public-exactly-thirty"
+          ],
+          "premises": [
+            "Der öffentliche Zweig verwendet dieselbe Prüfung des Rechnungszugangs, der widerlegbaren Vermutung und der späteren Benennung wie Absatz 1. Diese bestimmt die Schwellen des Absatzes 2, ohne dessen materielle Voraussetzungen zu ersetzen."
+          ]
+        },
+        {
+          "id": "bgb.271a.3.1.review-or-acceptance-limit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Entgeltforderung erst nach Überprüfung oder Abnahme der Gegenleistung zu erfüllen, so ist eine Vereinbarung, nach der die Zeit für die Überprüfung oder Abnahme der Gegenleistung mehr als 30 Tage nach Empfang der Gegenleistung beträgt, nur wirksam, wenn sie ausdrücklich getroffen und im Hinblick auf die Belange des Gläubigers nicht grob unbillig ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.CounterKind.qualifies",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.reviewOrAcceptance",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.receiptAnchor",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.reviewBeyond",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.reviewAllowed",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.reviewDisallowed",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.limitRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.reviewClockUsesCounterperformanceAndIndependentGate"
+          ],
+          "caseIds": [
+            "ptr-review-exactly-thirty",
+            "ptr-review-clock-despite-later-invoice",
+            "ptr-review-long-fair",
+            "ptr-review-independent-payment",
+            "ptr-review-payment-dependency-open",
+            "ptr-review-no-proof-of-performance-receipt",
+            "ptr-payment-with-distinct-review-term"
+          ],
+          "premises": [
+            "Zahlungspflicht erst nach der bezeichneten Überprüfung oder Abnahme. Maßgeblicher Ereignistag ist nach dem geltenden Wortlaut der Empfang der Gegenleistung. Die Bereitstellung des abnahmereifen Werks und die Abnahme sind getrennt.",
+            "Die Gesetzesbegründung erwähnt auf S. 17 zusätzlich den späteren Rechnungszugang. Absatz 3 des geltenden Texts nennt nur den Empfang der Gegenleistung. Das Paket verwendet für Absatz 3 das geltende Textkriterium. Es addiert keine separate Zahl von Prüfungstagen zum Zahlungskorridor."
+          ]
+        },
+        {
+          "id": "bgb.271a.4.1.rest-of-contract-remains",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Vereinbarung nach den Absätzen 1 bis 3 unwirksam, bleibt der Vertrag im Übrigen wirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.remainderRules",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.effectOfSection271a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.remainderDoesNotAbsorbOtherValidityDefects"
+          ],
+          "caseIds": [
+            "ptr-private-day-sixty-one",
+            "ptr-review-clock-despite-later-invoice",
+            "ptr-invalid-clause-other-defect"
+          ],
+          "premises": [
+            "An § 271a scheiternde Klausel und restliche Vertragswirksamkeit werden getrennt. Nur bei im Übrigen belegter Wirksamkeit wird auch diese als konkretes Ergebnis ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.271a.5.1.1.instalments-and-advances-excluded",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Vereinbarung von Abschlagszahlungen und sonstigen Ratenzahlungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.Schedule.qualifyingPart",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.partPayment",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.inScope",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.exclusionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.excludedSchedulesAndDebtorRoleApplyToTheConcreteClaim"
+          ],
+          "caseIds": [
+            "ptr-progress-payment-excluded",
+            "ptr-other-instalment-excluded",
+            "ptr-single-delayed-balance"
+          ],
+          "premises": [
+            "Die geprüfte Klausel selbst betrifft eine als Abschlag oder Rate beurteilte Teilentgeltabrede. Raten an anderer Stelle oder ein einmaliger Aufschub tragen keine Ausnahme für die geprüfte Abrede."
+          ]
+        },
+        {
+          "id": "bgb.271a.5.1.2.consumer-debtor-excluded",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Schuldverhältnis, aus dem ein Verbraucher die Erfüllung der Entgeltforderung schuldet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.PayerRole.consumerStatus",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.consumer",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.debtorRolesCompatible",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.exclusionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.excludedSchedulesAndDebtorRoleApplyToTheConcreteClaim"
+          ],
+          "caseIds": [
+            "ptr-consumer-as-debtor",
+            "ptr-consumer-as-creditor",
+            "ptr-consumer-role-open"
+          ],
+          "premises": [
+            "Verbrauchereigenschaft in Bezug auf das konkrete Schuldverhältnis betrifft den Entgeltschuldner. Sie wird hier als nach § 13 bereits geprüfte Voraussetzung verwendet."
+          ]
+        },
+        {
+          "id": "bgb.271a.6.1.other-restrictions-unaffected",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Absätze 1 bis 3 lassen sonstige Vorschriften, aus denen sich Beschränkungen für Vereinbarungen über Zahlungs-, Überprüfungs- oder Abnahmefristen ergeben, unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTermReview.OtherReview.guard",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.otherLawRules",
+            "GermanLegalLean.BGB.PaymentTermReview.Facts.effectOfSection271a"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTermReview.Examples.remainderDoesNotAbsorbOtherValidityDefects"
+          ],
+          "caseIds": [
+            "ptr-other-law-independent",
+            "ptr-other-law-exempt-from-271a"
+          ],
+          "premises": [
+            "Andere Schranken bleiben eigenständig. Der hier als Rechtsprämisse übernommene AGB- oder Sonderrechtsbefund trägt nur bei Zuordnung zu derselben Forderung und Klausel."
+          ]
+        }
+      ],
+      "inventoryComplete": true
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gwb-gii-xml-20261031-220013",
+      "statute": "GWB",
+      "path": "sources/originals/gwb-gii-xml-20261031-220013/gwb.zip",
+      "url": "https://www.gesetze-im-internet.de/gwb/xml.zip",
+      "retrievedAt": "2026-12-09T15:44:05.642847Z",
+      "retrievalEvidence": "Erfolgreicher HTTPS-Direktabruf vom Gesetzesportal (HTTP 200). Der ZIP-Originalkörper und das darin unverändert enthaltene XML-Mitglied sind über getrennte SHA-256-Werte belegt.",
+      "sha256": "671bea3f6957ac535e98a456d9d28e698de00a7898ab5f729b6e1287e3b28240",
+      "xmlSha256": "c197e700268b91dbe191816de80c48f706e419856015be92454aeae6f29fa4cb",
+      "xmlMember": "BJNR252110998.xml",
+      "documentId": "BJNR252110998",
+      "providerBuildDate": "20261031220013",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 26.6.2013 I 1750, 3245;",
+        "Zuletzt geändert durch Art. 9 G v. 20.7.2026 I Nr. 215",
+        "Mittelbare Änderung gem. Art. 10 G v. 20.7.2026 I Nr. 215 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Einordnung als öffentlicher Auftraggeber im Sinne der für den konkreten Fall einschlägigen Fassung bleibt rechtliche Eingabe.",
+      "promulgationEvidence": "Die archivierte Konsolidierung weist die Neubekanntmachung BGBl. 2013 I S. 1750, 3245 und auf Gesamtgesetzebene BGBl. 2026 I Nr. 215 aus. Die Verkündung der hier verwendeten Einzelregel des § 99 ist noch nicht gesondert abgeglichen.",
+      "sections": [
+        {
+          "paragraph": "99",
+          "xmlDocumentId": "BJNR252110998BJNE014608118",
+          "sha256": "503b6779e6740a43e8111c012f8542cdbaae128145cfecaa845085b15d65e39f",
+          "pinpoint": "§ 99 Nummern 1 bis 3 einschließlich Nummer 2 Buchstaben a bis c und ihres Schlusssatzes. Nummer 4 allein wird vom BGB-Verweis nicht erfasst.",
+          "usedBy": [
+            "bgb.271a.2.1.1.public-thirty-day-conditions",
+            "bgb.271a.2.1.2.public-absolute-sixty-day-cap",
+            "bgb.271a.2.2.corresponding-invoice-rules"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 34 EGBGB zum 29. Juli 2014 und zu Altdauerschuldverhältnissen mit später erbrachter Gegenleistung. Die weitere historische Versionswahl wird übergeben.",
+      "provisions": [
+        {
+          "article": "Art 229",
+          "provision": "§ 34",
+          "law": "EGBGB",
+          "citation": "Art. 229 § 34 Sätze 1 und 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE239100144",
+          "sha256": "67ef43f193b560497da0ee5ed5909d4701bd95d6695f65a723136ba480333ad4",
+          "status": "external-premise",
+          "excerpt": "Abweichend von Satz 1 sind die dort genannten Vorschriften auch auf ein vorher entstandenes Dauerschuldverhältnis anzuwenden, soweit die Gegenleistung nach dem 30. Juni 2016 erbracht wird.",
+          "usedBy": [
+            "bgb.271a.1.1.private-sixty-day-conditions",
+            "bgb.271a.1.2.later-invoice-access",
+            "bgb.271a.1.3.rebuttable-counterperformance-date",
+            "bgb.271a.1.3.creditor-names-later-date",
+            "bgb.271a.2.1.1.public-thirty-day-conditions",
+            "bgb.271a.2.1.2.public-absolute-sixty-day-cap",
+            "bgb.271a.2.2.corresponding-invoice-rules",
+            "bgb.271a.3.1.review-or-acceptance-limit",
+            "bgb.271a.4.1.rest-of-contract-remains",
+            "bgb.271a.5.1.1.instalments-and-advances-excluded",
+            "bgb.271a.5.1.2.consumer-debtor-excluded",
+            "bgb.271a.6.1.other-restrictions-unaffected"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-1309",
+      "path": "sources/originals/bt-drs-18-1309/1801309.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/013/1801309.pdf",
+      "sha256": "edf1d843d6cd79c42de5ba9ee093bdfac850f81fde519d85d48f17f8a36b386e",
+      "retrievedAt": "2026-12-09T15:44:46.142813Z",
+      "issuedAt": "2014-05-05",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/1309, Regierungsentwurf zur Bekämpfung von Zahlungsverzug im Geschäftsverkehr",
+      "versionDifference": "Der Regierungsentwurf verwendet für den öffentlichen Auftraggeber das damalige Vergaberecht. Die Begründung nennt auf S. 17 bei Absatz 3 zusätzlich den späteren Rechnungszugang. Für beide Fragen verwendet das Paket den gepinnten Gesetzeswortlaut. Die Materialien werden als Auslegungsgrundlage geführt.",
+      "locations": [
+        {
+          "pages": "14–15",
+          "context": "Empfang der Gegenleistung, Bereitstellung des abnahmereifen Werks, Rechnung und erste wirksame Zugangsfeststellung.",
+          "usedBy": [
+            "bgb.271a.1.2.later-invoice-access",
+            "bgb.271a.1.3.rebuttable-counterperformance-date",
+            "bgb.271a.1.3.creditor-names-later-date",
+            "bgb.271a.1.1.private-sixty-day-conditions"
+          ]
+        },
+        {
+          "pages": "15–16",
+          "context": "Widerlegbare Vermutung einschließlich des später vom Gläubiger benannten Zeitpunkts, entsprechender öffentlicher Anwendungszweig.",
+          "usedBy": [
+            "bgb.271a.1.2.later-invoice-access",
+            "bgb.271a.1.3.rebuttable-counterperformance-date",
+            "bgb.271a.1.3.creditor-names-later-date",
+            "bgb.271a.2.1.1.public-thirty-day-conditions",
+            "bgb.271a.2.1.2.public-absolute-sixty-day-cap",
+            "bgb.271a.2.2.corresponding-invoice-rules"
+          ]
+        },
+        {
+          "pages": "16–18",
+          "context": "Rechtfertigung der öffentlichen Frist, Ausgestaltung der Prüfungsfrist, Erhalt des übrigen Vertrags und Anwendungsgrenzen.",
+          "usedBy": [
+            "bgb.271a.2.1.1.public-thirty-day-conditions",
+            "bgb.271a.2.1.2.public-absolute-sixty-day-cap",
+            "bgb.271a.2.2.corresponding-invoice-rules",
+            "bgb.271a.3.1.review-or-acceptance-limit",
+            "bgb.271a.4.1.rest-of-contract-remains",
+            "bgb.271a.5.1.1.instalments-and-advances-excluded",
+            "bgb.271a.5.1.2.consumer-debtor-excluded",
+            "bgb.271a.6.1.other-restrictions-unaffected"
+          ]
+        }
+      ]
+    }
+  ]
+}

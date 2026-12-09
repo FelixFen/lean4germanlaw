@@ -119,6 +119,7 @@ import GermanLegalLean.Statutes.BGB.PerformanceDetermination
 import GermanLegalLean.Statutes.BGB.PerformanceRescission
 import GermanLegalLean.Statutes.BGB.PerformanceStandards
 import GermanLegalLean.Statutes.BGB.PerformancePlaceAndTime
+import GermanLegalLean.Statutes.BGB.PaymentTermReview
 import GermanLegalLean.Statutes.BGB.RetentionAndEnforcement
 import GermanLegalLean.Statutes.BGB.PersonalCustodyScope
 import GermanLegalLean.Statutes.BGB.PersonalServitudeAndResidence
@@ -139,6 +140,7 @@ import GermanLegalLean.Statutes.BGB.MortgageTransferAndLetterReliance
 import GermanLegalLean.Statutes.BGB.MortgageDefensesAndDocumentRequirements
 import GermanLegalLean.Statutes.BGB.MortgageOwnerAndDebtorProtection
 import GermanLegalLean.Statutes.BGB.MortgageDispositionAndExclusion
+import GermanLegalLean.Statutes.BGB.JointMortgageEffectsAndOwnerCharge
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -152,8 +154,10 @@ import GermanLegalLean.Statutes.BGB.ConsumerGoodsDigitalElements
 import GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitation
 import GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitationFromDigital
 import GermanLegalLean.Statutes.BGB.ConsumerPurchasePresumptions
+import GermanLegalLean.Statutes.BGB.ConsumerPurchaseTerms
 import GermanLegalLean.Statutes.BGB.ConsumerSupplierRecourse
 import GermanLegalLean.Statutes.BGB.ConsumerGuarantees
+import GermanLegalLean.Statutes.BGB.Exchange
 import GermanLegalLean.Statutes.BGB.PurchasePriceReductionAndWarranties
 import GermanLegalLean.Statutes.BGB.PurchaseSupplierRecourse
 import GermanLegalLean.Statutes.BGB.PurchaseOnApproval
@@ -193,7 +197,7 @@ def packages : List Package := [
   Deadlines.package, Limitation.package, LimitationSuspension.package, LimitationEffects.package,
   JustificationAndSelfHelp.package, SecurityPerformance.package,
   Obligations.package, PerformanceStandards.package,
-  PerformancePlaceAndTime.package, RetentionAndEnforcement.package, PerformanceBreach.package, StandardTerms.package,
+  PerformancePlaceAndTime.package, PaymentTermReview.package, RetentionAndEnforcement.package, PerformanceBreach.package, StandardTerms.package,
   StandardTermsReview.package, StandardTermsStrictReview.package, StandardTermsScope.package,
   ContractObligations.package, ConsumerContractScope.package, ConsumerContractDuties.package,
   ElectronicConsumerContracts.package, ConsumerTerminationAndPlatforms.package, ContractAdaptationAndTermination.package,
@@ -208,7 +212,7 @@ def packages : List Package := [
   PurchaseOnApproval.package, RepurchaseRights.package, ConsumerGoodsDelivery.package, ConsumerGoodsDigitalElements.package,
   { ConsumerPurchaseLimitation.package with
     cases := ConsumerPurchaseLimitation.package.cases ++ ConsumerPurchaseLimitationFromDigital.Examples.cases },
-  ConsumerPurchasePresumptions.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package,
+  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, Exchange.package,
   Possession.package,
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
@@ -222,7 +226,7 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
-  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,
