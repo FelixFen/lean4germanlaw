@@ -242,6 +242,64 @@ def reextract_promulgation_sources(packages):
     return len(records)
 
 
+def attach_decision_references(package, archived_sources, archived_pages):
+    context = f"Amtlich veröffentlichte gerichtliche Entscheidungsformeln für {package['id']}"
+    references = require_list(package.get("decisionReferences", []), context)
+    if not references:
+        return
+    identifiers([entry["sourceId"] for entry in references], context, r"bgbl-[0-9]{4}-i{1,2}-[1-9][0-9]*")
+    claims = {claim["id"] for claim in claims_of(package)}
+
+    def read_page(identity, number):
+        if type(number) is not int or number < 1:
+            raise ValueError(f"Ungültige PDF-Seitenangabe für {identity}.")
+        page = archived_pages.get((identity, number))
+        if page is None or page["extraction"] == "visual_transcription":
+            raise ValueError(f"Für {identity} fehlt der extrahierte amtliche PDF-Seitenbeleg {number}.")
+        path = (ROOT / page["textPath"]).resolve()
+        if not path.is_relative_to(ROOT / "sources/extracts"):
+            raise ValueError(f"Ungültiger Textpfad für {identity}, Seite {number}.")
+        data = path.read_bytes()
+        if sha256(data) != page["textSha256"]:
+            raise ValueError(f"Abweichender Texthash für {identity}, Seite {number}.")
+        return pdf_words(data.decode("utf-8"))
+
+    checked = []
+    for entry in references:
+        identity = entry["sourceId"]
+        source = archived_sources.get(identity)
+        if (source is None or source["role"] != "gazette_original" or source.get("mediaType") != "application/pdf"
+                or not all(nonempty_string(source.get(field)) for field in
+                           ("court", "docket", "decisionAt", "announcedAt", "citation", "temporalApplicability"))):
+            raise ValueError(f"Für {identity} fehlt ein archivierter gerichtlicher Tenor mit Aktenzeichen und Zeitbezug.")
+        original = archived_package_source(source, ".pdf", FEDERAL_GAZETTE_PDF)
+        with original.open("rb") as header:
+            if header.read(5) != b"%PDF-":
+                raise ValueError(f"Ungültiger PDF-Kopf für {identity}.")
+        decision_date = date.fromisoformat(source["decisionAt"])
+        publication_date = date.fromisoformat(source["announcedAt"])
+        first_page = read_page(identity, 1)
+        if (decision_date > publication_date or any(value.casefold() not in first_page.casefold() for value in
+                 (source["court"], source["docket"], gazette_date(decision_date), gazette_date(publication_date)))):
+            raise ValueError(f"Gericht, Aktenzeichen und Zeitpunkt stimmen für {identity} nicht mit dem amtlichen Dokument überein.")
+
+        locations = require_list(entry["locations"], context)
+        if not locations:
+            raise ValueError(f"Für {identity} fehlen aussagenbezogene Tenorstellen.")
+        for location in locations:
+            linked = identifiers(location["usedBy"], f"Tenorbezug zu {identity}")
+            excerpts = require_strings(location["excerpts"], f"Tatsächlich gelesene Tenorstellen aus {identity}")
+            number = location["pdfPage"]
+            body = read_page(identity, number)
+            if (not linked or not linked <= claims or not nonempty_string(location["pinpoint"])
+                    or not excerpts or any(pdf_words(quote) not in body for quote in excerpts)):
+                raise ValueError(f"Aussagen- oder Zitatbezug fehlt für {identity}, PDF-Seite {number}.")
+        checked.append(dict(entry, **{field: source[field] for field in (
+            "court", "docket", "decisionAt", "announcedAt", "temporalApplicability",
+            "citation", "path", "url", "retrievedAt", "sha256")}))
+    package["decisionReferences"] = checked
+
+
 def verify_cross_references(package, archived_sources):
     context = f"Archivierte Anschlussquellen für {package['id']}"
     references = require_list(package.get("crossReferences", []), context)
@@ -288,7 +346,10 @@ def verify_cross_references(package, archived_sources):
 
 def load_packages():
     source, _, rows, bound_sections, _ = load_inventory()
-    archived_sources = {item["id"]: item for item in read_json(MANIFEST)["sources"]}
+    manifest = read_json(MANIFEST)
+    archived_sources = {item["id"]: item for item in manifest["sources"]}
+    archived_pages = {(item["sourceId"], item["pdfPage"]): item
+                      for item in manifest.get("sourceHistory", {}).get("primaryEvidence", {}).get("pages", [])}
     nodes = sections(snapshot(source))
     legacy = {claim["id"]: (number, claim) for number, (_, entry) in bound_sections.items()
               for claim in entry["statements"]}
@@ -325,6 +386,7 @@ def load_packages():
         verify_external_sources(package)
         verify_interpretive_sources(package)
         verify_promulgation_sources(package)
+        attach_decision_references(package, archived_sources, archived_pages)
         verify_cross_references(package, archived_sources)
         packages.append(package)
     if not packages:
@@ -647,6 +709,13 @@ def markdown(report, json_path, case_archive=None):
             for entry in package["promulgationSources"]:
                 locators = ", ".join(dict.fromkeys(item["pinpoint"] for item in entry["locations"]))
                 lines.append(f"- {entry['citation']}, {locators}. {entry['temporalApplicability']} "
+                             f"[Archiv](../{entry['path']}) · [Bundesgesetzblatt]({entry['url']})")
+        if package.get("decisionReferences"):
+            lines += ["", "### Amtlich veröffentlichte gerichtliche Entscheidungsformeln", ""]
+            for entry in package["decisionReferences"]:
+                locators = ", ".join(dict.fromkeys(item["pinpoint"] for item in entry["locations"]))
+                lines.append(f"- {entry['court']}, {entry['docket']}, {gazette_date(date.fromisoformat(entry['decisionAt']))}. "
+                             f"{entry['citation']}, {locators}. {entry['temporalApplicability']} "
                              f"[Archiv](../{entry['path']}) · [Bundesgesetzblatt]({entry['url']})")
         lines += ["", "| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |",
                   "|---|---|---|---:|---:|"]

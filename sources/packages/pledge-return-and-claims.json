@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "id": "pledge-return-and-claims",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PledgeReturnAndClaims",
+  "limits": [
+    "Die wirksame Pfandbestellung, abgesicherte Forderung, Zuordnung der Pfandsachen sowie Stellung der Personen sind mit den belegten rechtlich maßgeblichen Zeitmarken verknüpft. Für Ansprüche nach Erlöschen wird die frühere Pfandposition verwendet.",
+    "Erlöschensgründe etwa aus §§ 1252 und 1253 und die Leistungsberechtigung des persönlichen Schuldners werden als eigene rechtlich prüfbare Eingabe behandelt. Das Modell unterscheidet bedingtes Rückgabeverlangen, tatsächlichen Befriedigungserfolg und durchgeführte Rückgabe.",
+    "Die befriedigende Wirkung der konkreten Hinterlegung und insbesondere die Zulässigkeit der Aufrechnung eines Drittverpfänders sind Anschlussfragen. Aufrechnung eines gleichzeitig persönlich schuldenden Verpfänders kann mit §§ 387–390 im Projekt separat geprüft werden. Der Forderungsübergang wird vom Übergang etwaiger Nebenrechte und seinem verjährungsrechtlichen Verlauf getrennt.",
+    "§ 774 und § 426 betreffen die rechtlich qualifizierte analoge Ausgleichslage im Einzelfall. Ein pauschales Gesamtschuldverhältnis aus der Mehrsachensicherung wird nicht hergeleitet.",
+    "Die sechs Kalendermonate werden im unbeeinflussten Fall gemäß §§ 186–188 gerechnet. Besonderheiten etwa nach § 193, Hemmung und Neubeginn gehen als rechtlich bestimmtes Fristende ein. Die Rolle des § 548 Absatz 1 Satz 3 bleibt eine eigene Ableitung. Die Verjährung und ihre Einredewirkung werden vom Erlöschen des Anspruchs unterschieden.",
+    "Das Modul führt den dinglichen Herausgabeweg und Beseitigungs- sowie Unterlassungsansprüche in entsprechender Anwendung aus. Weitergehende Ansprüche, etwa nach §§ 987–993, und besondere Einwendungen aus Eigentumsschutz und Besitzrecht setzen gesondert belegte rechtliche Voraussetzungen voraus."
+  ],
+  "sections": [
+    {
+      "paragraph": "1222",
+      "xmlDocumentId": "BJNR001950896BJNE126102377",
+      "sha256": "b3712ea542fb8734445ab25a2331a70b2e90605a2ff79c8aa1a8fa7506f793d8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1222.1.each-pledged-thing-liable-for-whole-claim",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besteht das Pfandrecht an mehreren Sachen, so haftet jede für die ganze Forderung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.multiplePledgeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.multiplePledgeRequiresDistinctObjectsWithTheSameSecuredClaim"
+          ],
+          "caseIds": [
+            "PR-1222-TWO-OBJECTS-WHOLE-LIABILITY",
+            "PR-1222-DUPLICATE-NOT-ANOTHER-OBJECT",
+            "PR-1222-ADDITIONAL-THING-OPEN",
+            "PR-1222-DIFFERENT-PLEDGE-RELATIONSHIP",
+            "PR-1222-CONFLICTING-SECOND-PLEDGE-DOES-NOT-ESTABLISH-MULTIPLE-THINGS",
+            "PR-1222-INDEPENDENT-THIRD-PLEDGE-SUFFICIENT"
+          ],
+          "premises": [
+            "Zur gleichen Zeit ist das Pfandrecht an mindestens zwei verschiedenen Sachen im rechtlich zusammengehörigen Umfang für dieselbe bestehende Forderung desselben Pfandgläubigers festgestellt. Ein unvollständiger Bestand weiterer Sachen bleibt offen. Gegensätzliche Belege derselben Sache und derselben rechtlichen Zugehörigkeitsfrage werden zusammengeführt und als streitig ausgewiesen. Unabhängig belegte andere Sachen bleiben verwendbar."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1223",
+      "xmlDocumentId": "BJNR001950896BJNE126202377",
+      "sha256": "ee18622010a0bb6fc13b9a1148efea885f5786c6ef8db3b5e3341ab993b5cfd6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1223.1.1.return-after-pledge-extinguishes",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pfandgläubiger ist verpflichtet, das Pfand nach dem Erlöschen des Pfandrechts dem Verpfänder zurückzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.returnAfterExtinctionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.rightExtinctionAndPerformancePowerGiveSeparateReturnFindings"
+          ],
+          "caseIds": [
+            "PR-1223-AFTER-EXTINCTION-RETURN-DUTY",
+            "PR-1223-ACTUAL-RETURN-THE-NEXT-DAY",
+            "PR-1223-OTHER-THING-RETURNED",
+            "PR-1223-ENDING-LIES-AFTER-THE-EVALUATION"
+          ],
+          "premises": [
+            "Der konkret belegte Erlöschensgrund betrifft dasselbe Pfandrecht und dieselben Beteiligten. Auslösung der Rückgabepflicht und tatsächliche Erfüllung durch Rückgabe werden gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1223.2.1.return-against-satisfaction-on-debtors-performance-power",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpfänder kann die Rückgabe des Pfandes gegen Befriedigung des Pfandgläubigers verlangen, sobald der Schuldner zur Leistung berechtigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.returnAgainstSatisfactionRule",
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.rightExtinctionAndPerformancePowerGiveSeparateReturnFindings"
+          ],
+          "caseIds": [
+            "PR-1223-RETURN-AGAINST-PAYMENT-BEFORE-MATURITY",
+            "PR-1223-DEBTOR-MAY-NOT-YET-PERFORM",
+            "PR-1223-FULL-PAYMENT-FOR-RETURN",
+            "PR-1223-ONLY-PARTIAL-SATISFACTION"
+          ],
+          "premises": [
+            "Die rechtliche Leistungsbefugnis des persönlichen Schuldners und ihr sachlicher sowie zeitlicher Bezug sind belegt. Umfang und tatsächliche Bewirkung der Befriedigung werden getrennt geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1224",
+      "xmlDocumentId": "BJNR001950896BJNE126302377",
+      "sha256": "3f4a5b17ea2c4172543c8126a1f8504ae8abae8e730851d341b68d1b6f0aaef7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1224.1.satisfaction-through-effective-deposit",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Befriedigung des Pfandgläubigers durch den Verpfänder kann auch durch Hinterlegung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.actualDepositAndSetOffRequireEffectAndProperClaimBoundaries"
+          ],
+          "caseIds": [
+            "PR-1224-DEPOSIT-ACTUALLY-LIBERATES",
+            "PR-1224-WITHDRAWABLE-DEPOSIT-INSUFFICIENT"
+          ],
+          "premises": [
+            "Die rechtlich einschlägigen Hinterlegungsvoraussetzungen, die öffentliche Stelle, tatsächliche Hinterlegung und befriedigende Wirkung sind für dieselbe Forderung und denselben Verpfänder festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1224.1.satisfaction-through-effective-setoff",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder durch Aufrechnung erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.satisfactionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.actualDepositAndSetOffRequireEffectAndProperClaimBoundaries"
+          ],
+          "caseIds": [
+            "PR-1224-EFFECTIVE-SPECIAL-PLEDGOR-SETOFF",
+            "PR-1224-ORDINARY-SETOFF-CHECKED-WITH-387-390",
+            "PR-1224-NO-SET-OFF-DECLARATION"
+          ],
+          "premises": [
+            "Das konkrete Forderungspaar, wirksame Erklärung und Befriedigungsumfang sind festgestellt. Bei Eigenverpfändung kann der vorhandene Regelbestand für §§ 387–390 ausgeführt werden. Die rechtliche Beurteilung eines besonderen Aufrechnungsrechts des Drittverpfänders ist eine typisierte Eingabe.",
+            "Zeitpunkt der Aufrechnungserklärung und ihr rückbezogener rechtlicher Wirkungsbeginn sind getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1225",
+      "xmlDocumentId": "BJNR001950896BJNE126402377",
+      "sha256": "982c9f28a5224123bd880ea61f2abd530f2cab4914a81f1412b2f6d93ef276ea",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1225.1.performing-third-party-pledgor-acquires-satisfied-part",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Verpfänder nicht der persönliche Schuldner, so geht, soweit er den Pfandgläubiger befriedigt, die Forderung auf ihn über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.thirdPledgorReceivesTheSatisfiedPartAndPersonalDebtorDoesNot"
+          ],
+          "caseIds": [
+            "PR-1225-PARTIAL-SUBROGATION-AND-PROTECTED-REMAINDER",
+            "PR-1225-PERSONAL-DEBTOR-DOES-NOT-ACQUIRE-THE-CLAIM",
+            "PR-1225-NO-REMAINDER-AFTER-FULL-SATISFACTION"
+          ],
+          "premises": [
+            "Verpfänder und persönlicher Schuldner sind zum festgestellten Befriedigungszeitpunkt verschieden. Übergang betrifft im Modell nur den tatsächlich und wirksam befriedigten Umfang der persönlichen Forderung."
+          ]
+        },
+        {
+          "id": "bgb.1225.2.corresponding-creditor-protection-under-774",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die für einen Bürgen geltenden Vorschrift des § 774 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.thirdPledgorReceivesTheSatisfiedPartAndPersonalDebtorDoesNot"
+          ],
+          "caseIds": [
+            "PR-1225-PARTIAL-SUBROGATION-AND-PROTECTED-REMAINDER",
+            "PR-1225-NO-REMAINDER-AFTER-FULL-SATISFACTION"
+          ],
+          "premises": [
+            "Nach § 774 Absatz 1 Satz 2 bleibt der Gläubiger vor nachteiliger Geltendmachung des Übergangs geschützt. Ein etwaiger rechnerischer Restbetrag wird aus offenen und befriedigten Beträgen derselben Forderung bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.1225.2.corresponding-preservation-of-internal-objections-under-774",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die für einen Bürgen geltenden Vorschrift des § 774 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.thirdPledgorReceivesTheSatisfiedPartAndPersonalDebtorDoesNot"
+          ],
+          "caseIds": [
+            "PR-1225-PARTIAL-SUBROGATION-AND-PROTECTED-REMAINDER"
+          ],
+          "premises": [
+            "§ 774 Absatz 1 Satz 3 belässt Einwendungen des persönlichen Schuldners aus dem Verhältnis zum leistenden Verpfänder. Eine bestimmte Einwendung und ihre Voraussetzungen werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1225.2.corresponding-co-security-contribution-under-774-and-426",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die für einen Bürgen geltenden Vorschrift des § 774 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.subrogationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.thirdPledgorReceivesTheSatisfiedPartAndPersonalDebtorDoesNot"
+          ],
+          "caseIds": [
+            "PR-1225-QUALIFIED-INTERNAL-CONTRIBUTION"
+          ],
+          "premises": [
+            "§ 774 Absatz 2 verweist auf § 426. Dass die konkret bezeichneten Mitverpfänder vergleichbar zur Ausgleichung verpflichtet sind und in welchem Umfang, ist eigenständig rechtlich festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1226",
+      "xmlDocumentId": "BJNR001950896BJNE126503377",
+      "sha256": "bb9d1eb80b8fb888765b6fc6a4d4db88b69e1cf56359bc26f52a6767709dbf90",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1226.1.six-month-limitation-for-change-or-deterioration-claims",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzansprüche des Verpfänders wegen Veränderungen oder Verschlechterungen des Pfandes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.limitationRules",
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.unadjustedSixMonthEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.specialLimitationKeepsBothStartsAndTheIndependentReturnClaimLimit"
+          ],
+          "caseIds": [
+            "PR-1226-DAMAGE-STARTS-ON-ACTUAL-RECOVERY",
+            "PR-1226-DAMAGE-AFTER-SIX-CALENDAR-MONTHS",
+            "PR-1226-SEPARATE-SUSPENSION-FACTS"
+          ],
+          "premises": [
+            "Erfasst ist ein konkret zugeordneter Ersatzanspruch des Verpfänders wegen Veränderung oder Verschlechterung derselben Pfandsache. Der Ablauf der kurzen Verjährung setzt eine gebundene Zeitberechnung oder rechtlich bestimmte Anpassung voraus."
+          ]
+        },
+        {
+          "id": "bgb.1226.1.six-month-limitation-for-pledgees-expense-claims",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sowie die Ansprüche des Pfandgläubigers auf Ersatz von Verwendungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.limitationRules",
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.unadjustedSixMonthEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.specialLimitationKeepsBothStartsAndTheIndependentReturnClaimLimit"
+          ],
+          "caseIds": [
+            "PR-1226-EXPENSE-STARTS-AT-END-OF-PLEDGE-RELATION",
+            "PR-1226-CALENDAR-MODIFICATION-OPEN"
+          ],
+          "premises": [
+            "Der konkrete Anspruch des Pfandgläubigers auf Verwendungsersatz ist gesondert zugeordnet. Der berechnete Ablauf betrifft die Anspruchsverjährung."
+          ]
+        },
+        {
+          "id": "bgb.1226.1.six-month-limitation-for-consent-to-removal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder auf Gestattung der Wegnahme einer Einrichtung verjähren in sechs Monaten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.limitationRules",
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.unadjustedSixMonthEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.specialLimitationKeepsBothStartsAndTheIndependentReturnClaimLimit"
+          ],
+          "caseIds": [
+            "PR-1226-PERMISSION-TO-REMOVE-ALSO-FOLLOWS-RELATION-END"
+          ],
+          "premises": [
+            "Erfasst ist der konkrete Anspruch des Pfandgläubigers auf Gestattung der Wegnahme seiner Einrichtung. Anspruch und Frist werden vom dinglichen Entfernen der Sache unterschieden."
+          ]
+        },
+        {
+          "id": "bgb.1226.2.corresponding-548-start-at-actual-recovery",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 548 Abs. 1 Satz 2 und 3, Abs. 2 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.limitationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.specialLimitationKeepsBothStartsAndTheIndependentReturnClaimLimit"
+          ],
+          "caseIds": [
+            "PR-1226-DAMAGE-STARTS-ON-ACTUAL-RECOVERY",
+            "PR-1226-DAMAGE-AFTER-SIX-CALENDAR-MONTHS",
+            "PR-1226-INDEPENDENT-RETURN-CLAIM-LIMIT"
+          ],
+          "premises": [
+            "Der Fristbeginn für den Ersatzanspruch des Verpfänders knüpft in entsprechender Anwendung des § 548 Absatz 1 Satz 2 am tatsächlichen Rückerhalt derselben Pfandsache an."
+          ]
+        },
+        {
+          "id": "bgb.1226.2.corresponding-548-simultaneous-limitation-with-return-claim",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 548 Abs. 1 Satz 2 und 3, Abs. 2 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.limitationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.specialLimitationKeepsBothStartsAndTheIndependentReturnClaimLimit"
+          ],
+          "caseIds": [
+            "PR-1226-INDEPENDENT-RETURN-CLAIM-LIMIT",
+            "PR-1226-DIFFERENT-RETURN-CLAIM-KEEPS-CAP-OPEN"
+          ],
+          "premises": [
+            "Nach § 548 Absatz 1 Satz 3 ist der Ersatzanspruch spätestens bei der belegt eingetretenen Verjährung genau des zugeordneten Rückgabeanspruchs des Verpfänders verjährt. Der tatsächliche Rückerhalt ist für diesen Weg keine zusätzliche Voraussetzung."
+          ]
+        },
+        {
+          "id": "bgb.1226.2.corresponding-548-start-at-relationship-end",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 548 Abs. 1 Satz 2 und 3, Abs. 2 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.limitationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.specialLimitationKeepsBothStartsAndTheIndependentReturnClaimLimit"
+          ],
+          "caseIds": [
+            "PR-1226-EXPENSE-STARTS-AT-END-OF-PLEDGE-RELATION",
+            "PR-1226-PERMISSION-TO-REMOVE-ALSO-FOLLOWS-RELATION-END"
+          ],
+          "premises": [
+            "Für die beiden Ansprüche des Pfandgläubigers beginnt die Frist in entsprechender Anwendung des § 548 Absatz 2 mit der rechtlich beurteilten Beendigung derselben Pfandbeziehung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1227",
+      "xmlDocumentId": "BJNR001950896BJNE126602377",
+      "sha256": "52a28c58c9e6950e16a8267f19e237caaed57c83c73d6d7c0b49b23bf1ec22ce",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1227.1.corresponding-vindication-for-interference-with-pledge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Recht des Pfandgläubigers beeinträchtigt, so finden auf die Ansprüche des Pfandgläubigers die für die Ansprüche aus dem Eigentum geltenden Vorschriften entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.protectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.ownershipAnalogyDistinguishesDeliveryRemovalAndInjunction"
+          ],
+          "caseIds": [
+            "PR-1227-WITHHELD-PLEDGE-RECOVERY",
+            "PR-1227-OPPONENT-PROTECTED-POSSESSION"
+          ],
+          "premises": [
+            "Bezeichnete Beeinträchtigung liegt in Entziehung oder Vorenthaltung der Pfandsache. Der Anspruch gegen den aktuellen Besitzer und dessen eigenes Recht zum Besitz werden entsprechend §§ 985–986 geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1227.1.corresponding-removal-or-injunction-for-interference-with-pledge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Recht des Pfandgläubigers beeinträchtigt, so finden auf die Ansprüche des Pfandgläubigers die für die Ansprüche aus dem Eigentum geltenden Vorschriften entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.protectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.ownershipAnalogyDistinguishesDeliveryRemovalAndInjunction"
+          ],
+          "caseIds": [
+            "PR-1227-DISTURBANCE-REMEDIES",
+            "PR-1227-TOLERANCE-FOR-ONE-REMEDY",
+            "PR-1227-WITHHELD-PLEDGE-RECOVERY"
+          ],
+          "premises": [
+            "Bei anderer Beeinträchtigung sind Verantwortlichkeit, gegenwärtige Störung, konkrete Gefahr weiterer Störung und die jeweils einschlägige Duldungspflicht in entsprechender Anwendung des § 1004 getrennt festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.1227.1.corresponding-ownership-related-claims-for-interference-with-pledge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Recht des Pfandgläubigers beeinträchtigt, so finden auf die Ansprüche des Pfandgläubigers die für die Ansprüche aus dem Eigentum geltenden Vorschriften entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.followUpRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgeReturnAndClaims.ownershipAnalogyDistinguishesDeliveryRemovalAndInjunction"
+          ],
+          "caseIds": [
+            "PR-1227-SEPARATE-FOLLOWUP-AFTER-LITIGATION",
+            "PR-1227-FOLLOWUP-REQUIREMENTS-OPEN"
+          ],
+          "premises": [
+            "Weitere Ansprüche aus der Eigentumsanalogie werden mit konkret benanntem Rechtsgrund, eindeutig zugeordnetem Fall und eigenständig geprüften Voraussetzungen eingebunden. Insbesondere Rechtshängigkeit und Umfang eines Anspruchs nach §§ 987 oder 989 bleiben eigene Prüfgegenstände."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anwendung des gepinnten Wortlauts und gegebenenfalls entsprechender Anwendung wird für den Fall gesondert festgestellt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "271",
+          "xmlDocumentId": "BJNR001950896BJNE026402377",
+          "sha256": "418e1a8eccf48f8e0a6b75fad40be90ab29165a7df4f4113e2b1f2dbfd361104",
+          "pinpoint": "Absätze 1 und 2. Leistungsberechtigung, Leistungszeit und Fälligkeit sind getrennte Fragen.",
+          "usedBy": [
+            "bgb.1223.2.1.return-against-satisfaction-on-debtors-performance-power"
+          ]
+        },
+        {
+          "paragraph": "378",
+          "xmlDocumentId": "BJNR001950896BJNE037102377",
+          "sha256": "c507ca652c1d8cb5b6281997cd7eb691c921c0c26ded4da621ed83661fcacedf",
+          "pinpoint": "Befreiung bei ausgeschlossener Rücknahme einer rechtlich wirksamen Hinterlegung.",
+          "usedBy": [
+            "bgb.1224.1.satisfaction-through-effective-deposit"
+          ]
+        },
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Forderungspaar mit hinreichend gleichartigen Gegenleistungen. Besonderheiten der Drittverpfänderaufrechnung bleiben gesondert.",
+          "usedBy": [
+            "bgb.1224.1.satisfaction-through-effective-setoff"
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Erlöschen im Deckungsumfang bei maßgeblichem früheren Zusammentreffen der Forderungen.",
+          "usedBy": [
+            "bgb.1224.1.satisfaction-through-effective-setoff"
+          ]
+        },
+        {
+          "paragraph": "426",
+          "xmlDocumentId": "BJNR001950896BJNE041902377",
+          "sha256": "478d61b81e5cee7c75a887ea2482754436214970962d2c0714c5d8570d64245e",
+          "pinpoint": "Innenverhältnis und Übergang bis zum Umfang des ermittelten Ausgleichsanspruchs.",
+          "usedBy": [
+            "bgb.1225.2.corresponding-co-security-contribution-under-774-and-426"
+          ]
+        },
+        {
+          "paragraph": "548",
+          "xmlDocumentId": "BJNR001950896BJNE054403377",
+          "sha256": "181880c828528e0384e496980c202119429632b7459a7ff4d8fb2adef8e254f8",
+          "pinpoint": "Absatz 1 Sätze 2 und 3 sowie Absatz 2. Rückerhalt, Verjährung des Rückgabeanspruchs und Ende des Rechtsverhältnisses sind verschiedene Ereignisse.",
+          "usedBy": [
+            "bgb.1226.2.corresponding-548-start-at-actual-recovery",
+            "bgb.1226.2.corresponding-548-simultaneous-limitation-with-return-claim",
+            "bgb.1226.2.corresponding-548-start-at-relationship-end"
+          ]
+        },
+        {
+          "paragraph": "774",
+          "xmlDocumentId": "BJNR001950896BJNE080202377",
+          "sha256": "38cbf74135f8e0999e3b9d9890e533f090cd1d938e2f772f76ffddc62fe6f51b",
+          "pinpoint": "Absatz 1 Sätze 1 bis 3 und Absatz 2. Übergang im Umfang der Leistung, Gläubigerschutz, interne Einwendungen und Innenausgleich.",
+          "usedBy": [
+            "bgb.1225.1.performing-third-party-pledgor-acquires-satisfied-part",
+            "bgb.1225.2.corresponding-creditor-protection-under-774",
+            "bgb.1225.2.corresponding-preservation-of-internal-objections-under-774",
+            "bgb.1225.2.corresponding-co-security-contribution-under-774-and-426"
+          ]
+        },
+        {
+          "paragraph": "985",
+          "xmlDocumentId": "BJNR001950896BJNE101702377",
+          "sha256": "010c3b575c578ce42e965f524d0c261fdebe45c33cc0a2ccf2b441129958bc31",
+          "pinpoint": "Herausgabeanspruch gegen den Besitzer in entsprechender Anwendung auf den Pfandgläubiger.",
+          "usedBy": [
+            "bgb.1227.1.corresponding-vindication-for-interference-with-pledge"
+          ]
+        },
+        {
+          "paragraph": "986",
+          "xmlDocumentId": "BJNR001950896BJNE101802377",
+          "sha256": "8d426afb927a2309385844838c77a6bd424eff7620ea525caedda76ffd4ead99",
+          "pinpoint": "Absatz 1 Satz 1. Gegen den Herausgabeanspruch wirksames Recht zum Besitz als besondere Beurteilung.",
+          "usedBy": [
+            "bgb.1227.1.corresponding-vindication-for-interference-with-pledge"
+          ]
+        },
+        {
+          "paragraph": "987",
+          "xmlDocumentId": "BJNR001950896BJNE101902377",
+          "sha256": "2c6b16e586c4ae400fc4787601cbb43ce94b970ddc006455db93c3edcdb8b173",
+          "pinpoint": "Absatz 1. Nutzungen nach Rechtshängigkeit als möglicher konkret zu beurteilender Folgeanspruch.",
+          "usedBy": [
+            "bgb.1227.1.corresponding-ownership-related-claims-for-interference-with-pledge"
+          ]
+        },
+        {
+          "paragraph": "989",
+          "xmlDocumentId": "BJNR001950896BJNE102102377",
+          "sha256": "82a983f449cb733184fc954ca4a8828aae0bbab8584ce17e72580f8a4855387f",
+          "pinpoint": "Schadensersatz nach Rechtshängigkeit als eigener Folgeanspruch.",
+          "usedBy": [
+            "bgb.1227.1.corresponding-ownership-related-claims-for-interference-with-pledge"
+          ]
+        },
+        {
+          "paragraph": "1004",
+          "xmlDocumentId": "BJNR001950896BJNE103602377",
+          "sha256": "03d393d106dfcd8ce3ee924d03ab06dcb15f0f0d5eb9f166ceb95f4e7e1d290f",
+          "pinpoint": "Absätze 1 und 2. Beseitigung, Unterlassung und Duldung in entsprechender Anwendung.",
+          "usedBy": [
+            "bgb.1227.1.corresponding-removal-or-injunction-for-interference-with-pledge"
+          ]
+        },
+        {
+          "paragraph": "1252",
+          "xmlDocumentId": "BJNR001950896BJNE129102377",
+          "sha256": "772cfb659724a63523260cd9976b2ac812f6a69bd18310da7eea3f069ce1ab15",
+          "pinpoint": "Erlöschen mit der gesicherten Forderung als eigener rechtlicher Erlöschensgrund.",
+          "usedBy": [
+            "bgb.1223.1.1.return-after-pledge-extinguishes"
+          ]
+        },
+        {
+          "paragraph": "1253",
+          "xmlDocumentId": "BJNR001950896BJNE129202377",
+          "sha256": "7f5d8ff83ebf3a2e8d1d96cc443e4384e4128a0bcfd70d6507c07c80ccfa72f9",
+          "pinpoint": "Rückgabe als gesonderter Erlöschensgrund mit den dortigen Voraussetzungen und Vermutungen.",
+          "usedBy": [
+            "bgb.1223.1.1.return-after-pledge-extinguishes"
+          ]
+        }
+      ]
+    }
+  ]
+}

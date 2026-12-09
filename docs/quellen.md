@@ -40,6 +40,8 @@ In § 108 Abs. 2 gelten der besondere Empfänger für Genehmigung und Verweigeru
 
 Normpakete können amtliche Bundesgesetzblatt-Belege unter `promulgationSources` führen. Der Gesamtlauf prüft PDF- und Texthashes, Ausfertigungs- und Verkündungsdatum auf der ersten Seite, Fundstellenseiten und die Zuordnung der Textausschnitte zu den einzelnen BGB-Aussagen. Ausfertigung, Verkündung und zeitliche Zuordnung sind gesonderte Angaben. Mit `python3 scripts/verify_packages.py verify-promulgation-extracts` lässt sich der gespeicherte Text zusätzlich mit `pdftotext` aus dem Original reproduzieren. [Paketprüfer](../scripts/verify_packages.py)
 
+Ein Normpaket kann amtlich im Bundesgesetzblatt veröffentlichte Entscheidungsformeln unter `decisionReferences` einzelnen Aussagen zuordnen. Die Prüfung verfolgt jeden Verweis bis zur archivierten PDF-Seite und kontrolliert die Hashes, Gericht, Aktenzeichen, Entscheidungsdatum, Veröffentlichungsdatum und die zitierten Textstellen. Der Paketbericht gibt auch die dokumentierte zeitliche Wirkung des Tenors aus. Die Gründe für eine Entscheidung können durch eine eigene Quelle ergänzt werden. [Quellenmanifest](../sources/manifest.json) · [Paketprüfer](../scripts/verify_packages.py)
+
 ```bash
 python3 scripts/fetch_sources.py verify
 python3 scripts/fetch_sources.py verify --demo reports/demo.json

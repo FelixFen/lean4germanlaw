@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-prepayment",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanPrepayment",
+  "limits": [
+    "Der Wortlaut stammt aus dem archivierten BGB-Pin. BGBl. 2026 I Nr. 139, Art. 1 Nr. 19, fügt § 500 Abs. 2 Satz 3 ein. Das Inkrafttreten am 20. November 2026 ist von der gesetzlichen Fortgeltung älterer Regeln für bestehende Schuldverhältnisse zu unterscheiden. § 500 wird von der Altvertragsausnahme nach Art. 229 § 71 Abs. 2 EGBGB nicht erfasst.",
+    "Absatz 1 behandelt das konkret bezeugte Kündigungsrecht für das ganze Allgemein-Verbraucherdarlehen oder einen bezeichneten Teil. Die Fristlänge ist rechtlich bezeugte Eingabe. Eine bezeugte wirksame Vereinbarung bis zu einem Monat kann das konkrete sofortige Recht begrenzen. Die Prüfung der sonstigen Vertragswirksamkeit, die rechtliche Wirksamkeit einer abgegebenen Kündigung sowie künftige Fälligkeit werden eigenständig behandelt.",
+    "Zur vorzeitigen Erfüllung werden der geschuldete Betrag und sein rechtlicher Fälligkeitsbezug vorausgesetzt. Bei unbestimmter Rückzahlungszeit ist die Einordnung gerade dieses Vorgangs als vorzeitig ein eigener Rechtsbeleg. Auszahlung, Absicht, bezeugtes Recht und tatsächlich erfüllte Rückzahlung bleiben separate Aussagen.",
+    "Die Abgrenzung gebundenen Sollzinses bezieht sich auf die ausdrücklich bezeichnete Zeitspanne und die konkrete Darlehensverbindlichkeit. Der letzte Zeitpunkt des Bindungsintervalls ist als erste ungebundene Marke bezeichnet. Vollständigkeit anderer Zeitabschnitte darf nicht aus dem vorgelegten Beispiel gefolgert werden. Die rechtliche Qualifikation des berechtigten Interesses bleibt fallbezogen.",
+    "Die Vorschrift verdrängt § 490 Abs. 2 bedingt und im selben Umfang. Kostenreduzierung nach § 501 und Vorfälligkeitsentschädigung nach § 502 sind eigenständige Anschlussfragen. Bereichsausnahmen nach § 505 Abs. 4 werden als konkret bezeugter Befund ausgewertet."
+  ],
+  "sections": [
+    {
+      "paragraph": "500",
+      "xmlDocumentId": "BJNR001950896BJNE265002360",
+      "sha256": "f59adfde4c9f3674287bba7769b8c098de0afd05bc3865259e1f99f7357b7e4a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensnehmer kann einen Allgemein-Verbraucherdarlehensvertrag, bei dem eine Zeit für die Rückzahlung nicht bestimmt ist, ganz oder teilweise kündigen, ohne eine Frist einzuhalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.IndefiniteTermination.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.IndefiniteTermination.noEffectivePeriod",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.IndefiniteTermination.permitsWithoutNoticePeriod",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.terminationWithoutNoticeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.Examples.statutoryTerminationDefaultAndConcreteNoticeAgreementAreDistinct"
+          ],
+          "caseIds": [
+            "VR-UNBESTIMMTE-RUECKZAHLUNG-VOLLSTAENDIGE-KUENDIGUNG",
+            "VR-UNBESTIMMTE-RUECKZAHLUNG-TEILKUENDIGUNG",
+            "VR-VEREINBARTE-FRIST-UEBER-EINEN-MONAT",
+            "VR-WIRKSAME-FRIST-GENAU-EIN-MONAT",
+            "VR-VEREINBARUNG-ZUR-KUENDIGUNGSFRIST-OFFEN",
+            "VR-BESTIMMTE-RUECKZAHLUNGSZEIT"
+          ],
+          "premises": [
+            "Genau bezeichnetes Allgemein-Verbraucherdarlehen mit rechtlich unbestimmter Rückzahlungszeit, bestimmtem Gesamtdarlehen oder Teil und geklärter Kündigungsfristakte beziehungsweise Unwirksamkeit einer genau bezeichneten Frist. Der Fortbestand des Darlehens und andere Grundvoraussetzungen bleiben eigene Rechtsbelege."
+          ]
+        },
+        {
+          "id": "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung über eine Kündigungsfrist von mehr als einem Monat ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.BorrowerNoticeAgreement.concerns",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.BorrowerNoticeAgreement.exceeds",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.excessNoticeInvalidRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.Examples.statutoryTerminationDefaultAndConcreteNoticeAgreementAreDistinct"
+          ],
+          "caseIds": [
+            "VR-VEREINBARTE-FRIST-UEBER-EINEN-MONAT",
+            "VR-WIRKSAME-FRIST-GENAU-EIN-MONAT"
+          ],
+          "premises": [
+            "Tatsächliche und diesem Kündigungsrecht zugeordnete Klausel; rechtlich bezeugte Einordnung der Frist als länger als ein Kalendermonat. Bei einer Frist bis zu einem Monat bleibt die übrige Wirksamkeit der Vereinbarung ein eigenständiger Beleg."
+          ]
+        },
+        {
+          "id": "bgb.500.2.1.borrower-may-prepay-whole-or-part",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensnehmer kann seine Verbindlichkeiten aus einem Verbraucherdarlehensvertrag jederzeit ganz oder teilweise vorzeitig erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.LoanCase.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.RepaymentExtent.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.RepaymentTiming.early",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.AdvanceRequest.scope",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.PrepaymentReview.permission",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.prepaymentRightRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.ActualPrepayment.underSection500",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.paymentPerformedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.Examples.ordinaryAndMortgagePrepaymentHaveDifferentInterestRequirements",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.Examples.actualPaymentAndDisplacementShareTheExactLegalQuestion"
+          ],
+          "caseIds": [
+            "VR-VORZEITIGER-TEILBETRAG-IM-ALLGEMEINDARLEHEN",
+            "VR-VORZEITIGER-TEILBETRAG-TATSAECHLICH-ERFUELLT",
+            "VR-VORZEITIGE-ERFUELLUNG-DES-GESAMTEN-DARLEHENS",
+            "VR-ZAHLUNG-ZUM-VEREINBARTEN-TAG",
+            "VR-VORZEITIG-BEI-UNBESTIMMTER-RUECKZAHLUNGSZEIT",
+            "VR-GEDULDETE-UEBERZIEHUNG-ALS-BEREICHSAUSNAHME"
+          ],
+          "premises": [
+            "Konkret bestehende Schuld, rechtlich bezeugte Zuordnung eines vorzeitigen Rückzahlungsvorgangs zum geschuldeten Umfang und ggf. § 500 Abs. 2 Satz 2. Das Recht zur Erfüllung und die später tatsächlich erfüllte Darlehensschuld sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Abweichend von Satz 1 kann der Darlehensnehmer eines Immobiliar-Verbraucherdarlehensvertrags, für den ein gebundener Sollzinssatz vereinbart wurde, seine Verbindlichkeiten im Zeitraum der Sollzinsbindung nur dann ganz oder teilweise vorzeitig erfüllen, wenn hierfür ein berechtigtes Interesse des Darlehensnehmers besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.FixedRatePeriod.fixedAt",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.BindingReview.fixedAt",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.LegitimateInterest.permits",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.PrepaymentReview.restricted",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.mortgageRestrictionRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.mortgageInterestRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.Examples.ordinaryAndMortgagePrepaymentHaveDifferentInterestRequirements"
+          ],
+          "caseIds": [
+            "VR-IMMOBILIAR-FESTZINS-OHNE-BERECHTIGTES-INTERESSE",
+            "VR-IMMOBILIAR-FESTZINS-MIT-BERECHTIGTEM-INTERESSE",
+            "VR-IMMOBILIAR-FESTZINS-INTERESSE-OFFEN",
+            "VR-IMMOBILIAR-KEIN-GEBUNDENER-ZINS",
+            "VR-ERSTE-RECHTLICH-UNGEBUNDENE-MARKE",
+            "VR-SPAETERE-ZINSBINDUNG-AKTUELL-OFFEN"
+          ],
+          "premises": [
+            "Immobiliar-Verbraucherdarlehen, bezeugter Sollzinsbindungszeitraum und ein für gerade den beurteilten Rückzahlungsumfang relevantes berechtigtes Interesse. Datensätze zu anderen Zeiträumen begründen nur bei belegter Vollständigkeit eine negative Aussage über die Bindung am geprüften Termin."
+          ]
+        },
+        {
+          "id": "bgb.500.2.3.section-490-two-not-applicable",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Liegen die Voraussetzungen für die vorzeitige Rückzahlung vor, findet § 490 Absatz 2 keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.PrepaymentReview.permission",
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.earlyTerminationDisplacedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanPrepayment.Examples.actualPaymentAndDisplacementShareTheExactLegalQuestion"
+          ],
+          "caseIds": [
+            "VR-VORZEITIGER-TEILBETRAG-IM-ALLGEMEINDARLEHEN",
+            "VR-IMMOBILIAR-FESTZINS-OHNE-BERECHTIGTES-INTERESSE",
+            "VR-IMMOBILIAR-FESTZINS-MIT-BERECHTIGTEM-INTERESSE",
+            "VR-ZAHLUNG-ZUM-VEREINBARTEN-TAG",
+            "VR-ALTVERTRAG-19-NOVEMBER"
+          ],
+          "premises": [
+            "Die Voraussetzungen der vorzeitigen Rückzahlung nach § 500 Abs. 2 sind im konkret beurteilten Darlehensumfang belegt. Andere Kündigungs- und Schadensersatzregime am selben Darlehen bleiben eigenständig."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gelesene Anschlussvorschriften und bezeugter Bezug des konkret geprüften Vertrags und Vorgangs.",
+      "promulgationEvidence": "Maßgebliche Verbraucherkreditnovelle BGBl. 2026 I Nr. 139. Eigenständige Einzelverkündungen älterer Anschlussvorschriften hier noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Fristbestimmungen bei rechtlicher Prüfung der vertraglichen Monatsgrenze",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2, Monatsfristen. Rechtliche Länge der konkreten Klausel wird belegt übernommen",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid"
+          ]
+        },
+        {
+          "paragraph": "489",
+          "xmlDocumentId": "BJNR001950896BJNE048303140",
+          "sha256": "162cdae4fdc100252808de9f0bcafcf951491e042a7b0bf4ab8488f4dcf4881f",
+          "pinpoint": "Abs. 5, insbesondere Bindung des bestimmten Sollzinssatzes nur in den belegten Zeitabschnitten",
+          "usedBy": [
+            "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest"
+          ]
+        },
+        {
+          "paragraph": "490",
+          "xmlDocumentId": "BJNR001950896BJNE048403140",
+          "sha256": "4f2a86389ce1731d4e374f0b9d2c35e313fb8c01a7aa18f8ec92f9afbbc6c296",
+          "pinpoint": "Abs. 2, sachlich und zeitlich konkret verdrängter Kündigungsweg",
+          "usedBy": [
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Darlehenskategorien, Anwendungsbereich und Förderdarlehen",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid",
+            "bgb.500.2.1.borrower-may-prepay-whole-or-part",
+            "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest",
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Abs. 4 Satz 1, Ausschluss im Bereich bezeugter geduldeter Überziehungen",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid",
+            "bgb.500.2.1.borrower-may-prepay-whole-or-part",
+            "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest",
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ]
+        },
+        {
+          "paragraph": "512",
+          "xmlDocumentId": "BJNR001950896BJNE050008360",
+          "sha256": "b12cc1ddd03ee02f88745c6e5c84ca84c2048091a677ee3afdc70315fb66dc76",
+          "pinpoint": "Grenzen nachteiliger Vereinbarung und Prüfung anderer Wirksamkeitshindernisse",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 71 EGBGB regelt ab 20. November 2026 zeitliche Geltung und Altvertragsausnahmen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid",
+            "bgb.500.2.1.borrower-may-prepay-whole-or-part",
+            "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest",
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "§ 492 Absatz 1 und 5 in Verbindung mit § 493 Absatz 3, § 499 Absatz 1 und 2 und § 504 Absatz 1 Satz 1 und 3",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid",
+            "bgb.500.2.1.borrower-may-prepay-whole-or-part",
+            "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest",
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 19 und Art. 2 Nr. 2 gelten nach Art. 16 Abs. 1 ab 20. November 2026. Art. 229 § 71 EGBGB bestimmt den Übergang.",
+      "locations": [
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 19, neuer § 500 Abs. 2 Satz 3",
+          "usedBy": [
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ],
+          "excerpts": [
+            "Nach § 500 Absatz 2 Satz 2 wird der folgende Satz eingefügt",
+            "Liegen die Voraussetzungen für die vorzeitige Rückzahlung vor, findet § 490 Absatz 2 keine Anwendung"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.500.1.1.borrower-may-terminate-indefinite-general-loan",
+            "bgb.500.1.2.contractual-notice-longer-than-one-month-invalid",
+            "bgb.500.2.1.borrower-may-prepay-whole-or-part",
+            "bgb.500.2.2.fixed-rate-mortgage-requires-legitimate-interest",
+            "bgb.500.2.3.section-490-two-not-applicable"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ]
+}

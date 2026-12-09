@@ -1,0 +1,619 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-forbearance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanForbearance",
+  "limits": [
+    "Gepinnter § 497a gilt ab 20. November 2026 im gesetzlich abgegrenzten Verbraucherdarlehensbereich. Art. 229 § 71 Abs. 2 EGBGB erstreckt § 497a nicht auf die älteren unbefristeten Verbraucherallgemeindarlehen.",
+    "Eine für den jeweiligen Ort anerkannte Beratungsstelle wird als rechtlich beurteilte Eigenschaft angegeben. Die GiI-Fassung und die Verkündung des SchuBerDG sind gesichert. Landesrecht, EU-Klassifikationen und § 3 Überschuldungsstatistikgesetz sind hier keine eigenständig verifizierten Entscheidungsregeln.",
+    "Angemessenheit, Zumutbarkeit des Zugangs, maßgebliches Vollstreckungsverfahren und Einzelfallumstände werden zur konkreten Akte bezeugt. Die Aufzählung der Nachsichtsmaßnahmen ist offen. § 497a gibt keinen automatischen Anspruch auf eine bestimmte Maßnahme.",
+    "Fortbestand und deutliche Erhöhung des konkreten Gesamtbetrags bleiben ausgewiesene Rechtsbeurteilungen. Die Ausnahme führt keine Kreditwürdigkeitsprüfung durch.",
+    "Die § 498-Anschlüsse sind an das genau bezeichnete Darlehen, die Parteien, das zugeordnete Durchsetzungsverfahren und die Zeitmarke der konkreten Fristsetzung gebunden. Bei gleicher Marke verwendet die Reihenfolge zusätzlich genau deren Identität. Fremde Angebote belegen keinen für diesen Zweck erfüllten oder ausgeschlossenen Pflichtzweig. Ob Angebote aus einem anderen Vorgang auf den Wiederholungsfall anrechenbar sind, bleibt eine gesonderte rechtliche Zuordnung."
+  ],
+  "sections": [
+    {
+      "paragraph": "497a",
+      "xmlDocumentId": "BJNR001950896BJNE293300360",
+      "sha256": "dfa570d4043b799c7a1741ef445c220ba98f5c60b545ac774ef831af9880589f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.497a.1.1.referral-to-accessible-debt-counselling",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "an Schuldnerberatungsdienste nach dem Gesetz über den Zugang zu Schuldnerberatungsdiensten für Verbraucher zu verweisen, die für den Darlehensnehmer leicht zugänglich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.referralDuty",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.referralComplied",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Referral.check",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.CounsellingProvider.guard"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.referralDependsOnCurrentDifficultyAndAccessibleQualifiedProvider"
+          ],
+          "caseIds": [
+            "forb-qualified-advice-and-forbearance",
+            "forb-lender-own-advice",
+            "forb-debt-servicer-advice",
+            "forb-advice-not-accessible",
+            "forb-difficulty-only-expected",
+            "forb-difficulty-open"
+          ],
+          "premises": [
+            "Der Darlehensnehmer hat aktuelle Schwierigkeiten mit seinen finanziellen Verpflichtungen. Die tatsächliche Verweisung, leichte Zugänglichkeit und rechtliche Eignung einer konkreten Stelle werden getrennt festgestellt.",
+            "Die rechtliche Einordnung als unabhängige geeignete Stelle bezieht §§ 1 und 2 SchuBerDG ein. Die Verweisung durch den Darlehensgeber unterscheidet sich von dessen eigener Beratung. Landesrecht und Status des konkreten Anbieters sind bezeugte Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.1.appropriate-forbearance-before-enforcement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber muss, sofern angebracht, angemessene Nachsicht walten lassen, bevor er ein Zwangsvollstreckungsverfahren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Enforcement.scope",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.SuitabilityReview.assess",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.forbearanceDutyAt",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.forbearanceProvided",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.dutyForSection498",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.timelyOfferForSection498",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Offer.measureScope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.timelyOfferAndActualForbearanceUseDifferentEvents",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.delayedOrSharedDeadlineOffersNeedCorrectRecords"
+          ],
+          "caseIds": [
+            "forb-qualified-advice-and-forbearance",
+            "forb-late-actual-forbearance",
+            "forb-actual-measure-without-offer",
+            "forb-legally-open-appropriateness"
+          ],
+          "premises": [
+            "Das Darlehen und die Durchführung bezeichnen dieselben Parteien und ein identifiziertes Vollstreckungsverfahren. Angemessenheit, tatsächliches Angebot, tatsächliche Gewährung und Verfahrenseinleitung sind eigenständige Belege.",
+            "Die tatsächliche Gewährung kann ohne vorgängiges Angebot belegt sein. § 498 Abs. 1 Satz 3 kann die Pflicht und den Beleg für ein fristzeitiges Angebot getrennt zu exakt derselben Fristsetzung abfragen. Die Gesamtfälligkeit wird hier nicht beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.2.measures-account-for-individual-circumstances",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "den individuellen Umständen des jeweiligen Darlehensnehmers Rechnung tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Offer.qualifies",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.forbearanceProvided",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.timelyOfferAndActualForbearanceUseDifferentEvents"
+          ],
+          "caseIds": [
+            "forb-qualified-advice-and-forbearance",
+            "forb-untailored-measure"
+          ],
+          "premises": [
+            "Der tatsächliche Inhalt des konkreten Angebots wird zum jeweiligen Darlehensnehmer bezeugt. Die Eignung im Einzelfall folgt nicht allein aus dessen Zugehörigkeit zum Maßnahmenkatalog."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.refinancing-and-variation-of-terms",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "einer vollständigen oder anteiligen Umschuldung des Darlehens bestehen und umfassen eine Änderung der Bedingungen des Darlehensvertrags",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.identified",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight",
+            "forb-partial-refinancing",
+            "forb-other-appropriate-measure"
+          ],
+          "premises": [
+            "Umschuldung und konkret benannte Anpassung können als eigene Maßnahmen geprüft werden. Andere individuell angemessene Maßnahmen passen als beurteilte Kandidaten in dieselbe Auswertung."
+          ]
+        },
+        {
+          "id": "bgb.497a.3.1.section-505a-not-applicable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 505a nicht anzuwenden, wenn keine deutliche Erhöhung des Gesamtbetrags vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsChange.excludesNewAssessment",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.creditworthinessExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.creditworthinessExceptionUsesActualChangesToContinuingLoan"
+          ],
+          "caseIds": [
+            "forb-changed-continuing-loan",
+            "forb-changed-no-longer-same-loan",
+            "forb-clearly-increased-total",
+            "forb-amount-evaluation-open"
+          ],
+          "premises": [
+            "Bedingungen werden nach Absatz 2 Satz 3 tatsächlich geändert. Fortbestand und die beurteilte nicht deutliche Erhöhung des Gesamtbetrags sind eigenständige Bedingungen. § 505a bleibt außerhalb dieses Ausnahmewegs gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.497a.4.1.repeated-offer-only-in-justified-cases",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "außer in begründeten Fällen, nicht verpflichtet, wiederholt Maßnahmen der Nachsicht nach Absatz 2 anzubieten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.PriorOffers.qualifyingBefore",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.repeatJustifiedAt",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.noRepeatedDutyAt",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.dutyForSection498"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.repeatedDutyDependsOnQualifiedEarlierMeasureAndJustifiedCase"
+          ],
+          "caseIds": [
+            "forb-repeat-unnecessary",
+            "forb-repeat-justified",
+            "forb-repeat-justification-open",
+            "forb-prior-record-open"
+          ],
+          "premises": [
+            "Ein früheres beachtliches Angebot zählt nur als solches, wenn es vor dem relevanten Zeitpunkt und der konkreten Durchsetzung einzelfallbezogen zugeordnet ist. Ein begründeter Wiederholungsfall ist zu diesem Anlass getrennt zu belegen."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.1.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 1,
+          "excerpt": "eine Verlängerung der Laufzeit des Darlehensvertrags",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.2.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 2,
+          "excerpt": "eine Änderung der Art des Darlehensvertrags",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.3.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 3,
+          "excerpt": "einen Zahlungsaufschub für alle oder einen Teil der Rückzahlungsraten in einem bestimmten Zeitraum",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.4.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 4,
+          "excerpt": "eine Herabsetzung des Sollzinssatzes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.5.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 5,
+          "excerpt": "ein Angebot einer Zahlungsunterbrechung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.6.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 6,
+          "excerpt": "Teilrückzahlungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.7.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 7,
+          "excerpt": "Währungsumrechnungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Das Angebot umfasst genau diese im Gesetz beispielhaft bezeichnete Maßnahme. Angemessenheit und Einzelfallbezug sind gesondert bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497a.2.3.8.example-measure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 8,
+          "excerpt": "einen Teilerlass und eine Schuldenkonsolidierung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.TermsAdjustment.number",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Measure.catalogueNumbers",
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Facts.offeredCandidate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanForbearance.Examples.catalogueIsConcreteAndNonExhaustive"
+          ],
+          "caseIds": [
+            "forb-catalogue-all-eight"
+          ],
+          "premises": [
+            "Nr. 8 nennt Teilerlass und Schuldenkonsolidierung gemeinsam. Beide Formen sind einzeln erfassbar, da der Katalog mögliche Inhalte einer Vertragsänderung beschreibt. Die rechtliche Angemessenheit bleibt gesondert bezeugt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse betreffen das konkrete nach gegenwärtigem Recht geprüfte Allgemein-Verbraucherdarlehen.",
+      "promulgationEvidence": "Verkündungsnachweise des BGB-Pins im Hauptquellenmanifest, für § 497a und die § 498-Schnittstelle auch BGBl. 2026 I Nr. 139.",
+      "sections": [
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Abs. 1, 2, 4 und 5. Das vorhandene Darlehenspaket prüft Anwendbarkeit und Klassifikation für genau diesen Vertrag.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling",
+            "bgb.497a.2.1.appropriate-forbearance-before-enforcement"
+          ]
+        },
+        {
+          "paragraph": "498",
+          "xmlDocumentId": "BJNR001950896BJNE049207360",
+          "sha256": "9134252f1e84e1cefba5d38f3cce130a9399c20886c48888b09a77e6a369b2c2",
+          "pinpoint": "Abs. 1 Satz 3. Fristsetzung mit zeitlich zugeordnetem Angebot bei Pflicht nach § 497a Abs. 2 bis 4.",
+          "usedBy": [
+            "bgb.497a.2.1.appropriate-forbearance-before-enforcement",
+            "bgb.497a.4.1.repeated-offer-only-in-justified-cases"
+          ]
+        },
+        {
+          "paragraph": "505a",
+          "xmlDocumentId": "BJNR001950896BJNE274902360",
+          "sha256": "7ed75173befd3b2a126979c10f4f093a83d6cbe41e27dac8f59320c6a0cb6a01",
+          "pinpoint": "Kreditwürdigkeitsprüfung als gesondert kodifizierter Bezugspunkt der Ausnahme.",
+          "usedBy": [
+            "bgb.497a.3.1.section-505a-not-applicable"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gii-schuberdg-direkt-20261209",
+      "statute": "SchuBerDG",
+      "path": "sources/originals/gii-schuberdg-direkt-20261209/schuberdg.zip",
+      "url": "https://www.gesetze-im-internet.de/schuberdg/xml.zip",
+      "retrievedAt": "2026-12-09T19:02:25Z",
+      "sha256": "547ed6d1c0935f8bbcd75ff6c42122ca57d5ac8bbfb18bab506e68f272ca13f0",
+      "xmlMember": "BJNR1250A0026.xml",
+      "xmlSha256": "9fbe5b3b8419e46e0c315641d9593155714216612236a58e9fd62ed15b8fa235",
+      "documentId": "BJNR1250A0026",
+      "providerBuildDate": "20261119215523",
+      "providerStand": [],
+      "retrievalEvidence": "Gesetze im Internet, amtlicher Anbieter einer nichtamtlichen konsolidierten Fassung. Der XML-Header enthält kein Standangabe-Feld, aber Ausfertigungsdatum und Verkündungsfundstelle in den Metadaten.",
+      "status": "external-premise",
+      "temporalApplicability": "§§ 1 und 2 ab 20. November 2026 gemäß § 6 Satz 1 SchuBerDG. Der Normbezug gilt für den geprüften BGB-Verweis.",
+      "promulgationEvidence": "Gesetz vom 12. Oktober 2026, verkündet am 15. Oktober 2026, BGBl. 2026 I Nr. 293.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR1250A0026BJNE000201000",
+          "sha256": "f7d2a8f7c50a436124e2d2a3fb4d1cab28b329f8d4f861f8f62451427a03310d",
+          "pinpoint": "Abs. 1 in Verbindung mit § 3 Überschuldungsstatistikgesetz und Abs. 2 zum Landesrecht. Zugangsperspektive und Status der Beratungsstellen.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR1250A0026BJNE000300000",
+          "sha256": "f91d523346e91fd72631164f29a4bb48b9b6957a9eb6839772abe37bdaa7fcdd",
+          "pinpoint": "Abs. 1 bis 3. Unabhängigkeit, individueller Bezug und Ausschluss der Beratung durch Kreditgeber, -vermittler, -käufer und -dienstleister.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling"
+          ]
+        },
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR1250A0026BJNE000700000",
+          "sha256": "c3c939a923f31572590788edf7b646ed32e1cf50f2c0bc9194cf449cf153cc98",
+          "pinpoint": "Satz 1. Inkrafttreten der prüfungsrelevanten §§ 1 und 2 am 20. November 2026.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Geprüfter archivierter EGBGB-Fassungsbezug mit dem Übergang des Art. 229 § 71 am 20. November 2026.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling",
+            "bgb.497a.2.1.appropriate-forbearance-before-enforcement",
+            "bgb.497a.3.1.section-505a-not-applicable",
+            "bgb.497a.4.1.repeated-offer-only-in-justified-cases"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "temporalApplicability": "Art. 1 Nr. 17 fügt § 497a ein, Art. 1 Nr. 18 ergänzt § 498 Abs. 1 Satz 3. Beide gelten nach Art. 16 Abs. 1 ab 20. November 2026. Art. 229 § 71 EGBGB ist gesondert geprüft.",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            5,
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 17, Einfügung des § 497a BGB.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling",
+            "bgb.497a.2.1.appropriate-forbearance-before-enforcement",
+            "bgb.497a.2.2.measures-account-for-individual-circumstances",
+            "bgb.497a.2.3.refinancing-and-variation-of-terms",
+            "bgb.497a.3.1.section-505a-not-applicable",
+            "bgb.497a.4.1.repeated-offer-only-in-justified-cases",
+            "bgb.497a.2.3.1.example-measure",
+            "bgb.497a.2.3.2.example-measure",
+            "bgb.497a.2.3.3.example-measure",
+            "bgb.497a.2.3.4.example-measure",
+            "bgb.497a.2.3.5.example-measure",
+            "bgb.497a.2.3.6.example-measure",
+            "bgb.497a.2.3.7.example-measure",
+            "bgb.497a.2.3.8.example-measure"
+          ],
+          "excerpts": [
+            "Nach § 497 wird der folgende § 497a eingefügt:",
+            "den individuellen Umständen des jeweiligen Darlehensnehmers Rechnung tragen.",
+            "nicht verpflichtet, wiederholt Maßnahmen der Nachsicht nach Absatz 2 anzubieten."
+          ]
+        },
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 18, Ergänzung des § 498 Abs. 1 Satz 3 BGB.",
+          "usedBy": [
+            "bgb.497a.2.1.appropriate-forbearance-before-enforcement",
+            "bgb.497a.4.1.repeated-offer-only-in-justified-cases"
+          ],
+          "excerpts": [
+            "Ist der Darlehensgeber dem Darlehensnehmer nach § 497a Absatz 2 bis 4 zur Nachsicht verpflichtet"
+          ]
+        },
+        {
+          "pdfPages": [
+            37
+          ],
+          "pinpoint": "Art. 16 Abs. 1. Inkrafttreten.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling",
+            "bgb.497a.2.1.appropriate-forbearance-before-enforcement",
+            "bgb.497a.2.2.measures-account-for-individual-circumstances",
+            "bgb.497a.2.3.refinancing-and-variation-of-terms",
+            "bgb.497a.3.1.section-505a-not-applicable",
+            "bgb.497a.4.1.repeated-offer-only-in-justified-cases",
+            "bgb.497a.2.3.1.example-measure",
+            "bgb.497a.2.3.2.example-measure",
+            "bgb.497a.2.3.3.example-measure",
+            "bgb.497a.2.3.4.example-measure",
+            "bgb.497a.2.3.5.example-measure",
+            "bgb.497a.2.3.6.example-measure",
+            "bgb.497a.2.3.7.example-measure",
+            "bgb.497a.2.3.8.example-measure"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgbl-2026-i-293",
+      "type": "promulgation",
+      "path": "sources/originals/bgbl-2026-i-293/regelungstext.pdf",
+      "title": "Gesetz über den Zugang zu Schuldnerberatungsdiensten für Verbraucher (Schuldnerberatungsdienstegesetz – SchuBerDG)",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/293/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T19:05:52Z",
+      "sha256": "ab60a3e09a2fdbccb762dbf34b1ea3959b15cfe336fefa8007da4fd77bda9e4d",
+      "issuedAt": "2026-10-12",
+      "promulgatedAt": "2026-10-15",
+      "citation": "BGBl. 2026 I Nr. 293",
+      "temporalApplicability": "§§ 1 und 2 treten nach § 6 Satz 1 am 20. November 2026 in Kraft.",
+      "textPath": "sources/extracts/bgbl-2026-i-293.txt",
+      "textSha256": "51d3125150e06a8d160f7942079987091f6acef84de82bcecc793fccd79fe596",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            1
+          ],
+          "pinpoint": "§ 1 Abs. 1–2 und § 2 Abs. 1–3 SchuBerDG.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling"
+          ],
+          "excerpts": [
+            "eine unabhängige und individuelle Unterstützung von Verbrauchern.",
+            "durch einen Kreditgeber oder Kreditvermittler",
+            "durch einen Kreditkäufer oder Kreditdienstleister"
+          ]
+        },
+        {
+          "pdfPages": [
+            2
+          ],
+          "pinpoint": "§ 6 Satz 1 SchuBerDG.",
+          "usedBy": [
+            "bgb.497a.1.1.referral-to-accessible-debt-counselling"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Satzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-default",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanDefault",
+  "limits": [
+    "Ausgeführt wird § 497 in der gepinnten Fassung mit der gegenwärtigen Darlehensklassifikation des bestehenden §-491-Pakets. Altfälle nach Art. 229 § 71 EGBGB brauchen eine gesonderte Darlehens- und Fassungsprüfung.",
+    "Geprüft werden konkrete geschuldete Darlehenszahlungen und die gesetzliche Jahresmarge für einen Stichtag. Die Demo setzt einen fiktiven Basiszins ein. Ein allgemeines Zinsabrechnungssystem oder die Quantifizierung aller Verzugs- und Zusatzschäden gehört nicht zum Paket.",
+    "Die Anrechnung ist für konkret fällige und eindeutig bezifferte Bestandteile eines einzigen gebundenen Darlehens ausführbar. Verbindlichkeit, Zahlungszeit, Titelzuordnung sowie Auslegung der konkret betroffenen Beträge werden bezeugt.",
+    "Die spezielle Hemmung setzt bezeugten Verzug und die Bindung an den konkret entstandenen Darlehensrückzahlungs- oder Zinsanspruch voraus. § 197 Abs. 1 Nr. 3 bis 5 wird nach seiner getypten, rechtlich geprüften Titelart berücksichtigt. Die kalendarische Obergrenze wird nach §§ 187–188 berechnet, wenn die rechtliche Zuordnung des Fristbeginns und fehlende gesetzliche Verschiebung gegeben sind. Andere Hemmungen, vorheriger Lauf und Gesamtverjährung bleiben separat."
+  ],
+  "sections": [
+    {
+      "paragraph": "497",
+      "xmlDocumentId": "BJNR001950896BJNE049105123",
+      "sha256": "2f848671d7aa599234ec056e13afe214a49c10c8a0eca54a1939addb5c8c095d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.497.1.1.interest-on-delinquent-loan-payments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat er den geschuldeten Betrag nach § 288 Abs. 1 zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PaymentClaim.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.defaultOccurs",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.interestOwed",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.ordinaryRate",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.annualMargin",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.rateBasis",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.basisGuard",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.annualBasisPoints",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.marginsUseProperLoanClassAndActualDefault"
+          ],
+          "caseIds": [
+            "cld-ordinary-rate",
+            "cld-default-unproved",
+            "cld-basis-day-disputed"
+          ],
+          "premises": [
+            "Eine genau zugeordnete fällige Zahlungsverpflichtung aus dem Darlehensvertrag wird mit der vorhandenen §-286-Auswertung beurteilt. § 289 Satz 1 begrenzt die Auswertung gegenüber Ansprüchen, die selbst Zinsen sind.",
+            "Die Jahresmarge folgt aus § 288 Abs. 1. Der §-247-Anschluss bindet den im Fall bezeugten Basiszinssatz an den konkreten Kalendertag. Die Beispielbasis ist synthetisch."
+          ]
+        },
+        {
+          "id": "bgb.497.1.2.either-party-may-prove-different-loss",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Einzelfall kann der Darlehensgeber einen höheren oder der Darlehensnehmer einen niedrigeren Schaden nachweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.DifferentLoss.proven",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.marginsUseProperLoanClassAndActualDefault"
+          ],
+          "caseIds": [
+            "cld-higher-delay-damage",
+            "cld-lesser-delay-damage"
+          ],
+          "premises": [
+            "Behaupteter Verlust bleibt vom gesetzlich verzinsten Betrag getrennt. Die richtige Partei, Kausalität und die rechtlich beurteilte höhere oder niedrigere Abweichung für genau den geprüften Zeitraum müssen belegt sein."
+          ]
+        },
+        {
+          "id": "bgb.497.2.1.separate-interest-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die nach Eintritt des Verzugs anfallenden Zinsen sind auf einem gesonderten Konto zu verbuchen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.DefaultStart.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.AccruedInterest.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LedgerReview.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LedgerReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.accruedInterestAndAdditionalLossNeedTheirOwnChronology"
+          ],
+          "caseIds": [
+            "cld-interest-ledger-and-capped-damage",
+            "cld-interest-before-default"
+          ],
+          "premises": [
+            "Der konkrete Zinsanfall gehört zum bezeugten Eintritt des Verzugs. Bestehende Pflicht und tatsächliche Kontobuchung werden unterschieden."
+          ]
+        },
+        {
+          "id": "bgb.497.2.1.no-combination-in-running-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dürfen nicht in ein Kontokorrent mit dem geschuldeten Betrag oder anderen Forderungen des Darlehensgebers eingestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.AccruedInterest.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LedgerReview.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LedgerReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.accruedInterestAndAdditionalLossNeedTheirOwnChronology"
+          ],
+          "caseIds": [
+            "cld-interest-ledger-and-capped-damage",
+            "cld-interest-before-default"
+          ],
+          "premises": [
+            "Das Verbot wirkt auf die bezeichneten nach Verzugseintritt anfallenden Zinsen und deren Aufnahme in ein Kontokorrent zusammen mit dem geschuldeten Betrag oder anderen Darlehensgeberforderungen."
+          ]
+        },
+        {
+          "id": "bgb.497.2.2.delay-loss-on-interest-limited-by-statutory-rate",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der Darlehensgeber Schadensersatz nur bis zur Höhe des gesetzlichen Zinssatzes (§ 246) verlangen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestDamage.claimableWithinFourPercent",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LedgerReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.accruedInterestAndAdditionalLossNeedTheirOwnChronology"
+          ],
+          "caseIds": [
+            "cld-interest-ledger-and-capped-damage",
+            "cld-interest-loss-unrelated"
+          ],
+          "premises": [
+            "Ein tatsächlich nachgewiesener Schaden aus dem Verzug gerade mit der konkreten Zinszahlung kann binnen der Grenze des gesetzlichen Satzes von vier Prozent jährlich verlangt werden. Dass eine Zahlung Zinsen betrifft, begründet für sich weder Schaden noch einen Zinseszinsanspruch."
+          ]
+        },
+        {
+          "id": "bgb.497.3.1.allocate-partial-payment-costs-principal-interest",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zunächst auf die Kosten der Rechtsverfolgung, dann auf den übrigen geschuldeten Betrag (Absatz 1) und zuletzt auf die Zinsen (Absatz 2) angerechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.tenderScope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.allocationGuard",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.allocatePartial",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.computedAllocation",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.partialPaymentAcceptanceAndAllocationAreDistinct",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.allocationDoesNotExceedOfferedAmount"
+          ],
+          "caseIds": [
+            "cld-allocation-costs-principal-interest",
+            "cld-offered-but-not-paid",
+            "cld-interest-only-accessory"
+          ],
+          "premises": [
+            "Die Fallakte beziffert alle gleichzeitig fälligen und beim Zahlvorgang rechtlich zuzuordnenden Bestandteile in derselben Rechnungseinheit. Die gesetzliche Rangfolge weicht vom § 367 Abs. 1 ab. Anrechnung setzt tatsächlich erbrachte Leistung voraus."
+          ]
+        },
+        {
+          "id": "bgb.497.3.2.no-rejection-of-partial-payments",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber darf Teilzahlungen nicht zurückweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.tenderScope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.mayNotReject",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.partialPaymentAcceptanceAndAllocationAreDistinct"
+          ],
+          "caseIds": [
+            "cld-allocation-costs-principal-interest",
+            "cld-offered-but-not-paid"
+          ],
+          "premises": [
+            "Die Teilzahlung ist konkret auf die einschlägige fällige Darlehensschuld angeboten. Ihr Beleg kann das Zurückweisungsverbot stützen, bevor die Leistung für die Anrechnung als erbracht festgestellt ist."
+          ]
+        },
+        {
+          "id": "bgb.497.3.3.suspended-from-default-until-qualified-determination",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "vom Eintritt des Verzugs nach Absatz 1 an bis zu ihrer Feststellung in einer in § 197 Abs. 1 Nr. 3 bis 5 bezeichneten Art gehemmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.eligible",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Determination.guard",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.qualifiedDetermination",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.suspendedNow",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.specialSuspensionUsesTheQualifiedClaimAndItsCreationDate"
+          ],
+          "caseIds": [
+            "cld-pending-limitation",
+            "cld-qualified-determination",
+            "cld-mortgage-limitation-continues"
+          ],
+          "premises": [
+            "Der konkrete Darlehensrückzahlungs- oder Zinsanspruch ist der verzögerten Zahlung rechtlich zugeordnet. Der Eintritt des Verzugs, die Entstehung dieses Anspruchs und die eigene Feststellung im Sinne § 197 Abs. 1 Nr. 3 bis 5 sind getrennt.",
+            "Die Auswertung bezeichnet den Hemmungsstatus zu einem Bezugspunkt. Die übrigen Einwirkungen auf die Verjährung und die Einrede bleiben gesondert."
+          ]
+        },
+        {
+          "id": "bgb.497.3.3.ten-year-limit-from-claim-accrual",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "jedoch nicht länger als zehn Jahre von ihrer Entstehung an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.capLastDay",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.withinCap",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.suspendedNow",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.specialSuspensionUsesTheQualifiedClaimAndItsCreationDate"
+          ],
+          "caseIds": [
+            "cld-pending-limitation",
+            "cld-cap-last-day",
+            "cld-cap-following-day"
+          ],
+          "premises": [
+            "§§ 187 und 188 bilden die rechnerische kalendarische Obergrenze ab dem bezeugten Entstehungstag gerade dieses Anspruchs. Die rechtliche Einordnung des Fristbeginns und die fehlende Werktagsverschiebung werden bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.497.3.4.section-197-two-inapplicable-to-interest",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Auf die Ansprüche auf Zinsen findet § 197 Abs. 2 keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.excludesRecurringRule",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.recurringRuleWouldMatter",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.mortgageRetainsSuspensionYetExcludesTheOtherListedRules"
+          ],
+          "caseIds": [
+            "cld-recurring-interest-exception",
+            "cld-mortgage-limitation-continues"
+          ],
+          "premises": [
+            "Die Sperre des § 197 Abs. 2 ist eine eigene Aussage über einschlägige Zinsansprüche. Dass sie sich bei künftigen wiederkehrenden Titelzinsleistungen praktisch auswirkt, ist hiervon getrennt."
+          ]
+        },
+        {
+          "id": "bgb.497.3.5.interest-title-payment-exception",
+          "absatz": "3",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 bis 4 finden keine Anwendung, soweit Zahlungen auf Vollstreckungstitel geleistet werden, deren Hauptforderung auf Zinsen lautet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PaymentOnTitle.exception",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.titleExcludes",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.currentTitleException",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.onlyPaymentOnTheProperInterestTitleTriggersTheException"
+          ],
+          "caseIds": [
+            "cld-interest-title-exception",
+            "cld-interest-only-accessory",
+            "cld-unrelated-title"
+          ],
+          "premises": [
+            "Nur der tatsächlich auf den zugeordneten Vollstreckungstitel geleistete Zahlungsteil ist erfasst. Die bezeugte als Hauptforderung bezahlte Zinsforderung und die festgestellte Wirkung auf genau diesen Prüfungsteil sind gesondert zugeordnet. Ein Titel für Nebenforderungszinsen oder eine andere Zahlung ersetzt diesen Beleg nicht."
+          ]
+        },
+        {
+          "id": "bgb.497.4.1.mortgage-default-margin",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "2,5 Prozentpunkte über dem Basiszinssatz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.mortgageRate",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.annualMargin",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.annualBasisPoints",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.marginsUseProperLoanClassAndActualDefault"
+          ],
+          "caseIds": [
+            "cld-mortgage-rate"
+          ],
+          "premises": [
+            "Zur genau zugeordneten im Verzug geschuldeten Zahlung wird ein Immobiliar-Verbraucherdarlehen nach § 491 belegt. Nur 250 Basispunkte kommen zum zeitlich zugeordneten Basiszins hinzu."
+          ]
+        },
+        {
+          "id": "bgb.497.4.2.listed-provisions-inapplicable-to-mortgages",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Absätze 2 und 3 Satz 1, 2, 4 und 5 sind auf Immobiliar-Verbraucherdarlehensverträge nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.loanScope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LedgerReview.scope",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.allocationGuard",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.PartialPayment.mayNotReject",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.excludesRecurringRule",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.currentTitleException",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.LimitationReview.suspendedNow",
+            "GermanLegalLean.BGB.ConsumerLoanDefault.InterestReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanDefault.Examples.mortgageRetainsSuspensionYetExcludesTheOtherListedRules"
+          ],
+          "caseIds": [
+            "cld-mortgage-rate",
+            "cld-mortgage-limitation-continues"
+          ],
+          "premises": [
+            "Die Vorschrift benennt abschließend die hier verdrängten Zweige. Für die besondere Verjährungshemmung bleibt § 497 Abs. 3 Satz 3 auch im Immobiliardarlehen anwendbar."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Verwendet wird die tatsächlich abgerufene konsolidierte Fassung mit rechtlich zugeordnetem Darlehens-, Verzugs- und Anspruchszeitpunkt.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung sind im Hauptquellenmanifest erfasst. Ein separater historischer Änderungsverlauf des § 497 ist kein Eingang der Auswertung.",
+      "sections": [
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1 und 2. Erster rechnerischer Tag einer aus der Entstehung laufenden Höchstfrist.",
+          "usedBy": [
+            "bgb.497.3.3.ten-year-limit-from-claim-accrual"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 und 3. Rechnerisches Jahresfristende bei feststehendem Fristbeginn.",
+          "usedBy": [
+            "bgb.497.3.3.ten-year-limit-from-claim-accrual"
+          ]
+        },
+        {
+          "paragraph": "197",
+          "xmlDocumentId": "BJNR001950896BJNE018906360",
+          "sha256": "bf50abc9c6eca888c1e3bfbf7f619fee28a0cc0006b1c43f11378cbcb4483e2b",
+          "pinpoint": "Abs. 1 Nr. 3 bis 5. Qualifizierte Feststellung. Abs. 2 betrifft künftige regelmäßig wiederkehrende Leistungen aus diesen Titelarten.",
+          "usedBy": [
+            "bgb.497.3.3.suspended-from-default-until-qualified-determination",
+            "bgb.497.3.4.section-197-two-inapplicable-to-interest"
+          ]
+        },
+        {
+          "paragraph": "209",
+          "xmlDocumentId": "BJNR001950896BJNE020108377",
+          "sha256": "62022f0fc1039b0a61a5f16707b36b2c434c9571cf01ec6e5777ef0d493d6fd4",
+          "pinpoint": "Allgemeine Wirkung einer Verjährungshemmung. In diesem Paket wird deren besonderes Bestehen, nicht der gesamte Verjährungsverlauf bestimmt.",
+          "usedBy": [
+            "bgb.497.3.3.suspended-from-default-until-qualified-determination"
+          ]
+        },
+        {
+          "paragraph": "246",
+          "xmlDocumentId": "BJNR001950896BJNE023902377",
+          "sha256": "fcd93f8af8e592abf88659037e0e83ba4e4f8c09438da5b9c0a3363ef8041b10",
+          "pinpoint": "Gesetzlicher Zinssatz von vier Prozent im Jahr für die Sonderobergrenze.",
+          "usedBy": [
+            "bgb.497.2.2.delay-loss-on-interest-limited-by-statutory-rate"
+          ]
+        },
+        {
+          "paragraph": "247",
+          "xmlDocumentId": "BJNR001950896BJNE024003377",
+          "sha256": "86c74fedeeaae344118248d14f8f34502fa99e118fdfdc88f5a15b0e40e5e6b4",
+          "pinpoint": "Zeitliche Zuordnung und Fortschreibung des Basiszinssatzes im bezogenen Halbjahr.",
+          "usedBy": [
+            "bgb.497.1.1.interest-on-delinquent-loan-payments",
+            "bgb.497.4.1.mortgage-default-margin"
+          ]
+        },
+        {
+          "paragraph": "286",
+          "xmlDocumentId": "BJNR001950896BJNE027903360",
+          "sha256": "7f24bfc003e5b694fafd8a89eea8d716958506363f71887217df8da64da195e6",
+          "pinpoint": "Bezeugte Zahlungspflicht im Verzug. Reuse der ausführbaren §-286-Regeln.",
+          "usedBy": [
+            "bgb.497.1.1.interest-on-delinquent-loan-payments",
+            "bgb.497.2.1.separate-interest-account",
+            "bgb.497.3.3.suspended-from-default-until-qualified-determination"
+          ]
+        },
+        {
+          "paragraph": "288",
+          "xmlDocumentId": "BJNR001950896BJNE028104360",
+          "sha256": "53489d46087d4f125f2e774ade029dd195987854bfeda481ed6cdefaf0cb52c3",
+          "pinpoint": "Abs. 1. Allgemeiner gesetzlicher Zuschlag für die Verzinsung der betreffenden Verzugsforderung.",
+          "usedBy": [
+            "bgb.497.1.1.interest-on-delinquent-loan-payments",
+            "bgb.497.4.1.mortgage-default-margin"
+          ]
+        },
+        {
+          "paragraph": "289",
+          "xmlDocumentId": "BJNR001950896BJNE028202377",
+          "sha256": "d42e2dd0ce1a12cc05cac70deb4d1a4c9cb7968ab1e50c5892a5ddc63665476d",
+          "pinpoint": "Satz 1. Zinseszinsverbot. Satz 2. Eigenständiger Verzugsschaden bei Zinsen.",
+          "usedBy": [
+            "bgb.497.1.1.interest-on-delinquent-loan-payments",
+            "bgb.497.2.2.delay-loss-on-interest-limited-by-statutory-rate"
+          ]
+        },
+        {
+          "paragraph": "367",
+          "xmlDocumentId": "BJNR001950896BJNE036002377",
+          "sha256": "f64301c8d2b13805bc65086a1ece36cce15688355d48935dcad1f6ac76cd0e0f",
+          "pinpoint": "Abs. 1. Allgemeine Anrechnungsreihenfolge, die von § 497 Abs. 3 Satz 1 im konkreten Bereich verdrängt wird.",
+          "usedBy": [
+            "bgb.497.3.1.allocate-partial-payment-costs-principal-interest"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Abs. 1–3. Darlehensarten und Ausnahme für privilegierte Immobiliar-Verbraucherdarlehen. Abs. 4 und 5 führen § 497 nicht in den Ausschlusskatalogen.",
+          "usedBy": [
+            "bgb.497.1.1.interest-on-delinquent-loan-payments",
+            "bgb.497.4.1.mortgage-default-margin",
+            "bgb.497.4.2.listed-provisions-inapplicable-to-mortgages"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Geprüfter archivierter EGBGB-Fassungsbezug mit dem Übergang des Art. 229 § 71 am 20. November 2026.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.497.1.1.interest-on-delinquent-loan-payments",
+            "bgb.497.4.1.mortgage-default-margin",
+            "bgb.497.3.3.suspended-from-default-until-qualified-determination"
+          ]
+        }
+      ]
+    }
+  ]
+}
