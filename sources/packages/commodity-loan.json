@@ -1,0 +1,368 @@
+{
+  "schemaVersion": 1,
+  "id": "commodity-loan",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CommodityLoan",
+  "limits": [
+    "Das Modell bindet Darlehensvertrag, Parteien und konkrete Warenleistung. Körperlichkeit, Beweglichkeit und Vertretbarkeit werden anhand der bestehenden §§ 90–91 geprüft. Art und Güte werden als rechtlich eingeordnete Klassifikationen erfasst. Mengen haben eine einheitliche Maßeinheit.",
+    "Die Darlehenspflicht, die tatsächlich überlassene Menge und der sich aus Fälligkeit ergebende ursprüngliche Rückerstattungsumfang sind getrennt. Salden nach mehreren Erfüllungsvorgängen und weitere Gestaltungen werden gesondert beurteilt.",
+    "Die Grundbefugnis zur Kündigung kann vor der Überlassung bestehen. Die Teilkündigung bestimmt ihren echten Teil aus dem Vertragsumfang. Bei derselben zugeordneten Lieferung wird die bereits überlassene Menge als Grenze der fälligen Rückerstattung verwendet. Der Fälligkeitszweig prüft Zugang, rechtlichen Wirksamkeitszeitpunkt und eine etwaige rechtlich eingeordnete Abweichung.",
+    "Für § 609 wird der späteste Zahlungstermin auf Grundlage der tatsächlich bewirkten, zum konkreten Entgelt gehörenden vollständigen Rückerstattung geprüft. Rechtlich gesondert zugeordnete Teilrückerstattungen sind ausdrückliche Eingaben."
+  ],
+  "sections": [
+    {
+      "paragraph": "607",
+      "xmlDocumentId": "BJNR001950896BJNE062202377",
+      "sha256": "297140c7e2eee8b4bae0ba9cd3f1d51ba737326692b37d5ed8d4b6284a92a010",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.607.1.1.supply-the-agreed-fungible-thing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch den Sachdarlehensvertrag wird der Darlehensgeber verpflichtet, dem Darlehensnehmer eine vereinbarte vertretbare Sache zu überlassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.fungibleGoods",
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.scope",
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.owesGoods",
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.property_scope_and_fee_require_the_exact_transfer_and_agreement"
+          ],
+          "caseIds": [
+            "commodity-loan-agreed-fungible-wheat",
+            "commodity-loan-credit-of-money",
+            "commodity-loan-commodity-character-uncertain"
+          ],
+          "premises": [
+            "Konkreter Darlehensvertrag, Vorliegen einer Sache und Vertretbarkeit nach § 91 BGB sowie die vereinbarte Warenart, Güte und Menge sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.607.1.2.borrower-owes-the-loan-fee",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Darlehensnehmer ist zur Zahlung eines Darlehensentgelts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.feeOwed",
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.property_scope_and_fee_require_the_exact_transfer_and_agreement"
+          ],
+          "caseIds": [
+            "commodity-loan-agreed-fungible-wheat",
+            "commodity-loan-unentgeltliche-ware"
+          ],
+          "premises": [
+            "Das bezeichnete Entgelt wurde für dieses Darlehen wirksam als Gegenleistung vereinbart oder die Unentgeltlichkeit ist ausdrücklich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.607.1.2.repay-in-goods-of-the-same-kind",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "zur Rückerstattung von Sachen gleicher Art",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Delivery.qualifies",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.mature",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.dueGoods",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.findings",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.sameKind",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.fixed_or_terminated_claim_matures_only_for_the_delivered_or_called_quantity",
+            "GermanLegalLean.BGB.CommodityLoan.Examples.same_quantity_does_not_make_a_different_product_or_grade_sufficient"
+          ],
+          "caseIds": [
+            "commodity-loan-fixed-term-and-actually-supplied-quantity",
+            "commodity-loan-same-weight-different-kind"
+          ],
+          "premises": [
+            "Maßgeblich sind Zugang oder bestimmte Fälligkeit, tatsächliche Überlassung und die rechtlich festgestellten Merkmale Art, Güte und messbare Menge der Darlehensleistung."
+          ]
+        },
+        {
+          "id": "bgb.607.1.2.repay-in-goods-of-the-same-quality",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "gleicher Art, Güte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Delivery.qualifies",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.mature",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.dueGoods",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.findings",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.sameQuality",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.fixed_or_terminated_claim_matures_only_for_the_delivered_or_called_quantity",
+            "GermanLegalLean.BGB.CommodityLoan.Examples.same_quantity_does_not_make_a_different_product_or_grade_sufficient"
+          ],
+          "caseIds": [
+            "commodity-loan-fixed-term-and-actually-supplied-quantity",
+            "commodity-loan-same-weight-different-grade"
+          ],
+          "premises": [
+            "Maßgeblich sind Zugang oder bestimmte Fälligkeit, tatsächliche Überlassung und die rechtlich festgestellten Merkmale Art, Güte und messbare Menge der Darlehensleistung."
+          ]
+        },
+        {
+          "id": "bgb.607.1.2.repay-in-goods-of-the-same-quantity",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Güte und Menge verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Delivery.qualifies",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.mature",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.dueGoods",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.findings",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.sameAmountDue",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.fixed_or_terminated_claim_matures_only_for_the_delivered_or_called_quantity",
+            "GermanLegalLean.BGB.CommodityLoan.Examples.same_quantity_does_not_make_a_different_product_or_grade_sufficient"
+          ],
+          "caseIds": [
+            "commodity-loan-fixed-term-and-actually-supplied-quantity",
+            "commodity-loan-partial-notice-by-lender"
+          ],
+          "premises": [
+            "Maßgeblich sind Zugang oder bestimmte Fälligkeit, tatsächliche Überlassung und die rechtlich festgestellten Merkmale Art, Güte und messbare Menge der Darlehensleistung."
+          ]
+        },
+        {
+          "id": "bgb.607.2.1.money-outside-this-title",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften dieses Titels finden keine Anwendung auf die Überlassung von Geld.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.moneyExcluded",
+            "GermanLegalLean.BGB.CommodityLoan.Agreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.property_scope_and_fee_require_the_exact_transfer_and_agreement"
+          ],
+          "caseIds": [
+            "commodity-loan-credit-of-money",
+            "commodity-loan-agreed-fungible-wheat"
+          ],
+          "premises": [
+            "Die Geldüberlassung ist für den konkreten Vertragsgegenstand festgestellt. Eine mögliche Einordnung unter Vorschriften zum Gelddarlehen bleibt eigenes Prüfziel."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "608",
+      "xmlDocumentId": "BJNR001950896BJNE062302377",
+      "sha256": "af68c1eee9114a2a89a417109a7a70e9de22f5e8c961431357cea030c5aff4ca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.608.1.1.maturity-without-fixed-date-depends-on-termination",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist für die Rückerstattung der überlassenen Sache eine Zeit nicht bestimmt, hängt die Fälligkeit davon ab, dass der Darlehensgeber oder der Darlehensnehmer kündigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.requiresTermination",
+            "GermanLegalLean.BGB.CommodityLoan.Notice.partiesBound",
+            "GermanLegalLean.BGB.CommodityLoan.Notice.contractExtent",
+            "GermanLegalLean.BGB.CommodityLoan.Notice.reaches",
+            "GermanLegalLean.BGB.CommodityLoan.Notice.madeAtInReceipt",
+            "GermanLegalLean.BGB.CommodityLoan.Notice.maturity",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.mature",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.fixed_or_terminated_claim_matures_only_for_the_delivered_or_called_quantity",
+            "GermanLegalLean.BGB.CommodityLoan.Examples.partial_termination_can_cover_all_delivered_goods_when_part_of_more_was_promised"
+          ],
+          "caseIds": [
+            "commodity-loan-no-date-and-no-proven-notice",
+            "commodity-loan-whole-notice-by-borrower",
+            "commodity-loan-partial-notice-by-lender",
+            "commodity-loan-partial-termination-covers-delivered-part",
+            "commodity-loan-inconsistent-time-of-notice"
+          ],
+          "premises": [
+            "Die zeitlich zugeordnete Überlassung ist belegt. Ein Kündigungsbeleg bezeichnet die andere Partei als Empfänger, den rechtlich festgestellten Zugang und die rechtlich bestimmte Wirkung. Weitere Anforderungen an die Kündigung sind fallbezogen bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.608.2.1.indefinite-loan-whole-termination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "jederzeit vom Darlehensgeber oder Darlehensnehmer ganz oder teilweise gekündigt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Notice.contractIdentity",
+            "GermanLegalLean.BGB.CommodityLoan.TerminationExtent.valid",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.defaultPower",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.powerFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.indefinite_agreement_gives_default_power_even_before_actual_delivery"
+          ],
+          "caseIds": [
+            "commodity-loan-whole-notice-by-borrower",
+            "commodity-loan-different-agreed-termination-rule"
+          ],
+          "premises": [
+            "Der Sachdarlehensvertrag ist auf unbestimmte Zeit abgeschlossen. Die tatsächliche Ausübung und Wirksamkeit der Kündigung sind von der Kündigungsbefugnis zu unterscheiden."
+          ]
+        },
+        {
+          "id": "bgb.608.2.1.indefinite-loan-partial-termination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "jederzeit vom Darlehensgeber oder Darlehensnehmer ganz oder teilweise gekündigt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Notice.contractIdentity",
+            "GermanLegalLean.BGB.CommodityLoan.TerminationExtent.valid",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.defaultPower",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.powerFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.indefinite_agreement_gives_default_power_even_before_actual_delivery"
+          ],
+          "caseIds": [
+            "commodity-loan-partial-notice-by-lender",
+            "commodity-loan-different-agreed-termination-rule",
+            "commodity-loan-default-power-before-delivery"
+          ],
+          "premises": [
+            "Der Sachdarlehensvertrag ist auf unbestimmte Zeit abgeschlossen. Die tatsächliche Ausübung und Wirksamkeit der Kündigung sind von der Kündigungsbefugnis zu unterscheiden."
+          ]
+        },
+        {
+          "id": "bgb.608.2.1.agreement-may-displace-the-default-notice-power",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht ein anderes vereinbart ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.explicitDeviation",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.defaultPower",
+            "GermanLegalLean.BGB.CommodityLoan.Repayment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.indefinite_agreement_gives_default_power_even_before_actual_delivery"
+          ],
+          "caseIds": [
+            "commodity-loan-different-agreed-termination-rule"
+          ],
+          "premises": [
+            "Die abweichende wirksame Abrede und ihre Tragweite für diese Kündigung sind eigenständige Beurteilungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "609",
+      "xmlDocumentId": "BJNR001950896BJNE062403377",
+      "sha256": "e933e1a8f804c40a4cbc7f8e0db66b41eec9abf073b509301a5ac0ed333b2933",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.609.1.loan-fee-due-at-latest-at-repayment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Entgelt hat der Darlehensnehmer spätestens bei Rückerstattung der überlassenen Sache zu bezahlen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.scope",
+            "GermanLegalLean.BGB.CommodityLoan.FeePart.quantity",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.feePayableByReturn",
+            "GermanLegalLean.BGB.CommodityLoan.ReturnedGoods.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommodityLoan.Examples.actual_repayment_sets_fee_latest_date_even_ahead_of_fixed_maturity"
+          ],
+          "caseIds": [
+            "commodity-loan-fixed-term-and-actually-supplied-quantity",
+            "commodity-loan-repayment-ahead-of-the-determined-date",
+            "commodity-loan-partial-notice-by-lender",
+            "commodity-loan-same-weight-different-grade"
+          ],
+          "premises": [
+            "Das konkrete Entgelt ist vereinbart und die ihm rechtlich zugeordnete Rückerstattung ist tatsächlich vollständig geleistet. Eine eigenständige Zuordnung zu einer Teilrückerstattung kann belegt werden. Eine frühere vereinbarte Zahlungsfälligkeit bleibt eine eigene Frage."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die zeitliche Anwendbarkeit für den konkret bezeichneten Darlehensvertrag ist eine bezeugte Eingabe.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "90",
+          "xmlDocumentId": "BJNR001950896BJNE008102377",
+          "sha256": "e2bbef42e059c31ae954f5bd51e874278a40befc41950c3d7b17690798ddd1b6",
+          "pinpoint": "§ 90. Rechtsbegriff der Sache im Anschluss an die Typenprüfung des § 607.",
+          "usedBy": [
+            "bgb.607.1.1.supply-the-agreed-fungible-thing"
+          ]
+        },
+        {
+          "paragraph": "91",
+          "xmlDocumentId": "BJNR001950896BJNE008202377",
+          "sha256": "7cf38415ccbe445c31c23b5e9d965deb5226dd9529be585c4317fe89952df97f",
+          "pinpoint": "§ 91. Nach Zahl, Maß oder Gewicht bestimmte bewegliche Sache als geprüfter Anschluss.",
+          "usedBy": [
+            "bgb.607.1.1.supply-the-agreed-fungible-thing"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1 Satz 1. Zugang einer Kündigung beim bezeichneten Empfänger. Gesonderte Zuordnung des Zugangsbelegs bleibt prüfbar.",
+          "usedBy": [
+            "bgb.608.1.1.maturity-without-fixed-date-depends-on-termination"
+          ]
+        }
+      ]
+    }
+  ]
+}

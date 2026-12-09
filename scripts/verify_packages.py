@@ -646,6 +646,23 @@ def json_report(report):
     return json.dumps(report, ensure_ascii=False, separators=(",", ":")) + "\n"
 
 
+def write_case_archive(path, report):
+    """Keep package payloads in separate reproducible gzip members for Git deltas."""
+    metadata = dict(report)
+    packages = metadata.pop("packages")
+    header = json_report(dict(metadata, packages=[])).removesuffix("[]}\n") + "["
+    with path.open("wb") as target:
+        def write_member(payload):
+            with gzip.GzipFile(filename="", mode="wb", fileobj=target, mtime=0) as member:
+                member.write(payload.encode("utf-8"))
+
+        write_member(header)
+        for index, package in enumerate(packages):
+            prefix = "," if index else ""
+            write_member(prefix + json_report(package).removesuffix("\n"))
+        write_member("]}\n")
+
+
 def markdown(report, json_path, case_archive=None):
     summary, audit = report["summary"], report["audit"]
     counts = summary["packageStatementsByStatus"]
@@ -803,10 +820,7 @@ def main():
             if args.case_archive:
                 if args.case_archive.resolve() in {args.json.resolve(), args.markdown.resolve()}:
                     raise ValueError("Für das Fallarchiv einen anderen Ausgabepfad verwenden.")
-                with args.case_archive.open("wb") as target, gzip.GzipFile(
-                    filename="", mode="wb", fileobj=target, mtime=0
-                ) as archive:
-                    archive.write(json_report(report).encode("utf-8"))
+                write_case_archive(args.case_archive, report)
                 output = report_index(report, args.case_archive)
             args.json.write_text(json_report(output), encoding="utf-8")
             args.markdown.write_text(markdown(report, args.json, args.case_archive), encoding="utf-8")

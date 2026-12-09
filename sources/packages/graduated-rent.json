@@ -1,0 +1,431 @@
+{
+  "schemaVersion": 1,
+  "id": "graduated-rent",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.GraduatedRent",
+  "limits": [
+    "Die aktuelle konsolidierte Fassung kommt in den Modellfällen zur Anwendung. Die Vertragszeiträume sind als Kalendertage samt der jeweils ersten gesetzlichen Fälligkeit eingegeben. Die Vertrags- und Indexbeträge und die im Fall angegebene Gebietsausweisung sind fiktiv.",
+    "Die berechnete Regelgrenze entspricht 110 Prozent der Vergleichsmiete. Für Eurocentbeträge wird der höchste volle Eurocent unter dieser Grenze verwendet. Andere Grenzen oder Befreiungen benötigen eine zum Bezugszeitpunkt geprüfte Eingabe. Überzahlungsansprüche und weitere Auswirkungen der §§ 556e bis 556g werden getrennt beurteilt.",
+    "Der Modellansatz behandelt eine nach § 559c vereinfacht berechnete allgemeine Modernisierungserhöhung als von § 557a Abs. 2 Satz 2 erfasst. Die eigenständige Konkurrenzfrage für § 559e bleibt offen. Verlangte betriebskostenbezogene Änderungen nach § 560 werden von der hier bezeichneten Sperre nicht erfasst.",
+    "Ermittelt werden Mindestabstände vereinbarter Staffelwechsel sowie Grenzen einer konkret vereinbarten Kündigungssperre. Andere Kündigungsvorschriften, die rechtliche Geltung eines Teilverzichts und zusätzliche Änderungen im bestehenden Mietverhältnis bleiben eigene Fragen.",
+    "Bei nachgewiesenem rechtlichem Entstehen ab 1. Januar 2019 umfasst die besondere Anmietung nach § 578 Abs. 3 die § 557a Abs. 1 bis 3 und 5. Für die nicht einbezogene Preisregel des Absatzes 4 bleibt die gesondert abgegrenzte direkte Wohnraumprüfung maßgeblich."
+  ],
+  "sections": [
+    {
+      "paragraph": "557a",
+      "xmlDocumentId": "BJNR001950896BJNE056103360",
+      "sha256": "f80f57f31d4936936992d7e9bbb64dc1262304515ecc8916927da5dfbb343e04",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.557a.1.1.agreed-amounts-for-specified-periods",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Miete kann für bestimmte Zeiträume in unterschiedlicher Höhe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.Stage.startRecorded",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.periodsRecorded",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.distinctAmounts",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.qualifies",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.calendar_year_and_monetary_statement_are_separate_conditions"
+          ],
+          "caseIds": [
+            "RGS-557A-SCHRIFTLICH-GELD-JAHRESABSTAND",
+            "RGS-557A-DATUM-OFFEN",
+            "RGS-557A-NUR-PROZENT",
+            "RGS-557A-INSTITUTION-VOR-STICHTAG"
+          ],
+          "premises": [
+            "Die vollständige Staffelabrede bezeichnet mindestens zwei Staffelzeiträume und unterscheidbare Miethöhen. Die modellierten Zeiträume beginnen an bestimmten Kalendertagen. Die vorherige Betragsbasis einer in Geld bestimmten Erhöhung ist als Beleg zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.557a.1.1.graduated-rent-in-writing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "schriftlich vereinbart werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.written",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.qualifies",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.calendar_year_and_monetary_statement_are_separate_conditions"
+          ],
+          "caseIds": [
+            "RGS-557A-SCHRIFTLICH-GELD-JAHRESABSTAND"
+          ],
+          "premises": [
+            "Schriftform oder gesetzlich erfasste Ersatzform der konkreten beiderseitigen Staffelmietvereinbarung wird über die Formregeln geprüft."
+          ]
+        },
+        {
+          "id": "bgb.557a.1.1.each-rent-or-increase-in-money",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in der Vereinbarung ist die jeweilige Miete oder die jeweilige Erhöhung in einem Geldbetrag auszuweisen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.MoneyQuote.inMoney",
+            "GermanLegalLean.BGB.GraduatedRent.MoneyQuote.value",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.quotesMoney",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.calendar_year_and_monetary_statement_are_separate_conditions"
+          ],
+          "caseIds": [
+            "RGS-557A-SCHRIFTLICH-GELD-JAHRESABSTAND",
+            "RGS-557A-NUR-PROZENT"
+          ],
+          "premises": [
+            "Jede Staffel nennt entweder den Mietbetrag oder einen positiven Erhöhungsbetrag in Geld. Eine bloße Prozentangabe erfüllt die Betragsangabe nicht."
+          ]
+        },
+        {
+          "id": "bgb.557a.2.1.each-rent-unchanged-for-one-year",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Miete muss jeweils mindestens ein Jahr unverändert bleiben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.firstAfterUnchangedYear",
+            "GermanLegalLean.BGB.GraduatedRent.Stage.hasYearBefore",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.annualIntervals",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.qualifies",
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.calendar_year_and_monetary_statement_are_separate_conditions"
+          ],
+          "caseIds": [
+            "RGS-557A-SCHRIFTLICH-GELD-JAHRESABSTAND",
+            "RGS-557A-WECHSEL-ZU-FRUEH",
+            "RGS-557A-DATUM-OFFEN"
+          ],
+          "premises": [
+            "Die dokumentierten Beginnzeitpunkte der aufeinanderfolgenden Staffelbeträge bestimmen den Mindestabstand nach dem gesetzlichen Kalender. Eine unbekannte Stufe liefert keinen negativen Zeitbefund."
+          ]
+        },
+        {
+          "id": "bgb.557a.2.2.excludes-sections-558-to-559b-during-schedule",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Während der Laufzeit einer Staffelmiete ist eine Erhöhung nach den §§ 558 bis 559b ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.scheduleBlocksBasis",
+            "GermanLegalLean.BGB.GraduatedRent.CompetingDemand.blocked",
+            "GermanLegalLean.BGB.GraduatedRent.CompetingDemand.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.exclusion_turns_on_the_actually_continuing_schedule_and_the_statutory_route"
+          ],
+          "caseIds": [
+            "RGS-557A-VERGLEICHSMIETE-AUSGESCHLOSSEN",
+            "RGS-557A-VEREINFACHTE-MODERNISIERUNG",
+            "RGS-557A-BETRIEBSKOSTEN"
+          ],
+          "premises": [
+            "Erhöhungsverlangen, Mietkomponente und im Einzelfall fortgeltende Staffelmiete sind zugeordnet. Das vereinfachte Verfahren nach § 559c wird hier als Berechnungsweg einer nach § 559 zugrunde liegenden Modernisierungserhöhung eingeordnet. Die besondere Konkurrenzfrage bei § 559e bleibt offen."
+          ]
+        },
+        {
+          "id": "bgb.557a.3.1.tenant-termination-lock-limited-to-four-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Kündigungsrecht des Mieters kann für höchstens vier Jahre seit Abschluss der Staffelmietvereinbarung ausgeschlossen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.TerminationLock.maxDay",
+            "GermanLegalLean.BGB.GraduatedRent.TerminationLock.validDuration",
+            "GermanLegalLean.BGB.GraduatedRent.TerminationLock.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.termination_lock_is_counted_from_agreement_and_ends_on_the_agreed_day"
+          ],
+          "caseIds": [
+            "RGS-557A-KUENDIGUNG-ZUM-ABLAUF",
+            "RGS-557A-SPERRE-UEBER-VIER-JAHRE"
+          ],
+          "premises": [
+            "Der genaue Abschluss der Staffelmietabrede und die Dauer des Kündigungsausschlusses sind bekannt. Die Höchstgrenze knüpft an den Abschluss an. Die Reichweite einer überlangen Klausel nach anderen Vorschriften wird nicht automatisch angepasst."
+          ]
+        },
+        {
+          "id": "bgb.557a.3.2.earliest-termination-at-end-of-agreed-lock",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigung ist frühestens zum Ablauf dieses Zeitraums zulässig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.TerminationLock.permitsEndAtClose",
+            "GermanLegalLean.BGB.GraduatedRent.TerminationLock.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.termination_lock_is_counted_from_agreement_and_ends_on_the_agreed_day"
+          ],
+          "caseIds": [
+            "RGS-557A-KUENDIGUNG-ZUM-ABLAUF",
+            "RGS-557A-SPERRE-UEBER-VIER-JAHRE"
+          ],
+          "premises": [
+            "Der Ablauf des innerhalb der rechtlichen Grenze vereinbarten Zeitraums und der beanspruchte Beendigungstermin werden verglichen. Zeitpunkt der Kündigungserklärung, sonstige Fristen und unberührte Kündigungsrechte bleiben eigene Prüfungen."
+          ]
+        },
+        {
+          "id": "bgb.557a.4.1.rent-brake-applies-to-each-stage",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 556d bis 556g sind auf jede Mietstaffel anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.applies",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.quantifies",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.later_brake_uses_first_payment_due_date_and_preserves_a_valid_earlier_amount"
+          ],
+          "caseIds": [
+            "RGS-557A-ERSTE-STAFFEL",
+            "RGS-557A-ZWEITE-STAFFEL-ALTMIETE",
+            "RGS-557A-INSTITUTION"
+          ],
+          "premises": [
+            "Die bestimmte Staffel und der räumliche, zeitliche und sachliche Geltungsbereich der Mietpreisbremse sind belegt. Besondere Betragsgrenzen, Ausnahmen und Rechtsfolgen nach §§ 556e–556g bleiben entsprechend dokumentierte Schnittstellen."
+          ]
+        },
+        {
+          "id": "bgb.557a.4.2.later-stages-use-first-due-rent-time",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der Zeitpunkt, zu dem die erste Miete der jeweiligen Mietstaffel fällig wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.temporalAnchor",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.laterAnchor",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.later_brake_uses_first_payment_due_date_and_preserves_a_valid_earlier_amount"
+          ],
+          "caseIds": [
+            "RGS-557A-ZWEITE-STAFFEL-ALTMIETE",
+            "RGS-557A-ZWEITE-STAFFEL-FALSCHER-STICHTAG"
+          ],
+          "premises": [
+            "Für die zweite oder weitere Staffel ist die erste rechtliche Fälligkeit dieser Staffel festgestellt. Bei der ersten Staffel bleibt der Beginn des Mietverhältnisses maßgeblich."
+          ]
+        },
+        {
+          "id": "bgb.557a.4.3.earlier-validly-established-stage-rent-preserved",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die in einer vorangegangenen Mietstaffel wirksam begründete Miethöhe bleibt erhalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.limitedRent",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.amount",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.quantifies",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.later_brake_uses_first_payment_due_date_and_preserves_a_valid_earlier_amount",
+            "GermanLegalLean.BGB.GraduatedRent.earlierRentSurvivesLowerCap"
+          ],
+          "caseIds": [
+            "RGS-557A-ERSTE-STAFFEL",
+            "RGS-557A-ZWEITE-STAFFEL-ALTMIETE"
+          ],
+          "premises": [
+            "Der geschützte frühere Mietbetrag wurde wirksam in einer bezeichneten Vorstaffel desselben Vertrags begründet. Ein niedrigerer gesetzlicher Höchstbetrag senkt diese Miete bei der späteren Staffel im Modell nicht. Eine vereinbarte niedrigere Miete erzeugt keinen höheren Zahlungsanspruch."
+          ]
+        },
+        {
+          "id": "bgb.557a.5.1.adverse-agreement-ineffective",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GraduatedRent.protectedFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GraduatedRent.Examples.protective_ineffectiveness_depends_on_this_departure"
+          ],
+          "caseIds": [
+            "RGS-557A-NACHTEILIGE-KLAUSEL",
+            "RGS-557A-INSTITUTION-VOR-STICHTAG"
+          ],
+          "premises": [
+            "Eine hinreichend bestimmte Abrede weicht tatsächlich zum Nachteil des Mieters von § 557a ab."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten BGB-Stand und die rechtlich bezeugten maßgeblichen Zeitbezüge des konkreten Falls.",
+      "promulgationEvidence": "Das Hauptquellenmanifest verzeichnet die Verkündungsnachweise. Hier ist der Wortlaut der gelesenen Anschlussnormen an die GiI-Abschnittshashes gebunden.",
+      "sections": [
+        {
+          "paragraph": "556d",
+          "xmlDocumentId": "BJNR001950896BJNE274202129",
+          "sha256": "402465e9ddc27d0a7a6cc2aad7dc4ee1784f274a8530169e5fe438c8eb7840d6",
+          "pinpoint": "§ 556d Abs. 1 und 2, Bundesregelgrenze und örtliche, rechtlich und zeitlich eingeordnete Gebietsausweisung.",
+          "usedBy": [
+            "bgb.557a.4.1.rent-brake-applies-to-each-stage",
+            "bgb.557a.4.2.later-stages-use-first-due-rent-time"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.temporalAnchor",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.quantifies"
+          ]
+        },
+        {
+          "paragraph": "556e",
+          "xmlDocumentId": "BJNR001950896BJNE274301360",
+          "sha256": "24132b7b89ff13eb2df492a72068bf57397b235192803204036de15394e26a06",
+          "pinpoint": "§ 556e Abs. 1 und 2, rechtlich festgestellte besondere Grenzen bei Vormiete oder Modernisierung.",
+          "usedBy": [
+            "bgb.557a.4.1.rent-brake-applies-to-each-stage"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.quantifies"
+          ]
+        },
+        {
+          "paragraph": "556f",
+          "xmlDocumentId": "BJNR001950896BJNE274400360",
+          "sha256": "be678ec7a9ba7828e8c39e32cbf6867ada28c326a475508bf44e7210f0b4bf03",
+          "pinpoint": "§ 556f Satz 1 und 2, mögliche Befreiung von der Regelgrenze.",
+          "usedBy": [
+            "bgb.557a.4.1.rent-brake-applies-to-each-stage"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.applies",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.quantifies"
+          ]
+        },
+        {
+          "paragraph": "556g",
+          "xmlDocumentId": "BJNR001950896BJNE274502360",
+          "sha256": "7ded6927fe544b9856d32994729415027b9778a9f1053a3ce71c3f8f581e38e0",
+          "pinpoint": "§ 556g Abs. 1 und 1a, Auswirkungen besonderer Grenzen und Erklärungen auf die zulässige Höhe. Sonstige Rechtsfolgen bleiben offen.",
+          "usedBy": [
+            "bgb.557a.4.1.rent-brake-applies-to-each-stage",
+            "bgb.557a.4.3.earlier-validly-established-stage-rent-preserved"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.quantifies"
+          ]
+        },
+        {
+          "paragraph": "559c",
+          "xmlDocumentId": "BJNR001950896BJNE280301360",
+          "sha256": "196cb0e03011954277a23fc8df6b224a095b33d22cb8da0282f73da9a2c0ee23",
+          "pinpoint": "§ 559c Abs. 1 und 3. Vereinfachte Berechnung und entsprechende Anwendung des § 559b.",
+          "usedBy": [
+            "bgb.557a.2.2.excludes-sections-558-to-559b-during-schedule"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.CompetingDemand.blocked"
+          ]
+        },
+        {
+          "paragraph": "559e",
+          "xmlDocumentId": "BJNR001950896BJNE292201311",
+          "sha256": "99b6f7b701cbee5d68a521cdee6f48caa93a79b92b605a41c9473ad70cfd6d2c",
+          "pinpoint": "§ 559e Abs. 1. Eigenständige fachlich offene Konkurrenzfrage zur Staffelmietsperre.",
+          "usedBy": [
+            "bgb.557a.2.2.excludes-sections-558-to-559b-during-schedule"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.CompetingDemand.blocked"
+          ]
+        },
+        {
+          "paragraph": "578",
+          "xmlDocumentId": "BJNR001950896BJNE059206125",
+          "sha256": "5975ad23b8968cd82c07b152874730cc10752ea3df84c463b4cdfd57f44c9e93",
+          "pinpoint": "§ 578 Abs. 3 Satz 1, entsprechende Anwendung der § 557a Abs. 1 bis 3 und 5 bei bestimmter Anmietung.",
+          "usedBy": [
+            "bgb.557a.1.1.agreed-amounts-for-specified-periods",
+            "bgb.557a.4.1.rent-brake-applies-to-each-stage"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.GraduatedRent.Schedule.chosen",
+            "GermanLegalLean.BGB.GraduatedRent.StageReview.applies"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Bei bis einschließlich 31. Dezember 2018 entstandener institutioneller Anmietung ist die Erstreckung nach § 578 Abs. 3 ausgeschlossen. Das Entstehen wird in der gemeinsamen Mietbereichsakte rechtlich festgestellt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 49",
+          "citation": "Art. 229 § 49 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE245100360",
+          "sha256": "9ce787d0a2e7f3824f5d8ef96e9b70843c4706062315e1a43e3495068510df4b",
+          "excerpt": "Auf ein bis einschließlich 31. Dezember 2018 entstandenes Mietverhältnis ist § 578 Absatz 3 des Bürgerlichen Gesetzbuchs nicht anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.557a.1.1.agreed-amounts-for-specified-periods",
+            "bgb.557a.4.1.rent-brake-applies-to-each-stage",
+            "bgb.557a.5.1.adverse-agreement-ineffective"
+          ]
+        }
+      ]
+    }
+  ]
+}
