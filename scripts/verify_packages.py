@@ -25,6 +25,8 @@ FINDING_STATUS = ("supported", "refuted", "open")
 ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
 FEDERAL_GAZETTE_PDF = (r"https://www\.recht\.bund\.de/bgbl/([12])/([0-9]{4})/([1-9][0-9]*)/regelungstext\.pdf"
                       r"(?:\?__blob=publicationFile(?:&v=[0-9]+)?)?")
+GAZETTE_MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni",
+                  "Juli", "August", "September", "Oktober", "November", "Dezember")
 
 
 def unique_object(fields):
@@ -173,6 +175,10 @@ def verify_interpretive_sources(package):
                 raise ValueError(f"Fehlender Fundstellenbezug für {identity}.")
 
 
+def gazette_date(day):
+    return f"{day.day}. {GAZETTE_MONTHS[day.month - 1]} {day.year}"
+
+
 def verify_promulgation_sources(package):
     context = f"Verkündungsquellen für {package['id']}"
     records = require_list(package.get("promulgationSources", []), context)
@@ -202,6 +208,11 @@ def verify_promulgation_sources(package):
         if sha256(text) != record["textSha256"]:
             raise ValueError(f"Abweichender Hash des Verkündungstexts für {identity}.")
         pdf_pages = text.decode("utf-8").rstrip("\f\n").split("\f")
+        front = pdf_pages[0]
+        publication = rf"\bAusgegeben [^\n]*?\bam {re.escape(gazette_date(published))}\s+Nr\. {number}\b"
+        issue = rf"^\s*Vom {re.escape(gazette_date(issued))}\s*$"
+        if not re.search(publication, front) or not re.search(issue, front, re.MULTILINE):
+            raise ValueError(f"Ausfertigungs- oder Verkündungsdatum steht so nicht im Original von {identity}.")
         locations = require_list(record["locations"], context)
         if not locations:
             raise ValueError(f"Für {identity} fehlen aussagenbezogene Fundstellen.")

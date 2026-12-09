@@ -1205,3 +1205,21 @@ BGB-Inventur geprüft. Berichte in reports/bgb-inventar.md und reports/bgb-inven
 Die gemessene Laufzeit mit separatem sauberem Build im Hintergrund betrug 9 Minuten und 2,567 Sekunden.
 Ergänzender Schema-Test mit der amtlichen BGBl.-Ausgabe 2026 I Nr. 139 im temporären Prüfarchiv.
 Das PDF, der wörtliche Seitenanker und die bytegleiche erneute Extraktion wurden akzeptiert. Abweichender PDF-Hash, abweichender Text-Hash, falsche Seite, falscher Ausschnitt, falsche Aussage-ID und falsches Verkündungsjahr wurden in sechs einzelnen Gegenproben abgewiesen.
+
+Saubere parallele Wiederholung aus Commit ad2b5f8c62a3da6121892dd41282c813e2d9338b
+bash scripts/verify.sh --clean im getrennten Git-Export mit zwei Auditprozessen und Exit 0.
+434 Lake-Baueinheiten, 54 zentrale Axiomprüfungen, 44 Paket-Auditdateien.
+194 BGB-Normpakete mit 1721 Lean-Nachweisen und 8509 ausgeführten Fällen geprüft.
+Sechs Ausgabedateien bytegleich zur geprüften Fassung: Paketbericht in Markdown und JSON, komprimierte Paketfälle, Paket-Axiomprotokoll, BGB-Inventar und MVP-Demo.
+Die gemessene Laufzeit unter parallelem Betrieb betrug 38 Minuten und 54,213 Sekunden.
+
+Verbraucherdarlehen, Grundschuld, Betreuerbestellung und Vorerbfolge
+bash scripts/verify.sh mit Lean 4.19.0 und Lake 5.0.0-6caaee8 mit Exit 0.
+Build completed successfully.
+Axiomprüfung: 54 Theoreme
+Lean-Paketaudit in 47 Prüfdateien kompiliert.
+208 BGB-Normpakete mit 1814 Lean-Nachweisen und 8998 ausgeführten Fällen geprüft.
+BGB-Inventur geprüft. Berichte in reports/bgb-inventar.md und reports/bgb-inventar.json.
+Die gemessene Laufzeit betrug 4 Minuten und 48,428 Sekunden.
+python3 scripts/verify_packages.py verify-promulgation-extracts reproduzierte den Text von BGBl. 2026 I Nr. 139 bytegleich aus dem Original.
+Zwei zusätzliche Gegenproben mit verschobenem Ausfertigungs- oder Verkündungsdatum wurden anhand der ersten Originalseite abgewiesen.
