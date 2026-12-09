@@ -2,14 +2,14 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1424 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5453 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1409 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1394 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1431 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5490 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1416 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1401 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2383 Beweisterme und 9139 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11486 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2404 Beweisterme und 9218 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11554 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 356 | 533 |
+| 2 · Recht der Schuldverhältnisse | 889 | 363 | 526 |
 | 3 · Sachenrecht | 434 | 393 | 41 |
 | 4 · Familienrecht | 477 | 180 | 297 |
 | 5 · Erbrecht | 436 | 247 | 189 |
@@ -3528,6 +3528,48 @@ Lean prüfte 2383 Beweisterme und 9139 Regelbezeichner. Der Bericht bestätigt d
 | `V312-notary-finance-individual-retirement` | Notariell beurkundete Finanzdienstleistung im Fernabsatz. Gesetzliche Einordnung als Dienstleistung im Zusammenhang mit Altersversorgung einer Einzelperson. | Kapitel 1 und 2 sind wegen der Preiszusage dem Grunde nach eröffnet · Der Finanzfernabsatzvertrag fällt aus der notariellen Bereichsausnahme heraus · § 312a Abs. 1 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 2 im geprüften Anwendungsumfang gesperrt · § 312a Abs. 3 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 4 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 5 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 6 im geprüften Anwendungsumfang erreichbar · Begriffsbestimmungen nach §§ 312b und 312c im geprüften Anwendungsumfang erreichbar · § 312d Abs. 1 i.V.m. Art. 246a § 1 Abs. 2 und 3 EGBGB (Widerrufsinformation) im geprüften Anwendungsumfang erreichbar · weitere Information nach § 312d Abs. 1 im geprüften Anwendungsumfang erreichbar · § 312d Abs. 2 i.V.m. Art. 246b EGBGB (Finanzinformationen) im geprüften Anwendungsumfang erreichbar · § 312g (für Pauschalreisen speziell Abs. 1) im geprüften Anwendungsumfang erreichbar · übrige Vorschriften des Kapitels 2 im Rahmen des § 312 im geprüften Anwendungsumfang erreichbar · Fernabsatzvertrag bei ausschließlicher Fernkommunikation im organisierten System · digitaler Dienst nach § 1 Abs. 4 Nr. 1 DDG ist ein Fernkommunikationsmittel nach § 312c Abs. 2 · E-Mail ist ein Fernkommunikationsmittel nach § 312c Abs. 2 · § 312a Abs. 2 Sätze 1 und 2 greifen bei Außergeschäfts-, Fernabsatz- oder Finanzdienstleistungsverträgen nicht | 68 | 0 |
 | `V312-notary-finance-investment` | Notariell beurkundete Finanzdienstleistung im Fernabsatz. Gesetzliche Einordnung als Dienstleistung im Zusammenhang mit Geldanlage. | Kapitel 1 und 2 sind wegen der Preiszusage dem Grunde nach eröffnet · Der Finanzfernabsatzvertrag fällt aus der notariellen Bereichsausnahme heraus · § 312a Abs. 1 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 2 im geprüften Anwendungsumfang gesperrt · § 312a Abs. 3 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 4 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 5 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 6 im geprüften Anwendungsumfang erreichbar · Begriffsbestimmungen nach §§ 312b und 312c im geprüften Anwendungsumfang erreichbar · § 312d Abs. 1 i.V.m. Art. 246a § 1 Abs. 2 und 3 EGBGB (Widerrufsinformation) im geprüften Anwendungsumfang erreichbar · weitere Information nach § 312d Abs. 1 im geprüften Anwendungsumfang erreichbar · § 312d Abs. 2 i.V.m. Art. 246b EGBGB (Finanzinformationen) im geprüften Anwendungsumfang erreichbar · § 312g (für Pauschalreisen speziell Abs. 1) im geprüften Anwendungsumfang erreichbar · übrige Vorschriften des Kapitels 2 im Rahmen des § 312 im geprüften Anwendungsumfang erreichbar · Fernabsatzvertrag bei ausschließlicher Fernkommunikation im organisierten System · digitaler Dienst nach § 1 Abs. 4 Nr. 1 DDG ist ein Fernkommunikationsmittel nach § 312c Abs. 2 · E-Mail ist ein Fernkommunikationsmittel nach § 312c Abs. 2 · § 312a Abs. 2 Sätze 1 und 2 greifen bei Außergeschäfts-, Fernabsatz- oder Finanzdienstleistungsverträgen nicht | 68 | 0 |
 | `V312-notary-finance-payment` | Notariell beurkundete Finanzdienstleistung im Fernabsatz. Gesetzliche Einordnung als Dienstleistung im Zusammenhang mit Zahlung. | Kapitel 1 und 2 sind wegen der Preiszusage dem Grunde nach eröffnet · Der Finanzfernabsatzvertrag fällt aus der notariellen Bereichsausnahme heraus · § 312a Abs. 1 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 2 im geprüften Anwendungsumfang gesperrt · § 312a Abs. 3 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 4 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 5 im geprüften Anwendungsumfang erreichbar · § 312a Abs. 6 im geprüften Anwendungsumfang erreichbar · Begriffsbestimmungen nach §§ 312b und 312c im geprüften Anwendungsumfang erreichbar · § 312d Abs. 1 i.V.m. Art. 246a § 1 Abs. 2 und 3 EGBGB (Widerrufsinformation) im geprüften Anwendungsumfang erreichbar · weitere Information nach § 312d Abs. 1 im geprüften Anwendungsumfang erreichbar · § 312d Abs. 2 i.V.m. Art. 246b EGBGB (Finanzinformationen) im geprüften Anwendungsumfang erreichbar · § 312g (für Pauschalreisen speziell Abs. 1) im geprüften Anwendungsumfang erreichbar · übrige Vorschriften des Kapitels 2 im Rahmen des § 312 im geprüften Anwendungsumfang erreichbar · Fernabsatzvertrag bei ausschließlicher Fernkommunikation im organisierten System · digitaler Dienst nach § 1 Abs. 4 Nr. 1 DDG ist ein Fernkommunikationsmittel nach § 312c Abs. 2 · E-Mail ist ein Fernkommunikationsmittel nach § 312c Abs. 2 · § 312a Abs. 2 Sätze 1 und 2 greifen bei Außergeschäfts-, Fernabsatz- oder Finanzdienstleistungsverträgen nicht | 68 | 0 |
+
+## § 511 BGB: Beratungsleistungen bei Verbraucherdarlehen
+
+[Quellenzuordnung](../sources/packages/consumer-credit-advisory-services.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditAdvisoryServices.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 511 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Fassung nach der Reform wird nur bei positiver Feststellung ihrer Anwendbarkeit auf dieselbe Beratungs- oder Informationsakte verwendet. Art. 229 § 71 EGBGB enthält Übergangsregeln für vor dem Stichtag bestehende Rechtsverhältnisse.
+- § 491 grenzt die konkret erfassten Darlehen ein. § 506 vermittelt die entsprechende Anwendung auf die dort erfassten Finanzierungshilfen. Eigenständige Pflichten von Vermittlern sind außerhalb dieses Pakets.
+- Notwendigkeit einzelner erfragter Angaben, Aktualität, Eignung, bestes Interesse und spezifisches Risiko sind beurteilte Aktenmerkmale. Prüfung, Empfänger, Beratungsvertrag und Medium werden zusätzlich konkret verknüpft.
+- Die in Art. 247 § 18 Abs. 2 EGBGB zugelassene Übermittlung in gleicher Art und Weise wie weitere vorvertragliche Informationen bleibt bei belegtem gesetzlich zulässigem Medium möglich. Dieser Anschluss setzt kein bestimmtes formularmäßiges Layout voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- Art. 247 § 18 Abs. 1 EGBGB, Art. 247 § 18 Abs. 2 EGBGB, Art. 229 § 71 Abs. 1 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2026 I Nr. 139, Art. 1 Nr. 31 und 32, § 511, Art. 2 Nr. 4 Buchstabe r, Art. 247 § 18 EGBGB, Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten. Geprüfter Wortlaut ab 20. November 2026 nach Art. 16 Abs. 1. Für Beratungsleistungen und die konkret erfassten Vertragsarten bleibt Art. 229 § 71 EGBGB gesondert maßgeblich. [Archiv](../sources/originals/bgbl-2026-i-139/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `KB-AUSKUNFT-OB-BERATUNG-ANGEBOTEN-WIRD` | Ergebnis ist die Information, ob individuelle Empfehlungen angeboten werden. Die Durchführung eines Beratungsgesprächs ist hier nicht behauptet. | Der Darlehensgeber muss den konkreten Darlehensnehmer über das Erbringen oder die Möglichkeit individueller vertraglicher Beratungsleistungen informieren. · Information über das Erbringen oder die Möglichkeit individueller Beratung ist der konkret zugeordneten Partei übermittelt. | 0 | 0 |
+| `KB-ENTSPRECHENDE-FINANZIERUNGSHILFE` | Der konkrete entgeltliche Aufschub fällt unter § 506 Abs. 1, dessen Verweis § 511 umfasst. | Der Darlehensgeber muss den konkreten Darlehensnehmer über das Erbringen oder die Möglichkeit individueller vertraglicher Beratungsleistungen informieren. | 0 | 0 |
+| `KB-ART-247-INFORMATION-RECHTZEITIG-VOR-ABSCHLUSS` | Entgelt ist noch nicht bezifferbar. Die tatsächlich verwendete Berechnungsmethode und der Umfang eigener Produkte sind in gesetzlich geeignetem Medium vor Beratung und Beratungsvertrag übermittelt. | Vor der konkret geplanten Beratung oder dem einschlägigen Beratungsvertrag sind Entgelt und Produktauswahl nach Art. 247 § 18 EGBGB im gesetzlich gebotenen Umfang mitzuteilen. · Die bezeugten Angaben zu Entgelt und zugrunde gelegten Produkten sind in rechtzeitigem und gesetzlich erlaubtem Medium zur Verfügung gestellt. | 0 | 0 |
+| `KB-MITTEILUNG-NACH-BERATUNGSVERTRAG` | Die Übermittlung lag vor dem ersten Gespräch, ging aber erst nach tatsächlichem Abschluss des Beratungsvertrags zu. | — | 1 | 0 |
+| `KB-ENTGELT-AKTE-OFFEN` | Produktpalette und Zeitpunkt der Mitteilung sind bezeugt. Der Nachweis der nötigen Entgeltinformation bleibt offen. | — | 0 | 1 |
+| `KB-KUNDENINFORMATION-UND-PRODUKTPRUEFUNG` | Die Kundenerhebung und anschließende eigenständige Eignungsprüfung sind zusammen mit finanziellen Angaben und realistischen Risiken dokumentiert. | Vor Beratung wurden die rechtlich notwendigen Angaben über Bedarf, persönliche und finanzielle Situation, Präferenzen und Ziele erhoben. · Die konkrete Prüfung behandelt ausreichend Vertragsmöglichkeiten auf aktueller Kundengrundlage bei realistischen Vertragsrisiken. | 0 | 0 |
+| `KB-LEERE-PRODUKTPRUEFUNG` | Eine pauschal als genügend beurteilte Akte nennt tatsächlich keine geprüften Verträge. | — | 1 | 0 |
+| `KB-ANDERE-PARALLELE-EIGNUNGSPRUEFUNG` | Dasselbe Produkt wurde in einer anderen Akte geprüft. Die Mitteilung bezeichnet diese Prüfung nicht als Grundlage. | — | 0 | 1 |
+| `KB-BERATUNGSBEGINN-NACH-PRUEFZEITPUNKT` | Der angegebene Beginn liegt nach dem Auswertungshorizont. Die Reihenfolge ist am Prüfstichtag offen. | — | 0 | 1 |
+| `KB-UNREALISTISCHE-RISIKOANNAHMEN` | Die Prüfung stützt sich ausdrücklich nicht auf realistische Annahmen zu den beurteilten Vertragsrisiken. | — | 1 | 0 |
+| `KB-GEEIGNETE-EMPFEHLUNG-IM-BENANNTEN-KUNDENARCHIV` | Die bezeugte geeignete Empfehlung beruht auf derselben Eignungsprüfung. Der digitale dauerhafte Träger wurde im konkreten Beratungsvertrag benannt und gewählt. | Die mitgeteilte geeignete Empfehlung betrifft Darlehen Y. · Das konkrete Beratungsergebnis wurde auf dem für diese Kreditart zulässigen und rechtlich zugeordneten Datenträger zur Verfügung gestellt. | 0 | 0 |
+| `KB-KEIN-PRODUKT-KANN-EMPFOHLEN-WERDEN` | Das Ergebnis der Prüfung ist, dass kein Produkt empfohlen werden kann. Der Darlehensgeber teilt dies ausdrücklich mit. | Auf Grundlage der Prüfung wurde mitgeteilt, dass kein Produkt empfohlen werden kann. | 0 | 0 |
+| `KB-NUR-IN-ANDEREM-BERATUNGSVERTRAG-GENANNT` | Auf einem dauerhaften Träger liegt die Empfehlung vor. Die Benennung in der erforderlichen genau zugeordneten Beratungsvereinbarung ist nicht belegt. | — | 0 | 1 |
+| `KB-IMMOBILIAR-DAUERHAFTER-TRAEGER` | Für dieses Immobiliar-Verbraucherdarlehen liegt das konkrete Ergebnis auf einem dauerhaften Datenträger vor. Eine Wahl oder Benennung im Beratungsvertrag wird hierfür nicht benötigt. | Das konkrete Beratungsergebnis wurde auf dem für diese Kreditart zulässigen und rechtlich zugeordneten Datenträger zur Verfügung gestellt. | 0 | 0 |
+| `KB-SPEZIFISCHES-RISIKO-UND-GEEIGNETE-WARNUNG` | Der finanziellen Situation des Darlehensnehmers ist ein mögliches besonderes Währungsrisiko zugeordnet. Die rechtlich einschlägige Warnung ist bezeugt. | Wegen des konkret festgestellten möglichen besonderen Risikos muss der Darlehensgeber diesen Darlehensnehmer warnen. · Die bezeugte Warnung erfasst das für diesen Darlehensnehmer konkret bezeichnete Risiko. | 0 | 0 |
+| `KB-SPEZIFISCHES-RISIKO-AUSGESCHLOSSEN` | Für diesen Darlehensnehmer ist das als Warngegenstand bezeichnete besondere Risiko bezeugt ausgeschlossen. | — | 1 | 0 |
 
 ## Rechtsfolgen fehlerhafter Kreditwürdigkeitsprüfung (§ 505d BGB)
 
@@ -8784,6 +8826,48 @@ Lean prüfte 2383 Beweisterme und 9139 Regelbezeichner. Der Bericht bestätigt d
 | `fba-burden-after` | Einmalige Last ist erstmals an der exklusiven Endmarke zu entrichten. | — | 2 | 0 |
 | `fba-burden-special` | Eine einschlägige abweichende Regelung ist belegt. | — | 2 | 0 |
 
+## Schenkung, Annahme und Form nach §§ 516–518 BGB
+
+[Quellenzuordnung](../sources/packages/gift-agreement-and-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftAgreementAndForm.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 516 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 517 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 518 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell beurteilt den angegebenen Ausschnitt aus Schenkungsrecht in der gepinnten Fassung. Unentgeltlichkeit, wirksamer Zugang, rechtliche Zuordnung von Leistung oder Verzicht und Angemessenheit der Frist sind ausgewiesene Fallbefunde.
+- § 516 Abs. 2 knüpft die Prüfung der Rückabwicklung an die rechtzeitige wirksame Ablehnung genau dieser Zuwendung. Der Anschluss an §§ 812 ff. ist sichtbar. Ein endgültiger bereicherungsrechtlicher Anspruch wird in diesem Paket nicht entschieden.
+- Die Ausnahmearten des § 517 erfordern belegte Fachbefunde zu Erwerb, Verzicht oder wirksamer Ausschlagung. Insbesondere tatsächlicher Vorteil und rechtliche Vermögenszuwendung sind getrennt.
+- § 518 prüft die bestimmte Erklärung und den tatsächlichen Leistungsumfang. Bei Teilvollzug des als Ganzes geprüften Versprechens ist die Heilung des ganzen Versprechens widerlegt, wenn die fehlende Bewirkung des Rests feststeht. Die rechtliche Eigenständigkeit einer Teilleistung muss für deren gesonderte Prüfung beurteilt sein.
+- Geschäftsfähigkeit, sonstiger Vertragsschluss, besondere weitere Formvorgaben (etwa § 311b) und die Wirksamkeit einer konkreten Verfügung werden eigenständig geprüft. Die Ausgabe nennt das Ereignis der Bewirkung. Eine Aussage über eine rückwirkende Heilung trifft sie nicht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `gift-agreed-in-advance` | Nora und Jan haben vereinbart, dass sie ihm die Sammlung unentgeltlich überträgt. Die Zuwendung wurde anschließend bewirkt. | Die tatsächliche Zuwendung aus dem Vermögen des Zuwendenden ist bei belegter Einigung unentgeltliche Schenkung. | 0 | 0 |
+| `gift-agreed-after-delivery` | Die Sammlung wurde ohne Jans vorherigen Willen übertragen. Zwei Tage später ist die rechtlich wirksame Einigung zur Unentgeltlichkeit belegt. | Die tatsächliche Zuwendung aus dem Vermögen des Zuwendenden ist bei belegter Einigung unentgeltliche Schenkung. | 0 | 0 |
+| `gift-no-donors-assets` | Den Beteiligten ist ein Vorteil zugeordnet. Dieser wurde nachweislich aus fremdem Vermögen gewährt. | — | 1 | 0 |
+| `gift-conflicting-prior-consent` | Zwei Befunde bestätigen für dieselbe Zuwendung eine vorherige Einigung und die Leistung ohne Jans vorherigen Willen. | — | 0 | 1 |
+| `gift-silence-through-deadline` | Nora hat am 3. Dezember eine angemessene Annahmefrist bestimmt. Der vollständige Antwortbestand bestätigt den Fristablauf am 6. Dezember ohne Ablehnung. | Der Zuwendende darf eine Erklärung zur Annahme unter Bestimmung einer angemessenen Frist verlangen. · Die Aufforderung mit angemessener Frist ist für diese Zuwendung rechtlich zugeordnet und bereits zugegangen. · Die Schenkung gilt mit Ablauf der Frist als angenommen, weil eine vorherige Ablehnung ausgeschlossen ist. | 1 | 0 |
+| `gift-too-early-for-fiction` | Die Aufforderung ist zugegangen, die Annahmefrist läuft am Bewertungszeitpunkt noch. | Der Zuwendende darf eine Erklärung zur Annahme unter Bestimmung einer angemessenen Frist verlangen. · Die Aufforderung mit angemessener Frist ist für diese Zuwendung rechtlich zugeordnet und bereits zugegangen. | 1 | 1 |
+| `gift-responses-open` | Die Aufforderung ist zugegangen. Die bestätigte Durchsicht endet vor dem Fristablauf. | Der Zuwendende darf eine Erklärung zur Annahme unter Bestimmung einer angemessenen Frist verlangen. · Die Aufforderung mit angemessener Frist ist für diese Zuwendung rechtlich zugeordnet und bereits zugegangen. | 0 | 2 |
+| `gift-refusal-before-deadline` | Eine wirksame Ablehnung genau dieser Zuwendung ist vor Fristablauf zugegangen. Der mögliche Umfang der Rückforderung ist separat zu prüfen. | Der Zuwendende darf eine Erklärung zur Annahme unter Bestimmung einer angemessenen Frist verlangen. · Die Aufforderung mit angemessener Frist ist für diese Zuwendung rechtlich zugeordnet und bereits zugegangen. · Die rechtzeitige Ablehnung eröffnet für die Herausgabe des Zugewendeten die Prüfung nach Bereicherungsrecht. | 1 | 0 |
+| `gift-refusal-at-boundary` | Die erstmals zugegangene Ablehnung liegt genau am rechtlich bestimmten ersten Zeitpunkt nach dem Fristablauf. | Der Zuwendende darf eine Erklärung zur Annahme unter Bestimmung einer angemessenen Frist verlangen. · Die Aufforderung mit angemessener Frist ist für diese Zuwendung rechtlich zugeordnet und bereits zugegangen. · Die Schenkung gilt mit Ablauf der Frist als angenommen, weil eine vorherige Ablehnung ausgeschlossen ist. | 1 | 0 |
+| `gift-unreasonable-deadline` | Die Aufforderung zu dieser Zuwendung enthält eine dokumentierte, rechtlich zu kurze Frist. | Der Zuwendende darf eine Erklärung zur Annahme unter Bestimmung einer angemessenen Frist verlangen. | 3 | 0 |
+| `gift-omitted-acquisition` | Nora verzichtet zugunsten von Jan darauf, eine Vermögensposition überhaupt zu erwerben. | Der konkret festgestellte Vorgang ist nach § 517 keine Schenkung. | 0 | 0 |
+| `gift-renounced-unfinalized-right` | Nora verzichtet auf ein ihr angefallenes, noch nicht endgültig erworbenes Recht. | Der konkret festgestellte Vorgang ist nach § 517 keine Schenkung. | 0 | 0 |
+| `gift-disclaimed-inheritance` | Die wirksame Ausschlagung der konkret bezeichneten Erbschaft ist belegt. | Der konkret festgestellte Vorgang ist nach § 517 keine Schenkung. | 0 | 0 |
+| `gift-disclaimed-legacy` | Die wirksame Ausschlagung des konkret bezeichneten Vermächtnisses ist belegt. | Der konkret festgestellte Vorgang ist nach § 517 keine Schenkung. | 0 | 0 |
+| `gift-notarial-donor-declaration` | Die beurkundete Erklärung betrifft genau Noras Schenkungsversprechen. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Die besondere Form dieser Erklärung ist zum Vertragsschluss gewahrt. | 2 | 0 |
+| `gift-court-settlement` | Gerichtlicher Vergleich und ordnungsgemäße Protokollierung gerade der maßgeblichen Erklärung sind belegt. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Die besondere Form dieser Erklärung ist zum Vertragsschluss gewahrt. | 2 | 0 |
+| `gift-cured-on-performance` | Das Versprechen ist bei Vertragsschluss formmangelhaft. Am 5. Dezember wird die versprochene Leistung im geprüften Umfang vollständig bewirkt. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Bei Vertragsschluss fehlt die vorgeschriebene Form der bezeichneten Erklärung. · Die tatsächlich bewirkte versprochene Leistung heilt in dem geprüften Umfang den konkreten Formmangel. | 1 | 0 |
+| `gift-whole-promise-partly-performed` | Von der als Ganzes geprüften Leistung wurde bislang nur ein Teil bewirkt. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Bei Vertragsschluss fehlt die vorgeschriebene Form der bezeichneten Erklärung. | 2 | 0 |
+| `gift-another-act-does-not-cure` | Ein gewahrter Leistungsbeleg lässt sich einem anderen Gegenstand der Schenkung zuordnen. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Bei Vertragsschluss fehlt die vorgeschriebene Form der bezeichneten Erklärung. | 1 | 1 |
+| `gift-requirements-for-independent-debt-promise` | Die notarielle Form des als Schenkung erteilten selbständigen Schuldversprechens ist zu prüfen. Die Formakte stützt ihren konkreten Mangel. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Bei Vertragsschluss fehlt die vorgeschriebene Form der bezeichneten Erklärung. · Die tatsächlich bewirkte versprochene Leistung heilt in dem geprüften Umfang den konkreten Formmangel. | 1 | 0 |
+| `gift-notarial-debt-acknowledgment` | Das schenkweise erteilte, rechtlich zugeordnete Schuldanerkenntnis wurde in notarieller Form abgegeben. | Die bezeichnete Erklärung ist notariell zu beurkunden. · Die besondere Form dieser Erklärung ist zum Vertragsschluss gewahrt. | 2 | 0 |
+
 ## Entsprechende Anwendung, Fälligkeit, Eigentümergrundschuld und Umwandlung nach §§ 1192–1198 BGB
 
 [Quellenzuordnung](../sources/packages/ground-charge-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GroundChargeEffects.lean)
@@ -10007,6 +10091,45 @@ Lean prüfte 2383 Beweisterme und 9139 Regelbezeichner. Der Bericht bestätigt d
 | `E2027-third-party-acts-before-actual-heir-control` | B ist kein Erbschaftsbesitzer, nahm die Nachlasssache aber bei t=12 in Besitz. H hatte den erbrechtlichen Besitz schon beim Erbfall erworben, ergriff tatsächlichen Besitz jedoch erstmals bei t=20. | Die andere Person schuldet wegen der zeitlich früheren Inbesitznahme dieselbe Auskunft über Bestand und Verbleib. | 0 | 0 |
 | `E2027-third-party-acts-after-actual-heir-control` | B ist kein Erbschaftsbesitzer und nimmt die Sache bei t=12 in Besitz. H hatte sie bei t=8 schon tatsächlich in Besitz genommen. | — | 1 | 0 |
 | `E2027-heir-control-of-different-thing` | H hat bei t=8 eine andere Sache in Besitz genommen. Zur tatsächlichen Besitzergreifung des hier geprüften Wagens liegt kein Beleg vor. | — | 0 | 1 |
+
+## § 510 BGB: Verträge über Ratenlieferungen
+
+[Quellenzuordnung](../sources/packages/instalment-delivery-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InstalmentDeliveryContracts.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 510 | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket behandelt zugeordnete Abschlüsse ab 20. November 2026. Es weist frühere Vertragsgestaltungen aus dem geprüften Ausschnitt aus.
+- Je Vertrag können die drei Vertragsalternativen unabhängig oder nebeneinander vorliegen. Eine erfasste Alternative sagt nichts über die unbekannte Evidenz für weitere Tatbestände aus.
+- Gegenstand sind Schriftformpflicht, Abrufausnahme, Textmitteilung und das eigene Widerrufsrecht des § 510. Das Ergebnis zur Form ersetzt keine Gesamtprüfung der Vertragswirksamkeit. Die konkrete Ausübung einschließlich Frist nach § 355 bleibt eine zugeordnete Beweisprämisse.
+- Anlage von gerichtlicher Gerichtsakte, Beschäftigung, vergleichbarem Marktzins und Förderprogramm wird konkret aus den Tatsachen der jeweiligen Akte beurteilt. Die §-491-Ausnahmen wirken hier allein auf § 510 Abs. 2.
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2026 I Nr. 139, Art. 1 Nr. 30, § 510 Abs. 3, Art. 16 Abs. 1, Inkrafttreten. Geprüfter Wortlaut ab 20. November 2026 nach Art. 16 Abs. 1. Für Beratungsleistungen und die konkret erfassten Vertragsarten bleibt Art. 229 § 71 EGBGB gesondert maßgeblich. [Archiv](../sources/originals/bgbl-2026-i-139/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RL-ZUSAMMENGEHOERENDE-BAENDE` | Zwei zusammen verkaufte Bände werden getrennt geliefert. Der gesamte Preis wird in Teilzahlungen entrichtet. | Die zusammengehörend verkauften Sachen werden in Teilleistungen geliefert und insgesamt in Teilzahlungen bezahlt. · Der bezeichnete Vertrag bedarf bei belegtem Fehlen der Abrufausnahme der Schriftform. · Die konkret gebotene Schriftform ist für die bezeugten Vertragserklärungen erfüllt. · Für den konkret geschlossenen Ratenlieferungsvertrag besteht das eigenständige Widerrufsrecht nach § 510 Abs. 2 und § 355. | 0 | 0 |
+| `RL-GLEICHARTIGE-REGELMAESSIGE-LIEFERUNG` | Der Vertrag betrifft die regelmäßige Lieferung rechtlich gleichartiger bestimmter Waren. | Der Vertrag hat regelmäßige Lieferung von Sachen derselben rechtlichen Art zum Gegenstand. | 0 | 0 |
+| `RL-WIEDERKEHRENDE-BEZUGSPFLICHT` | Der bezeichnete Vertrag verpflichtet zum regelmäßigen Bezug konkreter Sachen. | Der Vertrag verpflichtet zu einem wiederkehrenden Erwerb oder Bezug von Sachen. | 0 | 0 |
+| `RL-ZWEI-GLEICHZEITIGE-VERTRAGSALTERNATIVEN` | Der Vertrag erfasst sowohl die regelmäßige Lieferung gleichartiger Sachen als auch eine wiederkehrende Bezugspflicht. | Der Vertrag hat regelmäßige Lieferung von Sachen derselben rechtlichen Art zum Gegenstand. · Der Vertrag verpflichtet zu einem wiederkehrenden Erwerb oder Bezug von Sachen. | 0 | 0 |
+| `RL-NUR-FREIWILLIGE-WEITERE-KAEUFE` | Der Verbraucher kann weitere Sachen erwerben. Eine wiederkehrende Bezugspflicht ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `RL-VOLLSTAENDIGER-ABRUF-BEI-ABSCHLUSS` | Vertragsbedingungen und einbezogene AGB sind beim Vertragsschluss vollständig abruf- und speicherbar. Der Inhalt wird dem Verbraucher gesondert in Textform übermittelt. | Abruf und wiedergabefähige Speicherung der vollständigen Vertragsbestimmungen sind bei Vertragsschluss möglich. Die Schriftformpflicht ist dadurch verdrängt. · Der Unternehmer muss dem Verbraucher den Vertragsinhalt in Textform mitteilen. · Der tatsächlich übermittelte Vertragsinhalt erfüllt die konkret geprüfte Pflicht zur Mitteilung in Textform. | 1 | 0 |
+| `RL-NUR-SPAETERER-ABRUF` | Der vollständige Zugriff wurde erst nach dem wirklichen Vertragsschluss eröffnet. | Der bezeichnete Vertrag bedarf bei belegtem Fehlen der Abrufausnahme der Schriftform. | 0 | 0 |
+| `RL-ABRUF-UND-SPEICHERUNG-OFFEN` | Ob die vollständigen Bedingungen bei Vertragsschluss abgerufen und gespeichert werden konnten, bleibt offen. | — | 0 | 1 |
+| `RL-VERTRAGSMITTEILUNG-UNVOLLSTAENDIG` | Eine zurechenbare Textmitteilung enthält ausdrücklich nur einen Teil des wirklichen Vertragsinhalts. | — | 1 | 0 |
+| `RL-FERNABSATZ` | Derselbe Vertrag wurde ausschließlich durch Fernkommunikation in einem organisierten System abgeschlossen. | — | 1 | 0 |
+| `RL-AUSSERHALB-VON-GESCHAEFTSRAEUMEN` | Bei der Feststellung des Vertragsschlusses waren die Parteien vor der privaten Haustür gleichzeitig anwesend. | — | 1 | 0 |
+| `RL-PFAND-ALS-EINZIGE-HAFTUNGSGRUNDLAGE` | Die Haftung ist ausdrücklich auf ein dem Unternehmer tatsächlich übergebenes Pfandstück beschränkt. | Die bezeugte Ausnahme sperrt das Widerrufsrecht aus § 510 Abs. 2 im jeweils bezeichneten Umfang. | 1 | 0 |
+| `RL-GUENSTIGE-ARBEITGEBERLEISTUNG` | Die zugeordnete Nebenleistung steht nur Arbeitnehmern offen und enthält einen günstigeren effektiven Jahreszins. | Die bezeugte Ausnahme sperrt das Widerrufsrecht aus § 510 Abs. 2 im jeweils bezeichneten Umfang. | 1 | 0 |
+| `RL-BEGRENZTER-FOERDERKREIS` | Die belegten begünstigten Bedingungen richten sich an einen begrenzten gesetzlichen Förderkreis. Der Sollzins liegt beim Marktwert. | Die bezeugte Ausnahme sperrt das Widerrufsrecht aus § 510 Abs. 2 im jeweils bezeichneten Umfang. | 1 | 0 |
+| `RL-GERICHTLICH-AUFGENOMMENER-VERTRAG` | Das konkret zugeordnete gerichtliche Protokoll enthält die erforderlichen bezeugten finanziellen Angaben. | Die bezeugte Ausnahme sperrt das Widerrufsrecht aus § 510 Abs. 2 im jeweils bezeichneten Umfang. · Der Unternehmer muss dem Verbraucher den Vertragsinhalt in Textform mitteilen. | 1 | 0 |
+| `RL-WIDERRUF-TATSAECHLICH-AUSGEUEBT` | Der nach eigenständiger rechtlicher Prüfung frist- und formgerecht erklärte Widerruf ist diesem Vertrag zugeordnet. | Die im konkret zugeordneten Vertrag belegte Ausübung des §-355-Widerrufs folgt aus dem getrennt belegten Widerrufsrecht und den zugeordneten Ausübungstatsachen. | 0 | 0 |
+| `RL-ABRUFNACHWEIS-ZU-FREMDEM-VERTRAG` | Die zugeordnete Datei erfasst einen anderen Vertrag. Die Abrufausnahme bleibt für diesen Abschluss offen. | — | 0 | 1 |
 
 ## Gesetzliche Erbfolge, Erbfähigkeit und Ehegattenerbrecht
 
@@ -18299,6 +18422,40 @@ Lean prüfte 2383 Beweisterme und 9139 Regelbezeichner. Der Bericht bestätigt d
 | `conversion-outside-any-extension` | Der Tag nach dem längstmöglichen Fristablauf ist erreicht. Das maßgebliche Landesrecht ist weiterhin offen. Die schon früher abgeschlossene Abrede bleibt bei belegtem Nachteil unwirksam. | Der bezeugte Vorgang trägt den bezeichneten Beginn der gesetzlichen Sperrfrist. · Die für diesen Rechtsgrund einschlägige Kündigungsbeschränkung ist zum Prüfzeitpunkt abgelaufen. · Die bezeichnete zum Nachteil des Mieters von dieser Kündigungsbeschränkung abweichende Vereinbarung ist unwirksam. | 2 | 0 |
 | `conversion-clause-before-sale` | Eine nachweislich nachteilige Abrede wurde vor der Veräußerung abgeschlossen. Der Tatbestand zu einer tatsächlich begonnenen Sperrfrist ist zu diesem Prüfpunkt noch nicht erfüllt. | Die bezeichnete zum Nachteil des Mieters von dieser Kündigungsbeschränkung abweichende Vereinbarung ist unwirksam. | 4 | 0 |
 | `conversion-statutory-housing-program` | Geprüfte Räume eines anerkannten privaten Trägers für Menschen mit dringendem Wohnungsbedarf. Der entsprechend anwendbare Schutz erfasst das Mietverhältnis im bezeichneten Umfang. | Der bezeugte Vorgang trägt den bezeichneten Beginn der gesetzlichen Sperrfrist. · Die Berufung auf den bezeichneten Kündigungsgrund ist bis zum Ablauf der gesetzlichen Dreijahresfrist gesperrt. | 2 | 0 |
+
+## Bauliche Veränderungen durch Mieter und Vertragsstrafe (§§ 554–555 BGB)
+
+[Quellenzuordnung](../sources/packages/tenant-improvements-and-penalty.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TenantImprovementsAndPenalty.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 554 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 555 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Bewertet wird der aktuelle gepinnte Wortlaut. Die sachliche und zeitliche Anwendbarkeit am Bezugspunkt ist eine ausgewiesene Fallprämisse.
+- Ob das konkrete Vorhaben baulich ist, einen Zweck des § 554 Abs. 1 Satz 1 erfüllt oder unter Würdigung der Interessen unzumutbar ist, bedarf rechtlicher Beurteilung. Die Zweige bleiben bei fehlendem Beleg offen.
+- Die Mieterseite kann eine besondere Sicherheitsverpflichtung übernehmen. Die Verweisung führt die zugeordnete überlassene Geldsumme in die Verwaltung nach § 551 Abs. 3. Das Paket entscheidet die konkrete Anlageform und die Höhe des Anlageertrags nicht.
+- Die Regelanwendung betrifft den Erlaubnisanspruch und die besondere Sicherheit. Die Tragung der Baukosten, die technische Zulässigkeit der Installation und weitere rechtliche Gründe bleiben gesonderte Fragen.
+- § 578 Abs. 1 und 2 sind als Fallklassifikation mit dem gepinnten Wortlaut abgeglichen. Der Regelstand behandelt § 555 für Wohnraum; Vertragsstrafen im Gewerbemietrecht können aus weiteren Gründen zu beurteilen sein.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `BAU-554-BARRIERE` | Ein Umbau dient dem selbständigen Gebrauch der Wohnung durch Menschen mit Behinderungen. | Das Bauvorhaben dient dem Gebrauch durch Menschen mit Behinderungen. · Der Mieter kann die Erlaubnis für das bestimmte Bauvorhaben verlangen. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 4 | 0 |
+| `BAU-554-LADESAEULE` | Ein zugeordnetes bauliches Vorhaben dient dem Laden elektrisch betriebener Fahrzeuge in gemieteten Nichtwohnräumen. | Das Bauvorhaben dient dem Laden elektrisch betriebener Fahrzeuge. · Der Mieter kann die Erlaubnis für das bestimmte Bauvorhaben verlangen. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 4 | 0 |
+| `BAU-554-EINBRUCH` | Die bauliche Verstärkung dient dem Einbruchsschutz. | Das Bauvorhaben dient dem Einbruchsschutz. · Der Mieter kann die Erlaubnis für das bestimmte Bauvorhaben verlangen. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 4 | 0 |
+| `BAU-554-SOLAR` | Für die solarbezogene bauliche Veränderung ist die Unzumutbarkeit nach Interessenabwägung widerlegt. | Das Bauvorhaben dient der Stromerzeugung durch Steckersolargeräte. · Der Mieter kann die Erlaubnis für das bestimmte Bauvorhaben verlangen. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 4 | 0 |
+| `BAU-554-GRUNDSTUECK` | Das Vorhaben betrifft ein Mietverhältnis über ein rechtlich zugeordnetes Grundstück. | Das Bauvorhaben dient der Stromerzeugung durch Steckersolargeräte. · Der Mieter kann die Erlaubnis für das bestimmte Bauvorhaben verlangen. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 4 | 0 |
+| `BAU-554-OHNE-BAULICHE-AENDERUNG` | Die bauliche Veränderung der Mietsache ist ausdrücklich widerlegt. | — | 7 | 0 |
+| `BAU-554-ABWAEGUNG-OFFEN` | Ob die Maßnahme dem Vermieter nach Würdigung der Mieterinteressen zugemutet werden kann, ist offen. | Das Bauvorhaben dient der Stromerzeugung durch Steckersolargeräte. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 3 | 2 |
+| `BAU-554-UNZUMUTBAR` | Nach Würdigung der Mieterinteressen ist das bestimmte Vorhaben als unzumutbar eingeordnet. | Das Bauvorhaben dient der Stromerzeugung durch Steckersolargeräte. · Für dieses geschützte Bauvorhaben scheitert der Anspruch an der festgestellten Unzumutbarkeit. · Der Mieter kann sich im Zusammenhang mit der baulichen Veränderung zu einer besonderen Sicherheit verpflichten. | 4 | 0 |
+| `BAU-554-SONDERKAUTION` | Ein Geldbetrag aus der besonderen Sicherheitsverpflichtung ist dem Vermieter tatsächlich überlassen. | Die Verwaltung dieses überlassenen Geldbetrags richtet sich entsprechend nach § 551 Abs. 3. | 0 | 0 |
+| `BAU-554-ZAHLUNG-OFFEN` | Die besondere Sicherheit ist vereinbart, die Überlassung eines Geldbetrags ist zum Prüfzeitpunkt offen. | — | 0 | 1 |
+| `BAU-554-ANDERE-SICHERHEIT` | Die erfasste Geldhingabe gehört zu einer anderen Sicherheit. | — | 1 | 0 |
+| `BAU-554-NACHTEILIGE-KLAUSEL` | Eine zugeordnete Vereinbarung schließt den Anspruch für dieses Vorhaben zu Lasten des Mieters aus. | Die zum Nachteil des Mieters abweichende Abrede zu diesem Bauvorhaben ist unwirksam. | 0 | 0 |
+| `BAU-555-VERTRAGSSTRAFE` | Der Wohnraummieter hat der Vermieterin eine Vertragsstrafe versprochen. | Die Vereinbarung der Vertragsstrafe des Mieters zugunsten des Vermieters ist unwirksam. | 0 | 0 |
+| `BAU-555-NICHTWOHNRAUM` | Dieselbe Ausgestaltung eines Versprechens wird an einem Nichtwohnraumvertrag nur nach § 555 geprüft. | — | 1 | 0 |
 
 ## BGB §§ 2078–2083 – Anfechtung letztwilliger Verfügungen und Leistungsverweigerung
 

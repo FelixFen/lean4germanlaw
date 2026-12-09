@@ -1,0 +1,331 @@
+{
+  "schemaVersion": 1,
+  "id": "gift-agreement-and-form",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.GiftAgreementAndForm",
+  "limits": [
+    "Das Modell beurteilt den angegebenen Ausschnitt aus Schenkungsrecht in der gepinnten Fassung. Unentgeltlichkeit, wirksamer Zugang, rechtliche Zuordnung von Leistung oder Verzicht und Angemessenheit der Frist sind ausgewiesene Fallbefunde.",
+    "§ 516 Abs. 2 knüpft die Prüfung der Rückabwicklung an die rechtzeitige wirksame Ablehnung genau dieser Zuwendung. Der Anschluss an §§ 812 ff. ist sichtbar. Ein endgültiger bereicherungsrechtlicher Anspruch wird in diesem Paket nicht entschieden.",
+    "Die Ausnahmearten des § 517 erfordern belegte Fachbefunde zu Erwerb, Verzicht oder wirksamer Ausschlagung. Insbesondere tatsächlicher Vorteil und rechtliche Vermögenszuwendung sind getrennt.",
+    "§ 518 prüft die bestimmte Erklärung und den tatsächlichen Leistungsumfang. Bei Teilvollzug des als Ganzes geprüften Versprechens ist die Heilung des ganzen Versprechens widerlegt, wenn die fehlende Bewirkung des Rests feststeht. Die rechtliche Eigenständigkeit einer Teilleistung muss für deren gesonderte Prüfung beurteilt sein.",
+    "Geschäftsfähigkeit, sonstiger Vertragsschluss, besondere weitere Formvorgaben (etwa § 311b) und die Wirksamkeit einer konkreten Verfügung werden eigenständig geprüft. Die Ausgabe nennt das Ereignis der Bewirkung. Eine Aussage über eine rückwirkende Heilung trifft sie nicht."
+  ],
+  "sections": [
+    {
+      "paragraph": "516",
+      "xmlDocumentId": "BJNR001950896BJNE051002377",
+      "sha256": "02849e9a4972a002af51ba0f852215b6375908f3833b47b252445686b1dcff18",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.516.1.1.transfer-from-donor-assets-with-agreed-gratuity",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Zuwendung, durch die jemand aus seinem Vermögen einen anderen bereichert, ist Schenkung, wenn beide Teile darüber einig sind, dass die Zuwendung unentgeltlich erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Transfer.established",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GratuityAgreement.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Transfer.giftByAgreement",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.agreementFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.agreedGiftNeedsAnActualTransferAndCanBeAcceptedLater"
+          ],
+          "caseIds": [
+            "gift-agreed-in-advance",
+            "gift-agreed-after-delivery",
+            "gift-no-donors-assets",
+            "gift-conflicting-prior-consent"
+          ],
+          "premises": [
+            "Die tatsächlich bewirkte Vermögenszuwendung und die zugeordnete Bereicherung sind festgestellt.",
+            "Die konkrete Einigung über die Unentgeltlichkeit ist rechtlich wirksam. Der Zeitpunkt der tatsächlichen Einigung bleibt vom Leistungsereignis getrennt."
+          ]
+        },
+        {
+          "id": "bgb.516.2.1.request-to-declare-acceptance-with-reasonable-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Zuwendung ohne den Willen des anderen erfolgt, so kann ihn der Zuwendende unter Bestimmung einer angemessenen Frist zur Erklärung über die Annahme auffordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Transfer.mayRequestAcceptance",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AcceptanceInvitation.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AcceptanceInvitation.withDeadline",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.invitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.requiringAcceptanceNeedsAnActualGratuitousTransferWithoutPriorWill"
+          ],
+          "caseIds": [
+            "gift-silence-through-deadline",
+            "gift-unreasonable-deadline"
+          ],
+          "premises": [
+            "Zuwendung ohne den Willen des Empfängers und unentgeltlicher Zuwendungswille sind einzeln belegt.",
+            "Die konkret angemessene Frist ist bezeugt. Die Prüfung verwendet das rechtlich bestimmte erste nachfolgende Zeitzeichen."
+          ]
+        },
+        {
+          "id": "bgb.516.2.2.acceptance-after-deadline-without-earlier-refusal",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach dem Ablauf der Frist gilt die Schenkung als angenommen, wenn nicht der andere sie vorher abgelehnt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Refusal.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.RefusalFile.closedByDeadline",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.RefusalFile.timelyRefusal",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AcceptanceInvitation.deemedAccepted",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.invitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.deemedAcceptanceRequiresElapsedDeadlineAndSufficientEvidence",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.provenRefusalForeclosesDeemedAcceptance"
+          ],
+          "caseIds": [
+            "gift-silence-through-deadline",
+            "gift-too-early-for-fiction",
+            "gift-responses-open",
+            "gift-refusal-before-deadline",
+            "gift-refusal-at-boundary"
+          ],
+          "premises": [
+            "Aufforderung und tatsächliche Ablehnung verwenden den jeweils rechtlich bezeugten Zugang. Stille setzt einen nachweislich vollständigen Antwortbestand bis zum Fristablauf voraus."
+          ]
+        },
+        {
+          "id": "bgb.516.2.3.recovery-after-refusal-via-unjust-enrichment",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Im Falle der Ablehnung kann die Herausgabe des Zugewendeten nach den Vorschriften über die Herausgabe einer ungerechtfertigten Bereicherung gefordert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Refusal.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AcceptanceInvitation.recoveryByEnrichment",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.invitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.refusalCanSupportTheRestitutionRouteBeforeTheDeadlineExpires",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.provenRefusalForeclosesDeemedAcceptance"
+          ],
+          "caseIds": [
+            "gift-refusal-before-deadline",
+            "gift-refusal-at-boundary"
+          ],
+          "premises": [
+            "Befund ist der gesetzliche Anschluss an das Bereicherungsrecht. Der einzelne Herausgabeanspruch samt Gegenstand, Umfang und Einreden bedarf einer gesonderten Prüfung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "517",
+      "xmlDocumentId": "BJNR001950896BJNE051102377",
+      "sha256": "df632ae878cc2e3f77e613bc86273adce2b4599f705ccddd5a28aa5ab6cf43c5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.517.1.omission-of-acquisition",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn jemand zum Vorteil eines anderen einen Vermögenserwerb unterlässt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AdvantageWithoutGift.condition",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.ExcludedAdvantage.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.exclusionFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.accruedButUnfinalizedRightAndTwoKindsOfDisclaimerAreSeparatelyRecognized"
+          ],
+          "caseIds": [
+            "gift-omitted-acquisition"
+          ],
+          "premises": [
+            "Unterlassener Erwerb aus einer konkret zugeordneten Erwerbsmöglichkeit zugunsten des anderen."
+          ]
+        },
+        {
+          "id": "bgb.517.1.renunciation-before-final-acquisition",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf ein angefallenes, noch nicht endgültig erworbenes Recht verzichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AdvantageWithoutGift.condition",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.ExcludedAdvantage.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.exclusionFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.accruedButUnfinalizedRightAndTwoKindsOfDisclaimerAreSeparatelyRecognized"
+          ],
+          "caseIds": [
+            "gift-renounced-unfinalized-right"
+          ],
+          "premises": [
+            "Zugeordnetes angefallenes Recht, vor endgültigem Erwerb erklärter rechtlich maßgeblicher Verzicht."
+          ]
+        },
+        {
+          "id": "bgb.517.1.disclaimer-of-inheritance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Erbschaft oder ein Vermächtnis ausschlägt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AdvantageWithoutGift.condition",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.ExcludedAdvantage.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.exclusionFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.accruedButUnfinalizedRightAndTwoKindsOfDisclaimerAreSeparatelyRecognized"
+          ],
+          "caseIds": [
+            "gift-disclaimed-inheritance"
+          ],
+          "premises": [
+            "Rechtlich qualifizierte und wirksame Ausschlagung der konkret bezeichneten Erbschaft nach den einschlägigen Erbvorschriften."
+          ]
+        },
+        {
+          "id": "bgb.517.1.disclaimer-of-legacy",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine Erbschaft oder ein Vermächtnis ausschlägt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.AdvantageWithoutGift.condition",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.ExcludedAdvantage.qualifies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.exclusionFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.accruedButUnfinalizedRightAndTwoKindsOfDisclaimerAreSeparatelyRecognized"
+          ],
+          "caseIds": [
+            "gift-disclaimed-legacy"
+          ],
+          "premises": [
+            "Rechtlich qualifizierte und wirksame Ausschlagung des konkret bezeichneten Vermächtnisses."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "518",
+      "xmlDocumentId": "BJNR001950896BJNE051202377",
+      "sha256": "c946e7f653eb20215d912a13b05298c309ddfebc6b3bddb321dc76f72ab1765d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.518.1.1.notarial-recording-of-gift-promise",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Gültigkeit eines Vertrags, durch den eine Leistung schenkweise versprochen wird, ist die notarielle Beurkundung des Versprechens erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.scope",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.PromiseForm.satisfies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.initialFormDefect",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.promiseFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.donorDeclarationAndItsFormSubstitutionBindToEachPromiseClass"
+          ],
+          "caseIds": [
+            "gift-notarial-donor-declaration",
+            "gift-court-settlement",
+            "gift-cured-on-performance"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der konkreten schenkweisen Erklärung beim Vertragsschluss ist belegt.",
+            "Der geprüfte Formbefund ist derselben Gebererklärung und demselben Abschluss zugeordnet. Ein tauglicher gerichtlicher Vergleich wird nach § 127a geprüft."
+          ]
+        },
+        {
+          "id": "bgb.518.1.2.notarial-recording-of-independent-debt-promise",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn ein Schuldversprechen oder ein Schuldanerkenntnis der in den §§ 780, 781 bezeichneten Art schenkweise erteilt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.scope",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.PromiseForm.satisfies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.initialFormDefect",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.promiseFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.donorDeclarationAndItsFormSubstitutionBindToEachPromiseClass"
+          ],
+          "caseIds": [
+            "gift-requirements-for-independent-debt-promise"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der konkreten schenkweisen Erklärung beim Vertragsschluss ist belegt.",
+            "Der geprüfte Formbefund ist derselben Gebererklärung und demselben Abschluss zugeordnet. Ein tauglicher gerichtlicher Vergleich wird nach § 127a geprüft."
+          ]
+        },
+        {
+          "id": "bgb.518.1.2.notarial-recording-of-debt-acknowledgment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "von dem Versprechen oder der Anerkennungserklärung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.scope",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.PromiseForm.satisfies",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.initialFormDefect",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.promiseFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.donorDeclarationAndItsFormSubstitutionBindToEachPromiseClass"
+          ],
+          "caseIds": [
+            "gift-notarial-debt-acknowledgment"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der konkreten schenkweisen Erklärung beim Vertragsschluss ist belegt.",
+            "Der geprüfte Formbefund ist derselben Gebererklärung und demselben Abschluss zugeordnet. Ein tauglicher gerichtlicher Vergleich wird nach § 127a geprüft."
+          ]
+        },
+        {
+          "id": "bgb.518.2.1.cure-through-actual-performance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Mangel der Form wird durch die Bewirkung der versprochenen Leistung geheilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.ActualGiftPerformance.completes",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.GiftPromise.healed",
+            "GermanLegalLean.BGB.GiftAgreementAndForm.promiseFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.GiftAgreementAndForm.Examples.onlyCompletedPerformanceOfTheSamePromiseCuresItsSpecificDefect"
+          ],
+          "caseIds": [
+            "gift-cured-on-performance",
+            "gift-whole-promise-partly-performed",
+            "gift-another-act-does-not-cure"
+          ],
+          "premises": [
+            "Echte Bewirkung genau der bezeichneten Leistung im rechtlich bestimmten Teil- oder Gesamtumfang ist belegt. Ein Leistungsbeleg für eine andere Abrede stützt keine Heilung.",
+            "Der Formmangel und die unabhängigen übrigen Wirksamkeitsfragen sind getrennt. Es wird keine bereits formwirksame Verbindlichkeit als Voraussetzung der Heilung unterstellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
