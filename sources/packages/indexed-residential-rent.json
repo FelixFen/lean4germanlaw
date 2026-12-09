@@ -1,0 +1,495 @@
+{
+  "schemaVersion": 1,
+  "id": "indexed-residential-rent",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.IndexedResidentialRent",
+  "limits": [
+    "Der gepinnte geltende Wortlaut wird in den Modellfällen zugrunde gelegt. Für die Beispiele werden fiktive Indexstände verwendet. Ihre Zuordnung zur gesetzlichen Indexart, ihre Veröffentlichungszeit und der bei einer Umbasierung einheitliche Maßstab sind ausdrücklich zu belegende Eingaben.",
+    "Die Berechnung multipliziert die vertraglich zugeordnete Ausgangsmiete mit dem Verhältnis der Indexstände. Für die Fallauswertung sind proportionale Bindung und eine ausdrückliche Rundung vorausgesetzt. Unterschiedliche Basen werden nicht automatisch umgerechnet. Andere anerkannte Darstellungen der Indexveränderung brauchen eine dokumentierte rechtliche Bewertung.",
+    "Das Hauptprofil misst die Jahresgrenze am Beginn der geänderten Zahlungspflicht. Die Vergleichsannahme prüft den Jahresabstand schon beim Zugang. Für den gewählten Zeitpunkt muss der rechtlich zugeordnete Mietverlauf vollständig sein. Spätere wirksame Änderungen beeinflussen eine frühere Anpassung auch bei rückblickender Prüfung nicht.",
+    "Die Wirkung zum Beginn des übernächsten Monats verwendet den Zugang, keine Erklärung über einen frei gewählten Monatstermin. Die Berechnung verwendet Kalendermonate und einen ab diesem Zeitpunkt als bestehend beurteilten Mietvertrag.",
+    "Die Regel zu Modernisierungserhöhungen behandelt die besonderen Grenzen des § 557b im bezeichneten Umfang. § 559c wird als vereinfachter Berechnungsweg einer allgemeinen Modernisierungserhöhung behandelt. Ob die betreffende Erhöhung nach §§ 559 bis 560 insgesamt zulässig ist, bleibt eine eigenständige Prüfung.",
+    "Bei einer nach dem Übergangsstichtag entstandenen Anmietung nach § 578 Abs. 3 werden § 557b Abs. 1 bis 3 und 5 entsprechend geprüft. Die eigenständige Erhöhung nach § 559e und die Betriebskostenanpassung nach § 560 gehören nicht zum ausdrücklichen Verweisungskatalog des Absatzes 3. Die Anwendung von § 557b Abs. 4 und die konkrete Betragsgrenze bei unmittelbar erfasstem Wohnraum werden getrennt beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "557b",
+      "xmlDocumentId": "BJNR001950896BJNE246003360",
+      "sha256": "bbcfd46dacdb9fde773c5c299b73db42dd395d24cd445892929ba6110ae1f3ed",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.557b.1.1.indexed-rent-agreed-in-writing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vertragsparteien können schriftlich vereinbaren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexAgreement.written",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexAgreement.qualifies",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.actual_price_change_is_computed_from_matching_series_and_the_notice_uses_that_amount",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.institutional_extension_has_its_own_time_and_statutory_route_boundary"
+          ],
+          "caseIds": [
+            "RIX-557B-SCHRIFTFORM-AMTLICHE-REIHE",
+            "RIX-557B-INSTITUTION-VOR-STICHTAG",
+            "RIX-557B-INSTITUTION-EIGENER-ERHOEHUNGSWEG"
+          ],
+          "premises": [
+            "Die konkret bezeichnete Indexmietvereinbarung wurde beiderseits geschlossen und erfüllt die Schriftform oder einen gesetzlichen Ersatz nach den geprüften Formvorschriften."
+          ]
+        },
+        {
+          "id": "bgb.557b.1.1.rent-tied-to-statutory-federal-price-index",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "den vom Statistischen Bundesamt ermittelten Preisindex für die Lebenshaltung aller privaten Haushalte in Deutschland bestimmt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexAgreement.indexTerms",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexComparison.applicable",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.actual_price_change_is_computed_from_matching_series_and_the_notice_uses_that_amount",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.institutional_extension_has_its_own_time_and_statutory_route_boundary"
+          ],
+          "caseIds": [
+            "RIX-557B-SCHRIFTFORM-AMTLICHE-REIHE",
+            "RIX-557B-INSTITUTION-VOR-STICHTAG",
+            "RIX-557B-INSTITUTION-EIGENER-ERHOEHUNGSWEG"
+          ],
+          "premises": [
+            "Die Vertragsabrede bindet genau diese Miete an die für § 557b Abs. 1 rechtlich eingeordnete amtliche Preisindexreihe. Reihe, Bezugsmonate und Maßstab sind getrennt bezeichnet."
+          ]
+        },
+        {
+          "id": "bgb.557b.2.1.one-year-of-unchanged-indexed-rent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "jeweils mindestens ein Jahr unverändert bleiben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentHistory.yearMet",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.annualTerm",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.findings",
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentEvent.satisfiesClock"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.next_rent_starts_two_months_after_receipt_and_timing_readings_can_diverge",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.later_changes_and_irrelevant_unknowns_do_not_defeat_the_earlier_index_change"
+          ],
+          "caseIds": [
+            "RIX-557B-ERHOEHUNG",
+            "RIX-557B-AUSLEGUNG-ZUGANG",
+            "RIX-557B-KEINE-JAHRESAUSNAHME",
+            "RIX-557B-MIETVERLAUF-OFFEN",
+            "RIX-557B-SPAETERE-AENDERUNG"
+          ],
+          "premises": [
+            "Beginn des Indexmietverlaufs und tatsächliche zwischenzeitliche Änderungen sind belegt. Bewertet wird ein ganzes Kalenderjahr. Hauptprofil und Vergleichsannahme bestimmen getrennt, auf welchen Zeitpunkt die Mindestdauer bezogen wird.",
+            "Die für die Jahresprüfung relevante Miethöhe und jeder wirksame einschlägige Änderungsvorgang sind am gewählten Stichtag erfasst. Spätere Änderungen und sicher andere Mietkomponenten unterbrechen den nachgewiesenen Zeitraum nicht."
+          ]
+        },
+        {
+          "id": "bgb.557b.2.1.sections-559-to-560-excluded-from-year-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "von Erhöhungen nach den §§ 559 bis 560 abgesehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.IncreaseBasis.timingException",
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentEvent.satisfiesClock",
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentHistory.yearMet",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.next_rent_starts_two_months_after_receipt_and_timing_readings_can_diverge",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.institutional_extension_has_its_own_time_and_statutory_route_boundary"
+          ],
+          "caseIds": [
+            "RIX-557B-ERHOEHUNG",
+            "RIX-557B-KEINE-JAHRESAUSNAHME"
+          ],
+          "premises": [
+            "Eine nach §§ 559 bis 560 rechtswirksam eingetretene Änderung ist genau dieser Miete zugeordnet. Ihr Zeitpunkt setzt die Jahresfrist für die geprüfte Indexänderung nicht erneut in Gang."
+          ]
+        },
+        {
+          "id": "bgb.557b.2.2.modernisation-based-on-unattributable-construction",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "soweit der Vermieter bauliche Maßnahmen auf Grund von Umständen durchgeführt hat, die er nicht zu vertreten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.BuildingWork.bound",
+            "GermanLegalLean.BGB.IndexedResidentialRent.BuildingWork.nonAttributable",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.passesConstructionRestriction",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.modernisation_requires_a_prescribed_construction_ground_or_a_qualifying_heater",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.institutional_extension_has_its_own_time_and_statutory_route_boundary"
+          ],
+          "caseIds": [
+            "RIX-557B-NICHT-ZU-VERTRETEN",
+            "RIX-557B-ZU-VERTRETEN",
+            "RIX-557B-HEIZUNG-RUECKAUSNAHME",
+            "RIX-557B-INSTITUTION-EIGENER-ERHOEHUNGSWEG"
+          ],
+          "premises": [
+            "Betrag, Mietverhältnis und durchgeführte bauliche Maßnahme stimmen überein. Anlass, Kausalität und fehlendes Vertretenmüssen sind eigenständige Belege. Ein zulässiger Ausnahmefall wird gesondert erkannt."
+          ]
+        },
+        {
+          "id": "bgb.557b.2.2.exception-for-section-555b-number-1a",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "es sei denn, es wurde eine Modernisierungsmaßnahme nach § 555b Nummer 1a durchgeführt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.BuildingWork.heatException",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.passesConstructionRestriction",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.modernisation_requires_a_prescribed_construction_ground_or_a_qualifying_heater"
+          ],
+          "caseIds": [
+            "RIX-557B-HEIZUNG-RUECKAUSNAHME",
+            "RIX-557B-ZU-VERTRETEN"
+          ],
+          "premises": [
+            "Die konkret durchgeführte Modernisierung erfüllt die Kategorie des § 555b Nr. 1a. Die Anlagenqualifikation nach einschlägigem § 42 GModG stammt aus der dafür geprüften Schnittstelle."
+          ]
+        },
+        {
+          "id": "bgb.557b.2.3.comparative-rent-increase-excluded",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine Erhöhung nach § 558 ist ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.excludedComparative",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.modernisation_requires_a_prescribed_construction_ground_or_a_qualifying_heater"
+          ],
+          "caseIds": [
+            "RIX-557B-VERGLEICHSMIETE-AUSGESCHLOSSEN",
+            "RIX-557B-NICHT-ZU-VERTRETEN"
+          ],
+          "premises": [
+            "Die Indexvereinbarung gilt fort und das konkrete Verlangen nach § 558 betrifft genau diese Mietkomponente."
+          ]
+        },
+        {
+          "id": "bgb.557b.3.1.index-change-asserted-in-text-form",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Änderung der Miete nach Absatz 1 muss durch Erklärung in Textform geltend gemacht werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.asserted",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.textForm",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.effective",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.text_form_publication_and_declaring_party_are_distinct"
+          ],
+          "caseIds": [
+            "RIX-557B-ERHOEHUNG",
+            "RIX-557B-SENKUNG",
+            "RIX-557B-TEXTFORM-FEHLT",
+            "RIX-557B-ZUGANG-OFFEN"
+          ],
+          "premises": [
+            "Identität, Abgabe, Textform und rechtlicher Zugang derselben Erklärung bei der jeweils anderen Vertragspartei sind eigenständig geprüft."
+          ]
+        },
+        {
+          "id": "bgb.557b.3.2.index-movement-must-be-stated",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die eingetretene Änderung des Preisindexes",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexSample.publicationFitsReference",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexComparison.applicable",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexDisclosure.sufficient",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.actual_price_change_is_computed_from_matching_series_and_the_notice_uses_that_amount"
+          ],
+          "caseIds": [
+            "RIX-557B-ERHOEHUNG",
+            "RIX-557B-FALSCHER-GELDBETRAG"
+          ],
+          "premises": [
+            "Die Mitteilung enthält eine gesetzlich zugeordnete Darstellung der bereits eingetretenen Änderung. Verglichen werden passende und zu diesem Zeitpunkt bereits veröffentlichte Werte derselben Reihe und Skalierung."
+          ]
+        },
+        {
+          "id": "bgb.557b.3.2.new-rent-or-increase-in-money",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die jeweilige Miete oder die Erhöhung in einem Geldbetrag anzugeben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.indexedAmount",
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexComparison.calculated",
+            "GermanLegalLean.BGB.IndexedResidentialRent.MonetaryDisclosure.sufficient",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.actual_price_change_is_computed_from_matching_series_and_the_notice_uses_that_amount",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.text_form_publication_and_declaring_party_are_distinct"
+          ],
+          "caseIds": [
+            "RIX-557B-ERHOEHUNG",
+            "RIX-557B-SENKUNG",
+            "RIX-557B-FALSCHER-GELDBETRAG"
+          ],
+          "premises": [
+            "Die mitgeteilte neue Miete oder der mitgeteilte Erhöhungsbetrag wird mit der proportionalen Indexrechnung im ausgewiesenen Rundungsmodell verglichen."
+          ]
+        },
+        {
+          "id": "bgb.557b.3.3.payment-from-beginning-of-second-following-month",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die geänderte Miete ist mit Beginn des übernächsten Monats nach dem Zugang der Erklärung zu entrichten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.paymentDay",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.effective",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.next_rent_starts_two_months_after_receipt_and_timing_readings_can_diverge",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.actual_price_change_is_computed_from_matching_series_and_the_notice_uses_that_amount",
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.later_changes_and_irrelevant_unknowns_do_not_defeat_the_earlier_index_change"
+          ],
+          "caseIds": [
+            "RIX-557B-ERHOEHUNG",
+            "RIX-557B-SENKUNG",
+            "RIX-557B-ZUGANG-OFFEN",
+            "RIX-557B-AUSLEGUNG-ZUGANG",
+            "RIX-557B-SPAETERE-AENDERUNG"
+          ],
+          "premises": [
+            "Der Zugang der wirksamen Änderungsmitteilung bestimmt den Kalendermonat. Geprüft wird der Beginn des übernächsten Monats für ein dann nach den gegebenen Akten rechtlich noch bestehendes Mietverhältnis."
+          ]
+        },
+        {
+          "id": "bgb.557b.4.1.rent-brake-only-for-initial-index-rent",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 556d bis 556g sind nur auf die Ausgangsmiete einer Indexmietvereinbarung anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentState.priceBrakeFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.initial_brake_scope_and_protection_are_checked_for_their_own_question"
+          ],
+          "caseIds": [
+            "RIX-557B-PREISGRENZE-AUSGANGSMIETE",
+            "RIX-557B-KEINE-PREISGRENZE-FUER-ANPASSUNG"
+          ],
+          "premises": [
+            "Ausgangsmiete und spätere Indexanpassung werden als verschiedene Prüfungsgegenstände behandelt. Die konkrete Höchstgrenze der Ausgangsmiete ist eine eigene Prüfung nach §§ 556d bis 556g."
+          ]
+        },
+        {
+          "id": "bgb.557b.5.1.adverse-index-agreement-ineffective",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.protectedFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.Examples.initial_brake_scope_and_protection_are_checked_for_their_own_question"
+          ],
+          "caseIds": [
+            "RIX-557B-NACHTEILIGE-KLAUSEL",
+            "RIX-557B-INSTITUTION-VOR-STICHTAG"
+          ],
+          "premises": [
+            "Eine tatsächlich vereinbarte Abweichung von § 557b ist als konkret nachteilig beurteilt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten BGB-Stand und die rechtlich bezeugten maßgeblichen Zeitbezüge des konkreten Falls.",
+      "promulgationEvidence": "Das Hauptquellenmanifest verzeichnet die Verkündungsnachweise. Hier ist der Wortlaut der gelesenen Anschlussnormen an die GiI-Abschnittshashes gebunden.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1 Satz 1, konkreter rechtlich maßgeblicher Zugang der Änderungserklärung.",
+          "usedBy": [
+            "bgb.557b.3.1.index-change-asserted-in-text-form",
+            "bgb.557b.3.3.payment-from-beginning-of-second-following-month"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.asserted",
+            "GermanLegalLean.BGB.IndexedResidentialRent.ChangeNotice.paymentDay"
+          ]
+        },
+        {
+          "paragraph": "555b",
+          "xmlDocumentId": "BJNR001950896BJNE272303311",
+          "sha256": "74cbb219187b7039bc0164b3f60dee77dece5ab2718433ecdf0cc8bc0175caeb",
+          "pinpoint": "§ 555b Nr. 1a, Einbau oder Aufstellung der einschlägigen Heizungsanlage.",
+          "usedBy": [
+            "bgb.557b.2.2.exception-for-section-555b-number-1a"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.BuildingWork.heatException"
+          ]
+        },
+        {
+          "paragraph": "556d",
+          "xmlDocumentId": "BJNR001950896BJNE274202129",
+          "sha256": "402465e9ddc27d0a7a6cc2aad7dc4ee1784f274a8530169e5fe438c8eb7840d6",
+          "pinpoint": "§ 556d Abs. 1, Grenze der Ausgangsmiete bei entsprechender örtlicher Verordnung.",
+          "usedBy": [
+            "bgb.557b.4.1.rent-brake-only-for-initial-index-rent"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentState.priceBrakeFinding"
+          ]
+        },
+        {
+          "paragraph": "559c",
+          "xmlDocumentId": "BJNR001950896BJNE280301360",
+          "sha256": "196cb0e03011954277a23fc8df6b224a095b33d22cb8da0282f73da9a2c0ee23",
+          "pinpoint": "§ 559c Abs. 1 und 3. Vereinfachte Berechnung der Modernisierungserhöhung.",
+          "usedBy": [
+            "bgb.557b.2.1.sections-559-to-560-excluded-from-year-period",
+            "bgb.557b.2.2.modernisation-based-on-unattributable-construction"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentEvent.satisfiesClock",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.passesConstructionRestriction"
+          ]
+        },
+        {
+          "paragraph": "559e",
+          "xmlDocumentId": "BJNR001950896BJNE292201311",
+          "sha256": "99b6f7b701cbee5d68a521cdee6f48caa93a79b92b605a41c9473ad70cfd6d2c",
+          "pinpoint": "§ 559e Abs. 1. Erhöhung wegen Einbau oder Aufstellung einer Heizungsanlage.",
+          "usedBy": [
+            "bgb.557b.2.1.sections-559-to-560-excluded-from-year-period",
+            "bgb.557b.2.2.modernisation-based-on-unattributable-construction"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentEvent.satisfiesClock",
+            "GermanLegalLean.BGB.IndexedResidentialRent.CompetingIncrease.passesConstructionRestriction"
+          ]
+        },
+        {
+          "paragraph": "560",
+          "xmlDocumentId": "BJNR001950896BJNE056402377",
+          "sha256": "4d222c2daf0456ccebd26e315448fa0a64bc44f705b556e4f4004a2abc076248",
+          "pinpoint": "§ 560 Abs. 1 bis 4. Betragsänderungen wegen Veränderungen von Betriebskosten.",
+          "usedBy": [
+            "bgb.557b.2.1.sections-559-to-560-excluded-from-year-period"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentEvent.satisfiesClock"
+          ]
+        },
+        {
+          "paragraph": "578",
+          "xmlDocumentId": "BJNR001950896BJNE059206125",
+          "sha256": "5975ad23b8968cd82c07b152874730cc10752ea3df84c463b4cdfd57f44c9e93",
+          "pinpoint": "§ 578 Abs. 3 Satz 1. Entsprechende Anwendung von § 557b Abs. 1 bis 3 und 5 bei bestimmter Anmietung.",
+          "usedBy": [
+            "bgb.557b.1.1.indexed-rent-agreed-in-writing",
+            "bgb.557b.4.1.rent-brake-only-for-initial-index-rent"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.IndexedResidentialRent.IndexAgreement.written",
+            "GermanLegalLean.BGB.IndexedResidentialRent.RentState.priceBrakeFinding"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der Stichtag für die entsprechende Anwendung von § 578 Abs. 3 bezieht sich auf das rechtlich festgestellte Entstehen des Mietverhältnisses, frühestens am 1. Januar 2019.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 49",
+          "citation": "Art. 229 § 49 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE245100360",
+          "sha256": "9ce787d0a2e7f3824f5d8ef96e9b70843c4706062315e1a43e3495068510df4b",
+          "excerpt": "Auf ein bis einschließlich 31. Dezember 2018 entstandenes Mietverhältnis ist § 578 Absatz 3 des Bürgerlichen Gesetzbuchs nicht anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.557b.1.1.indexed-rent-agreed-in-writing",
+            "bgb.557b.2.2.modernisation-based-on-unattributable-construction",
+            "bgb.557b.5.1.adverse-index-agreement-ineffective"
+          ]
+        }
+      ]
+    }
+  ]
+}
