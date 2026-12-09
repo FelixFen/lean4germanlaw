@@ -1,0 +1,420 @@
+{
+  "schemaVersion": 1,
+  "id": "damage-compensation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.DamageCompensation",
+  "limits": [
+    "Das Modul modelliert die Ersatzfolgen eines rechtlich nach § 249 zugeordneten Schadens. Es nimmt die Ersatzpflicht als Fallprämisse entgegen. Nicht erfasst ist die Gesamtheit der Anspruchsgrundlagen.",
+    "Der Zugangsweg nach §§ 130 und 131 ist ausführbar oder als gesondert beurteilter Befund vorgegeben. Die Akte bestimmt die Angemessenheit der Frist und ihre letzte zulässige Zeitmarke. Ein bewirkter Schadensausgleich gehört zu einem gesonderten Ereignis.",
+    "Wertverhältnisse, Höhe des Geldersatzes, Wahrscheinlichkeit des entgangenen Gewinns und Voraussetzungen einer anderen gesetzlichen Geldentschädigung erfordern ausdrücklich zugeordnete Feststellungen. Gewinnprognose und Schadensursache sind getrennt.",
+    "Die rechnerische Ersatzhöhe verwendet eine rechtlich begründete Quote als Eingabe und gibt ein exaktes rationales Ergebnis aus. Eine allgemeine rechtliche Bewertungs- oder Rundungsregel bleibt eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "250",
+      "xmlDocumentId": "BJNR001950896BJNE024302377",
+      "sha256": "977f402ceccb1f7136b7d8c8b55e5d5770aa079a9490b35cf5b62314c795023d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.250.1.restoration-with-deadline-and-rejection",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Gläubiger kann dem Ersatzpflichtigen zur Herstellung eine angemessene Frist mit der Erklärung bestimmen, dass er die Herstellung nach dem Ablauf der Frist ablehne.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.RejectionNotice.receipt",
+            "GermanLegalLean.BGB.DamageCompensation.RejectionNotice.operates",
+            "GermanLegalLean.BGB.DamageCompensation.RestorationDeadlineCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.refusalAndActualTimelyRestorationControlTheTransitionInTheSameDamageScope"
+          ],
+          "caseIds": [
+            "damage-compensation-expired",
+            "damage-compensation-complete-by-last-time",
+            "damage-compensation-no-rejection"
+          ],
+          "premises": [
+            "Für genau den Schadensausschnitt stehen Herstellungspflicht, Angemessenheit der Frist, Ablehnungsandrohung und rechtlich einschlägiger Zugang fest."
+          ]
+        },
+        {
+          "id": "bgb.250.2.money-if-deadline-expired",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Nach dem Ablauf der Frist kann der Gläubiger den Ersatz in Geld verlangen, wenn nicht die Herstellung rechtzeitig erfolgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.RestorationDeadlineCase.notTimely",
+            "GermanLegalLean.BGB.DamageCompensation.RestorationDeadlineCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.refusalAndActualTimelyRestorationControlTheTransitionInTheSameDamageScope"
+          ],
+          "caseIds": [
+            "damage-compensation-expired",
+            "damage-compensation-complete-by-last-time",
+            "damage-compensation-unknown-restoration"
+          ],
+          "premises": [
+            "Die rechtlich bestimmte Frist ist fruchtlos verstrichen. Ob tatsächlich rechtzeitig vollständig hergestellt wurde, ist ein eigener Beleg."
+          ]
+        },
+        {
+          "id": "bgb.250.2.restoration-claim-barred",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "der Anspruch auf die Herstellung ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.RestorationDeadlineCase.notTimely",
+            "GermanLegalLean.BGB.DamageCompensation.RestorationDeadlineCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.refusalAndActualTimelyRestorationControlTheTransitionInTheSameDamageScope"
+          ],
+          "caseIds": [
+            "damage-compensation-expired",
+            "damage-compensation-complete-by-last-time",
+            "damage-compensation-unknown-restoration"
+          ],
+          "premises": [
+            "Der Ausschluss erfasst nur den konkret geprüften Bereich der vorherigen Herstellungspflicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "251",
+      "xmlDocumentId": "BJNR001950896BJNE024403377",
+      "sha256": "ce59dd42e0ba2acb67c1b6b6f0bce1f9045f7df325d9748bc444d7f8c6ef445f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.251.1.1.impossible-or-inadequate-restoration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Soweit die Herstellung nicht möglich oder zur Entschädigung des Gläubigers nicht genügend ist, hat der Ersatzpflichtige den Gläubiger in Geld zu entschädigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.SubstituteFacts.requiredMoney",
+            "GermanLegalLean.BGB.DamageCompensation.SubstituteFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.inadequateRestorationAndAnimalValueExceptionDoNotShareTheirConditions"
+          ],
+          "caseIds": [
+            "damage-compensation-inadequate",
+            "damage-compensation-impossible",
+            "damage-compensation-injured-animal-value"
+          ],
+          "premises": [
+            "Die unmögliche oder nicht hinreichende Herstellung wird für einen eigenständig bezeichneten Teil des Schadens festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.251.2.1.money-option-if-disproportionate-cost",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Ersatzpflichtige kann den Gläubiger in Geld entschädigen, wenn die Herstellung nur mit unverhältnismäßigen Aufwendungen möglich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.SubstituteFacts.costGuard",
+            "GermanLegalLean.BGB.DamageCompensation.SubstituteFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.inadequateRestorationAndAnimalValueExceptionDoNotShareTheirConditions"
+          ],
+          "caseIds": [
+            "damage-compensation-all-cost-circumstances",
+            "damage-compensation-injured-animal-value"
+          ],
+          "premises": [
+            "Die rechtlich maßgebliche Gesamtprüfung des Herstellungsaufwands ist als fallbezogenes Urteil ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.251.2.2.animal-treatment-expense-is-not-disproportionate-by-value-alone",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die aus der Heilbehandlung eines verletzten Tieres entstandenen Aufwendungen sind nicht bereits dann unverhältnismäßig, wenn sie dessen Wert erheblich übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.SubstituteFacts.costGuard",
+            "GermanLegalLean.BGB.DamageCompensation.SubstituteFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.inadequateRestorationAndAnimalValueExceptionDoNotShareTheirConditions"
+          ],
+          "caseIds": [
+            "damage-compensation-injured-animal-value"
+          ],
+          "premises": [
+            "Die Kosten betreffen die Heilbehandlung des verletzten Tieres. Ein bloßer Wertvergleich genügt für die gesetzliche Unverhältnismäßigkeit nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "252",
+      "xmlDocumentId": "BJNR001950896BJNE024502377",
+      "sha256": "2e05f154d731ef461f051c88e3a6412bb288d32a7d4e4a316c6d618c8efbee6b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.252.1.compensable-damage-includes-lost-profit",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der zu ersetzende Schaden umfasst auch den entgangenen Gewinn.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.ProfitForecast.expectable",
+            "GermanLegalLean.BGB.DamageCompensation.ProfitForecast.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.probableLostProfitAndEquitableCompensationRequireDifferentPredicates"
+          ],
+          "caseIds": [
+            "damage-compensation-expected-profit",
+            "damage-compensation-expected-profit-unrelated"
+          ],
+          "premises": [
+            "Ein konkreter wahrscheinlicher Nettogewinn ist gerade durch das haftungsbegründende Ereignis ausgeblieben. Über die aus §§ 252 und 287 ZPO zu ziehenden Beweisfolgerungen entscheidet die Fallakte."
+          ]
+        },
+        {
+          "id": "bgb.252.2.probable-profit-under-ordinary-course-or-special-circumstances",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Als entgangen gilt der Gewinn, welcher nach dem gewöhnlichen Lauf der Dinge oder nach den besonderen Umständen, insbesondere nach den getroffenen Anstalten und Vorkehrungen, mit Wahrscheinlichkeit erwartet werden konnte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.ProfitForecast.expectable",
+            "GermanLegalLean.BGB.DamageCompensation.ProfitForecast.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.probableLostProfitAndEquitableCompensationRequireDifferentPredicates"
+          ],
+          "caseIds": [
+            "damage-compensation-expected-profit",
+            "damage-compensation-expected-profit-unrelated"
+          ],
+          "premises": [
+            "Gewöhnlicher Ablauf und besondere Umstände sind alternative Prognosewege. Die Vorkehrungen sind benennbar und verbleiben in der rechtlich bewerteten Fallakte."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "253",
+      "xmlDocumentId": "BJNR001950896BJNE024603301",
+      "sha256": "91e2234d10830e8363ad91d3083d9444643566704e5fda2c745c594d99f52ee8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.253.1.1.nonpecuniary-money-compensation-requires-legal-ground",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Wegen eines Schadens, der nicht Vermögensschaden ist, kann Entschädigung in Geld nur in den durch das Gesetz bestimmten Fällen gefordert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.ImmaterialDamage.qualifiedInjury",
+            "GermanLegalLean.BGB.DamageCompensation.ImmaterialDamage.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.probableLostProfitAndEquitableCompensationRequireDifferentPredicates"
+          ],
+          "caseIds": [
+            "damage-compensation-nonmaterial-body-injury",
+            "damage-compensation-nonmaterial-unsupported"
+          ],
+          "premises": [
+            "Nichtvermögensschaden und gesonderte gesetzliche Grundlage. Andere gesetzliche Grundlagen sind durch einen fallbezogenen Nachweis zugeordnet oder bei einem abgeschlossenen Prüfausschnitt ausdrücklich ausgeschieden."
+          ]
+        },
+        {
+          "id": "bgb.253.2.1.equitable-monetary-compensation-for-specified-injuries",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist wegen einer Verletzung des Körpers, der Gesundheit, der Freiheit oder der sexuellen Selbstbestimmung Schadensersatz zu leisten, kann auch wegen des Schadens, der nicht Vermögensschaden ist, eine billige Entschädigung in Geld gefordert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.ImmaterialDamage.qualifiedInjury",
+            "GermanLegalLean.BGB.DamageCompensation.ImmaterialDamage.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.probableLostProfitAndEquitableCompensationRequireDifferentPredicates"
+          ],
+          "caseIds": [
+            "damage-compensation-nonmaterial-body-injury",
+            "damage-compensation-nonmaterial-unsupported"
+          ],
+          "premises": [
+            "Ersatzpflicht für genau die bezeichnete Verletzung eines der vier Rechtsgüter. Billigkeitsmaß und konkrete Höhe bleiben bewertete Eingaben."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "254",
+      "xmlDocumentId": "BJNR001950896BJNE024702377",
+      "sha256": "df08678feda6d3384512a063482aa516487e7412a663d87362312d7fdf3d4d82",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.254.1.1.effect-of-contributing-fault-on-liability-and-extent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat bei der Entstehung des Schadens ein Verschulden des Beschädigten mitgewirkt, so hängt die Verpflichtung zum Ersatz sowie der Umfang des zu leistenden Ersatzes von den Umständen, insbesondere davon ab, inwieweit der Schaden vorwiegend von dem einen oder dem anderen Teil verursacht worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.candidates",
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.payable",
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.exactCausalShareAndFailureToWarnDependOnSpecificContributions"
+          ],
+          "caseIds": [
+            "damage-compensation-contribution",
+            "damage-compensation-associated-conduct",
+            "damage-compensation-unrelated-associated-conduct"
+          ],
+          "premises": [
+            "Konkrete kausale Mitwirkung des Geschädigten und rechtlich begründeter, für diesen Schadensausschnitt abgegrenzter Anteil."
+          ]
+        },
+        {
+          "id": "bgb.254.2.1.failure-to-warn-of-unusually-high-damage",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "dass er unterlassen hat, den Schuldner auf die Gefahr eines ungewöhnlich hohen Schadens aufmerksam zu machen, die der Schuldner weder kannte noch kennen musste",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.candidates",
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.exactCausalShareAndFailureToWarnDependOnSpecificContributions"
+          ],
+          "caseIds": [
+            "damage-compensation-warning",
+            "damage-compensation-already-ought-to-know"
+          ],
+          "premises": [
+            "Verschuldetes Unterlassen eines kausalen Hinweises auf ungewöhnlich hohen Schaden. Tatsächliche und gebotene Kenntnis werden eigenständig verneint."
+          ]
+        },
+        {
+          "id": "bgb.254.2.1.failure-to-avert-or-mitigate",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "oder dass er unterlassen hat, den Schaden abzuwenden oder zu mindern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.candidates",
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.exactCausalShareAndFailureToWarnDependOnSpecificContributions"
+          ],
+          "caseIds": [
+            "damage-compensation-omitted-mitigation",
+            "damage-compensation-warning"
+          ],
+          "premises": [
+            "Verschuldetes Unterlassen der maßgeblichen Abwendungs- oder Minderungsmaßnahme wirkt gerade auf den geprüften Schaden."
+          ]
+        },
+        {
+          "id": "bgb.254.2.2.corresponding-application-of-section-278",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Vorschrift des § 278 findet entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.thirdParty",
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.candidates",
+            "GermanLegalLean.BGB.DamageCompensation.Mitigation.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DamageCompensation.Examples.exactCausalShareAndFailureToWarnDependOnSpecificContributions",
+            "GermanLegalLean.BGB.DamageCompensation.Examples.establishedAndExcludedAttributionAreAReportedEvidenceConflict"
+          ],
+          "caseIds": [
+            "damage-compensation-associated-conduct",
+            "damage-compensation-unrelated-associated-conduct",
+            "damage-compensation-contradictory-association"
+          ],
+          "premises": [
+            "Die §-278-Prüfung ist dem bezeichneten Geschädigten, Schadensereignis, Schadensposten und konkreten Verhalten zugeordnet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgebliches Prozessrecht bleibt für die konkrete gerichtliche Feststellung eine gesonderte rechtliche Prämisse.",
+      "promulgationEvidence": "GiI nennt die Bekanntmachung vom 5.12.2005, BGBl. I S. 3202. Einzelverkündung von § 287 Abs. 1 ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "287",
+          "xmlDocumentId": "BJNR005330950BJNE033902301",
+          "sha256": "0e858bf6ad95f14b68aaf86e762a67337270e3703eba285472af1c1ed5477145",
+          "pinpoint": "§ 287 Abs. 1, gerichtliche Überzeugung zur Schadensentstehung und -höhe im Streitfall",
+          "usedBy": [
+            "bgb.252.1.compensable-damage-includes-lost-profit",
+            "bgb.252.2.probable-profit-under-ordinary-course-or-special-circumstances"
+          ]
+        }
+      ]
+    }
+  ]
+}

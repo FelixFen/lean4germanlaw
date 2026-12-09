@@ -1,0 +1,532 @@
+{
+  "schemaVersion": 1,
+  "id": "successive-inheritance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SuccessiveInheritance",
+  "limits": [
+    "Der archivierte nichtamtliche Konsolidierungspin wird fallbezogen als anwendbar vorausgesetzt. Synthetische Zeitmarken bezeichnen tatsächliche oder rechtlich ermittelte Ereignisse.",
+    "Geprüft ist eine bezeichnete Nachlassposition in einer einfachen Folge mit zwei Erbenstufen. Der erste Erwerb wird beim tatsächlichen Erbfall ausgewertet. Für mehrere Vorerben sind die Zeit- und Erwerbsbefunde auf den jeweils betroffenen Erbteil zu beziehen.",
+    "Auslegung des wirklichen Willens, Personenzuordnung, Auslegungszweifel und Bedeutung der Herausgabeklausel werden fallbezogen vorgegeben.",
+    "Der Anschluss an §§ 2096–2099 verwendet eine Akte zur ausdrücklich zugeordneten ersten testamentarischen Position und behält Wegfall, Erbfähigkeit und Umfang bei. Ein Anschluss für den Wegfall eines gesetzlichen Vorerben bleibt offen.",
+    "§ 2104 verwendet einen hypothetischen Tod des Erblassers zum angeordneten Zeitpunkt. Für § 2105 zählt der ursprüngliche tatsächliche Erbfall. Beide vollständigen rechtlich ermittelten Quotenlisten werden übernommen und auf Identität, Datum, eindeutige Positionen und Summe geprüft. Der Fiskusausschluss gilt für § 2104.",
+    "Bei einer prüfbaren Stiftung wird § 80 Abs. 2 Satz 2 über das vorhandene Anerkennungsmodul ausgewertet. Für die Geburt ist die rechtlich bedeutsame Lebendgeburt vorausgesetzt.",
+    "Das Verhältnis des besonderen gesetzlichen Eintrittszeitpunkts zu einer konkurrierenden Zeitbestimmung bleibt bei ungeklärter Auslegung offen. Der tatsächliche Anfall verlangt einen an die Position und Zeit gebundenen Befund zu Erbfähigkeit und weiteren Voraussetzungen. §§ 2107–2110 und die weitere Rechtsstellung nach §§ 2111 ff. werden gesondert geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "2100",
+      "xmlDocumentId": "BJNR001950896BJNE205302377",
+      "sha256": "723d98e4357004873772bc01a1b491031a3ffdeb72e491ca48a8d4bc9ef931b3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2100.1.successive-appointment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann einen Erben in der Weise einsetzen, dass dieser erst Erbe wird, nachdem zunächst ein anderer Erbe geworden ist (Nacherbe).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Matter.guard",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.explicit",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.asSuccessive",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.actualFirstHolding",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.original_and_successive_positions_require_separate_events"
+          ],
+          "caseIds": [
+            "T2100-2106-two-stages-and-default-death-clock",
+            "T2102-ambiguity-is-resolved-as-replacement-only",
+            "T2103-whole-estate-handed-over-at-specified-event"
+          ],
+          "premises": [
+            "Die zweite Erbenstellung folgt der ersten. Einsetzung, Nachlassausschnitt und vorausgehender Erwerb sind getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2101",
+      "xmlDocumentId": "BJNR001950896BJNE205405360",
+      "sha256": "31918a06c2b89281abdd570895decd756594f69c6e2bcc8d75d19b52571ad81a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2101.1.1.unconceived-appointed-as-successive-heir-in-doubt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine zur Zeit des Erbfalls noch nicht gezeugte Person als Erbe eingesetzt, so ist im Zweifel anzunehmen, dass sie als Nacherbe eingesetzt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.datedAtOpening",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.unconceived",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.consistentLateStatus",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.specialPresumption",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-2106-unconceived-later-born-acquires-at-own-birth",
+            "T2101-already-conceived-at-opening-does-not-qualify",
+            "T2101-missing-conception-evidence-remains-open",
+            "T2101-birth-before-opening-conflicts-with-unconceived-status"
+          ],
+          "premises": [
+            "Identität, fehlende Zeugung beim Erbfall, Auslegungszweifel und Wille sind fallbezogen geprüft. Eine bezeugte frühere Lebendgeburt widerspricht der Behauptung fehlender Zeugung."
+          ]
+        },
+        {
+          "id": "bgb.2101.1.2.ineffective-if-successive-inheritance-contradicts-intent",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Entspricht es nicht dem Willen des Erblassers, dass der Eingesetzte Nacherbe werden soll, so ist die Einsetzung unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.precluded",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.contraryAvoidsAppointment",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-contrary-intent-makes-otherwise-eligible-appointment-ineffective"
+          ],
+          "premises": [
+            "Der festgestellte entgegenstehende Wille betrifft dieselbe Person und denselben Verfügungsausschnitt."
+          ]
+        },
+        {
+          "id": "bgb.2101.2.1.later-created-legal-person",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt von der Einsetzung einer juristischen Person, die erst nach dem Erbfall zur Entstehung gelangt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.lateEntity",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.specialStatus",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.specialPresumption",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.contraryAvoidsAppointment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-2106-ordinary-late-entity-acquires-at-formation",
+            "T2101-late-foundation-established-by-another-settlor",
+            "T2101-foundation-scope-open-before-presuming-late-entity"
+          ],
+          "premises": [
+            "Rechtsform und Entstehung werden für die konkret bezeichnete juristische Person und den Erbfall geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2101.2.1.settlor-gift-foundation-fiction-preserved",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorschrift des § 80 Absatz 2 Satz 2 bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.foundationFiction",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.lateEntity",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-preserves-the-deceased-founders-own-foundation-fiction",
+            "T2101-late-foundation-established-by-another-settlor",
+            "T2101-foundation-scope-open-before-presuming-late-entity"
+          ],
+          "premises": [
+            "Das vorhandene Stiftungsmodul prüft die Anerkennung. Die Zuwendung dieses Stifters und der tatsächliche Erbfall sind gesondert verbunden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2102",
+      "xmlDocumentId": "BJNR001950896BJNE205502377",
+      "sha256": "3cc4f2c1c4fd056803dd0ac2dac892fe6baa1467f7b766f92d1faed080607ae1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2102.1.1.successive-appointment-includes-substitute-in-doubt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Einsetzung als Nacherbe enthält im Zweifel auch die Einsetzung als Ersatzerbe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.includesReplacement",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.linkedRole",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.applyToSubstitution",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.linked_replacement_requires_the_original_vacancy_and_an_applicable_interpretation",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.preservesActualVacancyAndQualifiedCapacity"
+          ],
+          "caseIds": [
+            "T2102-presumed-replacement-uses-original-vacancy",
+            "T2102-testators-exclusion-prevents-implied-replacement",
+            "T2102-later-succession-is-not-an-original-vacancy"
+          ],
+          "premises": [
+            "Hinzu kommt im Auslegungszweifel eine Ersatzberufung. Tatsächlicher Wegfall, personelle Stellung und Umfang nach §§ 2096–2099 bleiben eigene Prüfungen."
+          ]
+        },
+        {
+          "id": "bgb.2102.2.1.prefer-substitute-when-roles-are-ambiguous",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist zweifelhaft, ob jemand als Ersatzerbe oder als Nacherbe eingesetzt ist, so gilt er als Ersatzerbe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.roleDoubt",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.linkedRole",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.applyToSubstitution",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.linked_replacement_requires_the_original_vacancy_and_an_applicable_interpretation",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Replacement.preservesActualVacancyAndQualifiedCapacity"
+          ],
+          "caseIds": [
+            "T2102-ambiguity-is-resolved-as-replacement-only",
+            "T2102-presumed-replacement-uses-original-vacancy"
+          ],
+          "premises": [
+            "Der nach Auslegung verbleibende Zweifel betrifft genau die Wahl zwischen den beiden Rollen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2103",
+      "xmlDocumentId": "BJNR001950896BJNE205602377",
+      "sha256": "cdbd13d00b24c1cfbcb6812926f05503047ab87803beff046afaec032b75e021",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2103.1.later-handover-of-estate-implies-successive-appointment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser angeordnet, dass der Erbe mit dem Eintritt eines bestimmten Zeitpunkts oder Ereignisses die Erbschaft einem anderen herausgeben soll, so ist anzunehmen, dass der andere als Nacherbe eingesetzt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.handover",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.selectedTrigger",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.explicitlyTimed",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.original_and_successive_positions_require_separate_events"
+          ],
+          "caseIds": [
+            "T2103-whole-estate-handed-over-at-specified-event",
+            "T2103-handover-to-other-person-fails-link"
+          ],
+          "premises": [
+            "Maßgeblich sind Herausgabe der Erbschaft oder des ausgewiesenen Erbteils, Empfänger und zugeordneter Auslöser."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2104",
+      "xmlDocumentId": "BJNR001950896BJNE205702377",
+      "sha256": "3aeaece981d7d69b7670f5173f928421cfa439c294f0ca962d23c660f3586cd8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2104.1.hypothetical-statutory-heirs-at-specified-event",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser angeordnet, dass der Erbe nur bis zu dem Eintritt eines bestimmten Zeitpunkts oder Ereignisses Erbe sein soll, ohne zu bestimmen, wer alsdann die Erbschaft erhalten soll, so ist anzunehmen, dass als Nacherben diejenigen eingesetzt sind, welche die gesetzlichen Erben des Erblassers sein würden, wenn er zur Zeit des Eintritts des Zeitpunkts oder des Ereignisses gestorben wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.firstLimited",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.observedTrigger",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Roster.reviewed",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.laterRoster",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.laterShare"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.statutory_rosters_bind_to_actual_or_hypothetical_opening_with_distinct_fiscal_scope"
+          ],
+          "caseIds": [
+            "T2104-hypothetical-death-at-later-event",
+            "T2104-real-death-roster-is-not-later-hypothetical-roster",
+            "T2104-hypothetical-heir-list-is-unavailable"
+          ],
+          "premises": [
+            "Ende der ersten Stellung ohne spätere Empfängerangabe. Die Erbenliste ist für einen hypothetischen Tod beim bestimmten Ereignis geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2104.2.fiscal-heir-excluded",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Fiskus gehört nicht zu den gesetzlichen Erben im Sinne dieser Vorschrift.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Roster.roleVerified",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Roster.reviewed",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.fiscExcluded",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.laterShare",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.statutory_rosters_bind_to_actual_or_hypothetical_opening_with_distinct_fiscal_scope"
+          ],
+          "caseIds": [
+            "T2104-fiscus-excluded-at-hypothetical-date",
+            "T2105-fiscus-as-initial-statutory-heir"
+          ],
+          "premises": [
+            "Der beim späteren gesetzlichen Vergleich ermittelte Fiskus ist für § 2104 ausgeschlossen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2105",
+      "xmlDocumentId": "BJNR001950896BJNE205803301",
+      "sha256": "5a3b94acc91dda93e5d013c06c0ecd07820a20a9fb886e5d0836ee7e70ebe2ff",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2105.1.1.statutory-heirs-as-initial-heirs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser angeordnet, dass der eingesetzte Erbe die Erbschaft erst mit dem Eintritt eines bestimmten Zeitpunkts oder Ereignisses erhalten soll, ohne zu bestimmen, wer bis dahin Erbe sein soll, so sind die gesetzlichen Erben des Erblassers die Vorerben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.omitsInitial",
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.laterFromEvent",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.statutoryInitial",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.initialShare",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.statutory_rosters_bind_to_actual_or_hypothetical_opening_with_distinct_fiscal_scope"
+          ],
+          "caseIds": [
+            "T2105-statutory-heirs-at-actual-opening-prevail-in-first-phase",
+            "T2105-fiscus-as-initial-statutory-heir"
+          ],
+          "premises": [
+            "Späterer Anfall ohne Benennung des ersten Erben. Die vollständige gesetzliche Erbenliste ist für den tatsächlichen Erbfall geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2105.2.1.later-event-determines-person",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Persönlichkeit des Erben durch ein erst nach dem Erbfall eintretendes Ereignis bestimmt werden soll",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.identityByLaterEvent",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.statutoryInitial",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.initialShare",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.designatesLater"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.statutory_rosters_bind_to_actual_or_hypothetical_opening_with_distinct_fiscal_scope"
+          ],
+          "caseIds": [
+            "T2105-initial-heirs-when-the-later-person-is-selected-by-event"
+          ],
+          "premises": [
+            "Die Person wird durch den nach dem Erbfall eintretenden Vorgang der Verfügung bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.2105.2.1.2101-appointments-use-statutory-initial-heirs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Einsetzung einer zur Zeit des Erbfalls noch nicht gezeugten Person oder einer zu dieser Zeit noch nicht entstandenen juristischen Person als Erbe nach § 2101 als Nacherbeinsetzung anzusehen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Arrangement.specialNeedsInitial",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.initialShare",
+            "GermanLegalLean.BGB.SuccessiveInheritance.LegalHeirs.findings",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.actualFirstHolding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-2106-unconceived-later-born-acquires-at-own-birth",
+            "T2101-2106-ordinary-late-entity-acquires-at-formation"
+          ],
+          "premises": [
+            "Nach § 2101 als Nacherben berufene Personen und gesetzliche Erben der offenen ersten Stellung beim tatsächlichen Erbfall."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2106",
+      "xmlDocumentId": "BJNR001950896BJNE205903301",
+      "sha256": "5625c8b18c55407e1767cddcff3d2f5f85e918c67631d8fb90a3e8767fdfad06",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2106.1.1.initial-heir-death-in-absence-of-specified-trigger",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser einen Nacherben eingesetzt, ohne den Zeitpunkt oder das Ereignis zu bestimmen, mit dem die Nacherbfolge eintreten soll, so fällt die Erbschaft dem Nacherben mit dem Tode des Vorerben an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.actualFirstHolding",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.defaultDeath",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.moment",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.acquisition",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.original_and_successive_positions_require_separate_events"
+          ],
+          "caseIds": [
+            "T2100-2106-two-stages-and-default-death-clock",
+            "T2106-death-of-different-initial-heir-does-not-trigger",
+            "T2106-coarse-same-timestamp-does-not-establish-order",
+            "T2106-eligibility-remains-open-at-estate-clock",
+            "T2103-whole-estate-handed-over-at-specified-event"
+          ],
+          "premises": [
+            "Tatsächlicher Erwerb und Tod des Vorerben sind getrennt festgestellt. Andere Eintrittszeitpunkte und Erwerbsvoraussetzungen bleiben gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.2106.2.1.birth-of-unconceived-successive-heir",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Einsetzung einer noch nicht gezeugten Person als Erbe nach § 2101 Abs. 1 als Nacherbeinsetzung anzusehen, so fällt die Erbschaft dem Nacherben mit dessen Geburt an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.actualCreation",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.specialEvent",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.moment",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.acquisition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-2106-unconceived-later-born-acquires-at-own-birth",
+            "T2101-already-conceived-at-opening-does-not-qualify",
+            "T2101-contrary-intent-makes-otherwise-eligible-appointment-ineffective"
+          ],
+          "premises": [
+            "Nacherbeneinsetzung nach § 2101 Abs. 1 und tatsächliche Lebendgeburt dieser Person nach dem ursprünglichen Erbfall."
+          ]
+        },
+        {
+          "id": "bgb.2106.2.2.formation-of-legal-person",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle des § 2101 Abs. 2 tritt der Anfall mit der Entstehung der juristischen Person ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.Candidate.actualCreation",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.specialEvent",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.moment",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.acquisition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.unborn_successor_and_late_entity_use_their_own_trigger_and_settlor_exception"
+          ],
+          "caseIds": [
+            "T2101-2106-ordinary-late-entity-acquires-at-formation",
+            "T2101-preserves-the-deceased-founders-own-foundation-fiction",
+            "T2101-late-foundation-established-by-another-settlor"
+          ],
+          "premises": [
+            "Nacherbeneinsetzung nach § 2101 Abs. 2 und tatsächliches Entstehen dieser juristischen Person. Eine einschlägige Stiftungsfiktion ist vorab geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2108",
+      "xmlDocumentId": "BJNR001950896BJNE206102377",
+      "sha256": "513772e4aaf15cafdac1935b39a5e5d0c771adc5e6cb52088c18ddee110561ad",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2108.1.1.capacity-at-successive-succession-reference",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 1923 findet auf die Nacherbfolge entsprechende Anwendung.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.acquisition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.original_and_successive_positions_require_separate_events"
+          ],
+          "caseIds": [
+            "T2100-2106-two-stages-and-default-death-clock",
+            "T2106-eligibility-remains-open-at-estate-clock"
+          ],
+          "premises": [
+            "Erbfähigkeit beim Eintritt für dieselbe Person, Nachlassposition und Zeit ist rechtlich vorgeprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2139",
+      "xmlDocumentId": "BJNR001950896BJNE209202377",
+      "sha256": "ab8b867aa19c6003f426051bf1696083c3712cde98e157eea0b379df6f4956a3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2139.1.successive-heir-acquisition-and-end-of-initial-status-reference",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit dem Eintritt des Falles der Nacherbfolge hört der Vorerbe auf, Erbe zu sein, und fällt die Erbschaft dem Nacherben an.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.acquisition",
+            "GermanLegalLean.BGB.SuccessiveInheritance.TimingFacts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritance.original_and_successive_positions_require_separate_events"
+          ],
+          "caseIds": [
+            "T2100-2106-two-stages-and-default-death-clock",
+            "T2106-eligibility-remains-open-at-estate-clock"
+          ],
+          "premises": [
+            "Der Anfall folgt unter weiteren benannten Voraussetzungen. Statusbilanz des Vorerben, Übergabe und Verfügungsfragen haben eigene Voraussetzungen und bleiben offen."
+          ]
+        }
+      ]
+    }
+  ]
+}

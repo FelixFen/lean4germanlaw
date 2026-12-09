@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "id": "mortgage-arrears-and-deletion",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MortgageArrearsAndDeletion",
+  "limits": [
+    "Die gepinnte konsolidierte BGB-Fassung und ihre zeitliche Anwendbarkeit sind Fallbelege. Eigentümerstellung, Hypothekeninhaberschaft, gesicherte Forderung, konkreter Ausschnitt und Ereigniszeit bleiben getrennt.",
+    "§ 1178 untersucht einen genau bestimmten Ausschnitt einer einzelnen Hypothek für rückständige Nebenleistungen oder geschuldete Kosten. Der rechtlich relevante Rechtsgrund, der Drittrechtsschutz desselben Anspruchs und der tatsächliche Wirkungszeitpunkt sind belegt. Spätere Wirkung eines Verzichts mit Drittzustimmung erfordert einen rechtlich eingeordneten Wirkungszeitpunkt. Die allgemeinen §§ 182 bis 184 werden hierfür nicht als automatische Rückdatierung verwendet. Zustimmungen an rechtlich Begünstigte werden auf genau denselben Verzicht bezogen.",
+    "§ 1179 unterscheidet rechtliches Sicherungsinteresse, Recht auf Eintragung und vollzogene Vormerkung. Die Qualität eines anderen Rechts nach Nummer 1 und der Rang sind Fallbelege. Vollzug der Vormerkung wird über §§ 883 und 885 geprüft. Wirkung einer bestimmten konkurrierenden Drittverfügung bleibt dem Vormerkungsmodul zugeordnet.",
+    "§ 1179a betrachtet eine ausdrücklich bestimmte Vereinigungsperiode und eine rechtlich beurteilte Eigentumsperiode. Rechtsnachfolge durch Sondernachfolge, Rang und Identität des Gläubigers sind belegte Voraussetzungen. Die Auswertung berichtet das Entstehen des bezeichneten Anspruchs oder das Hinausschieben seines Beginns. Ob ein früher entstandener Anspruch durch spätere Erfüllung, Löschung oder andere Ursachen untergegangen ist, bleibt eine andere Frage.",
+    "Bei § 1179a Absatz 2 wird das endgültige Ausbleiben der Forderung mit seinem Zeitpunkt als Rechtsbeleg übernommen. Zurücktreten im Rang nach Absatz 4 knüpft an den tatsächlichen zugeordneten Registereintrag an. Die konkrete Auswirkung des Rangrücktritts auf die Rangstellung der Zielhypothek ist eine Fallprämisse.",
+    "§ 1179a Absatz 5 prüft eine vollständige einschlägige Ausschlussakte. Nebeneinander bestehende Ausschlüsse und die rechtliche Wirkung eines erst nach dem möglichen Anspruchsbeginn eingetragenen Ausschlusses erfordern gesonderte Beurteilung. Die Wirkung einer Aufhebung bezieht sich auf dasselbe Recht und dieselbe untersuchte Vereinigungsperiode.",
+    "§ 1179b verwendet den belegten Eintrag des Anspruchstellers oder eine durch die § 1155-Auswertung geprüfte Brieflegitimation. Die in Absatz 2 ausdrücklich genannten Verweisungen werden geteilt. Tatsächliche Grundbuchlöschung und eine gegebenenfalls nachträglich erforderliche Zustimmung oder Verwertung bleiben getrennte Fragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1178",
+      "xmlDocumentId": "BJNR001950896BJNE121502377",
+      "sha256": "97b64c4a0c9e15904d1c4bab7a7d683229f159ad46c864a7c2b80dba3778db4a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1178.1.1.arrears-mortgage-extinguishes-on-union",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Hypothek für Rückstände von Zinsen und anderen Nebenleistungen sowie für Kosten, die dem Gläubiger zu erstatten sind, erlischt, wenn sie sich mit dem Eigentum in einer Person vereinigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.ArrearsSecurity.guard",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.ArrearsUnion.guard",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsUnionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsExtinctionAfterThirdRightsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsUnionDistinguishesProtectionAndActualLaterExtinction"
+          ],
+          "caseIds": [
+            "HL-1178-ARREARS-WITHOUT-THIRD-RIGHT",
+            "HL-1178-THIRD-RIGHT-PRESERVES-ARREARS-SECURITY",
+            "HL-1178-SECURITY-EXPIRES-AFTER-LAST-PROTECTION",
+            "HL-1178-PROTECTION-STATUS-OPEN",
+            "HL-1178-REIMBURSABLE-COSTS"
+          ],
+          "premises": [
+            "Bezifferter und genau zugeordneter Ausschnitt einer Hypothek für eine rückständige Nebenleistung oder geschuldete Kosten. Tatsächliche Vereinigung in derselben Person und Drittrechtsschutz beim Ereignis sind gesonderte Belege."
+          ]
+        },
+        {
+          "id": "bgb.1178.1.2.third-right-prevents-extinction-while-existing",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Erlöschen tritt nicht ein, solange einem Dritten ein Recht an dem Anspruch auf eine solche Leistung zusteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsUnionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsExtinctionAfterThirdRightsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsUnionDistinguishesProtectionAndActualLaterExtinction"
+          ],
+          "caseIds": [
+            "HL-1178-THIRD-RIGHT-PRESERVES-ARREARS-SECURITY",
+            "HL-1178-SECURITY-EXPIRES-AFTER-LAST-PROTECTION",
+            "HL-1178-PROTECTION-STATUS-OPEN"
+          ],
+          "premises": [
+            "Drittrecht wird beim konkreten Ereignis für den einzelnen Anspruch ausgewertet. Das spätere Erlöschen setzt fortgesetzte Vereinigung und nachgewiesenen Wegfall der letzten einschlägigen Schutzposition voraus."
+          ]
+        },
+        {
+          "id": "bgb.1178.2.1.waiver-by-declaration-toward-owner",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zum Verzicht auf die Hypothek für die im Absatz 1 bezeichneten Leistungen genügt die Erklärung des Gläubigers gegenüber dem Eigentümer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsWaiverRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.waiverWithThirdRightRequiresCorrectConsentWithoutRegistryFiction"
+          ],
+          "caseIds": [
+            "HL-1178-SINGLE-WAIVER-WITHOUT-REGISTER",
+            "HL-1178-CONSENT-TO-BENEFICIARY",
+            "HL-1178-CONSENT-OTHER-RECIPIENT",
+            "HL-1178-WAIVER-DECLARATION-AFTER-PROPOSED-EFFECT"
+          ],
+          "premises": [
+            "Zuordnung der bewirkten Erklärung zum Gläubiger und zum damaligen Eigentümer sowie der rechtliche Wirkungszeitpunkt sind belegt. Ein etwa erforderlicher Drittzustimmungsbefund wird gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1178.2.2.consent-by-holder-of-right-in-arrears-claim",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Solange einem Dritten ein Recht an dem Anspruch auf eine solche Leistung zusteht, ist die Zustimmung des Dritten erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsWaiverRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.waiverWithThirdRightRequiresCorrectConsentWithoutRegistryFiction"
+          ],
+          "caseIds": [
+            "HL-1178-CONSENT-TO-BENEFICIARY",
+            "HL-1178-CONSENT-OTHER-RECIPIENT",
+            "HL-1178-CONSENT-OPEN"
+          ],
+          "premises": [
+            "Drittrecht des genau bezeichneten Anspruchs im maßgeblichen Zeitpunkt, die konkrete Zustimmungsberechtigung und tatsächliche wirksame Zustimmung bleiben unterscheidbar."
+          ]
+        },
+        {
+          "id": "bgb.1178.2.3.consent-toward-beneficiary",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Zustimmung ist demjenigen gegenüber zu erklären, zu dessen Gunsten sie erfolgt;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsWaiverRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.waiverWithThirdRightRequiresCorrectConsentWithoutRegistryFiction"
+          ],
+          "caseIds": [
+            "HL-1178-CONSENT-TO-BENEFICIARY",
+            "HL-1178-CONSENT-OTHER-RECIPIENT",
+            "HL-1178-CONSENT-OPEN"
+          ],
+          "premises": [
+            "Die tatsächliche Empfangsperson ist rechtlich Begünstigte der zu prüfenden Zustimmung. Die Zustimmung betrifft diesen Verzicht und dieses Drittrecht."
+          ]
+        },
+        {
+          "id": "bgb.1178.2.3.irrevocable-effective-consent",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "sie ist unwiderruflich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.arrearsWaiverRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.waiverWithThirdRightRequiresCorrectConsentWithoutRegistryFiction"
+          ],
+          "caseIds": [
+            "HL-1178-CONSENT-TO-BENEFICIARY",
+            "HL-1178-CONSENT-OTHER-RECIPIENT"
+          ],
+          "premises": [
+            "Die Unwiderruflichkeit bezieht sich auf die dem Begünstigten gegenüber wirksam erklärte und konkret zugeordnete Zustimmung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1179",
+      "xmlDocumentId": "BJNR001950896BJNE121602377",
+      "sha256": "5a09026e1d1e9257a2728f61278b16a1f5e2e45ffccf20f20c9eedb1ccab5393",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1179.1.contractual-deletion-security-on-union",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verpflichtet sich der Eigentümer einem anderen gegenüber, die Hypothek löschen zu lassen, wenn sie sich mit dem Eigentum in einer Person vereinigt, so kann zur Sicherung des Anspruchs auf Löschung eine Vormerkung in das Grundbuch eingetragen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.ContractualDeletionCase.scope",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualDeletionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualNoticeEntryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.promiseProtectsOtherRightsAndFutureTitleClaimsAtActualEntry"
+          ],
+          "caseIds": [
+            "HL-1179-OTHER-JUNIOR-RIGHT-QUALIFIES",
+            "HL-1179-FUTURE-CONDITIONAL-CONVEYANCE-CLAIM",
+            "HL-1179-ENTRY-DATE-MISMATCH"
+          ],
+          "premises": [
+            "Ein Eigentümer verpflichtet sich vertraglich zur Löschung gerade dieser Hypothek im Fall der Vereinigung. Sicherungsinteresse und tatsächliche, verfahrensrechtlich zugeordnete Eintragung sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1179.1.1.other-equal-or-lower-right",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ein anderes gleichrangiges oder nachrangiges Recht als eine Hypothek, Grundschuld oder Rentenschuld am Grundstück zusteht oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualDeletionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualNoticeEntryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.promiseProtectsOtherRightsAndFutureTitleClaimsAtActualEntry"
+          ],
+          "caseIds": [
+            "HL-1179-OTHER-JUNIOR-RIGHT-QUALIFIES",
+            "HL-1179-OTHER-EQUAL-RIGHT-QUALIFIES",
+            "HL-1179-SENIOR-OTHER-RIGHT-EXCLUDED",
+            "HL-1179-LAND-CHARGE-EXCLUDED-AS-OTHER-RIGHT"
+          ],
+          "premises": [
+            "Art, Grundstück, aktuell im geprüften Eintragungsbezug berechtigte Person und Gleich- oder Nachrang des anderen Rechts sind ausdrücklich belegt."
+          ]
+        },
+        {
+          "id": "bgb.1179.1.2.claim-to-other-right-or-to-property",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ein Anspruch auf Einräumung eines solchen anderen Rechts oder auf Übertragung des Eigentums am Grundstück zusteht;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualDeletionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualNoticeEntryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.promiseProtectsOtherRightsAndFutureTitleClaimsAtActualEntry"
+          ],
+          "caseIds": [
+            "HL-1179-FUTURE-CONDITIONAL-CONVEYANCE-CLAIM",
+            "HL-1179-FUTURE-CONDITIONAL-GRANT-CLAIM"
+          ],
+          "premises": [
+            "Zuordneter Anspruch des Begünstigten auf dieses Grundstück oder darauf auf ein nach der ersten Alternative geeignetes Recht. Anspruchsgrundlage und Stadium sind eigens belegt."
+          ]
+        },
+        {
+          "id": "bgb.1179.1.2.future-or-conditional-claim-suffices",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Anspruch kann auch ein künftiger oder bedingter sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualDeletionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.contractualNoticeEntryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.promiseProtectsOtherRightsAndFutureTitleClaimsAtActualEntry"
+          ],
+          "caseIds": [
+            "HL-1179-FUTURE-CONDITIONAL-CONVEYANCE-CLAIM",
+            "HL-1179-FUTURE-CONDITIONAL-GRANT-CLAIM"
+          ],
+          "premises": [
+            "Künftige und bedingte Varianten sind ausdrücklich zugelassene Stadien des konkret ausgewiesenen anderen Anspruchs."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1179a",
+      "xmlDocumentId": "BJNR001950896BJNE121702377",
+      "sha256": "56618dc8be19475fd6f7f47ae314a7fd51b75b9e47b34127f9b974ca1341784e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1179a.1.1.creditors-statutory-deletion-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger einer Hypothek kann von dem Eigentümer verlangen, dass dieser eine vorrangige oder gleichrangige Hypothek löschen lässt, wenn sie im Zeitpunkt der Eintragung der Hypothek des Gläubigers mit dem Eigentum in einer Person vereinigt ist oder eine solche Vereinigung später eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryClaimFollowsLegalOwnershipPeriodAndSeparateRegistrationAnchor"
+          ],
+          "caseIds": [
+            "HL-1179a-UNION-LATER-THAN-REGISTRATION",
+            "HL-1179a-UNION-ALREADY-AT-REGISTRATION",
+            "HL-1179a-UNION-ENDED-BEFORE-REGISTRATION",
+            "HL-1179a-EQUAL-RANK",
+            "HL-1179a-JUNIOR-RANK",
+            "HL-1179a-REGISTRATION-ANCHOR-OPEN"
+          ],
+          "premises": [
+            "Vereinigung, maßgebliche Eintragung, Rang und Gläubigerstellung für die begünstigte Hypothek auf demselben Grundstück. Der Beginn der rechtlich erheblichen Vereinigung ist zeitlich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1179a.1.2.each-owner-liable-for-union-in-ownership",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist das Eigentum nach der Eintragung der nach Satz 1 begünstigten Hypothek durch Sondernachfolge auf einen anderen übergegangen, so ist jeder Eigentümer wegen der zur Zeit seines Eigentums bestehenden Vereinigungen zur Löschung verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryClaimFollowsLegalOwnershipPeriodAndSeparateRegistrationAnchor"
+          ],
+          "caseIds": [
+            "HL-1179a-FORMER-OWNER-PERIOD",
+            "HL-1179a-LATER-OWNER-DOES-NOT-ADOPT-EARLIER-UNION",
+            "HL-1179a-LATER-OWNER-AND-OWN-UNION"
+          ],
+          "premises": [
+            "Nachgewiesene Sondernachfolge nach einschlägigem Eintragungsanker. Anspruch richtet sich für die festgestellte Vereinigung an die in ihrer zeitlichen Eigentümerphase konkret betroffene Person."
+          ]
+        },
+        {
+          "id": "bgb.1179a.1.3.claim-protected-as-by-simultaneous-notice",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Löschungsanspruch ist in gleicher Weise gesichert, als wenn zu seiner Sicherung gleichzeitig mit der begünstigten Hypothek eine Vormerkung in das Grundbuch eingetragen worden wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryClaimFollowsLegalOwnershipPeriodAndSeparateRegistrationAnchor"
+          ],
+          "caseIds": [
+            "HL-1179a-UNION-LATER-THAN-REGISTRATION",
+            "HL-1179a-UNION-ALREADY-AT-REGISTRATION",
+            "HL-1179a-LATER-RANK-CHANGE-SETS-ANCHOR"
+          ],
+          "premises": [
+            "Gesicherter konkreter gesetzlicher Löschungsanspruch und seine fiktive Sicherungszeit sind zugeordnet. Eine wirkliche Vormerkung bleibt eine eigene Grundbuchtatsache."
+          ]
+        },
+        {
+          "id": "bgb.1179a.2.1.never-arising-claim-delays-deletion-including-past-unions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Löschung einer Hypothek, die nach § 1163 Abs. 1 Satz 1 mit dem Eigentum in einer Person vereinigt ist, kann nach Absatz 1 erst verlangt werden, wenn sich ergibt, dass die zu sichernde Forderung nicht mehr entstehen wird; der Löschungsanspruch besteht von diesem Zeitpunkt ab jedoch auch wegen der vorher bestehenden Vereinigungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.section1163AffectsClaimMaturityAndIndependentStanding"
+          ],
+          "caseIds": [
+            "HL-1179a-NEVER-ARISING-CLAIM-BECOMES-DEFINITE",
+            "HL-1179a-NEVER-ARISING-CLAIM-NOT-YET-DEFINITE"
+          ],
+          "premises": [
+            "Fallgruppe nach § 1163 Absatz 1 Satz 1, endgültiges Ausbleiben der Forderung und Zeitpunkt dieser Feststellung sind getrennt. Eine vorherige einschlägige Vereinigungsphase kann Grundlage des später entstandenen Anspruchs bleiben."
+          ]
+        },
+        {
+          "id": "bgb.1179a.2.2.prior-letter-delivery-not-a-deletion-ground",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Durch die Vereinigung einer Hypothek mit dem Eigentum nach § 1163 Abs. 2 wird ein Anspruch nach Absatz 1 nicht begründet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.section1163AffectsClaimMaturityAndIndependentStanding",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.ownMortgageRequiresRegisteredOrLetterStandingAndUsesOnlyListedAnalogies"
+          ],
+          "caseIds": [
+            "HL-1179a-BEFORE-LETTER-DELIVERY",
+            "HL-1179b-CORRESPONDING-BEFORE-LETTER"
+          ],
+          "premises": [
+            "Gerade die vorläufige Zuordnung der Hypothek vor rechtlich maßgeblicher Briefübergabe nach § 1163 Absatz 2 ist als Rechtsgrund der Vereinigung ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.1179a.3.1.registered-creditor-in-1163-case",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Liegen bei der begünstigten Hypothek die Voraussetzungen des § 1163 vor, ohne dass das Recht für den Eigentümer oder seinen Rechtsnachfolger im Grundbuch eingetragen ist, so besteht der Löschungsanspruch für den eingetragenen Gläubiger oder seinen Rechtsnachfolger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.section1163AffectsClaimMaturityAndIndependentStanding"
+          ],
+          "caseIds": [
+            "HL-1179a-REGISTERED-SUCCESSOR-STANDING",
+            "HL-1179a-REGISTRY-OF-OWNER-INVOLVED"
+          ],
+          "premises": [
+            "Die Voraussetzungen des § 1163 betreffen die begünstigte Hypothek. Eigentümer und dessen Rechtsnachfolger sind für sie noch nicht eingetragen. Grundbuchlegitimation und gegebenenfalls Anspruchsnachfolge sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.1179a.4.1.rank-change-entry-replaces-original-registration",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Tritt eine Hypothek im Range zurück, so sind auf die Löschung der ihr infolge der Rangänderung vorgehenden oder gleichstehenden Hypothek die Absätze 1 bis 3 mit der Maßgabe entsprechend anzuwenden, dass an die Stelle des Zeitpunkts der Eintragung des zurückgetretenen Rechts der Zeitpunkt der Eintragung der Rangänderung tritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryClaimFollowsLegalOwnershipPeriodAndSeparateRegistrationAnchor"
+          ],
+          "caseIds": [
+            "HL-1179a-LATER-RANK-CHANGE-SETS-ANCHOR",
+            "HL-1179a-WRONG-RANK-CHANGE-ENTRY-TIME"
+          ],
+          "premises": [
+            "Tatsächlich wirksamer Rangrücktritt, gesetzlich beachtlicher Rang der Zielhypothek aufgrund dieser Änderung und rechtlich einschlägiger Zeitpunkt des konkreten Eintrags sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.1179a.5.1.deletion-exclusion-as-mortgage-content",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Inhalt einer Hypothek, deren Gläubiger nach den vorstehenden Vorschriften ein Anspruch auf Löschung zusteht, kann der Ausschluss dieses Anspruchs vereinbart werden;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.registeredExclusionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.effectiveExclusionAndLiftDistinguishPastContinuingAndFutureUnions"
+          ],
+          "caseIds": [
+            "HL-1179a-PARTIAL-EXCLUSION-VALIDLY-REGISTERED"
+          ],
+          "premises": [
+            "Die Ausschlussvereinbarung betrifft als Inhalt genau die Hypothek, deren Gläubiger die gesetzliche Berechtigung haben kann."
+          ]
+        },
+        {
+          "id": "bgb.1179a.5.1.limited-exclusion-by-union-type",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Ausschluss kann auf einen bestimmten Fall der Vereinigung beschränkt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.registeredExclusionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.effectiveExclusionAndLiftDistinguishPastContinuingAndFutureUnions"
+          ],
+          "caseIds": [
+            "HL-1179a-PARTIAL-EXCLUSION-VALIDLY-REGISTERED",
+            "HL-1179a-EXCLUSION-DOES-NOT-COVER-THIS-UNION"
+          ],
+          "premises": [
+            "Regelungsumfang des eingegrenzten Vereinigungsfalls ist als solcher festgestellt. Die rechtliche Reichweite für die konkret untersuchte Episode wird getrennt beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1179a.5.2.exclusion-identifies-affected-mortgages",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Ausschluss ist unter Bezeichnung der Hypotheken, die dem Löschungsanspruch ganz oder teilweise nicht unterliegen, im Grundbuch anzugeben;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.registeredExclusionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.effectiveExclusionAndLiftDistinguishPastContinuingAndFutureUnions"
+          ],
+          "caseIds": [
+            "HL-1179a-PARTIAL-EXCLUSION-VALIDLY-REGISTERED",
+            "HL-1179a-EXCLUSION-DOES-NOT-COVER-THIS-UNION"
+          ],
+          "premises": [
+            "Bezeichneter und beurkundeter Umfang des wirksam eingetragenen Ausschlusses bindet zur Prüfung an konkrete Hypotheken und an seinen Inhalt."
+          ]
+        },
+        {
+          "id": "bgb.1179a.5.2.limited-exclusion-may-reference-entry-authorisation",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist der Ausschluss nicht für alle Fälle der Vereinigung vereinbart, so kann zur näheren Bezeichnung der erfassten Fälle auf die Eintragungsbewilligung Bezug genommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.registeredExclusionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.effectiveExclusionAndLiftDistinguishPastContinuingAndFutureUnions"
+          ],
+          "caseIds": [
+            "HL-1179a-PARTIAL-EXCLUSION-VALIDLY-REGISTERED"
+          ],
+          "premises": [
+            "Bei einem begrenzten Ausschluss ist eine rechtlich zugeordnete Eintragungsbewilligung als Bezugnahme für den konkret eingetragenen Inhalt bezeichnet."
+          ]
+        },
+        {
+          "id": "bgb.1179a.5.3.lifting-exclusion-does-not-revive-closed-union",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wird der Ausschluss aufgehoben, so entstehen dadurch nicht Löschungsansprüche für Vereinigungen, die nur vor dieser Aufhebung bestanden haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.effectiveExclusionAndLiftDistinguishPastContinuingAndFutureUnions"
+          ],
+          "caseIds": [
+            "HL-1179a-LIFTING-DOES-NOT-REVIVE-OLD-CLAIM",
+            "HL-1179a-LIFTING-DURING-CONTINUING-UNION",
+            "HL-1179a-UNION-FIRST-BEGINS-AFTER-LIFT"
+          ],
+          "premises": [
+            "Die Aufhebung des tatsächlich einschlägigen Ausschlusses und die dadurch zeitlich erfasste Vereinigung sind jeweils belegt. Bei früher abgeschlossener Vereinigung begründet die Aufhebung keinen Anspruch."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1179b",
+      "xmlDocumentId": "BJNR001950896BJNE121802377",
+      "sha256": "a403d575266cddc9a1cb0a58d51f5a35080042b371732306393a6dd87cf79d1f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1179b.1.1.registered-or-letter-qualified-creditor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer als Gläubiger einer Hypothek im Grundbuch eingetragen oder nach Maßgabe des § 1155 als Gläubiger ausgewiesen ist, kann von dem Eigentümer die Löschung dieser Hypothek verlangen, wenn sie im Zeitpunkt ihrer Eintragung mit dem Eigentum in einer Person vereinigt ist oder eine solche Vereinigung später eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.ownMortgageRequiresRegisteredOrLetterStandingAndUsesOnlyListedAnalogies"
+          ],
+          "caseIds": [
+            "HL-1179b-REGISTERED-CLAIMANT",
+            "HL-1179b-LETTER-QUALIFIED-CLAIMANT",
+            "HL-1179b-LETTER-CHAIN-INCOMPLETE",
+            "HL-1179b-REGISTER-SUCCESSOR-ALONE-INSUFFICIENT"
+          ],
+          "premises": [
+            "Wirkliche Grundbuchlegitimation oder für dieselbe Hypothek tragfähige Prüfung nach § 1155. Bezugspunkt und Vereinigungsereignis betreffen gerade diese Hypothek und dasselbe Grundstück."
+          ]
+        },
+        {
+          "id": "bgb.1179b.2.1.corresponding-application-of-listed-1179a-branches",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 1179a Abs. 1 Satz 2, 3, Abs. 2, 5 ist entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.statutoryDeletionRules",
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.registeredExclusionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MortgageArrearsAndDeletion.ownMortgageRequiresRegisteredOrLetterStandingAndUsesOnlyListedAnalogies"
+          ],
+          "caseIds": [
+            "HL-1179b-REGISTERED-CLAIMANT",
+            "HL-1179b-CORRESPONDING-BEFORE-LETTER",
+            "HL-1179b-CORRESPONDING-EXCLUSION-SCOPE",
+            "HL-1179b-REGISTER-SUCCESSOR-ALONE-INSUFFICIENT"
+          ],
+          "premises": [
+            "Bei der eigenen Hypothek gelten die bezeichneten Sondernachfolge-, Sicherungs-, Vereinigungs- und Ausschlussregeln entsprechend. Absatz 3 und 4 des § 1179a bilden eigenständige Zweige des anderen Löschungsanspruchs."
+          ]
+        }
+      ]
+    }
+  ]
+}

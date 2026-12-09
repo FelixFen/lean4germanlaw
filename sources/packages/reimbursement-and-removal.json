@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "id": "reimbursement-and-removal",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ReimbursementAndRemoval",
+  "limits": [
+    "§ 255 setzt eine anderweitig begründete Schadensersatzpflicht für den identifizierten Verlust voraus. Drittansprüche und vollständige Anspruchslisten werden belegt übergeben. Erklärungszugang, Wirksamkeit nach §§ 398 ff., Abtretungsbeschränkungen, tatsächliches vollzugsgeeignetes Angebot und etwaige weitere Einreden bleiben selbständige Prüfungen.",
+    "§ 256 prüft den gesetzlichen Zinsansatz und die Ausnahme an einem jeweils bezeichneten Zeitpunkt als geordnete Zeitmarke. Sein Zinsbetrag pro Zeitraum wird nicht aus einem eigenen Kalender oder Zinseszinsmodell berechnet. Das Paket nutzt den § 246-Anschluss für den subsidiären Satz.",
+    "§ 257 setzt im ausgeführten Ausschnitt die wirksam begründete, fortbestehende Schuld gegenüber einem Dritten und einen eigenständig beurteilten Aufwendungsersatzgrund voraus. Die Fälligkeit wird als rechtlich eingeordnete Zeitinformation übergeben. Die Zeitwirkung später neu begründeter, erworbener oder umgestellter Sicherheiten braucht ein gesondertes Rechtsmodell.",
+    "§§ 257 und 258 können für Methode und Deckung eine zeitlich und sachlich zugeordnete Ableitung aus §§ 232 ff. verwenden. Die fortbestehende Sicherungswirkung muss ausdrücklich belegt sein.",
+    "§ 258 setzt für die Gestattung den fortbestehenden Besitz des Herausgabeempfängers und ein aus eigener Grundlage bestehendes Wegnahmerecht voraus. § 997 liefert für genau zugeordnete Sachverhalte einen ausführbaren Anschluss. Sonstige Grundlagen, etwa § 539 Abs. 2, und die rechtliche Einordnung des erforderlichen Wiederherstellungsumfangs bleiben externe Prämissen."
+  ],
+  "sections": [
+    {
+      "paragraph": "255",
+      "xmlDocumentId": "BJNR001950896BJNE024802377",
+      "sha256": "eb4ea3c1843af9a7192bc50e08b81c906e12008ccc75d5e39d43b8637b99380f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.255.1.compensation-against-assignment-of-third-party-claims",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer für den Verlust einer Sache oder eines Rechts Schadensersatz zu leisten hat, ist zum Ersatz nur gegen Abtretung der Ansprüche verpflichtet, die dem Ersatzberechtigten auf Grund des Eigentums an der Sache oder auf Grund des Rechts gegen Dritte zustehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.LostPosition.identified",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ThirdClaimGround.matches",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.AssignmentCase.scope",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ThirdClaim.qualifies",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ThirdClaim.effectiveTransfer",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.AssignmentCase.claimRoster",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.AssignmentCase.anyEligible",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.AssignmentCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.lossConditionBindsOnlyTheRelevantThirdPartyClaims",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.assignmentAndConcurrentOfferChangeOnlyTheIndependentWithholdingQuestion"
+          ],
+          "caseIds": [
+            "rr-loss-item",
+            "rr-loss-right",
+            "rr-loss-unrelated-claim",
+            "rr-loss-no-third",
+            "rr-loss-list-open",
+            "rr-loss-assigned",
+            "rr-loss-offered",
+            "rr-loss-assigned-other",
+            "rr-loss-transfer-conflict"
+          ],
+          "premises": [
+            "Die Haftung und der konkrete Verlust sind bewiesen oder rechtlich eingeordnet. Erfasst sind nachweislich Ansprüche gegen Dritte aus Eigentum an der konkret verlorenen Sache oder aus genau dem verlorenen Recht.",
+            "Kann die Drittanspruchsakte unvollständig sein, trägt das Fehlen erfasster Ansprüche keine Verneinung des Abtretungsvorbehalts. Übertragbarkeit, Abtretungsvertrag und Erfüllungsangebot sind gesonderte Belege in der konkreten Anspruchsbeziehung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "256",
+      "xmlDocumentId": "BJNR001950896BJNE024902377",
+      "sha256": "05291de355fe89cbca86aaee0fcbf3fc0e12d54d047dcc8f440f7006fd497b53",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.256.1.interest-from-money-expenditure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat den aufgewendeten Betrag oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.base",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.SpentMedium.isCash",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.amountBase",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.queryScope",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.interestUsesPaidMoneyOrReplacementValueAndItsOwnStart"
+          ],
+          "caseIds": [
+            "rr-cash-start",
+            "rr-before-expense",
+            "rr-retention-ended"
+          ],
+          "premises": [
+            "Der konkret aufgewendete Geldbetrag ist zu ersetzen. Der Zinsansatz beginnt am tatsächlichen Zeitpunkt der Aufwendung. § 246 greift subsidiär bei ausdrücklichem Fehlen eines abweichenden Satzes."
+          ]
+        },
+        {
+          "id": "bgb.256.1.interest-on-replacement-value",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn andere Gegenstände als Geld aufgewendet worden sind, den als Ersatz ihres Wertes zu zahlenden Betrag von der Zeit der Aufwendung an zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.SpentMedium.amount",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.kind",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.amountBase",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.interestUsesPaidMoneyOrReplacementValueAndItsOwnStart"
+          ],
+          "caseIds": [
+            "rr-replacement-value"
+          ],
+          "premises": [
+            "Bei einer tatsächlichen Sachaufwendung ist der als Ersatz ihres Werts zu zahlende Betrag maßgeblich. Eine rechtlich noch nicht bestimmte Höhe bleibt offen."
+          ]
+        },
+        {
+          "id": "bgb.256.2.no-interest-while-use-or-fruits-retained-without-compensation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind Aufwendungen auf einen Gegenstand gemacht worden, der dem Ersatzpflichtigen herauszugeben ist, so sind Zinsen für die Zeit, für welche dem Ersatzberechtigten die Nutzungen oder die Früchte des Gegenstands ohne Vergütung verbleiben, nicht zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RetainedBenefit.qualifies",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RetentionWindow.applies",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.exemptAt",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.InterestCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.onlyUncompensatedBenefitFromTheReturnedObjectSuspendsInterest"
+          ],
+          "caseIds": [
+            "rr-retained-use",
+            "rr-retained-fruits",
+            "rr-retention-ended",
+            "rr-retention-compensated",
+            "rr-wrong-retention-object",
+            "rr-retention-history-open"
+          ],
+          "premises": [
+            "Rechtlich festgestellter vergütungsfreier Verbleib von Nutzungen oder Früchten des herauszugebenden Gegenstands wird für einen konkreten Zeitpunkt im belegten halboffenen Zeitraum geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "257",
+      "xmlDocumentId": "BJNR001950896BJNE025002377",
+      "sha256": "a7027545df592d2709b8d2c554800e0fe20cea67b20f363f6be1410231ad3839",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.257.1.release-from-purpose-related-liability",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer berechtigt ist, Ersatz für Aufwendungen zu verlangen, die er für einen bestimmten Zweck macht, kann, wenn er für diesen Zweck eine Verbindlichkeit eingeht, Befreiung von der Verbindlichkeit verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ExpenseKey.bound",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.OutstandingDebt.scope",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ReleaseCase.release",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ReleaseCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.releaseRequiresPurposeAndAnEnteredOutstandingLiability"
+          ],
+          "caseIds": [
+            "rr-release-before-payment",
+            "rr-release-wrong-purpose",
+            "rr-release-debt-not-yet-entered",
+            "rr-release-already-discharged"
+          ],
+          "premises": [
+            "Rechtlich bestehende Ersatzberechtigung für genau den Zweck und tatsächliche Bindung an die konkrete zweckbezogene, noch bestehende Drittverbindlichkeit werden getrennt belegt. Die Leistung der geschuldeten Drittzahlung wird dafür nicht vorausgesetzt."
+          ]
+        },
+        {
+          "id": "bgb.257.2.security-instead-of-release-before-maturity",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Verbindlichkeit noch nicht fällig, so kann ihm der Ersatzpflichtige, statt ihn zu befreien, Sicherheit leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Maturity.notYet",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.SecurityAssessment.atTime",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.CollateralTarget.id",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Collateral.wasGiven",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Collateral.currentlyCovers",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ReleaseCase.mayGiveSecurity",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ReleaseCase.actualSecurity",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.ReleaseCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.collateralMustCoverTheExactLiabilityWhileTheStatutoryChoiceApplies"
+          ],
+          "caseIds": [
+            "rr-release-deposited-security",
+            "rr-release-maturity-boundary",
+            "rr-release-collateral-too-early",
+            "rr-release-collateral-another-debt",
+            "rr-release-due-date-open"
+          ],
+          "premises": [
+            "Bis zur Fälligkeit kann der Ersatzpflichtige die für genau diese Schuld angemessene Sicherheit leisten. Die Befugnis und ihr tatsächlich wirksamer Vollzug sind selbständig. Belegter gegenwärtiger Fälligkeitseintritt beendet den geprüften zeitweisen Sicherheitsersatz.",
+            "Der Bargeldfall verwendet die konkret zugeordnete Berechnung der Sicherungsart und des ausreichenden Betrags nach §§ 232 ff. Alternativ ist eine externe rechtliche Bewertung der tatsächlich geleisteten Sicherheit verwendbar."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "258",
+      "xmlDocumentId": "BJNR001950896BJNE025102377",
+      "sha256": "b432dc832d3c1235351420a8c6cd04b536f1dfd839e520b8e75647fcf366b18b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.258.1.restore-after-removal-at-own-expense",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer berechtigt ist, von einer Sache, die er einem anderen herauszugeben hat, eine Einrichtung wegzunehmen, hat im Falle der Wegnahme die Sache auf seine Kosten in den vorigen Stand zu setzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalKey.bound",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalAct.tookPlace",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalAct.valid",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.removed",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.actualRemovalCreatesRestorationWhilePossessionTriggersPermission"
+          ],
+          "caseIds": [
+            "rr-restore-after-taking",
+            "rr-wrong-installation-taken",
+            "rr-permission-possessor"
+          ],
+          "premises": [
+            "Rechtlich erhebliche tatsächliche Wegnahme erfolgt im damals bestehenden Wegnahmesachverhalt. Der gegenwärtige Fortbestand des ausgeübten Wegnahmerechts wird für diese Herstellungsverpflichtung nicht vorausgesetzt."
+          ]
+        },
+        {
+          "id": "bgb.258.2.permission-after-acquisition-of-possession",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Erlangt der andere den Besitz der Sache, so ist er verpflichtet, die Wegnahme der Einrichtung zu gestatten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalGround.applies",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RecipientPossession.held",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.actualRemoval",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.permission",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.actualRemovalCreatesRestorationWhilePossessionTriggersPermission",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.onlyMatchingSecurityLiftsTheCurrentRemovalObjection"
+          ],
+          "caseIds": [
+            "rr-permission-possessor",
+            "rr-permission-no-possession",
+            "rr-permission-derived-from-997",
+            "rr-permission-wrong-997-time"
+          ],
+          "premises": [
+            "Ein Wegnahmerecht besteht aus eigenständigem Rechtsgrund für genau diese Einrichtung. § 997 kann es über eine zeit- und objektgleiche Lean-Akte herleiten. Besitzerlangung und aktuell ausstehende tatsächliche Wegnahme sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.258.2.refusal-until-security-for-removal-damage",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "er kann die Gestattung verweigern, bis ihm für den mit der Wegnahme verbundenen Schaden Sicherheit geleistet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Collateral.wasGiven",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Collateral.currentlyCovers",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.damage",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.secured",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.mayRefuse",
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.RemovalCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ReimbursementAndRemoval.Examples.onlyMatchingSecurityLiftsTheCurrentRemovalObjection"
+          ],
+          "caseIds": [
+            "rr-permission-possessor",
+            "rr-permission-damage-not-expected",
+            "rr-permission-with-adequate-security",
+            "rr-permission-security-another-beneficiary",
+            "rr-permission-damage-unclear"
+          ],
+          "premises": [
+            "Konkreter rechtlich erheblich mit der Wegnahme verknüpfter Schaden und tatsächlich geleistete, fortbestehend ausreichende Sicherheit sind unterschiedlich. Die Sicherheit gilt für dieselbe Einrichtung und diesen Schaden beim Herausgabeempfänger und Besitzer."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Das Paket kombiniert nur rechtlich demselben Fall und maßgeblichen Zeitraum zugeordnete Anschlüsse.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Der bytegleiche Direktabruf ist im Hauptquellenmanifest nachgewiesen. Vollständige historische Einzelgeltung der Anschlussvorschriften ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "249",
+          "xmlDocumentId": "BJNR001950896BJNE024203301",
+          "sha256": "9dc72563f56431a7b3c1d3baf8876691975ffe6f18594c3a8382a919a93c6cca",
+          "pinpoint": "Abs. 1: Selbständig vorausgesetzte Schadensersatzpflicht",
+          "usedBy": [
+            "bgb.255.1.compensation-against-assignment-of-third-party-claims"
+          ]
+        },
+        {
+          "paragraph": "398",
+          "xmlDocumentId": "BJNR001950896BJNE039102377",
+          "sha256": "9d1d8b738238a712e6dd7c7e5d2384377ee4e3808f0137171247bfcdda2e8c7e",
+          "pinpoint": "Sätze 1 und 2: Abtretungsvertrag und Gläubigerwechsel",
+          "usedBy": [
+            "bgb.255.1.compensation-against-assignment-of-third-party-claims"
+          ]
+        },
+        {
+          "paragraph": "399",
+          "xmlDocumentId": "BJNR001950896BJNE039202377",
+          "sha256": "9cab4b4d85ba026e288ae68615a11963c6c237517aaa35b12d5567592f67d48e",
+          "pinpoint": "Ausschluss der Abtretung bei Inhaltsänderung oder Vereinbarung",
+          "usedBy": [
+            "bgb.255.1.compensation-against-assignment-of-third-party-claims"
+          ]
+        },
+        {
+          "paragraph": "400",
+          "xmlDocumentId": "BJNR001950896BJNE039302377",
+          "sha256": "b83709ee65dce36a6f368519e13eec57b0483e378efe06f8006ae609b47b4897",
+          "pinpoint": "Von der Pfändung ausgeschlossene Forderungen",
+          "usedBy": [
+            "bgb.255.1.compensation-against-assignment-of-third-party-claims"
+          ]
+        },
+        {
+          "paragraph": "246",
+          "xmlDocumentId": "BJNR001950896BJNE023902377",
+          "sha256": "fcd93f8af8e592abf88659037e0e83ba4e4f8c09438da5b9c0a3363ef8041b10",
+          "pinpoint": "Subsidiärer Jahreszinssatz",
+          "usedBy": [
+            "bgb.256.1.interest-from-money-expenditure",
+            "bgb.256.1.interest-on-replacement-value",
+            "bgb.256.2.no-interest-while-use-or-fruits-retained-without-compensation"
+          ]
+        },
+        {
+          "paragraph": "232",
+          "xmlDocumentId": "BJNR001950896BJNE022503377",
+          "sha256": "557b57537d7db0a2fb9b9b7526c50c8ee0c13a0316cf6ca97ca5be47765e5f87",
+          "pinpoint": "Abs. 1: Bargeldhinterlegung und weitere gesetzliche Sicherheiten",
+          "usedBy": [
+            "bgb.257.1.release-from-purpose-related-liability",
+            "bgb.257.2.security-instead-of-release-before-maturity",
+            "bgb.258.1.restore-after-removal-at-own-expense",
+            "bgb.258.2.permission-after-acquisition-of-possession",
+            "bgb.258.2.refusal-until-security-for-removal-damage"
+          ]
+        },
+        {
+          "paragraph": "539",
+          "xmlDocumentId": "BJNR001950896BJNE053302377",
+          "sha256": "0bb245b7ad412450efe591597447ddc8d9b1a721867b40186ca51d4cd65e189d",
+          "pinpoint": "Abs. 2: Eigenständiges Wegnahmerecht des Mieters als mögliche externe Rechtsprämisse",
+          "usedBy": [
+            "bgb.258.1.restore-after-removal-at-own-expense",
+            "bgb.258.2.permission-after-acquisition-of-possession",
+            "bgb.258.2.refusal-until-security-for-removal-damage"
+          ]
+        },
+        {
+          "paragraph": "997",
+          "xmlDocumentId": "BJNR001950896BJNE102902377",
+          "sha256": "90a8c4d70131c91d65de439ff90be0d7279b5a03d2c8645b019ea3918235c113",
+          "pinpoint": "Abs. 1 und 2: Eigenständiges Abtrennungsrecht und ausdrückliche Anwendung von § 258",
+          "usedBy": [
+            "bgb.258.1.restore-after-removal-at-own-expense",
+            "bgb.258.2.permission-after-acquisition-of-possession",
+            "bgb.258.2.refusal-until-security-for-removal-damage"
+          ]
+        }
+      ]
+    }
+  ]
+}
