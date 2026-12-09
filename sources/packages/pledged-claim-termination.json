@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "id": "pledged-claim-termination",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PledgedClaimTermination",
+  "limits": [
+    "Die tatsächliche Abgabe, der rechtlich erhebliche Zugang und der für die geprüfte Kündigung rechtlich maßgebliche Bezugspunkt bleiben getrennt. Pfandreife beruht auf der genau zugeordneten Sicherungsforderung. Die Kündigung selbst betrifft die verpfändete Forderung.",
+    "Zur Kündigung erforderliche Rechtsbefugnis, Nutzungsziehungsrecht, rechtzeitige Zustimmung und übrige Voraussetzungen werden als ausdrücklich zugeordnete Rechtsbefunde behandelt. Ein späterer Zugang oder eine spätere Änderung des Rechtsbestands ersetzt keinen früheren zeitlichen Befund.",
+    "Die Ausnahme durch § 1284 betrifft jeweils den festgestellten Regelungsumfang und erzeugt keine automatische Wirkung für andere Kündigungs-, Leistungs- oder Vollstreckungsvoraussetzungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1283",
+      "xmlDocumentId": "BJNR001950896BJNE130902377",
+      "sha256": "a279f9b8ee8f8163bbf895e86b79575266dd45c2cb39854dc12e78ab9c144901",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1283.1.1.creditors-termination-needs-consent-only-if-pledgee-may-take-benefits",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hängt die Fälligkeit der verpfändeten Forderung von einer Kündigung ab, so bedarf der Gläubiger zur Kündigung der Zustimmung des Pfandgläubigers nur, wenn dieser berechtigt ist, die Nutzungen zu ziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.TerminationContext.scope",
+            "GermanLegalLean.BGB.PledgedClaimTermination.creditorTerminationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.Examples.creditors_consent_depends_on_actual_benefits_right_and_termination_basis"
+          ],
+          "caseIds": [
+            "TC-1283-CREDITOR-NEEDS-CONSENT-FOR-USES-RIGHT",
+            "TC-1283-CREDITOR-MAY-TERMINATE-WITHOUT-CONSENT",
+            "TC-1283-PLEDGEES-USES-RIGHT-OPEN"
+          ],
+          "premises": [
+            "Kündigungsabhängigkeit der Fälligkeit der verpfändeten Forderung und Nutzungsbefugnis des Pfandgläubigers sind zugeordnet. Gegebenenfalls sind tatsächlich erklärte Zustimmung und ihre zeitliche rechtliche Wirkung für die konkrete Kündigung festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.1283.2.1.debtors-termination-needs-both-creditor-and-pledgee",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung des Schuldners ist nur wirksam, wenn sie dem Pfandgläubiger und dem Gläubiger erklärt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.TerminationContext.scope",
+            "GermanLegalLean.BGB.PledgedClaimTermination.debtorTerminationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.Examples.later_effective_receipt_uses_its_own_phase_and_only_needs_the_pledgee"
+          ],
+          "caseIds": [
+            "TC-1283-DEBTOR-NOTIFIES-BOTH-BEFORE-MATURITY",
+            "TC-1283-ONLY-PLEDGEE-RECEIPT-BEFORE-MATURITY"
+          ],
+          "premises": [
+            "Genau dieselbe Kündigung des Forderungsschuldners wird bei Forderungsgläubiger und Pfandgläubiger nachgewiesen. In der beiderseitigen Empfängerprüfung wird die Phase beim letzten relevanten Zugang bestätigt."
+          ]
+        },
+        {
+          "id": "bgb.1283.3.1.pledgee-may-terminate-after-section-1228-paragraph-2",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind die Voraussetzungen des § 1228 Abs. 2 eingetreten, so ist auch der Pfandgläubiger zur Kündigung berechtigt;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.pledgeeTerminationRule",
+            "GermanLegalLean.BGB.PledgedClaimTermination.TerminationContext.scope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.Examples.separate_pledgee_termination_power_requires_authority_at_declaration"
+          ],
+          "caseIds": [
+            "TC-1283-PLEDGEE-TERMINATES-AFTER-MATURITY",
+            "TC-1283-PLEDGEE-BEFORE-MATURITY-LACKS-POWER"
+          ],
+          "premises": [
+            "Die Voraussetzungen des § 1228 Absatz 2 werden für die gesicherte Forderung genau beim Erklären der Kündigung geprüft. Weitere Voraussetzungen der Kündigung werden gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1283.3.1.notice-to-pledgee-suffices-for-debtor-after-section-1228-paragraph-2",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für die Kündigung des Schuldners genügt die Erklärung gegenüber dem Pfandgläubiger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.debtorTerminationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.Examples.later_effective_receipt_uses_its_own_phase_and_only_needs_the_pledgee"
+          ],
+          "caseIds": [
+            "TC-1283-DECLARATION-EARLY-RECEIPT-LATE",
+            "TC-1283-STALE-RECEIPT-CANNOT-USE-LATER-PFANDREIFE"
+          ],
+          "premises": [
+            "Der Eintritt der Pfandreife vor dem rechtlich maßgeblichen Zugang bei genau diesem Pfandgläubiger ist festgestellt. Die abweichende Empfängerregel verdrängt das Erfordernis zweier Erklärungen in diesem konkret belegten Ausschnitt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1284",
+      "xmlDocumentId": "BJNR001950896BJNE131002377",
+      "sha256": "7e666782530a14c1c5d1107140fa6d79ba54e4e2e90ee3b63fa90742c46679c5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1284.1.cited-claim-pledge-rules-inapplicable-within-deviating-agreement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der §§ 1281 bis 1283 finden keine Anwendung, soweit der Pfandgläubiger und der Gläubiger ein anderes vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.AgreedDeviation.displaces",
+            "GermanLegalLean.BGB.PledgedClaimTermination.deviationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimTermination.Examples.contractual_deviation_requires_the_right_two_parties_and_exact_scope"
+          ],
+          "caseIds": [
+            "TC-1284-CONTRACT-REACHES-IDENTIFIED-STATUTORY-QUESTION",
+            "TC-1284-DEVIATION-SCOPE-OPEN",
+            "TC-1284-NUMERICAL-RANGE-LIMIT"
+          ],
+          "premises": [
+            "Pfandgläubiger und Forderungsgläubiger sind für dieselbe verpfändete Forderung und dieselbe Abrede bezeichnet. Die konkret benannte Regelungsfrage innerhalb von §§ 1281–1283 ist zeitlich und sachlich von der abweichenden Vereinbarung erfasst."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die maßgebliche Einzelfallfassung und sonstiges Übergangsrecht bleiben eigenständig zu beurteilen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang der konkreten Kündigung gegenüber jedem gesetzlich einschlägigen Empfänger als eigenständige rechtliche Eingabe.",
+          "usedBy": [
+            "bgb.1283.2.1.debtors-termination-needs-both-creditor-and-pledgee",
+            "bgb.1283.3.1.notice-to-pledgee-suffices-for-debtor-after-section-1228-paragraph-2"
+          ]
+        },
+        {
+          "paragraph": "182",
+          "xmlDocumentId": "BJNR001950896BJNE017402377",
+          "sha256": "54665d4b2edf17f0c9f263573dd0075cff334974020ace51329e1c32572361d8",
+          "pinpoint": "Zustimmung zur konkret bezeichneten Kündigung als eigenständiger Rechtsbefund.",
+          "usedBy": [
+            "bgb.1283.1.1.creditors-termination-needs-consent-only-if-pledgee-may-take-benefits"
+          ]
+        },
+        {
+          "paragraph": "184",
+          "xmlDocumentId": "BJNR001950896BJNE017603377",
+          "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+          "pinpoint": "Zeitliche Wirkung einer nachträglichen Zustimmung, soweit für die konkret geprüfte Kündigung rechtlich einschlägig.",
+          "usedBy": [
+            "bgb.1283.1.1.creditors-termination-needs-consent-only-if-pledgee-may-take-benefits"
+          ]
+        },
+        {
+          "paragraph": "1213",
+          "xmlDocumentId": "BJNR001950896BJNE125202377",
+          "sha256": "af5750eeaa71cef5a9682c6db2a80e6c74cdb97b7069b58ab85fd31572709e98",
+          "pinpoint": "Absatz 1. Rechtsgrundlage einer etwaigen Nutzungsbefugnis des Pfandgläubigers wird für dieses Pfandrecht gesondert geprüft.",
+          "usedBy": [
+            "bgb.1283.1.1.creditors-termination-needs-consent-only-if-pledgee-may-take-benefits"
+          ]
+        },
+        {
+          "paragraph": "1228",
+          "xmlDocumentId": "BJNR001950896BJNE126702377",
+          "sha256": "62791b22c62da200c2841599ec836b03cfcd7e0f2bf4df6df15a4aff72fb4d98",
+          "pinpoint": "Absatz 2. Vollständige oder teilweise Fälligkeit gerade der Sicherungsforderung, soweit erforderlich nach ihrer Geldumwandlung.",
+          "usedBy": [
+            "bgb.1283.3.1.pledgee-may-terminate-after-section-1228-paragraph-2",
+            "bgb.1283.3.1.notice-to-pledgee-suffices-for-debtor-after-section-1228-paragraph-2"
+          ]
+        },
+        {
+          "paragraph": "1273",
+          "xmlDocumentId": "BJNR001950896BJNE129902377",
+          "sha256": "781eb4771666d521585eacfe315134178046bdd48d448b22528fc70989ece782",
+          "pinpoint": "Absatz 2 Satz 2. Der Ausschluss des § 1213 Absatz 2 bleibt bei der Prüfung der Nutzungsbefugnis des Pfandgläubigers zu beachten.",
+          "usedBy": [
+            "bgb.1283.1.1.creditors-termination-needs-consent-only-if-pledgee-may-take-benefits"
+          ]
+        },
+        {
+          "paragraph": "1281",
+          "xmlDocumentId": "BJNR001950896BJNE130702377",
+          "sha256": "dc4709c96a31b2ced8676756e5f05c9907d7e173e5f351c3b38861182f536482",
+          "pinpoint": "Beispiel für einen ausdrücklich vom sachlichen Umfang der Abweichungsbefugnis erfassten Regelungsgegenstand.",
+          "usedBy": [
+            "bgb.1284.1.cited-claim-pledge-rules-inapplicable-within-deviating-agreement"
+          ]
+        },
+        {
+          "paragraph": "1282",
+          "xmlDocumentId": "BJNR001950896BJNE130802377",
+          "sha256": "e5a52fefa4ca34d6cb8968b036177abc6d5d0585ecd116d7e0d6dc9ef7fb912c",
+          "pinpoint": "Beispiel für einen ausdrücklich vom sachlichen Umfang der Abweichungsbefugnis erfassten Regelungsgegenstand.",
+          "usedBy": [
+            "bgb.1284.1.cited-claim-pledge-rules-inapplicable-within-deviating-agreement"
+          ]
+        }
+      ]
+    }
+  ]
+}
