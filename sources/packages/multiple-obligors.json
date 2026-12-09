@@ -1,0 +1,543 @@
+{
+  "schemaVersion": 1,
+  "id": "multiple-obligors",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MultipleObligors",
+  "limits": [
+    "§ 420 setzt eine rechtlich teilbare Leistung, eine vollständige Teilnehmerliste auf der maßgeblichen Seite und den geprüften Zweifelstatbestand voraus. Die Ausgabe berechnet für jede Person einen exakten rationalen Anteil.",
+    "§ 421 unterscheidet Entstehung der Gesamtschuld, Gläubigerwahl und verbleibende Leistung. Bei bezifferter Leistung setzt der Restbetrag eine vollständige Akte über unterschiedliche Tilgungsanteile in gleicher Einheit voraus. Für nicht bezifferbare Leistung kann ein genau zugeordneter Rechtsbefund zur ausstehenden Leistung verwendet werden. Widerspruch zu einer vollständig bewirkten Leistung bleibt sichtbar. Übersteigt der geklärte disjunkte Tilgungsumfang die festgestellte Gesamtschuld, meldet die Auswertung widersprüchliche Belege.",
+    "§ 422 hat eine eigene Gegenforderungsschnittstelle. Erfüllung, Leistung an Erfüllungs statt und Hinterlegung werden hinsichtlich ihres rechtlich und zeitlich festgestellten Tilgungserfolgs vorgegeben. Die Aufrechnungswirkung kann aus der in §§ 387–389 ausgeführten Regel ermittelt werden. Die Tilgungswirkung betrifft immer dieselbe Gesamtschuld.",
+    "§ 423 verwendet den geprüften Erlassvertrag und einen eigenständigen Nachweis zum gemeinsamen Aufhebungswillen. § 424 kann durch die ausgeführte allgemeine Prüfung des Annahmeverzugs oder denselben gesonderten Rechtsbefund gespeist werden. § 425 übernimmt den konkreten Eintritt und die rechtliche Einordnung des jeweiligen persönlichen Ereignisses einschließlich eines ausdrücklich geprüften abweichenden Wirkungsumfangs."
+  ],
+  "sections": [
+    {
+      "paragraph": "420",
+      "xmlDocumentId": "BJNR001950896BJNE041302377",
+      "sha256": "4356a7de040d1c2ed1637955010ecae344c06d10e1ae716a51155f7dead93b28",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.420.1.equal-debtor-shares-of-divisible-performance-in-doubt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Schulden mehrere eine teilbare Leistung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.SeveralShares.scope",
+            "GermanLegalLean.BGB.MultipleObligors.SeveralShares.share",
+            "GermanLegalLean.BGB.MultipleObligors.SeveralShares.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.uncertaintyRuleGivesEqualSharesOnlyForDivisiblePerformanceAndTheIdentifiedRoster"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-gleiche-schuldneranteile",
+            "mehrere-schuldner-teilbarkeit-widerlegt",
+            "mehrere-schuldner-roster-offen"
+          ],
+          "premises": [
+            "Teilbarkeit, Vollständigkeit des Schuldnerkreises und Anwendung der Zweifelsregel sind für diese Verbindlichkeit festgestellt. Der zurechenbare Anteil ist 1 geteilt durch die Zahl der Festgestellten."
+          ]
+        },
+        {
+          "id": "bgb.420.1.equal-creditor-shares-of-divisible-performance-in-doubt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "oder haben mehrere eine teilbare Leistung zu fordern, so ist im Zweifel jeder Schuldner nur zu einem gleichen Anteil verpflichtet, jeder Gläubiger nur zu einem gleichen Anteil berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.Side.source",
+            "GermanLegalLean.BGB.MultipleObligors.SeveralShares.scope",
+            "GermanLegalLean.BGB.MultipleObligors.SeveralShares.share",
+            "GermanLegalLean.BGB.MultipleObligors.SeveralShares.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.uncertaintyRuleGivesEqualSharesOnlyForDivisiblePerformanceAndTheIdentifiedRoster"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-gleiche-glaeubigeranteile"
+          ],
+          "premises": [
+            "Teilbarkeit, Vollständigkeit des Gläubigerkreises und der Zweifel über eine davon abweichende Anteilszuordnung sind gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "421",
+      "xmlDocumentId": "BJNR001950896BJNE041402377",
+      "sha256": "21b03dc217b731bf39d83717f2164ccc0ab7946b022657e5958670b14d75c29a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.421.1.whole-performance-from-each-obligor-once",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Schulden mehrere eine Leistung in der Weise, dass jeder die ganze Leistung zu bewirken verpflichtet, der Gläubiger aber die Leistung nur einmal zu fordern berechtigt ist (Gesamtschuldner)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.JointDebt.scope",
+            "GermanLegalLean.BGB.MultipleObligors.JointDebt.member",
+            "GermanLegalLean.BGB.MultipleObligors.Dossier.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.aSingleCommonDebtRemainsOnlyInTheProvedOutstandingExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-teilzahlung-rest-und-schuldnerwahl",
+            "mehrere-schuldner-zwei-teilzahlungen-decken-ganze-leistung"
+          ],
+          "premises": [
+            "Dieselbe Verpflichtung umfasst die volle identifizierte Leistung jedes Mitglieds. Der gemeinsame Bezug auf einmalige Leistung ist als Rechtsbefund erfasst."
+          ]
+        },
+        {
+          "id": "bgb.421.1.creditor-may-choose-full-or-partial-demand",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "so kann der Gläubiger die Leistung nach seinem Belieben von jedem der Schuldner ganz oder zu einem Teil fordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.JointDebt.member",
+            "GermanLegalLean.BGB.MultipleObligors.Dossier.demand",
+            "GermanLegalLean.BGB.MultipleObligors.Dossier.findings",
+            "GermanLegalLean.BGB.MultipleObligors.Extent.checked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.aSingleCommonDebtRemainsOnlyInTheProvedOutstandingExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-teilzahlung-rest-und-schuldnerwahl",
+            "mehrere-schuldner-verlangen-uebersteigt-rest",
+            "mehrere-schuldner-nicht-bezifferbare-leistung-steht-aus"
+          ],
+          "premises": [
+            "Der ausgewählte Beteiligte gehört zur Gesamtschuld. Der Umfang seines Verlangens betrifft die verbleibende Leistung. Ein bezifferter Teil überschreitet den belegten Rest nicht."
+          ]
+        },
+        {
+          "id": "bgb.421.2.all-debtors-remain-obliged-until-whole-performance",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Bis zur Bewirkung der ganzen Leistung bleiben sämtliche Schuldner verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.Dossier.extinguishedByWholeEvent",
+            "GermanLegalLean.BGB.MultipleObligors.Dossier.outstanding",
+            "GermanLegalLean.BGB.MultipleObligors.Dossier.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.anUnquantifiedOutstandingPerformanceCanBeProvedWithoutInventingAnAmount"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-zwei-teilzahlungen-decken-ganze-leistung",
+            "mehrere-schuldner-ausstehender-rest-mangels-vollstaendigkeit-offen",
+            "mehrere-schuldner-nicht-bezifferbare-leistung-steht-aus",
+            "mehrere-schuldner-vorgaben-zur-gesamttilgung-widersprechen-sich",
+            "mehrere-schuldner-bezifferte-tilgung-uebersteigt-gesamtschuld"
+          ],
+          "premises": [
+            "Tilgung und Rest werden entweder anhand der vollständig erfassten bewirkten Leistung oder durch einen auf dieselbe Verbindlichkeit, ihre Leistung und den Bewertungszeitpunkt bezogenen Rechtsbefund festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "422",
+      "xmlDocumentId": "BJNR001950896BJNE041502377",
+      "sha256": "629eeb6741cc6cff48269c043e8cdc8845083321a1da86b6d26cfc41d6c3f016",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.422.1.1.satisfaction-by-one-debtor-affects-all",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Erfüllung durch einen Gesamtschuldner wirkt auch für die übrigen Schuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.qualified",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.forOther"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.eachKindOfSatisfactionCanAffectOtherDebtorsWithinItsOwnExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-teilzahlung-rest-und-schuldnerwahl",
+            "mehrere-schuldner-vollstaendige-leistung-durch-einen"
+          ],
+          "premises": [
+            "Die Erfüllung ist mit richtigem Beteiligtenkreis, Umfang, tatsächlichem Vollzug und Eintritt der Wirkung geprüft."
+          ]
+        },
+        {
+          "id": "bgb.422.1.2.effect-of-performance-in-lieu",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Das Gleiche gilt von der Leistung an Erfüllungs statt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.SatisfactionKind.source",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.qualified",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.forOther"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.eachKindOfSatisfactionCanAffectOtherDebtorsWithinItsOwnExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-hingabe-an-erfuellungs-statt"
+          ],
+          "premises": [
+            "Annahme der konkret bewirkten Alternativleistung an Erfüllungs statt und ihr Umfang sind als Rechtsbefund der individuellen Leistung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.422.1.2.effect-of-deposit",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "der Hinterlegung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.SatisfactionKind.source",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.qualified",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.forOther"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.eachKindOfSatisfactionCanAffectOtherDebtorsWithinItsOwnExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-hinterlegung-befreit-mitschuldner"
+          ],
+          "premises": [
+            "Die Hinterlegung erfüllt die Voraussetzungen der Befreiung gegenüber dem gemeinsamen Gläubiger. Das umfasst den maßgeblichen Ausschluss der Rücknahme nach § 378."
+          ]
+        },
+        {
+          "id": "bgb.422.1.2.effect-of-set-off",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "und der Aufrechnung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.ofSetOff",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.qualified",
+            "GermanLegalLean.BGB.MultipleObligors.Satisfaction.forOther"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.eachKindOfSatisfactionCanAffectOtherDebtorsWithinItsOwnExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-aufrechnung-zugeordneter-rueckbezogener-teilumfang"
+          ],
+          "premises": [
+            "Die geprüfte Aufrechnung erfasst den konkreten Passivanspruch und gibt Deckungsumfang und rückbezogenen Wirkungsbeginn bei getrennter Ereigniszeit weiter."
+          ]
+        },
+        {
+          "id": "bgb.422.2.1.other-debtor-may-not-use-counterclaim",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Eine Forderung, die einem Gesamtschuldner zusteht, kann nicht von den übrigen Schuldnern aufgerechnet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.Counterclaim.forbidden",
+            "GermanLegalLean.BGB.MultipleObligors.Counterclaim.finding",
+            "GermanLegalLean.BGB.MultipleObligors.JointDebt.member"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.eachKindOfSatisfactionCanAffectOtherDebtorsWithinItsOwnExtent"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-gegenforderung-gehoert-allein-mitschuldner"
+          ],
+          "premises": [
+            "Die geltend gemachte Gegenforderung steht gerade einem anderen Gesamtschuldner zu. Die Inhaberschaft und ihr Umfang sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "423",
+      "xmlDocumentId": "BJNR001950896BJNE041602377",
+      "sha256": "b72512da48fa80a2268e54046e4ac43fcd1dd2608a6965290c7db95a742563bc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.423.1.joint-effect-requires-contractual-intent-to-release-entire-obligation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ein zwischen dem Gläubiger und einem Gesamtschuldner vereinbarter Erlass wirkt auch für die übrigen Schuldner, wenn die Vertragschließenden das ganze Schuldverhältnis aufheben wollten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.JointRelease.allDebtorsDischarged",
+            "GermanLegalLean.BGB.MultipleObligors.JointRelease.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.releaseAndCreditorDefaultSpreadOnlyOnTheSourcedLegalBasis"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-erlass-mit-gesamtaufhebungswillen",
+            "mehrere-schuldner-erlass-ohne-beleg-gesamtaufhebungswille"
+          ],
+          "premises": [
+            "Eine wirksame Erlassvereinbarung zwischen den zugeordneten Beteiligten und der gemeinsame Wille zur vollständigen Aufhebung dieses Schuldverhältnisses sind getrennt nachgewiesen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "424",
+      "xmlDocumentId": "BJNR001950896BJNE041702377",
+      "sha256": "5f59e17b059342335d233f6ab440d7cac6bddb82d180441e4f13365dd59b54af",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.424.1.creditor-default-affects-all-joint-debtors",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Verzug des Gläubigers gegenüber einem Gesamtschuldner wirkt auch für die übrigen Schuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.JointCreditorDefault.applies",
+            "GermanLegalLean.BGB.MultipleObligors.JointCreditorDefault.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.releaseAndCreditorDefaultSpreadOnlyOnTheSourcedLegalBasis"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-annahmeverzug-gegenueber-einem-schuldner",
+            "mehrere-schuldner-annahmeverzug-anderer-anspruch"
+          ],
+          "premises": [
+            "Der Annahmeverzug desselben Gläubigers betrifft genau diese Leistung gegenüber einem der Gesamtschuldner und ist zum selben Zeitpunkt belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "425",
+      "xmlDocumentId": "BJNR001950896BJNE041802377",
+      "sha256": "7a503dd2e83183855c378062c343a4f13b567f1a5070d4713fc5c8234c51fad0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.425.1.1.other-events-affect-only-debtor-involved",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Andere als die in den §§ 422 bis 424 bezeichneten Tatsachen wirken, soweit sich nicht aus dem Schuldverhältnis ein anderes ergibt, nur für und gegen den Gesamtschuldner, in dessen Person sie eintreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.scope",
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.onlyPerson",
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.theIndividualDefaultAndTheSpecificLegalDepartureRemainSeparate"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-persoenliche-umstaende-bei-gesamtschuld",
+            "mehrere-schuldner-sonstige-tatsache-mit-offener-reichweite",
+            "mehrere-schuldner-abweichung-aus-konkreter-verbindlichkeit"
+          ],
+          "premises": [
+            "Das Ereignis ist genau der Verbindlichkeit und der Person zugeordnet. Bei unbenannten Ereignissen wird die Ausnahmegruppe §§ 422–424 gesondert ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.425.1.1.different-effect-established-by-the-obligation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "soweit sich nicht aus dem Schuldverhältnis ein anderes ergibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.onlyPerson",
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.theIndividualDefaultAndTheSpecificLegalDepartureRemainSeparate"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-abweichung-aus-konkreter-verbindlichkeit",
+            "mehrere-schuldner-sonstige-tatsache-mit-offener-reichweite"
+          ],
+          "premises": [
+            "Ein abweichender rechtlicher Wirkungsumfang und seine Grundlage in der bezeichneten Verbindlichkeit sind fallbezogen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.425.2.1.specified-personal-events",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Dies gilt insbesondere von der Kündigung, dem Verzug, dem Verschulden, von der Unmöglichkeit der Leistung in der Person eines Gesamtschuldners, von der Verjährung, deren Neubeginn, Hemmung und Ablaufhemmung, von der Vereinigung der Forderung mit der Schuld und von dem rechtskräftigen Urteil.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEventKind.description",
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.scope",
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.onlyPerson",
+            "GermanLegalLean.BGB.MultipleObligors.PersonalEvent.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MultipleObligors.Examples.theIndividualDefaultAndTheSpecificLegalDepartureRemainSeparate"
+          ],
+          "caseIds": [
+            "mehrere-schuldner-persoenliche-umstaende-bei-gesamtschuld",
+            "mehrere-schuldner-abweichung-aus-konkreter-verbindlichkeit"
+          ],
+          "premises": [
+            "Kündigung, Schuldnerverzug, Verschulden, persönliche Unmöglichkeit, Verjährung samt Neubeginn, Hemmung und Ablaufhemmung, Konfusion und rechtskräftiges Urteil sind getrennte Eingabeformen, deren jeweilige rechtliche Voraussetzungen gesondert beurteilt werden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Erfüllung der bezeichneten Gesamtschuld im konkret geprüften Leistungsumfang.",
+          "usedBy": [
+            "bgb.422.1.1.satisfaction-by-one-debtor-affects-all"
+          ],
+          "excerpts": [
+            "(1) Das Schuldverhältnis erlischt, wenn die geschuldete Leistung an den Gläubiger bewirkt wird.(2) Wird an einen Dritten zum Zwecke der Erfüllung geleistet, so findet die Vorschrift des § 185 Anwendung."
+          ]
+        },
+        {
+          "paragraph": "364",
+          "xmlDocumentId": "BJNR001950896BJNE035702377",
+          "sha256": "c6ec91e049139a1955c5bbd221a2512f4c5af9aef282b87cf1bc6231945bced4",
+          "pinpoint": "Rechtlich einschlägige Annahme einer tatsächlich anderen Leistung an Erfüllungs statt.",
+          "usedBy": [
+            "bgb.422.1.2.effect-of-performance-in-lieu"
+          ],
+          "excerpts": [
+            "(1) Das Schuldverhältnis erlischt, wenn der Gläubiger eine andere als die geschuldete Leistung an Erfüllungs statt annimmt.(2) Übernimmt der Schuldner zum Zwecke der Befriedigung des Gläubigers diesem gegenüber eine neue Verbindlichkeit, so ist im Zweifel nicht anzunehmen, dass er die Verbindlichkeit an Erfüllungs statt übernimmt."
+          ]
+        },
+        {
+          "paragraph": "378",
+          "xmlDocumentId": "BJNR001950896BJNE037102377",
+          "sha256": "c507ca652c1d8cb5b6281997cd7eb691c921c0c26ded4da621ed83661fcacedf",
+          "pinpoint": "Befreiungswirkung der Hinterlegung bei Ausschluss der Rücknahme.",
+          "usedBy": [
+            "bgb.422.1.2.effect-of-deposit"
+          ],
+          "excerpts": [
+            "Ist die Rücknahme der hinterlegten Sache ausgeschlossen, so wird der Schuldner durch die Hinterlegung von seiner Verbindlichkeit in gleicher Weise befreit, wie wenn er zur Zeit der Hinterlegung an den Gläubiger geleistet hätte."
+          ]
+        },
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Gegenseitigkeit der Forderungen für die Aufrechnung mit einer eigenen Forderung.",
+          "usedBy": [
+            "bgb.422.1.2.effect-of-set-off",
+            "bgb.422.2.1.other-debtor-may-not-use-counterclaim"
+          ],
+          "excerpts": [
+            "Schulden zwei Personen einander Leistungen, die ihrem Gegenstand nach gleichartig sind, so kann jeder Teil seine Forderung gegen die Forderung des anderen Teils aufrechnen, sobald er die ihm gebührende Leistung fordern und die ihm obliegende Leistung bewirken kann."
+          ]
+        },
+        {
+          "paragraph": "388",
+          "xmlDocumentId": "BJNR001950896BJNE038102377",
+          "sha256": "0515f9da5697c7a55defb89ea0e9be70210488d28f55d70b6d02497531780910",
+          "pinpoint": "Wirksame Aufrechnungserklärung im zugeordneten Verfahren.",
+          "usedBy": [
+            "bgb.422.1.2.effect-of-set-off"
+          ],
+          "excerpts": [
+            "Die Aufrechnung erfolgt durch Erklärung gegenüber dem anderen Teil. Die Erklärung ist unwirksam, wenn sie unter einer Bedingung oder einer Zeitbestimmung abgegeben wird."
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Deckungsumfang und zeitlich zurückbezogenes Erlöschen nach tatsächlich erklärter Aufrechnung.",
+          "usedBy": [
+            "bgb.422.1.2.effect-of-set-off"
+          ],
+          "excerpts": [
+            "Die Aufrechnung bewirkt, dass die Forderungen, soweit sie sich decken, als in dem Zeitpunkt erloschen gelten, in welchem sie zur Aufrechnung geeignet einander gegenübergetreten sind."
+          ]
+        },
+        {
+          "paragraph": "397",
+          "xmlDocumentId": "BJNR001950896BJNE039002377",
+          "sha256": "9991765b25ad19de48bb667d9d8e538c7277f1cede288f999ebbd122526ace03",
+          "pinpoint": "Wirksamer Erlassvertrag im Verhältnis der daran beteiligten Personen.",
+          "usedBy": [
+            "bgb.423.1.joint-effect-requires-contractual-intent-to-release-entire-obligation"
+          ],
+          "excerpts": [
+            "(1) Das Schuldverhältnis erlischt, wenn der Gläubiger dem Schuldner durch Vertrag die Schuld erlässt.(2) Das Gleiche gilt, wenn der Gläubiger durch Vertrag mit dem Schuldner anerkennt, dass das Schuldverhältnis nicht bestehe."
+          ]
+        },
+        {
+          "paragraph": "293",
+          "xmlDocumentId": "BJNR001950896BJNE028602377",
+          "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+          "pinpoint": "Belegter Annahmeverzug in der Gläubigerstellung für genau diese Leistung.",
+          "usedBy": [
+            "bgb.424.1.creditor-default-affects-all-joint-debtors"
+          ],
+          "excerpts": [
+            "Der Gläubiger kommt in Verzug, wenn er die ihm angebotene Leistung nicht annimmt."
+          ]
+        }
+      ]
+    }
+  ]
+}

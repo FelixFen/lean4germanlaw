@@ -72,6 +72,10 @@ import GermanLegalLean.Statutes.BGB.ClaimReleaseAndAssignment
 import GermanLegalLean.Statutes.BGB.AssignmentConsequences
 import GermanLegalLean.Statutes.BGB.AssignmentDebtorProtection
 import GermanLegalLean.Statutes.BGB.AssignmentNoticeAndCertificate
+import GermanLegalLean.Statutes.BGB.AssignmentSpecialApplications
+import GermanLegalLean.Statutes.BGB.DebtAssumption
+import GermanLegalLean.Statutes.BGB.DebtAssumptionEffects
+import GermanLegalLean.Statutes.BGB.MultipleObligors
 import GermanLegalLean.Statutes.BGB.CreditorDefault
 import GermanLegalLean.Statutes.BGB.CreditorDefaultEffects
 import GermanLegalLean.Statutes.BGB.DebtorDefaultEffects
@@ -179,6 +183,7 @@ import GermanLegalLean.Statutes.BGB.MortgageSpecialFormsAndGroundCharge
 import GermanLegalLean.Statutes.BGB.GroundChargeEffects
 import GermanLegalLean.Statutes.BGB.RentCharges
 import GermanLegalLean.Statutes.BGB.MovablePledges
+import GermanLegalLean.Statutes.BGB.PledgeIncidentsAndCare
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -209,6 +214,7 @@ import GermanLegalLean.Statutes.BGB.ConsumerLoanScope
 import GermanLegalLean.Statutes.BGB.ConsumerLoanPrecontractInformation
 import GermanLegalLean.Statutes.BGB.ConsumerLoanFormAndContent
 import GermanLegalLean.Statutes.BGB.ConsumerLoanTying
+import GermanLegalLean.Statutes.BGB.ConsumerLoanSubsequentInformation
 import GermanLegalLean.Statutes.BGB.PurchasePriceReductionAndWarranties
 import GermanLegalLean.Statutes.BGB.PurchaseSupplierRecourse
 import GermanLegalLean.Statutes.BGB.PurchaseOnApproval
@@ -256,7 +262,7 @@ def packages : List Package := [
   PerformanceDetermination.package, ReciprocalDefences.package, PerformanceRescission.package, DigitalProductScope.package,
   DigitalProductConformity.package, DigitalProductDefectRemedies.package, DigitalProductSettlement.package,
   DigitalProductChanges.package, DigitalProductRecourse.package, ThirdPartyBeneficiary.package, EarnestAndContractualPenalty.package,
-  RescissionEffects.package, RescissionExercise.package, PerformanceAndSubstitution.package, PaymentAllocation.package, PaymentReceipts.package, PerformanceDeposit.package, PerformanceDepositEffects.package, SelfHelpSale.package, SetOff.package, SetOffRestrictions.package, SetOffAllocation.package, ClaimReleaseAndAssignment.package, AssignmentConsequences.package, AssignmentDebtorProtection.package, AssignmentNoticeAndCertificate.package,
+  RescissionEffects.package, RescissionExercise.package, PerformanceAndSubstitution.package, PaymentAllocation.package, PaymentReceipts.package, PerformanceDeposit.package, PerformanceDepositEffects.package, SelfHelpSale.package, SetOff.package, SetOffRestrictions.package, SetOffAllocation.package, ClaimReleaseAndAssignment.package, AssignmentConsequences.package, AssignmentDebtorProtection.package, AssignmentNoticeAndCertificate.package, AssignmentSpecialApplications.package, DebtAssumption.package, DebtAssumptionEffects.package, MultipleObligors.package,
   DebtorDefaultEffects.package, CreditorDefault.package, CreditorDefaultEffects.package,
   PurchaseObligationsAndLegalDefects.package, PurchaseProductConformity.package, PurchaseRiskAndCosts.package,
   PurchaseDefectRemediesAndLimitation.package, PurchaseCureAndDeadlines.package, PurchaseTitleRetention.package,
@@ -264,7 +270,7 @@ def packages : List Package := [
   PurchaseOnApproval.package, RepurchaseRights.package, ContractualPreemption.package, ConsumerGoodsDelivery.package, ConsumerGoodsDigitalElements.package,
   { ConsumerPurchaseLimitation.package with
     cases := ConsumerPurchaseLimitation.package.cases ++ ConsumerPurchaseLimitationFromDigital.Examples.cases },
-  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, ConsumerRepairEntitlement.package, ConsumerRepairDuties.package, Exchange.package, HolidayRightsContracts.package, HolidayConsumerInformation.package, HolidayContractFormAndLanguage.package, HolidayWithdrawalAndPayments.package, LoanObligations.package, LoanOrdinaryTermination.package, LoanExtraordinaryTermination.package, ConsumerLoanScope.package, ConsumerLoanPrecontractInformation.package, ConsumerLoanFormAndContent.package, ConsumerLoanTying.package,
+  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, ConsumerRepairEntitlement.package, ConsumerRepairDuties.package, Exchange.package, HolidayRightsContracts.package, HolidayConsumerInformation.package, HolidayContractFormAndLanguage.package, HolidayWithdrawalAndPayments.package, LoanObligations.package, LoanOrdinaryTermination.package, LoanExtraordinaryTermination.package, ConsumerLoanScope.package, ConsumerLoanPrecontractInformation.package, ConsumerLoanFormAndContent.package, ConsumerLoanTying.package, ConsumerLoanSubsequentInformation.package,
   Possession.package,
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
@@ -278,7 +284,7 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
-  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,

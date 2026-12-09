@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "id": "debt-assumption",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.DebtAssumption",
+  "limits": [
+    "Das Paket behandelt nur den rechtlich zugeordneten Austausch eines Schuldners für eine bestehende Verbindlichkeit und die konkrete Vertragspartnerkonstellation. Schuldbeitritt und andere Sicherungen sind nicht gleichgesetzt. Vertragszustand und tatsächliche Leistung sind unabhängige Fragen.",
+    "Je Fassung wird eine einschlägige Mitteilung und pro Entscheidungstyp ein ausgewählter Verfahrensbeleg betrachtet. Die weitere Akte muss für eine negative Feststellung rechtlich vollständig sein. Bei gleicher rechtlicher Zeitmarke wird nicht allein nach der Reihenfolge von Programmpfaden entschieden.",
+    "§ 416 prüft die Hypothek an genau diesem Grundstück, den Eigentumseintrag, eine rechtlich zugeordnete textförmige und belehrte Mitteilung des Verkäufers und die tatsächliche Entscheidung. Die Sechsmonatsfrist nutzt gegebenenfalls das Kalendermodul. Die Zweckannahme für § 193 wird bezeugt. Ein fehlender oder streitiger maßgeblicher Empfang bleibt offen.",
+    "§ 184-Rückwirkung betrifft den rechtlich bezeugten Wirkungsbeginn und nicht die Ereignisgeschichte. Unklare Ausnahmen, spätere Bedingungen und weitere Folgen bis einschließlich § 418 sind eigenständig. Die Pflicht zur Benachrichtigung nach § 416 Abs. 3 weist keinen tatsächlichen Zugang dieser später geschuldeten Mitteilung aus."
+  ],
+  "sections": [
+    {
+      "paragraph": "414",
+      "xmlDocumentId": "BJNR001950896BJNE040702377",
+      "sha256": "309ce5fcb78ff9429dc7637391f800728f27165ebbbd0313fdc4c0d408026d06",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.414.1.contract-with-creditor-substitutes-debtor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Schuld kann von einem Dritten durch Vertrag mit dem Gläubiger in der Weise übernommen werden, dass der Dritte an die Stelle des bisherigen Schuldners tritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Assumption.common",
+            "GermanLegalLean.BGB.DebtAssumption.Assumption.direct",
+            "GermanLegalLean.BGB.DebtAssumption.Assumption.directResult",
+            "GermanLegalLean.BGB.DebtAssumption.Assumption.directRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.creditorContractAndDebtorContractHaveDifferentLegalTriggers"
+          ],
+          "caseIds": [
+            "das-creditor-contract",
+            "das-creditor-contract-not-debtor-substitution"
+          ],
+          "premises": [
+            "Die konkrete Verbindlichkeit besteht und der Vertrag ist für den genau bezeichneten Wechsel des Schuldners rechtlich wirksam. Gläubiger und neuer Schuldner sind tatsächlich Vertragsparteien."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "415",
+      "xmlDocumentId": "BJNR001950896BJNE040802377",
+      "sha256": "c9069f07661d749835fe69e0841cdf36ca63bbb0be9a5fc3adfa6154432882c5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.415.1.1.effect-depends-on-creditor-approval",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Schuldübernahme von dem Dritten mit dem Schuldner vereinbart, so hängt ihre Wirksamkeit von der Genehmigung des Gläubigers ab.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Assumption.betweenDebtors",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.pending",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.approved",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.substitution",
+            "GermanLegalLean.BGB.DebtAssumption.EffectStart.when",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.creditorContractAndDebtorContractHaveDifferentLegalTriggers",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.actualApprovalUsesTheCorrectPriorNoticeAndKeepsRetroactivityDistinct",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.substitutionRequiresSupportedApproval"
+          ],
+          "caseIds": [
+            "das-pending-between-debtors",
+            "das-approval-after-notice",
+            "das-approval-effect-time-open"
+          ],
+          "premises": [
+            "Die konkrete Vertragspartnerzuordnung und das übrige Bestehen des Vertrags sind rechtlich festgestellt. Der Zugriff auf eine tatsächlich zugegangene Genehmigung und ein nach § 184 zurückbezogener rechtlicher Wirkungsbeginn bleiben getrennt."
+          ]
+        },
+        {
+          "id": "bgb.415.1.2.debtor-or-assumer-must-notify-creditor-before-approval",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Genehmigung kann erst erfolgen, wenn der Schuldner oder der Dritte dem Gläubiger die Schuldübernahme mitgeteilt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Notification.bound",
+            "GermanLegalLean.BGB.DebtAssumption.Notification.ordinary",
+            "GermanLegalLean.BGB.DebtAssumption.Notification.beforeApproval",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.notified",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.approvalCandidate",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.actualApprovalUsesTheCorrectPriorNoticeAndKeepsRetroactivityDistinct"
+          ],
+          "caseIds": [
+            "das-approval-after-notice",
+            "das-approval-before-notice",
+            "das-notice-by-incoming-debtor",
+            "das-notice-by-unrelated-party"
+          ],
+          "premises": [
+            "Die wirksame Mitteilung zur ausgewählten Vertragsfassung erreicht den Gläubiger vor der Genehmigung. Bisheriger Schuldner und Übernehmer bilden selbständige Senderalternativen."
+          ]
+        },
+        {
+          "id": "bgb.415.1.3.parties-can-amend-or-cancel-before-approval",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Bis zur Genehmigung können die Parteien den Vertrag ändern oder aufheben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Revision.before",
+            "GermanLegalLean.BGB.DebtAssumption.Docket.stillOperative",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.pending",
+            "GermanLegalLean.BGB.DebtAssumption.Land.pending",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.actualApprovalUsesTheCorrectPriorNoticeAndKeepsRetroactivityDistinct",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.receiptOrderOfActualContraryResponsesIsEvidenceAndNotArticleOrder"
+          ],
+          "caseIds": [
+            "das-pending-between-debtors",
+            "das-old-version-revised-before-approval",
+            "das-same-time-order-unknown"
+          ],
+          "premises": [
+            "Änderungsbefugnis und tatsächlich vorangegangene wirksame Änderung oder Aufhebung derselben Fassung werden unterschieden. Eine neue Fassung benötigt eigene Zuordnung von Mitteilungen und Genehmigungen."
+          ]
+        },
+        {
+          "id": "bgb.415.2.1.refusal-treats-assumption-as-not-effected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Genehmigung verweigert, so gilt die Schuldübernahme als nicht erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Decision.common",
+            "GermanLegalLean.BGB.DebtAssumption.Decision.toEitherDebtor",
+            "GermanLegalLean.BGB.DebtAssumption.EarlierDecisionAtTick.before",
+            "GermanLegalLean.BGB.DebtAssumption.Docket.prefer",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.refused",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.declaredRefusalInternalDutyAndDeadlineAreSeparate",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.receiptOrderOfActualContraryResponsesIsEvidenceAndNotArticleOrder"
+          ],
+          "caseIds": [
+            "das-actual-refusal",
+            "das-same-time-order-unknown"
+          ],
+          "premises": [
+            "Rechtlich erheblicher Zugang der Verweigerung zur maßgeblichen Fassung ist belegt. Bei mehreren tatsächlich dokumentierten Entscheidungen zählt ihre geprüfte zeitliche Reihenfolge."
+          ]
+        },
+        {
+          "id": "bgb.415.2.2.relevant-demand-sets-exclusive-approval-limit",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fordert der Schuldner oder der Dritte den Gläubiger unter Bestimmung einer Frist zur Erklärung über die Genehmigung auf, so kann die Genehmigung nur bis zum Ablauf der Frist erklärt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.TimeDemand.relevant",
+            "GermanLegalLean.BGB.DebtAssumption.TimeDemand.boundary",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.outsideDemandBefore",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.demandEffective",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.declaredRefusalInternalDutyAndDeadlineAreSeparate"
+          ],
+          "caseIds": [
+            "das-deadline-and-silence",
+            "das-late-approval",
+            "das-last-timely-ordinary-approval"
+          ],
+          "premises": [
+            "Eine wirksame Aufforderung für genau diese Fassung erreicht die zuständige Person. Der erste Zeitpunkt nach der vom Auffordernden wirksam gesetzten Frist ist bezeugt. Das Paket berechnet diese frei gewählte Frist nicht."
+          ]
+        },
+        {
+          "id": "bgb.415.2.2.no-timely-approval-counts-as-refusal",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wird sie nicht erklärt, so gilt sie als verweigert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.silenceCountsAsRefusal",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.noApprovalByDeadline",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.declaredRefusalInternalDutyAndDeadlineAreSeparate"
+          ],
+          "caseIds": [
+            "das-deadline-and-silence",
+            "das-late-approval",
+            "das-need-approval-record"
+          ],
+          "premises": [
+            "Die noch maßgebliche Vertragsfassung trifft auf belegten Fristablauf ohne rechtzeitig wirksam zugegangene Genehmigung. Eine bereits feststehende ausdrückliche Verweigerung und eine Verweigerung durch bloßen Fristablauf werden im möglichen exakten Zeitpfad getrennt berichtet."
+          ]
+        },
+        {
+          "id": "bgb.415.3.1.interim-duty-to-satisfy-creditor-in-doubt",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Solange nicht der Gläubiger die Genehmigung erteilt hat, ist im Zweifel der Übernehmer dem Schuldner gegenüber verpflichtet, den Gläubiger rechtzeitig zu befriedigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.pending",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.internalDuty",
+            "GermanLegalLean.BGB.DebtAssumption.Land.internalDuty",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.declaredRefusalInternalDutyAndDeadlineAreSeparate"
+          ],
+          "caseIds": [
+            "das-pending-between-debtors"
+          ],
+          "premises": [
+            "Interne Pflicht gegenüber dem bisherigen Schuldner, tatsächliche Befriedigung des Gläubigers und eine Schuldnersubstitution werden getrennt. Der konkrete Zweifelsfall und der Fortbestand der internen Rechtsbeziehung werden bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.415.3.2.same-internal-duty-after-refusal",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn der Gläubiger die Genehmigung verweigert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.refused",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.noApprovalByDeadline",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.internalDuty",
+            "GermanLegalLean.BGB.DebtAssumption.Land.internalDuty",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.rules",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.declaredRefusalInternalDutyAndDeadlineAreSeparate"
+          ],
+          "caseIds": [
+            "das-actual-refusal",
+            "das-deadline-and-silence",
+            "das-timely-refusal-to-seller"
+          ],
+          "premises": [
+            "Die bezeugte interne Befriedigungspflicht des Übernehmers wird auch bei ausdrücklicher oder fingierter Verweigerung geprüft. Eine tatsächliche Befriedigung wird nicht aus der Pflicht abgeleitet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "416",
+      "xmlDocumentId": "BJNR001950896BJNE040903125",
+      "sha256": "db7c870f35431b1938cb97f8e1e0b76be95f26d6202b26f555d54e81d5c1e402",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.416.1.1.mortgage-assumption-has-to-be-reported-by-seller",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Übernimmt der Erwerber eines Grundstücks durch Vertrag mit dem Veräußerer eine Schuld des Veräußerers, für die eine Hypothek an dem Grundstück besteht, so kann der Gläubiger die Schuldübernahme nur genehmigen, wenn der Veräußerer sie ihm mitteilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.SecuredLand.applies",
+            "GermanLegalLean.BGB.DebtAssumption.Land.noticeFor",
+            "GermanLegalLean.BGB.DebtAssumption.Land.notified",
+            "GermanLegalLean.BGB.DebtAssumption.Land.approvalCandidate",
+            "GermanLegalLean.BGB.DebtAssumption.Land.timelyForLimit",
+            "GermanLegalLean.BGB.DebtAssumption.Land.approved",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.mortgageNeedsMatchingSecurityTitleTextAndWarnings",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.exactSellerRefusalAndActualApprovalChangeHowTheMortgageIsResolved",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.firstReceiptProvesTimelinessIndependentlyOfTheUnknownCalendarEnd",
+            "GermanLegalLean.BGB.DebtAssumption.Land.substitutionRequiresSupportedActualOrDeemedApproval"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-actual-land-approval",
+            "das-approval-at-first-notice-with-calendar-open",
+            "das-buyer-cannot-send-notice",
+            "das-no-hypothec"
+          ],
+          "premises": [
+            "Käufer, Verkäufer, Grundstück, konkrete Schuld und gesetzlich erfasste Hypothek sind rechtlich zugeordnet. Die dafür beachtliche Mitteilung stammt nachweislich vom Veräußerer. Bei rechtlich geklärter gemeinsamer Zeitmarke des ersten Zugangs und der späteren ausdrücklichen Genehmigung steht deren Rechtzeitigkeit unabhängig vom genauen Kalendertag der Sechsmonatsgrenze fest."
+          ]
+        },
+        {
+          "id": "bgb.416.1.2.six-months-after-receipt-counts-as-approval",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind seit dem Empfang der Mitteilung sechs Monate verstrichen, so gilt die Genehmigung als erteilt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.MonthsBoundary.forNotice",
+            "GermanLegalLean.BGB.DebtAssumption.Land.fictionLimit",
+            "GermanLegalLean.BGB.DebtAssumption.Land.fiction",
+            "GermanLegalLean.BGB.DebtAssumption.Land.approvedByLimit",
+            "GermanLegalLean.BGB.DebtAssumption.Land.substitution",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.exactSellerRefusalAndActualApprovalChangeHowTheMortgageIsResolved",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.sixMonthCalendarBoundaryUsesMonthEndClipping",
+            "GermanLegalLean.BGB.DebtAssumption.Land.substitutionRequiresSupportedActualOrDeemedApproval"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-deadline-belongs-to-another-notice",
+            "das-calendar-clips-to-leap-february-and-expires",
+            "das-calendar-last-day-still-running",
+            "das-effective-notice-but-unknown-actual-approval",
+            "das-actual-approval-before-refusal-attempt"
+          ],
+          "premises": [
+            "Fristanker ist der erste rechtlich wirksame Empfang genau dieser Veräußerermitteilung. Das Kalenderverfahren rechnet sechs Monate mit Ereignistag, richterlich oder gesetzlich abweichend belegtem Fristende als Alternative und ausdrücklich gewähltem Fristzweck. Die Fiktion als exakter Wirkungsweg ist von der spätestens am Fristablauf feststehenden Genehmigung zu unterscheiden. Eine bereits rechtzeitig tatsächlich erteilte Genehmigung trägt diesen späteren Status auch bei einem nachrangigen Verweigerungsversuch."
+          ]
+        },
+        {
+          "id": "bgb.416.1.2.refusal-to-seller-prevents-deemed-approval",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn nicht der Gläubiger sie dem Veräußerer gegenüber vorher verweigert hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Land.refusalCandidate",
+            "GermanLegalLean.BGB.DebtAssumption.Land.refusalTimely",
+            "GermanLegalLean.BGB.DebtAssumption.Land.refused",
+            "GermanLegalLean.BGB.DebtAssumption.Land.fiction",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.exactSellerRefusalAndActualApprovalChangeHowTheMortgageIsResolved"
+          ],
+          "caseIds": [
+            "das-timely-refusal-to-seller",
+            "das-refusal-addressed-to-buyer",
+            "das-refusal-too-late"
+          ],
+          "premises": [
+            "Die wirksame Verweigerung muss nach der zugeordneten Prüfung dem Veräußerer vor dem ersten Zeitpunkt nach dem gesetzlichen Fristablauf zugehen. Andere Adressaten oder spätere Erklärungen begründen diese Ausnahme nicht."
+          ]
+        },
+        {
+          "id": "bgb.416.1.2.displaces-415-2-sentence-2",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die Vorschrift des § 415 Abs. 2 Satz 2 findet keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.SecuredLand.applies",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.base",
+            "GermanLegalLean.BGB.DebtAssumption.Ordinary.outsideDemandBefore",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.creditorContractAndDebtorContractHaveDifferentLegalTriggers",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.exactSellerRefusalAndActualApprovalChangeHowTheMortgageIsResolved"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-actual-land-approval"
+          ],
+          "premises": [
+            "Maßgeblich ist in diesem Sonderfall die gesetzliche Sechsmonatsgrenze. Ein von Beteiligten gesetzter Fristpunkt wird von der Grundstücksfall-Auswertung nicht übernommen."
+          ]
+        },
+        {
+          "id": "bgb.416.2.1.notify-after-title-registration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Mitteilung des Veräußerers kann erst erfolgen, wenn der Erwerber als Eigentümer im Grundbuch eingetragen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.TitleEntry.applies",
+            "GermanLegalLean.BGB.DebtAssumption.LandNotification.registration",
+            "GermanLegalLean.BGB.DebtAssumption.Land.registration",
+            "GermanLegalLean.BGB.DebtAssumption.Land.noticeFor",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.mortgageNeedsMatchingSecurityTitleTextAndWarnings"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-title-too-late",
+            "das-title-for-different-parcel"
+          ],
+          "premises": [
+            "Eine tatsächliche, rechtlich einschlägige Eigentümereintragung des Erwerbers für gerade dieses Grundstück muss beim Zugang der konkreten Mitteilung wirksam sein. Die Reihenfolge bei gleicher Zeitmarke ist bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.416.2.2.notice-in-text-form",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie muss in Textform geschehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.LandNotification.form",
+            "GermanLegalLean.BGB.DebtAssumption.Land.noticeFor",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.mortgageNeedsMatchingSecurityTitleTextAndWarnings"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-text-form-open"
+          ],
+          "premises": [
+            "Das einzelne tatsächlich wirksame Mitteilungsdokument trägt eine eigene prüfbare §-126b-Eingabe mit Lesbarkeit, Benennung, tatsächlicher Erklärung auf dem Datenträger, persönlicher Zuordnung, Aufbewahrung und unveränderter Wiedergabe."
+          ]
+        },
+        {
+          "id": "bgb.416.2.2.notice-must-warn-of-substitution-and-six-month-refusal",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "und den Hinweis enthalten, dass der Übernehmer an die Stelle des bisherigen Schuldners tritt, wenn nicht der Gläubiger die Verweigerung innerhalb der sechs Monate erklärt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.LandNotification.warning",
+            "GermanLegalLean.BGB.DebtAssumption.Land.noticeFor",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.mortgageNeedsMatchingSecurityTitleTextAndWarnings"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-incomplete-warning"
+          ],
+          "premises": [
+            "Beide Aussagebestandteile sind unabhängig als Inhalte des zugeordneten Mitteilungsdokuments bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.416.3.1.seller-must-report-on-buyers-demand",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Veräußerer hat auf Verlangen des Erwerbers dem Gläubiger die Schuldübernahme mitzuteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.TitleEntry.applies",
+            "GermanLegalLean.BGB.DebtAssumption.Land.buyerEntitledToReport",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.buyersRequestAndNotificationOfTheResolvedDecisionAreIndependentDuties"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-buyer-demand-missing"
+          ],
+          "premises": [
+            "Rechtlich zugegangenes Verlangen desselben Erwerbers betrifft genau diese Übernahme. Geprüft wird die Pflicht im bereits zur rechtlich wirksamen Mitteilung geeigneten Zustand nach Eigentümereintragung. Die tatsächliche Erfüllung dieser Pflicht wird aus dem Verlangen nicht abgeleitet."
+          ]
+        },
+        {
+          "id": "bgb.416.3.2.seller-must-inform-buyer-of-determined-decision",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sobald die Erteilung oder Verweigerung der Genehmigung feststeht, hat der Veräußerer den Erwerber zu benachrichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtAssumption.Land.approvedByLimit",
+            "GermanLegalLean.BGB.DebtAssumption.Land.mustInformBuyerOfDecision",
+            "GermanLegalLean.BGB.DebtAssumption.Land.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DebtAssumption.Examples.buyersRequestAndNotificationOfTheResolvedDecisionAreIndependentDuties",
+            "GermanLegalLean.BGB.DebtAssumption.Examples.exactSellerRefusalAndActualApprovalChangeHowTheMortgageIsResolved"
+          ],
+          "caseIds": [
+            "das-deemed-land-approval",
+            "das-timely-refusal-to-seller",
+            "das-buyer-demand-missing"
+          ],
+          "premises": [
+            "Die tatsächliche Entscheidung oder die gesetzlich hinreichend feststehende Genehmigung ist dem konkreten Erwerb rechtlich zugeordnet. Das frühere Mitteilungsverlangen an den Veräußerer ist von dieser eigenständigen Pflicht verschieden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten Normenstand mit rechtlich bezeugten maßgeblichen Zeitpunkten des konkreten Aufnahmesachverhalts.",
+      "promulgationEvidence": "Verkündungsnachweise für die gepinnte Sammlung stehen im Hauptquellenmanifest.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Textform einer einzelnen Mitteilung und dauerhafter Datenträger.",
+          "usedBy": [
+            "bgb.416.2.2.notice-in-text-form"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Wirksamer Zugang und zeitliche Zuordnung von Erklärungen und Mitteilungen.",
+          "usedBy": [
+            "bgb.415.1.1.effect-depends-on-creditor-approval",
+            "bgb.415.1.2.debtor-or-assumer-must-notify-creditor-before-approval",
+            "bgb.416.1.1.mortgage-assumption-has-to-be-reported-by-seller",
+            "bgb.416.1.2.refusal-to-seller-prevents-deemed-approval"
+          ]
+        },
+        {
+          "paragraph": "182",
+          "xmlDocumentId": "BJNR001950896BJNE017402377",
+          "sha256": "54665d4b2edf17f0c9f263573dd0075cff334974020ace51329e1c32572361d8",
+          "pinpoint": "Abs. 1: Erklärung der Zustimmung gegenüber dem einen oder anderen Teil mit besonderer Regel für die Verweigerung nach § 416.",
+          "usedBy": [
+            "bgb.415.1.1.effect-depends-on-creditor-approval",
+            "bgb.416.1.1.mortgage-assumption-has-to-be-reported-by-seller",
+            "bgb.416.1.2.refusal-to-seller-prevents-deemed-approval"
+          ]
+        },
+        {
+          "paragraph": "184",
+          "xmlDocumentId": "BJNR001950896BJNE017603377",
+          "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+          "pinpoint": "Abs. 1: Rechtlicher Rückbezug bei Anwendbarkeit ohne rechtlich bezeugte Abweichung. Wirksame spätere Entscheidung bleibt als Ereignis erhalten.",
+          "usedBy": [
+            "bgb.415.1.1.effect-depends-on-creditor-approval",
+            "bgb.416.1.2.six-months-after-receipt-counts-as-approval"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Geltung der gesetzlichen Regeln über Fristen.",
+          "usedBy": [
+            "bgb.416.1.2.six-months-after-receipt-counts-as-approval"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1: Fristknüpfung an das Empfangsereignis.",
+          "usedBy": [
+            "bgb.416.1.2.six-months-after-receipt-counts-as-approval"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 und 3: Ablauf der Monatsfrist und fehlender entsprechender Monatstag.",
+          "usedBy": [
+            "bgb.416.1.2.six-months-after-receipt-counts-as-approval"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Anknüpfung und mögliche Werktagsverschiebung bei rechtlich als Frist für eine bestimmte Tätigkeit eingeordnetem Zweck.",
+          "usedBy": [
+            "bgb.416.1.2.six-months-after-receipt-counts-as-approval",
+            "bgb.416.1.2.refusal-to-seller-prevents-deemed-approval"
+          ]
+        },
+        {
+          "paragraph": "873",
+          "xmlDocumentId": "BJNR001950896BJNE090203129",
+          "sha256": "e1929bc84905494b55372776498bddf5914c5c31f6118d3d3b111afde03f199a",
+          "pinpoint": "Abs. 1: Rechtsänderung im Grundbuch und konkret beurteilte Eigentumsumschreibung.",
+          "usedBy": [
+            "bgb.416.2.1.notify-after-title-registration"
+          ]
+        },
+        {
+          "paragraph": "1113",
+          "xmlDocumentId": "BJNR001950896BJNE115002377",
+          "sha256": "cd24bcd857c234370b6d52738b86693e66e769cb0c372f8a428b3fa4152e14b6",
+          "pinpoint": "Hypothek für die bezeichnete Forderung.",
+          "usedBy": [
+            "bgb.416.1.1.mortgage-assumption-has-to-be-reported-by-seller"
+          ]
+        }
+      ]
+    }
+  ]
+}

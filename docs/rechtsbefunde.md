@@ -19,3 +19,15 @@ Eine zweite Frage betrifft den Hersteller. Nach §§ 479a und 479b BGB kann ihn 
 Die beiden Verkündungen belegen den Wechsel des Bezugsdatums und die Eingrenzung des BGB-Verweises. Welche Fassung für ein Reparaturverlangen oder einen Streit aus dem Zeitraum **23. Juli bis 27. Oktober 2026** im Einzelfall anzuwenden ist und welche Auswirkungen die spätere Änderung darauf hat, bleibt in der Fallauswertung offen. Bei der Waschmaschine aus dem Beispiel kommt es unter anderem auf das Kaufdatum, den Zeitpunkt des Verlangens und den jeweils geprüften Anspruch an. [Quellenakte und Modellgrenzen](../sources/packages/consumer-repair-entitlement.json) · [Lean-Auswertung und Zeitbeispiele](../GermanLegalLean/Statutes/BGB/ConsumerRepairEntitlement.lean)
 
 *Quellenstand dieses Eintrags am 9. Dezember 2026. Abgeglichen mit beiden amtlichen Verkündungen und dem gespeicherten konsolidierten Gesetzestext.*
+
+## Krankenhauspflicht bei ärztlichen Zwangsmaßnahmen
+
+Eine ärztliche Behandlung gegen den natürlichen Willen einer betreuten Person setzt enge gesetzliche Voraussetzungen und eine Genehmigung des Betreuungsgerichts voraus. Der gepinnte § 1832 BGB verlangt außerdem einen stationären Krankenhausaufenthalt. Das Bundesverfassungsgericht erklärte diese ausnahmslose Krankenhausvorgabe am **26. November 2024** für einen eng umgrenzten Fall für unvereinbar mit dem Grundrecht auf körperliche Unversehrtheit. [§ 1832 BGB](https://www.gesetze-im-internet.de/bgb/__1832.html) · [Amtlich veröffentlichte Entscheidungsformel, 1 BvL 1/24](../sources/originals/bgbl-2024-i-416/regelungstext.pdf)
+
+### Warum der Ort der Behandlung eine Rolle spielt
+
+Angenommen, eine betreute Person lebt bereits in einer Pflegeeinrichtung. Bei einer Verbringung ins Krankenhaus drohen ihr mit einiger Wahrscheinlichkeit erhebliche körperliche Beeinträchtigungen. Die Pflegeeinrichtung kann die konkret benötigte Behandlung und Nachversorgung voraussichtlich fast auf Krankenhausniveau leisten. Kann sie die drohenden Beeinträchtigungen erheblich verringern oder vermeiden, ohne andere vergleichbar schwere Gefahren für die körperliche Unversehrtheit oder andere Grundrechte zu verursachen, liegt darin die vom Gericht beschriebene Konstellation. Ob diese Voraussetzungen vorliegen, hängt von der betroffenen Person, der konkreten Behandlung und der Ausstattung der Einrichtung ab. [Tenor Nr. 1](../sources/originals/bgbl-2024-i-416/regelungstext.pdf)
+
+### Welche Regel bis zur Neuregelung gilt
+
+Das Gericht ordnete die Weitergeltung der bisherigen Vorschrift bis zum **Inkrafttreten einer Neuregelung** an. Dem Gesetzgeber setzte es dafür eine Frist bis zum **31. Dezember 2026**. Der gespeicherte BGB-Wortlaut enthält die Krankenhausvorgabe und einen Hinweis auf das Urteil. Welche Fassung in einem konkreten Fall gilt, hängt vom Inkrafttreten der Neuregelung und vom maßgeblichen Zeitpunkt ab. [Tenor Nr. 2 und 3](../sources/originals/bgbl-2024-i-416/regelungstext.pdf) · [§ 1832 BGB einschließlich Fußnote](https://www.gesetze-im-internet.de/bgb/__1832.html)

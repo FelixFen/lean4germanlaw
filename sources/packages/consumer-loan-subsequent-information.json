@@ -1,0 +1,818 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-subsequent-information",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanSubsequentInformation",
+  "limits": [
+    "BGBl. 2026 I Nr. 139 S. 5, Art. 1 Nr. 13 ändert § 493 Abs. 7. Art. 2 Nr. 4 Buchstabe p auf S. 17 ändert Art. 247 § 15 Abs. 1 und Abs. 2 Satz 4. Art. 16 Abs. 1 und Art. 229 § 71 EGBGB trennen Gesetzesbeginn und Altverhältnisse. Nur der konkret qualifizierte und in der Übergangsregel benannte Zinsmitteilungspfad nach § 493 Abs. 3 ist für den unbefristeten Altkredit abgebildet.",
+    "Die rechtlich bestimmten letzten Zeitmarken der beiden Dreimonatsfristen nach Abs. 1 und 2 sind getrennte deklarierte Eingaben. Ob und wie ein besonderer Kalender- oder Zugangsfall diesen Termin verändert, wird nicht aus einem pauschalen Tagesabstand gefolgert. Der tatsächliche Empfang wird auf Rechtzeitigkeit am belegten Termin geprüft.",
+    "Für § 493 Abs. 3 werden der Regelweg und die Ausnahmen des Art. 247 § 15 gesondert beurteilt, im Regelweg mit der ausführbaren Medienprüfung aus § 492 Abs. 5. Die übernommenen Feststellungen zu den Vertragsbedingungen, zur Referenzzinseinsicht und zum Versteigerungsverfahren sind eigene Belege. Eine Gesamtwirksamkeit der Zinsanpassung ist damit nicht entschieden.",
+    "Der Wechselkursvergleich verwendet exakt dasselbe Restkapital oder dieselben regelmäßigen Raten unter beiden bezeugten Kursen in der einschlägigen Währung. Es gibt keine automatische Fremdwährungserkennung oder Kurserfassung. Erstwarnung gilt über 20 Prozent, eine bereits ausgelöste Folgepflicht bleibt bei Gleichheit bestehen. Wiederholungszeitpunkt und Vollständigkeit des Zwischenverlaufs sind besondere Fallbelege. Der analoge Warnweg begründet kein eigenes Umwandlungsrecht. Die Mitteilung muss die konkret festgestellte Umwandlungsrechtslage richtig wiedergeben.",
+    "Vorzeitige Rückzahlung, deren geschuldeter Betrag und mögliche Vorfälligkeitsentschädigung folgen als fallgebundene Belege aus gesonderter Rechtsprüfung. Die Mitteilung einer Absicht erfüllt das Darlehen nicht. Auflagen, Dauer und Erfüllung der Informationspflicht sind getrennte Fragen.",
+    "§ 493 Abs. 6 wird als Erstreckung einer bestimmten fortbestehenden Pflicht in den Absätzen 1 bis 5 modelliert. Rechtswirksame Abtretung und Reichweite der Abrede über das Auftreten des ursprünglichen Darlehensgebers sind eigenständige Prämissen.",
+    "Die Vorabinformation bei Vertragsänderungen setzt weder eine rechtlich wirksame Änderung noch eine erteilte Zustimmung voraus. Ablauf und Wirksamkeit der Änderung werden aus der Information nicht hergeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "493",
+      "xmlDocumentId": "BJNR001950896BJNE048706360",
+      "sha256": "d3c476d21fe3c6dbadee3fd695d8bd3949bd479d8ef213df8beffe2102892b81",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.493.1.1.inform-about-willingness-before-end-of-fixed-rate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unterrichtet der Darlehensgeber den Darlehensnehmer spätestens drei Monate vor Ende der Sollzinsbindung darüber, ob er zu einer neuen Sollzinsbindungsabrede bereit ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.LegalEndpoint.knownTime",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.RenewalBasis.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ThreeMonthAdvance.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.renewalInformationRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.renewalInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.rolloverAndContinuationUseDifferentEndpointsAndCurrentContents"
+          ],
+          "caseIds": [
+            "VN-SOLLZINSBINDUNG-ENDET-VOR-RUECKZAHLUNG",
+            "VN-SOLLZINS-MITTEILUNG-ERST-AM-FOLGETAG",
+            "VN-SOLLZINSGRENZE-KALENDARISCH-OFFEN",
+            "VN-ANSCHLUSSMITTEILUNGEN-VOR-DEM-DARLEHENSABSCHLUSS"
+          ],
+          "premises": [
+            "Tatsächlich gebundener Sollzins, Ende der Bindung vor der konkret bestimmten Rückzahlungszeit. Gesetzlich letzte Zeitmarke und tatsächlicher Zugang, jeweils auf das konkrete Ende und einen beim oder nach dem zugehörigen Vertragsschluss liegenden Empfang bezogen."
+          ]
+        },
+        {
+          "id": "bgb.493.1.2.include-rate-available-at-notice",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "muss die Unterrichtung den zum Zeitpunkt der Unterrichtung vom Darlehensgeber angebotenen Sollzinssatz enthalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.NegotiationReply.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.offeredRateRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.rolloverAndContinuationUseDifferentEndpointsAndCurrentContents"
+          ],
+          "caseIds": [
+            "VN-SOLLZINSBINDUNG-ENDET-VOR-RUECKZAHLUNG",
+            "VN-ANSCHLUSSMITTEILUNGEN-VOR-DEM-DARLEHENSABSCHLUSS"
+          ],
+          "premises": [
+            "Tatsächlich erklärte Bereitschaft zur neuen Sollzinsbindung verlangt Angabe des zum tatsächlichen Unterrichtungstermin angebotenen, demselben Vorgang zugeordneten Sollzinssatzes."
+          ]
+        },
+        {
+          "id": "bgb.493.2.1.inform-before-loan-ends",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber unterrichtet den Darlehensnehmer spätestens drei Monate vor Beendigung eines Verbraucherdarlehensvertrags darüber, ob er zur Fortführung des Darlehensverhältnisses bereit ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.LegalEndpoint.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ThreeMonthAdvance.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.continuationInformationRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.continuationInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.rolloverAndContinuationUseDifferentEndpointsAndCurrentContents"
+          ],
+          "caseIds": [
+            "VN-FORTFUEHRUNG-AKTUELLE-PFLICHTANGABEN",
+            "VN-ANSCHLUSSMITTEILUNGEN-VOR-DEM-DARLEHENSABSCHLUSS"
+          ],
+          "premises": [
+            "Rechtliches Ende des konkreten Darlehensverhältnisses und dafür einschlägige letzte gesetzliche Zeitmarke. Art und Inhalt der Anschlussbereitschaft bleiben gesonderte Merkmale."
+          ]
+        },
+        {
+          "id": "bgb.493.2.2.current-required-precontract-information",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "muss die Unterrichtung die zum Zeitpunkt der Unterrichtung gültigen Pflichtangaben gemäß § 491a Abs. 1 enthalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.NegotiationReply.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.continuationDetailsRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.rolloverAndContinuationUseDifferentEndpointsAndCurrentContents"
+          ],
+          "caseIds": [
+            "VN-FORTFUEHRUNG-AKTUELLE-PFLICHTANGABEN",
+            "VN-FORTFUEHRUNG-PFLICHTANGABEN-OFFEN",
+            "VN-ANSCHLUSSMITTEILUNGEN-VOR-DEM-DARLEHENSABSCHLUSS"
+          ],
+          "premises": [
+            "Erklärte Fortführungsbereitschaft. Die nach § 491a Abs. 1 und Art. 247 EGBGB gerade zum Zeitpunkt dieser gesonderten Fortführungsinformation gesetzlich einschlägigen Vertragsangaben sind bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird erst wirksam, nachdem der Darlehensgeber den Darlehensnehmer über die Einzelheiten unterrichtet hat, die sich aus Artikel 247 § 15 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche ergeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.RateAdjustment.scope",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.AdjustmentNotice.rule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.adjustmentAfterNoticeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ordinaryRateAdjustmentAndBothArticleFifteenDerogationsUseSeparateFacts"
+          ],
+          "caseIds": [
+            "VN-ZINSANPASSUNG-NACH-VOLLSTAENDIGER-MITTEILUNG",
+            "VN-ZINSANPASSUNG-OHNE-ERKLAERTE-NEUE-FAELLIGKEIT",
+            "VN-UNBEFRISTETER-ALTVERTRAG-SOLLZINSMITTEILUNG"
+          ],
+          "premises": [
+            "Tatsächlich veränderlicher Sollzinstatbestand, rechtzeitige Unterrichtung davor und die jeweils einschlägigen Art.-247-Angaben. § 492 Abs. 5 prüft das Medium. Der Sonderfall eines unbefristeten Allgemein-Verbraucherdarlehens bindet Art. 229 § 71 Abs. 2."
+          ]
+        },
+        {
+          "id": "bgb.493.3.2.reference-rate-and-auction-derogations",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Abweichende Vereinbarungen über die Wirksamkeit sind im Rahmen des Artikels 247 § 15 Absatz 2 und 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.PublicReferenceAccess.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ReferenceDeviation.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.AuctionDeviation.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.referenceAdjustmentExceptionRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.auctionAdjustmentExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ordinaryRateAdjustmentAndBothArticleFifteenDerogationsUseSeparateFacts"
+          ],
+          "caseIds": [
+            "VN-REFERENZZINS-VERTRAGLICH-ABWEICHENDE-WIRKUNG",
+            "VN-REFERENZZINS-IN-APP-NICHT-EINSEHBAR",
+            "VN-KAPITALMARKTVERSTEIGERUNG-VORHER-ANGEKUENDIGT"
+          ],
+          "premises": [
+            "Referenzzinsänderung mit vereinbartem anderem Wirksamkeitszeitpunkt, Vertragspflicht regelmäßiger Angaben und allen einschlägigen Einsichtskanälen, oder Immobiliardarlehen mit vorher nicht anders ankündigbarer Kapitalmarktversteigerung und vorherigem Hinweis."
+          ]
+        },
+        {
+          "id": "bgb.493.4.1.warn-promptly-above-twenty-percent",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in der Landeswährung des Darlehensnehmers um mehr als 20 Prozent gegenüber dem Wert steigt, der bei Zugrundelegung des Wechselkurses bei Vertragsabschluss gegeben wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ForeignCurrencyLoan.scope",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeValuation.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeValuation.compareTwenty",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeValuation.threshold",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.immediateExchangeInformationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.initialExchangeCrossingAndRecurrenceTreatEqualityDifferently"
+          ],
+          "caseIds": [
+            "VN-FREMDWAEHRUNG-UEBER-ZWANZIG-PROZENT",
+            "VN-FREMDWAEHRUNG-EXAKT-ZWANZIG-NOCH-KEINE-ERSTWARNUNG"
+          ],
+          "premises": [
+            "Rechtliche Einordnung nach § 503. Vergleich derselben Restschuld oder regelmäßigen Raten in der einschlägigen Währung anhand des Kurses bei Vertragsschluss und des jetzigen Kurses. Der rechnerische Ersttrigger ist strikt größer als 20 Prozent."
+          ]
+        },
+        {
+          "id": "bgb.493.4.2.1.durable-medium",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "ist auf einem dauerhaften Datenträger zu übermitteln,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeNotice.details",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.exchangeNoticeGivenRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.repeatedExchangeNoticeGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.initialExchangeCrossingAndRecurrenceTreatEqualityDifferently"
+          ],
+          "caseIds": [
+            "VN-FREMDWAEHRUNG-UEBER-ZWANZIG-PROZENT",
+            "VN-WIEDERHOLUNG-BEI-EXAKT-ZWANZIG"
+          ],
+          "premises": [
+            "Tatsächlich zum Darlehensnehmer übermittelte und genau der Wechselkursbewertung zugeordnete Information auf dauerhaftem Datenträger."
+          ]
+        },
+        {
+          "id": "bgb.493.4.2.2.describe-change-in-outstanding-balance",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "hat die Angabe über die Veränderung des Restbetrags in der Landeswährung des Darlehensnehmers zu enthalten,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeNotice.details",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.exchangeNoticeGivenRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.repeatedExchangeNoticeGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.initialExchangeCrossingAndRecurrenceTreatEqualityDifferently"
+          ],
+          "caseIds": [
+            "VN-FREMDWAEHRUNG-UEBER-ZWANZIG-PROZENT",
+            "VN-WIEDERHOLUNG-BEI-EXAKT-ZWANZIG"
+          ],
+          "premises": [
+            "Die individuell zugeordnete Mitteilung enthält die rechtlich und rechnerisch bezeugte Restbetragsveränderung in der maßgeblichen Währung."
+          ]
+        },
+        {
+          "id": "bgb.493.4.2.3.explain-conversion-and-other-relevant-options",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "hat den Hinweis auf die Möglichkeit einer Währungsumstellung aufgrund des § 503 und die hierfür geltenden Bedingungen und gegebenenfalls die Erläuterung weiterer Möglichkeiten zur Begrenzung des Wechselkursrisikos zu enthalten und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeNotice.conversionDisclosure",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeNotice.details",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.exchangeNoticeGivenRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.repeatedExchangeNoticeGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.initialExchangeCrossingAndRecurrenceTreatEqualityDifferently",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.analogousCurrencyWarningDoesNotImplyASection503Right"
+          ],
+          "caseIds": [
+            "VN-FREMDWAEHRUNG-UEBER-ZWANZIG-PROZENT",
+            "VN-WIEDERHOLUNG-BEI-EXAKT-ZWANZIG",
+            "VN-ANALOGE-WARNPFLICHT-OHNE-RECHT-AUF-UMWANDLUNG"
+          ],
+          "premises": [
+            "Rechtlicher Umwandlungsstatus, sein tatsächlicher Hinweis samt Bedingungen oder Erklärung des konkret festgestellten Fehlens sind jeweils zugeordnet. Einschlägigkeit und Erläuterung zusätzlicher Möglichkeiten sind getrennt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.493.4.2.4.repeat-until-below-twenty-percent",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": 4,
+          "excerpt": "ist so lange in regelmäßigen Abständen zu erteilen, bis die Differenz von 20 Prozent wieder unterschritten wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ExchangeValuation.threshold",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.repeatedExchangeInformationRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.repeatedExchangeNoticeGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.initialExchangeCrossingAndRecurrenceTreatEqualityDifferently"
+          ],
+          "caseIds": [
+            "VN-WIEDERHOLUNG-BEI-EXAKT-ZWANZIG",
+            "VN-WIEDERHOLUNG-ENDET-UNTER-ZWANZIG",
+            "VN-ZWISCHENZEITLICHE-UNTERSCHREITUNG-OFFEN"
+          ],
+          "premises": [
+            "Belegter früherer Übertritt, jetziger konkreter Zeitraum und gleichartiger Wechselkursbefund. Erst das belegte Unterschreiten der Schwelle beendet diesen Wiederholungsstrang. Ein unbekannter Zwischenverlauf bleibt offen."
+          ]
+        },
+        {
+          "id": "bgb.493.4.3.analogous-home-currency-and-other-income-or-assets",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "und der Darlehensnehmer zum Zeitpunkt der maßgeblichen Kreditwürdigkeitsprüfung in einer anderen Währung überwiegend sein Einkommen bezieht oder Vermögenswerte hält, aus denen das Darlehen zurückgezahlt werden soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ForeignCurrencyLoan.isAnalogous",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ForeignCurrencyLoan.scope",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.analogousExchangeInformationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.initialExchangeCrossingAndRecurrenceTreatEqualityDifferently",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.analogousCurrencyWarningDoesNotImplyASection503Right"
+          ],
+          "caseIds": [
+            "VN-WOHNSITZWAEHRUNG-ANDERE-EINKOMMENSWAEHRUNG",
+            "VN-ANALOGE-WARNPFLICHT-OHNE-RECHT-AUF-UMWANDLUNG"
+          ],
+          "premises": [
+            "Vertragswährung entspricht der Währung des EU-Mitgliedstaats des Wohnsitzes bei Abschluss. Die andere Einkommens- oder Vermögenswährung wird bezogen auf die damalige maßgebliche Kreditwürdigkeitsprüfung bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.493.5.1.prompt-durable-information-on-intended-prepayment",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ihm unverzüglich die für die Prüfung dieser Möglichkeit erforderlichen Informationen auf einem dauerhaften Datenträger zu übermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.EarlyRepaymentRequest.guard",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.prepaymentInformationDutyRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.prepaymentInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-VORZEITIGE-RUECKZAHLUNG-INFORMATION-MIT-ANNAHMEN",
+            "VN-VORZEITIGE-RUECKZAHLUNG-UNZULAESSIG"
+          ],
+          "premises": [
+            "Zuordnung der Mitteilung über einen beabsichtigten vorzeitigen Rückzahlungsvorgang zum Immobiliar-Verbraucherdarlehen und tatsächliche Antwort unverzüglich auf dauerhaftem Datenträger."
+          ]
+        },
+        {
+          "id": "bgb.493.5.2.1.state-if-prepayment-is-permitted",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "Auskunft über die Zulässigkeit der vorzeitigen Rückzahlung,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.prepaymentInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-VORZEITIGE-RUECKZAHLUNG-INFORMATION-MIT-ANNAHMEN",
+            "VN-VORZEITIGE-RUECKZAHLUNG-UNZULAESSIG"
+          ],
+          "premises": [
+            "Rechtlich geprüfte Auskunft zur Zulässigkeit der vorzeitigen Rückzahlung, auch bei feststehender Nichtzulässigkeit."
+          ]
+        },
+        {
+          "id": "bgb.493.5.2.2.state-payoff-amount-if-permitted",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "im Fall der Zulässigkeit die Höhe des zurückzuzahlenden Betrags und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.prepaymentInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-VORZEITIGE-RUECKZAHLUNG-INFORMATION-MIT-ANNAHMEN",
+            "VN-VORZEITIGE-RUECKZAHLUNG-UNZULAESSIG"
+          ],
+          "premises": [
+            "Bei konkret zulässiger vorzeitiger Rückzahlung muss die Auskunft ihren rechtlich geschuldeten Rückzahlungsbetrag wiedergeben."
+          ]
+        },
+        {
+          "id": "bgb.493.5.2.3.state-applicable-early-compensation",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "gegebenenfalls die Höhe einer Vorfälligkeitsentschädigung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.prepaymentInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-VORZEITIGE-RUECKZAHLUNG-INFORMATION-MIT-ANNAHMEN",
+            "VN-VORZEITIGE-RUECKZAHLUNG-UNZULAESSIG"
+          ],
+          "premises": [
+            "Bei konkreter Einschlägigkeit muss die Vorfälligkeitsentschädigung nach ihrem rechtlich zutreffenden Betrag angegeben werden."
+          ]
+        },
+        {
+          "id": "bgb.493.5.3.disclose-justified-assumptions",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Soweit sich die Informationen auf Annahmen stützen, müssen diese nachvollziehbar und sachlich gerechtfertigt sein und als solche dem Darlehensnehmer gegenüber offengelegt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.prepaymentInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-VORZEITIGE-RUECKZAHLUNG-INFORMATION-MIT-ANNAHMEN",
+            "VN-VORZEITIGE-RUECKZAHLUNG-ANNAHMEN-NICHT-OFFENGELEGT"
+          ],
+          "premises": [
+            "Tatsächlich benutzte Annahmen müssen nachvollziehbar und gerechtfertigt sein. Der Darlehensnehmer erfährt sie als solche."
+          ]
+        },
+        {
+          "id": "bgb.493.6.assignee-also-owes-duties-with-agreed-exception",
+          "absatz": "6",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "treffen die Pflichten aus den Absätzen 1 bis 5 auch den neuen Gläubiger, wenn nicht der bisherige Darlehensgeber mit dem neuen Gläubiger vereinbart hat, dass im Verhältnis zum Darlehensnehmer weiterhin allein der bisherige Darlehensgeber auftritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ContinuingDuty.relevant",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.AssignedInformationDuty.scope",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.assigneeDutyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-ABTRETUNG-NEUER-GLAEUBIGER-EBENFALLS-VERPFLICHTET",
+            "VN-ABTRETUNG-VEREINBARTE-ALLEINIGE-BETREUUNG-DURCH-ALTGLAEUBIGER",
+            "VN-ABTRETUNG-KEINE-ERSTRECKUNG-DER-AENDERUNGSINFORMATION"
+          ],
+          "premises": [
+            "Konkrete Zuordnung einer nachweislich abgetretenen Darlehensforderung, des neuen Gläubigers und einer noch relevanten Pflicht der Absätze 1 bis 5. Ausnahme nur bei der rechtlich einschlägigen Vereinbarung über den alleinigen Auftritt des bisherigen Darlehensgebers."
+          ]
+        },
+        {
+          "id": "bgb.493.7.contract-change-information-before-amendment",
+          "absatz": "7",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber übermittelt dem Darlehensnehmer vor der Änderung der Bestimmungen des Verbraucherdarlehensvertrags die folgenden Informationen:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ContractChange.scope",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.changeInformationDutyRule",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.changeInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-GEPLANTE-AENDERUNG-MIT-ZUSTIMMUNGSERFORDERNIS",
+            "VN-AENDERUNG-AUS-GESETZESAENDERUNG",
+            "VN-UMSCHULDUNG-AENDERUNGSINFORMATION-AUSGENOMMEN"
+          ],
+          "premises": [
+            "Darlehensgeberseite, einschlägige konkrete Vertragsänderung und zugehörige Anzeige vor dem Änderungsvorgang. § 491 Abs. 5 nimmt diese Vorschrift für rechtlich qualifizierte Umschuldungen aus."
+          ]
+        },
+        {
+          "id": "bgb.493.7.1.description-consent-or-statutory-explanation",
+          "absatz": "7",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "entweder eine klare Beschreibung der vorgeschlagenen oder beabsichtigten Änderungen und gegebenenfalls des Erfordernisses der Zustimmung, wenn die Änderungen der Zustimmung des Darlehensnehmers bedürfen, oder eine Erläuterung der Änderungen, die sich aufgrund der Änderung der Gesetze ergeben werden,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.ChangeNotice.description",
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.changeInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-GEPLANTE-AENDERUNG-MIT-ZUSTIMMUNGSERFORDERNIS",
+            "VN-AENDERUNG-AUS-GESETZESAENDERUNG",
+            "VN-ZUSTIMMUNGSERFORDERNIS-IN-AENDERUNGSANZEIGE-FEHLT"
+          ],
+          "premises": [
+            "Bei vorgeschlagenen Änderungen Beschreibung und gegebenenfalls Zustimmungserfordernis. Bei einer Gesetzesänderung stattdessen Erläuterung der für genau diesen Vertrag eintretenden Änderungen. Die Erklärung ersetzt keine Zustimmung."
+          ]
+        },
+        {
+          "id": "bgb.493.7.2.implementation-timeline",
+          "absatz": "7",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "den zeitlichen Rahmen, der für die Umsetzung der Änderungen nach Nummer 1 vorgesehen ist, und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.changeInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-GEPLANTE-AENDERUNG-MIT-ZUSTIMMUNGSERFORDERNIS",
+            "VN-AENDERUNG-AUS-GESETZESAENDERUNG"
+          ],
+          "premises": [
+            "Der tatsächlich vorgesehene Umsetzungszeitraum ist für dieselbe gesetzliche oder geplante Vertragsänderung genannt."
+          ]
+        },
+        {
+          "id": "bgb.493.7.3.complaint-means-deadline-and-authority",
+          "absatz": "7",
+          "satz": null,
+          "nummer": 3,
+          "excerpt": "die Frist für die Einlegung der Beschwerde sowie die Bezeichnung und Anschrift der zuständigen Behörde, bei der die Beschwerde eingereicht werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.changeInformationGivenRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanSubsequentInformation.earlyRepaymentDutiesAssigneeScopeAndChangeContentsRemainSeparate"
+          ],
+          "caseIds": [
+            "VN-GEPLANTE-AENDERUNG-MIT-ZUSTIMMUNGSERFORDERNIS",
+            "VN-AENDERUNG-AUS-GESETZESAENDERUNG"
+          ],
+          "premises": [
+            "Beschwerdemöglichkeiten, Frist und konkrete Bezeichnung und Anschrift der zuständigen Behörde sind als voneinander bestimmbare Bestandteile der Anzeige zugeordnet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Geprüfter archivierter Anschlusswortlaut. Vertrags- und Ereignisbezug bleiben als eigene Prämissen sichtbar.",
+      "promulgationEvidence": "Jüngste maßgebliche Verbraucherkreditänderungen amtlich in BGBl. 2026 I Nr. 139. Einzelverkündung der älteren Anschlussvorschriften ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Dauerhafter Datenträger nach Satz 2 Nr. 1 und 2",
+          "usedBy": [
+            "bgb.493.4.2.1.durable-medium",
+            "bgb.493.5.1.prompt-durable-information-on-intended-prepayment"
+          ]
+        },
+        {
+          "paragraph": "398",
+          "xmlDocumentId": "BJNR001950896BJNE039102377",
+          "sha256": "9d1d8b738238a712e6dd7c7e5d2384377ee4e3808f0137171247bfcdda2e8c7e",
+          "pinpoint": "Rechtlich wirksame Übertragung der konkret bezeichneten Darlehensforderung",
+          "usedBy": [
+            "bgb.493.6.assignee-also-owes-duties-with-agreed-exception"
+          ]
+        },
+        {
+          "paragraph": "491a",
+          "xmlDocumentId": "BJNR001950896BJNE264803360",
+          "sha256": "9fd2b78aa40d53548cf94dcec9886761e2c6bb7dc7fb499054785a3ca20e08a8",
+          "pinpoint": "Abs. 1 und Art. 247 für die aktuellen Pflichtangaben",
+          "usedBy": [
+            "bgb.493.2.2.current-required-precontract-information"
+          ]
+        },
+        {
+          "paragraph": "492",
+          "xmlDocumentId": "BJNR001950896BJNE048609360",
+          "sha256": "d59fb8a9e8807283f1803a8173785fa1564b5f2bac1cf6e1c9e9dec6b8573b6b",
+          "pinpoint": "Abs. 5 Satz 1 und Satz 2, Form der nachvertraglichen Mitteilung",
+          "usedBy": [
+            "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+            "bgb.493.3.2.reference-rate-and-auction-derogations",
+            "bgb.493.7.contract-change-information-before-amendment",
+            "bgb.493.7.1.description-consent-or-statutory-explanation",
+            "bgb.493.7.2.implementation-timeline",
+            "bgb.493.7.3.complaint-means-deadline-and-authority"
+          ]
+        },
+        {
+          "paragraph": "500",
+          "xmlDocumentId": "BJNR001950896BJNE265002360",
+          "sha256": "f59adfde4c9f3674287bba7769b8c098de0afd05bc3865259e1f99f7357b7e4a",
+          "pinpoint": "Abs. 2 zur rechtlich bestimmten Möglichkeit vorzeitiger Rückzahlung",
+          "usedBy": [
+            "bgb.493.5.2.1.state-if-prepayment-is-permitted",
+            "bgb.493.5.2.2.state-payoff-amount-if-permitted"
+          ]
+        },
+        {
+          "paragraph": "502",
+          "xmlDocumentId": "BJNR001950896BJNE265203360",
+          "sha256": "2f38c1dc697ba19eac4eb0f52d76e951f936290d0eed8722d862ca749e2bd7e9",
+          "pinpoint": "Voraussetzungen, Ausschluss und Schutzgrenzen der Vorfälligkeitsentschädigung",
+          "usedBy": [
+            "bgb.493.5.2.3.state-applicable-early-compensation"
+          ]
+        },
+        {
+          "paragraph": "503",
+          "xmlDocumentId": "BJNR001950896BJNE265301123",
+          "sha256": "b7a4a419ccbb95a834126857108c1ce7cddce6c175ca10d1b4c6e6c2208b200a",
+          "pinpoint": "Abs. 1 zu Landeswährung, anderweitiger Bezugswährung, Schwelle und Umwandlungsrecht",
+          "usedBy": [
+            "bgb.493.4.1.warn-promptly-above-twenty-percent",
+            "bgb.493.4.3.analogous-home-currency-and-other-income-or-assets",
+            "bgb.493.4.2.3.explain-conversion-and-other-relevant-options"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 13, Art. 2 Nr. 2 und Nr. 4 Buchstabe p gelten gemäß Art. 16 Abs. 1 ab dem 20. November 2026. Art. 229 § 71 EGBGB regelt den Übergang.",
+      "locations": [
+        {
+          "pdfPages": [
+            5
+          ],
+          "pinpoint": "Art. 1 Nr. 13, neuer § 493 Abs. 7",
+          "usedBy": [
+            "bgb.493.7.contract-change-information-before-amendment",
+            "bgb.493.7.1.description-consent-or-statutory-explanation",
+            "bgb.493.7.2.implementation-timeline",
+            "bgb.493.7.3.complaint-means-deadline-and-authority"
+          ],
+          "excerpts": [
+            "§ 493 Absatz 7 wird durch den folgenden Absatz 7 ersetzt",
+            "den zeitlichen Rahmen, der für die Umsetzung der Änderungen nach Nummer 1 vorgesehen ist"
+          ]
+        },
+        {
+          "pdfPages": [
+            17
+          ],
+          "pinpoint": "Art. 2 Nr. 4 Buchstabe p, aktuelle Art. 247 § 15 Abs. 1 und Abs. 2 Satz 4",
+          "usedBy": [
+            "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+            "bgb.493.3.2.reference-rate-and-auction-derogations"
+          ],
+          "excerpts": [
+            "§ 15 wird wie folgt geändert",
+            "die Zahl und die Fälligkeit der Teilzahlungen, sofern sich diese ändern",
+            "über eine mobile Anwendung verfügt, über diese mobile Anwendung einsehen können"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+            "bgb.493.3.2.reference-rate-and-auction-derogations",
+            "bgb.493.7.contract-change-information-before-amendment",
+            "bgb.493.7.1.description-consent-or-statutory-explanation",
+            "bgb.493.7.2.implementation-timeline",
+            "bgb.493.7.3.complaint-means-deadline-and-authority"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 247 § 15 und Art. 229 § 71 EGBGB mit den am 20. November 2026 eintretenden maßgeblichen Änderungen. Abschließende konkrete Anwendbarkeit und Information werden unter den ausgewiesenen Prämissen geprüft.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 1",
+          "citation": "Art. 247 § 1 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE232603360",
+          "sha256": "b9d47924b1487c02735d14baefab1005237458518f00ef5424994694bd1b62a7",
+          "excerpt": "Dafür muss der Darlehensgeber das entsprechend ausgefüllte Europäische Standardisierte Merkblatt gemäß dem Muster in Anlage 6 (ESIS-Merkblatt) verwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.2.2.current-required-precontract-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 2",
+          "citation": "Art. 247 § 2 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE232705360",
+          "sha256": "b39d8c1a00c66447908e52991ab115f3cc9f5bdde8d28bb1a5e533eafe4f8118",
+          "excerpt": "Die Unterrichtung erfolgt auf Papier oder auf einem anderen dauerhaften Datenträger nach Wahl des Darlehensnehmers.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.2.2.current-required-precontract-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 15",
+          "citation": "Art. 247 § 15 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234002360",
+          "sha256": "896e65018ef6c7aff364a85cee173836f898c46154a3c625c49fd69a997762f1",
+          "excerpt": "den angepassten Sollzinssatz,",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+            "bgb.493.3.2.reference-rate-and-auction-derogations"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 15",
+          "citation": "Art. 247 § 15 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234002360",
+          "sha256": "896e65018ef6c7aff364a85cee173836f898c46154a3c625c49fd69a997762f1",
+          "excerpt": "in diesem Internetauftritt und, sofern der Darlehensgeber über eine mobile Anwendung verfügt, über diese mobile Anwendung einsehen können.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.3.2.reference-rate-and-auction-derogations"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 15",
+          "citation": "Art. 247 § 15 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234002360",
+          "sha256": "896e65018ef6c7aff364a85cee173836f898c46154a3c625c49fd69a997762f1",
+          "excerpt": "rechtzeitig vor der Versteigerung über das bevorstehende Verfahren zu unterrichten und darauf hinzuweisen, wie sich die Versteigerung auf den Sollzinssatz auswirken könnte.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.3.2.reference-rate-and-auction-derogations"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+            "bgb.493.3.2.reference-rate-and-auction-derogations",
+            "bgb.493.7.contract-change-information-before-amendment",
+            "bgb.493.7.1.description-consent-or-statutory-explanation",
+            "bgb.493.7.2.implementation-timeline",
+            "bgb.493.7.3.complaint-means-deadline-and-authority"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "§ 492 Absatz 1 und 5 in Verbindung mit § 493 Absatz 3, § 499 Absatz 1 und 2 und § 504 Absatz 1 Satz 1 und 3",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.493.3.1.rate-adjustment-after-article-247-notice",
+            "bgb.493.3.2.reference-rate-and-auction-derogations"
+          ]
+        }
+      ]
+    }
+  ]
+}
