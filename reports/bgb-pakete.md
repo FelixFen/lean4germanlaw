@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1485 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5730 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1469 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1454 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1494 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5780 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1478 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1463 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2580 Beweisterme und 9786 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12099 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2604 Beweisterme und 9867 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12224 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 388 | 501 |
+| 2 · Recht der Schuldverhältnisse | 889 | 393 | 496 |
 | 3 · Sachenrecht | 434 | 401 | 33 |
-| 4 · Familienrecht | 477 | 191 | 286 |
+| 4 · Familienrecht | 477 | 195 | 282 |
 | 5 · Erbrecht | 436 | 257 | 179 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -1122,6 +1122,65 @@ Lean prüfte 2580 Beweisterme und 9786 Regelbezeichner. Der Bericht bestätigt d
 | `VERMOEGENSANZEIGE-ACCOUNT-PROTECTION-UNKNOWN` | Der Betreuer wählt ein im Übrigen geeignetes Anlagekonto. Ob eine ausreichende Sicherung besteht, ist offen. | — | 0 | 3 |
 | `VERMOEGENSANZEIGE-ACCOUNT-PROTECTION-OF-OTHER-FUNDS` | Ein Befund über die fehlende Sicherung bezieht sich auf einen anderen Geldbestand. Die Prüfung dieses Betrags bleibt offen. | — | 0 | 3 |
 
+## Handels- und Gesellschaftsgeschäfte und Dauerschuldverhältnisse nach §§ 1852–1853 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-business-and-contract-approvals.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareBusinessAndContractApprovals.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1852 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1853 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 901–902, Art. 1 Nr. 21 (Archiv bgbl-2021-i-21-s882, PDF-Seiten 20–21). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.
+- Die Genehmigungspflicht setzt einen nach Geschäftsart, Person und Betrieb zugeordneten Fall voraus. Für die Erteilung der Prokura ist § 48 HGB gelesen und der Einordnung zugeordnet. Andere Wirksamkeits- und Registerfragen bleiben gesondert.
+- § 1853 vergleicht rechtlich bestimmte Fallzeitpunkte zur gesetzlichen Vierjahresgrenze. Berechnung der Frist und rechtliche Bewertung eigener Nachteile werden als getrennte Fallprämissen behandelt.
+- Die Genehmigung für Betriebspacht bleibt auch dann erforderlich, wenn die Laufzeitregel keinen Genehmigungstatbestand ergibt. Die vorzeitige Kündigung wegen eigener Nachteile bzw. ihr rechtlicher Ausschluss werden für genau denselben Vertrag bewertet.
+
+### Gelesene Quellen für externe Prämissen
+
+- HGB § 48 (Absatz 1. Inhaberschaft oder Vertretung und ausdrückliche Erteilung der Prokura.). [Archiv](../sources/originals/hgb-gii-xml-20261204-215503/hgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/hgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 288. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GENEHMIGUNG-GEWERBE-ENTERPRISE-GIFT` | Die betreute Person erwirbt einen vollständigen Gewerbebetrieb unentgeltlich durch eine übertragende Verfügung. | Das geprüfte Handels- oder Gesellschaftsgeschäft bedarf nach § 1852 der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-GEWERBE-COMMITMENT-TO-SELL-ENTERPRISE` | Der Vertrag verpflichtet die betreute Person zur Veräußerung eines Erwerbsgeschäfts. | Das geprüfte Handels- oder Gesellschaftsgeschäft bedarf nach § 1852 der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-GEWERBE-NON-BUSINESS-ASSET-SALE` | Die Verpflichtung hat die Veräußerung eines privaten Gegenstands zum Inhalt. | — | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-ACQUIRE-ACTIVE-CAPITAL-COMPANY-INTEREST` | Die betreute Person verpflichtet sich zum Erwerb eines Anteils an einer wirtschaftlich tätigen GmbH. | Das geprüfte Handels- oder Gesellschaftsgeschäft bedarf nach § 1852 der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-GEWERBE-TRANSFER-ACTIVE-PARTNERSHIP-INTEREST` | Der Betreuer veräußert den Anteil an einer Personengesellschaft, die ein Erwerbsgeschäft betreibt. | Das geprüfte Handels- oder Gesellschaftsgeschäft bedarf nach § 1852 der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-GEWERBE-INACTIVE-COMPANY` | Für die betroffene Kapitalgesellschaft ist der Betrieb eines Erwerbsgeschäfts ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-COMPANY-ACTIVITY-OPEN` | Ob die zugehörige Personengesellschaft ein Erwerbsgeschäft betreibt, ist offen. | — | 0 | 1 |
+| `GENEHMIGUNG-GEWERBE-ORDINARY-PORTFOLIO-SHARE` | Das Geschäft wurde als gewöhnlicher Erwerb börsengehandelter Aktien eingeordnet. Der Wertpapierbezug wird im Auslegungsprofil nach der Gesetzesbegründung berücksichtigt. | — | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-COMPANY-AGREEMENT-TO-OPERATE-BUSINESS` | Der Betreuer schließt einen Gesellschaftsvertrag zum Betrieb einer Werkstatt. | Das geprüfte Handels- oder Gesellschaftsgeschäft bedarf nach § 1852 der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-GEWERBE-AGREEMENT-FOR-NONCOMMERCIAL-PURPOSE` | Die Parteien gründen einen als außerhalb des Erwerbsgeschäfts eingeordneten Familienzusammenschluss. | — | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-COMPANY-PURPOSE-OPEN` | Ob der Vertrag dem Betrieb eines Erwerbsgeschäfts dient, ist offen. | — | 0 | 1 |
+| `GENEHMIGUNG-GEWERBE-PROKURA-EXPRESS-GRANT` | Der Betreuer erteilt für die betreute Inhaberin des Handelsgeschäfts ausdrücklich Prokura. | Das geprüfte Handels- oder Gesellschaftsgeschäft bedarf nach § 1852 der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-GEWERBE-PROKURA-CLASSIFICATION-OPEN` | Ob die konkret zugeordnete Erklärung ausdrücklich Prokura erteilt hat, ist offen. | — | 0 | 1 |
+| `GENEHMIGUNG-GEWERBE-GENERAL-AUTHORITY-ONLY` | Die Erklärung erteilt eine gewöhnliche Vollmacht. Eine ausdrückliche Prokura ist ausgeschlossen. | — | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-PROKURA-OTHER-OWNER` | Die betreute Person ist nicht Inhaberin des betroffenen Handelsgeschäfts. | — | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-LONG-RENTAL-CONTRACT` | Das festgelegte Vertragsende liegt einen Fallzeitpunkt nach der rechtlich bestimmten Vierjahresgrenze. Ein nachteilsfreies vorzeitiges Kündigungsrecht ist ausgeschlossen. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Der Abschluss dieses langfristigen Vertrags bedarf nach der Laufzeitregel der Genehmigung. | 2 | 0 |
+| `GENEHMIGUNG-GEWERBE-RENTAL-EXACTLY-FOUR-YEARS` | Das vereinbarte Vertragsende fällt genau auf die rechtlich bestimmte Vierjahresgrenze. | — | 4 | 0 |
+| `GENEHMIGUNG-GEWERBE-INDEFINITE-INTENDED-BEYOND-FOUR-YEARS` | Für den unbefristeten Vertrag ist eine rechtlich zugeordnete Soll-Dauer über die Vierjahresgrenze hinaus belegt. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Der Abschluss dieses langfristigen Vertrags bedarf nach der Laufzeitregel der Genehmigung. | 2 | 0 |
+| `GENEHMIGUNG-GEWERBE-RENTAL-DURATION-OPEN` | Die maßgebliche Vertragsdauer ist offen. | — | 2 | 2 |
+| `GENEHMIGUNG-GEWERBE-TERM-DATES-INCONSISTENT` | Der als bestätigt eingegebene Ablauf von vier Jahren liegt vor dem Vertragsbeginn. | — | 2 | 2 |
+| `GENEHMIGUNG-GEWERBE-TERM-DATES-BELONG-TO-OTHER-LEASE` | Die vorgelegten Fristdaten gehören zu einem anderen Vertrag. | — | 2 | 2 |
+| `GENEHMIGUNG-GEWERBE-OTHER-LONG-RECURRING-OBLIGATION` | Ein länger als vier Jahre geplanter Vertrag verpflichtet die betreute Person zu wiederkehrenden Leistungen. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Der Abschluss dieses langfristigen Vertrags bedarf nach der Laufzeitregel der Genehmigung. | 2 | 0 |
+| `GENEHMIGUNG-GEWERBE-OTHER-AGREEMENT-WITHOUT-RECURRING-DUTY` | Der sonstige Vertrag hat für die betreute Person keine wiederkehrende Leistungspflicht zum Gegenstand. | — | 4 | 0 |
+| `GENEHMIGUNG-GEWERBE-EARLY-EXIT-WITHOUT-OWN-DISADVANTAGE` | Die betreute Person kann das langfristige Mietverhältnis ohne rechtlich erhebliche eigene Nachteile vorzeitig kündigen. | Die vorzeitige Kündigung ohne eigene Nachteile beseitigt das Genehmigungserfordernis nach der Laufzeitregel. | 3 | 0 |
+| `GENEHMIGUNG-GEWERBE-EARLY-EXIT-WITH-CONTRACTUAL-PENALTY` | Bei vorzeitiger Kündigung des Mietverhältnisses wurde ein eigener Nachteil der betreuten Person festgestellt. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Der Abschluss dieses langfristigen Vertrags bedarf nach der Laufzeitregel der Genehmigung. | 2 | 0 |
+| `GENEHMIGUNG-GEWERBE-EARLY-EXIT-CONSEQUENCES-OPEN` | Eine vorzeitige Kündigung ist möglich. Ob sie zu eigenen Nachteilen führt, ist offen. | — | 1 | 3 |
+| `GENEHMIGUNG-GEWERBE-EARLY-EXIT-FOR-OTHER-CONTRACT` | Die Kündigungsklausel gehört nach den Akten zu einem anderen Mietvertrag. | — | 1 | 3 |
+| `GENEHMIGUNG-GEWERBE-LONG-COMMERCIAL-LEASE-WITH-FREE-EXIT` | Ein langfristiger Pachtvertrag betrifft einen Gewerbebetrieb. Die betreute Person kann den Vertrag ohne eigene Nachteile vorzeitig kündigen. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Die vorzeitige Kündigung ohne eigene Nachteile beseitigt das Genehmigungserfordernis nach der Laufzeitregel. · Für den Pachtvertrag über den bezeichneten Betrieb ist eine gerichtliche Genehmigung erforderlich. | 1 | 0 |
+| `GENEHMIGUNG-GEWERBE-SHORT-FORESTRY-LEASE` | Der Pachtvertrag über einen Forstbetrieb endet vor der Vierjahresgrenze. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Für den Pachtvertrag über den bezeichneten Betrieb ist eine gerichtliche Genehmigung erforderlich. | 2 | 0 |
+| `GENEHMIGUNG-GEWERBE-AGRICULTURAL-LEASE` | Gegenstand des kurzfristigen Pachtvertrags ist ein landwirtschaftlicher Betrieb. | Der Abschluss dieses Vertrags bedarf nach § 1853 der Genehmigung des Betreuungsgerichts. · Für den Pachtvertrag über den bezeichneten Betrieb ist eine gerichtliche Genehmigung erforderlich. | 2 | 0 |
+| `GENEHMIGUNG-GEWERBE-SHORT-PACHT-WITHOUT-BUSINESS` | Eine kurzfristig gepachtete Stellfläche ist kein gewerblicher, land- oder forstwirtschaftlicher Betrieb. | — | 4 | 0 |
+| `GENEHMIGUNG-GEWERBE-PACHT-OPERATING-BUSINESS-OPEN` | Der kurzfristige Pachtvertrag betrifft möglicherweise einen der gesetzlich genannten Betriebe. | — | 2 | 2 |
+
 ## Ärztliche Zwangsmaßnahmen, Verbringung und Fortgeltung nach § 1832 BGB
 
 [Quellenzuordnung](../sources/packages/adult-care-clinical-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareClinicalProtection.lean)
@@ -1662,6 +1721,87 @@ Lean prüfte 2580 Beweisterme und 9786 Regelbezeichner. Der Bericht bestätigt d
 | `VOLLMACHTKONTROLLE-PUBLIC-DECLARATION-ANTE-DATES-ACTIVE-OFFICE` | Abgabe t35 und Zugang t36 liegen vor der Bestellung t42 und ihrem Wirksamwerden t48. Die spätere Genehmigung der Erklärung ersetzt den fehlenden Amtsbeleg zum Erklärungszeitpunkt nicht. | Für den bezeichneten geschützten Widerruf sind die erhebliche hinreichend wahrscheinliche Gefahr und das Fehlen geeigneter milderer Maßnahmen belegt. · Der Widerruf in diesem geschützten Bereich bedarf der betreuungsgerichtlichen Genehmigung. · Der Beschluss zur genau bezeichneten Genehmigung ist rechtskräftig und für den Betreuer wirksam geworden. · Mit der Genehmigung hat das Gericht die Herausgabe der zugeordneten Vollmachtsurkunde an den Betreuer angeordnet. · Die bei Genehmigung des Widerrufs angeforderte Urkunde wurde konkret herausgegeben. | 2 | 0 |
 | `VOLLMACHTKONTROLLE-PUBLIC-DECLARATION-HISTORICAL-OFFICE-OPEN` | Die spätere Genehmigung steht fest. Für die Abgabezeit fehlen Angaben zur damals wirksamen Bestellung und Aufgabenübertragung. | Für den bezeichneten geschützten Widerruf sind die erhebliche hinreichend wahrscheinliche Gefahr und das Fehlen geeigneter milderer Maßnahmen belegt. · Der Widerruf in diesem geschützten Bereich bedarf der betreuungsgerichtlichen Genehmigung. · Der Beschluss zur genau bezeichneten Genehmigung ist rechtskräftig und für den Betreuer wirksam geworden. · Mit der Genehmigung hat das Gericht die Herausgabe der zugeordneten Vollmachtsurkunde an den Betreuer angeordnet. · Die bei Genehmigung des Widerrufs angeforderte Urkunde wurde konkret herausgegeben. | 1 | 1 |
 | `VOLLMACHTKONTROLLE-DELIVERY-ORDER-ASSIGNED-TO-WRONG-APPROVAL` | Die eigenständige Urkundenanordnung betrifft einen anderen Genehmigungsbeschluss. | Für den bezeichneten geschützten Widerruf sind die erhebliche hinreichend wahrscheinliche Gefahr und das Fehlen geeigneter milderer Maßnahmen belegt. · Der Widerruf in diesem geschützten Bereich bedarf der betreuungsgerichtlichen Genehmigung. · Der Beschluss zur genau bezeichneten Genehmigung ist rechtskräftig und für den Betreuer wirksam geworden. · Die private Widerrufserklärung ist für den geprüften Umfang nach zugeordneter Vorabgenehmigung erfolgt. | 3 | 0 |
+
+## Genehmigung in Grundstücks-, Schiffs- und Erbsachen nach §§ 1850–1851 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-property-and-estate-approvals.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCarePropertyAndEstateApprovals.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1850 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1851 | 14 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 901, Art. 1 Nr. 21 (Archiv bgbl-2021-i-21-s882, PDF-Seite 20). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.
+- Das Paket prüft einzelne qualifizierte Rechtsgeschäfte und Genehmigungstatbestände. Die Gesamtwirksamkeit und mehrere Geschäftsteile in einer Urkunde bleiben eigenständige Fragen. Die Art eines Grundstücksrechts oder einer Forderung und die Angaben zum Register sind fallbezogen belegt.
+- Die erbrechtlichen Verweisungen werden am aktuellen BGB geführt. Die Genehmigungsprüfung für § 1851 Nummer 7 ist unter der ausdrücklich zugeordneten Voraussetzung einer rechtlich zulässigen Beteiligung des Betreuers ausführbar. Das Modell löst die Vertretungsfrage beim persönlichen gemeinschaftlichen Testament nicht eigenständig.
+- Voraussetzungen aus dem Erbrecht, Registerrecht und Wohnungseigentumsrecht bleiben im beschriebenen Umfang externe Fallprämissen. Das Paket stellt keine Rechtskraft eines gerichtlichen Beschlusses fest.
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 286–287, 287–288. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GENEHMIGUNG-SACH-ERBRECHT-LAND-SALE` | Der Betreuer verfügt über ein Grundstück. Eine Aufgabe selbst genutzten Wohnraums ist ausgeschlossen. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-OWN-HOME-PRIORITY` | Genau die Grundstücksverfügung ist mit der Aufgabe der selbst genutzten Wohnung verbunden. | Für die Verfügung ist wegen der Aufgabe eigenen Wohnraums bereits die Genehmigung nach § 1833 erforderlich. | 4 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-HOUSING-REVIEW-FOR-OTHER-TRANSACTION` | Die Wohnraumprüfung gehört zu einer anderen Grundstücksverfügung. | — | 2 | 3 |
+| `GENEHMIGUNG-SACH-ERBRECHT-OWN-HOME-REMAINS` | Die genutzte Wohnung ist derselben Verfügung zugeordnet. Ihre Aufgabe ist ausdrücklich verneint. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-SAME-HOUSING-EXECUTION` | Grundstücksakte und Wohnraumakte belegen dieselbe Verfügung zu demselben Vollzugszeitpunkt. | Für die Verfügung ist wegen der Aufgabe eigenen Wohnraums bereits die Genehmigung nach § 1833 erforderlich. | 4 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CONFLICTING-HOUSING-EXECUTION-TIMES` | Grundstücksakte und Wohnraumakte belegen dieselbe Verfügung. Die Vollzugszeiten widersprechen sich. | — | 2 | 3 |
+| `GENEHMIGUNG-SACH-ERBRECHT-SINGLE-EXECUTION-RECORD` | Die Grundstücksakte belegt den Vollzug. Die genau zugeordnete Wohnraumprüfung enthält keine zweite Vollzugsfeststellung. | Für die Verfügung ist wegen der Aufgabe eigenen Wohnraums bereits die Genehmigung nach § 1833 erforderlich. | 4 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-LAND-SECURITY-TRANSFERRED` | Eine Grundschuld soll übertragen werden. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-ASSIGN-RELEASE-CLAIM` | Der Betreuer tritt den Anspruch auf Befreiung eines Grundstücks von einem Recht ab. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PAID-ACQUISITION-OF-RELEASE-CLAIM` | Der Vertrag verpflichtet die betreute Person zum entgeltlichen Erwerb eines Anspruchs auf Befreiung eines Grundstücks von einem Recht. | — | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PAID-ACQUISITION-OF-TITLE-CLAIM` | Der Vertrag verpflichtet zum entgeltlichen Erwerb einer Forderung auf Übertragung des Grundstückseigentums. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-REGISTERED-VESSEL` | Der Betreuer verfügt über ein im Schiffsregister eingetragenes Schiff. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-UNREGISTERED-VESSEL` | Das konkret veräußerte Schiff ist nicht im Schiffsregister eingetragen. | — | 5 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-REGISTERED-BUILD-TITLE-CLAIM` | Der Betreuer verfügt über einen Anspruch auf Übertragung des Eigentums an einem eingetragenen Schiffsbauwerk. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 3 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-BUILD-REGISTRATION-UNKNOWN` | Die für den Anspruch maßgebliche Registereintragung des Schiffsbauwerks ist offen. | — | 3 | 2 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PROMISE-TO-BUY-BUILD-CLAIM` | Der Betreuer verpflichtet die betreute Person zum entgeltlichen Erwerb des Anspruchs auf ein eingetragenes Schiffsbauwerk. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-FREE-CONDOMINIUM` | Die betreute Person erwirbt Wohnungseigentum unentgeltlich. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-FREE-LAND` | Die betreute Person erwirbt ein gewöhnliches unbebautes Grundstück unentgeltlich. | — | 2 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PROMISE-FREE-UNIT` | Die betreute Person verpflichtet sich zum unentgeltlichen Erwerb von Teileigentum. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PROMISE-TO-DISPOSE-LAND` | Der Betreuer verpflichtet die betreute Person als Verkäuferin zur Übereignung des Grundstücks. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PAID-LAND-ACQUISITION` | Der Vertrag verpflichtet zum entgeltlichen Grundstückserwerb. | Für das konkret bezeichnete Geschäft verlangt § 1850 eine gerichtliche Genehmigung. · Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-DISCLAIM-INHERITANCE` | Der Betreuer erklärt die Ausschlagung der Erbschaft der betreuten Person. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-DISCLAIM-LEGACY` | Der Betreuer erklärt die Ausschlagung des Vermächtnisses. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-WAIVE-LEGACY-ASSERTION` | Der Betreuer verzichtet auf die Geltendmachung des angefallenen Vermächtnisses. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-WAIVE-ACCRUED-SHARE-ASSERTION` | Der entstandene Pflichtteilsanspruch soll nicht mehr geltend gemacht werden. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-ACCRUAL-OF-SHARE-UNKNOWN` | Ob der Pflichtteilsanspruch bereits entstanden ist, ist offen. | — | 0 | 1 |
+| `GENEHMIGUNG-SACH-ERBRECHT-DIVISION-CONTRACT` | Der Betreuer schließt einen Vertrag zur Auseinandersetzung der betroffenen Erbschaft. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-COMMITMENT-TO-TRANSFER-ACCRUED-INHERITANCE` | Der Betreuer verpflichtet die betreute Person zur Übertragung einer ihr angefallenen Erbschaft. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-COMMITMENT-TO-TRANSFER-FUTURE-INHERITANCE` | Der Vertrag verpflichtet die betreute Person zur Verfügung über ihren künftigen gesetzlichen Erbteil. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-COMMITMENT-TO-TRANSFER-FUTURE-COMPULSORY-SHARE` | Der Vertrag verpflichtet die betreute Person zur Verfügung über ihren künftigen Pflichtteil. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-DISPOSE-OF-OWN-SHARE` | Der Betreuer verfügt über den der betreuten Person zustehenden Erbanteil. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-DISPOSE-OF-OTHER-SHARE` | Der beurteilte Anteil gehört einer anderen Person. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-LEAVE-COMMUNITY-OF-HEIRS` | Eine Vereinbarung beendet die Mitgliedschaft der betreuten Person in der Erbengemeinschaft. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CHALLENGE-FOR-INCAPABLE-TESTATOR` | Der Betreuer ficht den Erbvertrag für den zur Anfechtungszeit geschäftsunfähigen Erblasser an. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CAPABLE-TESTATOR` | Die betreute Person ist Erblasser und nach der Fallprüfung geschäftsfähig. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CAPACITY-AT-CHALLENGE-UNKNOWN` | Ob der Erblasser bei der Anfechtung geschäftsunfähig war, ist ungeklärt. | — | 0 | 1 |
+| `GENEHMIGUNG-SACH-ERBRECHT-ANNUL-WHOLE-CONTRACT` | Der Betreuer des anderen Vertragsschließenden schließt mit dem persönlich handelnden Erblasser den Aufhebungsvertrag. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-ANNUL-ONE-DISPOSITION` | Der Aufhebungsvertrag betrifft nur eine vertragsmäßige Anordnung. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-ANNUL-WITHOUT-TESTATOR-PERSONAL-ACTION` | Die Akte weist den Vertreter des Erblassers als allein handelnd aus. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CONSENT-CONCERNING-LEGACY` | Der Betreuer des anderen Vertragsschließenden stimmt der testamentarischen Aufhebung des vertragsmäßigen Vermächtnisses zu. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CONSENT-CONCERNING-CHARGE` | Der Erblasser hebt die vertragsmäßige Auflage durch Testament auf. Der Betreuer des anderen Vertragsschließenden soll zustimmen. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CONSENT-CONCERNING-CHOICE-OF-LAW` | Die Zustimmung betrifft die Beendigung einer vertragsmäßigen Rechtswahl mittels Testament. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-JOINT-WILL-SPOUSES-CONDITIONAL` | Die Ehegatten errichten das gemeinschaftliche Testament selbst. Die zulässige Beteiligung des Betreuers im konkreten Zusammenhang ist Fallprämisse. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-JOINT-WILL-PARTNERS-CONDITIONAL` | Die eingetragenen Lebenspartner errichten die gemeinschaftliche Verfügung selbst. Die konkrete zulässige Beteiligung des Betreuers wird unterstellt. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-NO-PERSONAL-JOINT-WILL` | Der Betreuer soll an Stelle der betreuten Person die gemeinschaftliche Verfügung errichten. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-JOINT-WILL-ROLE-OPEN` | Die gemeinschaftliche Verfügung ist bezeichnet. Die zulässige konkrete Beteiligung des Betreuers ist ungeklärt. | — | 0 | 1 |
+| `GENEHMIGUNG-SACH-ERBRECHT-JOINT-WILL-UNQUALIFIED-RELATION` | Die beteiligten Personen führen weder eine Ehe noch eine eingetragene Lebenspartnerschaft. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-NOTARIAL-CUSTODY-RETRIEVAL` | Der nur letztwillige Anordnungen enthaltende Vertrag wird aus notarieller Verwahrung gemeinschaftlich zurückgenommen. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PUBLIC-CUSTODY-RETRIEVAL` | Der unter denselben Voraussetzungen zurückgenommene Erbvertrag befand sich in amtlicher Verwahrung. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-CONTRACT-HAS-OTHER-PROVISIONS` | Der Vertrag enthält zusätzlich ein unter Lebenden geltendes Abkommen. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-ONLY-ONE-PARTY-WANTS-RETURN` | Nur ein Vertragsschließender verlangt die Rückgabe des verwahrten Erbvertrags. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-PRIVATE-CUSTODY` | Der bezeichnete Vertrag befindet sich in privater Verwahrung. | — | 1 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-MAKE-INHERITANCE-WAIVER` | Der Betreuer schließt einen Vertrag über den Verzicht auf das gesetzliche Erbrecht. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-RESCIND-INHERITANCE-WAIVER` | Der Betreuer schließt den Aufhebungsvertrag zum Erbverzicht. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-MAKE-COMPULSORY-SHARE-WAIVER` | Der Betreuer schließt einen auf das Pflichtteilsrecht beschränkten Verzichtsvertrag. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-RESCIND-COMPULSORY-SHARE-WAIVER` | Der Betreuer hebt einen auf den Pflichtteil beschränkten Verzichtsvertrag auf. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-MAKE-GRANT-WAIVER` | Der Betreuer vereinbart mit dem Erblasser den Verzicht auf die konkret zugewandte Erbeinsetzung oder das Vermächtnis. | Die konkret bezeichnete Handlung bedarf nach dieser Vorschrift der Genehmigung des Betreuungsgerichts. | 0 | 0 |
+| `GENEHMIGUNG-SACH-ERBRECHT-GRANT-WAIVER-WITHOUT-TESTATOR` | Ein Vertrag mit dem Erblasser wurde bei diesem Zuwendungsverzicht ausdrücklich verneint. | — | 1 | 0 |
 
 ## Vertretungsbefugnis und Vertretungsausschlüsse nach §§ 1823–1824 BGB
 
@@ -9323,6 +9463,42 @@ Lean prüfte 2580 Beweisterme und 9786 Regelbezeichner. Der Bericht bestätigt d
 | `gift-effects-default-interest` | Verlangt werden Verzugszinsen aus genau diesem Schenkungsversprechen. | Für diese Zinsforderung gilt der Ausschluss von Verzugszinsen des Schenkers. | 0 | 0 |
 | `gift-effects-another-interest-ground` | Die geprüfte Zinsforderung beruht auf einer anderen Anspruchsgrundlage. | — | 1 | 0 |
 
+## Ausübung, Ausschluss und Folgen des Schenkungswiderrufs
+
+[Quellenzuordnung](../sources/packages/gift-revocation-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftRevocationEffects.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 531 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 532 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 533 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 534 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell untersucht die bezeichnete Schenkung, einen konkret geprüften Widerrufsgrund und den nachgewiesenen Zugang einer bestimmten Erklärung. Rechtliche Zurechnung und Zugang bleiben gesonderte §-130-Befunde. Die Beispiele können zusätzlich die §-530-Regel für den Schenker ausführen.
+- Die Prüfung von § 532 verwendet die tatsächlich erstmals vollständig erlangte Kenntnis des Berechtigten. Die gesetzliche Jahresfrist wird als Ereignisfrist mit § 193 bei der fristgebundenen Erklärung ausgewertet. Für die Suche nach einem Werktag gelten bezeugte Feiertage am rechtlich einschlägigen Ort und ein Suchhorizont von sieben Tagen. Weitere Fristfragen bleiben typisierte Eingaben.
+- Die Akten führen Verzeihung, Tod, Erklärung, Kenntnis und Verzicht als getrennte Ereignisse. Eine identische aufgezeichnete Zeitmarke bestimmt ihre Reihenfolge noch nicht. Eine negative Aussage zum Verzicht verlangt ausdrücklich vollständige Belege für die bezeichnete Frage. Die volle Kenntnis der Voraussetzungen desselben Widerrufsrechts umfasst die Kenntnis des konkreten dafür maßgeblichen Undanks. Widersprechen sich die genau zugeordneten Zeitdaten, bleiben beide zeitabhängigen Ausschlussgründe offen.
+- Sittliche Pflicht und Anstandsrücksicht bleiben fallgebundene Beurteilungen. Das Modell prüft ihren Anschluss an Ausschluss und Widerruf. Die Ausgabe nach § 531 Abs. 2 bezeichnet die bereicherungsrechtliche Anspruchsroute. Bezifferung und einzelne Voraussetzungen des Bereicherungsanspruchs sowie andere Rückforderungsgründe bleiben gesonderte Prüfungen.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `gift-revocation-effects-receipt-on-adjusted-final-day` | Der 11. Dezember 2027 ist ein Samstag. Die Frist endet nach bezeugter Feiertagslage am Montag. Die zugeordnete Erklärung geht in dessen letzter Sekunde zu. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Der Widerruf greift für die konkret bezeichnete Schenkung. · Der Widerruf eröffnet die Prüfung eines Herausgabeanspruchs nach Bereicherungsrecht. | 8 | 0 |
+| `gift-revocation-effects-receipt-after-year` | Die Erklärung ist abgegeben. Der erste rechtlich maßgebliche Zugang erfolgt zu Beginn des nächsten Tages nach der berechneten Frist. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Zum maßgeblichen Zeitpunkt ist seit der einschlägigen Erstkenntnis ein Jahr verstrichen. | 9 | 0 |
+| `gift-revocation-effects-local-holiday-unknown` | Für den maßgeblichen Ort liegt kein vollständiger Feiertagsbefund vor. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. | 7 | 3 |
+| `gift-revocation-effects-recipient-is-not-donee` | Dieselbe Erklärung wird einer anderen Person gegenüber abgegeben. | — | 11 | 0 |
+| `gift-revocation-effects-receipt-still-open` | Der Vorgang der Abgabe ist belegt. Ob und wann die zugeordnete Erklärung zugegangen ist, bleibt offen. | — | 8 | 3 |
+| `gift-revocation-effects-donor-forgave` | Der Schenker hat dem Beschenkten vor dem Zugang der Erklärung für den zugeordneten Vorfall verziehen. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Die bezeugte Verzeihung des Schenkers schließt den Widerruf aus. | 9 | 0 |
+| `gift-revocation-effects-donee-died` | Der Beschenkte ist vor dem maßgeblichen Zugang tatsächlich gestorben. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Der Tod des Beschenkten liegt vor dem maßgeblichen Zeitpunkt. Der Widerruf ist ausgeschlossen. | 9 | 0 |
+| `gift-revocation-effects-relative-order-unknown` | Tod und Zugang liegen auf derselben Zeitmarke. Die Akte legt ihre Reihenfolge nicht fest. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. | 7 | 3 |
+| `gift-revocation-effects-waiver-after-knowledge` | Der zugeordnete Verzicht wurde nach Kenntnis vom Undank und vor dem Zugang des Widerrufs wirksam erklärt. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Ein zulässiger und im Übrigen wirksamer Verzicht ist für das konkret bezeichnete Widerrufsrecht belegt. | 9 | 0 |
+| `gift-revocation-effects-waiver-before-knowledge` | Der einzige geprüfte Verzicht wurde vor Kenntnis vom Undank erklärt. Die Akte schließt weitere Verzichtserklärungen aus. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Der Widerruf greift für die konkret bezeichnete Schenkung. · Der Widerruf eröffnet die Prüfung eines Herausgabeanspruchs nach Bereicherungsrecht. | 8 | 0 |
+| `gift-revocation-effects-conflicting-knowledge` | Die Akte belegt vollständige Kenntnis schon im Vorjahr, datiert die erstmalige Kenntnis vom Undank für denselben Vorfall aber erst nach dem Verzicht. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. | 6 | 4 |
+| `gift-revocation-effects-moral-duty-protects-the-gift` | Die konkrete Schenkung entsprach nach der Fallbeurteilung einer sittlichen Pflicht. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Die Zuwendung entspricht der konkret beurteilten sittlichen Pflicht. · Diese Schenkung unterliegt nach § 534 keinem Widerruf. · Diese Schenkung unterliegt nach § 534 keiner schenkungsrechtlichen Rückforderung. | 7 | 0 |
+| `gift-revocation-effects-propriety-protects-the-gift` | Die konkrete Schenkung entsprach nach der Fallbeurteilung einer Rücksicht des Anstands. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Die Zuwendung entspricht der konkret beurteilten Rücksicht des Anstands. · Diese Schenkung unterliegt nach § 534 keinem Widerruf. · Diese Schenkung unterliegt nach § 534 keiner schenkungsrechtlichen Rückforderung. | 7 | 0 |
+| `gift-revocation-effects-qualifying-misconduct-to-actual-receipt` | Schwere Verfehlung und grober Undank werden für den zugeordneten tatsächlichen Zugang geprüft. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. · Der Widerruf greift für die konkret bezeichnete Schenkung. · Der Widerruf eröffnet die Prüfung eines Herausgabeanspruchs nach Bereicherungsrecht. | 8 | 0 |
+| `gift-revocation-effects-incorrectly-assigned-misconduct` | Die beurteilte schwere Verfehlung gehört zu einem anderen Vorfall. | Der Widerruf wurde für die bezeichnete Schenkung tatsächlich gegenüber dem Beschenkten erklärt. | 8 | 2 |
+
 ## Widerrufsgründe des Schenkers und Erben nach § 530 BGB
 
 [Quellenzuordnung](../sources/packages/gift-revocation-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftRevocationGrounds.lean)
@@ -11819,6 +11995,51 @@ Lean prüfte 2580 Beweisterme und 9786 Regelbezeichner. Der Bericht bestätigt d
 | `LR-WOHNRAUM-KLAUSEL-KEIN-NACHTEIL` | Die Vereinbarung weicht in diesem Umfang nicht zum Nachteil des Mieters ab. | — | 1 | 0 |
 | `LR-WOHNRAUM-KLAUSEL-FREMDER-MANGEL` | Die vorgelegte Klausel betrifft einen anderen konkreten Mangel. | — | 1 | 0 |
 | `LR-WOHNRAUM-RECHTLICHE-EINORDNUNG-OFFEN` | Die rechtliche Einordnung des Mietobjekts als Wohnraum bleibt offen. | — | 0 | 1 |
+
+## Umlagemaßstäbe, Änderung und Wohnungseigentum § 556a BGB
+
+[Quellenzuordnung](../sources/packages/lease-operating-cost-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseOperatingCostAllocation.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 556a | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Umlagefähigkeit, rechtlich maßgebliche Kostenkomponente, konkrete erfasste Größe und Abrechnungsperiode sind Fallbelege. Der Rechner bestimmt die exakte Quote aus einem vollständigen normgerecht eingeordneten Gewichtsregister. Rundung und Verteilung verbleibender Centbeträge werden gesondert beurteilt.
+- Anderweitige Wärme- und Warmwasservorschriften werden gegebenenfalls als Vorrang der konkret bezeichneten Sonderregel eingebunden. Die Heizkostenverordnung wird in dieser Etappe als Anschlussquelle geführt. Ihre eigenen Verbrauchsbereiche und Ausnahmen werden gesondert formalisiert.
+- Der geltende interne WEG-Maßstab und die mietrechtlich maßgebliche Billigkeit sind konkrete Zuordnungen. Die Wirksamkeit des zugrunde liegenden Beschlusses und grundbuchliche Besitz- und Anteilsfragen werden eigenständig geprüft.
+- Die Textform und die Chronologie des Belegs werden getrennt geprüft. Das Zugangsmodul liefert für vorbereitete Fälle einen identitätsgebundenen Zeitstempel. Andere Empfangskonstellationen können eine rechtliche Eingabe erfordern.
+- Die Mietherabsetzung nach Absatz 2 Satz 3 verwendet den rechtlich zugeordneten bereits in der bisherigen Miete enthaltenen Betrag. Die neue umlagefähige Kostenhöhe, etwaig entstandene Mehrkosten und sonstige Mieterhöhungsgründe werden eigenständig geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Sätze 1 und 2 zur Textform der einseitigen Erklärung und dem dauerhaften Datenträger.), § 130 (Absatz 1. Empfang der konkreten Änderungserklärung unter Abwesenden, gegebenenfalls rechtlich bestätigter erstmaliger Zugang.), § 131 (Absätze 1 und 2 bei Prüfung besonderer Empfangsrollen durch das bestehende Zugangsmodul.), § 556 (Absätze 1 bis 3 als gesetzlicher Rahmen der betreffenden Betriebskostenumlage und der zugeordneten Abrechnungsperiode.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- WEG § 16 (Absatz 1 Satz 2 und Absatz 2 über die im Grundbuch eingetragenen Anteile sowie abweichende Beschlüsse für einzelne Kosten und Kostenarten.). [Archiv](../sources/originals/weg-gii-xml-20260506-174720/weg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/woeigg/xml.zip)
+- HeizkostenV § 2 (Vorrang vor rechtsgeschäftlichen Bestimmungen mit der dort bezeichneten Ausnahme.), § 6 (Absätze 1 und 4 zu den Grundlagen der Verbrauchsumlage und der Änderung gewählter Maßstäbe nach der Verordnung.), § 7 (Absatz 1 zur eigenständigen Verteilung der zentralen Heizkosten nach Verbrauch und der übrigen Kosten.), § 8 (Absatz 1 zur eigenständigen Verteilung der Kosten der zentralen Warmwasserversorgung.). [Archiv](../sources/originals/heizkostenv-gii-xml-20260506-174732/heizkostenv.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/heizkostenv/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LA-WOHNFLAECHE` | Von 160 Quadratmetern anzusetzender Wohnfläche entfallen 62 auf die Einheit Nord. Für die bezeichnete Kostenkomponente sind 1.200 EUR gebunden. Niemand hat einen anderen Maßstab vereinbart. | Die bezeichnete Betriebskostenkomponente ist bei gesetzlicher Grundverteilung nach dem Wohnflächenanteil umzulegen. · Der rechnerische Anteil der Einheit an dieser Kostenkomponente beträgt exakt 46500 Cent. | 4 | 0 |
+| `LA-ERFASSTER-VERBRAUCH` | Die Kostenkomponente hängt vom erfassten Kaltwasserverbrauch ab. Auf die Einheit Nord entfallen 5 von 20 Kubikmetern. Gesamtkosten der Komponente betragen 1.200 EUR. | Für diese Komponente ist der Umlagemaßstab am erfassten unterschiedlichen Verbrauch der Mieter auszurichten. · Der rechnerische Anteil der Einheit an dieser Kostenkomponente beträgt exakt 30000 Cent. | 4 | 0 |
+| `LA-ERFASSTE-VERURSACHUNG` | Die erfassten Leerungen bestimmen die anteiligen Kosten. Der Einheit Nord sind 2 von insgesamt 6 rechtlich berücksichtigten Leerungen zugeordnet. | Für diese Komponente ist der Umlagemaßstab an der erfassten unterschiedlichen Verursachung der Mieter auszurichten. · Der rechnerische Anteil der Einheit an dieser Kostenkomponente beträgt exakt 40000 Cent. | 4 | 0 |
+| `LA-ANDERE-VEREINBARUNG` | Ein anderer, rechtlich einschlägiger Verteilungsmaßstab ist konkret vereinbart. | — | 5 | 0 |
+| `LA-ANDERWEITIGE-VORSCHRIFT` | Für die konkret bezeichnete Kostenposition greift nach der rechtlichen Einordnung die Sonderregel der Heizkostenverordnung über zentrale Wärmeversorgung. | — | 5 | 0 |
+| `LA-VERBRAUCHSABHAENGIGKEIT-OFFEN` | Die Zugehörigkeit zur Wohnraummiete steht fest. Es ist offen, ob die bezeichneten Kosten von erfasstem Verbrauch oder erfasster Verursachung abhängen. | — | 2 | 3 |
+| `LA-WOHNUNGSEIGENTUM-VERTRETBARE-UMLAGE` | Bei vermietetem Wohnungseigentum gilt zwischen den Eigentümern für diese Position ein als billig beurteilter Schlüssel von 18 zu 100. Die Parteien haben keinen anderen Maßstab vereinbart. | Für die vermietete Eigentumswohnung gilt bei der bezeichneten Kostenkomponente der zwischen den Eigentümern maßgebliche Verteilungsmaßstab. · Der rechnerische Anteil der Einheit an dieser Kostenkomponente beträgt exakt 21600 Cent. | 4 | 0 |
+| `LA-WOHNUNGSEIGENTUM-UNBILLIGE-UMLAGE` | Derselbe Schlüssel von 18 zu 100 ist in diesem konkret abgeänderten Fall rechtlich als unbillig beurteilt. Die bekannte Wohnfläche der Einheit Nord führt zur Umlage nach Absatz 1. | Die bezeichnete Betriebskostenkomponente ist bei gesetzlicher Grundverteilung nach dem Wohnflächenanteil umzulegen. · Der interne Verteilungsmaßstab widerspricht billigem Ermessen. Für diese Komponente ist wieder Absatz 1 maßgeblich. · Der rechnerische Anteil der Einheit an dieser Kostenkomponente beträgt exakt 46500 Cent. | 3 | 0 |
+| `LA-WOHNUNGSEIGENTUM-BILLIGKEIT-OFFEN` | Der maßgebliche Schlüssel zwischen den Eigentümern ist bekannt. Seine Billigkeit für die bezeichnete Position ist noch offen. | — | 2 | 3 |
+| `LA-GEWICHT-DOPPELT` | Für die Einheit Nord wurden 17 und 62 Quadratmeter im selben maßgeblichen Gewichtsregister angegeben. Der Verteilungsmaßstab steht fest. Die Höhe bleibt wegen des widersprüchlichen Registers offen. | Die bezeichnete Betriebskostenkomponente ist bei gesetzlicher Grundverteilung nach dem Wohnflächenanteil umzulegen. | 4 | 1 |
+| `LA-EXAKTE-CENTBRUECHE` | Ein Drittel der festgestellten Flächeneinheiten entfällt auf Nord. Die umlagefähige Position beträgt 1.000 EUR. Für diesen Fall ist allein die exakte Quote zu berechnen. | Die bezeichnete Betriebskostenkomponente ist bei gesetzlicher Grundverteilung nach dem Wohnflächenanteil umzulegen. · Der rechnerische Anteil der Einheit an dieser Kostenkomponente beträgt exakt 100000/3 Cent. | 4 | 0 |
+| `LA-UMSTELLUNG-VOR-BEGINN` | Die Vermieterin gibt die lesbare und dauerhaft speicherbare Änderungserklärung am 20. Dezember 2025 ab. Sie erreicht den Mieter am 30. Dezember. Die Erklärung betrifft die tatsächlich erfasste Verbrauchsgröße und genau die bezeichnete Kostenkomponente. | Die in Textform erklärte Umstellung trägt die Umlage dieser bezeichneten Betriebskostenkomponente für die künftige Abrechnungsperiode. | 1 | 0 |
+| `LA-UMSTELLUNG-BEI-BEGINN` | Die Änderungserklärung wird rechtlich erst mit Beginn der Abrechnungsperiode am 1. Januar 2026 wirksam. Die Abgabe erfolgte im Dezember. | Diese im Übrigen einschlägige Erklärung wahrt die zeitliche Anforderung für die bezeichnete Abrechnungsperiode nicht. | 1 | 0 |
+| `LA-UMSTELLUNG-NUR-MUENDLICH` | Die Erklärung genügt der gesetzlichen Textform ausdrücklich nicht. Die Frist allein trägt die Umstellung deshalb nicht. | — | 2 | 0 |
+| `LA-UMSTELLUNG-FREMDER-ADRESSAT` | Die Zugangsakte nennt eine andere Mieterin. Zugang an Kilian für die konkret bezeichnete Kostenkomponente bleibt offen. | — | 0 | 2 |
+| `LA-INKLUSIVMIETE-HERABGESETZT` | Von der ursprünglich vereinbarten Miete über 700 EUR entfallen 35 EUR auf die rechtlich bezeichnete Kostenkomponente. Deren Umstellung ist wirksam. | Die bisherige Miete ist bei dieser Änderung um den rechtlich entsprechenden enthaltenen Kostenanteil herabzusetzen. · Die entsprechend herabgesetzte Miete beträgt für diesen Zeitraum 66500 Cent. | 0 | 0 |
+| `LA-KOSTEN-WAREN-NICHT-ENTHALTEN` | Die wirksam umgestellte Kostenkomponente war ausdrücklich kein Teil der zuvor vereinbarten Miete. | — | 2 | 0 |
+| `LA-INKLUSIVANTEIL-OFFEN` | Die Kostenkomponente war in der Miete enthalten und wurde wirksam umgestellt. Der ihr zuzurechnende bisherige Kostenanteil ist noch offen. | Die bisherige Miete ist bei dieser Änderung um den rechtlich entsprechenden enthaltenen Kostenanteil herabzusetzen. | 0 | 1 |
+| `LA-NACHTEILIGE-KLAUSEL` | Die in diesem Vertrag vereinbarte Klausel weicht zum Nachteil des Mieters von § 556a Abs. 2 ab. | Die nachteilige Abweichung von § 556a Abs. 2 ist nach Absatz 4 unwirksam. | 0 | 0 |
+| `LA-KLAUSEL-OHNE-NACHTEIL` | Die rechtlich geprüfte Klausel weicht ausdrücklich nicht zum Nachteil des Mieters von § 556a Abs. 2 ab. | — | 1 | 0 |
 
 ## Betriebskosten, Abrechnung und Glasfaserbereitstellungsentgelt § 556 BGB
 

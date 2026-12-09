@@ -1,0 +1,400 @@
+{
+  "schemaVersion": 1,
+  "id": "lease-operating-cost-allocation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LeaseOperatingCostAllocation",
+  "limits": [
+    "Umlagefähigkeit, rechtlich maßgebliche Kostenkomponente, konkrete erfasste Größe und Abrechnungsperiode sind Fallbelege. Der Rechner bestimmt die exakte Quote aus einem vollständigen normgerecht eingeordneten Gewichtsregister. Rundung und Verteilung verbleibender Centbeträge werden gesondert beurteilt.",
+    "Anderweitige Wärme- und Warmwasservorschriften werden gegebenenfalls als Vorrang der konkret bezeichneten Sonderregel eingebunden. Die Heizkostenverordnung wird in dieser Etappe als Anschlussquelle geführt. Ihre eigenen Verbrauchsbereiche und Ausnahmen werden gesondert formalisiert.",
+    "Der geltende interne WEG-Maßstab und die mietrechtlich maßgebliche Billigkeit sind konkrete Zuordnungen. Die Wirksamkeit des zugrunde liegenden Beschlusses und grundbuchliche Besitz- und Anteilsfragen werden eigenständig geprüft.",
+    "Die Textform und die Chronologie des Belegs werden getrennt geprüft. Das Zugangsmodul liefert für vorbereitete Fälle einen identitätsgebundenen Zeitstempel. Andere Empfangskonstellationen können eine rechtliche Eingabe erfordern.",
+    "Die Mietherabsetzung nach Absatz 2 Satz 3 verwendet den rechtlich zugeordneten bereits in der bisherigen Miete enthaltenen Betrag. Die neue umlagefähige Kostenhöhe, etwaig entstandene Mehrkosten und sonstige Mieterhöhungsgründe werden eigenständig geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "556a",
+      "xmlDocumentId": "BJNR001950896BJNE055704360",
+      "sha256": "832f5e7b48c3820cf34148f7837a7492307ded00d5622fb7d0871f381ba19fff",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.556a.1.1.default-allocation-by-residential-area",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben die Vertragsparteien nichts anderes vereinbart, sind die Betriebskosten vorbehaltlich anderweitiger Vorschriften nach dem Anteil der Wohnfläche umzulegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.ExpensePool.scope",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.SpecialAllocationLaw.clearsGeneralRule",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.ContractAllocation.usesDefaults",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.CostDependence.independent",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.defaultScope",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.ordinary",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.applicableKey",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.findings",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.WeightRegister.measures",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.WeightRegister.amount",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.ApportionedAmount.exactCents",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.amountFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.ordinaryAllocationDistinguishesAreaConsumptionAndCausation",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.exactApportionmentLeavesFractionalCentsAndRejectsUnreadableWeights"
+          ],
+          "caseIds": [
+            "LA-WOHNFLAECHE",
+            "LA-ANDERE-VEREINBARUNG",
+            "LA-ANDERWEITIGE-VORSCHRIFT",
+            "LA-VERBRAUCHSABHAENGIGKEIT-OFFEN",
+            "LA-GEWICHT-DOPPELT",
+            "LA-EXAKTE-CENTBRUECHE"
+          ],
+          "premises": [
+            "Die bezeichnete umlagefähige Betriebskostenkomponente, Wohnraummietverhältnis, Abrechnungsperiode, Vollständigkeit des Vertragsbefunds und anderweitige Sondervorschriften sind rechtlich geprüft.",
+            "Die Höhe der Wohnflächenanteile wird aus vollständigen quellenbezogenen Gewichten in derselben Einheit berechnet. Die Berechnung liefert exakte rationale Centbeträge."
+          ]
+        },
+        {
+          "id": "bgb.556a.1.2.allocation-reflects-recorded-consumption-or-causation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Betriebskosten, die von einem erfassten Verbrauch oder einer erfassten Verursachung durch die Mieter abhängen, sind nach einem Maßstab umzulegen, der dem unterschiedlichen Verbrauch oder der unterschiedlichen Verursachung Rechnung trägt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.CostDependence.isRecorded",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.applicableKey",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.findings",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.WeightRegister.measures",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.WeightRegister.amount",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.ApportionedAmount.exactCents",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.amountFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.ordinaryAllocationDistinguishesAreaConsumptionAndCausation"
+          ],
+          "caseIds": [
+            "LA-ERFASSTER-VERBRAUCH",
+            "LA-ERFASSTE-VERURSACHUNG",
+            "LA-WOHNFLAECHE",
+            "LA-VERBRAUCHSABHAENGIGKEIT-OFFEN"
+          ],
+          "premises": [
+            "Die erfasste Verbrauchs- oder Verursachungsgröße muss Kostenaufstellung und bezeichneter Komponente rechtlich zugeordnet sein. Die für diese Komponente vollständigen Gewichte werden rechnerisch anteilig angewandt."
+          ]
+        },
+        {
+          "id": "bgb.556a.2.1.landlord-may-change-agreed-allocation-in-text-form",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben die Vertragsparteien etwas anderes vereinbart, kann der Vermieter durch Erklärung in Textform bestimmen, dass die Betriebskosten zukünftig abweichend von der getroffenen Vereinbarung ganz oder teilweise nach einem Maßstab umgelegt werden dürfen, der dem erfassten unterschiedlichen Verbrauch oder der erfassten unterschiedlichen Verursachung Rechnung trägt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AlternativeArrangement.establishesDifferentKey",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.priorAgreement",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.conditions",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.permitsFutureAllocation",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.changedAllocationRequiresTextAndReceiptBeforeTheExactPeriod"
+          ],
+          "caseIds": [
+            "LA-UMSTELLUNG-VOR-BEGINN",
+            "LA-UMSTELLUNG-NUR-MUENDLICH",
+            "LA-UMSTELLUNG-FREMDER-ADRESSAT",
+            "LA-UMSTELLUNG-BEI-BEGINN"
+          ],
+          "premises": [
+            "Die abweichende Vereinbarung besteht beim maßgeblichen Zugang der genau bezeichneten Erklärung. Die Textform wird über die bestehenden § 126b-Regeln geprüft.",
+            "Neue erfasste Größe, Abrechnungszeitraum und veränderte Kostenkomponente sind im konkreten Umfang rechtlich bestimmt. Eine teilweise Umstellung betrifft den bezeichneten abgrenzbaren Teil."
+          ]
+        },
+        {
+          "id": "bgb.556a.2.2.change-declaration-must-precede-accounting-period",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Erklärung ist nur vor Beginn eines Abrechnungszeitraums zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.accessGuard",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.timely",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.late",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.priorAgreement",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.permitsFutureAllocation",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationChange.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.changedAllocationRequiresTextAndReceiptBeforeTheExactPeriod"
+          ],
+          "caseIds": [
+            "LA-UMSTELLUNG-VOR-BEGINN",
+            "LA-UMSTELLUNG-BEI-BEGINN",
+            "LA-UMSTELLUNG-FREMDER-ADRESSAT"
+          ],
+          "premises": [
+            "Der nach der § 130-Prüfung bestätigte Empfang oder der qualifizierte externe Empfangsbeleg muss strikt vor dem Beginn der bezeichneten Periode liegen. Abgabe und Zugang sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.556a.2.3.reduce-rent-for-costs-previously-included",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Sind die Kosten bislang in der Miete enthalten, so ist diese entsprechend herabzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.IncludedExpense.requiresReduction",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.IncludedExpense.adjustedRent",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.IncludedExpense.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.inclusionAndTenantDepartureAreCheckedSeparatelyFromTheNewKey"
+          ],
+          "caseIds": [
+            "LA-INKLUSIVMIETE-HERABGESETZT",
+            "LA-KOSTEN-WAREN-NICHT-ENTHALTEN",
+            "LA-INKLUSIVANTEIL-OFFEN"
+          ],
+          "premises": [
+            "Bisherige Miete, darin enthaltener Kostenanteil und bezeichnete wirksame Umstellung werden zusammengeführt. Die Höhe der rechtlich entsprechenden Absenkung wird anhand des für die bisherige Miete belegten Anteils berechnet."
+          ]
+        },
+        {
+          "id": "bgb.556a.3.1.owner-allocation-standard-applies-to-rented-condominium",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist Wohnungseigentum vermietet und haben die Vertragsparteien nichts anderes vereinbart, sind die Betriebskosten abweichend von Absatz 1 nach dem für die Verteilung zwischen den Wohnungseigentümern jeweils geltenden Maßstab umzulegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.OwnerAllocation.applicable",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.ownerKey",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.applicableKey",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.condominiumKeyAppliesUnlessTheExactKeyFailsEquitableDiscretion"
+          ],
+          "caseIds": [
+            "LA-WOHNUNGSEIGENTUM-VERTRETBARE-UMLAGE",
+            "LA-WOHNUNGSEIGENTUM-UNBILLIGE-UMLAGE",
+            "LA-WOHNUNGSEIGENTUM-BILLIGKEIT-OFFEN"
+          ],
+          "premises": [
+            "Vermietetes Wohnungseigentum, Gemeinschaft und der für genau diesen Kostenbereich maßgebliche Verteilungsmaßstab werden konkret qualifiziert. Der eingegebene Schlüssel kann auf dem Anteil, einer Vereinbarung oder einem wirksamen Beschluss beruhen."
+          ]
+        },
+        {
+          "id": "bgb.556a.3.2.unreasonable-owner-standard-restores-paragraph-one",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Widerspricht der Maßstab billigem Ermessen, ist nach Absatz 1 umzulegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.ordinary",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.ownerKey",
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.DefaultAllocation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.condominiumKeyAppliesUnlessTheExactKeyFailsEquitableDiscretion"
+          ],
+          "caseIds": [
+            "LA-WOHNUNGSEIGENTUM-VERTRETBARE-UMLAGE",
+            "LA-WOHNUNGSEIGENTUM-UNBILLIGE-UMLAGE",
+            "LA-WOHNUNGSEIGENTUM-BILLIGKEIT-OFFEN"
+          ],
+          "premises": [
+            "Die Billigkeit dieses bestimmten internen Schlüssels wird bezogen auf die Mietumlage rechtlich bewertet. Eine offene Billigkeitsprüfung lässt sowohl die Anwendung des internen Schlüssels als auch die Rückkehr zu Absatz 1 offen."
+          ]
+        },
+        {
+          "id": "bgb.556a.4.1.adverse-departure-from-paragraph-two-is-ineffective",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters von Absatz 2 abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.AllocationDeviation.ineffectiveness"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseOperatingCostAllocation.Examples.inclusionAndTenantDepartureAreCheckedSeparatelyFromTheNewKey"
+          ],
+          "caseIds": [
+            "LA-NACHTEILIGE-KLAUSEL",
+            "LA-KLAUSEL-OHNE-NACHTEIL"
+          ],
+          "premises": [
+            "Es wird eine vereinbarte Klausel dieses Vertrags beurteilt. Die nachteilige Abweichung muss sich auf Absatz 2 beziehen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Sätze 1 und 2 zur Textform der einseitigen Erklärung und dem dauerhaften Datenträger.",
+          "usedBy": [
+            "bgb.556a.2.1.landlord-may-change-agreed-allocation-in-text-form"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Absatz 1. Empfang der konkreten Änderungserklärung unter Abwesenden, gegebenenfalls rechtlich bestätigter erstmaliger Zugang.",
+          "usedBy": [
+            "bgb.556a.2.1.landlord-may-change-agreed-allocation-in-text-form",
+            "bgb.556a.2.2.change-declaration-must-precede-accounting-period"
+          ]
+        },
+        {
+          "paragraph": "131",
+          "xmlDocumentId": "BJNR001950896BJNE012302377",
+          "sha256": "18ab45a89d1e72a778d775dc79c79abdb7d20b7c3690f74288093e15affd193b",
+          "pinpoint": "Absätze 1 und 2 bei Prüfung besonderer Empfangsrollen durch das bestehende Zugangsmodul.",
+          "usedBy": [
+            "bgb.556a.2.2.change-declaration-must-precede-accounting-period"
+          ]
+        },
+        {
+          "paragraph": "556",
+          "xmlDocumentId": "BJNR001950896BJNE055606125",
+          "sha256": "a7160bcf8367c3d35e04abdfd17532b3a4ae8b88d2815f2e0017a4dcedd16341",
+          "pinpoint": "Absätze 1 bis 3 als gesetzlicher Rahmen der betreffenden Betriebskostenumlage und der zugeordneten Abrechnungsperiode.",
+          "usedBy": [
+            "bgb.556a.1.1.default-allocation-by-residential-area",
+            "bgb.556a.1.2.allocation-reflects-recorded-consumption-or-causation",
+            "bgb.556a.2.1.landlord-may-change-agreed-allocation-in-text-form",
+            "bgb.556a.2.3.reduce-rent-for-costs-previously-included",
+            "bgb.556a.3.1.owner-allocation-standard-applies-to-rented-condominium"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weg-gii-xml-20260506-174720",
+      "path": "sources/originals/weg-gii-xml-20260506-174720/weg.zip",
+      "url": "https://www.gesetze-im-internet.de/woeigg/xml.zip",
+      "sha256": "c1bf805837ee450b589da468b4dec0d28d1369097e5c344b5085a36dc2001e83",
+      "retrievedAt": "2026-12-09T21:51:04Z",
+      "statute": "WEG",
+      "retrievalEvidence": "Direkter HTTP-200-Abruf des Originalzip mit geprüftem XML-Dokument und Quellenkopf.",
+      "xmlMember": "BJNR001750951.xml",
+      "xmlSha256": "2e31ec67234c0cd6d2a34822f121f3fca35bb52ab65313ea14b4dd54e69be514",
+      "documentId": "BJNR001750951",
+      "providerBuildDate": "20260506174720",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 12.1.2021 I 34;",
+        "zuletzt geändert durch Art. 1 G v. 10.10.2024 I Nr. 306"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnte konsolidierte Fassung. Der im konkreten Zeitraum geltende Verteilungsmaßstab wird durch Fallbelege festgestellt.",
+      "promulgationEvidence": "Neugefasst durch Bekanntmachung vom 12. Januar 2021, BGBl. I S. 34, zuletzt geändert durch Art. 1 G vom 10. Oktober 2024, BGBl. 2024 I Nr. 306, nach dem gelesenen GiI-Quellenkopf.",
+      "sections": [
+        {
+          "paragraph": "16",
+          "xmlDocumentId": "BJNR001750951BJNE002803360",
+          "sha256": "d55ae0d2bec7f2ecaf39bc0251ad2f3285a496f39017d58b9712894befbc1f57",
+          "pinpoint": "Absatz 1 Satz 2 und Absatz 2 über die im Grundbuch eingetragenen Anteile sowie abweichende Beschlüsse für einzelne Kosten und Kostenarten.",
+          "usedBy": [
+            "bgb.556a.3.1.owner-allocation-standard-applies-to-rented-condominium",
+            "bgb.556a.3.2.unreasonable-owner-standard-restores-paragraph-one"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "heizkostenv-gii-xml-20260506-174732",
+      "path": "sources/originals/heizkostenv-gii-xml-20260506-174732/heizkostenv.zip",
+      "url": "https://www.gesetze-im-internet.de/heizkostenv/xml.zip",
+      "sha256": "7374e0d15f556687cf5fef465f88ebdb57df02c22793962688ce280d9bcbb3c8",
+      "retrievedAt": "2026-12-09T21:51:05Z",
+      "statute": "HeizkostenV",
+      "retrievalEvidence": "Direkter HTTP-200-Abruf des Originalzip mit geprüftem XML-Dokument und Quellenkopf.",
+      "xmlMember": "BJNR002610981.xml",
+      "xmlSha256": "54bc9b3b350161d66da16578bbd81917d5189a81c11507a05d89c8357732ff6e",
+      "documentId": "BJNR002610981",
+      "providerBuildDate": "20260506174732",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.10.2009 I 3250;",
+        "Zuletzt geändert durch Art. 3 G v. 16.10.2023 I Nr. 280"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnte konsolidierte Fassung. Rechtsanwendung für die jeweilige Kostenposition und den Abrechnungszeitraum bleibt eigenständig festzustellen.",
+      "promulgationEvidence": "Neugefasst durch Bekanntmachung vom 5. Oktober 2009, BGBl. I S. 3250, zuletzt geändert durch Art. 3 G vom 16. Oktober 2023, BGBl. 2023 I Nr. 280, nach dem gelesenen GiI-Quellenkopf.",
+      "sections": [
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR002610981BJNE000202308",
+          "sha256": "101ac510cd2a9c3517638a6d64fbbe0059da1a1276a95ca4417748ae24191bbc",
+          "pinpoint": "Vorrang vor rechtsgeschäftlichen Bestimmungen mit der dort bezeichneten Ausnahme.",
+          "usedBy": [
+            "bgb.556a.1.1.default-allocation-by-residential-area",
+            "bgb.556a.2.1.landlord-may-change-agreed-allocation-in-text-form",
+            "bgb.556a.3.1.owner-allocation-standard-applies-to-rented-condominium"
+          ]
+        },
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR002610981BJNE000605119",
+          "sha256": "e23f1f9e0786249f4f9e21a8b152910a23924f42997c8cc5111bee922d4d353a",
+          "pinpoint": "Absätze 1 und 4 zu den Grundlagen der Verbrauchsumlage und der Änderung gewählter Maßstäbe nach der Verordnung.",
+          "usedBy": [
+            "bgb.556a.1.1.default-allocation-by-residential-area",
+            "bgb.556a.1.2.allocation-reflects-recorded-consumption-or-causation",
+            "bgb.556a.2.1.landlord-may-change-agreed-allocation-in-text-form"
+          ]
+        },
+        {
+          "paragraph": "7",
+          "xmlDocumentId": "BJNR002610981BJNE000706128",
+          "sha256": "1808706dd9ab8cd94e32514b6e8ede4a22ff1dfbf4b36a07caf24cc740ad0541",
+          "pinpoint": "Absatz 1 zur eigenständigen Verteilung der zentralen Heizkosten nach Verbrauch und der übrigen Kosten.",
+          "usedBy": [
+            "bgb.556a.1.1.default-allocation-by-residential-area",
+            "bgb.556a.1.2.allocation-reflects-recorded-consumption-or-causation"
+          ]
+        },
+        {
+          "paragraph": "8",
+          "xmlDocumentId": "BJNR002610981BJNE000803308",
+          "sha256": "71371f893b2a50b4e4f313bad4a69c7e237e37c6f0c44eea702f68e3791a8c0d",
+          "pinpoint": "Absatz 1 zur eigenständigen Verteilung der Kosten der zentralen Warmwasserversorgung.",
+          "usedBy": [
+            "bgb.556a.1.1.default-allocation-by-residential-area",
+            "bgb.556a.1.2.allocation-reflects-recorded-consumption-or-causation"
+          ]
+        }
+      ]
+    }
+  ]
+}
