@@ -1,0 +1,811 @@
+{
+  "schemaVersion": 1,
+  "id": "self-help-sale",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SelfHelpSale",
+  "limits": [
+    "§ 383 prüft konkret identifizierte Veräußerung nicht hinterlegungsgeeigneter beweglicher Sachen. Annahmeverzug und die anderen sicheren Leistungshindernisse des § 372 Satz 2 bleiben eigenständige Wege.",
+    "Öffentlichkeit, Eignung des physischen Orts, Gleichzeitigkeit, Geltungsbereich einer Bestellung und öffentlichrechtliche Zulässigkeit werden für den konkreten Ablauf rechtlich festgestellt. GewO und VerstV sind Anschlussquellen. Die Behördenanzeige nach § 3 VerstV hat einen eigenen Befund. Rechtsfolgen gewerberechtlicher Verstöße für das Zivilgeschäft bleiben offen.",
+    "§ 384 behandelt die konkrete öffentliche Versteigerung, deren Androhung und nachträgliche Benachrichtigung. Eine auf den Einzelfall bezogene mögliche entsprechende Anwendung auf § 385 wird bezeugt. § 121 wird nicht als starre Tagesgrenze angewandt.",
+    "§ 385 verwendet einen unabhängig ermittelten laufenden Preis für eine bezeichnete Sache. Die Ermittlung von Marktpreis, Börsenpreis, Maklerbefugnis und besteuerter Abrechnung ist nicht implementiert.",
+    "§ 386 prüft rechtlich zugeordnete Kosten eines zulässigen, tatsächlich bewirkten Verkaufs. Hinterlegung und tatsächlich vollzogene Rücknahme desselben vollständigen Erlöses werden getrennt behandelt. Andere Zivilwirkungen der Hinterlegung, Eigentumsübergang durch Zuschlag, Teilbeträge und anderweitige Kostengrundlagen erfordern weitere Tatsachen oder rechtliche Prüfung."
+  ],
+  "sections": [
+    {
+      "paragraph": "383",
+      "xmlDocumentId": "BJNR001950896BJNE037603125",
+      "sha256": "7609e66932a1797568e13b76bc1a984b8b7bfea9079a96a0ce335530ff4e757f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.383.1.1.sell-nondepositable-movable-on-creditor-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die geschuldete bewegliche Sache zur Hinterlegung nicht geeignet, so kann der Schuldner sie im Falle des Verzugs des Gläubigers versteigern lassen und den Erlös hinterlegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.common",
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.delayAtSale",
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.throughDefault",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.allowed",
+            "GermanLegalLean.BGB.SelfHelpSale.ProceedsDeposit.qualifies",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.proceedsDeposited",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.twoCreditorGroundsShareOnlyTheNondepositableMovableThreshold",
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.onlyProperlyAssignedActualProceedsCanBeDepositedAndWithdrawn"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-deposit-and-no-return",
+            "shs-before-sale-deposit"
+          ],
+          "premises": [
+            "Geschuldeter Gegenstand, Beweglichkeit und fehlende Eignung zur Hinterlegung sind rechtlich festgestellt. Der Annahmeverzug wird anhand der zugeordneten §§ 293 ff. ausgewertet oder für genau diese Schuld und Veräußerungszeit als bezeugte rechtliche Prämisse übernommen. Bewirkter Verkauf und tatsächliche Erlöshinterlegung sind eigene Ereignisse."
+          ]
+        },
+        {
+          "id": "bgb.383.1.2.sell-on-alternate-deposit-ground-with-risk-or-cost",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt in den Fällen des § 372 Satz 2, wenn der Verderb der Sache zu besorgen oder die Aufbewahrung mit unverhältnismäßigen Kosten verbunden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.throughAlternateGround",
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.twoCreditorGroundsShareOnlyTheNondepositableMovableThreshold"
+          ],
+          "caseIds": [
+            "shs-alternate-cost",
+            "shs-alternate-perishing",
+            "shs-alternate-cost-not-excessive",
+            "shs-alternate-cost-open"
+          ],
+          "premises": [
+            "Die Verweisung „Das Gleiche“ übernimmt die bewegliche, geschuldete und zur Hinterlegung ungeeignete Sache. Ein einschlägiger Grund aus § 372 Satz 2 sowie alternativ konkret drohender Verderb oder unverhältnismäßige Aufbewahrungskosten werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.383.2.1.authorized-officer-for-public-auction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch einen öffentlich bestellten und vereidigten Versteigerer oder durch einen für den Bezirk, in dem sich die zu versteigernde Sache befindet, bestellten Gerichtsvollzieher",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.OfficerReview.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.allowed",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.authorityDependsOnAppointmentAndOathOrOnTheDistrictOfTheThing"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-no-oath",
+            "shs-right-bailiff-district",
+            "shs-wrong-bailiff-district"
+          ],
+          "premises": [
+            "Öffentliche Bestellung, wirksame Vereidigung und deren konkreter Sachumfang werden einzeln eingeordnet. Beim Gerichtsvollzieher zählen aktuelle Bestellung und Identität des Bezirks mit dem tatsächlichen Ort der Sache."
+          ]
+        },
+        {
+          "id": "bgb.383.2.1.public-auction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "öffentlich zu erfolgen (öffentliche Versteigerung).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.publicParticipation",
+            "GermanLegalLean.BGB.SelfHelpSale.CommercialAuctionReview.administrativeNotice",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.actual",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions",
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.commercialAdministrativeNoticeCannotReplacePublicAnnouncement"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-virtual",
+            "shs-hybrid",
+            "shs-private-sale",
+            "shs-admin-notice-only"
+          ],
+          "premises": [
+            "Die Öffentlichkeit ist eine ausdrücklich auf den konkreten Vorgang bezogene rechtliche Feststellung. Die gewerberechtliche Behördenanzeige nach § 3 VerstV wird gesondert geprüft und trägt für sich keine Öffentlichkeit oder öffentliche Bekanntmachung."
+          ]
+        },
+        {
+          "id": "bgb.383.2.2.1.presence-only-auction",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "ausschließlich an einem Versteigerungsort",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.publicParticipation",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-on-site"
+          ],
+          "premises": [
+            "Ausschließlich physische Beteiligung an einem konkret bezeichneten Ort ist belegt."
+          ]
+        },
+        {
+          "id": "bgb.383.2.2.2.simultaneous-virtual-auction",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "im Wege elektronischer Kommunikation bei gleichzeitiger Teilnahme an der Versteigerung ohne physische Präsenz der Beteiligten am Versteigerungsort",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.electronicAccess",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-virtual",
+            "shs-virtual-not-live"
+          ],
+          "premises": [
+            "Die konkrete virtuelle Beteiligung erfolgt zeitgleich in der Auktion, ohne physische Präsenz der Beteiligten am Versteigerungsort."
+          ]
+        },
+        {
+          "id": "bgb.383.2.2.3.simultaneous-hybrid-auction",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "an einem Versteigerungsort unter gleichzeitiger Möglichkeit zur Teilnahme im Wege elektronischer Kommunikation ohne physische Präsenz am Versteigerungsort",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.physicalVenue",
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.electronicAccess",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-hybrid",
+            "shs-mode-changed-without-notice"
+          ],
+          "premises": [
+            "Auktion am bezeichneten Ort und bereits dabei mögliche gleichzeitige elektronische Teilnahme ohne Anwesenheit sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.383.2.3.suitable-physical-venue",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Erfolgt die Versteigerung an einem Versteigerungsort (Satz 2 Nummer 1 oder 3), so muss dieser für die Versteigerung geeignet sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.AuctionMode.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-hybrid",
+            "shs-hybrid-venue-unsuitable"
+          ],
+          "premises": [
+            "Der physische Ort für eine Präsenz- oder Hybridauktion hat einen zeitlich zugeordneten Eignungsbeleg. Bei einem rein virtuellen Vorgang wird kein physischer Eignungsbeleg verlangt."
+          ]
+        },
+        {
+          "id": "bgb.383.3.1.general-identification-in-public-announcement",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unter allgemeiner Bezeichnung der zu versteigernden Sache sind öffentlich bekannt zu machen:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.Announcement.base",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.announcementCovers",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.commercialAdministrativeNoticeCannotReplacePublicAnnouncement"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-hybrid",
+            "shs-admin-notice-only",
+            "shs-late-announcement"
+          ],
+          "premises": [
+            "Die öffentliche Bekanntmachung und die rechtlich ausreichende allgemeine Bezeichnung der konkreten Sache sind nachgewiesen. Reihenfolge bei gleicher Zeitmarke und Veröffentlichung durch einen rechtlich zulässigen Kanal bleiben bezeugte Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.383.3.1.1.announce-time",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Zeitpunkt der Versteigerung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.Announcement.requiredTime",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.announcementCovers",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-virtual"
+          ],
+          "premises": [
+            "Der angekündigte Zeitpunkt ist identisch mit dem konkret geprüften Termin. Eine vorgelagerte öffentliche Bekanntmachung ist belegt."
+          ]
+        },
+        {
+          "id": "bgb.383.3.1.2.announce-venue-when-required",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in den Fällen des Absatzes 2 Satz 2 Nummer 1 und bei hybriden öffentlichen Versteigerungen der Versteigerungsort",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.Announcement.requiredVenue",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.announcementCovers",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-hybrid"
+          ],
+          "premises": [
+            "Der angegebene Ort stimmt bei Präsenz und Hybrid mit dem aufgrund der Versteigerungsform erforderlichen Ort überein."
+          ]
+        },
+        {
+          "id": "bgb.383.3.1.3.announce-access-when-required",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "bei virtuellen öffentlichen Versteigerungen und bei hybriden öffentlichen Versteigerungen die Zugangsdaten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.Announcement.requiredAccess",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.announcementCovers",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.changedModeRequiresMatchingPublicNoticeAndItsOwnAttendeeConditions"
+          ],
+          "caseIds": [
+            "shs-virtual",
+            "shs-hybrid",
+            "shs-mode-changed-without-notice",
+            "shs-virtual-access-open"
+          ],
+          "premises": [
+            "Der virtuelle oder hybride Zugang wird durch einen festen Bezeichner dargestellt. Nachweislich fehlende oder alte Daten setzen eine geänderte Versteigerungsform nicht um. Unvollständige Angaben bleiben offen."
+          ]
+        },
+        {
+          "id": "bgb.383.4.1.registered-vessels-excluded",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der Absätze 1 bis 3 gelten nicht für eingetragene Schiffe und Schiffsbauwerke.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.VesselStatus.excluded",
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.common",
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.twoCreditorGroundsShareOnlyTheNondepositableMovableThreshold"
+          ],
+          "caseIds": [
+            "shs-registered-ship",
+            "shs-registered-shipbuilding"
+          ],
+          "premises": [
+            "Registrierter Status in der bezeichneten Kategorie zum maßgeblichen Zeitpunkt ist gesondert rechtlich bezeugt. Das Verfahren nach dem einschlägigen Schiffsregisterrecht bleibt ein eigenes Rechtsgebiet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "384",
+      "xmlDocumentId": "BJNR001950896BJNE037702377",
+      "sha256": "79586f6d95172cb27ea932d704b7ea812f0544023359fa2893a55b2933876dac",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.384.1.1.prior-warning-of-auction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Versteigerung ist erst zulässig, nachdem sie dem Gläubiger angedroht worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.PrivateNotice.scope",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.warned",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.satisfied",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.urgentWarningExceptionNeedsBothElementsAndImpracticabilityIsIndependent"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-warning-too-late",
+            "shs-warning-wrong-addressee"
+          ],
+          "premises": [
+            "Wirksamer Zugang der konkret zugeordneten Androhung an den Gläubiger oder rechtlich empfangsbefugten Vertreter liegt vor der Versteigerung. Bei gemeinsamer Zeitmarke wird die Reihenfolge eigens belegt."
+          ]
+        },
+        {
+          "id": "bgb.384.1.1.perishability-and-danger-of-delay",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Androhung darf unterbleiben, wenn die Sache dem Verderb ausgesetzt und mit dem Aufschub der Versteigerung Gefahr verbunden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.urgent",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.satisfied",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.urgentWarningExceptionNeedsBothElementsAndImpracticabilityIsIndependent"
+          ],
+          "caseIds": [
+            "shs-warning-urgent",
+            "shs-perishability-alone"
+          ],
+          "premises": [
+            "Verderblichkeit und Gefahr durch Verzögerung sind zusammen erforderlich. Beide werden auf den konkreten Vorgang bezogen und rechtlich vorgegeben."
+          ]
+        },
+        {
+          "id": "bgb.384.2.1.prompt-notice-of-actual-auction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner hat den Gläubiger von der Versteigerung unverzüglich zu benachrichtigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.PrivateNotice.scope",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.deliveryAfterAuction",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.sentInTime",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.subsequentNoticeAndDamageDependOnActualAuctionAndCausation"
+          ],
+          "caseIds": [
+            "shs-on-site",
+            "shs-omission-damages",
+            "shs-auction-never-occurred",
+            "shs-late-notice-damages"
+          ],
+          "premises": [
+            "Auslöser ist die tatsächliche, dem Selbsthilfeverkauf dem Grunde nach zugeordnete Versteigerung. Rechtliche Unverzüglichkeit wird fallbezogen nach erfolgter Versteigerung bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.384.2.1.damages-from-omission-of-notice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Falle der Unterlassung ist er zum Schadensersatz verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.NoticeBreach.qualifies",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.sentInTime",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.failedInTime",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.subsequentNoticeAndDamageDependOnActualAuctionAndCausation"
+          ],
+          "caseIds": [
+            "shs-omission-damages",
+            "shs-late-notice-damages",
+            "shs-no-causal-harm",
+            "shs-missing-notice-window-open",
+            "shs-notice-still-timely-possible",
+            "shs-missed-duty-independently-establishes-omission",
+            "shs-missed-duty-conflicts-with-timely-delivery"
+          ],
+          "premises": [
+            "Die rechtlich versäumte Unverzüglichkeit ist für genau diese Versteigerung vor oder im Bewertungszeitpunkt festgestellt oder ergibt sich aus einer auf sie bezogenen nachweislich verspäteten Benachrichtigung. Ein durch dieses konkrete Versäumnis verursachter Schaden ist als unabhängige Prämisse belegt. Ein festgestelltes rechtliches Versäumnis trägt auch bei lückenhafter Zustellliste. Zwei widersprüchliche positive Feststellungen für dieselbe Pflicht lassen das Versäumnis offen."
+          ]
+        },
+        {
+          "id": "bgb.384.3.1.warning-may-be-omitted-if-impracticable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Androhung und die Benachrichtigung dürfen unterbleiben, wenn sie untunlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.impracticable",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.satisfied",
+            "GermanLegalLean.BGB.SelfHelpSale.PreWarning.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.urgentWarningExceptionNeedsBothElementsAndImpracticabilityIsIndependent"
+          ],
+          "caseIds": [
+            "shs-prior-warning-impracticable"
+          ],
+          "premises": [
+            "Untunlichkeit der Androhung wird für den Gläubiger und das konkrete Vorstadium eigenständig beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.384.3.1.notice-may-be-omitted-if-impracticable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Androhung und die Benachrichtigung dürfen unterbleiben, wenn sie untunlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.impracticable",
+            "GermanLegalLean.BGB.SelfHelpSale.PostNotification.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.subsequentNoticeAndDamageDependOnActualAuctionAndCausation"
+          ],
+          "caseIds": [
+            "shs-later-notice-impracticable"
+          ],
+          "premises": [
+            "Untunlichkeit der nachträglichen Benachrichtigung ist ein unabhängiger Befund."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "385",
+      "xmlDocumentId": "BJNR001950896BJNE037803360",
+      "sha256": "1920577ff43e0dd6bf0addb67969f2418d86de2bf48959a06ab88b895324e7cc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.385.1.free-sale-at-current-exchange-or-market-price",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat die Sache einen Börsen- oder Marktpreis, so kann der Schuldner den Verkauf aus freier Hand",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.CurrentPrice.known",
+            "GermanLegalLean.BGB.SelfHelpSale.CurrentPrice.paidExactly",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeSale.allowed",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeSale.actual",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeSale.qualifiedSale",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeSale.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.lawfulActualFreeSaleNeedsTheRightActorAndExactRunningPrice"
+          ],
+          "caseIds": [
+            "shs-broker-at-running-exchange-price",
+            "shs-auctioneer-at-running-market-price",
+            "shs-not-running-price",
+            "shs-freehand-notice-interpretation-open"
+          ],
+          "premises": [
+            "Der Freihandverkauf setzt die allgemeine Selbsthilfebefugnis voraus. Gelaufener Verkauf und rechtlich beurteilte Referenz für Börsen- beziehungsweise Marktpreis sind beide belegt. Betrag und Währung müssen im erfassten einfachen Einzelsachverhalt genau übereinstimmen. Ob § 384 im konkreten Freihandfall entsprechend gilt und rechtlich erfüllt wird, bleibt bezeugte Eingabe."
+          ]
+        },
+        {
+          "id": "bgb.385.1.authorized-broker-or-auction-officer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch einen zu solchen Verkäufen öffentlich ermächtigten Handelsmakler oder durch eine zur öffentlichen Versteigerung befugte Person zum laufenden Preis bewirken.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.FreeHandAuthority.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.OfficerReview.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeSale.allowed",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeSale.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.lawfulActualFreeSaleNeedsTheRightActorAndExactRunningPrice"
+          ],
+          "caseIds": [
+            "shs-broker-at-running-exchange-price",
+            "shs-auctioneer-at-running-market-price",
+            "shs-broker-without-authorization"
+          ],
+          "premises": [
+            "Die öffentliche Ermächtigung bezieht sich auf den konkreten Handelsmakler und die Art des freihändigen Verkaufs. Die zweite Alternative verwendet die für diese Veräußerungsart geprüfte Befugnis zur öffentlichen Versteigerung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "386",
+      "xmlDocumentId": "BJNR001950896BJNE037902377",
+      "sha256": "1348c07aa5642b04e60b172014dd0ea5e6b106654028af1a3411d57f46ccc92b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.386.1.creditor-bears-sale-costs",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten der Versteigerung oder des nach § 385 erfolgten Verkaufs fallen dem Gläubiger zur Last",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.SaleCosts.allocatedScope",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.creditorBearsCosts",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.creditorCostRequiresAnActualQualifiedSaleAndKnownWithdrawalStatus"
+          ],
+          "caseIds": [
+            "shs-deposit-and-no-return",
+            "shs-sale-cost-without-deposit",
+            "shs-application-only",
+            "shs-return-record-open",
+            "shs-freehand-costs"
+          ],
+          "premises": [
+            "Es liegt eine tatsächlich verwirklichte und in diesem Paket als zulässig belegte Veräußerung vor. Die geprüften Kosten gehören dazu. Das Ausbleiben einer tatsächlichen Rücknahme wird aus der rechtlich vollständigen Rücknahmeakte belegt."
+          ]
+        },
+        {
+          "id": "bgb.386.1.withdrawal-of-exact-deposited-proceeds-excludes-creditor-cost-rule",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht der Schuldner den hinterlegten Erlös zurücknimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SelfHelpSale.ProceedsDeposit.qualifies",
+            "GermanLegalLean.BGB.SelfHelpSale.ProceedsWithdrawal.qualifies",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.proceedsTakenBack",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.withdrawalExcludesCreditorCosts",
+            "GermanLegalLean.BGB.SelfHelpSale.Settlement.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SelfHelpSale.Examples.onlyProperlyAssignedActualProceedsCanBeDepositedAndWithdrawn"
+          ],
+          "caseIds": [
+            "shs-late-withdrawal-valid",
+            "shs-application-only",
+            "shs-return-other-deposit",
+            "shs-return-record-open",
+            "shs-return-some-amount"
+          ],
+          "premises": [
+            "Die Rücknahme muss wirklich vollzogen sein und genau den hinterlegten Erlös aus diesem Verkauf betreffen. Rechtliche Folgen einer Teilrücknahme und eine anderweitige Kostenzuweisung bleiben offen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten BGB-Stand und die rechtlich bezeugten maßgeblichen Zeitbezüge des konkreten Falls.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung stehen im Hauptquellenmanifest. Die Stellung des §§-372–382-Anschlusses wird anhand des aktuellen Wortlauts nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "372",
+          "xmlDocumentId": "BJNR001950896BJNE036502377",
+          "sha256": "872189e03fbcee8f645468220f1b1bf83148dd820d93aff858b88e623eb8e1a0",
+          "pinpoint": "Satz 1: Gläubigerverzug. Satz 2: persönliche Hindernisse und nicht fahrlässige Ungewissheit.",
+          "usedBy": [
+            "bgb.383.1.1.sell-nondepositable-movable-on-creditor-default",
+            "bgb.383.1.2.sell-on-alternate-deposit-ground-with-risk-or-cost"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.delayAtSale",
+            "GermanLegalLean.BGB.SelfHelpSale.Grounds.throughAlternateGround"
+          ],
+          "operativeCaseIds": [
+            "shs-on-site",
+            "shs-alternate-cost",
+            "shs-alternate-perishing"
+          ]
+        },
+        {
+          "paragraph": "374",
+          "xmlDocumentId": "BJNR001950896BJNE036702377",
+          "sha256": "378c817afdab666115f09a27b602cc67bc43069841a1f774b3847f5e4364a853",
+          "pinpoint": "Abs. 1: Zuständigkeit der Hinterlegungsstelle als externe rechtlich beurteilte Voraussetzung des Einlegungsvorgangs.",
+          "usedBy": [
+            "bgb.383.1.1.sell-nondepositable-movable-on-creditor-default"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.ProceedsDeposit.qualifies"
+          ],
+          "operativeCaseIds": [
+            "shs-deposit-and-no-return"
+          ]
+        },
+        {
+          "paragraph": "376",
+          "xmlDocumentId": "BJNR001950896BJNE036902377",
+          "sha256": "e3cfcc4f941e95c82974c663d1d265f267cf7cb2f73a9a1ca6976bd849c8a02a",
+          "pinpoint": "Abs. 1 und 2: Rücknahmerecht und Ausschlussgründe als gesonderte Rechtsbeurteilung für den tatsächlich vollzogenen Rücknahmevorgang.",
+          "usedBy": [
+            "bgb.386.1.withdrawal-of-exact-deposited-proceeds-excludes-creditor-cost-rule"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.ProceedsWithdrawal.qualifies"
+          ],
+          "operativeCaseIds": [
+            "shs-late-withdrawal-valid",
+            "shs-application-only"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gewo-gii-xml-20261119-215513",
+      "statute": "GewO",
+      "path": "sources/originals/gewo-gii-xml-20261119-215513/gewo.zip",
+      "url": "https://www.gesetze-im-internet.de/gewo/xml.zip",
+      "sha256": "f1b8e7775841fa83f6a23acb9b54c475b948f9bcd819c60262cb0e69743d5734",
+      "retrievedAt": "2026-12-09T17:15:58.524937Z",
+      "retrievalEvidence": "HTTP 200 beim direkten Abruf des unveränderten GiI-ZIP der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR002450869.xml",
+      "xmlSha256": "7fc53f8e2dedec00f9f43c8b71e0d043615d0e2be20463c56d5b360846f64bdb",
+      "documentId": "BJNR002450869",
+      "providerBuildDate": "20261119215513",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 22.2.1999 I 202",
+        "Zuletzt geändert durch Art. 1 G v. 20.7.2026 I Nr. 215"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Wirksamkeit der Bestellung, deren Beschränkungen, die Vereidigung und der konkrete Sachumfang werden bezogen auf den bezeichneten Zeitpunkt rechtlich bezeugt. Historische Übergangsfragen sind noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierungsbelege laut Anbieter sind BGBl. I 1999 S. 202 und BGBl. 2026 I Nr. 215. Eine eigenständige Prüfung der Verkündung von § 34b im maßgeblichen Einzelzeitraum steht aus.",
+      "sections": [
+        {
+          "paragraph": "34b",
+          "xmlDocumentId": "BJNR002450869BJNE007516123",
+          "sha256": "62bbe9e62147107b02a8df36b626d731320f37fc22a53133857c95e10184d3e4",
+          "pinpoint": "Abs. 5: öffentliche Bestellung, besondere Sachkunde, sachliche Reichweite, Vereidigung. Abs. 6: eigenständige Gewerbepflichten führen im Paket zu keiner automatischen Zivilwirkung.",
+          "usedBy": [
+            "bgb.383.2.1.authorized-officer-for-public-auction",
+            "bgb.385.1.authorized-broker-or-auction-officer"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.OfficerReview.qualified",
+            "GermanLegalLean.BGB.SelfHelpSale.FreeHandAuthority.qualified"
+          ],
+          "operativeCaseIds": [
+            "shs-on-site",
+            "shs-no-oath",
+            "shs-auctioneer-at-running-market-price"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "verstv-gii-xml-20260506-175143",
+      "statute": "VerstV",
+      "path": "sources/originals/verstv-gii-xml-20260506-175143/verstv.zip",
+      "url": "https://www.gesetze-im-internet.de/verstv_2003/xml.zip",
+      "sha256": "477dc5fd7f96f627ad08ea57a69a444cd0ee53f9aba3ebb4619c126e975dfd80",
+      "retrievedAt": "2026-12-09T17:15:58.228764Z",
+      "retrievalEvidence": "HTTP 200 beim direkten Abruf des unveränderten GiI-ZIP der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR054710003.xml",
+      "xmlSha256": "7cf39ef26f9283e8fc6d3a1cd604b49fe42056a728b23087aaf36853ffcf1600",
+      "documentId": "BJNR054710003",
+      "providerBuildDate": "20260506175143",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 15 V v. 11.12.2024 I Nr. 411"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anwendbarkeit, Verkürzung und Ausnahme von der Behördenanzeige bleiben für die bezeichnete Versteigerung und das zuständige Gewerbeamt bezeugt. Historische Übergangsfälle sind noch nicht ermittelt.",
+      "promulgationEvidence": "Der Anbieter nennt BGBl. 2024 I Nr. 411. Einzelnes Inkrafttreten und unabhängige Verkündungsprüfung der Anschlussvorschriften sind noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR054710003BJNE000101128",
+          "sha256": "ee45f1a686e0cd90910776a8f0bd678cfc635926a3a5e54a744ae690c215a015",
+          "pinpoint": "Gesonderter Gewerberechtsbezug des Auftrags in Textform, als offene Prüfung der konkreten gewerblichen Abwicklung.",
+          "usedBy": [
+            "bgb.383.2.1.authorized-officer-for-public-auction"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.OfficerReview.qualified"
+          ],
+          "operativeCaseIds": [
+            "shs-on-site"
+          ]
+        },
+        {
+          "paragraph": "3",
+          "xmlDocumentId": "BJNR054710003BJNE000303128",
+          "sha256": "0363ee079c6251dd6182f453c72e15c60398027ec56f65391bedd62fbd1c2d46",
+          "pinpoint": "Gewerberechtliche Behördenanzeige, maßgebliche Daten je Versteigerungsform, Verkürzung und Ausnahmen. Gesonderte Prämisse neben § 383 Abs. 3.",
+          "usedBy": [
+            "bgb.383.2.1.public-auction",
+            "bgb.383.3.1.general-identification-in-public-announcement"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.CommercialAuctionReview.administrativeNotice",
+            "GermanLegalLean.BGB.SelfHelpSale.PublicAuction.announcementCovers"
+          ],
+          "operativeCaseIds": [
+            "shs-admin-notice-only"
+          ]
+        },
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR054710003BJNE000601119",
+          "sha256": "dca71e21868f045be5434044c77da8b4f2b3886724b710ce84c84359b289ed6e",
+          "pinpoint": "Ausnahme vom gewerberechtlichen Verbot für bestimmte Waren bei § 383 Abs. 2 sowie verbleibende Grenzen.",
+          "usedBy": [
+            "bgb.383.2.1.authorized-officer-for-public-auction"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.OfficerReview.qualified"
+          ],
+          "operativeCaseIds": []
+        },
+        {
+          "paragraph": "9",
+          "xmlDocumentId": "BJNR054710003BJNE000902128",
+          "sha256": "75ab6badf1b81611f60172ec8f396905dadfb725e36406d5234022fb12663426",
+          "pinpoint": "Eigenständige behördliche Untersagung oder Unterbrechung einer Versteigerung. Ihre fallbezogene Wirkung wird über die bezeugte Befugnis erfasst.",
+          "usedBy": [
+            "bgb.383.2.1.authorized-officer-for-public-auction"
+          ],
+          "leanInterface": [
+            "GermanLegalLean.BGB.SelfHelpSale.OfficerReview.qualified"
+          ],
+          "operativeCaseIds": []
+        }
+      ]
+    }
+  ]
+}
