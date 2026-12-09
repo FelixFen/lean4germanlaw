@@ -38,6 +38,8 @@ In § 108 Abs. 2 gelten der besondere Empfänger für Genehmigung und Verweigeru
 
 ## Offline-Prüfung und spätere Aufnahme
 
+Normpakete können amtliche Bundesgesetzblatt-Belege unter `promulgationSources` führen. Der Gesamtlauf prüft PDF- und Texthashes, Fundstellenseiten und die Zuordnung der Textausschnitte zu den einzelnen BGB-Aussagen. Ausfertigung, Verkündung und zeitliche Zuordnung sind gesonderte Angaben. Mit `python3 scripts/verify_packages.py verify-promulgation-extracts` lässt sich der gespeicherte Text zusätzlich mit `pdftotext` aus dem Original reproduzieren. [Paketprüfer](../scripts/verify_packages.py)
+
 ```bash
 python3 scripts/fetch_sources.py verify
 python3 scripts/fetch_sources.py verify --demo reports/demo.json

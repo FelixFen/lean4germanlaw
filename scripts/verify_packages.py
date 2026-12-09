@@ -3,17 +3,18 @@
 
 import argparse
 from collections import Counter, defaultdict
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 import gzip
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
 from bgb_inventory import load_inventory
-from fetch_sources import (MANIFEST, ROOT, matches_excerpt, normalized_text, read_bgb, section_digest, sections,
+from fetch_sources import (MANIFEST, ROOT, matches_excerpt, normalized_text, pdf_words, read_bgb, section_digest, sections,
                            sha256, snapshot, stand)
 
 
@@ -22,6 +23,8 @@ LEAN_NAME = r"GermanLegalLean(?:\.[A-Za-z_][A-Za-z0-9_']*)+"
 STATUS = ("modeled", "premise", "open")
 FINDING_STATUS = ("supported", "refuted", "open")
 ALLOWED_AXIOMS = {"propext", "Quot.sound", "Classical.choice"}
+FEDERAL_GAZETTE_PDF = (r"https://www\.recht\.bund\.de/bgbl/([12])/([0-9]{4})/([1-9][0-9]*)/regelungstext\.pdf"
+                      r"(?:\?__blob=publicationFile(?:&v=[0-9]+)?)?")
 
 
 def unique_object(fields):
@@ -170,6 +173,64 @@ def verify_interpretive_sources(package):
                 raise ValueError(f"Fehlender Fundstellenbezug für {identity}.")
 
 
+def verify_promulgation_sources(package):
+    context = f"Verkündungsquellen für {package['id']}"
+    records = require_list(package.get("promulgationSources", []), context)
+    identifiers([record["id"] for record in records], context, r"bgbl-[0-9]{4}-i{1,2}-[1-9][0-9]*")
+    claims = {claim["id"] for claim in claims_of(package)}
+    for record in records:
+        identity = record["id"]
+        original = archived_package_source(record, ".pdf", FEDERAL_GAZETTE_PDF)
+        part, year, number = re.fullmatch(FEDERAL_GAZETTE_PDF, record["url"]).groups()
+        volume = "I" if part == "1" else "II"
+        issued = date.fromisoformat(record["issuedAt"])
+        published = date.fromisoformat(record["promulgatedAt"])
+        with original.open("rb") as header:
+            valid_pdf = header.read(5) == b"%PDF-"
+        if (not valid_pdf or record["type"] != "promulgation" or not nonempty_string(record["title"])
+                or not nonempty_string(record["temporalApplicability"])
+                or identity != f"bgbl-{year}-{volume.lower()}-{number}"
+                or record["citation"] != f"BGBl. {year} {volume} Nr. {number}"
+                or issued > published or published.year != int(year)):
+            raise ValueError(f"Ungültige Verkündungsangaben für {identity}.")
+
+        transcript = (ROOT / record["textPath"]).resolve()
+        extracts = ROOT / "sources/extracts"
+        if transcript != extracts / f"{identity}.txt" or record["extraction"] != "layout":
+            raise ValueError(f"Ungültiger PDF-Textauszug für {identity}.")
+        text = transcript.read_bytes()
+        if sha256(text) != record["textSha256"]:
+            raise ValueError(f"Abweichender Hash des Verkündungstexts für {identity}.")
+        pdf_pages = text.decode("utf-8").rstrip("\f\n").split("\f")
+        locations = require_list(record["locations"], context)
+        if not locations:
+            raise ValueError(f"Für {identity} fehlen aussagenbezogene Fundstellen.")
+        for location in locations:
+            pages = require_list(location["pdfPages"], context)
+            if (not pages or any(type(p) is not int or not 1 <= p <= len(pdf_pages) for p in pages)
+                    or pages != sorted(set(pages)) or not nonempty_string(location["pinpoint"])):
+                raise ValueError(f"Ungültige PDF-Fundstelle für {identity}.")
+            linked = identifiers(location["usedBy"], f"Aussagen für {identity}")
+            quotes = require_strings(location["excerpts"], f"Textausschnitte für {identity}")
+            body = pdf_words("\n".join(pdf_pages[p - 1] for p in pages))
+            if not linked or not linked <= claims or not quotes or any(pdf_words(quote) not in body for quote in quotes):
+                raise ValueError(f"Aussagen- oder Textbezug fehlt für {identity}, PDF-Seiten {pages}.")
+
+
+def reextract_promulgation_sources(packages):
+    records = {}
+    for package in packages:
+        for record in package.get("promulgationSources", []):
+            records[record["path"]] = record
+    for path, record in sorted(records.items()):
+        run = subprocess.run(["pdftotext", "-enc", "UTF-8", "-layout", str(ROOT / path), "-"],
+                             check=True, capture_output=True)
+        stored = (ROOT / record["textPath"]).read_bytes()
+        if run.stdout != stored:
+            raise ValueError(f"Erneute PDF-Textextraktion weicht ab für {record['id']}.")
+    return len(records)
+
+
 def verify_cross_references(package, archived_sources):
     context = f"Archivierte Anschlussquellen für {package['id']}"
     references = require_list(package.get("crossReferences", []), context)
@@ -252,6 +313,7 @@ def load_packages():
             raise ValueError(f"{path.name} enthält keine Paragraphen.")
         verify_external_sources(package)
         verify_interpretive_sources(package)
+        verify_promulgation_sources(package)
         verify_cross_references(package, archived_sources)
         packages.append(package)
     if not packages:
@@ -569,6 +631,12 @@ def markdown(report, json_path, case_archive=None):
             for entry in package["interpretiveSources"]:
                 pages = ", ".join(dict.fromkeys(item["pages"] for item in entry["locations"]))
                 lines.append(f"- {entry['title']}, S. {pages}. [Archiv](../{entry['path']}) · [Bundestag]({entry['url']})")
+        if package.get("promulgationSources"):
+            lines += ["", "### Amtliche Verkündung und zeitliche Zuordnung", ""]
+            for entry in package["promulgationSources"]:
+                locators = ", ".join(dict.fromkeys(item["pinpoint"] for item in entry["locations"]))
+                lines.append(f"- {entry['citation']}, {locators}. {entry['temporalApplicability']} "
+                             f"[Archiv](../{entry['path']}) · [Bundesgesetzblatt]({entry['url']})")
         lines += ["", "| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |",
                   "|---|---|---|---:|---:|"]
         for case in package["cases"]:
@@ -634,6 +702,7 @@ def main():
                         help="Vollständigen JSON-Bericht als reproduzierbares gzip-Archiv ausgeben")
     compare = commands.add_parser("compare", help="Auswirkungsprüfung für entpacktes BGB-XML")
     compare.add_argument("candidate", type=Path)
+    commands.add_parser("verify-promulgation-extracts", help="Textauszüge erneut aus den Bundesgesetzblatt-PDFs erzeugen")
     args = parser.parse_args()
     try:
         source, rows, bound, legacy, packages = load_packages()
@@ -643,6 +712,9 @@ def main():
             prepare_audit_shards(packages, args.output)
         elif args.command == "compare":
             print(json.dumps(compare_candidate(source, packages, args.candidate), ensure_ascii=False, indent=2))
+        elif args.command == "verify-promulgation-extracts":
+            count = reextract_promulgation_sources(packages)
+            print(f"Erneute PDF-Textextraktion für {count} amtliche Verkündungsquellen geprüft.")
         else:
             audit = verify_audit(packages, args.audit)
             runs = verify_runtime(packages, source, legacy, args.runtime)
@@ -660,7 +732,7 @@ def main():
             args.markdown.write_text(markdown(report, args.json, args.case_archive), encoding="utf-8")
             print(f"{len(packages)} BGB-Normpakete mit {len(audit['proofNames'])} Lean-Nachweisen und "
                   f"{report['summary']['executedCases']} ausgeführten Fällen geprüft.")
-    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, BadZipFile) as error:
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, BadZipFile, subprocess.CalledProcessError) as error:
         print(str(error), file=sys.stderr)
         return 1
     return 0

@@ -1,0 +1,551 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-deposit",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PerformanceDeposit",
+  "limits": [
+    "Geprüft wird die Hinterlegung einer konkret bezeichneten gesetzlich hinterlegungsfähigen Leistung zur Erfüllung eines Schuldverhältnisses. Das Verfahren der Länder, die Zuständigkeit der öffentlichen Stelle und die sichere Zuordnung des tatsächlichen Hinterlegungsakts sind eigenständige Prämissen.",
+    "Annahmeverzug und Leistungsort können aus den vorhandenen BGB-Modulen mit übereinstimmender Fallakte übernommen oder für den Fall rechtlich vorgeprüft werden. Hindernis, fehlende Fahrlässigkeit, Untunlichkeit, Unverzüglichkeit und konkreter Schaden bleiben zugeordnete Rechtsbefunde.",
+    "Die Akte unterscheidet Aufgabe zur Post, tatsächliche Hinterlegung, wirksamen Ausschluss der Rücknahme und den rechtlichen Leistungszeitpunkt. Unbekannter Übermittlungsweg kann den genauen Wirkungsbeginn offenlassen.",
+    "Insolvenzeröffnung und Fortdauer über das Vermögen dieser Person sperren die Ausübung durch den Schuldner. Die Erwerbsberechtigung eines Insolvenzverwalters und spätere Sonderentnahmen aus anderen Vorschriften werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "372",
+      "xmlDocumentId": "BJNR001950896BJNE036502377",
+      "sha256": "872189e03fbcee8f645468220f1b1bf83148dd820d93aff858b88e623eb8e1a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.372.1.deposit-during-creditors-delay",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Geld, Wertpapiere und sonstige Urkunden sowie Kostbarkeiten kann der Schuldner bei einer dazu bestimmten öffentlichen Stelle für den Gläubiger hinterlegen, wenn der Gläubiger im Verzug der Annahme ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.DepositKind.eligible",
+            "GermanLegalLean.BGB.PerformanceDeposit.Submission.targeted",
+            "GermanLegalLean.BGB.PerformanceDeposit.DepositGrounds.inDelay",
+            "GermanLegalLean.BGB.PerformanceDeposit.Facts.groundRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.depositGroundsAreAlternativeAndAuthorizationDoesNotEstablishExecution"
+          ],
+          "caseIds": [
+            "performance-deposit-creditor-delays",
+            "performance-deposit-calculated-creditor-delay",
+            "performance-deposit-not-yet-deposited"
+          ],
+          "premises": [
+            "Zuordnung der gesetzlich genannten Sache zur Schuld und zu einer dazu bestimmten öffentlichen Stelle. Annahmeverzug beim Vorgang wird ermittelt oder konkret rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.372.2.deposit-for-creditors-personal-obstacle",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "wenn der Schuldner aus einem anderen in der Person des Gläubigers liegenden Grund",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.DepositGrounds.personal",
+            "GermanLegalLean.BGB.PerformanceDeposit.Facts.groundRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.depositGroundsAreAlternativeAndAuthorizationDoesNotEstablishExecution"
+          ],
+          "caseIds": [
+            "performance-deposit-personal-obstacle"
+          ],
+          "premises": [
+            "Annahmeverzug und rechtlich einschlägiges Hindernis in der Person des Gläubigers sind alternative Begründungen. Das Hindernis erschwert gerade die sichere oder die tatsächliche Leistung."
+          ]
+        },
+        {
+          "id": "bgb.372.2.deposit-for-nonnegligent-uncertainty",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "oder infolge einer nicht auf Fahrlässigkeit beruhenden Ungewissheit über die Person des Gläubigers seine Verbindlichkeit nicht oder nicht mit Sicherheit erfüllen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.DepositGrounds.identity",
+            "GermanLegalLean.BGB.PerformanceDeposit.Facts.groundRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.depositGroundsAreAlternativeAndAuthorizationDoesNotEstablishExecution"
+          ],
+          "caseIds": [
+            "performance-deposit-uncertain-creditor",
+            "performance-deposit-uncertain-care-open"
+          ],
+          "premises": [
+            "Die Ungewissheit betrifft die Person des Gläubigers dieser Verbindlichkeit. Fehlende Fahrlässigkeit und Beeinträchtigung der Leistung sind gesonderte Rechtsbefunde."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "373",
+      "xmlDocumentId": "BJNR001950896BJNE036602377",
+      "sha256": "cf278561e849bfa916b4d43606b321e50b4d982d4bff9f669133c8fb6e07a0a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.373.1.release-may-depend-on-counterperformance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist der Schuldner nur gegen eine Leistung des Gläubigers zu leisten verpflichtet, so kann er das Recht des Gläubigers zum Empfang der hinterlegten Sache von der Bewirkung der Gegenleistung abhängig machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.ExchangeCondition.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.recipientConditionAndVenueAreNotExecutionOrAutomaticDamage"
+          ],
+          "caseIds": [
+            "performance-deposit-exchange-condition",
+            "performance-deposit-only-authorized-to-condition"
+          ],
+          "premises": [
+            "Der Vorgang betrifft eine bestimmte Gegenleistung. Die Befugnis und die tatsächliche wirksame Beschränkung sind eigenständig."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "374",
+      "xmlDocumentId": "BJNR001950896BJNE036702377",
+      "sha256": "378c817afdab666115f09a27b602cc67bc43069841a1f774b3847f5e4364a853",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.374.1.1.deposit-office-at-place-of-performance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Hinterlegung hat bei der Hinterlegungsstelle des Leistungsorts zu erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.VenueAssessment.matchesPlace",
+            "GermanLegalLean.BGB.PerformanceDeposit.VenueAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.recipientConditionAndVenueAreNotExecutionOrAutomaticDamage"
+          ],
+          "caseIds": [
+            "performance-deposit-correct-venue",
+            "performance-deposit-wrong-venue-damage"
+          ],
+          "premises": [
+            "Leistungsort ist für diese konkrete Schuld ermittelt oder als Rechtsprämisse bestimmt. Die örtlich zuständige Stelle wird nach den einschlägigen Verfahrensregeln festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.374.1.1.damages-from-deposit-at-another-office",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "hinterlegt der Schuldner bei einer anderen Stelle, so hat er dem Gläubiger den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.VenueAssessment.matchesPlace",
+            "GermanLegalLean.BGB.PerformanceDeposit.VenueAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.recipientConditionAndVenueAreNotExecutionOrAutomaticDamage"
+          ],
+          "caseIds": [
+            "performance-deposit-wrong-venue-damage"
+          ],
+          "premises": [
+            "Andere öffentliche Stelle und konkreter durch diese Wahl verursachter Schaden brauchen eigene Belege."
+          ]
+        },
+        {
+          "id": "bgb.374.2.1.notify-creditor-without-culpable-delay",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Schuldner hat dem Gläubiger die Hinterlegung unverzüglich anzuzeigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.NoticeAssessment.receivedInTime",
+            "GermanLegalLean.BGB.PerformanceDeposit.NoticeAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.exactNoticeAndImpracticabilityControlLiability"
+          ],
+          "caseIds": [
+            "performance-deposit-late-notice-damage",
+            "performance-deposit-notice-document-open"
+          ],
+          "premises": [
+            "Das maßgebliche rechtlich beurteilte Anzeigeereignis betrifft dieselbe Hinterlegung und denselben Empfänger."
+          ]
+        },
+        {
+          "id": "bgb.374.2.1.damage-from-omitting-notice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "im Falle der Unterlassung ist er zum Schadensersatz verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.NoticeAssessment.receivedInTime",
+            "GermanLegalLean.BGB.PerformanceDeposit.NoticeAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.exactNoticeAndImpracticabilityControlLiability"
+          ],
+          "caseIds": [
+            "performance-deposit-late-notice-damage",
+            "performance-deposit-notice-document-open"
+          ],
+          "premises": [
+            "Der konkrete Schaden folgt aus belegtem Ausbleiben der erforderlichen rechtzeitigen Anzeige."
+          ]
+        },
+        {
+          "id": "bgb.374.2.2.notice-may-be-omitted-if-impracticable",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Anzeige darf unterbleiben, wenn sie untunlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.NoticeAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.exactNoticeAndImpracticabilityControlLiability"
+          ],
+          "caseIds": [
+            "performance-deposit-notice-is-impracticable",
+            "performance-deposit-late-notice-damage"
+          ],
+          "premises": [
+            "Die konkrete Untunlichkeit ist ausdrücklich rechtlich zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "375",
+      "xmlDocumentId": "BJNR001950896BJNE036802377",
+      "sha256": "8eaacb7e99f1ee8ea05e1f964d9218c46d4a2591b2a6029e422068e6b4502e55",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.375.1.effects-relate-back-to-posting",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist die hinterlegte Sache der Hinterlegungsstelle durch die Post übersendet worden, so wirkt die Hinterlegung auf die Zeit der Aufgabe der Sache zur Post zurück.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.DeliveryRoute.postedBeforeReceipt",
+            "GermanLegalLean.BGB.PerformanceDeposit.DeliveryRoute.legalStart",
+            "GermanLegalLean.BGB.PerformanceDeposit.DeliveryRoute.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.postageRequiresActualSubmissionOfExactlyThisObject"
+          ],
+          "caseIds": [
+            "performance-deposit-post-deposit",
+            "performance-deposit-post-awaiting-arrival"
+          ],
+          "premises": [
+            "Die postalische Aufgabe muss dieselbe später tatsächlich hinterlegte Sache betreffen. Rechtlicher Wirkungsbeginn und späteres tatsächliches Hinterlegungsereignis bleiben getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "376",
+      "xmlDocumentId": "BJNR001950896BJNE036902377",
+      "sha256": "e3cfcc4f941e95c82974c663d1d265f267cf7cb2f73a9a1ca6976bd849c8a02a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.376.1.1.debtor-may-withdraw-deposit",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Schuldner hat das Recht, die hinterlegte Sache zurückzunehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.outstanding",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.canExercise",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.insolvencyAloneLeavesTheRightAndHistoricalDischargeSurvivesRelease"
+          ],
+          "caseIds": [
+            "performance-deposit-withdrawal-still-open",
+            "performance-deposit-in-insolvency",
+            "performance-deposit-waiver-and-discharge"
+          ],
+          "premises": [
+            "Das fortbestehende Recht setzt eine fortbestehende Hinterlegung und geprüfte Ausschlussgründe voraus. Ausübbarkeit während Insolvenz ist eine gesonderte Frage."
+          ]
+        },
+        {
+          "id": "bgb.376.2.1.excluded-by-waiver-to-office",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "buchstabe": null,
+          "excerpt": "wenn der Schuldner der Hinterlegungsstelle erklärt, dass er auf das Recht zur Rücknahme verzichte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.ClosureAct.applies",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.closureCondition",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.lock",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.theThreeExclusionGroundsNeedAnEffectiveActForTheSameDeposit"
+          ],
+          "caseIds": [
+            "performance-deposit-waiver-and-discharge",
+            "performance-deposit-withdrawal-still-open"
+          ],
+          "premises": [
+            "Wirksamer Ausschlussvorgang wird bei der Stelle für dieselbe zu diesem Zeitpunkt noch fortbestehende Hinterlegung belegt."
+          ]
+        },
+        {
+          "id": "bgb.376.2.2.excluded-by-acceptance-to-office",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "buchstabe": null,
+          "excerpt": "wenn der Gläubiger der Hinterlegungsstelle die Annahme erklärt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.ClosureAct.applies",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.closureCondition",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.lock",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.theThreeExclusionGroundsNeedAnEffectiveActForTheSameDeposit"
+          ],
+          "caseIds": [
+            "performance-deposit-creditor-accepts",
+            "performance-deposit-withdrawal-still-open"
+          ],
+          "premises": [
+            "Wirksamer Ausschlussvorgang wird bei der Stelle für dieselbe zu diesem Zeitpunkt noch fortbestehende Hinterlegung belegt."
+          ]
+        },
+        {
+          "id": "bgb.376.2.3.excluded-by-judgment-presented-to-office",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "buchstabe": null,
+          "excerpt": "wenn der Hinterlegungsstelle ein zwischen dem Gläubiger und dem Schuldner ergangenes rechtskräftiges Urteil vorgelegt wird, das die Hinterlegung für rechtmäßig erklärt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.ClosureAct.applies",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.closureCondition",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.lock",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.theThreeExclusionGroundsNeedAnEffectiveActForTheSameDeposit"
+          ],
+          "caseIds": [
+            "performance-deposit-judgment-supplied",
+            "performance-deposit-withdrawal-still-open"
+          ],
+          "premises": [
+            "Wirksamer Ausschlussvorgang wird bei der Stelle für dieselbe zu diesem Zeitpunkt noch fortbestehende Hinterlegung belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "377",
+      "xmlDocumentId": "BJNR001950896BJNE037003377",
+      "sha256": "aa7868b208c5269de67994204132ef9b6524e7214155026f93914f6d98524726",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.377.1.1.withdrawal-right-immune-from-attachment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Das Recht zur Rücknahme ist der Pfändung nicht unterworfen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.outstanding",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.insolvencyAloneLeavesTheRightAndHistoricalDischargeSurvivesRelease"
+          ],
+          "caseIds": [
+            "performance-deposit-withdrawal-still-open",
+            "performance-deposit-in-insolvency"
+          ],
+          "premises": [
+            "Pfändungsschutz wirkt auf das konkret fortbestehende Rücknahmerecht."
+          ]
+        },
+        {
+          "id": "bgb.377.2.1.debtor-cannot-exercise-during-insolvency",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Wird über das Vermögen des Schuldners das Insolvenzverfahren eröffnet, so kann während des Insolvenzverfahrens das Recht zur Rücknahme auch nicht von dem Schuldner ausgeübt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.insolvent",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.canExercise",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.insolvencyAloneLeavesTheRightAndHistoricalDischargeSurvivesRelease"
+          ],
+          "caseIds": [
+            "performance-deposit-in-insolvency",
+            "performance-deposit-withdrawal-still-open"
+          ],
+          "premises": [
+            "Eröffnung, Identität des Schuldners und Fortdauer sind festgestellt. Die Ausübungssperre besteht bei fortbestehendem Rücknahmerecht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "378",
+      "xmlDocumentId": "BJNR001950896BJNE037102377",
+      "sha256": "c507ca652c1d8cb5b6281997cd7eb691c921c0c26ded4da621ed83661fcacedf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.378.1.discharge-if-withdrawal-excluded",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist die Rücknahme der hinterlegten Sache ausgeschlossen, so wird der Schuldner durch die Hinterlegung von seiner Verbindlichkeit in gleicher Weise befreit, wie wenn er zur Zeit der Hinterlegung an den Gläubiger geleistet hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Facts.valid",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.lock",
+            "GermanLegalLean.BGB.PerformanceDeposit.WithdrawalAssessment.rules",
+            "GermanLegalLean.BGB.PerformanceDeposit.DeliveryRoute.legalStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceDeposit.Examples.insolvencyAloneLeavesTheRightAndHistoricalDischargeSurvivesRelease"
+          ],
+          "caseIds": [
+            "performance-deposit-waiver-and-discharge",
+            "performance-deposit-released-after-exclusion",
+            "performance-deposit-in-insolvency"
+          ],
+          "premises": [
+            "Eine rechtlich wirksame Hinterlegung und ein späterer tatsächlicher Ausschluss zu dieser Hinterlegung sind getrennt festgestellt. Die gesetzliche Leistungswirkung bezieht sich auf den rechtlich maßgeblichen Hinterlegungszeitpunkt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblicher Stand für Leistungsort, Gegenleistung und Annahmeverzug geht als konkret geprüfter Fallbefund ein.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "269",
+          "xmlDocumentId": "BJNR001950896BJNE026202377",
+          "sha256": "c7edf0b3448e78d1e9e3378a97b58490f6d84bd9e00e87a004aaa6320758a67d",
+          "pinpoint": "Leistungsort im rechtlich zugeordneten Schuldverhältnis",
+          "usedBy": [
+            "bgb.374.1.1.deposit-office-at-place-of-performance"
+          ]
+        },
+        {
+          "paragraph": "273",
+          "xmlDocumentId": "BJNR001950896BJNE026602377",
+          "sha256": "0589111bc70b41ac9932746b00be54520ef6e03e514dbd36838c05511091c7c3",
+          "pinpoint": "Mögliche rechtliche Bindung der Leistung an eine Gegenleistung wird eigenständig geprüft",
+          "usedBy": [
+            "bgb.373.1.release-may-depend-on-counterperformance"
+          ]
+        },
+        {
+          "paragraph": "293",
+          "xmlDocumentId": "BJNR001950896BJNE028602377",
+          "sha256": "24001fe71eb27f5ee06132df87f905fe431197f894279877487b3001c9ffa89b",
+          "pinpoint": "Annahmeverzug als Rechtstatsache zum konkreten Hinterlegungszeitpunkt",
+          "usedBy": [
+            "bgb.372.1.deposit-during-creditors-delay"
+          ]
+        },
+        {
+          "paragraph": "294",
+          "xmlDocumentId": "BJNR001950896BJNE028702377",
+          "sha256": "ab7afc247e5ee77bb089514ddd2d9c9bbc8180fa1d17a854a3dbef006847a9c2",
+          "pinpoint": "Der Annahmeverzug kann durch ein gehöriges tatsächliches Angebot ausgelöst werden",
+          "usedBy": [
+            "bgb.372.1.deposit-during-creditors-delay"
+          ]
+        },
+        {
+          "paragraph": "298",
+          "xmlDocumentId": "BJNR001950896BJNE029102377",
+          "sha256": "1498dca7d2b09c7271bd7cc4313a1f69fb6d2fb8bd8750b5897e88caa8ebce54",
+          "pinpoint": "Eigenständiger Gegenleistungsfall der Annahme",
+          "usedBy": [
+            "bgb.372.1.deposit-during-creditors-delay"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Leistung an den Gläubiger als gesetzlicher Vergleichsmaßstab",
+          "usedBy": [
+            "bgb.378.1.discharge-if-withdrawal-excluded"
+          ]
+        }
+      ]
+    }
+  ]
+}

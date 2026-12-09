@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "id": "payment-receipts",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentReceipts",
+  "limits": [
+    "Quittungsanspruch gegen rechtlich einschlägigen Empfang, ein hierzu gehöriges gleichzeitiges Angebot, die tatsächlich erhaltene Leistung und eine tatsächlich ausgehändigte Quittung sind verschiedene Prämissen oder Ergebnisse. Leistung, Forderung, Quittung, Aussteller und Empfänger werden einzeln gebunden.",
+    "Die §§ 126 ff. und § 129 werden für Formbelege verwendet, ohne aus einer Quittung eine eigenständige Fiktion vollständiger Erfüllung zu bilden. Abweichende Form und rechtliches Interesse bleiben ausdrücklich bewertete Eingaben.",
+    "Die besondere gesetzliche Empfangsermächtigung wird für den konkret gebundenen §-362-Abs.-2-Empfang ausgewertet. Das Paket beweist keine tatsächliche Bevollmächtigung und adaptiert keine weiteren §-185-Tatbestände. Die inhaltlich rechtlich geeignete Quittung und die dem Leistenden im Empfangszeitpunkt bekannten Umstände bleiben Beweistatsachen.",
+    "§ 369 hält Vorschuss, gewöhnliche Kosten und Mehrkosten auseinander. Mehrkosten aus wirksamem Rechtsübergang werden als solche belegt, ohne Kostensalden oder Quoten der Gläubiger untereinander festzulegen.",
+    "§ 371 wird im Modell auf die noch ausstehende Rückgabe nach vollständigem Erlöschen angewendet. Gesetzmäßige Form des Anerkenntnisses und bereits eingetretenes vollständiges Erlöschen des bezeichneten Anspruchs sind getrennte Befunde."
+  ],
+  "sections": [
+    {
+      "paragraph": "368",
+      "xmlDocumentId": "BJNR001950896BJNE036102377",
+      "sha256": "45b0309f469d1707b2a9ca808425b655c216847b8956ffbb0c715cb4f752fbff",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.368.1.written-acknowledgment-against-receipt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger hat gegen Empfang der Leistung auf Verlangen ein schriftliches Empfangsbekenntnis (Quittung) zu erteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.PaymentTarget.identified",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptDemand.applies",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptDemand.regularForm",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptPerformance.atStage",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.base",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptShape.writtenForm",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptDocument.scope",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.writing",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.deliveredInForm",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.concurrentReceiptDemandAndActualReceiptAreSeparate",
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.validFallbackCanStillRequestTheWrittenForm"
+          ],
+          "caseIds": [
+            "pr-written-receipt",
+            "pr-concurrent-offer",
+            "pr-no-demand",
+            "pr-receipt-issued-to-other",
+            "pr-receipt-early"
+          ],
+          "premises": [
+            "Das zugeordnete Verlangen kann die Quittung gegen belegtes gehöriges gleichzeitiges Leistungsangebot auslösen. Tatsächlicher Empfang, Schriftform, rechtliche Zuordnung der Urkunde und Aushändigung sind für die spätere Quittungserteilung gesonderte Belege.",
+            "Die Rechtslage bei nicht geschuldeten oder nur angebotenen Leistungen wird im Quittungszweig von der rechtlich bezeugten Leistungszuordnung bestimmt. Die einschlägigen Anforderungen der §§ 126 ff. werden in der ausgeführten Formakte ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.368.2.other-form-on-legal-interest",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Schuldner ein rechtliches Interesse, dass die Quittung in anderer Form erteilt wird, so kann er die Erteilung in dieser Form verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptDemand.alternateForm",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptShape.meets",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.special",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.deliveredInForm",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.otherFormNeedsItsOwnLegalInterestAndMatchingProof",
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.validFallbackCanStillRequestTheWrittenForm"
+          ],
+          "caseIds": [
+            "pr-different-receipt-form",
+            "pr-different-form-no-interest",
+            "pr-different-form-with-fallback",
+            "pr-different-form-interest-open"
+          ],
+          "premises": [
+            "Rechtliches Interesse, konkretes Verlangen und Einhaltung der verlangten anderen Form sind unterscheidbar. Ein eigenständig bezeugtes hilfsweises Verlangen kann weiterhin die schriftliche Regelform betreffen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "369",
+      "xmlDocumentId": "BJNR001950896BJNE036202377",
+      "sha256": "527b2e7109641c0e7395c503e8c2200babc922780f887754cd4ff8dca4ba4b76",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.369.1.1.debtor-bears-ordinary-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kosten der Quittung hat der Schuldner zu tragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCost.scope",
+            "GermanLegalLean.BGB.PaymentReceipts.CostKind.matches",
+            "GermanLegalLean.BGB.PaymentReceipts.OrdinaryCostRegime.defaultApplies",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCostCase.scope",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCostCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.ordinaryCostAndAdvanceCanBeVariedWithoutConflatingAdditionalCost"
+          ],
+          "caseIds": [
+            "pr-ordinary-cost-and-advance",
+            "pr-ordinary-cost-deviation"
+          ],
+          "premises": [
+            "Die Kosten gehören zu genau der beurteilten Quittung. Die Kostentragung ist im Grundsatz dem Schuldner zugeordnet, sofern die konkret beurteilt abweichende Regel des Rechtsverhältnisses fehlt."
+          ]
+        },
+        {
+          "id": "bgb.369.1.1.debtor-advances-ordinary-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und vorzuschießen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCost.scope",
+            "GermanLegalLean.BGB.PaymentReceipts.OrdinaryCostRegime.defaultApplies",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCostCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.ordinaryCostAndAdvanceCanBeVariedWithoutConflatingAdditionalCost"
+          ],
+          "caseIds": [
+            "pr-ordinary-cost-and-advance",
+            "pr-ordinary-cost-regime-open"
+          ],
+          "premises": [
+            "Die Vorschusspflicht wird gesondert beurteilt. Konkrete rechtlich einschlägige Kosten können für den Vorschuss bereits vor tatsächlicher Quittungserteilung bestimmt sein."
+          ]
+        },
+        {
+          "id": "bgb.369.1.1.exception-from-particular-relationship",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht aus dem zwischen ihm und dem Gläubiger bestehenden Rechtsverhältnis sich ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.OrdinaryCostRegime.defaultApplies",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCostCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.ordinaryCostAndAdvanceCanBeVariedWithoutConflatingAdditionalCost"
+          ],
+          "caseIds": [
+            "pr-ordinary-cost-deviation",
+            "pr-ordinary-cost-regime-open"
+          ],
+          "premises": [
+            "Abweichung wird der konkreten Kostenbeziehung rechtlich zugeordnet. Kostenträger und vorschusspflichtige Person sind getrennt zu bezeichnen."
+          ]
+        },
+        {
+          "id": "bgb.369.2.1.successor-creditors-bear-added-costs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Treten infolge einer Übertragung der Forderung oder im Wege der Erbfolge an die Stelle des ursprünglichen Gläubigers mehrere Gläubiger, so fallen die Mehrkosten den Gläubigern zur Last.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.CreditorTransitionBasis.qualifies",
+            "GermanLegalLean.BGB.PaymentReceipts.CreditorTransition.plurality",
+            "GermanLegalLean.BGB.PaymentReceipts.CreditorTransition.applies",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCostCase.extra",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptCostCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.extraCostsRequireActualSuccessionOfDistinctCreditors",
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.ordinaryCostAndAdvanceCanBeVariedWithoutConflatingAdditionalCost"
+          ],
+          "caseIds": [
+            "pr-extra-cost-by-assignment",
+            "pr-extra-cost-by-inheritance",
+            "pr-extra-cost-single-creditor",
+            "pr-extra-cost-remaining-creditors-open",
+            "pr-extra-cost-foreign-entry"
+          ],
+          "premises": [
+            "Mehrkosten sind demselben Forderungsübergang durch Übertragung oder Erbfall zugeordnet. Mindestens zwei verschiedene eingetretene Gläubiger und rechtlich einschlägige zeitliche Reihenfolge sind zu belegen. Die interne Kostenteilung der Gläubiger und ein eigener Vorschuss für die Mehrkosten bleiben gesonderte Fragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "370",
+      "xmlDocumentId": "BJNR001950896BJNE036302377",
+      "sha256": "48f3f63769672139b2059f309b145dd39366cbef220d74feb17018f4610823c0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.370.1.bearer-assumed-authorized-to-receive",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Überbringer einer Quittung gilt als ermächtigt, die Leistung zu empfangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.PaymentTarget.ofDelivery",
+            "GermanLegalLean.BGB.PaymentReceipts.ReceiptDocument.scope",
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.appearance",
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.authorized",
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.rules",
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.discharges"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.bearerUsesTheActualQuittanceAndContemporaneousPerformerKnowledge",
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.section370UnlocksOnlyTheMatchingActualSatisfaction"
+          ],
+          "caseIds": [
+            "pr-bearer-for-this-payment",
+            "pr-bearer-after-payment",
+            "pr-bearer-not-genuine",
+            "pr-bearer-another-performance",
+            "pr-bearer-incomplete-performance"
+          ],
+          "premises": [
+            "Eine echte, in Bezug auf § 370 rechtlich qualifizierte Quittung wird für konkret dieselbe Leistung durch den Überbringer dem Leistenden bei oder vor dem maßgeblichen Empfang vorgewiesen. Die vorab ausgestellte Quittung bleibt vom späteren tatsächlichen Leistungsempfang getrennt.",
+            "Die gesetzliche Empfangsermächtigung kann die fehlende Empfangsbefugnis für die sonst bewirkte Leistung im §-362-Abs.-2-Anschluss ersetzen. Das Glied füllt keine tatsächliche Einwilligung nach § 185 als bezeugte Tatsache ein."
+          ]
+        },
+        {
+          "id": "bgb.370.1.known-circumstances-preclude-assumed-authority",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht die dem Leistenden bekannten Umstände der Annahme einer solchen Ermächtigung entgegenstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.knownObstacles",
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.authorized",
+            "GermanLegalLean.BGB.PaymentReceipts.BearerCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.bearerUsesTheActualQuittanceAndContemporaneousPerformerKnowledge"
+          ],
+          "caseIds": [
+            "pr-bearer-known-circumstances",
+            "pr-bearer-knowledge-at-later-time",
+            "pr-bearer-knowledge-by-other-person"
+          ],
+          "premises": [
+            "Maßgeblich sind tatsächlich bekannte entgegenstehende Umstände beim konkret Leistenden und im konkreten Empfangszeitpunkt. Fremde, später erworbene oder offene Kenntnis ist keine Feststellung über diesen Zeitpunkt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "371",
+      "xmlDocumentId": "BJNR001950896BJNE036402377",
+      "sha256": "5f8914263af90578e2193bd0eb8a502fe0d0c78549d37ba7e9dcd3495760f717",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.371.1.return-of-debt-instrument",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist über die Forderung ein Schuldschein ausgestellt worden, so kann der Schuldner neben der Quittung Rückgabe des Schuldscheins verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.Extinction.whole",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrument.scope",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.returned",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.returnRight",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.effectiveExtinctionAndAssertedUnavailabilityHaveSeparateEffects",
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.section370UnlocksOnlyTheMatchingActualSatisfaction"
+          ],
+          "caseIds": [
+            "pr-return-after-extinction",
+            "pr-return-at-partial-payment",
+            "pr-return-extinction-open",
+            "pr-return-note-other-debt"
+          ],
+          "premises": [
+            "Beurteilt wird die Rückgabe des Originals als Folge vollständigen Erlöschens der bezeichneten Forderung. Der Zusammenhang ergibt sich aus der Rückgabe neben der Quittung und dem Anerkenntnis des Erlöschens in Satz 2. Die Quittung muss für die zusätzlich bestehende Rückgabebefugnis nicht bereits erteilt sein."
+          ]
+        },
+        {
+          "id": "bgb.371.2.publicly-authenticated-acknowledgment-of-discharge",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Behauptet der Gläubiger, zur Rückgabe außerstande zu sein, so kann der Schuldner das öffentlich beglaubigte Anerkenntnis verlangen, dass die Schuld erloschen sei.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.claimedUnable",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.publicRight",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.acknowledgment",
+            "GermanLegalLean.BGB.PaymentReceipts.DebtInstrumentCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.effectiveExtinctionAndAssertedUnavailabilityHaveSeparateEffects",
+            "GermanLegalLean.BGB.PaymentReceipts.Examples.acknowledgmentRequiresActualChronologyAndPublicForm"
+          ],
+          "caseIds": [
+            "pr-creditor-asserts-inability",
+            "pr-creditor-unavailability-other-document",
+            "pr-admission-publicly-authenticated",
+            "pr-admission-premature"
+          ],
+          "premises": [
+            "Eine wirksame Behauptung des Gläubigers, gerade den konkreten Schuldschein nicht zurückgeben zu können, ist ein eigener Vorgang. Das Verlangen nach öffentlicher Beglaubigung setzt zuvor belegtes vollständiges Erlöschen voraus. Die tatsächliche Abgabe und Form des auf die Forderung bezogenen Anerkenntnisses bleiben getrennt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten BGB-Stand und die für den konkreten Zeitpunkt bezeugte Zulässigkeit der Rechtsfolge.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung und Änderungen von § 130 werden im Hauptquellenmanifest nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Schriftform und belegte Ersatzformen als geprüftes Eingabemodell für schriftliche Empfangsbekenntnisse",
+          "usedBy": [
+            "bgb.368.1.written-acknowledgment-against-receipt",
+            "bgb.368.2.other-form-on-legal-interest"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "Ein rechtlich zugelassener elektronischer Schriftformersatz verlangt die qualifizierte Signatur",
+          "usedBy": [
+            "bgb.368.1.written-acknowledgment-against-receipt",
+            "bgb.368.2.other-form-on-legal-interest"
+          ]
+        },
+        {
+          "paragraph": "129",
+          "xmlDocumentId": "BJNR001950896BJNE012104129",
+          "sha256": "3e28fcb2c7a1f5d283e2b0be764d1c481a3fed3e67791eacfb83adc4f9b7f0ae",
+          "pinpoint": "Öffentliche Beglaubigung für das Anerkenntnis nach § 371 Satz 2",
+          "usedBy": [
+            "bgb.371.1.return-of-debt-instrument",
+            "bgb.371.2.publicly-authenticated-acknowledgment-of-discharge"
+          ]
+        },
+        {
+          "paragraph": "185",
+          "xmlDocumentId": "BJNR001950896BJNE017702377",
+          "sha256": "98ef5e369e6d592ee92c9cea8ac19e10389b7d35cccc24c5cf94c0c43801d7bf",
+          "pinpoint": "Entsprechende Empfangszuständigkeit nach § 362 Absatz 2 neben eigenständigem § 370-Tatbestand",
+          "usedBy": [
+            "bgb.370.1.bearer-assumed-authorized-to-receive",
+            "bgb.370.1.known-circumstances-preclude-assumed-authority"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Absätze 1 und 2: tatsächliche Erfüllung an den Gläubiger oder rechtlich zugeordneten Empfänger",
+          "usedBy": [
+            "bgb.370.1.bearer-assumed-authorized-to-receive",
+            "bgb.370.1.known-circumstances-preclude-assumed-authority",
+            "bgb.371.1.return-of-debt-instrument",
+            "bgb.371.2.publicly-authenticated-acknowledgment-of-discharge"
+          ]
+        },
+        {
+          "paragraph": "398",
+          "xmlDocumentId": "BJNR001950896BJNE039102377",
+          "sha256": "9d1d8b738238a712e6dd7c7e5d2384377ee4e3808f0137171247bfcdda2e8c7e",
+          "pinpoint": "Rechtlich bezeugter Erwerb der Forderung durch Abtretung als Eingang für Mehrkosten",
+          "usedBy": [
+            "bgb.369.2.1.successor-creditors-bear-added-costs"
+          ]
+        },
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "Rechtlich bezeugte Erbfolge als Eingang für Mehrkosten",
+          "usedBy": [
+            "bgb.369.2.1.successor-creditors-bear-added-costs"
+          ]
+        }
+      ]
+    }
+  ]
+}
