@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "financing-instalment-form",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FinancingInstalmentForm",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "limits": [
+    "§ 507 nach der archivierten Konsolidierung und den engen Änderungen in Art. 1 Nr. 29 BGBl. 2026 I Nr. 139. Absatz 3 ist weggefallen. Historische Rechtsfolgen vor dem 20. November 2026 bleiben getrennt.",
+    "Geprüft wird der bestimmte Teilzahlungsvertrag aus § 506 Abs. 3 mit dessen Ausschlussregeln. Die rechtlich vorrangige strengere Form und der tatsächlich relevante Formbefund einschließlich zulässiger Ersatzwege werden identitätsgebunden übernommen. Fehlt der Gesamtprüfbeleg oder betrifft er einen anderen Formstandard, bleibt ein Formmangel offen.",
+    "Art. 247 §§ 6, 12 und 13 werden bei der konkret bezeichneten Pflichtangabe und Originalgestaltung zugeordnet. Ob eine einzelne Angabe rechtlich vorgeschrieben ist, die einschlägige Berechnung nach der Preisangabenverordnung und der gesetzliche Minderungsprozentsatz sind jeweils bezeugte Voraussetzungen. Die ausführbare Multiplikation rechnet vor der Geldrundung.",
+    "Als beurteilte Zinsfolge nennt Satz 3 die Obergrenze mit dem jeweils gesetzlichen Zinssatz. Die Norm legt damit weder eine höhere Verzinsung noch eine ganz bestimmte tatsächliche Zahlungsforderung fest. Für Sätze 4 und 5 bleiben zugrunde liegende Marktpreise sowie fremde Rechtsmängel getrennt.",
+    "Bei bezeugter späterer Heilung liegt die früheste ausgewiesene Folge aus der bezeugten Unterangabe erst ab der Heilungsmarke. Eine etwaige Rückwirkung und die Behandlung früherer tatsächlicher Zahlungen bleiben getrennt."
+  ],
+  "sections": [
+    {
+      "paragraph": "507",
+      "xmlDocumentId": "BJNR001950896BJNE049606360",
+      "sha256": "4c7c79bd8b1ca2d26e4c44f2f34b091972291a159d1303afe1ea3797af98e844",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.507.1.specific-loan-defect-rules-excluded",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "§ 494 Abs. 1 bis 3 und 6 Satz 2 zweiter Halbsatz ist auf Teilzahlungsgeschäfte nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Case.scope",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.displacementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.displacedRulesAndInitialDefectDependOnTheIdentifiedFacts"
+          ],
+          "caseIds": [
+            "TZF-NUR-BEZEICHNETE-TEILE-DES-494"
+          ],
+          "premises": [
+            "Genau belegtes Teilzahlungsgeschäft nach § 506 Abs. 3 und 4. Die zu prüfende Regel des § 494 wird nach den bezeichneten Satzgrenzen ausgewählt."
+          ]
+        },
+        {
+          "id": "bgb.507.2.1.nullity-for-form-or-missing-required-information",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Teilzahlungsgeschäft ist nichtig, wenn die vorgeschriebene Form des § 492 Abs. 1 nicht eingehalten ist oder im Vertrag eine der in Artikel 247 §§ 6, 12 und 13 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche vorgeschriebenen Angaben fehlt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.FormInspection.defect",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Contents.lacksRequired",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.ContentEntry.missing",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Review.defect",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.initialInvalidityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.displacedRulesAndInitialDefectDependOnTheIdentifiedFacts",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.cureRequiresExactPerformanceAndCanFollowInitialNullity"
+          ],
+          "caseIds": [
+            "TZF-FORMMANGEL-UND-SPAETERE-UEBERGABE",
+            "TZF-PFLICHTANGABE-FEHLT-POSITIV",
+            "TZF-KEIN-FORM-ODER-INFORMATIONSMANGEL",
+            "TZF-FORMPRUEFUNG-UNVOLLSTAENDIG"
+          ],
+          "premises": [
+            "Identisch zugeordnete ursprüngliche Vertragsgestaltung, nach § 492 Abs. 1 konkret geltender Formstandard und vollständig beurteilte Formersatzwege oder rechtlich vorgeschriebener konkret fehlender Art.-247-Eintrag."
+          ]
+        },
+        {
+          "id": "bgb.507.2.2.delivery-or-service-cures-specific-defect",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ungeachtet eines Mangels nach Satz 1 wird das Teilzahlungsgeschäft gültig, wenn dem Verbraucher die Sache übergeben oder die Leistung erbracht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Performance.delivered",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Review.cured",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Review.stillDefective",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.curedRule",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.currentInvalidityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.cureRequiresExactPerformanceAndCanFollowInitialNullity"
+          ],
+          "caseIds": [
+            "TZF-FORMMANGEL-UND-SPAETERE-UEBERGABE",
+            "TZF-KEINE-UEBERGABE-BIS-ZUR-BEWERTUNG",
+            "TZF-UEBERGABE-OFFEN",
+            "TZF-UEBERGEBEN-WURDE-EIN-ANDERER-GEGENSTAND",
+            "TZF-DIENSTLEISTUNG-TATSAECHLICH-ERBRACHT"
+          ],
+          "premises": [
+            "Belegter konkreter Mangel nach Satz 1 sowie tatsächliche rechtlich passende Übergabe an den Verbraucher oder Erbringung der bestimmten Leistung. Bis zur Auswertung ungeheilter Mangel erfordert abschließende Leistungsakte."
+          ]
+        },
+        {
+          "id": "bgb.507.2.3.statutory-interest-cap-for-missing-total-or-apr",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Jedoch ist der Barzahlungspreis höchstens mit dem gesetzlichen Zinssatz zu verzinsen, wenn die Angabe des Gesamtbetrags oder des effektiven Jahreszinses fehlt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Review.capApplies",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.CashPriceFile.price",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.statutoryInterestCapRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.missingAndUnderstatedFinancialTermsStayDistinct"
+          ],
+          "caseIds": [
+            "TZF-APR-FEHLT-ZINSOBERGRENZE",
+            "TZF-GESAMTBETRAG-FEHLT-ZINSOBERGRENZE"
+          ],
+          "premises": [
+            "Satz-1-Mangel im nach Satz 2 geheilten Geschäft und tatsächliches Fehlen mindestens einer der bezeichneten Preisangaben. Konkrete Zinsabrechnung bleibt unberührt."
+          ]
+        },
+        {
+          "id": "bgb.507.2.4.market-price-default-in-case-of-doubt",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Ist ein Barzahlungspreis nicht genannt, so gilt im Zweifel der Marktpreis als Barzahlungspreis.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.CashPriceFile.presumed",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.CashPriceFile.price",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.marketPriceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.missingAndUnderstatedFinancialTermsStayDistinct"
+          ],
+          "caseIds": [
+            "TZF-MARKTPREIS-ALS-ZWEIFELSREGEL",
+            "TZF-MARKTPREIS-VERDRAENGT-ANGEGEBENEN-PREIS-NICHT"
+          ],
+          "premises": [
+            "Positiv bestätigte fehlende Originalangabe, rechtlich verbleibender Zweifel und der für genau den Vertragsgegenstand geeignete verifizierte Marktpreis."
+          ]
+        },
+        {
+          "id": "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate",
+          "absatz": "2",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Ist der effektive Jahreszins zu niedrig angegeben, so vermindert sich der Gesamtbetrag um den Prozentsatz, um den der effektive Jahreszins zu niedrig angegeben ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.EffectiveRateReview.understated",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.EffectiveRateReview.reduced",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.EffectiveRateReview.valueNumerator",
+            "GermanLegalLean.BGB.FinancingInstalmentForm.understateReductionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentForm.Examples.missingAndUnderstatedFinancialTermsStayDistinct"
+          ],
+          "caseIds": [
+            "TZF-EFFEKTIVZINS-ZU-NIEDRIG",
+            "TZF-MINDERUNGSPROZENTSATZ-OFFEN",
+            "TZF-KEINE-UNTERANGABE",
+            "TZF-UNTERANGABE-UND-SPAETERE-HEILUNG"
+          ],
+          "premises": [
+            "Im Vertrag ausgewiesener und rechtlich für genau denselben Vertrag berechneter Effektivzins, bezeugter gesetzlicher Minderungsprozentsatz und ursprünglicher Gesamtbetrag. Eine aus anderem Mangel bislang ungeheilte Vertragsposition trägt keinen fälligen Betrag allein aus diesem Regelzweig."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen BGB-Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Bezeugte fallbezogene Fassung und Reichweite der konkret verwiesenen BGB-Ziele.",
+      "promulgationEvidence": "Maßgebliche Verbraucherkreditnovelle BGBl. 2026 I Nr. 139. Ältere Einzelverkündungen sind hier nur erschlossen, soweit anderweitig bereits im Projekt dokumentiert.",
+      "sections": [
+        {
+          "paragraph": "246",
+          "xmlDocumentId": "BJNR001950896BJNE023902377",
+          "sha256": "fcd93f8af8e592abf88659037e0e83ba4e4f8c09438da5b9c0a3363ef8041b10",
+          "pinpoint": "Gesetzlicher Zinssatz, soweit nicht anders bestimmt",
+          "usedBy": [
+            "bgb.507.2.3.statutory-interest-cap-for-missing-total-or-apr"
+          ]
+        },
+        {
+          "paragraph": "492",
+          "xmlDocumentId": "BJNR001950896BJNE048609360",
+          "sha256": "d59fb8a9e8807283f1803a8173785fa1564b5f2bac1cf6e1c9e9dec6b8573b6b",
+          "pinpoint": "Abs. 1, konkret einschlägige Form einschließlich strengerer Spezialform und zulässiger Ersatzwege",
+          "usedBy": [
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information"
+          ]
+        },
+        {
+          "paragraph": "494",
+          "xmlDocumentId": "BJNR001950896BJNE048808360",
+          "sha256": "fdda85a113f674e52fdd5445aac6b470f6fd8e0770c235915354742f7352628c",
+          "pinpoint": "Abs. 1 bis 3 und Abs. 6 Satz 2 zweiter Halbsatz",
+          "usedBy": [
+            "bgb.507.1.specific-loan-defect-rules-excluded"
+          ]
+        },
+        {
+          "paragraph": "506",
+          "xmlDocumentId": "BJNR001950896BJNE049309360",
+          "sha256": "bbfdfed589cff51cff0fa4f426b803f050320df026012bb21b8498d0a9175b93",
+          "pinpoint": "Abs. 3 und 4, abgegrenztes Teilzahlungsgeschäft",
+          "usedBy": [
+            "bgb.507.1.specific-loan-defect-rules-excluded",
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information",
+            "bgb.507.2.2.delivery-or-service-cures-specific-defect",
+            "bgb.507.2.3.statutory-interest-cap-for-missing-total-or-apr",
+            "bgb.507.2.4.market-price-default-in-case-of-doubt",
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pangv-gii-xml-20261119-215532",
+      "statute": "PAngV",
+      "path": "sources/originals/pangv-gii-xml-20261119-215532/pangv.zip",
+      "url": "https://www.gesetze-im-internet.de/pangv_2022/xml.zip",
+      "retrievedAt": "2026-12-09T17:00:07Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "a6ec863ea58faf0d437c630ef6dee8f5509ae3372d934cfd5d8dbe71221e77f1",
+      "xmlSha256": "45d7719009286003f2be9494143159f56fc129a24d480d4c72f493d0f1e8e43c",
+      "xmlMember": "BJNR492110021.xml",
+      "documentId": "BJNR492110021",
+      "providerBuildDate": "20261119215532",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 19.10.2026 I Nr. 314",
+        "Ersetzt V 720-17-1 v. 14.3.1985 I 580 (PAngV)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die ab 20. November 2026 bezeichnete entsprechende §-16-Berechnung für hier beurteilte neue Finanzierungshilfen.",
+      "promulgationEvidence": "Art. 8 Nr. 2 und Nr. 5 des Gesetzes vom 12. Mai 2026, BGBl. 2026 I Nr. 139, Inkrafttreten nach Art. 16 Abs. 1. Der GiI-Gesamtstand nennt auch Art. 3 G v. 19.10.2026 I Nr. 314.",
+      "sections": [
+        {
+          "paragraph": "16",
+          "xmlDocumentId": "BJNR492110021BJNE001701128",
+          "sha256": "87c1bd53b866944b807466f6f2f4bb15e73ed1fc293cc91de105c3d49ba8da74",
+          "pinpoint": "Berechnung des effektiven Jahreszinses, Abs. 2, Anlage Nr. 1 und fallbezogene Annahmen",
+          "usedBy": [
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ]
+        },
+        {
+          "paragraph": "19",
+          "xmlDocumentId": "BJNR492110021BJNE002001128",
+          "sha256": "bb749451ff1342622debaf4880d1a387ed41560e0594801f06621dc10c10a9b1",
+          "pinpoint": "Entsprechende Anwendung auf die konkret beurteilte Finanzierungshilfe nach § 506 BGB",
+          "usedBy": [
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Verbraucherkreditnovelle grundsätzlich ab 20. November 2026. Die bisherige Fassung gilt im gesetzlichen Altvertragsumfang fort.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.507.1.specific-loan-defect-rules-excluded",
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information",
+            "bgb.507.2.2.delivery-or-service-cures-specific-defect",
+            "bgb.507.2.3.statutory-interest-cap-for-missing-total-or-apr",
+            "bgb.507.2.4.market-price-default-in-case-of-doubt",
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 6",
+          "citation": "Art. 247 § 6 Abs. 1 Satz 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE233105360",
+          "sha256": "600ee00f9e6feeb95faf07105bf5a1b3166c1f71e371ea346435cbdec96d99d8",
+          "excerpt": "Der Verbraucherdarlehensvertrag muss klar und prägnant folgende Angaben enthalten:",
+          "usedBy": [
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information",
+            "bgb.507.2.3.statutory-interest-cap-for-missing-total-or-apr",
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ],
+          "status": "external-premise"
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 12",
+          "citation": "Art. 247 § 12 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE233705360",
+          "sha256": "bcb412947db68f0db63d672e0ee14f5aed697f6453b5d5d747dfadf5bbcbb0d9",
+          "excerpt": "Informationen über die sich aus den §§ 358 und 359 oder § 360 des Bürgerlichen Gesetzbuchs ergebenden Rechte und über die Bedingungen für die Ausübung dieser Rechte.",
+          "usedBy": [
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information"
+          ],
+          "status": "external-premise"
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 13",
+          "citation": "Art. 247 § 13 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE233804360",
+          "sha256": "cd0f4781966cb39c33cac7fd2633094f9bf9f8a029201bd653b1a11f712e248c",
+          "excerpt": "so ist der Vertragsinhalt nach § 6 Abs. 1 um den Namen und die Anschrift des beteiligten Darlehensvermittlers zu ergänzen.",
+          "usedBy": [
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information"
+          ],
+          "status": "external-premise"
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 29 und Art. 2 Nr. 2 gelten nach Art. 16 Abs. 1 ab 20. November 2026.",
+      "locations": [
+        {
+          "pdfPages": [
+            8
+          ],
+          "pinpoint": "Art. 1 Nr. 29, Änderungen des § 507",
+          "usedBy": [
+            "bgb.507.1.specific-loan-defect-rules-excluded",
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information"
+          ],
+          "excerpts": [
+            "§ 507 wird wie folgt geändert",
+            "In Absatz 2 Satz 1 wird die Angabe „Schriftform“ durch die Angabe „Form“ ersetzt.",
+            "Absatz 3 wird gestrichen."
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.507.1.specific-loan-defect-rules-excluded",
+            "bgb.507.2.1.nullity-for-form-or-missing-required-information",
+            "bgb.507.2.2.delivery-or-service-cures-specific-defect",
+            "bgb.507.2.3.statutory-interest-cap-for-missing-total-or-apr",
+            "bgb.507.2.4.market-price-default-in-case-of-doubt",
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        },
+        {
+          "pdfPages": [
+            27,
+            28
+          ],
+          "pinpoint": "Art. 8 Nr. 2 und 5, § 16 und entsprechende Anwendung nach § 19 PAngV",
+          "usedBy": [
+            "bgb.507.2.5.total-amount-reduced-for-understated-effective-rate"
+          ],
+          "excerpts": [
+            "Der effektive Jahreszins ist mit der in der Nummer 1 der Anlage angegebenen mathematischen Formel",
+            "Die §§ 16 und 17 sind auf Verträge entsprechend anzuwenden"
+          ]
+        }
+      ]
+    }
+  ]
+}

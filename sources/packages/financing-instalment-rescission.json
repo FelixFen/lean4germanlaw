@@ -1,0 +1,462 @@
+{
+  "schemaVersion": 1,
+  "id": "financing-instalment-rescission",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FinancingInstalmentRescission",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "limits": [
+    "Der aktuelle § 508 wird dem tatsächlich gelesenen BGB-Pin entnommen. BGBl. 2026 I Nr. 139 ändert § 508 nicht. Art. 229 § 71 Abs. 1 EGBGB und das am 20. November 2026 einsetzende Umfeld werden in diesem Modell für neu begründete Schuldverhältnisse getrennt geführt. Ältere Einzelverkündung von § 508 nicht in diesem Paket ermittelt.",
+    "Der unmittelbare operative Verweis in Satz 1 übernimmt § 498 Abs. 1 Satz 1. Die Zweiwochenfrist verwendet das bestehende Lean-Fristmodul. Der Rechtsbeleg zu Zugang, weiteren Formerfordernissen und Zahlungsverzug nach § 286 ist vom Sachverhalt zu liefern. Die gesetzlich spezielleren Nachsichtspflichten außerhalb des verwiesenen Satzes, andere Rücktrittsrechte und Vollstreckungsbefugnisse sind separat.",
+    "Wiederansichnehmen bezeichnet einen bezeugten tatsächlichen Vorgang. Die rechtliche Einordnung als Ausübung, das Bestehen eines Rücktrittsrechts und dessen Folgen sind verschiedene Fragen. Besitz-/Eigentumsübergang, Eigentumsvorbehalt und eigenständige Herausgabeansprüche werden nicht aus der Ausübungsfiktion hergeleitet.",
+    "Der §-358-Abs.-3-Anschluss erfordert für genau dieselben bezeichneten Verträge tatsächliche Finanzierung und eine rechtlich bezeugte wirtschaftliche Einheit. Im verbundenen Rücknahmefall werden die übrigen Voraussetzungen des Rücktrittsrechts eigenständig belegt. Ein lediglich ausdrücklich erklärter Rücktritt ohne bezeugtes Wiederansichnehmen durch den Darlehensgeber bleibt hier im verbundenen Geschäft offen.",
+    "Satz 3 verlangt eine konkret kausale Aufwendung. Satz 4 prüft die gebotene Berücksichtigung von Wertminderung. Höhe, Rechenmodell der Nutzungsvergütung und wirtschaftliche Bewertung der konkreten Leistung bleiben bezeugte Eingaben.",
+    "Die für die Fristsetzung qualifizierte Schwellenlage muss anhand der konkreten Verzugsakte bei tatsächlich bezeugtem Zugang und gesondert beim Rücktritt feststehen. Aufwendungen tragen eine Befundmarke frühestens nach ihrem eigenen Eintritt und der Rücktrittsausübung."
+  ],
+  "sections": [
+    {
+      "paragraph": "508",
+      "xmlDocumentId": "BJNR001950896BJNE049706123",
+      "sha256": "e1dca26b15ac23eaf796d6dfdbb2c0ca3290ac3a13143d83d185490325a388d7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.508.1.restricted-rescission-for-consumer-default",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann von einem Teilzahlungsgeschäft wegen Zahlungsverzugs des Verbrauchers nur unter den in § 498 Absatz 1 Satz 1 bezeichneten Voraussetzungen zurücktreten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.SaleReview.scope",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Arrears.pair",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Arrears.reachesThreshold",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Demand.minimumFirstLate",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Demand.valid",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.PaymentHistory.unsuccessful",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.DefaultReview.gate",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.restrictedRightRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.twoConsecutiveDefaultsExactTotalAndFullTwoWeeksAreDistinct",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.exerciseFictionHasAnExactThingAndSeparateValueAgreement"
+          ],
+          "caseIds": [
+            "TZR-ZWEI-RATEN-GESAMTBETRAG-ZWEI-WOCHEN",
+            "TZR-UNTER-GESAMTBETRAGSSCHWELLE",
+            "TZR-RATEN-NICHT-AUFEINANDERFOLGEND",
+            "TZR-NUR-VERKUERZTE-FRIST",
+            "TZR-ZAHLUNG-IN-DER-FRIST",
+            "TZR-ZAHLUNGSHISTORIE-UNVOLLSTAENDIG",
+            "TZR-BEI-DER-FRISTSETZUNG-NUR-GERINGFUEGIGER-VERZUG",
+            "TZR-VERZUGSHOEHE-BEI-FRISTSETZUNG-OFFEN"
+          ],
+          "premises": [
+            "Bezeugter Zahlungsverzug mit mindestens zwei aufeinanderfolgenden Raten, gesetzlich erhebliches Ausmaß, einschlägige, den ganzen Rest ankündigende Fristsetzung und abschließende Zahlungsakte. Voraussetzungen des Verzugs, Zugang, gegebenenfalls erforderliche Form, örtlicher Feiertagsstatus und sonstige Rücktrittsvoraussetzungen erfordern konkrete eigene Belege."
+          ]
+        },
+        {
+          "id": "bgb.508.2.total-amount-as-reference-principal",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dem Nennbetrag entspricht der Gesamtbetrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.SaleReview.referenceTotal",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Arrears.reachesThreshold",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.totalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.twoConsecutiveDefaultsExactTotalAndFullTwoWeeksAreDistinct"
+          ],
+          "caseIds": [
+            "TZR-ZWEI-RATEN-GESAMTBETRAG-ZWEI-WOCHEN"
+          ],
+          "premises": [
+            "Positiv bezeugter Gesamtbetrag genau des Teilzahlungsgeschäfts und gleicher Währungs-/Zeitbezug. Die Bezugsgröße ist getrennt von Nettobetrag, Barzahlungs- und Anschaffungspreis."
+          ]
+        },
+        {
+          "id": "bgb.508.3.indemnity-for-expenses-caused-by-contract",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Verbraucher hat dem Unternehmer auch die infolge des Vertrags gemachten Aufwendungen zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Exercise.valid",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Expense.recoverable",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.expenseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.connectedLenderAndReturnEffectsNeedTheirSeparateGrounds"
+          ],
+          "caseIds": [
+            "TZR-VERURSACHTE-AUFWENDUNG-UND-NUTZUNG",
+            "TZR-VERBUND-ZUGRIFF-DER-DARLEHENSGEBERIN",
+            "TZR-AUFWENDUNG-ENTSTEHT-ERST-NACH-RUECKTRITT"
+          ],
+          "premises": [
+            "Rechtswirksamer tatsächlicher Rücktritt im bezeichneten Verhältnis und konkret festgestellte, der Höhe und Kausalität nach geprüfte und vom Berechtigten gemachte Aufwendung."
+          ]
+        },
+        {
+          "id": "bgb.508.4.take-depreciation-into-account-in-use-compensation",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Bei der Bemessung der Vergütung von Nutzungen einer zurückzugewährenden Sache ist auf die inzwischen eingetretene Wertminderung Rücksicht zu nehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.UseCompensation.duty",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.UseCompensation.calculation",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.useValueDutyRule",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.useValueAssessedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.connectedLenderAndReturnEffectsNeedTheirSeparateGrounds"
+          ],
+          "caseIds": [
+            "TZR-VERURSACHTE-AUFWENDUNG-UND-NUTZUNG",
+            "TZR-WERTMINDERUNG-UEBERGANGEN",
+            "TZR-VERBUND-ZUGRIFF-DER-DARLEHENSGEBERIN"
+          ],
+          "premises": [
+            "Rechtlich zurückzugewährende Sache, tatsächlich dem Grunde nach vergütungspflichtige Nutzungen und in der konkret bezeugten Bemessung angemessen berücksichtigte Wertminderung. Keine allgemeine Berechnungsformel."
+          ]
+        },
+        {
+          "id": "bgb.508.5.1.repossession-deemed-exercise-of-rescission",
+          "absatz": null,
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Nimmt der Unternehmer die auf Grund des Teilzahlungsgeschäfts gelieferte Sache wieder an sich, gilt dies als Ausübung des Rücktrittsrechts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Retaking.occurs",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Retaking.fiction",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.takingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.exerciseFictionHasAnExactThingAndSeparateValueAgreement"
+          ],
+          "caseIds": [
+            "TZR-TATSAECHLICHE-RUECKNAHME-GLEICHER-SACHE",
+            "TZR-KEINE-VERKAUFSWERT-AKTE",
+            "TZR-VERKAUFSWERT-ZUM-RUECKNAHMETERMIN-VEREINBART"
+          ],
+          "premises": [
+            "Ist die konkrete, tatsächlich aufgrund dieses Vertrags an den Verbraucher gelieferte Sache rechtlich und zeitlich festgestellt und nimmt der Unternehmer sie wieder an sich, greift die Ausübungsregel nach gesonderter Prüfung der Verkaufswertvereinbarung."
+          ]
+        },
+        {
+          "id": "bgb.508.5.2.exception-for-agreed-ordinary-resale-price",
+          "absatz": null,
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "es sei denn, der Unternehmer einigt sich mit dem Verbraucher, diesem den gewöhnlichen Verkaufswert der Sache im Zeitpunkt der Wegnahme zu vergüten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.ValueAgreement.applies",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Retaking.fiction",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.valueAgreementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.exerciseFictionHasAnExactThingAndSeparateValueAgreement"
+          ],
+          "caseIds": [
+            "TZR-VERKAUFSWERT-ZUM-RUECKNAHMETERMIN-VEREINBART",
+            "TZR-VERKAUFSWERT-ZUM-FALSCHEN-TERMIN"
+          ],
+          "premises": [
+            "Wirksame Einigung über Vergütung des gewöhnlichen Verkaufswerts zum Wegnahmezeitpunkt mit genau derselben Verbraucherpartei, Sache und Rücknahme."
+          ]
+        },
+        {
+          "id": "bgb.508.6.1.connected-credit-retaking-rule",
+          "absatz": null,
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "Satz 5 gilt entsprechend, wenn ein Vertrag über die Lieferung einer Sache mit einem Verbraucherdarlehensvertrag verbunden ist (§ 358 Absatz 3) und wenn der Darlehensgeber die Sache an sich nimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.ConnectedReview.scope",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Basis.scope",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Retaking.occurs",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.takingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.connectedLenderAndReturnEffectsNeedTheirSeparateGrounds"
+          ],
+          "caseIds": [
+            "TZR-VERBUND-ZUGRIFF-DER-DARLEHENSGEBERIN",
+            "TZR-VERBUND-NUR-UNTERNEHMER-HOLT-AB"
+          ],
+          "premises": [
+            "Die Finanzierung ist dem Liefervertrag und dem Verbraucher zugeordnet. Die wirtschaftliche Einheit im Sinne des § 358 Abs. 3 ist konkret bezeugt. Derselbe Darlehensgeber nimmt genau die zugrunde liegende Sache an sich."
+          ]
+        },
+        {
+          "id": "bgb.508.6.2.connected-credit-expenses-and-use-effects",
+          "absatz": null,
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "im Fall des Rücktritts bestimmt sich das Rechtsverhältnis zwischen dem Darlehensgeber und dem Verbraucher nach den Sätzen 3 und 4.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Basis.entitled",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Exercise.valid",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.effectiveExerciseRule",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.expenseRule",
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.useValueDutyRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancingInstalmentRescission.Examples.connectedLenderAndReturnEffectsNeedTheirSeparateGrounds"
+          ],
+          "caseIds": [
+            "TZR-VERBUND-ZUGRIFF-DER-DARLEHENSGEBERIN"
+          ],
+          "premises": [
+            "Im konkret verbundenen Geschäft: tatsächlich wirksam ausgeübter, eigenständig bezeugter Rücktritt im Verhältnis zwischen Darlehensgeber und Verbraucher. Aufwendungen und Nutzungsvergütung sind je gesondert zu prüfen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen BGB-Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Bezeugte fallbezogene Fassung und Reichweite der konkret verwiesenen BGB-Ziele.",
+      "promulgationEvidence": "Maßgebliche Verbraucherkreditnovelle BGBl. 2026 I Nr. 139. Ältere Einzelverkündungen sind hier nur erschlossen, soweit anderweitig bereits im Projekt dokumentiert.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Bezeugter Zugang der konkreten Zahlungsaufforderung oder Rücktrittserklärung",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.5.1.repossession-deemed-exercise-of-rescission",
+            "bgb.508.6.2.connected-credit-expenses-and-use-effects"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Auslegung gesetzlicher Fristen",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1, Ereignistag des bezeugten Zugangs",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2, Zweiwochenfrist bezogen auf gesetzlich maßgeblichen Wochentag",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Fristende zur Bewirkung von Leistungen, bei Bedarf örtliche Feiertage",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default"
+          ]
+        },
+        {
+          "paragraph": "286",
+          "xmlDocumentId": "BJNR001950896BJNE027903360",
+          "sha256": "7f24bfc003e5b694fafd8a89eea8d716958506363f71887217df8da64da195e6",
+          "pinpoint": "Zahlungsverzug bei einzelnen fälligen Teilzahlungen",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default"
+          ]
+        },
+        {
+          "paragraph": "346",
+          "xmlDocumentId": "BJNR001950896BJNE033903377",
+          "sha256": "9b840898701b7dad44da833cc55f67b98d012d9ce5a2ef7170dde75603bf574e",
+          "pinpoint": "Eigenständige allgemeine Rücktrittsfolgen und Rückgewähr",
+          "usedBy": [
+            "bgb.508.3.indemnity-for-expenses-caused-by-contract",
+            "bgb.508.4.take-depreciation-into-account-in-use-compensation",
+            "bgb.508.6.2.connected-credit-expenses-and-use-effects"
+          ]
+        },
+        {
+          "paragraph": "349",
+          "xmlDocumentId": "BJNR001950896BJNE034202377",
+          "sha256": "61cea5e6bd8342f5c01f0dab8f637743409d6f46a82096db3afbd5d6e943e18a",
+          "pinpoint": "Ausdrückliche Ausübung des Rücktritts gegenüber dem anderen Teil",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.5.1.repossession-deemed-exercise-of-rescission"
+          ]
+        },
+        {
+          "paragraph": "358",
+          "xmlDocumentId": "BJNR001950896BJNE262111360",
+          "sha256": "1a888e6a994bbca946646d79aedfb976d2c5ae50fdd7186796e3ac63ecee648f",
+          "pinpoint": "Absatz 3, verbundenes Geschäft und bezeugte wirtschaftliche Einheit",
+          "usedBy": [
+            "bgb.508.6.1.connected-credit-retaking-rule",
+            "bgb.508.6.2.connected-credit-expenses-and-use-effects"
+          ]
+        },
+        {
+          "paragraph": "449",
+          "xmlDocumentId": "BJNR001950896BJNE044202377",
+          "sha256": "ba3b0d9d588dc4cfd9b5518929c88d3cc565d4efafab64ea2682ee0ce4d716aa",
+          "pinpoint": "Eigentumsvorbehalt und eigenständiger Rücktritt als Voraussetzung der Herausgabe",
+          "usedBy": [
+            "bgb.508.5.1.repossession-deemed-exercise-of-rescission"
+          ]
+        },
+        {
+          "paragraph": "498",
+          "xmlDocumentId": "BJNR001950896BJNE049207360",
+          "sha256": "9134252f1e84e1cefba5d38f3cce130a9399c20886c48888b09a77e6a369b2c2",
+          "pinpoint": "Abs. 1 S. 1, qualifizierter Verzug, genaue Schwelle und erfolglose qualifizierte Fristsetzung",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.2.total-amount-as-reference-principal"
+          ]
+        },
+        {
+          "paragraph": "506",
+          "xmlDocumentId": "BJNR001950896BJNE049309360",
+          "sha256": "bbfdfed589cff51cff0fa4f426b803f050320df026012bb21b8498d0a9175b93",
+          "pinpoint": "Abs. 3 und 4, Teilzahlungsgeschäft und Reichweite des Ausschlusses",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.2.total-amount-as-reference-principal",
+            "bgb.508.3.indemnity-for-expenses-caused-by-contract",
+            "bgb.508.4.take-depreciation-into-account-in-use-compensation",
+            "bgb.508.5.1.repossession-deemed-exercise-of-rescission",
+            "bgb.508.5.2.exception-for-agreed-ordinary-resale-price"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Verbraucherkreditnovelle grundsätzlich ab 20. November 2026. Die bisherige Fassung gilt im gesetzlichen Altvertragsumfang fort.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.2.total-amount-as-reference-principal",
+            "bgb.508.3.indemnity-for-expenses-caused-by-contract",
+            "bgb.508.4.take-depreciation-into-account-in-use-compensation",
+            "bgb.508.5.1.repossession-deemed-exercise-of-rescission",
+            "bgb.508.5.2.exception-for-agreed-ordinary-resale-price",
+            "bgb.508.6.1.connected-credit-retaking-rule",
+            "bgb.508.6.2.connected-credit-expenses-and-use-effects"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Ab 20. November 2026 geänderte Anschlussnormen und Art. 229 § 71 EGBGB. § 508 wird in dieser Novelle nicht geändert.",
+      "locations": [
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 18, Ergänzung des § 498 außerhalb des hier verwiesenen Satzes 1",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.2.total-amount-as-reference-principal"
+          ],
+          "excerpts": [
+            "Nach § 498 Absatz 1 Satz 2 wird der folgende Satz eingefügt",
+            "Nachsichtsmaßnahme spätestens mit der Fristsetzung anzubieten"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergang und Inkrafttreten",
+          "usedBy": [
+            "bgb.508.1.restricted-rescission-for-consumer-default",
+            "bgb.508.2.total-amount-as-reference-principal",
+            "bgb.508.3.indemnity-for-expenses-caused-by-contract",
+            "bgb.508.4.take-depreciation-into-account-in-use-compensation",
+            "bgb.508.5.1.repossession-deemed-exercise-of-rescission",
+            "bgb.508.5.2.exception-for-agreed-ordinary-resale-price",
+            "bgb.508.6.1.connected-credit-retaking-rule",
+            "bgb.508.6.2.connected-credit-expenses-and-use-effects"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ]
+}
