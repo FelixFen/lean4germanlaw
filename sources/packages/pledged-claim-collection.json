@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "id": "pledged-claim-collection",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PledgedClaimCollection",
+  "limits": [
+    "Pfandbestand, Beteiligte und besondere Vertragsabreden sind am konkreten Bezugszeitpunkt rechtlich festgestellt. Widersprüchliche Tatsachen zum gleichen Eintritt der Pfandreife werden streitig ausgewiesen.",
+    "Der Eintritt der Pfandreife knüpft an die gesicherte Forderung an. Über die verpfändete Forderung getrennt geprüft werden der Leistungsgegenstand, die Beteiligten der Leistung und der Einziehungsumfang. Anforderungen an Umwandlung und Fälligkeit werden rechtlich genau zugeordnet.",
+    "Die tatsächliche Abtretung an Zahlungs statt, Befreiungswirkung einer konkreten Leistung, gerichtliche Bestellung des Verwahrers und Befriedigung im Vollstreckungsverfahren sind eigenständige Fragen. Die rechtlich bestimmte Höhe des Befriedigungsbedarfs ist eine Fallprämisse."
+  ],
+  "sections": [
+    {
+      "paragraph": "1281",
+      "xmlDocumentId": "BJNR001950896BJNE130702377",
+      "sha256": "dc4709c96a31b2ced8676756e5f05c9907d7e173e5f351c3b38861182f536482",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1281.1.debtor-may-perform-only-to-creditor-and-pledgee-jointly-before-maturity",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Schuldner kann nur an den Pfandgläubiger und den Gläubiger gemeinschaftlich leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.preMaturity",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.defaults",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.amountConsistent",
+            "GermanLegalLean.BGB.PledgedClaimCollection.preTenderRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.the_early_recipient_rule_uses_both_legal_persons_and_its_own_agreement_scope",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.a_monetary_amount_for_a_verified_nonmonetary_performance_is_disputed"
+          ],
+          "caseIds": [
+            "CC-1281-JOINT-PAYMENT-PRIOR-TO-MATURITY",
+            "CC-1281-SOLE-PLEDGEE-SECTION-1281",
+            "CC-1281-CONTRACTUAL-DEVIATION-LIMITED-TO-RECIPIENT-QUESTION",
+            "CC-1281-AMOUNT-CONTRADICTS-THE-VERIFIED-DELIVERY-OBLIGATION"
+          ],
+          "premises": [
+            "Vorliegen der Pfandreife, beide gesetzlich bezeichneten Empfänger und rechtlich gemeinschaftliche Annahme der verpfändeten Leistung werden getrennt geprüft. Eine abweichende Vereinbarung wirkt in genau dem beurteilten Umfang. Widersprechen sich die positive Nichtgeldeinordnung und ein angegebener Geldbetrag derselben konkreten Leistung, bleibt der Befund streitig."
+          ]
+        },
+        {
+          "id": "bgb.1281.2.either-entitled-party-may-demand-joint-performance",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Jeder von beiden kann verlangen, dass an sie gemeinschaftlich geleistet wird;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.preMaturity",
+            "GermanLegalLean.BGB.PledgedClaimCollection.preDemandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.the_early_recipient_rule_uses_both_legal_persons_and_its_own_agreement_scope",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.deposit_and_custody_require_different_suitability_and_both_have_two_entitled_actors"
+          ],
+          "caseIds": [
+            "CC-1281-PLEDGEE-DEMANDS-JOINT-PAYMENT",
+            "CC-1281-CONTRACTUAL-DEVIATION-LIMITED-TO-RECIPIENT-QUESTION"
+          ],
+          "premises": [
+            "Der konkret bezeichnete Forderungsgläubiger oder Pfandgläubiger erhebt ein beiden zukommendes Leistungsverlangen gegenüber dem Schuldner dieser Forderung."
+          ]
+        },
+        {
+          "id": "bgb.1281.2.either-entitled-party-may-demand-deposit-for-both",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "jeder kann statt der Leistung verlangen, dass die geschuldete Sache für beide hinterlegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.preDemandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.deposit_and_custody_require_different_suitability_and_both_have_two_entitled_actors"
+          ],
+          "caseIds": [
+            "CC-1281-SUITABLE-MONEY-DEPOSIT",
+            "CC-1281-UNSUITABLE-THING-JUDICIAL-CUSTODY"
+          ],
+          "premises": [
+            "Geschuldeter Gegenstand und Eignung zur Hinterlegung sind rechtlich festgestellt; das Verlangen ist auf Hinterlegung für beide Personen gerichtet."
+          ]
+        },
+        {
+          "id": "bgb.1281.2.either-entitled-party-may-demand-court-appointed-custodian-for-unsuitable-object",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder, wenn sie sich nicht zur Hinterlegung eignet, an einen gerichtlich zu bestellenden Verwahrer abgeliefert wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.preDemandRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.deposit_and_custody_require_different_suitability_and_both_have_two_entitled_actors"
+          ],
+          "caseIds": [
+            "CC-1281-UNSUITABLE-THING-JUDICIAL-CUSTODY",
+            "CC-1281-CUSTODY-SUITABILITY-OPEN"
+          ],
+          "premises": [
+            "Der genau bezeichnete Gegenstand eignet sich nachweislich nicht zur Hinterlegung. Das Verlangen für beide Personen betrifft Ablieferung an einen gerichtlich zu bestellenden Verwahrer. Tatsächliche Bestellung und Ablieferung sind getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1282",
+      "xmlDocumentId": "BJNR001950896BJNE130802377",
+      "sha256": "e5a52fefa4ca34d6cb8968b036177abc6d5d0585ecd116d7e0d6dc9ef7fb912c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1282.1.1.pledgee-may-collect-when-section-1228-paragraph-2-is-met",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind die Voraussetzungen des § 1228 Abs. 2 eingetreten, so ist der Pfandgläubiger zur Einziehung der Forderung berechtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.MaturityRecord.qualifies",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.afterMaturity",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.amountConsistent",
+            "GermanLegalLean.BGB.PledgedClaimCollection.collectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.collection_and_assignment_require_same_secured_claim_maturity_and_amount_caps",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.sole_tender_needs_verified_collection_extent_and_invalid_phase_is_disputed",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.a_monetary_amount_for_a_verified_nonmonetary_performance_is_disputed"
+          ],
+          "caseIds": [
+            "CC-1282-SAME-POSITION-PARTIAL-MATURITY-AND-COLLECTION-CAP",
+            "CC-1282-SECURED-CLAIM-AND-PLEDGED-CLAIM-ARE-DIFFERENT",
+            "CC-1282-NONMONETARY-SECURED-CLAIM-NOT-CONVERTED",
+            "CC-1282-AMOUNT-CONTRADICTS-THE-VERIFIED-DELIVERY-OBLIGATION",
+            "CC-1282-PLEDGEE-CLAIMS-DELIVERY-WITHOUT-ANY-MONEY-AMOUNT"
+          ],
+          "premises": [
+            "Maßgeblich ist die Fälligkeit der Sicherungsforderung im Ganzen oder zum Teil, gegebenenfalls nach belegter Geldumwandlung. Die einzuziehende verpfändete Forderung ist ein eigener rechtlicher Gegenstand."
+          ]
+        },
+        {
+          "id": "bgb.1282.1.1.obligor-may-perform-only-to-pledgee-in-established-extent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und kann der Schuldner nur an ihn leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.soleTenderRule",
+            "GermanLegalLean.BGB.PledgedClaimCollection.postTenderRule",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.afterMaturity",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.amountConsistent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.sole_tender_needs_verified_collection_extent_and_invalid_phase_is_disputed",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.a_monetary_amount_for_a_verified_nonmonetary_performance_is_disputed"
+          ],
+          "caseIds": [
+            "CC-1282-PAYMENT-TO-PLEDGEE-IN-THE-COLLECTABLE-EXTENT",
+            "CC-1282-PAYMENT-TO-ORIGINAL-CREDITOR-ONLY",
+            "CC-1282-PAYMENT-AMOUNT-SCOPE-OPEN",
+            "CC-1282-CONTRADICTORY-MATURITY-RECORDS",
+            "CC-1282-AMOUNT-CONTRADICTS-THE-VERIFIED-DELIVERY-OBLIGATION",
+            "CC-1282-PLEDGEE-CLAIMS-DELIVERY-WITHOUT-ANY-MONEY-AMOUNT"
+          ],
+          "premises": [
+            "Die Empfängerregel ist auf den rechtlich belegten Einziehungsumfang bezogen. Zur tatsächlichen Leistung gehören Betrag oder Gegenstand, konkreter Empfänger und Prüfung etwaiger Abweichungen."
+          ]
+        },
+        {
+          "id": "bgb.1282.1.2.collection-of-money-claim-limited-to-required-satisfaction",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Einziehung einer Geldforderung steht dem Pfandgläubiger nur insoweit zu, als sie zu seiner Befriedigung erforderlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.CollectionLimit.guard",
+            "GermanLegalLean.BGB.PledgedClaimCollection.CollectionLimit.amount",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.allowedAmount",
+            "GermanLegalLean.BGB.PledgedClaimCollection.collectionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.collection_and_assignment_require_same_secured_claim_maturity_and_amount_caps",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.sole_tender_needs_verified_collection_extent_and_invalid_phase_is_disputed",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.reported_collection_amount_obeys_both_limits"
+          ],
+          "caseIds": [
+            "CC-1282-SAME-POSITION-PARTIAL-MATURITY-AND-COLLECTION-CAP",
+            "CC-1282-COLLECTION-AND-ASSIGNMENT-EXCEED-THE-NECESSARY-AMOUNT"
+          ],
+          "premises": [
+            "Der rechtlich bestimmte Befriedigungsbedarf der Sicherungsforderung und der noch offene Betrag der verpfändeten Geldforderung sind in derselben Einheit erfasst. Der berechnete Umfang geht über keinen dieser Beträge hinaus."
+          ]
+        },
+        {
+          "id": "bgb.1282.1.3.pledgee-may-demand-assignment-in-lieu-within-collection-entitlement",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Soweit er zur Einziehung berechtigt ist, kann er auch verlangen, dass ihm die Geldforderung an Zahlungs statt abgetreten wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.collectionRules",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.afterMaturity",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.allowedAmount",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.amountConsistent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.collection_and_assignment_require_same_secured_claim_maturity_and_amount_caps",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.a_monetary_amount_for_a_verified_nonmonetary_performance_is_disputed"
+          ],
+          "caseIds": [
+            "CC-1282-SAME-POSITION-PARTIAL-MATURITY-AND-COLLECTION-CAP",
+            "CC-1282-COLLECTION-AND-ASSIGNMENT-EXCEED-THE-NECESSARY-AMOUNT"
+          ],
+          "premises": [
+            "Abtretungsverlangen an Zahlungs statt ist auf die konkret einziehbare Geldforderung und ihren rechtlich bestimmten Teil begrenzt. Die Abtretung selbst bleibt ein eigenständiges Ereignis."
+          ]
+        },
+        {
+          "id": "bgb.1282.2.1.pledgee-has-no-power-to-make-other-dispositions",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zu anderen Verfügungen über die Forderung ist der Pfandgläubiger nicht berechtigt;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.dispositionAndEnforcementRules",
+            "GermanLegalLean.BGB.PledgedClaimCollection.Case.defaults"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.restricted_disposition_leaves_the_distinct_enforcement_route"
+          ],
+          "caseIds": [
+            "CC-1282-OTHER-DISPOSITION-DISTINCT-FROM-ENFORCEMENT"
+          ],
+          "premises": [
+            "Die konkrete Verfügung ist als andere als die gesetzlich vorgesehene Einziehung oder Abtretung eingeordnet. Etwaige abweichende Abreden nach § 1284 werden einzeln beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1282.2.1.section-1277-enforcement-route-remains-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Recht, die Befriedigung aus der Forderung nach § 1277 zu suchen, bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.dispositionAndEnforcementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PledgedClaimCollection.Examples.restricted_disposition_leaves_the_distinct_enforcement_route"
+          ],
+          "caseIds": [
+            "CC-1282-OTHER-DISPOSITION-DISTINCT-FROM-ENFORCEMENT"
+          ],
+          "premises": [
+            "Die Erhaltung des Vollstreckungswegs ersetzt dessen eigene Prüfung nach § 1277 nicht. Ein konkreter Titel und die Voraussetzungen des Vollstreckungsrechts werden damit nicht abgeleitet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die maßgebliche Einzelfallfassung und sonstiges Übergangsrecht bleiben eigenständig zu beurteilen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Erfüllung ist eine eigene Rechtsfrage. Prüfung des Empfängers ersetzt nicht die Voraussetzungen der konkreten Leistung und der übrigen Erfüllungswirkung.",
+          "usedBy": [
+            "bgb.1281.1.debtor-may-perform-only-to-creditor-and-pledgee-jointly-before-maturity",
+            "bgb.1282.1.1.obligor-may-perform-only-to-pledgee-in-established-extent"
+          ]
+        },
+        {
+          "paragraph": "372",
+          "xmlDocumentId": "BJNR001950896BJNE036502377",
+          "sha256": "872189e03fbcee8f645468220f1b1bf83148dd820d93aff858b88e623eb8e1a0",
+          "pinpoint": "Hinterlegung bei rechtlich geeigneten Gegenständen. Die Eignung im konkreten Fall wird rechtlich bestimmt.",
+          "usedBy": [
+            "bgb.1281.2.either-entitled-party-may-demand-deposit-for-both",
+            "bgb.1281.2.either-entitled-party-may-demand-court-appointed-custodian-for-unsuitable-object"
+          ]
+        },
+        {
+          "paragraph": "1228",
+          "xmlDocumentId": "BJNR001950896BJNE126702377",
+          "sha256": "62791b22c62da200c2841599ec836b03cfcd7e0f2bf4df6df15a4aff72fb4d98",
+          "pinpoint": "Absatz 2. Ganze oder teilweise Fälligkeit der gesicherten Forderung und Geldcharakter beziehungsweise rechtlich wirksame Umwandlung.",
+          "usedBy": [
+            "bgb.1281.1.debtor-may-perform-only-to-creditor-and-pledgee-jointly-before-maturity",
+            "bgb.1282.1.1.pledgee-may-collect-when-section-1228-paragraph-2-is-met"
+          ]
+        },
+        {
+          "paragraph": "1277",
+          "xmlDocumentId": "BJNR001950896BJNE130302377",
+          "sha256": "257f6c0db334a98e487d27219b1e6131ea1f86cbeafb1a4aa7ba29c3fa2ace86",
+          "pinpoint": "Eigenständig zu prüfender Vollstreckungsweg bezüglich derselben verpfändeten Forderung.",
+          "usedBy": [
+            "bgb.1282.2.1.section-1277-enforcement-route-remains-unaffected"
+          ]
+        },
+        {
+          "paragraph": "1279",
+          "xmlDocumentId": "BJNR001950896BJNE130503377",
+          "sha256": "13be20d55a0b4c176f0e54a42b280c8b2fb65567b80241daccb6b796bca0177a",
+          "pinpoint": "Einordnung der konkret verpfändeten Forderung unter die Sondervorschriften §§ 1280 bis 1290.",
+          "usedBy": [
+            "bgb.1281.1.debtor-may-perform-only-to-creditor-and-pledgee-jointly-before-maturity",
+            "bgb.1282.1.1.pledgee-may-collect-when-section-1228-paragraph-2-is-met"
+          ]
+        },
+        {
+          "paragraph": "1284",
+          "xmlDocumentId": "BJNR001950896BJNE131002377",
+          "sha256": "7e666782530a14c1c5d1107140fa6d79ba54e4e2e90ee3b63fa90742c46679c5",
+          "pinpoint": "Gesetzliche Regeln werden in dem Umfang abweichender Vereinbarung verdrängt. Der einzelne Regelungsgegenstand wird konkret geprüft.",
+          "usedBy": [
+            "bgb.1281.1.debtor-may-perform-only-to-creditor-and-pledgee-jointly-before-maturity",
+            "bgb.1281.2.either-entitled-party-may-demand-joint-performance",
+            "bgb.1281.2.either-entitled-party-may-demand-deposit-for-both",
+            "bgb.1281.2.either-entitled-party-may-demand-court-appointed-custodian-for-unsuitable-object",
+            "bgb.1282.1.1.pledgee-may-collect-when-section-1228-paragraph-2-is-met",
+            "bgb.1282.1.1.obligor-may-perform-only-to-pledgee-in-established-extent",
+            "bgb.1282.1.2.collection-of-money-claim-limited-to-required-satisfaction",
+            "bgb.1282.1.3.pledgee-may-demand-assignment-in-lieu-within-collection-entitlement",
+            "bgb.1282.2.1.pledgee-has-no-power-to-make-other-dispositions"
+          ]
+        }
+      ]
+    }
+  ]
+}

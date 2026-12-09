@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1534 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5945 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1518 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1503 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1543 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5977 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1527 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1512 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2690 Beweisterme und 10231 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12541 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2713 Beweisterme und 10314 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12607 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 414 | 475 |
-| 3 · Sachenrecht | 434 | 409 | 25 |
+| 2 · Recht der Schuldverhältnisse | 889 | 418 | 471 |
+| 3 · Sachenrecht | 434 | 411 | 23 |
 | 4 · Familienrecht | 477 | 200 | 277 |
-| 5 · Erbrecht | 436 | 263 | 173 |
+| 5 · Erbrecht | 436 | 266 | 170 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -11592,6 +11592,38 @@ Lean prüfte 2690 Beweisterme und 10231 Regelbezeichner. Der Bericht bestätigt 
 | `LN-FRUCHT-OEFFENTLICHER-GEBRAUCH` | Die Früchte fallen auf P. P dient im maßgeblichen Zeitpunkt nach der Fallprämisse dem öffentlichen Gebrauch. | Für das Grundstück im öffentlichen Gebrauch gilt die gesetzliche Fruchtzuordnung des § 911 Satz 1 nicht. | 1 | 0 |
 | `LN-FRUCHT-OEFFENTLICHER-GEBRAUCH-OFFEN` | Die Früchte sind auf P hinübergefallen. Ob P damals dem öffentlichen Gebrauch diente, bleibt offen. | — | 0 | 2 |
 
+## Form der Landpacht nach § 585a BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtForm.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 585a | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Fassung des § 585a wird für den konkret maßgeblichen Prüfzeitpunkt ab dem 1. Januar 2025 bestimmt. Die frühere Schriftform ist im BGB-Archiv bgb-gii-xml-20221220-213010 am Normknoten BJNR001950896BJNE234602377 belegt.
+- Erfasst sind rechtlich eingeordnete Entstehungs- und Änderungsereignisse und für denselben Zeitpunkt vollständig geprüfte Vertragserklärungen. Anhang und Änderungen werden nach ihrem konkret beurteilten Formbezug geprüft.
+- Der Formmangel bestimmt die Dauerfiktion unter den belegten Voraussetzungen. Das Modul entscheidet keine übrigen Wirksamkeits- und Beendigungsfragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126 (Schriftform für die konkret bezeichneten Erklärungen und gesetzliche Ersatzformen.), § 126b (Textform mit beiden konkret bezeichneten Vertragserklärungen.), § 187 (Fristbeginn anhand des rechtlich bezeichneten ersten Tages der Pacht.), § 188 (Kalenderbezogene Bewertung der vereinbarten Dauer von mehr als zwei Jahren.), § 585 (Vertragsqualifikation als Landpacht und entsprechender Anwendungsfall.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 70 Abs. 2 Satz 1 EGBGB, Art. 229 § 70 Abs. 2 Satz 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 323, Art. 14 Nr. 8, Änderung § 585a BGB, Art. 15 Nr. 1, Art. 229 § 70 Abs. 2 EGBGB, Art. 74 Abs. 1, Inkrafttreten. Art. 14 Nr. 8 und Art. 15 Nr. 1 traten am 1. Januar 2025 in Kraft. Art. 229 § 70 Abs. 2 EGBGB bestimmt Fortgeltung der bisherigen Form bis einschließlich 1. Juli 2026 und früher bei einschlägiger Änderungsvereinbarung die neue Fassung. [Archiv](../sources/originals/bgbl-2024-i-323/bgbl-2024-323.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/323/regelungstext.pdf?__blob=publicationFile&v=2)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LF-LETZTER-TAG-SCHRIFTFORM` | Die seit 2024 bestehende Landpacht ist unverändert. Am 1. Juli 2026 genügt die beurteilte Textform noch nicht. | Für diese Vertragsdauer ist im konkret bezeichneten Übergangsfall die frühere Schriftform maßgeblich. · Der Landpachtvertrag gilt wegen des bezeugten Formmangels für unbestimmte Zeit. | 0 | 0 |
+| `LF-ERSTER-TAG-TEXTFORM` | Ab dem 2. Juli 2026 erfüllt derselbe konkret geprüfte Vertragsbestand die verlangte Textform. | Für den über zwei Jahre geschlossenen Landpachtvertrag ist in dieser konkreten Falllage Textform maßgeblich. | 1 | 0 |
+| `LF-AENDERUNG-VERFRUEHT-TEXTFORM` | Die einschlägige Änderung ist wirksam am 10. Mai 2025 vereinbart worden. | Für den über zwei Jahre geschlossenen Landpachtvertrag ist in dieser konkreten Falllage Textform maßgeblich. | 0 | 0 |
+| `LF-MEHR-ALS-ZWEI-JAHRE-FORMMANGEL` | Eine über zwei Jahre feste Landpacht ist nach geprüftem Aktenbestand ohne Textform abgeschlossen. | Für den über zwei Jahre geschlossenen Landpachtvertrag ist in dieser konkreten Falllage Textform maßgeblich. · Der Landpachtvertrag gilt wegen des bezeugten Formmangels für unbestimmte Zeit. | 0 | 0 |
+| `LF-GENAU-ZWEI-JAHRE` | Die rechtlich beurteilte Festzeit beträgt genau zwei Jahre. | — | 1 | 0 |
+| `LF-DOKUMENTENLAGE-OFFEN` | Die vorgesehene gesetzliche Form ist festgestellt. Die Unterlagen zu ihrem tatsächlichen Vollzug bleiben offen. | — | 0 | 1 |
+
 ## Berichtigung, Widerspruch, Buchersitzung und Verjährung (§§ 895–902 BGB)
 
 [Quellenzuordnung](../sources/packages/land-register-correction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandRegisterCorrection.lean)
@@ -12146,6 +12178,42 @@ Lean prüfte 2690 Beweisterme und 10231 Regelbezeichner. Der Bericht bestätigt 
 | `LH-LANDESVERORDNUNG` | Eine hypothetische Landesregierung stützt die Vorschrift über die Umstellung und deren Ankündigung auf § 556c Abs. 3 Satz 1. | — | 3 | 0 |
 | `LH-NACHTEILIGE-KLAUSEL-WOHNRAUM` | Eine vereinbarte Klausel weicht in diesem Wohnraummietverhältnis zulasten der Mieterin vom Schutz nach § 556c ab. | Die nachteilige Abweichung ist nach § 556c Abs. 4 unwirksam. | 0 | 0 |
 | `LH-KLAUSEL-GEWERBERAUM` | Die Vereinbarung betrifft einen Gewerberaummietvertrag und die entsprechende Anknüpfung nach § 578 Abs. 2 Satz 2. Die Unwirksamkeit nach § 556c Abs. 4 wird für diesen Fall geprüft. | — | 1 | 0 |
+
+## Ausnahmen zur Anfangsmiete §§ 556e–556f BGB
+
+[Quellenzuordnung](../sources/packages/lease-initial-rent-exceptions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseInitialRentExceptions.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 556e | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 556f | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Vergleichsdossier ermittelt den Ausgangsmaßstab des § 556d aus den dokumentierten wohnraum- und gebietsbezogenen Voraussetzungen. Für die Beispiele sind Gebietsausweisung und Sachverhalte fiktiv.
+- Die Vormiete wird aus einer rechtlich ermittelten ungekürzten Basis und vollständigen genau gebundenen rechtlich wirksamen Erhöhungsbelegen rekonstruiert. Die First-Day-Grenze des letzten Jahres ist rechtlich vorgegeben. Mehrfach oder unvollständig erfasste Erhöhungen liefern keinen bezifferten Befund.
+- Die Maßnahme nach § 555b, der zulässige hypothetische Erhöhungsbetrag nach §§ 559 und 559a, der Dreijahreszeitraum und die ortsübliche Vergleichsmiete ohne Modernisierung sind Fallbelege. Der beschriebene Grenzbetrag wird exakt als rationaler Centwert ermittelt.
+- Die Umfassendheit der Maßnahme und die rechtlich erste Vermietung bleiben eigenständig qualifizierte Voraussetzungen. Die Fälle verwenden eine feststehende zeitliche Reihenfolge. Die Antworten betreffen die materiellen Ausnahmetatbestände, während Berufungsmöglichkeit, Zahlung und Rückforderung nach § 556g eigene Prüfgegenstände sind.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 536 (Absatz 1. Mietminderung in der Vormiete als eigener Rechtsbefund.), § 549 (Absätze 2 und 3 über sachliche Geltungsausschlüsse bei Wohnraummiete.), § 555b (Modernisierungsmaßnahmen. Qualifikation des konkret bezeichneten Vorhabens ist rechtliche Eingabe.), § 556d (Absätze 1 und 2. Reguläre Mietpreisgrenze und wirksame Gebietsverordnung als Anknüpfung.), § 556g (Absatz 1a. Bedingungen, unter denen sich der Vermieter auf die dargestellten Ausnahmen berufen kann.), § 558 (Absatz 2. Ortsübliche Vergleichsmiete und ihre Ermittlung beim Mietbeginn ohne die Modernisierung.), § 559 (Absätze 1 bis 3a. Rechtsbezogene Herleitung des hypothetischen Modernisierungsbetrags.), § 559a (Absätze 1 bis 4. Anrechnung von Drittmitteln beim hypothetischen Modernisierungsbetrag.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LE-VORMIETE-BEREINIGT` | 97.000 Cent Ausgangsmiete ohne Mietminderung. Hinzu kommen 4.000 Cent früher vereinbarte Erhöhung und 1.000 Cent aus einem anderen wirksamen Grund. 6.000 Cent innerhalb des letzten Jahres vereinbarte Erhöhung bleiben außer Ansatz. Die vom Vormieter zuletzt wegen 3.000 Cent Mietminderung geschuldete Zahlung und die gesetzlich erhebliche Vormiete ergeben unterschiedliche Beträge. | Die rechtlich ermittelte höhere Vormiete von 102000 Cent bestimmt den Höchstbetrag nach § 556e Absatz 1. · Die belegte Zahlungskürzung aufgrund einer Mietminderung ändert die rechtlich relevante Vormiete nicht. · Die nachgewiesene im letzten Jahr vereinbarte Erhöhung wird bei der Vormiete außer Ansatz gelassen. | 0 | 0 |
+| `LE-VORMIETE-NICHT-HOEHER` | Die rechtlich ermittelte Vormiete beträgt genau 99.000 Cent und entspricht der regulären Grenze nach § 556d Abs. 1. Die Erhöhungserlaubnis setzt eine höhere Vormiete voraus. | Die belegte Zahlungskürzung aufgrund einer Mietminderung ändert die rechtlich relevante Vormiete nicht. | 2 | 0 |
+| `LE-VORMIETE-ZEITGRENZE-OFFEN` | Der Beginn des letzten Jahres des vorangegangenen Mietverhältnisses ist für die Abgrenzung der vereinbarten Erhöhungen noch unbekannt. | — | 0 | 3 |
+| `LE-VORMIETE-WIDERSPRUCH-MINDERUNG` | Die behauptete Minderung liegt einen Cent über dem ungeminderten Zahlbetrag. Für die tatsächliche Schuld fehlt ein widerspruchsfreier Betrag. Die unabhängig ermittelte gesetzliche Vormiete bleibt 102.000 Cent. | Die rechtlich ermittelte höhere Vormiete von 102000 Cent bestimmt den Höchstbetrag nach § 556e Absatz 1. · Die nachgewiesene im letzten Jahr vereinbarte Erhöhung wird bei der Vormiete außer Ansatz gelassen. | 0 | 1 |
+| `LE-MIETBEGINN-WIDERSPRUCH` | Die Wohnraumakte und die Angabe zum Beginn desselben Mietverhältnisses weisen zwei verschiedene rechtlich bezeugte Zeitpunkte aus. Die zeitabhängige Ausnahme bleibt offen. | — | 0 | 3 |
+| `LE-MODERNISIERUNG-VERGLEICH-OHNE-MASSNAHME` | Im Dreijahreszeitraum liegen durchgeführte Modernisierungsarbeiten nach § 555b. Die Vergleichsmiete ohne Modernisierung beträgt 850 EUR. Die rechtlich berechnete Modernisierungsumlage beträgt 125 EUR. Daraus ergeben sich 1.060 EUR. | Der Höchstbetrag nach § 556e Absatz 2 beträgt exakt 106000 Cent einschließlich des rechtlich ermittelten Modernisierungsbetrags. · Für die Berechnung ist die Vergleichsmiete bei Mietbeginn ohne Berücksichtigung der konkreten Modernisierung maßgeblich. | 0 | 0 |
+| `LE-MODERNISIERUNG-AUSSERHALB` | Die Modernisierungsarbeiten waren am 31. März 2024 abgeschlossen. Der rechtlich festgestellte Dreijahreszeitraum beginnt am 1. April 2024. | — | 2 | 0 |
+| `LE-MODERNISIERUNG-VERGLEICH-OFFEN` | Die Maßnahme ist im relevanten Zeitraum durchgeführt. Die Höhe der Vergleichsmiete ohne Modernisierung ist offen. | — | 0 | 2 |
+| `LE-ERSTMALS-NACH-STICHTAG` | Erstnutzung am 2. Oktober 2014 und Erstvermietung am 3. Oktober 2014 sind für genau diese Wohnung rechtlich festgestellt. | Für die nach dem 1. Oktober 2014 erstmals genutzte und vermietete Wohnung ist der materielle Ausschluss des § 556d belegt. | 0 | 0 |
+| `LE-ERSTNUTZUNG-AM-STICHTAG` | Die Erstnutzung fällt noch auf den 1. Oktober 2014, die Erstvermietung auf den 3. Oktober. Beide Ereignisse müssen für die Ausnahme nach dem Stichtag liegen. | — | 1 | 0 |
+| `LE-ERSTNUTZUNG-OFFEN` | Die Erstvermietung ist hinreichend bestimmt; der Zeitpunkt der ersten tatsächlichen Nutzung bleibt offen. | — | 0 | 1 |
+| `LE-ERSTE-VERMIETUNG-NACH-UMFASSENDER-MODERNISIERUNG` | Die Modernisierung ist rechtlich als umfassend eingeordnet und abgeschlossen. Der bezeichnete Mietvertrag ist die erste einschlägige Vermietung nach der Maßnahme. | Für die erste Vermietung nach umfassender Modernisierung sind die materiellen Ausschlüsse der §§ 556d und 556e belegt. | 0 | 0 |
+| `LE-WEITERE-VERMIETUNG-NACH-UMFASSENDER-MODERNISIERUNG` | Die umfassende Modernisierung ist abgeschlossen. Dieses Mietverhältnis ist nach ausdrücklichem Befund eine spätere Vermietung. | — | 1 | 0 |
 
 ## Pflichten aus dem Mietvertrag und zeitbezogene Mietminderung
 
@@ -16951,6 +17019,47 @@ Lean prüfte 2690 Beweisterme und 10231 Regelbezeichner. Der Bericht bestätigt 
 | `PR-1227-SEPARATE-FOLLOWUP-AFTER-LITIGATION` | Für genau dieselbe Pfandsache und denselben Anspruchsgegner ist ein zusätzlicher konkreter Schaden nach Rechtshängigkeit rechtlich geprüft. | Der konkret belegte Folgeanspruch aus der entsprechenden Eigentumsvorschrift (Schaden nach Rechtshängigkeit) erfasst 800 Cent. | 0 | 0 |
 | `PR-1227-FOLLOWUP-REQUIREMENTS-OPEN` | Die konkrete Pfandbeeinträchtigung ist belegt. Die rechtlich maßgebliche Rechtshängigkeit und der Umfang eines Schadensersatzanspruchs bleiben offen. | — | 0 | 1 |
 
+## Leistung und Einziehung verpfändeter Forderungen §§ 1281–1282 BGB
+
+[Quellenzuordnung](../sources/packages/pledged-claim-collection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimCollection.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1281 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1282 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Pfandbestand, Beteiligte und besondere Vertragsabreden sind am konkreten Bezugszeitpunkt rechtlich festgestellt. Widersprüchliche Tatsachen zum gleichen Eintritt der Pfandreife werden streitig ausgewiesen.
+- Der Eintritt der Pfandreife knüpft an die gesicherte Forderung an. Über die verpfändete Forderung getrennt geprüft werden der Leistungsgegenstand, die Beteiligten der Leistung und der Einziehungsumfang. Anforderungen an Umwandlung und Fälligkeit werden rechtlich genau zugeordnet.
+- Die tatsächliche Abtretung an Zahlungs statt, Befreiungswirkung einer konkreten Leistung, gerichtliche Bestellung des Verwahrers und Befriedigung im Vollstreckungsverfahren sind eigenständige Fragen. Die rechtlich bestimmte Höhe des Befriedigungsbedarfs ist eine Fallprämisse.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 362 (Erfüllung ist eine eigene Rechtsfrage. Prüfung des Empfängers ersetzt nicht die Voraussetzungen der konkreten Leistung und der übrigen Erfüllungswirkung.), § 372 (Hinterlegung bei rechtlich geeigneten Gegenständen. Die Eignung im konkreten Fall wird rechtlich bestimmt.), § 1228 (Absatz 2. Ganze oder teilweise Fälligkeit der gesicherten Forderung und Geldcharakter beziehungsweise rechtlich wirksame Umwandlung.), § 1277 (Eigenständig zu prüfender Vollstreckungsweg bezüglich derselben verpfändeten Forderung.), § 1279 (Einordnung der konkret verpfändeten Forderung unter die Sondervorschriften §§ 1280 bis 1290.), § 1284 (Gesetzliche Regeln werden in dem Umfang abweichender Vereinbarung verdrängt. Der einzelne Regelungsgegenstand wird konkret geprüft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CC-1281-JOINT-PAYMENT-PRIOR-TO-MATURITY` | Schuldnerin der verpfändeten Forderung bietet vor Pfandreife Leistung an die Forderungsinhaberin und den Pfandgläubiger gemeinschaftlich an. | Vor Eintritt der Pfandreife ist die Leistung an Forderungsgläubiger und Pfandgläubiger gemeinschaftlich zu bewirken. · Beim konkret bezeichneten Angebot sind beide erforderlichen gemeinsamen Leistungsempfänger belegt. | 0 | 0 |
+| `CC-1281-SOLE-PLEDGEE-SECTION-1281` | Vor Pfandreife bietet die Schuldnerin Leistung allein an den Pfandgläubiger an. | Vor Eintritt der Pfandreife ist die Leistung an Forderungsgläubiger und Pfandgläubiger gemeinschaftlich zu bewirken. | 1 | 0 |
+| `CC-1281-PLEDGEE-DEMANDS-JOINT-PAYMENT` | Vor Pfandreife verlangt der Pfandgläubiger gemeinschaftliche Leistung an beide Rechtsinhaber. | Die bezeichnete Person kann gemeinschaftliche Leistung an beide Rechtsinhaber verlangen. | 2 | 0 |
+| `CC-1281-CONTRACTUAL-DEVIATION-LIMITED-TO-RECIPIENT-QUESTION` | Für die gesetzliche Empfängerregel des Zahlungsangebots ist eine konkret abweichende Vereinbarung geprüft. Das gesonderte Recht, gemeinschaftliche Leistung zu verlangen, bleibt in diesem Sachverhalt von der Abrede unberührt. | Die bezeichnete Person kann gemeinschaftliche Leistung an beide Rechtsinhaber verlangen. | 4 | 0 |
+| `CC-1281-SUITABLE-MONEY-DEPOSIT` | Der Pfandgläubiger verlangt statt Zahlung an beide die rechtlich geeignete Hinterlegung der geschuldeten Geldleistung für beide. | Die bezeichnete Person kann statt der Leistung Hinterlegung der geeigneten Sache für beide Rechtsinhaber verlangen. | 2 | 0 |
+| `CC-1281-UNSUITABLE-THING-JUDICIAL-CUSTODY` | Die geschuldete Maschine eignet sich nach der beigebrachten Beurteilung nicht zur Hinterlegung. Die Inhaberin der verpfändeten Lieferforderung verlangt Ablieferung an einen gerichtlich zu bestellenden Verwahrer für beide. | Die bezeichnete Person kann statt der Leistung die Ablieferung an einen gerichtlich zu bestellenden Verwahrer für beide verlangen. | 2 | 0 |
+| `CC-1281-CUSTODY-SUITABILITY-OPEN` | Bei einer Forderung auf Lieferung einer Maschine verlangt die Gläubigerin Ablieferung an einen gerichtlich zu bestellenden Verwahrer. Die Eignung zur Hinterlegung ist noch nicht beurteilt. | — | 2 | 1 |
+| `CC-1281-AMOUNT-CONTRADICTS-THE-VERIFIED-DELIVERY-OBLIGATION` | Die verpfändete Forderung ist rechtlich als Lieferanspruch auf eine bestimmte Maschine festgestellt. Das als genau dieselbe Leistung zugeordnete Angebot ist auf einen Geldbetrag beziffert. | Vor Eintritt der Pfandreife ist die Leistung an Forderungsgläubiger und Pfandgläubiger gemeinschaftlich zu bewirken. | 0 | 1 |
+| `CC-1282-SAME-POSITION-PARTIAL-MATURITY-AND-COLLECTION-CAP` | Für dasselbe Pfand entsteht die erste Pfandreife am 11. Juni. Am 13. Juni werden 30.000 Cent geprüft. Offen sind 80.000 Cent aus der verpfändeten Forderung, erforderlich zur Befriedigung sind nach rechtlicher Bewertung 42.000 Cent. | Bei festgestellter Pfandreife darf der Pfandgläubiger die verpfändete Forderung im rechtlich bestimmten Umfang einziehen. · Die Einziehung dieser Geldforderung ist im geprüften Sachverhalt bis einschließlich 42000 Cent gedeckt. · Das einzelne Einziehungsverlangen durch den Pfandgläubiger liegt im belegten Umfang seiner Berechtigung. · Der Pfandgläubiger kann an Zahlungs statt die Abtretung genau des belegten einziehbaren Geldforderungsumfangs verlangen. | 0 | 0 |
+| `CC-1282-COLLECTION-AND-ASSIGNMENT-EXCEED-THE-NECESSARY-AMOUNT` | Im ansonsten identischen Fall überschreitet der verlangte Betrag den rechtlich bestimmten erforderlichen Befriedigungsumfang. | Bei festgestellter Pfandreife darf der Pfandgläubiger die verpfändete Forderung im rechtlich bestimmten Umfang einziehen. · Die Einziehung dieser Geldforderung ist im geprüften Sachverhalt bis einschließlich 42000 Cent gedeckt. | 2 | 0 |
+| `CC-1282-SECURED-CLAIM-AND-PLEDGED-CLAIM-ARE-DIFFERENT` | Der Fälligkeitsbeleg betrifft die verpfändete Forderung selbst, während die zur Beurteilung maßgebliche Sicherungsforderung eine andere ist. | — | 0 | 4 |
+| `CC-1282-NONMONETARY-SECURED-CLAIM-NOT-CONVERTED` | Der zugeordnete fällige Anspruch auf eine andere Leistung besteht nachweislich in nicht umgewandelter Form fort. | — | 4 | 0 |
+| `CC-1282-PAYMENT-TO-PLEDGEE-IN-THE-COLLECTABLE-EXTENT` | Die Schuldnerin bietet nach Pfandreife im belegten Einziehungsumfang Zahlung allein an den Pfandgläubiger an. | Nach Eintritt der Pfandreife kann der Schuldner im Umfang der Einziehung nur an den Pfandgläubiger leisten. · Im konkret belegten Einziehungsumfang entspricht eine Leistung an den alleinigen Pfandgläubiger der gesetzlichen Empfängerregel. | 0 | 0 |
+| `CC-1282-PAYMENT-TO-ORIGINAL-CREDITOR-ONLY` | Die Schuldnerin bietet nach Pfandreife Zahlung im belegten Einziehungsumfang allein an die ursprüngliche Forderungsinhaberin an. | Nach Eintritt der Pfandreife kann der Schuldner im Umfang der Einziehung nur an den Pfandgläubiger leisten. | 1 | 0 |
+| `CC-1282-PAYMENT-AMOUNT-SCOPE-OPEN` | Pfandreife und Empfänger sind festgestellt. Zum genauen Befriedigungsbedarf im geprüften Geldumfang fehlt noch eine Beurteilung. | Nach Eintritt der Pfandreife kann der Schuldner im Umfang der Einziehung nur an den Pfandgläubiger leisten. | 0 | 1 |
+| `CC-1282-AMOUNT-CONTRADICTS-THE-VERIFIED-DELIVERY-OBLIGATION` | Nach Pfandreife werden bei nachweislich geschuldeter Maschinenlieferung das angebotene Erfüllungsgeschäft und das Einziehungsverlangen für genau diese Leistung als konkrete Geldbeträge angegeben. | Bei festgestellter Pfandreife darf der Pfandgläubiger die verpfändete Forderung im rechtlich bestimmten Umfang einziehen. | 1 | 3 |
+| `CC-1282-PLEDGEE-CLAIMS-DELIVERY-WITHOUT-ANY-MONEY-AMOUNT` | Nach Pfandreife verlangt der Pfandgläubiger die konkret geschuldete Maschine. Angebot und Einziehungsfrage enthalten keine Angabe einer Geldleistung. | Im konkret belegten Einziehungsumfang entspricht eine Leistung an den alleinigen Pfandgläubiger der gesetzlichen Empfängerregel. · Bei festgestellter Pfandreife darf der Pfandgläubiger die verpfändete Forderung im rechtlich bestimmten Umfang einziehen. · Das einzelne Einziehungsverlangen durch den Pfandgläubiger liegt im belegten Umfang seiner Berechtigung. | 2 | 0 |
+| `CC-1282-CONTRADICTORY-MATURITY-RECORDS` | Für exakt denselben Zeitpunkt ist neben den einzelnen positiven Pfandreifebedingungen zugleich das bisherige Ausbleiben der Pfandreife angegeben. | — | 0 | 1 |
+| `CC-1282-OTHER-DISPOSITION-DISTINCT-FROM-ENFORCEMENT` | Der Pfandgläubiger will die verpfändete Forderung erlassen. Diese Handlung ist im Fall als andere Verfügung eingeordnet. Die gesonderte Vollstreckungsroute bleibt ausgewiesen. | Der Pfandgläubiger ist zu dieser anderen Verfügung über die verpfändete Forderung nicht befugt. · § 1282 Abs. 2 lässt den gesonderten Befriedigungsweg nach § 1277 unberührt. | 0 | 0 |
+
 ## Pfandrecht an einer Forderung und Anzeige an den Schuldner §§ 1279–1280 BGB
 
 [Quellenzuordnung](../sources/packages/pledged-claim-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimNotice.lean)
@@ -18722,6 +18831,43 @@ Lean prüfte 2690 Beweisterme und 10231 Regelbezeichner. Der Bericht bestätigt 
 | `wohnform-normale-anfangsmiete` | In einer fiktiv ausgewiesenen Gemeinde liegt die Anfangsmiete von 900 Euro bei 800 Euro Vergleichsmiete über der bundesgesetzlichen Grenze von 880 Euro. Alle geprüften Wohnraumausnahmen sind ausgeschlossen. | Die Anfangsmiete überschreitet im konkret erfassten Wohnraummietverhältnis die nach § 556d geprüfte Grenze. | 0 | 0 |
 | `wohnform-umwandlung-normale-wohnung` | Die Räume wurden nach Überlassung zu Wohnungseigentum und veräußert. Ein innerhalb der Sperre liegender Eigenbedarfsgrund wird im regulären Wohnraummietvertrag geprüft. | Der bezeichneten Kündigung steht im konkret erfassten Wohnraummietverhältnis die Sperre nach § 577a entgegen. | 0 | 0 |
 | `wohnform-umwandlung-studentenwohnheim` | Dieselben Zeitpunkte und derselbe Kündigungsgrund werden für zugeordneten Wohnraum im Studentenwohnheim geprüft. | Für dieses Wohnraummietverhältnis ist § 577a nach § 549 Abs. 3 ausgeschlossen. | 3 | 0 |
+
+## Vereinbarte und gesetzliche Mieterhöhungswege (§ 557 BGB)
+
+[Quellenzuordnung](../sources/packages/residential-rent-agreements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialRentAgreements.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 557 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft ist der aktuelle Wortlaut zum für die Fallprüfung festgelegten Zeitpunkt. Vertragsschluss, Mietzeit, tatsächliche Einigung und Zuordnung der Mietkomponente sind belegt. Die Währungswerte sind fiktive Eurocentbeträge.
+- Die positive Einordnung der Vertragsart nach § 557 Abs. 2 verlangt eine tatsächlich getroffene Vereinbarung. Die Prüfung der besonderen Form- und Inhaltsvoraussetzungen erfolgt getrennt unter § 557a oder § 557b.
+- Ein gesetzliches Erhöhungsverlangen verlangt eine bezeichnete Grundlage und gesondert belegte Anforderungen der einschlägigen Regelung. Mögliche weitere Formerfordernisse, die Höhe der Vergleichsmiete und die materielle Wirkung eines konkreten Verlangens bleiben Anschlussfragen.
+- Weder eine unterbliebene Angabe noch eine offene rechtliche Würdigung belegt das Ausbleiben eines Ausschlusses. Bei der besonderen Anmietung nach § 578 Abs. 3 ist das rechtlich beurteilte Entstehen ab 1. Januar 2019 belegt. § 578 Abs. 3 verweist bei den Einzelerhöhungen auf §§ 558 bis 559d. Die Wege nach § 559e und § 560 werden im Modell dafür nicht aus dem allgemeineren § 557 Abs. 3 abgeleitet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 549 (§ 549 Abs. 2 und 3. Ausnahmen im Wohnraummietrecht für Vorschriften zur Mieterhöhung.), § 557a (§ 557a Abs. 1 bis 5. Eigenständige Staffelmietprüfung.), § 557b (§ 557b Abs. 1 bis 5. Eigenständige Indexmietprüfung.), § 558 (§ 558 Abs. 1. Verlangen nach Zustimmung zur Erhöhung.), § 559 (§ 559 Abs. 1. Erhöhung nach Durchführung von Modernisierungsmaßnahmen.), § 559c (§ 559c Abs. 1 und 3. Vereinfachtes Verfahren zur Berechnung der Modernisierungserhöhung.), § 559e (§ 559e Abs. 1. Erhöhung wegen des Einbaus oder der Aufstellung einer Heizungsanlage.), § 560 (§ 560 Abs. 1 bis 4. Veränderungen von Betriebskosten und damit verbundene Beträge.), § 578 (§ 578 Abs. 3 Satz 1. Entsprechende Anwendung von § 557 sowie der dort bestimmten Teile der §§ 557a und 557b. Die Verweise auf Mieterhöhungswege schließen §§ 558 bis 559d und § 561 ein.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 49 Abs. 3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RVA-557-EINVERNEHMLICH` | Beide Parteien vereinbaren während der Mietzeit die Erhöhung der Nettokaltmiete von 700 auf 730 Euro. | Die Vertragsparteien haben während des Mietverhältnisses eine Erhöhung dieser Miete vereinbart. | 0 | 0 |
+| `RVA-557-VOR-MIETZEIT` | Die Erhöhungsabrede wird vor Beginn der bestimmten Mietzeit getroffen. | — | 1 | 0 |
+| `RVA-557-EINIGUNG-OFFEN` | Ob beide Parteien die Erhöhung tatsächlich vereinbart haben, bleibt offen. | — | 0 | 1 |
+| `RVA-557-STAFFEL` | Die Parteien wählen eine Staffelmiete als Regelung der künftigen Miethöhe. | Die Parteien wählen die nach § 557a vorgesehene Staffelmiete als Vertragsart der künftigen Miethöhe. | 1 | 0 |
+| `RVA-557-INDEX` | Die Parteien wählen eine Indexmiete als Regelung der künftigen Miethöhe. | Die Parteien wählen die nach § 557b vorgesehene Indexmiete als Vertragsart der künftigen Miethöhe. | 1 | 0 |
+| `RVA-557-GESETZLICHER-WEG` | Der Vermieter verlangt die Erhöhung auf Grundlage des § 558. Dessen eigene Voraussetzungen sind in diesem Fall als erfüllt festgestellt. | Der Vermieter kann die konkrete Erhöhung nach dem belegten gesetzlichen Weg verlangen. | 2 | 0 |
+| `RVA-557-ABREDEAUSSCHLUSS` | Ein Vertrag schließt die hier verlangte, ansonsten nach dem gesetzlichen Weg beurteilte Erhöhung aus. | Die betroffene Erhöhung ist durch die konkret festgestellte Vereinbarung ausgeschlossen. | 2 | 0 |
+| `RVA-557-UMSTAENDEAUSSCHLUSS` | Für die geltend gemachte Erhöhung ergibt sich der Ausschluss aus den bezeichneten Umständen. | Die Umstände ergeben den Ausschluss dieser konkreten Erhöhung. | 2 | 0 |
+| `RVA-557-AUSSCHLUSS-OFFEN` | Ob die Parteien die verlangte Erhöhung vertraglich ausgeschlossen haben, ist offen. | — | 1 | 2 |
+| `RVA-557-SONDERANMIETUNG` | Die qualifizierte Anmietung entstand am 1. Januar 2019. Die Vertragserklärung ist mit dem 31. Dezember 2018 erfasst. | Die Vertragsparteien haben während des Mietverhältnisses eine Erhöhung dieser Miete vereinbart. | 0 | 0 |
+| `RVA-557-SONDERANMIETUNG-ALTVERTRAG` | Das von einem qualifizierten Träger geschlossene Mietverhältnis entstand rechtlich am 31. Dezember 2018. | — | 1 | 0 |
+| `RVA-557-SONDERANMIETUNG-ANDERER-WEG` | Der Trägerfall fällt unter § 578 Abs. 3. Geprüft werden jeweils ein Verlangen nach § 558 und nach § 560. | Der Vermieter kann die konkrete Erhöhung nach dem belegten gesetzlichen Weg verlangen. | 5 | 0 |
+| `RVA-557-AUSGENOMMENER-WOHNRAUM` | Wohnraum ist rechtlich nur für vorübergehenden Gebrauch vermietet. | — | 1 | 0 |
+| `RVA-557-NACHTEILIGE-KLAUSEL` | Die vertragliche Abweichung von § 557 benachteiligt den Wohnraummieter. | Die zum Nachteil des Mieters von § 557 abweichende Abrede ist unwirksam. | 0 | 0 |
 
 ## Ausgeschlossene Käufer, Zustimmung und erneuter Verkauf (§§ 450–451 BGB)
 
@@ -21116,6 +21262,39 @@ Lean prüfte 2690 Beweisterme und 10231 Regelbezeichner. Der Bericht bestätigt 
 | `V2167-zweites-grundstueck-unbewertet` | Das zweite Grundstück ist demselben Nachlass und derselben Hypothek zugeordnet. Sein rechtlich maßgeblicher Wert ist noch nicht belegt. | Die persönliche und sachliche Grundlage der Befriedigungspflicht gegenüber dem Erben ist im geprüften Ausschnitt belegt. Der Betrag hängt von den gesetzlichen Grenzen ab. · Für die Bewertung gilt der festgestellte Zeitpunkt, in dem der Vermächtnisnehmer Eigentum erlangte. | 1 | 2 |
 | `V2167-gesamthypothekenakte-widerspricht-eigentumsvollzug` | Samiras belegter Eigentumserwerb und die Einzelakte stimmen überein. Die Gesamthypothekenakte führt für ihr Grundstück zum selben Stichtag nach Vollzug Meral als Eigentümerin. | Die persönliche und sachliche Grundlage der Befriedigungspflicht gegenüber dem Erben ist im geprüften Ausschnitt belegt. Der Betrag hängt von den gesetzlichen Grenzen ab. · Für die Bewertung gilt der festgestellte Zeitpunkt, in dem der Vermächtnisnehmer Eigentum erlangte. | 1 | 2 |
 | `V2167-gemischtes-grundstuecksportfolio-offen` | Zur selben Gesamthypothek gehört neben dem vermachten Nachlassgrundstück ein Grundstück außerhalb des Nachlasses. Die Quote für diese gemischte Konstellation bleibt offen. | Die persönliche und sachliche Grundlage der Befriedigungspflicht gegenüber dem Erben ist im geprüften Ausschnitt belegt. Der Betrag hängt von den gesetzlichen Grenzen ab. · Für die Bewertung gilt der festgestellte Zeitpunkt, in dem der Vermächtnisnehmer Eigentum erlangte. | 1 | 2 |
+
+## Früchte, Verwendungen und nachgelagerte Leistung beim Vermächtnis (§§ 2184–2186 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-legacy-proceeds-and-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyProceedsAndPerformance.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2184 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2185 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2186 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 2184 verwendet die vorhandenen Typen für Früchte und Nutzungen. Prüfung und Erwerbsbeleg sind dem jeweils konkreten Gegenstand und seiner Rechtsart zugeordnet. Der tatsächliche Erwerb wird vom rechtlichen Anfall getrennt. Die ausgesprochene Ausnahme für sonstige Nutzungen gilt im geprüften Ausschnitt des § 2184.
+- § 2185 übernimmt die ausgeführten Anspruchs- und Verfahrensregeln des Besitzer-Eigentümer-Verhältnisses für die im Verweis zugeordneten Rollen. Die Bezeichnungen dieser Rollen in den Belegen sind Prüfrollen für den entsprechenden Anspruch. Dadurch wird kein Eigentumserwerb des Vermächtnisnehmers behauptet. Beträge und Befunde hängen von der jeweiligen Verwendungsakte einschließlich Zeit, Zulässigkeit, Betrag und verbliebenen Nutzungen ab. Geltendmachung und Fristablauf werden bei zugeordneten Verfahrensakten gesondert geprüft.
+- § 2186 entscheidet, ob die Beschwer mit Untervermächtnis oder Auflage noch wegen des eigenen Erfüllungsverlangens aufgeschoben ist. Ein Wegfall dieses Aufschubs beweist keine weiteren Voraussetzungen der nachgelagerten Leistung. Der Ausschluss früherer eigener Verlangbarkeit benötigt einen belegten Verlauf für dieselbe Zuwendung, Person und Prüfungsspanne. Fehlt der erforderliche Befund, bleibt der Aufschub offen.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V2184-frucht-nach-anfall-gezogen` | Die Frucht wird erst nach dem verzögerten Anfall vom Beschwerten gezogen. | Der Beschwerte muss die seit dem Anfall gezogene Frucht Apfelertrag E8 herausgeben. | 0 | 0 |
+| `V2184-frucht-vor-anfall-trotz-erbfall` | Die Frucht wird nach dem Erbfall, aber noch vor dem konkret verzögerten Anfall gezogen. | — | 1 | 0 |
+| `V2184-erlangtes-aus-vermachter-forderung` | Der Beschwerte hat die bezeichnete Leistung aufgrund der vermachten Forderung erlangt. | Der Beschwerte muss das aufgrund des vermachten Rechts Erlangte (38500 Cent) herausgeben. | 0 | 0 |
+| `V2184-eigennutzung-keine-frucht` | Die Nutzungsvorteile beruhen auf dem Gebrauch. Eine rechtlich eingeordnete Frucht liegt nicht vor. | Der Beschwerte schuldet nach dieser Norm keinen Ersatz für die konkret belegte sonstige Nutzung. | 0 | 0 |
+| `V2185-verwendung-nach-erbfall-vor-anfall` | Eine notwendige Verwendung wird nach dem Erbfall, aber noch vor dem Anfall gemacht. Der Besitzer-Eigentümer-Maßstab wird in den entsprechenden Rollen ausgeführt. | Jan hat gegen Pia einen Verwendungsersatzanspruch über 3900 Cent dem Grunde und Betrag nach. | 2 | 0 |
+| `V2185-ausgabe-vor-erbfall` | Die Ausgabe liegt vor dem Erbfall. § 2185 trägt dieses Verlangen nicht. | — | 3 | 0 |
+| `V2185-bestand-der-last-nach-erbfall` | Die ausdrücklich bezeichnete Last der Sache wird nach dem Erbfall bezahlt. Der entsprechende § 995 ist für den Ersatz geprüft. | Jan hat gegen Pia einen Verwendungsersatzanspruch über 3900 Cent dem Grunde und Betrag nach. | 2 | 0 |
+| `V2185-bestand-der-last-bei-verbleibenden-nutzungen` | Beim Beschwerten verbleiben die Nutzungen. Die gewöhnliche Last erfüllt die Voraussetzungen der Ersatzausnahme nicht. | — | 3 | 0 |
+| `V2186-untervermaechtnis-noch-aufgeschoben` | Die konkrete eigene Leistung kann noch nicht verlangt werden. Das Untervermächtnis bleibt aufgeschoben. | Die Leistungspflicht für Untervermächtnis ist nach § 2186 noch aufgeschoben. | 1 | 0 |
+| `V2186-untervermaechtnis-vor-empfang-der-eigenen-leistung` | Das eigene Vermächtnis kann rechtlich verlangt werden. Die Leistung ist tatsächlich noch nicht erbracht. | Der Aufschub für Untervermächtnis nach § 2186 ist beendet. Der Beschwerte war bereits zur eigenen Vermächtnisforderung berechtigt. | 1 | 0 |
+| `V2186-auflage-eigenes-verlangen-ungeklaert` | Ob die mit der Auflage Beschwerte die eigene Erfüllung verlangen kann, ist offen. | — | 0 | 2 |
+| `V2186-auflage-eigenes-verlangen-nach-faelligkeit` | Der aus § 2181 abgeleitete Fälligkeitszeitpunkt und alle anderen Voraussetzungen des eigenen Erfüllungsverlangens sind belegt. | Der Aufschub für Auflage nach § 2186 ist beendet. Der Beschwerte war bereits zur eigenen Vermächtnisforderung berechtigt. | 1 | 0 |
+| `V2186-untervermaechtnis-nach-erfuellung-des-hauptvermaechtnisses` | Das eigene Hauptvermächtnis wurde nach seiner Verlangbarkeit erfüllt. Der Aufschub des Untervermächtnisses kehrt nicht zurück. | Der Aufschub für Untervermächtnis nach § 2186 ist beendet. Der Beschwerte war bereits zur eigenen Vermächtnisforderung berechtigt. | 1 | 0 |
+| `V2186-heute-keine-verlangbarkeit-frueherer-verlauf-offen` | Bei der Bewertung kann die eigene Leistung nicht verlangt werden. Die frühere Verlangbarkeit ist ungeprüft. | — | 0 | 2 |
 
 ## Fremde Gegenstände und Verschaffungsvermächtnis (§§ 2169–2170 BGB)
 
