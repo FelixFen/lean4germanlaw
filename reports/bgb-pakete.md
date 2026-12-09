@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1515 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5864 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1499 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1484 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1524 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5901 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1508 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1493 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2649 Beweisterme und 10043 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12368 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2666 Beweisterme und 10126 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 12442 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 404 | 485 |
+| 2 · Recht der Schuldverhältnisse | 889 | 410 | 479 |
 | 3 · Sachenrecht | 434 | 407 | 27 |
-| 4 · Familienrecht | 477 | 195 | 282 |
-| 5 · Erbrecht | 436 | 261 | 175 |
+| 4 · Familienrecht | 477 | 196 | 281 |
+| 5 · Erbrecht | 436 | 263 | 173 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -1626,6 +1626,69 @@ Lean prüfte 2649 Beweisterme und 10043 Regelbezeichner. Der Bericht bestätigt 
 | `MEDIZINENTSCHEIDUNG-WRONG-START-FOR-WAITING-PERIOD` | Die Fristbeurteilung verwendet t85, obwohl rechtlich maßgebliche zweite Bekanntgabe erst t92 erfolgte. | Ein gerichtlicher Genehmigungsbeschluss für diese Entscheidung ist erlassen. | 0 | 1 |
 | `MEDIZINENTSCHEIDUNG-PROXY-SPECIAL-WRITTEN-POWER` | Die schriftliche Vollmacht deckt die beurteilte Entscheidung der Nichteinwilligung ausdrücklich, auch am Abgabezeitpunkt. | Gerichtliche Genehmigung ist für genau diese Entscheidung erforderlich. · Bei der gerichtlichen Prüfung ist die erforderliche Genehmigung nach dem materiellen Maßstab bei Übereinstimmung mit dem festgestellten Patientenwillen zu erteilen. | 2 | 0 |
 | `MEDIZINENTSCHEIDUNG-PROXY-WRITTEN-POWER-FOR-DIFFERENT-DECLARATION` | Bei Abgabe liegt eine schriftliche Vollmacht allein für den Widerruf vor. Geprüft wird die Nichteinwilligung. | — | 4 | 0 |
+
+## Sonstige genehmigungspflichtige Rechtsgeschäfte nach § 1854 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-other-transactions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareOtherTransactions.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1854 | 16 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 902, Art. 1 Nr. 21 (Archiv bgbl-2021-i-21-s882, PDF-Seite 21). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.
+- Der Prüfumfang ist das Genehmigungserfordernis. Die konkrete gerichtliche Befreiung nach § 1860 Absatz 2 wird bei Nummern 2 bis 5 fallgebunden aufgenommen. Zuständigkeit, Antrag, Gefährdung und Fortbestehen der Befreiung werden gesondert geprüft.
+- Die Begriffe Erwerb auf Kredit, Indossament, Bürgschaft, Schiedsverfahrensvereinbarung und Schenkung werden nach rechtlicher Qualifikation fallbezogen vorgegeben. Mehrere einschlägige Aspekte bleiben nebeneinander auswertbar.
+- Die Abgrenzung der ohne Rückgriff übernommenen Schuld wird als Unterschied zwischen zwei ausdrücklich bezeichneten Lesarten gezeigt. Die Alternativen beanspruchen keinen Nachweis eines entschiedenen oder allgemein anerkannten juristischen Meinungsstreits.
+
+### Gelesene Quellen für externe Prämissen
+
+- ZPO § 1029 (Absätze 1 und 2 zur Schiedsvereinbarung. Weitere auf das Schiedsverfahren gerichtete Vereinbarungen nach § 1854 Nr. 6 bleiben eigenständig.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 288–291. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SONSTIGES-GESCHAEFT-WHOLE-ESTATE` | Das Geschäft verpflichtet die betreute Person zur Verfügung über ihr Vermögen im Ganzen. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 0 | 0 |
+| `SONSTIGES-GESCHAEFT-SOME-ASSETS` | Das Geschäft verpflichtet zur Verfügung über einzelne Vermögensstücke. | — | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-CREDIT` | Der Betreuer nimmt einen eigenen Kredit für die betreute Person auf. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-OVERDRAFT` | Der Kredit betrifft genau die eingeräumte Überziehungsmöglichkeit für das Verfügungsgeld auf dem Girokonto der betreuten Person. | Die eingeräumte Überziehungsmöglichkeit ist für das dem § 1839 Absatz 1 zugeordnete Girokonto von der Genehmigungspflicht befreit. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-OTHER-PERSONS-GIRO` | Die Überziehungsmöglichkeit betrifft das Konto einer anderen Person. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-OVERDRAFT-OF-ANOTHER-DEAL` | Die vorgelegte Vereinbarung über die Kontoüberziehung wurde für ein anderes Geschäft geprüft. | — | 1 | 3 |
+| `SONSTIGES-GESCHAEFT-CREDIT-RELIEF` | Die wirksame gerichtliche Befreiung umfasst diese konkrete Kreditaufnahme. | Die gerichtliche Befreiung nach § 1860 Absatz 2 erfasst diesen Genehmigungstatbestand. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-RELIEF-CANNOT-COVER-WHOLE-ESTATE` | Der Betreuer verweist für eine Verpflichtung über das Vermögen im Ganzen auf § 1860 Absatz 2. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 0 | 0 |
+| `SONSTIGES-GESCHAEFT-BEARER-SECURITY` | Der Betreuer stellt eine Schuldverschreibung auf den Inhaber aus. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 1 | 0 |
+| `SONSTIGES-GESCHAEFT-BILL-OF-EXCHANGE` | Der Betreuer geht eine Verbindlichkeit aus einem Wechsel ein. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 1 | 0 |
+| `SONSTIGES-GESCHAEFT-OTHER-ENDORSABLE-PAPER` | Die Verbindlichkeit rührt aus einem durch Indossament übertragbaren Papier her. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 1 | 0 |
+| `SONSTIGES-GESCHAEFT-NOT-ENDORSABLE` | Das andere Papier kann ausdrücklich nicht durch Indossament übertragen werden. | — | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-ASSUME-DEBT-WITH-RECOURSE` | Das Geschäft dient der Übernahme einer fremden Schuld mit einem im Innenverhältnis belegten Rückgriff. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 1 | 0 |
+| `SONSTIGES-GESCHAEFT-INCIDENTAL-LIABILITY` | Die Haftung tritt lediglich als gesetzliche Folge eines anderen Geschäfts ein. Das Geschäft ist nicht auf Übernahme der Schuld gerichtet. | — | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-NO-RECOURSE-WORDING` | Bei unverändertem Sachverhalt wird die gezielte Übernahme ohne Rückgriff anhand der wörtlichen Lesart geprüft. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 1 | 0 |
+| `SONSTIGES-GESCHAEFT-NO-RECOURSE-MATERIALS` | Bei unverändertem Sachverhalt wird die gezielte Übernahme ohne Rückgriff anhand der engeren Gesetzesbegründung geprüft. | — | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-SURETY` | Der Betreuer übernimmt für die betreute Person eine Bürgschaft. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 1 | 0 |
+| `SONSTIGES-GESCHAEFT-SURETY-QUALIFICATION-OPEN` | Ob die Verpflichtung eine Bürgschaft ist, ist ungeklärt. | — | 1 | 2 |
+| `SONSTIGES-GESCHAEFT-DISPUTE-AT-VALUE-LIMIT` | Der in Geld schätzbare Streit betrifft genau 6000 Euro. Der Vergleich selbst sagt einen niedrigeren Betrag zu. | Der in Geld schätzbare Streit oder die Ungewissheit überschreitet die Wertgrenze von 6000 Euro nicht. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-DISPUTE-ABOVE-LIMIT` | Der Vergleich betrifft einen Streit mit einem Gegenstandswert von 6000,01 Euro. Es gibt keinen einschlägigen gerichtlichen Vorschlag. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-MATCHING-COURT-PROPOSAL` | Der Vergleich betrifft mehr als 6000 Euro und entspricht genau dem protokollierten gerichtlichen Vorschlag. | Der Vergleich entspricht einem schriftlichen oder protokollierten gerichtlichen Vergleichsvorschlag. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-COURT-PROPOSAL-FOR-OTHER-DEAL` | Der Vorschlag stammt vom Gericht und ist dokumentiert. Er gehört zu einem anderen Vergleich. | — | 1 | 3 |
+| `SONSTIGES-GESCHAEFT-ARBITRATION-ABOVE-LIMIT` | Die Vereinbarung betrifft ein Schiedsverfahren für einen Streit von 7600 Euro. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-ARBITRATION-WITHIN-LIMIT` | Die Vereinbarung betrifft ein Schiedsverfahren für einen schätzbaren Streit von 6000 Euro. | Der in Geld schätzbare Streit oder die Ungewissheit überschreitet die Wertgrenze von 6000 Euro nicht. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-ARBITRATION-NONMONETARY` | Der dem Schiedsverfahren unterstellte Streit ist nach rechtlicher Prüfung in Geld nicht schätzbar. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-RELEASE-SECURITY` | Eine Sicherheit für eine Forderung der betreuten Person wird aufgehoben. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 0 | 0 |
+| `SONSTIGES-GESCHAEFT-REDUCE-SECURITY` | Eine Sicherheit für eine Forderung der betreuten Person wird verringert. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 0 | 0 |
+| `SONSTIGES-GESCHAEFT-PROMISE-RELEASE-SECURITY` | Der Betreuer begründet die Verpflichtung zur Aufhebung einer Sicherheit für die betreute Person. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 0 | 0 |
+| `SONSTIGES-GESCHAEFT-PROMISE-REDUCE-SECURITY` | Der Betreuer begründet eine Verpflichtung zur Minderung der Sicherheit für die betreute Person. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 0 | 0 |
+| `SONSTIGES-GESCHAEFT-SECURITY-OTHERS-CLAIM` | Die Sicherheit besteht für eine Forderung einer anderen Person. | — | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-GIFT` | Die Schenkung ist nach den Lebensverhältnissen unangemessen und als Gelegenheitsgeschenk unüblich. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-OTHER-GRATUITOUS-BENEFIT` | Die konkret bezeichnete Leistung ist eine andere unentgeltliche Zuwendung. Die Ausnahmen sind geprüft und greifen nicht. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. | 2 | 0 |
+| `SONSTIGES-GESCHAEFT-GIFT-APPROPRIATE` | Die einmalige Schenkung ist nach den Lebensverhältnissen der betreuten Person angemessen. | Die Zuwendung ist nach den Lebensverhältnissen der betreuten Person angemessen. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-CUSTOMARY-OCCASIONAL-GIFT` | Die konkret bezeichnete Schenkung ist als Gelegenheitsgeschenk üblich. | Die Zuwendung ist als Gelegenheitsgeschenk üblich. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-GIFT-APPROPRIATENESS-OPEN` | Ein übliches Gelegenheitsgeschenk ist ausgeschlossen. Die Angemessenheit der Zuwendung bleibt offen. | — | 1 | 3 |
+| `SONSTIGES-GESCHAEFT-APPROPRIATE-GIFT-ALONGSIDE-DEBT-ASSUMPTION` | Das Geschäft ist zugleich auf eine Schuldübernahme gerichtet. Die Ausnahme für die angemessene Zuwendung betrifft den getrennten Schenkungstatbestand. | Das konkret bezeichnete Geschäft bedarf nach § 1854 der Genehmigung des Betreuungsgerichts. · Die Genehmigungspflicht folgt für das Geschäft aus diesem Tatbestand. · Die Zuwendung ist nach den Lebensverhältnissen der betreuten Person angemessen. | 3 | 0 |
+| `SONSTIGES-GESCHAEFT-CLASSIFICATION-INCOMPLETE` | Die Genehmigungstatbestände konnten noch nicht vollständig beurteilt werden. | — | 0 | 1 |
 
 ## Patientenverfügung und alternativer Patientenwille nach § 1827 BGB
 
@@ -15132,6 +15195,78 @@ Lean prüfte 2649 Beweisterme und 10043 Regelbezeichner. Der Bericht bestätigt 
 | `PT-FORSTFLAECHE-OHNE-LANDBETRIEB` | Die Forstfläche ist nach der Vereinbarung außerhalb eines überwiegend landwirtschaftlichen Betriebs vorgesehen. | — | 1 | 0 |
 | `PT-LANDPACHT-UND-ALLGEMEINE-KUENDIGUNG` | Die Kündigungsfristen für diese Landpacht haben ihre besondere Rechtsgrundlage. | — | 1 | 0 |
 
+## Kündigungsfristen und verspätete Rückgabe gewöhnlicher Pacht nach §§ 584–584b BGB
+
+[Quellenzuordnung](../sources/packages/pacht-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtEnding.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 584 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 584a | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 584b | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der gewöhnliche Pachtfall mit Grundstück oder Recht ist der Kündigungsfrage zugeordnet. Landpacht hat eigene Fristen.
+- Das maßgebliche Pachtjahr und der rechtlich erhebliche Zugang werden belegt. Der Werktagszähler verwendet lückenlos beurteilte Tage für Rechtsfrage und Ort. Eine Lücke beendet die Prüfung offen.
+- Die Rückgabeentschädigung bezieht sich auf die Pacht eines Jahres und auf rechtlich vergleichbare Nutzungen. Für die Vorenthaltung wird der höhere Wert der gezogenen und der erreichbaren Nutzungen im konkret beurteilten Umfang verwendet. Die Rechnung bewahrt exakte Centbruchteile.
+- Der zusätzlich geltend gemachte Schaden ist eigenständig belegt. Das Modell entscheidet nicht über andere Kündigungsgründe oder die weitere Anspruchsdurchsetzung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 100 (Begriff der Nutzungen aus Früchten und Gebrauchsvorteilen.), § 187 (Absätze 1 und 2. Ausgangspunkt für die bezeichneten Tagesgrenzen des Pachtjahrs.), § 188 (Absätze 2 und 3. Kalendarischer Vergleich von sechs und zwölf Monaten.), § 193 (Werktagsfragen der gesetzlichen Fristen und Erklärungen werden rechtsbezogen festgestellt.), § 540 (Absatz 1. Mietrechtliches Kündigungsrecht nach verweigerter Drittüberlassung.), § 580 (Mietrechtliches Kündigungsrecht bei Tod des Mieters.), § 546a (Mietrechtliche Entschädigung zur Abgrenzung des gesetzlichen Pachtmaßstabs.), § 594a (Besondere Kündigungsfristen der Landpacht.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `PE-DRITTER-WERKTAG` | Die Kündigung ist am letzten bezeugten maßgeblichen Werktag zum Ablauf des Pachtjahres zugegangen. | Die Kündigung ist unter der geprüften gesetzlichen Frist zum Schluss des bezeichneten Pachtjahrs möglich. | 0 | 0 |
+| `PE-ZUGANG-ZU-SPAET` | Die zugeordnete Kündigung ist einen Tag nach dem dritten Werktag zugegangen. | — | 1 | 0 |
+| `PE-WERKTAGSLUECKE` | Für den Beginn des maßgeblichen Halbjahres fehlen aufeinanderfolgende rechtlich geprüfte Werktagsdaten. | — | 0 | 1 |
+| `PE-AUSSERORDENTLICH-MIT-GESETZLICHER-FRIST` | Die besondere Berechtigung zur außerordentlichen Kündigung mit gesetzlicher Frist ist belegt. | Die Kündigung ist unter der geprüften gesetzlichen Frist zum Schluss des bezeichneten Pachtjahrs möglich. | 0 | 0 |
+| `PE-540-PACHTAUSSCHLUSS` | Der Pächter beruft sich auf das mietrechtliche Kündigungsrecht nach verweigerter Erlaubnis zur Drittüberlassung. | Dem Pächter steht das mietrechtliche Kündigungsrecht des § 540 Absatz 1 in der gewöhnlichen Pacht nicht zu. | 0 | 0 |
+| `PE-580-PACHTAUSSCHLUSS` | Der Verpächter möchte nach dem Tod des Pächters aus dem mietrechtlichen Recht des § 580 kündigen. | Der Verpächter hat bei dieser gewöhnlichen Pacht kein Kündigungsrecht aus § 580. | 0 | 0 |
+| `PE-VORENTHALTUNG-NUTZUNGSANTEIL` | Rechtliches Pachtende, Vorenthaltungszeitraum, Pacht und Umfang der gezogenen und erzielbaren Nutzungen sind festgestellt. | Die verhältnismäßige Entschädigung beträgt für den geprüften Vorenthaltungszeitraum genau 360004/9 Cent. | 0 | 0 |
+| `PE-RECHTZEITIGE-RUECKGABE` | Vorenthaltung des Pachtgegenstands nach Beendigung ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `PE-VORENTHALTUNG-JAHRESVERGLEICHSWERT-OFFEN` | Die Bewertungsakte enthält bislang keinen tragfähigen positiven Nutzungswert für das ganze Pachtjahr. | — | 0 | 1 |
+| `PE-ZUSAETZLICHER-SCHADEN` | Ein der Vorenthaltung zuzuschreibender konkreter zusätzlicher Schaden ist festgestellt. Die zugrunde liegende Vorenthaltung ist bekannt. | Ein eigenständig belegter weitergehender Schaden kann wegen dieser Vorenthaltung geltend gemacht werden. | 0 | 0 |
+
+## Inventarerhaltung, Pächterpfandrecht und Verfügungsbeschränkungen nach §§ 582, 583 und 583a BGB
+
+[Quellenzuordnung](../sources/packages/pacht-inventory.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtInventory.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 582 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 583 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 583a | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Grundstückspacht mit Inventar sowie der sachliche Bezug jedes Stücks zur bestimmten Inventarübersicht sind rechtlich festgestellt. Die besondere Schätzwertübernahme sperrt die Prüfung der allgemeinen Inventarerhaltung für denselben Umfang.
+- Gewöhnlicher Tierabgang, Vertretenmüssen und die Grenze ordnungsmäßiger Wirtschaft werden zum konkreten Stück und Aufwand beurteilt.
+- Das Pächterpfandrecht wird an Forderung, Besitz und genaue Inventarzuordnung gebunden. Fortbestand, spätere Pfandrechtsereignisse und Einzelheiten der Geltendmachung werden gesondert beurteilt.
+- Befreiung des einzelnen Gegenstands und Abwendung der Geltendmachung werden getrennt geprüft. Rechtlich ausreichende Sicherungsart und Vergleichswert kommen aus einer gebundenen fachlichen Prüfung.
+- § 583a prüft die notwendige gesetzliche Voraussetzung der einschlägigen Vertragsbestimmung. Andere Wirksamkeitsfragen der Klausel, etwa das AGB-Recht, bleiben eigenständig.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 232 (Absatz 1 und 2. Rechtlich zulässige Arten der Sicherheitsleistung als Grundlage der fallbezogenen Prüfung.), § 582a (Absätze 1 und 2. Sonderregime für zum Schätzwert übernommenes Inventar.), § 585 (Absatz 2. Anwendung der Inventarvorschriften auf Landpacht.), § 1257 (Anwendung der Vorschriften über vertragliche Pfandrechte auf gesetzliche Pfandrechte.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `PI-GEWOEHNLICHES-INVENTAR` | Die Pumpe gehört zum mitverpachteten Bestand. Eine Schätzwertübernahme ist ausgeschlossen. | Der Pächter hat das einzelne Inventarstück Pumpe P4 zu erhalten. | 0 | 0 |
+| `PI-SCHAETZWERT-INVENTAR` | Das Inventar wurde zum Schätzwert zur späteren Rückgabe zum Schätzwert übernommen. | — | 1 | 0 |
+| `PI-ABGANG-OHNE-VERTRETENMUESSEN` | Die Pumpe kam ohne einen vom Pächter zu vertretenden Umstand in Abgang. | Der Verpächter hat das in Abgang gekommene Inventarstück Pumpe P4 zu ersetzen. | 0 | 0 |
+| `PI-GEWOEHNLICHER-TIERABGANG` | Der gewöhnliche Tierabgang ist nach ordnungsmäßiger Wirtschaft genau in diesem Umfang zu ersetzen. | Der Pächter hat den gewöhnlichen Abgang von Kalb K4 im geprüften ordnungsmäßigen Umfang zu ersetzen. | 1 | 0 |
+| `PI-TIERABGANG-OFFEN` | Der konkrete Abgang eines Tiers ist belegt. Seine Einordnung als gewöhnlicher Abgang ist offen. | — | 0 | 2 |
+| `PI-INVENTARFORDERUNG-UND-BESITZ` | Der Pächter hat eine Forderung gegen den Verpächter zu genau diesem mitverpachteten Inventar. Das Stück gelangte in seinen Besitz. | Der Pächter hat für Ausgleich P4 das gesetzliche Pfandrecht am mitgepachteten Inventarstück Pumpe P4. | 0 | 0 |
+| `PI-MITGEPACHTETER-BESITZ-OFFEN` | Die Inventarliste ist bestätigt. Ein Besitznachweis genau zur Pumpe bleibt offen. | — | 0 | 1 |
+| `PI-SICHERHEIT-FUER-SACHWERT` | Die tatsächlich geleistete und für die Geltendmachung rechtlich ausreichende Sicherheit erreicht den Wert des einzelnen Stücks. | Die hinreichende Sicherheitsleistung des Verpächters wendet die Geltendmachung des konkret geprüften Pfandrechts ab. · Die Sicherheit in Höhe des rechtlich maßgeblichen Werts befreit Pumpe P4 von diesem Pfandrecht. | 0 | 0 |
+| `PI-SICHERHEIT-EIN-CENT-WENIGER` | Die Sicherheit für die Freigabe des einzelnen Stücks liegt einen Cent unter dessen Wert. | — | 1 | 0 |
+| `PI-SICHERHEIT-FUER-FREMDES-STUECK` | Die Geldleistung ist für die Pumpe gebunden. Der vorgelegte Wertbeleg stammt aus der Tierbewertung. | — | 0 | 1 |
+| `PI-VERFUEGUNGSBESCHRAENKUNG-MIT-ANKAUF` | Pacht eines Betriebs mit Zustimmungsklausel. Bindender Erwerb des betroffenen Inventars zum Schätzwert bei Pachtende ist belegt. | Die bezeichnete Verfügungsbeschränkung erfüllt die hierfür notwendige Wirksamkeitsvoraussetzung des § 583a. | 0 | 0 |
+| `PI-VERFUEGUNGSBESCHRAENKUNG-OHNE-ANKAUF` | Eine Verpflichtung des Verpächters zum Schätzwertankauf bei Pachtende ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `PI-VERFUEGUNGSBESCHRAENKUNG-ANKAUF-OFFEN` | Es ist offen, ob die bisherige Vereinbarung einen bindenden Ankauf zum Schätzwert bei Pachtende enthält. | — | 0 | 1 |
+
 ## Elterliche Sorge, Vertretung und Minderjährigenhaftung nach §§ 1626–1629a BGB
 
 [Quellenzuordnung](../sources/packages/parental-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ParentalCustody.lean)
@@ -20541,6 +20676,39 @@ Lean prüfte 2649 Beweisterme und 10043 Regelbezeichner. Der Bericht bestätigt 
 | `V2163-geschwistergeburt-selbstaendiger-anfangstermin-offen` | Die Klausel begünstigt eine später geborene Schwester. Für ihren gesonderten festen Anfangstermin fehlt ein Nachweis, dass die Geburtsanordnung die Fristfrage auch für diesen Termin rechtlich erfasst. | Die Ausschlussgrenze ist eine eigene Rechtsfrage neben dem tatsächlichen Anfall beim späteren Eintritt der Bedingung oder des Anfangstermins. | 2 | 5 |
 | `V2163-geschwistergeburt-fremdes-ereignis` | Ein Beleg zur Geburt betrifft ein anderes Ereignis. Ob die für Noras Zuwendung angedachte Geschwistergeburt dieselbe Bedingung erfüllt, bleibt ungeklärt. | Der mögliche Anfall bei Bestimmung der Person ist gesondert von der Entscheidung über die gesetzliche Ausschlussgrenze zu prüfen. | 3 | 4 |
 | `V2163-geschwistergeburt-und-juristische-person-streitig` | Dieselbe Belastete ist als juristische Person nachgewiesen. Die Akte behauptet daneben eine Geschwisterzuordnung zu genau dieser Person innerhalb derselben Klausel. | Die juristische Person als bezeichneter Ereignisträger begründet keine Verlängerung der Dreißigjahresgrenze. · Die Ausschlussgrenze ist eine eigene Rechtsfrage neben dem tatsächlichen Anfall beim späteren Eintritt der Bedingung oder des Anfangstermins. | 2 | 4 |
+
+## Rechts- und Sachmängel beim Vermächtnis (§§ 2182–2183 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-legacy-defects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyDefects.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2182 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 2183 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Anknüpfung an Kaufrecht betrifft die durch das Vermächtnis vermittelte Verpflichtung. Der Anfall und die Zuordnung des Beschwerten kommen aus den vorhandenen Vermächtnisregeln. Der für § 436 entsprechend maßgebliche Tag, die rechtliche Eignung von Grundstücksregeln für einen Registergegenstand und die einschlägigen Kosten werden als konkrete Rechts- und Tatsachenbefunde übernommen.
+- § 2182 Abs. 2 wird im Umfang der nach § 2170 geprüften Verschaffung ausgeführt. Die ergänzenden Verkäuferpflichten werden für die geprüfte Naturalleistung ausgewiesen. Eine konkrete Auslegungsakte, die Verschaffungsmöglichkeit und der Stand einer etwaigen befreienden Wertzahlung sind auseinanderzuhalten.
+- § 435 wird für eine einzeln bezeichnete und zeitlich zugeordnete Rechtsposition ausgeführt. Daraus wird keine umfassende Freiheit von allen Rechtsmängeln gefolgert. Im Rahmen des § 2182 Abs. 3 wird die konkret ausgenommene tatsächliche Grundstücksbelastung geprüft. Garantie, Arglist und Beschränkung der Rechte sind jeweils eigenständig festgestellt.
+- § 2183 erfasst Ersatzlieferung und den Übergang zur Schadensersatzprüfung bei bezeugter Arglist. Die Betragsberechnung, sämtliche Einreden, Verjährung und das Zusammenspiel weiterer kaufrechtlicher Anspruchswege bleiben getrennte Prüfungen. Die entsprechenden Voraussetzungen eines weiteren konkret benannten Sachmängelanschlusses sind als fachlicher Befund aufzunehmen.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V2182-gattungsgegenstand-uebergabe-und-eigentum` | Der Gattungsgegenstand ist eine bewegliche Sache. Übergabe, Eigentumsverschaffung und Rechtsmangelfreiheit werden geprüft. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. | 3 | 0 |
+| `V2182-fremder-einzelgegenstand-verschaffbar` | Der fremde Einzelgegenstand ist wirksam auch für diesen Fall vermacht. Die konkrete Verschaffung ist möglich und eine befreiende Wertzahlung ist ausgeschlossen. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Für den bestimmten fremden Gegenstand gilt der bezeichnete Haftungsmaßstab im Umfang der nach § 2170 geschuldeten Verschaffung. | 2 | 0 |
+| `V2182-fremder-einzelgegenstand-nicht-verschaffbar` | Der Beschwerte kann den wirksam vermachten fremden Gegenstand nicht verschaffen. Die Beschränkung nach § 2170 sperrt die konkrete Übergabefolge. | Für den bestimmten fremden Gegenstand gilt der bezeichnete Haftungsmaßstab im Umfang der nach § 2170 geschuldeten Verschaffung. | 5 | 0 |
+| `V2182-ringstrasse-erschliessungsbeitrag` | Die dem Beitrag zugeordnete Maßnahme war vor dem entsprechend maßgeblichen Kalendertag bautechnisch begonnen. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Der Beschwerte trägt den geprüften Erschließungs- oder Anliegerbeitrag. | 4 | 0 |
+| `V2182-sonstige-oeffentliche-nicht-grundbuchfaehige-last` | Die andere öffentliche Last betreffend das Grundstück ist rechtlich zur Grundbucheintragung ungeeignet. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Die gesetzliche Haftung für die Freiheit von der bezeichneten sonstigen öffentlichen Last ist im geprüften Ausschnitt ausgeschlossen. | 4 | 0 |
+| `V2182-registerschiff-entsprechende-norm` | Das Schiff ist eingetragen. Die Fallakte bestätigt die konkrete entsprechende Grundstücksregel. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Für den Registergegenstand sind die einschlägigen Grundstücksvorschriften entsprechend zu prüfen. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Der Beschwerte trägt den geprüften Erschließungs- oder Anliegerbeitrag. | 3 | 0 |
+| `V2182-recht-mit-besitzbefugnis-und-uebertragungskosten` | Das vermachte Recht berechtigt zum Besitz einer bezeichneten Sache. Die Kosten der Rechtsübertragung sind zugeordnet. | Für das Recht oder den sonstigen Gegenstand gelten die dargestellten Regeln für Sachen entsprechend. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Der Beschwerte trägt die konkret zugeordneten Kosten der Begründung oder Übertragung des Rechts. · Der Beschwerte muss die vom Besitzrecht erfasste Sache frei von Sach- und Rechtsmängeln übergeben. | 4 | 0 |
+| `V2182-grunddienstbarkeit-im-zweifel-ausgenommen` | Eine tatsächliche Grunddienstbarkeit und die entsprechende Zweifelsauslegung sind festgestellt. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Die Zweifelsregel schließt die Haftung für die Freiheit des Grundstücks von Grunddienstbarkeit D1 aus. | 4 | 0 |
+| `V2182-nicht-bestehendes-eingetragenes-recht` | Ein eingetragenes Recht besteht materiell nicht. Jan hat die Übereinstimmung der Grundbuchlage garantiert. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. · Das bezeichnete Recht Grunddienstbarkeit D1 trägt den Rechtsmangel im geprüften Haftungsumfang. · Die Befugnis zur Berufung auf die konkret geltend gemachte Beschränkung wegen des Rechtsmangels ist ausgeschlossen. | 4 | 0 |
+| `V2182-fremder-eintrag-ueber-bewegliche-sache` | Eine Grundbuchakte ist vorgelegt. Für die bezeichnete bewegliche Sache ist diese Registerstellung nicht einschlägig. | Der Beschwerte schuldet dem Bedachten die Übergabe der bezeichneten Sache. · Der Beschwerte schuldet dem Bedachten die Verschaffung des Eigentums. · Der Beschwerte schuldet eine von Rechtsmängeln freie Leistung im bezeichneten gesetzlichen Umfang. | 4 | 1 |
+| `V2183-ersatzlieferung-und-erforderliche-kosten` | Ein Sachmangel der geleisteten Gattungssache und die notwendigen Kosten der Ersatzlieferung sind belegt. | Für die mangelhafte gelieferte Sache ist der gesetzliche Anspruch auf Ersatzlieferung eröffnet. · Die konkret erforderlichen Aufwendungen der Ersatzlieferung trägt der Beschwerte. | 0 | 1 |
+| `V2183-arglist-frist-und-haftungsklausel` | Der Beschwerte verschweigt den konkreten Sachmangel arglistig und beruft sich auf den Ausschluss der Mängelrechte. | Für die mangelhafte gelieferte Sache ist der gesetzliche Anspruch auf Ersatzlieferung eröffnet. · Für Schadensersatz statt Ersatzlieferung entfällt wegen des arglistig verschwiegenen Mangels die Fristsetzung. · Der Beschwerte kann die konkrete Beschränkung der Mängelrechte nach § 444 nicht geltend machen. · Für den Schadensersatz statt Leistung sind auch die bezeichneten entsprechend anwendbaren Voraussetzungen belegt. | 0 | 0 |
+| `V2183-beleg-betrifft-andere-sache` | Der Sachmangel ist für ein anderes Gerät beurteilt. Die Voraussetzungen für Ersatzlieferung bleiben offen. | — | 0 | 2 |
+| `V2183-kein-sachmangel` | Ein Sachmangel der geleisteten Sache ist ausdrücklich ausgeschlossen. | — | 2 | 0 |
 
 ## Spätere Personenbestimmung, Zwischenzeit und Fälligkeit des Vermächtnisses (§§ 2178, 2179 und 2181 BGB)
 

@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "pacht-ending",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PachtEnding",
+  "limits": [
+    "Der gewöhnliche Pachtfall mit Grundstück oder Recht ist der Kündigungsfrage zugeordnet. Landpacht hat eigene Fristen.",
+    "Das maßgebliche Pachtjahr und der rechtlich erhebliche Zugang werden belegt. Der Werktagszähler verwendet lückenlos beurteilte Tage für Rechtsfrage und Ort. Eine Lücke beendet die Prüfung offen.",
+    "Die Rückgabeentschädigung bezieht sich auf die Pacht eines Jahres und auf rechtlich vergleichbare Nutzungen. Für die Vorenthaltung wird der höhere Wert der gezogenen und der erreichbaren Nutzungen im konkret beurteilten Umfang verwendet. Die Rechnung bewahrt exakte Centbruchteile.",
+    "Der zusätzlich geltend gemachte Schaden ist eigenständig belegt. Das Modell entscheidet nicht über andere Kündigungsgründe oder die weitere Anspruchsdurchsetzung."
+  ],
+  "sections": [
+    {
+      "paragraph": "584",
+      "xmlDocumentId": "BJNR001950896BJNE059904377",
+      "sha256": "007ae1431782dcaa30807b4ae806744b8095717fa3842f10da061eff733bb45a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.584.1.1.ordinary-notice-by-third-workday-for-year-end",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist die Kündigung nur für den Schluss eines Pachtjahrs zulässig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtEnding.nthWorkday",
+            "GermanLegalLean.BGB.PachtEnding.WorkdayCalendar.identity",
+            "GermanLegalLean.BGB.PachtEnding.WorkdayCalendar.withNth",
+            "GermanLegalLean.BGB.PachtEnding.PachtYear.applies",
+            "GermanLegalLean.BGB.PachtEnding.Notice.delivered",
+            "GermanLegalLean.BGB.PachtEnding.Notice.timely",
+            "GermanLegalLean.BGB.PachtEnding.noticeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtEnding.Examples.deadlineUsesSuppliedContinuousWorkDaysAndTheCorrectYearEnd"
+          ],
+          "caseIds": [
+            "PE-DRITTER-WERKTAG",
+            "PE-ZUGANG-ZU-SPAET",
+            "PE-WERKTAGSLUECKE"
+          ],
+          "premises": [
+            "Gewöhnliche Grundstücks- oder Rechtspacht ohne feste Dauer, bestimmtes Pachtjahr, rechtlich maßgebliche Werktage und tatsächlich zugegangene Kündigung."
+          ]
+        },
+        {
+          "id": "bgb.584.2.1.corresponding-deadline-for-extraordinary-notice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn das Pachtverhältnis außerordentlich mit der gesetzlichen Frist gekündigt werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtEnding.NoticeBasis.permission",
+            "GermanLegalLean.BGB.PachtEnding.Notice.timely",
+            "GermanLegalLean.BGB.PachtEnding.noticeRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtEnding.Examples.deadlineUsesSuppliedContinuousWorkDaysAndTheCorrectYearEnd"
+          ],
+          "caseIds": [
+            "PE-AUSSERORDENTLICH-MIT-GESETZLICHER-FRIST"
+          ],
+          "premises": [
+            "Tatsächliche Berechtigung zur weiteren Kündigung mit gesetzlicher Frist. Die Höchstfrist und das Ende des Pachtjahrs werden mit derselben Prüfung ermittelt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "584a",
+      "xmlDocumentId": "BJNR001950896BJNE234403377",
+      "sha256": "eb0554b85664c75958c37db09c90202f8bdbfd7ce9b0865815eb1ec96e02b916",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.584a.1.1.exclude-rent-law-third-party-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Pächter steht das in § 540 Abs. 1 bestimmte Kündigungsrecht nicht zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtEnding.RequestedRentRight.excluded",
+            "GermanLegalLean.BGB.PachtEnding.exclusionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtEnding.Examples.excludedRentRightsKeepTheParticularClaimant"
+          ],
+          "caseIds": [
+            "PE-540-PACHTAUSSCHLUSS"
+          ],
+          "premises": [
+            "Berechtigter im konkret geltend gemachten Kündigungsweg ist Pächter des bezeichneten Vertrags."
+          ]
+        },
+        {
+          "id": "bgb.584a.2.1.exclude-rent-law-landlord-death-notice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter ist nicht berechtigt, das Pachtverhältnis nach § 580 zu kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtEnding.RequestedRentRight.excluded",
+            "GermanLegalLean.BGB.PachtEnding.exclusionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtEnding.Examples.excludedRentRightsKeepTheParticularClaimant"
+          ],
+          "caseIds": [
+            "PE-580-PACHTAUSSCHLUSS"
+          ],
+          "premises": [
+            "Berechtigter im konkret geltend gemachten Kündigungsweg ist Verpächter des bezeichneten Vertrags."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "584b",
+      "xmlDocumentId": "BJNR001950896BJNE234503377",
+      "sha256": "a7537851f248af115f66a97fef49def4ad7600ae39fc84d3b26b544841ceb90d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.584b.1.withholding-compensation-by-proportion-of-yield",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in dem die Nutzungen, die der Pächter während dieser Zeit gezogen hat oder hätte ziehen können, zu den Nutzungen des ganzen Pachtjahrs stehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtEnding.Withholding.proven",
+            "GermanLegalLean.BGB.PachtEnding.YieldProportion.compensation",
+            "GermanLegalLean.BGB.PachtEnding.YieldProportion.applies",
+            "GermanLegalLean.BGB.PachtEnding.compensationRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtEnding.Examples.withholdingUsesAnExactRatioAndFurtherDamageHasSeparateProof"
+          ],
+          "caseIds": [
+            "PE-VORENTHALTUNG-NUTZUNGSANTEIL",
+            "PE-RECHTZEITIGE-RUECKGABE",
+            "PE-VORENTHALTUNG-JAHRESVERGLEICHSWERT-OFFEN"
+          ],
+          "premises": [
+            "Erreichtes Pachtende, rechtlich bestimmte Vorenthaltungszeit, vereinbarte Pacht des Pachtjahrs und vergleichbar bewertete Nutzungen."
+          ]
+        },
+        {
+          "id": "bgb.584b.2.further-withholding-damage-preserved",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtEnding.FurtherDamage.available",
+            "GermanLegalLean.BGB.PachtEnding.damagesRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtEnding.Examples.withholdingUsesAnExactRatioAndFurtherDamageHasSeparateProof"
+          ],
+          "caseIds": [
+            "PE-ZUSAETZLICHER-SCHADEN"
+          ],
+          "premises": [
+            "Konkreter zusätzlicher Schaden im Prüfungsumfang, gesonderter Kausal- und Ersatzbefund."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte Fassung wird mit einer zugeordneten Feststellung der sachlichen und zeitlichen Anwendbarkeit verwendet.",
+      "promulgationEvidence": "Amtliche Verkündungen und konsolidierter BGB-Quellstand werden gesondert geführt. Hier sind die konkret verwendeten Anschlussnormen im gelesenen konsolidierten Pin mit Archividentität nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "100",
+          "xmlDocumentId": "BJNR001950896BJNE009102377",
+          "sha256": "ba13229645dd29d4513578c29a318edd9ab8d6299ccbf8343b97d19c5102fed1",
+          "pinpoint": "Begriff der Nutzungen aus Früchten und Gebrauchsvorteilen.",
+          "usedBy": [
+            "bgb.584b.1.withholding-compensation-by-proportion-of-yield"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Absätze 1 und 2. Ausgangspunkt für die bezeichneten Tagesgrenzen des Pachtjahrs.",
+          "usedBy": [
+            "bgb.584.1.1.ordinary-notice-by-third-workday-for-year-end",
+            "bgb.584.2.1.corresponding-deadline-for-extraordinary-notice"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Absätze 2 und 3. Kalendarischer Vergleich von sechs und zwölf Monaten.",
+          "usedBy": [
+            "bgb.584.1.1.ordinary-notice-by-third-workday-for-year-end",
+            "bgb.584.2.1.corresponding-deadline-for-extraordinary-notice"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Werktagsfragen der gesetzlichen Fristen und Erklärungen werden rechtsbezogen festgestellt.",
+          "usedBy": [
+            "bgb.584.1.1.ordinary-notice-by-third-workday-for-year-end",
+            "bgb.584.2.1.corresponding-deadline-for-extraordinary-notice"
+          ]
+        },
+        {
+          "paragraph": "540",
+          "xmlDocumentId": "BJNR001950896BJNE053402377",
+          "sha256": "4ff32cc03d572e61ba5f9a1f531fc004cb4423f93a95418d1452f17cb4624b8a",
+          "pinpoint": "Absatz 1. Mietrechtliches Kündigungsrecht nach verweigerter Drittüberlassung.",
+          "usedBy": [
+            "bgb.584a.1.1.exclude-rent-law-third-party-notice"
+          ]
+        },
+        {
+          "paragraph": "580",
+          "xmlDocumentId": "BJNR001950896BJNE059402377",
+          "sha256": "6539d4d01cbb318a4693cb42404a0d1c9af35f5850d81ea44318a41a11ae4e4c",
+          "pinpoint": "Mietrechtliches Kündigungsrecht bei Tod des Mieters.",
+          "usedBy": [
+            "bgb.584a.2.1.exclude-rent-law-landlord-death-notice"
+          ]
+        },
+        {
+          "paragraph": "546a",
+          "xmlDocumentId": "BJNR001950896BJNE245901377",
+          "sha256": "878709c8768c48ea957f4fb60cf8707a286f2847e0692d9e1303bfa6333865b6",
+          "pinpoint": "Mietrechtliche Entschädigung zur Abgrenzung des gesetzlichen Pachtmaßstabs.",
+          "usedBy": [
+            "bgb.584b.1.withholding-compensation-by-proportion-of-yield",
+            "bgb.584b.2.further-withholding-damage-preserved"
+          ]
+        },
+        {
+          "paragraph": "594a",
+          "xmlDocumentId": "BJNR001950896BJNE235504125",
+          "sha256": "d0a670b70089ded138c1d6da8ab4b3e3ed8c13e3d8f490611172755b817db85a",
+          "pinpoint": "Besondere Kündigungsfristen der Landpacht.",
+          "usedBy": [
+            "bgb.584.1.1.ordinary-notice-by-third-workday-for-year-end",
+            "bgb.584.2.1.corresponding-deadline-for-extraordinary-notice"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "id": "pacht-inventory",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PachtInventory",
+  "limits": [
+    "Grundstückspacht mit Inventar sowie der sachliche Bezug jedes Stücks zur bestimmten Inventarübersicht sind rechtlich festgestellt. Die besondere Schätzwertübernahme sperrt die Prüfung der allgemeinen Inventarerhaltung für denselben Umfang.",
+    "Gewöhnlicher Tierabgang, Vertretenmüssen und die Grenze ordnungsmäßiger Wirtschaft werden zum konkreten Stück und Aufwand beurteilt.",
+    "Das Pächterpfandrecht wird an Forderung, Besitz und genaue Inventarzuordnung gebunden. Fortbestand, spätere Pfandrechtsereignisse und Einzelheiten der Geltendmachung werden gesondert beurteilt.",
+    "Befreiung des einzelnen Gegenstands und Abwendung der Geltendmachung werden getrennt geprüft. Rechtlich ausreichende Sicherungsart und Vergleichswert kommen aus einer gebundenen fachlichen Prüfung.",
+    "§ 583a prüft die notwendige gesetzliche Voraussetzung der einschlägigen Vertragsbestimmung. Andere Wirksamkeitsfragen der Klausel, etwa das AGB-Recht, bleiben eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "582",
+      "xmlDocumentId": "BJNR001950896BJNE059703377",
+      "sha256": "8dd0acf873f88c6f6b1b6c7d3f67fd942636d0947d24d98506d02144a2d804f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.582.1.1.tenant-maintains-leased-inventory",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Grundstück mit Inventar verpachtet, so obliegt dem Pächter die Erhaltung der einzelnen Inventarstücke.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.Inventory.applies",
+            "GermanLegalLean.BGB.PachtInventory.Inventory.ordinary",
+            "GermanLegalLean.BGB.PachtInventory.ItemReview.applies",
+            "GermanLegalLean.BGB.PachtInventory.ItemReview.maintenanceDuty",
+            "GermanLegalLean.BGB.PachtInventory.careRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.animalLossDisplacesOrdinaryLandlordReplacementOnlyWhenEstablished"
+          ],
+          "caseIds": [
+            "PI-GEWOEHNLICHES-INVENTAR",
+            "PI-SCHAETZWERT-INVENTAR"
+          ],
+          "premises": [
+            "Mitverpachtung dieses Inventars und rechtliche Zugehörigkeit des einzelnen Stücks. Maßgeblicher Pachtzeitraum und geklärte Schätzwertübernahme."
+          ]
+        },
+        {
+          "id": "bgb.582.2.1.landlord-replaces-loss-not-chargeable-to-tenant",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter ist verpflichtet, Inventarstücke zu ersetzen, die infolge eines vom Pächter nicht zu vertretenden Umstands in Abgang kommen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.Loss.applies",
+            "GermanLegalLean.BGB.PachtInventory.Loss.landlordReplaces",
+            "GermanLegalLean.BGB.PachtInventory.ownerReplacementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.animalLossDisplacesOrdinaryLandlordReplacementOnlyWhenEstablished"
+          ],
+          "caseIds": [
+            "PI-ABGANG-OHNE-VERTRETENMUESSEN",
+            "PI-GEWOEHNLICHER-TIERABGANG",
+            "PI-TIERABGANG-OFFEN"
+          ],
+          "premises": [
+            "Abgang im maßgeblichen Zeitraum, rechtlich beurteiltes Vertretenmüssen und Abgrenzung zum gewöhnlichen Tierabgang."
+          ]
+        },
+        {
+          "id": "bgb.582.2.2.tenant-replaces-ordinary-livestock-loss-within-proper-management",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Pächter hat jedoch den gewöhnlichen Abgang der zum Inventar gehörenden Tiere insoweit zu ersetzen, als dies einer ordnungsmäßigen Wirtschaft entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.ItemReview.livestock",
+            "GermanLegalLean.BGB.PachtInventory.Loss.tenantReplaces",
+            "GermanLegalLean.BGB.PachtInventory.livestockRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.animalLossDisplacesOrdinaryLandlordReplacementOnlyWhenEstablished"
+          ],
+          "caseIds": [
+            "PI-GEWOEHNLICHER-TIERABGANG",
+            "PI-TIERABGANG-OFFEN"
+          ],
+          "premises": [
+            "Tatsächlicher Abgang eines mitverpachteten Tieres und Umfang, in dem sein Ersatz ordnungsmäßiger Wirtschaft entspricht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "583",
+      "xmlDocumentId": "BJNR001950896BJNE059803377",
+      "sha256": "c1d20f08f18aafbe64e5ed572b47adf8129fe76d18c7d71ac905c929eff30869",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.583.1.1.tenants-lien-for-inventory-claims-on-items-in-possession",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für die Forderungen gegen den Verpächter, die sich auf das mitgepachtete Inventar beziehen, ein Pfandrecht an den in seinen Besitz gelangten Inventarstücken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.InventoryClaim.secures",
+            "GermanLegalLean.BGB.PachtInventory.TenantPossession.proven",
+            "GermanLegalLean.BGB.PachtInventory.TenantLien.arises",
+            "GermanLegalLean.BGB.PachtInventory.lienRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.lienUsesSpecificClaimAndPossessionAndTwoSeparateSecurityEffects"
+          ],
+          "caseIds": [
+            "PI-INVENTARFORDERUNG-UND-BESITZ",
+            "PI-MITGEPACHTETER-BESITZ-OFFEN"
+          ],
+          "premises": [
+            "Forderung des Pächters gegen den Verpächter mit konkretem Inventarbezug. Erwerb des Besitzes gerade an diesem mitverpachteten Stück."
+          ]
+        },
+        {
+          "id": "bgb.583.2.1.security-can-avert-enforcement-of-tenants-lien",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter kann die Geltendmachung des Pfandrechts des Pächters durch Sicherheitsleistung abwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.SecurityReview.proven",
+            "GermanLegalLean.BGB.PachtInventory.SecurityReview.preventsEnforcement",
+            "GermanLegalLean.BGB.PachtInventory.enforcementRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.lienUsesSpecificClaimAndPossessionAndTwoSeparateSecurityEffects"
+          ],
+          "caseIds": [
+            "PI-SICHERHEIT-FUER-SACHWERT"
+          ],
+          "premises": [
+            "Tatsächlich vom Verpächter geleistete und rechtlich zur Abwendung der Geltendmachung geeignete Sicherheit im beurteilten Umfang."
+          ]
+        },
+        {
+          "id": "bgb.583.2.2.security-to-value-frees-individual-item",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann jedes einzelne Inventarstück dadurch von dem Pfandrecht befreien, dass er in Höhe des Wertes Sicherheit leistet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.SecurityReview.proven",
+            "GermanLegalLean.BGB.PachtInventory.ItemValue.releases",
+            "GermanLegalLean.BGB.PachtInventory.releaseRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.lienUsesSpecificClaimAndPossessionAndTwoSeparateSecurityEffects"
+          ],
+          "caseIds": [
+            "PI-SICHERHEIT-FUER-SACHWERT",
+            "PI-SICHERHEIT-EIN-CENT-WENIGER",
+            "PI-SICHERHEIT-FUER-FREMDES-STUECK"
+          ],
+          "premises": [
+            "Rechtlich geeignete Sicherheit und Wertfeststellung genau für das einzelne Inventarstück. Betrag ist in Eurocent verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "583a",
+      "xmlDocumentId": "BJNR001950896BJNE234302377",
+      "sha256": "7d96a0fceecb00942bd7ab6512ecc2ac246bd00ae1c5563588a808367b3a4c00",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.583a.1.operation-inventory-restriction-requires-purchase-at-appraised-value",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind nur wirksam, wenn sich der Verpächter verpflichtet, das Inventar bei der Beendigung des Pachtverhältnisses zum Schätzwert zu erwerben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtInventory.RestrictionClause.scope",
+            "GermanLegalLean.BGB.PachtInventory.RestrictionClause.permitted",
+            "GermanLegalLean.BGB.PachtInventory.restrictionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtInventory.Examples.eachRestrictionNeedsTheLandlordsAppraisedPurchaseCommitment"
+          ],
+          "caseIds": [
+            "PI-VERFUEGUNGSBESCHRAENKUNG-MIT-ANKAUF",
+            "PI-VERFUEGUNGSBESCHRAENKUNG-OHNE-ANKAUF",
+            "PI-VERFUEGUNGSBESCHRAENKUNG-ANKAUF-OFFEN"
+          ],
+          "premises": [
+            "Betriebspacht, konkretes Verbot, Vorbehalt der Einwilligung oder Pflichtveräußerung und hierzu gehörige Erwerbsverpflichtung zu Pachtende zum Schätzwert."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte Fassung wird mit einer zugeordneten Feststellung der sachlichen und zeitlichen Anwendbarkeit verwendet.",
+      "promulgationEvidence": "Amtliche Verkündungen und konsolidierter BGB-Quellstand werden gesondert geführt. Hier sind die konkret verwendeten Anschlussnormen im gelesenen konsolidierten Pin mit Archividentität nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "232",
+          "xmlDocumentId": "BJNR001950896BJNE022503377",
+          "sha256": "557b57537d7db0a2fb9b9b7526c50c8ee0c13a0316cf6ca97ca5be47765e5f87",
+          "pinpoint": "Absatz 1 und 2. Rechtlich zulässige Arten der Sicherheitsleistung als Grundlage der fallbezogenen Prüfung.",
+          "usedBy": [
+            "bgb.583.2.1.security-can-avert-enforcement-of-tenants-lien",
+            "bgb.583.2.2.security-to-value-frees-individual-item"
+          ]
+        },
+        {
+          "paragraph": "582a",
+          "xmlDocumentId": "BJNR001950896BJNE234203377",
+          "sha256": "2f83792baceecadc7bf58d5587f10a5c1b4185e74cb0b98d95ba92f6dd27f168",
+          "pinpoint": "Absätze 1 und 2. Sonderregime für zum Schätzwert übernommenes Inventar.",
+          "usedBy": [
+            "bgb.582.1.1.tenant-maintains-leased-inventory",
+            "bgb.582.2.1.landlord-replaces-loss-not-chargeable-to-tenant",
+            "bgb.582.2.2.tenant-replaces-ordinary-livestock-loss-within-proper-management"
+          ]
+        },
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Absatz 2. Anwendung der Inventarvorschriften auf Landpacht.",
+          "usedBy": [
+            "bgb.582.1.1.tenant-maintains-leased-inventory",
+            "bgb.582.2.1.landlord-replaces-loss-not-chargeable-to-tenant",
+            "bgb.582.2.2.tenant-replaces-ordinary-livestock-loss-within-proper-management",
+            "bgb.583.1.1.tenants-lien-for-inventory-claims-on-items-in-possession",
+            "bgb.583.2.1.security-can-avert-enforcement-of-tenants-lien",
+            "bgb.583.2.2.security-to-value-frees-individual-item",
+            "bgb.583a.1.operation-inventory-restriction-requires-purchase-at-appraised-value"
+          ]
+        },
+        {
+          "paragraph": "1257",
+          "xmlDocumentId": "BJNR001950896BJNE129602377",
+          "sha256": "9538f4f8bcbf22c723b16a024a8ea9ae081aed4bb821d1d2f2ac65d1bf92e200",
+          "pinpoint": "Anwendung der Vorschriften über vertragliche Pfandrechte auf gesetzliche Pfandrechte.",
+          "usedBy": [
+            "bgb.583.1.1.tenants-lien-for-inventory-claims-on-items-in-possession"
+          ]
+        }
+      ]
+    }
+  ]
+}
