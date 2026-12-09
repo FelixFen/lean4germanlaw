@@ -238,6 +238,12 @@ Sechs unabhängige Gruppen zu §§ 474–475 erfassen die Voraussetzungen der Ve
 
 Nach Korrektur von § 1155 bestätigten 19 unabhängige Kernelziele die lückenlose Briefkette, die Einordnung des Anerkenntnisses erst nach dem tatsächlichen gesetzlichen Forderungsübergang sowie die gesonderte öffentliche Beglaubigung. Der Vorbereitungszeitpunkt einer gewöhnlichen Abtretungserklärung wird eigenständig beurteilt. Bei § 1156 bestimmen Kenntnis und Eintragung bei der Kündigung die geprüfte Wirkung gegenüber dem früheren Gläubiger. [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageTransferAndLetterReliance.lean)
 
+Drei unabhängige Kernelgruppen zu §§ 327q–327s unterschieden die gesetzliche Fassung für Altverträge, die Weiterverwendung der unveränderten kostenfreien und vertragsgemäßen Version und den Zeitpunkt, zu dem eine Vertragsbeendigung rechtlich zugeht. Eine Information nach der Änderung erfüllt die dafür geprüfte Vorherigkeit nicht. Zugang beim falschen Vertragspartner bleibt für die konkrete Erklärung ohne die geprüfte Wirkung. Alle drei Sätze waren axiomfrei. [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductChanges.lean)
+
+Drei weitere axiomfreie Gruppen zu §§ 328–335 prüften den zeitlichen Bezug bei namentlich bestimmten Begünstigten und § 331, den eigenständigen Empfang der Zurückweisung nach § 333 und die unterschiedliche Rechtsrichtung von Einwendung und Forderungsrecht nach §§ 334–335. Der zeitliche Vergleich der historischen Akte bleibt erhalten, wenn der konkrete Vertrag später erneut bewertet wird. [Lean-Modul](../GermanLegalLean/Statutes/BGB/ThirdPartyBeneficiary.lean)
+
+Drei Gruppen mit 20 unabhängigen Kernelbedingungen zu §§ 2064–2073 prüften Bestimmungsgrenzen für einen Dritten, das frühere Versterben und den späteren Wegfall einer bezeichneten Person sowie den vollständigen Bestimmungskreis mit drei Quoten von je einem Drittel. Eine offene alternative Zuordnung bleibt im Bericht sichtbar. [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryDesignations.lean)
+
 ## Wiederholung
 
 ```bash

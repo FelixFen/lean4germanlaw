@@ -43,6 +43,8 @@ import GermanLegalLean.Statutes.BGB.DigitalProductScope
 import GermanLegalLean.Statutes.BGB.DigitalProductConformity
 import GermanLegalLean.Statutes.BGB.DigitalProductDefectRemedies
 import GermanLegalLean.Statutes.BGB.DigitalProductSettlement
+import GermanLegalLean.Statutes.BGB.DigitalProductChanges
+import GermanLegalLean.Statutes.BGB.ThirdPartyBeneficiary
 import GermanLegalLean.Statutes.BGB.CreditorDefault
 import GermanLegalLean.Statutes.BGB.CreditorDefaultEffects
 import GermanLegalLean.Statutes.BGB.DebtorDefaultEffects
@@ -56,6 +58,7 @@ import GermanLegalLean.Statutes.BGB.EstateInventoryAndDefenses
 import GermanLegalLean.Statutes.BGB.EstatePartition
 import GermanLegalLean.Statutes.BGB.EstateEqualization
 import GermanLegalLean.Statutes.BGB.CoheirLiabilityAfterPartition
+import GermanLegalLean.Statutes.BGB.TestamentaryDesignations
 import GermanLegalLean.Statutes.BGB.EstateLiabilities
 import GermanLegalLean.Statutes.BGB.FindAndCustody
 import GermanLegalLean.Statutes.BGB.FindCompletion
@@ -170,6 +173,7 @@ def packages : List Package := [
   ElectronicConsumerContracts.package, ConsumerTerminationAndPlatforms.package, ContractAdaptationAndTermination.package,
   PerformanceDetermination.package, ReciprocalDefences.package, PerformanceRescission.package, DigitalProductScope.package,
   DigitalProductConformity.package, DigitalProductDefectRemedies.package, DigitalProductSettlement.package,
+  DigitalProductChanges.package, ThirdPartyBeneficiary.package,
   DebtorDefaultEffects.package, CreditorDefault.package, CreditorDefaultEffects.package,
   PurchaseObligationsAndLegalDefects.package, PurchaseProductConformity.package, PurchaseRiskAndCosts.package,
   PurchaseDefectRemediesAndLimitation.package, PurchaseCureAndDeadlines.package, PurchaseTitleRetention.package,
@@ -199,6 +203,7 @@ def packages : List Package := [
   InheritanceAvoidance.package, EstateInterimAdministration.package, EstateLiabilities.package,
   EstateAdministration.package, EstateAdministrationConclusion.package, EstateInventory.package,
   EstateInventoryAndDefenses.package, InheritanceRecovery.package, InheritanceRecoveryExtensions.package,
-  EstateCommunity.package, EstatePartition.package, EstateEqualization.package, CoheirLiabilityAfterPartition.package]
+  EstateCommunity.package, EstatePartition.package, EstateEqualization.package, CoheirLiabilityAfterPartition.package,
+  TestamentaryDesignations.package]
 
 end GermanLegalLean.BGB
