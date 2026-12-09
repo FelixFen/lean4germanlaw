@@ -1,0 +1,522 @@
+{
+  "schemaVersion": 1,
+  "id": "loan-recall-and-limitation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LoanRecallAndLimitation",
+  "limits": [
+    "Der Vertrag, die überlassene Sache, die Beteiligten und der maßgebliche Bewertungszeitpunkt sind bezeichnet. Frist, Dauer und rechtliche Eignung des Gebrauchs sind eigene Einordnungen.",
+    "Die Rückgabe an den Verleiher, eine Befugnis gegenüber genau dem Dritten und der Beginn der Verjährung des konkreten Rückgabeanspruchs sind getrennte Folgen. Bei gleicher Zeitmarke und unbekannter Reihenfolge von Überlassung und Ende bleibt die Drittprüfung offen.",
+    "§ 605 weist die Befugnis zur Kündigung bei bestehender Leihe aus. Die danach tatsächlich wirksame Beendigung wird über einen gesonderten Nachweis geprüft.",
+    "Die Sechsmonatsprüfung nutzt §§ 187 und 188 sowie die fallbezogen bestimmte Geltung von § 193. Hemmung, Neubeginn und sonstige Änderungen der errechneten Grenze werden durch konkret zugeordnete Eingaben berücksichtigt. Anspruchsentstehung und Einreden sind gesonderte Rechtsfragen.",
+    "Für § 606 Satz 2 werden der Rückerhalt bei den Ersatzansprüchen des Verleihers, das Leihende bei den Ansprüchen des Entleihers und die eigenständig festgestellte Verjährung dieses Rückgabeanspruchs getrennt geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "604",
+      "xmlDocumentId": "BJNR001950896BJNE061902377",
+      "sha256": "49074f68c76bcd360ff528bbb3736341b6a02e16cc718f1ff669a5eabbdd85f3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.604.1.1.return-after-fixed-loan-time",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Entleiher ist verpflichtet, die geliehene Sache nach dem Ablauf der für die Leihe bestimmten Zeit zurückzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnSubject.outstanding",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.fixed",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.agreedDurationAndUseAndOpportunityAreDifferentTriggers"
+          ],
+          "caseIds": [
+            "loan-return-fixed-time-elapsed",
+            "loan-return-fixed-time-ongoing"
+          ],
+          "premises": [
+            "Gegenstand ist dem Entleiher überlassen und noch zurückzugeben. Der vereinbarte Zeitraum wird als rechtlich bestimmte ausschließliche Endzeit aufgenommen."
+          ]
+        },
+        {
+          "id": "bgb.604.2.1.return-after-using-the-thing-for-the-purpose",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Zeit nicht bestimmt, so ist die Sache zurückzugeben, nachdem der Entleiher den sich aus dem Zweck der Leihe ergebenden Gebrauch gemacht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.purposeInScope",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.afterDelivery",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.afterPurposeUse",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.agreedDurationAndUseAndOpportunityAreDifferentTriggers",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.priorUseOrOpportunityCannotMatureTheReturnObligation"
+          ],
+          "caseIds": [
+            "loan-return-actual-purpose-completed",
+            "loan-return-reasonable-opportunity-before-actual-use",
+            "loan-return-use-dated-before-handover",
+            "loan-return-use-and-handover-same-tick"
+          ],
+          "premises": [
+            "Der tatsächliche Gebrauch nach der Übergabe verwirklicht genau den vereinbarten zeitbestimmenden Zweck. Bei gleicher Zeitmarke und unbekannter Reihenfolge bleibt der Zweig offen."
+          ]
+        },
+        {
+          "id": "bgb.604.2.2.recall-after-sufficient-opportunity-for-use",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Verleiher kann die Sache schon vorher zurückfordern, wenn so viel Zeit verstrichen ist, dass der Entleiher den Gebrauch hätte machen können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.purposeInScope",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.afterDelivery",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.recallBeforeCompletedUse",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.agreedDurationAndUseAndOpportunityAreDifferentTriggers",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.priorUseOrOpportunityCannotMatureTheReturnObligation"
+          ],
+          "caseIds": [
+            "loan-return-reasonable-opportunity-before-actual-use",
+            "loan-return-actual-purpose-completed",
+            "loan-return-opportunity-dated-before-contract"
+          ],
+          "premises": [
+            "Hinreichend verstrichene Nutzungszeit nach der Übergabe ist für den konkreten Leihzweck rechtlich bemessen. Das Ausbleiben des abgeschlossenen Gebrauchs ist für diesen Fall belegt."
+          ]
+        },
+        {
+          "id": "bgb.604.3.1.recall-at-any-time-without-determined-duration",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Dauer der Leihe weder bestimmt noch aus dem Zweck zu entnehmen, so kann der Verleiher die Sache jederzeit zurückfordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.withoutDuration",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.agreedDurationAndUseAndOpportunityAreDifferentTriggers"
+          ],
+          "caseIds": [
+            "loan-return-no-legally-determined-duration",
+            "loan-return-missing-duration-assessment"
+          ],
+          "premises": [
+            "Fehlende Bestimmbarkeit der Dauer aus Vereinbarung und Zweck ist positiv festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.604.4.1.recall-from-third-party-after-end",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Überlässt der Entleiher den Gebrauch der Sache einem Dritten, so kann der Verleiher sie nach der Beendigung der Leihe auch von dem Dritten zurückfordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Ending.qualified",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.mayRecallFromThird",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.thirdFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.recallAgainstThisThirdPartyAndTheReturnClockUseTheActualEnd"
+          ],
+          "caseIds": [
+            "loan-return-identical-third-party-still-holds-thing",
+            "loan-return-later-transfer-and-uncertain-end"
+          ],
+          "premises": [
+            "Tatsächliche Gebrauchsüberlassung durch den Entleiher an den bezeichneten Dritten während der Leihe, festgestellte Beendigung und noch bestehende Sachherrschaft dieses Dritten."
+          ]
+        },
+        {
+          "id": "bgb.604.5.1.return-limitation-starts-at-the-end-of-the-loan",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verjährung des Anspruchs auf Rückgabe der Sache beginnt mit der Beendigung der Leihe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Ending.qualified",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.returnLimitationStart",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnCase.returnClockFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.recallAgainstThisThirdPartyAndTheReturnClockUseTheActualEnd"
+          ],
+          "caseIds": [
+            "loan-return-identical-third-party-still-holds-thing",
+            "loan-return-later-transfer-and-uncertain-end"
+          ],
+          "premises": [
+            "Bestehen des bestimmten Rückgabeanspruchs sowie Rechtsgrund und Zeitpunkt des Leihendes sind eingeordnet. Ablauf und allgemeine Verjährungswirkungen werden gesondert beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "605",
+      "xmlDocumentId": "BJNR001950896BJNE062002377",
+      "sha256": "413be0f7d5eafd9a14dba50f1e2ae72c0b278b3b359a14d613d05db4afe93899",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.605.1.1.terminate-for-unexpected-lenders-need",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn er infolge eines nicht vorhergesehenen Umstandes der verliehenen Sache bedarf",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.scope",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LenderNeed.permitsTermination",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.distinctTerminationGroundsRequireTheirSpecificEvents"
+          ],
+          "caseIds": [
+            "loan-return-statutory-termination-grounds",
+            "loan-return-termination-grounds-refuted-or-unassigned"
+          ],
+          "premises": [
+            "Der tatsächliche und rechtlich einschlägige unvorhergesehene Umstand verursacht den Bedarf an genau dieser Leihsache."
+          ]
+        },
+        {
+          "id": "bgb.605.1.2.terminate-for-use-outside-the-agreement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "wenn der Entleiher einen vertragswidrigen Gebrauch von der Sache macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.scope",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.improperUse",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.distinctTerminationGroundsRequireTheirSpecificEvents"
+          ],
+          "caseIds": [
+            "loan-return-statutory-termination-grounds",
+            "loan-return-termination-grounds-refuted-or-unassigned"
+          ],
+          "premises": [
+            "Der konkrete tatsächliche Gebrauch durch den Entleiher verletzt die Vereinbarung über die Leihsache."
+          ]
+        },
+        {
+          "id": "bgb.605.1.2.terminate-for-unauthorized-transfer-of-use",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "insbesondere unbefugt den Gebrauch einem Dritten überlässt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.unauthorizedTransfer",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.distinctTerminationGroundsRequireTheirSpecificEvents"
+          ],
+          "caseIds": [
+            "loan-return-statutory-termination-grounds",
+            "loan-return-termination-grounds-refuted-or-unassigned"
+          ],
+          "premises": [
+            "Die tatsächlich erfolgte Drittüberlassung wird anhand des konkreten Erlaubnisbefunds nach § 603 Satz 2 geprüft."
+          ]
+        },
+        {
+          "id": "bgb.605.1.2.terminate-for-significant-risk-through-neglected-care",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Sache durch Vernachlässigung der ihm obliegenden Sorgfalt erheblich gefährdet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Danger.permitsTermination",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.distinctTerminationGroundsRequireTheirSpecificEvents"
+          ],
+          "caseIds": [
+            "loan-return-statutory-termination-grounds",
+            "loan-return-termination-grounds-refuted-or-unassigned"
+          ],
+          "premises": [
+            "Sorgfaltspflicht, konkrete Vernachlässigung, Erheblichkeit und Kausalität der Gefahr sind dem Entleiher für dieselbe Sache zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.605.1.3.terminate-after-borrowers-death",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn der Entleiher stirbt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.BorrowerDeath.permitsTermination",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.TerminationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.distinctTerminationGroundsRequireTheirSpecificEvents"
+          ],
+          "caseIds": [
+            "loan-return-statutory-termination-grounds",
+            "loan-return-termination-grounds-refuted-or-unassigned"
+          ],
+          "premises": [
+            "Festgestellter Tod genau dieses Entleihers. Fortbestand, Kündigungsrecht und die tatsächliche Ausübung mit ihren Folgen sind eigene Fragen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "606",
+      "xmlDocumentId": "BJNR001950896BJNE062103377",
+      "sha256": "bc8264d7aa0a5932e24f36a85b1a9ee0b672a46ccb525509d8dca0523b88677b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.606.1.lenders-claims-for-changes-or-deterioration",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzansprüche des Verleihers wegen Veränderungen oder Verschlechterungen der verliehenen Sache",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitedClaim.qualified",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.bySixMonths",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.sixMonthClocksDistinguishActualRecoveryAndLegalEnd",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.independentlyTimeBarredReturnClaimCanCarryLimitationBeforeSixMonths"
+          ],
+          "caseIds": [
+            "loan-return-damages-clock-from-recovery",
+            "loan-return-recovery-recipient-unresolved",
+            "loan-return-matching-return-claim-already-barred"
+          ],
+          "premises": [
+            "Zum bezeichneten Leihvertrag und zu genau dieser Sache besteht ein zugeordneter Ersatzanspruch wegen ihrer Änderung oder Verschlechterung."
+          ]
+        },
+        {
+          "id": "bgb.606.1.borrowers-expense-claims",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Ansprüche des Entleihers auf Ersatz von Verwendungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitedClaim.qualified",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.bySixMonths",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.sixMonthClocksDistinguishActualRecoveryAndLegalEnd"
+          ],
+          "caseIds": [
+            "loan-return-expenses-clock-from-legal-end",
+            "loan-return-expenses-barred-after-six-months-from-legal-end"
+          ],
+          "premises": [
+            "Der Entleiher hat einen konkret zugeordneten Anspruch auf Verwendungsersatz. Ablauf wird aus dessen eigener Endzeit berechnet."
+          ]
+        },
+        {
+          "id": "bgb.606.1.borrowers-claims-for-permission-to-remove",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf Gestattung der Wegnahme einer Einrichtung verjähren in sechs Monaten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitedClaim.qualified",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.bySixMonths",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.sixMonthClocksDistinguishActualRecoveryAndLegalEnd"
+          ],
+          "caseIds": [
+            "loan-return-removal-clock-from-legal-end"
+          ],
+          "premises": [
+            "Der Entleiher hat den zugeordneten Anspruch auf Gestattung der Wegnahme einer Einrichtung."
+          ]
+        },
+        {
+          "id": "bgb.606.2.corresponding-recovery-of-possession-clock",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 548 Abs. 1 Satz 2 und 3, Abs. 2 finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Recovery.anchor",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.originalClock",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationReview.boundary",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.sixMonthClocksDistinguishActualRecoveryAndLegalEnd"
+          ],
+          "caseIds": [
+            "loan-return-damages-clock-from-recovery",
+            "loan-return-recovery-recipient-unresolved"
+          ],
+          "premises": [
+            "§ 548 Abs. 1 Satz 2. Der erste rechtlich einschlägige tatsächliche Rückerhalt durch den Verleiher oder seinen befugten Empfänger ist für diese Sache belegt."
+          ]
+        },
+        {
+          "id": "bgb.606.2.corresponding-limitation-of-the-return-claim",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 548 Abs. 1 Satz 2 und 3, Abs. 2 finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.ReturnClaimLimitation.applies",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.byReturnClaim",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.barred",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.independentlyTimeBarredReturnClaimCanCarryLimitationBeforeSixMonths"
+          ],
+          "caseIds": [
+            "loan-return-matching-return-claim-already-barred",
+            "loan-return-damages-clock-from-recovery"
+          ],
+          "premises": [
+            "§ 548 Abs. 1 Satz 3. Die selbständige Verjährung des genau zugehörigen Rückgabeanspruchs des Verleihers kann die Verjährung seines Ersatzanspruchs mit sich bringen."
+          ]
+        },
+        {
+          "id": "bgb.606.2.corresponding-termination-clock-for-borrower",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 548 Abs. 1 Satz 2 und 3, Abs. 2 finden entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.EndClock.statutoryClock",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.originalClock",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationReview.boundary",
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.LimitationCase.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LoanRecallAndLimitation.Examples.sixMonthClocksDistinguishActualRecoveryAndLegalEnd"
+          ],
+          "caseIds": [
+            "loan-return-expenses-clock-from-legal-end",
+            "loan-return-removal-clock-from-legal-end"
+          ],
+          "premises": [
+            "§ 548 Abs. 2. Für beide Ansprüche des Entleihers sind das rechtlich festgestellte Leihende und die kalendarische Art des Fristbeginns maßgeblich."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die zeitliche Anwendbarkeit ist für das konkret bezeichnete Leihverhältnis ein bezeugter Eingabebestandteil.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "548",
+          "xmlDocumentId": "BJNR001950896BJNE054403377",
+          "sha256": "181880c828528e0384e496980c202119429632b7459a7ff4d8fb2adef8e254f8",
+          "pinpoint": "§ 548 Abs. 1 Satz 2 und 3, Abs. 2. Tatsächlicher Rückerhalt, Verjährung des Rückgabeanspruchs und rechtliche Beendigung haben unterschiedliche Wirkungen.",
+          "usedBy": [
+            "bgb.606.2.corresponding-recovery-of-possession-clock",
+            "bgb.606.2.corresponding-limitation-of-the-return-claim",
+            "bgb.606.2.corresponding-termination-clock-for-borrower"
+          ]
+        },
+        {
+          "paragraph": "601",
+          "xmlDocumentId": "BJNR001950896BJNE061602377",
+          "sha256": "f8b197d068182af7736232f14e58372e03df4b8b722df125bc1d9b8a50b8e1d9",
+          "pinpoint": "§ 601 Abs. 2. Möglicher Verwendungsersatz und eigenständige Wegnahme der angebrachten Einrichtung.",
+          "usedBy": [
+            "bgb.606.1.borrowers-expense-claims",
+            "bgb.606.1.borrowers-claims-for-permission-to-remove"
+          ]
+        },
+        {
+          "paragraph": "603",
+          "xmlDocumentId": "BJNR001950896BJNE061802377",
+          "sha256": "abed7f1b61b7005119c8871b0cd5a6c92cc5562ba88537abe4766043c855dedf",
+          "pinpoint": "§ 603 Satz 2. Vergleich mit der konkreten Erlaubnis bei Überlassung des Gebrauchs an denselben Dritten.",
+          "usedBy": [
+            "bgb.605.1.2.terminate-for-unauthorized-transfer-of-use"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "§ 187 Abs. 1 und 2. Ereignisbezogener Beginn und maßgeblicher Tagesbeginn bleiben getrennt.",
+          "usedBy": [
+            "bgb.606.2.corresponding-recovery-of-possession-clock",
+            "bgb.606.2.corresponding-termination-clock-for-borrower"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "§ 188 Abs. 2. Kalenderberechnung des Endes der Sechsmonatsfrist.",
+          "usedBy": [
+            "bgb.606.1.lenders-claims-for-changes-or-deterioration",
+            "bgb.606.1.borrowers-expense-claims",
+            "bgb.606.1.borrowers-claims-for-permission-to-remove"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "§ 193. Die rechtliche Geltung einer Werktagverschiebung und erforderliche örtliche Feiertage sind fallbezogene Belege.",
+          "usedBy": [
+            "bgb.606.2.corresponding-recovery-of-possession-clock",
+            "bgb.606.2.corresponding-termination-clock-for-borrower"
+          ]
+        }
+      ]
+    }
+  ]
+}

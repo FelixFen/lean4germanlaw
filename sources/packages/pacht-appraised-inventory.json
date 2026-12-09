@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "pacht-appraised-inventory",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PachtAppraisedInventory",
+  "limits": [
+    "Zugeordnete Übernahme des Inventars zum Schätzwert mit bindender Rückgewähr zum Schätzwert ist Voraussetzung. Zufall, ordnungsmäßige Wirtschaft und Schätzwerte bleiben konkret überprüfte Fachbefunde.",
+    "Einverleibung und die wirksame Übernahmeablehnung sind getrennte Ereignisse. Eine wirksame Ablehnung betrifft ausschließlich einen konkret bezeichneten, vom Pächter angeschafften Gegenstand und verändert seinen Rückgabeumfang.",
+    "Erhaltungs- und Ersatzumfang, Rückgabebestand sowie die Endbewertung der beiden Inventarsummen werden gesondert beurteilt. Die Auswertung vergleicht belegte Eurocent und unterscheidet die Ausgleichsrichtungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "582a",
+      "xmlDocumentId": "BJNR001950896BJNE234203377",
+      "sha256": "2f83792baceecadc7bf58d5587f10a5c1b4185e74cb0b98d95ba92f6dd27f168",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.582a.1.1.tenant-bears-accidental-loss-or-deterioration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so trägt er die Gefahr des zufälligen Untergangs und der zufälligen Verschlechterung des Inventars.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Inventory.takeover",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Casualty.tenantRisk",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.riskRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.takeoverAtAppraisalSeparatesAccidentalRiskPowerAndMaintenance"
+          ],
+          "caseIds": [
+            "PS-ZUFAELLIGER-SCHADEN",
+            "PS-SCHADEN-NICHT-ZUFAELLIG"
+          ],
+          "premises": [
+            "Schätzwertübernahme samt Rückgewährpflicht, tatsächlicher Unfall oder zufällige Verschlechterung in der Pachtzeit im geprüften Umfang."
+          ]
+        },
+        {
+          "id": "bgb.582a.1.2.inventory-disposition-within-proper-management",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Innerhalb der Grenzen einer ordnungsmäßigen Wirtschaft kann er über die einzelnen Inventarstücke verfügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Disposition.permitted",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.disposalRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.takeoverAtAppraisalSeparatesAccidentalRiskPowerAndMaintenance"
+          ],
+          "caseIds": [
+            "PS-ORDNUNGSMAESSIGE-VERFUEGUNG"
+          ],
+          "premises": [
+            "Zugeordneter Gegenstand, bestimmte Verfügung und konkret eingehaltene Grenze ordnungsmäßiger Wirtschaft."
+          ]
+        },
+        {
+          "id": "bgb.582a.2.1.keep-and-replace-appraised-inventory",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pächter hat das Inventar in dem Zustand zu erhalten und in dem Umfang laufend zu ersetzen, der den Regeln einer ordnungsmäßigen Wirtschaft entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.MaintenanceScope.owed",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.maintenanceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.takeoverAtAppraisalSeparatesAccidentalRiskPowerAndMaintenance"
+          ],
+          "caseIds": [
+            "PS-ERHALTUNG-UND-ERSATZ"
+          ],
+          "premises": [
+            "Beurteilung des erforderlichen Erhaltungszustands und laufenden Ersatzes nach ordnungsmäßiger Wirtschaft."
+          ]
+        },
+        {
+          "id": "bgb.582a.2.2.tenant-acquisitions-enter-landlords-ownership-on-incorporation",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die von ihm angeschafften Stücke werden mit der Einverleibung in das Inventar Eigentum des Verpächters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.NewItem.incorporatedInto",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.entryRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.incorporationAndLaterRejectionHaveDifferentOwnershipTimes"
+          ],
+          "caseIds": [
+            "PS-EINVERLEIBUNG-UND-EIGENTUM",
+            "PS-VOR-EINVERLEIBUNG"
+          ],
+          "premises": [
+            "Anschaffung gerade durch den Pächter und rechtlich erhebliche tatsächliche Einverleibung genau dieses Stücks in das bezeichnete Inventar."
+          ]
+        },
+        {
+          "id": "bgb.582a.3.1.return-existing-inventory-at-end",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Beendigung des Pachtverhältnisses hat der Pächter das vorhandene Inventar dem Verpächter zurückzugewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.EndInventoryItem.onHand",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.ReturnReview.rejectedInScope",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.EndInventoryItem.returnedToLandlord",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.returnRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.incorporationAndLaterRejectionHaveDifferentOwnershipTimes"
+          ],
+          "caseIds": [
+            "PS-RUECKGEWAEHR-BEI-PACHTENDE",
+            "PS-ABLEHNUNG-EINES-ZU-WERTVOLLEN-STUECKS"
+          ],
+          "premises": [
+            "Rechtliches Pachtende, dort vorhandenes Inventar und Prüfung einer wirksamen Übernahmeablehnung für das Stück."
+          ]
+        },
+        {
+          "id": "bgb.582a.3.2.reject-superfluous-or-overvaluable-acquisitions",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "welche nach den Regeln einer ordnungsmäßigen Wirtschaft für das Grundstück überflüssig oder zu wertvoll sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.NewItem.incorporatedInto",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.RejectionReason.permitted",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.mayRejectRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.incorporationAndLaterRejectionHaveDifferentOwnershipTimes"
+          ],
+          "caseIds": [
+            "PS-ABLEHNUNG-EINES-ZU-WERTVOLLEN-STUECKS",
+            "PS-ABLEHNUNG-NOCH-OFFEN"
+          ],
+          "premises": [
+            "Konkrete Anschaffung des Pächters. Beurteilung des Stücks als für das Grundstück überflüssig oder zu wertvoll."
+          ]
+        },
+        {
+          "id": "bgb.582a.3.2.ownership-of-validly-rejected-items-reverts",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "mit der Ablehnung geht das Eigentum an den abgelehnten Stücken auf den Pächter über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Rejection.effective",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.reversionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.incorporationAndLaterRejectionHaveDifferentOwnershipTimes"
+          ],
+          "caseIds": [
+            "PS-ABLEHNUNG-EINES-ZU-WERTVOLLEN-STUECKS",
+            "PS-ABLEHNUNG-NOCH-OFFEN"
+          ],
+          "premises": [
+            "Befugnis und wirksame Ablehnung bezüglich desselben Stücks. Der Eigentumswechsel ist an ihren Zeitpunkt gebunden."
+          ]
+        },
+        {
+          "id": "bgb.582a.3.3.settle-difference-in-appraised-aggregate-values-in-money",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Besteht zwischen dem Gesamtschätzwert des übernommenen und dem des zurückzugewährenden Inventars ein Unterschied, so ist dieser in Geld auszugleichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.AppraisedTotals.comparable",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.AppraisedTotals.difference",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.AppraisedTotals.owed",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.balanceRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.monetaryBalanceChangesDirectionAndRequiresTheSameEndPrices",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.atMostOnePartyOwesPositiveDifference"
+          ],
+          "caseIds": [
+            "PS-SCHAETZWERTDIFFERENZ-ZU-LASTEN-PAECHTER",
+            "PS-SCHAETZWERTDIFFERENZ-ZU-LASTEN-VERPAECHTER",
+            "PS-FREMDER-PREISZEITPUNKT",
+            "PS-UEBERNAHME-NACH-PACHTENDE"
+          ],
+          "premises": [
+            "Beide vergleichbaren Gesamtschätzwerte des übernommenen und des rechtlich zurückzugewährenden Inventars zum Ende. Die Ausgleichsrichtung folgt aus der ermittelten Differenz.",
+            "Schätzwertübernahme muss vor dem rechtlichen Pachtende liegen. Die Reihenfolge bei gleicher Zeitmarke bleibt offen."
+          ]
+        },
+        {
+          "id": "bgb.582a.3.4.end-of-lease-prices-for-both-values",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Den Schätzwerten sind die Preise im Zeitpunkt der Beendigung des Pachtverhältnisses zugrunde zu legen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.AppraisedTotals.comparable",
+            "GermanLegalLean.BGB.PachtAppraisedInventory.pricingRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PachtAppraisedInventory.Examples.monetaryBalanceChangesDirectionAndRequiresTheSameEndPrices"
+          ],
+          "caseIds": [
+            "PS-SCHAETZWERTDIFFERENZ-ZU-LASTEN-PAECHTER",
+            "PS-FREMDER-PREISZEITPUNKT",
+            "PS-UEBERNAHME-NACH-PACHTENDE"
+          ],
+          "premises": [
+            "Rechtlich bestimmtes Pachtende und vergleichbare Preisgrundlage beider Inventarwerte genau zu diesem Zeitpunkt.",
+            "Schätzwertübernahme muss vor dem rechtlichen Pachtende liegen. Die Reihenfolge bei gleicher Zeitmarke bleibt offen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte Fassung wird mit einer zugeordneten Feststellung der sachlichen und zeitlichen Anwendbarkeit verwendet.",
+      "promulgationEvidence": "Amtliche Verkündungen und konsolidierter BGB-Quellstand werden gesondert geführt. Hier sind die konkret verwendeten Anschlussnormen im gelesenen konsolidierten Pin mit Archividentität nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "582",
+          "xmlDocumentId": "BJNR001950896BJNE059703377",
+          "sha256": "8dd0acf873f88c6f6b1b6c7d3f67fd942636d0947d24d98506d02144a2d804f5",
+          "pinpoint": "Allgemeine Inventarregeln zur Abgrenzung der Schätzwertübernahme.",
+          "usedBy": [
+            "bgb.582a.1.1.tenant-bears-accidental-loss-or-deterioration",
+            "bgb.582a.2.1.keep-and-replace-appraised-inventory"
+          ]
+        },
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Absatz 2. Geltung des Schätzwertinventars auch im Landpachtrecht.",
+          "usedBy": [
+            "bgb.582a.1.1.tenant-bears-accidental-loss-or-deterioration",
+            "bgb.582a.1.2.inventory-disposition-within-proper-management",
+            "bgb.582a.2.1.keep-and-replace-appraised-inventory",
+            "bgb.582a.2.2.tenant-acquisitions-enter-landlords-ownership-on-incorporation",
+            "bgb.582a.3.1.return-existing-inventory-at-end",
+            "bgb.582a.3.2.reject-superfluous-or-overvaluable-acquisitions",
+            "bgb.582a.3.2.ownership-of-validly-rejected-items-reverts",
+            "bgb.582a.3.3.settle-difference-in-appraised-aggregate-values-in-money",
+            "bgb.582a.3.4.end-of-lease-prices-for-both-values"
+          ]
+        }
+      ]
+    }
+  ]
+}

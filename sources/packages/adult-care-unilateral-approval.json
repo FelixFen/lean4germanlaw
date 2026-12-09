@@ -1,0 +1,286 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-unilateral-approval",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareUnilateralApproval",
+  "limits": [
+    "BGBl. I 2021 Nr. 21 S. 882, 902–903, Art. 1 Nr. 21 (Archiv bgbl-2021-i-21-s882, PDF-Seiten 21–22). Art. 16 Abs. 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttretensdatum.",
+    "Das Paket prüft die Genehmigungswirkungen der zugeordneten einseitigen Erklärung. Ihr Erstzugang, die rechtliche Einordnung als private oder amtsempfangsbedürftige Erklärung und die Unverzüglichkeit einer Zurückweisung bleiben fallbezogen belegte Voraussetzungen.",
+    "Für die Hemmung werden nur rechtlich konkret bestimmte gesetzliche Fristen und geordnete Ereigniszeiten abgebildet. Die bei fehlender Genehmigung ursprünglich geltende Frist ist eine Eingabe. Eine bereits abgelaufene Frist wird durch spätere Einleitung nicht wieder eröffnet.",
+    "Der gerichtliche Wirksamkeitsnachweis bei Genehmigung und die gesetzliche Mitteilungspflicht aus § 1858 Absatz 3 Satz 5 haben verschiedene Auslöser. Rechtskraft und Zahl der Verfahrensinstanzen werden aus dem geprüften Fall übernommen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1858",
+      "xmlDocumentId": "BJNR001950896BJNE182802360",
+      "sha256": "8c35ef1a3269e105eeffe59ab6cf00aac0a2da6f77dd81050bf2adbafeed96e8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1858.1.1.unilateral-act-invalid-without-required-prior-approval",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein einseitiges Rechtsgeschäft, das der Betreuer ohne die erforderliche Genehmigung des Betreuungsgerichts vornimmt, ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.privateInvalidWithoutPriorApproval"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.private_invalidation_reacts_to_prior_approval_and_material_scope"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-PRIVATE-DECLARATION-NO-PRIOR-APPROVAL",
+            "EINSEITIGE-GENEHMIGUNG-PRIVATE-LATE-APPROVAL",
+            "EINSEITIGE-GENEHMIGUNG-PRIVATE-PRIOR-APPROVAL-UNKNOWN",
+            "EINSEITIGE-GENEHMIGUNG-PRIVATE-NO-APPROVAL-REQUIREMENT",
+            "EINSEITIGE-GENEHMIGUNG-DECLARATION-BEFORE-COURT-PENDING"
+          ],
+          "premises": [
+            "Die vorherige wirksame Genehmigung muss für genau diese Handlung erforderlich gewesen sein. Der Sonderweg einer einseitigen Erklärung gegenüber Gericht oder Behörde wird über Absatz 3 getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1858.2.1.immediate-rejection-for-missing-presentation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nimmt der Betreuer mit Genehmigung des Betreuungsgerichts ein einseitiges Rechtsgeschäft einem anderen gegenüber vor, so ist das Rechtsgeschäft unwirksam, wenn der Betreuer die Genehmigung nicht vorlegt und der andere das Rechtsgeschäft aus diesem Grunde unverzüglich zurückweist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.ApprovalPresentation.proved",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.PromptRejection.established",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.presented",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.rejectedForMissingPresentation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.nonpresentation_by_itself_does_not_establish_prompt_rejection"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-APPROVAL-NOT-PRESENTED-AND-PROMPT-REJECTION",
+            "EINSEITIGE-GENEHMIGUNG-APPROVAL-PRESENTED-DESPITE-REJECTION",
+            "EINSEITIGE-GENEHMIGUNG-APPROVAL-NOT-PRESENTED-ALONE",
+            "EINSEITIGE-GENEHMIGUNG-LATE-REJECTION-FOR-NONPRESENTATION",
+            "EINSEITIGE-GENEHMIGUNG-REJECTION-FOR-OTHER-GROUND",
+            "EINSEITIGE-GENEHMIGUNG-PRESENTATION-STATUS-OPEN",
+            "EINSEITIGE-GENEHMIGUNG-REJECTION-TIMESTAMP-WITHOUT-EVENT"
+          ],
+          "premises": [
+            "Vorzeitige wirksame Genehmigung, fehlende Vorlage, Grund der Zurückweisung und rechtlich beurteilte Unverzüglichkeit sind konkret zugeordnet. Ein vorläufiger Zeitwert belegt den Zugang nicht."
+          ]
+        },
+        {
+          "id": "bgb.1858.3.1.later-approval-for-unilateral-act-before-authority",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nimmt der Betreuer ein einseitiges Rechtsgeschäft gegenüber einem Gericht oder einer Behörde ohne die erforderliche Genehmigung des Betreuungsgerichts vor, so hängt die Wirksamkeit des Rechtsgeschäfts von der nachträglichen Genehmigung des Betreuungsgerichts ab.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.authorityRoute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.court_or_agency_route_can_be_completed_by_final_grant"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-DECLARATION-BEFORE-COURT-PENDING",
+            "EINSEITIGE-GENEHMIGUNG-DECLARATION-BEFORE-AGENCY-PENDING",
+            "EINSEITIGE-GENEHMIGUNG-PRIVATE-LATE-APPROVAL"
+          ],
+          "premises": [
+            "Die genehmigungsbedürftige Erklärung wurde ohne vorherige Genehmigung dem zuständigen Gericht oder der Behörde gegenüber vorgenommen."
+          ]
+        },
+        {
+          "id": "bgb.1858.3.2.approval-effective-on-finality",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Rechtsgeschäft wird mit Rechtskraft der Genehmigung wirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.finalDirection",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.effectOnFinalGrant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.final_approval_effect_and_court_notice_are_independent",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.court_or_agency_route_can_be_completed_by_final_grant"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-FINAL-APPROVAL-NOTICE-OPEN",
+            "EINSEITIGE-GENEHMIGUNG-APPROVAL-FINALITY-OPEN",
+            "EINSEITIGE-GENEHMIGUNG-FINAL-COURT-DIRECTION-UNCONFIRMED",
+            "EINSEITIGE-GENEHMIGUNG-FINAL-REFUSAL-NOTIFIED-TO-AUTHORITY",
+            "EINSEITIGE-GENEHMIGUNG-NOTICE-TO-OTHER-COURT"
+          ],
+          "premises": [
+            "Die Wirksamkeit im geprüften Genehmigungsumfang setzt genau den rechtskräftigen Genehmigungsbeschluss voraus. Seine spätere Mitteilung an die Hauptsachestelle nach Satz 5 hat eine getrennte Rechtswirkung."
+          ]
+        },
+        {
+          "id": "bgb.1858.3.3.statutory-deadline-suspended-during-approval-proceeding",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Ablauf einer gesetzlichen Frist wird während der Dauer des Genehmigungsverfahrens gehemmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.ApprovalProceeding.opened",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.DeadlineReview.canBeSuspended",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.suspensionBasis",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.deadlineSuspended"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.suspension_requires_applicable_statutory_deadline_and_active_proceeding"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-DECLARATION-BEFORE-COURT-PENDING",
+            "EINSEITIGE-GENEHMIGUNG-COURT-SET-DEADLINE",
+            "EINSEITIGE-GENEHMIGUNG-PROCEEDING-BEGAN-AFTER-ORIGINAL-DEADLINE",
+            "EINSEITIGE-GENEHMIGUNG-PROCEEDING-START-NOT-CONFIRMED",
+            "EINSEITIGE-GENEHMIGUNG-DEADLINE-OF-ANOTHER-PROCEEDING",
+            "EINSEITIGE-GENEHMIGUNG-PROCEEDING-STATE-CONFLICTS-WITH-FINALITY"
+          ],
+          "premises": [
+            "Gesetzliche Frist, ihre rechtlich vorgegebene ursprüngliche Ablaufgrenze und das konkret zugeordnete Genehmigungsverfahren sind belegt. Eine allein gerichtlich gesetzte Frist ist ausgeschlossen. Gesetzliche Fristberechnung und Bewilligung einer anderweitigen Verlängerung werden nicht aus dem Zeitwert abgeleitet."
+          ]
+        },
+        {
+          "id": "bgb.1858.3.4.suspension-ends-with-final-approval",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die Hemmung endet mit Rechtskraft des Beschlusses über die Erteilung der Genehmigung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.suspensionEndsWithGrant",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.deadlineSuspended"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.suspension_requires_applicable_statutory_deadline_and_active_proceeding"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-FINAL-APPROVAL-NOTICE-OPEN",
+            "EINSEITIGE-GENEHMIGUNG-FINAL-REFUSAL-NOTIFIED-TO-AUTHORITY",
+            "EINSEITIGE-GENEHMIGUNG-PROCEEDING-STATE-CONFLICTS-WITH-FINALITY"
+          ],
+          "premises": [
+            "Der gesetzlich genannte Endgrund ist die Rechtskraft eines erteilenden Beschlusses innerhalb des zugeordneten Genehmigungsverfahrens. Die Wirkung nach Satz 4 wird nicht mit Zustellung der Mitteilung oder einer rechtskräftigen Versagung gleichgesetzt."
+          ]
+        },
+        {
+          "id": "bgb.1858.3.5.court-notification-of-final-approval-or-refusal",
+          "absatz": "3",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Das Betreuungsgericht teilt dem Gericht oder der Behörde nach Rechtskraft des Beschlusses die Erteilung oder Versagung der Genehmigung mit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.CourtNoticeToAuthority.proved",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.noticeOwed",
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.UnilateralHistory.noticeDelivered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareUnilateralApproval.Examples.final_approval_effect_and_court_notice_are_independent"
+          ],
+          "caseIds": [
+            "EINSEITIGE-GENEHMIGUNG-FINAL-APPROVAL-NOTICE-OPEN",
+            "EINSEITIGE-GENEHMIGUNG-FINAL-APPROVAL-NOTIFIED-TO-AUTHORITY",
+            "EINSEITIGE-GENEHMIGUNG-FINAL-REFUSAL-NOTIFIED-TO-AUTHORITY",
+            "EINSEITIGE-GENEHMIGUNG-NOTICE-TO-OTHER-COURT",
+            "EINSEITIGE-GENEHMIGUNG-NOTICE-BEFORE-FINALITY"
+          ],
+          "premises": [
+            "Die Nachricht wird nach Rechtskraft vom Betreuungsgericht an die tatsächlich sachlich betroffene Stelle übermittelt. Genehmigung und Versagung werden getrennt zugeordnet. Die Pflicht und ihre Erfüllung sind eigenständige Befunde."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "292",
+          "context": "Private einseitige Rechtsgeschäfte, nachträglich genehmigungsfähige Erklärungen gegenüber Gericht oder Behörde, Fortgang der gesetzlichen Frist und Mitteilung.",
+          "usedBy": [
+            "bgb.1858.1.1.unilateral-act-invalid-without-required-prior-approval",
+            "bgb.1858.2.1.immediate-rejection-for-missing-presentation",
+            "bgb.1858.3.1.later-approval-for-unilateral-act-before-authority",
+            "bgb.1858.3.2.approval-effective-on-finality",
+            "bgb.1858.3.3.statutory-deadline-suspended-during-approval-proceeding",
+            "bgb.1858.3.4.suspension-ends-with-final-approval",
+            "bgb.1858.3.5.court-notification-of-final-approval-or-refusal"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Die zeitliche Anwendbarkeit der bezeichneten FamFG-Stellen auf das konkrete Genehmigungsverfahren wird fallbezogen geprüft.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "40",
+          "xmlDocumentId": "BJNR258700008BJNE004200000",
+          "sha256": "d3ce84fc148c110f48f7c28eb129c5ad81fd0b6be344af5b6d166567d096be21",
+          "pinpoint": "Absätze 1 und 2 zur verfahrensrechtlichen Wirksamkeit, insbesondere Rechtskraft des Genehmigungsbeschlusses.",
+          "usedBy": [
+            "bgb.1858.3.2.approval-effective-on-finality",
+            "bgb.1858.3.4.suspension-ends-with-final-approval",
+            "bgb.1858.3.5.court-notification-of-final-approval-or-refusal"
+          ]
+        },
+        {
+          "paragraph": "41",
+          "xmlDocumentId": "BJNR258700008BJNE004301125",
+          "sha256": "1237c87c41d8ce9982fe1d74779df9f158b9a53c770bcc6438dbc936de55470e",
+          "pinpoint": "Absätze 1 bis 3 zur gerichtlichen Bekanntgabe. Diese ist von der materiell-rechtlichen Erklärung und von der Mitteilung an Vertragspartner oder Hauptsachestelle getrennt.",
+          "usedBy": [
+            "bgb.1858.3.2.approval-effective-on-finality",
+            "bgb.1858.3.4.suspension-ends-with-final-approval",
+            "bgb.1858.3.5.court-notification-of-final-approval-or-refusal"
+          ]
+        },
+        {
+          "paragraph": "45",
+          "xmlDocumentId": "BJNR258700008BJNE004700000",
+          "sha256": "9196db8909f75963a7ca8e9ca0e1671b0bccc3db5e4a2e4336552b5ab470b637",
+          "pinpoint": "Eintritt der Rechtskraft als hier belegpflichtige verfahrensrechtliche Tatsache.",
+          "usedBy": [
+            "bgb.1858.3.2.approval-effective-on-finality",
+            "bgb.1858.3.4.suspension-ends-with-final-approval",
+            "bgb.1858.3.5.court-notification-of-final-approval-or-refusal"
+          ]
+        }
+      ]
+    }
+  ]
+}
