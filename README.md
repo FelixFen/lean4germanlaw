@@ -2,6 +2,8 @@
 
 GermanLegalLean prüft das vollständige Inventar der gespeicherten BGB-Fassung und formalisiert ausgewählte Vorschriften als ausführbare Normpakete. Die Geschäftsfähigkeitsdemo zu §§ 104–113 BGB einschließlich § 105a leitet aus ausdrücklich beschriebenen Sachverhalten die gestützten Rechtsfolgen ab. Sie zeigt verdrängte Folgen, bedingte Ergebnisse, widersprüchliche Eingaben und Konfliktzeugen.
 
+**[Auffälligkeiten im BGB und ihre Folgen](docs/rechtsbefunde.md)**
+
 ## Ausführen
 
 Vorausgesetzt sind Lean und Lake aus der stabilen Toolchain **Lean 4.19.0**, beispielsweise über Elan mit der Datei `lean-toolchain`. Der formale Kern verwendet Init und Std. Für Quellenprüfung und Markdown-Ausgabe kommt die Python-3-Standardbibliothek hinzu. Nach Einrichtung der Toolchain läuft der Build mit den gespeicherten Quellen offline.
