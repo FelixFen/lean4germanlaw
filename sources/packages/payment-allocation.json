@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 1,
+  "id": "payment-allocation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentAllocation",
+  "limits": [
+    "Das Modul modelliert eine bewirkte Leistung oder für § 367 Absatz 2 ein tatsächlich belegtes Zahlungsangebot. Der Fall betrifft mehrere Geldschulden derselben Parteien oder die Komponenten einer bereits zugeordneten Geldschuld.",
+    "Fälligkeit, rechtlich maßgebliches Alter, Vergleichbarkeit der Sicherheiten und Belastungen sind fallbezogene Belege. Zahlenklassen repräsentieren eine für genau diese Liste begründete Reihenfolge, mit kleinen Zahlen für geringere Sicherheit beziehungsweise höhere Last.",
+    "Die gesetzliche Reihenfolge wird unter vollständig bezifferten vergleichbaren Schulden stufenweise ausgewertet. Für die Zuteilung eines Rests unter nicht fälligen Schulden verlangt das Modell eine ausdrückliche rechtliche Einschätzung der weiteren Rangstufen, einschließlich § 271 Absatz 2, soweit einschlägig.",
+    "Für eine wirksame Bestimmung prüft das Modul eine bezeichnete Schuld bis zu deren offenem Betrag. Der Umgang mit einem möglichen Überhang und eine Verteilung der Bestimmung auf mehrere Schulden benötigen weitere Befunde.",
+    "Verhältnisanteile sind exakte rationale Beträge. Die Auswertung wählt keine Rundungsregel für reale Buchungen. § 367 entscheidet über die ausdrücklich zugeordnete Schuld, ein Ergebnis von § 366 kann hierzu eigenständig zugeordnet werden."
+  ],
+  "sections": [
+    {
+      "paragraph": "366",
+      "xmlDocumentId": "BJNR001950896BJNE035902377",
+      "sha256": "79f8acb864256a671368c1b4bca9c21b688598ebf504ac9017d50e6487378e96",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.366.1.1.debt-designated-by-debtor-at-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Ist der Schuldner dem Gläubiger aus mehreren Schuldverhältnissen zu gleichartigen Leistungen verpflichtet und reicht das von ihm Geleistete nicht zur Tilgung sämtlicher Schulden aus, so wird diejenige Schuld getilgt, welche er bei der Leistung bestimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.scope",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.chosen",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.debtorChoiceHasPriorityOnlyWhenGivenAtTheActualPayment"
+          ],
+          "caseIds": [
+            "payment-allocation-express-debt",
+            "payment-allocation-express-debt-too-late"
+          ],
+          "premises": [
+            "Die betroffenen gleichartigen Schulden und die wirksame Bestimmung bei der tatsächlichen Leistung sind vollständig der konkreten Tilgungssituation zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.366.2.1.due-debt-first",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Trifft der Schuldner keine Bestimmung, so wird zunächst die fällige Schuld",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.noChoice",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.dueClass",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.defaultAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.theHierarchySeesOnlyTheLegallyRemainingComparedDebts"
+          ],
+          "caseIds": [
+            "payment-allocation-due-first",
+            "payment-allocation-some-order-open",
+            "payment-allocation-portfolio-incomplete"
+          ],
+          "premises": [
+            "Fehlen der zeitlich einschlägigen Bestimmung und Fälligkeit der konkurrierenden Schulden müssen belegt sein. Eine offene weitere Rangstufe sperrt keine bereits eindeutig zugewiesene frühere Portion."
+          ]
+        },
+        {
+          "id": "bgb.366.2.1.lower-security-among-due-debts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "unter mehreren fälligen Schulden diejenige, welche dem Gläubiger geringere Sicherheit bietet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.equivalentFirstDebts",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.defaultAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.theHierarchySeesOnlyTheLegallyRemainingComparedDebts"
+          ],
+          "caseIds": [
+            "payment-allocation-weaker-security",
+            "payment-allocation-security-comparison-open"
+          ],
+          "premises": [
+            "Für die verbleibenden fälligen Schulden ist die auf den Gläubiger bezogene Reihenfolge der rechtlichen Sicherheit in diesem Fall geprüft."
+          ]
+        },
+        {
+          "id": "bgb.366.2.1.greater-burden-among-equally-secured-debts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "unter mehreren gleich sicheren die dem Schuldner lästigere",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.equivalentFirstDebts",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.defaultAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.theHierarchySeesOnlyTheLegallyRemainingComparedDebts"
+          ],
+          "caseIds": [
+            "payment-allocation-heavier-burden"
+          ],
+          "premises": [
+            "Wenn nach der Sicherheitsprüfung mehr als eine Schuld gleicher Priorität verbleibt, ist deren rechtlich relevante Belastung für den Schuldner geprüft."
+          ]
+        },
+        {
+          "id": "bgb.366.2.1.older-debt-among-equally-burdensome-debts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "unter mehreren gleich lästigen die ältere Schuld",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.equivalentFirstDebts",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.defaultAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.theHierarchySeesOnlyTheLegallyRemainingComparedDebts"
+          ],
+          "caseIds": [
+            "payment-allocation-older-debt",
+            "payment-allocation-exact-proportion"
+          ],
+          "premises": [
+            "Die Alterszuordnung betrifft die auf den vorhergehenden Stufen gleichrangig verbliebenen Schulden."
+          ]
+        },
+        {
+          "id": "bgb.366.2.1.same-age-debts-proportionately",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "bei gleichem Alter jede Schuld verhältnismäßig getilgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.equivalentFirstDebts",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.allocate",
+            "GermanLegalLean.BGB.PaymentAllocation.DebtCase.defaultAllocation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.equalPriorityProportionalDistributionAndLimitedRecordRemainExact"
+          ],
+          "caseIds": [
+            "payment-allocation-exact-proportion"
+          ],
+          "premises": [
+            "Im verbleibenden Gleichstand ist die Höhe jeder dieser Schulden bestimmt. Anteile am zugewiesenen Betrag werden exakt als rationale Zahl berechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "367",
+      "xmlDocumentId": "BJNR001950896BJNE036002377",
+      "sha256": "f64301c8d2b13805bc65086a1ece36cce15688355d48935dcad1f6ac76cd0e0f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.367.1.1.costs-then-interest-then-principal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat der Schuldner außer der Hauptleistung Zinsen und Kosten zu entrichten, so wird eine zur Tilgung der ganzen Schuld nicht ausreichende Leistung zunächst auf die Kosten, dann auf die Zinsen und zuletzt auf die Hauptleistung angerechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.ComponentCase.scope",
+            "GermanLegalLean.BGB.PaymentAllocation.Components.ordered",
+            "GermanLegalLean.BGB.PaymentAllocation.ComponentCase.standard",
+            "GermanLegalLean.BGB.PaymentAllocation.ComponentCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.alternateComponentOrderAuthorizesRefusalBeforeActualPayment",
+            "GermanLegalLean.BGB.PaymentAllocation.orderedComponentTotalIsTheLesserOfPaymentAndDebt"
+          ],
+          "caseIds": [
+            "payment-allocation-component-waterfall",
+            "payment-allocation-component-order-open"
+          ],
+          "premises": [
+            "Der Betrag steht als Zahlung auf die bezeichnete Schuld fest. Hauptleistung und Kosten- oder Zinsbeträge sind für dieselbe Schuld in gleicher Einheit bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.367.2.1.creditor-may-reject-alternative-order",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Bestimmt der Schuldner eine andere Anrechnung, so kann der Gläubiger die Annahme der Leistung ablehnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAllocation.ComponentCase.otherOrder",
+            "GermanLegalLean.BGB.PaymentAllocation.ComponentCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAllocation.Examples.alternateComponentOrderAuthorizesRefusalBeforeActualPayment"
+          ],
+          "caseIds": [
+            "payment-allocation-alternative-component-order",
+            "payment-allocation-component-order-open"
+          ],
+          "premises": [
+            "Die rechtlich wirksame, abweichende Anrechnungsbestimmung ist genau diesem Leistungsangebot zugeordnet. Die Ablehnungsbefugnis besteht unabhängig vom tatsächlichen Gebrauch."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblicher Stand für Leistungszeit, Fälligkeit und Bewirkung wird für den Fall zugeordnet.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "266",
+          "xmlDocumentId": "BJNR001950896BJNE025902377",
+          "sha256": "9fd0d16f78e9854ee592e4ec0229a4795fba1edb7ad3dee08192883c856d1d1c",
+          "pinpoint": "Gesonderte Prüfung, ob eine Teilleistung in diesem Fall rechtlich zulässig ist",
+          "usedBy": [
+            "bgb.367.1.1.costs-then-interest-then-principal"
+          ]
+        },
+        {
+          "paragraph": "271",
+          "xmlDocumentId": "BJNR001950896BJNE026402377",
+          "sha256": "418e1a8eccf48f8e0a6b75fad40be90ab29165a7df4f4113e2b1f2dbfd361104",
+          "pinpoint": "§ 271 Absatz 2 und die mögliche rechtliche Aufnahme noch nicht fälliger Schulden in die nachrangige Tilgung",
+          "usedBy": [
+            "bgb.366.2.1.due-debt-first"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Bewirkung der tatsächlichen Leistung als Reparaturgrenze des Fallmodells",
+          "usedBy": [
+            "bgb.366.1.1.debt-designated-by-debtor-at-payment"
+          ]
+        }
+      ]
+    }
+  ]
+}
