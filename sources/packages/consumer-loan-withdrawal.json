@@ -1,0 +1,582 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-withdrawal",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanWithdrawal",
+  "limits": [
+    "§ 495 verwendet den gegenwärtig verkündeten Rechtsstand und das vorhandene §-491-Paket. Bei Altfällen ist die gesondert geltende frühere Rechtslage zu prüfen. Ausübung und vollständiger Fristlauf des Widerrufs einschließlich allgemeiner zeitlicher Regeln bleiben eigenständig.",
+    "Gesamtbetrag nach Art. 247 § 3 EGBGB, Restschuld, konkrete Vermeidung eines gerichtlichen Verfahrens, Kündigungsberechtigung und tatsächliche notarielle Bestätigung werden rechtlich zugeordnet. Die sonstigen Folgen von § 505 werden in diesem Paket nicht selbst berechnet.",
+    "Die Bedenkzeit verwendet den gesetzlichen Mindestzeitraum und eine bezeugte rechtliche Dauer einer längeren Bindung. Eigentlicher Zugang, Beginn, rechtliche Zweckbestimmung nach § 193 und Fortbestand des konkreten Angebots sind getrennt. Das Modell erklärt einen innerhalb der Bedenkzeit angenommenen Vertrag nicht für unwirksam.",
+    "Die Prüfung des Sonderwegs für öffentliche Förderdarlehen ruft die §-312g-Auswertung für genau dieses Darlehen auf. Der tatsächliche Zugang der bezeichneten Informationen setzt eine besondere Untergrenze für den Fristbeginn."
+  ],
+  "sections": [
+    {
+      "paragraph": "495",
+      "xmlDocumentId": "BJNR001950896BJNE048909360",
+      "sha256": "aa8f0233a5806503d0564849d709a2c9a054a85dd5e33ea76e8590bfcd2d3f68",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.495.1.1.statutory-withdrawal-for-consumer-loans",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Darlehensnehmer steht bei einem Verbraucherdarlehensvertrag ein Widerrufsrecht nach § 355 zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.withinOrdinaryScope",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.ordinaryRight",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.generalRightRemainsDistinctFromEachDocumentedException"
+          ],
+          "caseIds": [
+            "clw-special-exception-missing",
+            "clw-rescheduling-equal",
+            "clw-voluntary-notarisation"
+          ],
+          "premises": [
+            "Konkreter geschlossener Vertrag, Parteienrolle und Anwendungsbereich nach § 491 samt seiner Ausnahmen und zeitlichen Geltungsgrenzen sind belegt. Materielle Ausübung und vollständiger Fristlauf nach §§ 355 und 356b bleiben eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.495.2.1.withholding-the-mentioned-right-in-exception-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Widerrufsrecht besteht nicht bei Darlehensverträgen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.exception",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.excludedRight",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.generalRightRemainsDistinctFromEachDocumentedException"
+          ],
+          "caseIds": [
+            "clw-rescheduling-smaller",
+            "clw-required-notarial-and-confirmed",
+            "clw-tolerated-overdraft"
+          ],
+          "premises": [
+            "Die gesetzlich bezeichneten Ausschlüsse werden als eigenständige Alternativen geprüft. Bei verbleibender Ungewissheit über einen entscheidenden Ausschluss kann das allgemeine Recht offenbleiben."
+          ]
+        },
+        {
+          "id": "bgb.495.2.1.1.qualifying-mortgage-repayment-agreement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn dadurch ein gerichtliches Verfahren vermieden wird und wenn der Gesamtbetrag (Artikel 247 § 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche) geringer ist als die Restschuld des ursprünglichen Vertrags",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.MortgageRescheduling.applies",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.forRescheduling",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.exception",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.generalRightRemainsDistinctFromEachDocumentedException"
+          ],
+          "caseIds": [
+            "clw-rescheduling-smaller",
+            "clw-rescheduling-equal",
+            "clw-rescheduling-termination-open"
+          ],
+          "premises": [
+            "Kündigungsbefugnis wegen Zahlungsverzugs für das alte Immobiliar-Verbraucherdarlehen, ersetzende oder ergänzende Rückzahlungsvereinbarung und Prozessvermeidung sind getrennt rechtlich bezeugt. Die nach ihrer jeweiligen Norm bestimmten Beträge werden in einer Einheit streng verglichen."
+          ]
+        },
+        {
+          "id": "bgb.495.2.1.2.mandatory-notarisation-with-specified-confirmation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die notariell zu beurkunden sind, wenn der Notar bestätigt, dass die Rechte des Darlehensnehmers aus § 491a Absatz 1 und 2 sowie aus § 492 Absatz 1, 2 und 3 gewahrt sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.NotaryCertificate.applies",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.forNotarisation",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.generalRightRemainsDistinctFromEachDocumentedException"
+          ],
+          "caseIds": [
+            "clw-required-notarial-and-confirmed",
+            "clw-notary-rights-incomplete",
+            "clw-voluntary-notarisation"
+          ],
+          "premises": [
+            "Gesetzliches Beurkundungserfordernis, konkrete beachtliche Bestätigung und die Bestätigung beider Rechteblöcke sind unabhängig belegt."
+          ]
+        },
+        {
+          "id": "bgb.495.2.1.3.qualifying-overdraft-in-section-505",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die § 505 entsprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OverdraftReview.applies",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OverdraftReview.feePact",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OverdraftReview.feeModern",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.forOverdraft",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.earlierFeePact",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.generalRightRemainsDistinctFromEachDocumentedException",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.inconsistentOrOutOfDateFindingsAndTheOverdraftTransitionStayDistinct"
+          ],
+          "caseIds": [
+            "clw-tolerated-overdraft",
+            "clw-stale-overdraft-finding",
+            "clw-older-overdraft-fee-agreement"
+          ],
+          "premises": [
+            "§-505-Zuordnung betrifft das laufende Konto und sein Darlehen im geprüften Zeitraum. Eine reine Produktbezeichnung oder einzige Überziehung reicht dazu nicht. Für den Übergang zur Neufassung ist das rechtlich zugeordnete Datum der Entgeltvereinbarung nach Art. 229 § 71 Abs. 1 Satz 3 EGBGB maßgeblich. Die übrigen Folgen des § 505 bleiben gesondert."
+          ]
+        },
+        {
+          "id": "bgb.495.3.1.at-least-seven-days-reflection-before-mortgage-contract",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Immobiliar-Verbraucherdarlehensverträgen ist dem Darlehensnehmer in den Fällen des Absatzes 2 vor Vertragsschluss eine Bedenkzeit von zumindest sieben Tagen einzuräumen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.reflectionOwed",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.minimumBoundary",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.minimumOffered",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.reflectionUsesDeliveryAndSevenCalendarDaysForQualifyingMortgages"
+          ],
+          "caseIds": [
+            "clw-reflection-from-actual-delivery",
+            "clw-reflection-offered-too-short",
+            "clw-reflection-ordinary-loan-not-mortgage"
+          ],
+          "premises": [
+            "Nur der beachtliche §-495-Abs.-2-Ausnahmefall eines Immobiliar-Verbraucherdarlehens eröffnet diese Bedenkzeit. Die Mindestdauer von sieben Kalendertagen wird aus der tatsächlichen Aushändigung berechnet."
+          ]
+        },
+        {
+          "id": "bgb.495.3.2.lender-bound-during-reflection",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Während des Laufs der Frist ist der Darlehensgeber an sein Angebot gebunden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.outstanding",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.lenderBound",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.minimumBoundary",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.reflectionUsesDeliveryAndSevenCalendarDaysForQualifyingMortgages",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.inconsistentOrOutOfDateFindingsAndTheOverdraftTransitionStayDistinct"
+          ],
+          "caseIds": [
+            "clw-reflection-from-actual-delivery",
+            "clw-reflection-offered-too-short",
+            "clw-already-accepted-offer-status-disputed"
+          ],
+          "premises": [
+            "Das konkret geprüfte Vertragsangebot ist zur bezeichneten historischen Zeit rechtlich offen. Die Bindung wird im Mindestzeitraum oder einer nachweislich länger eingeräumten Bedenkzeit geprüft. Widersprechende Angaben zur tatsächlichen Annahme desselben Angebots bleiben streitig."
+          ]
+        },
+        {
+          "id": "bgb.495.3.3.period-starts-with-delivery-of-offer",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Bedenkzeit beginnt mit der Aushändigung des Vertragsangebots an den Darlehensnehmer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.delivery",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.OfferReview.minimumBoundary",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.reflectionUsesDeliveryAndSevenCalendarDaysForQualifyingMortgages"
+          ],
+          "caseIds": [
+            "clw-reflection-from-actual-delivery",
+            "clw-reflection-no-delivery"
+          ],
+          "premises": [
+            "Entscheidend ist die Aushändigung des konkreten Angebots an den Darlehensnehmer. Die rechtlich maßgebliche Reihenfolge bei gleicher Zeitmarke des Vertragsschlusses und des Empfangs ist bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Immobiliar-Verbraucherdarlehensverträgen entsprechend § 491 Absatz 2 Satz 2 Nummer 3, die im Fernabsatz oder außerhalb von Geschäftsräumen abgeschlossen werden, richtet sich das Widerrufsrecht nach § 312g.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.DistributionReview.applies",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.referral",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.rightUnder312g",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.preferentialReferralAndFourPartInformationAreSeparateFromOrdinaryLoanWithdrawal",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.inconsistentOrOutOfDateFindingsAndTheOverdraftTransitionStayDistinct"
+          ],
+          "caseIds": [
+            "clw-subsidy-outside-business-without-information",
+            "clw-subsidy-foreign-distribution-file",
+            "clw-subsidy-conflicting-conclusion-dates"
+          ],
+          "premises": [
+            "Vorausgesetzt wird der konkret gebundene Förderfall nach § 491 mit beachtlichem Fernabsatz oder Außergeschäftsvertrieb. Der tatsächliche Bestand des Widerrufsrechts wird für dasselbe Darlehen aus dem eigenen §-312g-Auswertungspfad übergeben."
+          ]
+        },
+        {
+          "id": "bgb.495.4.2.time-does-not-start-before-required-information",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Widerrufsfrist beginnt nicht, bevor der Unternehmer den Verbraucher über die Merkmale gemäß den Abschnitten 3, 4 und 13 des in Artikel 247 § 1 Absatz 2 Satz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche genannten Musters und entsprechend Artikel 246b § 1 Absatz 1 Nummer 16 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche unterrichtet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.SpecialDisclosure.applies",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.properlyInformed",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.specialBarrierRemains",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.specialInformationFloor",
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Preferential.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanWithdrawal.Examples.preferentialReferralAndFourPartInformationAreSeparateFromOrdinaryLoanWithdrawal"
+          ],
+          "caseIds": [
+            "clw-subsidy-esis-plus-revocation-information",
+            "clw-subsidy-esis-13-missing",
+            "clw-subsidy-notice-of-withdrawal-open"
+          ],
+          "premises": [
+            "Alle drei bezeichneten ESIS-Teile und die Information entsprechend Art. 246b § 1 Abs. 1 Nr. 16 gehören zur tatsächlich zugegangenen Unterrichtung. Ihr Empfang erfüllt die besondere zeitliche Untergrenze dieses Absatzes. Der Fristbeginn und die Wirksamkeit eines erklärten Widerrufs werden nicht allein daraus abgeleitet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlüsse verwenden den gepinnten Normenstand mit rechtlich bezeugten maßgeblichen Zeitpunkten des konkreten Darlehens und, soweit eingeschlossen, seiner Dokumentation.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung stehen im Hauptquellenmanifest. Die Neufassung des § 495 wird gesondert mit BGBl. 2026 I Nr. 139 belegt.",
+      "sections": [
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1: Auslösendes Ereignis der Aushändigung.",
+          "usedBy": [
+            "bgb.495.3.1.at-least-seven-days-reflection-before-mortgage-contract",
+            "bgb.495.3.3.period-starts-with-delivery-of-offer"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 1: Abschluss der nach Tagen bestimmten gesetzlichen Mindestfrist.",
+          "usedBy": [
+            "bgb.495.3.1.at-least-seven-days-reflection-before-mortgage-contract",
+            "bgb.495.3.2.lender-bound-during-reflection"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Eine bei bestimmtem Zweck einschlägige Werktagsverschiebung ist gesondert rechtlich eingeordnet.",
+          "usedBy": [
+            "bgb.495.3.1.at-least-seven-days-reflection-before-mortgage-contract",
+            "bgb.495.3.2.lender-bound-during-reflection"
+          ]
+        },
+        {
+          "paragraph": "312g",
+          "xmlDocumentId": "BJNR001950896BJNE261408129",
+          "sha256": "53ab5a79b24faab0ce34ffa392fdf05a4f7be2ec059dcb98416e85118cd6dcb3",
+          "pinpoint": "Eigenständiger und exakt zugeordneter gesetzlicher Anspruch einschließlich Ausnahmetatbeständen.",
+          "usedBy": [
+            "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g",
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ]
+        },
+        {
+          "paragraph": "355",
+          "xmlDocumentId": "BJNR001950896BJNE261805360",
+          "sha256": "cf79a669cd07a7fa4e7cc2cda7b2b0aa569cb7e99497d2274a0b2d21f09e6462",
+          "pinpoint": "Ausübung, Frist und Rechtsfolgen des verwiesenen Grundmodells der Widerrufserklärung.",
+          "usedBy": [
+            "bgb.495.1.1.statutory-withdrawal-for-consumer-loans",
+            "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g"
+          ]
+        },
+        {
+          "paragraph": "356b",
+          "xmlDocumentId": "BJNR001950896BJNE273502360",
+          "sha256": "de401f720429a71cd4f56a7d42090d5d702b0dbb3c45eb126b4265eb952597a7",
+          "pinpoint": "Darlehensspezifische zusätzliche rechtliche Voraussetzungen für Widerrufsform und vollständigen Fristbeginn.",
+          "usedBy": [
+            "bgb.495.1.1.statutory-withdrawal-for-consumer-loans"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Abs. 2 Satz 2 Nr. 3 und Abs. 3 Satz 3: Besonderheit öffentlich begünstigter Immobiliar-Verbraucherdarlehen. Abs. 4 und 5: Anwendungsgrenzen.",
+          "usedBy": [
+            "bgb.495.1.1.statutory-withdrawal-for-consumer-loans",
+            "bgb.495.2.1.withholding-the-mentioned-right-in-exception-cases",
+            "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g"
+          ]
+        },
+        {
+          "paragraph": "491a",
+          "xmlDocumentId": "BJNR001950896BJNE264803360",
+          "sha256": "9fd2b78aa40d53548cf94dcec9886761e2c6bb7dc7fb499054785a3ca20e08a8",
+          "pinpoint": "Abs. 1 und 2: tatsächlicher Umfang der vom Notar bestätigten Rechte.",
+          "usedBy": [
+            "bgb.495.2.1.2.mandatory-notarisation-with-specified-confirmation"
+          ]
+        },
+        {
+          "paragraph": "492",
+          "xmlDocumentId": "BJNR001950896BJNE048609360",
+          "sha256": "d59fb8a9e8807283f1803a8173785fa1564b5f2bac1cf6e1c9e9dec6b8573b6b",
+          "pinpoint": "Abs. 1 bis 3: tatsächlicher Umfang der vom Notar bestätigten Rechte.",
+          "usedBy": [
+            "bgb.495.2.1.2.mandatory-notarisation-with-specified-confirmation"
+          ]
+        },
+        {
+          "paragraph": "498",
+          "xmlDocumentId": "BJNR001950896BJNE049207360",
+          "sha256": "9134252f1e84e1cefba5d38f3cce130a9399c20886c48888b09a77e6a369b2c2",
+          "pinpoint": "Kündigung wegen Zahlungsverzugs beim ursprünglichen Verbraucherdarlehen.",
+          "usedBy": [
+            "bgb.495.2.1.1.qualifying-mortgage-repayment-agreement"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Klassifikation der geduldeten Überziehung einschließlich Abs. 1 und der Verweisung in Abs. 4.",
+          "usedBy": [
+            "bgb.495.2.1.3.qualifying-overdraft-in-section-505"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Geprüfter archivierter EGBGB-Fassungsbezug mit dem Übergang des Art. 229 § 71 am 20. November 2026.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 3",
+          "citation": "Art. 247 § 3 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE232804360",
+          "sha256": "3c003a6803ec3a3e4bb70465f15356fd31e227183896967cf0235dca208eaac6",
+          "excerpt": "Gesamtbetrag ist die Summe aus Nettodarlehensbetrag und Gesamtkosten.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.2.1.1.qualifying-mortgage-repayment-agreement"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 1",
+          "citation": "Art. 247 § 1 Abs. 2 Satz 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE232603360",
+          "sha256": "b9d47924b1487c02735d14baefab1005237458518f00ef5424994694bd1b62a7",
+          "excerpt": "Dafür muss der Darlehensgeber das entsprechend ausgefüllte Europäische Standardisierte Merkblatt gemäß dem Muster in Anlage 6 (ESIS-Merkblatt) verwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "-",
+          "provision": "Anlage 6",
+          "citation": "Anlage 6 Teil A Abschnitt 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE236605129",
+          "sha256": "26a4674f14de1c2583bb2731eac49f37fb5c9e5a8c0401e1d01d09f10ea13015",
+          "excerpt": "3. Hauptmerkmale des Kredits",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "-",
+          "provision": "Anlage 6",
+          "citation": "Anlage 6 Teil A Abschnitt 4 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE236605129",
+          "sha256": "26a4674f14de1c2583bb2731eac49f37fb5c9e5a8c0401e1d01d09f10ea13015",
+          "excerpt": "4. Zinssatz und andere Kosten",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "-",
+          "provision": "Anlage 6",
+          "citation": "Anlage 6 Teil A Abschnitt 13 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE236605129",
+          "sha256": "26a4674f14de1c2583bb2731eac49f37fb5c9e5a8c0401e1d01d09f10ea13015",
+          "excerpt": "13. Nichteinhaltung der aus dem Kreditvertrag erwachsenden Verpflichtungen",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 246b",
+          "provision": "§ 1",
+          "citation": "Art. 246b § 1 Abs. 1 Nr. 16 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE238803129",
+          "sha256": "bf4a341c7816165581f365ada6708f74fac8c162e375f499ba8315b1d2bafaf6",
+          "excerpt": "das Bestehen oder Nichtbestehen eines Widerrufsrechts und für den Fall, dass ein Widerrufsrecht besteht, Angaben zur Widerrufsfrist und zu den Modalitäten für die Ausübung des Widerrufsrechts",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.1.1.statutory-withdrawal-for-consumer-loans",
+            "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 Satz 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "ist auf den Zeitpunkt des Abschlusses des Vertrags abzustellen, mit dem der Unternehmer mit dem Verbraucher ein Entgelt für den Fall vereinbart, dass er eine Überziehung seines laufenden Kontos duldet.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.495.2.1.3.qualifying-overdraft-in-section-505"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "temporalApplicability": "Art. 1 Nr. 15 verkündet die Neufassung von § 495. Nach Art. 16 Abs. 1 tritt sie am 20. November 2026 in Kraft. Art. 229 § 71 EGBGB behandelt ältere Verträge je nach Fall.",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            5
+          ],
+          "pinpoint": "Art. 1 Nr. 15. Neufassung des § 495.",
+          "usedBy": [
+            "bgb.495.1.1.statutory-withdrawal-for-consumer-loans",
+            "bgb.495.2.1.withholding-the-mentioned-right-in-exception-cases",
+            "bgb.495.2.1.1.qualifying-mortgage-repayment-agreement",
+            "bgb.495.2.1.2.mandatory-notarisation-with-specified-confirmation",
+            "bgb.495.2.1.3.qualifying-overdraft-in-section-505",
+            "bgb.495.3.1.at-least-seven-days-reflection-before-mortgage-contract",
+            "bgb.495.3.2.lender-bound-during-reflection",
+            "bgb.495.3.3.period-starts-with-delivery-of-offer",
+            "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g",
+            "bgb.495.4.2.time-does-not-start-before-required-information"
+          ],
+          "excerpts": [
+            "§ 495 wird durch den folgenden § 495 ersetzt:",
+            "Bedenkzeit von zumindest sieben Tagen",
+            "Merkmale gemäß den Abschnitten 3, 4 und 13"
+          ]
+        },
+        {
+          "pdfPages": [
+            37
+          ],
+          "pinpoint": "Art. 16 Abs. 1. Inkrafttreten.",
+          "usedBy": [
+            "bgb.495.1.1.statutory-withdrawal-for-consumer-loans",
+            "bgb.495.4.1.public-interest-mortgage-withdrawal-under-section-312g"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    }
+  ]
+}

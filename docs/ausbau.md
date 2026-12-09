@@ -16,7 +16,13 @@ Der Pilot verbindet eine Rechtsverordnung eines Landes mit der konkreten gesetzl
 
 Die erste Prüfung untersucht einen einzelnen Regelzweig. Für jede daraus formal abgeleitete Pflicht wird geprüft, ob dieselbe Personengruppe, derselbe Sachverhalt und dieselbe Rechtsfolge von der ausgewiesenen Ermächtigung gedeckt sind. Lässt sich das nicht zeigen, liefert die Auswertung einen belegten Gegenfall oder weist aus, welche Voraussetzungen oder Beweise offenbleiben. Ein Gegenfall enthält die maßgeblichen Fassungen und die konkrete Regel, die über die modellierte Ermächtigung hinausreicht.
 
-Ein erster Anwendungsfall liegt im BGB selbst. § 556d Abs. 2 ermächtigt die Landesregierungen, Gebiete mit angespanntem Wohnungsmarkt festzulegen. Die Verordnung muss die örtlichen Tatsachen und geplante Abhilfemaßnahmen in ihrer Begründung ausweisen und spätestens mit Ablauf des 31. Dezember 2029 außer Kraft treten. Die grundsätzliche Grenze für die Anfangsmiete ergibt sich aus § 556d Abs. 1. Eine **fiktive** Verordnung, die nur auf dieser Ermächtigung beruht und im Januar 2030 weitergelten soll, liefert einen klaren Testfall. Ob die örtliche Wohnungsversorgung besonders gefährdet ist, braucht eine gesonderte Prüfung der Tatsachen. Eine weitere Ermächtigung oder eine anders begründete Auslegung wird mit eigenen Quellen bewertet. [§ 556d BGB](https://www.gesetze-im-internet.de/bgb/__556d.html)
+Ein erster Anwendungsfall liegt im BGB selbst. § 556d Abs. 2 ermächtigt die Landesregierungen, Gebiete mit angespanntem Wohnungsmarkt festzulegen. Die Verordnung muss die örtlichen Tatsachen und geplante Abhilfemaßnahmen in ihrer Begründung ausweisen und spätestens mit Ablauf des 31. Dezember 2029 außer Kraft treten. Die grundsätzliche Grenze für die Anfangsmiete ergibt sich aus § 556d Abs. 1. Der BGB-Baustein prüft eine **fiktive** Verordnung, die auf dieser Ermächtigung beruht und im Januar 2030 weitergelten soll. Ein zweiter Fall lässt die Verordnung den bundesgesetzlichen Prozentsatz selbst ändern. Beide Fälle weisen aus, welche Grenze der Ermächtigung überschritten wird. [§ 556d BGB](https://www.gesetze-im-internet.de/bgb/__556d.html) · [Änderungsgesetz im Bundesgesetzblatt](../sources/originals/bgbl-2025-i-163/bgbl-2025-163.pdf) · [Quellenakte](../sources/packages/rent-cap-and-designation.json)
+
+Die Auswertung rechnet die Grenze für eine fiktive Anfangsmiete centgenau aus. Sie führt die vier gesetzlichen Marktindizien einzeln auf und behandelt die besondere Gefährdung der Wohnungsversorgung als gesonderten Beurteilungspunkt. Für eine veröffentlichte Landesverordnung braucht die Prüfung ihren Wortlaut, ihre Begründung und örtliche Befunde zum maßgeblichen Zeitraum. [Lean-Modul](../GermanLegalLean/Statutes/BGB/RentCapAndDesignation.lean)
+
+```bash
+lake exe legal-demo --package rent-cap-and-designation
+```
 
 ## Anstehende BGB-Anschlüsse
 
