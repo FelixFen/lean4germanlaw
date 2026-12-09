@@ -1,0 +1,277 @@
+{
+  "schemaVersion": 1,
+  "id": "performance-and-substitution",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PerformanceAndSubstitution",
+  "limits": [
+    "Der Fall bewertet die konkrete Verbindlichkeit und eine ihr zugeordnete Zahlung oder andere bewirkte Leistung. Beim selben Vertrag können rechtlich weitere Pflichten bestehen.",
+    "Beim Empfang durch einen anderen verwendet die Auswertung die vorhandenen §-185-Regeln entsprechend. Gegenstand ist der Anspruch, Berechtigter der Gläubiger und Bezugsvorgang der konkret bezeichnete Empfangsakt. Das Ereignis des späteren Wirksamwerdens bleibt vom ursprünglichen Leistungsakt und von der eigenständigen Prüfung einer Rückwirkung nach § 184 unterschieden.",
+    "§ 363 verteilt in den gesetzlichen Konstellationen die Beweislast. Die Annahme als Erfüllung erlaubt keinen automatischen Schluss auf Erfüllung oder Beweis eines Mangels.",
+    "Eine einzelne Hingabe an Erfüllungs statt und Übernahme einer neuen Verbindlichkeit werden gesondert geprüft. Der rechtlich relevante Mangel sowie die einschlägige kaufrechtliche Fassung sind vorgeprüfte Eingaben. Bestimmte Nacherfüllungs- oder sonstige Rechtsbehelfe werden nicht automatisch hergeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "362",
+      "xmlDocumentId": "BJNR001950896BJNE035502377",
+      "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.362.1.1.extinction-by-owed-performance-to-creditor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Das Schuldverhältnis erlischt, wenn die geschuldete Leistung an den Gläubiger bewirkt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Delivery.effected",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Provider.guard",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Fulfilment.base",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Fulfilment.directRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.directPerformanceAndActuallyEffectedThirdPerformanceBothNeedTheRightDebt",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.aDifferentProviderAndRecipientHaveSeparateLegalPrerogatives"
+          ],
+          "caseIds": [
+            "performance-and-substitution-ordinary-fulfilment",
+            "performance-and-substitution-lawful-third-actor",
+            "performance-and-substitution-performance-after-review",
+            "performance-and-substitution-accepted-but-incomplete"
+          ],
+          "premises": [
+            "Die tatsächlich bewirkte Leistung ist der konkreten fortbestehenden Schuld zugeordnet. Eine Drittleistung an den Gläubiger kann unmittelbar durch das §-267-Paket belegt werden."
+          ]
+        },
+        {
+          "id": "bgb.362.2.1.corresponding-section-185-for-performance-to-another",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Wird an einen Dritten zum Zwecke der Erfüllung geleistet, so findet die Vorschrift des § 185 Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.ThirdReception.scope",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.ThirdReception.assignment",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.ThirdReception.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.correspondingAuthorizationMustFitThePartiesDebtAndDate",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.aDifferentProviderAndRecipientHaveSeparateLegalPrerogatives"
+          ],
+          "caseIds": [
+            "performance-and-substitution-prior-recipient-authorization",
+            "performance-and-substitution-later-recipient-approval",
+            "performance-and-substitution-unverified-recipient",
+            "performance-and-substitution-third-pays-to-authorized-other-person"
+          ],
+          "premises": [
+            "Der Empfänger ist eine andere Person als der Gläubiger. Das Modul prüft die §-185-Gründe entsprechend für den auf die Forderung bezogenen Empfangsakt und hält die Belege zeitlich auseinander."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "363",
+      "xmlDocumentId": "BJNR001950896BJNE035602377",
+      "sha256": "cdeed00cbb1fb6fe659b83b97fafcb160ceec029df3c21cd5f8203303837c634",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.363.1.creditors-proof-burden-after-acceptance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat der Gläubiger eine ihm als Erfüllung angebotene Leistung als Erfüllung angenommen, so trifft ihn die Beweislast, wenn er die Leistung deshalb nicht als Erfüllung gelten lassen will, weil sie eine andere als die geschuldete Leistung oder weil sie unvollständig gewesen sei.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Acceptance.scope",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.BurdenCase.burden",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.BurdenCase.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.proceduralBurdenDoesNotAttestThatPerformanceWasOwed"
+          ],
+          "caseIds": [
+            "performance-and-substitution-accepted-but-incomplete",
+            "performance-and-substitution-same-act-other-challenge"
+          ],
+          "premises": [
+            "Angebot und Annahme als Erfüllung betreffen dieselbe Leistung. Die konkrete Behauptung über anderen oder unvollständigen Leistungsinhalt bleibt von der materiellen Tilgung getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "364",
+      "xmlDocumentId": "BJNR001950896BJNE035702377",
+      "sha256": "c6ec91e049139a1955c5bbd221a2512f4c5af9aef282b87cf1bc6231945bced4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.364.1.1.extinction-by-acceptance-instead-of-performance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Das Schuldverhältnis erlischt, wenn der Gläubiger eine andere als die geschuldete Leistung an Erfüllungs statt annimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Substitute.extinguishes",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Substitute.effectAt",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Substitute.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.acceptedEffectiveSubstituteAndTheDebtAssumptionHaveSeparateTests"
+          ],
+          "caseIds": [
+            "performance-and-substitution-accepted-different-object",
+            "performance-and-substitution-instead-origin-open",
+            "performance-and-substitution-warranty-substitute-thing"
+          ],
+          "premises": [
+            "Die andere Leistung ist tatsächlich wirksam bewirkt und vom Gläubiger für genau diese Schuld an Erfüllungs statt angenommen."
+          ]
+        },
+        {
+          "id": "bgb.364.2.1.new-obligation-in-doubt-not-instead-of-performance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Übernimmt der Schuldner zum Zwecke der Befriedigung des Gläubigers diesem gegenüber eine neue Verbindlichkeit, so ist im Zweifel nicht anzunehmen, dass er die Verbindlichkeit an Erfüllungs statt übernimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Assumption.defaultNotSubstitute",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Assumption.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.acceptedEffectiveSubstituteAndTheDebtAssumptionHaveSeparateTests"
+          ],
+          "caseIds": [
+            "performance-and-substitution-new-obligation-in-doubt",
+            "performance-and-substitution-new-obligation-with-assessed-intent"
+          ],
+          "premises": [
+            "Die neue Verbindlichkeit und ihr Befriedigungszweck sind bestimmt. Ein rechtlich ermittelter Wille verdrängt die gesetzliche Zweifelsregel."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "365",
+      "xmlDocumentId": "BJNR001950896BJNE035802377",
+      "sha256": "df5d92c7cb95913dcbd601fe02db0fc00e76209eecace85d985d71ba0b074953",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.365.1.warranty-for-defect-in-substituted-object",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Wird eine Sache, eine Forderung gegen einen Dritten oder ein anderes Recht an Erfüllungs statt gegeben, so hat der Schuldner wegen eines Mangels im Recht oder wegen eines Mangels der Sache in gleicher Weise wie ein Verkäufer Gewähr zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.WarrantyCase.objectGuard",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.WarrantyCase.kindGuard",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.WarrantyCase.guarantees",
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.WarrantyCase.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PerformanceAndSubstitution.Examples.warrantyAttachesToDefectInActualSubstitute"
+          ],
+          "caseIds": [
+            "performance-and-substitution-warranty-substitute-thing",
+            "performance-and-substitution-warranty-substitute-right",
+            "performance-and-substitution-warranty-open"
+          ],
+          "premises": [
+            "An Erfüllungs statt gegebener Gegenstand und belegter Rechts- oder Sachmangel sind deckungsgleich zugeordnet. Kaufrechtliche Gefahr-, Mangel- und Rechtsbehelfsprüfungen bleiben selbständige Feststellungen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblicher Stand für Leistungszeit, Empfang, Genehmigung und Gewährleistung wird für den Fall zugeordnet.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "184",
+          "xmlDocumentId": "BJNR001950896BJNE017603377",
+          "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+          "pinpoint": "Zeitliche Wirkung einer späteren Genehmigung in gesonderter Prüfung",
+          "usedBy": [
+            "bgb.362.2.1.corresponding-section-185-for-performance-to-another"
+          ]
+        },
+        {
+          "paragraph": "185",
+          "xmlDocumentId": "BJNR001950896BJNE017702377",
+          "sha256": "98ef5e369e6d592ee92c9cea8ac19e10389b7d35cccc24c5cf94c0c43801d7bf",
+          "pinpoint": "Entsprechende Empfangszuständigkeit, mehrere Heilungswege und früherer unvereinbarer Vorgang",
+          "usedBy": [
+            "bgb.362.2.1.corresponding-section-185-for-performance-to-another"
+          ]
+        },
+        {
+          "paragraph": "267",
+          "xmlDocumentId": "BJNR001950896BJNE026002377",
+          "sha256": "c17f1f58cbb28d204c308dd7580adfd358c3c3ad24d8d4dc607fa96721db8169",
+          "pinpoint": "Berechtigter und tatsächlich bewirkter Leistungsakt eines Dritten an den Gläubiger",
+          "usedBy": [
+            "bgb.362.1.1.extinction-by-owed-performance-to-creditor"
+          ]
+        },
+        {
+          "paragraph": "434",
+          "xmlDocumentId": "BJNR001950896BJNE042704360",
+          "sha256": "e9a0d3cbfce32ceb0329786c8b9396f87c06f0e4f57057738a693a1af44d0627",
+          "pinpoint": "Sachmangel in entsprechender Zuordnung zum hingegebenen Gegenstand",
+          "usedBy": [
+            "bgb.365.1.warranty-for-defect-in-substituted-object"
+          ]
+        },
+        {
+          "paragraph": "435",
+          "xmlDocumentId": "BJNR001950896BJNE042802377",
+          "sha256": "ef11b61728248d7db26a63128636bd5d60ef2836a6f0f686232c57e01a525a81",
+          "pinpoint": "Rechtsmangel in entsprechender Zuordnung zum hingegebenen Gegenstand",
+          "usedBy": [
+            "bgb.365.1.warranty-for-defect-in-substituted-object"
+          ]
+        },
+        {
+          "paragraph": "437",
+          "xmlDocumentId": "BJNR001950896BJNE043002377",
+          "sha256": "6e70e72e32b2b4317b174dd02f360ec6c9cb352a0a8175e851dda71b089f51ba",
+          "pinpoint": "Eigenständige Rechtsbehelfe und deren jeweilige Tatbestände",
+          "usedBy": [
+            "bgb.365.1.warranty-for-defect-in-substituted-object"
+          ]
+        }
+      ]
+    }
+  ]
+}

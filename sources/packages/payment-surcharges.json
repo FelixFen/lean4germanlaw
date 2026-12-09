@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "id": "payment-surcharges",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentSurcharges",
+  "limits": [
+    "Die Prüfung bindet Entgeltabrede, Zahlungsvariante und beide Personen an das mit diesem Zahlungsweg zu erfüllende Schuldverhältnis. Die Beurteilung einer Klausel kann ohne Nachweis des tatsächlichen Zahlungsvollzugs erfolgen.",
+    "Die rechtliche Klassifikation als SEPA-Basislastschrift, SEPA-Firmenlastschrift, SEPA-Überweisung oder Kartenzahlung wird eingegeben. Der Finanzierungsschritt im Hintergrund bestimmt die Art des konkret vereinbarten Entgelts nicht.",
+    "Das Modell trennt Entgelt für die konkrete Zahlungsmittelnutzung, Grundpreis, rechtlich eigenständige Dienste und Gebühren im Zahlungsdienstevertrag. § 312a Abs. 4, §§ 675c ff., Umgehungsfragen und Gesamtwirksamkeit des Vertrags werden gesondert beurteilt.",
+    "Der Kartenpfad verwendet eine rechtlich zugeordnete Kapitel-II-Einordnung für den Einzelfall. Der amtliche EU-Originalabruf war bei der Bearbeitung über die geprüften Zugänge mit HTTP 403 nicht verfügbar. Kein EU-Text und keine Begrenzung anhand von Kartenmarken werden aus der Gesetzesbegründung rekonstruiert."
+  ],
+  "sections": [
+    {
+      "paragraph": "270a",
+      "xmlDocumentId": "BJNR001950896BJNE278900123",
+      "sha256": "4c79b7459fe45bd25a412838aca0d7fe27a574338788b7b6601ddcf5081a42b6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.270a.1.sepa-core-direct-debit",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung, durch die der Schuldner verpflichtet wird, ein Entgelt für die Nutzung einer SEPA-Basislastschrift",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentSurcharges.FeeKey.identified",
+            "GermanLegalLean.BGB.PaymentSurcharges.ChargedUse.matches",
+            "GermanLegalLean.BGB.PaymentSurcharges.FeeRelationship.underlying",
+            "GermanLegalLean.BGB.PaymentSurcharges.TransitionFacts.applies",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.base",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.underlyingDebt",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.forMeans",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.coveredUse",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.threeSepaMethodsAreIndependentFromCardConditions",
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.transitionalGateLooksToTheDebtAndHasAnInclusiveCalendarBoundary"
+          ],
+          "caseIds": [
+            "ps-sepa-core",
+            "ps-transition-inclusive",
+            "ps-transition-date-open",
+            "ps-no-fee-clause"
+          ],
+          "premises": [
+            "Die konkrete Entgeltabrede verpflichtet den bezeichneten Schuldner, weil diese SEPA-Basislastschrift für das zugrunde liegende Schuldverhältnis genutzt wird. Verbraucherstatus ist für diese Zahlungsart ohne Einfluss.",
+            "Das Übergangsrecht nach Art. 229 § 45 Abs. 5 EGBGB verwendet die rechtlich bestimmte Entstehung des Schuldverhältnisses ab dem 13. Januar 2018 einschließlich. Die für den Fall einschlägige Normfassung bleibt bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.270a.1.sepa-business-direct-debit",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einer SEPA-Firmenlastschrift",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.forMeans",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.underlyingDebt",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.threeSepaMethodsAreIndependentFromCardConditions"
+          ],
+          "caseIds": [
+            "ps-sepa-business"
+          ],
+          "premises": [
+            "Die SEPA-Firmenlastschrift ist als eigener Zahlungsweg eingeordnet. Verbraucherstellung ist auch für diese SEPA-Zahlungsart keine Voraussetzung."
+          ]
+        },
+        {
+          "id": "bgb.270a.1.sepa-credit-transfer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einer SEPA-Überweisung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.forMeans",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.usesOtherGround",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.underlyingDebt",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.threeSepaMethodsAreIndependentFromCardConditions",
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.usingASepaFundingRailDoesNotClassifyADistinctFee",
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.transitionalGateLooksToTheDebtAndHasAnInclusiveCalendarBoundary"
+          ],
+          "caseIds": [
+            "ps-sepa-credit",
+            "ps-distinct-service-sepa-funding",
+            "ps-payment-service-agreement",
+            "ps-another-payment-means",
+            "ps-charge-ground-open",
+            "ps-transition-preceding-day"
+          ],
+          "premises": [
+            "Rechtlich einschlägige Zahlungsart und Vergütungsgrund sind getrennt. Nur das Entgelt für die Nutzung der SEPA-Überweisung im Verhältnis zwischen Schuldner und Gläubiger der Geldschuld wird von diesem Zweig erfasst.",
+            "Eine bloß im Hintergrund verwendete Zahlungsart reicht für das Entgelt eines rechtlich eigenständig eingeordneten Dienstes nicht aus."
+          ]
+        },
+        {
+          "id": "bgb.270a.1.card-use-charge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder einer Zahlungskarte zu entrichten, ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.forMeans",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.underlyingDebt",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.cardRequirements",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.cardReference",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.cardSurchargeDependsOnConsumerAndChapterIIForThisTransaction",
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.neitherForeignNorOutOfTimeAssessmentsEstablishTheCardScope"
+          ],
+          "caseIds": [
+            "ps-consumer-card-covered",
+            "ps-card-chapter-open",
+            "ps-card-consumer-open",
+            "ps-card-future-scenario"
+          ],
+          "premises": [
+            "Der begrenzte Gegenstand ist eine Entgeltabrede für die konkrete Nutzung einer Zahlungskarte. Die Einschränkungen aus Satz 2 werden kumulativ angewendet."
+          ]
+        },
+        {
+          "id": "bgb.270a.2.consumer-card-transaction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt für die Nutzung von Zahlungskarten nur bei Zahlungsvorgängen mit Verbrauchern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentSurcharges.ConsumerReview.applies",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.consumerPayment",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.cardRequirements",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.cardSurchargeDependsOnConsumerAndChapterIIForThisTransaction",
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.neitherForeignNorOutOfTimeAssessmentsEstablishTheCardScope"
+          ],
+          "caseIds": [
+            "ps-consumer-card-covered",
+            "ps-card-not-consumer",
+            "ps-card-consumer-open",
+            "ps-card-foreign-consumer-act",
+            "ps-card-juridical-debtor"
+          ],
+          "premises": [
+            "Die Verbraucherbeteiligung ist für den konkreten Kartenzahlungsvorgang rechtlich bezeugt. Eine passende §-13-Akte prüft natürliche Person und überwiegend privaten Zweck. Person, Geschäft und Zeitpunkt werden gebunden."
+          ]
+        },
+        {
+          "id": "bgb.270a.2.chapter-ii-coverage",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn auf diese Kapitel II der Verordnung (EU) 2015/751 des Europäischen Parlaments und des Rates vom 29. April 2015 über Interbankenentgelte für kartengebundene Zahlungsvorgänge (ABl. L 123 vom 19.5.2015, S. 1) anwendbar ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentSurcharges.ChapterIIReview.applies",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.chapterApplies",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.cardRequirements",
+            "GermanLegalLean.BGB.PaymentSurcharges.SurchargeCase.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.cardSurchargeDependsOnConsumerAndChapterIIForThisTransaction",
+            "GermanLegalLean.BGB.PaymentSurcharges.Examples.neitherForeignNorOutOfTimeAssessmentsEstablishTheCardScope"
+          ],
+          "caseIds": [
+            "ps-consumer-card-covered",
+            "ps-card-excluded-chapter",
+            "ps-card-chapter-open",
+            "ps-card-other-transaction-record",
+            "ps-card-other-date",
+            "ps-card-eu-version-open"
+          ],
+          "premises": [
+            "Kapitel II wird für genau die Karte, die identifizierte Zahlungsvariante und die rechtlich einschlägige Fassung als bezeugte rechtliche Prämisse verwendet. Die EU-Einzelartikel bleiben eine gesonderte Prüfung.",
+            "Die überlieferten Amtsblattangaben stammen als Verweis aus dem gelesenen BGB. Bei dieser Bearbeitung lieferten die geprüften amtlichen EU-Portale HTTP 403. Die EU-Verordnung bleibt ungeprüft und ohne archiviertes Original."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR001950896.xml",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "§ 13 wird als sachlich und zeitlich zugeordnete Prüfung verwendet. Die übrigen Vorschriften begrenzen die Reichweite des Befunds.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung und Änderungen von § 130 werden im Hauptquellenmanifest nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR001950896BJNE244602360",
+          "sha256": "37afe311d4eb7197120454f4f73600e85533e5ecf13123082ca734dc2fde30bc",
+          "pinpoint": "Verbraucher anhand natürlicher Person und überwiegend privatem Zweck",
+          "usedBy": [
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        },
+        {
+          "paragraph": "312a",
+          "xmlDocumentId": "BJNR001950896BJNE261006129",
+          "sha256": "a2fbee5557f43a959ec4cea59b67136d39e4a601d169dd343ee3fba5f0ee03ad",
+          "pinpoint": "Abs. 4: Eigenständige Zahlungsentgeltprüfung in Verbraucherverträgen",
+          "usedBy": [
+            "bgb.270a.1.sepa-core-direct-debit",
+            "bgb.270a.1.sepa-business-direct-debit",
+            "bgb.270a.1.sepa-credit-transfer",
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 5: Besonderes Rechtsverhältnis des Zahlungsdienstnutzers und Zahlungsdienstleisters",
+          "usedBy": [
+            "bgb.270a.1.sepa-core-direct-debit",
+            "bgb.270a.1.sepa-business-direct-debit",
+            "bgb.270a.1.sepa-credit-transfer",
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 45 Abs. 5 EGBGB erfasst Schuldverhältnisse, die ab dem 13. Januar 2018 entstanden sind.",
+      "provisions": [
+        {
+          "article": "Art 229",
+          "provision": "§ 45",
+          "law": "EGBGB",
+          "citation": "Art. 229 § 45 Abs. 5 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "§ 270a des Bürgerlichen Gesetzbuchs ist auf alle Schuldverhältnisse anzuwenden, die ab dem 13. Januar 2018 entstanden sind.",
+          "usedBy": [
+            "bgb.270a.1.sepa-core-direct-debit",
+            "bgb.270a.1.sepa-business-direct-debit",
+            "bgb.270a.1.sepa-credit-transfer",
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Verbindlicher Wortlaut ist der gepinnte § 270a BGB. Die Materialien erläutern das Valutaverhältnis, die SEPA-Zahlungswege und den Bezug zu Kapitel II. Der Entwurf bezeichnet die EGBGB-Vorschrift noch mit einem Platzhalter. Der geltende Art. 229 § 45 Abs. 5 wird aus dem EGBGB-Pin geprüft.",
+      "locations": [
+        {
+          "pages": "145–146",
+          "context": "Verhältnis zwischen Gläubiger und Schuldner der Geldschuld, Eigenständigkeit des § 312a Abs. 4 und Abgrenzung zum Zahlungsdienstevertrag.",
+          "usedBy": [
+            "bgb.270a.1.sepa-core-direct-debit",
+            "bgb.270a.1.sepa-business-direct-debit",
+            "bgb.270a.1.sepa-credit-transfer",
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        },
+        {
+          "pages": "146",
+          "context": "SEPA-Überweisungen und SEPA-Lastschriften. Verbraucherstatus als Voraussetzung allein für den Kartenzweig.",
+          "usedBy": [
+            "bgb.270a.1.sepa-core-direct-debit",
+            "bgb.270a.1.sepa-business-direct-debit",
+            "bgb.270a.1.sepa-credit-transfer"
+          ]
+        },
+        {
+          "pages": "146–147",
+          "context": "Funktion des Verweises auf Kapitel II für kartengebundene Zahlungen.",
+          "usedBy": [
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        },
+        {
+          "pages": "180",
+          "context": "Gesonderter zeitlicher Anwendungsbereich für bei oder nach dem Stichtag entstandene Schuldverhältnisse.",
+          "usedBy": [
+            "bgb.270a.1.sepa-core-direct-debit",
+            "bgb.270a.1.sepa-business-direct-debit",
+            "bgb.270a.1.sepa-credit-transfer",
+            "bgb.270a.1.card-use-charge",
+            "bgb.270a.2.consumer-card-transaction",
+            "bgb.270a.2.chapter-ii-coverage"
+          ]
+        }
+      ]
+    }
+  ],
+  "unavailableSources": [
+    {
+      "id": "eu-celex-32015r0751",
+      "citation": "Verordnung (EU) 2015/751, ABl. L 123 vom 19.5.2015, S. 1",
+      "retrievalStatus": "HTTP 403 on attempted official EU routes",
+      "checkedOn": "2026-12-09",
+      "attemptedUrls": [
+        "https://eur-lex.europa.eu/eli/reg/2015/751/oj/deu/pdf",
+        "https://data.europa.eu/eli/reg/2015/751/oj/deu"
+      ],
+      "originalArchived": false,
+      "textInspected": false,
+      "usedBy": [
+        "bgb.270a.1.card-use-charge",
+        "bgb.270a.2.consumer-card-transaction",
+        "bgb.270a.2.chapter-ii-coverage"
+      ]
+    }
+  ]
+}
