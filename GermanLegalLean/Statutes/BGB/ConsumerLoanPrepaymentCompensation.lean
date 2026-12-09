@@ -269,6 +269,44 @@ def CompensationAmount.allows (a : CompensationAmount) (c : CompensationCase) : 
   c.claimGround, a.damagesCeiling c,
   .any [c.loan.credit.immovable, .all [c.loan.credit.general, a.proportionCeiling c, a.interestCeiling c]]]
 
+private def generalCeilingEvidence (c : CompensationCase) (due : AgreedMaturity) (interest : ForegoneInterest) : Guard :=
+  .all [c.claimGround, c.loan.credit.general, c.loss.scope c.repayment c.loan, due.scope c,
+    interest.scope due c, .check "Rückzahlungsbetrag ist in Eurocent beziffert" (c.repayment.actual.amount.unit == "EUR-Cent")]
+
+private def exactCentLimit (loss repaid parts remainingInterest : Nat) : Nat :=
+  min loss (min (parts * repaid / 1000) remainingInterest)
+
+def maximumForGeneralLoan (c : CompensationCase) (due : AgreedMaturity) (interest : ForegoneInterest) : Option Nat :=
+  if (generalCeilingEvidence c due interest).established then
+    match c.loss.lossCent, due.perMille c.repayment, interest.lawfulContractInterestCent with
+    | some loss, some parts, some remainingInterest =>
+      some (exactCentLimit loss c.repayment.actual.amount.quantity parts remainingInterest)
+    | _, _, _ => none
+  else none
+
+theorem maximumForGeneralLoanCharacterizesEveryPositiveAmount (c : CompensationCase) (due : AgreedMaturity)
+    (interest : ForegoneInterest) (maximum demand : Nat) (computed : maximumForGeneralLoan c due interest = some maximum) :
+    (CompensationAmount.allows ⟨due, interest, demand⟩ c).Holds true ↔ 0 < demand ∧ demand ≤ maximum := by
+  unfold maximumForGeneralLoan at computed
+  split at computed
+  next checked =>
+    simp [generalCeilingEvidence, Guard.all, Guard.established, Guard.check, Bool.and_eq_true] at checked
+    rcases checked with ⟨claim, general, lossScope, dueScope, interestScope, currency⟩
+    have immovable : c.loan.credit.immovable.established = false := by
+      cases h : c.loan.credit.immovable.established with
+      | false => rfl
+      | true =>
+        exact False.elim (ConsumerLoanScope.generalAndImmovableConclusionsCannotBothBeSupported c.loan.credit ⟨general, h⟩)
+    cases lossValue : c.loss.lossCent <;> cases rate : due.perMille c.repayment <;>
+      cases remaining : interest.lawfulContractInterestCent <;> simp_all only [Option.some.injEq, reduceCtorEq]
+    subst maximum
+    rw [← Guard.established_iff]
+    simp [CompensationAmount.allows, CompensationAmount.damagesCeiling, CompensationAmount.proportionCeiling,
+      CompensationAmount.interestCeiling, Guard.all, Guard.any, Guard.established, Guard.check,
+      claim, general, lossScope, dueScope, interestScope, currency, immovable, lossValue, rate, remaining,
+      exactCentLimit, Nat.le_min, Nat.le_div_iff_mul_le (show 0 < (1000 : Nat) by decide), Nat.pos_iff_ne_zero, and_assoc]
+  next notChecked => contradiction
+
 private def branch (id text : String) (c : CompensationCase) (sources : List String) (g : Guard) : Branch String :=
   ⟨"consumer-loan-prepayment-compensation-" ++ id, sources, c.loan.credit.context.subject, text, g,
     if g.established then mark c.repayment.actual.fulfilledAt else none⟩
@@ -305,6 +343,19 @@ def specificAmountRule (c : CompensationCase) (a : CompensationAmount) : Branch 
   let refs := if c.loan.credit.general.established then [claimSource, bothCeilingsSource] else [claimSource]
   branch "specific-compensation-amount" s!"Der konkret überprüfte Entschädigungsbetrag von {a.demandedCent} Eurocent erfüllt die ausgewerteten Voraussetzungen und einschlägigen Höchstgrenzen."
     c refs (a.allows c)
+
+def generalLoanMaximumRule (c : CompensationCase) (due : AgreedMaturity) (interest : ForegoneInterest) : Branch String :=
+  let refs := [claimSource, bothCeilingsSource, proportionSource, interestCeilingSource]
+  let recorded (value : Option Nat) (description : String) (source : String) : Guard :=
+    if value.isSome then .top else fact source description .unknown
+  let guard := .all [generalCeilingEvidence c due interest,
+    recorded c.loss.lossCent "Bezifferter unmittelbarer Schaden" claimSource,
+    recorded (due.perMille c.repayment) "Maßgebliche prozentuale Grenze" proportionSource,
+    recorded interest.lawfulContractInterestCent "Bezifferte hypothetische Sollzinsen" interestCeilingSource]
+  let label := match maximumForGeneralLoan c due interest with
+    | some cents => s!"Die im Modell zulässigen positiven Centbeträge enden bei {cents} Eurocent."
+    | none => "Der genaue Höchstbetrag hängt von den bezeichneten Anspruchsvoraussetzungen und den drei bezifferten Grenzen ab."
+  branch "maximum-for-general-loan" label c refs guard
 
 namespace Examples
 
@@ -399,6 +450,15 @@ theorem exactCalendarYearAndBothCentCeilingsBindTheClaim :
     (specificAmountRule { base with loan := mortgage }
       { (ceiling) with demandedCent := 10000 }).supported = true := by decide
 
+private def fractionalLimitCase : CompensationCase := {base with repayment := repay (dueOn 10) ⟨34500,"EUR-Cent"⟩}
+private def openInterest : ForegoneInterest := {(ceiling).remainingInterest with lawfulContractInterestCent := none}
+
+theorem aFractionalCentLimitAndMissingInterestReceiveDifferentResults :
+    maximumForGeneralLoan fractionalLimitCase (ceiling).maturity (ceiling).remainingInterest = some 172 ∧
+    (generalLoanMaximumRule fractionalLimitCase (ceiling).maturity (ceiling).remainingInterest).supported ∧
+    maximumForGeneralLoan fractionalLimitCase (ceiling).maturity openInterest = none ∧
+    isOpen (generalLoanMaximumRule fractionalLimitCase (ceiling).maturity openInterest) := by decide
+
 private def demo (id text : String) (findings : List (Branch String)) (issues : List String := []) : PackageCase :=
   ⟨"VE-" ++ id, text, findings, context.evaluationMark, [], issues⟩
 
@@ -440,6 +500,12 @@ def package : Package := {
     demo "GENAU-EIN-KALENDERJAHR-HALBPROZENT" "Zwischen tatsächlicher Rückzahlung und vereinbartem Termin liegt genau ein Kalenderjahr. Beide gesetzlichen Grenzen und die Schadenshöhe sind belegt."
       [proportionalCeilingRule base (ceiling), foregoneInterestCeilingRule base (ceiling),
         specificAmountRule base (ceiling), specificAmountRule base { (ceiling) with demandedCent := 5001 }],
+    demo "GENAUER-HOECHSTBETRAG-BEI-HALBEM-CENT" "Aus 345 Euro Rückzahlung bei genau einem Jahr ergibt sich rechnerisch eine Grenze von 172,5 Cent. Die anderen Teilgrenzen sind höher. Der größte ganze Centbetrag ist 172."
+      [generalLoanMaximumRule fractionalLimitCase (ceiling).maturity (ceiling).remainingInterest,
+        specificAmountRule fractionalLimitCase {(ceiling) with demandedCent := 172},
+        specificAmountRule fractionalLimitCase {(ceiling) with demandedCent := 173}],
+    demo "HOECHSTBETRAG-BEI-OFFENEN-SOLLZINSEN" "Die Prozentgrenze ist bezifferbar. Die Höhe der hypothetischen Sollzinsen bleibt offen. Damit bleibt auch der exakte Höchstbetrag offen."
+      [generalLoanMaximumRule fractionalLimitCase (ceiling).maturity openInterest],
     let c := { base with repayment := repay (dueOn 11) }
     demo "EIN-JAHR-UND-EIN-TAG-EINPROZENT" "Die vereinbarte Rückzahlungszeit liegt ein Jahr und einen weiteren Kalendertag nach der tatsächlichen Rückzahlung. Hypothetische Zinsen überschreiten den anteiligen Höchstbetrag."
       [proportionalCeilingRule c { ceiling (dueOn 11) 12000 with demandedCent := 10000 },

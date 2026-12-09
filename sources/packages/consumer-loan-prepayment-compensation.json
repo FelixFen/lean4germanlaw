@@ -7,7 +7,8 @@
     "§ 502 wird anhand des archivierten Pin und der konkreten Änderung des Versicherungszweigs in BGBl. 2026 I Nr. 139, Art. 1 Nr. 21, geprüft. Der Übergang nach Art. 229 § 71 EGBGB ist eigenständig. § 502 wird von dessen Absatz 2 für Altverhältnisse nicht neu anwendbar.",
     "Tatsächlich erfüllter Darlehensteil, präzise zugeordnete Sollzinsbindung, bei Allgemein-Verbraucherdarlehen Vereinbarung bei Vertragsschluss und rechtlich bewerteter unmittelbarer Rückzahlungsschaden werden getrennt geprüft. Dieselbe Zahlung kann aus dem §500-Modell oder mit gesondert bezeugter anderer rechtlich qualifizierender Grundlage übernommen werden.",
     "Ob die Vertragsangaben ausreichend sind, ob eine zur Rückzahlungssicherung vereinbarungsgemäß abgeschlossene Versicherung tatsächlich gerade den Teilbetrag bezahlt und wie hoch ein angemessener unmittelbarer Schaden ist, bleibt in genau bezeichnetem Umfang ein Fallbeleg. Die eigenen Bereiche nach §§ 504 und 505 werden fallgebunden geprüft.",
-    "Der genaue gesetzliche prozentuale Höchstbetrag in Cent wird durch ganzzahligen Vergleich mit dem entsprechenden Promillewert bestimmt. Das Jahr folgt dem §§186–188-Kalender und wird nicht in Sekunden geschätzt. Hypothetische Sollzinsen sind selbständige bezifferte Belege für denselben zurückgezahlten Darlehensteil zwischen genau denselben Zeitmarken. Die Berechnung eines allgemeinen Zins- oder Schadensmodells bleibt eigenständig."
+    "Der genaue gesetzliche prozentuale Höchstbetrag in Cent wird durch ganzzahligen Vergleich mit dem entsprechenden Promillewert bestimmt. Das Jahr folgt dem §§186–188-Kalender und wird nicht in Sekunden geschätzt. Hypothetische Sollzinsen sind selbständige bezifferte Belege für denselben zurückgezahlten Darlehensteil zwischen genau denselben Zeitmarken. Die Berechnung eines allgemeinen Zins- oder Schadensmodells bleibt eigenständig.",
+    "Der exakte Höchstbetrag eines Allgemein-Verbraucherdarlehens ist verfügbar, sobald Anspruchsgrund, Schadensbetrag, Rückzahlungsangaben und hypothetische Zinsen für dieselbe Zahlung belegt sind. Lean beweist für alle ganzzahligen Centbeträge, dass genau die positiven Beträge bis zum berechneten Höchstbetrag von der modellierten Entscheidung über die konkrete Entschädigung gestützt sind."
   ],
   "sections": [
     {
@@ -158,15 +159,21 @@
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.allows",
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.proportionalCeilingRule",
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.foregoneInterestCeilingRule",
-            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.specificAmountRule"
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.specificAmountRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.maximumForGeneralLoan",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.generalLoanMaximumRule"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim"
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.maximumForGeneralLoanCharacterizesEveryPositiveAmount",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.aFractionalCentLimitAndMissingInterestReceiveDifferentResults"
           ],
           "caseIds": [
             "VE-GENAU-EIN-KALENDERJAHR-HALBPROZENT",
             "VE-EIN-JAHR-UND-EIN-TAG-EINPROZENT",
-            "VE-SOLLZINSEN-SETZEN-ENGERE-GRENZE"
+            "VE-SOLLZINSEN-SETZEN-ENGERE-GRENZE",
+            "VE-GENAUER-HOECHSTBETRAG-BEI-HALBEM-CENT",
+            "VE-HOECHSTBETRAG-BEI-OFFENEN-SOLLZINSEN"
           ],
           "premises": [
             "Beide voneinander unabhängigen Obergrenzen und der bezifferte angemessene direkte Schaden begrenzen die konkrete Forderung beim Allgemein-Verbraucherdarlehen."
@@ -183,15 +190,21 @@
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.AgreedMaturity.scope",
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.AgreedMaturity.perMille",
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.proportionCeiling",
-            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.proportionalCeilingRule"
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.proportionalCeilingRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.maximumForGeneralLoan",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.generalLoanMaximumRule"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim"
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.maximumForGeneralLoanCharacterizesEveryPositiveAmount",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.aFractionalCentLimitAndMissingInterestReceiveDifferentResults"
           ],
           "caseIds": [
             "VE-GENAU-EIN-KALENDERJAHR-HALBPROZENT",
             "VE-EIN-JAHR-UND-EIN-TAG-EINPROZENT",
-            "VE-ABWEICHENDER-VERTRAGSTERMIN-STREITIG"
+            "VE-ABWEICHENDER-VERTRAGSTERMIN-STREITIG",
+            "VE-GENAUER-HOECHSTBETRAG-BEI-HALBEM-CENT",
+            "VE-HOECHSTBETRAG-BEI-OFFENEN-SOLLZINSEN"
           ],
           "premises": [
             "Rechtlich bezeugter tatsächlicher und vereinbarter Rückzahlungstermin desselben Betrags. Kalenderjahr mit Ereignisanfang. Die Quotenschranke für in Cent bezifferte Beträge wird exakt verglichen."
@@ -207,15 +220,21 @@
           "leanRules": [
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.ForegoneInterest.scope",
             "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.CompensationAmount.interestCeiling",
-            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.foregoneInterestCeilingRule"
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.foregoneInterestCeilingRule",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.maximumForGeneralLoan",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.generalLoanMaximumRule"
           ],
           "leanTheorems": [
-            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim"
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.exactCalendarYearAndBothCentCeilingsBindTheClaim",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.maximumForGeneralLoanCharacterizesEveryPositiveAmount",
+            "GermanLegalLean.BGB.ConsumerLoanPrepaymentCompensation.Examples.aFractionalCentLimitAndMissingInterestReceiveDifferentResults"
           ],
           "caseIds": [
             "VE-GENAU-EIN-KALENDERJAHR-HALBPROZENT",
             "VE-SOLLZINSEN-SETZEN-ENGERE-GRENZE",
-            "VE-ABWEICHENDER-VERTRAGSTERMIN-STREITIG"
+            "VE-ABWEICHENDER-VERTRAGSTERMIN-STREITIG",
+            "VE-GENAUER-HOECHSTBETRAG-BEI-HALBEM-CENT",
+            "VE-HOECHSTBETRAG-BEI-OFFENEN-SOLLZINSEN"
           ],
           "premises": [
             "Bezeugte hypothetische vertragsgemäße Sollzinszahlung in Eurocent für exakt denselben Darlehensteil und dieselbe Laufzeit zwischen tatsächlicher und vereinbarter Rückzahlung."

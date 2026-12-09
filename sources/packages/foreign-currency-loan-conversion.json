@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "foreign-currency-loan-conversion",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ForeignCurrencyLoanConversion",
+  "limits": [
+    "Das Paket verwendet § 503 in der gepinnten Fassung mit dem gegenwärtigen Darlehensbereich des § 491. Die Klassifikation von Altfällen wird gesondert beurteilt.",
+    "Wohnsitz, EU-Mitgliedschaft, tatsächlich einschlägige Kontowährung, wirksame Vertragsklausel sowie Bezug und Wirtschaftsdaten der Kreditwürdigkeitsprüfung werden konkret bezeugt. Das Modell kennt keine vollständige Staaten- und Kurshistorie.",
+    "Verglichen wird exakt derselbe ausstehende Betrag oder dieselbe regelmäßige Rate zu beiden Kursen. Die Werte werden rational ohne Rundung verglichen. Der Eingabestandard braucht gleiche Bezugs- und Rechnungswährungen.",
+    "Anspruch auf Umwandlung, tatsächlicher Umstellungsantrag und einschlägiger Kurs sind getrennte Ergebnisse. Vertragsänderung, Durchführung und Entgelte der Umstellung bleiben gesondert."
+  ],
+  "sections": [
+    {
+      "paragraph": "503",
+      "xmlDocumentId": "BJNR001950896BJNE265301123",
+      "sha256": "b7a4a419ccbb95a834126857108c1ce7cddce6c175ca10d1b4c6e6c2208b200a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.503.1.1.borrower-may-request-conversion-to-national-currency",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann der Darlehensnehmer die Umwandlung des Darlehens in die Landeswährung des Darlehensnehmers verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.HomeCurrency.scope",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.LoanContext.eligibleCurrency",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.LoanContext.foreign",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.canRequestAt",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.requestable",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Examples.partiesAndOriginalCountryAndLegalMortgageScopeAreEssential"
+          ],
+          "caseIds": [
+            "fconv-balance-above",
+            "fconv-non-eu-home",
+            "fconv-before-request"
+          ],
+          "premises": [
+            "Immobiliar-Verbraucherdarlehen ist im einschlägigen Umfang nach § 491 festgestellt. Bei Vertragsschluss maßgeblicher EU-Wohnsitz, Landeswährung und tatsächliche Vertragswährung werden jeweils bezeugt.",
+            "Das Ergebnis bezeichnet ein Recht auf Verlangen der Umwandlung. Ein konkreter Antrag und sein Kurs sind gesonderte Folgen."
+          ]
+        },
+        {
+          "id": "bgb.503.1.2.strict-twenty-percent-after-exchange-rate-change",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "auf Grund der Änderung des Wechselkurses um mehr als 20 Prozent über dem Wert liegt, der bei Zugrundelegung des Wechselkurses bei Vertragsabschluss gegeben wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Rate.quantities",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Rate.forMoment",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Rate.sameRatio",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Valuation.comparable",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Valuation.comparison",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Valuation.exceeds",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.consistencyAt",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.thresholdFor",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.canRequestAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Examples.onlyStrictIncreaseSupportsConversionAndEitherMeasureSuffices"
+          ],
+          "caseIds": [
+            "fconv-balance-above",
+            "fconv-exact-twenty",
+            "fconv-below-twenty",
+            "fconv-instalment-alternative",
+            "fconv-exchange-records-inconsistent",
+            "fconv-comparison-debt-open",
+            "fconv-comparison-different-currencies",
+            "fconv-other-date-original-rate"
+          ],
+          "premises": [
+            "Es wird dieselbe gegenwärtige offene Restschuld oder dieselbe regelmäßige Rate zu zwei bezeugten Kursen verglichen. Beide Werte nutzen einen gemeinsamen Nenner und die strikt überschrittene Grenze des § 493-Vergleichs. Schuldänderungen bleiben getrennt.",
+            "Bei gleichzeitig bezeugten unvereinbaren Kursen für denselben Zeitpunkt und dieselbe Währung bleibt die Auswertung streitig. Eine für den erforderlichen Vergleich unpassende Akte lässt die Schwelle offen."
+          ]
+        },
+        {
+          "id": "bgb.503.1.3.agreed-income-or-repayment-assets-currency",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "ausschließlich oder ergänzend die Währung ist, in der er zum Zeitpunkt der maßgeblichen Kreditwürdigkeitsprüfung überwiegend sein Einkommen bezieht oder Vermögenswerte hält, aus denen das Darlehen zurückgezahlt werden soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.ResourceBasis.guard",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.ResourceCurrency.scope",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.LoanContext.eligibleCurrency",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Examples.exclusiveAndSupplementalClausesDifferForTheResidenceCurrency"
+          ],
+          "caseIds": [
+            "fconv-exclusive-income-currency",
+            "fconv-exclusive-no-residence-route",
+            "fconv-supplemental-residence-route",
+            "fconv-assets-for-repayment",
+            "fconv-assets-not-for-repayment"
+          ],
+          "premises": [
+            "Rechtlich wirksame ausschließliche Bestimmung nimmt im betroffenen Bereich die Wohnsitzwährung aus der Auswahl. Eine ergänzende Bestimmung erweitert sie. Die andere Währung ist nach ihrer konkret zugeordneten Kreditwürdigkeitsprüfung und dem jeweiligen Einkommens- oder Rückzahlungsvermögensbezug bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.503.2.1.market-rate-on-request-day",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Umstellung des Darlehens hat zu dem Wechselkurs zu erfolgen, der dem am Tag des Antrags auf Umstellung geltenden Marktwechselkurs entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Request.scope",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.MarketRate.scope",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.particularRequest",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.defaultMarketRule",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.marketRateEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Examples.marketDayAndContractualAlternativeAreSeparateFromRight"
+          ],
+          "caseIds": [
+            "fconv-balance-above",
+            "fconv-before-request",
+            "fconv-market-rate-future-day"
+          ],
+          "premises": [
+            "Der Darlehensnehmer hat einen konkreten rechtlich beachtlichen Antrag gestellt und bei ihm sind die Voraussetzungen des Umwandlungsverlangens belegt. Der Marktkurs muss den konkreten Antragstag und das richtige Währungspaar betreffen."
+          ]
+        },
+        {
+          "id": "bgb.503.2.2.valid-contractual-alternative-rate",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nur, wenn im Darlehensvertrag nicht etwas anderes vereinbart wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.ContractRate.scope",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.defaultMarketRule",
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Facts.agreedRateEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ForeignCurrencyLoanConversion.Examples.marketDayAndContractualAlternativeAreSeparateFromRight"
+          ],
+          "caseIds": [
+            "fconv-valid-alternative-pricing",
+            "fconv-wrong-application-pricing"
+          ],
+          "premises": [
+            "Die gesetzliche Kurswahl ist von der belegt einschlägigen wirksamen Abweichung getrennt. Die Unkenntnis des konkreten rechnerischen Vertragskurses widerlegt die Abrede nicht."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Verweisungen werden für den gepinnten BGB-Stand und den ausdrücklich zeitlich zugeordneten Vertrag verwendet.",
+      "promulgationEvidence": "Verkündungsnachweise der gepinnten Sammlung im Hauptquellenmanifest. Die Änderungsgeschichte des § 503 ist hier kein Eingang der Auswertung.",
+      "sections": [
+        {
+          "paragraph": "7",
+          "xmlDocumentId": "BJNR001950896BJNE000502377",
+          "sha256": "2707bcc15ba42c9c635821f2ba94cdcc1470183c34a90c194880906d7e8bb740",
+          "pinpoint": "Rechtliche Feststellung des einschlägigen Wohnsitzes zum Vertragsschluss.",
+          "usedBy": [
+            "bgb.503.1.1.borrower-may-request-conversion-to-national-currency"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Abs. 1 und Abs. 3. Konkretes Immobiliar-Verbraucherdarlehen und Förderdarlehensgrenze.",
+          "usedBy": [
+            "bgb.503.1.1.borrower-may-request-conversion-to-national-currency"
+          ]
+        },
+        {
+          "paragraph": "493",
+          "xmlDocumentId": "BJNR001950896BJNE048706360",
+          "sha256": "d3c476d21fe3c6dbadee3fd695d8bd3949bd479d8ef213df8beffe2102892b81",
+          "pinpoint": "Abs. 4. Warnpflicht ist ein getrennter Rechtszweig mit wiederverwendetem Vergleich über 20 Prozent.",
+          "usedBy": [
+            "bgb.503.1.2.strict-twenty-percent-after-exchange-rate-change"
+          ]
+        },
+        {
+          "paragraph": "505a",
+          "xmlDocumentId": "BJNR001950896BJNE274902360",
+          "sha256": "7ed75173befd3b2a126979c10f4f093a83d6cbe41e27dac8f59320c6a0cb6a01",
+          "pinpoint": "Kreditwürdigkeitsprüfung als tatsächlicher zeitlicher Bezugspunkt der geprüften Vertragsklausel.",
+          "usedBy": [
+            "bgb.503.1.3.agreed-income-or-repayment-assets-currency"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Geprüfter archivierter EGBGB-Fassungsbezug mit dem Übergang des Art. 229 § 71 am 20. November 2026.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.503.1.1.borrower-may-request-conversion-to-national-currency",
+            "bgb.503.1.3.agreed-income-or-repayment-assets-currency",
+            "bgb.503.2.1.market-rate-on-request-day"
+          ]
+        }
+      ]
+    }
+  ]
+}
