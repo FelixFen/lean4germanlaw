@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "id": "lease-term-end-and-renewal",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LeaseTermEndAndRenewal",
+  "limits": [
+    "Prüfgegenstand ist ein konkret verbundenes Mietverhältnis mit rechtlich qualifiziertem Ereignis und festgestelltem Kalenderdatum. Das Normenregime gilt nur im rechtlich bestimmten zeitlichen und sachlichen Anwendungsbereich. Kalenderwerte sind auf die vom vorhandenen Projektkalender unterstützten Zeitmarken bezogen.",
+    "§ 544 berechnet dreißig Kalenderjahre seit der tatsächlichen Überlassung als Mindestwartezeit. Die Rechtswirksamkeit der Dauerabrede, einschlägige Sondervorschriften, Form und Zugang sowie der nach der geltenden Kündigungsfrist eintretende Endzeitpunkt sind eigenständige Befunde.",
+    "§ 545 berechnet zwei Wochen je Vertragspartei. Eine mögliche Verschiebung nach § 193 braucht den zugeordneten Erklärungsort und die dafür rechtlich bestimmten Feiertagsdaten. Fehlende Feststellungen, eine unvollständige Erklärungsakte und eine nur künftig erfasste Kenntnis prägen den Prüfstatus. Der eigenständige Vorabwiderspruch und eine vertraglich abweichende Behandlung werden rechtlich eingeordnet.",
+    "§ 545 verwendet das vor Prüfung einer möglichen stillschweigenden Verlängerung rechtlich bestimmte Ausgangsende. Die Verlängerungsfolge wird nach endgültiger Prüfung an dieses Ausgangsende gebunden. Die Brücke zu § 542 kann eine positiv geprüfte Verlängerung übergeben und setzt genaue Identität von Vertragsfassung, Mietende und Bewertung voraus.",
+    "Der nichtamtliche konsolidierte Wortlaut wurde mit BGBl. 2002 I Nr. 2 S. 137 (PDF-Seite 96, Quellen-ID bgbl-2002-i-2-s42) abgeglichen. Die dort lesbaren §§ 544 und 545 stimmen im Wortlaut überein. Einzelfallgeltung und historische Anwendungszeiträume sind eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "544",
+      "xmlDocumentId": "BJNR001950896BJNE053902377",
+      "sha256": "30639ae5b9040932e674eea5c74f7875bfa1b07734ed6b8b2fa6d36915d8617a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Mietvertrag für eine längere Zeit als 30 Jahre geschlossen, so kann jede Vertragspartei nach Ablauf von 30 Jahren nach Überlassung der Mietsache das Mietverhältnis außerordentlich mit der gesetzlichen Frist kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.CivilOccurrence.verifiedThrough",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.startOfDayTick",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.computedCutoff",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.durationQualifies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.handoverMatches",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.earliestExercise",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.thirtyYearsElapsed",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.mayGiveNotice",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermNotice.qualifies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.longLeaseUsesHandoverAndTheExclusiveEndOfThirtyYears",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.lifetimeExceptionAndActualTerminationStayIndependent"
+          ],
+          "caseIds": [
+            "LR-WARTEZEIT-NACH-UEBERLASSUNG",
+            "LR-WARTEZEIT-LETZTER-TAG",
+            "LR-GENAU-DREISSIG-JAHRE",
+            "LR-KUENDIGUNG-ERKLAERT-FRIST-BELEGT",
+            "LR-KUENDIGUNG-ERKLAERT-FRIST-OFFEN"
+          ],
+          "premises": [
+            "Die Vereinbarung gilt rechtlich für länger als 30 Jahre. Der maßgebliche tatsächliche Überlassungstag für dieselbe Mietsache ist identifiziert. Die Wartezeit bis zur Ausübung wird vom Überlassungstag in Kalenderjahren berechnet.",
+            "Bei der Wartezeit wird kein Erklärungsfristaufschub durch § 193 angenommen. Der rechtlich maßgebliche Zugang der tatsächlich ausgeübten Kündigung und das Ende nach der gesetzlichen Kündigungsfrist sind getrennte Befunde."
+          ]
+        },
+        {
+          "id": "bgb.544.2.no-long-duration-termination-if-measured-by-partys-life",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigung ist unzulässig, wenn der Vertrag für die Lebenszeit des Vermieters oder des Mieters geschlossen worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.excludedForLife",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.durationQualifies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.mayGiveNotice",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LongTermReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.lifetimeExceptionAndActualTerminationStayIndependent"
+          ],
+          "caseIds": [
+            "LR-LEBENSZEIT-MIETER",
+            "LR-LEBENSZEIT-VERMIETER",
+            "LR-ZEITBESTIMMUNG-STREITIG"
+          ],
+          "premises": [
+            "Eine genau der Lebenszeit des Vermieters oder Mieters zugeordnete rechtswirksame Dauerabrede sperrt diesen konkreten Kündigungsweg. Die tatsächliche oder geschätzte Lebenserwartung ist keine Eingabe der Regel."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "545",
+      "xmlDocumentId": "BJNR001950896BJNE054002377",
+      "sha256": "3ccd1e945ce715bc66af4bd05681b131e23ffa68bfce6ca75c82e0ff67b7eb00",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.545.1.continued-use-after-expiry-renews-indefinitely",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Setzt der Mieter nach Ablauf der Mietzeit den Gebrauch der Mietsache fort, so verlängert sich das Mietverhältnis auf unbestimmte Zeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LeaseEndRef.applies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LeaseEnding.base",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ContinuedUse.applies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.applies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.canBeSettledFor",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.indefinitelyRenewed",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.toDurationExtension",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.tenantAndLandlordPeriodsUseDifferentTriggers",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.confirmedRenewalDisplacesTheCorrespondingFixedExpiry"
+          ],
+          "caseIds": [
+            "LR-FORTSETZUNG-FRISTEN-VERSTRICHEN",
+            "LR-FORTSETZUNG-KENNTNIS-OFFEN",
+            "LR-FORTSETZUNG-AKTE-OFFEN",
+            "LR-FORTSETZUNG-BRUECKE-ZUR-BEFRISTUNG"
+          ],
+          "premises": [
+            "Bewerteter Ablauf der bisherigen Mietzeit unabhängig von der noch zu prüfenden Fortsetzungswirkung. Fortsetzung durch denselben Mieter, rechtliche Anwendbarkeit dieses Verlängerungspfads und vollständige Akten zu beiden gesetzlichen Erklärungsmöglichkeiten.",
+            "Bis beide maßgeblichen Fristen abgelaufen sind, bleibt die endgültige Verlängerung offen, wenn kein wirksamer Widerspruch belegt ist. Sie weist die Rechtsfolge dem bisherigen Mietende zu und speichert den Zeitpunkt der später festgestellten Fortsetzung oder Kenntnis weiter als tatsächliches Ereignis."
+          ]
+        },
+        {
+          "id": "bgb.545.1.timely-opposition-declared-to-other-party-prevents-renewal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht eine Vertragspartei ihren entgegenstehenden Willen innerhalb von zwei Wochen dem anderen Teil erklärt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ObjectionCalendar.firstLateDay",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ObjectionCalendar.applies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ContraryStatement.matches",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ContraryStatement.withinEnd",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ContraryStatement.timingFits",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ContraryStatement.qualifies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ObjectionDossier.completeFor",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.fileApplies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.completeWindow",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.opposed",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.indefinitelyRenewed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.anyEffectiveOppositionIsEnoughAndEarlyStatementsDoNotNeedHolidayEvidence",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.validTenantOppositionExcludesRenewal"
+          ],
+          "caseIds": [
+            "LR-FORTSETZUNG-ZUGANG-LETZTE-SEKUNDE",
+            "LR-FORTSETZUNG-ZUGANG-AB-MITTERNACHT",
+            "LR-FORTSETZUNG-SPAETERE-VERMIETERFRIST",
+            "LR-FORTSETZUNG-ANTIZIPIERTER-WIDERSPRUCH",
+            "LR-FORTSETZUNG-RECHTZEITIG-TROTZ-OFFENER-FEIERTAGE",
+            "LR-FORTSETZUNG-FREMDE-ERKLAERUNG"
+          ],
+          "premises": [
+            "Erklärungsakt und rechtlich qualifizierter Zugang bei der anderen Partei sind getrennt belegt. Gegenstand der Erklärung, Bezug zur konkreten Fortsetzung und deren zeitgerechte Verhinderung sind genau zugeordnet.",
+            "Ein bereits vor dem Fristbeginn erklärter Widerspruch ist nur mit eigenständiger rechtlicher Wirksamkeitsprämisse erfasst. Eine frühe Erklärung vor dem Ende des einfachen Kalenders kann bereits rechtzeitig sein, wenn der lokale Feiertagsbefund noch offensteht."
+          ]
+        },
+        {
+          "id": "bgb.545.2.1.tenant-time-begins-with-continued-use",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "für den Mieter mit der Fortsetzung des Gebrauchs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.ContinuedUse.applies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.renewalStartSource",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.anchorVerified",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.calendarFor",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.firstLate",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.knownWindow",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.windowElapsed",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.tenantAndLandlordPeriodsUseDifferentTriggers"
+          ],
+          "caseIds": [
+            "LR-FORTSETZUNG-FRISTEN-VERSTRICHEN",
+            "LR-FORTSETZUNG-NUR-MIETERFRIST-VERSTRICHEN",
+            "LR-FORTSETZUNG-WERKTAG-OFFEN"
+          ],
+          "premises": [
+            "Kalendarisch belegter tatsächlicher und rechtlich maßgeblicher Beginn der Fortsetzung durch den Mieter. Feiertagsstatus wird für den rechtlich bestimmten Ort benötigt, soweit er das Ergebnis beeinflussen kann."
+          ]
+        },
+        {
+          "id": "bgb.545.2.2.landlord-time-begins-on-learning-of-continued-use",
+          "absatz": null,
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "für den Vermieter mit dem Zeitpunkt, in dem er von der Fortsetzung Kenntnis erhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.LandlordKnowledge.applies",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.renewalStartSource",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.anchorVerified",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.calendarFor",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.firstLate",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.knownWindow",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.windowElapsed",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.RenewalReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.tenantAndLandlordPeriodsUseDifferentTriggers",
+            "GermanLegalLean.BGB.LeaseTermEndAndRenewal.Examples.anyEffectiveOppositionIsEnoughAndEarlyStatementsDoNotNeedHolidayEvidence"
+          ],
+          "caseIds": [
+            "LR-FORTSETZUNG-FRISTEN-VERSTRICHEN",
+            "LR-FORTSETZUNG-KENNTNIS-OFFEN",
+            "LR-FORTSETZUNG-SPAETERE-VERMIETERFRIST"
+          ],
+          "premises": [
+            "Die tatsächliche Kenntnis vom fortgesetzten Gebrauch ist der rechtlich relevanten Vermieterperson und dem genau bezeichneten Vorgang zugeordnet. Eine offene Zeitfolge bei gleicher Zeitmarke und fehlende Kenntnisdaten liefern keinen ersatzweisen Fristbeginn."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Absatz 1. Eigenständig belegter wirksamer Zugang der Kündigung und Gegenerklärung bei der jeweils anderen Vertragspartei.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover",
+            "bgb.545.1.timely-opposition-declared-to-other-party-prevents-renewal"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Anwendungsbereich der gesetzlich veranlassten Fristberechnung im vorhandenen Lean-Fristenmodell.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover",
+            "bgb.545.1.timely-opposition-declared-to-other-party-prevents-renewal",
+            "bgb.545.2.1.tenant-time-begins-with-continued-use",
+            "bgb.545.2.2.landlord-time-begins-on-learning-of-continued-use"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Absatz 1. Ereignisdatumsbezogener Fristbeginn aus Überlassung, Fortsetzung oder Kenntnis.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover",
+            "bgb.545.2.1.tenant-time-begins-with-continued-use",
+            "bgb.545.2.2.landlord-time-begins-on-learning-of-continued-use"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Absätze 2 und 3. Ende kalendarischer Wochen und Kalenderjahre, gegebenenfalls bei fehlendem korrespondierenden Kalendertag.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover",
+            "bgb.545.1.timely-opposition-declared-to-other-party-prevents-renewal",
+            "bgb.545.2.1.tenant-time-begins-with-continued-use",
+            "bgb.545.2.2.landlord-time-begins-on-learning-of-continued-use"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Erklärungsfristen nach § 545 bei Sonnabend, Sonntag oder anerkanntem allgemeinen Feiertag am Erklärungsort.",
+          "usedBy": [
+            "bgb.545.1.timely-opposition-declared-to-other-party-prevents-renewal",
+            "bgb.545.2.1.tenant-time-begins-with-continued-use",
+            "bgb.545.2.2.landlord-time-begins-on-learning-of-continued-use"
+          ]
+        },
+        {
+          "paragraph": "535",
+          "xmlDocumentId": "BJNR001950896BJNE052902377",
+          "sha256": "704c38fffe10e585cf6dccf52f574eeefc8c8360a4e9490cde53ac4cac42ca89",
+          "pinpoint": "Vertragsgemäßer Gebrauch und zugeordnete tatsächliche Überlassung als Ausgangspunkte des Fristbeginns.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover",
+            "bgb.545.1.continued-use-after-expiry-renews-indefinitely",
+            "bgb.545.2.1.tenant-time-begins-with-continued-use"
+          ]
+        },
+        {
+          "paragraph": "542",
+          "xmlDocumentId": "BJNR001950896BJNE053702377",
+          "sha256": "280b01da6312969cc99e02cbd4668927132a32200aec6c57fda0e372c98b7c96",
+          "pinpoint": "Ursprüngliches Zeitende und eigene Verlängerung. Ein positiv geprüftes § 545-Ergebnis ist exakt auf Originalfrist und Vertragsfassung übertragbar.",
+          "usedBy": [
+            "bgb.545.1.continued-use-after-expiry-renews-indefinitely"
+          ]
+        },
+        {
+          "paragraph": "543",
+          "xmlDocumentId": "BJNR001950896BJNE053803377",
+          "sha256": "0cf8435fb455abd75cd8eba9f23338ac9cc74ad88202f4be54241bcdc8c8e59c",
+          "pinpoint": "Der eigenständige Beendigungsgrund der fristlosen Kündigung ist bei der Feststellung des bisherigen Mietendes gesondert einzuordnen.",
+          "usedBy": [
+            "bgb.545.1.continued-use-after-expiry-renews-indefinitely"
+          ]
+        },
+        {
+          "paragraph": "568",
+          "xmlDocumentId": "BJNR001950896BJNE057902377",
+          "sha256": "4c6e76dbbbb5b39d826370cd2a8e1f3a1b1a701fafaee2a2cffeeedcc2aadffb",
+          "pinpoint": "Im einschlägigen Anwendungsbereich erforderliche schriftliche Kündigungsform als eigenständige Voraussetzung der tatsächlichen Ausübung.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover"
+          ]
+        },
+        {
+          "paragraph": "573d",
+          "xmlDocumentId": "BJNR001950896BJNE248401377",
+          "sha256": "5bbfdae0b011bea43d1dff7b15dd573c1a4feb3b9ad5d0569b08d9c19b84c35e",
+          "pinpoint": "Eigenständig rechtlich beurteilte gesetzliche Kündigungsfrist für den entsprechenden Wohnraumfall.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover"
+          ]
+        },
+        {
+          "paragraph": "575a",
+          "xmlDocumentId": "BJNR001950896BJNE248801377",
+          "sha256": "7e21d362e1d8560904c05ddc45806261bfde3ed0178b330e58698c036ed42fb6",
+          "pinpoint": "Kündigungsanforderungen und gesetzliche Frist für einen entsprechend beurteilten Zeitmietvertrag.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover"
+          ]
+        },
+        {
+          "paragraph": "580a",
+          "xmlDocumentId": "BJNR001950896BJNE059504360",
+          "sha256": "edbdc629f8a978b665534ea984048192b9742da95ed36ce3e89ec2284e6ba458",
+          "pinpoint": "Insbesondere Absatz 4 mit den Verweisen auf die jeweils einschlägige gesetzliche Frist, sofern § 580a auf diese Vertragsart anwendbar ist.",
+          "usedBy": [
+            "bgb.544.1.extraordinary-termination-after-thirty-years-from-handover"
+          ]
+        }
+      ]
+    }
+  ]
+}
