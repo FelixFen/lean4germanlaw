@@ -1,5 +1,6 @@
 import GermanLegalLean.Statutes.BGB.ConditionalActs
 import GermanLegalLean.Statutes.BGB.ContractObligations
+import GermanLegalLean.Statutes.BGB.ConsumerToleratedOverdraft
 import GermanLegalLean.Statutes.BGB.KinshipAndParentage
 import GermanLegalLean.Statutes.BGB.LimitationEffects
 import GermanLegalLean.Statutes.BGB.Possession
@@ -185,6 +186,39 @@ theorem repairabilityTransitionChangesDefectAtTheBusinessDateBoundary :
       setting := .consumerToConsumer } } : PurchaseProductConformity.Facts).rules
       "material-defect-from-criterion" = true := by decide
 
+private def toleratedAccount : ConsumerToleratedOverdraft.Account := {
+  loan := ConsumerOverdraft.Examples.ref.loan
+  account := ConsumerOverdraft.Examples.ref.account
+  feeContract := "Entgeltabrede über geduldete Überziehung"
+  opened := .occurred (ConsumerOverdraft.Examples.dated 2026 12 1)
+  agreement := .occurred ConsumerOverdraft.Examples.concluded
+  asOf := ConsumerOverdraft.Examples.evaluated
+  regime := .withoutGrantedOverdraft .yes
+  providerRole := .given .yes
+  holderRole := .given .yes
+  isCurrentAccount := .yes
+  knownFeeForAgreedToleranceOfThisOverdraft := .yes
+  otherApplicationOfCurrentLaw := .yes }
+
+private def toleratedEnd : ConsumerToleratedOverdraft.TerminationLink :=
+  let termination := ConsumerOverdraft.Examples.cancellation
+  ⟨toleratedAccount.loan, toleratedAccount.account, termination.id, .occurred termination.effectiveAt, .yes⟩
+
+private def transientNotice := ConsumerOverdraft.Examples.noticeWithNonDurableMedium
+
+private def assessedNotice (n : ConsumerOverdraft.CancellationNotice) : ConsumerOverdraft.TerminationFacts :=
+  { ConsumerOverdraft.Examples.plan with notice := .recorded n }
+
+/-- § 505 Abs. 4 und 5. Beim Verweis entfällt § 492 Abs. 5 im konkreten Anwendungsbereich.
+    § 504 Abs. 2 Satz 1 verlangt weiterhin die vereinbarte Weise. -/
+theorem correspondingOverdraftNoticePreservesTheAgreedWayAndDropsDurability :
+    (assessedNotice transientNotice).noticeSatisfied.established false ∧
+    (ConsumerToleratedOverdraft.correspondingNoticeSatisfiedRule toleratedAccount toleratedEnd
+      (assessedNotice transientNotice)).supported ∧
+    (ConsumerToleratedOverdraft.correspondingNoticeSatisfiedRule toleratedAccount toleratedEnd
+      (assessedNotice {transientNotice with communicatedInAgreedWay := .no})).guard.established false := by
+  decide
+
 #print axioms lateInterferenceCannotTriggerNonEntryFiction
 #print axioms unrelatedCancellationLeavesRestartOpen
 #print axioms servantRolePreventsOwnPossession
@@ -194,5 +228,6 @@ theorem repairabilityTransitionChangesDefectAtTheBusinessDateBoundary :
 #print axioms initialObstacleDoesNotSupportPriorLoss
 #print axioms contraryReportsAboutTheSameRightRemainUnresolved
 #print axioms repairabilityTransitionChangesDefectAtTheBusinessDateBoundary
+#print axioms correspondingOverdraftNoticePreservesTheAgreedWayAndDropsDurability
 
 end GermanLegalLean.Verification.PackageCounterexamples

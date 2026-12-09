@@ -1,0 +1,535 @@
+{
+  "schemaVersion": 1,
+  "id": "ordinary-pledge-sale-completion",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.OrdinaryPledgeSaleCompletion",
+  "limits": [
+    "Gewöhnliche Pfandverwertung als Grundmodell. Tatsächlicher Verkauf, gesetzlich vorgeschriebene Verkaufsbedingungen, vorhandene Verkaufsberechtigung und Rechtmäßigkeit der gesamten Veräußerung sind getrennte Prüfungen. Der Titelweg, wirksame Abweichungen, Rechtsübergänge, Verfahrensschäden und Erlöszuteilung sind nach den Anschlussnormen gesondert zu prüfen.",
+    "Empfangsfiktionen nach §§ 1238 und 1239 gelten je konkret bezeichneten Verkauf und Kaufpreis. Tatsächlicher Zahlungsempfang, Bestand einzelner Ersteherverbindlichkeiten und Befriedigung der ursprünglichen Forderung bleiben getrennt. Der Zeitbezug der Empfangsfiktion wegen unterbliebener Vorbehaltsausübung bezeichnet hier die Entstehung des überprüfbaren Befunds zum Terminschluss. Eine mögliche eigenständige Rückwirkung wird nicht entschieden.",
+    "§ 1238 Absatz 2 Satz 2 ist für tatsächliche Versteigerungstermine mit geprüftem Schluss ausführbar. Eine etwaige entsprechende Anwendung auf freihändige Veräußerungen und der konkrete Rechtsverlust durch rechtswirksame Vorbehaltsausübung sind offen. Das Erfordernis der Verkaufsbestimmung nach Absatz 1 und die Empfangsfiktion nach Absatz 2 Satz 1 werden im gewöhnlichen freihändigen Pfandverkauf geprüft. Die Regel über unberührt bleibende Rechte betrifft im Modell den Ersteher.",
+    "Historische Personenstellungen, für diese Sache wirksame Gebote, rechtlich beurteilte Sofortzahlung, Ausübung des Vorbehalts, Eigenschaft als Gold- oder Silbersache, Metallwert, Befugnis zur öffentlichen Versteigerung sowie jeweilige Untunlichkeit und Unverzüglichkeit bleiben getypte Fallprämissen. Beträge werden in gleicher positiver kleinster Währungseinheit verglichen. Eine eigenständige Währungsumrechnung wird nicht hergeleitet.",
+    "Gebots- und Erklärungslisten werden für den angegebenen Zeitabschnitt und Gegenstand ausgewertet. Aus einem nicht durchsuchten Teil wird keine negative Feststellung abgeleitet. Für § 1241 werden die an einen bestimmten Adressaten gesandte Nachricht, tatsächlicher Empfang und rechtlich erforderlicher Inhalt getrennt geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "1238",
+      "xmlDocumentId": "BJNR001950896BJNE127703125",
+      "sha256": "9ceff319d66f24fb33a412e23445c6e849ded2d5a96a69bf9e19d9ffca671c5f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1238.1.1.sale-must-provide-for-immediate-purchase-price-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Pfand darf nur mit der Bestimmung verkauft werden, dass der Käufer den Kaufpreis sofort zu entrichten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.termRules",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.purchasePriceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.saleConditionsAndDeemedReceiptAreIndependentOfPaymentAndBidderRights"
+          ],
+          "caseIds": [
+            "OC-1238-BOTH-SALE-TERMS",
+            "OC-1238-PAYMENT-TERM-OMITTED",
+            "OC-1238-TERMS-FOR-OTHER-SALE",
+            "OC-1238-PRICE-ACTUALLY-PAID"
+          ],
+          "premises": [
+            "Regelgeltung und Sofortzahlungsklausel werden diesem konkreten Verkauf zugeordnet. Der tatsächliche volle Zahlungsempfang bedarf eines gesonderten tatsächlichen und rechtlichen Belegs."
+          ]
+        },
+        {
+          "id": "bgb.1238.1.1.sale-must-provide-for-loss-of-rights-on-nonpayment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und seiner Rechte verlustig sein soll, wenn dies nicht geschieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.termRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.saleConditionsAndDeemedReceiptAreIndependentOfPaymentAndBidderRights"
+          ],
+          "caseIds": [
+            "OC-1238-BOTH-SALE-TERMS",
+            "OC-1238-RIGHTS-CLAUSE-OMITTED"
+          ],
+          "premises": [
+            "Die konkrete Rechtsverlustklausel wird unabhängig vom Nachweis der Sofortzahlung geprüft. Ihr Bestehen liefert keine Feststellung eines bereits eingetretenen Rechtsverlusts."
+          ]
+        },
+        {
+          "id": "bgb.1238.2.1.purchase-price-deemed-received-if-terms-omitted",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erfolgt der Verkauf ohne diese Bestimmung, so ist der Kaufpreis als von dem Pfandgläubiger empfangen anzusehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.purchasePriceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.saleConditionsAndDeemedReceiptAreIndependentOfPaymentAndBidderRights",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.awardToPledgeeAndOtherReceiptGroundsReferToOnePurchasePrice"
+          ],
+          "caseIds": [
+            "OC-1238-RIGHTS-CLAUSE-OMITTED",
+            "OC-1238-PAYMENT-TERM-OMITTED",
+            "OC-1238-TERMS-FOR-OTHER-SALE",
+            "OC-1239-TWO-GROUNDS-FOR-SAME-PRICE"
+          ],
+          "premises": [
+            "Für den tatsächlichen konkreten Pfandverkauf steht fest, dass wenigstens ein Bestandteil der vorgeschriebenen Bestimmung fehlt. Empfangsfiktion und tatsächlicher Eingang bleiben getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1238.2.1.existing-claims-against-successful-bidder-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Rechte des Pfandgläubigers gegen den Ersteher bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.purchasePriceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.saleConditionsAndDeemedReceiptAreIndependentOfPaymentAndBidderRights",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.nonpaymentWithoutTimelyInvocationTriggersReceiptAtClose"
+          ],
+          "caseIds": [
+            "OC-1238-RIGHTS-CLAUSE-OMITTED",
+            "OC-1238-PAYMENT-TERM-OMITTED",
+            "OC-1238-NO-PAYMENT-AND-NO-TIMELY-INVOCATION"
+          ],
+          "premises": [
+            "Der Betroffene ist der Ersteher des konkret bezeichneten Zuschlags. Geprüft wird die gesetzliche Erhaltung schon bestehender Rechte. Das Entstehen, der Umfang und die Durchsetzbarkeit bestimmter Forderungen werden gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1238.2.2.same-effects-without-payment-and-timely-exercise-of-forfeiture",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Unterbleibt die sofortige Entrichtung des Kaufpreises, so gilt das Gleiche, wenn nicht vor dem Schluss des Versteigerungstermins von dem Vorbehalt der Rechtsverwirkung Gebrauch gemacht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.purchasePriceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.nonpaymentWithoutTimelyInvocationTriggersReceiptAtClose",
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.aFutureClosureCannotSupplyAnEarlierFindingOfTimelyInvocation"
+          ],
+          "caseIds": [
+            "OC-1238-NO-PAYMENT-AND-NO-TIMELY-INVOCATION",
+            "OC-1238-INVOCATION-IN-TIME",
+            "OC-1238-INVOCATION-AFTER-CLOSE",
+            "OC-1238-SAME-TIMESTAMP-WITHOUT-PROVEN-ORDER",
+            "OC-1238-SAME-TIMESTAMP-WITH-PROVEN-ORDER",
+            "OC-1238-INCOMPLETE-INVOCATION-LEDGER",
+            "OC-1238-FUTURE-CLOSING-IS-NOT-A-TIME-PROOF",
+            "OC-1238-RUNNING-AUCTION-INDEPENDENTLY-WITNESSED",
+            "OC-1238-PRICE-ACTUALLY-PAID"
+          ],
+          "premises": [
+            "Das Unterbleiben der sofortigen vollständigen Zahlung ist eine rechtlich festgestellte Tatsache. Für jedes einschlägige Erklärungsereignis werden Ausübung und seine Reihenfolge zwischen Zuschlag und Terminende geprüft. Eine unvollständige Akte bleibt offen. Gleiche Zeitmarken verlangen einen eigenständigen Beleg zur konkreten Reihenfolge. Ein aus der historischen Bewertung noch zukünftiger Schluss belegt die Reihenfolge nicht. Die Ausübung während des laufenden Termins kann stattdessen durch eine bei dieser Erklärung dokumentierte Beobachtung festgestellt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1239",
+      "xmlDocumentId": "BJNR001950896BJNE127803125",
+      "sha256": "8019692adc56def57fd18509c69dd5e9461c9400cac615c35dba898ef634e5b8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1239.1.1.pledgee-may-bid",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pfandgläubiger und der Eigentümer können bei der Versteigerung mitbieten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.bidRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.ownershipAndThirdPartyDebtControlBidRejection"
+          ],
+          "caseIds": [
+            "OC-1239-PLEDGEE-BIDS"
+          ],
+          "premises": [
+            "Die konkrete Bieteridentität und die Pfandgläubigerstellung bei Gebotsabgabe sind an diese Versteigerung gebunden."
+          ]
+        },
+        {
+          "id": "bgb.1239.1.1.owner-may-bid",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pfandgläubiger und der Eigentümer können bei der Versteigerung mitbieten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.bidRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.ownershipAndThirdPartyDebtControlBidRejection"
+          ],
+          "caseIds": [
+            "OC-1239-OWNER-BIDS-WITHOUT-FUNDS",
+            "OC-1239-OWNER-BIDS-WITH-AVAILABLE-FUNDS"
+          ],
+          "premises": [
+            "Maßgeblich ist die Eigentümerstellung bei diesem Gebot. Die Befugnis zum Mitbieten und der besondere Zurückweisungsgrund bleiben getrennte Befunde."
+          ]
+        },
+        {
+          "id": "bgb.1239.1.2.purchase-price-deemed-received-when-pledgee-wins",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Erhält der Pfandgläubiger den Zuschlag, so ist der Kaufpreis als von ihm empfangen anzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.purchasePriceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.awardToPledgeeAndOtherReceiptGroundsReferToOnePurchasePrice"
+          ],
+          "caseIds": [
+            "OC-1239-PLEDGEE-GETS-AWARD",
+            "OC-1239-TWO-GROUNDS-FOR-SAME-PRICE"
+          ],
+          "premises": [
+            "Der Pfandgläubiger erhält in dieser Versteigerung selbst den Zuschlag. Die Empfangsfiktion und andere Empfangsgründe betreffen ein und denselben Betrag, soweit sie sich auf denselben Kaufvorgang beziehen."
+          ]
+        },
+        {
+          "id": "bgb.1239.2.1.owner-bid-may-be-rejected-without-available-amount",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gebot des Eigentümers darf zurückgewiesen werden, wenn nicht der Betrag mit dem Gebot zur Verfügung gestellt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.bidRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.ownershipAndThirdPartyDebtControlBidRejection"
+          ],
+          "caseIds": [
+            "OC-1239-OWNER-BIDS-WITHOUT-FUNDS",
+            "OC-1239-OWNER-BIDS-WITH-AVAILABLE-FUNDS",
+            "OC-1239-OWNER-BID-FUNDS-ARE-LATE",
+            "OC-1239-FUNDING-UNKNOWN"
+          ],
+          "premises": [
+            "Bereitstellung in voller Höhe muss genau diesem Gebot zugutekommen und bei der Abgabe wirksam vorliegen. Die Zurückweisungsbefugnis ist von der tatsächlichen Ausübung und der daraus möglicherweise folgenden Rechtslage verschieden."
+          ]
+        },
+        {
+          "id": "bgb.1239.2.2.same-for-debtor-bid-where-someone-elses-thing-is-pledged",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt von dem Gebot des Schuldners, wenn das Pfand für eine fremde Schuld haftet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.bidRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.ownershipAndThirdPartyDebtControlBidRejection"
+          ],
+          "caseIds": [
+            "OC-1239-PERSONAL-DEBTOR-BIDS-ON-THIRD-PARTY-PLEDGE",
+            "OC-1239-THING-DOES-NOT-SECURE-ANOTHERS-DEBT"
+          ],
+          "premises": [
+            "Persönliche Schuld des konkreten Bieters, Haftung der Sache für eine aus Sicht des Eigentümers fremde Schuld und fehlende Verfügbarkeit der Gebotssumme sind getrennt belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1240",
+      "xmlDocumentId": "BJNR001950896BJNE127902377",
+      "sha256": "2f2787db3f8ed78621328fe6e94dc74b0c0f6b18809ea3cd11f35974d23a0ec3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1240.1.1.gold-or-silver-must-not-be-awarded-below-metal-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gold- und Silbersachen dürfen nicht unter dem Gold- oder Silberwert zugeschlagen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.awardFloorRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.goldAndSilverAwardFloorUsesTheRelevantValuation"
+          ],
+          "caseIds": [
+            "OC-1240-GOLD-AWARD-EXACTLY-AT-METAL-VALUE",
+            "OC-1240-SILVER-AWARD-BELOW-METAL-VALUE",
+            "OC-1240-METAL-CURRENCY-COMPARISON-OPEN"
+          ],
+          "premises": [
+            "Rechtliche Qualifikation als Gold- oder Silbersache und Metallwert am für den konkreten Zuschlag rechtlich maßgeblichen Zeitpunkt sind gesonderte Bewertungsprämissen. Der zahlenmäßige Vergleich setzt dieselbe Währungseinheit voraus."
+          ]
+        },
+        {
+          "id": "bgb.1240.2.1.free-hand-sale-if-no-sufficient-bid",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein genügendes Gebot nicht abgegeben, so kann der Verkauf",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.freeHandAfterAuctionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.freeHandMetalSaleRequiresFailedAuctionQualifiedSellerAndCurrentPriceFloor"
+          ],
+          "caseIds": [
+            "OC-1240-FREE-HAND-AFTER-INSUFFICIENT-AUCTION",
+            "OC-1240-SUFFICIENT-BID-IN-INCOMPLETE-RECORD",
+            "OC-1240-INCOMPLETE-RECORD-ONLY-LOW-BID",
+            "OC-1240-DUPLICATE-EFFECTIVENESS-OF-SAME-BID"
+          ],
+          "premises": [
+            "Die konkrete Versteigerung ist nachweislich abgeschlossen. Entscheidend ist mindestens ein rechtlich zählendes, am maßgeblichen Metallwert gemessen genügendes Gebot. Eine teilweise Gebotsliste beweist keine Abwesenheit. Mehrfachbelege zu derselben Gebots-ID erfordern Abgleich."
+          ]
+        },
+        {
+          "id": "bgb.1240.2.1.free-hand-seller-authorized-for-public-auction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch eine zur öffentlichen Versteigerung befugte Person aus freier Hand",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.freeHandAfterAuctionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.freeHandMetalSaleRequiresFailedAuctionQualifiedSellerAndCurrentPriceFloor"
+          ],
+          "caseIds": [
+            "OC-1240-FREE-HAND-AFTER-INSUFFICIENT-AUCTION",
+            "OC-1240-FREE-HAND-SELLER-LACKS-PUBLIC-AUCTION-AUTHORITY"
+          ],
+          "premises": [
+            "Die konkrete Person, die den freihändigen Verkauf durchführen soll, ist zur öffentlichen Versteigerung befugt. Die personelle Berechtigung ist eigenständig belegt."
+          ]
+        },
+        {
+          "id": "bgb.1240.2.1.free-hand-price-at-least-gold-or-silver-value",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zu einem den Gold- oder Silberwert erreichenden Preis erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.freeHandAfterAuctionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.freeHandMetalSaleRequiresFailedAuctionQualifiedSellerAndCurrentPriceFloor"
+          ],
+          "caseIds": [
+            "OC-1240-FREE-HAND-AFTER-INSUFFICIENT-AUCTION",
+            "OC-1240-OLD-FLOOR-IS-LOWER-THAN-FREE-HAND-FLOOR"
+          ],
+          "premises": [
+            "Für den geplanten freihändigen Verkauf wird der Metallwert erneut als Beleg für genau diesen Zeitpunkt benötigt. Die frühere Versteigerung muss dieselbe Pfandsicherheit und gesicherte Forderung betreffen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1241",
+      "xmlDocumentId": "BJNR001950896BJNE128002377",
+      "sha256": "388b41a6a2eb6dc69ebeed47237f20cf1cdf5fdef9dadfc63a3ad855a900ef9c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1241.1.pledgee-must-notify-owner-promptly-of-sale",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pfandgläubiger hat den Eigentümer von dem Verkauf des Pfandes und dem Ergebnis unverzüglich zu benachrichtigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.postSaleNoticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.noticeOfSaleAndResultRequiresItsOwnContentAndOwnerEvidence"
+          ],
+          "caseIds": [
+            "OC-1241-OWNER-PROMPTLY-TOLD-SALE-AND-RESULT",
+            "OC-1241-OWNERSHIP-UNRESOLVED",
+            "OC-1241-PROMPTNESS-UNRESOLVED"
+          ],
+          "premises": [
+            "Pfandverkauf und rechtlich maßgebliche Eigentümerstellung sind gesondert festgestellt. Rechtlich unverzügliche Mitteilung durch den Pfandgläubiger oder seinen wirksamen Vertreter wird für diesen Einzelfall geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1241.1.owner-must-be-notified-of-sale-result",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und dem Ergebnis unverzüglich zu benachrichtigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.postSaleNoticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.noticeOfSaleAndResultRequiresItsOwnContentAndOwnerEvidence"
+          ],
+          "caseIds": [
+            "OC-1241-OWNER-PROMPTLY-TOLD-SALE-AND-RESULT",
+            "OC-1241-RESULT-OMITTED-FROM-RECEIVED-MESSAGE"
+          ],
+          "premises": [
+            "Angabe des tatsächlichen Ergebnisses dieses Verkaufs ist unabhängig von Zugang und Mitteilung des Verkaufs selbst zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.1241.1.impracticable-owner-notice-may-be-omitted",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht die Benachrichtigung untunlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.postSaleNoticeRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OrdinaryPledgeSaleCompletion.noticeOfSaleAndResultRequiresItsOwnContentAndOwnerEvidence"
+          ],
+          "caseIds": [
+            "OC-1241-IMPRACTICABLE-PERSONAL-NOTICE"
+          ],
+          "premises": [
+            "Die Ausnahme setzt konkrete rechtlich beurteilte Untunlichkeit dieser Benachrichtigung voraus. Das Fehlen eines Benachrichtigungsbelegs genügt dafür allein nicht."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlussnormen werden zum für die konkrete Veräußerung einschlägigen Normenstand herangezogen. Historisches Übergangsrecht wird hier nicht entschieden.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "1221",
+          "xmlDocumentId": "BJNR001950896BJNE126003360",
+          "sha256": "15cf70a86067e61bd1a9d91dafd4037e1317317eeb85ffc0403acb265f511eb8",
+          "pinpoint": "Gesonderte freihändige Veräußerung bei laufendem Börsen- oder Marktpreis. Die Berechtigung einer Person nach § 1221 ersetzt nicht die in § 1240 Absatz 2 verlangte Befugnis zur öffentlichen Versteigerung.",
+          "usedBy": [
+            "bgb.1240.2.1.free-hand-sale-if-no-sufficient-bid",
+            "bgb.1240.2.1.free-hand-seller-authorized-for-public-auction",
+            "bgb.1240.2.1.free-hand-price-at-least-gold-or-silver-value"
+          ]
+        },
+        {
+          "paragraph": "1233",
+          "xmlDocumentId": "BJNR001950896BJNE127202377",
+          "sha256": "2c00e2229c6f6791be6cb25ab286e8b7c38c5c99eadec247c63c5f4d97375108",
+          "pinpoint": "Absätze 1 und 2. Das gewöhnliche Verkaufsverfahren ist vom Titelweg zu unterscheiden.",
+          "usedBy": [
+            "bgb.1238.1.1.sale-must-provide-for-immediate-purchase-price-payment",
+            "bgb.1240.1.1.gold-or-silver-must-not-be-awarded-below-metal-value"
+          ]
+        },
+        {
+          "paragraph": "1235",
+          "xmlDocumentId": "BJNR001950896BJNE127402377",
+          "sha256": "a4c297d79164ef59c1c53fff2509f0808ab64371b830309fa52b00d74e3b0d70",
+          "pinpoint": "Absatz 1 regelt die öffentliche Versteigerung als gewöhnliche Verkaufsform. Absatz 2 enthält den gesonderten Marktpreis-Verkaufsweg.",
+          "usedBy": [
+            "bgb.1239.1.1.pledgee-may-bid",
+            "bgb.1239.1.1.owner-may-bid",
+            "bgb.1240.2.1.free-hand-sale-if-no-sufficient-bid"
+          ]
+        },
+        {
+          "paragraph": "1242",
+          "xmlDocumentId": "BJNR001950896BJNE128102377",
+          "sha256": "d5bb2a83b4497f0dcd1a542cfa5b806c21580f6c28965b09055066b5e21e51ef",
+          "pinpoint": "Gesonderte Rechte des Erstehers und Erlöschen belastender Rechte bei rechtmäßiger Veräußerung. Das gilt nach den eigenen Voraussetzungen auch beim Zuschlag an den Pfandgläubiger.",
+          "usedBy": [
+            "bgb.1238.2.1.existing-claims-against-successful-bidder-unaffected",
+            "bgb.1239.1.2.purchase-price-deemed-received-when-pledgee-wins",
+            "bgb.1240.1.1.gold-or-silver-must-not-be-awarded-below-metal-value"
+          ]
+        },
+        {
+          "paragraph": "1243",
+          "xmlDocumentId": "BJNR001950896BJNE128202377",
+          "sha256": "f3f5336e81327c9cc3215fe42a95a16fc6ecb0d92db06c017def8f0bd9ad81d1",
+          "pinpoint": "Absatz 1 nennt § 1240 für die Rechtmäßigkeit der Veräußerung. Absatz 2 verlangt für Schadenersatz bei anderen Verfahrensverstößen Verschulden.",
+          "usedBy": [
+            "bgb.1240.1.1.gold-or-silver-must-not-be-awarded-below-metal-value",
+            "bgb.1238.1.1.sale-must-provide-for-immediate-purchase-price-payment",
+            "bgb.1241.1.pledgee-must-notify-owner-promptly-of-sale"
+          ]
+        },
+        {
+          "paragraph": "1245",
+          "xmlDocumentId": "BJNR001950896BJNE128402377",
+          "sha256": "f5431f0af24a687a4a337535e860a86383b2349523437bf7ad1baa904dbff483",
+          "pinpoint": "Abweichende Vereinbarung mit eigenen Voraussetzungen und Verzichtsgrenzen. Der Bezug zu §§ 1234 bis 1240 wird im gesonderten Verfahrenspaket geprüft.",
+          "usedBy": [
+            "bgb.1238.1.1.sale-must-provide-for-immediate-purchase-price-payment",
+            "bgb.1240.1.1.gold-or-silver-must-not-be-awarded-below-metal-value",
+            "bgb.1240.2.1.free-hand-sale-if-no-sufficient-bid"
+          ]
+        },
+        {
+          "paragraph": "1247",
+          "xmlDocumentId": "BJNR001950896BJNE128602377",
+          "sha256": "402b307381bd77bd12c1d858d43fc4f0714c6c9a4bfff85e714a6249ac074b64",
+          "pinpoint": "Berichtigung der Forderung nur soweit der Erlös dem Pfandgläubiger zur Befriedigung gebührt. Verbleibender Erlös tritt an die Stelle des Pfandes.",
+          "usedBy": [
+            "bgb.1238.2.1.purchase-price-deemed-received-if-terms-omitted",
+            "bgb.1238.2.2.same-effects-without-payment-and-timely-exercise-of-forfeiture",
+            "bgb.1239.1.2.purchase-price-deemed-received-when-pledgee-wins"
+          ]
+        },
+        {
+          "paragraph": "1248",
+          "xmlDocumentId": "BJNR001950896BJNE128702377",
+          "sha256": "e54f2927a9aafc355079af181fcbab49a9e4a13fa651da420a9086177ea4daf5",
+          "pinpoint": "Begrenzte Eigentümerfiktion des Verpfänders zugunsten des Pfandgläubigers beim Verkauf und gesetzliche Ausnahme bei Kenntnis. Die Frage ihrer Anwendung im konkreten Zusammenhang bleibt gesondert.",
+          "usedBy": [
+            "bgb.1239.1.1.owner-may-bid",
+            "bgb.1239.2.1.owner-bid-may-be-rejected-without-available-amount",
+            "bgb.1241.1.pledgee-must-notify-owner-promptly-of-sale"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,573 @@
+{
+  "schemaVersion": 1,
+  "id": "overdraft-counselling",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.OverdraftCounselling",
+  "limits": [
+    "Eine tatsächliche eingeräumte Überziehungsmöglichkeit mit einschlägigem Vertrag und konkretem Höchstbetrag wird über § 504 gebunden. Der rechtliche Beginn, die Mittelungsperiode und der rechtlich einschlägige vierteljährliche Abschluss sind bezeugte Eingaben.",
+    "Tatsachen zum konkreten Angebot, zum tatsächlich üblichen Kommunikationsweg, zur Annahme und zur Art des Gesprächs werden getrennt geprüft. Die rechtliche Einordnung von Diensten verweist auf das nachgewiesene SchuBerDG.",
+    "Die entsprechende Anwendung auf eine regelmäßig geduldete Überziehung verwendet die zweifelsfrei bezeugte §-505-Zuordnung sowie die beurteilte entsprechende Auslösekonstellation. Sie übernimmt keinen Zahlenvergleich mit einer erfundenen eingeräumten Grenze und führt nur Abs. 3 Satz 1 weiter.",
+    "Erneute Voraussetzungen, Eignung und niedrigere Kosten eines Finanzprodukts, wirksame Zuordnung einer Erklärung gegen weitere Angebote sowie rechtlich ausreichende Gesprächs- und Angebotsdokumentation werden als Fallprämissen geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "504a",
+      "xmlDocumentId": "BJNR001950896BJNE274801360",
+      "sha256": "531f206b5518a0b449d600fe50e3fc1f92191eda230c7b9c4d90bd3cb65d9220",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ununterbrochen über einen Zeitraum von sechs Monaten und durchschnittlich in Höhe eines Betrags in Anspruch genommen hat, der 75 Prozent des vereinbarten Höchstbetrags übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.UseWindow.sixMonthsLastDay",
+            "GermanLegalLean.BGB.OverdraftCounselling.UseWindow.duration",
+            "GermanLegalLean.BGB.OverdraftCounselling.UseWindow.aboveThreshold",
+            "GermanLegalLean.BGB.OverdraftCounselling.UseWindow.threshold",
+            "GermanLegalLean.BGB.OverdraftCounselling.TriggerRecord.scope",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.offerConditions",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.initialOfferDuty",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.strictAverageAndContinuousSixMonthsAreNecessary"
+          ],
+          "caseIds": [
+            "overc-six-months-above",
+            "overc-exact-seventy-five",
+            "overc-usage-interrupted",
+            "overc-shorter-than-six-months",
+            "overc-sixth-month-boundary-open",
+            "overc-average-coverage-open"
+          ],
+          "premises": [
+            "Die Sechsmonatsgrenze wird kalenderbezogen aus dem rechtlich zugeordneten Nutzungsbeginn berechnet. Ununterbrochene tatsächliche Inanspruchnahme und ein gerade für die maßgeblichen sechs Monate rechtlich zugeordneter Durchschnitt sind getrennte Belege.",
+            "Die Quotientenprüfung verlangt strikt mehr als 75 Prozent des bezifferten einschlägigen Vertragslimits. Für eine nach § 505 rechtlich eingeordnete regelmäßig geduldete Überziehung verwendet die entsprechende Anwendung einen eigenen getypten Auslöser."
+          ]
+        },
+        {
+          "id": "bgb.504a.1.2.quarterly-statement-measurement-time",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist der maßgebliche Zeitpunkt für das Vorliegen der Voraussetzungen nach Satz 1 der jeweilige Rechnungsabschluss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.AssessmentTiming.availableAt",
+            "GermanLegalLean.BGB.OverdraftCounselling.TriggerRecord.scope",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.onlyTheActualQuarterCloseIsRelevantWhenRequired"
+          ],
+          "caseIds": [
+            "overc-quarterly-closing",
+            "overc-under-quarterly-before-or-after-close"
+          ],
+          "premises": [
+            "Die quartalsweise Abrechnung und der wirkliche zugehörige Rechnungsabschluss sind bezeugt. Der Nutzungszeitpunkt wird mit diesem konkreten Rechnungsschluss verglichen."
+          ]
+        },
+        {
+          "id": "bgb.504a.1.3.text-form-and-usual-channel",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "in Textform auf dem Kommunikationsweg zu unterbreiten, der für den Kontakt mit dem Darlehensnehmer üblicherweise genutzt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.AdviceOffer.occurred",
+            "GermanLegalLean.BGB.OverdraftCounselling.AdviceOffer.formSatisfied",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.offerFormSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.offerFormAndRecordAreIndependentlyVerified"
+          ],
+          "caseIds": [
+            "overc-six-months-above",
+            "overc-usual-contact-missing"
+          ],
+          "premises": [
+            "Das tatsächlich zugeordnete Angebot wird mit der bestehenden Textformsemantik des § 126b geprüft. Der genau bezeichnete übliche Kommunikationsweg wird getrennt rechtlich bezeugt."
+          ]
+        },
+        {
+          "id": "bgb.504a.1.4.document-the-offer",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Das Beratungsangebot ist zu dokumentieren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.AdviceOffer.recordSatisfied",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.offerDocumented"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.offerFormAndRecordAreIndependentlyVerified"
+          ],
+          "caseIds": [
+            "overc-six-months-above",
+            "overc-offer-not-documented"
+          ],
+          "premises": [
+            "Die Dokumentation ist eigener Beleg zu genau diesem rechtlich zugeordneten tatsächlich unterbreiteten Angebot."
+          ]
+        },
+        {
+          "id": "bgb.504a.2.1.counselling-on-acceptance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist eine Beratung zu möglichen kostengünstigen Alternativen zur Inanspruchnahme der Überziehungsmöglichkeit und zu möglichen Konsequenzen einer weiteren Überziehung des laufenden Kontos durchzuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Response.acceptance",
+            "GermanLegalLean.BGB.OverdraftCounselling.Conversation.scope",
+            "GermanLegalLean.BGB.OverdraftCounselling.Conversation.contentSatisfied",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.counsellingDuty",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.counsellingProvided"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.acceptedOfferRequiresPersonalCounsellingAndDebtServicePointer"
+          ],
+          "caseIds": [
+            "overc-personal-remote",
+            "overc-explicit-decline",
+            "overc-acceptance-open",
+            "overc-async-only"
+          ],
+          "premises": [
+            "Tatsächliche Annahme gehört zum konkret zugegangenen Beratungsangebot. Beratung und Erfüllung der Beratungsinhalte sind eigene Tatsachen. Alternativen und Folgen beziehen sich auf das konkrete Konto."
+          ]
+        },
+        {
+          "id": "bgb.504a.2.1.point-to-statutory-debt-counselling",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf die Schuldnerberatungsdienste nach dem Gesetz über den Zugang zu Schuldnerberatungsdiensten für Verbraucher hinzuweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingPointer.guard",
+            "GermanLegalLean.BGB.OverdraftCounselling.Conversation.contentSatisfied",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.counsellingProvided",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.acceptedOfferRequiresPersonalCounsellingAndDebtServicePointer"
+          ],
+          "caseIds": [
+            "overc-personal-remote",
+            "overc-debt-services-missing",
+            "overc-lender-as-debt-service"
+          ],
+          "premises": [
+            "Der Hinweis betrifft Dienste im Sinne von §§ 1 und 2 SchuBerDG. Die rechtliche Einordnung einer konkret genannten Stelle wird übernommen. Die Ausschlüsse des § 2 Abs. 3 werden bei der Prüfung des bezeichneten Betreibertyps berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.504a.2.2.personal-conversation",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Beratung hat in Form eines persönlichen Gesprächs zu erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.ConversationMethod.personal",
+            "GermanLegalLean.BGB.OverdraftCounselling.Conversation.scope",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.counsellingProvided"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.acceptedOfferRequiresPersonalCounsellingAndDebtServicePointer"
+          ],
+          "caseIds": [
+            "overc-personal-remote",
+            "overc-async-only"
+          ],
+          "premises": [
+            "Die Akte bezeugt ein persönliches interaktives Gespräch. Ein bloßer asynchroner Schriftwechsel erfüllt diese Voraussetzung nicht."
+          ]
+        },
+        {
+          "id": "bgb.504a.2.3.remote-communication-allowed",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für dieses können auch Fernkommunikationsmittel genutzt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.ConversationMethod.personal",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.acceptedOfferRequiresPersonalCounsellingAndDebtServicePointer"
+          ],
+          "caseIds": [
+            "overc-personal-remote",
+            "overc-async-only"
+          ],
+          "premises": [
+            "Das konkret eingesetzte Fernkommunikationsmittel vermittelt tatsächlich ein persönliches Beratungsgespräch."
+          ]
+        },
+        {
+          "id": "bgb.504a.2.4.record-place-and-time",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der Ort und die Zeit des Beratungsgesprächs sind zu dokumentieren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Conversation.recorded",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.conversationOccurred",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.acceptedOfferRequiresPersonalCounsellingAndDebtServicePointer"
+          ],
+          "caseIds": [
+            "overc-personal-remote",
+            "overc-place-record-missing"
+          ],
+          "premises": [
+            "Ort und Zeit des genau zugeordneten tatsächlich geführten Gesprächs sind separat bezeugt dokumentiert. Die Form der gesetzlich ausreichenden Ortsangabe im Fernfall bleibt eine konkrete Rechtsprämisse."
+          ]
+        },
+        {
+          "id": "bgb.504a.3.1.repeat-upon-renewed-conditions",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wird ein Vertrag über ein geeignetes kostengünstigeres Finanzprodukt nicht geschlossen, hat der Darlehensgeber das Beratungsangebot bei erneutem Vorliegen der Voraussetzungen nach Absatz 1 zu wiederholen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.EarlierOffer.earlier",
+            "GermanLegalLean.BGB.OverdraftCounselling.AlternativeProduct.check",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.offerConditions",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.repeatDuty",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.repetitionAndExpressOptOutAreSeparateAndLimitedByScope"
+          ],
+          "caseIds": [
+            "overc-renewed-without-product",
+            "overc-renewed-with-no-acceptance",
+            "overc-renewed-product-open",
+            "overc-tolerated-overrun-repeat"
+          ],
+          "premises": [
+            "Früheres gehörig zugeordnetes Angebot und erneut vorliegende Voraussetzungen werden zeitlich getrennt erfasst. Festgestellte Nichtannahme oder feststehender fehlender Produktabschluss sind alternative Voraussetzungen. Bloße Lücken liefern keine negative Feststellung.",
+            "Die erneute Erfüllung im konkreten Zeitraum und die Eignung eines günstigeren Finanzprodukts bleiben bezeugte Rechts- und Tatsachenfragen."
+          ]
+        },
+        {
+          "id": "bgb.504a.3.2.express-opt-out",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn der Darlehensnehmer ausdrücklich erklärt, keine weiteren entsprechenden Beratungsangebote erhalten zu wollen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OverdraftCounselling.OptOut.check",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.dismissedByOptOut",
+            "GermanLegalLean.BGB.OverdraftCounselling.CounsellingFacts.repeatDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OverdraftCounselling.Examples.repetitionAndExpressOptOutAreSeparateAndLimitedByScope"
+          ],
+          "caseIds": [
+            "overc-express-opt-out",
+            "overc-opt-out-too-late",
+            "overc-tolerated-overrun-repeat"
+          ],
+          "premises": [
+            "Bezug und aktuell fortgeltende ausdrückliche Erklärung des Darlehensnehmers werden getrennt von Ablehnung des konkreten Angebots festgestellt. Die §-505-Entsprechungsroute enthält Abs. 3 Satz 1."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Bezogen wird der gepinnte Anwendungsbereich mit tatsächlich bezeugter Konten- und Ereigniszeit.",
+      "promulgationEvidence": "BGB-Hauptquellenmanifest und Änderung der Bezeichnung der Schuldnerberatungsdienste in BGBl. 2026 I Nr. 139.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Textform des bezeugten konkreten Beratungsangebots.",
+          "usedBy": [
+            "bgb.504a.1.3.text-form-and-usual-channel"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Beginn des rechtlich eingeordneten sechsmonatigen Zeitraums.",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Berechnung des sechsmonatigen Kalenderrandes.",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Anwendbares Verbraucherdarlehensrecht mit gesonderten Ausnahmen.",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent"
+          ]
+        },
+        {
+          "paragraph": "504",
+          "xmlDocumentId": "BJNR001950896BJNE265404360",
+          "sha256": "4b78476e2897124c2da3c593d3dbd2b5c33a4bc451d3442e37747baeffc33ead",
+          "pinpoint": "Abs. 1. Konkrete eingeräumte Überziehungsmöglichkeit als eigener Rechtsbezug.",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Abs. 2 Satz 2. Entsprechender Auslöser durch regelmäßige geduldete Überziehung und ausdrücklicher Verweis auf Abs. 3 Satz 1.",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent",
+            "bgb.504a.3.1.repeat-upon-renewed-conditions",
+            "bgb.504a.3.2.express-opt-out"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gii-schuberdg-direkt-20261209",
+      "statute": "SchuBerDG",
+      "path": "sources/originals/gii-schuberdg-direkt-20261209/schuberdg.zip",
+      "url": "https://www.gesetze-im-internet.de/schuberdg/xml.zip",
+      "retrievedAt": "2026-12-09T19:02:25Z",
+      "sha256": "547ed6d1c0935f8bbcd75ff6c42122ca57d5ac8bbfb18bab506e68f272ca13f0",
+      "xmlMember": "BJNR1250A0026.xml",
+      "xmlSha256": "9fbe5b3b8419e46e0c315641d9593155714216612236a58e9fd62ed15b8fa235",
+      "documentId": "BJNR1250A0026",
+      "providerBuildDate": "20261119215523",
+      "providerStand": [],
+      "retrievalEvidence": "Gesetze im Internet, amtlicher Anbieter einer nichtamtlichen konsolidierten Fassung. Der XML-Header enthält kein Standangabe-Feld, aber Ausfertigungsdatum und Verkündungsfundstelle in den Metadaten.",
+      "status": "external-premise",
+      "temporalApplicability": "§§ 1 und 2 ab 20. November 2026 gemäß § 6 Satz 1 SchuBerDG. Der Normbezug gilt für den geprüften BGB-Verweis.",
+      "promulgationEvidence": "Gesetz vom 12. Oktober 2026, verkündet am 15. Oktober 2026, BGBl. 2026 I Nr. 293.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR1250A0026BJNE000201000",
+          "sha256": "f7d2a8f7c50a436124e2d2a3fb4d1cab28b329f8d4f861f8f62451427a03310d",
+          "pinpoint": "Abs. 1 in Verbindung mit § 3 Überschuldungsstatistikgesetz und Abs. 2 zum Landesrecht. Zugangsperspektive und Status der Beratungsstellen.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR1250A0026BJNE000300000",
+          "sha256": "f91d523346e91fd72631164f29a4bb48b9b6957a9eb6839772abe37bdaa7fcdd",
+          "pinpoint": "Abs. 1 bis 3. Unabhängigkeit, individueller Bezug und Ausschluss der Beratung durch Kreditgeber, -vermittler, -käufer und -dienstleister.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling"
+          ]
+        },
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR1250A0026BJNE000700000",
+          "sha256": "c3c939a923f31572590788edf7b646ed32e1cf50f2c0bc9194cf449cf153cc98",
+          "pinpoint": "Satz 1. Inkrafttreten der prüfungsrelevanten §§ 1 und 2 am 20. November 2026.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Geprüfter archivierter EGBGB-Fassungsbezug mit dem Übergang des Art. 229 § 71 am 20. November 2026.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 Satz 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "den Zeitpunkt des Abschlusses des Vertrags abzustellen, mit dem der Darlehensgeber dem Darlehensnehmer das Recht einräumt, sein laufendes Konto in bestimmter Höhe zu überziehen",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent",
+            "bgb.504a.2.1.point-to-statutory-debt-counselling",
+            "bgb.504a.3.1.repeat-upon-renewed-conditions"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "sowie die §§ 496, 504, 504a und 505 Absatz 1 und 2 des Bürgerlichen Gesetzbuchs in ihrer ab dem 20. November 2026 geltenden Fassung anzuwenden",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent",
+            "bgb.504a.2.1.point-to-statutory-debt-counselling",
+            "bgb.504a.3.1.repeat-upon-renewed-conditions"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "temporalApplicability": "Art. 1 Nr. 23 ändert § 504a Abs. 2 Satz 1. Art. 1 Nr. 24 nennt die entsprechende Anwendung in § 505. Inkrafttreten nach Art. 16 Abs. 1 am 20. November 2026.",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 23, Änderung des § 504a Abs. 2 Satz 1.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling"
+          ],
+          "excerpts": [
+            "In § 504a Absatz 2 Satz 1 wird die Angabe „gegebenenfalls auf geeignete Beratungseinrichtungen“ durch die"
+          ]
+        },
+        {
+          "pdfPages": [
+            7
+          ],
+          "pinpoint": "Art. 1 Nr. 24, neuer § 505 Abs. 2 Satz 2.",
+          "usedBy": [
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent",
+            "bgb.504a.3.1.repeat-upon-renewed-conditions",
+            "bgb.504a.3.2.express-opt-out"
+          ],
+          "excerpts": [
+            "gilt § 504a Absatz 1, 2 und Absatz 3 Satz 1 entsprechend."
+          ]
+        },
+        {
+          "pdfPages": [
+            37
+          ],
+          "pinpoint": "Art. 16 Abs. 1. Inkrafttreten.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling",
+            "bgb.504a.1.1.offer-after-six-months-above-seventy-five-percent",
+            "bgb.504a.3.1.repeat-upon-renewed-conditions"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgbl-2026-i-293",
+      "type": "promulgation",
+      "path": "sources/originals/bgbl-2026-i-293/regelungstext.pdf",
+      "title": "Gesetz über den Zugang zu Schuldnerberatungsdiensten für Verbraucher (Schuldnerberatungsdienstegesetz – SchuBerDG)",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/293/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T19:05:52Z",
+      "sha256": "ab60a3e09a2fdbccb762dbf34b1ea3959b15cfe336fefa8007da4fd77bda9e4d",
+      "issuedAt": "2026-10-12",
+      "promulgatedAt": "2026-10-15",
+      "citation": "BGBl. 2026 I Nr. 293",
+      "temporalApplicability": "§§ 1 und 2 treten nach § 6 Satz 1 am 20. November 2026 in Kraft.",
+      "textPath": "sources/extracts/bgbl-2026-i-293.txt",
+      "textSha256": "51d3125150e06a8d160f7942079987091f6acef84de82bcecc793fccd79fe596",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            1
+          ],
+          "pinpoint": "§ 1 Abs. 1–2 und § 2 Abs. 1–3 SchuBerDG.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling"
+          ],
+          "excerpts": [
+            "eine unabhängige und individuelle Unterstützung von Verbrauchern.",
+            "durch einen Kreditgeber oder Kreditvermittler",
+            "durch einen Kreditkäufer oder Kreditdienstleister"
+          ]
+        },
+        {
+          "pdfPages": [
+            2
+          ],
+          "pinpoint": "§ 6 Satz 1 SchuBerDG.",
+          "usedBy": [
+            "bgb.504a.2.1.point-to-statutory-debt-counselling"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Satzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    }
+  ]
+}

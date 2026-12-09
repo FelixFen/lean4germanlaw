@@ -1,0 +1,472 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-asset-inventory",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareAssetInventory",
+  "limits": [
+    "Das Modell prüft nur das konkrete Verzeichnis über die dem Betreuer sachlich zugewiesenen Vermögenspositionen. Es bewertet keine Vermögenswerte und verlangt keine medizinischen Befunde aus unqualifizierten Tatsachen.",
+    "Der Wirksamkeitszeitpunkt der Bestellung bestimmt den Bestandserfassungsstichtag. Vollständigkeit des erfassten Vermögens, sachgerechte Dokumentation und rechtliche Zuständigkeit werden als konkrete Feststellungen eingegeben.",
+    "Die Verweisung auf Zeugenentschädigung führt eine eigene Anspruchsprüfung nach dem JVEG herbei. Ansprüche, Betrag, Verfahrensschritte und Fristen werden für diesen Anschluss nicht berechnet.",
+    "Jede Prüfung der Kenntnisgabe wählt die konkrete Fassung. Bei einer behördlichen oder notariellen Neuaufnahme sind Akte, Auftrag, Aufnahme und Eingang der identischen Fassung gesondert festzustellen. Sonderregeln über gerichtliche Aktenübermittlung und die konkrete Weise der Kenntnisgabe werden als qualifizierte Vorgänge eingegeben.",
+    "Anfangsbericht nach § 1863 BGB, besondere Aufsichtsfälle und Durchsetzung sind eigenständige Anschlussfragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "1835",
+      "xmlDocumentId": "BJNR001950896BJNE180308360",
+      "sha256": "7f932db974fc143e259c919022bb2d736bd3650202d9b11aed3fac2b57badc27",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1835.1.1.inventory-as-of-appointment-and-filing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die Verwaltung des Vermögens des Betreuten zum Aufgabenkreis des Betreuers gehört, hat er zum Zeitpunkt seiner Bestellung ein Verzeichnis über das Vermögen des Betreuten zu erstellen und dieses dem Betreuungsgericht mit der Versicherung der Richtigkeit und Vollständigkeit einzureichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InventoryRef.identified",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InventoryRef.qualifiedScope",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InventoryDuty.owed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InitialFiling.preparedAtCorrectDate",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InitialFiling.filedWithAssurance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.appointment_snapshot_filing_and_regular_cashflows_are_separate"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-CORRECT-APPOINTMENT-DATE",
+            "VERMOEGENSVERZEICHNIS-WRONG-SNAPSHOT-DATE",
+            "VERMOEGENSVERZEICHNIS-MISSING-ASSURANCE-OF-COMPLETENESS"
+          ],
+          "premises": [
+            "Wirksame Bestellung bestimmt den Bestandserfassungsstichtag. Erstellung, Einreichung, zutreffende sachlich zugewiesene Vermögensverwaltung und die beiden Versicherungen werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1835.1.2.regular-income-and-expenses",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Vermögensverzeichnis soll auch Angaben zu den regelmäßigen Einnahmen und Ausgaben des Betreuten enthalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InitialFiling.hasRegularFinances",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.InitialFiling.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.appointment_snapshot_filing_and_regular_cashflows_are_separate"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-CORRECT-APPOINTMENT-DATE",
+            "VERMOEGENSVERZEICHNIS-REGULAR-EXPENSES-OMITTED"
+          ],
+          "premises": [
+            "Regelmäßige Einnahmen und Ausgaben sind zwei beobachtbare Anforderungen der Sollregel. Ein geltendes Verzeichnis kann diese gesonderte Vorgabe verfehlen."
+          ]
+        },
+        {
+          "id": "bgb.1835.1.3.subsequently-acquired-property",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Betreuer hat das Vermögensverzeichnis um dasjenige Vermögen zu ergänzen, das der Betreute später hinzuerwirbt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Addition.owed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Addition.included",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Addition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.acquisitions_and_joint_certifications_use_exact_scope_and_known_roster"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-NEWLY-ACQUIRED-ASSET",
+            "VERMOEGENSVERZEICHNIS-ASSET-PREDATES-APPOINTMENT"
+          ],
+          "premises": [
+            "Späterer Erwerb, richtiger Erwerber, konkret verwalteter Vermögensgegenstand und gleicher Verzeichnisbezug werden zum einschlägigen Zeitpunkt getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1835.1.4.joint-inventory-for-joint-management",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Mehrere Betreuer haben das Vermögensverzeichnis gemeinsam zu erstellen, soweit sie das Vermögen gemeinsam verwalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.JointReview.holders",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.JointReview.isDutyAppointment",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.JointReview.sameInventoryRoster",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.JointReview.owed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.JointReview.contribution",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.JointReview.jointlyMade"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.acquisitions_and_joint_certifications_use_exact_scope_and_known_roster",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.joint_inventory_matches_the_exact_appointments_and_the_same_snapshot"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-JOINT-CERTIFICATIONS",
+            "VERMOEGENSVERZEICHNIS-JOINT-CERTIFICATION-MISSING",
+            "VERMOEGENSVERZEICHNIS-JOINT-ROSTER-INCOMPLETE",
+            "VERMOEGENSVERZEICHNIS-EARLIER-JOINT-COHORT-DOES-NOT-ESTABLISH-LATER-INVENTORY",
+            "VERMOEGENSVERZEICHNIS-JOINT-ROSTER-LACKS-THE-RELEVANT-APPOINTMENT",
+            "VERMOEGENSVERZEICHNIS-JOINT-CERTIFICATION-OF-ANOTHER-SNAPSHOT",
+            "VERMOEGENSVERZEICHNIS-JOINT-CERTIFICATION-OF-ANOTHER-APPOINTMENT",
+            "VERMOEGENSVERZEICHNIS-JOINT-CERTIFICATION-BEFORE-SHARED-SNAPSHOT"
+          ],
+          "premises": [
+            "Mindestens zwei verschiedene Betreuer verwalten den Bereich am konkreten Bestandsstichtag gemeinsam. Der Kreis umfasst die konkret für dieses Verzeichnis maßgebliche Bestellung. Jeder Mitwirkungsnachweis und jede Versicherung müssen derselben Verwaltung zum selben Stichtag zugeordnet sein und können frühestens an diesem Stichtag erfolgen. Eine vollständig erfüllte gemeinsame Pflicht setzt die vollständig geprüfte Liste voraus."
+          ]
+        },
+        {
+          "id": "bgb.1835.2.1.suitable-documentation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreuer hat seine Angaben im Vermögensverzeichnis in geeigneter Weise zu belegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.SupportingRecord.owed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.SupportingRecord.supplied",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.SupportingRecord.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.acquisitions_and_joint_certifications_use_exact_scope_and_known_roster"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-EVIDENCE-TO-THIS-EXACT-ENTRY",
+            "VERMOEGENSVERZEICHNIS-SUPPORTING-DOCUMENT-FOR-OTHER-ITEM"
+          ],
+          "premises": [
+            "Unterlage ist der konkreten Einzelangabe dieses Verzeichnisses zugeordnet. Eignung der konkreten Unterlage ist rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1835.3.1.assistance-in-preparing-inventory",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit es für die ordnungsgemäße Erstellung des Vermögensverzeichnisses erforderlich und mit Rücksicht auf das Vermögen des Betreuten angemessen ist, kann der Betreuer die zuständige Betreuungsbehörde, einen zuständigen Beamten, einen Notar oder einen Sachverständigen zur Erstellung des Verzeichnisses hinzuziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.HelperKind.forCreation",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.HelperReview.canEngage",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.HelperReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.expert_help_and_judicial_witness_have_distinct_grounds_and_followup"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-NECESSARY-SUITABLE-EXPERT-ASSISTANCE",
+            "VERMOEGENSVERZEICHNIS-UNREASONABLE-EXPERT-ASSISTANCE"
+          ],
+          "premises": [
+            "Gesetzlich bestimmte Kategorie, konkrete Zuständigkeit, Notwendigkeit ordnungsgemäßer Erstellung und Angemessenheit bezogen auf das Vermögen werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1835.4.1.court-selection-of-witness",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bestehen nach den Umständen des Einzelfalls konkrete Anhaltspunkte dafür, dass die Kontrolle der Richtigkeit und Vollständigkeit des Vermögensverzeichnisses durch eine dritte Person zum Schutz des Vermögens des Betreuten oder zur Vermeidung von Rechtsstreitigkeiten erforderlich ist, kann das Betreuungsgericht eine dritte Person als Zeuge bei der Erstellung des Vermögensverzeichnisses, insbesondere bei einer Inaugenscheinnahme von Vermögensgegenständen, hinzuziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.mayAppoint",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.actuallyAppointed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.expert_help_and_judicial_witness_have_distinct_grounds_and_followup"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-JUDICIALLY-APPOINTED-WITNESS-AND-REPORT",
+            "VERMOEGENSVERZEICHNIS-WITNESS-REPORT-MISSING-INSPECTION-RESULT"
+          ],
+          "premises": [
+            "Konkrete Anhaltspunkte, rechtlich eingeordneter Schutzgrund und tatsächlich für dasselbe Verzeichnis hinzugezogener Zeuge bleiben eigenständige Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1835.4.2.witness-expenses-under-jveg",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für die Erstattung der Aufwendungen der dritten Person sind die Vorschriften über die Entschädigung von Zeugen nach dem Justizvergütungs- und -entschädigungsgesetz anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.actuallyAppointed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.expenseRegime",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.expert_help_and_judicial_witness_have_distinct_grounds_and_followup"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-JUDICIALLY-APPOINTED-WITNESS-AND-REPORT"
+          ],
+          "premises": [
+            "Die besondere gesetzliche Verweisung betrifft zugeordnete Aufwendungen der gerichtlichen Zeugentätigkeit. Der konkrete Betrag, anspruchsrelevante Verfahrensfragen und Fristen bleiben nach dem gesondert belegten JVEG zu prüfen."
+          ]
+        },
+        {
+          "id": "bgb.1835.4.3.caretaker-enables-witness",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Betreuer hat der dritten Person die Wahrnehmung ihrer Aufgaben zu ermöglichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.actuallyAppointed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.enabled",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.expert_help_and_judicial_witness_have_distinct_grounds_and_followup"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-JUDICIALLY-APPOINTED-WITNESS-AND-REPORT"
+          ],
+          "premises": [
+            "Wirksam beteiligter konkreter Zeuge und tatsächlich ermöglichte Wahrnehmung des zugewiesenen Aufgabenumfangs werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.1835.4.4.witness-report-to-court",
+          "absatz": "4",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die dritte Person hat dem Betreuungsgericht über die Erstellung des Vermögensverzeichnisses und insbesondere das Ergebnis der Inaugenscheinnahme zu berichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.actuallyAppointed",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.reported",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.WitnessReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.expert_help_and_judicial_witness_have_distinct_grounds_and_followup"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-JUDICIALLY-APPOINTED-WITNESS-AND-REPORT",
+            "VERMOEGENSVERZEICHNIS-WITNESS-REPORT-MISSING-INSPECTION-RESULT"
+          ],
+          "premises": [
+            "Bericht des konkret hinzugezogenen Zeugen muss das zugeordnete Verzeichnis betreffen. Ist eine Inaugenscheinnahme erfolgt, wird das betreffende Ergebnis eigens erfasst."
+          ]
+        },
+        {
+          "id": "bgb.1835.5.1.court-orders-official-inventory-if-deficient",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das eingereichte Vermögensverzeichnis ungenügend, so kann das Betreuungsgericht anordnen, dass das Vermögensverzeichnis durch die zuständige Betreuungsbehörde oder einen Notar aufgenommen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.HelperKind.forReplacement",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.submission",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.dueToInsufficiency",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.replacementOrdered",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.replacementReceived"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.deficient_inventory_and_disclosure_exceptions_are_independent",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.replacement_notice_requires_its_own_compilation_receipt_and_notification"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-DEFICIENT-INVENTORY-AND-NOTARIAL-COMPILATION",
+            "VERMOEGENSVERZEICHNIS-WRONG-PROFESSIONAL-FOR-COURT-COMMISSION",
+            "VERMOEGENSVERZEICHNIS-DIRECT-NOTARIAL-REPLACEMENT-AND-NOTICE",
+            "VERMOEGENSVERZEICHNIS-AUTHORITY-REPLACEMENT-RECEIVED-THROUGH-RELAY",
+            "VERMOEGENSVERZEICHNIS-REPLACEMENT-WITHOUT-RECEIPT-EVIDENCE",
+            "VERMOEGENSVERZEICHNIS-REPLACEMENT-FOR-A-DIFFERENT-ORDER"
+          ],
+          "premises": [
+            "Die Feststellung der Unzulänglichkeit betrifft das bereits eingereichte konkrete Verzeichnis. Auftrag, konkret zuständige Betreuungsbehörde oder Notar, Aufnahme und der durch Dokument, Betreuungsakte und Empfangsstelle identifizierte gerichtliche Eingang werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1835.6.1.court-makes-inventory-known",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Betreuungsgericht hat das Vermögensverzeichnis dem Betreuten zur Kenntnis zu geben, es sei denn, dadurch sind erhebliche Nachteile für dessen Gesundheit zu besorgen oder er ist offensichtlich nicht in der Lage, das Vermögensverzeichnis zur Kenntnis zu nehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.submission",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.noticeSubject",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.noticeReceipt",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.receivedForNotice",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.noticeException",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.mustNotify",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.CourtNotification.notified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.deficient_inventory_and_disclosure_exceptions_are_independent",
+            "GermanLegalLean.BGB.AdultCareAssetInventory.Examples.replacement_notice_requires_its_own_compilation_receipt_and_notification"
+          ],
+          "caseIds": [
+            "VERMOEGENSVERZEICHNIS-DEFICIENT-INVENTORY-AND-NOTARIAL-COMPILATION",
+            "VERMOEGENSVERZEICHNIS-HEALTH-EXCEPTION-TO-NOTICE",
+            "VERMOEGENSVERZEICHNIS-OBVIOUS-INABILITY-TO-TAKE-NOTICE",
+            "VERMOEGENSVERZEICHNIS-NOTICE-EXCEPTION-OPEN",
+            "VERMOEGENSVERZEICHNIS-DIRECT-NOTARIAL-REPLACEMENT-AND-NOTICE",
+            "VERMOEGENSVERZEICHNIS-AUTHORITY-REPLACEMENT-RECEIVED-THROUGH-RELAY",
+            "VERMOEGENSVERZEICHNIS-REPLACEMENT-WITHOUT-RECEIPT-EVIDENCE",
+            "VERMOEGENSVERZEICHNIS-REPLACEMENT-FOR-A-DIFFERENT-ORDER",
+            "VERMOEGENSVERZEICHNIS-PREMATURE-REPLACEMENT-NOTICE",
+            "VERMOEGENSVERZEICHNIS-NOTICE-OF-ORIGINAL-ONLY",
+            "VERMOEGENSVERZEICHNIS-HEALTH-EXCEPTION-TO-REPLACEMENT-NOTICE"
+          ],
+          "premises": [
+            "Kenntnisgabe gerade an den Betreuten. Erheblicher gesundheitlicher Nachteil und offensichtliche Unfähigkeit zur Kenntnisnahme werden als alternative qualifizierte Ausnahmen getrennt geprüft. Das Modell bezieht den Wortlaut Vermögensverzeichnis auch auf die nach Absatz 5 aufgenommene und beim Gericht eingegangene Fassung. Die in der Begründung zu Absatz 6 genannte Erstellung durch den Betreuer beschreibt den Ausgangsfall. Der dokumentbezogene Eintritt der Pflicht sowie die tatsächliche, zeitlich zugeordnete Kenntnisgabe werden gesondert geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "287",
+          "xmlDocumentId": "BJNR258700008BJNE029302125",
+          "sha256": "5d1d0fbdf31e9124f52fb8cb32d4c651ce5fa509411764026cbc81d5456642ab",
+          "pinpoint": "Absätze 1 und 2 zum tatsächlichen Wirksamkeitszeitpunkt der Bestellung als Bestandsstichtag",
+          "usedBy": [
+            "bgb.1835.1.1.inventory-as-of-appointment-and-filing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jveg-gii-xml-20260506-175225",
+      "statute": "JVEG",
+      "path": "sources/originals/jveg-gii-xml-20260506-175225/jveg.zip",
+      "url": "https://www.gesetze-im-internet.de/jveg/xml.zip",
+      "retrievedAt": "2026-12-09T19:31:50.702669+00:00",
+      "retrievalEvidence": "UTC-Dateizeit beim Ende des direkten Downloads des XML-Archivs.",
+      "sha256": "e79f404cd18b3e577a4f093f4605fbe8f3149f32dc5769c97ecf86476a0e799c",
+      "xmlSha256": "ef1904479676c8f21cae79dd7a375ae9ce71b983ec4d47cb6177f2b7972e7897",
+      "xmlMember": "BJNR077600004.xml",
+      "documentId": "BJNR077600004",
+      "providerBuildDate": "20260506175225",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 13 G v. 8.12.2025 I Nr. 318"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der einzelnen Vorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung; Einzelverkündung wurde für diesen Anschluss nicht gesondert geprüft.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR077600004BJNE000203125",
+          "sha256": "d513a98780e419f1e364e7f4d2ff44abd9c74b8a71effce847cb4ecb62cf12e7",
+          "pinpoint": "Absatz 1 Satz 1 Nr. 3 zum Grundbereich der Zeugenentschädigung",
+          "usedBy": [
+            "bgb.1835.4.2.witness-expenses-under-jveg"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR077600004BJNE000303125",
+          "sha256": "6400d104c1720763e0dbd8503df658847d9675292645240c00aa497be0a478ff",
+          "pinpoint": "Absatz 1 zur gesonderten Geltendmachungsfrist",
+          "usedBy": [
+            "bgb.1835.4.2.witness-expenses-under-jveg"
+          ]
+        },
+        {
+          "paragraph": "19",
+          "xmlDocumentId": "BJNR077600004BJNE002002125",
+          "sha256": "5d738adefcac0c3a23915e334a295b3df0ca810e45a0f6fbcf520f79f1042405",
+          "pinpoint": "Absätze 1 bis 4 zu den bei Zeugen einschlägigen Entschädigungskategorien",
+          "usedBy": [
+            "bgb.1835.4.2.witness-expenses-under-jveg"
+          ]
+        },
+        {
+          "paragraph": "20",
+          "xmlDocumentId": "BJNR077600004BJNE002102125",
+          "sha256": "a714f1790b2d1f5907e133098f700e7d32bbd8c3551835c05c3206cc1fe1b259",
+          "pinpoint": "Entschädigung für Zeitversäumnis",
+          "usedBy": [
+            "bgb.1835.4.2.witness-expenses-under-jveg"
+          ]
+        },
+        {
+          "paragraph": "21",
+          "xmlDocumentId": "BJNR077600004BJNE002202125",
+          "sha256": "8784cbc53232b0b85fd31153d83447cb928c10fbd9873b95d001611635d95dab",
+          "pinpoint": "Entschädigung für Nachteile bei der Haushaltsführung",
+          "usedBy": [
+            "bgb.1835.4.2.witness-expenses-under-jveg"
+          ]
+        },
+        {
+          "paragraph": "22",
+          "xmlDocumentId": "BJNR077600004BJNE002302125",
+          "sha256": "11a833035d48e6fe3b9271b02db0779d92a7f3763a0e651c2b04032da1cc53e1",
+          "pinpoint": "Entschädigung für Verdienstausfall",
+          "usedBy": [
+            "bgb.1835.4.2.witness-expenses-under-jveg"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "264–267",
+          "context": "Zu § 1835. Vermögensumfang und Stichtag bei Wirksamkeit, getrennte Beleg- und Mitwirkungspflichten, Hilfsperson, gerichtlich hinzugezogene dritte Person und gerichtliche Folgeprüfungen.",
+          "usedBy": [
+            "bgb.1835.1.1.inventory-as-of-appointment-and-filing",
+            "bgb.1835.1.2.regular-income-and-expenses",
+            "bgb.1835.1.3.subsequently-acquired-property",
+            "bgb.1835.1.4.joint-inventory-for-joint-management",
+            "bgb.1835.2.1.suitable-documentation",
+            "bgb.1835.3.1.assistance-in-preparing-inventory",
+            "bgb.1835.4.1.court-selection-of-witness",
+            "bgb.1835.4.2.witness-expenses-under-jveg",
+            "bgb.1835.4.3.caretaker-enables-witness",
+            "bgb.1835.4.4.witness-report-to-court",
+            "bgb.1835.5.1.court-orders-official-inventory-if-deficient",
+            "bgb.1835.6.1.court-makes-inventory-known"
+          ]
+        }
+      ]
+    }
+  ]
+}

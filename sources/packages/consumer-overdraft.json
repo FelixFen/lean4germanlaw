@@ -1,0 +1,585 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-overdraft",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerOverdraft",
+  "limits": [
+    "§ 504 wird für eine konkret bezifferte und rechtlich eingeräumte Überziehungsmöglichkeit eines laufenden Kontos ausgeführt. Für die Neufassung beurteilt Art. 229 § 71 EGBGB den früheren Einräumungsvertrag. Für befristete Altverbindungen ist der frühere Rechtstext separat zu prüfen.",
+    "Monatliche Frequenz und exakte Abrechnungsperiode werden als rechtlich zugeordneter Kalenderzeitraum übernommen. Einzelangaben nach Art. 247 § 16, Zugangszeitpunkt und Datenträger der konkreten Mitteilung werden einzeln bezeugt.",
+    "Kostenpositionen und ihr Anspruchsgrund werden als rechtlich beurteilte Eingaben geführt. Der Sollzinsweg verwendet die bestehenden Unterrichtungen und Abweichungen des § 493 Abs. 3. Der Kostenweg übernimmt die entsprechende Prüfung auf die konkret erhöhte vereinbarte Position.",
+    "Kündigung oder Teilkündigung, materieller Wirksamkeitszeitpunkt, tatsächliche Inanspruchnahme und konkrete Vollstreckung werden rechtlich bezeugt. Die kalendarische Differenz zur Mitteilung wird berechnet, der rechtliche Grenztag und Ereignisse gleicher grober Uhrzeit bleiben eigene Prämissen. Die Raten sind Gegenstand des vorgeschriebenen Angebots.",
+    "§ 505 Abs. 5 ist ein separat zugeordneter Eingangsweg für entsprechende Anwendung auf die gesetzlich erfasste geduldete Überziehung eines Allgemein-Verbraucherdarlehens. § 505 Abs. 4 Satz 1 schließt den §-492-Anschluss dafür aus. Bei der eingeräumten Überziehung folgt der Datenträgerstandard aus dem anwendbaren § 492 Abs. 5 Satz 1. Bei Altverträgen ist dessen zeitliche Anwendbarkeit für die konkrete Mitteilung eigens zu bezeugen."
+  ],
+  "sections": [
+    {
+      "paragraph": "504",
+      "xmlDocumentId": "BJNR001950896BJNE265404360",
+      "sha256": "4b78476e2897124c2da3c593d3dbd2b5c33a4bc451d3442e37747baeffc33ead",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.504.1.1.regular-monthly-account-information",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in regelmäßigen Zeitabständen, jedoch mindestens einmal im Monat, über die Angaben zu unterrichten, die sich aus Artikel 247 § 16 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche ergeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Arrangement.grantAnchor",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Arrangement.temporalScope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Arrangement.scope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.StatementCycle.scope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.AccountStatementFields.complete",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Statement.satisfied",
+            "GermanLegalLean.BGB.ConsumerOverdraft.statementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.actualFacilityAndTransitionNeedExactOriginalGrant",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.correctMonthlyStatementUsesAllApplicableItems"
+          ],
+          "caseIds": [
+            "over-monthly-complete",
+            "over-monthly-missing-costs",
+            "over-monthly-minimum-not-shown",
+            "over-monthly-period-open",
+            "over-legacy-indefinite",
+            "over-legacy-fixed"
+          ],
+          "premises": [
+            "Die anwendbare Rechtslage wird auf den genau bezeichneten Vertrag über die ursprüngliche, betragsmäßig bestimmte Einräumung bezogen. Der Übergang für unbefristete Altverträge hat einen eigenen Rechtsweg.",
+            "Verpflichtung, rechtlich bezeugter regelmäßiger Kalenderzeitraum, konkreter Zugang und Einhaltung des § 492 Abs. 5 werden getrennt geprüft. Acht Pflichtangaben sind einzeln erfasst, der Mindestbetrag nur soweit einschlägig."
+          ]
+        },
+        {
+          "id": "bgb.504.1.2.no-prepayment-compensation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein Anspruch auf Vorfälligkeitsentschädigung aus § 502 ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.compensationExcluded",
+            "GermanLegalLean.BGB.ConsumerOverdraft.statementRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.actualFacilityAndTransitionNeedExactOriginalGrant"
+          ],
+          "caseIds": [
+            "over-monthly-complete",
+            "over-legacy-indefinite"
+          ],
+          "premises": [
+            "Das betrachtete Begehren gehört zur bezeichneten eingeräumten Überziehungsmöglichkeit. Der Ausschluss bezieht sich auf die Vorfälligkeitsentschädigung nach § 502."
+          ]
+        },
+        {
+          "id": "bgb.504.1.3.section-493-three-only-for-rate-increases",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "§ 493 Abs. 3 ist nur bei einer Erhöhung des Sollzinssatzes anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Increase.requiresInformation",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Increase.disclosedRate",
+            "GermanLegalLean.BGB.ConsumerOverdraft.increaseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.rateAndAgreedCostsAreDistinctAndRequireAnIncrease"
+          ],
+          "caseIds": [
+            "over-borrowing-rate-increase",
+            "over-rate-decrease"
+          ],
+          "premises": [
+            "Tatsächliche Erhöhung der vergleichbaren konkret bezeichneten variablen Vertragsposition bestimmt den Anwendungsbereich. Der Inhalt und die rechtlich vorgehende Information werden durch die vorhandenen §§ 492, 493 geprüft."
+          ]
+        },
+        {
+          "id": "bgb.504.1.3.analogously-for-higher-agreed-costs",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "gilt entsprechend bei einer Erhöhung der vereinbarten sonstigen Kosten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Increase.requiresInformation",
+            "GermanLegalLean.BGB.ConsumerOverdraft.CostNotice.disclosed",
+            "GermanLegalLean.BGB.ConsumerOverdraft.increaseRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.rateAndAgreedCostsAreDistinctAndRequireAnIncrease"
+          ],
+          "caseIds": [
+            "over-cost-increase",
+            "over-cost-not-agreed"
+          ],
+          "premises": [
+            "Die sonstige Kostenposition ist vereinbart und steigt tatsächlich. Die entsprechend notwendigen Inhalte und die Rechtszuordnung der Kosten sind ausdrücklich eingeordnet und an die konkrete vorherige Mitteilung gebunden."
+          ]
+        },
+        {
+          "id": "bgb.504.2.1.advance-notice-after-full-or-partial-termination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mindestens 30 Tage bevor die Kündigung oder Teilkündigung wirksam wird, in der vereinbarten Weise über die aufgrund der Kündigung eintretende Beendigung oder Kürzung der Überziehungsmöglichkeit zu informieren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.CorrespondingScope.scope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Application.scope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Cancellation.scope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.CancellationNotice.section492Applies",
+            "GermanLegalLean.BGB.ConsumerOverdraft.AdditionalNoticeForm.valid",
+            "GermanLegalLean.BGB.ConsumerOverdraft.CancellationNotice.formSatisfied",
+            "GermanLegalLean.BGB.ConsumerOverdraft.CancellationNotice.timely",
+            "GermanLegalLean.BGB.ConsumerOverdraft.calendarLead",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.noticeDuty",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.noticeSatisfied",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.thirtyDaysAndSameCancellationAreNeeded",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.correspondingTerminationHasItsOwnScope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.noticeFormKeepsStatutoryAndAgreedRequirementsSeparate",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.dutyArisesWithTheCancellationAndComplianceUsesItsEffectiveDate"
+          ],
+          "caseIds": [
+            "over-thirty-days-valid",
+            "over-twenty-nine-days",
+            "over-thirtieth-day-open",
+            "over-corresponding-section-505",
+            "over-granted-notice-medium-open",
+            "over-tolerated-notice-medium-independent",
+            "over-tolerated-notice-additional-form-failed",
+            "over-notice-required-with-effective-date-open",
+            "over-immediate-effect-and-missed-notice"
+          ],
+          "premises": [
+            "Die rechtmäßig zugeordnete Erklärung der Kündigung oder Teilkündigung trägt die Mitteilungspflicht schon bei offenem Datum ihres Wirksamwerdens. Die Vorlaufprüfung stützt sich auf den eigenständig bezeugten rechtlichen Wirksamkeitszeitpunkt, die vereinbarungsgemäße Mitteilung, die Identität der Parteien und den Inhalt zur konkreten Beendigung oder Kürzung.",
+            "Die Tagesdifferenz wird im Kalender berechnet. Der rechtlich volle Vorlauf am rechnerisch dreißigsten Tag bleibt eine bezeugte Grenzfrage.",
+            "§ 492 Abs. 5 Satz 1 wird beim eingeräumten Darlehen über seinen eigenen Geltungsbereich geprüft. Der § 505 Abs. 4 Satz 1 unterfallende Fall der geduldeten Überziehung setzt für die entsprechende Anwendung von § 504 Abs. 2 die vereinbarte Weise und die weiteren eigens beurteilten Formanforderungen voraus."
+          ]
+        },
+        {
+          "id": "bgb.504.2.2.twelve-equal-interest-bearing-monthly-instalments",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "den in Anspruch genommenen Betrag im Umfang der erklärten Kündigung ohne zusätzliche Kosten zu dem für die Überziehungsmöglichkeit geltenden Sollzinssatz in zwölf gleichen Monatsraten zurückzuzahlen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.DrawnAmount.inScope",
+            "GermanLegalLean.BGB.ConsumerOverdraft.RepaymentOffer.complies",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.repaymentOfferDuty",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.repaymentOfferSatisfied",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.repaymentTermsAndEarlierChoiceUseDifferentFacts",
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.correspondingTerminationHasItsOwnScope"
+          ],
+          "caseIds": [
+            "over-use-of-reduced-line",
+            "over-twelve-instalments-extra-fee",
+            "over-bad-portion",
+            "over-corresponding-section-505"
+          ],
+          "premises": [
+            "Die Nutzung vor tatsächlichem Ende oder Kürzung, Umfang des erfassten Teilbetrags und Einleitung des konkreten Vollstreckungsverfahrens werden getrennt festgestellt.",
+            "Ein angebotenes Entgelt wird von sonstigen Kosten und dem Sollzinssatz unterschieden. Die zwölf gleichen Monatsraten werden als Angebotsinhalt geprüft. Bei einfacher betragsmäßiger Kürzung wird die tatsächlich genutzte Überschreitung der neuen Grenze errechnet."
+          ]
+        },
+        {
+          "id": "bgb.504.2.2.borrower-may-opt-for-earlier-repayment",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "es sei denn, der Darlehensnehmer entscheidet sich für eine frühere Rückzahlung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.EarlierRepaymentChoice.check",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.earlierChoiceFor",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.offerDutyCutoff",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.repaymentOfferDuty",
+            "GermanLegalLean.BGB.ConsumerOverdraft.TerminationFacts.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerOverdraft.Examples.repaymentTermsAndEarlierChoiceUseDifferentFacts"
+          ],
+          "caseIds": [
+            "over-use-of-reduced-line",
+            "over-earlier-borrower-repayment",
+            "over-choice-after-enforcement"
+          ],
+          "premises": [
+            "Die konkrete eigene Entscheidung des Darlehensnehmers zur früheren Rückzahlung wird zeitlich und inhaltlich der Kündigung zugeordnet. Eine erst nach der bezeugten einschlägigen Einleitung erklärte Entscheidung trägt in der früheren Auswertung keine Ausnahme."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Bezugsnormen werden für die konkret identifizierte Überziehung und den rechtlich zugeordneten Zeitbezug berücksichtigt.",
+      "promulgationEvidence": "Verkündungsnachweise des BGB-Pins stehen im Hauptquellenmanifest. Die Neufassung des § 504 ist in BGBl. 2026 I Nr. 139 nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Einordnung des Anfangs eines kalendarischen Mitteilungsvorlaufs, als rechtlich bezeugter Grenzbezug.",
+          "usedBy": [
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Ende der Kalendertage als Anschlussfrage für den gesetzlichen Vorlauf.",
+          "usedBy": [
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Abs. 2 bis 5. Bestimmung der Verbraucherdarlehensart und gesetzliche Ausnahmen von der Anwendung des § 504.",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information",
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination"
+          ]
+        },
+        {
+          "paragraph": "492",
+          "xmlDocumentId": "BJNR001950896BJNE048609360",
+          "sha256": "d59fb8a9e8807283f1803a8173785fa1564b5f2bac1cf6e1c9e9dec6b8573b6b",
+          "pinpoint": "Abs. 5 Satz 1. Dauerhafter Datenträger aus eigener Rechtsgrundlage für die Anwendungsfälle der Kündigungsmitteilung. Satz 2. Besonderer Standard für § 504 Abs. 1 Satz 1 und 3 bei Allgemein-Verbraucherdarlehen.",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information",
+            "bgb.504.1.3.section-493-three-only-for-rate-increases",
+            "bgb.504.1.3.analogously-for-higher-agreed-costs",
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination"
+          ]
+        },
+        {
+          "paragraph": "493",
+          "xmlDocumentId": "BJNR001950896BJNE048706360",
+          "sha256": "d3c476d21fe3c6dbadee3fd695d8bd3949bd479d8ef213df8beffe2102892b81",
+          "pinpoint": "Abs. 3. Unterrichtung für geprüfte Wirksamkeit der Sollzinsanpassung, mit Sonderbehandlung für tatsächlich erhöhte Kosten.",
+          "usedBy": [
+            "bgb.504.1.3.section-493-three-only-for-rate-increases",
+            "bgb.504.1.3.analogously-for-higher-agreed-costs"
+          ]
+        },
+        {
+          "paragraph": "502",
+          "xmlDocumentId": "BJNR001950896BJNE265203360",
+          "sha256": "2f38c1dc697ba19eac4eb0f52d76e951f936290d0eed8722d862ca749e2bd7e9",
+          "pinpoint": "Anspruch auf Vorfälligkeitsentschädigung, der hier ausgeschlossen ist.",
+          "usedBy": [
+            "bgb.504.1.2.no-prepayment-compensation"
+          ]
+        },
+        {
+          "paragraph": "505",
+          "xmlDocumentId": "BJNR001950896BJNE265503360",
+          "sha256": "79816678c98edb965ab35b3c30be9fda02632c2e25d1c8f75db2b2482b042bcc",
+          "pinpoint": "Abs. 4 Satz 1. § 492 Abs. 1 bis 7 ist für die bezeugten Fälle des § 505 Abs. 1 bei Allgemein-Verbraucherdarlehen ausgeschlossen. Abs. 5. Entsprechende Anwendung von § 504 Abs. 2.",
+          "usedBy": [
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination",
+            "bgb.504.2.2.twelve-equal-interest-bearing-monthly-instalments",
+            "bgb.504.2.2.borrower-may-opt-for-earlier-repayment"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Geprüfter archivierter EGBGB-Fassungsbezug mit dem Übergang des Art. 229 § 71 am 20. November 2026.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "den genauen Zeitraum, auf den sie sich bezieht",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "Datum und Höhe der an den Darlehensnehmer ausbezahlten Beträge",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "Saldo und Datum der vorangegangenen Unterrichtung",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 4 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "den neuen Saldo",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 5 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "Datum und Höhe der Rückzahlungen des Darlehensnehmers",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 6 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "den angewendeten Sollzinssatz",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 7 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "die erhobenen Kosten",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 16",
+          "citation": "Art. 247 § 16 Nr. 8 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234100140",
+          "sha256": "6cc2b92a241445e6c5569b882ee3d4e99613562e8a4357473e427ee4f0478237",
+          "excerpt": "den gegebenenfalls zurückzuzahlenden Mindestbetrag",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 15",
+          "citation": "Art. 247 § 15 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234002360",
+          "sha256": "896e65018ef6c7aff364a85cee173836f898c46154a3c625c49fd69a997762f1",
+          "excerpt": "wird erst wirksam, nachdem der Darlehensgeber den Darlehensnehmer rechtzeitig",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.3.section-493-three-only-for-rate-increases",
+            "bgb.504.1.3.analogously-for-higher-agreed-costs"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 15",
+          "citation": "Art. 247 § 15 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234002360",
+          "sha256": "896e65018ef6c7aff364a85cee173836f898c46154a3c625c49fd69a997762f1",
+          "excerpt": "einen von Absatz 1 abweichenden Zeitpunkt für die Wirksamkeit der Zinsanpassung vereinbaren",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.3.section-493-three-only-for-rate-increases"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 15",
+          "citation": "Art. 247 § 15 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234002360",
+          "sha256": "896e65018ef6c7aff364a85cee173836f898c46154a3c625c49fd69a997762f1",
+          "excerpt": "im Wege der Versteigerung auf den Kapitalmärkten festgelegt",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.3.section-493-three-only-for-rate-increases"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 Satz 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "den Zeitpunkt des Abschlusses des Vertrags abzustellen, mit dem der Darlehensgeber dem Darlehensnehmer das Recht einräumt, sein laufendes Konto in bestimmter Höhe zu überziehen",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information",
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "sowie die §§ 496, 504, 504a und 505 Absatz 1 und 2 des Bürgerlichen Gesetzbuchs in ihrer ab dem 20. November 2026 geltenden Fassung anzuwenden",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information",
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination",
+            "bgb.504.2.2.twelve-equal-interest-bearing-monthly-instalments"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "temporalApplicability": "Art. 1 Nr. 22 ergänzt § 504 Abs. 1 um Mindestmonatlichkeit und ersetzt Abs. 2. Inkrafttreten am 20. November 2026 nach Art. 16 Abs. 1. Art. 229 § 71 EGBGB regelt den Übergang.",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "locations": [
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 22 Buchstabe a, Änderung des § 504 Abs. 1.",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information"
+          ],
+          "excerpts": [
+            "wird nach der Angabe „Zeitabständen“ die Angabe „, jedoch mindestens einmal im Monat,“"
+          ]
+        },
+        {
+          "pdfPages": [
+            6
+          ],
+          "pinpoint": "Art. 1 Nr. 22 Buchstabe b, Neufassung des § 504 Abs. 2.",
+          "usedBy": [
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination",
+            "bgb.504.2.2.twelve-equal-interest-bearing-monthly-instalments",
+            "bgb.504.2.2.borrower-may-opt-for-earlier-repayment"
+          ],
+          "excerpts": [
+            "mindestens 30 Tage bevor die Kündigung oder Teilkündigung wirksam wird",
+            "in zwölf gleichen Monatsraten zurückzuzahlen"
+          ]
+        },
+        {
+          "pdfPages": [
+            10
+          ],
+          "pinpoint": "Art. 2 Nr. 2, Übergangsrecht für eingeräumte Überziehung.",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information",
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination"
+          ],
+          "excerpts": [
+            "Verbraucherdarlehensverträge gemäß § 504 des Bürgerlichen Gesetzbuchs ist für das Bestehen des"
+          ]
+        },
+        {
+          "pdfPages": [
+            37
+          ],
+          "pinpoint": "Art. 16 Abs. 1. Inkrafttreten.",
+          "usedBy": [
+            "bgb.504.1.1.regular-monthly-account-information",
+            "bgb.504.1.2.no-prepayment-compensation",
+            "bgb.504.1.3.section-493-three-only-for-rate-increases",
+            "bgb.504.1.3.analogously-for-higher-agreed-costs",
+            "bgb.504.2.1.advance-notice-after-full-or-partial-termination",
+            "bgb.504.2.2.twelve-equal-interest-bearing-monthly-instalments",
+            "bgb.504.2.2.borrower-may-opt-for-earlier-repayment"
+          ],
+          "excerpts": [
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft."
+          ]
+        }
+      ]
+    }
+  ]
+}

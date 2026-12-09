@@ -30,6 +30,7 @@ import GermanLegalLean.Statutes.BGB.AdultCareSpecialConsent
 import GermanLegalLean.Statutes.BGB.AdultCareLibertyProtection
 import GermanLegalLean.Statutes.BGB.AdultCareClinicalProtection
 import GermanLegalLean.Statutes.BGB.AdultCareHousingAndContact
+import GermanLegalLean.Statutes.BGB.AdultCareAssetInventory
 import GermanLegalLean.Statutes.BGB.AppropriationAndAbandonment
 import GermanLegalLean.Statutes.BGB.AssociationDecisions
 import GermanLegalLean.Statutes.BGB.AssociationDissolution
@@ -114,6 +115,7 @@ import GermanLegalLean.Statutes.BGB.SuccessiveInheritanceExemptions
 import GermanLegalLean.Statutes.BGB.SuccessiveInheritanceEffects
 import GermanLegalLean.Statutes.BGB.TestamentaryLegacyAllocation
 import GermanLegalLean.Statutes.BGB.TestamentaryLegacyChoice
+import GermanLegalLean.Statutes.BGB.TestamentaryLegacyAccretion
 import GermanLegalLean.Statutes.BGB.TestamentaryPurposeLegacy
 import GermanLegalLean.Statutes.BGB.EstateLiabilities
 import GermanLegalLean.Statutes.BGB.FindAndCustody
@@ -202,6 +204,7 @@ import GermanLegalLean.Statutes.BGB.PledgeProtectionAndSubstitution
 import GermanLegalLean.Statutes.BGB.PledgeReturnAndClaims
 import GermanLegalLean.Statutes.BGB.OrdinaryPledgeSaleAuthority
 import GermanLegalLean.Statutes.BGB.OrdinaryPledgeSaleProcedure
+import GermanLegalLean.Statutes.BGB.OrdinaryPledgeSaleCompletion
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -244,6 +247,9 @@ import GermanLegalLean.Statutes.BGB.ConsumerLoanPrepayment
 import GermanLegalLean.Statutes.BGB.ConsumerLoanCostReduction
 import GermanLegalLean.Statutes.BGB.ConsumerLoanPrepaymentCompensation
 import GermanLegalLean.Statutes.BGB.ForeignCurrencyLoanConversion
+import GermanLegalLean.Statutes.BGB.ConsumerOverdraft
+import GermanLegalLean.Statutes.BGB.OverdraftCounselling
+import GermanLegalLean.Statutes.BGB.ConsumerToleratedOverdraft
 import GermanLegalLean.Statutes.BGB.LeaseObligationsAndRentReduction
 import GermanLegalLean.Statutes.BGB.LeaseDefectRemediesAndNotice
 import GermanLegalLean.Statutes.BGB.LeaseUseExpensesAndThirdParty
@@ -306,7 +312,7 @@ def packages : List Package := [
   PurchaseOnApproval.package, RepurchaseRights.package, ContractualPreemption.package, ConsumerGoodsDelivery.package, ConsumerGoodsDigitalElements.package,
   { ConsumerPurchaseLimitation.package with
     cases := ConsumerPurchaseLimitation.package.cases ++ ConsumerPurchaseLimitationFromDigital.Examples.cases },
-  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, ConsumerRepairEntitlement.package, ConsumerRepairDuties.package, Exchange.package, HolidayRightsContracts.package, HolidayConsumerInformation.package, HolidayContractFormAndLanguage.package, HolidayWithdrawalAndPayments.package, LoanObligations.package, LoanOrdinaryTermination.package, LoanExtraordinaryTermination.package, ConsumerLoanScope.package, ConsumerLoanPrecontractInformation.package, ConsumerLoanFormAndContent.package, ConsumerLoanTying.package, ConsumerLoanSubsequentInformation.package, ConsumerLoanDefectsAndCure.package, ConsumerLoanWithdrawal.package, ConsumerLoanDebtorProtection.package, ConsumerLoanDefault.package, ConsumerLoanForbearance.package, ConsumerLoanDefaultTermination.package, ConsumerLoanLenderRights.package, ConsumerLoanPrepayment.package, ConsumerLoanCostReduction.package, ConsumerLoanPrepaymentCompensation.package, ForeignCurrencyLoanConversion.package, LeaseObligationsAndRentReduction.package, LeaseDefectRemediesAndNotice.package, LeaseUseExpensesAndThirdParty.package, LeaseEnforcementAndDuration.package, LeaseExtraordinaryTermination.package, RentCapAndDesignation.package, TenantConversionProtection.package,
+  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, ConsumerRepairEntitlement.package, ConsumerRepairDuties.package, Exchange.package, HolidayRightsContracts.package, HolidayConsumerInformation.package, HolidayContractFormAndLanguage.package, HolidayWithdrawalAndPayments.package, LoanObligations.package, LoanOrdinaryTermination.package, LoanExtraordinaryTermination.package, ConsumerLoanScope.package, ConsumerLoanPrecontractInformation.package, ConsumerLoanFormAndContent.package, ConsumerLoanTying.package, ConsumerLoanSubsequentInformation.package, ConsumerLoanDefectsAndCure.package, ConsumerLoanWithdrawal.package, ConsumerLoanDebtorProtection.package, ConsumerLoanDefault.package, ConsumerLoanForbearance.package, ConsumerLoanDefaultTermination.package, ConsumerLoanLenderRights.package, ConsumerLoanPrepayment.package, ConsumerLoanCostReduction.package, ConsumerLoanPrepaymentCompensation.package, ForeignCurrencyLoanConversion.package, ConsumerOverdraft.package, OverdraftCounselling.package, ConsumerToleratedOverdraft.package, LeaseObligationsAndRentReduction.package, LeaseDefectRemediesAndNotice.package, LeaseUseExpensesAndThirdParty.package, LeaseEnforcementAndDuration.package, LeaseExtraordinaryTermination.package, RentCapAndDesignation.package, TenantConversionProtection.package,
   Possession.package,
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
@@ -320,7 +326,7 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
-  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package, PledgeProtectionAndSubstitution.package, PledgeReturnAndClaims.package, OrdinaryPledgeSaleAuthority.package, OrdinaryPledgeSaleProcedure.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package, PledgeProtectionAndSubstitution.package, PledgeReturnAndClaims.package, OrdinaryPledgeSaleAuthority.package, OrdinaryPledgeSaleProcedure.package, OrdinaryPledgeSaleCompletion.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,
@@ -328,13 +334,13 @@ def packages : List Package := [
   AdoptionEligibilityAndChildConsent.package, AdoptionConsentsAndProcedure.package, AdoptionStatusAndName.package,
   AdoptionDissolution.package, PartnerChildAdoption.package, AdultAdoption.package, GuardianshipAppointment.package,
   GuardianshipSelectionAndOfficial.package, GuardianshipDutiesAndCare.package,
-  GuardianshipFosterAndAssets.package, GuardianshipExemptionsAndRemoval.package, GuardianshipReplacementAndClose.package, MinorCuratorship.package, AdultCareAppointment.package, AdultCareRolesAndAcceptance.package, AdultCarePowerOversight.package, AdultCareDutiesAndWishes.package, AdultCareRepresentation.package, AdultCareConsentReservation.package, AdultCareLiability.package, AdultCarePatientDirectives.package, AdultCareMedicalDecision.package, AdultCareSpecialConsent.package, AdultCareLibertyProtection.package, AdultCareClinicalProtection.package, AdultCareHousingAndContact.package,
+  GuardianshipFosterAndAssets.package, GuardianshipExemptionsAndRemoval.package, GuardianshipReplacementAndClose.package, MinorCuratorship.package, AdultCareAppointment.package, AdultCareRolesAndAcceptance.package, AdultCarePowerOversight.package, AdultCareDutiesAndWishes.package, AdultCareRepresentation.package, AdultCareConsentReservation.package, AdultCareLiability.package, AdultCarePatientDirectives.package, AdultCareMedicalDecision.package, AdultCareSpecialConsent.package, AdultCareLibertyProtection.package, AdultCareClinicalProtection.package, AdultCareHousingAndContact.package, AdultCareAssetInventory.package,
   IntestateSuccession.package, SuccessionArrangements.package, InheritanceAcceptance.package,
   InheritanceAvoidance.package, EstateInterimAdministration.package, EstateLiabilities.package,
   EstateAdministration.package, EstateAdministrationConclusion.package, EstateInventory.package,
   EstateInventoryAndDefenses.package, InheritanceRecovery.package, InheritanceRecoveryExtensions.package,
   EstateCommunity.package, EstatePartition.package, EstateEqualization.package, CoheirLiabilityAfterPartition.package,
   TestamentaryDesignations.package,
-  TestamentaryConditionsAndStatus.package, TestamentaryAvoidance.package, TestamentaryConstruction.package, TestamentaryHeirShares.package, TestamentarySubstitution.package, SuccessiveInheritance.package, SuccessiveInheritanceContinuation.package, SuccessiveInheritanceAssets.package, SuccessiveInheritanceAdministration.package, SuccessiveInheritanceProtection.package, SuccessiveInheritanceExemptions.package, SuccessiveInheritanceEffects.package, TestamentaryLegacyAllocation.package, TestamentaryLegacyChoice.package, TestamentaryPurposeLegacy.package]
+  TestamentaryConditionsAndStatus.package, TestamentaryAvoidance.package, TestamentaryConstruction.package, TestamentaryHeirShares.package, TestamentarySubstitution.package, SuccessiveInheritance.package, SuccessiveInheritanceContinuation.package, SuccessiveInheritanceAssets.package, SuccessiveInheritanceAdministration.package, SuccessiveInheritanceProtection.package, SuccessiveInheritanceExemptions.package, SuccessiveInheritanceEffects.package, TestamentaryLegacyAllocation.package, TestamentaryLegacyChoice.package, TestamentaryLegacyAccretion.package, TestamentaryPurposeLegacy.package]
 
 end GermanLegalLean.BGB
