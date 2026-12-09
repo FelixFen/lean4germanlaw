@@ -73,6 +73,7 @@ import GermanLegalLean.Statutes.BGB.TestamentaryConstruction
 import GermanLegalLean.Statutes.BGB.TestamentaryHeirShares
 import GermanLegalLean.Statutes.BGB.TestamentarySubstitution
 import GermanLegalLean.Statutes.BGB.SuccessiveInheritance
+import GermanLegalLean.Statutes.BGB.SuccessiveInheritanceContinuation
 import GermanLegalLean.Statutes.BGB.EstateLiabilities
 import GermanLegalLean.Statutes.BGB.FindAndCustody
 import GermanLegalLean.Statutes.BGB.FindCompletion
@@ -122,6 +123,8 @@ import GermanLegalLean.Statutes.BGB.PerformanceRescission
 import GermanLegalLean.Statutes.BGB.PerformanceStandards
 import GermanLegalLean.Statutes.BGB.DamageCompensation
 import GermanLegalLean.Statutes.BGB.ReimbursementAndRemoval
+import GermanLegalLean.Statutes.BGB.AlternativePerformance
+import GermanLegalLean.Statutes.BGB.PartialAndThirdPartyPerformance
 import GermanLegalLean.Statutes.BGB.PerformancePlaceAndTime
 import GermanLegalLean.Statutes.BGB.PaymentTermReview
 import GermanLegalLean.Statutes.BGB.RetentionAndEnforcement
@@ -164,6 +167,7 @@ import GermanLegalLean.Statutes.BGB.ConsumerSupplierRecourse
 import GermanLegalLean.Statutes.BGB.ConsumerGuarantees
 import GermanLegalLean.Statutes.BGB.Exchange
 import GermanLegalLean.Statutes.BGB.HolidayRightsContracts
+import GermanLegalLean.Statutes.BGB.HolidayConsumerInformation
 import GermanLegalLean.Statutes.BGB.PurchasePriceReductionAndWarranties
 import GermanLegalLean.Statutes.BGB.PurchaseSupplierRecourse
 import GermanLegalLean.Statutes.BGB.PurchaseOnApproval
@@ -203,7 +207,7 @@ def packages : List Package := [
   ConditionalActs.package, Representation.package, RepresentationWithoutAuthority.package,
   Deadlines.package, Limitation.package, LimitationSuspension.package, LimitationEffects.package,
   JustificationAndSelfHelp.package, SecurityPerformance.package,
-  Obligations.package, PerformanceStandards.package, DamageCompensation.package, ReimbursementAndRemoval.package,
+  Obligations.package, PerformanceStandards.package, DamageCompensation.package, ReimbursementAndRemoval.package, AlternativePerformance.package, PartialAndThirdPartyPerformance.package,
   PerformancePlaceAndTime.package, PaymentTermReview.package, RetentionAndEnforcement.package, PerformanceBreach.package, StandardTerms.package,
   StandardTermsReview.package, StandardTermsStrictReview.package, StandardTermsScope.package,
   ContractObligations.package, ConsumerContractScope.package, ConsumerContractDuties.package,
@@ -219,7 +223,7 @@ def packages : List Package := [
   PurchaseOnApproval.package, RepurchaseRights.package, ContractualPreemption.package, ConsumerGoodsDelivery.package, ConsumerGoodsDigitalElements.package,
   { ConsumerPurchaseLimitation.package with
     cases := ConsumerPurchaseLimitation.package.cases ++ ConsumerPurchaseLimitationFromDigital.Examples.cases },
-  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, Exchange.package, HolidayRightsContracts.package,
+  ConsumerPurchasePresumptions.package, ConsumerPurchaseTerms.package, ConsumerSupplierRecourse.package, ConsumerGuarantees.package, Exchange.package, HolidayRightsContracts.package, HolidayConsumerInformation.package,
   Possession.package,
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
@@ -248,6 +252,6 @@ def packages : List Package := [
   EstateInventoryAndDefenses.package, InheritanceRecovery.package, InheritanceRecoveryExtensions.package,
   EstateCommunity.package, EstatePartition.package, EstateEqualization.package, CoheirLiabilityAfterPartition.package,
   TestamentaryDesignations.package,
-  TestamentaryConditionsAndStatus.package, TestamentaryAvoidance.package, TestamentaryConstruction.package, TestamentaryHeirShares.package, TestamentarySubstitution.package, SuccessiveInheritance.package]
+  TestamentaryConditionsAndStatus.package, TestamentaryAvoidance.package, TestamentaryConstruction.package, TestamentaryHeirShares.package, TestamentarySubstitution.package, SuccessiveInheritance.package, SuccessiveInheritanceContinuation.package]
 
 end GermanLegalLean.BGB

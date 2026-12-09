@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "id": "partial-and-third-party-performance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartialAndThirdPartyPerformance",
+  "limits": [
+    "Der Fall bewertet eine konkret bezeichnete, rechtlich geschuldete Leistungseinheit. Ein gesamter Raten- oder Dienstvertrag kann aus mehreren solchen Einheiten bestehen.",
+    "Inhalt und Ausnahmen von der Leistungsabrede, die persönliche Leistungspflicht und die Wirksamkeit des Widerspruchs sind rechtlich erhobene Befunde. Die Regeln entscheiden keine besonderen Widerspruchsformen oder anderweitigen Ablehnungsgründe.",
+    "Die tatsächliche Bewirkung verlangt einen gesonderten Nachweis der für diese Leistung relevanten Durchführungsvoraussetzungen. Der Prüfbereich erfasst weder die weitere Tilgung mehrerer Schulden noch das Innenverhältnis zwischen Drittem und Schuldner."
+  ],
+  "sections": [
+    {
+      "paragraph": "266",
+      "xmlDocumentId": "BJNR001950896BJNE025902377",
+      "sha256": "9fd0d16f78e9854ee592e4ec0229a4795fba1edb7ad3dee08192883c856d1d1c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.266.1.debtor-has-no-right-to-partial-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Schuldner ist zu Teilleistungen nicht berechtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.PartialTender.noRight",
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.PartialTender.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.Examples.partialPerformanceMustBeComparedToTheDueUnit"
+          ],
+          "caseIds": [
+            "partial-and-third-party-performance-partial",
+            "partial-and-third-party-performance-entire-due-unit",
+            "partial-and-third-party-performance-extent-disputed"
+          ],
+          "premises": [
+            "Maßgeblich ist genau eine geschuldete Einheit ohne abweichende Berechtigung. Der konkrete Umfang und die rechtliche Abgrenzung sind festgestellt oder als offen bezeichnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "267",
+      "xmlDocumentId": "BJNR001950896BJNE026002377",
+      "sha256": "c17f1f58cbb28d204c308dd7580adfd358c3c3ad24d8d4dc607fa96721db8169",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.267.1.1.third-can-effect-performance-when-not-personally-owed",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Hat der Schuldner nicht in Person zu leisten, so kann auch ein Dritter die Leistung bewirken.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.canPerform",
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.actualPerformance",
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.Examples.thirdPartyAbilityDoesNotDependOnDebtorConsent"
+          ],
+          "caseIds": [
+            "partial-and-third-party-performance-third-without-consent",
+            "partial-and-third-party-performance-personal-performance",
+            "partial-and-third-party-performance-personal-duty-open",
+            "partial-and-third-party-performance-objection-then-creditor-accepts"
+          ],
+          "premises": [
+            "Die Akte stellt die Rolle des Dritten und für diese Leistung das Fehlen einer persönlichen Leistungspflicht fest. Ihr Vollzug braucht einen selbständigen Beleg."
+          ]
+        },
+        {
+          "id": "bgb.267.1.2.debtor-consent-not-required",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Die Einwilligung des Schuldners ist nicht erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.canPerform",
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.Examples.thirdPartyAbilityDoesNotDependOnDebtorConsent"
+          ],
+          "caseIds": [
+            "partial-and-third-party-performance-third-without-consent",
+            "partial-and-third-party-performance-unknown-objection"
+          ],
+          "premises": [
+            "Einwilligung und Widerspruch sind gesonderte Eingaben. Die gesetzliche Entbehrlichkeit hängt weder von einer fehlenden Einwilligung noch von einem erwiesenen Widerspruch ab."
+          ]
+        },
+        {
+          "id": "bgb.267.2.1.creditor-may-reject-after-debtor-objection",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "buchstabe": null,
+          "excerpt": "Der Gläubiger kann die Leistung ablehnen, wenn der Schuldner widerspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.objection",
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.ThirdTender.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartialAndThirdPartyPerformance.Examples.timelyDebtorObjectionPermitsRejectionAndLeavesActualReceiptToEvidence"
+          ],
+          "caseIds": [
+            "partial-and-third-party-performance-objection-then-creditor-accepts",
+            "partial-and-third-party-performance-later-objection",
+            "partial-and-third-party-performance-unknown-objection"
+          ],
+          "premises": [
+            "Der Widerspruch ist spätestens im geprüften Leistungszeitpunkt rechtlich wirksam. Die Ablehnungsbefugnis und ein tatsächlich durchgeführter Leistungsakt sind getrennt beweisbar."
+          ]
+        }
+      ]
+    }
+  ]
+}

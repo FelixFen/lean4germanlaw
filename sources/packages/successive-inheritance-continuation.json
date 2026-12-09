@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "id": "successive-inheritance-continuation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SuccessiveInheritanceContinuation",
+  "limits": [
+    "Der archivierte nichtamtliche Konsolidierungspin wird fallbezogen als anwendbar vorausgesetzt. Synthetische Zeitmarken bezeichnen tatsächliche oder rechtlich ermittelte Ereignisse.",
+    "Die Fortsetzung prüft die in §§ 2100–2106 zugeordnete zweistufige Nachlassposition. Offene Lebensdaten, Auslegung und Angehörigenbeziehungen erhalten eigene Fallbefunde. Nachkommenschaft im rechtlich maßgeblichen Sinn wird fallbezogen beurteilt.",
+    "Ein vor dem Nacherbfall ererbtes Nacherbenrecht beim Tod des Eingesetzten wird nach § 2108 Abs. 2 geprüft. Der spätere Erwerb als Rechtsnachfolger und die Quoten im eigenen Erbfall des Nacherben verlangen gesonderte Rechtsbefunde. Die Brücke für den Anfall nach §§ 2100–2106 behandelt die ursprünglich eingesetzte Person.",
+    "Die dreißigjährige Frist wird kalendarisch als erste ausgeschlossene Zeitmarke vorgeprüft. Tatsächlicher früherer Nacherbfall und eine für ein bestimmtes Intervall geschlossene Prüfung seines Ausbleibens bleiben getrennt. Persönliches Ereignis und Geschwistergeburt werden als konkrete testamentarische Auslöser behandelt.",
+    "Die Herkunft einer zusätzlichen Quote folgt aus der vorliegenden §-2094-Akte oder einem ausdrücklich rechtlich zugeordneten anderen Anfall durch den Wegfall eines Miterben. Vorausvermächtnis, rechtsgeschäftliche Übertragung und Veränderungen im Bestand der Erbschaft werden jeweils nach ihren eigenen Voraussetzungen beurteilt. §§ 2111 ff. stehen aus."
+  ],
+  "sections": [
+    {
+      "paragraph": "188",
+      "xmlDocumentId": "BJNR001950896BJNE018002377",
+      "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.188.2.1.year-deadline-reference-for-successive-succession",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Frist, die nach Wochen, nach Monaten oder nach einem mehrere Monate umfassenden Zeitraum - Jahr, halbes Jahr, Vierteljahr - bestimmt ist, endigt im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher durch seine Benennung oder seine Zahl dem Tage entspricht, in den das Ereignis oder der Zeitpunkt fällt, im Falle des § 187 Abs. 2 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats, welcher dem Tage vorhergeht, der durch seine Benennung oder seine Zahl dem Anfangstag der Frist entspricht.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Deadline.guard",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.beforeDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.statutory_limit_tracks_prior_event_coverage_and_each_exception"
+          ],
+          "caseIds": [
+            "T2109-closed-file-without-entry-before-cutoff",
+            "T2109-entry-on-first-excluded-marker-is-too-late"
+          ],
+          "premises": [
+            "Eine rechtlich geprüfte Kalenderberechnung liefert die erste ausgeschlossene Zeitmarke. Die zeitliche Anwendung dieser Eingabe wird in Lean geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2107",
+      "xmlDocumentId": "BJNR001950896BJNE206002377",
+      "sha256": "391359797c8e3a26ae828d1ab52bfbe2ae55751c7bd814010a6ee82563ae8423",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2107.1.childless-descendant-succession-presumption",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser einem Abkömmling, der zur Zeit der Errichtung der letztwilligen Verfügung keinen Abkömmling hat oder von dem der Erblasser zu dieser Zeit nicht weiß, dass er einen Abkömmling hat, für die Zeit nach dessen Tode einen Nacherben bestimmt, so ist anzunehmen, dass der Nacherbe nur für den Fall eingesetzt ist, dass der Abkömmling ohne Nachkommenschaft stirbt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.ChildlessInitial.Facts.executionScope",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.ChildlessInitial.Facts.presumption",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.ChildlessInitial.Facts.deathScope",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.ChildlessInitial.Facts.satisfied",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.ChildlessInitial.Facts.barred",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.AcquisitionCheck.requirements",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.AcquisitionCheck.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.childless_restriction_requires_both_temporal_family_snapshots"
+          ],
+          "caseIds": [
+            "T2107-descendant-is-childless-at-execution-and-death",
+            "T2107-existing-descendant-was-unknown-to-testator",
+            "T2107-known-descendant-at-execution-precludes-default",
+            "T2107-death-known-but-descendants-status-open",
+            "T2107-wrong-execution-snapshot-does-not-open-acquisition-bridge"
+          ],
+          "premises": [
+            "Die Anordnung gilt für die Zeit nach dem Tod des Vorerben. Abstammung, Nachkommenschaft oder Kenntnis beziehen sich auf die konkrete Errichtung. Der im rechtlichen Sinn erhebliche Nachkommenschaftsbefund wird zum tatsächlichen Tod des Vorerben erneut bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2108",
+      "xmlDocumentId": "BJNR001950896BJNE206102377",
+      "sha256": "513772e4aaf15cafdac1935b39a5e5d0c771adc5e6cb52088c18ddee110561ad",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2108.1.1.capacity-at-successive-fall",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschrift des § 1923 findet auf die Nacherbfolge entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Capacity.Facts.bound",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Capacity.Facts.consistentDeath",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Capacity.Facts.natural",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Capacity.Facts.entity",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Capacity.Facts.capable",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Case.recordedDeath",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Case.checkedCapacity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.capacity_uses_successive_fall_for_life_and_conception"
+          ],
+          "caseIds": [
+            "T2108-1923-living-at-the-successive-fall",
+            "T2108-1923-conceived-before-successive-fall-and-later-born-alive",
+            "T2108-1923-later-live-birth-still-in-the-future",
+            "T2108-1923-conception-after-successive-fall-does-not-suffice",
+            "T2108-1923-vital-record-of-original-opening-cannot-be-reused",
+            "T2108-transmission-death-and-later-life-assertion-are-incompatible"
+          ],
+          "premises": [
+            "Für die betreffende Person zählt der tatsächliche Nacherbfall. Die Lebens- und Geburtsbefunde natürlicher Personen werden entsprechend § 1923 ausgewertet. Für juristische Personen wird die zeitlich zugeordnete Erbfähigkeit rechtlich vorgeprüft."
+          ]
+        },
+        {
+          "id": "bgb.2108.2.1.successive-right-passes-to-own-heirs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stirbt der eingesetzte Nacherbe vor dem Eintritt des Falles der Nacherbfolge, aber nach dem Eintritt des Erbfalls, so geht sein Recht auf seine Erben über, sofern nicht ein anderer Wille des Erblassers anzunehmen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.deathKnown",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.qualifyingTime",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.FallRecord.pendingAt",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.FallRecord.beforeEntry",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.passes",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.passesToNamedHeir",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Case.recordedDeath",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Case.checkedTransmission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.transmission_is_timed_to_nominees_different_death_and_respects_suspension"
+          ],
+          "caseIds": [
+            "T2108-right-transmits-at-nominees-death-before-successive-fall",
+            "T2108-death-before-original-opening-does-not-transmit",
+            "T2108-same-timestamp-does-not-prove-before-fall",
+            "T2108-right-transmits-while-successive-fall-is-still-pending",
+            "T2108-missing-fall-dossier-keeps-passage-open",
+            "T2108-testators-contrary-intent-bars-transmission",
+            "T2108-same-death-with-conflicting-dates-remains-open"
+          ],
+          "premises": [
+            "Tatsächlicher Tod des eingesetzten Nacherben nach Erbfall und vor Nacherbfall. Der Übergang betrifft das fortbestehende Nacherbrecht und die Erben im eigenen Nachlass des verstorbenen Nacherben. Ein abweichender Wille wird gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.2108.2.2.suspensive-condition-preserves-2074",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Nacherbe unter einer aufschiebenden Bedingung eingesetzt, so bewendet es bei der Vorschrift des § 2074.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Term.tied",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.survivalForTerm",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.conditionAllowsPassing",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Transmission.Facts.passes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.transmission_is_timed_to_nominees_different_death_and_respects_suspension"
+          ],
+          "caseIds": [
+            "T2108-2074-nominee-survives-suspensive-condition",
+            "T2108-2074-death-before-condition-bars-transfer",
+            "T2108-2074-express-waiver-preserves-contingent-transfer",
+            "T2108-2074-verified-earlier-death-disputes-later-survival"
+          ],
+          "premises": [
+            "Die aufschiebende Bedingung, deren Eintritt und der Lebensbefund gehören zur selben Nacherbenstellung. § 2074 und ein fallbezogen ermittelter Verzicht auf das Erleben bleiben getrennte Wege."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2109",
+      "xmlDocumentId": "BJNR001950896BJNE206202377",
+      "sha256": "d4c50a26f20afcfa0d69080ecb0a992711fe2d607a756c5a7f5e9b9b14bbc41a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2109.1.1.thirty-years-from-original-opening",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Einsetzung eines Nacherben wird mit dem Ablauf von 30 Jahren nach dem Erbfall unwirksam, wenn nicht vorher der Fall der Nacherbfolge eingetreten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Deadline.guard",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.FallRecord.actual",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.FallRecord.noEntry",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.beforeDeadline",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.noEntryBeforeDeadline",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.entryBeforeDeadline",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.expired",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.preservedAt",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.AcquisitionCheck.requirements"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.statutory_limit_tracks_prior_event_coverage_and_each_exception"
+          ],
+          "caseIds": [
+            "T2109-closed-file-without-entry-before-cutoff",
+            "T2109-entry-on-first-excluded-marker-is-too-late",
+            "T2109-proven-entry-before-thirty-years-is-sufficient",
+            "T2109-missing-closed-history-keeps-expiry-unsettled",
+            "T2109-calendar-from-other-opening-does-not-preserve-or-expire"
+          ],
+          "premises": [
+            "Die erste gesetzlich ausgeschlossene Zeitmarke ist kalendarisch vorgeprüft und an den ursprünglichen tatsächlichen Erbfall gebunden. Die rechtlich erhobene Ereignisakte klärt einen Eintritt vor dieser Grenze."
+          ]
+        },
+        {
+          "id": "bgb.2109.1.2.1.event-in-person-alive-at-original-opening",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "wenn die Nacherbfolge für den Fall angeordnet ist, dass in der Person des Vorerben oder des Nacherben ein bestimmtes Ereignis eintritt, und derjenige, in dessen Person das Ereignis eintreten soll, zur Zeit des Erbfalls lebt,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.HolderRole.applies",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.PersonalEvent.attachment",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.PersonalEvent.applies",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.PersonalEvent.alive",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.personalException",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.preservedAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.statutory_limit_tracks_prior_event_coverage_and_each_exception"
+          ],
+          "caseIds": [
+            "T2109-personal-event-bearer-alive-at-original-opening",
+            "T2109-living-status-at-different-date-does-not-suffice",
+            "T2109-confirmed-absence-of-life-at-original-opening-rules-out-personal-exception",
+            "T2109-unrelated-corporate-initial-heir-does-not-bar-natural-person-exception"
+          ],
+          "premises": [
+            "Persönliches Ereignis und natürlicher Ereignisträger stimmen mit dem testamentarischen Auslöser überein. Das Leben beim ursprünglichen tatsächlichen Erbfall ist für diese Person geprüft. Ein auf einen anderen Zeitpunkt bezogener Nachweis lässt die Ausnahme offen."
+          ]
+        },
+        {
+          "id": "bgb.2109.1.2.2.birth-of-the-designated-sibling",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "wenn dem Vorerben oder einem Nacherben für den Fall, dass ihm ein Bruder oder eine Schwester geboren wird, der Bruder oder die Schwester als Nacherbe bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.HolderRole.applies",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.SiblingOrder.applies",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.siblingException",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.preservedAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.statutory_limit_tracks_prior_event_coverage_and_each_exception"
+          ],
+          "caseIds": [
+            "T2109-designated-sibling-birth-remains-exempt",
+            "T2109-birth-of-different-sibling-does-not-preserve-appointment",
+            "T2109-document-for-another-birth-leaves-own-sibling-exception-open"
+          ],
+          "premises": [
+            "Der auf dieselbe Vor- oder Nacherbenstellung bezogene Bruder oder die Schwester ist für den Fall der eigenen Geburt testamentarisch als Nacherbe eingesetzt. Eine fremde Geburtsakte lässt die Prüfung der tatsächlich entscheidenden Beziehung offen."
+          ]
+        },
+        {
+          "id": "bgb.2109.2.1.corporate-event-bearer-remains-limited",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Vorerbe oder der Nacherbe, in dessen Person das Ereignis eintreten soll, eine juristische Person, so bewendet es bei der dreißigjährigen Frist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.PersonalEvent.applies",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.PersonalEvent.corporate",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.juridicalBearer",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Limitation.Facts.expired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.statutory_limit_tracks_prior_event_coverage_and_each_exception"
+          ],
+          "caseIds": [
+            "T2109-corporate-event-bearer-does-not-extend-limitation",
+            "T2109-unrelated-corporate-initial-heir-does-not-bar-natural-person-exception"
+          ],
+          "premises": [
+            "Rechtsform der Person, in der das bezeichnete Ereignis eintreten soll. Die Stellung eines anderen Beteiligten lässt diese Zuordnung unberührt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2110",
+      "xmlDocumentId": "BJNR001950896BJNE206302377",
+      "sha256": "a84a77df3accb2466e366ce25bb6f1d4abba74b8b0452353843299224abc8e07",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2110.1.1.successive-right-includes-accretion-in-doubt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht des Nacherben erstreckt sich im Zweifel auf einen Erbteil, der dem Vorerben infolge des Wegfalls eines Miterben anfällt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Gain.amount",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Gain.computedGuard",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Gain.proven",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Facts.accretionIncluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.extent_treats_the_accruing_share_and_advance_legacy_as_distinct_objects"
+          ],
+          "caseIds": [
+            "T2110-verified-accretion-and-separate-advance-legacy",
+            "T2110-private-purchase-is-no-coheir-vacancy-accretion",
+            "T2110-accretion-from-other-coheir-does-not-establish-this-gain",
+            "T2110-open-legal-attribution-of-gain",
+            "T2110-contrary-will-replaces-both-presumptions"
+          ],
+          "premises": [
+            "Der zusätzliche Erbteil fällt infolge desselben nachgewiesenen Wegfalls gerade dem Vorerben zu. Bei berechneter Anwachsung gelten deren eigene Voraussetzungen. Der rechtliche Erwerbszeitpunkt und das tatsächliche Ausfallereignis sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.2110.2.1.successive-right-excludes-advance-legacy-in-doubt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht des Nacherben erstreckt sich im Zweifel nicht auf ein dem Vorerben zugewendetes Vorausvermächtnis.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Facts.advanceExcluded",
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Facts.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.extent_treats_the_accruing_share_and_advance_legacy_as_distinct_objects"
+          ],
+          "caseIds": [
+            "T2110-verified-accretion-and-separate-advance-legacy",
+            "T2110-advance-legacy-of-other-heir-is-outside-scope",
+            "T2110-contrary-will-replaces-both-presumptions"
+          ],
+          "premises": [
+            "Die eigenständige Zuwendung ist als Vorausvermächtnis an genau den Vorerben festgestellt. Geprüft ist die Erstreckung des Nacherbrechts auf diesen Gegenstand."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2150",
+      "xmlDocumentId": "BJNR001950896BJNE210302377",
+      "sha256": "63ee3c25b273f40a16af7d857c46640c031d3d7627019b1e997cf60be9efd754",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "bgb.2150.1.advance-legacy-character-reference",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das einem Erben zugewendete Vermächtnis (Vorausvermächtnis) gilt als Vermächtnis auch insoweit, als der Erbe selbst beschwert ist.",
+          "status": "premise",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.Extent.Facts.advanceExcluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuccessiveInheritanceContinuation.extent_treats_the_accruing_share_and_advance_legacy_as_distinct_objects"
+          ],
+          "caseIds": [
+            "T2110-verified-accretion-and-separate-advance-legacy",
+            "T2110-advance-legacy-of-other-heir-is-outside-scope"
+          ],
+          "premises": [
+            "Die Rechtsnatur der eigenständigen Zuwendung als Vorausvermächtnis wird für denselben Empfänger rechtlich geprüft übernommen."
+          ]
+        }
+      ]
+    }
+  ]
+}
