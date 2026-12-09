@@ -9,6 +9,12 @@ elif [[ "$#" != 0 ]]; then
   exit 2
 fi
 
+audit_jobs="${GLL_AUDIT_JOBS:-2}"
+if [[ ! "$audit_jobs" =~ ^[1-9][0-9]?$ ]]; then
+  printf '%s\n' 'GLL_AUDIT_JOBS muss eine positive Zahl zwischen 1 und 99 sein.' >&2
+  exit 2
+fi
+
 lean --version
 lake --version
 lake build
@@ -46,15 +52,29 @@ python3 scripts/verify_packages.py prepare-audit-shards "$scratch_dir/package-au
 shopt -s nullglob
 audit_parts=("$scratch_dir/package-audit"/Part*.lean)
 shopt -u nullglob
-: > "$scratch_dir/bgb-pakete-axiome.txt"
-for part in "${audit_parts[@]}"; do
-  if ! lake env lean "$part" > "$scratch_dir/part-audit.txt" 2>&1; then
-    printf 'Lean-Paketaudit fehlgeschlagen in %s\n' "${part##*/}" >&2
-    sed -n '/error:\|Stack overflow\|Aborted/p' "$scratch_dir/part-audit.txt" >&2
-    tail -30 "$scratch_dir/part-audit.txt" >&2
+audit_failed=0
+for ((start = 0; start < ${#audit_parts[@]}; start += audit_jobs)); do
+  batch_pids=()
+  for part in "${audit_parts[@]:start:audit_jobs}"; do
+    lake env lean "$part" > "${part%.lean}.log" 2>&1 &
+    batch_pids+=("$!")
+  done
+  for ((index = 0; index < ${#batch_pids[@]}; index++)); do
+    if ! wait "${batch_pids[index]}"; then
+      part="${audit_parts[start + index]}"
+      printf 'Lean-Paketaudit fehlgeschlagen in %s\n' "${part##*/}" >&2
+      sed -n '/error:\|Stack overflow\|Aborted/p' "${part%.lean}.log" >&2
+      tail -30 "${part%.lean}.log" >&2
+      audit_failed=1
+    fi
+  done
+  if ((audit_failed)); then
     exit 1
   fi
-  cat "$scratch_dir/part-audit.txt" >> "$scratch_dir/bgb-pakete-axiome.txt"
+done
+: > "$scratch_dir/bgb-pakete-axiome.txt"
+for part in "${audit_parts[@]}"; do
+  cat "${part%.lean}.log" >> "$scratch_dir/bgb-pakete-axiome.txt"
 done
 printf 'Lean-Paketaudit in %s Prüfdateien kompiliert.\n' "${#audit_parts[@]}"
 lake exe legal-demo --packages --json > "$scratch_dir/packagerun.json"

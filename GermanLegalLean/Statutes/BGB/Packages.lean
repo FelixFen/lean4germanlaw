@@ -12,6 +12,7 @@ import GermanLegalLean.Statutes.BGB.PartnerChildAdoption
 import GermanLegalLean.Statutes.BGB.AdultAdoption
 import GermanLegalLean.Statutes.BGB.GuardianshipAppointment
 import GermanLegalLean.Statutes.BGB.GuardianshipSelectionAndOfficial
+import GermanLegalLean.Statutes.BGB.GuardianshipDutiesAndCare
 import GermanLegalLean.Statutes.BGB.AppropriationAndAbandonment
 import GermanLegalLean.Statutes.BGB.AssociationDecisions
 import GermanLegalLean.Statutes.BGB.AssociationDissolution
@@ -45,6 +46,7 @@ import GermanLegalLean.Statutes.BGB.DigitalProductDefectRemedies
 import GermanLegalLean.Statutes.BGB.DigitalProductSettlement
 import GermanLegalLean.Statutes.BGB.DigitalProductChanges
 import GermanLegalLean.Statutes.BGB.ThirdPartyBeneficiary
+import GermanLegalLean.Statutes.BGB.EarnestAndContractualPenalty
 import GermanLegalLean.Statutes.BGB.CreditorDefault
 import GermanLegalLean.Statutes.BGB.CreditorDefaultEffects
 import GermanLegalLean.Statutes.BGB.DebtorDefaultEffects
@@ -59,6 +61,10 @@ import GermanLegalLean.Statutes.BGB.EstatePartition
 import GermanLegalLean.Statutes.BGB.EstateEqualization
 import GermanLegalLean.Statutes.BGB.CoheirLiabilityAfterPartition
 import GermanLegalLean.Statutes.BGB.TestamentaryDesignations
+import GermanLegalLean.Statutes.BGB.TestamentaryConditionsAndStatus
+import GermanLegalLean.Statutes.BGB.TestamentaryAvoidance
+import GermanLegalLean.Statutes.BGB.TestamentaryConstruction
+import GermanLegalLean.Statutes.BGB.TestamentaryHeirShares
 import GermanLegalLean.Statutes.BGB.EstateLiabilities
 import GermanLegalLean.Statutes.BGB.FindAndCustody
 import GermanLegalLean.Statutes.BGB.FindCompletion
@@ -122,6 +128,8 @@ import GermanLegalLean.Statutes.BGB.MortgageDefensesAndRegister
 import GermanLegalLean.Statutes.BGB.MortgageOwnerSatisfaction
 import GermanLegalLean.Statutes.BGB.MortgageRealizationAndRedemption
 import GermanLegalLean.Statutes.BGB.MortgageTransferAndLetterReliance
+import GermanLegalLean.Statutes.BGB.MortgageDefensesAndDocumentRequirements
+import GermanLegalLean.Statutes.BGB.MortgageOwnerAndDebtorProtection
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -131,6 +139,8 @@ import GermanLegalLean.Statutes.BGB.PurchaseCureAndDeadlines
 import GermanLegalLean.Statutes.BGB.RestrictedSales
 import GermanLegalLean.Statutes.BGB.SpecialPurchaseSubjects
 import GermanLegalLean.Statutes.BGB.ConsumerGoodsDelivery
+import GermanLegalLean.Statutes.BGB.ConsumerPurchaseLimitation
+import GermanLegalLean.Statutes.BGB.ConsumerPurchasePresumptions
 import GermanLegalLean.Statutes.BGB.PurchasePriceReductionAndWarranties
 import GermanLegalLean.Statutes.BGB.PurchaseOnApproval
 import GermanLegalLean.Statutes.BGB.ReciprocalDefences
@@ -173,12 +183,12 @@ def packages : List Package := [
   ElectronicConsumerContracts.package, ConsumerTerminationAndPlatforms.package, ContractAdaptationAndTermination.package,
   PerformanceDetermination.package, ReciprocalDefences.package, PerformanceRescission.package, DigitalProductScope.package,
   DigitalProductConformity.package, DigitalProductDefectRemedies.package, DigitalProductSettlement.package,
-  DigitalProductChanges.package, ThirdPartyBeneficiary.package,
+  DigitalProductChanges.package, ThirdPartyBeneficiary.package, EarnestAndContractualPenalty.package,
   DebtorDefaultEffects.package, CreditorDefault.package, CreditorDefaultEffects.package,
   PurchaseObligationsAndLegalDefects.package, PurchaseProductConformity.package, PurchaseRiskAndCosts.package,
   PurchaseDefectRemediesAndLimitation.package, PurchaseCureAndDeadlines.package, PurchaseTitleRetention.package,
   PurchasePriceReductionAndWarranties.package, RestrictedSales.package, SpecialPurchaseSubjects.package,
-  PurchaseOnApproval.package, ConsumerGoodsDelivery.package,
+  PurchaseOnApproval.package, ConsumerGoodsDelivery.package, ConsumerPurchaseLimitation.package, ConsumerPurchasePresumptions.package,
   Possession.package,
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
@@ -192,18 +202,20 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,
   CustodyDecisionsAndTransition.package, YouthOfficeAssistance.package,
   AdoptionEligibilityAndChildConsent.package, AdoptionConsentsAndProcedure.package, AdoptionStatusAndName.package,
   AdoptionDissolution.package, PartnerChildAdoption.package, AdultAdoption.package, GuardianshipAppointment.package,
-  GuardianshipSelectionAndOfficial.package,
+  GuardianshipSelectionAndOfficial.package, GuardianshipDutiesAndCare.package,
   IntestateSuccession.package, SuccessionArrangements.package, InheritanceAcceptance.package,
   InheritanceAvoidance.package, EstateInterimAdministration.package, EstateLiabilities.package,
   EstateAdministration.package, EstateAdministrationConclusion.package, EstateInventory.package,
   EstateInventoryAndDefenses.package, InheritanceRecovery.package, InheritanceRecoveryExtensions.package,
   EstateCommunity.package, EstatePartition.package, EstateEqualization.package, CoheirLiabilityAfterPartition.package,
-  TestamentaryDesignations.package]
+  TestamentaryDesignations.package,
+  TestamentaryConditionsAndStatus.package, TestamentaryAvoidance.package, TestamentaryConstruction.package, TestamentaryHeirShares.package]
 
 end GermanLegalLean.BGB

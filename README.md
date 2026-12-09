@@ -35,6 +35,8 @@ Die JSON-Übersicht (Schema 2) führt unter `paragraphCoverage` alle Paragraphen
 
 Neue Pakete verwenden die Fall- und Regeltypen in `Package.lean`, registrieren ihre Fälle in `Packages.lean` und ergänzen eine Quellenakte in `sources/packages/`. `bash scripts/verify.sh` führt Paketfälle, Quellenabgleich und Axiomprüfung zusammen mit den bisherigen Regressionen aus. [Pakettypen](GermanLegalLean/Statutes/BGB/Package.lean) · [Paketregister](GermanLegalLean/Statutes/BGB/Packages.lean)
 
+Der Paketaudit kompiliert standardmäßig zwei unabhängige Prüfdateien gleichzeitig. `GLL_AUDIT_JOBS=1 bash scripts/verify.sh` führt ihn seriell aus. Das Axiomprotokoll folgt der Reihenfolge der Prüfdateien.
+
 Das Paketaudit kompiliert mehrere begrenzte Lean-Prüfdateien. Der abschließende Abgleich verlangt sämtliche vorgesehenen Regelprüfungen, Prop-Nachweise und transitiven Axiomabfragen genau einmal in ihrer jeweiligen Prüfkategorie. [Paketprüfung](scripts/verify_packages.py) · [Paketaudit](reports/bgb-pakete-axiome.txt)
 
 Die Quellenakte verortet jede Aussage nach Absatz, Satz und gegebenenfalls Nummer, Buchstabe und Doppelbuchstabe. Für gelesene Anschlussquellen können Pakete das archivierte Original, Abrufdatum, Fassungsstand und die betroffenen Aussagen angeben. Der Prüflauf kontrolliert die angegebenen Archiv- und Abschnittshashes. Eine solche Quelle kann eine externe Prämisse belegen, auch wenn ihre eigenen Regeln noch außerhalb der modellierten Paketsemantik liegen. [Beispiel einer Paketquellenakte](sources/packages/parental-custody.json)
