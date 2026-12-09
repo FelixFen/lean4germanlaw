@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "id": "rent-charges",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.RentCharges",
+  "limits": [
+    "Die synthetischen Fälle übernehmen die Anwendbarkeit der gepinnten konsolidierten BGB-Fassung ausdrücklich. Die Rentenschuld als Form der Grundschuld übernimmt die gesondert belegte wirksame Bestellung. Eine Grundschuldposition, ihre einzelne Rentenleistung und ihre Ablösungssumme werden als verschiedene Prüfgegenstände geführt.",
+    "§ 1199 verarbeitet rechtlich festgelegte regelmäßige Terminreihen. Zugehörigkeit und Fälligkeit einzelner Raten sowie die Bestimmung und Registerangabe der Ablösungssumme sind eigene Belege. Eine automatische Errechnung aller künftigen Termine, veränderlicher Raten oder Verteilung mehrerer Teilrechte gehört zum anschließenden Sachverhalt.",
+    "§ 1200 Absatz 1 bindet §§ 1178 (BJNR001950896BJNE121502377) und 1194 (BJNR001950896BJNE123302377) an verschiedene Gegenstände. Für § 1178 ist die Zuordnung einer nachgewiesenen rückständigen Einzelleistung eine positive Voraussetzung. Weitere Rückstandswirkungen einschließlich Drittrechten und der Schicksale einzelner Leistungen sind gesondert zu prüfen. Die gesetzliche Zahlungsortsprüfung für die konkrete Ablösungssumme verwendet die entsprechende Grundschuldkapitalregel.",
+    "§ 1200 Absatz 2 prüft die wirksame Zahlung des konkret der Ablösungssumme zugeordneten Betrags an den damals berechtigten Gläubiger. Das weitere Schicksal der dinglichen Position hängt von der rechtlich belegten Wirkung im entsprechenden Kapitalzahlungsfall ab. Insbesondere Eigentümererwerb, Erlöschen nach Befriedigung aus der Verwertung und die Rolle persönlicher Ansprüche erfordern die dafür einschlägigen Feststellungen.",
+    "§ 1201 Absatz 2 Satz 2 verwendet die konkrete Gefährdungswirkung aus § 1133 Satz 2 (BJNR001950896BJNE117002377) für eine Grundstücksverschlechterung. Fristbestimmung, Angemessenheit, Beteiligtenstellung und mögliche Beseitigung sind rechtlich belegt einzugeben. Zubehörfälle nach § 1135, Vollstreckungstitel, buchhalterische Zahlung und verfahrensrechtliche Wirksamkeit sind eigenständige Anschlussfragen.",
+    "§ 1202 prüft einen wirksamen Kündigungszugang mit Inhalt und historisch berechtigten Personen. Die Sechsmonatsfrist und die Dreißigjahresgrenze werden nach §§ 186–188 als kalenderbezogene Ereignisfristen mit exklusivem Ende berechnet, wenn dieses Fristenregime für die konkrete Wartezeit rechtlich festgestellt ist. Eine abweichende wirksame Frist ist mit dem rechtlich ermittelten Ablauf angegeben.",
+    "Der rechtlich bestimmte Beginn der Dreißigjahresfrist wird ausdrücklich belegt und in den synthetischen Fällen an die wirksame ursprüngliche Bestellung geknüpft. Die vertraglich früheste Kündigung, die Mindestfrist in Monaten bei gesetzlicher Öffnung und verbliebene andere Anforderungen werden separat geprüft. Rechtsfolgen eines unzulässigen Teils für eine davor erklärte Kündigung oder für den übrigen Inhalt einer Vereinbarung sind ein eigener Prüfungsschritt.",
+    "§ 1203 verwendet §§ 873, 876–878 für die konkret bezeichnete Inhaltsänderung derselben dinglichen Position. Die Ziel-Rentenschuld hat eine eingetragene Ablösungssumme. Eigenständige Zustimmungspflichten und die Wirkung auf frühere Raten werden jeweils gesondert bestimmt. Der anschließende Titel zum Pfandrecht an beweglichen Sachen beginnt erst mit § 1204."
+  ],
+  "sections": [
+    {
+      "paragraph": "1199",
+      "xmlDocumentId": "BJNR001950896BJNE123802377",
+      "sha256": "026c7748229f8c52b2ef80f7a2d98901b04fcb037c14571b2d511081eaa957e3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1199.1.1.specific-sum-payable-from-land-on-recurring-dates",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass in regelmäßig wiederkehrenden Terminen eine bestimmte Geldsumme aus dem Grundstück zu zahlen ist (Rentenschuld).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RentSchedule.guard",
+            "GermanLegalLean.BGB.RentCharges.RentCharge.periodicTerms",
+            "GermanLegalLean.BGB.RentCharges.RentCharge.scope",
+            "GermanLegalLean.BGB.RentCharges.creationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.rentEstablishmentSeparatesPeriodicAmountAndRecordedRedemption"
+          ],
+          "caseIds": [
+            "HR-1199-RECURRING-RIGHT-AND-REDEMPTION-SUM",
+            "HR-1199-SINGLE-PAYMENT-DOES-NOT-RECUR",
+            "HR-1199-REDEMPTION-SUM-OPEN"
+          ],
+          "premises": [
+            "Das belastete Grundstück, die bezifferte wiederkehrende Leistung und ihr bestimmter regelmäßiger Zeitplan sind belegt. Einzelleistung, Ablösungssumme und jeweiliger dinglicher Vollzug werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1199.2.1.determine-the-rent-redemption-sum-on-creation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Bestellung der Rentenschuld muss der Betrag bestimmt werden, durch dessen Zahlung die Rentenschuld abgelöst werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RentCharge.redemptionTerms",
+            "GermanLegalLean.BGB.RentCharges.creationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.rentEstablishmentSeparatesPeriodicAmountAndRecordedRedemption"
+          ],
+          "caseIds": [
+            "HR-1199-RECURRING-RIGHT-AND-REDEMPTION-SUM",
+            "HR-1199-REDEMPTION-SUM-OPEN",
+            "HR-1199-WRONG-REGISTERED-SUM"
+          ],
+          "premises": [
+            "Bei der Bestellung ist rechtlich gerade der bezifferte Ablösungsbetrag bestimmt. Der periodische Zahlungsbetrag belegt ihn nicht."
+          ]
+        },
+        {
+          "id": "bgb.1199.2.2.state-the-redemption-sum-in-the-register",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ablösungssumme muss im Grundbuch angegeben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RentCharge.registeredRedemption",
+            "GermanLegalLean.BGB.RentCharges.creationRules",
+            "GermanLegalLean.BGB.RentCharges.conversionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.rentEstablishmentSeparatesPeriodicAmountAndRecordedRedemption",
+            "GermanLegalLean.BGB.RentCharges.conversionBothWaysRequiresFormSpecificRegistrationAndPreservesConsentScope"
+          ],
+          "caseIds": [
+            "HR-1199-RECURRING-RIGHT-AND-REDEMPTION-SUM",
+            "HR-1199-WRONG-REGISTERED-SUM",
+            "HR-1199-REDEMPTION-ENTRY-ABSENT"
+          ],
+          "premises": [
+            "Das zuständige Grundbuch gibt die tatsächlich festgelegte Ablösungssumme für dieselbe Rentenschuld am selben Grundstück an. Der konkrete Eintrag steht mit dem rechtlichen Vollzug der Bestellung im Zusammenhang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1200",
+      "xmlDocumentId": "BJNR001950896BJNE123902377",
+      "sha256": "2445f7e46d84594ab54bc578e8c32517cc8df06aaa3ed0ed16141b500b3452f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1200.1.1.mortgage-interest-rules-apply-to-individual-installments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf die einzelnen Leistungen finden die für Hypothekenzinsen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.IndividualRentPayment.scope",
+            "GermanLegalLean.BGB.RentCharges.installmentAnalogyRule",
+            "GermanLegalLean.BGB.RentCharges.remainingInstallmentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.installmentAndCapitalReferencesHaveDistinctSubjects",
+            "GermanLegalLean.BGB.RentCharges.actualRedemptionRequiresExactSumAndEffectivePaymentToCreditor"
+          ],
+          "caseIds": [
+            "HR-1200-INDIVIDUAL-ARREARS-AND-FUTURE-INSTALLMENT",
+            "HR-1200-LEFTOVER-INSTALLMENT-AFTER-REDEMPTION"
+          ],
+          "premises": [
+            "Die Einzelleistung ist nach Fälligkeit, Geldsumme und Zugehörigkeit zur Rentenschuld bestimmt. Bei einem Rückstandsfall ist der Rückstand derselben Leistung nachgewiesen. Der konkrete Fortbestand eines Rückstands nach Ablösung bedarf eigenständiger rechtlicher Einordnung."
+          ]
+        },
+        {
+          "id": "bgb.1200.1.1.ground-charge-capital-rules-apply-to-redemption-sum",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf die Ablösungssumme finden die für ein Grundschuldkapital geltenden Vorschriften entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.redemptionCapitalRule",
+            "GermanLegalLean.BGB.RentCharges.redemptionPaymentPlaceRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.installmentAndCapitalReferencesHaveDistinctSubjects"
+          ],
+          "caseIds": [
+            "HR-1200-CAPITAL-PAYMENT-PLACE-AND-MATURITY",
+            "HR-1200-DIFFERENT-COMPONENT-PLACE"
+          ],
+          "premises": [
+            "Anwendungsgegenstand ist die Ablösungssumme derselben Rentenschuld. Der Zahlungsort wird gemäß § 1194 für diese Leistung ausgewertet. Für Fälligkeit und Verlangen sind die Sondervorschriften §§ 1201–1202 zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1200.2.1.payment-to-creditor-has-the-effect-of-capital-payment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Zahlung der Ablösungssumme an den Gläubiger hat die gleiche Wirkung wie die Zahlung des Kapitals einer Grundschuld.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RedemptionPayment.scope",
+            "GermanLegalLean.BGB.RentCharges.redemptionPaymentRules",
+            "GermanLegalLean.BGB.RentCharges.remainingInstallmentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.actualRedemptionRequiresExactSumAndEffectivePaymentToCreditor"
+          ],
+          "caseIds": [
+            "HR-1200-ACTUAL-REDEMPTION-TO-HISTORICAL-CREDITOR",
+            "HR-1200-PERIODIC-PAYMENT-IS-NOT-REDEMPTION-SUM",
+            "HR-1200-RECIPIENT-WAS-NOT-CREDITOR",
+            "HR-1200-SPECIFIC-CAPITAL-EFFECT-OPEN",
+            "HR-1200-LEFTOVER-INSTALLMENT-AFTER-REDEMPTION"
+          ],
+          "premises": [
+            "Tatsächliche Zahlung, der Ablösung zugeordneter vollständiger Betrag und Gläubigerstellung des Empfängers bei der Zahlung sind eigenständig belegt. Die konkrete dingliche Wirkung des vergleichbaren Kapitalzahlungsfalls und Fortwirkungen einzelner Leistungen sind gesonderte Rechtsbeurteilungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1201",
+      "xmlDocumentId": "BJNR001950896BJNE124002377",
+      "sha256": "f4221e5907c86d316d4c30c9f7ff223a54549049f894120934a44b6072f8dcf9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1201.1.1.owner-holds-the-redemption-right",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht zur Ablösung steht dem Eigentümer zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.OwnerRedemptionStanding.scope",
+            "GermanLegalLean.BGB.RentCharges.ownerRedemptionRule",
+            "GermanLegalLean.BGB.RentCharges.cancellationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.creditorDangerRouteAndContractualGrantHaveSeparateLegalGrounds",
+            "GermanLegalLean.BGB.RentCharges.expiryDistinguishesNoticeFromExerciseAndDemand"
+          ],
+          "caseIds": [
+            "HR-1201-REDEMPTION-ENTITLEMENT-AT-OWNERSHIP",
+            "HR-1202-VALID-OWNER-NOTICE-THEN-EXERCISE-AND-DEMAND"
+          ],
+          "premises": [
+            "Eigentum am belasteten Grundstück ist beim konkret untersuchten Recht oder seiner Ausübung rechtlich festgestellt. Kündigung und Fristablauf werden separat geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1201.2.1.creditor-cannot-be-granted-redemption-demand-right",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Gläubiger kann das Recht, die Ablösung zu verlangen, nicht eingeräumt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.prohibitedCreditorRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.creditorDangerRouteAndContractualGrantHaveSeparateLegalGrounds"
+          ],
+          "caseIds": [
+            "HR-1201-DECLARED-CREDITOR-GRANT-PROHIBITED",
+            "HR-1201-CREDITOR-GRANT-CLAUSE-BEFORE-CREATION",
+            "HR-1201-DANGER-DEMAND-INDEPENDENT-OF-GRANT"
+          ],
+          "premises": [
+            "Die konkret bezeichnete Regel räumt dem bestehenden oder vorgesehenen Gläubiger ein eigenes Ablösungsverlangen ein. Der gesetzliche Gefährdungsfall und die Forderung nach einer Eigentümerkündigung werden getrennt ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.1201.2.2.creditor-can-demand-redemption-sum-in-1133-sentence-2-case",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle des § 1133 Satz 2 ist der Gläubiger berechtigt, die Zahlung der Ablösungssumme aus dem Grundstück zu verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.dangerRedemptionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.creditorDangerRouteAndContractualGrantHaveSeparateLegalGrounds"
+          ],
+          "caseIds": [
+            "HR-1201-DANGER-DEMAND-INDEPENDENT-OF-GRANT",
+            "HR-1201-IMPROVEMENT-BEFORE-EXPIRY",
+            "HR-1201-ALTERNATIVE-MORTGAGE-BEFORE-EXPIRY",
+            "HR-1201-CURE-AFTER-EXPIRY",
+            "HR-1201-CURE-HISTORY-INCOMPLETE",
+            "HR-1201-APPROPRIATENESS-OF-PERIOD-OPEN"
+          ],
+          "premises": [
+            "Grundstücksverschlechterung gefährdet konkret die Rentenschuld. Bestimmung, Angemessenheit und Ablauf der Frist für genau diese Gefährdung sind belegt. Eine nachgewiesene wirksame Verbesserung oder anderweitige Hypothek wirkt im jeweils maßgeblichen Zeitbezug. Fehlende Gefahrenbeseitigung wird nur bei hinreichend vollständigen Belegen festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1202",
+      "xmlDocumentId": "BJNR001950896BJNE124102377",
+      "sha256": "8fc01f5e88857a8bd63b2d3efd10673aed2c6c358c79d176649fff9f22d147fa",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1202.1.1.owner-redemption-requires-prior-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Eigentümer kann das Ablösungsrecht erst nach vorgängiger Kündigung ausüben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.cancellationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.expiryDistinguishesNoticeFromExerciseAndDemand",
+            "GermanLegalLean.BGB.RentCharges.thirtyYearGuaranteeRejectsLaterOpeningAndLongerMinimumPeriod"
+          ],
+          "caseIds": [
+            "HR-1202-VALID-OWNER-NOTICE-THEN-EXERCISE-AND-DEMAND",
+            "HR-1202-VALID-NOTICE-BEFORE-EXPIRY",
+            "HR-1202-PRIOR-NOTICE-ABSENT",
+            "HR-1202-THIRTY-YEAR-GUARANTEE-AND-SIX-MONTHS"
+          ],
+          "premises": [
+            "Die auf Ablösung gerichtete Eigentümerkündigung ist der rechtlich bestimmten Empfängerperson tatsächlich zugegangen. Kündigungszulässigkeit und nachfolgender Fristablauf sind gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.1202.1.2.six-month-period-unless-otherwise-determined",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigungsfrist beträgt sechs Monate, wenn nicht ein anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.cancellationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.expiryDistinguishesNoticeFromExerciseAndDemand",
+            "GermanLegalLean.BGB.RentCharges.thirtyYearGuaranteeRejectsLaterOpeningAndLongerMinimumPeriod"
+          ],
+          "caseIds": [
+            "HR-1202-VALID-OWNER-NOTICE-THEN-EXERCISE-AND-DEMAND",
+            "HR-1202-VALID-NOTICE-BEFORE-EXPIRY",
+            "HR-1202-PROVED-DIFFERENT-NOTICE-BOUNDARY",
+            "HR-1202-AGREED-BOUNDARY-OPEN"
+          ],
+          "premises": [
+            "Die gesetzliche Sechsmonatsfrist wird bei festgestellter Anwendung als Ereignisfrist berechnet. Eine andere gesetzlich zulässige Bestimmung und die konkret danach rechtlich ermittelte Ablaufzeit sind derselben Kündigung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1202.2.1.guarantee-of-notice-after-thirty-years-with-six-months",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Beschränkung des Kündigungsrechts ist nur soweit zulässig, dass der Eigentümer nach 30 Jahren unter Einhaltung der sechsmonatigen Frist kündigen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RestrictionClock.firstStatutoryOpening",
+            "GermanLegalLean.BGB.RentCharges.restrictionRules",
+            "GermanLegalLean.BGB.RentCharges.cancellationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.thirtyYearGuaranteeRejectsLaterOpeningAndLongerMinimumPeriod"
+          ],
+          "caseIds": [
+            "HR-1202-RESTRICTION-LEAVES-THE-STATUTORY-OPENING-AVAILABLE",
+            "HR-1202-RESTRICTION-ATTEMPTS-LATER-OPENING",
+            "HR-1202-RESTRICTION-ATTEMPTS-LONGER-MINIMUM-AT-OPENING",
+            "HR-1202-RESTRICTION-OPENING-FACTS-OPEN",
+            "HR-1202-LAST-DAY-BEFORE-STATUTORY-GUARANTEE",
+            "HR-1202-THIRTY-YEAR-GUARANTEE-AND-SIX-MONTHS"
+          ],
+          "premises": [
+            "Rechtlich einschlägiger Beginn der Dreißigjahresuhr, frühestes Recht zur Kündigung laut Bestimmung und Mindestfrist am gesetzlichen Öffnungstag sind separat bestimmt. Geprüft werden der unzulässige Umfang der Beschränkung und bei entsprechend ausgeübter Garantie sechs Monate ab Kündigung."
+          ]
+        },
+        {
+          "id": "bgb.1202.3.1.creditor-demand-after-owner-notice-period-expired",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Eigentümer gekündigt, so kann der Gläubiger nach dem Ablauf der Kündigungsfrist die Zahlung der Ablösungssumme aus dem Grundstück verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.cancellationRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.expiryDistinguishesNoticeFromExerciseAndDemand",
+            "GermanLegalLean.BGB.RentCharges.thirtyYearGuaranteeRejectsLaterOpeningAndLongerMinimumPeriod"
+          ],
+          "caseIds": [
+            "HR-1202-VALID-OWNER-NOTICE-THEN-EXERCISE-AND-DEMAND",
+            "HR-1202-VALID-NOTICE-BEFORE-EXPIRY",
+            "HR-1202-PROVED-DIFFERENT-NOTICE-BOUNDARY",
+            "HR-1202-PRIOR-NOTICE-ABSENT"
+          ],
+          "premises": [
+            "Kündigung der bei Zugang berechtigten Eigentümerperson, Ablauf der rechtlich geltenden Frist und nachgewiesene Gläubigerstellung im Prüfzeitpunkt tragen das Verlangen nach derselben bestimmten Ablösungssumme."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1203",
+      "xmlDocumentId": "BJNR001950896BJNE124202377",
+      "sha256": "0a8b7e119a4e554bd86be62e3ee87ecf0e8267b334363f16848ab2958f6eb6c9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1203.1.rent-charge-can-be-converted-to-ordinary-ground-charge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Rentenschuld kann in eine gewöhnliche Grundschuld",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RentConversion.scope",
+            "GermanLegalLean.BGB.RentCharges.conversionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.conversionBothWaysRequiresFormSpecificRegistrationAndPreservesConsentScope"
+          ],
+          "caseIds": [
+            "HR-1203-RENT-INTO-ORDINARY-GROUND-CHARGE",
+            "HR-1203-INDEPENDENT-BURDEN-REQUIRES-CONSENT"
+          ],
+          "premises": [
+            "Die vorher wirksame Rentenschuld und die gewöhnliche Zielgrundschuld sind als dieselbe rechtlich umzugestaltende dingliche Position am selben Grundstück zugeordnet. Rollen, Einigung und Registervollzug sind gesondert belegt."
+          ]
+        },
+        {
+          "id": "bgb.1203.1.ordinary-ground-charge-can-be-converted-to-rent-charge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine gewöhnliche Grundschuld kann in eine Rentenschuld umgewandelt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.RentConversion.scope",
+            "GermanLegalLean.BGB.RentCharges.conversionRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.conversionBothWaysRequiresFormSpecificRegistrationAndPreservesConsentScope"
+          ],
+          "caseIds": [
+            "HR-1203-ORDINARY-GROUND-CHARGE-INTO-RENT",
+            "HR-1203-NEW-RENT-REDEMPTION-ENTRY-ABSENT"
+          ],
+          "premises": [
+            "Die bisherige gewöhnliche Grundschuld wird durch die zugeordnete dingliche Änderung umgestaltet. In der Ziel-Rechtsform sind Regelmäßigkeit der Einzelzahlung, Ablösungssumme und ihre Registerangabe nach § 1199 belegt."
+          ]
+        },
+        {
+          "id": "bgb.1203.2.equal-or-lower-ranked-participant-consent-not-required-as-such",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zustimmung der im Range gleich- oder nachstehenden Berechtigten ist nicht erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentCharges.conversionConsentRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentCharges.conversionBothWaysRequiresFormSpecificRegistrationAndPreservesConsentScope"
+          ],
+          "caseIds": [
+            "HR-1203-EQUAL-AND-LOWER-RANKED-RIGHTS",
+            "HR-1203-HIGHER-RANKED-RIGHT",
+            "HR-1203-INDEPENDENT-BURDEN-REQUIRES-CONSENT"
+          ],
+          "premises": [
+            "Weitere Berechtigung und Rang zum umgewandelten Recht am selben Grundstück sind konkret festgestellt. Eine davon abhängige § 876-Prüfung einer eigenständigen Drittbelastung des geänderten Rechts bleibt gesondert erforderlich."
+          ]
+        }
+      ]
+    }
+  ]
+}
