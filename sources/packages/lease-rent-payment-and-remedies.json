@@ -1,0 +1,364 @@
+{
+  "schemaVersion": 1,
+  "id": "lease-rent-payment-and-remedies",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LeaseRentPaymentAndRemedies",
+  "limits": [
+    "Das Zahlungsfenster des Absatzes 1 bezieht sich auf den rechtlich bezeichneten Zeitabschnitt. Die örtlich und fachlich einschlägige Werktagseinstufung ist eine Falldatei. Das künstliche Vergleichsprofil für einen Samstag ist ein Experiment zur Wirkung dieser Eingabe.",
+    "Die Prüfung einer bereits ausgeführten Zahlung verwendet den rechtlich maßgeblichen Vorgang der konkreten Zahlungsweise. Auswahl zwischen Überweisungsauftrag, Eingang oder anderer Zahlungshandlung, Verzug und Zahlungsnachweis werden eigenständig beurteilt.",
+    "Für den einmonatigen Mindestvorlauf werden die tatsächlich rechtlich angesetzte Fälligkeit und die zugehörige Zeitgrenze als typisierte Eingaben übernommen. Bei dieser Prüfung wird der in Absatz 1 berechnete Fristendtag nicht automatisch als Fälligkeit für Absatz 2 gesetzt.",
+    "Der Rechtsgrund der konkreten Gegenforderung bleibt eine quellenbezogene Beurteilung. Die Gegenforderung und Mietforderung müssen bei der Prüfung der Aufrechnung oder Zurückbehaltung jeweils identisch gebunden sein. Die übrigen allgemeinen Anforderungen können über die vorhandenen Module für Aufrechnung oder Zurückbehaltung ausgewertet werden.",
+    "Die bloße Anzeige der Absicht und die tatsächliche Aufrechnung oder Ausübung der Zurückbehaltung sind verschiedene Rechtsfragen. Eine etwaige vertragsrechtliche Sperre und die gesonderte Unwirksamkeit zum Nachteil abweichender Vereinbarungen werden normbezogen ausgewiesen."
+  ],
+  "sections": [
+    {
+      "paragraph": "556b",
+      "xmlDocumentId": "BJNR001950896BJNE055802377",
+      "sha256": "19e96316cf546b1c7309160b6ed6be1b53fd0c5a6afe9b33d58c9494a64a2b8f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.556b.1.1.rent-by-third-working-day-of-the-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Miete ist zu Beginn, spätestens bis zum dritten Werktag der einzelnen Zeitabschnitte zu entrichten, nach denen sie bemessen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentPeriod.scope",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCalendar.dayStatus",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCalendar.from",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCalendar.scope",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCalendar.thirdWorkingDay",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCalendar.dueWindow",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCalendar.firstLateTime",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentPerformance.timely",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.periodicPaymentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.thirdWorkingDayAndPaymentDependOnAnExplicitCountingProfile"
+          ],
+          "caseIds": [
+            "LZ-DRITTER-WERKTAG",
+            "LZ-ZAHLUNG-EIN-TAG-SPAETER",
+            "LZ-KUENSTLICHES-SAMSTAGSPROFIL",
+            "LZ-WERKTAG-OFFEN",
+            "LZ-WERKTAG-WIDERSPROCHEN"
+          ],
+          "premises": [
+            "Die Mietforderung, ganze Kalendertage des maßgeblichen Bemessungszeitabschnitts, Ortsbezug und rechtliche Werktagseinstufung der einschlägigen Tage werden fallbezogen bestimmt.",
+            "Die beschränkte Suche zählt den dritten positiv qualifizierten Werktag ab Beginn und kann bei offenen, strittigen oder nicht erreichbaren Kandidaten offen bleiben. Für konkrete Rechtzeitigkeit wird der rechtlich zur Zahlungsart gehörende tatsächliche Vorgang festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.556b.2.1.specified-tenant-counterclaims",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einer Forderung auf Grund der §§ 536a, 539 oder aus ungerechtfertigter Bereicherung wegen zu viel gezahlter Miete",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCounterclaim.qualifies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.mayOverrideContract",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.setoffAndRetentionAreAvailableOnlyForTheListedClaimAndFittingNotice"
+          ],
+          "caseIds": [
+            "LZ-AUFRECHNUNG-MANGELANSPRUCH",
+            "LZ-ZURUECKBEHALTUNG-AUFWENDUNG",
+            "LZ-AUFRECHNUNG-UEBERZAHLTE-MIETE",
+            "LZ-FORDERUNG-AUSSERHALB-AUFZAEHLUNG"
+          ],
+          "premises": [
+            "Die gebundene Gegenforderung stammt nach rechtlicher Feststellung aus § 536a, § 539 oder ungerechtfertigter Bereicherung wegen überzahlter Miete. Für die dritte Kategorie ist die frühere Zahlung identifiziert."
+          ]
+        },
+        {
+          "id": "bgb.556b.2.1.setoff-despite-contractual-restriction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Mieter kann entgegen einer vertraglichen Bestimmung gegen eine Mietforderung mit einer Forderung auf Grund der §§ 536a, 539 oder aus ungerechtfertigter Bereicherung wegen zu viel gezahlter Miete aufrechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCounterclaim.qualifies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.ContractRestriction.applies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.mayOverrideContract",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.setoffEffect",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.setoffAndRetentionAreAvailableOnlyForTheListedClaimAndFittingNotice",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.aTimelyIntentDoesNotReplaceTheSeparateLegalActOrTheEffectiveRight"
+          ],
+          "caseIds": [
+            "LZ-AUFRECHNUNG-MANGELANSPRUCH",
+            "LZ-AUFRECHNUNG-UEBERZAHLTE-MIETE",
+            "LZ-SPAETERE-AUFRECHNUNGSERKLAERUNG",
+            "LZ-FORDERUNG-AUSSERHALB-AUFZAEHLUNG"
+          ],
+          "premises": [
+            "Die vertragliche Beschränkung, Mietforderung, Gegenforderung und Absichtsanzeige betreffen dasselbe Forderungspaar. Die Wirksamkeit der tatsächlichen Aufrechnung setzt die gesondert prüfbaren Voraussetzungen der §§ 387 bis 390 voraus."
+          ]
+        },
+        {
+          "id": "bgb.556b.2.1.retention-despite-contractual-restriction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wegen einer solchen Forderung ein Zurückbehaltungsrecht ausüben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RentCounterclaim.qualifies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.ContractRestriction.applies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.mayOverrideContract",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.retentionEffect",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.setoffAndRetentionAreAvailableOnlyForTheListedClaimAndFittingNotice",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.aTimelyIntentDoesNotReplaceTheSeparateLegalActOrTheEffectiveRight"
+          ],
+          "caseIds": [
+            "LZ-ZURUECKBEHALTUNG-AUFWENDUNG",
+            "LZ-AUFRECHNUNG-MANGELANSPRUCH",
+            "LZ-ABSICHTSANZEIGE-ZU-SPAET"
+          ],
+          "premises": [
+            "Das konkrete Vertragshemmnis betrifft die Zurückbehaltung. Für die darüber hinaus nach § 273 zu prüfende Berechtigung bleiben die tatsächliche offene Gegenforderung und eine mögliche Abwendung durch Sicherheit eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn er seine Absicht dem Vermieter mindestens einen Monat vor der Fälligkeit der Miete in Textform angezeigt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.IntentDeadline.applies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RemedyIntent.withReceipt",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RemedyIntent.accessAt",
+            "GermanLegalLean.BGB.LeaseNoticeEvidence.Access.verify",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.RemedyIntent.qualifies",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.TenantRemedyReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.setoffAndRetentionAreAvailableOnlyForTheListedClaimAndFittingNotice",
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.aTimelyIntentDoesNotReplaceTheSeparateLegalActOrTheEffectiveRight"
+          ],
+          "caseIds": [
+            "LZ-AUFRECHNUNG-MANGELANSPRUCH",
+            "LZ-ABSICHTSANZEIGE-ZU-SPAET",
+            "LZ-ABSICHTSANZEIGE-NUR-MUENDLICH",
+            "LZ-ABSICHTSANZEIGE-ZUGANG-OFFEN",
+            "LZ-ABSICHTSANZEIGE-EXTERNER-BELEG",
+            "LZ-ABSICHTSANZEIGE-FREMDER-BELEG"
+          ],
+          "premises": [
+            "Die rechtlich maßgebliche Fälligkeit und die erste zu späte Zeitmarke des gesetzlichen Mindestvorlaufs sind für genau diese Mietforderung geprüft und eingegeben.",
+            "Das bestehende Zugangsmodul kann den Anzeigezeitpunkt liefern. Ein extern geprüfter Zugang verlangt die eigenständige Zuordnung zu Erklärung und Empfänger. Geprüft werden die Textform nach § 126b, Zuordnung der angekündigten Rechtsausübung, passender Adressat und tatsächlicher Zugang vor der bezeichneten Grenze."
+          ]
+        },
+        {
+          "id": "bgb.556b.2.2.adverse-departure-is-ineffective",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.AdverseRentTerm.ineffectiveness"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentPaymentAndRemedies.Examples.tenantAdverseAgreementNeedsAnEstablishedDisadvantage"
+          ],
+          "caseIds": [
+            "LZ-NACHTEILIGE-KLAUSEL",
+            "LZ-KLAUSEL-OHNE-NACHTEIL"
+          ],
+          "premises": [
+            "Die konkret vereinbarte Klausel weicht nach rechtlicher Prüfung von der Schutzregel des Absatzes 2 zum Nachteil des Mieters ab."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Sätze 1 und 2. Textformanforderungen der konkret zugeordneten Absichtsanzeige.",
+          "usedBy": [
+            "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Absatz 1. Zugang der Absichtsanzeige unter Abwesenden.",
+          "usedBy": [
+            "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date"
+          ]
+        },
+        {
+          "paragraph": "131",
+          "xmlDocumentId": "BJNR001950896BJNE012302377",
+          "sha256": "18ab45a89d1e72a778d775dc79c79abdb7d20b7c3690f74288093e15affd193b",
+          "pinpoint": "Absätze 1 und 2. Empfangsrollen in der bestehenden Zugangsprüfung.",
+          "usedBy": [
+            "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Grundnorm bei der rechtlichen Ermittlung einer anzuwendenden Frist.",
+          "usedBy": [
+            "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Grundsätze zur Beurteilung des Fristbeginns als externe Grundlage des Monatsvorlaufs.",
+          "usedBy": [
+            "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Grundsätze zur Beurteilung kalendarischer Monatsfristen als externe Grundlage des Monatsvorlaufs.",
+          "usedBy": [
+            "bgb.556b.2.1.intent-notice-in-text-form-one-month-before-due-date"
+          ]
+        },
+        {
+          "paragraph": "273",
+          "xmlDocumentId": "BJNR001950896BJNE026602377",
+          "sha256": "0589111bc70b41ac9932746b00be54520ef6e03e514dbd36838c05511091c7c3",
+          "pinpoint": "Absätze 1 und 3 über das Zurückbehaltungsrecht und dessen Abwendung durch Sicherheitsleistung.",
+          "usedBy": [
+            "bgb.556b.2.1.retention-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Voraussetzungen der Aufrechnungslage.",
+          "usedBy": [
+            "bgb.556b.2.1.setoff-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "388",
+          "xmlDocumentId": "BJNR001950896BJNE038102377",
+          "sha256": "0515f9da5697c7a55defb89ea0e9be70210488d28f55d70b6d02497531780910",
+          "pinpoint": "Aufrechnungserklärung als Gegenstand einer gesonderten allgemeinen Prüfung.",
+          "usedBy": [
+            "bgb.556b.2.1.setoff-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR001950896BJNE038202377",
+          "sha256": "f2ab92031e73b1a5e1f37f6674b35aaae0668c1ae25f1769d7b65c1521f714cc",
+          "pinpoint": "Wirkung der Aufrechnung im Umfang der Deckung.",
+          "usedBy": [
+            "bgb.556b.2.1.setoff-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "390",
+          "xmlDocumentId": "BJNR001950896BJNE038302377",
+          "sha256": "ea04d58e5678475d173785a2da0e463da15c16b88531aa67606e09d9d8a3c3df",
+          "pinpoint": "Einrede gegen die zur Aufrechnung gestellte Forderung.",
+          "usedBy": [
+            "bgb.556b.2.1.setoff-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "535",
+          "xmlDocumentId": "BJNR001950896BJNE052902377",
+          "sha256": "704c38fffe10e585cf6dccf52f574eeefc8c8360a4e9490cde53ac4cac42ca89",
+          "pinpoint": "Absatz 2. Mietzahlungspflicht als Bezug der besonderen Bestimmung über ihre Zahlungszeit.",
+          "usedBy": [
+            "bgb.556b.1.1.rent-by-third-working-day-of-the-period"
+          ]
+        },
+        {
+          "paragraph": "536a",
+          "xmlDocumentId": "BJNR001950896BJNE245502377",
+          "sha256": "ced5fb2fb1eaa70698a87149611c34bb2fbfa5af203a189c29b9ea90db7ea259",
+          "pinpoint": "Schadensersatz wegen Mangels und dort geregelter Aufwendungsersatz des Mieters.",
+          "usedBy": [
+            "bgb.556b.2.1.specified-tenant-counterclaims",
+            "bgb.556b.2.1.setoff-despite-contractual-restriction",
+            "bgb.556b.2.1.retention-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "539",
+          "xmlDocumentId": "BJNR001950896BJNE053302377",
+          "sha256": "0bb245b7ad412450efe591597447ddc8d9b1a721867b40186ca51d4cd65e189d",
+          "pinpoint": "Absatz 1 für den konkret qualifizierten Anspruch auf Ersatz anderer Aufwendungen.",
+          "usedBy": [
+            "bgb.556b.2.1.specified-tenant-counterclaims",
+            "bgb.556b.2.1.setoff-despite-contractual-restriction",
+            "bgb.556b.2.1.retention-despite-contractual-restriction"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Absatz 1. Einordnung in das Wohnraummietrecht.",
+          "usedBy": [
+            "bgb.556b.1.1.rent-by-third-working-day-of-the-period",
+            "bgb.556b.2.1.specified-tenant-counterclaims"
+          ]
+        },
+        {
+          "paragraph": "812",
+          "xmlDocumentId": "BJNR001950896BJNE084102377",
+          "sha256": "d322aad39b53132cc5ee0c291461c0e69ec854881042a0e10fa7abbd624f0583",
+          "pinpoint": "Absatz 1 zur Fallprämisse über den Bereicherungsanspruch wegen der Überzahlung von Miete.",
+          "usedBy": [
+            "bgb.556b.2.1.specified-tenant-counterclaims",
+            "bgb.556b.2.1.setoff-despite-contractual-restriction",
+            "bgb.556b.2.1.retention-despite-contractual-restriction"
+          ]
+        }
+      ]
+    }
+  ]
+}
