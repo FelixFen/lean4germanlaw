@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1471 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5651 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1455 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1440 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1475 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 5666 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1459 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1444 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2528 Beweisterme und 9604 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11932 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2543 Beweisterme und 9666 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 11975 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 381 | 508 |
-| 3 · Sachenrecht | 434 | 400 | 34 |
+| 2 · Recht der Schuldverhältnisse | 889 | 384 | 505 |
+| 3 · Sachenrecht | 434 | 401 | 33 |
 | 4 · Familienrecht | 477 | 190 | 287 |
 | 5 · Erbrecht | 436 | 252 | 184 |
 
@@ -3398,6 +3398,41 @@ Lean prüfte 2528 Beweisterme und 9604 Regelbezeichner. Der Bericht bestätigt d
 | `E2063-internal-defense-survives-unrestricted-external-liability` | Anna haftet G außen unbeschränkt. Gegen Bela ist für einen konkret zugeordneten Innenregress eine eigene Haftungsbeschränkung belegt. | Der Miterbe kann sich gegenüber dem anderen Miterben auf die rechtlich geprüfte Haftungsbeschränkung in diesem Innenverhältnis berufen. · Die belegte unbeschränkte Außenhaftung schließt die Haftungsbeschränkung für diesen Innenanspruch zwischen Miterben nicht aus. | 0 | 0 |
 | `E2063-same-person-in-outside-role-no-internal-defense` | Dieselbe Person Bela macht einen Anspruch in der Rolle eines Außenstehenden geltend. Der für das Innenverhältnis geprüfte Befund wird nicht übertragen. | — | 2 | 0 |
 | `E2063-internal-defense-must-exist-independently` | Innenverhältnis und unbeschränkte Außenhaftung sind festgestellt. Eine eigene Haftungsbeschränkung im Innenverhältnis bleibt offen. | — | 0 | 2 |
+
+## Verwertung des gewerblichen Pfandes § 1259 BGB
+
+[Quellenzuordnung](../sources/packages/commercial-pledge-enforcement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommercialPledgeEnforcement.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1259 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Eigentümer- und Pfandgläubigerstellung, jeweilige Parteieigenschaft, Markt- und Kursqualität, Zugang und Zeitpunkt der Abrede, Fälligkeit und Bestand der gesicherten Forderung werden als zugeordnete Fallprämissen erfasst.
+- Zeitpunkt der Verpfändung, Kurs des laufenden Verkaufs, Kalendertag der Fälligkeit und tatsächliche Ausführung sind eigenständig. Der Wortlaut „schon bei der Verpfändung“ wird für diese Fallgruppe unmittelbar behandelt. Rechtsanwendung bei einer zu anderer Zeit geschlossenen Abrede braucht einen eigenen zeitlichen Rechtsbefund.
+- Satz 2 wird auf den konkret belegten Eigentumszufall bezogen. Für einen Freihandverkauf ist die entsprechende Rechtsfrage typisiert offen, bis Anwendbarkeit für den Fall rechtlich beurteilt ist. Eine eigenständige Verteilung oder Haftung für einen Mehrerlös ist in diesem Paket kein Prüfgegenstand.
+- Die Ausnahme nach Satz 3 ist auf die dort genannten Normen, die tatsächlich qualifizierte Abrede und dieselbe Verwertungsfrage beschränkt. Weitere allgemeine oder zwingende Vorschriften werden unabhängig davon beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 14 (Absatz 1. Rechtsbegriff Unternehmer zum konkreten Geschäft, als im Zeitpunkt der Abrede qualifiziertes Merkmal.), § 271 (Leistungszeit. Die Fälligkeit der konkret bezeichneten gesicherten Forderung ist ein rechtlich festgestelltes Ereignis.), § 1204 (Gegenstand des Pfandes und zugeordnete Sicherungsforderung der bestehenden Bestellungsprüfung.), § 1228 (Absatz 2. Die bestehende formal geprüfte Verwertungsberechtigung trägt die Prüfung eines tatsächlich ausgeführten Verkaufs.), § 1229 (Satz 1. Prüfung der üblichen Rechtsfolge der Vorabverfallabrede und Verdrängung im konkret passenden §-1259-Tatbestand.), § 1233 (Gehört zur ausdrücklich verdrängten Gruppe. § 1233 Abs. 1 verweist allgemein auf §§ 1234 bis 1240.), § 1234 (Androhung des Verkaufs. Gehört zur ausdrücklich verdrängten Gruppe.), § 1235 (Öffentliche Versteigerung und Börsen- oder Marktpreis. Gehört zur ausdrücklich verdrängten Gruppe.), § 1236 (Durchführung der Versteigerung. Gehört zur ausdrücklich verdrängten Gruppe.), § 1237 (Öffentliche Bekanntmachung. Gehört zur ausdrücklich verdrängten Gruppe.), § 1238 (Verkaufsbedingungen. Gehört zur ausdrücklich verdrängten Gruppe.), § 1239 (Mitbieten. Gehört zur ausdrücklich verdrängten Gruppe.), § 1240 (Gold- und Silbersachen. Die ausdrückliche Ausnahme in § 1259 Satz 3 reicht bis § 1239.), § 1247 (Gesonderte Regel zum Verwertungserlös. Die Prüfung des Freihandverkaufs und der Reichweite der Fiktion nach § 1259 Satz 2 stehen offen ausgewiesen nebeneinander.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CP-1259-COMMERCIAL-APPROPRIATION-CLAUSE` | Unternehmer und juristische Person des öffentlichen Rechts schließen die Abrede bei Bestellung des Pfands an einem Goldbarren mit festgestelltem Börsenpreis. Die genau bezeichnete Forderung wird am 15. April fällig. | Die Parteien dürfen für dieses Pfand den bezeichneten Eigentumszufall bei Fälligkeit vereinbaren. · Bei der festgestellten Fälligkeit fällt dem konkret bezeichneten Pfandgläubiger Eigentum an dieser Pfandsache zu. · Die Forderung gilt gemäß § 1259 Satz 2 im gedeckten Umfang von 79000 Cent als vom Eigentümer berichtigt. | 1 | 0 |
+| `CP-1259-REVIEWED-THIRD-PARTY-SALE` | Beide Parteien haben bei der Pfandbestellung den Freihandverkauf zum laufenden Preis vereinbart. Der beauftragte Dritte verkauft im Mai zum für genau diesen Zeitpunkt festgestellten Preis. | Die Parteien dürfen für dieses Pfand den Freihandverkauf zum laufenden Preis durch den Pfandgläubiger oder einen Dritten vereinbaren. · Der konkrete Freihandverkauf ist von der geprüften Abrede erfasst und entspricht dem festgestellten laufenden Preis. | 1 | 0 |
+| `CP-1259-DISPUTABLE-CASE-OF-PRIVATE-SALE-CREDIT` | Der konkrete Freihandverkauf zum laufenden Preis ist belegt. Ob Satz 2 in diesem Fall des Verkaufs unmittelbar eingreift, ist offen. | Der konkrete Freihandverkauf ist von der geprüften Abrede erfasst und entspricht dem festgestellten laufenden Preis. | 0 | 1 |
+| `CP-1259-WRONG-RUNNING-PRICE` | Der konkret vereinbarte Kaufpreis unterschreitet den festgestellten laufenden Preis für genau diesen Verkauf. | — | 1 | 0 |
+| `CP-1259-PARTY-OUTSIDE-LIST` | Der Eigentümer gehört bei der konkreten Abrede erwiesenermaßen keiner der drei gesetzlich genannten Gruppen an. | — | 2 | 0 |
+| `CP-1259-CREDITOR-CLASS-OPEN` | Die Stellung der zweiten Vertragspartei bei genau diesem Geschäft ist rechtlich noch nicht eingeordnet. | — | 1 | 1 |
+| `CP-1259-MATURITY-POINT-OPEN` | Die Abrede über den Eigentumszufall ist in ihrem Umfang geprüft. Ob und wann die zugeordnete Forderung fällig geworden ist, ist offen. | — | 0 | 1 |
+| `CP-1259-EARLIER-VALUE-OF-OTHER-DAY` | Eigentum fällt bei der festgestellten Fälligkeit am 15. April zu. Nur der Preis des Vortages ist belegt. | Bei der festgestellten Fälligkeit fällt dem konkret bezeichneten Pfandgläubiger Eigentum an dieser Pfandsache zu. | 1 | 0 |
+| `CP-1259-OUTSTANDING-BUT-QUANTIFIED-AS-ZERO` | Beim Eintritt der Fälligkeit ist die Forderung zugleich als noch unbefriedigt und mit einer Restschuld von null Cent angegeben. Der Widerspruch bleibt für Eigentumszufall und Anrechnung offen. | — | 0 | 2 |
+| `CP-1259-OUTSTANDING-WITHOUT-QUANTIFICATION` | Die Forderung ist bei Fälligkeit nachweislich noch unbefriedigt. Die Restschuld ist noch nicht beziffert. | Bei der festgestellten Fälligkeit fällt dem konkret bezeichneten Pfandgläubiger Eigentum an dieser Pfandsache zu. | 0 | 1 |
+| `CP-1259-ORDINARY-SALE-REQUIREMENTS-EXPRESSLY-DISPLACED` | Der geprüfte Freihandverkauf wird mit den im Gesetz bezeichneten Vorschriften zur Durchführung verglichen. Die zusätzlich geprüfte Vorschrift § 1240 liegt außerhalb der ausdrücklichen Verdrängung in Satz 3. | § 1233 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. · § 1234 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. · § 1235 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. · § 1236 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. · § 1237 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. · § 1238 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. · § 1239 ist im bezeichneten Umfang der geprüften Verwertungsabrede unanwendbar. | 1 | 0 |
+| `CP-1259-SAME-CLAUSE-DISPLACES-ORDINARY-VOIDNESS` | Bei derselben vor Fälligkeit geschlossenen Abrede würde die allgemeine Vorschrift die Nichtigkeit stützen. Die qualifizierte Sonderabrede verdrängt diese Folge in dem geprüften Ausschnitt. | Die vor der Verkaufsberechtigung getroffene Abrede über den Eigentumserwerb des Pfandgläubigers bei ausbleibender oder verspäteter Befriedigung ist nichtig. · Die sonst aus § 1229 gestützte Nichtigkeit wird im geprüften Ausschnitt der Sonderregel wegen § 1259 Satz 3 verdrängt. | 0 | 0 |
+| `CP-1259-NO-DISPLACEMENT-FOR-ANOTHER-CLAUSE` | Zur geprüften Abrede liegt ein grundsätzlich einschlägiger Sondertatbestand vor. Die Vergleichsfrage betrifft eine andere Verwertungsabrede. | — | 0 | 1 |
 
 ## Bedingung und Zeitbestimmung (§§ 158–163 BGB)
 
@@ -9118,6 +9153,48 @@ Lean prüfte 2528 Beweisterme und 9604 Regelbezeichner. Der Bericht bestätigt d
 | `MG-GEWAEHRLEISTUNGSREGEL-ERSATZLIEFERUNG` | Die Vorschrift zur Verjährung ist für den bezeichneten Ersatzlieferungsanspruch entsprechend zugeordnet. | Die Gewährleistungsregel § 438 ist auf den ausgewählten Anspruch aus § 524 Abs. 2 entsprechend heranzuziehen. | 0 | 0 |
 | `MG-GEWAEHRLEISTUNGSENTSPRECHUNG-OFFEN` | Für den benannten Ersatzlieferungsanspruch ist die konkrete Entsprechung der Kaufregel ungeklärt. | — | 0 | 1 |
 
+## Bedürftigkeit und Ausschlüsse der Schenkungsrückforderung nach §§ 528 und 529 BGB
+
+[Quellenzuordnung](../sources/packages/gift-impoverishment-recovery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftImpoverishmentRecovery.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 528 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 529 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Berechnungen gelten für konkret zugeordnete, rechtlich bewertete Geldbeträge in Eurocent. Die rechtliche Bestimmung unterhaltsrechtlicher Bedarfssätze sowie die konkrete Herausgabeform und Bereicherung bleiben eigene Fachprüfungen.
+- Der maßgebliche Leistungszeitpunkt muss mit der vollzogenen Schenkung belegt sein. Ist die gesetzliche Zehnjahresfrist für die konkrete Leistung anzuwenden, berechnen §§ 187 Abs. 1 und 188 ihren kalenderbezogenen Ablauf. Die Prüfung gilt für eine Wartezeit, bei der § 193 den Ablauf nicht verschiebt.
+- Festgestellte Verpflichtungen später Beschenkter werden zugeordnet und im selben Bedarf überschneidungsfrei angerechnet. Deren rechtlich abschließende Durchsetzbarkeit ist für genau diese Beträge eigene Prüfprämisse.
+- Der Verweis auf § 760 wird bei als Geldrente eingeordneter Leistung bis zur gesetzlichen dreimonatigen Vorauszahlungsfrist ausgeführt. Andere Rentenabschnitte, Rückstände nach § 1613 und Rechtsfolgen des Todes nach § 1615 werden als fallgebundene Anschlussprüfung angezeigt. Die Rückforderung aus anderen Vorschriften oder bei Pflicht- und Anstandsschenkungen wird gesondert geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 187 (Absatz 1. Ereignisbezogener Beginn mit Ausklammerung des Leistungstags.), § 188 (Absätze 2 und 3. Jahresbezogener Ablauf und letzter vorhandener Kalendertag.), § 193 (Regel für bestimmte Tage der Handlung oder Leistung. Kalendarische Wartezeit wird gesondert beurteilt.), § 516 (Absätze 1 und 2. Rechtlich festgestellte Schenkung.), § 518 (Absätze 1 und 2. Rechtswirksames Versprechen und tatsächlich bewirkte Leistung.), § 534 (Weitere Vorschrift über Pflicht- und Anstandsschenkungen für den gesonderten Schlussumfang.), § 760 (Absätze 1 bis 3. Vorauszahlung und Umfang der entsprechenden Zeitabschnitte.), § 812 (Absatz 1. Bereicherungsrechtliche Grundlage des Herausgabewegs.), § 818 (Umfang der Herausgabe einschließlich Wertersatz, Nutzungen und Wegfall der Bereicherung.), § 1613 (Absätze 1 bis 3. Unterhalt für vergangene Zeiträume und besondere Tatbestände.), § 1615 (Absätze 1 und 2. Folgen des Todes und gesetzliche Ausnahmen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `VB-UNTERHALTSLUECKE-UND-RUECKFORDERUNG` | Die Eigenmittel reichen für angemessenen Unterhalt und festgestellten Unterhalt für den früheren Ehegatten nicht. Der Schenker hat das Geschenk vollzogen. | Nach Vollziehung verbleibt ein für diese Schenkung relevanter Unterhaltsfehlbetrag von 30000 Cent. · Für einen nach dem Unterhaltsbedarf, den Ausschlüssen und anderen Beschenkten verbleibenden Wert von 30000 Cent ist der bereicherungsrechtliche Herausgabeweg eröffnet. · Der Beschenkte kann die geprüfte Herausgabe durch Zahlung des erforderlichen Unterhaltsbetrags abwenden. | 0 | 0 |
+| `VB-BEDARFSBERECHNUNG-OFFEN` | Die Anhaltspunkte für weitere gesetzliche Unterhaltspflichten sind bisher nicht vollständig erhoben. | — | 0 | 1 |
+| `VB-BEDARF-VOLLSTAENDIG-GEDECKT` | Alle geschuldeten Kosten sind festgestellt und durch Eigenmittel gedeckt. | — | 1 | 0 |
+| `VB-ZAHLUNG-WENDET-HERAUSGABE-AB` | Der Beschenkte zahlt den rechtlich zugeordneten Unterhaltsbetrag vollständig. | Die diesem Unterhaltsbedarf zugeordnete und vollständig deckende Zahlung wendet die geprüfte Herausgabe ab. | 0 | 0 |
+| `VB-ZAHLUNG-EIN-CENT-WENIGER` | Die geprüfte Unterhaltszahlung bleibt einen Cent unter der vollen Deckung. | — | 1 | 0 |
+| `VB-ANRECHNUNG-OFFEN` | Der Geldfluss ist bekannt. Ob derselbe Unterhaltsbedarf dadurch rechtlich gedeckt ist, bleibt offen. | — | 0 | 1 |
+| `VB-SPAETER-BESCHENKTER-TEILDECKUNG` | Von 300 Euro Fehlbetrag muss ein später Beschenkter 125 Euro tragen. Die Teilbeträge sind zeitlich und sachlich zugeordnet. | Spätere Beschenkte decken 12500 Cent desselben Fehlbetrags. Für den geprüften früher Beschenkten verbleiben höchstens 17500 Cent. · Für einen nach dem Unterhaltsbedarf, den Ausschlüssen und anderen Beschenkten verbleibenden Wert von 17500 Cent ist der bereicherungsrechtliche Herausgabeweg eröffnet. | 0 | 0 |
+| `VB-SPAETER-BESCHENKTER-VOLLDECKUNG` | Der später Beschenkte deckt den gesamten Betrag. Die frühere Person bleibt ohne verbleibenden Herausgabeumfang. | Spätere Beschenkte decken 30000 Cent desselben Fehlbetrags. Für den geprüften früher Beschenkten verbleiben höchstens 0 Cent. | 1 | 0 |
+| `VB-REIHENFOLGE-OFFEN` | Für beide Leistungsbelege ist dieselbe Zeitmarke angegeben. Ein sicher späterer Vollzug ist nicht festgestellt. | — | 0 | 1 |
+| `VB-SELBST-VERURSACHT-VORSAETZLICH` | Der Schenker hat die konkrete Bedürftigkeit vorsätzlich herbeigeführt. | Die Rückforderung ist wegen vorsätzlicher oder grob fahrlässiger Herbeiführung der Bedürftigkeit ausgeschlossen. | 0 | 0 |
+| `VB-SELBST-VERURSACHT-GROB-FAHRLAESSIG` | Die Akte stellt grob fahrlässige Herbeiführung genau derselben Bedürftigkeit fest. | Die Rückforderung ist wegen vorsätzlicher oder grob fahrlässiger Herbeiführung der Bedürftigkeit ausgeschlossen. | 0 | 0 |
+| `VB-ZEHN-JAHRE-GENAU-ABGELAUFEN` | Die rechtlich maßgebliche frühere Leistung und der Eintritt der Bedürftigkeit werden mit der gesetzlichen Zehnjahresgrenze verglichen. | Die Rückforderung ist ausgeschlossen, weil beim Eintritt der Bedürftigkeit zehn Jahre seit Leistung abgelaufen waren. | 1 | 0 |
+| `VB-LETZTER-TAG-VOR-FRISTABLAUF` | Die Bedürftigkeit trat am letzten Tag der Zehnjahresfrist ein. | Für einen nach dem Unterhaltsbedarf, den Ausschlüssen und anderen Beschenkten verbleibenden Wert von 30000 Cent ist der bereicherungsrechtliche Herausgabeweg eröffnet. | 1 | 0 |
+| `VB-BEDARFSBEGINN-OFFEN` | Für den Bewertungszeitpunkt besteht Bedürftigkeit. Ihr rechtlich maßgeblicher Eintritt ist noch nicht ermittelt. | Nach Vollziehung verbleibt ein für diese Schenkung relevanter Unterhaltsfehlbetrag von 30000 Cent. | 0 | 1 |
+| `VB-EIGENUNTERHALT-BESCHRAENKT-ANTEIL` | Geprüfte Eigenmittel und eigene Verpflichtungen des Beschenkten begrenzen die gefahrlose Herausgabe auf 200 Euro. | Der besondere Unterhaltsschutz des Beschenkten begrenzt den geprüften Herausgabeumfang auf höchstens 20000 Cent. · Für einen nach dem Unterhaltsbedarf, den Ausschlüssen und anderen Beschenkten verbleibenden Wert von 20000 Cent ist der bereicherungsrechtliche Herausgabeweg eröffnet. | 0 | 0 |
+| `VB-GELDRENTE-VORAUSZAHLUNG` | Die geprüfte Verpflichtung ist in diesem Umfang als Geldrente eingeordnet. | Die als Geldrente beurteilte Verpflichtung ist entsprechend § 760 für drei Monate im Voraus zu entrichten. | 0 | 0 |
+| `VB-UNTERHALT-FUER-DIE-VERGANGENHEIT` | Für den bezeichneten früheren Zeitraum ist die Unterhaltsschnittstelle des § 1613 geprüft. | Die entsprechend anwendbare Unterhaltsregel ist für diesen Umfang zugeordnet · § 1613 bei der Pflicht in der Vergangenheit | 0 | 0 |
+| `VB-BEZUG-NACH-TOD` | Der Tod des Schenkers ist eingetreten. Die entsprechende Anwendung des § 1615 ist für diese Verpflichtung zugeordnet. | Die entsprechend anwendbare Unterhaltsregel ist für diesen Umfang zugeordnet · § 1615 beim Tod des Schenkers | 0 | 0 |
+| `VB-BEZUG-NACH-TOD-OFFEN` | Ob der Schenker am maßgeblichen Prüfzeitpunkt gestorben ist, bleibt offen. | — | 0 | 1 |
+
 ## Notbedarf, Unterstützung und Haftung nach §§ 519–522 BGB
 
 [Quellenzuordnung](../sources/packages/gift-needs-and-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftNeedsAndLiability.lean)
@@ -9157,6 +9234,38 @@ Lean prüfte 2528 Beweisterme und 9604 Regelbezeichner. Der Bericht bestätigt d
 | `gift-effects-ordinary-negligence` | Für das konkrete Verhalten des Schenkers steht einfache Fahrlässigkeit fest. | — | 1 | 0 |
 | `gift-effects-default-interest` | Verlangt werden Verzugszinsen aus genau diesem Schenkungsversprechen. | Für diese Zinsforderung gilt der Ausschluss von Verzugszinsen des Schenkers. | 0 | 0 |
 | `gift-effects-another-interest-ground` | Die geprüfte Zinsforderung beruht auf einer anderen Anspruchsgrundlage. | — | 1 | 0 |
+
+## Widerrufsgründe des Schenkers und Erben nach § 530 BGB
+
+[Quellenzuordnung](../sources/packages/gift-revocation-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftRevocationGrounds.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 530 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft sind die Gründe des § 530 für einen konkret bezeichneten Berechtigten und eine wirksame Schenkung. Schwere der Tat, grober Undank, Nähe der Angehörigenbeziehung, Widerrechtlichkeit, Vorsatz und Erbenstellung bleiben konkret zugeordnete Beurteilungen.
+- Der Sondertatbestand für Erben ist mit dem konkreten Tod und der vorsätzlichen widerrechtlichen Tat verbunden. Die Hinderung erfordert eine rechtlich noch offene Widerrufsmöglichkeit des Schenkers im Zeitpunkt der Handlung.
+- Erklärung, Wirksamkeit, Kenntnisfristen, Verzeihung und Reichweite weiterer Ausschlüsse werden für §§ 531 bis 534 gesondert geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 516 (Absätze 1 und 2. Rechtlich festgestellte Schenkung.), § 518 (Absätze 1 und 2. Schenkungsversprechen und Bewirkung der Leistung.), § 532 (Verzeihung, Kenntnisfrist und Tod des Beschenkten als weitere Ausschlusstatbestände.), § 534 (Pflicht- und Anstandsschenkungen im eigenen gesetzlichen Prüfungsumfang.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GW-GROBER-UNDANK-GEGEN-SCHENKER` | Eine tatsächlich festgestellte schwere Verfehlung gegen den Schenker begründet nach der konkreten rechtlichen Prüfung groben Undank. | Ein Widerrufsgrund wegen schwerer Verfehlung und groben Undanks ist für den Schenker gestützt. | 0 | 0 |
+| `GW-GROBER-UNDANK-GEGEN-NAHEN-ANGEHOERIGEN` | Die schwere Verfehlung richtete sich gegen einen rechtlich eingeordneten nahen Angehörigen. | Ein Widerrufsgrund wegen schwerer Verfehlung und groben Undanks ist für den Schenker gestützt. | 0 | 0 |
+| `GW-SCHWERE-TAT-GEGEN-FREMDEN` | Die Zielperson gehört nach konkreter Feststellung nicht zum gesetzlich bestimmten Personenkreis. | — | 1 | 0 |
+| `GW-UNDANK-OFFEN` | Das Verhalten ist als schwere Verfehlung festgestellt. Die rechtliche Beurteilung als grober Undank in der Schenkungsbeziehung ist offen. | — | 0 | 1 |
+| `GW-ERBE-NACH-VORSAETZLICHER-TOETUNG` | Die Tat des Beschenkten hat vorsätzlich und widerrechtlich den Tod des Schenkers verursacht. Die Erbenstellung ist geklärt. | Der Erbe hat nach § 530 Absatz 2 einen Widerrufsgrund wegen vorsätzlicher und widerrechtlicher Tötung. | 0 | 0 |
+| `GW-TOETUNGSVORSATZ-WIDERLEGT` | Ein nicht vorsätzlicher, als solcher festgestellter Vorgang führte zum Tod. | — | 1 | 0 |
+| `GW-WIDERRECHTLICHKEIT-WIDERLEGT` | Die Widerrechtlichkeit der konkreten Tötung ist widerlegt. | — | 1 | 0 |
+| `GW-ERBENEIGENSCHAFT-OFFEN` | Die Tat ist belegt. Für den bezeichneten Anspruchsteller bleibt die Erbenstellung offen. | — | 0 | 1 |
+| `GW-ERBE-NACH-WIDERRUFSHINDERUNG` | Beim rechtlich offenen Widerruf des Schenkers hat der Beschenkte die Ausübung vorsätzlich und widerrechtlich verhindert. | Der Erbe hat nach § 530 Absatz 2 einen Widerrufsgrund wegen vorsätzlicher und widerrechtlicher Hinderung des Schenkers. | 0 | 0 |
+| `GW-WIDERRUFSHINDERUNG-WIDERLEGT` | Tatsächlich wurde die Ausübung des Widerrufs im bezeichneten Vorgang nicht verhindert. | — | 1 | 0 |
+| `GW-RECHT-ZUM-HINDERUNGSZEITPUNKT-OFFEN` | Für die Widerrufslage liegt nur eine Beurteilung zu einem anderen Zeitpunkt vor. | — | 0 | 1 |
 
 ## Schenkung unter Auflage nach §§ 525 und 526 BGB
 

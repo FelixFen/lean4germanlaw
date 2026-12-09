@@ -398,6 +398,10 @@ Vier Gegenproben zu § 555c prüfen drei volle Kalendermonate ab Zugang, die Aus
 
 Vier Gegenproben zu §§ 1257–1258 kontrollieren bereits entstandene gesetzliche Pfandrechte, die konkret entsprechende Anwendung, die Stellung des Anteils beim Aufhebungsverlangen und den Zeitpunkt der Verkaufsberechtigung. Widersprechen sich die belegten Entstehungsdaten desselben Anteilsrechts, bleibt die Verwertungsbefugnis offen. Die axiomfreie Nachprüfung zu § 1848 unterscheidet den einschlägigen Beschluss und den Betreuer als vorgeschriebenen Adressaten. Weist die Akte eine Depotbank als einzigen Empfänger aus und behauptet gleichzeitig Wirksamkeit, bleibt die Genehmigung in dieser Prüfung streitig. [Gesetzliches Pfand und Anteilspfand](../GermanLegalLean/Statutes/BGB/StatutoryAndSharedPledges.lean) · [Anzeigen und Geldanlage](../GermanLegalLean/Statutes/BGB/AdultCareAssetNotices.lean)
 
+Die unabhängige Prüfung zu §§ 528–530 unterscheidet den Abschluss der Schenkung von der tatsächlich bewirkten Leistung. Für die Schenkungsleistung vom 13. Dezember 2016 werden Bedürftigkeit in der letzten Sekunde des 13. Dezember 2026 und Bedürftigkeit ab Mitternacht des folgenden Tages getrennt ausgewertet. Für § 530 prüft sie schwere Verfehlung, groben Undank und die eigenständige Berechtigung des Erben bei belegter vorsätzlicher und widerrechtlicher Tötung oder Hinderung. [Rückforderung bei Verarmung](../GermanLegalLean/Statutes/BGB/GiftImpoverishmentRecovery.lean) · [Widerrufsgründe](../GermanLegalLean/Statutes/BGB/GiftRevocationGrounds.lean)
+
+Vier Gegenproben zu § 1259 prüfen die Fälligkeit, den Preis am Fälligkeitstag, seine Anrechnung und den gesetzlichen Umfang der von der Abrede verdrängten Vorschriften. Widersprechen sich bezifferte Restschuld und der behauptete Fortbestand, bleiben Eigentumszufall und Anrechnung offen. Der Eigentumszufall kann bei belegtem Fortbestand und offener Bezifferung gestützt sein. Der Anrechnungsbetrag bleibt in diesem Fall offen. [Abweichende Pfandverwertung](../GermanLegalLean/Statutes/BGB/CommercialPledgeEnforcement.lean)
+
 ## Wiederholung
 
 ```bash
