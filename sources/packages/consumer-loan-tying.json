@@ -1,0 +1,670 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-loan-tying",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerLoanTying",
+  "limits": [
+    "Das gegenwärtige Verbraucherkreditgesetz, BGBl. 2026 I Nr. 139, enthält in Art. 1 Nr. 11 und 12 die hier verwendete Fassung. Der gesetzliche Beginn am 20. November 2026 und Art. 229 § 71 EGBGB werden getrennt über tatsächliche Kopplungsbedingung und Darlehensverhältnis geprüft. Für ältere Darlehen enthält Art. 229 § 71 Abs. 2 keine Ausnahme zugunsten der §§ 492a oder 492b in der neuen Fassung.",
+    "Der einzelne verbundene Erwerb wird für ein bezeichnetes Finanzierungsvorhaben untersucht. Echte selbständige Abschlussmöglichkeit bleibt ein eigenständiges Tatbestandsmerkmal. Die angebotenen Konditionen dürfen sich unterscheiden. Tatsächlicher Abschluss des Darlehens und des Zusatzgeschäfts haben getrennte Rechtsgegenstände und Ereignisse.",
+    "Die Ausnahmen erfassen verschiedene Personen. Eigenständige Feststellungen zur Eigenschaft als Familienangehöriger, zum ausschließlichen Kontozweck und zur einschlägigen, tatsächlich frei wählbaren gleichwertigen Absicherung werden ausgewiesen.",
+    "BT-Drs. 18/5922 S. 82–84 dient allein zur Auslegung fortgeltender Teilklauseln. Besonders altersspezifische Anlageprodukte werden bei Immobiliardarlehen nach Nr. 2 geprüft. Das Produkt braucht die rechtlich erkennbare Hauptbestimmung zum Ruhestandseinkommen und einen geeigneten Finanzierungs- oder Sicherungszweck nach Buchstabe b.",
+    "Für § 492b Abs. 3 zählt eine tatsächlich wirksame und einschlägige Aufsichtsgenehmigung nach § 18a Abs. 8a KWG. Nachweis der Marktvoraussetzungen, Aufsichtsverfahren und Beurteilung einer Genehmigungsfähigkeit bleiben eigene Prüfungen. Die Ausgabe ersetzt keine behördliche Entscheidung.",
+    "Nichtigkeit nach § 492a Abs. 2 wird auf den konkret belegten Zusatzvertrag und den unzulässigen Umfang bezogen. Darlehensbetrag, Gesamtkosten des Kredits und sonstige Wirksamkeits- oder Rückabwicklungsgründe werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "492a",
+      "xmlDocumentId": "BJNR001950896BJNE274702360",
+      "sha256": "2f82e34f6b12285daeff976a5353aca91e99b7dcfbca29ce2ef1de7800ed0ec6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.492a.1.1.no-tied-acquisition-of-financial-products",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Darlehensgeber darf den Abschluss eines Verbraucherdarlehensvertrags unbeschadet des § 492b nicht davon abhängig machen, dass der Darlehensnehmer oder ein Dritter weitere Finanzprodukte oder -dienstleistungen erwirbt (Kopplungsgeschäft).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.modernEvent",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.base",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.tied",
+            "GermanLegalLean.BGB.ConsumerLoanTying.TyingCase.hasException",
+            "GermanLegalLean.BGB.ConsumerLoanTying.TyingCase.prohibited",
+            "GermanLegalLean.BGB.ConsumerLoanTying.couplingProhibitedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.standaloneAvailabilityCompulsoryLinkAndSeparateInvalidityRemainDistinct",
+            "GermanLegalLean.BGB.ConsumerLoanTying.eventDateAndContractVersionStayIndependentInTyingControl"
+          ],
+          "caseIds": [
+            "VK-NUR-ZUSATZGESCHAEFT-NICHTIG",
+            "VK-KREDIT-EIGENSTAENDIG-ZU-ANDEREN-KONDITIONEN",
+            "VK-EIGENSTAENDIGES-ANGEBOT-OFFEN",
+            "VK-UMSCHULDUNG-NACH-491-ABSATZ-FUENF",
+            "VK-ALTVERTRAG-AUSSERHALB-NEUER-REGELN",
+            "VK-KOPPLUNGSBEDINGUNG-VOR-REFORMSTICHTAG",
+            "VK-KOPPLUNGSBEDINGUNG-AM-REFORMSTICHTAG"
+          ],
+          "premises": [
+            "Abhängigkeit des konkret bezeichneten Verbraucherdarlehens von einem rechtlich erfassten Erwerb desselben Finanzprodukts oder derselben Finanzdienstleistung durch den Darlehensnehmer oder einen Dritten. Kein wirklich selbständiger Abschluss und keine einschlägige Ausnahme nach § 492b sind eigens belegt. Kopplungszeitpunkt und Darlehensfassung werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.492a.1.2.standalone-availability-even-on-different-terms",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "liegt ein Kopplungsgeschäft auch dann nicht vor, wenn die Bedingungen für den Verbraucherdarlehensvertrag von denen abweichen, zu denen er zusammen mit den weiteren Finanzprodukten oder -dienstleistungen angeboten wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.StandaloneOffer.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.hasStandalone",
+            "GermanLegalLean.BGB.ConsumerLoanTying.optionalBundleRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.standaloneAvailabilityCompulsoryLinkAndSeparateInvalidityRemainDistinct"
+          ],
+          "caseIds": [
+            "VK-KREDIT-EIGENSTAENDIG-ZU-ANDEREN-KONDITIONEN",
+            "VK-EIGENSTAENDIGES-ANGEBOT-OFFEN"
+          ],
+          "premises": [
+            "Wirkliche Abschlussbereitschaft desselben Darlehensgebers gegenüber demselben Darlehensnehmer für dasselbe Finanzierungsvorhaben am maßgeblichen Zeitpunkt ohne den Erwerbszwang. Abweichende Konditionen sind zulässig; eine bloß theoretische oder anderweitige Ausweichmöglichkeit genügt nicht."
+          ]
+        },
+        {
+          "id": "bgb.492a.2.1.invalidity-of-prohibited-linked-transaction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit ein Kopplungsgeschäft nach Absatz 1 unzulässig ist, sind die mit dem Verbraucherdarlehensvertrag gekoppelten Geschäfte nichtig;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.Acquirer.parties",
+            "GermanLegalLean.BGB.ConsumerLoanTying.LinkedDeal.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.linkedTransactionInvalidRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.standaloneAvailabilityCompulsoryLinkAndSeparateInvalidityRemainDistinct"
+          ],
+          "caseIds": [
+            "VK-NUR-ZUSATZGESCHAEFT-NICHTIG",
+            "VK-ZUSATZGESCHAEFT-ANDERER-ERWERBER"
+          ],
+          "premises": [
+            "Unzulässige Kopplung und tatsächlich aus der bezeichneten Bedingung entstandenes Finanzgeschäft im konkreten Umfang. Geschäftskennung, Produkt, Eintrittsdatum und Erwerber sind unabhängig zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.492a.2.1.loan-validity-is-unaffected-by-this-invalidity",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Wirksamkeit des Verbraucherdarlehensvertrags bleibt davon unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.LinkedDeal.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.loanUnaffectedByLinkedInvalidityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.standaloneAvailabilityCompulsoryLinkAndSeparateInvalidityRemainDistinct"
+          ],
+          "caseIds": [
+            "VK-NUR-ZUSATZGESCHAEFT-NICHTIG"
+          ],
+          "premises": [
+            "Ein selbständig erfasstes Verbraucherdarlehen und das nach demselben Absatz zugeordnet nichtige Zusatzgeschäft. Die Aussage betrifft ausschließlich diesen Nichtigkeitsgrund."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "492b",
+      "xmlDocumentId": "BJNR001950896BJNE275502360",
+      "sha256": "38d8b2052654fb70234ed342fb3767e5bb9449b3191e3893fba1ff61685ae11d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.492b.1.borrower-and-family-for-mortgage-credit",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "dass der Darlehensnehmer, ein Familienangehöriger des Darlehensnehmers oder beide zusammen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.Acquirer.specified",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Acquirer.mortgageActors",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.mortgageFamily",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule",
+            "GermanLegalLean.BGB.ConsumerLoanTying.retirementExceptionRule",
+            "GermanLegalLean.BGB.ConsumerLoanTying.sharedValueExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes",
+            "GermanLegalLean.BGB.ConsumerLoanTying.otherMortgageExceptionsRequireTheirOwnProductCharacteristics"
+          ],
+          "caseIds": [
+            "VK-IMMOBILIENDARLEHEN-FAMILIENKONTO-RUECKZAHLUNG",
+            "VK-VERTRAGLICHE-ALTERSVORSORGE-ALS-KREDITSICHERHEIT",
+            "VK-DARLEHEN-MIT-WERTBETEILIGUNG-BEI-RUECKZAHLUNG"
+          ],
+          "premises": [
+            "Konkreter Darlehensnehmer, bestimmter Familienangehöriger oder beide. Rechtliche Eigenschaft der bezeichneten Familienperson ist ein eigener, gegenstandsgebundener Beleg."
+          ]
+        },
+        {
+          "id": "bgb.492b.1.1.mortgage-payment-or-savings-account",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "ein Zahlungs- oder ein Sparkonto eröffnen oder führen, dessen einziger Zweck die Ansammlung von Kapital ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.AccountTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.accountEligibility",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-IMMOBILIENDARLEHEN-FAMILIENKONTO-RUECKZAHLUNG",
+            "VK-KONTO-ZUSAETZLICH-FUER-ALLTAGSZAHLUNGEN"
+          ],
+          "premises": [
+            "Zahlungs- oder Sparkonto, Eröffnung oder Führung sowie ausschließlicher Kapitalansammlungszweck nach den drei gesetzlichen Varianten. Besondere Altersvorsorgeanlagen werden nach Nr. 2 geprüft. Fehlen dafür die Eingaben, bleibt die weitergehende Prüfung auch bei bekanntem Ausschluss der Nr. 1 offen."
+          ]
+        },
+        {
+          "id": "bgb.492b.1.1a.mortgage-account-serves-repayment",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "das Immobiliar-Verbraucherdarlehen zurückzuzahlen oder zu bedienen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.matching",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-IMMOBILIENDARLEHEN-FAMILIENKONTO-RUECKZAHLUNG"
+          ],
+          "premises": [
+            "Das ausschließlich angesammelte Kapital dient gerade der Rückzahlung oder Bedienung des betreffenden Immobiliar-Verbraucherdarlehens."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "bgb.492b.1.1b.mortgage-account-funds-grant",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "die erforderlichen Mittel für die Gewährung des Darlehens bereitzustellen oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.matching",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-IMMOBILIENDARLEHEN-FAMILIENKONTO-GEWAEHRUNG"
+          ],
+          "premises": [
+            "Kapitalansammlung gerade zur Bereitstellung erforderlicher Mittel für die Gewährung des bezeichneten Darlehens. Ein bereits vollzogener Darlehensabschluss ist hierfür nicht vorausgesetzt."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "bgb.492b.1.1c.mortgage-account-secures-default",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "als zusätzliche Sicherheit für den Darlehensgeber für den Fall eines Zahlungsausfalls zu dienen;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.matching",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-IMMOBILIENDARLEHEN-FAMILIENKONTO-AUSFALLSICHERHEIT"
+          ],
+          "premises": [
+            "Kapital dient nach seiner rechtlichen Zweckbindung nur der zusätzlichen Sicherheit des Darlehensgebers bei Ausfall in genau diesem Vertrag."
+          ],
+          "buchstabe": "c"
+        },
+        {
+          "id": "bgb.492b.1.2.investment-or-private-pension-product",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "ein Anlageprodukt oder ein privates Rentenprodukt erwerben oder behalten,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.RetirementTerms.classification",
+            "GermanLegalLean.BGB.ConsumerLoanTying.RetirementTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.AccountTerms.consistentWithRetirement",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.investmentEligibility",
+            "GermanLegalLean.BGB.ConsumerLoanTying.retirementExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.otherMortgageExceptionsRequireTheirOwnProductCharacteristics",
+            "GermanLegalLean.BGB.ConsumerLoanTying.pensionAccountsNeedSeparateProofOfTheRetirementException"
+          ],
+          "caseIds": [
+            "VK-VERTRAGLICHE-ALTERSVORSORGE-ALS-KREDITSICHERHEIT",
+            "VK-ALTERSVORSORGEKONTO-DETAILVORAUSSETZUNGEN-OFFEN",
+            "VK-ALTERSVORSORGEKONTO-MIT-DETAILBELEGEN",
+            "VK-PRIVATE-ABSICHT-OHNE-ALTERSVORSORGEZWECK"
+          ],
+          "premises": [
+            "Erwerb oder Behalten eines bezeichneten Anlage- oder privaten Rentenprodukts durch die richtige Partei. Die gesetzliche Zweckbindung gilt zusätzlich."
+          ]
+        },
+        {
+          "id": "bgb.492b.1.2a.primarily-contractual-retirement-income",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "in erster Linie als Ruhestandseinkommen dient und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.RetirementTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.retirementExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.otherMortgageExceptionsRequireTheirOwnProductCharacteristics"
+          ],
+          "caseIds": [
+            "VK-VERTRAGLICHE-ALTERSVORSORGE-ALS-KREDITSICHERHEIT",
+            "VK-ALTERSVORSORGEKONTO-DETAILVORAUSSETZUNGEN-OFFEN",
+            "VK-ALTERSVORSORGEKONTO-MIT-DETAILBELEGEN",
+            "VK-PRIVATE-ABSICHT-OHNE-ALTERSVORSORGEZWECK"
+          ],
+          "premises": [
+            "Rechtlich manifestierte Hauptbestimmung zum Ruhestandseinkommen. Bloße eigene Absichten des Käufers genügen unter der durch die amtliche Begründung gestützten Lesart nicht."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "bgb.492b.1.2b.additional-security-or-capital-accumulation",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "bei Zahlungsausfall als zusätzliche Sicherheit für den Darlehensgeber dient oder das der Ansammlung von Kapital dient,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.statutory",
+            "GermanLegalLean.BGB.ConsumerLoanTying.RetirementTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.retirementExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.otherMortgageExceptionsRequireTheirOwnProductCharacteristics"
+          ],
+          "caseIds": [
+            "VK-VERTRAGLICHE-ALTERSVORSORGE-ALS-KREDITSICHERHEIT"
+          ],
+          "premises": [
+            "Zusätzliche Kreditsicherheit im Ausfall oder zweckgebundene Kapitalansammlung zur Rückzahlung, Bedienung oder Gewährung. Der zugeordnete Ruhestandshauptzweck bleibt unter der gewählten Lesart zusätzlich erforderlich."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "bgb.492b.1.3.shared-value-credit-with-capital-based-on-repayment-date-value",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 3,
+          "excerpt": "das zurückzuzahlende Kapital auf einem vertraglich festgelegten Prozentsatz des Werts der Immobilie beruht, die diese zum Zeitpunkt der Rückzahlung oder Rückzahlungen des Kapitals (Darlehensvertrag mit Wertbeteiligung) hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.SharedValueTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.sharedValueEligibility",
+            "GermanLegalLean.BGB.ConsumerLoanTying.sharedValueExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.otherMortgageExceptionsRequireTheirOwnProductCharacteristics"
+          ],
+          "caseIds": [
+            "VK-DARLEHEN-MIT-WERTBETEILIGUNG-BEI-RUECKZAHLUNG",
+            "VK-ANTEIL-AN-IMMOBILIENWERT-ZU-ANDEREM-STICHTAG"
+          ],
+          "premises": [
+            "Weiterer konkreter Darlehensvertrag mit vertraglich festgelegtem prozentualen Kapitalbezug zum Wert der bezeichneten Immobilie gerade bei Rückzahlung des Kapitals."
+          ]
+        },
+        {
+          "id": "bgb.492b.1a.general-loan-borrowers-account-only",
+          "absatz": "1a",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "dass der Darlehensnehmer ein Zahlungs- oder ein Sparkonto eröffnet oder führt, dessen einziger Zweck die Ansammlung von Kapital ist,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.Acquirer.borrowerOnly",
+            "GermanLegalLean.BGB.ConsumerLoanTying.AccountTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.generalBorrower",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.accountEligibility",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-ALLGEMEINES-DARLEHEN-KONTO-RUECKZAHLUNG",
+            "VK-ALLGEMEINES-DARLEHEN-FAMILIENANGEHOERIGER-AUSGESCHLOSSEN"
+          ],
+          "premises": [
+            "Beim Allgemein-Verbraucherdarlehen kommt nur das vom Darlehensnehmer selbst eröffnete oder geführte Zahlungs- oder Sparkonto für den ausschließlichen gesetzlichen Kapitalzweck in Betracht."
+          ]
+        },
+        {
+          "id": "bgb.492b.1a.1.general-account-serves-repayment",
+          "absatz": "1a",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "das Allgemein-Verbraucherdarlehen zurückzuzahlen oder zu bedienen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.matching",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-ALLGEMEINES-DARLEHEN-KONTO-RUECKZAHLUNG"
+          ],
+          "premises": [
+            "Das ausschließlich angesammelte Kapital dient der Rückzahlung oder Bedienung gerade des bezeichneten Allgemein-Verbraucherdarlehens."
+          ]
+        },
+        {
+          "id": "bgb.492b.1a.2.general-account-funds-grant",
+          "absatz": "1a",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "die erforderlichen Mittel für die Gewährung des Darlehens bereitzustellen oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.matching",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-ALLGEMEINES-DARLEHEN-KONTO-GEWAEHRUNG"
+          ],
+          "premises": [
+            "Das Kapital dient ausschließlich der Bereitstellung erforderlicher Mittel für die Gewährung des bezeichneten Allgemein-Verbraucherdarlehens."
+          ]
+        },
+        {
+          "id": "bgb.492b.1a.3.general-account-secures-default",
+          "absatz": "1a",
+          "satz": null,
+          "nummer": 3,
+          "excerpt": "als zusätzliche Sicherheit für den Darlehensgeber für den Fall eines Zahlungsausfalls zu dienen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.CapitalPurpose.matching",
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.accountExceptionsUseTheCorrectActorsAndTheThreeExclusivePurposes"
+          ],
+          "caseIds": [
+            "VK-ALLGEMEINES-DARLEHEN-KONTO-AUSFALLSICHERHEIT"
+          ],
+          "premises": [
+            "Kapitalansammlung ausschließlich als zusätzliche Sicherheit im Fall des Zahlungsausfalls in diesem Allgemein-Verbraucherdarlehen."
+          ]
+        },
+        {
+          "id": "bgb.492b.2.relevant-insurance-with-freedom-to-choose-provider",
+          "absatz": "2",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "eine einschlägige Versicherung abschließt und dem Darlehensnehmer gestattet ist, diese Versicherung auch bei einem anderen als bei dem vom Darlehensgeber bevorzugten Anbieter abzuschließen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.Acquirer.borrowerOnly",
+            "GermanLegalLean.BGB.ConsumerLoanTying.InsuranceTerms.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.Link.insuranceEligibility",
+            "GermanLegalLean.BGB.ConsumerLoanTying.relatedInsuranceExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.otherMortgageExceptionsRequireTheirOwnProductCharacteristics"
+          ],
+          "caseIds": [
+            "VK-VERSICHERUNG-ANBIETER-FREI-WAEHLBAR",
+            "VK-VERSICHERUNG-ANBIETER-VORGESCHRIEBEN"
+          ],
+          "premises": [
+            "Konkrete für das Darlehen einschlägige Absicherung durch den Darlehensnehmer selbst und tatsächlich zulässige Anbieterwahl für eine gleichwertige Leistung."
+          ]
+        },
+        {
+          "id": "bgb.492b.3.actual-supervisory-approval-for-product-and-coupling",
+          "absatz": "3",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "die weiteren Finanzprodukte oder -dienstleistungen sowie deren Kopplung mit dem Immobiliar-Verbraucherdarlehensvertrag nach § 18a Absatz 8a des Kreditwesengesetzes genehmigt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.ProductCoverage.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.SupervisoryApproval.guard",
+            "GermanLegalLean.BGB.ConsumerLoanTying.TyingCase.authorized",
+            "GermanLegalLean.BGB.ConsumerLoanTying.supervisoryExceptionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerLoanTying.supervisionMustHaveApprovedThisProviderProductAndTieAtTheRelevantTime"
+          ],
+          "caseIds": [
+            "VK-GUELTIGE-KONKRETE-AUFSICHTSGENEHMIGUNG",
+            "VK-AUFSICHTSGENEHMIGUNG-ERST-NACH-BEDINGUNG",
+            "VK-AUFSICHTSAKTE-OFFEN"
+          ],
+          "premises": [
+            "Wirksamer Bescheid und aufsichtsrechtliche Zuständigkeit für den konkreten Darlehensgeber. Produkt beziehungsweise genehmigte Kategorie und Kopplungsbedingung müssen vom rechtlichen Geltungsbereich derselben Entscheidung erfasst sein."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "kwg-gii-xml-20261208-215505",
+      "statute": "KWG",
+      "path": "sources/originals/kwg-gii-xml-20261208-215505/kwg.zip",
+      "url": "https://www.gesetze-im-internet.de/kredwg/xml.zip",
+      "sha256": "f52ba02deb4c1d449beabec55c205cec02654f1b4bac31773b43e74bd061d213",
+      "retrievedAt": "2026-12-09T10:57:10Z",
+      "retrievalEvidence": "Unverändertes offizielles Direktangebot der nichtamtlichen Konsolidierung. HTTP 200 und archivierte ZIP-Prüfsumme.",
+      "xmlMember": "BJNR008810961.xml",
+      "xmlSha256": "32a7d9c50c40430a02114f0722084784c9cd2e608dbb04b711103d7872d69442",
+      "documentId": "BJNR008810961",
+      "providerBuildDate": "20261208215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 9.9.1998 I 2776",
+        "Zuletzt geändert durch Art. 9 G v. 12.5.2026 I Nr. 139"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zuständigkeit und Wirksamkeit des tatsächlich passenden Bescheids werden am Zeitpunkt der konkret zu prüfenden Kopplungsbedingung bezeugt.",
+      "promulgationEvidence": "GiI nennt den Änderungsstand nach Art. 9 des Gesetzes vom 12. Mai 2026, BGBl. 2026 I Nr. 139. Die Einzelverkündung von § 18a Abs. 8a KWG ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "18a",
+          "xmlDocumentId": "BJNR008810961BJNE019108128",
+          "sha256": "0802c892b675396f392288cda7a9ee04a1e1bea9a576efd5f9e0728c6a5ec300",
+          "pinpoint": "§ 18a Abs. 8a, Aufsichtsgenehmigung für gekoppelte Produkte und Produktkategorien",
+          "usedBy": [
+            "bgb.492b.3.actual-supervisory-approval-for-product-and-coupling"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-5922",
+      "type": "legislative-material",
+      "url": "https://dserver.bundestag.de/btd/18/059/1805922.pdf",
+      "path": "sources/originals/bt-drs-18-5922/1805922.pdf",
+      "sha256": "cba0e18af8b065d538fd48bb3fcc395a191b0b00458e25dd9c0d30ed18b1e637",
+      "retrievedAt": "2026-12-09T17:52:28Z",
+      "issuedAt": "2015-09-07",
+      "title": "Entwurf eines Gesetzes zur Umsetzung der Wohnimmobilienkreditrichtlinie",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "82–83",
+          "context": "Zu § 492b Abs. 1. Getrennte Voraussetzungen für Kontozweck, erfasste Familienpersonen und vorrangigen Altersvorsorgezweck.",
+          "usedBy": [
+            "bgb.492b.1.borrower-and-family-for-mortgage-credit",
+            "bgb.492b.1.1.mortgage-payment-or-savings-account",
+            "bgb.492b.1.1a.mortgage-account-serves-repayment",
+            "bgb.492b.1.1b.mortgage-account-funds-grant",
+            "bgb.492b.1.1c.mortgage-account-secures-default",
+            "bgb.492b.1.2.investment-or-private-pension-product",
+            "bgb.492b.1.2a.primarily-contractual-retirement-income",
+            "bgb.492b.1.2b.additional-security-or-capital-accumulation",
+            "bgb.492b.1.3.shared-value-credit-with-capital-based-on-repayment-date-value"
+          ]
+        },
+        {
+          "pages": "84",
+          "context": "Zu § 492b Abs. 2 und 3. Gleichwertiger Versicherungsschutz und Genehmigung des Produkts sowie seiner Kopplung.",
+          "usedBy": [
+            "bgb.492b.2.relevant-insurance-with-freedom-to-choose-provider",
+            "bgb.492b.3.actual-supervisory-approval-for-product-and-coupling"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Die in Art. 1 Nr. 11 und 12 genannten Änderungen und Art. 2 Nr. 2 sind nach Art. 16 Abs. 1 seit dem 20. November 2026 in Kraft.",
+      "locations": [
+        {
+          "pdfPages": [
+            4
+          ],
+          "pinpoint": "Art. 1 Nr. 11, Neufassung des § 492a",
+          "usedBy": [
+            "bgb.492a.1.1.no-tied-acquisition-of-financial-products",
+            "bgb.492a.1.2.standalone-availability-even-on-different-terms",
+            "bgb.492a.2.1.invalidity-of-prohibited-linked-transaction",
+            "bgb.492a.2.1.loan-validity-is-unaffected-by-this-invalidity"
+          ],
+          "excerpts": [
+            "§ 492a wird durch den folgenden § 492a ersetzt",
+            "die Wirksamkeit des Verbraucherdarlehensvertrags bleibt davon unberührt"
+          ]
+        },
+        {
+          "pdfPages": [
+            4
+          ],
+          "pinpoint": "Art. 1 Nr. 12, Hinzufügen der Kontoführung und Einführung § 492b Abs. 1a",
+          "usedBy": [
+            "bgb.492b.1.1.mortgage-payment-or-savings-account",
+            "bgb.492b.1a.general-loan-borrowers-account-only",
+            "bgb.492b.1a.1.general-account-serves-repayment",
+            "bgb.492b.1a.2.general-account-funds-grant",
+            "bgb.492b.1a.3.general-account-secures-default"
+          ],
+          "excerpts": [
+            "§ 492b wird wie folgt geändert",
+            "oder führen",
+            "(1a) Ein Kopplungsgeschäft ist zulässig, wenn der Darlehensgeber den Abschluss"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1, Übergangsregel und Inkrafttreten",
+          "usedBy": [
+            "bgb.492a.1.1.no-tied-acquisition-of-financial-products",
+            "bgb.492b.1a.general-loan-borrowers-account-only"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 71 EGBGB ordnet den älteren Schuldverhältnissen grundsätzlich das bisherige Recht zu und regelt begrenzte Ausnahmen, die §§ 492a und 492b nicht enthalten.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 Satz 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.492a.1.1.no-tied-acquisition-of-financial-products",
+            "bgb.492b.1a.general-loan-borrowers-account-only"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "Abweichend von Absatz 1 Satz 1 sind auf unbefristete Allgemein-Verbraucherdarlehensverträge und entsprechende Finanzierungshilfen, die vor dem 20. November 2026 bestanden,",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.492a.1.1.no-tied-acquisition-of-financial-products",
+            "bgb.492b.1a.general-loan-borrowers-account-only"
+          ]
+        }
+      ]
+    }
+  ]
+}
