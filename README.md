@@ -48,6 +48,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 246, 247, 248b** Unterschlagung (subsidiär) und veruntreuende Unterschlagung, Haus- und Familiendiebstahl als absolutes Antragsdelikt, unbefugter Gebrauch eines Fahrzeugs
 - **§§ 249–252** Raub, schwerer Raub nach Abs. 1 und 2 mit minder schweren Fällen, Raub mit Todesfolge, räuberischer Diebstahl
 - **§§ 253, 255, 259** Erpressung mit Verwerflichkeitsklausel und Regelbeispielen, räuberische Erpressung, Hehlerei mit Antragserfordernis
+- **§ 261** Geldwäsche mit Tathandlungen, Leichtfertigkeit, Selbstgeldwäsche, Verpflichteten, besonders schweren Fällen, tätiger Reue und Auslandsvortat
 - **§ 263** Betrug: Grundtatbestand und Versuch, besonders schwerer Fall mit Geringwertigkeitsklausel, gewerbsmäßiger Bandenbetrug, Antragserfordernis
 - **§ 266** Untreue (Missbrauchs- und Treubruchstatbestand), besonders schwere Fälle und Antrag nach §§ 247, 248a
 - **§ 265a** Erschleichen von Leistungen mit Subsidiarität, Versuch und Antrag nach §§ 247, 248a

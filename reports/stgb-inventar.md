@@ -30,7 +30,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020180` | Straftaten gegen die persönliche Freiheit | 20 | 2 | 1 | 17 |
 | `020190` | Diebstahl und Unterschlagung | 11 | 5 | 2 | 4 |
 | `020200` | Raub und Erpressung | 8 | 6 | 0 | 2 |
-| `020210` | Begünstigung und Hehlerei | 8 | 1 | 0 | 7 |
+| `020210` | Begünstigung und Hehlerei | 8 | 1 | 1 | 6 |
 | `020220` | Betrug und Untreue | 13 | 2 | 2 | 9 |
 | `020230` | Urkundenfälschung | 17 | 2 | 0 | 15 |
 | `020240` | Insolvenzstraftaten | 5 | 0 | 0 | 5 |

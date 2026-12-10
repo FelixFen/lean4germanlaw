@@ -1,0 +1,544 @@
+{
+  "schemaVersion": 1,
+  "id": "money-laundering",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.MoneyLaundering",
+  "limits": [
+    "Modelliert sind § 261 Abs. 1 bis 9 StGB; Abs. 10 (Einziehung, §§ 73 ff., 74a) ist nicht abgebildet, ebenso wenig die einzelnen Vorschriften und Übereinkommen in Abs. 9 Nr. 2 Buchstabe a bis h.",
+    "Herrühren und die Vortat sind Eingaben: ob ein Gegenstand aus einer rechtswidrigen Tat herrührt (auch bei Vermischung oder Surrogaten), wird nicht aus dem Recht der Vortat hergeleitet; Abs. 9 verlangt dazu nur die Merkmale Auslandstat, Rechtswidrigkeit nach deutschem Recht und Strafbarkeit am Tatort oder EU-Vorgabe.",
+    "Abs. 6 ersetzt Vorsatz durch leichtfertiges Nichterkennen; für Nr. 4 wird die Kenntnis bei Erlangung (Abs. 1 Satz 1 Nr. 4) im leichtfertigen Fall nicht gesondert auf den Erlangungszeitpunkt bezogen. Der Versuch (Abs. 3) ist nur als unmittelbares Ansetzen mit Vorsatz ohne Vollendung abgebildet, nicht der Rücktritt nach § 24.",
+    "Besonders schwere Fälle (Abs. 5) sind nur über die Regelbeispiele Gewerbsmäßigkeit und Bande mit widerlegbarer Regelwirkung abgebildet; Abs. 4 und Abs. 5 werden nicht zu einem Strafrahmen verrechnet. Die tätige Reue (Abs. 8) verlangt für Abs. 1 und 2 Anzeige und Sicherstellung, für Versuch und Leichtfertigkeit nur die Anzeige; Entdeckung und Rechnenmüssen sind Eingaben.",
+    "Abs. 7 gilt für alle Fassungen der Tat: Wer an der Vortat beteiligt ist, wird nur bestraft, wenn er den Gegenstand verschleiert in den Verkehr bringt; Konkurrenzen zur Vortat und zu § 257 sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "261",
+      "xmlDocumentId": "BJNR001270871BJNE066412360",
+      "sha256": "2583a9106b85d66c8ab71fad1cf2c02ee787f3e2b863954b15c1d1e2de96ecce",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.261.1.1.object-from-unlawful-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der aus einer rechtswidrigen Tat herrührt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.origin"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.origin_is_an_input_and_abroad_it_needs_double_criminality"
+          ],
+          "caseIds": [
+            "stgb-261-1-hiding",
+            "stgb-261-1-lawful-object",
+            "stgb-261-9-foreign"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.1.laundering-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.baseRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.origin_is_an_input_and_abroad_it_needs_double_criminality",
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.facts_attempt_and_obliged_entities"
+          ],
+          "caseIds": [
+            "stgb-261-1-hiding",
+            "stgb-261-1-lawful-object"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.1.1.concealing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "verbirgt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.hideAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.acts_need_their_special_elements"
+          ],
+          "caseIds": [
+            "stgb-261-1-hiding",
+            "stgb-261-4-obliged"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.1.2.exchange-to-frustrate-tracing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in der Absicht, dessen Auffinden, dessen Einziehung oder die Ermittlung von dessen Herkunft zu vereiteln, umtauscht, überträgt oder verbringt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.exchangeAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.acts_need_their_special_elements"
+          ],
+          "caseIds": [
+            "stgb-261-1-exchange-intent",
+            "stgb-261-1-exchange-no-intent"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.1.3.procuring",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "sich oder einem Dritten verschafft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.obtainAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.acts_need_their_special_elements"
+          ],
+          "caseIds": [
+            "stgb-261-1-procuring",
+            "stgb-261-1-innocent-prior"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.1.4.keeping-or-using",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "verwahrt oder für sich oder einen Dritten verwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.useAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.acts_need_their_special_elements"
+          ],
+          "caseIds": [
+            "stgb-261-1-keeping",
+            "stgb-261-1-keeping-later"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.2.innocent-prior-acquirer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In den Fällen des Satzes 1 Nummer 3 und 4 gilt dies nicht in Bezug auf einen Gegenstand, den ein Dritter zuvor erlangt hat, ohne hierdurch eine rechtswidrige Tat zu begehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.obtainAct",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.useAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.acts_need_their_special_elements"
+          ],
+          "caseIds": [
+            "stgb-261-1-innocent-prior",
+            "stgb-261-1-procuring"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.1.3.defence-counsel-fee",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wer als Strafverteidiger ein Honorar für seine Tätigkeit annimmt, handelt in den Fällen des Satzes 1 Nummer 3 und 4 nur dann vorsätzlich, wenn er zu dem Zeitpunkt der Annahme des Honorars sichere Kenntnis von dessen Herkunft hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.laundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs1Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.obtainAct",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.useAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.acts_need_their_special_elements"
+          ],
+          "caseIds": [
+            "stgb-261-1-counsel-fee",
+            "stgb-261-1-counsel-certain"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.2.1.concealing-facts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer Tatsachen, die für das Auffinden, die Einziehung oder die Ermittlung der Herkunft eines Gegenstands nach Absatz 1 von Bedeutung sein können, verheimlicht oder verschleiert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.factsAct",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.abs2Core",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.concealingFacts",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.facts_attempt_and_obliged_entities"
+          ],
+          "caseIds": [
+            "stgb-261-2-facts"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.3.1.attempt",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.attemptGuard",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.facts_attempt_and_obliged_entities"
+          ],
+          "caseIds": [
+            "stgb-261-3-attempt",
+            "stgb-261-3-attempt-unsuitable"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.4.1.obliged-entity",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Tat nach Absatz 1 oder Absatz 2 als Verpflichteter nach § 2 des Geldwäschegesetzes begeht, wird mit Freiheitsstrafe von drei Monaten bis zu fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.obligedGuard",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.obligedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.facts_attempt_and_obliged_entities"
+          ],
+          "caseIds": [
+            "stgb-261-4-obliged"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.5.1.especially-severe-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.severe",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.ruleExample",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.severeRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-261-5-commercial",
+            "stgb-261-5-rebutted"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.5.2.rule-examples",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter gewerbsmäßig handelt oder als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Geldwäsche verbunden hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.severe",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.ruleExample",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.severeRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.rule_examples_raise_the_range_unless_rebutted"
+          ],
+          "caseIds": [
+            "stgb-261-5-commercial",
+            "stgb-261-5-rebutted"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.6.1.reckless-ignorance",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des Absatzes 1 oder 2 leichtfertig nicht erkennt, dass es sich um einen Gegenstand nach Absatz 1 handelt, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.recklessGuard",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings",
+            "GermanLegalLean.StGB.MoneyLaundering.recklessRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.recklessness_replaces_intent_but_not_for_defence_counsel"
+          ],
+          "caseIds": [
+            "stgb-261-6-reckless",
+            "stgb-261-6-reckless-counsel"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.6.2.defence-counsel-exempt",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt in den Fällen des Absatzes 1 Satz 1 Nummer 3 und 4 nicht für einen Strafverteidiger, der ein Honorar für seine Tätigkeit annimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.recklessGuard",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.recklessness_replaces_intent_but_not_for_defence_counsel"
+          ],
+          "caseIds": [
+            "stgb-261-6-reckless-counsel",
+            "stgb-261-6-reckless"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.7.1.self-laundering",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer wegen Beteiligung an der Vortat strafbar ist, wird nach den Absätzen 1 bis 6 nur dann bestraft, wenn er den Gegenstand in den Verkehr bringt und dabei dessen rechtswidrige Herkunft verschleiert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.selfRule",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.selfLaundering",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.self_laundering_and_repentance_exclude_punishment"
+          ],
+          "caseIds": [
+            "stgb-261-7-self-hiding",
+            "stgb-261-7-self-marketing"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.8.1.no-punishment",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach den Absätzen 1 bis 6 wird nicht bestraft,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.repentance",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.noPunishment",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.self_laundering_and_repentance_exclude_punishment"
+          ],
+          "caseIds": [
+            "stgb-261-8-repentance",
+            "stgb-261-8-too-late",
+            "stgb-261-8-not-secured"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.8.1.1.voluntary-report",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wer die Tat freiwillig bei der zuständigen Behörde anzeigt oder freiwillig eine solche Anzeige veranlasst, wenn nicht die Tat zu diesem Zeitpunkt bereits ganz oder zum Teil entdeckt war und der Täter dies wusste oder bei verständiger Würdigung der Sachlage damit rechnen musste",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.repentance",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.noPunishment",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.self_laundering_and_repentance_exclude_punishment"
+          ],
+          "caseIds": [
+            "stgb-261-8-repentance",
+            "stgb-261-8-too-late"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.8.1.2.securing",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "in den Fällen des Absatzes 1 oder des Absatzes 2 unter den in Nummer 1 genannten Voraussetzungen die Sicherstellung des Gegenstandes bewirkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.repentance",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.noPunishment",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.self_laundering_and_repentance_exclude_punishment"
+          ],
+          "caseIds": [
+            "stgb-261-8-repentance",
+            "stgb-261-8-not-secured"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.9.1.foreign-origin",
+          "absatz": "9",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einem Gegenstand im Sinne des Absatzes 1 stehen Gegenstände, die aus einer im Ausland begangenen Tat herrühren, gleich, wenn die Tat nach deutschem Strafrecht eine rechtswidrige Tat wäre",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.foreignOrigin",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.origin",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.origin_is_an_input_and_abroad_it_needs_double_criminality"
+          ],
+          "caseIds": [
+            "stgb-261-9-foreign",
+            "stgb-261-9-foreign-unpunished"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.9.1.1.punishable-at-place",
+          "absatz": "9",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "am Tatort mit Strafe bedroht ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.foreignOrigin",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.origin",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.origin_is_an_input_and_abroad_it_needs_double_criminality"
+          ],
+          "caseIds": [
+            "stgb-261-9-foreign",
+            "stgb-261-9-foreign-unpunished"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.261.9.1.2.eu-obligation",
+          "absatz": "9",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nach einer der folgenden Vorschriften und Übereinkommen der Europäischen Union mit Strafe zu bedrohen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.foreignOrigin",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.origin",
+            "GermanLegalLean.StGB.MoneyLaundering.Launderer.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.MoneyLaundering.Examples.origin_is_an_input_and_abroad_it_needs_double_criminality"
+          ],
+          "caseIds": [
+            "stgb-261-9-foreign-eu",
+            "stgb-261-9-foreign-unpunished"
+          ],
+          "premises": [
+            "Herkunft aus einer rechtswidrigen Tat, Vorsatz, Tathandlung und Ausschlussgründe sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

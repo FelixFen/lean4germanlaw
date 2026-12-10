@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-129 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 366 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 92 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 92 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+130 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 388 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 92 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 92 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 245 Beweisterme und 448 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 453 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 251 Beweisterme und 473 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 479 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 282 der 366 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 300 der 388 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 71 | 69 |
-| 2 · Besonderer Teil | 406 | 58 | 348 |
+| 2 · Besonderer Teil | 406 | 59 | 347 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -773,6 +773,51 @@ Für 282 der 366 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-49-theft` | Diebstahl: bis fünf Jahre oder Geldstrafe. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 1 Monat bis 3 Jahren und 9 Monaten oder Geldstrafe von 5 bis 270 Tagessätzen · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
 | `stgb-49-assault` | Gefährliche Körperverletzung: sechs Monate bis zehn Jahre. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 1 Monat bis 7 Jahren und 6 Monaten · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 10 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
 | `stgb-38-invalid-range` | Ein Strafrahmen von zwanzig Jahren überschreitet § 38 Abs. 2. | — | 2 | 0 |
+
+## Geldwäsche nach § 261 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/money-laundering.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/MoneyLaundering.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 261 | 22 | 18 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 261 Abs. 1 bis 9 StGB; Abs. 10 (Einziehung, §§ 73 ff., 74a) ist nicht abgebildet, ebenso wenig die einzelnen Vorschriften und Übereinkommen in Abs. 9 Nr. 2 Buchstabe a bis h.
+- Herrühren und die Vortat sind Eingaben: ob ein Gegenstand aus einer rechtswidrigen Tat herrührt (auch bei Vermischung oder Surrogaten), wird nicht aus dem Recht der Vortat hergeleitet; Abs. 9 verlangt dazu nur die Merkmale Auslandstat, Rechtswidrigkeit nach deutschem Recht und Strafbarkeit am Tatort oder EU-Vorgabe.
+- Abs. 6 ersetzt Vorsatz durch leichtfertiges Nichterkennen; für Nr. 4 wird die Kenntnis bei Erlangung (Abs. 1 Satz 1 Nr. 4) im leichtfertigen Fall nicht gesondert auf den Erlangungszeitpunkt bezogen. Der Versuch (Abs. 3) ist nur als unmittelbares Ansetzen mit Vorsatz ohne Vollendung abgebildet, nicht der Rücktritt nach § 24.
+- Besonders schwere Fälle (Abs. 5) sind nur über die Regelbeispiele Gewerbsmäßigkeit und Bande mit widerlegbarer Regelwirkung abgebildet; Abs. 4 und Abs. 5 werden nicht zu einem Strafrahmen verrechnet. Die tätige Reue (Abs. 8) verlangt für Abs. 1 und 2 Anzeige und Sicherstellung, für Versuch und Leichtfertigkeit nur die Anzeige; Entdeckung und Rechnenmüssen sind Eingaben.
+- Abs. 7 gilt für alle Fassungen der Tat: Wer an der Vortat beteiligt ist, wird nur bestraft, wenn er den Gegenstand verschleiert in den Verkehr bringt; Konkurrenzen zur Vortat und zu § 257 sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-261-1-hiding` | Dirk Maier versteckt 80.000 Euro aus einem Drogenverkauf in einem Schließfach. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-1-lawful-object` | Dirk Maier versteckt Geld, das aus einer Erbschaft stammt; der Gegenstand rührt aus keiner rechtswidrigen Tat her. | — | 8 | 0 |
+| `stgb-261-1-exchange-intent` | Dirk Maier tauscht das Geld in Kryptowerte, um die Herkunft zu verschleiern. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-1-exchange-no-intent` | Dirk Maier wechselt das Geld ohne die Absicht, Auffinden oder Herkunft zu vereiteln. | — | 8 | 0 |
+| `stgb-261-1-procuring` | Dirk Maier lässt sich von einem Dieb eine gestohlene Uhr schenken und weiß, woher sie stammt. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-1-innocent-prior` | Dirk Maier erwirbt die Uhr von einem gutgläubigen Käufer, der sie zuvor ohne Straftat erlangt hat. | — | 8 | 0 |
+| `stgb-261-1-keeping` | Dirk Maier verwahrt das Geld seines Bruders und kannte die Herkunft schon bei Erhalt. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-1-keeping-later` | Dirk Maier erfährt von der Herkunft erst, nachdem er das Geld verwahrt hat. | — | 8 | 0 |
+| `stgb-261-1-counsel-fee` | Ein Strafverteidiger nimmt ein Honorar an und vermutet nur, dass es aus Straftaten stammt. | — | 8 | 0 |
+| `stgb-261-1-counsel-certain` | Ein Strafverteidiger nimmt ein Honorar an und weiß sicher, dass es aus Straftaten stammt. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-2-facts` | Dirk Maier verschleiert in Büchern, woher das Geld stammt. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-3-attempt` | Dirk Maier setzt zum Einzahlen des Geldes an; die Bank bricht den Vorgang ab. | Versuchte Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-3-attempt-unsuitable` | Dirk Maier hält legales Geld für Verbrecherlohn und setzt zur Verschleierung an. | Versuchte Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-4-obliged` | Ein Bankmitarbeiter als Verpflichteter nach dem Geldwäschegesetz verbirgt die Herkunft eines Betrags. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Geldwäsche durch Verpflichteten: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 6 | 0 |
+| `stgb-261-5-commercial` | Dirk Maier wäscht auf Dauer gegen Provision das Geld mehrerer Auftraggeber. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Geldwäsche: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 6 | 0 |
+| `stgb-261-5-rebutted` | Dirk Maier handelt gewerbsmäßig, doch der Betrag ist gering und die Regelwirkung entfällt. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-6-reckless` | Dirk Maier nimmt einen Barbetrag ohne jede Rückfrage an, obwohl sich die Herkunft aufdrängt. | Leichtfertige Geldwäsche: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-6-reckless-counsel` | Ein Strafverteidiger nimmt leichtfertig ein Honorar aus Straftaten an. | — | 8 | 0 |
+| `stgb-261-7-self-hiding` | Dirk Maier hat die Vortat mitbegangen und versteckt die Beute nur bei sich. | Selbstgeldwäsche: keine Bestrafung nach Abs. 1 bis 6, solange der Gegenstand nicht verschleiert in den Verkehr gebracht wird | 7 | 0 |
+| `stgb-261-7-self-marketing` | Dirk Maier ist Mittäter der Vortat und bringt die Beute über eine Scheinfirma verschleiert in den Verkehr. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-8-repentance` | Dirk Maier zeigt die Tat freiwillig an und bewirkt die Sicherstellung des Geldes. | Tätige Reue: keine Bestrafung nach Abs. 1 bis 6 | 7 | 0 |
+| `stgb-261-8-too-late` | Dirk Maier zeigt die Tat an, nachdem die Polizei ermittelt und er davon wusste. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-8-not-secured` | Dirk Maier zeigt die Tat an, das Geld bleibt aber verschwunden. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-261-9-foreign` | Das Geld stammt aus Steuerbetrug im Ausland, der auch dort strafbar und im Inland rechtswidrig wäre. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Auslandstat steht der inländischen rechtswidrigen Tat als Vortat gleich | 6 | 0 |
+| `stgb-261-9-foreign-eu` | Das Geld stammt aus Menschenhandel im Ausland; die Tat ist dort straflos, aber nach EU-Vorgaben mit Strafe zu bedrohen. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Auslandstat steht der inländischen rechtswidrigen Tat als Vortat gleich | 6 | 0 |
+| `stgb-261-9-foreign-unpunished` | Das Geld stammt aus einer Auslandstat, die am Tatort straflos ist und keine EU-Vorgabe erfasst. | — | 8 | 0 |
 
 ## Erschleichen von Leistungen nach § 265a StGB
 
