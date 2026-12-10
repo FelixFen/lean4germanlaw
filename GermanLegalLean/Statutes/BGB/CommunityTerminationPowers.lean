@@ -3,7 +3,7 @@ import GermanLegalLean.Statutes.BGB.AdultCareDutiesAndWishes
 
 namespace GermanLegalLean.BGB.CommunityTerminationPowers
 
-open FamilySupport CommunitySoleManagement
+open FamilySupport CommunitySoleManagement CommunityAssetHoldings
 open AdultCareDutiesAndWishes (Matter)
 open KinshipAndParentage (Event)
 
@@ -55,15 +55,18 @@ structure MaintenanceThreat where
   substantiallyEndangeredFutureMaintenance : Evidence := .unknown
   deriving Repr
 
-def MaintenanceThreat.supports (r : MaintenanceThreat) (m : SoleManagement) (petition : String) : Guard :=
+def MaintenanceThreat.supportsFor (r : MaintenanceThreat) (c : Community) (obligor petition source subjectLabel actorLabel : String) : Guard :=
   .all [
-    .check "Antrag und Familienunterhaltspflicht betreffen den bezeichneten Verwalter"
-      (r.caseId == petition && r.manager == m.manager && !r.duty.isEmpty),
-    fact supportSource "Der Verwalter war zur konkreten Leistung des Familienunterhalts verpflichtet" r.establishedFamilySupportDuty,
-    r.breach.byCutoff supportSource "Die Verletzung eben dieser Pflicht ist zeitlich eingetreten" m.community.reviewedAt,
-    fact supportSource "Der Verwalter hat die bezeichnete Verpflichtung verletzt" r.managerBreachedExactlyThisDuty,
-    fact supportSource "Für die Zukunft ist eine erhebliche Gefährdung des Familienunterhalts zu besorgen"
+    .check ("Antrag und Familienunterhaltspflicht betreffen " ++ subjectLabel)
+      (r.caseId == petition && r.manager == obligor && !r.duty.isEmpty),
+    fact source (actorLabel ++ " war zur konkreten Leistung des Familienunterhalts verpflichtet") r.establishedFamilySupportDuty,
+    r.breach.byCutoff source "Die Verletzung eben dieser Pflicht ist zeitlich eingetreten" c.reviewedAt,
+    fact source (actorLabel ++ " hat die bezeichnete Verpflichtung verletzt") r.managerBreachedExactlyThisDuty,
+    fact source "Für die Zukunft ist eine erhebliche Gefährdung des Familienunterhalts zu besorgen"
       r.substantiallyEndangeredFutureMaintenance]
+
+def MaintenanceThreat.supports (r : MaintenanceThreat) (m : SoleManagement) (petition : String) : Guard :=
+  r.supportsFor m.community m.manager petition supportSource "den bezeichneten Verwalter" "Der Verwalter"
 
 structure PoolBalance where
   agreement : String
@@ -75,13 +78,16 @@ structure PoolBalance where
 
 def PoolBalance.shortfall (b : PoolBalance) : Nat := b.poolLiabilitiesCents - b.poolAssetsCents
 
-def PoolBalance.overindebted (b : PoolBalance) (m : SoleManagement) (source : String) : Guard :=
-  if b.agreement != m.community.agreement.contract.id || b.asOf != m.community.reviewedAt then
+def PoolBalance.overindebtedFor (b : PoolBalance) (c : Community) (source : String) : Guard :=
+  if b.agreement != c.agreement.contract.id || b.asOf != c.reviewedAt then
     gap source "Vermögensbilanz betrifft das bezeichnete Gesamtgut im Zeitpunkt dieser Prüfung"
   else .all [
     fact source "Aktiva und Verbindlichkeiten des konkret geprüften Gesamtguts sind vollständig und rechtlich vergleichbar erfasst"
       b.comparableAndCompleteNetInputs,
     .check ("Die Bilanz weist einen positiven Fehlbetrag von " ++ toString b.shortfall ++ " Cent aus") (0 < b.shortfall)]
+
+def PoolBalance.overindebted (b : PoolBalance) (m : SoleManagement) (source : String) : Guard :=
+  b.overindebtedFor m.community source
 
 structure AcquisitionThreat where
   caseId : String
@@ -97,8 +103,8 @@ structure AcquisitionThreat where
   otherSpousesAcquisitionQualifiesForThisPetition : Evidence := .unknown
   deriving Repr
 
-def AcquisitionThreat.base (r : AcquisitionThreat) (m : SoleManagement) (petition source : String) : Guard :=
-  .all [r.balance.overindebted m source,
+def AcquisitionThreat.baseFor (r : AcquisitionThreat) (c : Community) (petition source : String) : Guard :=
+  .all [r.balance.overindebtedFor c source,
     .check "Antrag, zugeordneter späterer Erwerb und Verbindlichkeiten innerhalb der Gesamtgutsbilanz sind bezeichnet"
       (r.caseId == petition && !r.prospectiveAcquisition.isEmpty && !r.acquiring.isEmpty &&
         0 < r.causalLiabilityCents && r.causalLiabilityCents ≤ r.balance.poolLiabilitiesCents),
@@ -108,6 +114,9 @@ def AcquisitionThreat.base (r : AcquisitionThreat) (m : SoleManagement) (petitio
       r.thatShareMateriallyCausesThisOverindebtedness,
     fact source "Die Höhe dieser Überschuldung gefährdet den rechtlich zugeordneten späteren Erwerb erheblich"
       r.laterAcquisitionSubstantiallyEndangered]
+
+def AcquisitionThreat.base (r : AcquisitionThreat) (m : SoleManagement) (petition source : String) : Guard :=
+  r.baseFor m.community petition source
 
 def AcquisitionThreat.forNonManager (r : AcquisitionThreat) (m : SoleManagement) (petition : String) : Guard :=
   .all [r.base m petition lossOfAcquisitionsSource,

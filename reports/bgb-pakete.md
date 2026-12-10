@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2072 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8541 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2055 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2039 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2087 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8604 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2072 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2056 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5689 Beweisterme und 16213 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17465 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5778 Beweisterme und 16378 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17571 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 675 | 214 |
+| 2 · Recht der Schuldverhältnisse | 889 | 683 | 206 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 348 | 129 |
-| 5 · Erbrecht | 436 | 367 | 69 |
+| 4 · Familienrecht | 477 | 351 | 126 |
+| 5 · Erbrecht | 436 | 371 | 65 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -5785,6 +5785,51 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `AJG-ZEITLICHE-ORDNUNG-BEI-GLEICHER-MARKE-OFFEN` | Die gewählte Bewertung fällt auf dieselbe Zeitmarke wie die Beendigung. Die Ereignisreihenfolge innerhalb dieser Marke ist noch nicht belegt. | — | 1 | 3 |
 | `AJG-GEGENRICHTUNG-ERSATZ-AUS-DEM-GESAMTGUT` | Zu beurteilen ist ein Ersatzanspruch gegen das Gesamtgut für die Verwendung privaten Vermögens. Die Reichweite des § 1468 wird für diese Richtung geprüft. | Der Ehegatte kann aus dem Gesamtgut 12500 Cent für den in das Gesamtgut verwendeten Wert verlangen. | 4 | 0 |
 
+## Aufhebungsantrag und richterliche Aufhebung der gemeinschaftlich verwalteten Gütergemeinschaft (§§ 1469–1470 BGB)
+
+[Quellenzuordnung](../sources/packages/community-joint-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityJointTerminationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1469 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1470 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Antragsbefugnis betrifft den gemeinschaftlich verwaltenden Ehegatten und die konkret bezeichnete Gemeinschaft. Sie setzt einen der fünf einzeln geprüften Gründe voraus. Zulässigkeit des konkreten Gerichtsverfahrens und tatsächlicher Erlass bleiben eigenständige Beurteilungen.
+- Erhebliche Gefährdung, Beharrlichkeit und ausreichender Grund werden für die jeweils betroffene Angelegenheit beurteilt. Die Bilanzprüfung berechnet den Fehlbetrag. Sie verwendet die zugeordnete Innenlast und die Gefahr für den späteren Erwerb als eigene rechtliche Einordnungen.
+- Der tatsächliche Eintritt der Rechtskraft einer Aufhebungsentscheidung setzt die Gütertrennung für die Zukunft in Gang. Kenntnis oder Altregisterfortwirkung beim konkreten Drittvorgang werden getrennt geprüft. § 1471 und folgende regeln die anschließende Auseinandersetzung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1360 (Beitrag zum Familienunterhalt als gesondert beurteilte Verpflichtung.), § 1412 (Absätze 1 und 2. Wirkung gegen einen Dritten im Rechtsgeschäft oder durch rechtskräftiges Urteil.), § 1450 (Absatz 1. Gemeinschaftliche Befugnis zur Verwaltung für den konkreten Vorgang.), § 1451 (Mitwirkung zur ordnungsmäßigen Verwaltung.), § 1463 (Einzelzuordnung der konkret verursachenden Verbindlichkeiten im Innenverhältnis.), § 1464 (Ausnahmen der internen Einzelzuordnung.), § 1815 (Absatz 1. Aufgabenbereiche der Betreuung nach gerichtlicher Bestimmung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 38 (Absätze 1 bis 3. Entscheidungsform, Beschlussformel und Erlass.), § 45 (Formelle Rechtskraft und mögliche Hemmung.), § 46 (Zeugnis über die Rechtskraft des Beschlusses.), § 261 (Absatz 1. Verfahrensrechtliche Zuordnung zu den Güterrechtssachen.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+- ZPO § 253 (Absatz 1. Klageerhebung durch Zustellung.), § 261 (Absatz 1. Rechtshängigkeit durch Klageerhebung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+- Art. 229 § 64 Absatz 1 EGBGB, Art. 229 § 64 Absatz 3 Satz 1 EGBGB, Art. 229 § 64 Absatz 5 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `AGA-EINSEITIGE-VERWALTUNGSGEFAHR` | Der andere Ehegatte führt den Gesamtgutsprozess allein. Die konkrete Prozessführung erfordert gemeinsame Mitwirkung und gefährdet künftige Rechte des Antragstellers. | Der bezeichnete Ehegatte kann die Aufhebung aufgrund des belegten Antragsgrundes beantragen. · Die ohne notwendige Mitwirkung ausgeführte Verwaltungshandlung kann künftige Rechte des Antragstellers erheblich gefährden. | 0 | 4 |
+| `AGA-GESONDERTE-EINZELBEFUGNIS` | Beim selben Vorgang wurde eine besondere Einzelbefugnis für den handelnden Ehegatten festgestellt. | — | 1 | 5 |
+| `AGA-MITWIRKUNG-BEI-DERSELBEN-HANDLUNG-STREITIG` | Für dieselbe Verwaltungshandlung sind gemeinschaftliche Vornahme und Einzelhandeln ohne rechtliche Mitwirkung widersprüchlich belegt. | — | 0 | 6 |
+| `AGA-BEHARRLICHE-GRUNDLOSE-WEIGERUNG` | Der andere Ehegatte verweigert notwendige Mitwirkung an der ordnungsmäßigen Verwaltung beharrlich und ohne ausreichenden Grund. | Der bezeichnete Ehegatte kann die Aufhebung aufgrund des belegten Antragsgrundes beantragen. · Der andere Ehegatte verweigert die notwendige Mitwirkung an der ordnungsmäßigen Verwaltung beharrlich und ohne ausreichenden Grund. | 0 | 4 |
+| `AGA-WEIGERUNG-MIT-AUSREICHENDEM-GRUND` | Ein ausreichender Grund für die festgestellte Nichtmitwirkung ist belegt. | — | 1 | 5 |
+| `AGA-VERLETZUNG-UND-KUENFTIGE-UNTERHALTSGEFAHR` | Der andere Ehegatte hat die konkret bestehende Beitragspflicht verletzt. Eine erhebliche Gefährdung des künftigen Familienunterhalts ist festgestellt. | Der bezeichnete Ehegatte kann die Aufhebung aufgrund des belegten Antragsgrundes beantragen. · Die Verletzung der Beitragspflicht und die erhebliche Gefährdung des künftigen Familienunterhalts tragen den Antrag. | 0 | 4 |
+| `AGA-VERLETZUNG-BEI-OFFENER-UNTERHALTSPFLICHT` | Eine Leistung blieb aus. Ob der andere Ehegatte zur konkreten Leistung verpflichtet war, wird noch geprüft. | — | 0 | 6 |
+| `AGA-UEBERSCHULDUNG-DURCH-INNENLAST-DES-ANDEREN` | Die Gesamtgutsbilanz weist 200 Euro Fehlbetrag aus. Die ursächlichen Verbindlichkeiten fallen intern dem anderen Ehegatten zur Last und gefährden den späteren Erwerb des Antragstellers. | Der bezeichnete Ehegatte kann die Aufhebung aufgrund des belegten Antragsgrundes beantragen. · Der Fehlbetrag beträgt 20000 Cent. Die im Innenverhältnis dem anderen Ehegatten zur Last fallenden Verbindlichkeiten gefährden nach der Fallbeurteilung den zugeordneten späteren Erwerb erheblich. | 0 | 4 |
+| `AGA-URSACHENSCHULD-KEINE-EIGENE-INNENLAST` | Die Überschuldung steht fest. Die verursachenden Verbindlichkeiten fallen dem anderen Ehegatten nachweislich nicht im Innenverhältnis zur Last. | — | 1 | 5 |
+| `AGA-BETREUER-ZUR-WAHRNEHMUNG-DES-RECHTS-DES-ANDEREN` | Die wirksame Bestellung erfasst genau die Wahrnehmung dieses Rechts des anderen Ehegatten aus der bezeichneten Gütergemeinschaft. | Der bezeichnete Ehegatte kann die Aufhebung aufgrund des belegten Antragsgrundes beantragen. · Ein zugeordnetes Recht des anderen Ehegatten aus der Gütergemeinschaft fällt bei seiner Wahrnehmung in den bezeichneten Aufgabenkreis des Betreuers. | 0 | 4 |
+| `AGA-AUFGABENKREIS-NUR-FUER-ANDERES-RECHT` | Die Betreuung ist belegt, aber die vorliegende Aufgabenprüfung ist nur einem anderen Recht zugeordnet. | — | 0 | 6 |
+| `AGA-ALLE-FUENF-ANTRAGSGRUENDE-WIDERLEGT` | Die fünf dargestellten Antragsgründe sind für den konkret beschriebenen Fall mit negativen Einzelfeststellungen geprüft. | — | 6 | 0 |
+| `AGA-ERLASS-VOR-RECHTSKRAFT` | Die gerichtliche Entscheidung wurde erlassen. Die Rechtskraft tritt erst nach dem gewählten Bewertungszeitpunkt ein. | — | 2 | 0 |
+| `AGA-BEENDIGUNG-MIT-RECHTSKRAFT` | Die konkret bezeichnete Aufhebungsentscheidung ist rechtskräftig und beendet die bislang gemeinschaftlich verwaltete Gütergemeinschaft. | Die bezeichnete Gütergemeinschaft ist ab Eintritt der Rechtskraft der gerichtlichen Entscheidung aufgehoben. · Ab Eintritt der Rechtskraft der bezeichneten Aufhebung gilt für die Zukunft Gütertrennung. | 0 | 0 |
+| `AGA-RECHTSKRAFT-NOCH-UNBELEGT` | Der Erlass und die Zuordnung des Beschlusses sind belegt. Sein Rechtskrafteintritt ist noch ungeklärt. | — | 0 | 2 |
+| `AGA-DRITTGESCHAEFT-BEI-BEKANNTER-AUFHEBUNG` | Bei dem Rechtsgeschäft kannte die Geschäftspartnerin die bereits rechtskräftige konkret zugeordnete Aufhebung. | Die Aufhebung wirkt bei dem konkret bezeichneten Drittvorgang nach den geprüften Voraussetzungen des § 1412. | 0 | 0 |
+| `AGA-DRITTGESCHAEFT-VOR-RECHTSKRAFT` | Das zugeordnete Drittgeschäft liegt vor Eintritt der Rechtskraft der Aufhebungsentscheidung. | — | 1 | 0 |
+| `AGA-BEI-RECHTSHAENGIGKEIT-BEKANNTE-AUFHEBUNG` | Das Urteil ist rechtskräftig. Bei Rechtshängigkeit des Verfahrens kannte der Dritte die rechtskräftige Aufhebung. | Die Aufhebung wirkt bei dem konkret bezeichneten Drittvorgang nach den geprüften Voraussetzungen des § 1412. | 0 | 0 |
+| `AGA-KENNTNIS-ERST-BEI-URTEIL` | Für den Dritten ist die Kenntnis bei Urteilserlass belegt. Für den früheren Eintritt der Rechtshängigkeit liegt kein Kenntnisbefund vor. | — | 0 | 1 |
+| `AGA-GROB-FAHRLAESSIGE-UNBEKANNTHEIT` | Die Geschäftspartnerin kannte die bereits rechtskräftige Aufhebung infolge grober Fahrlässigkeit nicht. | Die Aufhebung wirkt bei dem konkret bezeichneten Drittvorgang nach den geprüften Voraussetzungen des § 1412. | 0 | 0 |
+
 ## Antrag, gerichtliche Aufhebung und Wirkung gegenüber Dritten (§§ 1447–1449 BGB)
 
 [Quellenzuordnung](../sources/packages/community-judicial-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityTerminationCases.lean)
@@ -5829,6 +5874,48 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `AU-RECHTSHAENGIGKEIT-VOR-RECHTSKRAFT-DER-AUFHEBUNG` | Bei Eintritt der Rechtshängigkeit war die Aufhebung noch nicht rechtskräftig. Die spätere Rechtskraft wird gesondert erfasst. | — | 1 | 0 |
 | `AU-FRUEHERE-KENNTNIS-DER-AUFHEBUNG-OFFEN` | Ein Kenntnisbeleg betrifft einen späteren Zeitpunkt. Die Kenntnis beim maßgeblichen Rechtsgeschäft ist offen. | — | 0 | 1 |
 | `AU-FORTWIRKENDER-ALTREGISTEREINTRAG-ZUR-AUFHEBUNG` | Im synthetischen Übergangsfall ist die rechtskräftige Aufhebung durch die belegte alte Eintragung erfasst. Das spätere Rechtsgeschäft und die Erhebung der Einwendung halten die Übergangsgrenzen ein. | Die rechtskräftig entschiedene Aufhebung hat für diesen Drittvorgang Wirkung nach den einschlägigen Maßgaben des § 1412. | 0 | 0 |
+
+## Beginn der Auseinandersetzung und Verwaltung der ungeteilten Masse (§ 1471 Absatz 1 und § 1472 BGB)
+
+[Quellenzuordnung](../sources/packages/community-liquidation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityLiquidationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1471 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1472 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1471 Absatz 1 wird hier zum Beginn der Auseinandersetzung geprüft. § 1471 Absatz 2 ist im Paket community-assets mit § 1419 verbunden. Gemeinsam erfassen beide Pakete die beiden Absätze.
+- Beendigung derselben Gütergemeinschaft, Fortbestand des ungeteilten Vermögens und rechtliche Stellung der beteiligten Personen sind getrennt. Bei Nachlassbeteiligung muss die Person für die konkret geprüfte Masse rechtlich wirksam bestellt oder legitimiert sein.
+- Die Befugnis der bis zum Ende zuständigen Verwaltung ist für den konkreten Vorgang nach dem davor geltenden Recht geprüft. Die Sonderwirkung gegenüber einem konkreten Dritten ist zeit- und vorgangsbezogen. Die betroffene Person muss die Beendigung nach dem hier maßgeblichen Kenntnismaßstab kennen.
+- Die dringende Übergangsverwaltung setzt die Beendigung tatsächlich durch Tod voraus. Ob die Gütergemeinschaft fortgesetzt wird oder welche allgemeinen erbrechtlichen Befugnisse bestehen, ist als Anschlussfrage genau diesem Nachlass zugeordnet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1419 (Fortwirkende Befugnisgrenzen am ungeteilten Gesamtgut.), § 1421 (Vertragliche und gesetzliche Einordnung der früheren Verwaltungsart.), § 1450 (Absatz 1. Abgrenzung der früheren Grundbefugnis bei gemeinschaftlicher Verwaltung.), § 1470 (Absatz 1. Zeitpunkt der Beendigung durch rechtskräftige Aufhebung.), § 1471 (Absatz 2. Fortwirkung des § 1419 bis zur Auseinandersetzung.), § 1482 (Erbrechtliche Zuordnung des Anteils am Gesamtgut bei durch Tod beendeter Ehe.), § 1483 (Absatz 1. Abgrenzung einer nach Tod fortgesetzten Gütergemeinschaft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `AGV-GESAMTGUT-NACH-ENDE-NOCH-UNGETEILT` | Die Gütergemeinschaft ist beendet. Das Gesamtgut ist bei der Bewertung noch ungeteilt. Beide früheren Ehegatten sind für die Auseinandersetzung rechtlich beteiligt. | Nach Beendigung der bezeichneten Gütergemeinschaft haben sich die rechtlich Beteiligten über die konkret noch ungeteilte Masse auseinanderzusetzen. · Die noch ungeteilte Masse wird bis zur Auseinandersetzung durch die zuständigen Beteiligten grundsätzlich gemeinschaftlich verwaltet. | 0 | 0 |
+| `AGV-BEENDIGUNG-ERST-NACH-BEWERTUNG` | Die konkret bezeichnete Gütergemeinschaft wird erst nach dem gewählten Prüfzeitpunkt beendet. | — | 2 | 0 |
+| `AGV-MASSE-BEREITS-VOLLSTAENDIG-AUSEINANDERGESETZT` | Die konkret zugeordnete Masse ist nach der Fallprüfung vollständig auseinandergesetzt. | — | 2 | 0 |
+| `AGV-AUSEINANDERSETZUNG-MIT-NACHLASSVERTRETUNG` | Ein Ehegatte ist verstorben. Die bezeichnete wirksame Nachlassvertretung ist für die konkrete ungeteilte Masse festgestellt. | Nach Beendigung der bezeichneten Gütergemeinschaft haben sich die rechtlich Beteiligten über die konkret noch ungeteilte Masse auseinanderzusetzen. · Die noch ungeteilte Masse wird bis zur Auseinandersetzung durch die zuständigen Beteiligten grundsätzlich gemeinschaftlich verwaltet. | 0 | 0 |
+| `AGV-VORHERIGE-BEFUGNIS-OHNE-KENNTNIS` | Der früher allein verwaltende Ehegatte durfte den genau bezeichneten Vorgang vor der Beendigung in dieser Form vornehmen. Kenntnis und Kennenmüssen bei diesem Vorgang sind ausgeschlossen. | Der Ehegatte darf den konkret zugeordneten Vorgang nach bisheriger Verwaltungsbefugnis vornehmen, solange er die Beendigung weder kennt noch kennen muss. | 0 | 0 |
+| `AGV-EHEGATTE-KENNT-BEENDIGUNG` | Der vormals zur Maßnahme befugte Ehegatte kennt bei dem konkret bezeichneten Vorgang die wirksame Beendigung. | — | 1 | 0 |
+| `AGV-KENNTNIS-FUER-ANDERE-ZEIT` | Die Kenntnislage wurde nur für einen späteren Zeitpunkt geprüft. Die Lage beim konkreten Vorgang bleibt offen. | — | 0 | 1 |
+| `AGV-DRITTKENNTNIS-FEHLT-BEI-VORNAHME` | Beim konkret zugeordneten Geschäft kannten weder der im bisherigen Umfang befugte Ehegatte noch der Dritte die Beendigung oder mussten sie kennen. | Der Dritte kann sich bei dem konkret zugeordneten Rechtsgeschäft unter den geprüften Voraussetzungen auf die frühere Befugnis berufen. | 1 | 0 |
+| `AGV-DRITTER-MUSS-BEENDIGUNG-KENNEN` | Der Dritte hätte die Beendigung der Gütergemeinschaft bei der konkreten Vornahme kennen müssen. | Der Dritte kann sich bei diesem Rechtsgeschäft wegen Kenntnis oder Kennenmüssens der Beendigung nicht auf die Fortwirkung berufen. | 1 | 0 |
+| `AGV-DRITTVERTRAUEN-BEI-KENNTNIS-DES-EHEGATTEN-OFFEN` | Der Dritte kennt die Beendigung bei Vornahme nicht. Der Ehegatte kennt sie. Eine gesonderte Beurteilung des Drittvertrauens unter dieser Voraussetzung liegt noch nicht vor. | — | 1 | 1 |
+| `AGV-NOTWENDIGE-ERHALTUNGSMASSNAHME` | Die Sicherung ist zum konkreten Erhalt der ungeteilten Masse notwendig. Die notwendige ordnungsmäßige Verwaltung ist ebenfalls belegt. | Der konkret bezeichnete Beteiligte ist dem anderen gegenüber zu der notwendigen Mitwirkung an der ordnungsmäßigen Verwaltung verpflichtet. · Die zur Erhaltung dieser Masse notwendige Maßnahme kann der bezeichnete Beteiligte allein treffen. | 0 | 0 |
+| `AGV-NOTWENDIGE-MITWIRKUNG-BEI-VERWALTUNGSABRECHNUNG` | Die Abrechnung ist zur ordnungsmäßigen Verwaltung erforderlich. Sie ist nach der konkreten Beurteilung keine notwendige Erhaltungsmaßnahme. | Der konkret bezeichnete Beteiligte ist dem anderen gegenüber zu der notwendigen Mitwirkung an der ordnungsmäßigen Verwaltung verpflichtet. | 1 | 0 |
+| `AGV-DRINGENDE-UEBERGANGSVERWALTUNG-NACH-TOD` | Der Tod beendete die Gütergemeinschaft. Das undichte Dach muss ohne gefährlichen Aufschub gesichert werden. Ein Erbe kann noch nicht anderweit Fürsorge treffen. | Der überlebende Ehegatte hat das konkrete notwendige und dringende Verwaltungsgeschäft zu führen, bis der Erbe anderweit Fürsorge treffen kann. | 1 | 0 |
+| `AGV-TODESROLLEN-STREITIG` | Nachlassakte und Bericht zur konkreten Verwaltung weisen für denselben Todesfall widersprüchlich zu, welcher Ehegatte verstorben ist und welcher überlebt hat. | — | 1 | 1 |
+| `AGV-DRINGENDE-MASSNAHME-OHNE-BESTIMMTE-NACHLASSVERTRETUNG` | Der Überlebende und der dringende Erhaltungsbedarf sind eindeutig belegt. Die rechtliche Nachlassvertretung ist noch ungeklärt, und eine Erbenfürsorge ist vorläufig ausgeschlossen. | Der überlebende Ehegatte hat das konkrete notwendige und dringende Verwaltungsgeschäft zu führen, bis der Erbe anderweit Fürsorge treffen kann. | 1 | 0 |
+| `AGV-VERSTORBENER-WAR-ALLEINVERWALTER` | Der verstorbene Ehegatte verwaltete das Gesamtgut unmittelbar vor der Beendigung nachweislich allein. | Die bezeichnete Pflicht zur dringenden Übergangsverwaltung entfällt wegen der vorherigen Alleinverwaltung des Verstorbenen. | 1 | 0 |
+| `AGV-ERBE-KANN-ANDERWEIT-FUERSORGE-TREFFEN` | Die für die konkrete Dachmaßnahme rechtlich zuständige Erbin kann bis zum Bewertungszeitpunkt hinreichend anderweit Fürsorge treffen. | — | 2 | 0 |
+| `AGV-FUERSORGE-DURCH-ERBEN-OFFEN` | Der genannte Kandidat ist für die Fürsorge nicht befugt. Ob jemand anderes zum maßgeblichen Zeitpunkt als Erbe handeln kann, ist ungeklärt. | — | 1 | 1 |
+| `AGV-AUFSCHUB-DER-MASSNAHME-UNGEFAEHRLICH` | Die Maßnahme ist zur ordnungsmäßigen Verwaltung erforderlich. Sie kann ohne Gefahr verschoben werden. | — | 2 | 0 |
 
 ## Ausstattung, Vermögensausgleich und Fälligkeit (§§ 1444–1446 BGB)
 
@@ -6213,6 +6300,35 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `RN-FORMFEHLER` | Der Mieter kann den ausschließlich flüchtigen Text nicht für einen angemessenen Zeitraum speichern. | Eine formal ausreichende Begründung ist für dieses Erhöhungsverlangen belegt. · Das Erhöhungsverlangen genügt der Prüfung der zusätzlichen Mitteilungspflicht aus § 558a Abs. 3. · Der Zugang des genau bezeichneten Erhöhungsverlangens beim Mieter ist rechtlich belegt. · Das bezeichnete Begründungsmittel trägt die formal geprüfte Begründung des Mietverlangens. · Die Forderung liegt einschließlich der Randwerte in der einschlägigen Mietspiegelspanne. | 3 | 0 |
 | `RN-BEGRUENDUNG-ABGEDUNGEN` | Die Mietabrede schließt zum spezifisch festgestellten Nachteil des Mieters die Pflicht aus § 558a aus. | Die geprüfte zum Nachteil des Mieters von § 558a abweichende Abrede ist unwirksam. | 0 | 0 |
 
+## Berechnungspersonen und Wertansätze für den Pflichtteil nach §§ 2310–2311 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-assessment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareAssessment.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2310 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2311 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket ersetzt die pauschale Prämisse zum Personenbestand und zur Nachlassbewertung aus §§ 2303–2305 durch ausführbare Ranglisten- und Bestandsprüfungen. Die gesetzliche Hypothese wird mit dem nach § 2310 gewonnenen Bestand abgeglichen, ohne den tatsächlichen Erbfall zu überschreiben.
+- Vorfragen über Wirksamkeit des Erbverzichts, seine Ausdehnung auf weitere Personen und die in der Berechnung berufenen gesetzlichen Stämme bleiben eigens beurteilt. Ausgewertet wird die endliche vollständig bezeichnete Fallliste.
+- Grundlagen für Vermögensbewertung, fachliche Schätzung und Anerkennung einzelner Abzüge sind Eingaben. Der rechnerische Nettoansatz kann negativ sein. Die an eine Pflichtteilswertberechnung übergebene Bemessungsgrundlage ist für diesen Modellumfang bei Null begrenzt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1924 (Gesetzliche Rangfolge der Abkömmlinge), § 1925 (Gesetzliche Rangfolge der Eltern), § 1931 (Gesetzliche Quote des Ehegatten), § 1942 (Übergang und Ausschlagungsrecht), § 1953 (Rechtsfolge der Ausschlagung), § 2339 (Tatbestände der Erbunwürdigkeit), § 2346 (Wirksamer Erbverzicht), § 2349 (Mögliche Wirkung auf Abkömmlinge), § 1932 (Ausführbare Prüfung des gebührenden Voraus), § 2303 (Anwendung der Bewertungsgrundlage auf den konkreten Pflichtteil), § 2305 (Anwendung auf die Berechnung des Zusatzpflichtteils). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CSA-COUNTED-WITH-EXCLUSION-AND-WAIVER` | Enterbte, ausschlagende und für erbunwürdig erklärte Personen bleiben in der hypothetischen Erbfolge berücksichtigt. Der konkrete Erbverzicht wird ausgewertet. | Die konkrete gesetzliche Erbenposition wird für die Berechnung des Pflichtteils berücksichtigt. · Der geprüfte wirksame Erbverzicht schließt diese Person vom Zählen für die Berechnung aus. | 4 | 0 |
+| `CSA-WAIVER-STATUS-OPEN` | Der Ausschluss durch letztwillige Verfügung ist belegt. Ein etwaiger gesetzlicher Erbverzicht ist ungeklärt. | — | 0 | 2 |
+| `CSA-NET-ESTATE-AND-ADVANCE` | Für den Pflichtteil der Tochter sind Bankguthaben und Nachlassverbindlichkeit zum Erbfall bewertet. Die der Ehegattin zustehende benötigte Küche bleibt als Voraus außer Ansatz. | Der für diese Bewertung ermittelte Nettoansatz beträgt 9500000 kleinere Währungseinheiten (EUR). · Der konkret als Voraus zugeordnete Gegenstand bleibt bei der Bewertung für diesen Elternteil oder Abkömmling außer Ansatz. · Die erforderliche Schätzung liefert den konkret und rechtlich zugeordneten Wert zum Erbfall. | 6 | 0 |
+| `CSA-NO-ADVANCE-WITHOUT-NEED` | Die Ehegattin erbt neben Abkömmlingen. Die zu bewertende Küche ist zur angemessenen Haushaltsführung ausdrücklich nicht erforderlich. | Der für diese Bewertung ermittelte Nettoansatz beträgt 12500000 kleinere Währungseinheiten (EUR). · Die erforderliche Schätzung liefert den konkret und rechtlich zugeordneten Wert zum Erbfall. | 7 | 0 |
+| `CSA-ESTATE-VALUATION-FOR-THE-SPOUSE` | Die überlebende Ehegattin ist selbst die zu prüfende Pflichtteilsberechtigte. Die Position gehört in ihre Bemessung. | Der für diese Bewertung ermittelte Nettoansatz beträgt 12500000 kleinere Währungseinheiten (EUR). · Die erforderliche Schätzung liefert den konkret und rechtlich zugeordneten Wert zum Erbfall. | 7 | 0 |
+| `CSA-DECEDENTS-ESTIMATE-ONLY` | Beim angeblich ermittelten Wert des Guthabens handelt es sich allein um eine Wertbestimmung des Erblassers. | Der konkret als Voraus zugeordnete Gegenstand bleibt bei der Bewertung für diesen Elternteil oder Abkömmling außer Ansatz. · Die bloße Wertbestimmung des Erblassers ist für diese Nachlassbewertung unverbindlich. · Die erforderliche Schätzung liefert den konkret und rechtlich zugeordneten Wert zum Erbfall. | 5 | 1 |
+| `CSA-REQUIRED-ESTIMATE-OPEN` | Der Nachlasswert hängt von einer erforderlichen Schätzung ab, deren tatsächliche Grundlage ungeklärt bleibt. | Der konkret als Voraus zugeordnete Gegenstand bleibt bei der Bewertung für diesen Elternteil oder Abkömmling außer Ansatz. | 6 | 2 |
+
 ## Berechtigung, Auslegungsregel und Zusatzpflichtteil nach §§ 2303–2305 BGB
 
 [Quellenzuordnung](../sources/packages/compulsory-share-basics.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareBasics.lean)
@@ -6246,6 +6362,35 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPB-DEFICIT-WITH-EXACT-VALUE` | Die Tochter behält statt der hypothetischen Pflichtteilsquote von 1/4 einen Erbteil von 1/10. Die Belastungen wurden bei der Bewertung ausgeklammert. | Der hinterlassene Erbteil unterschreitet die Hälfte des gesetzlichen Erbteils. Der Anspruchsteller kann vom bezeichneten Miterben den fehlenden Wert als Zusatzpflichtteil verlangen. · Unter Außerachtlassung der Belastungen nach § 2306 beträgt der fehlende Wert 1800000 kleinere Währungseinheiten (EUR). | 0 | 0 |
 | `CPB-NO-DEFICIT-EQUAL-SHARE` | Der hinterlassene Erbteil entspricht genau der Hälfte des gesetzlichen Erbteils. | — | 2 | 0 |
 | `CPB-VALUATION-BURDEN-TREATMENT-OPEN` | Der Anspruchsgrund wegen der kleinen Quote ist belegt. Die Behandlung der in § 2306 genannten Belastungen in der Bewertung ist offen. | Der hinterlassene Erbteil unterschreitet die Hälfte des gesetzlichen Erbteils. Der Anspruchsteller kann vom bezeichneten Miterben den fehlenden Wert als Zusatzpflichtteil verlangen. | 0 | 1 |
+
+## Anfechtung der Ausschlagung nach unbekanntem Wegfall einer Belastung gemäß § 2308 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-disclaimer-avoidance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareDisclaimerAvoidance.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2308 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket übernimmt die tatsächlichen Ausschlagungsableitungen aus §§ 2306 und 2307. Der rechtliche Wegfall der konkret beanspruchten Erbteils- oder Vermächtnisbelastung und die Kenntnis bleiben einzeln zugeordnete Eingänge.
+- Bei Erbausschlagung führt der geprüfte Zweig die Form- und Fristprüfung nach §§ 1945, 1954 und 1955 aus. Für die Anfechtung der Vermächtnisausschlagung werden die beiden Fristgrenzen ausgeführt und der beschwerte Adressat ermittelt. Andere entsprechend einschlägige Form- und Verfahrensanforderungen bleiben als fachliche Prämissen sichtbar.
+- Die Wirksamkeit der Anfechtung wird dem bezeichneten Vorgang zugeordnet. Die nachfolgenden erbrechtlichen Status- und Durchsetzungsfolgen sind eigenständig zu prüfen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2306 (Abs. 1 und 2. Erfasste Rechtsbelastungen und Ausschlagungsbezug), § 2307 (Abs. 1 und 2. Tatsächliche und fingierte Ausschlagung des Vermächtnisses), § 2180 (Tatsächlich geprüfte Ausschlagung des Vermächtnisses), § 2147 (Beschwerter beim konkreten Vermächtnis), § 1945 (Form der erbrechtlichen Ausschlagungs- und Anfechtungserklärung), § 1954 (Relative kenntnisbezogene und absolute Anfechtungsfrist), § 1955 (Erklärung gegenüber dem Nachlassgericht und Form), § 1957 (Folge der wirksamen Anfechtung. Entsprechender Bezug). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPA-HEIR-WITH-UNKNOWN-REMOVAL` | Die wirksame Ausschlagung folgt nach Wegfall des beschwerenden Vermächtnisses. Der Pflichtteilsberechtigte erfährt davon erst später und ficht beim Nachlassgericht formgerecht an. | Der bereits eingetretene und unbekannte Wegfall der konkreten erbrechtlichen Belastung eröffnet den besonderen Anfechtungsgrund. · Der Erbe hat die konkrete Ausschlagung nach den tatsächlich geprüften Zuständigkeits-, Form- und Fristvorschriften angefochten. | 0 | 0 |
+| `CPA-REMOVAL-ONLY-AFTER-DISCLAIMER` | Die konkret wirksame Beseitigung der Beschwerung tritt erst nach der Ausschlagung ein. | — | 2 | 0 |
+| `CPA-REMOVAL-ALREADY-KNOWN` | Die Person kannte den Wegfall der konkreten Beschwerung bei ihrer Ausschlagung bereits. | — | 2 | 0 |
+| `CPA-PREEXISTING-KNOWLEDGE-CONTRADICTS-RECORD` | Die belegte Kenntnis liegt vor der Ausschlagung. Die andere Ermittlung bescheinigt zum Ausschlagungszeitpunkt Unkenntnis. | — | 0 | 2 |
+| `CPA-LEGACY-CHALLENGE-TO-THE-BURDENED-PERSON` | Die pflichtteilsberechtigte Person ficht die konkrete Ausschlagung des beschwerten Vermächtnisses nach späterer Kenntnis gegenüber dem zugeordneten Beschwerten an. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. · Die Anfechtung der Ausschlagung des bezeichneten Vermächtnisses erfüllt die im Modell entsprechend geprüften Frist- und übrigen Voraussetzungen. Die Folge richtet sich entsprechend nach § 1957 Absatz 1. · Die Anfechtungserklärung zur konkret bezeichneten Ausschlagung ist dem Beschwerten rechtlich zugegangen. | 0 | 0 |
+| `CPA-LEGACY-CHALLENGE-TO-A-DIFFERENT-RECIPIENT` | Die Anfechtung des Vermächtnisses richtet sich an das Nachlassgericht. Der Beschwerte ist eine andere bezeichnete Person. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. | 2 | 0 |
+| `CPA-LEGACY-CHALLENGE-IS-LATE` | Der Beschwerte empfängt die Anfechtung erst nach Ende der konkret ermittelten relativen Frist. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. · Die Anfechtungserklärung zur konkret bezeichneten Ausschlagung ist dem Beschwerten rechtlich zugegangen. | 1 | 0 |
+| `CPA-LEGACY-CHALLENGE-WITHOUT-FORM-ASSESSMENT` | Adresse und Frist sind geklärt. Die entsprechende Anwendung der sonst für die Erklärung einschlägigen formellen Anforderungen ist offen. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. · Die Anfechtungserklärung zur konkret bezeichneten Ausschlagung ist dem Beschwerten rechtlich zugegangen. | 0 | 1 |
 
 ## Ausschlagung beim beschwerten Erbteil oder bei einem Vermächtnis nach §§ 2306–2307 BGB
 
@@ -6284,6 +6429,32 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPE-CONTRADICTORY-TIMELY-ACCEPTANCE` | Die für diese Zuwendung vollständige negative Antwortakte widerspricht der tatsächlich vor Ablauf belegten wirksamen Annahme. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. · Der beschwerte Erbe kann die Annahmeerklärung zum konkret bezeichneten Vermächtnis mit angemessener Frist verlangen. | 0 | 3 |
 | `CPE-LEGACY-RESPONSE-RECORD-OPEN` | Die Frist ist abgelaufen. Ob für das Vermächtnis rechtzeitig die Annahme erklärt wurde, ist noch offen. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. · Der beschwerte Erbe kann die Annahmeerklärung zum konkret bezeichneten Vermächtnis mit angemessener Frist verlangen. | 0 | 3 |
 | `CPE-REQUEST-FROM-NONHEIR` | Der bezeichnete Auffordernde hat zwar die Stellung eines Vermächtnisnehmers, ist jedoch kein Erbe. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. | 2 | 2 |
+
+## Pflichtteilsrang von Eltern und entfernteren Abkömmlingen nach § 2309 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-priority.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsorySharePriority.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2309 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket ersetzt die einzelne Rangprämisse in §§ 2303–2307 bei eindeutig zugeordneter ganzer Ausschlusswirkung. Für einen sicheren negativen Befund wird die rechtlich vollständige Liste der konkret relevanten Angehörigen und Ausschlusswege benötigt.
+- Die Stellung eines Elternteils wird von der eines entfernteren Abkömmlings im selben rechtlichen Stamm unterschieden. Der konkrete rechtliche Vorrang einschließlich sonstiger Ausschlussgründe sowie der rechtlich betroffene Anteil bleiben gerichtete fachliche Befunde. Teilweise Sperren werden für ihren bezeichneten Umfang berichtet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1924 (Ordnung der Abkömmlinge und Repräsentation im Stamm), § 1925 (Gesetzliche Erben der zweiten Ordnung), § 1930 (Vorrang der früheren Ordnung), § 1942 (Übergang und Ausschlagungsrecht), § 1943 (Annahme und deren gesetzliche Fiktion), § 2180 (Tatsächlich rechtswirksame Annahme eines Vermächtnisses), § 2303 (Pflichtteilsrecht des ausgeschlossenen Abkömmlings), § 2306 (Pflichtteil nach konkreter Ausschlagung des beschwerten Erbteils), § 2307 (Pflichtteilsanspruch nach Ausschlagung des konkreten Vermächtnisses). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPP-NEARER-DESCENDANT-CAN-CLAIM` | Die näherstehende Tochter aus demselben Stamm hat eigenen Pflichtteil. Die abschließende Prüfung erfasst den gesamten konkret geprüften Umfang der Enkelin. | Der festgestellte Pflichtteilsanspruch des näheren Abkömmlings schließt den Pflichtteil der bezeichneten Person im genau geprüften Umfang aus. | 0 | 1 |
+| `CPP-UNCONNECTED-DESCENDANT-LINE` | Der bekannte Pflichtteil einer anderen Linie ist dem Familienpfad der geprüften Enkelin nicht zugeordnet. | — | 2 | 0 |
+| `CPP-ONLY-PARTIAL-RESTRICTION` | Der nähere Abkömmling hat Pflichtteil. Fachlich geklärt ist hier nur der bezeichnete Teilumfang der Sperre, nicht der ganze Anspruch der Enkelin. | Der festgestellte Pflichtteilsanspruch des näheren Abkömmlings schließt den Pflichtteil der bezeichneten Person im genau geprüften Umfang aus. | 0 | 1 |
+| `CPP-ACTUAL-ACCEPTANCE-EXCLUDES-PARENT` | Der Elternteil des Erblassers tritt hinter der Tochter zurück. Diese nimmt die konkret bezeichnete hinterlassene Erbschaft tatsächlich wirksam an. | Die festgestellte Annahme durch den näheren Abkömmling schließt den Pflichtteil der bezeichneten Person im genau geprüften Umfang aus. | 0 | 1 |
+| `CPP-ACCEPTANCE-OF-DIFFERENT-BENEFIT` | Die korrekte Annahmeakte erfasst eine andere erbrechtliche Position als den behaupteten Umfang der Sperre. | — | 1 | 1 |
+| `CPP-UNRESOLVED-ACCEPTANCE` | Die Familienordnung und der mögliche Umfang stehen fest. Die tatsächliche Annahme der hinterlassenen Zuwendung ist offen. | — | 0 | 2 |
 
 ## Bedingung und Zeitbestimmung (§§ 158–163 BGB)
 
@@ -23792,6 +23963,38 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `pr-admission-publicly-authenticated` | Die Schuld ist erloschen, Gero behauptet Rückgabeunfähigkeit und gibt ein öffentlich beglaubigtes Anerkenntnis für dieselbe Schuld ab. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. · Nach der zugeordneten Behauptung der Rückgabeunfähigkeit kann der Schuldner das öffentlich beglaubigte Anerkenntnis des Erlöschens verlangen. · Das öffentlich beglaubigte Anerkenntnis des Erlöschens dieser Forderung ist abgegeben. | 0 | 0 |
 | `pr-admission-premature` | Das ausgewählte öffentliche Anerkenntnis ist vor der belegten vollständigen Schuldtilgung datiert. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. · Nach der zugeordneten Behauptung der Rückgabeunfähigkeit kann der Schuldner das öffentlich beglaubigte Anerkenntnis des Erlöschens verlangen. | 1 | 0 |
 
+## Anwendungsbereich des Zahlungsdiensterechts nach § 675c BGB
+
+[Quellenzuordnung](../sources/packages/payment-service-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentServiceScopeCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675c | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft ist § 675c im gepinnten aktuellen Stand. Materielle Pflichten aus § 675d und den folgenden Vorschriften prüfen eigene Bausteine. § 675c legt hierfür den sachlichen Bereich und die beiden Ausnahmen fest.
+- Zahlungsdienstleistung, E-Geld und Kontoinformationsdienst werden nach ihrem Vertragsgegenstand geprüft. Bei Verträgen mit mehreren Leistungen sind Sachumfang und die jeweilige Leistung rechtlich abgegrenzt. Eine noch offene gemeinsame Zuordnung führt zu einer offenen Prüfung.
+- Die Ausnahmen des § 2 ZAG sind konkret einzuholende Rechtsfeststellungen. Für E-Geld sind die beiden besonderen Ausschlüsse § 2 Abs. 1 Nr. 10 und Nr. 11 sichtbar getrennt. Erfasst ein Beleg einen anderen Kontoinformationsdienst oder Geldwert, bleibt die Beurteilung der konkret geprüften Leistung offen.
+- Die Zulassung und CRR-Einstufung sind eine eigene Frage. Der konkret vorliegende und für die geprüfte Norm rechtswirksame Zahlungsdienstvertrag ist gesondert vorausgesetzt. Die Rechtsfolgen eines unerlaubten Geschäftsbetriebs werden dabei nicht beurteilt.
+- Verweise des § 675c Abs. 1 werden einzeln für die identifizierte Leistung freigegeben oder verdrängt. § 663 hat eine eigenständige vorvertragliche Prüfung der Nichtannahme. Sonstige Tatbestände der verwiesenen Vorschriften sind im Auftragsrecht modelliert.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 663 (Anzeige der Nichtannahme einer entsprechend zugeordneten angebotenen Zahlungsleistung), § 665 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 666 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 667 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 668 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 669 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 670 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 672 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 673 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 674 (Ausdrücklich bezeichnete Verweisung zum Auftragsrecht), § 675 (Eigenständiger Geschäftsbesorgungsuntertitel mit anderer Verweisungsregel), § 675d (Abs. 2 Satz 2 und Abs. 3, ausschließliche Weitergeltung bei sonstiger Bereichsausnahme), § 675f (Abs. 4 Satz 1, Begriff des Zahlungsvorgangs im Rahmen der E-Geld-Definition aus § 1 Abs. 2 Satz 3 ZAG). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- KWG § 1 (Abs. 1 Satz 2 Nr. 1 und 2, Abs. 3d Satz 1 für die in § 1 Abs. 1 Satz 1 Nr. 3 ZAG bezeichneten Kreditinstitute). [Archiv](../sources/originals/kwg-gii-xml-20261208-215505/kwg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/kredwg/xml.zip)
+- ZAG § 1 (Abs. 1 Satz 1 Nr. 3 und Satz 2 Nr. 1–8, Abs. 2 Satz 3 und 4 sowie Abs. 34), § 2 (Abs. 1 mit dem Ausschlusskatalog und insbesondere Nr. 10 und 11 für E-Geld). [Archiv](../sources/originals/zag-gii-xml-20260702-215526/zag.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zag_2018/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675c-ZAHLUNGSDIENST-AUFTRAGSRECHT` | Die Parteien schließen einen Geschäftsbesorgungsvertrag über eine abgegrenzte Zahlungsdienstleistung. | Die Regel über erforderliche Aufwendungen ist entsprechend anwendbar | 1 | 0 |
+| `675c-NICHTANNAHME-ZAHLUNGSDIENST` | Der öffentlich zur Erbringung auftretende Dienstleister nimmt den bezeichneten Auftrag nicht an und teilt dies tatsächlich mit. | Nichtannahme ist dem Antragsteller anzuzeigen · Mitteilung über die Nichtannahme ist unverzüglich erfolgt | 0 | 0 |
+| `675c-VORRANG-ZAHLUNGSDIENSTE` | Verglichen werden eine für die Prüfposition bejahte Sonderregel des Zahlungsdiensteuntertitels und eine im anderen Untertitel. | Die konkret zugeordnete abweichende Vorschrift des Zahlungsdiensteuntertitels verdrängt die Verweisung | 1 | 1 |
+| `675c-KWG-UND-ZAG-BEGRIFFE` | Die Begriffsverwendung in KWG und ZAG ist der geprüften Zahlungsdienstleistung zugeordnet. Eine behauptete CRR-Einstufung wird daneben für den konkreten Anbieter geprüft. | Die Begriffsbestimmungen des ZAG werden angewendet · Die Begriffsbestimmungen des KWG werden angewendet · Anbieter ist ein für diese Geschäfte inländisch zugelassenes und tatsächlich tätiges CRR-Kreditinstitut · Die belegt tätige Institution erfüllt die Rollenmerkmale auch bei offener weiterer Vertragseinordnung | 1 | 0 |
+| `675c-E-GELD-AUSGABE-NUTZUNG` | Der Vertrag erfasst einen gegen Zahlung ausgegebenen magnetisch gespeicherten, bei Dritten akzeptierten Geldwert als Forderung gegen den Emittenten. | Der Zahlungsdiensteuntertitel findet auf Ausgabe und Nutzung des bezeichneten E-Gelds Anwendung | 2 | 2 |
+| `675c-NUR-KONTOINFORMATION` | Ein abgegrenzter Online-Dienst stellt konsolidierte Informationen über Zahlungskonten des Nutzers bei anderen Zahlungsdienstleistern bereit. | § 675d Abs. 2 Satz 2 bleibt anwendbar · § 675d Abs. 3 bleibt auch bei offener Einordnung als Geschäftsbesorgung anwendbar · Die übrigen Vorschriften des Untertitels sind für diese Leistung ausgeschlossen | 1 | 0 |
+| `675c-GEMISCHT-UND-SACHLICH-OFFEN` | Derselbe Vertrag hat daneben einen unabhängig eingeordneten Zahlungsbestandteil. Im dritten Fall bleibt seine Aufteilung ungeklärt. | Die Aufwendungsregel betrifft den gesondert geprüften Zahlungsdienst | 1 | 1 |
+
 ## Entgelte für bargeldlose Zahlungsmittel (§ 270a BGB)
 
 [Quellenzuordnung](../sources/packages/payment-surcharges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentSurcharges.lean)
@@ -29859,6 +30062,96 @@ Für 6025 der 8541 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `surety-counter-not-due` | Die konkrete Forderung des Hauptschuldners gegen den Gläubiger ist noch nicht fällig. | Der Umfang der geprüften Bürgschaft beträgt 114500 Cent. · Dieser belegte, durch Verschulden oder Verzug entstandene Teil gehört zur berücksichtigten Hauptschuld. · Das spätere Rechtsgeschäft des Hauptschuldners erweitert diese Bürgschaft nicht. · Zugeordnete und vom Hauptschuldner zu ersetzende Kündigungs- oder Rechtsverfolgungskosten sind erfasst. · Der Bürge kann sich auf die konkret zugeordnete Einrede des Hauptschuldners berufen. · Der gemeinsame Umfang der gesamtschuldnerischen Haftung beträgt 30000 Cent. · Das für den Hauptschuldner fortbestehende Anfechtungsrecht trägt die Befriedigungsverweigerung. | 4 | 0 |
 | `surety-offset-amount-open` | Die gerichtete Aufrechnungslage steht fest. Der geschützte Betrag ist noch nicht zuverlässig beziffert. | Der Umfang der geprüften Bürgschaft beträgt 114500 Cent. · Dieser belegte, durch Verschulden oder Verzug entstandene Teil gehört zur berücksichtigten Hauptschuld. · Das spätere Rechtsgeschäft des Hauptschuldners erweitert diese Bürgschaft nicht. · Zugeordnete und vom Hauptschuldner zu ersetzende Kündigungs- oder Rechtsverfolgungskosten sind erfasst. · Der Bürge kann sich auf die konkret zugeordnete Einrede des Hauptschuldners berufen. · Der gemeinsame Umfang der gesamtschuldnerischen Haftung beträgt 30000 Cent. · Das für den Hauptschuldner fortbestehende Anfechtungsrecht trägt die Befriedigungsverweigerung. · Die Aufrechnungsmöglichkeit des Gläubigers gegen die fällige Forderung des Hauptschuldners trägt eine Befriedigungsverweigerung. | 2 | 1 |
 | `surety-offset-amount-capped` | Die Gläubigeraufrechnung liegt für 600 Euro vor. Die konkrete Bürgschaft deckt davon nur 500 Euro. | Der Umfang der geprüften Bürgschaft beträgt 50000 Cent. · Dieser belegte, durch Verschulden oder Verzug entstandene Teil gehört zur berücksichtigten Hauptschuld. · Das spätere Rechtsgeschäft des Hauptschuldners erweitert diese Bürgschaft nicht. · Zugeordnete und vom Hauptschuldner zu ersetzende Kündigungs- oder Rechtsverfolgungskosten sind erfasst. · Der Bürge kann sich auf die konkret zugeordnete Einrede des Hauptschuldners berufen. · Der gemeinsame Umfang der gesamtschuldnerischen Haftung beträgt 30000 Cent. · Das für den Hauptschuldner fortbestehende Anfechtungsrecht trägt die Befriedigungsverweigerung. · Die Aufrechnungsmöglichkeit des Gläubigers gegen die fällige Forderung des Hauptschuldners trägt eine Befriedigungsverweigerung. · Die vorläufige Befriedigungsverweigerung umfasst hier 50000 Cent. | 2 | 0 |
+
+## Vorausklage, Vollstreckungsorte und Rückgriff nach §§ 771–774 BGB
+
+[Quellenzuordnung](../sources/packages/surety-enforcement-and-recourse.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuretyEnforcementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 771 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 772 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 773 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 774 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- §§ 771–773 nutzen einzeln dokumentierte Vollstreckungs-, Orts- und Sicherheitenakten. Für nicht in Geld bestehende Hauptleistungen bleibt der dazu passende Vollstreckungsweg eine eigene beurteilte Eingabe.
+- Die Prüfung bestimmt die Hemmung nach § 771 Satz 2. Sie berechnet keine allgemeine Verjährungsfrist und behandelt andere spätere persönliche Rechtsereignisse als gesonderte Fragen.
+- Bei der Rückausnahme zu Abs. 1 Nr. 3 und 4 werden nur zum rechtlich zugeordneten Deckungsteil realisierbare und überschneidungsfreie Sicherheiten bewertet. Andere Vollstreckungsrechte und nicht nachgewiesene Teilwerte bleiben ausgewiesen.
+- Die Übergangsprüfung nach § 774 betrifft konkret bezifferte und wirksame Erfüllung einer erfassten Geldforderung. Andere Befriedigungsarten, Zwangsvollstreckungsrecht und eine vollständige Ermittlung der Innenquoten im Einzelfall bleiben eigenständig.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 209 (Gehemmte Zeit geht nicht in die Verjährungsfrist ein. Das Paket prüft ausschließlich den Tatbestand des § 771 Satz 2.), § 362 (Tatsächliche rechtliche Erfüllung einschließlich Leistung gegenüber Empfangsberechtigten.), § 426 (Ausgleich im konkret verknüpften Verhältnis zweier Mitbürgen.), § 772 (Gemeinsam angewandte Deckungsprüfung bei derselben beweglichen Sicherheit.), § 412 (Weitere Rechtsfolgen eines gesetzlichen Forderungsübergangs bleiben als eigene Vorschriften ausgewiesen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- HGB § 349 (Ausschluss der Einrede der Vorausklage bei einem Handelsgeschäft des Bürgen.). [Archiv](../sources/originals/hgb-gii-xml-20261204-215503/hgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/hgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `surety-enforcement-untested-sites` | Wohnsitz und Niederlassung liegen in unterschiedlichen Orten. Die vollständige Akte belegt keinen erforderlichen Vollstreckungsversuch. | Die Einrede der Vorausklage besteht für den geprüften Umfang. · Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 6 | 2 |
+| `surety-enforcement-one-of-two-sites` | Nur am Wohnsitz wurde erfolglos in bewegliche Sachen vollstreckt. | Die Einrede der Vorausklage besteht für den geprüften Umfang. · Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 6 | 2 |
+| `surety-enforcement-unsuccessful-two-sites` | Wohnsitz und Niederlassung wurden erfolglos geprüft. Die bereits wirksam erhobene Einrede hat insoweit ihre Hemmungswirkung verloren. | Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 8 | 2 |
+| `surety-enforcement-disputed-single-attempt` | Zum selben Versuch am Wohnsitz widersprechen sich Befund über Erfolg und Befund über Ausbleiben eines Erfolgs. | Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 6 | 4 |
+| `surety-enforcement-disputed-attempt-time` | Der einzige für den Wohnsitz bezeichnete Versuch trägt zwei widersprüchliche Zeitangaben. Eine liegt nach dem Bewertungszeitpunkt. | Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 6 | 4 |
+| `surety-enforcement-place-of-stay` | Wohnsitz und Niederlassung fehlen nach vollständiger Prüfung. Maßgeblich ist der rechtlich zugeordnete Aufenthaltsort. | Die Einrede der Vorausklage besteht für den geprüften Umfang. · Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 6 | 2 |
+| `surety-enforcement-security-exact-value` | In der eröffneten Insolvenz deckt die bewegliche Sicherheit 500 Euro Hauptforderung und 50 Euro weitere Forderung bei 550 Euro Wert. | Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. · Aus der erfassten beweglichen Sicherheit ist vor Inanspruchnahme Befriedigung zu suchen. · Die zusätzlich gesicherte Forderung und die Hauptforderung sind vom Sachwert gemeinsam gedeckt. · Das belegte eröffnete Insolvenzverfahren betrifft den Hauptschuldner. · Die Ausnahme erhält die Einrede für einen Betrag von 50000 Cent. · Für die Rückausnahme deckt derselbe Sachwert die beiden gesicherten Forderungen. | 4 | 0 |
+| `surety-enforcement-security-below-value` | Dieselbe Sache deckt beide Forderungen bei einem Wert von 549,99 Euro nicht vollständig. | Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. · Das belegte eröffnete Insolvenzverfahren betrifft den Hauptschuldner. | 8 | 0 |
+| `surety-enforcement-subject-to-waiver` | Die Bürgin hat sich im konkreten Bürgschaftsvertrag wirksam als Selbstschuldnerin verpflichtet. | Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. · Wirksamer Verzicht schließt die Einrede der Vorausklage aus. | 6 | 2 |
+| `surety-enforcement-difficult-after-move` | Nach Übernahme der Bürgschaft wechselt der Hauptschuldner den Ort seiner Niederlassung. Dadurch wird die konkrete Rechtsverfolgung wesentlich erschwert. | Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. · Nachträglicher Ortswechsel erschwert die konkrete Rechtsverfolgung wesentlich. | 6 | 2 |
+| `surety-enforcement-futility-and-security` | Die gewöhnliche Vollstreckung ist voraussichtlich aussichtslos. Eine bewegliche Sicherheit eröffnet den bezeichneten Ausnahmeanteil. | Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. · Aus der erfassten beweglichen Sicherheit ist vor Inanspruchnahme Befriedigung zu suchen. · Die zusätzlich gesicherte Forderung und die Hauptforderung sind vom Sachwert gemeinsam gedeckt. · Die belegte Aussichtslosigkeit eröffnet den gesetzlichen Ausnahmeweg. · Die Ausnahme erhält die Einrede für einen Betrag von 50000 Cent. · Für die Rückausnahme deckt derselbe Sachwert die beiden gesicherten Forderungen. | 4 | 0 |
+| `surety-enforcement-commercial-surety` | Die Prüfung belegt ein Handelsgeschäft gerade auf Seiten der Bürgin. | Die für diese Forderung erhobene Einrede hemmt im Prüfpunkt die Verjährung. · Die für die Vollstreckung in bewegliche Sachen maßgeblichen Orte sind bestimmt. | 7 | 2 |
+| `surety-enforcement-satisfied` | Die Bürgin zahlt 400 Euro auf genau diese Verbindlichkeit. Ein §-426-Ausgleich von 140 Euro ist für das getrennte Mitbürgenverhältnis ausgewiesen. | Mit der Erfüllung geht ein Forderungsteil von 40000 Cent über. · Die konkret geprüfte Durchsetzung wahrt den Schutz des ursprünglichen Gläubigers. · Die Einwendung aus dem Verhältnis zum Bürgen bleibt dem Hauptschuldner erhalten. · Der Ausgleich nach der geprüften §-426-Akte beträgt 14000 Cent. | 0 | 0 |
+| `surety-enforcement-prejudice` | Der Forderungsteil ist übergegangen. Seine konkret begehrte Durchsetzung würde den ursprünglichen Gläubiger beeinträchtigen. | Mit der Erfüllung geht ein Forderungsteil von 40000 Cent über. · Die Einwendung aus dem Verhältnis zum Bürgen bleibt dem Hauptschuldner erhalten. · Der Ausgleich nach der geprüften §-426-Akte beträgt 14000 Cent. | 1 | 0 |
+| `surety-enforcement-someone-else-paid` | Eine andere Person hat die Hauptforderung erfüllt. Die Bürgin hat diese Zahlung nicht geleistet. | — | 3 | 1 |
+| `surety-enforcement-paid-in-another-capacity` | Die Bürgin hat die Zahlung nach der konkret geprüften Zuordnung für einen davon verschiedenen Rechtsgrund geleistet. | — | 3 | 1 |
+| `surety-enforcement-paid-over-guarantee-cover` | Die Akte setzt den gesamten gezahlten Betrag von 900 Euro für die auf 800 Euro beschränkte Bürgschaft an. | — | 0 | 4 |
+| `surety-enforcement-unrelated-debtor` | Die Unterlagen richten den verlangten Innenausgleich gegen eine Person, die hier keine Mitbürgin ist. | Mit der Erfüllung geht ein Forderungsteil von 40000 Cent über. · Die konkret geprüfte Durchsetzung wahrt den Schutz des ursprünglichen Gläubigers. · Die Einwendung aus dem Verhältnis zum Bürgen bleibt dem Hauptschuldner erhalten. | 1 | 0 |
+
+## Befreiung, Sicherheit, Bürgschaft auf Zeit und Kreditauftrag nach §§ 775–778 BGB
+
+[Quellenzuordnung](../sources/packages/surety-release-and-term.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuretyReleaseCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 775 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 776 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 777 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 778 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 775 bestimmt den Befreiungsanspruch an der bestehenden Bürgschaft. Einschlägige Rechte nach §§ 677 ff., materielle Wesentlichkeit, Vollstreckbarkeit und das rechtlich fortbestehende Haftungsrisiko sind typisierte Fallfeststellungen. Der Verzug wird über § 286 geprüft.
+- § 776 nimmt einen bezifferten, für die konkrete Sicherheit rechtlich bestimmbaren Verlust an Ersatz nach § 774 entgegen. Dessen eigenständige kontrafaktische Bewertung und Fälle nicht bezifferbarer Sicherheiten bleiben offen.
+- § 777 verwendet einen rechtlich bestimmten Befristungsablauf, einschlägige konkret belegte Verfahren, nachgewiesenen Zugang und die offene oder abgeschlossene Möglichkeit rechtzeitigen Handelns. Offene Gleichzeitigkeit, Verfahrensbewertung und Unverzüglichkeit bleiben gesonderte Beurteilungen.
+- § 778 prüft die gesetzliche Haftung aufgrund eines erfüllten Kreditauftrags für die daraus konkret entstandene Verbindlichkeit. Andere Wirksamkeitsfragen des Kreditverhältnisses und seines rechtlichen Zustandekommens bleiben eigene Feststellungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 286 (Verzugsprüfung der bezeichneten Hauptforderung.), § 677 (Führung eines fremden Geschäfts als Anschluss für die Rechte des Beauftragten.), § 683 (Ansprüche des Geschäftsführers bei berechtigter Geschäftsführung.), § 670 (Konkrete Rechtsstellung des Beauftragten bei Aufwendungen.), § 271 (Fälligkeit des Hauptanspruchs bei der tatsächlichen Sicherheitsleistung.), § 232 (Wirksame Sicherheitsleistung und Art der Sicherheit bleiben ein zugeordneter Beleg.), § 774 (Hypothetische Ersatzmöglichkeit aus der aufgegebenen Sicherheit im Unterschied zum tatsächlichen gesetzlichen Forderungsübergang.), § 771 (Einrede der Vorausklage für den einschlägigen Teil der Bürgschaft.), § 772 (Relevante Verfahrensanforderungen für die rechtzeitige Einziehung.), § 773 (Ausschlüsse und Rückausnahmen für die konkret einschlägige Einrede.), § 130 (Erklärungszugang bei der konkret belegten Anzeige.), § 488 (Darlehensrechtliche Einordnung des Finanzierungsverhältnisses und der entstandenen Verbindlichkeit.), § 506 (Rechtliche Einordnung von Finanzierungshilfen bleibt eine gesonderte Feststellung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `surety-release-financial-deterioration` | Der Hauptschuldner hat den konkreten Auftrag erteilt. Seine Vermögenslage hat sich wesentlich verschlechtert und die Hauptschuld ist noch nicht fällig. | Der konkret ausgewiesene Befreiungsgrund ist für diese Bürgschaft belegt. · Die Bürgin kann vom Hauptschuldner Befreiung verlangen. · Der Hauptschuldner kann zum Prüfzeitpunkt Sicherheit anstelle der Befreiung leisten. · Die tatsächlich bereitgestellte Sicherheit kann die Befreiung in diesem Fall ersetzen. | 0 | 0 |
+| `surety-release-location` | Rechte aus belegter Geschäftsführung ohne Auftrag und nachträglicher, wesentlich erschwerender Ortswechsel liegen vor. | Der konkret ausgewiesene Befreiungsgrund ist für diese Bürgschaft belegt. · Die Bürgin kann vom Hauptschuldner Befreiung verlangen. · Die tatsächlich bereitgestellte Sicherheit kann die Befreiung in diesem Fall ersetzen. | 0 | 1 |
+| `surety-release-debtor-delay` | Der Hauptschuldner ist mit genau der gesicherten Leistung nach dem geprüften Kalenderfall im Verzug. | Der konkret ausgewiesene Befreiungsgrund ist für diese Bürgschaft belegt. · Die Bürgin kann vom Hauptschuldner Befreiung verlangen. · Die tatsächlich bereitgestellte Sicherheit kann die Befreiung in diesem Fall ersetzen. | 0 | 1 |
+| `surety-release-judgment` | Aus der bezeichneten Forderung ist ein vollstreckbares Urteil gegen die Bürgin erwirkt worden. | Der konkret ausgewiesene Befreiungsgrund ist für diese Bürgschaft belegt. · Die Bürgin kann vom Hauptschuldner Befreiung verlangen. · Die tatsächlich bereitgestellte Sicherheit kann die Befreiung in diesem Fall ersetzen. | 0 | 1 |
+| `surety-release-nonmatching-mandate` | Das Urteil ist belegt. Der Bürgschaftsauftrag stammt aus einer fremden Angelegenheit. | Der konkret ausgewiesene Befreiungsgrund ist für diese Bürgschaft belegt. | 3 | 0 |
+| `surety-release-security-after-maturity` | Die erfasste Sicherheit wird erst nach Eintritt der Fälligkeit übertragen. | Der konkret ausgewiesene Befreiungsgrund ist für diese Bürgschaft belegt. · Die Bürgin kann vom Hauptschuldner Befreiung verlangen. | 2 | 0 |
+| `surety-release-later-mortgage` | Das später entstandene Sicherungsrecht ist aufgegeben worden. Durch seine Erhaltung wären 250 Euro Ersatz möglich gewesen. | Die Bürgin wird im konkret gedeckten Teil von 25000 Cent frei. · Auch das erst nach Übernahme der Bürgschaft entstandene Sicherungsrecht ist einbezogen. | 0 | 0 |
+| `surety-release-loss-capped` | Der verbliebene Umfang der Bürgschaft beträgt 180 Euro. Der davon erfasste Ausfall ist auf diesen Betrag begrenzt. | Die Bürgin wird im konkret gedeckten Teil von 18000 Cent frei. · Auch das erst nach Übernahme der Bürgschaft entstandene Sicherungsrecht ist einbezogen. | 0 | 0 |
+| `surety-release-not-relinquished` | Die bezeichnete Sicherheit wurde trotz der behaupteten Aufgabe rechtlich aufrechterhalten. | — | 2 | 0 |
+| `surety-release-prior-security-loss` | Die Sicherheit wurde bereits vor der Übernahme der Bürgschaft aufgegeben. | — | 2 | 0 |
+| `surety-release-proved-collection` | Einrede der Vorausklage steht zu. Rechtzeitige Einziehung, Fortsetzung und Anzeige zum Verfahrensende sind belegt. | Die Haftungsgrenze am Ende des Verfahrens beträgt 65000 Cent. | 3 | 0 |
+| `surety-release-missing-collection` | Einrede der Vorausklage steht zu. Nach Ablauf der maßgeblichen Zeit ist das Fehlen des erforderlichen Verlaufs vollständig festgestellt. | Die Bürgin wird mangels rechtzeitiger Einziehung oder Anzeige nach Ablauf der Befristung frei. | 2 | 1 |
+| `surety-release-direct-notice` | Wirksame Selbstschuldnerklausel. Rechtzeitiger Zugang der Anzeige über die konkrete Inanspruchnahme ist belegt. | Die Haftungsgrenze bei Fristablauf beträgt 82000 Cent. | 2 | 1 |
+| `surety-release-missing-direct-notice` | Die Einrede steht nicht zu. Rechtzeitig erfolgte Anzeige fehlt nach vollständiger Akte. | Wenn die Einrede nicht zusteht, wird die Bürgin mangels rechtzeitiger Anzeige nach Ablauf der Zeit frei. | 2 | 1 |
+| `surety-release-notice-open` | Der Ablauf liegt vor. Die Zustellakte ist noch offen. | — | 1 | 3 |
+| `surety-release-late-notice-incomplete-file` | Eine verspätete Anzeige liegt vor. Frühere Anzeigen sind noch nicht abschließend geprüft. | — | 2 | 2 |
+| `surety-release-late-notice-complete-file` | Die belegte Anzeige war verspätet. Nach vollständiger Prüfung gab es keine andere rechtzeitige Anzeige. | Wenn die Einrede nicht zusteht, wird die Bürgin mangels rechtzeitiger Anzeige nach Ablauf der Zeit frei. | 2 | 1 |
+| `surety-release-expiry-before-undertaking` | Der angebliche Fristablauf lag bereits vor der Übernahme der Bürgschaft. | — | 3 | 1 |
+| `surety-release-loan-order` | Der Beauftragte gewährt die zur genau bezeichneten Schuld führende Finanzierung in eigenem Namen und auf eigene Rechnung. | Der Auftraggeber haftet aufgrund des erfüllten konkreten Kreditauftrags als Bürge. | 0 | 0 |
+| `surety-release-not-own-account` | Der Beauftragte gewährt die Finanzierung nicht auf eigene Rechnung. | — | 1 | 0 |
+| `surety-release-aid-and-not-loan` | Die auftragsgemäß gewährte Finanzierung ist rechtlich als Finanzierungshilfe eingeordnet. | Der Auftraggeber haftet aufgrund des erfüllten konkreten Kreditauftrags als Bürge. | 0 | 0 |
 
 ## Kündigungsschutz bei Wohnungsumwandlung und Landesermächtigung (§ 577a BGB)
 
