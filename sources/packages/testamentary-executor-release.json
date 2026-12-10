@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-executor-release",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryExecutorRelease",
+  "sections": [
+    {
+      "paragraph": "2217",
+      "xmlDocumentId": "BJNR001950896BJNE217102377",
+      "sha256": "06b0fa9bdb2ad74d24e1d570cbc157e2bd200f4033fc457da33888a85aef1188",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2217.1.1.release-of-obviously-unneeded-estate-assets-on-request",
+          "excerpt": "Der Testamentsvollstrecker hat Nachlassgegenstände, deren er zur Erfüllung seiner Obliegenheiten offenbar nicht bedarf, dem Erben auf Verlangen zur freien Verfügung zu überlassen.",
+          "status": "modeled",
+          "premises": [
+            "Der Erbe hat Überlassung des konkreten tatsächlich verwalteten Gegenstands wirksam verlangt. Die offensichtliche Entbehrlichkeit oder der nach Sicherheit vollständig geprüfte fehlende Behaltensgrund ist belegt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.ReleaseRequest.bound",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.ReleaseReview.owed",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.ReleaseReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.Examples.a_demand_for_obviously_unneeded_property_does_not_itself_end_administration",
+            "GermanLegalLean.BGB.IndependentExecutor2217to2218.specific_demand_needs_facts_about_the_asset_and_does_not_end_the_office_power",
+            "GermanLegalLean.BGB.IndependentExecutor2217to2218.actual_security_covers_only_the_named_qualifying_ground_and_not_another_retainment"
+          ],
+          "caseIds": [
+            "TER-DEMAND",
+            "TER-NO-DEMAND",
+            "TER-ORDINARY-DEBT",
+            "TER-INCONSISTENT-MANAGEMENT"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2217.1.2.management-authority-ends-on-release",
+          "excerpt": "Mit der Überlassung erlischt sein Recht zur Verwaltung der Gegenstände.",
+          "status": "modeled",
+          "premises": [
+            "Die genaue Amtsstellung, der bezeichnete Gegenstand, die Erbenstellung und die rechtlich wirksame Überlassung zur freien Verfügung sind für den Handlungszeitpunkt belegt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.Handover.endsManagement",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.ReleaseReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.Examples.only_an_actual_release_of_the_identified_asset_ends_this_management_power",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.Examples.a_demand_for_obviously_unneeded_property_does_not_itself_end_administration",
+            "GermanLegalLean.BGB.IndependentExecutor2217to2218.specific_demand_needs_facts_about_the_asset_and_does_not_end_the_office_power",
+            "GermanLegalLean.BGB.IndependentExecutor2217to2218.historical_release_is_sufficient_when_office_existed_then_and_asset_and_heir_match"
+          ],
+          "caseIds": [
+            "TER-DELIVERED",
+            "TER-WRONG-ASSET",
+            "TER-DEMAND"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2217.2.1.security-bars-refusal-on-specified-liability-grounds",
+          "excerpt": "Wegen Nachlassverbindlichkeiten, die nicht auf einem Vermächtnis oder einer Auflage beruhen, sowie wegen bedingter und betagter Vermächtnisse oder Auflagen kann der Testamentsvollstrecker die Überlassung der Gegenstände nicht verweigern, wenn der Erbe für die Berichtigung der Verbindlichkeiten oder für die Vollziehung der Vermächtnisse oder Auflagen Sicherheit leistet.",
+          "status": "modeled",
+          "premises": [
+            "Der genau bezeichnete Grund der Verweigerung beruht auf erfasster Verbindlichkeit, bedingtem oder betagtem Vermächtnis oder entsprechender Auflage. Der Erbe hat dafür eine rechtlich ausreichende Sicherheit tatsächlich geleistet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.TimingOfLegacyOrBurden.covered",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.RetentionGround.covered",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.SecurityTender.barsRefusal",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.ReleaseReview.owed",
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.ReleaseReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorRelease.Examples.provision_of_adequate_security_removes_only_the_refusal_ground_which_it_covers",
+            "GermanLegalLean.BGB.IndependentExecutor2217to2218.actual_security_covers_only_the_named_qualifying_ground_and_not_another_retainment"
+          ],
+          "caseIds": [
+            "TER-ORDINARY-DEBT",
+            "TER-CONDITIONAL-LEGACY",
+            "TER-DEFERRED-BURDEN",
+            "TER-UNCOVERED-LEGACY"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Geprüft wird die unmittelbar in § 2217 geregelte Freigabe im benannten Amtsverhältnis. Die tatsächliche noch bestehende Verwaltung unterscheidet sich von der Pflicht zur Überlassung und dem bereits erfolgten Vollzug.",
+    "Verlangen, offensichtliche Entbehrlichkeit für die Amtsführung, Einordnung der Verbindlichkeit und Zulänglichkeit der Sicherheit sind ausdrücklich rechtlich beurteilte Fallprämissen. Mehrere Behaltensgründe bleiben eigenständig. Der Sicherheitsbefund bezieht sich auf den jeweils bezeichneten Grund.",
+    "Die unterstützte Zeitgeschichte umfasst die laufende Verwaltung dieses Amts und einen einzelnen Freigabeakt zum konkret benannten Nachlassgegenstand. Eine neu begründete Rechtsmacht und Rechte aus anderen Amtsstellungen bleiben gesondert zu prüfen. Belegte Überlassung und bestätigte unveränderte Weiterverwaltung desselben Gegenstands werden als unvereinbare Befunde markiert.",
+    "Der gepinnte konsolidierte Lesestand bestimmt die Auswertung. Eine allgemeine Prüfung historischer Anwendbarkeit wird nicht vorgenommen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Frühere Einzelfassungen und Übergangsrecht für andere Zeiträume wurden nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "2217",
+          "xmlDocumentId": "BJNR001950896BJNE217102377",
+          "sha256": "06b0fa9bdb2ad74d24e1d570cbc157e2bd200f4033fc457da33888a85aef1188",
+          "pinpoint": "Abs. 1 S. 1–2 und Abs. 2",
+          "usedBy": [
+            "bgb.2217.1.1.release-of-obviously-unneeded-estate-assets-on-request",
+            "bgb.2217.1.2.management-authority-ends-on-release",
+            "bgb.2217.2.1.security-bars-refusal-on-specified-liability-grounds"
+          ]
+        },
+        {
+          "paragraph": "2205",
+          "xmlDocumentId": "BJNR001950896BJNE215902377",
+          "sha256": "6135b2d3a0446965279ac8abc8ebc2a7031966a4387b69e8f9967e110979fa04",
+          "pinpoint": "S. 1–2",
+          "usedBy": [
+            "bgb.2217.1.1.release-of-obviously-unneeded-estate-assets-on-request",
+            "bgb.2217.1.2.management-authority-ends-on-release"
+          ]
+        },
+        {
+          "paragraph": "2216",
+          "xmlDocumentId": "BJNR001950896BJNE217002377",
+          "sha256": "984ea6cfdd470ed100b2ba1115aa9abc5a4fa5421bab063893919f78e5882b0a",
+          "pinpoint": "Abs. 1",
+          "usedBy": [
+            "bgb.2217.1.1.release-of-obviously-unneeded-estate-assets-on-request"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentExecutorReleaseAndHeirRelation"
+  ]
+}

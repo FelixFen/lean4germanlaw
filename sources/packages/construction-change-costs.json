@@ -1,0 +1,423 @@
+{
+  "schemaVersion": 1,
+  "id": "construction-change-costs",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConstructionChangeCostCases",
+  "limits": [
+    "Der Betrag ist die zugeordnete Differenz in Cent. Wirtschaftliche Erforderlichkeit, Zuschläge und rechtliche Zuordnung von Leistungen erfordern Fallfeststellungen.",
+    "Die Regel prüft die Eignung der vereinbarungsgemäß hinterlegten Kalkulation, ihre Fortschreibung und einen konkreten Gegenbeweis. Die Fallakte legt die rechtlich einschlägige Höhe zugrunde.",
+    "Der Wortlaut des Abs. 3 Satz 1 enthält ein Oder. Die Materialien erläutern die vorläufige Zahlung während eines Streits sowie den gerichtlichen Rechtsschutz. Bei nur einer abweichenden Festlegung zeigt die Demo zwei ausdrücklich gesetzte Vergleichsprofile. Die Standardprüfung hält diese Reichweitenfrage offen.",
+    "Eine bestätigte Erfüllung der Abschlagsvoraussetzungen nach § 632a gehört als typisierte Eingabe zur Akte. Die Höhe der Basisverzinsung und taggenaue Zinsbeträge bleiben gesondert prüfbar. Ausgegeben werden Eintrittszeitpunkte und der zugeordnete gesetzliche Zuschlag.",
+    "Die vollständige Zahlungsakte erfasst bereits wirksam geleistete Abschläge derselben Position nach der zugeordneten Wahl. Nachträgliche Entscheidungen zur Höhe verdrängen die rechtlich geprüfte frühere Wahl und ihre Zahlungsakte nicht automatisch."
+  ],
+  "sections": [
+    {
+      "paragraph": "650c",
+      "xmlDocumentId": "BJNR001950896BJNE276600123",
+      "sha256": "1581615cb225a1eeec899f1154bba89106341eb214cb1cfd263be72c4ca5ea78",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.650c.1.1.adjustment-based-on-actually-required-costs-and-reasonable-markups",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Höhe des Vergütungsanspruchs für den infolge einer Anordnung des Bestellers nach § 650b Absatz 2 vermehrten oder verminderten Aufwand ist nach den tatsächlich erforderlichen Kosten mit angemessenen Zuschlägen für allgemeine Geschäftskosten, Wagnis und Gewinn zu ermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Review.qualified",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.CostTerms.sum",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.CostComparison.measured",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.CostComparison.rawDelta",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.CostComparison.payAdjustment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.actual_change_costs_determine_signed_adjustment_and_the_planning_exception",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.amounts_give_signed_deltas_apply_planning_exception_and_separate_methods",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.property_development_contract_excludes_change_order_and_automatic_price"
+          ],
+          "caseIds": [
+            "construction-change-costs-positive-adjustment",
+            "construction-change-costs-negative-adjustment",
+            "construction-change-costs-markups-open",
+            "construction-change-costs-no-planning-increase",
+            "construction-change-costs-developer-excluded"
+          ],
+          "premises": [
+            "Vergleichbare Kostenpositionen vor und nach der Änderung sind genau derselben Anordnung zugeordnet. Erforderlichkeit, Angemessenheit und Ausschluss des § 650c beim Bauträgervertrag werden im Fall beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.650c.1.2.no-increase-for-necessary-change-with-contractor-planning",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Umfasst die Leistungspflicht des Unternehmers auch die Planung des Bauwerks oder der Außenanlage, steht diesem im Fall des § 650b Absatz 1 Satz 1 Nummer 2 kein Anspruch auf Vergütung für vermehrten Aufwand zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Review.increaseDisallowed",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Review.adjusted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.actual_change_costs_determine_signed_adjustment_and_the_planning_exception",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.amounts_give_signed_deltas_apply_planning_exception_and_separate_methods",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.property_development_contract_excludes_change_order_and_automatic_price"
+          ],
+          "caseIds": [
+            "construction-change-costs-positive-adjustment",
+            "construction-change-costs-no-planning-increase",
+            "construction-change-costs-planning-does-not-remove-reduction"
+          ],
+          "premises": [
+            "Die geplante Leistung und die notwendige Anpassung betreffen dieselbe Anordnung. Der geprüfte Betrag kann einen Mehr- oder Minderaufwand darstellen."
+          ]
+        },
+        {
+          "id": "bgb.650c.2.1.use-of-contractually-deposited-original-calculation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann zur Berechnung der Vergütung für den Nachtrag auf die Ansätze in einer vereinbarungsgemäß hinterlegten Urkalkulation zurückgreifen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.OriginalCalculation.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.updated_original_calculation_is_rebuttable_for_this_position",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.amounts_give_signed_deltas_apply_planning_exception_and_separate_methods"
+          ],
+          "caseIds": [
+            "construction-change-costs-deposited-calculation",
+            "construction-change-costs-no-agreed-deposit"
+          ],
+          "premises": [
+            "Die vereinbarungsgemäße Hinterlegung und die einschlägigen Ansätze werden für dieselbe Position geprüft."
+          ]
+        },
+        {
+          "id": "bgb.650c.2.2.presumption-for-properly-updated-original-calculation",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es wird vermutet, dass die auf Basis der Urkalkulation fortgeschriebene Vergütung der Vergütung nach Absatz 1 entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.RevisedCalculation.projectionReady",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.RevisedCalculation.projected",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.RevisedCalculation.counterSupports",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.RevisedCalculation.presumedAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.updated_original_calculation_is_rebuttable_for_this_position",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.amounts_give_signed_deltas_apply_planning_exception_and_separate_methods"
+          ],
+          "caseIds": [
+            "construction-change-costs-deposited-calculation",
+            "construction-change-costs-no-agreed-deposit",
+            "construction-change-costs-contrary-calculation",
+            "construction-change-costs-wrong-counterproof"
+          ],
+          "premises": [
+            "Der Fortschreibungsbetrag ist nach den zugeordneten Ansätzen berechnet. Ein gegenteiliger Befund erfordert die gleiche Position und vergleichbare Beurteilung."
+          ]
+        },
+        {
+          "id": "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Berechnung von vereinbarten oder gemäß § 632a geschuldeten Abschlagszahlungen kann der Unternehmer 80 Prozent einer in einem Angebot nach § 650b Absatz 1 Satz 2 genannten Mehrvergütung ansetzen, wenn sich die Parteien nicht über die Höhe geeinigt haben oder keine anderslautende gerichtliche Entscheidung ergeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.ProgressBasis.payable",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Offer.qualified",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimDetermination.considerAt",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimClaim.available",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimClaim.fractionCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.prior_agreement_or_court_order_changes_the_competing_readings",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.disjunction_explicitly_differs_in_both_mixed_cases",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.pre_request_amount_no_adjusted_progress_payment",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.property_development_contract_excludes_change_order_and_automatic_price"
+          ],
+          "caseIds": [
+            "construction-change-costs-eighty-percent-of-offer",
+            "construction-change-costs-offer-before-request",
+            "construction-change-costs-court-amount-textual-profile",
+            "construction-change-costs-court-amount-priority-profile",
+            "construction-change-costs-court-amount-interpretation-open"
+          ],
+          "premises": [
+            "Wirksames zugeordnetes Angebot, rechtlich geprüfter Abschlag sowie Belege über eine Einigung und gerichtliche Festlegung bestimmen den Fall. Die Reichweite des Oder wird mit benannten Auslegungsprofilen ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.650c.3.2.full-increase-due-after-acceptance",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wählt der Unternehmer diesen Weg und ergeht keine anderslautende gerichtliche Entscheidung, wird die nach den Absätzen 1 und 2 geschuldete Mehrvergütung erst nach der Abnahme des Werks fällig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimClaim.historicallySelected",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimClaim.fullFeeAfterAcceptance",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimClaim.acceptanceDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.prior_agreement_or_court_order_changes_the_competing_readings",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.maturity_tracks_actual_acceptance_of_the_applicable_work",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.different_subjects_of_tribunal_decisions_have_independent_effects",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.historic_choice_has_own_chronology_scope_and_open_state",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.new_interim_price_decision_preserves_maturity_based_on_historical_choice",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.historical_choice_cannot_reuse_the_earlier_request_id"
+          ],
+          "caseIds": [
+            "construction-change-costs-eighty-percent-of-offer",
+            "construction-change-costs-early-acceptance-record",
+            "construction-change-costs-court-amount-textual-profile",
+            "construction-change-costs-court-amount-priority-profile",
+            "construction-change-costs-election-record-open"
+          ],
+          "premises": [
+            "Die nachgewiesene zeitlich bestimmte Wahl, die damals einschlägigen Abschlagsvoraussetzungen, eine abweichende gerichtliche Festlegung zur Fälligkeit und die wirksame Abnahme werden für dieselbe Position geprüft."
+          ]
+        },
+        {
+          "id": "bgb.650c.3.3.reclaim-and-bear-interest-on-overpaid-progress-payments",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Zahlungen nach Satz 1, die die nach den Absätzen 1 und 2 geschuldete Mehrvergütung übersteigen, sind dem Besteller zurückzugewähren und ab ihrem Eingang beim Unternehmer zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.FinalCalculation.amount",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterimClaim.historicallySelected",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Payment.checked",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Ledger.checked",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.Ledger.excess"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.successive_payments_link_each_excess_to_its_actual_receipt_even_after_a_court_order",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.excess_only_after_crossing_exact_threshold_and_does_not_depend_on_record_order",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.early_payments_are_blocked_but_later_judgment_does_not_erase_valid_payments",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.historic_choice_has_own_chronology_scope_and_open_state",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.payment_cannot_reuse_the_earlier_choice_id"
+          ],
+          "caseIds": [
+            "construction-change-costs-serial-excess-payments",
+            "construction-change-costs-later-court-order",
+            "construction-change-costs-offer-after-claimed-payments",
+            "construction-change-costs-first-payment-within-debt"
+          ],
+          "premises": [
+            "Vollständige zugeordnete Zahlungsakte und endgültige Mehrvergütung tragen den Überschuss. Jede neue Überzahlung ist ihrem tatsächlichen Eingang zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.650c.3.4.statutory-rates-and-no-interest-on-interest",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "§ 288 Absatz 1 Satz 2, Absatz 2 und § 289 Satz 1 gelten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterestConditions.applicableMargin",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterestConditions.marginBasisPoints",
+            "GermanLegalLean.BGB.ConstructionChangeCosts.InterestConditions.compoundingBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionChangeCostCases.successive_payments_link_each_excess_to_its_actual_receipt_even_after_a_court_order",
+            "GermanLegalLean.BGB.ConstructionIndependentDeveloper.interest_rules_check_the_link_and_exclude_compounding"
+          ],
+          "caseIds": [
+            "construction-change-costs-serial-excess-payments",
+            "construction-change-costs-later-court-order",
+            "construction-change-costs-no-interest-on-interest"
+          ],
+          "premises": [
+            "Der zutreffende Zuschlag nach § 288 und die Frage, ob der Anspruch selbst aus Zinsen besteht, werden für denselben Rückgewährfall getrennt geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "288",
+          "xmlDocumentId": "BJNR001950896BJNE028104360",
+          "sha256": "53489d46087d4f125f2e774ade029dd195987854bfeda481ed6cdefaf0cb52c3",
+          "pinpoint": "Abs. 1 Satz 2 und Abs. 2. Zuschlag zu dem Basiszinssatz.",
+          "usedBy": [
+            "bgb.650c.3.4.statutory-rates-and-no-interest-on-interest"
+          ]
+        },
+        {
+          "paragraph": "289",
+          "xmlDocumentId": "BJNR001950896BJNE028202377",
+          "sha256": "d42e2dd0ce1a12cc05cac70deb4d1a4c9cb7968ab1e50c5892a5ddc63665476d",
+          "pinpoint": "Satz 1. Zinsen auf Zinsen.",
+          "usedBy": [
+            "bgb.650c.3.4.statutory-rates-and-no-interest-on-interest"
+          ]
+        },
+        {
+          "paragraph": "632a",
+          "xmlDocumentId": "BJNR001950896BJNE244304123",
+          "sha256": "309269a438395c286399b0312b3bd6b94dc991f5ad9a5bb46e7220538e12c160",
+          "pinpoint": "Gesonderter Anspruch auf Abschlagszahlung.",
+          "usedBy": [
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments"
+          ]
+        },
+        {
+          "paragraph": "640",
+          "xmlDocumentId": "BJNR001950896BJNE065604123",
+          "sha256": "551069ac3534fac47c8ff662fc082efe857490ec9d949470b90995cff613b454",
+          "pinpoint": "Wirksame Abnahme des Werkes.",
+          "usedBy": [
+            "bgb.650c.3.2.full-increase-due-after-acceptance"
+          ]
+        },
+        {
+          "paragraph": "650b",
+          "xmlDocumentId": "BJNR001950896BJNE276500123",
+          "sha256": "47bc669015165f2fc860e241e628ec91821e1aba332dc144142d7ae0ab8d8a0a",
+          "pinpoint": "Abs. 1 und 2. Angebot, Planungsfall und Anordnung.",
+          "usedBy": [
+            "bgb.650c.1.1.adjustment-based-on-actually-required-costs-and-reasonable-markups",
+            "bgb.650c.1.2.no-increase-for-necessary-change-with-contractor-planning",
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments",
+            "bgb.650c.3.2.full-increase-due-after-acceptance"
+          ]
+        },
+        {
+          "paragraph": "650u",
+          "xmlDocumentId": "BJNR001950896BJNE278400123",
+          "sha256": "c12cff0e530f4815fd6c4ca069fde9d91874cfaaa381d980ef840b365ab3d4e6",
+          "pinpoint": "Abs. 2. Ausschluss der gesetzlichen Preisanpassung beim Bauträgervertrag.",
+          "usedBy": [
+            "bgb.650c.1.1.adjustment-based-on-actually-required-costs-and-reasonable-markups",
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-8486",
+      "path": "sources/originals/bt-drs-18-8486/1808486.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/084/1808486.pdf",
+      "sha256": "0a5ba1d2ca3f3e8c1941c555f7f1f5b30614b856babf0cf0327453a6d0d51e5f",
+      "retrievedAt": "2026-12-10T03:25:16Z",
+      "issuedAt": "2016-05-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts",
+      "locations": [
+        {
+          "pages": "S. 56–57",
+          "context": "Anpassung, Urkalkulation und vorläufige Pauschalierung.",
+          "usedBy": [
+            "bgb.650c.1.1.adjustment-based-on-actually-required-costs-and-reasonable-markups",
+            "bgb.650c.2.1.use-of-contractually-deposited-original-calculation",
+            "bgb.650c.2.2.presumption-for-properly-updated-original-calculation",
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments"
+          ]
+        },
+        {
+          "pages": "S. 89",
+          "context": "Bundesratsvorschlag zur Aufnahme von keine im Absatz 3 Satz 1.",
+          "usedBy": [
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-18-11437",
+      "path": "sources/originals/bt-drs-18-11437/1811437.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811437.pdf",
+      "sha256": "d349ce691fdfa56b7f0a0e0776ff658544ebb4702b6aa788b672919c4386d79a",
+      "retrievedAt": "2026-12-10T03:25:16Z",
+      "issuedAt": "2017-03-08",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform",
+      "locations": [
+        {
+          "pages": "S. 41–42",
+          "context": "Klarstellung zum Abschlag, Verzinsung und Staffelung bei mehreren Zahlungseingängen.",
+          "usedBy": [
+            "bgb.650c.1.2.no-increase-for-necessary-change-with-contractor-planning",
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments",
+            "bgb.650c.3.3.reclaim-and-bear-interest-on-overpaid-progress-payments",
+            "bgb.650c.3.4.statutory-rates-and-no-interest-on-interest"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 39 EGBGB erhält für vor dem 1. Januar 2018 entstandene Schuldverhältnisse den damaligen Rechtsstand. Die hier verwendete Fassung gilt im Fall kraft des ausdrücklich eingegebenen zeitlichen Anwendungsbefunds.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 39",
+          "citation": "Art. 229 § 39 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE240300123",
+          "sha256": "5808866e7c3bebcc9df63804bae4ce4c11c284b2f0955052e00729f65390a2e7",
+          "excerpt": "Auf ein Schuldverhältnis, das vor dem 1. Januar 2018 entstanden ist",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.650c.1.1.adjustment-based-on-actually-required-costs-and-reasonable-markups",
+            "bgb.650c.1.2.no-increase-for-necessary-change-with-contractor-planning",
+            "bgb.650c.2.1.use-of-contractually-deposited-original-calculation",
+            "bgb.650c.2.2.presumption-for-properly-updated-original-calculation",
+            "bgb.650c.3.1.eighty-percent-of-the-offered-increase-for-progress-payments",
+            "bgb.650c.3.2.full-increase-due-after-acceptance",
+            "bgb.650c.3.3.reclaim-and-bear-interest-on-overpaid-progress-payments",
+            "bgb.650c.3.4.statutory-rates-and-no-interest-on-interest"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentConstructionChanges"
+  ]
+}
