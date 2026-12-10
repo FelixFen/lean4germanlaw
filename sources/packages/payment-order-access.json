@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-order-access",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentOrderAccessCases",
+  "limits": [
+    "Erfasste Zahlungsdienstverhältnisse nach dem zugeordneten aktuellen Rechtsstand. §§ 675c und 675f liefern die Vertragsschnittstelle. Art. 229 § 45 EGBGB und Zugang im Sinne des § 130 bleiben rechtlich zugeordnete Voraussetzungen.",
+    "Keine automatische Uhrzonenrechnung und kein allgemeiner Bankkalender. Bewiesene kalendarische Suche hat einen Horizont von 40 Tagen in der jeweils gewählten Richtung. Derselbe Marker ohne belegte Ereignisreihenfolge bleibt offen.",
+    "Zugangsfiktionen der Ausführungsfrist werden allein für § 675s Abs. 1 bereitgestellt. Spezielle Nichtzugangsfiktion bei berechtigter Ausführungsablehnung folgt aus § 675o Abs. 3."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentOrderAccess",
+    "GermanLegalLean.Verification.IndependentPaymentOrderLifecycle"
+  ],
+  "sections": [
+    {
+      "paragraph": "675n",
+      "xmlDocumentId": "BJNR001950896BJNE266900140",
+      "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675n.1.1.order-effective-on-receipt-by-payers-provider",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Zahlungsauftrag wird wirksam, wenn er dem Zahlungsdienstleister des Zahlers zugeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderAccess.OrderCase.bound",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.observed",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.withOrdinaryTime",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.ordinarilyEffectiveByAssessment",
+            "GermanLegalLean.BGB.PaymentOrderAccess.LegalReceiptTime.precedes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.actual_receipt_and_regular_access_are_distinct_from_execution_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.same_calendar_day_does_not_establish_receipt_before_scheduled_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.the_cutoff_shifts_only_execution_and_only_after_the_exact_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.business_day_fiction_keeps_its_own_institution_dates_and_open_intraday_order"
+          ],
+          "caseIds": [
+            "675n-ZUGANG-UND-ANNAHMESCHWELLE"
+          ],
+          "premises": [
+            "Konkreter bereits erteilter Auftrag und Zugang beim zuständigen Anbieter mit Empfänger und Ortszeit. Rechtliche Zugangsprüfung wird belegt eingegeben."
+          ]
+        },
+        {
+          "id": "bgb.675n.1.2.next-business-day-if-received-on-closed-day",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fällt der Zeitpunkt des Zugangs nicht auf einen Geschäftstag des Zahlungsdienstleisters des Zahlers, gilt der Zahlungsauftrag als am darauf folgenden Geschäftstag zugegangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.withOrdinaryTime",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.ordinarilyEffectiveByAssessment",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.withBusinessDay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.actual_receipt_and_regular_access_are_distinct_from_execution_cutoff",
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.statutory_business_days_can_include_weekend_and_preserve_gaps_and_conflicts",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.business_day_fiction_keeps_its_own_institution_dates_and_open_intraday_order"
+          ],
+          "caseIds": [
+            "675n-GESCHAEFTSTAG-UND-KALENDER"
+          ],
+          "premises": [
+            "Tatsächlicher Zugang am belegten geschäftsfreien Tag. Vollständige kalenderbezogene Folge bis zum nächsten festgestellten Geschäftstag."
+          ]
+        },
+        {
+          "id": "bgb.675n.1.3.execution-cutoff-near-end-of-business-day",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister kann festlegen, dass Zahlungsaufträge, die nach einem bestimmten Zeitpunkt nahe am Ende eines Geschäftstags zugehen, für die Zwecke des § 675s Abs. 1 als am darauf folgenden Geschäftstag zugegangen gelten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderAccess.DailyCutoff.requiredShift",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.withExecutionAnchor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.actual_receipt_and_regular_access_are_distinct_from_execution_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.the_cutoff_shifts_only_execution_and_only_after_the_exact_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.business_day_fiction_keeps_its_own_institution_dates_and_open_intraday_order"
+          ],
+          "caseIds": [
+            "675n-ZUGANG-UND-ANNAHMESCHWELLE"
+          ],
+          "premises": [
+            "Genau diesem Vorgang zugeordnete rechtlich zulässige Annahmeschwelle nahe dem Geschäftstagsende. Die Wirkung bezieht sich auf die Ausführungsfrist."
+          ]
+        },
+        {
+          "id": "bgb.675n.1.4.business-day-of-relevant-payment-provider",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Geschäftstag ist jeder Tag, an dem der an der Ausführung eines Zahlungsvorgangs beteiligte Zahlungsdienstleister den für die Ausführung von Zahlungsvorgängen erforderlichen Geschäftsbetrieb unterhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.bound",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.status",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.businessDay",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.findBusinessDay",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.withBusinessDay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.statutory_business_days_can_include_weekend_and_preserve_gaps_and_conflicts",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.business_day_fiction_keeps_its_own_institution_dates_and_open_intraday_order"
+          ],
+          "caseIds": [
+            "675n-GESCHAEFTSTAG-UND-KALENDER"
+          ],
+          "premises": [
+            "Relevanter Anbieter und für diesen Vorgang am benannten Tag unterhaltener Ausführungsbetrieb werden konkret festgestellt. Unbekannter oder streitiger Tag und erschöpfter Suchhorizont bleiben offen."
+          ]
+        },
+        {
+          "id": "bgb.675n.2.1.agreed-execution-start-as-receipt-for-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vereinbaren der Zahlungsdienstnutzer, der einen Zahlungsvorgang auslöst oder über den ein Zahlungsvorgang ausgelöst wird, und sein Zahlungsdienstleister, dass die Ausführung des Zahlungsauftrags an einem bestimmten Tag oder am Ende eines bestimmten Zeitraums oder an dem Tag, an dem der Zahler dem Zahlungsdienstleister den zur Ausführung erforderlichen Geldbetrag zur Verfügung gestellt hat, beginnen soll, so gilt der vereinbarte Termin für die Zwecke des § 675s Abs. 1 als Zeitpunkt des Zugangs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderAccess.Schedule.relevantParties",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Schedule.common",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Schedule.withAgreedDay",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.withExecutionAnchor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.a_fixed_period_end_or_funds_schedule_is_only_an_execution_fiction",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.same_calendar_day_does_not_establish_receipt_before_scheduled_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.fixed_period_and_funding_alternatives_set_only_their_own_execution_anchor",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.correct_parties_and_distinct_event_times_for_the_agreed_anchor"
+          ],
+          "caseIds": [
+            "675n-AUSFUEHRUNGSVEREINBARUNG"
+          ],
+          "premises": [
+            "Wirksame Terminabrede mit dem tatsächlich zuständigen Zahlungsdienstleister. Bestimmter Tag, rechtlich bestimmtes Fristende oder konkrete rechtzeitige Mittelbereitstellung werden unterschieden."
+          ]
+        },
+        {
+          "id": "bgb.675n.2.2.next-business-day-after-agreed-closed-day",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fällt der vereinbarte Termin nicht auf einen Geschäftstag des Zahlungsdienstleisters des Zahlers, so gilt für die Zwecke des § 675s Abs. 1 der darauf folgende Geschäftstag als Zeitpunkt des Zugangs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderAccess.Schedule.withAgreedDay",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Calendar.withBusinessDay",
+            "GermanLegalLean.BGB.PaymentOrderAccess.Receipt.withExecutionAnchor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderAccessCases.a_fixed_period_end_or_funds_schedule_is_only_an_execution_fiction",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.fixed_period_and_funding_alternatives_set_only_their_own_execution_anchor"
+          ],
+          "caseIds": [
+            "675n-AUSFUEHRUNGSVEREINBARUNG"
+          ],
+          "premises": [
+            "Wirksam vereinbarter Termin fällt auf belegten geschäftsfreien Tag des zuständigen Zahlungsdienstleisters des Zahlers."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1 zu unabhängig rechtlich zu bestimmendem Zugang",
+          "usedBy": [
+            "bgb.675n.1.1.order-effective-on-receipt-by-payers-provider"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 1, Abs. 2 und Abs. 4 zur konkreten Zahlungsdienstbeziehung und zum erteilten Zahlungsauftrag",
+          "usedBy": [
+            "bgb.675n.1.1.order-effective-on-receipt-by-payers-provider",
+            "bgb.675n.2.1.agreed-execution-start-as-receipt-for-deadline"
+          ]
+        },
+        {
+          "paragraph": "675s",
+          "xmlDocumentId": "BJNR001950896BJNE267401123",
+          "sha256": "4a637681665b4513719cfcdc42729289946dce9afd258ea8a796b339c3dbc405",
+          "pinpoint": "Abs. 1 als ausschließlicher Zweck der bezeichneten Annahmeschwelle und Terminregelung",
+          "usedBy": [
+            "bgb.675n.1.3.execution-cutoff-near-end-of-business-day",
+            "bgb.675n.2.1.agreed-execution-start-as-receipt-for-deadline",
+            "bgb.675n.2.2.next-business-day-after-agreed-closed-day"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-16-11643",
+      "path": "sources/originals/bt-drs-16-11643/1611643.pdf",
+      "url": "https://dserver.bundestag.de/btd/16/116/1611643.pdf",
+      "sha256": "d33a8723c074c131698b1fc2c649eaad4dbe007ab35b0bff131e80f675a44c4c",
+      "retrievedAt": "2026-12-10T10:58:03.923732Z",
+      "issuedAt": "2009-01-21",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie",
+      "versionDifference": "Auslegung zur ursprünglichen Regelung. In den normativen Ankern gilt der aktuelle Gesetzeswortlaut.",
+      "locations": [
+        {
+          "pages": "Druck-S. 107–108",
+          "context": "Konkreter Geschäftsbetrieb, vereinbarte Ausführung insbesondere bei Empfängerauslösung und notwendiger tatsächlicher Zugang vor Ausführung.",
+          "usedBy": [
+            "bgb.675n.1.4.business-day-of-relevant-payment-provider",
+            "bgb.675n.2.1.agreed-execution-start-as-receipt-for-deadline"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der geltende Normstand wird nach dem Zeitpunkt der Entstehung des Schuldverhältnisses und bei Altverträgen nach Beginn der Abwicklung des konkreten Zahlungsvorgangs bestimmt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675n.1.1.order-effective-on-receipt-by-payers-provider",
+            "bgb.675n.1.3.execution-cutoff-near-end-of-business-day",
+            "bgb.675n.2.1.agreed-execution-start-as-receipt-for-deadline"
+          ]
+        }
+      ]
+    }
+  ]
+}

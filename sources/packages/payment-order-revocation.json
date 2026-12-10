@@ -1,0 +1,448 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-order-revocation",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentOrderRevocationCases",
+  "limits": [
+    "Widerrufsmöglichkeit und real erklärter Widerruf haben getrennte Typen. § 675j Abs. 2 übernimmt den zeitlichen Befund für eine gesondert prüfbare Erklärung zum Widerruf der Zustimmung.",
+    "Für spät eingehende Zustimmung einer anderen Partei zur früheren Widerrufserklärung braucht es eine rechtliche Feststellung ihres Wirkungszeitpunkts. Klärungsbedarf bei nachweislich kollidierenden Sonderfristen sowie bei fehlender Reihenfolge im selben Zeitmarker.",
+    "Wirkung einer Kleinbetragsabrede und besondere Regeln des bezeichneten Zahlungssystems haben einen eigenen Prüfungspfad. Erstattung nach § 675x bleibt eigenständig."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentOrderRevocation",
+    "GermanLegalLean.Verification.IndependentPaymentOrderLifecycle"
+  ],
+  "sections": [
+    {
+      "paragraph": "675p",
+      "xmlDocumentId": "BJNR001950896BJNE267101123",
+      "sha256": "87f81dbd4cb89f26db806a3bf1b939965d9018fb769df3ac6411c441c3a53e02",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer kann einen Zahlungsauftrag vorbehaltlich der Absätze 2 bis 4 nach dessen Zugang beim Zahlungsdienstleister des Zahlers nicht mehr widerrufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.TimeQuestion.bound",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.OrdinaryArrangement.window",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.withPermissionScope",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.possible",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.ActualRevocation.bound",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.ActualRevocation.operates",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.consentWithdrawalUnderSection675j"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.possibility_of_revocation_does_not_depend_on_having_declared_it",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.ordinary_cutoff_depends_on_the_legal_receipt_and_its_actual_ordering",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.claimed_foreign_initiator_keeps_the_conflicting_direct_case_open",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.declaration_at_an_unrelated_bank_cannot_establish_a_direct_revocation"
+          ],
+          "caseIds": [
+            "675p-WIDERRUFSZEIT-UND-ERKLAERUNG"
+          ],
+          "premises": [
+            "Rechtlich wirksamer Zugang beim Zahlungsdienstleister des Zahlers. Ausführungsbezogene Annahmeschwelle ist keine allgemeine Widerrufsgrenze. Getrennte Angaben für Widerrufsmöglichkeit und tatsächlich zugegangenen Widerruf."
+          ]
+        },
+        {
+          "id": "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wurde der Zahlungsvorgang über einen Zahlungsauslösedienstleister, vom Zahlungsempfänger oder über diesen ausgelöst, so kann der Zahler den Zahlungsauftrag nicht mehr widerrufen, nachdem er dem Zahlungsauslösedienstleister die Zustimmung zur Auslösung des Zahlungsvorgangs oder dem Zahlungsempfänger die Zustimmung zur Ausführung des Zahlungsvorgangs erteilt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.OrdinaryArrangement.correctRoute",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.ConsentCutoff.bound",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.OrdinaryArrangement.window",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.possible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.earlier_consent_at_initiator_differs_from_later_physical_bank_receipt",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.distinct_initiator_and_direct_debit_clocks_with_individual_late_assent",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.claimed_foreign_initiator_keeps_the_conflicting_direct_case_open"
+          ],
+          "caseIds": [
+            "675p-ZUSTIMMUNG-AUSLOESUNG-UND-LASTSCHRIFT"
+          ],
+          "premises": [
+            "Tatsächlicher übereinstimmender Auslösungsweg und rechtlich wirksam erteilte Zustimmung zu genau diesem Auftrag beim bezeichneten Auslöser oder Empfänger."
+          ]
+        },
+        {
+          "id": "bgb.675p.2.2.direct-debit-until-preceding-business-day",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Fall einer Lastschrift kann der Zahler den Zahlungsauftrag jedoch unbeschadet seiner Rechte gemäß § 675x bis zum Ende des Geschäftstags vor dem vereinbarten Fälligkeitstag widerrufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.DirectDebit.withDueDate",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.OrdinaryArrangement.window",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.possible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.calendar_cutoffs_and_an_already_effective_agreement_are_operative_separately",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.late_pull_revocation_distinguishes_outstanding_and_completed_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.distinct_initiator_and_direct_debit_clocks_with_individual_late_assent"
+          ],
+          "caseIds": [
+            "675p-ZUSTIMMUNG-AUSLOESUNG-UND-LASTSCHRIFT"
+          ],
+          "premises": [
+            "Einordnung als Lastschrift, vereinbarter Fälligkeitstag und tatsächlicher vorheriger Geschäftstag. Ein etwaiges Erstattungsrecht nach § 675x bleibt eine selbständige Frage."
+          ]
+        },
+        {
+          "id": "bgb.675p.3.1.scheduled-payment-until-preceding-business-day",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist zwischen dem Zahlungsdienstnutzer und seinem Zahlungsdienstleister ein bestimmter Termin für die Ausführung eines Zahlungsauftrags (§ 675n Abs. 2) vereinbart worden, kann der Zahlungsdienstnutzer den Zahlungsauftrag bis zum Ende des Geschäftstags vor dem vereinbarten Tag widerrufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.OrdinaryArrangement.window",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.possible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.calendar_cutoffs_and_an_already_effective_agreement_are_operative_separately",
+            "GermanLegalLean.Verification.IndependentPaymentOrderAccess.same_calendar_day_does_not_establish_receipt_before_scheduled_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.distinct_initiator_and_direct_debit_clocks_with_individual_late_assent",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.a_later_execution_agreement_does_not_create_a_previous_revocation_window"
+          ],
+          "caseIds": [
+            "675p-TERMIN-WIDERRUF"
+          ],
+          "premises": [
+            "Terminfestlegung für denselben Auftrag war im Prüfzeitpunkt wirksam. Der Geschäftstag vor dem vereinbarten Tag stammt aus der konkreten Kalenderakte."
+          ]
+        },
+        {
+          "id": "bgb.675p.4.1.late-revocation-requires-agreement-with-relevant-provider",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach den in den Absätzen 1 bis 3 genannten Zeitpunkten kann der Zahlungsauftrag nur widerrufen werden, wenn der Zahlungsdienstnutzer und der jeweilige Zahlungsdienstleister dies vereinbart haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.LateAgreement.admits",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.lateAllowed",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.ActualRevocation.operates"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.late_refound_permission_and_payee_assent_are_scoped_and_do_not_cancel_completed_pull_payment",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.late_pull_revocation_distinguishes_outstanding_and_completed_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.distinct_initiator_and_direct_debit_clocks_with_individual_late_assent",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.declaration_at_an_unrelated_bank_cannot_establish_a_direct_revocation"
+          ],
+          "caseIds": [
+            "675p-SPAETZULASSUNG-UND-ENTGELT"
+          ],
+          "premises": [
+            "Für genau diesen späten Widerruf rechtlich zuständiger Anbieter, allgemein abgelaufene Frist, wirksame Vereinbarung und im empfängerbezogenen Fall noch nicht beendete Zahlung."
+          ]
+        },
+        {
+          "id": "bgb.675p.4.2.payee-must-agree-in-paragraph-two",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 2 ist zudem die Zustimmung des Zahlungsempfängers zum Widerruf erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.LateAgreement.admits",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.lateAllowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.late_refound_permission_and_payee_assent_are_scoped_and_do_not_cancel_completed_pull_payment",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.late_pull_revocation_distinguishes_outstanding_and_completed_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.distinct_initiator_and_direct_debit_clocks_with_individual_late_assent"
+          ],
+          "caseIds": [
+            "675p-SPAETZULASSUNG-UND-ENTGELT"
+          ],
+          "premises": [
+            "Zusätzliche wirksame Zustimmung des für den betroffenen Zahlungsvorgang maßgeblichen Empfängers zur genau bezeichneten späten Handlung."
+          ]
+        },
+        {
+          "id": "bgb.675p.4.3.fee-agreement-for-processing-such-revocation",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister darf mit dem Zahlungsdienstnutzer im Zahlungsdiensterahmenvertrag für die Bearbeitung eines solchen Widerrufs ein Entgelt vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationFee.owed",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.ActualRevocation.operates"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.late_refound_permission_and_payee_assent_are_scoped_and_do_not_cancel_completed_pull_payment",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.late_pull_revocation_distinguishes_outstanding_and_completed_execution",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.distinct_initiator_and_direct_debit_clocks_with_individual_late_assent"
+          ],
+          "caseIds": [
+            "675p-SPAETZULASSUNG-UND-ENTGELT"
+          ],
+          "premises": [
+            "Tatsächliche Bearbeitung des nach Absatz 4 zugelassenen wirksamen späten Widerrufs und konkret vereinbartes Rahmenvertragsentgelt nach § 675f Abs. 5."
+          ]
+        },
+        {
+          "id": "bgb.675p.5.1.participant-order-irrevocable-at-settlement-system-cutoff",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Teilnehmer an Zahlungsverkehrssystemen kann einen Auftrag zugunsten eines anderen Teilnehmers von dem in den Regeln des Systems bestimmten Zeitpunkt an nicht mehr widerrufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRevocation.SystemScope.irrevocable",
+            "GermanLegalLean.BGB.PaymentOrderRevocation.RevocationTerms.withPermissionScope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRevocationCases.payment_system_irrevocability_starts_at_the_precise_system_time",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.standalone_system_order_at_the_inclusive_cutoff"
+          ],
+          "caseIds": [
+            "675p-ZAHLUNGSVERKEHRSSYSTEM"
+          ],
+          "premises": [
+            "Rechtlich zugeordnete Teilnehmerstellung auf beiden Seiten, Zahlungssystem, Regel und vom System bestimmter Zeitpunkt. Die tatsächliche Systemrechtsprüfung bleibt Eingabe."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1 zum rechtlichen Zugang konkret bezeichneter Erklärungen",
+          "usedBy": [
+            "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+            "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee",
+            "bgb.675p.4.2.payee-must-agree-in-paragraph-two"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 5 zu Rahmenvertragsentgelt und Kosten",
+          "usedBy": [
+            "bgb.675p.4.3.fee-agreement-for-processing-such-revocation"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 5 zur wirksam vereinbarten Kleinbetragsausnahme nach Übermittlung oder Erteilung der Zustimmung",
+          "usedBy": [
+            "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+            "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 2 zur Zeitgrenze für den gesonderten Widerruf der Zustimmung",
+          "usedBy": [
+            "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+            "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee",
+            "bgb.675p.2.2.direct-debit-until-preceding-business-day",
+            "bgb.675p.3.1.scheduled-payment-until-preceding-business-day"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1 zur normalen Zugangsprüfung und Abs. 2 zur rechtmäßigen Terminabrede",
+          "usedBy": [
+            "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+            "bgb.675p.3.1.scheduled-payment-until-preceding-business-day"
+          ]
+        },
+        {
+          "paragraph": "675x",
+          "xmlDocumentId": "BJNR001950896BJNE267901123",
+          "sha256": "060f9728226ce698aeedce6919144cfad0684f153aa4d2dd0f8ea5fd4835a897",
+          "pinpoint": "Eigenständig vorbehaltenes Erstattungsrecht",
+          "usedBy": [
+            "bgb.675p.2.2.direct-debit-until-preceding-business-day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 21 zur Lastschrift, Abs. 33 zum konkreten Zahlungsauslösedienst",
+          "usedBy": [
+            "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee",
+            "bgb.675p.2.2.direct-debit-until-preceding-business-day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kwg-gii-xml-20261208-215505",
+      "statute": "KWG",
+      "path": "sources/originals/kwg-gii-xml-20261208-215505/kwg.zip",
+      "url": "https://www.gesetze-im-internet.de/kredwg/xml.zip",
+      "sha256": "f52ba02deb4c1d449beabec55c205cec02654f1b4bac31773b43e74bd061d213",
+      "retrievedAt": "2026-12-09T10:57:10Z",
+      "retrievalEvidence": "Unverändertes offizielles Direktangebot der nichtamtlichen Konsolidierung. HTTP 200 und archivierte ZIP-Prüfsumme.",
+      "xmlMember": "BJNR008810961.xml",
+      "xmlSha256": "32a7d9c50c40430a02114f0722084784c9cd2e608dbb04b711103d7872d69442",
+      "documentId": "BJNR008810961",
+      "providerBuildDate": "20261208215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 9.9.1998 I 2776",
+        "Zuletzt geändert durch Art. 9 G v. 12.5.2026 I Nr. 139"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zeitliche Anwendbarkeit von § 1 KWG für den untersuchten Zahlungsdienst ist rechtlich zu bestimmen.",
+      "promulgationEvidence": "Die Standzeilen des Anbieters belegen die Neubekanntmachung und die letzte Änderung des Gesetzes. Einzelverkündung und historischer Beginn dieser Definition sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR008810961BJNE030226128",
+          "sha256": "0a15b467b8d304e883fea1ebf30914927844d9cebe73d9e83dc681db4c63ae07",
+          "pinpoint": "Abs. 16 zur rechtlich einzuordnenden Systemstellung im gesetzgeberischen Verweisungszusammenhang",
+          "usedBy": [
+            "bgb.675p.5.1.participant-order-irrevocable-at-settlement-system-cutoff"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-16-11643",
+      "path": "sources/originals/bt-drs-16-11643/1611643.pdf",
+      "url": "https://dserver.bundestag.de/btd/16/116/1611643.pdf",
+      "sha256": "d33a8723c074c131698b1fc2c649eaad4dbe007ab35b0bff131e80f675a44c4c",
+      "retrievedAt": "2026-12-10T10:58:03.923732Z",
+      "issuedAt": "2009-01-21",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie",
+      "versionDifference": "Historische Begründung zur Reichweite der Nachfrist und konkret bezeichneten Zahlungsverkehrssystemen. Normative Ableitung bezieht sich auf den aktuellen BGB-Wortlaut.",
+      "locations": [
+        {
+          "pages": "Druck-S. 109",
+          "context": "Grenze für späten Widerruf nach vollständiger Ausführung im empfängerbezogenen Fall, Systembezug und Abgrenzung zum Erstattungsrecht.",
+          "usedBy": [
+            "bgb.675p.4.1.late-revocation-requires-agreement-with-relevant-provider",
+            "bgb.675p.5.1.participant-order-irrevocable-at-settlement-system-cutoff"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Aktueller konsolidierter Wortlaut und Begründung werden getrennt geführt.",
+      "locations": [
+        {
+          "pages": "Druck-S. 158–159",
+          "context": "Frühere Unwiderruflichkeit als Eintritt der Wirksamkeit beim Zahlerdienstleister sowie auf den jeweiligen Anbieter beschränkte Vereinbarung.",
+          "usedBy": [
+            "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+            "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee",
+            "bgb.675p.4.1.late-revocation-requires-agreement-with-relevant-provider"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der geltende Normstand wird nach dem Zeitpunkt der Entstehung des Schuldverhältnisses und bei Altverträgen nach Beginn der Abwicklung des konkreten Zahlungsvorgangs bestimmt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675p.1.1.ordinary-irrevocability-after-receipt",
+            "bgb.675p.2.1.cutoff-at-consent-to-initiation-service-or-payee",
+            "bgb.675p.4.1.late-revocation-requires-agreement-with-relevant-provider"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -431,7 +431,24 @@ def load_packages():
         packages.append(package)
     if not packages:
         raise ValueError("Es sind keine Normpakete im Quellenarchiv eingetragen.")
+    list(inventory_scopes(packages))
     return source, rows, bound_sections, legacy, packages
+
+
+def inventory_scopes(packages):
+    """Reported inventory scopes declared by the source mappings."""
+    indexed = {(package['id'], section['paragraph']): section
+               for package in packages for section in package['sections']}
+    for (package_id, number), section in indexed.items():
+        companions = identifiers(section.get('inventoryCompleteWith', []),
+                                 f'Ergänzende Quellpakete für {package_id} § {number}', r'[a-z0-9][a-z0-9-]*')
+        if companions and (section['inventoryComplete'] or package_id in companions):
+            raise ValueError(f'Unvereinbare Inventurangaben für {package_id} § {number}.')
+        if any((other, number) not in indexed for other in companions):
+            raise ValueError(f'Ein ergänzendes Paket enthält § {number} nicht.')
+        if section['inventoryComplete'] or companions:
+            members = sorted({package_id, *companions})
+            yield number, members, [claim for member in members for claim in indexed[member, number]['statements']]
 
 
 def claims_of(package):
@@ -609,9 +626,15 @@ def make_report(source, rows, bound, packages, audit, runs):
     package_sections = [section for package in packages for section in package["sections"]]
     modeled = {section["paragraph"] for section in package_sections
                if any(claim["status"] == "modeled" for claim in section["statements"])}
-    complete_inventories = {section["paragraph"] for section in package_sections if section["inventoryComplete"]}
-    complete_models = {section["paragraph"] for section in package_sections if section["inventoryComplete"]
-                       and all(claim["status"] == "modeled" for claim in section["statements"])}
+    complete_inventories = set()
+    complete_models = set()
+    combined_inventories = defaultdict(list)
+    for number, members, claims in inventory_scopes(packages):
+        complete_inventories.add(number)
+        if all(claim["status"] == "modeled" for claim in claims):
+            complete_models.add(number)
+        if len(members) > 1 and members not in combined_inventories[number]:
+            combined_inventories[number].append(members)
     text_rows = [row for row in rows if row.sourceStatus == "text"]
     text_count = len(text_rows)
     covered = legacy_rules | modeled
@@ -625,6 +648,8 @@ def make_report(source, rows, bound, packages, audit, runs):
         "legacyRuleBindings": row.paragraphKey in legacy_rules,
         "packageInventoryComplete": row.paragraphKey in complete_inventories,
         "allInventoriedPackageStatementsModeled": row.paragraphKey in complete_models,
+        **({"inventoryDeclaredAcrossPackages": combined_inventories[row.paragraphKey]}
+           if row.paragraphKey in combined_inventories else {}),
         "packages": packages_by_paragraph.get(row.paragraphKey, []),
     } for row in text_rows]
     books = []
@@ -767,6 +792,11 @@ def markdown(report, json_path, case_archive=None, *, statute="BGB",
         lines.append(f"| {book['book']} · {md_cell(book['title'])} | {book['paragraphsWithSourceText']} "
                      f"| {book['paragraphsWithAnyLinkedRules']} | {book['paragraphsWithoutLinkedRules']} |")
     lines.append("")
+    combined = [row['paragraph'] for row in report['paragraphCoverage'] if 'inventoryDeclaredAcrossPackages' in row]
+    if combined:
+        provisions = ', '.join(f'§ {number}' for number in combined)
+        lines.extend([f'Die vollständigen Aussageninventare zu {provisions} verteilen sich auf mehrere Pakete. '
+                      'Der JSON-Bericht nennt die zugehörigen Manifeste unter `inventoryDeclaredAcrossPackages`.', ''])
     for package in report["packages"]:
         module_path = package["leanModule"].replace(".", "/") + ".lean"
         lines += [f"## {package['title']}", "",

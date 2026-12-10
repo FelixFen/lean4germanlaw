@@ -1,0 +1,545 @@
+{
+  "schemaVersion": 1,
+  "id": "settlement-and-debt-instruments",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SettlementAndDebtInstrumentCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.SettlementAgreements",
+    "GermanLegalLean.Statutes.BGB.DebtInstruments",
+    "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments"
+  ],
+  "limits": [
+    "§ 779 verarbeitet die rechtlich zugeordnete Einigung und den im Inhalt der Einigung als feststehend gesetzten Lebenssachverhalt zum Zeitpunkt des Abschlusses. Die rechtliche Einordnung des Nachgebens und die kontrafaktische Feststellung bleiben Fallbeurteilungen.",
+    "§§ 780 und 781 betreffen die rechtlich einzuordnenden konstitutiven Schuldinstrumente. Eine Überschrift oder rechtlich unverbindliche Beweiserklärung genügt nicht zur Einordnung. Sonstige Gültigkeitsanforderungen werden gesondert beurteilt.",
+    "Die Formakte für das bezeichnete Geschäft verwendet §§ 125 ff. BGB. Qualifikation und zeitliche Anwendbarkeit anderer Formpflichten oder von Formheilungen bleiben benannte Beurteilungen. Der vom Formmangel betroffene Ausschnitt wird von der Gesamtwirksamkeit getrennt.",
+    "Der Ausschluss elektronischer Erteilung wird bei bestehender gesetzlicher Schriftform geprüft. Die handelsrechtliche Freistellung wird auf § 350 HGB und auf das konkret nachgewiesene Handelsgeschäft des Schuldners begrenzt.",
+    "§ 782 betrifft die besondere gesetzliche Schriftform der konkreten Erteilung. Für die Vergleichsausnahme werden Wirksamkeit des relevanten Vergleichs abgesehen von der Einzelform und der tatsächlich rechtlich zusammenhängende Erteilungsakt verlangt."
+  ],
+  "sections": [
+    {
+      "paragraph": "779",
+      "xmlDocumentId": "BJNR001950896BJNE080702377",
+      "sha256": "e700c8c1dccd962e0309c0bfac61bd18038dbdf5ef5c7a9e25fa1dc4fcaca065",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.779.1.1.settlement-resolves-a-dispute-by-mutual-concessions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Streit oder die Ungewissheit der Parteien über ein Rechtsverhältnis im Wege gegenseitigen Nachgebens beseitigt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SettlementAgreements.PriorPosition.qualifies",
+            "GermanLegalLean.BGB.SettlementAgreements.Concession.binding",
+            "GermanLegalLean.BGB.SettlementAgreements.Bargain.isSettlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.mutual_concessions_require_a_real_dispute_or_uncertain_realization",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.uncertainty_of_realization_and_actual_concessions_support_only_the_identified_bargain"
+          ],
+          "caseIds": [
+            "settlement-and-debt-false-assumed-fact",
+            "settlement-and-debt-one-sided-concession",
+            "settlement-and-debt-underlying-claim-realization"
+          ],
+          "premises": [
+            "Der beendete Streit oder die Ungewissheit werden dem konkreten Rechtsverhältnis zugeordnet. Vertragsschluss, konkretes Nachgeben jeder Partei und Streitbeilegung sind voneinander getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.779.1.1.settlement-ineffective-if-material-assumed-fact-is-false",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist unwirksam, wenn der nach dem Inhalt des Vertrags als feststehend zugrunde gelegte Sachverhalt der Wirklichkeit nicht entspricht und der Streit oder die Ungewissheit bei Kenntnis der Sachlage nicht entstanden sein würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SettlementAgreements.RoleOfFact.fixedEvidence",
+            "GermanLegalLean.BGB.SettlementAgreements.BasisFact.mistakenBasis",
+            "GermanLegalLean.BGB.SettlementAgreements.FactFile.invalidUnder779"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.false_fixed_premise_and_a_causal_counterfactual_are_both_required",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.falsity_makes_the_bargain_ineffective_only_with_a_fixed_basis_and_the_dispute_counterfactual",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.a_real_collision_of_fixed_and_negated_legal_basis_stays_open",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.partial_and_complementary_review_support_a_confirmed_material_basis_in_either_order"
+          ],
+          "caseIds": [
+            "settlement-and-debt-false-assumed-fact",
+            "settlement-and-debt-fact-in-dispute",
+            "settlement-and-debt-different-dispute-would-exist",
+            "settlement-and-debt-conflicting-witnesses",
+            "settlement-and-debt-complementary-witnesses"
+          ],
+          "premises": [
+            "Rolle der Tatsache im Vertragsinhalt, Wirklichkeitsabweichung bei Abschluss und rechtserheblicher kontrafaktischer Zusammenhang sind getrennt belegt. Gegensätze zur selben Tatsache werden ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.779.2.1.uncertain-realization-counts-as-legal-uncertainty",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Ungewissheit über ein Rechtsverhältnis steht es gleich, wenn die Verwirklichung eines Anspruchs unsicher ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SettlementAgreements.PriorPosition.realizationUncertain",
+            "GermanLegalLean.BGB.SettlementAgreements.PriorPosition.qualifies",
+            "GermanLegalLean.BGB.SettlementAgreements.Bargain.isSettlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.mutual_concessions_require_a_real_dispute_or_uncertain_realization",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.uncertainty_of_realization_and_actual_concessions_support_only_the_identified_bargain"
+          ],
+          "caseIds": [
+            "settlement-and-debt-underlying-claim-realization",
+            "settlement-and-debt-false-assumed-fact"
+          ],
+          "premises": [
+            "Die Einschätzung der Unsicherheit bezieht sich auf die tatsächliche Verwirklichung des konkret zugeordneten Anspruchs beim Vergleichsschluss."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "780",
+      "xmlDocumentId": "BJNR001950896BJNE080803377",
+      "sha256": "d464aa17fd5cd406c4de83ecfb60f25b8800fc1201fcae8ffab1955b0d20ef0f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.780.1.written-issue-of-independent-debt-promise",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass das Versprechen die Verpflichtung selbständig begründen soll (Schuldversprechen), ist, soweit nicht eine andere Form vorgeschrieben ist, schriftliche Erteilung des Versprechens erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.Classification.ofKind",
+            "GermanLegalLean.BGB.DebtInstruments.Instrument.issuedForAssessment",
+            "GermanLegalLean.BGB.DebtInstruments.Medium.writing",
+            "GermanLegalLean.BGB.DebtInstruments.FormRegime.ordinaryApplies",
+            "GermanLegalLean.BGB.DebtInstruments.FormRegime.compliesSpecial",
+            "GermanLegalLean.BGB.DebtInstruments.Review.ordinaryWritingRequired",
+            "GermanLegalLean.BGB.DebtInstruments.Review.formSatisfied",
+            "GermanLegalLean.BGB.DebtInstruments.Review.formDefect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.traditional_writing_is_assessed_on_the_operating_declaration_not_both_signatures",
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.independently_prescribed_form_survives_the_accounting_and_commercial_exceptions",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.historical_recipient_and_timing_belong_to_the_giving_of_the_promise",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.the_statutory_electronic_bar_is_displaced_by_the_debtors_commercial_transaction"
+          ],
+          "caseIds": [
+            "settlement-and-debt-signed-promise",
+            "settlement-and-debt-ordinary-electronic-promise",
+            "settlement-and-debt-promise-gift-form"
+          ],
+          "premises": [
+            "Die rechtliche Selbständigkeit der Verpflichtungsbegründung ist geprüft. Erteilung und Zugang der Erklärung, das Zustandekommen des Vertrags und die für genau dieses Versprechen einschlägige Form sind gesonderte Befunde."
+          ]
+        },
+        {
+          "id": "bgb.780.2.electronic-issue-cannot-replace-statutory-writing",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Erteilung des Versprechens in elektronischer Form ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.Medium.electronicIssue",
+            "GermanLegalLean.BGB.DebtInstruments.Review.electronicBar",
+            "GermanLegalLean.BGB.DebtInstruments.CommercialIssue.dispensesWithOrdinaryWriting"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.electronic_issue_fails_in_the_ordinary_route_but_the_borrowers_trading_case_is_separate",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.the_statutory_electronic_bar_is_displaced_by_the_debtors_commercial_transaction"
+          ],
+          "caseIds": [
+            "settlement-and-debt-ordinary-electronic-promise",
+            "settlement-and-debt-signed-promise"
+          ],
+          "premises": [
+            "Im gewöhnlichen Formzweig ist eine elektronische Erteilung im Sinne des § 126a kein Ersatz für die gesetzliche Schriftform. Die konkrete handelsrechtliche Ausnahme wird separat zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "781",
+      "xmlDocumentId": "BJNR001950896BJNE080903377",
+      "sha256": "12e3466da1045f5dce8bfb14588d6801844dc68f79cb3d9466c0e6a77d2880e5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.781.1.written-issue-of-debt-acknowledgment",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Gültigkeit eines Vertrags, durch den das Bestehen eines Schuldverhältnisses anerkannt wird (Schuldanerkenntnis), ist schriftliche Erteilung der Anerkennungserklärung erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.Classification.ofKind",
+            "GermanLegalLean.BGB.DebtInstruments.Instrument.issuedForAssessment",
+            "GermanLegalLean.BGB.DebtInstruments.Medium.writing",
+            "GermanLegalLean.BGB.DebtInstruments.Review.ordinaryWritingRequired",
+            "GermanLegalLean.BGB.DebtInstruments.Review.formSatisfied",
+            "GermanLegalLean.BGB.DebtInstruments.Review.formDefect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.traditional_writing_is_assessed_on_the_operating_declaration_not_both_signatures",
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.accounting_and_settlement_must_supply_the_ground_for_this_particular_declaration",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.historical_recipient_and_timing_belong_to_the_giving_of_the_promise",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.the_statutory_electronic_bar_is_displaced_by_the_debtors_commercial_transaction",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.section_782_demands_the_very_accounting_or_the_very_operative_compromise"
+          ],
+          "caseIds": [
+            "settlement-and-debt-ordinary-oral-acknowledgment",
+            "settlement-and-debt-ordinary-electronic-acknowledgment",
+            "settlement-and-debt-oral-debt-after-accounting",
+            "settlement-and-debt-statutory-form-proved"
+          ],
+          "premises": [
+            "Der Anspruchscharakter des konkreten Anerkennungsvertrags ist rechtlich eingeordnet. Die geschuldete Schriftform betrifft grundsätzlich die maßgebliche Erteilung des Anerkennenden. Das Vorliegen der Einigung bleibt ein eigener Befund."
+          ]
+        },
+        {
+          "id": "bgb.781.2.electronic-issue-cannot-replace-statutory-writing",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Erteilung der Anerkennungserklärung in elektronischer Form ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.Medium.electronicIssue",
+            "GermanLegalLean.BGB.DebtInstruments.Review.electronicBar",
+            "GermanLegalLean.BGB.DebtInstruments.CommercialIssue.dispensesWithOrdinaryWriting"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.electronic_issue_fails_in_the_ordinary_route_but_the_borrowers_trading_case_is_separate",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.the_statutory_electronic_bar_is_displaced_by_the_debtors_commercial_transaction",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.an_exclusively_electronic_issue_can_match_an_allowed_equivalent_but_conflicts_with_proved_paper"
+          ],
+          "caseIds": [
+            "settlement-and-debt-ordinary-electronic-acknowledgment",
+            "settlement-and-debt-trading-acknowledgment"
+          ],
+          "premises": [
+            "Der Ausschluss elektronischer Erteilung betrifft die anwendbare Schriftform. Die besondere Form nach Satz 3 wird durch § 350 HGB nicht verdrängt."
+          ]
+        },
+        {
+          "id": "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist für die Begründung des Schuldverhältnisses, dessen Bestehen anerkannt wird, eine andere Form vorgeschrieben, so bedarf der Anerkennungsvertrag dieser Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.PrescribedFor.sameSubject",
+            "GermanLegalLean.BGB.DebtInstruments.SpecialForm.applies",
+            "GermanLegalLean.BGB.DebtInstruments.SpecialForm.complies",
+            "GermanLegalLean.BGB.DebtInstruments.FormRegime.compliesSpecial",
+            "GermanLegalLean.BGB.DebtInstruments.Review.specialRequirement",
+            "GermanLegalLean.BGB.DebtInstruments.Review.formSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.independently_prescribed_form_survives_the_accounting_and_commercial_exceptions",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.commercial_emission_and_accounting_exemption_preserve_the_special_form_of_the_acknowledged_debt",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.an_exclusively_electronic_issue_can_match_an_allowed_equivalent_but_conflicts_with_proved_paper"
+          ],
+          "caseIds": [
+            "settlement-and-debt-ordinary-oral-acknowledgment",
+            "settlement-and-debt-statutory-form-still-required",
+            "settlement-and-debt-statutory-form-proved",
+            "settlement-and-debt-oral-and-notarial-file",
+            "settlement-and-debt-electronic-and-paper-file"
+          ],
+          "premises": [
+            "Normative Zuordnung der Form für die Begründung des anerkannten Schuldverhältnisses und der Formakte für den genau bezeichneten Anerkennungsvertrag sind getrennt belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "782",
+      "xmlDocumentId": "BJNR001950896BJNE081002377",
+      "sha256": "d607cf36a315bac110c7e03dc2e9e53560311f38380e391469fbe252926817d3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.782.1.no-writing-required-when-issued-on-accounting",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Schuldversprechen oder ein Schuldanerkenntnis auf Grund einer Abrechnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.Accounting.basisFor",
+            "GermanLegalLean.BGB.DebtInstruments.IssueBases.accountingBranch",
+            "GermanLegalLean.BGB.DebtInstruments.Review.accountingExemption",
+            "GermanLegalLean.BGB.DebtInstruments.Review.ordinaryExemption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.accounting_and_settlement_must_supply_the_ground_for_this_particular_declaration",
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.independently_prescribed_form_survives_the_accounting_and_commercial_exceptions",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.section_782_demands_the_very_accounting_or_the_very_operative_compromise",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.commercial_emission_and_accounting_exemption_preserve_the_special_form_of_the_acknowledged_debt"
+          ],
+          "caseIds": [
+            "settlement-and-debt-oral-debt-after-accounting",
+            "settlement-and-debt-statutory-form-still-required",
+            "settlement-and-debt-ordinary-oral-acknowledgment",
+            "settlement-and-debt-form-basis-not-known"
+          ],
+          "premises": [
+            "Tatsächliche Abrechnung, zeitliche Reihenfolge und ausschlaggebender Bezug zur konkreten Erteilung werden gesondert geprüft. Weitere gesetzliche Formpflichten werden durch diesen Zweig nicht beseitigt."
+          ]
+        },
+        {
+          "id": "bgb.782.1.no-writing-required-when-issued-in-settlement",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Wege des Vergleichs erteilt, so ist die Beobachtung der in den §§ 780, 781 vorgeschriebenen schriftlichen Form nicht erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DebtInstruments.SettlementBasis.basisFor",
+            "GermanLegalLean.BGB.DebtInstruments.IssueBases.settlementBranch",
+            "GermanLegalLean.BGB.DebtInstruments.Review.settlementExemption",
+            "GermanLegalLean.BGB.DebtInstruments.Review.ordinaryExemption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SettlementAndDebtInstrumentCases.accounting_and_settlement_must_supply_the_ground_for_this_particular_declaration",
+            "GermanLegalLean.Verification.IndependentSettlementAndDebtInstruments.section_782_demands_the_very_accounting_or_the_very_operative_compromise"
+          ],
+          "caseIds": [
+            "settlement-and-debt-oral-debt-during-settlement",
+            "settlement-and-debt-oral-debt-ineffective-settlement",
+            "settlement-and-debt-ordinary-oral-acknowledgment",
+            "settlement-and-debt-form-basis-not-known"
+          ],
+          "premises": [
+            "Die Vergleichsgrundlage wird anhand § 779 im konkreten Vorgang geprüft. Zeitliche und sachliche Zugehörigkeit des Schuldinstruments zur Einigung sind eigens belegt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierter Wortlaut der zugeordneten Anschlussnormen für Form, Zugang und zugeordnete besondere Formvorschriften für den geprüften Vergleich oder das konkret bezeichnete Schuldinstrument. Die darüber hinausgehende historische zeitliche Anwendbarkeit dieser Verweisstellen ist noch nicht ermittelt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "125",
+          "xmlDocumentId": "BJNR001950896BJNE011602377",
+          "sha256": "0d9c6d00416ecf64c60bb886f3a80ed85473b292a209a4693378645bf532c4d6",
+          "pinpoint": "Rechtsfolgen einer anderen gesetzlichen Formanforderung werden über die konkrete Formakte und sonstige Gültigkeitsregeln gesondert geprüft.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.1.written-issue-of-debt-acknowledgment",
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Schriftform der tatsächlich maßgeblichen Erteilung und gesetzliche Formäquivalente.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.1.written-issue-of-debt-acknowledgment"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "Elektronische Form als konkret geprüfte Art von Schriftformersatz.",
+          "usedBy": [
+            "bgb.780.2.electronic-issue-cannot-replace-statutory-writing",
+            "bgb.781.2.electronic-issue-cannot-replace-statutory-writing"
+          ]
+        },
+        {
+          "paragraph": "127a",
+          "xmlDocumentId": "BJNR001950896BJNE011902377",
+          "sha256": "2b245232f83600887acde7270e6d26f7cc2975ac4b145e2e59906406e032948d",
+          "pinpoint": "Gerichtlich protokollierter Vergleich kann bei vorliegenden besonderen Voraussetzungen die Beurkundung ersetzen.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "128",
+          "xmlDocumentId": "BJNR001950896BJNE012002377",
+          "sha256": "c25652ffd5c7145a604abc23a91b97f9f9d479a37e400f108c8336e0c5af1801",
+          "pinpoint": "Beleg nacheinander beurkundeter Erklärungen des konkret formbedürftigen Vertrags bei passender Formakte.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "129",
+          "xmlDocumentId": "BJNR001950896BJNE012104129",
+          "sha256": "3e28fcb2c7a1f5d283e2b0be764d1c481a3fed3e67791eacfb83adc4f9b7f0ae",
+          "pinpoint": "Öffentliche Beglaubigung als mögliche gesetzliche Form oder Formäquivalent.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.1.written-issue-of-debt-acknowledgment",
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang beim aus dem konkreten Schuldinstrument bezeichneten Gläubiger.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.1.written-issue-of-debt-acknowledgment"
+          ]
+        },
+        {
+          "paragraph": "154",
+          "xmlDocumentId": "BJNR001950896BJNE014602377",
+          "sha256": "559bca12e760c9bd7e222720c35a473cfa73d7b88c70c1401cfabcb281559e74",
+          "pinpoint": "Einigung über die zu vereinbarenden Punkte und gegebenenfalls vorbehaltene Beurkundung bleiben gesonderte Fallfeststellungen.",
+          "usedBy": [
+            "bgb.779.1.1.settlement-resolves-a-dispute-by-mutual-concessions",
+            "bgb.779.1.1.settlement-ineffective-if-material-assumed-fact-is-false",
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.1.written-issue-of-debt-acknowledgment"
+          ]
+        },
+        {
+          "paragraph": "311b",
+          "xmlDocumentId": "BJNR001950896BJNE260701377",
+          "sha256": "ea1cb949c21159bb82437a116796a501f0e0986d0a37bba1e61cd73b139c2785",
+          "pinpoint": "Beispiel besonderer gesetzlicher Form einer konkret geprüften anerkannten Verbindlichkeit. Die mögliche Heilung des Grundgeschäfts bleibt eigenständig.",
+          "usedBy": [
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "492",
+          "xmlDocumentId": "BJNR001950896BJNE048609360",
+          "sha256": "d59fb8a9e8807283f1803a8173785fa1564b5f2bac1cf6e1c9e9dec6b8573b6b",
+          "pinpoint": "Gesetzliche Schriftform des konkret abgegrenzten Immobiliar-Verbraucherdarlehens und der dazu widersprechenden Erteilungsakte.",
+          "usedBy": [
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "518",
+          "xmlDocumentId": "BJNR001950896BJNE051202377",
+          "sha256": "c946e7f653eb20215d912a13b05298c309ddfebc6b3bddb321dc76f72ab1765d",
+          "pinpoint": "Beispiel besonderer Beurkundungsform eines schenkweise abgegebenen selbständigen Schuldversprechens oder Anerkenntnisses.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.781.3.acknowledgment-contract-requires-other-form-of-acknowledged-obligation"
+          ]
+        },
+        {
+          "paragraph": "779",
+          "xmlDocumentId": "BJNR001950896BJNE080702377",
+          "sha256": "e700c8c1dccd962e0309c0bfac61bd18038dbdf5ef5c7a9e25fa1dc4fcaca065",
+          "pinpoint": "Konkrete Vergleichseigenschaft und geprüfte Unwirksamkeitsgründe aus fehlerhafter Tatsachengrundlage für die Ausnahme.",
+          "usedBy": [
+            "bgb.782.1.no-writing-required-when-issued-in-settlement"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit erneut geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die fallbezogene Anwendbarkeit des HGB ist ein eigener Beleg und der konkrete kaufmännische Geschäftszuschnitt bleibt rechtlich zu beurteilen.",
+      "promulgationEvidence": "Der archivierte HGB-Gesamtstand ist konsolidiert und nichtamtlich. Die gesonderte Verkündungsdokumentation der herangezogenen Einzelregeln ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR002190897BJNE023001307",
+          "sha256": "00ec11c8342a00b8017db550d71cb861903e966598b68a1ebf64d7a9354d28b2",
+          "pinpoint": "Einordnung des konkret geprüften Geschäfts als zum Betrieb des Handelsgewerbes gehörig.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.780.2.electronic-issue-cannot-replace-statutory-writing",
+            "bgb.781.1.written-issue-of-debt-acknowledgment",
+            "bgb.781.2.electronic-issue-cannot-replace-statutory-writing"
+          ]
+        },
+        {
+          "paragraph": "344",
+          "xmlDocumentId": "BJNR002190897BJNE023100300",
+          "sha256": "a26f01843d00af455cb648833483f72843e192beca68ea9ef0c7faf07368fad3",
+          "pinpoint": "Vermutungen zum Geschäftsbezug und zu unterschriebenen Schuldscheinen gehen in die gesonderte rechtliche Fallfeststellung ein.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.780.2.electronic-issue-cannot-replace-statutory-writing",
+            "bgb.781.1.written-issue-of-debt-acknowledgment",
+            "bgb.781.2.electronic-issue-cannot-replace-statutory-writing"
+          ]
+        },
+        {
+          "paragraph": "345",
+          "xmlDocumentId": "BJNR002190897BJNE023200300",
+          "sha256": "f432c7650256d922175112537c9f8d37c445ad731225e152af309c9a735d73a2",
+          "pinpoint": "Aussage über zweiseitige Anwendung unter Vorbehalt des ausdrücklichen Seitenbezugs in § 350 HGB.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.780.2.electronic-issue-cannot-replace-statutory-writing",
+            "bgb.781.1.written-issue-of-debt-acknowledgment",
+            "bgb.781.2.electronic-issue-cannot-replace-statutory-writing"
+          ]
+        },
+        {
+          "paragraph": "350",
+          "xmlDocumentId": "BJNR002190897BJNE023701377",
+          "sha256": "a0d64ab9275eb74043424d4aa2130e16549a8ff34e2267e0285e0a70f1b79263",
+          "pinpoint": "Schrift-/Elektronikform der §§ 780 und 781 Sätze 1 und 2 gilt bei einem Handelsgeschäft des Schuldners nicht.",
+          "usedBy": [
+            "bgb.780.1.written-issue-of-independent-debt-promise",
+            "bgb.780.2.electronic-issue-cannot-replace-statutory-writing",
+            "bgb.781.1.written-issue-of-debt-acknowledgment",
+            "bgb.781.2.electronic-issue-cannot-replace-statutory-writing"
+          ]
+        }
+      ]
+    }
+  ]
+}

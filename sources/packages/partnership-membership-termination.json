@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-membership-termination",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipMembershipTerminationCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipMembershipTermination",
+    "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest"
+  ],
+  "limits": [
+    "Das Modell prüft die rechtliche Zuordnung und Zeitfolge tatsächlich erfasster Vorgänge. Zugang nach § 130 wird entweder aus dem vorhandenen Modul konkret übernommen oder als passend zugeordneter Befund vorausgesetzt.",
+    "Volljährigkeit nach § 2 sowie Kalenderfristen nach §§ 187 bis 193 sind im konkret bezeichneten Zeitraum rechtlich bestimmt. Das Modell bewertet Fristwahrung und errechnet keine Monats- oder Jahresenddaten aus rohen Zeitmarken.",
+    "Wichtige Gründe, Unzeit, Gründe für gerade diesen Zeitpunkt und zurechenbarer Schaden werden getrennt behandelt. Der beispielhafte Fristlosigkeitsweg nach Absatz 3 greift bei befristeter und unbefristeter Dauer. Sonstige wichtige Gründe und ihre Zeitwirkung bleiben konkret zu beurteilen.",
+    "Bei § 726 sind Titelwortlaut, Pfändungswirkung und gesetzliche Bemessung des Sechsmonatsfensters als rechtlich ermittelte verfahrensbezogene Grundlagen erfasst."
+  ],
+  "sections": [
+    {
+      "paragraph": "725",
+      "xmlDocumentId": "BJNR001950896BJNE075303360",
+      "sha256": "16225cf96343f2f05acdb134fceb54947362a96e1f36a4505e6aa9d13612974b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.725.1.1.ordinary-notice-by-member-of-open-ended-partnership",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unter Einhaltung einer Frist von drei Monaten zum Ablauf des Kalenderjahres gegenüber der Gesellschaft kündigen",
+          "status": "modeled",
+          "premises": [
+            "Unbefristete Dauer, mitgliedschaftlich zugeordnete und rechtlich zugegangene Kündigung sowie rechtlich bestimmter Kalenderendpunkt und Fristwahrung."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.Notice.receiptProved",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.Notice.byMember",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.EndWindow.confirms",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.OrdinaryNotice.statutoryRoute",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.OrdinaryNotice.effectiveEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.ordinary_calendar_and_exact_alternative_terms_have_different_ends",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-CALENDAR",
+            "GBREXIT-OPEN-TERMS",
+            "GBREXIT-UNSEASONABLE-NOTICE-AND-LOSS"
+          ]
+        },
+        {
+          "id": "bgb.725.1.1.agreement-or-purpose-may-change-ordinary-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, aus dem Gesellschaftsvertrag oder aus dem Zweck der Gesellschaft ergibt sich etwas anderes.",
+          "status": "modeled",
+          "premises": [
+            "Wirksam geprüfte vertragliche oder zweckbedingte Regel mit individueller Erklärung und ausdrücklich geprüftem Austrittstermin."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.OrdinaryNotice.modifiedRoute",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.OrdinaryNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.ordinary_calendar_and_exact_alternative_terms_have_different_ends",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-SPECIFIC-TERMS",
+            "GBREXIT-OPEN-TERMS",
+            "GBREXIT-UNSPECIFIED-DEVIATION"
+          ]
+        },
+        {
+          "id": "bgb.725.2.1.important-ground-allows-notice-in-fixed-period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "vor dem Ablauf dieser Zeit zulässig, wenn ein wichtiger Grund vorliegt.",
+          "status": "modeled",
+          "premises": [
+            "Wirksam bestimmte Dauer, rechtzeitig erklärte Kündigung und konkret belegter wichtiger Grund."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.FixedNotice.canTerminateEarly",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.FixedNotice.earlierEnd",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.FixedNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.only_the_proved_statutory_examples_carry_the_immediate_route_here",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-FIXED-BREACH",
+            "GBREXIT-FIXED-OTHER",
+            "GBREXIT-FIXED-OWN-DEFAULT"
+          ]
+        },
+        {
+          "id": "bgb.725.2.2.essential-obligation-breach-or-impossibility",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wesentliche Verpflichtung vorsätzlich oder grob fahrlässig verletzt hat oder wenn die Erfüllung einer solchen Verpflichtung unmöglich wird.",
+          "status": "modeled",
+          "premises": [
+            "Konkrete wesentliche Vertragspflicht eines anderen Gesellschafters und bestätigter Vorsatz, grobe Fahrlässigkeit oder Unmöglichkeit."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.MaterialDutyCase.bound",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.ImportantGround.statutoryExample",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.ImportantGround.otherGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.only_the_proved_statutory_examples_carry_the_immediate_route_here",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-FIXED-BREACH",
+            "GBREXIT-FIXED-OWN-DEFAULT"
+          ]
+        },
+        {
+          "id": "bgb.725.3.1.specified-important-ground-allows-immediate-notice",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "stets ohne Einhaltung einer Kündigungsfrist zulässig.",
+          "status": "modeled",
+          "premises": [
+            "Rechtlich zugegangene Kündigung und bestätigter gesetzlicher Beispielgrund; feste Laufzeit ist keine Voraussetzung dieser Route."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.FixedNotice.immediate",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.FixedNotice.earlierEnd",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.FixedNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.only_the_proved_statutory_examples_carry_the_immediate_route_here",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-FIXED-BREACH",
+            "GBREXIT-FIXED-OTHER",
+            "GBREXIT-IMMEDIATE-ALSO-WITHOUT-FIXED-TERM",
+            "GBREXIT-FIXED-REPEATED-IDENTITY"
+          ]
+        },
+        {
+          "id": "bgb.725.4.1.full-age-provides-separate-termination-route",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Gesellschafter kann seine Mitgliedschaft auch kündigen, wenn er volljährig geworden ist.",
+          "status": "modeled",
+          "premises": [
+            "Eintritt der rechtlichen Volljährigkeit nach § 2, bekanntes Fristfenster und konkret geprüfte Ausschlusstatbestände."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.allowed",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.ending",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.majority_route_distinguishes_the_bars_and_proved_knowledge",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-MAJORITY",
+            "GBREXIT-SAME-ENTERPRISE",
+            "GBREXIT-OTHER-ENTERPRISE",
+            "GBREXIT-PERSONAL-PURPOSE",
+            "GBREXIT-UNKNOWN-KNOWLEDGE",
+            "GBREXIT-MAJORITY-DECLARATION-ISSUED-TOO-EARLY"
+          ]
+        },
+        {
+          "id": "bgb.725.4.2.section-112-business-authorization-excludes-age-route",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "zum selbständigen Betrieb eines Erwerbsgeschäfts gemäß § 112 ermächtigt war",
+          "status": "modeled",
+          "premises": [
+            "Wirksame familiengerichtlich genehmigte §-112-Ermächtigung gerade für den Gegenstand dieser Gesellschaft während der Minderjährigkeit."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.EnterpriseAuthorization.covers",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.authorizationBarrier",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.majority_route_distinguishes_the_bars_and_proved_knowledge",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-MAJORITY",
+            "GBREXIT-SAME-ENTERPRISE",
+            "GBREXIT-OTHER-ENTERPRISE",
+            "GBREXIT-ENTERPRISE-AUTHORITY-DISPUTED"
+          ]
+        },
+        {
+          "id": "bgb.725.4.2.exclusively-personal-needs-exclude-age-route",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der Zweck der Gesellschaft allein der Befriedigung seiner persönlichen Bedürfnisse diente.",
+          "status": "modeled",
+          "premises": [
+            "Bestätigter allein persönlich bedarfsbezogener Gesellschaftszweck für den konkreten Gesellschafter."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.allowed",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.majority_route_distinguishes_the_bars_and_proved_knowledge",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-MAJORITY",
+            "GBREXIT-PERSONAL-PURPOSE"
+          ]
+        },
+        {
+          "id": "bgb.725.4.3.three-month-age-route-from-knowledge-or-required-knowledge",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "binnen drei Monaten von dem Zeitpunkt an erklären, in welchem er von seiner Gesellschafterstellung Kenntnis hatte oder haben musste.",
+          "status": "modeled",
+          "premises": [
+            "Für diese konkrete Mitgliedschaft festgestellte Kenntnis oder rechtliches Kennenmüssen und gebundenes rechtlich bestimmtes Fristende."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.withKnowledge",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.timely",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.AgeNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.majority_route_distinguishes_the_bars_and_proved_knowledge",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-MAJORITY",
+            "GBREXIT-UNKNOWN-KNOWLEDGE"
+          ]
+        },
+        {
+          "id": "bgb.725.5.1.notice-at-inopportune-time-requires-important-ground",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung darf nicht zur Unzeit geschehen, es sei denn, dass ein wichtiger Grund für die unzeitige Kündigung vorliegt.",
+          "status": "modeled",
+          "premises": [
+            "Rechtlich als Unzeit beurteilte Kündigung und gesonderte Feststellung zum wichtigen Grund bezogen auf gerade diesen Zeitpunkt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.InopportuneNotice.improper",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.InopportuneNotice.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.improper_timing_causes_liability_without_erasing_the_ordinary_end",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-UNSEASONABLE-NOTICE-AND-LOSS",
+            "GBREXIT-IMPORTANT-AT-THIS-TIME"
+          ]
+        },
+        {
+          "id": "bgb.725.5.2.compensation-for-causal-harm-from-improperly-timed-notice",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "hat er der Gesellschaft den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "premises": [
+            "Unzeit ohne wichtigen Grund sowie konkret dadurch entstandener nachgewiesener Schaden dieser Gesellschaft; Höhe eigenständig."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.NoticeDamage.recoverable",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.NoticeDamage.amount",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.NoticeDamage.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.improper_timing_causes_liability_without_erasing_the_ordinary_end",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-UNSEASONABLE-NOTICE-AND-LOSS"
+          ]
+        },
+        {
+          "id": "bgb.725.6.1.anti-waiver-for-important-ground-and-full-age",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "welche das Kündigungsrecht nach den Absätzen 2 und 4 ausschließt oder diesen Vorschriften zuwider beschränkt, ist unwirksam.",
+          "status": "modeled",
+          "premises": [
+            "Bestimmte Vertragsregel beschränkt gerade den typisierten gesetzlichen Kündigungsweg im geprüften Umfang."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.ExcludingClause.ineffective",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.ExcludingClause.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.improper_timing_causes_liability_without_erasing_the_ordinary_end",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.modified_ordinary_right_needs_a_concrete_valid_rule_and_minor_cannot_exercise_the_adult_option",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.equal_age_and_declaration_markers_need_a_specific_ordering_record"
+          ],
+          "caseIds": [
+            "GBREXIT-PROTECTED-RIGHTS"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "726",
+      "xmlDocumentId": "BJNR001950896BJNE075403360",
+      "sha256": "f1c4f1412c94c11cb6197b309e09629a77cffb97f4cb5d80e0e6f0a120482459",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.726.0.1.private-creditor-with-title-levy-and-unsuccessful-enforcement-can-give-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann er dessen Mitgliedschaft gegenüber der Gesellschaft unter Einhaltung einer Frist von drei Monaten zum Ablauf des Kalenderjahrs kündigen.",
+          "status": "modeled",
+          "premises": [
+            "Eigene Schuld des konkreten Gesellschafters, tatsächlich erlangter nicht nur vorläufig vollstreckbarer Titel, gescheiterter Versuch ins bewegliche Vermögen sowie wirksame konkrete Anteilspfändung. Beide gesetzlichen Zeitfenster sind rechtlich bestimmt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.CreditorNotice.canGiveNotice",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.CreditorNotice.ending",
+            "GermanLegalLean.BGB.PartnershipMembershipTermination.CreditorNotice.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMembershipTerminationCases.actual_levy_private_debt_and_legally_dated_unsuccessful_attempt_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.claimant_notice_cannot_use_the_earlier_enforcement_attempts_identity"
+          ],
+          "caseIds": [
+            "GBREXIT-PRIVATE-CREDITOR",
+            "GBREXIT-PROVISIONAL-PRIVATE-TITLE",
+            "GBREXIT-UNKNOWN-SHARE-LEVY",
+            "GBREXIT-OUTSIDE-SIX-MONTHS",
+            "GBREXIT-PRIVATE-LEVY-AND-NOTICE-ALIAS"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die zugeordnete Voraussetzung wird für das konkret betroffene Verfahren und den dort maßgeblichen Zeitpunkt gesondert geprüft.",
+      "promulgationEvidence": "Nichtamtliche konsolidierte Fassung. Die bezogene Vorschrift ist als eigenständige Anschlussquelle mit ihrem Fassungsstand archiviert.",
+      "sections": [
+        {
+          "paragraph": "704",
+          "xmlDocumentId": "BJNR005330950BJNE089604160",
+          "sha256": "e012b1ea3956cabaa73e8162680a093639243dbf89ea783313dac74eb2f79d41",
+          "pinpoint": "Vollstreckbarer Titel aus einem Urteil; der Ausschluss bloß vorläufiger Vollstreckbarkeit folgt aus § 726 BGB.",
+          "usedBy": [
+            "bgb.726.0.1.private-creditor-with-title-levy-and-unsuccessful-enforcement-can-give-notice"
+          ]
+        },
+        {
+          "paragraph": "829",
+          "xmlDocumentId": "BJNR005330950BJNE103310126",
+          "sha256": "4420b5380f048ebd11cf198371a72bd03e7c9866d94722d791d1109945676426",
+          "pinpoint": "Konkret wirksamer Pfändungsschritt nach der für das betroffene Recht rechtlich geprüften Vollstreckungsakte.",
+          "usedBy": [
+            "bgb.726.0.1.private-creditor-with-title-levy-and-unsuccessful-enforcement-can-give-notice"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.725.1.1.ordinary-notice-by-member-of-open-ended-partnership",
+            "bgb.725.1.1.agreement-or-purpose-may-change-ordinary-notice",
+            "bgb.725.2.1.important-ground-allows-notice-in-fixed-period",
+            "bgb.725.2.2.essential-obligation-breach-or-impossibility",
+            "bgb.725.3.1.specified-important-ground-allows-immediate-notice",
+            "bgb.725.4.1.full-age-provides-separate-termination-route",
+            "bgb.725.4.2.section-112-business-authorization-excludes-age-route",
+            "bgb.725.4.2.exclusively-personal-needs-exclude-age-route",
+            "bgb.725.4.3.three-month-age-route-from-knowledge-or-required-knowledge",
+            "bgb.725.5.1.notice-at-inopportune-time-requires-important-ground",
+            "bgb.725.5.2.compensation-for-causal-harm-from-improperly-timed-notice",
+            "bgb.725.6.1.anti-waiver-for-important-ground-and-full-age"
+          ],
+          "pages": "S. 172–174",
+          "context": "Kündigungsfrist, Fristlosigkeit bei befristeter und unbefristeter Dauer, eigenes Kündigungsrecht nach Volljährigkeit und Unzeit."
+        },
+        {
+          "usedBy": [
+            "bgb.726.0.1.private-creditor-with-title-levy-and-unsuccessful-enforcement-can-give-notice"
+          ],
+          "pages": "S. 174",
+          "context": "Privatforderung unabhängig von einer Gesellschaftsschuld sowie Anteilspfändung und erfolglose Vollstreckung."
+        }
+      ]
+    }
+  ]
+}

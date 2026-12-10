@@ -21,17 +21,16 @@ structure JudicialTermination where
   issuanceAfterBeginningWithinSameTick : Evidence := .unknown
   deriving Repr
 
-def JudicialTermination.issuanceAfterBeginning (j : JudicialTermination) : Guard :=
+def JudicialTermination.issuanceAfterBeginningFor (j : JudicialTermination) (source : String) : Guard :=
   match j.precedingCommunity.agreement.begins.time,j.issued.time with
   | some began,some issued =>
     if began == issued then
-      fact endSource "Die Gütergemeinschaft bestand bei Erlass innerhalb derselben Zeitmarke bereits"
+      fact source "Die Gütergemeinschaft bestand bei Erlass innerhalb derselben Zeitmarke bereits"
         j.issuanceAfterBeginningWithinSameTick
     else .check "Bei Erlass der Aufhebungsentscheidung bestand bereits die bezeichnete Gütergemeinschaft" (began < issued)
-  | _,_ => gap endSource "Beginn der Gütergemeinschaft und Erlass ihrer Aufhebungsentscheidung sind zeitlich zugeordnet"
+  | _,_ => gap source "Beginn der Gütergemeinschaft und Erlass ihrer Aufhebungsentscheidung sind zeitlich zugeordnet"
 
-def JudicialTermination.endsBy (j : JudicialTermination) (assessment : Tick) : Guard :=
-  let source := endSource
+def JudicialTermination.endsByFor (j : JudicialTermination) (assessment : Tick) (source : String) : Guard :=
   .all [
     j.precedingCommunity.active source,
     .check "Gericht, Verfahren und Aufhebungsentscheidung sind bezeichnet"
@@ -39,7 +38,7 @@ def JudicialTermination.endsBy (j : JudicialTermination) (assessment : Tick) : G
     fact source "Das bezeichnete Gericht war für diese Entscheidung zuständig" j.courtCompetentForThisDecision,
     fact source "Der Entscheidungsausspruch hebt die bezeichnete Gütergemeinschaft auf" j.dispositiveOrderTerminatesThisCommunity,
     j.issued.byCutoff source "Die Aufhebungsentscheidung ist innerhalb des Prüfzeitraums erlassen" assessment,
-    j.issuanceAfterBeginning,
+    j.issuanceAfterBeginningFor source,
     j.becameFinal.byCutoff source "Die Aufhebungsentscheidung ist innerhalb des Prüfzeitraums rechtskräftig" assessment,
     (match j.issued.time,j.becameFinal.time with
     | some decision,some final =>
@@ -49,6 +48,12 @@ def JudicialTermination.endsBy (j : JudicialTermination) (assessment : Tick) : G
         fact source "Die behauptete Rechtskraft liegt vor einem Zeitpunkt des belegten Fortbestands dieser Gütergemeinschaft" .disputed
       else .check "Rechtskraft tritt frühestens mit Erlass dieser Entscheidung ein" (decision ≤ final)
     | _,_ => gap source "Erlass der konkreten Entscheidung und ihre Rechtskraft sind zeitlich zugeordnet")]
+
+def JudicialTermination.issuanceAfterBeginning (j : JudicialTermination) : Guard :=
+  j.issuanceAfterBeginningFor endSource
+
+def JudicialTermination.endsBy (j : JudicialTermination) (assessment : Tick) : Guard :=
+  j.endsByFor assessment endSource
 
 def JudicialTermination.rules (j : JudicialTermination) (assessment : Tick) : List (Branch String) :=
   let subject := j.precedingCommunity.agreement.contract.id ++ " / " ++ j.docket ++ " / " ++ j.order
@@ -86,51 +91,63 @@ structure ExternalEndReview where
   register : PreviousEntry := .unknown
   deriving Repr
 
-def ExternalEndReview.matched (r : ExternalEndReview) : Guard := .all [
+def ExternalEndReview.matchedFor (r : ExternalEndReview) (terminationSource source : String) : Guard := .all [
   .check "Die Wirkung der Aufhebung wird zwischen dem bezeichneten Ehegatten und dem konkreten Dritten geprüft"
     (r.judicial.precedingCommunity.marriage.contains r.spouse && !r.third.isEmpty &&
       !r.judicial.precedingCommunity.marriage.contains r.third &&
       r.assessment ≤ r.judicial.precedingCommunity.agreement.contract.asOf),
   r.target.bound r.assessment,
   (match r.target.start.time with
-  | some relevant => r.judicial.endsBy relevant
-  | none => gap thirdSource "Maßgeblicher Zeitpunkt der Vornahme oder Rechtshängigkeit ist der späteren Wirkung der Aufhebung zugeordnet"),
-  fact thirdSource "Für dieses Geschäft oder rechtskräftige Urteil ist die Wirkung der bezeichneten Aufhebung rechtlich relevant"
+  | some relevant => r.judicial.endsByFor relevant terminationSource
+  | none => gap source "Maßgeblicher Zeitpunkt der Vornahme oder Rechtshängigkeit ist der späteren Wirkung der Aufhebung zugeordnet"),
+  fact source "Für dieses Geschäft oder rechtskräftige Urteil ist die Wirkung der bezeichneten Aufhebung rechtlich relevant"
     r.preciseLegalEffectAgainstThisParty]
 
-def ExternalEndReview.byKnowledge (r : ExternalEndReview) : Guard :=
+def ExternalEndReview.byKnowledgeFor (r : ExternalEndReview) (source : String) : Guard :=
   match r.knowledge with
   | some observation =>
     if observation.order != r.judicial.order || observation.target != r.target.id || observation.third != r.third ||
         r.target.start.time != some observation.atTime then
-      gap thirdSource "Kenntnis der rechtskräftigen Aufhebung gehört zu diesem Dritten und dem gesetzlich maßgeblichen Ereignis"
+      gap source "Kenntnis der rechtskräftigen Aufhebung gehört zu diesem Dritten und dem gesetzlich maßgeblichen Ereignis"
     else if observation.knewOperativeTermination == .yes && observation.grosslyNegligentlyUnaware == .yes then
-      fact thirdSource "Kenntnis und zugleich grob fahrlässige Unkenntnis der Aufhebung sind widersprüchlich belegt" .disputed
+      fact source "Kenntnis und zugleich grob fahrlässige Unkenntnis der Aufhebung sind widersprüchlich belegt" .disputed
     else .any [
-      fact thirdSource "Der Dritte kannte die rechtskräftige Aufhebung im maßgeblichen Zeitpunkt" observation.knewOperativeTermination,
-      fact thirdSource "Der Dritte blieb in diesem Zeitpunkt infolge grober Fahrlässigkeit ohne Kenntnis dieser Aufhebung"
+      fact source "Der Dritte kannte die rechtskräftige Aufhebung im maßgeblichen Zeitpunkt" observation.knewOperativeTermination,
+      fact source "Der Dritte blieb in diesem Zeitpunkt infolge grober Fahrlässigkeit ohne Kenntnis dieser Aufhebung"
         observation.grosslyNegligentlyUnaware]
-  | none => gap thirdSource "Kenntnis und grob fahrlässige Unkenntnis der Aufhebung wurden zum maßgeblichen Zeitpunkt geprüft"
+  | none => gap source "Kenntnis und grob fahrlässige Unkenntnis der Aufhebung wurden zum maßgeblichen Zeitpunkt geprüft"
 
-def ExternalEndReview.byEntry (r : ExternalEndReview) : Guard :=
+def ExternalEndReview.byEntryFor (r : ExternalEndReview) (source : String) : Guard :=
   match r.register with
   | .legacy entry defense order covered =>
     if order != r.judicial.order || defense.third != r.third || defense.spouse != r.spouse ||
         defense.target.id != r.target.id || defense.target.source != r.target.source ||
         defense.target.start.time != r.target.start.time then
-      gap thirdSource "Eintrag und darauf gestützte Wirkung sind der konkreten Aufhebungsentscheidung und diesem Drittvorgang zugeordnet"
+      gap source "Eintrag und darauf gestützte Wirkung sind der konkreten Aufhebungsentscheidung und diesem Drittvorgang zugeordnet"
     else .all [
       (match r.judicial.becameFinal.time,entry.recorded.time with
       | some final,some recorded => .check "Altregistereintragung erfasst die bei der Eintragung bereits rechtskräftige Entscheidung" (final ≤ recorded)
-      | _,_ => gap thirdSource "Zeitpunkte von Rechtskraft und Ersteintragung sind zugeordnet"),
-      fact thirdSource "Die fortwirkende Eintragung betrifft die Aufhebung durch genau diese Entscheidung" covered,
+      | _,_ => gap source "Zeitpunkte von Rechtskraft und Ersteintragung sind zugeordnet"),
+      fact source "Die fortwirkende Eintragung betrifft die Aufhebung durch genau diese Entscheidung" covered,
       entry.supports defense r.judicial.precedingCommunity.agreement]
   | .excluded .yes => .bottom
-  | .excluded .disputed | .disputed => fact thirdSource "Wirkung einer früheren Registereintragung ist streitig" .disputed
-  | _ => gap thirdSource "Ob eine für dieses Geschäft oder Urteil fortwirkende Eintragung maßgeblich ist, wurde geprüft"
+  | .excluded .disputed | .disputed => fact source "Wirkung einer früheren Registereintragung ist streitig" .disputed
+  | _ => gap source "Ob eine für dieses Geschäft oder Urteil fortwirkende Eintragung maßgeblich ist, wurde geprüft"
+
+def ExternalEndReview.appliesFor (r : ExternalEndReview) (terminationSource source : String) : Guard :=
+  .all [r.matchedFor terminationSource source,.any [r.byKnowledgeFor source,r.byEntryFor source]]
+
+def ExternalEndReview.matched (r : ExternalEndReview) : Guard :=
+  r.matchedFor endSource thirdSource
+
+def ExternalEndReview.byKnowledge (r : ExternalEndReview) : Guard :=
+  r.byKnowledgeFor thirdSource
+
+def ExternalEndReview.byEntry (r : ExternalEndReview) : Guard :=
+  r.byEntryFor thirdSource
 
 def ExternalEndReview.applies (r : ExternalEndReview) : Guard :=
-  .all [r.matched,.any [r.byKnowledge,r.byEntry]]
+  r.appliesFor endSource thirdSource
 
 def ExternalEndReview.rule (r : ExternalEndReview) : Branch String :=
   let subject := r.judicial.order ++ " / " ++ r.target.id ++ " / " ++ r.third

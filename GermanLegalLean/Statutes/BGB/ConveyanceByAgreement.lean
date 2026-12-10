@@ -20,6 +20,7 @@ abbrev includedAccessorySource := "bgb.926.1.1.accessory-title"
 abbrev doubtSource := "bgb.926.1.2.accessory-intent"
 abbrev movableReferenceSource := "bgb.926.2.1.movable-rules-reference"
 abbrev possessionTimeSource := "bgb.926.2.1.possession-good-faith-time"
+abbrev accessoryConsequencesSource := "bgb.926.2.1.corresponding-concrete-acquisition-paths"
 abbrev exclusionOptionSource := "bgb.927.1.1.exclusion-with-possession"
 abbrev possessionCalculationSource := "bgb.927.1.2.possession-calendar"
 abbrev registeredOwnerSource := "bgb.927.1.3.registered-owner-extra-requirements"
@@ -479,10 +480,9 @@ def AccessoryReceipt.factAt (r : AccessoryReceipt) (position : MovablesTitle.Pos
     (question : MovablesTitle.Question) (label source : String) : Guard :=
   .fact label (MovablesTitle.factAt r.movable r.momentOfReceipt position question) [source]
 
-def AccessoryReceipt.scopeGuard (r : AccessoryReceipt) (f : Conveyance) : Guard :=
-  let m := f.matter
+def AccessoryReceipt.forMatter (r : AccessoryReceipt) (m : LandRegisterTransactions.Matter) : Guard :=
   let source := movableReferenceSource
-  .all [(validConveyanceRule f).guard, r.scope.matchesTransaction m, r.scope.included,
+  .all [r.scope.matchesTransaction m, r.scope.included,
     identified r.obtainsPossession m.asOf "Besitzerlangung am Zubehör" [source],
     .fact "Der Grundstückserwerber erlangt den Besitz gerade aufgrund der das Zubehör erfassenden Veräußerung"
       r.possessionBasedOnThisSale [source],
@@ -494,6 +494,9 @@ def AccessoryReceipt.scopeGuard (r : AccessoryReceipt) (f : Conveyance) : Guard 
       (r.movable.object.thing.id == r.scope.item && r.movable.object.share.isNone &&
         r.movable.seller == m.holder && r.movable.buyer == m.other && r.movable.asOf.tick? == some m.asOf &&
         r.momentOfReceipt.when?.bind Moment.tick? == some r.obtainsPossession.atTime)]
+
+def AccessoryReceipt.scopeGuard (r : AccessoryReceipt) (f : Conveyance) : Guard :=
+  .all [(validConveyanceRule f).guard, r.forMatter f.matter]
 
 def AccessoryReceipt.defectGuard (r : AccessoryReceipt) : Guard :=
   match r.defect with
@@ -540,6 +543,146 @@ def accessoryNoLossBlockRule (f : Conveyance) (r : AccessoryReceipt) : Branch St
       .check "Geprüft wird Eigentumserwerb von einem Nichteigentümer" (match r.defect with
         | .foreignOwnership => true | .thirdPartyRight _ _ => false),
       MovablesTitle.clear935 r.movable r.momentOfReceipt r.exceptionsToLoss]) (some r.obtainsPossession.atTime)
+
+structure AccessoryAcquisition where
+  receipt : AccessoryReceipt
+  agreement : MovablesTitle.Act
+  agreementContinues : Evidence := .unknown
+  path : MovablesTitle.Path
+  possession : MovablesTitle.Act
+  routeCorrespondsToTheIdentifiedLandDisposition : Evidence := .unknown
+  relevantCircumstancesStillApplyAtLaterLandCompletion : Evidence := .unknown
+  deriving Repr
+
+def AccessoryAcquisition.basic (f : AccessoryAcquisition) : MovablesTitle.Basic :=
+  ⟨f.receipt.movable,f.agreement,f.agreementContinues,f.receipt.exceptionsToLoss⟩
+
+private def AccessoryAcquisition.sameReceipt (f : AccessoryAcquisition) (a : MovablesTitle.Act) : Guard :=
+  .all [a.guard f.receipt.movable f.possession.first f.possession.second
+      "Für diesen Erwerbsweg maßgeblicher Besitzvorgang" [accessoryConsequencesSource],
+    match f.receipt.momentOfReceipt.when?, a.event.when? with
+    | some time,some other => .check "Erwerbsweg betrifft den tatsächlich geprüften Besitzzeitpunkt"
+        (time.noLaterThan other && other.noLaterThan time)
+    | _,_ => .fact "Zeitpunkt des für den Erwerbsweg maßgeblichen Besitzvorgangs" .unknown [accessoryConsequencesSource]]
+
+private def AccessoryAcquisition.routeReceipt (f : AccessoryAcquisition) : Guard :=
+  let src := accessoryConsequencesSource
+  let later (a : Option MovablesTitle.Act) := a.elim
+    (.fact "Ein etwaiger späterer Besitzerwerb für diesen konkreten Erwerbsweg" .unknown [src]) f.sameReceipt
+  match f.path with
+  | .delivery a => f.sameReceipt a
+  | .existingPossession =>
+    match f.receipt.momentOfReceipt.when?, f.agreement.event.when? with
+    | some possession,some agreement =>
+      .check "Der aus der Veräußerung hergeleitete Besitz liegt bei der entsprechenden Einigung bereits vor"
+        (possession.noLaterThan agreement)
+    | _,_ => .fact "Zeitbezug des vorher erlangten Besitzes zur entsprechenden Einigung" .unknown [src]
+  | .constitutum a => .any [f.sameReceipt a.arrangement,later a.laterDelivery]
+  | .assignment a => .any [
+    .all [f.sameReceipt a.assigned,
+      .fact "Die Abtretung verschafft im beurteilten Zweig den mittelbaren Besitz des Veräußerers"
+        (MovablesTitle.factAt f.receipt.movable a.assigned.event .before (.indirectPossession f.receipt.movable.seller))
+        [MovablesTitle.faithAssignmentIndirectSource]],later a.possFromThird]
+  | .ship _ => .check "Die geprüfte Besitzverschaffung am Schiff betrifft den Veräußerer"
+      (f.possession.first == f.receipt.movable.seller)
+  | .shipWithPossession _ a => f.sameReceipt a.act
+
+def AccessoryAcquisition.applies (f : AccessoryAcquisition) : Guard :=
+  let src := accessoryConsequencesSource
+  .all [f.receipt.defectGuard,
+    f.sameReceipt f.possession, f.routeReceipt,
+    .check "Besitzverschaffende Person und Erwerber gehören zum konkreten Besitzvorgang"
+      (!f.possession.first.isEmpty && f.possession.second == f.receipt.movable.buyer),
+    .fact "Der bezeichnete Weg nach §§ 932–936 wird auf den konkret erfassten Zubehörvorgang angewandt"
+      f.routeCorrespondsToTheIdentifiedLandDisposition [src]]
+
+private def AccessoryAcquisition.lossAlongAcquisition (f : AccessoryAcquisition)
+    (title : MovablesTitle.Acquisition) : Guard :=
+  if title.mode == .byOwner then .top
+  else
+    let r := f.receipt
+    let atReceipt := MovablesTitle.loss935 r.movable r.momentOfReceipt
+    let atAcquisition := MovablesTitle.loss935 r.movable title.event
+    let exceptions := if title.route == .ship then
+      {r.exceptionsToLoss with instrument := .ordinary}
+      else r.exceptionsToLoss
+    let disputedLoss := atReceipt.gaps.any (·.evidence == .disputed) ||
+      (atReceipt.established && atAcquisition.established false)
+    if disputedLoss then .any [exceptions.guard,
+      .fact "Das Abhandenkommen in derselben Besitzstrecke ist widersprüchlich belegt" .disputed
+        [MovablesTitle.lossOwnerSource,MovablesTitle.lossPossessorSource]]
+    else if atReceipt.established then exceptions.guard
+    else .top
+
+def AccessoryAcquisition.candidates (f : AccessoryAcquisition) (landScope : Guard) :
+    List (Branch MovablesTitle.Acquisition) :=
+  (MovablesTitle.acquisitions f.basic f.path).map fun candidate =>
+    let assessed := MovablesTitle.withGoodFaithAt f.basic candidate f.receipt.momentOfReceipt
+    let scope := match f.receipt.defect with
+      | .foreignOwnership => Guard.check "Für die festgestellte fehlende Eigentümerstellung wird der gutgläubige Weg geprüft"
+          (candidate.outcome.mode == .goodFaith)
+      | .thirdPartyRight .. => .top
+    {assessed with guard := .all [landScope,f.applies,scope,assessed.guard,
+      f.lossAlongAcquisition candidate.outcome]}
+
+def AccessoryAcquisition.effectTime (f : AccessoryAcquisition) (landCompletion : Option Occurrence)
+    (event : Observation) : Option Tick := do
+  let land ← landCompletion
+  let eventTime ← event.when?.bind Moment.tick?
+  some (max land.atTime (max f.receipt.obtainsPossession.atTime eventTime))
+
+def AccessoryAcquisition.effectGuard (f : AccessoryAcquisition) (landCompletion : Option Occurrence)
+    (event : Observation) : Guard :=
+  match landCompletion,event.when?.bind Moment.tick? with
+  | some land,some movement =>
+    let possession := f.receipt.obtainsPossession
+    if land.established == .yes && possession.established == .yes &&
+        !land.name.isEmpty && land.name == possession.name && land.atTime != possession.atTime then
+      .fact "Grundstücksvollzug und Besitzerlangung sind unter derselben tatsächlichen Kennung widersprüchlich datiert"
+        .disputed [accessoryConsequencesSource]
+    else if max possession.atTime movement < land.atTime then
+      .fact "Zubehörzuordnung, Beteiligtenrolle und tatsächlich maßgebliche Umstände gelten auch beim späteren Grundstücksvollzug"
+        f.relevantCircumstancesStillApplyAtLaterLandCompletion [accessoryConsequencesSource]
+    else .top
+  | _,_ => .fact "Maßgebliche Zeitpunkte der Grundstücks- und Zubehörwirkung sind konkret belegt"
+      .unknown [accessoryConsequencesSource]
+
+def AccessoryAcquisition.rightEffects (f : AccessoryAcquisition) (landScope : Guard)
+    (right holder : String) (covered : Evidence) : List (Branch MovablesTitle.RightEffect) :=
+  let matchRight := match f.receipt.defect with
+    | .foreignOwnership => Guard.fact "Rechtsbelastung ist für dieses Zubehörstück gesondert zu belegen"
+        .unknown [accessoryConsequencesSource]
+    | .thirdPartyRight id owner => .check "Recht und Rechtsinhaber sind der Zubehörbesitzakte genau zugeordnet"
+        (id == right && owner == holder)
+  let burden : MovablesTitle.ThirdPartyRight :=
+    ⟨right,holder,f.receipt.movable.object.key,covered,some f.possession⟩
+  (f.candidates landScope).flatMap fun title =>
+    MovablesTitle.thirdPartyEffectsAt f.receipt.movable burden
+      {title with guard := .all [matchRight,title.guard]} (some f.receipt.momentOfReceipt)
+
+def accessoryAcquisitionRules (t : TitleTransfer) (f : AccessoryAcquisition) : List (Branch String) :=
+  let scope := Guard.all [(acquiredTitleRule t).guard,f.receipt.scopeGuard t.conveyance]
+  (f.candidates scope).map fun title =>
+    finding ("conveyance-accessory-" ++ title.id)
+      (accessoryConsequencesSource :: possessionTimeSource :: title.sources) f.receipt.scope.item
+      s!"{title.outcome.buyer} erwirbt das konkret bezeichnete Zubehörstück in diesem Erwerbszweig."
+      (.all [title.guard,f.effectGuard t.completion title.outcome.event])
+      (f.effectTime t.completion title.outcome.event)
+
+def accessoryRightRules (t : TitleTransfer) (f : AccessoryAcquisition) (right holder : String)
+    (covered : Evidence) : List (Branch String) :=
+  let scope := Guard.all [(acquiredTitleRule t).guard,f.receipt.scopeGuard t.conveyance]
+  (f.rightEffects scope right holder covered).map fun assessment =>
+    let consequence := match assessment.outcome.status with
+      | .extinct => s!"Das bezeichnete Drittrecht {right} am Zubehörstück erlischt."
+      | .protectedByThirdPossession => s!"Das Recht {right} des dritten Besitzers bleibt am Zubehörstück bestehen."
+      | .protectedByKnowledge => s!"Das Drittrecht {right} bleibt wegen Kenntnis oder grober Fahrlässigkeit bestehen."
+      | .protectedByPriorPossessionOrigin => s!"Das Drittrecht {right} bleibt wegen der Herkunft des Vorbesitzes bestehen."
+      | .stillRequiresPossession => s!"Für das Erlöschen des Drittrechts {right} bleibt ein entsprechender Besitzerwerb erforderlich."
+    finding ("conveyance-accessory-" ++ assessment.id)
+      (accessoryConsequencesSource :: possessionTimeSource :: assessment.sources) right consequence
+      (.all [assessment.guard,f.effectGuard t.completion assessment.outcome.event])
+      (f.effectTime t.completion assessment.outcome.event)
 
 /-- Rechtskalender und Berücksichtigung von Hemmung, Unterbrechung und Zurechnung werden
     für die zutreffend bezeichnete Dreißigjahresfrist mitgegeben. -/
@@ -909,6 +1052,147 @@ private def receiptWithRight : AccessoryReceipt := {
     ⟨item.key, moment 25, .atTime, .rightGrossNegligence matter.other "Pfandrecht D", .no⟩] }
 }
 
+private def accessoryAct (first second : String) (atTime : Fin 86400) : MovablesTitle.Act :=
+  ⟨item.key,first,second,.occurred (moment atTime),.yes⟩
+
+private def accessoryFact (atTime : Fin 86400) (position : MovablesTitle.Position)
+    (question : MovablesTitle.Question) (value : Evidence) : MovablesTitle.Fact :=
+  ⟨item.key,moment atTime,position,question,value⟩
+
+private def possessionAct := accessoryAct matter.holder matter.other 25
+private def deliveredAccessory : AccessoryAcquisition :=
+  ⟨receipt,accessoryAct matter.holder matter.other 19,.yes,.delivery possessionAct,possessionAct,.yes,.unknown⟩
+
+private def observedFact (p : AccessoryAcquisition) (value : MovablesTitle.Fact) : AccessoryAcquisition :=
+  let facts := p.receipt.movable.facts.filter fun old =>
+    old.object != value.object || old.position != value.position || old.question != value.question ||
+      !(old.time.noLaterThan value.time && value.time.noLaterThan old.time)
+  {p with receipt.movable.facts := value :: facts}
+
+private def stolenAccessory :=
+  observedFact deliveredAccessory (accessoryFact 25 .before .lossFromOwner .yes)
+
+private def earlierPossessionAccessory : AccessoryAcquisition :=
+  let agreed := accessoryAct matter.holder matter.other 30
+  let facts := [accessoryFact 30 .before (.ownership matter.holder) .no,
+    accessoryFact 30 .before (.directPossession matter.other) .yes,
+    accessoryFact 30 .before (.possessionFrom matter.other matter.holder) .yes,
+    accessoryFact 30 .atTime (.titleDefectKnown matter.other matter.holder) .yes,
+    accessoryFact 30 .before .lossFromOwner .no,accessoryFact 30 .before .ownerWasOnlyIndirectPossessor .no]
+  {deliveredAccessory with
+    agreement := agreed
+    path := .existingPossession
+    receipt.movable.facts := receiptContext.facts ++ facts}
+
+private def contradictoryLoss :=
+  observedFact earlierPossessionAccessory (accessoryFact 25 .before .lossFromOwner .yes)
+
+private def landReceiptAlias : TitleTransfer :=
+  let entry := {buyerEntry with entry.observation := happened receipt.obtainsPossession.name 19}
+  {transfer with entry := closed entry}
+
+private def documentedMediationAccessory : AccessoryAcquisition :=
+  let arrangement := accessoryAct matter.holder matter.other 22
+  let facts := [accessoryFact 22 .before (.ownership matter.holder) .no,
+    accessoryFact 22 .before (.directPossession matter.holder) .yes]
+  {deliveredAccessory with
+    path := .constitutum ⟨arrangement,.yes,some possessionAct⟩
+    receipt.movable.facts := receiptContext.facts ++ facts}
+
+private def acquisitionFromThird : AccessoryAcquisition :=
+  let delivery := accessoryAct "D" matter.other 25
+  let assigned := accessoryAct matter.holder matter.other 22
+  let facts := [accessoryFact 22 .before (.ownership matter.holder) .no,
+    accessoryFact 22 .before (.indirectPossession matter.holder) .no,
+    accessoryFact 22 .before (.directPossession "D") .yes]
+  {deliveredAccessory with
+    path := .assignment ⟨assigned,"D",some delivery⟩
+    possession := delivery
+    receipt.movable.facts := receiptContext.facts ++ facts}
+
+private def acquisitionByAssignedPossession : AccessoryAcquisition :=
+  let facts := [accessoryFact 25 .before (.indirectPossession matter.holder) .yes,
+    accessoryFact 25 .before (.directPossession "D") .yes]
+  {deliveredAccessory with
+    path := .assignment ⟨possessionAct,"D",none⟩
+    receipt.movable.facts := receiptContext.facts ++ facts}
+
+private def harborAccessory : AccessoryAcquisition :=
+  let fitting := "Seegängiges Arbeitsboot des Hafenbetriebs"
+  let object : MovablesTitle.Object := ⟨⟨fitting,.movable⟩,none⟩
+  let facts := accessoryFact 19 .before (.ownership matter.holder) .no :: receiptContext.facts
+  let agreement : MovablesTitle.Act := {deliveredAccessory.agreement with object := object.key}
+  let possession : MovablesTitle.Act := {possessionAct with object := object.key}
+  {deliveredAccessory with
+    agreement := agreement
+    path := .shipWithPossession ⟨.yes,.yes,.yes⟩ ⟨possession,.wholeShip,.yes⟩
+    possession := possession
+    receipt.scope.item := fitting
+    receipt.movable.object := object
+    receipt.movable.facts := facts.map (fun f => {f with object := object.key})}
+
+private def accessoryWithUnknownRight : AccessoryAcquisition :=
+  let facts := [accessoryFact 25 .before (.ownership matter.holder) .yes,
+    accessoryFact 25 .before (.rightBurden "Pfandrecht D" "D") .yes,
+    accessoryFact 19 .atTime (.rightKnown matter.other "Pfandrecht D") .yes,
+    accessoryFact 25 .atTime (.rightKnown matter.other "Pfandrecht D") .no,
+    accessoryFact 25 .atTime (.rightGrossNegligence matter.other "Pfandrecht D") .no]
+  {deliveredAccessory with receipt := {receiptWithRight with movable.facts := facts}}
+
+private def accessoryWithThirdPossessorRight : AccessoryAcquisition :=
+  let possession := accessoryAct "D" matter.other 25
+  let facts := [accessoryFact 22 .before (.ownership matter.holder) .yes,
+    accessoryFact 22 .before (.directPossession "D") .yes,
+    accessoryFact 22 .before (.indirectPossession matter.holder) .no,
+    accessoryFact 22 .before (.rightBurden "Pfandrecht D" "D") .yes] ++
+    accessoryWithUnknownRight.receipt.movable.facts
+  {accessoryWithUnknownRight with
+    path := .assignment ⟨accessoryAct matter.holder matter.other 22,"D",some possession⟩
+    possession := possession
+    receipt.movable.facts := facts}
+
+private def hasAccessoryFinding (branches : List (Branch String)) (rule : String) (t : Tick) : Bool :=
+  branches.any fun b => b.id == "conveyance-accessory-" ++ rule && b.supported && b.eventAt == some t
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
+theorem accessoryConveyanceUsesTheProvenMovablesRouteAndPossessionTime :
+    hasAccessoryFinding (accessoryAcquisitionRules transfer deliveredAccessory) "932-delivery-good-faith" 25 = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer earlierPossessionAccessory) "932-existing-good-faith" 30 = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer documentedMediationAccessory) "933-constitutum-good-faith" 25 = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer acquisitionByAssignedPossession)
+      "934-assignment-indirect-good-faith" 25 = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer acquisitionFromThird) "934-assignment-third-good-faith" 25 = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer harborAccessory) "932a-delivered-ship" 25 = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer stolenAccessory) "932-delivery-good-faith" 25 = false ∧
+    !(accessoryAcquisitionRules transfer {deliveredAccessory with receipt.movable.object.thing.id := "Fremdes Stück"}).any
+      (·.supported) = true := by decide +kernel
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
+theorem accessoryRightRequiresTheSameRightAndRetainsTheThirdPossessorsProtection :
+    hasAccessoryFinding (accessoryRightRules transfer accessoryWithUnknownRight "Pfandrecht D" "D" .yes)
+      "929-delivery-owner-at-title-extinct" 25 = true ∧
+    !(accessoryRightRules transfer accessoryWithUnknownRight "Pfandrecht im fremden Sitz" "D" .yes).any
+      (·.supported) = true ∧
+    hasAccessoryFinding (accessoryRightRules transfer accessoryWithThirdPossessorRight "Pfandrecht D" "D" .yes)
+      "931-assignment-owner-third-possessor-retains" 25 = true ∧
+    hasAccessoryFinding (accessoryRightRules transfer accessoryWithThirdPossessorRight "Pfandrecht D" "D" .yes)
+      "931-assignment-owner-after-possession-extinct" 25 = false := by decide +kernel
+
+set_option maxHeartbeats 12000000 in
+set_option maxRecDepth 8192 in
+theorem accessoryAcquisitionKeepsEventIdentityAndTheLossInTheSamePossessionChain :
+    (acquiredTitleRule landReceiptAlias).supported = true ∧
+    (accessoryAcquisitionRules landReceiptAlias deliveredAccessory).any
+      (fun branch => !branch.supported && branch.guard.gaps.any (·.evidence == .disputed)) = true ∧
+    (accessoryNoLossBlockRule conveyance contradictoryLoss.receipt).guard.established false = true ∧
+    (accessoryAcquisitionRules transfer contradictoryLoss).any
+      (fun branch => !branch.supported && branch.guard.gaps.any (·.evidence == .disputed)) = true ∧
+    hasAccessoryFinding (accessoryAcquisitionRules transfer
+      {contradictoryLoss with receipt.exceptionsToLoss.auction := .public})
+      "932-existing-good-faith" 30 = true := by decide +kernel
+
 private def exclusionMatter : LandRegisterTransactions.Matter := { matter with id := "Aufgebot P" }
 private def adversePossession : ThirtyYearPeriod := ⟨matter.parcel, matter.other, 1, some 20, .yes, .yes⟩
 private def noInterveningApproval : ThirtyYearPeriod := ⟨matter.parcel, matter.holder, 2, some 21, .yes, .yes⟩
@@ -1134,7 +1418,41 @@ private def accessoryDemo (id description : String) (a : AccessoryScope) (inv : 
 private def thirdAccessoryDemo (id description : String) (r : AccessoryReceipt) : PackageCase :=
   demo id description [accessoryMovableReferenceRule conveyance r, accessoryFaithTimeRule conveyance r,
     accessoryGoodFaithRule conveyance r, accessoryNoLossBlockRule conveyance r] matter.asOf
-    ["§ 926 Abs. 2 bestimmt die Anwendung der §§ 932–936 und den Zeitpunkt der Gutglaubensprüfung. Die Reichweite des konkreten Eigentums- oder Drittwirkungszweigs bleibt gesondert zuzuordnen."]
+    ["Der Fall prüft die Verweisung und den Bezug der Gutglaubensprüfung. Für eine konkrete Eigentums- oder Drittwirkung ist der passende tatsächliche Erwerbsweg zu belegen."]
+
+private def actualAccessoryDemo (id description : String) (p : AccessoryAcquisition) : PackageCase :=
+  demo id description (accessoryAcquisitionRules transfer p) matter.asOf []
+
+private def accessoryConsequencesExamples : List PackageCase := [
+  actualAccessoryDemo "ZUBEHOER-ERWERB-DURCH-UEBERGABE"
+    "Das von der wirksamen Grundstücksveräußerung erfasste Zubehör gehört einem Dritten. Der Käufer ist bei Übergabe gutgläubig." deliveredAccessory,
+  actualAccessoryDemo "ZUBEHOER-ERWERB-BEI-VORBESITZ"
+    "Der Käufer erlangt den aus dem Grundstücksvorgang hergeleiteten Besitz zuerst vom Veräußerer. Bei der späteren zugerechneten Einigung kennt er den Eigentumsmangel. Maßgeblich bleibt seine Kenntnis beim früheren Besitzerwerb." earlierPossessionAccessory,
+  actualAccessoryDemo "ZUBEHOER-BESITZKONSTITUT-MIT-UEBERGABE"
+    "Der Nichteigentümer begründet im zugeordneten Vorgang mittelbaren Besitz. Die notwendige spätere Übergabe ist nachgewiesen." documentedMediationAccessory,
+  actualAccessoryDemo "ZUBEHOER-ABTRETUNG-MITTELBARER-BESITZ"
+    "Mit der zugeordneten Abtretung erlangt der Käufer den mittelbaren Besitz. Der Veräußerer besitzt zu diesem Vorgang nur mittelbar." acquisitionByAssignedPossession,
+  actualAccessoryDemo "ZUBEHOER-BESITZ-NACH-ABTRETUNG-VON-DRITTEM"
+    "Der abtretende Veräußerer besitzt im maßgeblichen Zeitpunkt nicht mittelbar. Der Käufer erhält das Zubehör danach vom konkret bezeichneten Dritten." acquisitionFromThird,
+  actualAccessoryDemo "ZUBEHOER-NICHT-REGISTRIERTES-ARBEITSBOOT"
+    "Die konkret als Grundstückszubehör bestätigte bewegliche Sache ist ein nicht eingetragenes Seeschiff. Die nach § 932a maßgebliche Übergabe ist nachgewiesen." harborAccessory,
+  actualAccessoryDemo "ZUBEHOER-ERWERB-ABHANDENGEKOMMEN"
+    "Das Zubehör ist dem Eigentümer abhandengekommen. Die Ausnahmen aus § 935 Abs. 2 sind ausdrücklich nicht einschlägig." stolenAccessory,
+  actualAccessoryDemo "ZUBEHOER-ERWERB-FALSCHE-SACHE"
+    "Die beweglichensachenrechtliche Akte betrifft eine andere Sache als das Zubehör des konkreten Grundstücksvorgangs."
+    {deliveredAccessory with receipt.movable.object.thing.id := "Fremdes Stück"},
+  actualAccessoryDemo "ZUBEHOER-POSSESSORISCHE-VERLUSTAKTE-STREITIG"
+    "Bei der Besitzerlangung ist Abhandenkommen belegt. Für dieselbe Besitzstrecke wird dies beim späteren Erwerbsvorgang ausdrücklich verneint. Der entsprechende Erwerb bleibt streitig."
+    contradictoryLoss,
+  demo "ZUBEHOER-EINTRAGUNG-UND-BESITZ-GLEICHE-KENNUNG"
+    "Die tatsächliche Grundbucheintragung und die spätere Besitzerlangung tragen dieselbe Ereigniskennung mit zwei verschiedenen Zeiten."
+    (accessoryAcquisitionRules landReceiptAlias deliveredAccessory) matter.asOf [],
+  demo "ZUBEHOER-GUTGLAEUBIG-ERLISCHT-PFANDRECHT"
+    "E erwirbt das belastete Zubehör durch Übergabe. Beim nachgewiesenen Erwerb des Besitzes kennt E das bezeichnete Pfandrecht weder tatsächlich noch infolge grober Fahrlässigkeit."
+    (accessoryRightRules transfer accessoryWithUnknownRight "Pfandrecht D" "D" .yes) matter.asOf [],
+  demo "ZUBEHOER-DRITTBESITZER-BEHAELT-PFANDRECHT"
+    "Der Käufer erwirbt Zubehör nach Abtretung und anschließendem Besitzübergang. Das konkret bezeichnete Pfandrecht steht dem dritten Besitzer zu."
+    (accessoryRightRules transfer accessoryWithThirdPossessorRight "Pfandrecht D" "D" .yes) matter.asOf []]
 
 private def accessoryExamples : List PackageCase := [
   accessoryDemo "ZUBEHOER-EIGENTUM" "Das vorhandene Zubehörstück M ist von der Einigung erfasst und gehört beim Eigentumserwerb am Grundstück V."
@@ -1213,7 +1531,7 @@ def package : Package := {
   id := "conveyance-by-agreement"
   title := "Auflassung, Zubehör, Aufgebot und Eigentumsaufgabe (§§ 925–928 BGB)"
   cases := declarationCases ++ deedCases ++ registrationAndSecurityCases ++ accessoryExamples ++
-    exclusionExamples ++ abandonmentExamples
+    accessoryConsequencesExamples ++ exclusionExamples ++ abandonmentExamples
 }
 
 end GermanLegalLean.BGB.ConveyanceByAgreement
