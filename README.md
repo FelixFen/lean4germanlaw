@@ -1,6 +1,6 @@
 # GermanLegalLean
 
-GermanLegalLean prüft das vollständige Inventar der gespeicherten BGB-Fassung und formalisiert ausgewählte Vorschriften als ausführbare Normpakete. Die Geschäftsfähigkeitsdemo zu §§ 104–113 BGB einschließlich § 105a leitet aus ausdrücklich beschriebenen Sachverhalten die gestützten Rechtsfolgen ab. Sie zeigt verdrängte Folgen, bedingte Ergebnisse, widersprüchliche Eingaben und Konfliktzeugen.
+GermanLegalLean verbindet jeden der 2.484 Paragraphen mit Quellentext in der gespeicherten BGB-Fassung mit mindestens einer ausführbaren Lean-Regel. Der Paketbericht zeigt, welche Aussagen im Einzelnen modelliert, fallbezogen vorausgesetzt oder offen sind. Die Geschäftsfähigkeitsdemo zu §§ 104–113 BGB einschließlich § 105a zeigt gestützte und verdrängte Rechtsfolgen, bedingte Ergebnisse, widersprüchliche Eingaben und Konfliktzeugen. [Aktueller Arbeitsstand](STATUS.md) · [Aussagen und Fälle](reports/bgb-pakete.md)
 
 **[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)**
 
@@ -27,7 +27,7 @@ Der letzte Befehl erzeugt die Berichte zur BGB-Inventur und zur Fallauswertung, 
 
 `bash scripts/check_bgb.sh` extrahiert jeden XML-Normdatensatz aus der per SHA-256 gebundenen Fassung und übergibt die Daten mit `lake exe legal-demo --bgb` an Lean. Der Prüfer kontrolliert unter anderem eindeutige Dokument- und Paragraphenschlüssel, die Buchfolge sowie die Vertretung aller Stammnummern von § 1 bis § 2385 durch Einzelparagraphen oder Sammelmarkierungen. Die Ausgabe enthält Fundstellen, Wortkörper und Fußnoten sowie den Modellierungsstand pro Eintrag. [BGB-Inventur](reports/bgb-inventar.md) · [Vollständiges Inventar als JSON](reports/bgb-inventar.json)
 
-Grundlage ist die nichtamtliche Konsolidierung von Gesetze im Internet mit XML-Stand vom 2. Dezember 2026. Der erneute Direktabruf am 9. Dezember 2026 um 07:06 UTC war bytegleich. Die Inventur prüft die gespeicherte Fassung auf Struktur und Vollständigkeit. Rechtsfolgen leitet die Fallauswertung für den ausgewiesenen formalisierten Umfang ab. Der Wortlaut, das Inkrafttreten einzelner Änderungen und deren zeitliche Anwendbarkeit auf einen Fall sind jeweils gesondert belegt oder offen. [Quellenmanifest](sources/manifest.json) · [Verkündungsnachweise](docs/verkuendungsnachweise.md)
+Grundlage ist die nichtamtliche Konsolidierung von Gesetze im Internet mit XML-Stand vom 2. Dezember 2026. Der erneute Direktabruf am 10. Dezember 2026 um 18:07 UTC war bytegleich. Die Inventur prüft die gespeicherte Fassung auf Struktur und Vollständigkeit. Rechtsfolgen leitet die Fallauswertung für den ausgewiesenen formalisierten Umfang ab. Der Wortlaut, das Inkrafttreten einzelner Änderungen und deren zeitliche Anwendbarkeit auf einen Fall sind jeweils gesondert belegt oder offen. [Quellenmanifest](sources/manifest.json) · [Verkündungsnachweise](docs/verkuendungsnachweise.md)
 
 ## Normpakete ausführen und erweitern
 

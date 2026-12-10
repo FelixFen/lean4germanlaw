@@ -2,6 +2,12 @@
 
 Hier halten wir belegte Änderungen und Auffälligkeiten in Gesetzen und Verordnungen fest. Beispiele zeigen, welche Fragen sich dadurch für Betroffene stellen.
 
+## Falscher Absatz beim Ende eines Vereins in der Insolvenz
+
+§ 75 Abs. 1 Satz 1 BGB nennt drei Dinge, die das Gericht von Amts wegen ins Vereinsregister eintragen soll. Die ersten beiden sind die Eröffnung des Insolvenzverfahrens und die rechtskräftige Abweisung mangels Masse. Für den dritten Eintrag, die Auflösung des Vereins, verweist der Satz auf § 42 Abs. 2 Satz 1. Dort steht die Pflicht des Vorstands, bei Zahlungsunfähigkeit oder Überschuldung einen Insolvenzantrag zu stellen. Die Auflösung bei Eröffnung oder rechtskräftiger Abweisung steht in § 42 Abs. 1 Satz 1. Die Gesetzesbegründung nennt diesen ersten Absatz und erklärt, warum die Auflösung eigens im Register sichtbar werden sollte. [§ 75 BGB](https://www.gesetze-im-internet.de/bgb/__75.html) · [§ 42 BGB](https://www.gesetze-im-internet.de/bgb/__42.html) · [BT-Drs. 16/12813, S. 13](../sources/originals/bt-drs-16-12813/1612813.pdf#page=13)
+
+Wer im Register nachsieht, möchte erkennen können, ob der Verein noch besteht oder sich bereits in der Abwicklung befindet. Bei einer belegten Insolvenzeröffnung ergibt sich die Pflicht zum ersten Eintrag unmittelbar aus § 75. Die Fallprüfung verwendet für den zusätzlichen Auflösungseintrag außerdem eine Lesart, die sich auf die Gesetzesbegründung stützt. Sie prüft dabei auch, ob der Verein nach seiner Satzung als Verein ohne Rechtspersönlichkeit fortbesteht. Die Bedeutung des wörtlich genannten Verweises bleibt gesondert offen. [Quellenakte und Fälle](../sources/packages/association-register-procedure.json) · [Lean-Nachweis](../GermanLegalLean/Statutes/BGB/AssociationRegisterProcedure.lean#L580)
+
 ## Zwei Abweichungen in der Begründung zur GbR-Reform
 
 ### Wer meldet das Ende einer eingetragenen GbR an?
