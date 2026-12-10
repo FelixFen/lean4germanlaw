@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-88 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 224 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 58 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 58 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+91 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 242 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 60 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 60 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 160 Beweisterme und 249 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 243 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 167 Beweisterme und 275 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 263 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 166 der 224 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 181 der 242 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 22 | 384 |
+| 2 · Besonderer Teil | 406 | 25 | 381 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -334,6 +334,46 @@ Für 166 der 224 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
 | `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
 | `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
+
+## Freiheitsberaubung, Nötigung und Bedrohung nach §§ 239–241 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/liberty-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/LibertyOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 239 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 240 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 241 | 4 | 3 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Vorsatz, Gewalt oder Drohung, Verwerflichkeit, Regelwirkung, Qualifikationsmerkmale und der minder schwere Fall sind Eingaben; die Verwerflichkeitsprüfung des § 240 Abs. 2 und die Frage, ob ein minder schwerer oder besonders schwerer Fall vorliegt, werden nicht berechnet.
+- Ein Verbrechen als angedrohte Tat fällt nur unter § 241 Abs. 2, die übrigen Katalogtaten des Abs. 1 nur unter Abs. 1 (Spezialität); Abs. 4 hebt den jeweiligen Rahmen an.
+- Die für die angedrohte Tat geltenden Vorschriften über den Strafantrag (§ 241 Abs. 5) sind nicht modelliert.
+- Gerichtete Strafzumessung, Geldstrafe im Einzelnen (§ 40) und Konkurrenzen (z. B. zu §§ 249, 253, 255) sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-239-lock-up` | Der Täter sperrt seinen Mitbewohner einen Nachmittag lang im Keller ein. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-239-attempt` | Der Täter will den Mitbewohner einsperren, dieser entkommt, bevor der Schlüssel gedreht ist. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-239-no-intent` | Der Hausmeister schließt versehentlich eine Person ein, ohne dies zu bemerken. | — | 9 | 0 |
+| `stgb-239-week` | Das Opfer wird zehn Tage im Keller festgehalten. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung nach Absatz 3: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-239-week-less-severe` | Das Opfer wird acht Tage festgehalten, aber versorgt und gut behandelt, minder schwerer Fall. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung nach Absatz 3: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-239-health` | Das Opfer erleidet durch die Gefangenschaft eine schwere Traumafolgestörung. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung nach Absatz 3: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-239-death` | Das Opfer erstickt im verschlossenen Raum. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung mit Todesfolge: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 7 | 0 |
+| `stgb-239-death-less-severe` | Das eingeschlossene Opfer stirbt, weil es entgegen der Absprache keine Hilfe rief, minder schwerer Fall. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Freiheitsberaubung mit Todesfolge: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-240-reprehensible` | Der Täter droht, intime Fotos zu veröffentlichen, wenn das Opfer nicht zahlt. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-240-not-reprehensible` | Die Gläubigerin droht mit Strafanzeige, um eine berechtigte Forderung durchzusetzen; die Drohung ist nicht verwerflich. | — | 9 | 0 |
+| `stgb-240-attempt` | Der Täter hält das Opfer fest, dieses lässt sich aber nicht beirren. | Freiheitsberaubung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-240-severe-official` | Ein Polizist droht mit einer Festnahme und lässt sich Geld geben. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Nötigung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-240-severe-rebutted` | Ein Amtsträger nötigt unter Missbrauch der Stellung, die Umstände entkräften die Regelwirkung. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-240-severe-pregnant` | Der Partner droht der Schwangeren mit Trennung, wenn sie das Kind nicht abtreibt. | Nötigung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Nötigung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-241-1-misdemeanor` | Der Täter kündigt an, den Nachbarn zusammenzuschlagen. | Bedrohung mit einer Tat unterhalb eines Verbrechens: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-241-1-no-listed-offence` | Der Täter droht, den Nachbarn bei einem Verein zu verleumden. | — | 9 | 0 |
+| `stgb-241-2-felony` | Der Täter kündigt an, den Nachbarn umzubringen. | Bedrohung mit einem Verbrechen: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-241-3-feigned` | Der Anrufer behauptet wider besseres Wissen, in der Wohnung des Opfers sei eine Bombe versteckt. | Vortäuschen eines bevorstehenden Verbrechens: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 8 | 0 |
+| `stgb-241-4-public-misdemeanor` | Der Täter kündigt in einer Versammlung an, einen Kritiker zu schlagen. | Bedrohung mit einer Tat unterhalb eines Verbrechens: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Öffentlich begangene Bedrohung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-241-4-public-felony` | Der Täter kündigt in einem Netzwerk öffentlich einen Mord an. | Bedrohung mit einem Verbrechen: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Öffentlich begangene Bedrohung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
 
 ## Verfolgungsverjährung nach §§ 78–78c StGB
 
