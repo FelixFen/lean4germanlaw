@@ -1,0 +1,412 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-order-refusal",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentOrderRefusalCases",
+  "limits": [
+    "Die Mitteilungszeit ist auf einen gesondert rechtlich zugeordneten Fristbefund nach § 675s Abs. 1 oder die Feststellung, dass hier nur Unverzüglichkeit als Zeitgrenze gilt, angewiesen.",
+    "Weitere gesetzliche Ablehnungsgründe und konkrete Offenlegungsverbote bleiben fallbezogene Beurteilungen. Einzelne Ablehnung oder Unkenntnis trägt für sich keine generelle Ablehnungsbefugnis.",
+    "Zahlungsdienstleister des Empfängers und Auslösedienste haben in der erfassten eigenen Rechtsbeziehung einen inhaltlich zugeordneten Mitteilungstatbestand. Die besondere Entgeltbefugnis und Nichtzugangsfiktion sind an die erfasste rechtmäßige Ablehnung beim Zahlerdienstleister geknüpft."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentOrderRefusal",
+    "GermanLegalLean.Verification.IndependentPaymentOrderLifecycle"
+  ],
+  "sections": [
+    {
+      "paragraph": "675o",
+      "xmlDocumentId": "BJNR001950896BJNE267001123",
+      "sha256": "16b57d9bb7d6f6b2a404cc67ea92140f9764e769dcf4a9956a34af946235da2d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675o.1.1.prompt-notice-within-execution-deadline",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Lehnt der Zahlungsdienstleister die Ausführung oder Auslösung eines Zahlungsauftrags ab, ist er verpflichtet, den Zahlungsdienstnutzer hierüber unverzüglich, auf jeden Fall aber innerhalb der Fristen gemäß § 675s Abs. 1 zu unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Refusal.actuallyOccurred",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Refusal.notifiedUser",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Refusal.noticeOwed",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.NoticeRule.applies",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.NoticeTimeLimit.satisfied",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.RefusalNotice.satisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.notice_deadline_reasons_and_correction_are_separate_from_lawfulness",
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.the_originating_or_recipient_provider_informs_its_own_affected_customer",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.the_initiator_exception_depends_on_its_own_payment_service_agreement",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.the_payee_instrument_deviation_is_limited_to_its_own_bank_and_visible_refusal",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.notice_to_the_payee_when_its_own_bank_refuses_collection",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.notification_and_the_lawfulness_of_refusal_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.prompt_notice_deadline_errors_disclosure_and_initiation_remain_separate"
+          ],
+          "caseIds": [
+            "675o-MITTEILUNG-ZEIT-UND-GRUENDE",
+            "675o-AUSLOESER-UND-EMPFAENGERBANK"
+          ],
+          "premises": [
+            "Tatsächliche zugeordnete Ablehnung beim Zahlerdienstleister, Auslösedienstleister oder Empfängerdienstleister. Konkreter Nutzer, Zugang, Unverzüglichkeit und einschlägiges Fristende sind rechtlich belegt."
+          ]
+        },
+        {
+          "id": "bgb.675o.1.2.state-possible-reasons-and-remedy-of-errors",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In der Unterrichtung sind, soweit möglich, die Gründe für die Ablehnung sowie die Möglichkeiten anzugeben, wie Fehler, die zur Ablehnung geführt haben, berichtigt werden können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Reasons.fulfilled",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.RefusalNotice.satisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.notice_deadline_reasons_and_correction_are_separate_from_lawfulness",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.prompt_notice_deadline_errors_disclosure_and_initiation_remain_separate"
+          ],
+          "caseIds": [
+            "675o-MITTEILUNG-ZEIT-UND-GRUENDE"
+          ],
+          "premises": [
+            "Tatsächlich mögliche Gründe und Berichtigungsmöglichkeiten sind für dieselbe Mitteilung geprüft. Unmöglichkeit einer Angabe benötigt ihren eigenen Befund."
+          ]
+        },
+        {
+          "id": "bgb.675o.1.3.reasons-may-be-withheld-where-disclosure-forbidden",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Angabe von Gründen darf unterbleiben, soweit sie gegen sonstige Rechtsvorschriften verstoßen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Reasons.fulfilled",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.RefusalNotice.satisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.notice_deadline_reasons_and_correction_are_separate_from_lawfulness",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.prompt_notice_deadline_errors_disclosure_and_initiation_remain_separate"
+          ],
+          "caseIds": [
+            "675o-MITTEILUNG-ZEIT-UND-GRUENDE"
+          ],
+          "premises": [
+            "Konkrete Rechtsvorschrift mit geprüftem Umfang des Informationsverbots. Andere mögliche Angaben bleiben mitzuteilen."
+          ]
+        },
+        {
+          "id": "bgb.675o.1.4.agreed-fee-for-lawful-refusal-of-execution",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister darf mit dem Zahlungsdienstnutzer im Zahlungsdiensterahmenvertrag ein Entgelt für den Fall vereinbaren, dass er die Ausführung eines Zahlungsauftrags berechtigterweise ablehnt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Refusal.feeAgreementAllowed",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Refusal.feeOwed",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.ExecutionReview.lawfulExecutionRefusal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.fee_and_scoped_receipt_fiction_require_lawful_execution_refusal",
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.the_originating_or_recipient_provider_informs_its_own_affected_customer",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.notification_and_the_lawfulness_of_refusal_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.prompt_notice_deadline_errors_disclosure_and_initiation_remain_separate"
+          ],
+          "caseIds": [
+            "675o-GEBUEHR-UND-ZUGANGSFIKTION"
+          ],
+          "premises": [
+            "Konkrete berechtigte Ausführungsablehnung des Zahlerdienstleisters und wirksame Entgeltabrede im zutreffenden Rahmenvertrag. Betragsprüfung folgt § 675f Abs. 5."
+          ]
+        },
+        {
+          "id": "bgb.675o.2.1.no-refusal-of-authorized-order-satisfying-conditions-and-law",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlers ist nicht berechtigt, die Ausführung eines autorisierten Zahlungsauftrags abzulehnen, wenn die im Zahlungsdiensterahmenvertrag festgelegten Ausführungsbedingungen erfüllt sind und die Ausführung nicht gegen sonstige Rechtsvorschriften verstößt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRefusal.AuthorizationProof.atRefusal",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.ExecutionReview.matches",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.ExecutionReview.forbidden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.authorized_order_conditions_and_law_constrain_the_actual_refusal",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.the_payee_instrument_deviation_is_limited_to_its_own_bank_and_visible_refusal",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.notification_and_the_lawfulness_of_refusal_are_distinct"
+          ],
+          "caseIds": [
+            "675o-AUTORISIERT-UND-AUSFUEHRBAR"
+          ],
+          "premises": [
+            "Positive Autorisierung des konkreten Auftrags, alle einschlägigen Bedingungen des Rahmenvertrags und rechtlich geprüfte Einhaltung anderer Vorschriften."
+          ]
+        },
+        {
+          "id": "bgb.675o.3.1.deemed-not-received-for-execution-and-specified-liability",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Zwecke der §§ 675s, 675y und 675z gilt ein Zahlungsauftrag, dessen Ausführung berechtigterweise abgelehnt wurde, als nicht zugegangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentOrderRefusal.Refusal.consideredNotReceived",
+            "GermanLegalLean.BGB.PaymentOrderRefusal.ExecutionReview.lawfulExecutionRefusal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentOrderRefusalCases.fee_and_scoped_receipt_fiction_require_lawful_execution_refusal",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.notification_and_the_lawfulness_of_refusal_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentOrderRefusalAndRevocation.prompt_notice_deadline_errors_disclosure_and_initiation_remain_separate"
+          ],
+          "caseIds": [
+            "675o-GEBUEHR-UND-ZUGANGSFIKTION"
+          ],
+          "premises": [
+            "Geprüfte berechtigte Ausführungsablehnung und ausdrücklicher gesetzlicher Zweck bei unverändertem tatsächlichen Zugang in der Ereignisakte."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1 zum rechtlich zugeordneten Zugang der Mitteilung",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 5 zur gesetzlichen Entgeltzulassung und zu den tatsächlichen Kosten",
+          "usedBy": [
+            "bgb.675o.1.4.agreed-fee-for-lawful-refusal-of-execution"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 4 zur Vereinbarung für ein Kleinbetragsinstrument, wenn die Nichtausführung aus den Umständen hervorgeht",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 1 und Abs. 2 zum gesondert festzustellenden Autorisierungsbefund",
+          "usedBy": [
+            "bgb.675o.2.1.no-refusal-of-authorized-order-satisfying-conditions-and-law"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1 zum tatsächlichen Zugang und dessen eigenständigem Rechtsbezug",
+          "usedBy": [
+            "bgb.675o.3.1.deemed-not-received-for-execution-and-specified-liability"
+          ]
+        },
+        {
+          "paragraph": "675s",
+          "xmlDocumentId": "BJNR001950896BJNE267401123",
+          "sha256": "4a637681665b4513719cfcdc42729289946dce9afd258ea8a796b339c3dbc405",
+          "pinpoint": "Abs. 1 zur Referenzfrist und Art der Nichtzugangswirkung",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline",
+            "bgb.675o.3.1.deemed-not-received-for-execution-and-specified-liability"
+          ]
+        },
+        {
+          "paragraph": "675y",
+          "xmlDocumentId": "BJNR001950896BJNE268001123",
+          "sha256": "00f7b56ae7c8a63900bdf2a407765f943a8bad9694153ef9e3c8b314760f24b9",
+          "pinpoint": "Zweck der gesetzlichen Fiktion bei Nichtausführung oder fehlerhafter Ausführung",
+          "usedBy": [
+            "bgb.675o.3.1.deemed-not-received-for-execution-and-specified-liability"
+          ]
+        },
+        {
+          "paragraph": "675z",
+          "xmlDocumentId": "BJNR001950896BJNE268101123",
+          "sha256": "f9cf802559e884b96c18b62c8006cb99f627c42b1cdea4aafe01f440202b8289",
+          "pinpoint": "Gesetzlich bezeichneter Zweck der Nichtzugangsfiktion im Haftungsbereich",
+          "usedBy": [
+            "bgb.675o.3.1.deemed-not-received-for-execution-and-specified-liability"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 21 und Abs. 33 zur rechtlichen Zuordnung von Lastschrift und Zahlungsauslösedienst",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gwg-gii-xml-20260831-215514",
+      "statute": "GwG",
+      "path": "sources/originals/gwg-gii-xml-20260831-215514/gwg.zip",
+      "url": "https://www.gesetze-im-internet.de/gwg_2017/xml.zip",
+      "sha256": "a88fbcc78ef9cb6e831a4c7495c5a5c774a533f2dfcdf93385b0882fc733cb88",
+      "retrievedAt": "2026-12-10T10:27:55.580870403Z",
+      "retrievalEvidence": "Originales ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung, HTTP 200.",
+      "xmlMember": "BJNR182210017.xml",
+      "xmlSha256": "e6c3dda080da5cbf6a3b3657feb8184380c09542c154e3bad8828dc2230f3d2f",
+      "documentId": "BJNR182210017",
+      "providerBuildDate": "20260831215514",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 12 Abs. 4 G v. 29.6.2026 I Nr. 197",
+        "Änderung durch Art. 41 Nr. 1 G v. 2.12.2024 I Nr. 387 mWv 6.12.2024 ist nicht ausführbar, da § 50c nicht vorhanden ist",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten ist",
+        "Ersetzt G 7613-2 v. 13.8.2008 I 1690 (GwG 2008)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konkrete zeitliche Anwendungsbereich der hier betroffenen Melde- und Verschwiegenheitspflichten ist gesondert festzustellen.",
+      "promulgationEvidence": "Der Anbieter nennt das Ausfertigungsdatum 23. Juni 2017, BGBl I 2017, 1822, und die letzte Änderung laut Standzeile. Einzelverkündung und historische Fassungsfolge des § 47 sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "47",
+          "xmlDocumentId": "BJNR182210017BJNE004802128",
+          "sha256": "92dc953bb0e3e450c225cd7e26119fbbb7c6dcc5e5c08fa98ee176e3ba2c3e62",
+          "pinpoint": "Abs. 1 Nr. 1 und Abs. 2 zur konkret geprüften Informationssperre und ihren Ausnahmen",
+          "usedBy": [
+            "bgb.675o.1.3.reasons-may-be-withheld-where-disclosure-forbidden"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-16-11643",
+      "path": "sources/originals/bt-drs-16-11643/1611643.pdf",
+      "url": "https://dserver.bundestag.de/btd/16/116/1611643.pdf",
+      "sha256": "d33a8723c074c131698b1fc2c649eaad4dbe007ab35b0bff131e80f675a44c4c",
+      "retrievedAt": "2026-12-10T10:58:03.923732Z",
+      "issuedAt": "2009-01-21",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die ursprüngliche Begründung belegt den eigenen Adressatenkreis des Zahlungsdienstleisters des Empfängers. Auslösungsablehnung wurde später gesondert ergänzt.",
+      "locations": [
+        {
+          "pages": "Druck-S. 108",
+          "context": "Ablehnung des fehlerhaften Lastschrifteinzuges im Verhältnis Zahlungsempfänger und dessen Anbieter. Unverzügliche Unterrichtung in diesem Verhältnis.",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Erweiterung auf die Ablehnung der Auslösung. Für die gesetzlich berechtigte Ausführungsablehnung gilt die aktuelle Fassung.",
+      "locations": [
+        {
+          "pages": "Druck-S. 158",
+          "context": "Sätze 1 bis 3 erfassen zusätzlich die Auslösungsablehnung. Satz 4 betrifft weiterhin die Ausführungsablehnung.",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline",
+            "bgb.675o.1.4.agreed-fee-for-lawful-refusal-of-execution"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der geltende Normstand wird nach dem Zeitpunkt der Entstehung des Schuldverhältnisses und bei Altverträgen nach Beginn der Abwicklung des konkreten Zahlungsvorgangs bestimmt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675o.1.1.prompt-notice-within-execution-deadline",
+            "bgb.675o.2.1.no-refusal-of-authorized-order-satisfying-conditions-and-law",
+            "bgb.675o.3.1.deemed-not-received-for-execution-and-specified-liability"
+          ]
+        }
+      ]
+    }
+  ]
+}

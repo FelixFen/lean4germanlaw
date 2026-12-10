@@ -212,9 +212,9 @@ private def hearing (id story : String) (r : Review := heating) (alternativeRevi
     finding r "presumed-breach" referenceSource
       "Für die konkret zugeordnete Ausführung der Heizungsmodernisierung wird die Pflichtverletzung nach § 559d vermutet."
       (r.conductFinding scope conductReview (.method conduct) (.absent .yes)).presumption,
-    finding r "simplified-consequences" simplifiedSource "Die weitergehenden Rechtsfolgen des § 559c bleiben offen."
+    finding r "simplified-consequences" referenceSource "In dieser Heizungsakte fehlen die Voraussetzungen für die konkrete Prüfung nach § 559c."
       (.all [r.corresponds scope .simplified559c,
-        gap simplifiedSource "Materielle Höchstgrenze und Sperrwirkungen des vereinfachten Verfahrens sind gesondert zu prüfen"])
+        gap referenceSource "Für die Höchstgrenze und Sperrwirkungen fehlen Feststellungen zum vereinfachten Verfahren"])
   ] ++ refs.map (related r),scope.atTime.tick?,[],[]⟩
 
 def package : Package := ⟨"subsidised-heating-rent","Förderung und Kappung der Heizungsmodernisierung nach § 559e BGB",[
