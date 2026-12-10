@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1976 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8139 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1959 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1944 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1984 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8176 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1967 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1952 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5153 Beweisterme und 15171 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 16599 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5206 Beweisterme und 15262 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 16675 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5743 der 8139 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5768 der 8176 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 633 | 256 |
+| 2 · Recht der Schuldverhältnisse | 889 | 635 | 254 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 321 | 156 |
+| 4 · Familienrecht | 477 | 327 | 150 |
 | 5 · Erbrecht | 436 | 340 | 96 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -5354,6 +5354,99 @@ Für 5743 der 8139 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `GH-PERSOENLICHE-HAFTUNG-ERLISCHT-BEIM-ENDE` | Die Gütergemeinschaft ist nach Prüfung beendet. Die bezeichnete Verbindlichkeit fällt im Innenverhältnis dem anderen Ehegatten zur Last. | Diese persönliche Haftung des Verwalters erlischt bei Beendigung der Gütergemeinschaft, weil die Verbindlichkeit im Innenverhältnis dem anderen Ehegatten zur Last fällt. | 1 | 0 |
 | `GH-BEENDET-ABER-SCHULD-NICHT-INTERN-BEIM-ANDEREN` | Die Gütergemeinschaft ist beendet. Die Schuldenzuordnung im Innenverhältnis trifft den anderen Ehegatten für diese Verbindlichkeit ausdrücklich nicht. | Der verwaltende Ehegatte haftet dem Gläubiger nach § 1437 für die Gesamtgutsverbindlichkeit des anderen persönlich als Gesamtschuldner. | 1 | 0 |
 | `GH-BEENDET-INNENZUORDNUNG-OFFEN` | Die Beendigung ist bekannt. Die Innenzuordnung der Verbindlichkeit ist offen. | — | 0 | 2 |
+
+## Innenzuordnung von Gesamtgutsverbindlichkeiten und Prozesskosten (§§ 1441–1443 BGB)
+
+[Quellenzuordnung](../sources/packages/community-internal-costs.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityInternalCostsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1441 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1442 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1443 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Persönliche Haftung und Verteilung im Innenverhältnis sind eigenständige Ergebnisse. Die Gesamtgutsverbindlichkeit wird in § 1441 als eigene Voraussetzung geprüft.
+- Die unerlaubte Handlung wird als rechtlich festgestellte Einordnung übernommen. Die Zuordnung des Strafverfahrens und die zeitliche Voraussetzung sind gesondert erfasst.
+- Die Ausnahmen nach § 1442 erfassen nur die benannten Gründe nach § 1441 Nr. 2 und 3. Ihr Befund weist die Innenzuordnung aus § 1441 zurück. Die daraus gegebenenfalls folgende neue Innenzuordnung erhält ihre eigene Rechtsgrundlage.
+- Bei Prozesskosten bezieht sich die Auswertung auf den konkret festgestellten Kostenanteil. Die allgemeinen Regeln, die Wirkung des Urteils und die rechtliche Einordnung der Gebotenheit haben je eine eigene Prämisse.
+- Das Fortbestehen einer einschlägigen Innenzuordnung aus § 1441 Nr. 3 wird anhand des Hinweises in § 1443 Abs. 2 geprüft. Dabei bleibt die Einschränkung aus § 1442 Teil des Ableitungspfads.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 823 (Absatz 1. Anknüpfung für die rechtliche Feststellung einer unerlaubten Handlung in der Fallakte.), § 1417 (Rechtliche Zuordnung zum Sondergut.), § 1418 (Rechtliche Zuordnung zum Vorbehaltsgut.), § 1437 (Gesamtgutsverbindlichkeit und eigenständige persönliche Haftung gegenüber Dritten.), § 1438 (Absatz 2. Haftung des Gesamtguts für Prozesskosten als eigenständige Außenfrage.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 91 (Absatz 1. Allgemeine Kostentragung und Erstattung notwendiger Kosten.), § 92 (Verteilung der Kosten bei teilweisem Obsiegen oder Unterliegen.), § 93 (Kosten bei sofortigem Anerkenntnis, soweit einschlägig.), § 97 (Kosten im Rechtsmittelverfahren, soweit einschlägig.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `IK-EIGENE-UNERLAUBTE-HANDLUNG-NACH-EINTRITT` | Die Verbindlichkeit geht auf eine dem Ehegatten zugeordnete unerlaubte Handlung nach Beginn der Gütergemeinschaft zurück. | Diese Gesamtgutsverbindlichkeit fällt im Innenverhältnis dem Ehegatten zur Last, in dessen Person sie entstanden ist. | 2 | 0 |
+| `IK-HANDLUNG-VOR-BEGINN` | Die eigene unerlaubte Handlung lag vor Beginn der Gütergemeinschaft. | — | 3 | 0 |
+| `IK-KOSTEN-AUS-STRAFVERFAHREN-WEGEN-DIESER-HANDLUNG` | Das gegen den Ehegatten geführte Strafverfahren betrifft genau die festgestellte unerlaubte Handlung und ist Ursprung der Gesamtgutsverbindlichkeit. | Diese Gesamtgutsverbindlichkeit fällt im Innenverhältnis dem Ehegatten zur Last, in dessen Person sie entstanden ist. | 2 | 0 |
+| `IK-ALTVERBINDLICHKEIT-ZUM-SPAETEREN-SONDERGUT` | Die Verbindlichkeit entstand vor der Gütergemeinschaft. Das zugeordnete Recht wurde später Sondergut. Die Beziehung der Verbindlichkeit zu diesem Recht ist belegt. | Diese Gesamtgutsverbindlichkeit fällt im Innenverhältnis dem Ehegatten zur Last, in dessen Person sie entstanden ist. · Diese zugeordnete Schuld fällt dem Ehegatten im Innenverhältnis auch bei Entstehung vor Gütergemeinschaft oder vor privater Vermögenszuordnung zur Last. | 2 | 0 |
+| `IK-SONDERGUTSSTATUS-VOR-RECHTSERWERB-BEHAUPTET` | Die eingegebene Zuordnung des Rechts zum Sondergut liegt vor seinem dokumentierten Erwerb. Die Zeitfolge ist für diesen Befund nicht schlüssig. | — | 2 | 2 |
+| `IK-EINKUNFTSFINANZIERTE-SONDERGUTSLAST` | Die Verbindlichkeit gehört zu den Lasten des Sonderguts, die gewöhnlich aus dessen Einkünften bezahlt werden. | Bei der bezeichneten Last des Sonderguts greift die Ausnahme zur Innenzuordnung nach § 1441 Nr. 2 oder 3. | 3 | 0 |
+| `IK-ENTSTEHUNG-DURCH-BETRIEB-FUER-RECHNUNG-DES-GESAMTGUTS` | Die Verbindlichkeit entstand durch den Betrieb für Rechnung des Gesamtguts. | Die auf den Betrieb für Rechnung des Gesamtguts zurückgehende Verbindlichkeit fällt unter die Ausnahme zu § 1441 Nr. 2 oder 3. | 3 | 0 |
+| `IK-BETRIEBSBEZUG-ERST-AM-SPAETEREN-PRUEFZEITPUNKT-BELEGT` | Die Rechnung des Gesamtguts ist für den Betrieb am heutigen Prüfzeitpunkt belegt. Ob sie bei Entstehung der Verbindlichkeit vorlag, ist ungeklärt. | — | 2 | 2 |
+| `IK-ENTSTEHUNG-DURCH-RECHT-DES-GESAMTGUTSUNTERNEHMENS` | Die Verbindlichkeit entstand aus dem Recht, das zum für Rechnung des Gesamtguts geführten Erwerbsgeschäft gehört. | Die auf den Betrieb für Rechnung des Gesamtguts zurückgehende Verbindlichkeit fällt unter die Ausnahme zu § 1441 Nr. 2 oder 3. | 3 | 0 |
+| `IK-ENTSTEHUNG-DURCH-BESITZ-DES-GESAMTGUTSUNTERNEHMENS` | Die Verbindlichkeit entstand aufgrund des Besitzes der zu diesem Betrieb gehörenden Sache. | Die auf den Betrieb für Rechnung des Gesamtguts zurückgehende Verbindlichkeit fällt unter die Ausnahme zu § 1441 Nr. 2 oder 3. | 3 | 0 |
+| `IK-PROZESSKOSTEN-ZUR-DELIKTISCHEN-FORDERUNG` | Die festgestellten Kosten entstanden im Rechtsstreit um eine Verbindlichkeit aus der unerlaubten Handlung. Über den geltend gemachten Anspruch ist noch offen, ob er besteht. | Diese Gesamtgutsverbindlichkeit fällt im Innenverhältnis dem Ehegatten zur Last, in dessen Person sie entstanden ist. | 2 | 0 |
+| `IK-PROZESSKOSTEN-BEI-WIDERLEGTER-GRUNDFORDERUNG` | Die geltend gemachte Grundforderung ist widerlegt. Ob der Rechtsstreit dennoch unter § 1441 Nr. 3 fällt, bedarf einer eigenen Beurteilung. | — | 2 | 1 |
+| `IK-VERTEILUNG-NACH-ALLGEMEINEM-KOSTENRECHT` | Die Ehegatten haben miteinander prozessiert. Das allgemeine Kostenrecht weist dem bezeichneten Ehegatten diesen Kostenanteil zu. | Diesen Kostenanteil des Rechtsstreits untereinander trägt im Innenverhältnis der nach allgemeinen Vorschriften verpflichtete Ehegatte. | 0 | 0 |
+| `IK-NICHTVERWALTENDER-EHEGATTE-TRAEGT-DRITTKOSTEN` | Der nicht verwaltende Ehegatte führt einen Rechtsstreit mit einem Dritten. Die besonderen Ausnahmegründe greifen nach Prüfung nicht. | Im Innenverhältnis trägt der nicht verwaltende Ehegatte diesen Teil der Kosten seines Rechtsstreits mit dem Dritten. | 2 | 0 |
+| `IK-GESAMTGUT-TRAEGT-KOSTEN-NACH-WIRKSAMEM-URTEIL` | Das Urteil wirkt gegenüber dem Gesamtgut. Die geprüften Kosten fallen im Innenverhältnis dem Gesamtgut zur Last. | Die Kosten fallen im Innenverhältnis dem Gesamtgut aufgrund des ihm gegenüber wirksamen Urteils zur Last. | 2 | 0 |
+| `IK-GEBOTENE-KOSTEN-PERSOENLICHER-ANGELEGENHEIT` | Die persönlich zugeordnete Angelegenheit des nicht verwaltenden Ehegatten machte die bezeichneten Aufwendungen notwendig. | Die den Umständen nach gebotenen Kosten der persönlichen Angelegenheit fallen im Innenverhältnis dem Gesamtgut zur Last. | 3 | 0 |
+| `IK-GEBOTENE-KOSTEN-GESAMTGUTSVERBINDLICHKEIT` | Streitgegenstand ist eine Gesamtgutsverbindlichkeit des nicht verwaltenden Ehegatten. Die Aufwendungen sind nach den Umständen geboten. | Die den Umständen nach gebotenen Kosten des Streits um die Gesamtgutsverbindlichkeit fallen im Innenverhältnis dem Gesamtgut zur Last. | 3 | 0 |
+| `IK-GEBOTENHEIT-DER-KOSTEN-OFFEN` | Der Streit betrifft eine persönliche Angelegenheit. Ob die konkret zugeordneten Kosten den Umständen nach geboten waren, ist ungeklärt. | — | 2 | 2 |
+| `IK-SPEZIELLE-INNENZUORDNUNG-TROTZ-URTEILS` | Das Urteil wirkt gegenüber dem Gesamtgut. Die konkrete Innenzuordnung für die Prozesskosten über eine deliktische Verbindlichkeit bleibt wirksam. | Im Innenverhältnis trägt der nicht verwaltende Ehegatte diesen Teil der Kosten seines Rechtsstreits mit dem Dritten. · Die Zuordnung der konkret bezeichneten Prozesskosten nach § 1441 Nr. 3 bleibt einschließlich der Prüfung nach § 1442 wirksam. | 1 | 0 |
+| `IK-BETRIEBLICHE-AUSNAHME-WIRKT-AUCH-BEI-PROZESSKOSTEN` | Die grundsätzlich zugeordnete speziellere Innenlast wird durch die Betriebsausnahme verdrängt. Für die Kosten wird der gesetzliche Grund des dem Gesamtgut gegenüber wirksamen Urteils geprüft. | Die Kosten fallen im Innenverhältnis dem Gesamtgut aufgrund des ihm gegenüber wirksamen Urteils zur Last. | 2 | 0 |
+
+## Ausstattung, Vermögensausgleich und Fälligkeit (§§ 1444–1446 BGB)
+
+[Quellenzuordnung](../sources/packages/community-settlement-maturity.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunitySettlementMaturityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1444 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1445 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1446 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Für § 1444 wird der Wert der aus dem Gesamtgut versprochenen oder gewährten Ausstattung unabhängig vom dafür rechtlich bestimmten angemessenen Maß eingegeben. Bei Teilzustimmung gilt die Hüllgröße des gesamten gedeckten Betrags für genau diese Ausstattung. Andere rechtliche Ziele oder Teilgegenstände erfordern eine eigene Zuordnung.
+- § 1445 erfasst den Wert des tatsächlich verwendeten Vermögens. Richtung der Verwendung und rechtliche Zuordnung des eigenen Vorbehalts- oder Sonderguts liegen als beurteilte Fallmerkmale vor.
+- § 1446 setzt eine bereits bestehende interne Schuld voraus. Entstehung, derzeit offener Betrag, maßgebliche frühere Rollenverteilung, konsistent belegtes Ende der Gütergemeinschaft und die für vorzeitige Tilgung verfügbaren Vermögensteile werden getrennt geprüft. Die Fortwirkung der früheren Rolle ist eine Fallprämisse.
+- Sind nur Teile der Eigenmittel bestimmt, wird ein bezifferbarer Mindestbetrag ausgewiesen. Ein genauer ungedeckter Rest setzt eine vollständige Bestimmung der Mittel voraus. Die verneinte Verfügbarkeit eines bestimmten Betrags lässt andere Mittel offen. Eine vollständig belegte Nullverfügbarkeit kann als Wert null eingegeben werden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 182 (Absatz 1. Grundregeln zum nachgewiesenen Zustimmungsakt.), § 184 (Absatz 1. Die zeitliche Wirkung einer Genehmigung ist eine eigene rechtliche Beurteilung.), § 271 (Allgemeine Leistungszeit außerhalb der konkret zugeordneten güterrechtlichen Sondervorschrift.), § 1417 (Sondergut und Vermögenszuordnung.), § 1418 (Vorbehaltsgut und seine Zugehörigkeit.), § 1421 (Rechtliche Zuordnung der alleinigen Verwaltung.), § 1624 (Absatz 1. Rechtliche Einordnung als Ausstattung. Das für die güterrechtliche Last maßgebliche Gesamtgutsmaß wird bei § 1444 eigenständig beurteilt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FA-AUSSTATTUNG-GEMEINSAMES-KIND` | Die Verwalterin gewährt dem gemeinsamen Kind 100 Euro aus dem Gesamtgut. Das angemessene Maß beträgt in diesem Fall 60 Euro. | Der über das angemessene Maß hinausgehende Teil von 4000 Cent fällt intern dem Verwalter zur Last. | 4 | 0 |
+| `FA-AUSSTATTUNG-GEMEINSAMES-KIND-ZUGESAGT` | Die Ausstattung des gemeinsamen Kindes wurde in bestimmter Höhe versprochen. Der Überschuss über das maßgebliche Gesamtgutsmaß ist beziffert. | Der über das angemessene Maß hinausgehende Teil von 4000 Cent fällt intern dem Verwalter zur Last. | 4 | 0 |
+| `FA-AUSSTATTUNG-GEMEINSAMES-KIND-IM-MASS` | Die Ausstattung beträgt 50 Euro und liegt vollständig im für diesen Fall festgestellten Maß von 60 Euro. | — | 5 | 0 |
+| `FA-ALLEINIGER-ELTERNTEIL-VERWALTET` | Die Verwalterin gewährt ihrem nicht gemeinsamen Kind eine Ausstattung aus dem Gesamtgut. | Die aus dem Gesamtgut stammende Ausstattung von 10000 Cent fällt intern dem verwaltenden Elternteil dieses Kindes zur Last. | 4 | 0 |
+| `FA-NICHTVERWALTENDER-ELTERNTEIL-OHNE-ZUSTIMMUNG` | Die Verwalterin gewährt dem Kind des anderen Ehegatten 100 Euro. Das rechtlich festgestellte Maß beträgt 60 Euro. Der Elternteil hat nicht zugestimmt. | Der nicht verwaltende Elternteil trägt intern mindestens den dem Gesamtgut entsprechenden Teil von 6000 Cent. · Der interne Anteil dieses Elternteils an der Ausstattung beträgt insgesamt 6000 Cent. | 3 | 0 |
+| `FA-TEILZUSTIMMUNG-UND-ANGEMESSENES-MASS` | Der nicht verwaltende Elternteil stimmt bis zu 70 Euro zu. Das maßgebliche Maß beträgt 60 Euro. Die Ausstattung beträgt 100 Euro. | Der nicht verwaltende Elternteil trägt intern mindestens den Bereich der wirksamen Zustimmung von 7000 Cent. · Der nicht verwaltende Elternteil trägt intern mindestens den dem Gesamtgut entsprechenden Teil von 6000 Cent. · Der interne Anteil dieses Elternteils an der Ausstattung beträgt insgesamt 7000 Cent. | 2 | 0 |
+| `FA-ZUSTIMMUNG-OFFEN-ANGEMESSENER-ANTEIL-BERECHENBAR` | Das maßgebliche Maß beträgt 60 Euro. Eine mögliche weitergehende Zustimmung des Elternteils bleibt offen. | Der nicht verwaltende Elternteil trägt intern mindestens den dem Gesamtgut entsprechenden Teil von 6000 Cent. | 3 | 1 |
+| `FA-VOLLE-ZUSTIMMUNG-MASS-OFFEN` | Der nicht verwaltende Elternteil stimmt der vollen Ausstattung zu. Das angemessene Maß wurde noch nicht rechtlich bestimmt. | Der nicht verwaltende Elternteil trägt intern mindestens den Bereich der wirksamen Zustimmung von 10000 Cent. · Der interne Anteil dieses Elternteils an der Ausstattung beträgt insgesamt 10000 Cent. | 2 | 1 |
+| `FA-GESAMTGUT-FUER-EIGENES-SONDERGUT-VERWENDET` | Die Verwalterin verwendet 72 Euro aus dem Gesamtgut für das konkret zugeordnete eigene Sondergut. | Für das in eigenes Vorbehalts- oder Sondergut Verwendete hat der Verwalter 7200 Cent zum Gesamtgut zu ersetzen. | 0 | 0 |
+| `FA-EIGENES-SONDERGUT-FUER-GESAMTGUT-VERWENDET` | Die Verwalterin verwendet einen Wert von 72 Euro aus ihrem der Verwendung vorausgehend zugeordneten Sondergut für das Gesamtgut. | Für den in das Gesamtgut verwendeten Wert kann der Verwalter Ersatz von 7200 Cent aus dem Gesamtgut verlangen. | 0 | 0 |
+| `FA-BLOSS-BEABSICHTIGTE-VERWENDUNG` | Es ist ausdrücklich festgestellt, dass die vorbereitete Vermögensverwendung noch nicht vorgenommen wurde. | — | 1 | 0 |
+| `FA-VERWENDUNG-PRIVATZUORDNUNG-ZUM-EREIGNIS-OFFEN` | Der Vermögensvorgang ist zugeordnet. Die rechtliche Zuordnung des Privatguts unmittelbar vor der Verwendung ist offen. | — | 0 | 1 |
+| `FA-VERWALTERIN-VOR-BEENDIGUNG-SCHULDET-ZUM-GESAMTGUT` | Die Verwalterin schuldet den festgestellten Betrag zum Gesamtgut. Die Gütergemeinschaft besteht fort. | Der Verwalter braucht die bezeichnete Schuld zum Gesamtgut erst nach Beendigung der Gütergemeinschaft zu leisten. | 5 | 0 |
+| `FA-VERWALTERIN-VOR-BEENDIGUNG-FORDERT-AUS-DEM-GESAMTGUT` | Die Verwalterin hat eine zugeordnete Forderung aus dem Gesamtgut. Die Gütergemeinschaft besteht fort. | Der Verwalter kann die bezeichnete Zahlung aus dem Gesamtgut erst nach Beendigung der Gütergemeinschaft verlangen. | 5 | 0 |
+| `FA-TEILZAHLUNG-AUS-EIGENEN-MITTELN-VOR-ENDE` | Von der Schuld des anderen Ehegatten über 100 Euro sind vor Beendigung 75 Euro aus seinem eigenen Vorbehalts- und Sondergut aufzubringen. | Der nicht verwaltende Ehegatte muss bereits vor Beendigung mindestens 7500 Cent aus den belegten eigenen Mitteln bezahlen. · Der nicht aus eigenen Mitteln gedeckte Rest von 2500 Cent zum Gesamtgut ist erst nach Beendigung zu leisten. | 4 | 0 |
+| `FA-TEILZAHLUNG-AN-PRIVATGUT-VOR-ENDE` | Der nicht verwaltende Ehegatte schuldet 100 Euro zum eindeutig zugeordneten Sondergut der Verwalterin. 75 Euro stehen aus seinen eigenen Mitteln bereit. | Der nicht verwaltende Ehegatte muss bereits vor Beendigung mindestens 7500 Cent aus den belegten eigenen Mitteln bezahlen. · Der nicht gedeckte Rest von 2500 Cent zum Privatgut des anderen Ehegatten ist erst nach Beendigung zu leisten. | 4 | 0 |
+| `FA-TEILZAHLUNG-BEI-OFFENEM-SONDERGUT` | Aus dem Vorbehaltsgut stehen 50 Euro für die Tilgung bereit. Über das verfügbare Sondergut fehlen belastbare Angaben. | Der nicht verwaltende Ehegatte muss bereits vor Beendigung mindestens 5000 Cent aus den belegten eigenen Mitteln bezahlen. | 4 | 1 |
+| `FA-BEHAUPTETER-SONDERGUTSBETRAG-NICHT-VERFUEGBAR` | Der behauptete Sondergutsbetrag steht nicht für die Zahlung zur Verfügung. Ob weiteres Sondergut verfügbar ist, bleibt offen. | Der nicht verwaltende Ehegatte muss bereits vor Beendigung mindestens 5000 Cent aus den belegten eigenen Mitteln bezahlen. | 4 | 1 |
+| `FA-VOLLSTAENDIG-GEPRUEFTES-SONDERGUT-NULL` | Das Vorbehaltsgut trägt 50 Euro. Vollständig geprüftes verfügbares Sondergut ist mit null Euro festgestellt. | Der nicht verwaltende Ehegatte muss bereits vor Beendigung mindestens 5000 Cent aus den belegten eigenen Mitteln bezahlen. · Der nicht aus eigenen Mitteln gedeckte Rest von 5000 Cent zum Gesamtgut ist erst nach Beendigung zu leisten. | 4 | 0 |
+| `FA-VOLLE-ZAHLUNG-AUS-EIGENEN-MITTELN-VOR-ENDE` | Das eigene, für diese Tilgung verfügbare Vorbehaltsgut reicht für die gesamte Schuld vor Beendigung. | Der nicht verwaltende Ehegatte muss bereits vor Beendigung mindestens 10000 Cent aus den belegten eigenen Mitteln bezahlen. | 5 | 0 |
+| `FA-FRIST-NACH-BEENDIGUNG-ABGELAUFEN` | Die zugeordnete Gütergemeinschaft ist wirksam beendet. Der bereits bestimmte Anspruch der Verwalterin wird danach beurteilt. | Nach der wirksamen Beendigung ist die besondere güterrechtliche Zahlungsfrist für diese Forderung abgelaufen. | 5 | 0 |
+| `FA-BEENDIGUNG-AN-DERSELBEN-ZEITMARKE-OFFEN` | Für die Beendigung und den Bewertungszeitpunkt ist dieselbe Zeitmarke belegt. Ihre Reihenfolge bleibt offen. | — | 4 | 2 |
+| `FA-BEENDIGUNG-WIDERSPRICHT-AUSGEBLIEBENEM-EREIGNIS` | Das für die Beendigung angeführte Ereignis ist ausdrücklich ausgeblieben. Trotzdem behauptet die Akte aus diesem Ereignis den Eintritt der Beendigung. | — | 4 | 2 |
 
 ## Genehmigung, Vertragswiderruf und Geltendmachung von Gesamtgutsrechten (§§ 1427–1428 BGB)
 
@@ -15733,6 +15826,43 @@ Für 5743 der 8139 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `LP-PERSOENLICHE-VERHINDERUNG-UND-ANRECHNUNG` | Der Pächter kann aus einem persönlichen Grund nicht nutzen. Tatsächliche Ersparnis und anderweitiger Vorteil sind belegt. | Der persönlich bedingte Nutzungsausfall befreit den Pächter für sich genommen nicht von der Pacht. · Für den bezeichneten Zeitraum rechnet der Verpächter ersparte Aufwendungen und anderweitige Vorteile von insgesamt 3900 Cent an. | 0 | 0 |
 | `LP-UEBERLASSUNG-AN-DRITTEN` | Der Verpächter ist während der Überlassung an einen Dritten aktuell außerstande, dem Pächter die Nutzung zu gewähren. | Für die Dauer der konkret durch anderweitige Überlassung verursachten Unmöglichkeit der Gebrauchsgewährung ist die Pacht nicht zu entrichten. | 0 | 0 |
 
+## Vorzeitige und teilweise Beendigung der Landpacht nach § 595a BGB
+
+[Quellenzuordnung](../sources/packages/land-pacht-early-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtEarlyEndingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 595a | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Vorausgesetzt ist ein nach § 585 eingeordnetes Landpachtverhältnis. Die Rechtsgrundlage einer Kündigung mit gesetzlicher Frist ist ein gesondert ermittelter Befund. § 595a schafft keinen neuen Kündigungsgrund.
+- Befugnis zur gerichtlichen Anordnung, tatsächliche Anordnung und der Streit über ihren konkreten Inhalt sind getrennte Gegenstände. Zuständigkeit, Rechtskraft oder sonstige Wirksamkeit sind fallbezogene Rechtsprämissen.
+- Der konkrete Pachtbetrag für einen Teil folgt aus der belegten Anordnung. Eine allgemeine Preisformel oder ein Ersatzmaßstab werden nicht angenommen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 585 (Voraussetzungen des Landpachtverhältnisses und Effekte der konkret bestehenden Pacht.), § 593a (Fallbezogen zu prüfender möglicher Grund der außerordentlichen Kündigung mit gesetzlicher Frist.), § 594 (Verlängerung als möglicher in derselben Vertragsakte belegter Vorgang.), § 594a (Der konkret einschlägige gesetzliche Kündigungszeitpunkt und die Frist werden getrennt ermittelt.), § 594d (Besondere Kündigung im Todesfall als eigener gesetzlicher Weg.), § 595 (Gerichtliche Fortsetzung einschließlich der Beschränkung auf einen Teil des Vertragsgegenstands nach Absatz 6.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `land-pacht-early-ending-extension` | Die Partei hatte das ausdrücklich beurteilte außerordentliche Kündigungsrecht mit gesetzlicher Frist schon vor der Verlängerung. | Das vorhandene außerordentliche Kündigungsrecht mit gesetzlicher Frist steht der Pachtpartei trotz des erfassten Änderungsereignisses weiter zu. | 0 | 0 |
+| `land-pacht-early-ending-change` | Der bestehende Landpachtvertrag wurde inhaltlich geändert. | Das vorhandene außerordentliche Kündigungsrecht mit gesetzlicher Frist steht der Pachtpartei trotz des erfassten Änderungsereignisses weiter zu. | 0 | 0 |
+| `land-pacht-early-ending-new` | Die Parteien schlossen ausdrücklich einen rechtlich selbstständigen neuen Pachtvertrag. | — | 1 | 0 |
+| `land-pacht-early-ending-time-open` | Kündigungsbefugnis und Änderung haben dieselbe Zeitmarke. Die Reihenfolge bleibt offen. | — | 0 | 1 |
+| `land-pacht-early-ending-early-ending` | Die Landpacht endete vor dem vereinbarten Termin. Der Pächter stellte den hinreichend bestimmten Abwicklungsantrag. Das Gericht erließ eine wirksame Anordnung. | Das zuständige Landwirtschaftsgericht kann auf den zugeordneten Antrag Anordnungen zur Abwicklung treffen. · Die Anordnung gilt zwischen den Vertragsparteien als Vertragsinhalt. Inhalt ist Abrechnung gezahlter Bodenverbesserungskosten. · Über den Streit zur konkret angeordneten Klausel entscheidet auf Antrag das Landwirtschaftsgericht. | 0 | 0 |
+| `land-pacht-early-ending-partial-ending` | Der Landpachtvertrag wurde nur im Nordteil wirksam beendet. Die Anordnung bezieht sich auf genau diese Teilfläche. | Das zuständige Landwirtschaftsgericht kann auf den zugeordneten Antrag Anordnungen zur Abwicklung treffen. · Die Anordnung gilt zwischen den Vertragsparteien als Vertragsinhalt. Inhalt ist Abrechnung gezahlter Bodenverbesserungskosten. · Über den Streit zur konkret angeordneten Klausel entscheidet auf Antrag das Landwirtschaftsgericht. | 0 | 0 |
+| `land-pacht-early-ending-inconsistent-overall-end` | Ein früheres Ende des gesamten Pachtvertrags ist belegt. Eine zweite Akte behauptet anschließend die getrennte Beendigung des Nordteils. | — | 0 | 3 |
+| `land-pacht-early-ending-filed-before-contract` | Der Antrag wird einer späteren Vertragspartei zugeschrieben. Zum Antragszeitpunkt war der Pachtvertrag noch nicht geschlossen. | — | 1 | 2 |
+| `land-pacht-early-ending-unrelated-applicant` | Eine fremde Person beantragt die Abwicklung. Eine entsprechende Anordnung ist nicht ergangen. | — | 1 | 2 |
+| `land-pacht-early-ending-before-order` | Das Gericht ist für die Abwicklung zuständig und der Antrag ist gestellt. Die konkrete Anordnung ist zeitlich noch nicht belegt. | Das zuständige Landwirtschaftsgericht kann auf den zugeordneten Antrag Anordnungen zur Abwicklung treffen. | 0 | 2 |
+| `land-pacht-early-ending-different-dispute` | Die Abwicklungsanordnung ist ergangen. Der neue Antrag betrifft eine andere Preisabrede. | Das zuständige Landwirtschaftsgericht kann auf den zugeordneten Antrag Anordnungen zur Abwicklung treffen. · Die Anordnung gilt zwischen den Vertragsparteien als Vertragsinhalt. Inhalt ist Abrechnung gezahlter Bodenverbesserungskosten. | 1 | 0 |
+| `land-pacht-early-ending-same-caption-wrong-order` | Eine andere gerichtliche Anordnung trägt dieselbe Klauselbezeichnung. Der Streit betrifft den ursprünglich bezeichneten Beschluss. | Das zuständige Landwirtschaftsgericht kann auf den zugeordneten Antrag Anordnungen zur Abwicklung treffen. · Die Anordnung gilt zwischen den Vertragsparteien als Vertragsinhalt. Inhalt ist Abrechnung gezahlter Bodenverbesserungskosten. | 1 | 0 |
+| `land-pacht-early-ending-unrecorded-order-id` | Der Antrag bezeichnet den streitigen Klauselinhalt. Die Zuordnung zum konkreten gerichtlichen Beschluss fehlt in der Akte. | Das zuständige Landwirtschaftsgericht kann auf den zugeordneten Antrag Anordnungen zur Abwicklung treffen. · Die Anordnung gilt zwischen den Vertragsparteien als Vertragsinhalt. Inhalt ist Abrechnung gezahlter Bodenverbesserungskosten. | 0 | 1 |
+| `land-pacht-early-ending-partial-rent` | Die Verlängerung ist auf die Teilfläche Süd B beschränkt. Das Gericht setzte für sie wirksam 485 Euro im Jahr fest. | Das Landwirtschaftsgericht kann die Pacht für den Verlängerungsteil bestimmen. Teil ist Teilfläche Süd B. · Die tatsächliche Anordnung gilt als vertragliche Jahrespacht von 48500 Cent für den fortgesetzten Teil. | 0 | 0 |
+| `land-pacht-early-ending-full-extension` | Die Parteien belegen eine Verlängerung für die gesamte Pachtsache. Eine Teilfestsetzung ist nicht belegt. | — | 2 | 0 |
+| `land-pacht-early-ending-amount-open` | Für die Fortsetzung des Südteils ist die gerichtliche Befugnis belegt. Die konkrete ausstehende Festsetzung ist offen. | Das Landwirtschaftsgericht kann die Pacht für den Verlängerungsteil bestimmen. Teil ist Teilfläche Süd B. | 0 | 1 |
+
 ## Verwendungen, Einrichtungen und Verjährung nach §§ 590b–591b BGB
 
 [Quellenzuordnung](../sources/packages/land-pacht-expenditures.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtExpenditures.lean)
@@ -18788,6 +18918,45 @@ Für 5743 der 8139 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `PFLEGSCHAFT-OBSTACLE-EXCLUDES-1783` | Bei Pflegschaft wegen Verhinderung ist § 1783 trotz geltend gemachter entsprechender Voraussetzungen gesperrt. | Die konkret geprüfte Benennungsregel greift bei dieser Pflegschaft wegen Verhinderung nicht ein. | 1 | 0 |
 | `PFLEGSCHAFT-PRE-APPOINTMENT-EXCEPTION` | Für die konkret anstehende Verhinderungspflegschaft ist die Prüfung einer Benennung nach § 1783 bereits im Auswahlstadium ausgeschlossen. | Die konkret geprüfte Benennungsregel greift bei dieser Pflegschaft wegen Verhinderung nicht ein. | 1 | 0 |
 | `PFLEGSCHAFT-SPECIAL-STATUTORY-BASIS-OPEN` | Es bleibt offen, ob eine gesetzliche Sonderregel die entsprechende Anwendung im betreffenden Umfang verdrängt. | — | 1 | 1 |
+
+## Gesetzliche Vermutung bei baulichen Veränderungen nach § 559d BGB
+
+[Quellenzuordnung](../sources/packages/modernisation-duty-presumptions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ModernisationDutyPresumptionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 559d | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die vier Ausgangstatbestände, die konkrete Darlegung und die verbleibende Pflichtverletzungsvermutung werden einzeln ausgegeben. Eine Vermutung ist von einem bewiesenen Schaden und von einem Leistungs- oder Schadensersatzanspruch zu unterscheiden.
+- Art. 229 § 49 Abs. 1 Satz 4 EGBGB begrenzt die Anwendung auf Verhalten nach Ende 2018. Bei über den Stichtag reichendem Verhalten ist die rechtliche zeitliche Zuordnung gesondert zu beurteilen.
+- Die Zwölfmonatsberechnung nutzt die Ereignis- und Monatsregeln. Ein anderer rechtlicher Kalenderbezug bleibt als Beurteilungspunkt offen. Die Eignung zur Belastung, ihre objektive Notwendigkeit und die Darlegung eines nachvollziehbaren objektiven Grundes sind fallbezogene Prämissen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 187 (Anknüpfung an einen Vorgang beim Beginn des Zwölfmonatszeitraums.), § 188 (Berechnung des Endes des Zwölfmonatszeitraums im geprüften Kalenderweg.), § 193 (Andere rechtlich wirksame Verschiebungsregeln können eine eigene Fristprüfung erfordern.), § 555b (Rechtlich und tatsächlich zuordnungsfähige bauliche Arbeiten als Gegenstand.), § 555c (Konkret zugestellte Ankündigung und die im Dokument angegebenen Beträge bzw. Tage.), § 559e (Bei der besonderen Heizungsmodernisierung wird Absatz 4 mit entsprechender Anwendung gesondert geprüft.), § 578 (Absatz 3 eröffnet für eine bezeichnete Anmietung die entsprechende Anwendung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 49 Abs. 1 Satz 4 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `modernisation-duty-presumptions-not-started` | Der Vermieter kündigte den Beginn für den 1. Mai 2027 an. Bis zum 1. Juni 2028 ist nach vollständiger Chronik kein Beginn erfolgt. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. · Für das bezeichnete Verhalten des Vermieters greift die Pflichtverletzungsvermutung. | 1 | 0 |
+| `modernisation-duty-presumptions-exactly-twelve-months` | Die gleichen Arbeiten begannen genau am letzten Tag vor Ablauf von zwölf Monaten. | — | 3 | 0 |
+| `modernisation-duty-presumptions-no-announced-date` | Die Ankündigung enthält ausdrücklich keine Angabe zum Beginn. Der tatsächliche Beginn liegt mehr als zwölf Monate nach Zugang. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. · Für das bezeichnete Verhalten des Vermieters greift die Pflichtverletzungsvermutung. | 1 | 0 |
+| `modernisation-duty-presumptions-announced-date-unknown` | Ob die Ankündigung einen Beginnstermin enthielt, ist offen. Die Akte belegt den späteren Beginn. | — | 1 | 2 |
+| `modernisation-duty-presumptions-not-a-promised-date` | In der Ankündigung steht ein Datum, das in der Fallakte gerade nicht als voraussichtlicher Arbeitsbeginn zugeordnet wurde. | — | 1 | 2 |
+| `modernisation-duty-presumptions-transitional-start` | Das Ausbleiben des Beginns erstreckt sich über den Jahreswechsel 2018 auf 2019. Für die Übergangsregel fehlt die Zuordnung des konkreten Verhaltens. | — | 1 | 2 |
+| `modernisation-duty-presumptions-transitional-pause` | Die Unterbrechung überschritt die Zwölfmonatsgrenze 2018 und dauerte 2019 noch an. Welches Verhalten rechtlich maßgeblich ist, bleibt offen. | — | 1 | 2 |
+| `modernisation-duty-presumptions-monthly-rent-doubles` | Die Ankündigung nennt eine Erhöhung um 600 Euro bei derzeit 600 Euro für dieselbe monatliche Miete. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. · Für das bezeichnete Verhalten des Vermieters greift die Pflichtverletzungsvermutung. | 1 | 0 |
+| `modernisation-duty-presumptions-monthly-rent-less-than-double` | Die Ankündigung nennt 599,99 Euro Erhöhung bei derzeit 600 Euro monatlicher Miete. | — | 3 | 0 |
+| `modernisation-duty-presumptions-suitability` | Die tatsächlich eingesetzte Bauweise ist nach den Feststellungen geeignet, den Mieter erheblich und objektiv unnötig zu belasten. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. · Für das bezeichnete Verhalten des Vermieters greift die Pflichtverletzungsvermutung. | 1 | 0 |
+| `modernisation-duty-presumptions-necessary-burden` | Die Beeinträchtigung ist erheblich. Ihre objektive Notwendigkeit ist belegt. | — | 3 | 0 |
+| `modernisation-duty-presumptions-older-conduct` | Die bauliche Durchführung ist für den 31. Dezember 2018 belegt. Der zeitliche Anknüpfungspunkt des Art. 229 § 49 EGBGB ist nicht erreicht. | — | 3 | 0 |
+| `modernisation-duty-presumptions-long-interruption` | Nach dem belegten Beginn ruhten dieselben Arbeiten länger als zwölf Monate. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. · Für das bezeichnete Verhalten des Vermieters greift die Pflichtverletzungsvermutung. | 1 | 0 |
+| `modernisation-duty-presumptions-exact-interruption` | Die Arbeiten ruhten bis zur genauen Zwölfmonatsgrenze. | — | 3 | 0 |
+| `modernisation-duty-presumptions-objective-reason` | Der Vermieter hat für die geprüfte Bauweise einen nach der Fallbeurteilung nachvollziehbaren objektiven Grund vorgebracht. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. · Der Vermieter hat für dieses Verhalten einen nachvollziehbaren objektiven Grund dargelegt. Die Vermutung ist verdrängt. | 1 | 0 |
+| `modernisation-duty-presumptions-other-phase-reason` | Eine Begründung des Vermieters liegt vor. Sie bezieht sich auf eine andere Phase desselben Vorhabens. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. | 0 | 2 |
+| `modernisation-duty-presumptions-information-incomplete` | Das lange Ruhen ist belegt, doch die Angaben zur Darlegung des Vermieters liegen noch nicht vollständig vor. | Der konkrete gesetzliche Ausgangstatbestand für die Pflichtverletzungsvermutung ist belegt. | 0 | 2 |
 
 ## Sonderkündigung und Vereinbarungen über Mietmaßnahmen (§§ 555e, 555f BGB)
 
