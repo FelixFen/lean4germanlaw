@@ -23,6 +23,27 @@ bash scripts/verify.sh --clean
 
 Der letzte Befehl erzeugt die Berichte zur BGB-Inventur und zur Fallauswertung, das Axiomprotokoll und den Fassungsvergleich neu. Für einen einzelnen Fall steht `lake exe legal-demo --case FALL-ID --json` zur Verfügung. Ein weiterer synthetischer Fall lässt sich als `LegalCase` in [Cases.lean](GermanLegalLean/Examples/Cases.lean) hinzufügen und über `allCases` in der Demo aufrufen. `LegalCase.assess` ist der Lean-Einstiegspunkt für andere Programme.
 
+## Steuerrecht ausführen
+
+| Paket | Formalisierter Ausschnitt | Beispiel |
+| --- | --- | --- |
+| EStG | § 1 Abs. 1 Satz 1 und § 2 Abs. 1 und 2 auszugsweise | Persönliche Steuerpflicht am Stichtag mit Wohnsitz oder gewöhnlichem Aufenthalt nach der AO. Für die sieben Einkunftsarten wird die gesetzliche Ermittlungsart ausgewiesen. |
+| AO | §§ 8 und 9 | Ein dienstlicher Aufenthalt von genau sechs Monaten und einer von sechs Monaten und einem Tag führen bei § 9 Satz 2 zu unterschiedlichen Ergebnissen. Die Privatausnahme des Satzes 3 lässt die Würdigung nach Satz 1 unberührt. |
+| UStG | § 1 Abs. 1 Nr. 1, § 2 Abs. 1 sowie § 3 Abs. 1 und Abs. 9 Satz 1 auszugsweise | Ein Einzelhändler verkauft einen betrieblichen Gegenstand oder sein privates Fahrrad. Die Zuordnung zum Unternehmen entscheidet im Grundfall über die Steuerbarkeit. |
+
+```bash
+lake exe tax-demo
+lake exe tax-demo --package estg
+lake exe tax-demo --package ao
+lake exe tax-demo --package ustg
+lake exe tax-demo --json
+python3 scripts/verify_tax.py
+```
+
+Jeder Befund enthält die Voraussetzungen und die Quellenkennungen für sein Ergebnis. Steuerbeträge, Steuerbefreiungen und die zeitliche Anwendbarkeit von Gesetzesänderungen auf historische Fälle liegen außerhalb dieses Ausschnitts. Bei der AO werden die kalendarische Dauer und die Einordnung kurzfristiger Unterbrechungen aus dem Sachverhalt übernommen.
+
+Die drei XML-Archive enthalten die vollständigen nichtamtlichen Konsolidierungen von Gesetze im Internet vom Abruf am 10. Dezember 2026. Die Offline-Prüfung gleicht Archiv- und XML-Prüfsummen, Fundstellen, Paketläufe und Lean-Beweise ab. `python3 scripts/verify_tax.py --inventory` gibt jeden XML-Datensatz mit den jeweils modellierten Aussagen als JSON aus. [Fallbericht](reports/steuerrecht.md) · [Inventar](reports/steuerrecht-inventar.json) · [Quellen und Fassungsstände](sources/tax/manifest.json)
+
 ## Gesamtes BGB durchlaufen
 
 `bash scripts/check_bgb.sh` extrahiert jeden XML-Normdatensatz aus der per SHA-256 gebundenen Fassung und übergibt die Daten mit `lake exe legal-demo --bgb` an Lean. Der Prüfer kontrolliert unter anderem eindeutige Dokument- und Paragraphenschlüssel, die Buchfolge sowie die Vertretung aller Stammnummern von § 1 bis § 2385 durch Einzelparagraphen oder Sammelmarkierungen. Die Ausgabe enthält Fundstellen, Wortkörper und Fußnoten sowie den Modellierungsstand pro Eintrag. [BGB-Inventur](reports/bgb-inventar.md) · [Vollständiges Inventar als JSON](reports/bgb-inventar.json)

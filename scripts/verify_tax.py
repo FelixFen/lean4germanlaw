@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Verify the three tax packages against the pinned source inventory and Lean."""
+
+import argparse
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from zipfile import BadZipFile
+
+from fetch_sources import ROOT
+from tax_sources import load_inventory
+from verify_packages import (FINDING_STATUS, LEAN_NAME, check_witnesses, known_sources,
+                             read_json, unique_object, verify_audit_names, write_audit)
+
+
+def lake(*args):
+    result = subprocess.run(["lake", *map(str, args)], cwd=ROOT, encoding="utf-8",
+                            stdout=subprocess.PIPE)
+    if result.returncode:
+        raise ValueError(f"lake {' '.join(map(str, args))} fehlgeschlagen.\n{result.stdout}")
+    return result.stdout
+
+
+def check_proofs(inventory):
+    modules = []
+    proofs = set()
+    for book in inventory:
+        module = "GermanLegalLean.Verification.Tax." + book["law"]
+        modules.append(module)
+        source = ROOT.joinpath(*module.split(".")).with_suffix(".lean").read_text(encoding="utf-8")
+        requested = re.findall(rf"^#print axioms ({LEAN_NAME})$", source, re.M)
+        missing = {claim["theorem"] for claim in book["claims"]} - set(requested)
+        if missing or len(requested) != len(set(requested)):
+            raise ValueError(f"{module}: fehlende oder doppelte Axiomabfragen: {sorted(missing)}")
+        proofs.update(requested)
+
+    lake("build", *modules)
+    with TemporaryDirectory(prefix="tax-audit-", dir=ROOT / ".lake") as temp:
+        audit = Path(temp) / "Audit.lean"
+        write_audit(modules, set(), proofs, proofs, audit)
+        result = verify_audit_names(set(), proofs, lake("env", "lean", audit))
+    return result["proofNames"]
+
+
+def check_cases(inventory, run):
+    editions = {book["law"].lower(): book["builddate"] for book in inventory}
+    packages = run["packages"]
+    if (run["schemaVersion"] != 1 or run["sourceBuilds"] != editions
+            or [p["id"] for p in packages] != list(editions)):
+        raise ValueError("Paketliste oder XML-Stände im Steuerlauf weichen vom Inventar ab.")
+    all_claims = {c["id"] for book in inventory for c in book["claims"]}
+    expected = read_json(ROOT / "sources/tax/case-expectations.json")
+    if set(expected) != set(editions):
+        raise ValueError("Die Fallerwartungen müssen alle registrierten Steuerpakete abdecken.")
+    for book, package in zip(inventory, packages):
+        used = set()
+        cases = expected[package["id"]]
+        if not cases or sorted(cases) != sorted(c["id"] for c in package["cases"]):
+            raise ValueError(f"Fehlende, zusätzliche oder doppelte Fälle in {package['id']}.")
+        for case in package["cases"]:
+            case_id = case["id"]
+            findings = case["findings"]
+            if (not case["description"] or not findings
+                    or sorted(cases[case_id]) != sorted(f["id"] for f in findings)):
+                raise ValueError(f"Unvollständiger Fall oder abweichende Befundliste in {case_id}.")
+            check_witnesses(case["premises"], all_claims, case_id)
+            for f in findings:
+                context = f"{case_id} / {f['id']}"
+                status = f["status"]
+                if not f["subject"].strip() or not f["outcome"].strip() or "eventAt" not in f:
+                    raise ValueError(f"Gegenstand, Rechtsfolge oder Zeitangabe fehlt in {context}.")
+                if status not in FINDING_STATUS or status != cases[case_id][f["id"]]:
+                    raise ValueError(f"{context}: erwartet {cases[case_id][f['id']]}, erhalten {status}.")
+                sources = known_sources(f["sources"], all_claims, context)
+                if not sources or (status == "open") != (f["remainingCondition"] is not None):
+                    raise ValueError(f"Quellen oder Restbedingung in {context} unvollständig.")
+                used.update(sources)
+                for kind, field in (("supported", "witness"), ("refuted", "refutedBy"), ("open", "gaps")):
+                    check_witnesses(f[field], sources, context)
+                    if kind == status and not f[field]:
+                        raise ValueError(f"Begründung ({field}) fehlt in {context}.")
+        missing = {c["id"] for c in book["claims"]} - used
+        if missing:
+            raise ValueError(f"Quellen ohne Befund im eigenen Paket: {sorted(missing)}")
+
+
+def markdown(inventory, packages, proofs):
+    lines = ["# Steuerrecht in Lean", "",
+             "| Gesetz | XML-Build | XML-Einträge | Modellierte Vorschriften (jeweils auszugsweise) | Fälle |",
+             "| --- | --- | ---: | --- | ---: |"]
+    for book, package in zip(inventory, packages):
+        paragraphs = ", ".join(dict.fromkeys(c["paragraph"] for c in book["claims"]))
+        lines.append(f"| {book['law']} | {book['builddate']} | {len(book['records'])} | "
+                     f"{paragraphs} | {len(package['cases'])} |")
+    lines += ["", f"Lean hat {len(proofs)} benannte Beweise auf ihren Typ und ihre transitiven "
+              "Axiomabhängigkeiten geprüft. Das Inventar zählt auch Gliederungen, Sammelmarkierungen und Anlagen.",
+              "", "[Quellenmanifest](../sources/tax/manifest.json) · "
+              "[Vollständiges Inventar](steuerrecht-inventar.json) · "
+              "[Erwartete Befunde je Fall](../sources/tax/case-expectations.json)", ""]
+    for book, package in zip(inventory, packages):
+        lines += [f"## {book['law']}", "",
+                  f"[Geprüfte Wortlautausschnitte und Beweise](../sources/tax/{package['id']}.json)", "",
+                  "| Fall | Sachverhalt | Gestützt | Widerlegt | Offen |", "| --- | --- | ---: | ---: | ---: |"]
+        for case in package["cases"]:
+            count = Counter(f["status"] for f in case["findings"])
+            lines.append(f"| `{case['id']}` | {case['description']} | "
+                         f"{count['supported']} | {count['refuted']} | {count['open']} |")
+        lines.append("")
+    return "\n".join(lines)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--inventory", action="store_true", help="Geprüftes XML-Inventar als JSON ausgeben")
+    mode.add_argument("--report", type=Path, help="Bericht nach erfolgreicher Prüfung schreiben")
+    args = parser.parse_args()
+    inventory = load_inventory()
+    if args.inventory:
+        payload = json.dumps(inventory, ensure_ascii=False, indent=2) + "\n"
+        sys.stdout.buffer.write(payload.encode("utf-8"))
+        return
+    proofs = check_proofs(inventory)
+    run = json.loads(lake("exe", "tax-demo", "--json"), object_pairs_hook=unique_object)
+    check_cases(inventory, run)
+    if args.report:
+        with args.report.open("w", encoding="utf-8", newline="\n") as out:
+            out.write(markdown(inventory, run["packages"], proofs))
+    print(f"{len(inventory)} Steuergesetze, {sum(len(b['records']) for b in inventory)} XML-Einträge, "
+          f"{sum(len(p['cases']) for p in run['packages'])} Fälle, {len(proofs)} geprüfte Beweise.")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, KeyError, BadZipFile) as error:
+        sys.exit(str(error))
