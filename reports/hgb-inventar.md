@@ -35,4 +35,4 @@ Geprüfter Normenstand `hgb-gii-xml-20261204-215503` mit 814 XML-Datensätzen un
 | `050050` | Schiffsgläubiger | 9 | 0 | 0 | 9 |
 | `050060` | Verjährung | 6 | 0 | 0 | 6 |
 | `050070` | Allgemeine Haftungsbeschränkung | 7 | 0 | 0 | 7 |
-| `050080` | Verfahrensvorschriften | 2 | 0 | 0 | 2 |
+| `050080` | Verfahrensvorschriften | 2 | 2 | 0 | 0 |

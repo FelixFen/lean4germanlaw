@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+221 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1072 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 221 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 221 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 850 Beweisterme und 1809 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4271 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1072 der 1072 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 2 | 142 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -6760,6 +6760,36 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-lost-bearer-instruments-bearer-on-demand` | Das unverzinsliche Inhaberpapier ist auf Sicht zahlbar. | Das unverzinsliche, auf Sicht zahlbare Inhaberpapier ist ausgenommen | 6 | 0 |
 | `hgb-lost-bearer-instruments-banknote` | Der Erwerb betrifft eine verlorene Banknote. | Banknoten sind ausgenommen | 6 | 0 |
 | `hgb-lost-bearer-instruments-instrument-kind-open` | Die rechtliche Art des konkret bezeichneten Papiers bleibt offen. | — | 2 | 5 |
+
+## Verfahrensvorschriften im Seehandel nach §§ 618–619 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/maritime-procedure.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/MaritimeProcedure.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 618 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 619 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden die Voraussetzungen der einstweiligen Verfügung des Bergers auf eine Abschlagszahlung nach § 618 (Antrag des Bergers, Zuständigkeit des Hauptsachegerichts, Anspruch auf Bergelohn oder Sondervergütung, billiger Betrag, Regelung der Bedingungen) und die Zulässigkeit der Zustellung von Duldungsklage und Arrestentscheidung an den Kapitän beziehungsweise bei Binnenschiffen an den Schiffer nach § 619. Die Billigkeit des Betrags, die Eigenschaft als Berger nach § 574 Absatz 1 und als Schiffsgläubiger, die örtliche und sachliche Zuständigkeit und der Bezug des Verfahrens zum Schiff werden als Belege eingegeben und nicht hergeleitet. Die Verfügungsgründe der §§ 935, 940 ZPO werden nach § 618 Satz 2 nicht verlangt. Ermessen des Gerichts, Glaubhaftmachung, Vollziehung und die Wirksamkeit der Zustellung im Übrigen werden nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-maritime-procedure-salvor-interim-payment` | Der Berger beantragt beim Gericht der Hauptsache einen billigen Abschlag auf den Bergelohn samt Zahlungsbedingungen. | Das Gericht der Hauptsache kann auf Antrag des Bergers eine einstweilige Verfügung erlassen · Der Schuldner kann zu einer Abschlagszahlung in billiger Höhe verpflichtet werden · Die Verfügung kann die Bedingungen der Leistung regeln · Die Verfügung kann ergehen, auch wenn die Verfügungsgründe der §§ 935, 940 ZPO fehlen | 0 | 0 |
+| `hgb-maritime-procedure-special-compensation` | Der Berger verlangt einen Abschlag auf die Sondervergütung. | Das Gericht der Hauptsache kann auf Antrag des Bergers eine einstweilige Verfügung erlassen · Der Schuldner kann zu einer Abschlagszahlung in billiger Höhe verpflichtet werden · Die Verfügung kann die Bedingungen der Leistung regeln · Die Verfügung kann ergehen, auch wenn die Verfügungsgründe der §§ 935, 940 ZPO fehlen | 0 | 0 |
+| `hgb-maritime-procedure-no-zpo-grounds` | Verfügungsgründe nach §§ 935, 940 ZPO liegen nicht vor; die Verfügung ist dennoch möglich. | Das Gericht der Hauptsache kann auf Antrag des Bergers eine einstweilige Verfügung erlassen · Der Schuldner kann zu einer Abschlagszahlung in billiger Höhe verpflichtet werden · Die Verfügung kann die Bedingungen der Leistung regeln · Die Verfügung kann ergehen, auch wenn die Verfügungsgründe der §§ 935, 940 ZPO fehlen | 0 | 0 |
+| `hgb-maritime-procedure-other-claim` | Der Antrag betrifft einen anderen Anspruch als Bergelohn oder Sondervergütung. | Das Gericht der Hauptsache kann auf Antrag des Bergers eine einstweilige Verfügung erlassen | 3 | 0 |
+| `hgb-maritime-procedure-no-salvor-application` | Der Antrag stammt nicht von einem Berger im Sinne des § 574 Absatz 1. | — | 4 | 0 |
+| `hgb-maritime-procedure-wrong-court` | Das angerufene Gericht ist für die Hauptsache nicht zuständig. | — | 4 | 0 |
+| `hgb-maritime-procedure-amount-open` | Ob der verlangte Abschlag billig und gerecht ist, ist offen. | Das Gericht der Hauptsache kann auf Antrag des Bergers eine einstweilige Verfügung erlassen · Die Verfügung kann die Bedingungen der Leistung regeln | 0 | 2 |
+| `hgb-maritime-procedure-action-on-master` | Die Duldungsklage eines Schiffsgläubigers wird dem Kapitän des Seeschiffs zugestellt. | Die Klage des Schiffsgläubigers kann dem Kapitän zugestellt werden · Die Zustellung an den Kapitän, bei Binnenschiffen an den Schiffer, ist zulässig | 1 | 0 |
+| `hgb-maritime-procedure-arrest-order-on-master` | Ein Arrestbeschluss in das Schiff wird dem Kapitän zugestellt. | Das Urteil oder der Beschluss im Arrestverfahren kann dem Kapitän zugestellt werden · Die Zustellung an den Kapitän, bei Binnenschiffen an den Schiffer, ist zulässig | 1 | 0 |
+| `hgb-maritime-procedure-inland-skipper` | Die Klage betrifft ein Binnenschiff und wird dem Schiffer zugestellt. | Die Klage des Schiffsgläubigers kann dem Kapitän zugestellt werden · Die Zustellung an den Kapitän, bei Binnenschiffen an den Schiffer, ist zulässig | 1 | 0 |
+| `hgb-maritime-procedure-skipper-on-sea-ship` | Zugestellt wird einem Schiffer, obwohl ein Seeschiff betroffen ist. | Die Klage des Schiffsgläubigers kann dem Kapitän zugestellt werden | 2 | 0 |
+| `hgb-maritime-procedure-not-a-ship-creditor` | Der Kläger ist kein Schiffsgläubiger. | — | 3 | 0 |
+| `hgb-maritime-procedure-owner-addressee` | Zugestellt wird dem Eigentümer statt dem Kapitän. | Die Klage des Schiffsgläubigers kann dem Kapitän zugestellt werden | 2 | 0 |
+| `hgb-maritime-procedure-other-ship-open` | Ob das Verfahren das Schiff betrifft, auf dem zugestellt wird, ist offen. | — | 1 | 2 |
 
 ## Arbeitsverhältnisse bei nichtkaufmännischen Diensten nach § 83 HGB
 
