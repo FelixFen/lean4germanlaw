@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "id": "testament-delivery",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentDelivery",
+  "sections": [
+    {
+      "paragraph": "2259",
+      "xmlDocumentId": "BJNR001950896BJNE220302377",
+      "sha256": "4931a2a5b5c72f6376e5f0a0dc7f9b4abfbd4a5555c9a17cbc663fb8f8705c98",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death",
+          "excerpt": "Wer ein Testament, das nicht in besondere amtliche Verwahrung gebracht ist, im Besitz hat, ist verpflichtet, es unverzüglich, nachdem er von dem Tode des Erblassers Kenntnis erlangt hat, an das Nachlassgericht abzuliefern.",
+          "status": "modeled",
+          "premises": [
+            "Besitz der konkreten nicht besonders amtlich verwahrten Urkunde, Tod und positive Kenntnis des Besitzers betreffen denselben Erblasser. Das Nachlassgericht ist geprüft. Tatsächlicher Eingang und Unverzüglichkeit der Ablieferung sind getrennt zu beurteilen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentDelivery.Dossier.deliveryScope",
+            "GermanLegalLean.BGB.TestamentDelivery.DeathReport.bound",
+            "GermanLegalLean.BGB.TestamentDelivery.HoldingAtDeathNotice.start",
+            "GermanLegalLean.BGB.TestamentDelivery.HoldingAtDeathNotice.duty",
+            "GermanLegalLean.BGB.TestamentDelivery.DeliveredOriginal.received",
+            "GermanLegalLean.BGB.TestamentDelivery.HoldingAtDeathNotice.promptCompliance",
+            "GermanLegalLean.BGB.TestamentDelivery.HoldingAtDeathNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentDelivery.Examples.knowledge_custody_and_prompt_fulfilment_are_independently_relevant",
+            "GermanLegalLean.Independent.TestamentRevocationAndDelivery.delivery_duty_waits_for_both_possession_and_knowledge_and_receipt_is_a_separate_event"
+          ],
+          "caseIds": [
+            "TD-POSSESSOR-PROMPT",
+            "TD-POSSESSOR-AFTER-KNOWLEDGE",
+            "TD-POSSESSOR-NOT-INFORMED",
+            "TD-POSSESSOR-OFFICIAL-STORAGE",
+            "TD-POSSESSOR-DELAY",
+            "TD-POSSESSOR-TIMELINESS-OPEN"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2259.2.1.noncourt-authority-delivers-officially-stored-will-after-death",
+          "excerpt": "Befindet sich ein Testament bei einer anderen Behörde als einem Gericht in amtlicher Verwahrung, so ist es nach dem Tode des Erblassers an das Nachlassgericht abzuliefern.",
+          "status": "modeled",
+          "premises": [
+            "Amtliche Verwahrung bei einer als Nichtgericht eingeordneten Behörde und Tod des Erblassers sind belegt. Tatsächliche Erfüllung bezieht sich auf genau diese Urkunde und den richtigen Empfänger."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentDelivery.OfficialStorage.nonCourt",
+            "GermanLegalLean.BGB.TestamentDelivery.OfficialStorage.duty",
+            "GermanLegalLean.BGB.TestamentDelivery.DeliveredOriginal.received",
+            "GermanLegalLean.BGB.TestamentDelivery.OfficialStorage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentDelivery.Examples.an_agency_duty_does_not_require_court_knowledge_but_the_court_has_own_duty",
+            "GermanLegalLean.Independent.TestamentRevocationAndDelivery.a_non_court_custodian_duty_and_the_courts_knowledge_related_action_are_separate",
+            "GermanLegalLean.Independent.TestamentRevocationAndDelivery.the_same_registered_institution_cannot_be_both_a_noncourt_custodian_and_the_probate_court"
+          ],
+          "caseIds": [
+            "TD-PUBLIC-AGENCY-DUTY",
+            "TD-PUBLIC-AGENCY-COURT",
+            "TD-COURT-CUSTODY",
+            "TD-PUBLIC-AGENCY-SAME-AS-COURT"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2259.2.2.probate-court-arranges-delivery-after-learning-of-the-will",
+          "excerpt": "Das Nachlassgericht hat, wenn es von dem Testament Kenntnis erlangt, die Ablieferung zu veranlassen.",
+          "status": "modeled",
+          "premises": [
+            "Die Kenntnis des zuständigen Gerichts bezieht sich auf das konkret amtlich verwahrte Testament. Eine Handlung, die dessen Ablieferung bei der betroffenen Behörde veranlasst, wird unabhängig von der späteren Erfüllung belegt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentDelivery.OfficialStorage.duty",
+            "GermanLegalLean.BGB.TestamentDelivery.CourtKnowledge.mustArrange",
+            "GermanLegalLean.BGB.TestamentDelivery.Arrangement.arranged",
+            "GermanLegalLean.BGB.TestamentDelivery.OfficialStorage.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentDelivery.Examples.an_agency_duty_does_not_require_court_knowledge_but_the_court_has_own_duty",
+            "GermanLegalLean.Independent.TestamentRevocationAndDelivery.a_non_court_custodian_duty_and_the_courts_knowledge_related_action_are_separate",
+            "GermanLegalLean.Independent.TestamentRevocationAndDelivery.the_same_registered_institution_cannot_be_both_a_noncourt_custodian_and_the_probate_court"
+          ],
+          "caseIds": [
+            "TD-PUBLIC-AGENCY-DUTY",
+            "TD-PUBLIC-AGENCY-COURT",
+            "TD-COURT-CUSTODY",
+            "TD-PUBLIC-AGENCY-SAME-AS-COURT",
+            "TD-COURT-INITIATIVE-WRONG-INSTITUTION"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2263",
+      "xmlDocumentId": "BJNR001950896BJNE220702377",
+      "sha256": "adcb4d46682c503c2faa40e2e356115a09175049219f9c94443244a2b1868c72",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2263.1.nullity-of-instruction-barring-prompt-opening-after-death",
+          "excerpt": "Eine Anordnung des Erblassers, durch die er verbietet, das Testament alsbald nach seinem Tode zu eröffnen, ist nichtig.",
+          "status": "modeled",
+          "premises": [
+            "Eine konkrete Anordnung des Erblassers zu seinem Testament hat entsprechend ihrem festgestellten Umfang gerade die Wirkung, alsbaldige Eröffnung zu untersagen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentDelivery.Dossier.documentBound",
+            "GermanLegalLean.BGB.TestamentDelivery.OpeningInstruction.prohibits",
+            "GermanLegalLean.BGB.TestamentDelivery.OpeningRestriction.void",
+            "GermanLegalLean.BGB.TestamentDelivery.OpeningRestriction.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentDelivery.Examples.it_is_the_specific_prohibition_of_prompt_opening_that_is_void",
+            "GermanLegalLean.Independent.TestamentRevocationAndDelivery.only_the_assigned_prohibition_of_prompt_opening_is_pruned"
+          ],
+          "caseIds": [
+            "TD-OPENING-BANNED",
+            "TD-OPENING-REGULATED",
+            "TD-OPENING-WISH-OPEN"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die Ablieferungspflicht gegenüber dem zuständigen Nachlassgericht und ihre Befolgung sind eigenständig prüfbar. Nachgewiesener Besitz und durch das Nachlassgericht bereits veranlasste Ablieferung werden dem genauen Vorgang und der Urkunde zugeordnet.",
+    "Eine starre Zeitgrenze für unverzüglich oder alsbald wird nicht angenommen. Die rechtliche Einordnung einer konkreten Verzögerung oder begrenzten Eröffnungsanordnung bleibt ein ausdrücklich bezeichneter Beurteilungsbefund. Ein über jede Zeitgrenze hinaus erteiltes Eröffnungsverbot erfasst sicher auch die alsbaldige Eröffnung.",
+    "Zuständigkeit, Charakter und Ablieferungsnachweis der beteiligten Stellen bleiben typisierte Rechts- und Tatsachenbefunde. Das Eröffnungsverfahren nach FamFG, besondere Registerpflichten und Auswirkungen auf andere Anordnungen desselben Testaments werden gesondert geprüft.",
+    "§§ 2260–2262 und § 2264 sind in der gepinnten Fassung weggefallen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "Abs. 1 zum maßgeblichen Todesfall",
+          "usedBy": [
+            "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death",
+            "bgb.2259.2.1.noncourt-authority-delivers-officially-stored-will-after-death",
+            "bgb.2259.2.2.probate-court-arranges-delivery-after-learning-of-the-will"
+          ]
+        },
+        {
+          "paragraph": "2248",
+          "xmlDocumentId": "BJNR001950896BJNE219004140",
+          "sha256": "f4a23e56cbe96746c69c66d8c1129a77001d0aa61f6cc2f74b28e4c333c68aa7",
+          "pinpoint": "Besondere amtliche Verwahrung",
+          "usedBy": [
+            "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death"
+          ]
+        },
+        {
+          "paragraph": "2256",
+          "xmlDocumentId": "BJNR001950896BJNE219802377",
+          "sha256": "08164b1e8936597c69ce11a477b642c8544af916048e4b10fa8bac6c44043a38",
+          "pinpoint": "Rückgabe und Verwahrung im Verhältnis zur Ablieferung",
+          "usedBy": [
+            "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Aktueller konsolidierter Lesestand der bezeichneten prozessualen Anschlussvorschriften. Frühere Einzelfassungen sind nicht allgemein geprüft.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR258700008BJNE034901311",
+          "sha256": "79007636e0980402700b41a4d5b65120e1eedfafdf88004aef20793330c6645b",
+          "pinpoint": "Abs. 1–3 zur örtlichen Zuständigkeit des Nachlassgerichts",
+          "usedBy": [
+            "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death",
+            "bgb.2259.2.1.noncourt-authority-delivers-officially-stored-will-after-death",
+            "bgb.2259.2.2.probate-court-arranges-delivery-after-learning-of-the-will"
+          ]
+        },
+        {
+          "paragraph": "344",
+          "xmlDocumentId": "BJNR258700008BJNE035003131",
+          "sha256": "21956e75df002cba3ad8ce26b34507aea2a75867069f9fd96d01174b6e63eef2",
+          "pinpoint": "Abs. 1 und 6 zu besonderer amtlicher Verwahrung und Eröffnung",
+          "usedBy": [
+            "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death",
+            "bgb.2259.2.1.noncourt-authority-delivers-officially-stored-will-after-death",
+            "bgb.2259.2.2.probate-court-arranges-delivery-after-learning-of-the-will"
+          ]
+        },
+        {
+          "paragraph": "346",
+          "xmlDocumentId": "BJNR258700008BJNE035200000",
+          "sha256": "35de100704bb2c2827e7d02195716be1957a2568c3073b87433f47b458e978d1",
+          "pinpoint": "Abs. 1–3 zum Verfahren bei besonderer amtlicher Verwahrung",
+          "usedBy": [
+            "bgb.2259.1.1.possessor-outside-special-official-custody-delivers-promptly-after-learning-of-death"
+          ]
+        },
+        {
+          "paragraph": "348",
+          "xmlDocumentId": "BJNR258700008BJNE035400000",
+          "sha256": "12e31f91cb3d1b82b66b0275d7cce4748a2c3b0a5623b876d78c1fa79f22fd1e",
+          "pinpoint": "Abs. 1 zum Zeitpunkt des Eröffnungsverfahrens",
+          "usedBy": [
+            "bgb.2263.1.nullity-of-instruction-barring-prompt-opening-after-death"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentTestamentRevocationSequenceAndDelivery"
+  ]
+}

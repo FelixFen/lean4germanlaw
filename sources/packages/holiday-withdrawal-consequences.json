@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "id": "holiday-withdrawal-consequences",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.HolidayWithdrawalConsequenceCases",
+  "limits": [
+    "Die Prüfung behandelt konkrete Kosten, Leistungen oder einen bestimmten Wertverlust nach wirksamem Widerruf im bezeichneten Feriengeschäft. Für verknüpfte Verträge folgt die mögliche Erstreckung aus der gesonderten Beurteilung nach § 360.",
+    "Die Fallakte weist den wirksamen Widerruf anhand von Vertrag, Erklärung, Frist und Zugang aus oder führt ihn als auf genau dieses Geschäft bezogene externe Feststellung. Andere Ersatzansprüche und die sonstige Vertragswirksamkeit bleiben eigene Fragen.",
+    "Bestimmungsgemäße Nutzung, Ursächlichkeit und bezifferter Wertanteil sind getrennt belegte Fallmerkmale. Die Lean-Berechnung prüft unter diesen Prämissen die Größenbeziehung zum Gesamtwertverlust.",
+    "Der konkrete Rechtsstand wird bei der Vertragszuordnung geprüft. Die synthetischen Datumsbeispiele verwenden die im Paket gepinnte Fassung."
+  ],
+  "sections": [
+    {
+      "paragraph": "357c",
+      "xmlDocumentId": "BJNR001950896BJNE273801360",
+      "sha256": "4f7dd2e0a73af9401f533c212299ccfa6986a8389f4455af84874a39f765091c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verbraucher hat im Falle des Widerrufs keine Kosten zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Review.scope",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Expense.checked",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Expense.consumerExempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.exercise_and_cost_allocation_are_separate_from_proof_of_payment",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.the_scoped_withdrawal_releases_unpaid_costs_and_refunds_solely_a_paid_eligible_expense"
+          ],
+          "caseIds": [
+            "holiday-withdrawal-consequences-proved-withdrawal",
+            "holiday-withdrawal-consequences-unpaid-cost",
+            "holiday-withdrawal-consequences-unknown-amount",
+            "holiday-withdrawal-consequences-unrelated",
+            "holiday-withdrawal-consequences-effective-withdrawal-open"
+          ],
+          "premises": [
+            "Die Kostenposition betrifft das wirksam widerrufene Feriengeschäft. Ob sie bereits bezahlt wurde, ist für die Kostentragung gesondert."
+          ]
+        },
+        {
+          "id": "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kosten des Vertrags, seiner Durchführung und seiner Rückabwicklung hat der Unternehmer dem Verbraucher zu erstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Expense.checked",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Expense.refundable",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Expense.refundAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.exercise_and_cost_allocation_are_separate_from_proof_of_payment",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.paid_costs_for_each_stage_are_reimbursed_and_the_amount_is_separately_provable",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.the_scoped_withdrawal_releases_unpaid_costs_and_refunds_solely_a_paid_eligible_expense",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.a_bound_exercise_and_the_character_of_payment_are_necessary_separately"
+          ],
+          "caseIds": [
+            "holiday-withdrawal-consequences-proved-withdrawal",
+            "holiday-withdrawal-consequences-unpaid-cost",
+            "holiday-withdrawal-consequences-unknown-amount",
+            "holiday-withdrawal-consequences-unwinding-cost",
+            "holiday-withdrawal-consequences-unrelated"
+          ],
+          "premises": [
+            "Die Zahlung des Verbrauchers ist der bezeichneten Kostenposition dieses Geschäfts zugeordnet. Die konkret belegte Höhe wird getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine Vergütung für geleistete Dienste sowie für die Überlassung von Wohngebäuden zur Nutzung ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Review.scope",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.Remuneration.excluded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.no_remuneration_for_lodging_and_services_but_attributable_damage_remains_distinct",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.a_bound_exercise_and_the_character_of_payment_are_necessary_separately",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.only_the_causally_proved_part_of_loss_of_the_covered_accommodation_is_compensable"
+          ],
+          "caseIds": [
+            "holiday-withdrawal-consequences-proved-withdrawal",
+            "holiday-withdrawal-consequences-unwinding-cost",
+            "holiday-withdrawal-consequences-unrelated",
+            "holiday-withdrawal-consequences-effective-withdrawal-open"
+          ],
+          "premises": [
+            "Die bezifferte oder verlangte Vergütung bezieht sich auf eine nachweislich erbrachte Leistung im widerrufenen Vertrag."
+          ]
+        },
+        {
+          "id": "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verbraucher hat für einen Wertverlust der Unterkunft im Sinne des § 481 nur Wertersatz zu leisten, soweit der Wertverlust auf einer nicht bestimmungsgemäßen Nutzung der Unterkunft beruht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.LodgingLoss.compensable",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequences.LodgingLoss.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.no_remuneration_for_lodging_and_services_but_attributable_damage_remains_distinct",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.the_amount_and_the_exact_lodging_cannot_be_substituted",
+            "GermanLegalLean.BGB.HolidayWithdrawalConsequenceCases.conflicting_pool_or_receipt_entries_and_foreign_use_do_not_support_compensation",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.only_the_causally_proved_part_of_loss_of_the_covered_accommodation_is_compensable",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.the_choice_pool_cannot_mask_an_incompatible_identity_of_the_used_accommodation",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.known_dispatch_or_actual_access_cannot_share_an_event_key_with_a_different_use",
+            "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences.absence_of_attribution_to_the_consumer_remains_distinct_from_proven_improper_use"
+          ],
+          "caseIds": [
+            "holiday-withdrawal-consequences-proved-withdrawal",
+            "holiday-withdrawal-consequences-usage-permitted",
+            "holiday-withdrawal-consequences-causation-open",
+            "holiday-withdrawal-consequences-other-object",
+            "holiday-withdrawal-consequences-scope-disputed",
+            "holiday-withdrawal-consequences-amount-too-large",
+            "holiday-withdrawal-consequences-ambiguous-event",
+            "holiday-withdrawal-consequences-ambiguous-receipt",
+            "holiday-withdrawal-consequences-double-listed-object",
+            "holiday-withdrawal-consequences-foreign-use",
+            "holiday-withdrawal-consequences-use-attribution-open"
+          ],
+          "premises": [
+            "Eignung und eindeutige Identität der Unterkunft sind belegt. Zurechnung zum Verbraucher, Zweckwidrigkeit, Kausalität und Umfang des Wertverlusts sind individuelle Fallfeststellungen. Der geprüfte Betrag ist höchstens der festgestellte Gesamtwertverlust."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Geprüfter Widerrufspfad zum konsolidierten Pin ab dem maßgeblich attestierten Vertragskalendertag nach Art. 229 § 32 Absatz 1. Das anwendbare Online-Regime, andere aktuelle oder historische Änderungen und Normen des internationalen Privatrechts sind fallbezogen zu belegen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Textform der auf das konkrete Feriengeschäft bezogenen Widerrufserklärung.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang der in der Fallakte bezeichneten Widerrufserklärung beim Unternehmer.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "355",
+          "xmlDocumentId": "BJNR001950896BJNE261805360",
+          "sha256": "cf79a669cd07a7fa4e7cc2cda7b2b0aa569cb7e99497d2274a0b2d21f09e6462",
+          "pinpoint": "Eigenständige Prüfung der wirksamen Ausübung als Voraussetzung der Kosten- und Wertfolgen.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "356c",
+          "xmlDocumentId": "BJNR001950896BJNE273601129",
+          "sha256": "9cd609129c27d6163ba064164521242fed767f1c9fd2b9adf9f66f71a6ee5746",
+          "pinpoint": "Form, Frist und Zugang im ausführbaren Anschlussfall des Ferienvertrags.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "360",
+          "xmlDocumentId": "BJNR001950896BJNE262305360",
+          "sha256": "8a4c7212570defc6c290cf1f5b99d47e10b0a4b29a6f68a6a0c7165b1a89737c",
+          "pinpoint": "Absatz 1 Satz 3 verweist für bestimmte zusammenhängende Verträge gesondert auf § 357c Absatz 1 Sätze 2 und 3.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation"
+          ]
+        },
+        {
+          "paragraph": "481",
+          "xmlDocumentId": "BJNR001950896BJNE047503140",
+          "sha256": "886d1f017e10a353a5e064053a2385310dbece3ed06dba71eba35f7dd545841b",
+          "pinpoint": "Unterkunftsbegriff einschließlich Gleichstellungen nach Absatz 3; konkrete Zuordnung zum Wohnrecht.",
+          "usedBy": [
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "481a",
+          "xmlDocumentId": "BJNR001950896BJNE270500140",
+          "sha256": "b054d265c5db58a2c9331fc63766fc88c550933ca8b6c867fe3854bcc2f94491",
+          "pinpoint": "Vertrag über ein langfristiges Urlaubsprodukt als möglicher Anwendungsgegenstand.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "481b",
+          "xmlDocumentId": "BJNR001950896BJNE270600140",
+          "sha256": "3a52e16b39ea27ac44a9c5e57387be4daca3379e5b6599b670e000757855ffa3",
+          "pinpoint": "Vertrag über Vermittlung oder Tauschsystem als möglicher Anwendungsgegenstand.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        },
+        {
+          "paragraph": "485",
+          "xmlDocumentId": "BJNR001950896BJNE047907360",
+          "sha256": "332b7a3484689eb18d451cdb490b8c7f00fa4f280ff7eff27d48f54290611fa9",
+          "pinpoint": "Gesetzliches Widerrufsrecht bei den vier Ferienvertragstypen.",
+          "usedBy": [
+            "bgb.357c.1.1.consumer-bears-no-withdrawal-costs",
+            "bgb.357c.1.2.refund-established-contract-performance-and-unwinding-costs",
+            "bgb.357c.1.3.no-remuneration-for-services-or-provided-accommodation",
+            "bgb.357c.2.compensate-attributed-value-loss-only-for-improper-use"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentHolidayWithdrawalConsequences"
+  ]
+}
