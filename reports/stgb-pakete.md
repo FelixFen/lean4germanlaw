@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-91 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 242 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 60 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 60 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+95 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 248 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 63 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 63 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 167 Beweisterme und 275 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 263 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 172 Beweisterme und 289 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 275 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 181 der 242 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 187 der 248 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 25 | 381 |
+| 2 · Besonderer Teil | 406 | 29 | 377 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -297,6 +297,38 @@ Für 181 der 242 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-216-mercy` | Tötung auf ausdrückliches und ernstliches Verlangen eines Schwerkranken. | Tötung auf Verlangen: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
 | `stgb-222-driver` | Eine Autofahrerin übersieht ein Kind; es stirbt. | Fahrlässige Tötung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
 | `stgb-212-no-intent` | Der Vorsatz ist nicht nachweisbar und Fahrlässigkeit ist nicht festgestellt. | — | 4 | 0 |
+
+## Beleidigung, üble Nachrede, Verleumdung und Strafantrag nach §§ 185, 186, 187, 194 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/insult.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Insult.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 185 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 186 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 187 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 194 | 3 | 3 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Missachtung, Tatsachenbehauptung, Eignung zur Herabwürdigung, Wahrheit, Wissen und Form der Begehung sind Eingaben; die Abgrenzung von Werturteil und Tatsache, Formalbeleidigung und Wahrnehmung berechtigter Interessen (§ 193) ist nicht modelliert.
+- Wer nach § 186 die Wahrheit beweisen muss, ist als Eingabe 'erweislich wahr' abgebildet; Beweisfragen und Beweislast im Verfahren sind nicht Teil des Pakets.
+- Von § 194 sind Absatz 1 Satz 1 und 2 und Absatz 3 Satz 1 modelliert; Antragsfrist, Antragsberechtigte, Widerspruchsrecht, Verunglimpfung Verstorbener (Absatz 2), Behördenanträge (Absatz 3 Satz 2, 3) und die Ermächtigung nach Absatz 4 sind nicht modelliert. §§ 188 und 192a, Konkurrenzen und Straffreierklärung (§ 199) sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-185-insult` | Ida Roth beschimpft ihre Nachbarin im Treppenhaus. | Beleidigung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-185-public` | Ida Roth beschimpft die Nachbarin auf dem Marktplatz vor vielen Leuten. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-185-physical` | Ida Roth ohrfeigt die Nachbarin, um sie zu demütigen. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-185-none` | Ida Roth äußert nur eine Meinung ohne Missachtung. | — | 6 | 0 |
+| `stgb-186-rumour` | Bert Fink erzählt, der Bäcker betrüge seine Kunden; beweisen kann er es nicht. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-186-proven-true` | Bert Fink erzählt, der Bäcker sei verurteilt worden; das Urteil liegt vor. | — | 6 | 0 |
+| `stgb-186-believed-true` | Bert Fink glaubt das Gerücht, es stellt sich als falsch heraus. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-187-lie` | Bert Fink erfindet die Betrugsgeschichte, obwohl er weiß, dass sie falsch ist. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Verleumdung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-187-credit` | Bert Fink behauptet wider besseres Wissen, der Betrieb sei zahlungsunfähig. | Verleumdung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-187-online` | Bert Fink verbreitet die Lüge in einem öffentlichen Netzwerk. | Üble Nachrede: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Verleumdung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-194-persecution` | Ein Beitrag im Netz beleidigt einen Verfolgten wegen seiner Verfolgung; kein Antrag nötig. | Beleidigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Ein Antrag ist nicht erforderlich | 4 | 0 |
+| `stgb-194-official` | Ida Roth beschimpft einen Polizisten im Dienst. | Beleidigung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt · Auch der Dienstvorgesetzte kann den Antrag stellen | 3 | 0 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
