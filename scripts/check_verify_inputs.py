@@ -32,6 +32,8 @@ def input_digests():
         for name in (
             "GermanLegalLean.lean",
             "Main.lean",
+            "TaxMain.lean",
+            "TaxCatalog.lean",
             "GermanLegalLean/Verification/Trust.lean",
             "GermanLegalLean/Verification/PackageCounterexamples.lean",
             "lakefile.toml",
@@ -40,6 +42,8 @@ def input_digests():
         )
     ]
     pending.extend(manifests)
+    pending.extend(path for path in Path("sources/tax").rglob("*") if path.is_file())
+    pending.extend(Path("GermanLegalLean/Verification/Tax").glob("*.lean"))
     pending.extend(path for path in Path("scripts").iterdir() if path.suffix in {".sh", ".py"} and path.is_file())
     for path in manifests:
         manifest = json.loads(path.read_text(encoding="utf-8"))

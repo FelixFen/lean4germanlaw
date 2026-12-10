@@ -85,7 +85,10 @@ python3 scripts/verify_packages.py verify "$scratch_dir/bgb-pakete-axiome.txt" \
   "$scratch_dir/packagerun.json" "$scratch_dir/bgb-pakete.json" "$scratch_dir/bgb-pakete.md" \
   --case-archive "$scratch_dir/bgb-pakete-faelle.json.gz"
 bash scripts/check_bgb.sh
+python3 scripts/verify_tax.py --inventory > "$scratch_dir/steuerrecht-inventar.json"
+python3 scripts/verify_tax.py --report "$scratch_dir/steuerrecht.md"
 python3 scripts/check_verify_inputs.py check "$snapshot"
 mv "$scratch_dir/axioms.txt" "$scratch_dir/demo.json" "$scratch_dir/demo.md" \
+  "$scratch_dir/steuerrecht-inventar.json" "$scratch_dir/steuerrecht.md" \
   "$scratch_dir/fassungsvergleich.json" "$scratch_dir/bgb-pakete-axiome.txt" \
   "$scratch_dir/bgb-pakete.json" "$scratch_dir/bgb-pakete.md" "$scratch_dir/bgb-pakete-faelle.json.gz" reports/

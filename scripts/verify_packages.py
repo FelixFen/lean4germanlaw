@@ -512,7 +512,10 @@ def prepare_audit_shards(packages, output):
 
 def verify_audit(packages, audit_path):
     rules, theorems = audit_names(packages)
-    audit = audit_path.read_text(encoding="utf-8")
+    return verify_audit_names(rules, theorems, audit_path.read_text(encoding="utf-8"))
+
+
+def verify_audit_names(rules, theorems, audit):
     rule_checks = re.findall(rf"^gllRule\s+@?({LEAN_NAME})\s+: Unit$", audit, re.M)
     proofs = re.findall(rf"^gllProof\s+@?({LEAN_NAME})\s+: Unit$", audit, re.M)
     axiom_lines = re.findall(

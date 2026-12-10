@@ -1,0 +1,265 @@
+[
+  {
+    "law": "estg",
+    "paragraph": "§ 4d",
+    "description": "Mit 26 Jahren gilt in der weiblichen Spalte der ersten Tabellenzeile der Faktor 17.",
+    "outcome": "Das Deckungskapital der lebenslänglich laufenden Leistung beträgt das 17-Fache des Jahresbetrags.",
+    "conditions": "Erreichtes Lebensalter des Leistungsempfängers in Jahren <= 26 && Der Leistungsempfänger ist nach der Tabelle weiblich",
+    "facts": {
+      "Erreichtes Lebensalter des Leistungsempfängers in Jahren": 26,
+      "Der Leistungsempfänger ist nach der Tabelle weiblich": true
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 4d",
+    "description": "Mit 27 Jahren ist die erste Tabellenzeile verlassen, auch wenn der Faktor der nächsten Zeile gleich ist.",
+    "outcome": "Das Deckungskapital der lebenslänglich laufenden Leistung beträgt das 17-Fache des Jahresbetrags.",
+    "conditions": "Erreichtes Lebensalter des Leistungsempfängers in Jahren <= 26 && Der Leistungsempfänger ist nach der Tabelle weiblich",
+    "facts": {
+      "Erreichtes Lebensalter des Leistungsempfängers in Jahren": 27,
+      "Der Leistungsempfänger ist nach der Tabelle weiblich": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 4d",
+    "description": "Die Altersangabe allein legt die Tabellenspalte nicht fest.",
+    "outcome": "Das Deckungskapital der lebenslänglich laufenden Leistung beträgt das 17-Fache des Jahresbetrags.",
+    "conditions": "Erreichtes Lebensalter des Leistungsempfängers in Jahren <= 26 && Der Leistungsempfänger ist nach der Tabelle weiblich",
+    "facts": {
+      "Erreichtes Lebensalter des Leistungsempfängers in Jahren": 26
+    },
+    "expected": [
+      "open"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "600 Quadratmeter sind genau 0,06 Hektar und überschreiten die Obergrenze noch nicht.",
+    "outcome": "Unterglasgemüse überschreitet die Grenze der Spalte 2 für die Gewinnermittlung nach Durchschnittssätzen. Der Wechselzeitpunkt richtet sich nach Absatz 1.",
+    "conditions": "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern > 600",
+    "facts": {
+      "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern": 600
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "601 Quadratmeter überschreiten die Zulässigkeitsgrenze in Anlage 1a Spalte 2.",
+    "outcome": "Unterglasgemüse überschreitet die Grenze der Spalte 2 für die Gewinnermittlung nach Durchschnittssätzen. Der Wechselzeitpunkt richtet sich nach Absatz 1.",
+    "conditions": "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern > 600",
+    "facts": {
+      "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern": 601
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "150 Quadratmeter sind genau 0,015 Hektar und lösen den pauschalen Sondergewinn noch nicht aus.",
+    "outcome": "Für die Sondernutzung Unterglasgemüse ist ein Gewinn von 1.000 Euro anzusetzen.",
+    "conditions": "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern > 150 && Gewinnermittlung nach § 13a ist anwendbar",
+    "facts": {
+      "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern": 150,
+      "Gewinnermittlung nach § 13a ist anwendbar": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "151 Quadratmeter liegen über der Gewinngrenze, aber unter der Zulässigkeitsgrenze.",
+    "outcome": "Für die Sondernutzung Unterglasgemüse ist ein Gewinn von 1.000 Euro anzusetzen.",
+    "conditions": "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern > 150 && Gewinnermittlung nach § 13a ist anwendbar",
+    "facts": {
+      "Unterglasgemüse im Wirtschaftsjahr in Quadratmetern": 151,
+      "Gewinnermittlung nach § 13a ist anwendbar": true
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 43b",
+    "description": "Die in der Liste genannte bulgarische Gesellschaft übt keine gewerbliche Tätigkeit aus.",
+    "outcome": "Die Rechtsform fällt unter Anlage 2 Nr. 1 Buchstabe c. Ansässigkeit und Besteuerung sind gesonderte Voraussetzungen.",
+    "conditions": "Gesellschaften bulgarischen Rechts mit der Bezeichnung акционерно дружество && Die nach bulgarischem Recht gegründete Gesellschaft übt gewerbliche Tätigkeiten aus",
+    "facts": {
+      "Die nach bulgarischem Recht gegründete Gesellschaft übt gewerbliche Tätigkeiten aus": false,
+      "Gesellschaften bulgarischen Rechts mit der Bezeichnung акционерно дружество": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 43b",
+    "description": "Die in der Liste genannte bulgarische Gesellschaft übt eine gewerbliche Tätigkeit aus.",
+    "outcome": "Die Rechtsform fällt unter Anlage 2 Nr. 1 Buchstabe c. Ansässigkeit und Besteuerung sind gesonderte Voraussetzungen.",
+    "conditions": "Gesellschaften bulgarischen Rechts mit der Bezeichnung акционерно дружество && Die nach bulgarischem Recht gegründete Gesellschaft übt gewerbliche Tätigkeiten aus",
+    "facts": {
+      "Die nach bulgarischem Recht gegründete Gesellschaft übt gewerbliche Tätigkeiten aus": true,
+      "Gesellschaften bulgarischen Rechts mit der Bezeichnung акционерно дружество": true
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 100",
+    "description": "Bei einem täglichen Lohnzahlungszeitraum liegt 85,84 Euro genau auf der Obergrenze.",
+    "outcome": "Die tägliche Lohngrenze der Nummer 3 ist eingehalten.",
+    "conditions": "Täglicher Lohnzahlungszeitraum && Maßgeblicher laufender oder pauschal besteuerter Lohn bei Beitragsleistung in Cent <= 8584",
+    "facts": {
+      "Täglicher Lohnzahlungszeitraum": true,
+      "Maßgeblicher laufender oder pauschal besteuerter Lohn bei Beitragsleistung in Cent": 8584
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 100",
+    "description": "85,85 Euro überschreiten die tägliche Lohngrenze um einen Cent.",
+    "outcome": "Die tägliche Lohngrenze der Nummer 3 ist eingehalten.",
+    "conditions": "Täglicher Lohnzahlungszeitraum && Maßgeblicher laufender oder pauschal besteuerter Lohn bei Beitragsleistung in Cent <= 8584",
+    "facts": {
+      "Täglicher Lohnzahlungszeitraum": true,
+      "Maßgeblicher laufender oder pauschal besteuerter Lohn bei Beitragsleistung in Cent": 8585
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 111",
+    "description": "Bestandskraft am 31. März und nachträglicher Antrag am letzten zulässigen Tag.",
+    "outcome": "Der Antrag auf Berücksichtigung des vorläufigen Verlustrücktrags ist nach Absatz 8 zulässig und der Bescheid 2019 insoweit zu ändern.",
+    "conditions": "Datum der Bestandskraft des Einkommensteuerbescheids 2019 < 2021-04-01 && Eingang des erstmaligen oder geänderten nachträglichen Antrags <= 2021-04-17",
+    "facts": {
+      "Datum der Bestandskraft des Einkommensteuerbescheids 2019": "2021-03-31",
+      "Eingang des erstmaligen oder geänderten nachträglichen Antrags": "2021-04-17"
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 111",
+    "description": "Erst am 1. April eingetretene Bestandskraft reicht auch bei rechtzeitigem Antrag nicht.",
+    "outcome": "Der Antrag auf Berücksichtigung des vorläufigen Verlustrücktrags ist nach Absatz 8 zulässig und der Bescheid 2019 insoweit zu ändern.",
+    "conditions": "Datum der Bestandskraft des Einkommensteuerbescheids 2019 < 2021-04-01 && Eingang des erstmaligen oder geänderten nachträglichen Antrags <= 2021-04-17",
+    "facts": {
+      "Datum der Bestandskraft des Einkommensteuerbescheids 2019": "2021-04-01",
+      "Eingang des erstmaligen oder geänderten nachträglichen Antrags": "2021-04-17"
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50g",
+    "description": "Die gemeinsame Mutter hält 25 Prozent am ersten und 24,99 Prozent am zweiten Unternehmen.",
+    "outcome": "Die beteiligten ersten und zweiten Unternehmen gelten als verbunden.",
+    "conditions": "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten >= 2500 && Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten >= 2500 && Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig",
+    "facts": {
+      "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten": 2500,
+      "Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten": 2499,
+      "Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50g",
+    "description": "Die gemeinsame Mutter hält 25 Prozent am ersten und 25 Prozent am zweiten Unternehmen.",
+    "outcome": "Die beteiligten ersten und zweiten Unternehmen gelten als verbunden.",
+    "conditions": "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten >= 2500 && Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten >= 2500 && Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig",
+    "facts": {
+      "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten": 2500,
+      "Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten": 2500,
+      "Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig": true
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50j",
+    "description": "14,99 Prozent liegen unter der Schwelle für den Ausschluss der Zusatzvoraussetzungen.",
+    "outcome": "Die zusätzlichen Anspruchsvoraussetzungen der Absätze 1 bis 3 greifen nicht ein.",
+    "conditions": "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten >= 1500",
+    "facts": {
+      "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten": 1499
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50j",
+    "description": "15 Prozent erreichen der Schwelle für den Ausschluss der Zusatzvoraussetzungen.",
+    "outcome": "Die zusätzlichen Anspruchsvoraussetzungen der Absätze 1 bis 3 greifen nicht ein.",
+    "conditions": "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten >= 1500",
+    "facts": {
+      "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten": 1500
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "Genau 25 Vieheinheiten lösen keinen Zuschlag für weitere Einheiten aus.",
+    "outcome": "Für den Anteil oberhalb von 25 Vieheinheiten beträgt der Zuschlag 300 EUR/Vieheinheit. Bruchteile werden anteilig angesetzt.",
+    "conditions": "Gewinnermittlung nach § 13a ist anwendbar && Tierbestand in Hundertsteln einer Vieheinheit > 2500",
+    "facts": {
+      "Tierbestand in Hundertsteln einer Vieheinheit": 2500,
+      "Gewinnermittlung nach § 13a ist anwendbar": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "Die erste Hundertstel-Vieheinheit oberhalb der Freimenge ist anteilig anzusetzen.",
+    "outcome": "Für den Anteil oberhalb von 25 Vieheinheiten beträgt der Zuschlag 300 EUR/Vieheinheit. Bruchteile werden anteilig angesetzt.",
+    "conditions": "Gewinnermittlung nach § 13a ist anwendbar && Tierbestand in Hundertsteln einer Vieheinheit > 2500",
+    "facts": {
+      "Tierbestand in Hundertsteln einer Vieheinheit": 2501,
+      "Gewinnermittlung nach § 13a ist anwendbar": true
+    },
+    "expected": [
+      "supported"
+    ]
+  }
+]

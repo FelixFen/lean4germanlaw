@@ -1,0 +1,338 @@
+[
+  {
+    "law": "ao",
+    "paragraph": "§ 171",
+    "description": "Die vom Finanzamt zu vertretende Unterbrechung unmittelbar nach Prüfungsbeginn dauert einen Tag länger als sechs Monate.",
+    "facts": {
+      "Außenprüfung unmittelbar nach ihrem Beginn aus von der Finanzbehörde zu vertretenden Gründen unterbrochen": true,
+      "Tage über das kalendermäßige Sechsmonatsende der Prüfungsunterbrechung hinaus": 1
+    },
+    "outcome": "Die Ablaufhemmung aus dem Prüfungsbeginn nach Absatz 4 Satz 1 greift nicht.",
+    "conditions": "Außenprüfung unmittelbar nach ihrem Beginn aus von der Finanzbehörde zu vertretenden Gründen unterbrochen && Tage über das kalendermäßige Sechsmonatsende der Prüfungsunterbrechung hinaus > 0",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 171",
+    "description": "Die identische Unterbrechung dauert genau sechs Kalendermonate.",
+    "facts": {
+      "Außenprüfung unmittelbar nach ihrem Beginn aus von der Finanzbehörde zu vertretenden Gründen unterbrochen": true,
+      "Tage über das kalendermäßige Sechsmonatsende der Prüfungsunterbrechung hinaus": 0
+    },
+    "outcome": "Die Ablaufhemmung aus dem Prüfungsbeginn nach Absatz 4 Satz 1 greift nicht.",
+    "conditions": "Außenprüfung unmittelbar nach ihrem Beginn aus von der Finanzbehörde zu vertretenden Gründen unterbrochen && Tage über das kalendermäßige Sechsmonatsende der Prüfungsunterbrechung hinaus > 0",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 147a",
+    "description": "Die persönlichen positiven Überschusseinkünfte übersteigen 500.000 Euro um einen Cent.",
+    "facts": {
+      "Summe positiver Überschusseinkünfte eines Steuerpflichtigen im Kalenderjahr in Cent": 50000001
+    },
+    "outcome": "Die Aufbewahrungspflicht ist ab Beginn des folgenden Kalenderjahrs zu erfüllen.",
+    "conditions": "Summe positiver Überschusseinkünfte eines Steuerpflichtigen im Kalenderjahr in Cent > 50000000",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 147a",
+    "description": "Positive Überschusseinkünfte von genau 500.000 Euro überschreiten die Schwelle nicht.",
+    "facts": {
+      "Summe positiver Überschusseinkünfte eines Steuerpflichtigen im Kalenderjahr in Cent": 50000000
+    },
+    "outcome": "Die Aufbewahrungspflicht ist ab Beginn des folgenden Kalenderjahrs zu erfüllen.",
+    "conditions": "Summe positiver Überschusseinkünfte eines Steuerpflichtigen im Kalenderjahr in Cent > 50000000",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 147a",
+    "description": "Fünf Kalenderjahre in Folge bleibt die maßgebliche Einkunftsschwelle unterschritten.",
+    "facts": {
+      "Aufbewahrungspflicht wegen hoher positiver Überschusseinkünfte besteht bereits": true,
+      "Ununterbrochene Kalenderjahre ohne Überschreiten der maßgeblichen Einkunftsschwelle": 5
+    },
+    "outcome": "Die laufende Pflicht endet mit Ablauf des fünften aufeinanderfolgenden solchen Kalenderjahrs.",
+    "conditions": "Aufbewahrungspflicht wegen hoher positiver Überschusseinkünfte besteht bereits && Ununterbrochene Kalenderjahre ohne Überschreiten der maßgeblichen Einkunftsschwelle >= 5",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 147a",
+    "description": "Erst vier aufeinanderfolgende Kalenderjahre liegen unter der Schwelle.",
+    "facts": {
+      "Aufbewahrungspflicht wegen hoher positiver Überschusseinkünfte besteht bereits": true,
+      "Ununterbrochene Kalenderjahre ohne Überschreiten der maßgeblichen Einkunftsschwelle": 4
+    },
+    "outcome": "Die laufende Pflicht endet mit Ablauf des fünften aufeinanderfolgenden solchen Kalenderjahrs.",
+    "conditions": "Aufbewahrungspflicht wegen hoher positiver Überschusseinkünfte besteht bereits && Ununterbrochene Kalenderjahre ohne Überschreiten der maßgeblichen Einkunftsschwelle >= 5",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 146a",
+    "description": "Der Bundestag hat die Kassenverordnung drei Sitzungswochen nach Eingang nicht behandelt.",
+    "facts": {
+      "Bundestag hat sich nicht mit der Verordnung befasst": true,
+      "Seit Eingang der Verordnung im Bundestag abgelaufene Sitzungswochen": 3
+    },
+    "outcome": "Nach Ablauf der drei Sitzungswochen gilt seine Zustimmung als erteilt. Die Verordnung wird dem Bundesrat zugeleitet.",
+    "conditions": "Seit Eingang der Verordnung im Bundestag abgelaufene Sitzungswochen >= 3 && Bundestag hat sich nicht mit der Verordnung befasst",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 146a",
+    "description": "Es sind erst zwei Sitzungswochen ohne Behandlung verstrichen.",
+    "facts": {
+      "Bundestag hat sich nicht mit der Verordnung befasst": true,
+      "Seit Eingang der Verordnung im Bundestag abgelaufene Sitzungswochen": 2
+    },
+    "outcome": "Nach Ablauf der drei Sitzungswochen gilt seine Zustimmung als erteilt. Die Verordnung wird dem Bundesrat zugeleitet.",
+    "conditions": "Seit Eingang der Verordnung im Bundestag abgelaufene Sitzungswochen >= 3 && Bundestag hat sich nicht mit der Verordnung befasst",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 169",
+    "description": "Bei Hinterziehung durch einen Außenstehenden weist die Schuldnerin fehlenden eigenen Vorteil und ausreichende Vorkehrungen nach.",
+    "facts": {
+      "Hinterziehung oder leichtfertige Verkürzung durch einen außenstehenden Dritten": true,
+      "Schuldner weist nach, dass ihm kein Vermögensvorteil zugeflossen ist": true,
+      "Schuldner weist nach, dass die Tat nicht auf unterlassenen verkehrserforderlichen Vorkehrungen beruht": true
+    },
+    "outcome": "Die Erstreckung der verlängerten Festsetzungsfrist auf die Tat des Dritten ist bei diesem vollständigen Entlastungsnachweis ausgeschlossen.",
+    "conditions": "Hinterziehung oder leichtfertige Verkürzung durch einen außenstehenden Dritten && Schuldner weist nach, dass ihm kein Vermögensvorteil zugeflossen ist && Schuldner weist nach, dass die Tat nicht auf unterlassenen verkehrserforderlichen Vorkehrungen beruht",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 169",
+    "description": "Sie weist nur den fehlenden eigenen Vorteil nach.",
+    "facts": {
+      "Hinterziehung oder leichtfertige Verkürzung durch einen außenstehenden Dritten": true,
+      "Schuldner weist nach, dass ihm kein Vermögensvorteil zugeflossen ist": true,
+      "Schuldner weist nach, dass die Tat nicht auf unterlassenen verkehrserforderlichen Vorkehrungen beruht": false
+    },
+    "outcome": "Die Erstreckung der verlängerten Festsetzungsfrist auf die Tat des Dritten ist bei diesem vollständigen Entlastungsnachweis ausgeschlossen.",
+    "conditions": "Hinterziehung oder leichtfertige Verkürzung durch einen außenstehenden Dritten && Schuldner weist nach, dass ihm kein Vermögensvorteil zugeflossen ist && Schuldner weist nach, dass die Tat nicht auf unterlassenen verkehrserforderlichen Vorkehrungen beruht",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 146",
+    "description": "Die Bäckerei verkauft bar an viele unbekannte Kunden mit elektronischer Kasse.",
+    "facts": {
+      "Barverkauf von Waren an viele unbekannte Kunden": true,
+      "Steuerpflichtiger verwendet ein elektronisches Aufzeichnungssystem nach § 146a": true
+    },
+    "outcome": "Die Einzelaufzeichnungspflicht besteht auch für diese Barverkäufe.",
+    "conditions": "Barverkauf von Waren an viele unbekannte Kunden && Steuerpflichtiger verwendet ein elektronisches Aufzeichnungssystem nach § 146a",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 146",
+    "description": "Die Bäckerei nutzt für dieselben Verkäufe keine elektronische Kasse.",
+    "facts": {
+      "Barverkauf von Waren an viele unbekannte Kunden": true,
+      "Steuerpflichtiger verwendet ein elektronisches Aufzeichnungssystem nach § 146a": false
+    },
+    "outcome": "Die Einzelaufzeichnungspflicht besteht auch für diese Barverkäufe.",
+    "conditions": "Barverkauf von Waren an viele unbekannte Kunden && Steuerpflichtiger verwendet ein elektronisches Aufzeichnungssystem nach § 146a",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 87a",
+    "description": "Für die Nachricht des Unternehmens ist das besondere elektronische Behördenpostfach gesetzlich vorgeschrieben.",
+    "facts": {
+      "Gericht oder Staatsanwaltschaft übermittelt elektronisch": false,
+      "Gesetz schreibt qualifizierte elektronische Signatur oder besonderes elektronisches Behördenpostfach vor": true
+    },
+    "outcome": "Das Verbot dieses Übermittlungswegs wegen eines verfügbaren sicheren Finanzverfahrens entfällt.",
+    "conditions": "Gericht oder Staatsanwaltschaft übermittelt elektronisch || Gesetz schreibt qualifizierte elektronische Signatur oder besonderes elektronisches Behördenpostfach vor",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 87a",
+    "description": "Für die Nachricht des Unternehmens ist kein besonderer elektronischer Übermittlungsweg vorgeschrieben.",
+    "facts": {
+      "Gericht oder Staatsanwaltschaft übermittelt elektronisch": false,
+      "Gesetz schreibt qualifizierte elektronische Signatur oder besonderes elektronisches Behördenpostfach vor": false
+    },
+    "outcome": "Das Verbot dieses Übermittlungswegs wegen eines verfügbaren sicheren Finanzverfahrens entfällt.",
+    "conditions": "Gericht oder Staatsanwaltschaft übermittelt elektronisch || Gesetz schreibt qualifizierte elektronische Signatur oder besonderes elektronisches Behördenpostfach vor",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 87a",
+    "description": "Alle betroffenen Personen haben schriftlich auf Verschlüsselung verzichtet.",
+    "facts": {
+      "Finanzbehörde übermittelt dem Steuergeheimnis unterliegende Daten": true,
+      "Sämtliche betroffenen Personen haben schriftlich eingewilligt, auf Verschlüsselung zu verzichten": true
+    },
+    "outcome": "Die Finanzbehörde kann unverschlüsselt übermitteln.",
+    "conditions": "Finanzbehörde übermittelt dem Steuergeheimnis unterliegende Daten && Sämtliche betroffenen Personen haben schriftlich eingewilligt, auf Verschlüsselung zu verzichten",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 87a",
+    "description": "Eine betroffene Person hat keine schriftliche Einwilligung in die unverschlüsselte Übermittlung erteilt.",
+    "facts": {
+      "Finanzbehörde übermittelt dem Steuergeheimnis unterliegende Daten": true,
+      "Sämtliche betroffenen Personen haben schriftlich eingewilligt, auf Verschlüsselung zu verzichten": false
+    },
+    "outcome": "Die Finanzbehörde kann unverschlüsselt übermitteln.",
+    "conditions": "Finanzbehörde übermittelt dem Steuergeheimnis unterliegende Daten && Sämtliche betroffenen Personen haben schriftlich eingewilligt, auf Verschlüsselung zu verzichten",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 130",
+    "description": "Der Adressat hat den begünstigenden Bescheid durch Bestechung erwirkt.",
+    "facts": {
+      "Begünstigender Verwaltungsakt durch arglistige Täuschung, Drohung, Bestechung oder andere unlautere Mittel erwirkt": true
+    },
+    "outcome": "Die Jahresfrist für die Rücknahme ab Kenntnis der rechtfertigenden Tatsachen gilt nicht.",
+    "conditions": "Begünstigender Verwaltungsakt durch arglistige Täuschung, Drohung, Bestechung oder andere unlautere Mittel erwirkt",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 130",
+    "description": "Der begünstigende Bescheid erging ohne unlautere Mittel.",
+    "facts": {
+      "Begünstigender Verwaltungsakt durch arglistige Täuschung, Drohung, Bestechung oder andere unlautere Mittel erwirkt": false
+    },
+    "outcome": "Die Jahresfrist für die Rücknahme ab Kenntnis der rechtfertigenden Tatsachen gilt nicht.",
+    "conditions": "Begünstigender Verwaltungsakt durch arglistige Täuschung, Drohung, Bestechung oder andere unlautere Mittel erwirkt",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 147",
+    "description": "Zur Warenlieferung ist die Rechnung eingegangen, der Lieferschein ist kein Buchungsbeleg und keine offene Steuerfestsetzungsfrist erfordert ihn.",
+    "facts": {
+      "Empfangener Lieferschein ist kein Buchungsbeleg": true,
+      "Zugehörige Rechnung erhalten": true,
+      "Keine fortbestehende Aufbewahrungspflicht wegen offener Festsetzungsfrist": true
+    },
+    "outcome": "Mit Rechnungserhalt endet die Aufbewahrungsfrist dieses Lieferscheins.",
+    "conditions": "Empfangener Lieferschein ist kein Buchungsbeleg && Zugehörige Rechnung erhalten && Keine fortbestehende Aufbewahrungspflicht wegen offener Festsetzungsfrist",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 147",
+    "description": "Eine offene Steuerfestsetzungsfrist erfordert die weitere Aufbewahrung des Lieferscheins.",
+    "facts": {
+      "Empfangener Lieferschein ist kein Buchungsbeleg": true,
+      "Zugehörige Rechnung erhalten": true,
+      "Keine fortbestehende Aufbewahrungspflicht wegen offener Festsetzungsfrist": false
+    },
+    "outcome": "Mit Rechnungserhalt endet die Aufbewahrungsfrist dieses Lieferscheins.",
+    "conditions": "Empfangener Lieferschein ist kein Buchungsbeleg && Zugehörige Rechnung erhalten && Keine fortbestehende Aufbewahrungspflicht wegen offener Festsetzungsfrist",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 162",
+    "description": "Verwertbare Aufzeichnungen werden mit erheblichem, unentschuldbarem Verschulden verspätet vorgelegt.",
+    "facts": {
+      "Verwertbare Aufzeichnungen verspätet vorgelegt": true,
+      "Verstoß nicht entschuldbar und Verschulden nicht nur geringfügig": true
+    },
+    "outcome": "Der Zuschlag beträgt mindestens 100 Euro pro vollem Verspätungstag und höchstens eine Million Euro. Für volle Wochen und Monate sind Teilfestsetzungen möglich.",
+    "conditions": "Verwertbare Aufzeichnungen verspätet vorgelegt && Verstoß nicht entschuldbar und Verschulden nicht nur geringfügig",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 162",
+    "description": "Der Verstoß ist entschuldbar.",
+    "facts": {
+      "Verwertbare Aufzeichnungen verspätet vorgelegt": true,
+      "Verstoß nicht entschuldbar und Verschulden nicht nur geringfügig": false
+    },
+    "outcome": "Der Zuschlag beträgt mindestens 100 Euro pro vollem Verspätungstag und höchstens eine Million Euro. Für volle Wochen und Monate sind Teilfestsetzungen möglich.",
+    "conditions": "Verwertbare Aufzeichnungen verspätet vorgelegt && Verstoß nicht entschuldbar und Verschulden nicht nur geringfügig",
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 171",
+    "description": "Der Antrag auf einen Grundlagenbescheid außerhalb § 181 geht nach Ablauf der Frist für den Folgebescheid ein.",
+    "facts": {
+      "Bindender Grundlagenbescheid außerhalb des § 181": true,
+      "Antrag auf Grundlagenbescheid erst nach Ablauf der Festsetzungsfrist des Folgebescheids bei der zuständigen Stelle eingegangen": true
+    },
+    "outcome": "Die Verlängerung der Festsetzungsfrist des Folgebescheids nach Absatz 10 Satz 1 oder 2 greift nicht.",
+    "conditions": "Bindender Grundlagenbescheid außerhalb des § 181 && Antrag auf Grundlagenbescheid erst nach Ablauf der Festsetzungsfrist des Folgebescheids bei der zuständigen Stelle eingegangen",
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "ao",
+    "paragraph": "§ 171",
+    "description": "Der Antrag geht vor Ablauf der Frist für den Folgebescheid ein.",
+    "facts": {
+      "Bindender Grundlagenbescheid außerhalb des § 181": true,
+      "Antrag auf Grundlagenbescheid erst nach Ablauf der Festsetzungsfrist des Folgebescheids bei der zuständigen Stelle eingegangen": false
+    },
+    "outcome": "Die Verlängerung der Festsetzungsfrist des Folgebescheids nach Absatz 10 Satz 1 oder 2 greift nicht.",
+    "conditions": "Bindender Grundlagenbescheid außerhalb des § 181 && Antrag auf Grundlagenbescheid erst nach Ablauf der Festsetzungsfrist des Folgebescheids bei der zuständigen Stelle eingegangen",
+    "expected": [
+      "refuted"
+    ]
+  }
+]

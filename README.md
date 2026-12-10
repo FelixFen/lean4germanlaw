@@ -75,6 +75,46 @@ Für einen einzelnen Fall steht `lake exe legal-demo --case FALL-ID --json` zur 
 
 Beide Prüfbefehle (`bash scripts/check_bgb.sh` und `bash scripts/verify.sh --clean`) schreiben versionierte Ausgaben in `reports/`. `--clean` führt vor dem Build `lake clean` aus. Nach einem Prüflauf zeigt `git status --short -- reports/`, welche Berichtsdateien sich geändert haben.
 
+## Steuerrecht ausführen
+
+Der Katalog umfasst alle **840 Paragraphennummern** der archivierten Fassungen von EStG, AO und UStG. In den **798 Paragraphen mit Regeltext** sind alle **2.862 aktiven Absätze und unnummerierten Normtexte** mit ausführbaren Entscheidungszweigen verknüpft. Jeder Zweig verbindet feststellbare Tatsachen, eine Rechtsfolge und ein geprüftes Wortlautzitat. Weitere 52 Absatzpositionen innerhalb aktiver Paragraphen sind als weggefallen ausgewiesen. Die weiteren 42 Nummern haben einen Statusvermerk. Darunter sind die in der Quelle zusammengefassten weggefallenen Paragraphen sowie die beiden Schlussvermerke der AO.
+
+| Gesetz | Nummern | Aktive Paragraphen | Aktive Absätze und unnummerierte Normtexte | Beispiele |
+| --- | ---: | ---: | ---: | --- |
+| EStG | 248 | 221 | 991 | Persönliche Steuerpflicht mit AO-Wohnsitz, Einkunftsarten und Einkommensteuertarif 2026 |
+| AO | 504 | 494 | 1.425 | Bekanntgabefiktion, Festsetzungsfristen, Vollstreckung und Einspruch |
+| UStG | 88 | 83 | 446 | Steuerbarkeit, Grundstücksvermietung, Steuersätze, Vorsteuerabzug und Kleinunternehmer |
+
+Die kompilierte Datei `tax-demo` enthält den geprüften Katalog. Sie kann alle Regeln eines Gesetzes auflisten oder einzelne Paragraphen mit eigenen Tatsachen auswerten. Ein Aufruf ohne Tatsachen zeigt die benötigten Eingabefelder. Fehlende Angaben bleiben auch bei verneinten Voraussetzungen offen. Für jede gestützte oder widerlegte Regel zeigt die Ausgabe die maßgeblichen Feststellungen samt Wahrheitswert. Die Statuswerte `supported`, `refuted` und `open` beziehen sich jeweils auf den angegebenen Zweig. Weitere Sätze, Ausnahmen und andere Anspruchsgrundlagen eines Paragraphen können eine eigene Prüfung erfordern. Die Eingaben gelten für den betrachteten Sachverhalt und den genannten Gesetzesstand.
+
+```bash
+lake exe tax-demo --paragraphs estg
+lake exe tax-demo --paragraph ao 329
+printf '%s\n' '{"Einzelnes Zwangsgeld in Cent":2500001}' | lake exe tax-demo --paragraph ao 329 --facts -
+lake exe tax-demo --paragraph ustg 19 --facts fall.json
+lake exe tax-demo --cases ao faelle.json
+lake exe tax-demo --bemessung
+lake exe tax-demo --bemessung zve bemessung.json
+python3 scripts/tax_provisions.py estg 52 --absatz 14
+python3 scripts/tax_provisions.py ustg --coverage
+lake exe tax-demo --tarif-2026 grund 5000000
+python3 scripts/verify_tax.py
+```
+
+Bei § 329 AO überschreiten 25.000,01 Euro die Höchstgrenze für ein einzelnes Zwangsgeld. Eine Fall-Datei enthält ein JSON-Objekt mit den vom Paragraphen ausgegebenen Feldnamen und Wahrheitswerten, nichtnegativen ganzen Zahlen in der genannten Einheit oder einem ISO-Kalendertag (`YYYY-MM-DD`). Für `--cases` ist die Eingabe eine Liste von Objekten mit `paragraph` und `facts`. Das optionale Feld `rule` wählt einen einzelnen Zweig über seine im Katalog ausgewiesene Nummer (beginnend bei 1). Der Grundtarif nach § 32a EStG ergibt für 50.000 Euro zu versteuerndes Einkommen im Veranlagungszeitraum 2026 eine tarifliche Einkommensteuer von 10.548 Euro. Der Modus `splitting` nimmt das gemeinsame zu versteuernde Einkommen in Cent entgegen. Sondertarife und Progressionsvorbehalt erfordern eine gesonderte Berechnung.
+
+Mit `lake exe tax-demo --paragraph estg 105 --absatz 1` lassen sich die Regeln eines einzelnen aktiven Absatzes ausgeben. Mit `--facts DATEI.json` wertet Lean dessen Voraussetzungen aus. Bei Paragraphen ohne Absatznummer lautet die Auswahl `--absatz unnummeriert`.
+
+`tax_provisions.py` zeigt zu jedem Absatz die einzelnen Listenelemente, in der Quelle markierte Sätze, Tabellenzellen und zugeordnete Zweige. Das Feld `directRules` benennt die Regeln, deren Zitat genau diese Passage belegt. Bei Tabellenzellen nennt `tableRowRules` zusätzlich die direkt belegten Zweige derselben Tabellenzeile. Die beiden nebeneinander angeordneten Jahrgänge der Rententabelle haben eigene Zweige. Bei mehreren Voraussetzungen und Querverweisen sind die Bedingungen des Zweigs zusammen zu lesen. Auch die Anlagen sind einzeln abrufbar, beispielsweise mit `python3 scripts/tax_provisions.py estg --anlage 1a`. Die Statistik im Prüfbericht unterscheidet Absatzabdeckung sowie direkte Fundstellen und aktive Nummern und Buchstaben innerhalb des Absatzes. Bei verschachtelten Aufzählungen zählt der Beleg eines Unterpunkts auch für dessen übergeordnete Nummer.
+
+Für die Gewinn-, Einkommens- und Steuerbemessung nach § 2 EStG gibt `--bemessung` die verfügbaren Rechenschritte und Eingabefelder aus. Die Neuberechnung des Durchschnittssatzes nach § 24 Abs. 5 UStG und Anlage 5 verwendet aggregierte Beträge der drei Bezugsjahre in derselben Geldeinheit. Bei den folgenden Beispielwerten ergeben sich 7,8 Prozent auf Grundlage der Jahre 2022 bis 2024.
+
+```bash
+printf '%s\n' '{"neuberechnungsjahr":2026,"vorsteuerBeideGruppen":875,"vorsteuerRegelbesteuerte":100,"produktionswert":10500,"eigenfuttermittel":200,"tierverkaeufeAnLandwirte":100,"anlageverkaeufeAnLandwirte":100,"umsatzRegelbesteuerte":500}' | lake exe tax-demo --agrarsatz -
+```
+
+Die Steuerpakete mit vertieften Fällen und Begründungen sind weiter über `lake exe tax-demo --package estg`, `--package ao` und `--package ustg` erreichbar. Der Offline-Prüfer vergleicht den Lauf mit den archivierten XML-Fassungen vom Abruf am 10. Dezember 2026, dem Erwartungskatalog und den Lean-Beweisen. `python3 scripts/verify_tax.py --inventory` gibt die XML-Datensätze mit den aufgelösten Paragraphennummern, ihrem Status und der Zahl ihrer Entscheidungszweige aus. [Prüfbericht](reports/steuerrecht.md) · [Inventar](reports/steuerrecht-inventar.json) · [Quellen und Fassungsstände](sources/tax/manifest.json)
+
 ## Gesamtes BGB durchlaufen
 
 `bash scripts/check_bgb.sh` extrahiert jeden XML-Normdatensatz aus der per SHA-256 gebundenen Fassung und übergibt die Daten mit `lake exe legal-demo --bgb` an Lean. Der Prüfer kontrolliert unter anderem eindeutige Dokument- und Paragraphenschlüssel, die Buchfolge sowie die Vertretung aller Stammnummern von § 1 bis § 2385 durch Einzelparagraphen oder Sammelmarkierungen. Die Ausgabe enthält Fundstellen, Wortkörper und Fußnoten sowie den Modellierungsstand pro Eintrag. [BGB-Inventur](reports/bgb-inventar.md) · [Vollständiges Inventar als JSON](reports/bgb-inventar.json)
