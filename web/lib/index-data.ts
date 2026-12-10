@@ -66,6 +66,7 @@ interface LawSource {
   packages?: string;
   versions?: string;
   promulgation?: string;
+  caseArchive?: string;
   timelines?: Record<string, string>;
   audits?: { report: string; config: string }[];
 }
@@ -79,6 +80,7 @@ export interface ProvisionData {
   book: string;
   division: string;
   snapshot: string;
+  sourceSha256: string;
   revision?: string;
   models: { id: string; title: string; leanModule: string; relatedSections: string[]; statements: ReportStatement[] }[];
 }
@@ -94,6 +96,10 @@ export function readLawFile<T>(path: string): T {
 export function amendmentSources(law: Law) {
   const { versions, promulgation } = lawSources[law];
   return { versions, promulgation };
+}
+
+export function caseArchiveSource(law: Law) {
+  return lawSources[law].caseArchive;
 }
 
 const auditReports = new Map<string, LawAudit>();
@@ -141,7 +147,7 @@ function loadCorpus(law: Law) {
     const evidence = coverage.get(section);
     if (!evidence || rows.has(section)) throw new Error(`Missing or duplicate coverage for § ${section} ${law}`);
     entries.push([section, title, book, division, coverageOf(evidence)]);
-    rows.set(section, { law, section, title, text, documentId, book, division, snapshot, revision, models: models.get(section) ?? [] });
+    rows.set(section, { law, section, title, text, documentId, book, division, snapshot, revision, sourceSha256: report.sourceSha256, models: models.get(section) ?? [] });
   }
   if ('rows' in inventory) {
     const books = new Map<number, string>();

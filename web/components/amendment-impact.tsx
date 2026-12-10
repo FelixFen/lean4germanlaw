@@ -22,7 +22,7 @@ function archiveDate(meta: VersionMeta) {
   return match ? `${match[3]}.${match[2]}.${match[1]}` : meta.id;
 }
 
-export default function AmendmentImpact({ data }: { data: AmendmentData }) {
+export default function AmendmentImpact({ data, comparisonStatements = [] }: { data: AmendmentData; comparisonStatements?: string[] }) {
   const { edits, change, older, newer, impact, law, section, neighbors, citations, effective } = data;
   const changed = edits.filter(edit => edit.kind !== 'unchanged');
   const [selected, setSelected] = useState(0);
@@ -31,6 +31,7 @@ export default function AmendmentImpact({ data }: { data: AmendmentData }) {
   const attachedCases = new Set(local.flatMap(item => item.cases));
   const metadata = change.changedParts.filter(part => part !== 'paragraphs');
   const linkedVersion = data.currentModelSnapshot === newer.id;
+  const linkedComparisons = linkedVersion ? local.filter(item => comparisonStatements.includes(item.id)) : [];
 
   return (
     <section className="impact-section" id="fassungsvergleich" aria-labelledby="impact-title">
@@ -80,8 +81,13 @@ export default function AmendmentImpact({ data }: { data: AmendmentData }) {
             </li>)}</ul> : <p>{linkedVersion ? 'Für diese Stelle ist keine Aussage im Vergleichsbericht verknüpft.' : 'Das Lean-Modell gehört zu einem anderen Normenstand.'}</p>}
           </div>
           <div className="impact-branch"><h3>Fallprüfungen</h3>
-            {linkedVersion ? attachedCases.size > 0 ? <details><summary>{attachedCases.size} Fallbezüge an dieser Stelle</summary>
-              <ul>{[...attachedCases].map(id => <li key={id}><code>{id}</code></li>)}</ul></details> : <p>Für diese Stelle sind keine Fallbezüge verzeichnet.</p> : <p>Fallbezüge gehören zum aktuellen Modellstand.</p>}
+            <div>
+              {linkedVersion ? attachedCases.size > 0 ? <details><summary>{attachedCases.size} Fallbezüge an dieser Stelle</summary>
+                <ul>{[...attachedCases].map(id => <li key={id}><code>{id}</code></li>)}</ul></details> : <p>Für diese Stelle sind keine Fallbezüge verzeichnet.</p> : <p>Fallbezüge gehören zum aktuellen Modellstand.</p>}
+              {linkedComparisons.map(item => <p key={item.id} className="impact-case-link">
+                <a href={`?aussage=${encodeURIComponent(item.id)}#gegenprobe`}>Gegenprobe · {item.locator || 'Aussage'}</a>
+              </p>)}
+            </div>
           </div>
           <div className="impact-branch"><h3>Weitere Vorschriften</h3>
             {neighbors.length > 0 && <ul>{neighbors.map(item => <li key={item.number}>

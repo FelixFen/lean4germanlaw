@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { evidenceCase, type EvidenceCase } from '../lib/counterexample';
 import type { CaseStudy, Evidence, Finding, Statement } from '../lib/model';
 
 interface Inventory {
@@ -19,7 +20,7 @@ interface FullReport {
     leanModule: string;
     limits: string[];
     sections: { paragraph: string; statements: Statement[] }[];
-    cases: { id: string; description: string; asOf: number; premises: Evidence[]; findings: ReportFinding[] }[];
+    cases: (Omit<EvidenceCase, 'asOf' | 'findings'> & { asOf: number; findings: (EvidenceCase['findings'][number] & ReportFinding)[] })[];
   }[];
 }
 
@@ -93,4 +94,8 @@ const study: CaseStudy = {
 
 const corpus = gzipSync(JSON.stringify({ inventory, report: summary, revision }));
 writeFileSync(new URL('../data/hgb-corpus.json.gz', import.meta.url), corpus);
+const comparison = gzipSync(JSON.stringify({ normSet: report.normSet, sourceSha256: report.sourceSha256,
+  packages: report.packages.map(item => ({ id: item.id, cases: item.cases.map(evidenceCase) })),
+}));
+writeFileSync(new URL('../data/hgb-case-evidence.json.gz', import.meta.url), comparison);
 writeFileSync(new URL('../data/hgb-10.json', import.meta.url), `${JSON.stringify(study, null, 2)}\n`);

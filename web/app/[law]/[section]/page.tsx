@@ -2,6 +2,8 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import AmendmentImpact from '../../../components/amendment-impact';
 import CaseComparison from '../../../components/case-comparison';
+import CounterexampleComparison from '../../../components/counterexample-comparison';
+import { counterexamplesFor } from '../../../lib/counterexample-data';
 import LawAuditView from '../../../components/law-audit';
 import StatuteIndex from '../../../components/statute-index';
 import { amendmentFor } from '../../../lib/amendment-data';
@@ -24,11 +26,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return { title: `§ ${item.section} ${item.law.toUpperCase()} · Normenexplorer`, description: item.title };
 }
 
-export default async function ProvisionPage({ params }: { params: Params }) {
+export default async function ProvisionPage({ params, searchParams }: { params: Params; searchParams: Promise<{ aussage?: string | string[] }> }) {
   const item = await getProvision(params);
   const { law, section } = item;
   const title = `§ ${section} ${law.toUpperCase()}`;
   const amendment = amendmentFor(item);
+  const examples = counterexamplesFor(item);
+  const query = await searchParams;
+  const initialStatement = typeof query.aussage === 'string' ? query.aussage : undefined;
   const { timeline, audit } = supplementaryViews(item);
   const index = indexFor(laws[0]);
   const counts = Object.fromEntries(laws.map(key => [key, indexFor(key).entries.length])) as Record<Law, number>;
@@ -44,6 +49,7 @@ export default async function ProvisionPage({ params }: { params: Params }) {
             <a href="#register">Register</a>
             {amendment && <a href="#fassungsvergleich">Fassungen</a>}
             {timeline && <a href="#fallvergleich">Fallvergleich</a>}
+            {examples.length > 0 && <a href="#gegenprobe">Gegenprobe</a>}
             {audit && <a href="#pruefung">Prüfungen</a>}
           </nav>
           <a className="project-link" href="https://github.com/lukaskawerau/lean4germanlaw">German Legal Lean <span aria-hidden="true">↗</span></a>
@@ -64,7 +70,8 @@ export default async function ProvisionPage({ params }: { params: Params }) {
               <a className="text-link" href={sourceUrl(law, section)}>Gesetze im Internet <span aria-hidden="true">↗</span></a>
             </div>
           </details>
-          {amendment && <AmendmentImpact key={`${law}-${section}`} data={amendment} />}
+          {amendment && <AmendmentImpact key={`${law}-${section}`} data={amendment} comparisonStatements={examples.map(example => example.statement.id)} />}
+          {examples.length > 0 && <CounterexampleComparison key={`${law}-${section}-${initialStatement ?? ''}`} examples={examples} citation={title} snapshot={item.snapshot} initialStatement={initialStatement} />}
           {timeline && <CaseComparison key={`${law}-${section}`} study={timeline} />}
           {audit && <LawAuditView key={`${law}-${section}`} audit={audit.report} initialSection={section} reproductionCommand={audit.reproduction} />}
           {item.models.length > 0 && <section className="provision-model" aria-labelledby="model-title">

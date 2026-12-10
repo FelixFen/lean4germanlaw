@@ -30,6 +30,12 @@ bun run export:hgb 2e2599324d1ee4d1d1717057751c75ff111f1642
 
 Die Komponente zeigt automatisch alle Einträge des in `data/laws.json` hinterlegten Vergleichsberichts an. Das Format verlangt `older`, `newer`, `activeSnapshot` und `changes` mit `before` und `after` pro Norm. Pro neuer Änderung oder neuem § ist keine React-Datei nötig. Audits erscheinen automatisch bei allen §§, die im eingetragenen Auditbericht enthalten sind.
 
+## Gegenproben aus Lean-Fällen
+
+`/hgb/10#gegenprobe` zeigt zwei ausgeführte Fälle mit demselben Prüfgegenstand, Stichtag und Auslegungsprofil. Der Vergleich hebt unterschiedliche Fallannahmen und abweichende Feststellungen hervor. Das Programm wählt für jede Aussage mit geeigneten Fallpaaren einen Vergleich aus den registrierten Fallbezügen. Die Fallannahmen und die Ergebnisse bleiben auf den archivierten Modelllauf zurückführbar.
+
+`caseArchive` in `data/laws.json` bezeichnet das zum Quellenstand passende Paketarchiv. Für neu hinzugefügte §§, Aussagen und Fälle erzeugen die Berichte dadurch auch die passenden Gegenproben. In React bleibt dieselbe Normseite zuständig. Für einen neuen Gesetzesbestand wird die Berichtsquelle einmal eingetragen.
+
 [US Codex](https://uscodex.org/about) dient als Referenz für die Suche nach Zitationen und direkte Links zu einzelnen Normen.
 
 ## Abhängigkeiten und reproduzierbare Prüfungen
