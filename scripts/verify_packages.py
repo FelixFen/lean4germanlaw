@@ -395,7 +395,13 @@ def verify_cross_references(package, archived_sources):
                 raise ValueError(f"Abweichender Fundstellenanker für {entry['citation']}.")
 
 
-def load_packages():
+def load_packages(selected=None):
+    """Load and check all packages, or only the selected IDs for a partial check.
+
+    For a partial check the statement IDs and section keys of all other packages are still read,
+    so duplicate IDs, cross-package inventory declarations and case references to statements of
+    other packages are judged as in the full run.
+    """
     source, _, rows, bound_sections, _ = load_inventory()
     manifest = read_json(MANIFEST)
     archived_sources = {item["id"]: item for item in manifest["sources"]}
@@ -405,8 +411,21 @@ def load_packages():
     legacy = {claim["id"]: (number, claim) for number, (_, entry) in bound_sections.items()
               for claim in entry["statements"]}
     normative = {row.paragraphKey for row in rows if row.sourceStatus == "text"}
-    packages, seen = [], set()
-    for path in sorted(PACKAGE_DIR.glob("*.json")):
+    paths = sorted(PACKAGE_DIR.glob("*.json"))
+    other_claims, other_sections = set(), set()
+    if selected is not None:
+        if len(set(selected)) != len(selected):
+            raise ValueError("Eine Paket-ID ist mehrfach angegeben.")
+        if missing := set(selected) - {path.stem for path in paths}:
+            raise ValueError(f"Unbekannte Paket-ID: {', '.join(sorted(missing))}.")
+        for path in paths:
+            if path.stem not in selected:
+                other = read_json(path)
+                other_claims.update(claim["id"] for claim in claims_of(other))
+                other_sections.update((other["id"], section["paragraph"]) for section in other["sections"])
+        paths = [path for path in paths if path.stem in selected]
+    packages, seen = [], set(other_claims)
+    for path in paths:
         package = read_json(path)
         if (type(package["schemaVersion"]) is not int or package["schemaVersion"] != 1
                 or package["id"] != path.stem or not re.fullmatch(r"[a-z0-9][a-z0-9-]*", path.stem)):
@@ -442,22 +461,23 @@ def load_packages():
         packages.append(package)
     if not packages:
         raise ValueError("Es sind keine Normpakete im Quellenarchiv eingetragen.")
-    list(inventory_scopes(packages))
-    return source, rows, bound_sections, legacy, packages
+    list(inventory_scopes(packages, other_sections if selected is not None else None))
+    return source, rows, bound_sections, legacy, packages, other_claims
 
 
-def inventory_scopes(packages):
+def inventory_scopes(packages, extra_sections=None):
     """Reported inventory scopes declared by the source mappings."""
     indexed = {(package['id'], section['paragraph']): section
                for package in packages for section in package['sections']}
+    available = indexed.keys() if extra_sections is None else indexed.keys() | extra_sections
     for (package_id, number), section in indexed.items():
         companions = identifiers(section.get('inventoryCompleteWith', []),
                                  f'Ergänzende Quellpakete für {package_id} § {number}', r'[a-z0-9][a-z0-9-]*')
         if companions and (section['inventoryComplete'] or package_id in companions):
             raise ValueError(f'Unvereinbare Inventurangaben für {package_id} § {number}.')
-        if any((other, number) not in indexed for other in companions):
+        if any((other, number) not in available for other in companions):
             raise ValueError(f'Ein ergänzendes Paket enthält § {number} nicht.')
-        if section['inventoryComplete'] or companions:
+        if (section['inventoryComplete'] or companions) and extra_sections is None:
             members = sorted({package_id, *companions})
             yield number, members, [claim for member in members for claim in indexed[member, number]['statements']]
 
@@ -550,7 +570,7 @@ def check_witnesses(values, known, context):
     return cited
 
 
-def verify_runtime(packages, source, legacy, path):
+def verify_runtime(packages, source, legacy, path, other_claims=frozenset(), selected=None):
     runtime = read_json(path)
     if type(runtime["schemaVersion"]) is not int or runtime["schemaVersion"] != 1 or runtime["normSet"] != source["id"]:
         raise ValueError("Normenstand oder Schema im Paketlauf weicht von der Quelle ab.")
@@ -558,10 +578,12 @@ def verify_runtime(packages, source, legacy, path):
     if profile is not None and not nonempty_string(profile):
         raise ValueError("Ungültiges Auslegungsprofil im Paketlauf.")
     run_list = require_list(runtime["packages"], "Pakete im Laufbericht")
+    if selected is not None:
+        run_list = [run for run in run_list if run["id"] in selected]
     runs = {run["id"]: run for run in run_list}
     if len(runs) != len(run_list) or runs.keys() != {package["id"] for package in packages}:
         raise ValueError("Paketkennungen im Laufbericht weichen von den Quellenpaketen ab.")
-    known = set(legacy) | {claim["id"] for package in packages for claim in claims_of(package)}
+    known = set(legacy) | other_claims | {claim["id"] for package in packages for claim in claims_of(package)}
     for package in packages:
         package_id = package["id"]
         run = runs[package_id]
@@ -906,6 +928,8 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     prepare = commands.add_parser("prepare-audit")
     prepare.add_argument("output", type=Path)
+    prepare.add_argument("--package", dest="selected", action="append", metavar="PAKET-ID",
+                         help="Nur dieses Paket auditieren (wiederholbar)")
     shards = commands.add_parser("prepare-audit-shards")
     shards.add_argument("output", type=Path)
     verify = commands.add_parser("verify")
@@ -913,18 +937,27 @@ def main():
         verify.add_argument(field, type=Path)
     verify.add_argument("--case-archive", type=Path,
                         help="Vollständigen JSON-Bericht als reproduzierbares gzip-Archiv ausgeben")
+    selected = commands.add_parser("verify-selected", help="Teilprüfung ausgewählter Pakete ohne Berichtsausgabe")
+    selected.add_argument("audit", type=Path)
+    selected.add_argument("runtime", type=Path, help="Ausgabe von legal-demo --packages --json")
+    selected.add_argument("--package", dest="selected", action="append", required=True, metavar="PAKET-ID")
     compare = commands.add_parser("compare", help="Auswirkungsprüfung für entpacktes BGB-XML")
     compare.add_argument("candidate", type=Path)
     commands.add_parser("verify-promulgation-extracts", help="Textauszüge erneut aus den Bundesgesetzblatt-PDFs erzeugen")
     args = parser.parse_args()
     try:
-        source, rows, bound, legacy, packages = load_packages()
+        source, rows, bound, legacy, packages, other_claims = load_packages(getattr(args, "selected", None))
         if args.command == "prepare-audit":
             prepare_audit(packages, args.output)
         elif args.command == "prepare-audit-shards":
             prepare_audit_shards(packages, args.output)
         elif args.command == "compare":
             print(json.dumps(compare_candidate(source, packages, args.candidate), ensure_ascii=False, indent=2))
+        elif args.command == "verify-selected":
+            audit = verify_audit(packages, args.audit)
+            runs = verify_runtime(packages, source, legacy, args.runtime, other_claims, set(args.selected))
+            print(f"Teilprüfung: {len(packages)} BGB-Normpaket(e) mit {len(audit['proofNames'])} Lean-Nachweisen und "
+                  f"{sum(len(run['cases']) for run in runs.values())} ausgeführten Fällen geprüft.")
         elif args.command == "verify-promulgation-extracts":
             count = reextract_promulgation_sources(packages)
             print(f"Erneute PDF-Textextraktion für {count} amtliche Verkündungsquellen geprüft.")
