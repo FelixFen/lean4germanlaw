@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "id": "fraud",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Fraud",
+  "limits": [
+    "Täuschung, Irrtum, Vermögensschaden, Bereicherungsabsicht, Geringwertigkeit und Regelbeispiele sind Eingaben; Vermögensverfügung und Stoffgleichheit sind nicht gesondert erfasst.",
+    "§ 243 Abs. 2 wird entsprechend auf alle Regelbeispiele des § 263 Abs. 3 angewendet (Modellannahme); § 247 ist nicht modelliert.",
+    "Computerbetrug und die weiteren Betrugstatbestände (§§ 263a–265b) sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "263",
+      "xmlDocumentId": "BJNR001270871BJNE045406123",
+      "sha256": "c2261b574e1b1fd9a8141850bd90c9385f50210d05e42bd0fdcc7a5c5a547cd2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.263.1.1.fraud",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht, sich oder einem Dritten einen rechtswidrigen Vermögensvorteil zu verschaffen, das Vermögen eines anderen dadurch beschädigt, daß er durch Vorspiegelung falscher oder durch Entstellung oder Unterdrückung wahrer Tatsachen einen Irrtum erregt oder unterhält, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.basicRange",
+            "GermanLegalLean.StGB.Fraud.Fraud.elements",
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.no_damage_means_only_attempt"
+          ],
+          "caseIds": [
+            "stgb-263-fake-shop",
+            "stgb-263-no-deception"
+          ],
+          "premises": [
+            "Die Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.Fraud.elements",
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.no_damage_means_only_attempt"
+          ],
+          "caseIds": [
+            "stgb-263-2-attempt",
+            "stgb-263-no-deception"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263.3.1.especially-serious-case-range",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.seriousRange",
+            "GermanLegalLean.StGB.Fraud.Fraud.seriousCase",
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.commercial_fraud_is_especially_serious_unless_petty"
+          ],
+          "caseIds": [
+            "stgb-263-fake-shop",
+            "stgb-263-3-petty-excluded"
+          ],
+          "premises": [
+            "Das Regelbeispiel ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263.3.2.regular-examples",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.Fraud.seriousCase",
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.commercial_fraud_is_especially_serious_unless_petty"
+          ],
+          "caseIds": [
+            "stgb-263-fake-shop",
+            "stgb-263-5-call-centre"
+          ],
+          "premises": [
+            "Das Regelbeispiel ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263.4.1.petty-value-and-complaint-apply",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 243 Abs. 2 sowie die §§ 247 und 248a gelten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.Fraud.seriousCase",
+            "GermanLegalLean.StGB.Fraud.Fraud.complaintRequired",
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.petty_fraud_needs_a_complaint",
+            "GermanLegalLean.StGB.Fraud.Examples.commercial_fraud_is_especially_serious_unless_petty"
+          ],
+          "caseIds": [
+            "stgb-263-4-petty",
+            "stgb-263-4-public-interest",
+            "stgb-263-3-petty-excluded"
+          ],
+          "premises": [
+            "Die Geringwertigkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263.5.1.commercial-gang-fraud",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren, in minder schweren Fällen mit Freiheitsstrafe von sechs Monaten bis zu fünf Jahren wird bestraft, wer den Betrug als Mitglied einer Bande, die sich zur fortgesetzten Begehung von Straftaten nach den §§ 263 bis 264 oder 267 bis 269 verbunden hat, gewerbsmäßig begeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.gangRange",
+            "GermanLegalLean.StGB.Fraud.gangLessRange",
+            "GermanLegalLean.StGB.Fraud.Fraud.gangFraud",
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.commercial_gang_fraud_is_a_felony_range"
+          ],
+          "caseIds": [
+            "stgb-263-5-call-centre",
+            "stgb-263-fake-shop"
+          ],
+          "premises": [
+            "Bande und Gewerbsmäßigkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263.6.1.supervision-may-be-ordered",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann Führungsaufsicht anordnen (§ 68 Abs. 1).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fraud.Fraud.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fraud.Examples.commercial_gang_fraud_is_a_felony_range"
+          ],
+          "caseIds": [
+            "stgb-263-5-call-centre",
+            "stgb-263-fake-shop"
+          ],
+          "premises": [
+            "Die Anordnung ist Ermessen des Gerichts."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

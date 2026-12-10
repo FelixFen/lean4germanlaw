@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-80 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 204 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 51 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 51 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+81 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 211 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 51 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 51 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 145 Beweisterme und 213 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 213 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 149 Beweisterme und 222 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 220 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 150 der 204 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 156 der 211 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 14 | 392 |
+| 2 · Besonderer Teil | 406 | 15 | 391 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -245,6 +245,30 @@ Für 150 der 204 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-7-2-2-foreigner` | Ein Ausländer wird in Deutschland betroffen; ein Auslieferungsersuchen bleibt aus. | Das deutsche Strafrecht gilt für die Auslandstat wegen der Person des Täters | 1 | 0 |
 | `stgb-7-2-2-extradited` | Der Ausländer wird ausgeliefert. | — | 2 | 0 |
 | `stgb-7-domestic` | Die Tat wurde im Inland begangen; § 3 ist einschlägig. | — | 2 | 0 |
+
+## Betrug, besonders schwerer Fall, gewerbsmäßiger Bandenbetrug und Antragserfordernis nach § 263 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/fraud.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Fraud.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 263 | 7 | 6 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Täuschung, Irrtum, Vermögensschaden, Bereicherungsabsicht, Geringwertigkeit und Regelbeispiele sind Eingaben; Vermögensverfügung und Stoffgleichheit sind nicht gesondert erfasst.
+- § 243 Abs. 2 wird entsprechend auf alle Regelbeispiele des § 263 Abs. 3 angewendet (Modellannahme); § 247 ist nicht modelliert.
+- Computerbetrug und die weiteren Betrugstatbestände (§§ 263a–265b) sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-263-fake-shop` | Ein Online-Händler verkauft gewerbsmäßig Ware, die er nie liefern will. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Betrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 2 | 0 |
+| `stgb-263-4-petty` | Ein geringwertiger Betrug, keine besonderen Umstände. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-263-4-public-interest` | Geringwertiger Betrug, die Staatsanwaltschaft bejaht das öffentliche Interesse. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-263-3-petty-excluded` | Gewerbsmäßig, aber nur ein geringwertiger Schaden. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-263-5-call-centre` | Bande betreibt gewerbsmäßig ein betrügerisches Callcenter. | Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Betrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßiger Bandenbetrug: Freiheitsstrafe von 1 Jahr bis 10 Jahren; Führungsaufsicht kann angeordnet werden | 1 | 0 |
+| `stgb-263-2-attempt` | Die Täuschung fällt auf, bevor gezahlt wird. | Versuchter Betrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-263-no-deception` | Keine Täuschung über Tatsachen. | — | 4 | 0 |
 
 ## Mord, Totschlag, minder schwerer Fall, Tötung auf Verlangen und fahrlässige Tötung nach §§ 211–213, 216, 222 StGB
 
