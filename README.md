@@ -25,6 +25,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 25–31** Täterschaft, Mittäterschaft, Anstiftung, Beihilfe, besondere persönliche Merkmale, eigene Schuld, Versuch der Beteiligung und Rücktritt davon
 - **§§ 32–35** Notwehr, Notwehrüberschreitung, rechtfertigender und entschuldigender Notstand einschließlich § 35 Abs. 2
 - **§§ 38, 40, 49** gemilderter Strafrahmen konkret berechnet (lebenslang, drei Viertel des Höchstmaßes, abgesenkte Mindeststrafen, Ermessensmilderung)
+- **§§ 40, 42, 43, 51** Geldstrafe: Tagessatzgrenzen, Zahlungserleichterung, Anrechnung von Haft (ein Tag je Tagessatz) und Ersatzfreiheitsstrafe (zwei Tagessätze je Tag)
 - **§§ 52–55** Tateinheit (schwerstes Gesetz, Sperrwirkung des Mindestmaßes) und Gesamtstrafenrahmen (lebenslang, über der höchsten Einzelstrafe, unter der Summe, Obergrenzen, Tagessatz gleich Tag, nachträgliche Gesamtstrafe)
 - **§§ 56, 56a, 57, 57a** Strafaussetzung bis ein und zwei Jahre, Bewährungszeit, Reststrafe nach zwei Dritteln, zur Halbstrafe und nach fünfzehn Jahren bei lebenslanger Strafe
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme

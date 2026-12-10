@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-53 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 135 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+56 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 144 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 36 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 36 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 103 Beweisterme und 126 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 139 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 109 Beweisterme und 136 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 147 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 104 der 135 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 111 der 144 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 53 | 87 |
+| 1 · Allgemeiner Teil | 140 | 56 | 84 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -132,6 +132,34 @@ Für 104 der 135 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-79-3-1-long-prison` | Zwölf Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2040-01-14 | 2 | 0 |
 | `stgb-79-3-2-prison` | Acht Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2035-01-14 | 2 | 0 |
 | `stgb-79-3-4-fine` | Geldstrafe von 90 Tagessätzen. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-05-03 | 2 | 0 |
+
+## Geldstrafe, Zahlungserleichterungen, Ersatzfreiheitsstrafe und Anrechnung nach §§ 40, 42, 43, 51 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/fine.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Fine.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 40 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 42 | 1 | 0 | 0 | 0 | Teilinventar |
+| § 43 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 51 | 3 | 2 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Zahl und Höhe der Tagessätze sind Eingaben; die Bemessung nach Einkommen (§ 40 Abs. 2 Satz 1–3, Abs. 3) ist nicht modelliert. Zahlungen tilgen nur volle Tagessätze.
+- Bei ungerader Zahl offener Tagessätze wird der halbe Tag Ersatzfreiheitsstrafe abgerundet; das ist eine Modellannahme.
+- Anrechnung ausländischer Strafen (§ 51 Abs. 3, Abs. 4 Satz 2), Ersetzung früherer Strafen (§ 51 Abs. 2) und die Fahrerlaubnis (§ 51 Abs. 5) sind nicht modelliert; die Gründe für den Ausschluss der Anrechnung sind Eingabe.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-40-fine` | 60 Tagessätze zu 40 Euro. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro | 1 | 2 |
+| `stgb-40-rate-too-high` | Ein Tagessatz von 30.001 Euro überschreitet § 40 Abs. 2 Satz 4. | — | 4 | 0 |
+| `stgb-51-credit` | Zehn Tage Untersuchungshaft werden angerechnet. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro · Auf die Geldstrafe werden 10 Tagessätze angerechnet | 0 | 2 |
+| `stgb-51-withheld` | Das Gericht schließt die Anrechnung aus. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro | 1 | 2 |
+| `stgb-43-substitute` | Nach Anrechnung von zehn Tagen und Zahlung von 1.000 Euro ist der Rest uneinbringlich. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro · Auf die Geldstrafe werden 10 Tagessätze angerechnet · Ersatzfreiheitsstrafe von 12 Tagen für 25 offene Tagessätze | 0 | 1 |
+| `stgb-43-paid` | Die Geldstrafe ist vollständig bezahlt. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro | 2 | 1 |
+| `stgb-43-one-day` | Ein einziger Tagessatz ist offen und uneinbringlich. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro · Ersatzfreiheitsstrafe von 1 Tag für 1 offenen Tagessatz | 1 | 1 |
+| `stgb-42-relief` | Sofortige Zahlung ist nicht zuzumuten. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro · Das Gericht bewilligt eine Zahlungsfrist oder Teilzahlungen | 1 | 1 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
