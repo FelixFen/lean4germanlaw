@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1728 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6876 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1712 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1697 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1740 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6955 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1724 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1709 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3390 Beweisterme und 12363 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14134 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3476 Beweisterme und 12506 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14250 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 4815 der 6876 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 4858 der 6955 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 522 | 367 |
+| 2 · Recht der Schuldverhältnisse | 889 | 534 | 355 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 236 | 241 |
 | 5 · Erbrecht | 436 | 288 | 148 |
@@ -25213,6 +25213,47 @@ Für 4815 der 6876 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TF-ABLAUF` | Der Zeitpunkt liegt jenseits der Zehnjahresfrist | Verlust der Akte während der maßgeblichen Aufbewahrungszeit | 1 | 0 |
 | `TF-FACHVORSCHRIFT` | Eine anderweitige Vorschrift bestimmt für diese Akte eine andere Frist | — | 2 | 0 |
 
+## Beweislast und Vermutungen bei Behandlungsfehlern nach § 630h BGB
+
+[Quellenzuordnung](../sources/packages/treatment-evidence.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentEvidence.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630h | 7 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modul entscheidet die gesetzlichen Beweislast- und Vermutungstatbestände der getrennten Absätze für die bezeichnete Behandlung und konkrete Rechtsgutsverletzung. Die abschließenden Voraussetzungen des Schadensersatzanspruchs bleiben eine eigenständige Prüfung.
+- Ein Gegenbeweis nach § 292 ZPO ist über Verfahren, Maßnahme und einzelne Vermutungsfolge zugeordnet. Sein festgestellter Erfolg ist von den Voraussetzungen der gesetzlichen Vermutung getrennt.
+- Für § 630h Absatz 2 werden § 630d und die maßnahmenbezogene Aufklärungsprüfung zu § 630e verbunden. Hypothetische Einwilligung setzt eine tatsächliche Zustimmung, ein belegtes Aufklärungsdefizit und einen fallbezogenen Beweis hinsichtlich dieses Patienten voraus.
+- § 630h Absatz 3 verwendet den überprüften Verlustzeitpunkt und die zeitlich maßgebliche Aufbewahrungspflicht derselben Behandlungsakte. Die Vermutung betrifft das Unterbleiben der bezeichneten Maßnahme. Die Tatbestände nach Absatz 3 und Absatz 5 können auch bei vollständig unterlassener erster Maßnahme oder Befunderhebung im betreffenden Behandlungsverhältnis vorliegen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 280 (Absatz 1. Allgemeine vertragliche Haftungsgrundlage als Anschluss zur Sonderbeweislast.), § 630a (Absatz 2 zum geschuldeten fachlich anerkannten Standard.), § 630d (Einholung der wirksamen Einwilligung in die konkret durchgeführte medizinische Maßnahme.), § 630e (Aufklärung über die Maßnahme und konkretes Aufklärungsdefizit für den Einwand.), § 630f (Absatz 1 und 2 über Aufzeichnung, Absatz 3 über die maßgebliche Aufbewahrung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 292 (Satz 1 über den Beweis des Gegenteils einer gesetzlichen Tatsachenvermutung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 27–29, S. 29–31. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TH-BEHERRSCHBARES-RISIKO` | Voll beherrschbares Risiko verwirklicht sich und verursacht die Verletzung | Ein Behandlungsfehler wird vermutet | 0 | 0 |
+| `TH-RISIKO-NICHT-BEHERRSCHBAR` | Vollständige Beherrschbarkeit ist widerlegt | — | 1 | 0 |
+| `TH-EINWILLIGUNG-BEWIESEN` | Behandelnder beweist die rechtzeitige Einwilligung und Aufklärung | Beweislast für Einwilligung und Aufklärung liegt beim Behandelnden · Konkrete Einwilligung und Aufklärung vom Behandelnden bewiesen | 2 | 0 |
+| `TH-HYPOTHETISCHE-EINWILLIGUNG` | Konkreter Patient hätte trotz Aufklärungsdefizit ordnungsgemäß aufgeklärt zugestimmt | Beweislast für Einwilligung und Aufklärung liegt beim Behandelnden · Behandelnder kann die hypothetische Einwilligung einwenden · Hypothetische Einwilligung des konkreten Patienten nachgewiesen | 1 | 0 |
+| `TH-ENTSCHEIDUNGSKONFLIKT` | Patient legt plausibel einen ernsthaften Entscheidungskonflikt dar | Beweislast für Einwilligung und Aufklärung liegt beim Behandelnden · Behandelnder kann die hypothetische Einwilligung einwenden | 2 | 0 |
+| `TH-EINWILLIGUNG-WIDERRUFEN` | Patient widerrief seine Zustimmung zur konkreten Maßnahme vor deren Durchführung | Beweislast für Einwilligung und Aufklärung liegt beim Behandelnden | 3 | 0 |
+| `TH-DOKUMENTATION-FEHLT` | Eine medizinisch gebotene wesentliche Maßnahme fehlt pflichtwidrig in der Akte | Unterbleiben genau dieser Maßnahme wird vermutet | 0 | 0 |
+| `TH-DOKUMENTATION-OFFEN` | Fehlen pflichtgemäßer Aufzeichnung ist ungeklärt | — | 0 | 1 |
+| `TH-AKTE-VOR-FRISTABLAUF-VERLOREN` | Dieselbe Akte geht während der maßgeblichen Aufbewahrungspflicht verloren | Unterbleiben der konkret medizinisch gebotenen Maßnahme wird vermutet | 0 | 0 |
+| `TH-MANGELNDE-BEFAEHIGUNG` | Durchführende Person war für die konkrete Behandlung nicht hinreichend befähigt | Ursächlichkeit des Befähigungsmangels für die Verletzung wird vermutet | 0 | 0 |
+| `TH-GROBER-FEHLER` | Grober Fehler mit genereller Eignung und gesondert geprüftem Gegenbeweis | Ursächlichkeit des groben Behandlungsfehlers wird vermutet · Gegenbeweis gerade zu dieser Vermutung ist geführt | 0 | 0 |
+| `TH-BEFUND-FEHLT` | Nicht erhobener Befund hätte mit hinreichender Wahrscheinlichkeit weiteren Handlungsbedarf ergeben | Ursächlichkeit im geprüften Befunderhebungsfall wird vermutet | 0 | 0 |
+| `TH-ERSTE-MASSNAHME-UNTERBLIEBEN` | Die medizinisch gebotene erste Maßnahme und Befunderhebung unterblieben vollständig | Unterbleiben der gebotenen wesentlichen Maßnahme wird vermutet · Ursächlichkeit des unterlassenen ersten Befunds wird vermutet · Ursächlichkeit des grob fehlerhaften Unterlassens wird vermutet | 0 | 0 |
+| `TH-BEFUND-KEIN-GROBER-FOLGEFEHLER` | Unterlassen der weiteren Maßnahmen wäre nicht grob fehlerhaft gewesen | — | 1 | 0 |
+
 ## Mitwirkung und Information im Behandlungsvertrag nach § 630c BGB
 
 [Quellenzuordnung](../sources/packages/treatment-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentInformation.lean)
@@ -25253,6 +25294,46 @@ Für 4815 der 6876 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TI-KOSTEN-ZU-SPAET` | Kostenbezifferung erst nach Behandlungsbeginn | Behandlungsbezogene Kosteninformation geschuldet · Eine weitergehende Formanforderung bleibt anzuwenden | 3 | 0 |
 | `TI-KOSTEN-DATENTRAEGER-FREMD` | Der Textformbefund gehört zu einer anderen Übermittlung | Behandlungsbezogene Kosteninformation geschuldet · Eine weitergehende Formanforderung bleibt anzuwenden | 2 | 1 |
 | `TI-DRINGLICHKEIT` | Unaufschiebbarkeit macht genau diese Information entbehrlich | Bezifferte Kosteninformation rechtzeitig in Textform erteilt · Eine weitergehende Formanforderung bleibt anzuwenden · Die bezeichnete Information ist ausnahmsweise entbehrlich | 2 | 0 |
+
+## Einsicht in die Behandlungsakte nach § 630g BGB
+
+[Quellenzuordnung](../sources/packages/treatment-record-access.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentRecordAccess.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630g | 12 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Ausgangsnorm ist der aktuelle gepinnte Wortlaut mit Behandlungsakte, unentgeltlicher Erstabschrift und eigenem Absatz 4. Die Gesetzesbegründung von 2012 dient bei fortgeltenden Grundgedanken als Auslegungsquelle.
+- Das Modul prüft die beantragte vollständige Akte oder einen bestimmten Teil. Bei nur teilweise entgegenstehenden Gründen können die verbleibenden Teile als eigener Zugangsgegenstand bewertet werden.
+- Die Erstabschrift des Patienten und entstandene Kosten für Zugang nach dem Tod haben unterschiedliche Voraussetzungen. § 811 wird für den konkreten Vorlageort und die dort rechtlich einschlägigen Nebenlasten entsprechend berücksichtigt.
+- Die selbständige Datenschutzpflicht, ihre Unentgeltlichkeit und eine Beschränkung nach Absatz 4 Satz 3 sind für denselben Akteninhalt zugeordnete Fallbefunde. Eine eigenständige Informationspflicht kann auch ohne Einsichtsverlangen bestehen. Satz 2 setzt für die Wirkung auf ein Entgelt ein konkretes Einsichtsverlangen voraus. Die DSGVO-Voraussetzungen werden insbesondere nach Artikeln 12 und 15 für die konkrete datenschutzrechtliche Frage beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 811 (Absätze 1 und 2. Vorlageort, wichtiger Grund für anderen Ort, Gefahr, Kosten, Vorschuss und Sicherheit.), § 121 (Absatz 1 Satz 1 zur Bedeutung der Unverzüglichkeit als Zeit ohne schuldhaftes Zögern.), § 1922 (Absatz 1 als Ausgangspunkt der erbrechtlichen Rechtsstellung des Erben.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 26–27. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TG-EINSICHT` | Vollständige Behandlungsakte wird dem Patienten ohne schuldhaftes Zögern gezeigt | Unverzügliche vollständige Einsicht gewährt · Einsicht am Ort der Akte ist zulässig | 0 | 0 |
+| `TG-ERSTABSCHRIFT` | Erste elektronische Abschrift des Patienten | Der konkret beantragte Zugang zur Behandlungsakte steht zu · Die erste Abschrift ist unentgeltlich bereitzustellen | 1 | 0 |
+| `TG-ZWEITE-ABSCHRIFT` | Weitere Abschrift desselben Umfangs | Der konkret beantragte Zugang zur Behandlungsakte steht zu | 2 | 0 |
+| `TG-DRITTRECHTE` | Erhebliche Rechte eines Dritten begrenzen die beantragte vollständige Einsicht | Erhebliche Gründe begrenzen Zugang im betroffenen Umfang | 2 | 0 |
+| `TG-BEGRUENDUNG` | Behandelnder begründet die konkrete Ablehnung der Einsicht | Ablehnung der Einsicht ist zu begründen · Begründung für die konkrete Ablehnung ist mitgeteilt | 0 | 0 |
+| `TG-BEGRUENDUNG-ZU-FRUEH` | Frühere Nachricht erklärt die spätere Ablehnung des Einsichtsverlangens nicht | — | 1 | 0 |
+| `TG-ERBIN-KOSTEN` | Erbin verfolgt vermögensrechtliches Interesse und trägt entstandene Kosten | Der begehrte Zugang nach Tod des Patienten steht im geprüften Umfang zu · Für den postmortalen Zugang tatsächlich entstandene Kosten sind zu erstatten | 1 | 0 |
+| `TG-ANGEHOERIGE` | Nächste Angehörige verfolgt immaterielles Interesse | Der begehrte Zugang nach Tod des Patienten steht im geprüften Umfang zu · Für den postmortalen Zugang tatsächlich entstandene Kosten sind zu erstatten | 1 | 0 |
+| `TG-PATIENTENWILLE` | Mutmaßlicher Wille schließt den postmortalen Zugang aus | Der Patientenwille schließt diesen Zugang nach dem Tod aus | 2 | 0 |
+| `TG-DATEN-KOSTENFREI` | Unentgeltlicher Datenschutzanspruch steht einem Entgelt für die Einsicht entgegen | Der eigene datenschutzrechtliche Anspruch bleibt gewahrt · Datenschutzrechtliche Unentgeltlichkeit steht dem Einsichtsentgelt entgegen | 1 | 0 |
+| `TG-DATEN-AUSSCHLUSS` | Ausschluss erfasst die konkrete datenschutzrechtliche Auskunft im Behandlungsverhältnis | Ausschluss erfasst auch den geprüften datenschutzrechtlichen Zugang | 2 | 0 |
+| `TG-DATEN-ANDERES-RECHT` | Ein selbständiges anderes Datenschutzrecht bleibt gesondert bestehen | Der eigene datenschutzrechtliche Anspruch bleibt gewahrt | 2 | 0 |
+| `TG-DATEN-INFORMATION-OHNE-ANTRAG` | Gesetzliche Dateninformation ohne Einsichtsverlangen | Der eigene datenschutzrechtliche Anspruch bleibt gewahrt | 2 | 0 |
+| `TG-DATEN-INFORMATION-BESCHRAENKT` | Nachgewiesener Ausschluss erfasst auch antragsunabhängige Information | Ausschluss erfasst auch den geprüften datenschutzrechtlichen Zugang | 2 | 0 |
 
 ## Pflichten, Behelfe und Beendigung beim Nießbrauch nach §§ 1045–1058 BGB
 
@@ -25781,6 +25862,244 @@ Für 4815 der 6876 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `W-scherz` | Der Erklärende meint seine Erklärung nicht ernst und erwartet, dass der Scherz erkannt wird. Der Empfänger nimmt sie dennoch für ernst. | Nichtigkeit wegen des Mangels der Ernstlichkeit unter § 118. | 4 | 0 |
 | `W-keine-erwartung` | Der Erklärende meint die Erklärung nicht ernst und erwartet ausdrücklich keine Erkennung. | — | 5 | 0 |
 | `W-erwartung-offen` | Die fehlende Ernstlichkeit ist belegt. Die Erwartung des Erklärenden bleibt offen. | — | 4 | 1 |
+
+## Abnahme, Abnahmefiktion und Vorbehalt bei Werkmängeln (§ 640 BGB)
+
+[Quellenzuordnung](../sources/packages/work-acceptance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkAcceptanceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 640 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Vorschrift wird je konkretem Werk oder rechtlich selbständig abnahmefähigem Werkteil geprüft. Vertragsqualifikation und Abnahmefähigkeit des Teils werden der Fallakte entnommen.
+- Ausgeschlossenheit nach Werkbeschaffenheit, Wesentlichkeit des Mangels, Angemessenheit der Frist und Verbraucherstellung bedürfen zugeordneter Beurteilungen. Die Datei berechnet die Fristgrenze nicht selbst.
+- Eine Verweigerung mit konkreter Mangelangabe und eine Bejahung des Mangels sind verschiedene Vorgänge. Eine fehlende Verweigerung wird nur für den überprüften Zeitraum und die zugeordnete Aufforderung angenommen.
+- § 640 Abs. 3 erfasst im Modell nur die bezeichnete Einschränkung der Rechte nach § 634 Nr. 1 bis 3. Weitere Anspruchsvoraussetzungen ergeben sich aus den jeweils einschlägigen Normen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 13 (Verbraucherstellung für diesen Werkvertrag.), § 126b (Erklärung, Person und dauerhafter Datenträger beim zugeordneten Hinweis.), § 130 (Zugang des jeweiligen Vorgangs als zugeordneter Befund.), § 634 (Nr. 1 bis 3 als Wirkungskreis des Vorbehaltserfordernisses.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `work-acceptance-conforming-work` | Das fertige Werk entspricht hinsichtlich aller zugeordneten Merkmale dem Vertrag. | Der Besteller hat das vertragsmäßig hergestellte Werk abzunehmen. | 1 | 0 |
+| `work-acceptance-minor-defects` | Bei Fertigstellung bestehen ausschließlich unwesentliche Mängel. | Der Besteller hat das vertragsmäßig hergestellte Werk abzunehmen. · Die konkret geprüften unwesentlichen Mängel berechtigen nicht zur Verweigerung. | 0 | 0 |
+| `work-acceptance-major-defect` | Die Akte belegt einen wesentlichen Mangel am konkreten Werk. | — | 2 | 0 |
+| `work-acceptance-nature-excludes-acceptance` | Die Beschaffenheit dieses Werkes schließt eine Abnahme aus. | — | 2 | 0 |
+| `work-acceptance-consumer-valid-hint` | Die verbrauchende Partei erhält eine gesetzlich ausreichende Aufforderung zusammen mit dem Hinweis in Textform. Bis Fristablauf sind die geprüften Tatsachen vollständig. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. · Das bezeichnete Werk gilt mit Ablauf der Abnahmefrist als abgenommen. | 0 | 0 |
+| `work-acceptance-no-consumer-hint` | Der Unternehmer setzt dem Verbraucher die Frist ohne erforderlichen Hinweis. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. | 3 | 0 |
+| `work-acceptance-nonconsumer` | Für den konkreten Werkvertrag handelt der Besteller außerhalb des Verbraucherbereichs. | Das bezeichnete Werk gilt mit Ablauf der Abnahmefrist als abgenommen. | 3 | 0 |
+| `work-acceptance-wrong-warning-document` | Der vorgelegte Hinweis gehört zu einer anderen Abnahmeaufforderung. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 2 | 0 |
+| `work-acceptance-wrong-request-recipient` | Der Hinweis gehört zum bezeichneten Dokument. Die Abnahmeaufforderung ging an einen anderen Auftraggeber. | Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 3 | 0 |
+| `work-acceptance-only-oral-warning` | Der Hinweis ist zugeordnet, wurde aber nur mündlich erteilt. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. | 2 | 0 |
+| `work-acceptance-deadline-not-expired` | Bei der Bewertung läuft die nachgewiesene Anwendungsfrist noch. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 1 | 0 |
+| `work-acceptance-timely-defect-refusal` | Der Besteller verweigert vor Fristablauf mit Angabe eines konkreten behaupteten Mangels. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 1 | 0 |
+| `work-acceptance-timely-refusal-without-defect` | Die fristgerechte Weigerung enthält nachweislich keine Mangelangabe. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. · Das bezeichnete Werk gilt mit Ablauf der Abnahmefrist als abgenommen. | 0 | 0 |
+| `work-acceptance-refusal-history-open` | Es gibt keine vollständig belegte Verweigerungsakte bis zum maßgeblichen Fristablauf. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 0 | 1 |
+| `work-acceptance-acceptance-before-deadline` | Das Werk wurde bei laufender Frist mit identifiziertem Protokoll bereits tatsächlich abgenommen. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 1 | 0 |
+| `work-acceptance-completion-and-request-same-time-unsequenced` | Fertigstellung und Zugang tragen dieselbe Zeitmarke und ihre Reihenfolge ist ungeklärt. | Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 0 | 2 |
+| `work-acceptance-external-acceptance-record` | Die vorgelegte Abnahmeakte betrifft einen anderen Werkvertrag. Die wirkliche Abnahme dieses Werks ist offen. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. | 0 | 1 |
+| `work-acceptance-actual-at-first-instant-after-deadline` | Das Abnahmeprotokoll trägt den ersten Zeitpunkt nach Ende der Frist. | Für die gesetzliche Fiktion ist der Verbraucherschutzhinweis zu dieser Aufforderung erforderlich. · Die bezeichneten Hinweise sind zusammen mit der Aufforderung zugegangen. · Die Form der zugeordneten Hinweisdatei entspricht der Textform. · Das bezeichnete Werk gilt mit Ablauf der Abnahmefrist als abgenommen. | 0 | 0 |
+| `work-acceptance-known-defect-no-reservation` | Der bei der tatsächlichen Abnahme bekannte Mangel wird bei der Abnahme ohne Vorbehalt hingenommen. | Für diesen bekannten Mangel wirkt der Vorbehaltsausschluss auf die Rechte aus § 634 Nr. 1 bis 3. | 0 | 0 |
+| `work-acceptance-known-defect-with-reservation` | Der konkrete bekannte Mangel ist im rechtzeitigen Vorbehalt festgehalten. | — | 1 | 0 |
+| `work-acceptance-unknown-knowledge-at-acceptance` | Ob der Besteller bei der Abnahme den bezeichneten Mangel bereits kannte, bleibt offen. | — | 0 | 1 |
+
+## Werkerfolg, Vergütung und Kostenanschlag nach §§ 631 und 632 BGB
+
+[Quellenzuordnung](../sources/packages/work-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkContracts.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 631 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 632 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Beurteilung arbeitet mit identifiziertem Werk, festgestellter Vertragsart und Anwendung des gepinnten Wortlauts auf den konkreten Fall.
+- Die Taxe und die übliche Vergütung werden als fallbezogene, gegebenenfalls bezifferte Befunde eingesetzt. Der Kostenanschlag wird eigenständig beurteilt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `WC-VERGUETUNG` | Werkunternehmer schuldet die Restaurierung und der Besteller die vereinbarte Vergütung | Versprochener Werkerfolg geschuldet · Erfolg eignet sich als Gegenstand des Werkvertrags · Besteller schuldet die vereinbarte Vergütung | 3 | 0 |
+| `WC-ANDERER-ERFOLG` | Ein bestimmter anderer Arbeitserfolg kann Werk sein | Versprochener Werkerfolg geschuldet · Erfolg eignet sich als Gegenstand des Werkvertrags · Besteller schuldet die vereinbarte Vergütung | 3 | 0 |
+| `WC-NUR-DIENSTE` | Vereinbart ist ausschließlich eine Tätigkeit | Besteller schuldet die vereinbarte Vergütung | 5 | 0 |
+| `WC-TAXE` | Bei stillschweigender Vergütung bestimmt die Taxe die offengelassene Höhe | Versprochener Werkerfolg geschuldet · Erfolg eignet sich als Gegenstand des Werkvertrags · Werkvergütung gilt als stillschweigend vereinbart · Bei unbestimmter Höhe ist die taxmäßige Vergütung vereinbart | 2 | 0 |
+| `WC-UEBLICH` | Fehlende Taxe und belegter üblicher Betrag | Versprochener Werkerfolg geschuldet · Erfolg eignet sich als Gegenstand des Werkvertrags · Werkvergütung gilt als stillschweigend vereinbart · Bei unbestimmter Höhe und fehlender Taxe ist die übliche Vergütung vereinbart | 2 | 0 |
+| `WC-TAXE-OFFEN` | Anwendbarkeit einer Taxe bleibt ungeklärt | Versprochener Werkerfolg geschuldet · Erfolg eignet sich als Gegenstand des Werkvertrags · Werkvergütung gilt als stillschweigend vereinbart | 1 | 2 |
+| `WC-KOSTENANSCHLAG` | Bei Auslegung verbleibt Zweifel an einer Vergütung des Kostenanschlags | Kostenanschlag ist im verbleibenden Zweifel unentgeltlich | 0 | 0 |
+| `WC-KOSTENANSCHLAG-VERTRAG-SCHEITERT` | Kostenanschlag ist erstellt und der vorgesehene Werkvertrag kommt nicht zustande | Kostenanschlag ist im verbleibenden Zweifel unentgeltlich | 0 | 0 |
+| `WC-KOSTENANSCHLAG-ABREDE` | Der konkrete Anschlag wird nach belegter besonderer Abrede vergütet | — | 1 | 0 |
+
+## Annahmeverzug wegen fehlender Mitwirkung und Entschädigung (§ 642 BGB)
+
+[Quellenzuordnung](../sources/packages/work-cooperation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkCooperationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 642 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Annahmeverzug wird mit der Semantik der §§ 293–299 für die genau bezeichnete Werkleistung geprüft.
+- Die Bewertung setzt den festgestellten Beginn und das exklusive Ende des anrechenbaren Zeitraums voraus. Verschiedene Abrechnungszeiträume benötigen getrennte Befunde.
+- Der rechtlich zugeordnete Vergütungsanteil, Aufwand und die möglichen anderweitigen Erträge sind Fallprämissen. Die Rechnung über den bereits bestimmten Zeitraum erfolgt centgenau. Die rechtliche Angemessenheit des zugeordneten Anteils bleibt fallbezogen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 293 (Annahmeverzug durch Nichtannahme der angebotenen Leistung.), § 295 (Wörtliches Angebot oder Aufforderung zu der notwendigen Gläubigerhandlung.), § 296 (Kalendermäßig bestimmte notwendige Mitwirkung.), § 297 (Prüfung der Leistungsfähigkeit zum maßgeblichen Zeitpunkt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `work-cooperation-calendrical-omission` | Die notwendige kalendermäßig bestimmte Freigabe bleibt aus. Bewertet werden vier belegte Tage und die zugeordneten Beträge. | Das Unterlassen der erforderlichen Mitwirkung trägt einen Entschädigungsanspruch. · Die für den geprüften Zeitraum bestimmte Nettoentschädigung beträgt 40000 Cent. | 0 | 0 |
+| `work-cooperation-contractor-unable` | Der Unternehmer ist beim maßgeblichen Termin selbst nicht leistungsfähig. | — | 2 | 0 |
+| `work-cooperation-cooperation-performed` | Der Besteller hat die konkrete Mitwirkung bereits vor dem festgelegten Termin erbracht. | — | 2 | 0 |
+| `work-cooperation-other-work` | Der eingetragene Annahmeverzug betrifft ein anderes Werk. | — | 2 | 0 |
+| `work-cooperation-missing-offset` | Welche Beträge durch anderweitige Verwendung erzielbar waren, ist für die Verzugszeit nicht ermittelt. | Das Unterlassen der erforderlichen Mitwirkung trägt einen Entschädigungsanspruch. | 0 | 1 |
+| `work-cooperation-legally-allocated-period-valuation` | Für die konkrete Verzugszeit ist in diesem synthetischen Fall ein Vergütungsanteil als Rechtsbefund vorgegeben. | Das Unterlassen der erforderlichen Mitwirkung trägt einen Entschädigungsanspruch. · Die für den geprüften Zeitraum bestimmte Nettoentschädigung beträgt 362000 Cent. | 0 | 0 |
+| `work-cooperation-default-ended-during-period` | Der Annahmeverzug endet schon während der ursprünglich für die Berechnung angesetzten Zeit. | Das Unterlassen der erforderlichen Mitwirkung trägt einen Entschädigungsanspruch. | 1 | 0 |
+| `work-cooperation-offsets-are-not-separately-verified` | Ob die angegebenen Ersparnisse und Erwerbsmöglichkeiten dieselbe Position doppelt erfassen, bleibt streitig. | Das Unterlassen der erforderlichen Mitwirkung trägt einen Entschädigungsanspruch. | 0 | 1 |
+
+## Verjährung der werkvertraglichen Mängelrechte nach § 634a BGB
+
+[Quellenzuordnung](../sources/packages/work-defect-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkDefectLimitation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 634a | 11 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Sonderfristen laufen nach den Kalenderregeln für ereignisbezogene Jahresfristen. Die Regelverjährung verwendet das allgemeine Verjährungsmodell mit Beginn und Höchstfristen. Ein dem konkreten Werkvertrag zugeordneter Anspruch kann nach dessen Abschluss entstehen. Zeitangaben zum Entstehen oder Ablauf vor diesem Vertrag halten den Ablaufbefund offen.
+- Anpassungen aus Feiertagen, Hemmung, Neubeginn, Übergangsrecht und sonstigen Einflüssen auf die Frist werden durch zugeordnete Fristgeschichte berücksichtigt. Ein ungeklärter Befund hält den endgültigen Ablauf offen.
+- Wirksame Abnahme einschließlich einer gesetzlich gleichwirkenden Lage sowie rechtlich maßgebliche Art und Fertigstellung bei § 646 bleiben geprüfte Eingaben. Ein außerhalb dieser Vorschriften liegender Beginn für das betreffende Werk bleibt einer gesonderten Beurteilung vorbehalten.
+- Der §-218-Befund ist an den Zugang des konkret ausgeübten Rechts geknüpft. Die in § 218 Abs. 2 geregelten Rückforderungsfolgen bleiben im allgemeinen Paket zu § 218 und § 214 Abs. 2 verortet.
+- Das aus der tatsächlichen Vergütungsverweigerung folgende Unternehmerrecht setzt die zeitliche und sachliche Zurechnung des Gebrauchs zum bereits einschlägigen Bestellerrecht voraus. Eine streitige rückwirkende Zuordnung benötigt einen eigenen rechtlichen Befund.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 195 (Dauer der Regelverjährung), § 199 (Beginn der Regelverjährung und einschlägige Höchstfristen), § 218 (Absatz 1, Unwirksamkeit wegen tatsächlicher oder hypothetischer Verjährung), § 640 (Abnahme und gesetzliche Gleichwirkung), § 646 (Vollendung, wenn Abnahme nach der Beschaffenheit des Werks ausgeschlossen ist). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `WL-SACHE` | Zwei Jahre nach der Abnahme einer Wartungsleistung | Spezielle Zweijahresgruppe der Sachleistung ist einschlägig · Maßgebliche Abnahme oder an ihre Stelle tretende Vollendung ist eingetreten · Verjährungsfrist ist abgelaufen; letzter Tag 2031-05-20 | 4 | 0 |
+| `WL-BAUWERK` | Fünf Jahre nach der Abnahme des Bauwerks | Spezielle Fünfjahresgruppe des Bauwerks ist einschlägig · Maßgebliche Abnahme oder an ihre Stelle tretende Vollendung ist eingetreten · Verjährungsfrist ist abgelaufen; letzter Tag 2034-05-20 | 4 | 0 |
+| `WL-SONSTIGES-WERK` | Sonstiges Werk mit regelmäßiger Verjährungsfrist | Das sonstige Werk fällt in die regelmäßige Verjährungsfrist · Verjährungsfrist ist abgelaufen; letzter Tag 2032-12-31 | 5 | 0 |
+| `WL-KEINE-ABNAHME` | Alle für die Frist maßgeblichen Auslöser fehlen in der geprüften Lage | Spezielle Zweijahresgruppe der Sachleistung ist einschlägig | 6 | 0 |
+| `WL-VOLLENDUNG` | Vollendung übernimmt in der konkreten Lage die Funktion der Abnahme | Spezielle Zweijahresgruppe der Sachleistung ist einschlägig · Maßgebliche Abnahme oder an ihre Stelle tretende Vollendung ist eingetreten · Verjährungsfrist ist abgelaufen; letzter Tag 2031-06-10 | 4 | 0 |
+| `WL-ARGLIST` | Arglist führt bei der Sachleistung zur Regelverjährung | Spezielle Zweijahresgruppe der Sachleistung ist einschlägig · Maßgebliche Abnahme oder an ihre Stelle tretende Vollendung ist eingetreten · Arglistiges Verschweigen eröffnet die Regelverjährungsfrist · Verjährungsfrist ist abgelaufen; letzter Tag 2032-12-31 | 3 | 0 |
+| `WL-ARGLIST-BAUWERK` | Arglist beim Bauwerk mit besonderem Mindestablauf | Spezielle Fünfjahresgruppe des Bauwerks ist einschlägig · Maßgebliche Abnahme oder an ihre Stelle tretende Vollendung ist eingetreten · Arglistiges Verschweigen eröffnet die Regelverjährungsfrist · Bauwerksfrist setzt im Arglistfall den Mindestablauf · Verjährungsfrist ist abgelaufen; letzter Tag 2034-05-20 | 2 | 0 |
+| `WL-FRISTGESCHICHTE-OFFEN` | Bei ungeklärter Fristgeschichte bleibt der Ablauf offen | Spezielle Zweijahresgruppe der Sachleistung ist einschlägig · Maßgebliche Abnahme oder an ihre Stelle tretende Vollendung ist eingetreten | 4 | 1 |
+| `WL-RUECKTRITT-EINREDE` | Verjährungseinrede gegen den Rücktritt und tatsächlicher Gebrauch des Zahlungsverweigerungsrechts | Die betreffende Erklärung ist wegen der Verjährungseinrede unwirksam · Besteller kann die Werkvergütung im hypothetischen Umfang verweigern · Gebrauch des Zahlungsverweigerungsrechts erlaubt den Rücktritt des Unternehmers | 0 | 0 |
+| `WL-RECHTZEITIGER-RUECKTRITT` | Rücktritt geht am letzten Tag der Nacherfüllungsverjährung zu | — | 3 | 0 |
+| `WL-VERWEIGERUNG-NICHT-AUSGEUEBT` | Der Besteller kann die Zahlung verweigern und hat davon keinen Gebrauch gemacht | Die betreffende Erklärung ist wegen der Verjährungseinrede unwirksam · Besteller kann die Werkvergütung im hypothetischen Umfang verweigern | 1 | 0 |
+| `WL-VERWEIGERUNG-VOR-EINREDE` | Zahlungsverweigerung lag vor der Einrede und ihre rechtliche Zuordnung ist offen | Die betreffende Erklärung ist wegen der Verjährungseinrede unwirksam · Besteller kann die Werkvergütung im hypothetischen Umfang verweigern | 0 | 1 |
+| `WL-MINDERUNG` | Verjährungseinrede und Zahlungsverweigerung im konkreten Minderungsumfang | Die betreffende Erklärung ist wegen der Verjährungseinrede unwirksam · Besteller kann die Werkvergütung im hypothetischen Umfang verweigern | 1 | 0 |
+
+## Werkmängel, Rechtsbehelfe und Nacherfüllung nach §§ 633–635 BGB
+
+[Quellenzuordnung](../sources/packages/work-defects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkDefects.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 633 | 7 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 634 | 7 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 635 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Mangelprüfung bezieht sich auf den abgegrenzten Mangel und den dafür rechtlich erheblichen Zeitpunkt. Mehrere Positionen können getrennt beurteilt werden.
+- Für jede Rechtsfolge wird die konkrete Verweisnorm ausgewählt. Deren tatbestandlicher Befund und besondere vertragliche oder gesetzliche Bestimmungen werden der tatsächlich geprüften Rechtsfolge als Prämissen zugerechnet.
+- Kosten und Rückgewähr knüpfen an die konkrete Nacherfüllung an. Das Verlangen des Bestellers ist beim Wahlrecht des Unternehmers nach § 635 Abs. 1 gesondert ausgewiesen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 275 (Absatz 2 und 3, weitere Leistungsverweigerungsgründe), § 284 (Ersatz vergeblicher Aufwendungen), § 323 (Rücktritt wegen nicht oder nicht vertragsgemäß erbrachter Leistung), § 326 (Absatz 5, Rücktritt trotz Ausschluss der Leistungspflicht), § 346 (Rückgewähr und Rechtsfolgen des Rücktritts), § 347 (Nutzungen und Verwendungen nach Rücktritt), § 348 (Erfüllung Zug um Zug), § 636 (Besondere Bestimmungen für Rücktritt und Schadensersatz), § 637 (Selbstvornahme), § 638 (Minderung), § 280 (Schadensersatz wegen Pflichtverletzung), § 281 (Schadensersatz statt der Leistung bei Nichtleistung oder Schlechtleistung), § 283 (Schadensersatz statt der Leistung bei Ausschluss der Leistungspflicht), § 311a (Absatz 2, anfängliches Leistungshindernis). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `WD-ABREDE` | Das Werk verfehlt die vereinbarte Beschaffenheit | Unternehmer schuldet mangelfreie Verschaffung des Werks · Sachmangel oder gleichgestellter Mangel des Werkes festgestellt | 0 | 0 |
+| `WD-VERWENDUNGSZWECK` | Für vorausgesetzten Vertragszweck ungeeignetes Werk | Unternehmer schuldet mangelfreie Verschaffung des Werks · Sachmangel oder gleichgestellter Mangel des Werkes festgestellt | 0 | 0 |
+| `WD-UEBLICHE-BESCHAFFENHEIT` | Unterschreitung der nach der Art des Werks erwartbaren Beschaffenheit | Unternehmer schuldet mangelfreie Verschaffung des Werks · Sachmangel oder gleichgestellter Mangel des Werkes festgestellt | 0 | 0 |
+| `WD-ANDERES-WERK` | Anderes Werk als bestellt hergestellt | Unternehmer schuldet mangelfreie Verschaffung des Werks · Sachmangel oder gleichgestellter Mangel des Werkes festgestellt | 0 | 0 |
+| `WD-RECHTSMANGEL` | Dritter kann ein im Vertrag nicht übernommenes Recht geltend machen | Konkreter Rechtsmangel des Werkes festgestellt | 0 | 0 |
+| `WD-RECHTSFOLGEN` | Die Tatbestände der einzelnen in Bezug genommenen Vorschriften sind geprüft | Die bezeichnete Mängelrechtsfolge ist eröffnet | 0 | 0 |
+| `WD-GRUNDLAGE-OFFEN` | Die Voraussetzungen der in Bezug genommenen Schadensersatzregel bleiben offen | — | 0 | 1 |
+| `WD-NACHERFUELLUNG` | Unternehmer wählt Nacherfüllung, bezifferter Aufwand und Rückgewähr sind geprüft | Unternehmer hat die Nacherfüllungsart wirksam gewählt · Unternehmer trägt den erforderlichen Nacherfüllungsaufwand · Nacherfüllung kann wegen unverhältnismäßiger Kosten verweigert werden · Unternehmer kann Rückgewähr des mangelhaften Werks verlangen | 1 | 0 |
+| `WD-KOSTEN-NICHT-ERFORDERLICH` | Der konkrete Aufwand entstand außerhalb der erforderlichen Nacherfüllung | Unternehmer hat die Nacherfüllungsart wirksam gewählt | 4 | 0 |
+
+## Abschlagszahlungen nach § 632a BGB
+
+[Quellenzuordnung](../sources/packages/work-progress-payments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkProgressPayments.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 632a | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Berechnung prüft den konkret eingereichten Abschlag. Eine abweichend zusammengestellte Ersatzforderung benötigt entsprechend zugeordnete Positionen und Aufstellung.
+- Die Beweislast des Unternehmers wird vor wirksamer Abnahme für den konkreten Bewertungszeitpunkt geprüft. Die Richtung einer etwaigen späteren Beweislast folgt aus gesonderten Vorschriften.
+- Bemessung und Angemessenheit des Einbehalts verwenden notwendige Mangelbeseitigungskosten und weitere festgestellte Bezugsvoraussetzungen nach § 641 Abs. 3 entsprechend.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 641 (Absatz 3, Regelbetrag zur Zurückbehaltung und rechtliche Bezugsvoraussetzung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `WP-ABSCHLAG` | Erbrachte Arbeit, bereitgestelltes Bauteil und geschuldeter Einbehalt | Abschlag entspricht dem bezifferten erbrachten Vertragswert · Besteller kann einen angemessenen Teil verweigern · Beweislast für vertragsgemäße Leistung liegt beim Unternehmer · Angemessener Teil des Abschlags ist bemessen · Die Aufstellung ermöglicht rasche und sichere Beurteilung · Die konkrete Materialposition kann in den Abschlag eingehen · Die Garantie erfüllt die Voraussetzungen des Zahlungsversprechens | 0 | 0 |
+| `WP-LISTE-MANGELHAFT` | Aufstellung erlaubt keine sichere Überprüfung | Beweislast für vertragsgemäße Leistung liegt beim Unternehmer · Die konkrete Materialposition kann in den Abschlag eingehen · Die Garantie erfüllt die Voraussetzungen des Zahlungsversprechens | 4 | 0 |
+| `WP-LISTE-VOR-LEISTUNG` | Die Vorabaufstellung weist die erst später erbrachten Leistungen nicht nach | Beweislast für vertragsgemäße Leistung liegt beim Unternehmer · Die konkrete Materialposition kann in den Abschlag eingehen · Die Garantie erfüllt die Voraussetzungen des Zahlungsversprechens | 4 | 0 |
+| `WP-BESTELLERWAHL` | Besteller wählt Eigentum, aber Unternehmer legt nur eine Garantie vor | Beweislast für vertragsgemäße Leistung liegt beim Unternehmer · Die Aufstellung ermöglicht rasche und sichere Beurteilung · Die Garantie erfüllt die Voraussetzungen des Zahlungsversprechens | 4 | 0 |
+| `WP-GARANTIE-NICHT-BEFUGT` | Aussteller ist zum Geschäftsbetrieb im Geltungsbereich nicht befugt | Beweislast für vertragsgemäße Leistung liegt beim Unternehmer · Die Aufstellung ermöglicht rasche und sichere Beurteilung | 5 | 0 |
+| `WP-ABNAHME` | Werk ist bei der Prüfung bereits abgenommen | Abschlag entspricht dem bezifferten erbrachten Vertragswert · Besteller kann einen angemessenen Teil verweigern · Angemessener Teil des Abschlags ist bemessen · Die Aufstellung ermöglicht rasche und sichere Beurteilung · Die konkrete Materialposition kann in den Abschlag eingehen · Die Garantie erfüllt die Voraussetzungen des Zahlungsversprechens | 1 | 0 |
+
+## Fälligkeit, Mängeleinbehalt und Verzinsung des Werklohns (§ 641 BGB)
+
+[Quellenzuordnung](../sources/packages/work-remuneration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkRemunerationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 641 | 9 | 9 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Normale Fälligkeit und die spätesten Fälligkeitspunkte des § 641 Abs. 2 werden für denselben Vergütungsanspruch einzeln ermittelt. Ein früherer tragfähiger Rechtsgrund bleibt gesondert auswertbar.
+- Das Modell führt tatsächliche und fingierte Abnahme nach § 640 zusammen. Die Abnahme oder Zahlung eines Dritten ist ein eigenes Ereignis mit einem bezifferten Zusammenhang zum konkreten Werklohn.
+- Der rechtliche Fälligkeitszeitpunkt liegt frühestens beim Schluss des Werkvertrags. Ein nachgelagertes Zahlungsereignis kann schon zuvor eintreten. Der Rechtsbefund zur Fälligkeit kann bei fehlender Bezifferung feststehen.
+- Rechtlich bestimmte Fristabläufe und Angemessenheit werden bei § 641 Abs. 2 als Fallprämissen geführt. Der Sicherheitsstand muss am jeweils geprüften Fälligkeitsanlass belegt sein.
+- Der ausgewiesene Einbehalt bezieht sich auf den belegten noch offenen und fälligen Anspruch. Zinsbeginn wird ausgewertet, Zinshöhe und andere Einreden bleiben eigene Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 634 (Nr. 1 und der konkrete Anspruch auf Nacherfüllung.), § 635 (Abs. 1 und 2 zur Beseitigung und ihren erforderlichen Kosten.), § 640 (Abnahme des konkret vergüteten Werks und gesetzliche Fiktion.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `work-remuneration-accepted` | Das Werk wurde mit einem zugeordneten Abnahmeprotokoll abgenommen. | Die konkrete Vergütung wird mit Abnahme des bezeichneten Werkgegenstands fällig. | 0 | 0 |
+| `work-remuneration-not-yet-accepted` | Die nachgewiesene Abnahme liegt nach dem gegenwärtigen Bewertungszeitpunkt. | — | 1 | 0 |
+| `work-remuneration-individual-priced-part` | Eine Teilabnahme ist gesondert vereinbart und der Werklohn für den Schaltschrank festgelegt. | Die konkrete Vergütung wird mit Abnahme des bezeichneten Werkgegenstands fällig. | 0 | 0 |
+| `work-remuneration-price-not-separately-set` | Der abgenommene Teil wurde im Vertrag ohne gesondert bestimmte Vergütung vereinbart. | — | 1 | 0 |
+| `work-remuneration-third-party-payment` | Der Dritte zahlt an den Besteller für gerade dieses versprochene Werk. Der Werklohnumfang ist zugeordnet. | Die werkvertragliche Vergütung von 120000 Cent wird spätestens zum festgestellten Zeitpunkt fällig. · Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 0 | 0 |
+| `work-remuneration-third-payment-for-another-order` | Die zugrunde gelegte Zahlung betrifft ein anderes Herstellungsversprechen. | Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 1 | 0 |
+| `work-remuneration-payment-before-work-contract` | Die Zahlung des Dritten liegt vor dem Vertragsschluss mit dem Unternehmer. Der Werklohn kann erst mit seiner Begründung fällig werden. | Die werkvertragliche Vergütung von 120000 Cent wird spätestens zum festgestellten Zeitpunkt fällig. · Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 0 | 0 |
+| `work-remuneration-third-party-acceptance` | Das Werk gilt im Verhältnis zwischen Besteller und Drittem als angenommen. Der Umfang steht fest. | Die werkvertragliche Vergütung von 160000 Cent wird spätestens zum festgestellten Zeitpunkt fällig. · Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 0 | 0 |
+| `work-remuneration-not-accepted-by-third` | Eine tatsächliche oder fiktive Abnahme durch den Dritten ist ausdrücklich verneint. | Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 1 | 0 |
+| `work-remuneration-information-expired` | Die zugeordnete Auskunftsfrist ist angemessen und ohne ausreichende Antwort abgelaufen. | Die werkvertragliche Vergütung von 600000 Cent wird spätestens zum festgestellten Zeitpunkt fällig. · Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 0 | 0 |
+| `work-remuneration-requested-information-provided` | Die Werklohnakte belegt rechtzeitige Antwort auf das Auskunftsverlangen. | Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 1 | 0 |
+| `work-remuneration-request-before-downstream-promise` | Die Auskunft soll ein Versprechen betreffen, das erst nach dem abgelaufenen Auskunftszeitraum begründet wurde. | Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 1 | 0 |
+| `work-remuneration-information-expired-amount-unquantified` | Die erfolglose Auskunftsfrist ist belegt. Die Vergütung ist dem Werk zugeordnet und ihre genaue Höhe noch nicht beziffert. | Die Vergütung wird spätestens zum festgestellten Zeitpunkt fällig. Der Betrag bleibt offen. · Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 0 | 0 |
+| `work-remuneration-matching-security-after-trigger` | Die zugeschnittene Sicherheit wird nach dem vergütungsrelevanten Vorgang geleistet. | Die werkvertragliche Vergütung von 120000 Cent wird spätestens zum festgestellten Zeitpunkt fällig. · Geprüft wird die zur konkreten Beschleunigungsfrage einschlägige Mängelsicherheit. | 0 | 0 |
+| `work-remuneration-upstream-security-missing` | Der Besteller hat für Mängel Sicherheit geleistet. Die entsprechende Sicherheit des Unternehmers fehlt. | — | 2 | 0 |
+| `work-remuneration-upstream-security-open` | Die Bestellersicherheit ist belegt. Ob ihr eine gleichwertige Sicherheit des Unternehmers entspricht, bleibt offen. | — | 0 | 2 |
+| `work-remuneration-double-necessary-repair-costs` | Für den Mangel bestehen Abhilfeanspruch und fällige Restvergütung. Der Regelbetrag ist einschlägig. | Der Besteller kann einen angemessenen Teil der fälligen Vergütung zurückhalten. · Der bezifferte Einbehalt beträgt 180000 Cent. | 0 | 0 |
+| `work-remuneration-remaining-fee-caps-retention` | Die offene Vergütung ist niedriger als das Doppelte der notwendigen Mängelbeseitigungskosten. | Der Besteller kann einen angemessenen Teil der fälligen Vergütung zurückhalten. · Der bezifferte Einbehalt beträgt 100000 Cent. | 0 | 0 |
+| `work-remuneration-defect-removal-right-absent` | Der Besteller kann Beseitigung gerade dieses Mangels nachweislich nicht verlangen. | — | 2 | 0 |
+| `work-remuneration-fee-already-fully-paid` | Die gesamte Vergütung ist bezahlt. Eine Einrede gegen die Zahlung wirkt nur auf einen offenen Betrag. | — | 2 | 0 |
+| `work-remuneration-accrues-on-acceptance` | Die Geldvergütung ist bei Abnahme offen und nachweislich nicht gestundet. | Die Verzinsung der offenen Geldvergütung setzt mit Abnahme ein. | 0 | 0 |
+| `work-remuneration-no-interest-on-deferred-fee` | Bei der Abnahme liegt eine Stundung dieser Vergütung vor. | — | 1 | 0 |
 
 ## Aufgaben, Eintritt und Ende der Beistandschaft nach §§ 1712–1717 BGB
 

@@ -1,0 +1,395 @@
+{
+  "schemaVersion": 1,
+  "id": "treatment-record-access",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TreatmentRecordAccess",
+  "limits": [
+    "Die Ausgangsnorm ist der aktuelle gepinnte Wortlaut mit Behandlungsakte, unentgeltlicher Erstabschrift und eigenem Absatz 4. Die Gesetzesbegründung von 2012 dient bei fortgeltenden Grundgedanken als Auslegungsquelle.",
+    "Das Modul prüft die beantragte vollständige Akte oder einen bestimmten Teil. Bei nur teilweise entgegenstehenden Gründen können die verbleibenden Teile als eigener Zugangsgegenstand bewertet werden.",
+    "Die Erstabschrift des Patienten und entstandene Kosten für Zugang nach dem Tod haben unterschiedliche Voraussetzungen. § 811 wird für den konkreten Vorlageort und die dort rechtlich einschlägigen Nebenlasten entsprechend berücksichtigt.",
+    "Die selbständige Datenschutzpflicht, ihre Unentgeltlichkeit und eine Beschränkung nach Absatz 4 Satz 3 sind für denselben Akteninhalt zugeordnete Fallbefunde. Eine eigenständige Informationspflicht kann auch ohne Einsichtsverlangen bestehen. Satz 2 setzt für die Wirkung auf ein Entgelt ein konkretes Einsichtsverlangen voraus. Die DSGVO-Voraussetzungen werden insbesondere nach Artikeln 12 und 15 für die konkrete datenschutzrechtliche Frage beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "630g",
+      "xmlDocumentId": "BJNR001950896BJNE272001129",
+      "sha256": "7a3ac7886ab989e9ee70b4c802c4a8839de7c2396680b794c1092a53fdf1e048",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.630g.1.1.prompt-access-to-complete-record-on-request",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Patienten ist auf Verlangen unverzüglich Einsicht in die vollständige, ihn betreffende Behandlungsakte zu gewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.RequestKey.inCase",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Request.made",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Request.patientRole",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessReview.right",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessDelivery.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.inspection_copy_and_unreasonable_delay_are_separate",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.serious_obstacles_apply_to_the_affected_portion_and_refusal_requires_reasons",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.access_and_first_copy_use_matching_object_recipient_and_before_request"
+          ],
+          "caseIds": [
+            "TG-EINSICHT",
+            "TG-DRITTRECHTE"
+          ],
+          "premises": [
+            "Wirksames Verlangen betrifft genau die Behandlungsakte und den betroffenen Patienten. Der konkret begehrte Umfang und gegebenenfalls unverzügliche Gewährung sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.630g.1.2.corresponding-presentation-rules",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 811 ist entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Presentation.place",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Presentation.requesterBearsCosts",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Presentation.advanceMayBeDemanded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.presentation_location_and_data_law_are_distinct_connected_questions",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.access_and_first_copy_use_matching_object_recipient_and_before_request"
+          ],
+          "caseIds": [
+            "TG-EINSICHT"
+          ],
+          "premises": [
+            "Regelmäßiger Vorlageort oder wichtiger Grund für einen anderen Ort. Gefahr, Kosten, Vorschuss und Sicherheit richten sich nach entsprechend anwendbarem § 811 und den vorrangigen Befunden zur Unentgeltlichkeit."
+          ]
+        },
+        {
+          "id": "bgb.630g.1.3.copies-including-electronic-copies",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Patient kann auch Abschriften von der Behandlungsakte, einschließlich elektronischer Abschriften, verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.RequestKind.copies",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessReview.right",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessDelivery.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.inspection_copy_and_unreasonable_delay_are_separate",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.access_and_first_copy_use_matching_object_recipient_and_before_request"
+          ],
+          "caseIds": [
+            "TG-ERSTABSCHRIFT",
+            "TG-ZWEITE-ABSCHRIFT"
+          ],
+          "premises": [
+            "Konkretes Verlangen nach einer Abschrift einschließlich elektronischer Abschrift dieser Akte."
+          ]
+        },
+        {
+          "id": "bgb.630g.1.4.first-copy-free",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die erste Abschrift wird unentgeltlich zur Verfügung gestellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.PreviousCopy.counts",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.CopyHistory.freeFirst"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.first_copy_depends_on_the_same_scope_and_does_not_erase_heirs_costs",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.access_and_first_copy_use_matching_object_recipient_and_before_request"
+          ],
+          "caseIds": [
+            "TG-ERSTABSCHRIFT",
+            "TG-ZWEITE-ABSCHRIFT"
+          ],
+          "premises": [
+            "Die Erstabschrift wird für den Patienten, dieselbe Akte und den begehrten Umfang anhand vorheriger Bereitstellungen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.630g.2.1.material-therapeutic-or-third-party-bar",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Recht nach Absatz 1 besteht nicht, soweit erhebliche therapeutische Gründe oder sonstige erhebliche Rechte Dritter entgegenstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Portion.overlaps",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Restriction.blocks",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.RestrictionReview.hasBarrier",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessReview.right"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.serious_obstacles_apply_to_the_affected_portion_and_refusal_requires_reasons",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.material_partial_restriction_data_law_and_independent_duty_to_explain",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.reasons_given_before_the_request_cannot_satisfy_later_refusal"
+          ],
+          "caseIds": [
+            "TG-DRITTRECHTE"
+          ],
+          "premises": [
+            "Erheblicher therapeutischer Grund oder erhebliche Rechte Dritter sind dem betroffenen Teil desselben Zugangsverlangens zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.630g.2.2.refusal-to-be-reasoned",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ablehnung der Einsichtnahme ist zu begründen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Refusal.mustGiveReasons",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Refusal.reasonsGiven"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.serious_obstacles_apply_to_the_affected_portion_and_refusal_requires_reasons",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.material_partial_restriction_data_law_and_independent_duty_to_explain",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.reasons_given_before_the_request_cannot_satisfy_later_refusal"
+          ],
+          "caseIds": [
+            "TG-BEGRUENDUNG",
+            "TG-BEGRUENDUNG-ZU-FRUEH"
+          ],
+          "premises": [
+            "Ablehnung gerade des konkret erhobenen Einsichtsverlangens und die gleichzeitig oder später tatsächlich mitgeteilte Begründung sind getrennt erfasst."
+          ]
+        },
+        {
+          "id": "bgb.630g.3.1.heirs-property-interests-and-costs",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Fall des Todes des Patienten stehen die Rechte nach Absatz 1 zur Wahrnehmung der vermögensrechtlichen Interessen seinen Erben mit der Maßgabe zu, dass die Erben die entstandenen Kosten zu erstatten haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Postmortem.scope",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Request.postmortemRole",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessReview.reimbursementAfterDeath"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.first_copy_depends_on_the_same_scope_and_does_not_erase_heirs_costs",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.estates_and_relatives_have_distinct_roles_and_follow_the_patients_will"
+          ],
+          "caseIds": [
+            "TG-ERBIN-KOSTEN",
+            "TG-PATIENTENWILLE"
+          ],
+          "premises": [
+            "Tod vor dem Nachlassverlangen, Erbenstellung, vermögensrechtliches Interesse und entstandene Kosten sind konkret zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.630g.3.2.closest-relatives-nonproperty-interests",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt für die nächsten Angehörigen des Patienten, soweit sie immaterielle Interessen geltend machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Request.postmortemRole",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.AccessReview.reimbursementAfterDeath"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.first_copy_depends_on_the_same_scope_and_does_not_erase_heirs_costs",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.estates_and_relatives_have_distinct_roles_and_follow_the_patients_will"
+          ],
+          "caseIds": [
+            "TG-ANGEHOERIGE"
+          ],
+          "premises": [
+            "Nächste Angehörige machen nach dem Tod ein konkret bezeichnetes immaterielles Interesse geltend."
+          ]
+        },
+        {
+          "id": "bgb.630g.3.3.patients-express-or-presumed-will",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Rechte sind ausgeschlossen, soweit der Einsichtnahme der ausdrückliche oder mutmaßliche Wille des Patienten entgegensteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Postmortem.willBars",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Request.willBlocks",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Request.postmortemRole"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.first_copy_depends_on_the_same_scope_and_does_not_erase_heirs_costs",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.estates_and_relatives_have_distinct_roles_and_follow_the_patients_will"
+          ],
+          "caseIds": [
+            "TG-PATIENTENWILLE"
+          ],
+          "premises": [
+            "Ausdrücklicher und mutmaßlicher Wille des verstorbenen Patienten sind bezogen auf den konkret begehrten Zugang geprüft."
+          ]
+        },
+        {
+          "id": "bgb.630g.4.1.data-protection-rights-preserved",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Datenschutzrechtliche Rechte des Betroffenen bleiben von den Absätzen 1 bis 3 unberührt, soweit in diesem Absatz nichts anderes geregelt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.PrivacyReview.scope",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.PrivacyReview.preserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.presentation_location_and_data_law_are_distinct_connected_questions",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.information_can_be_owed_without_an_actual_civil_inspection_request",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.material_partial_restriction_data_law_and_independent_duty_to_explain",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.independent_information_without_a_patient_request_respects_the_scope_of_the_bar"
+          ],
+          "caseIds": [
+            "TG-DATEN-KOSTENFREI",
+            "TG-DATEN-ANDERES-RECHT",
+            "TG-DATEN-INFORMATION-OHNE-ANTRAG"
+          ],
+          "premises": [
+            "Selbständiges Datenschutzrecht ist für den Betroffenen, den Behandelnden und denselben Gegenstand eigenständig festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.630g.4.2.free-data-protection-right-precludes-inspection-charge",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Soweit datenschutzrechtliche Auskunftsansprüche und Informationspflichten unentgeltlich zu erfüllen sind, steht dies Entgelten für Einsichtnahmen nach Absatz 1 entgegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.PrivacyReview.barsInspectionFee",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Presentation.requesterBearsCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.presentation_location_and_data_law_are_distinct_connected_questions",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.information_can_be_owed_without_an_actual_civil_inspection_request",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.material_partial_restriction_data_law_and_independent_duty_to_explain",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.independent_information_without_a_patient_request_respects_the_scope_of_the_bar"
+          ],
+          "caseIds": [
+            "TG-DATEN-KOSTENFREI",
+            "TG-DATEN-INFORMATION-OHNE-ANTRAG"
+          ],
+          "premises": [
+            "Ein datenschutzrechtlich unentgeltlicher Anspruch oder eine entsprechende Informationspflicht erfasst die hier beurteilte Einsicht."
+          ]
+        },
+        {
+          "id": "bgb.630g.4.3.access-bar-applies-to-data-rights-between-provider-and-patient",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Ausschluss des Einsichtsrechts nach Absatz 2 steht im Verhältnis zwischen Behandelndem und Patienten auch datenschutzrechtlichen Auskunftsansprüchen und Informationspflichten entgegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.PrivacyReview.barred",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.PrivacyReview.preserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.presentation_location_and_data_law_are_distinct_connected_questions",
+            "GermanLegalLean.BGB.TreatmentRecordAccess.Examples.information_can_be_owed_without_an_actual_civil_inspection_request",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.material_partial_restriction_data_law_and_independent_duty_to_explain",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.independent_information_without_a_patient_request_respects_the_scope_of_the_bar"
+          ],
+          "caseIds": [
+            "TG-DATEN-AUSSCHLUSS",
+            "TG-DATEN-ANDERES-RECHT",
+            "TG-DATEN-INFORMATION-BESCHRAENKT"
+          ],
+          "premises": [
+            "Konkreter Ausschlussgrund und rechtliche Wirkung der Beschränkung in genau diesem Verhältnis werden für Auskunft oder Information geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "811",
+          "xmlDocumentId": "BJNR001950896BJNE084002377",
+          "sha256": "bb82f714c02cea8301abab8e3164a40ecd503c08973a8b50881f27dd96a738ed",
+          "pinpoint": "Absätze 1 und 2. Vorlageort, wichtiger Grund für anderen Ort, Gefahr, Kosten, Vorschuss und Sicherheit.",
+          "usedBy": [
+            "bgb.630g.1.2.corresponding-presentation-rules"
+          ]
+        },
+        {
+          "paragraph": "121",
+          "xmlDocumentId": "BJNR001950896BJNE011202377",
+          "sha256": "cdfeb0022e1e357f9cd6b82ccb582237f66983a4e58108e99f0c89b3b85796c0",
+          "pinpoint": "Absatz 1 Satz 1 zur Bedeutung der Unverzüglichkeit als Zeit ohne schuldhaftes Zögern.",
+          "usedBy": [
+            "bgb.630g.1.1.prompt-access-to-complete-record-on-request"
+          ]
+        },
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "Absatz 1 als Ausgangspunkt der erbrechtlichen Rechtsstellung des Erben.",
+          "usedBy": [
+            "bgb.630g.3.1.heirs-property-interests-and-costs"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-17-10488",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten",
+      "issuedAt": "2012-08-15",
+      "path": "sources/originals/bt-drs-17-10488/1710488.pdf",
+      "url": "https://dserver.bundestag.de/btd/17/104/1710488.pdf",
+      "retrievedAt": "2026-12-10T00:29:34Z",
+      "sha256": "a7f0ae009839fab7365275955147423a937f081832cdb68c530b3f59bf4c776e",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "S. 26–27",
+          "context": "Zugang zur Akte, Teilgründe, Vorlageort und postmortaler Zugang in der Gesetzesbegründung von 2012.",
+          "usedBy": [
+            "bgb.630g.1.1.prompt-access-to-complete-record-on-request",
+            "bgb.630g.1.2.corresponding-presentation-rules",
+            "bgb.630g.2.1.material-therapeutic-or-third-party-bar",
+            "bgb.630g.3.1.heirs-property-interests-and-costs",
+            "bgb.630g.3.2.closest-relatives-nonproperty-interests",
+            "bgb.630g.3.3.patients-express-or-presumed-will"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentTreatmentAccessEvidence"
+  ]
+}

@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "work-remuneration",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.WorkRemunerationCases",
+  "limits": [
+    "Normale Fälligkeit und die spätesten Fälligkeitspunkte des § 641 Abs. 2 werden für denselben Vergütungsanspruch einzeln ermittelt. Ein früherer tragfähiger Rechtsgrund bleibt gesondert auswertbar.",
+    "Das Modell führt tatsächliche und fingierte Abnahme nach § 640 zusammen. Die Abnahme oder Zahlung eines Dritten ist ein eigenes Ereignis mit einem bezifferten Zusammenhang zum konkreten Werklohn.",
+    "Der rechtliche Fälligkeitszeitpunkt liegt frühestens beim Schluss des Werkvertrags. Ein nachgelagertes Zahlungsereignis kann schon zuvor eintreten. Der Rechtsbefund zur Fälligkeit kann bei fehlender Bezifferung feststehen.",
+    "Rechtlich bestimmte Fristabläufe und Angemessenheit werden bei § 641 Abs. 2 als Fallprämissen geführt. Der Sicherheitsstand muss am jeweils geprüften Fälligkeitsanlass belegt sein.",
+    "Der ausgewiesene Einbehalt bezieht sich auf den belegten noch offenen und fälligen Anspruch. Zinsbeginn wird ausgewertet, Zinshöhe und andere Einreden bleiben eigene Fragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "641",
+      "xmlDocumentId": "BJNR001950896BJNE065704140",
+      "sha256": "2f14033d9b6cd6076ff38ce47d85eeaf6fbed8b1e7e72acb4101a7a87242575a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.641.1.1.payment-on-acceptance-of-the-work",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vergütung ist bei der Abnahme des Werkes zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.bound",
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.onAcceptance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.actual_and_partial_acceptance_bind_only_the_relevant_remuneration",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.payment_at_acceptance_distinguishes_the_whole_and_a_separately_priced_part"
+          ],
+          "caseIds": [
+            "work-remuneration-accepted",
+            "work-remuneration-not-yet-accepted"
+          ],
+          "premises": [
+            "Werklohn und wirksam nachgewiesene tatsächliche oder gesetzlich fingierte Abnahme betreffen dasselbe Werk."
+          ]
+        },
+        {
+          "id": "bgb.641.1.2.payment-for-the-part-at-its-acceptance",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist das Werk in Teilen abzunehmen und die Vergütung für die einzelnen Teile bestimmt, so ist die Vergütung für jeden Teil bei dessen Abnahme zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.bound",
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.onAcceptance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.actual_and_partial_acceptance_bind_only_the_relevant_remuneration",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.payment_at_acceptance_distinguishes_the_whole_and_a_separately_priced_part"
+          ],
+          "caseIds": [
+            "work-remuneration-individual-priced-part",
+            "work-remuneration-price-not-separately-set"
+          ],
+          "premises": [
+            "Der konkrete Werkteil unterliegt einer eigenen Abnahme. Seine Vergütung ist gesondert bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.641.2.1.1.no-later-than-downstream-payment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "soweit der Besteller von dem Dritten für das versprochene Werk wegen dessen Herstellung seine Vergütung oder Teile davon erhalten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.DownstreamPromise.qualified",
+            "GermanLegalLean.BGB.WorkRemuneration.DownstreamEvent.qualified",
+            "GermanLegalLean.BGB.WorkRemuneration.Acceleration.established",
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.accelerated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.downstream_payment_acceptance_and_unsuccessful_information_have_distinct_triggers",
+            "GermanLegalLean.BGB.WorkRemunerationCases.matching_security_is_required_and_may_follow_the_downstream_payment",
+            "GermanLegalLean.BGB.WorkRemunerationCases.maturity_requires_a_concluded_contract_and_does_not_depend_on_a_numerical_amount",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.downstream_paths_require_their_specific_promise_event_amount_and_invoice_information",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.later_counter_security_delays_maturity_and_stale_security_evidence_does_not_transfer",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.early_payment_can_accelerate_remuneration_only_from_conclusion_and_current_security_review"
+          ],
+          "caseIds": [
+            "work-remuneration-third-party-payment",
+            "work-remuneration-third-payment-for-another-order",
+            "work-remuneration-matching-security-after-trigger",
+            "work-remuneration-payment-before-work-contract"
+          ],
+          "premises": [
+            "Zahlung, bestimmter Dritter, Herstellung und Teil der Werkvergütung sind dem konkreten Versprechen zugeordnet. Sicherheitsanforderungen werden beim maßgeblichen Anlass geprüft."
+          ]
+        },
+        {
+          "id": "bgb.641.2.1.2.no-later-than-downstream-acceptance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "soweit das Werk des Bestellers von dem Dritten abgenommen worden ist oder als abgenommen gilt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.DownstreamPromise.qualified",
+            "GermanLegalLean.BGB.WorkRemuneration.DownstreamEvent.qualified",
+            "GermanLegalLean.BGB.WorkRemuneration.Acceleration.established",
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.accelerated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.downstream_payment_acceptance_and_unsuccessful_information_have_distinct_triggers",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.downstream_paths_require_their_specific_promise_event_amount_and_invoice_information",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.later_counter_security_delays_maturity_and_stale_security_evidence_does_not_transfer"
+          ],
+          "caseIds": [
+            "work-remuneration-third-party-acceptance",
+            "work-remuneration-not-accepted-by-third"
+          ],
+          "premises": [
+            "Tatsächliche oder fingierte Abnahme im weiteren Verhältnis und die erfasste Werklohnportion sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.641.2.1.3.no-later-than-unsuccessful-information-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn der Unternehmer dem Besteller erfolglos eine angemessene Frist zur Auskunft über die in den Nummern 1 und 2 bezeichneten Umstände bestimmt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.InformationRequest.unsuccessful",
+            "GermanLegalLean.BGB.WorkRemuneration.Acceleration.established",
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.accelerated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.downstream_payment_acceptance_and_unsuccessful_information_have_distinct_triggers",
+            "GermanLegalLean.BGB.WorkRemunerationCases.maturity_requires_a_concluded_contract_and_does_not_depend_on_a_numerical_amount",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.downstream_paths_require_their_specific_promise_event_amount_and_invoice_information",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.an_information_deadline_requires_an_existing_downstream_promise_at_receipt",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.an_unsuccessful_information_deadline_is_effective_even_with_an_unquantified_fee"
+          ],
+          "caseIds": [
+            "work-remuneration-information-expired",
+            "work-remuneration-requested-information-provided",
+            "work-remuneration-request-before-downstream-promise",
+            "work-remuneration-information-expired-amount-unquantified"
+          ],
+          "premises": [
+            "Die Auskunft betrifft vorgesehene Zahlung und Abnahme. Zugang, Angemessenheit, Ablauf und tatsächliches Ausbleiben sind für genau dieses Verlangen belegt."
+          ]
+        },
+        {
+          "id": "bgb.641.2.2.corresponding-security-as-condition",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Besteller dem Dritten wegen möglicher Mängel des Werks Sicherheit geleistet, gilt Satz 1 nur, wenn der Unternehmer dem Besteller entsprechende Sicherheit leistet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.SecurityRequirement.met",
+            "GermanLegalLean.BGB.WorkRemuneration.SecurityRequirement.maturityFrom",
+            "GermanLegalLean.BGB.WorkRemuneration.Fee.accelerated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.matching_security_is_required_and_may_follow_the_downstream_payment",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.later_counter_security_delays_maturity_and_stale_security_evidence_does_not_transfer",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.early_payment_can_accelerate_remuneration_only_from_conclusion_and_current_security_review"
+          ],
+          "caseIds": [
+            "work-remuneration-matching-security-after-trigger",
+            "work-remuneration-upstream-security-missing",
+            "work-remuneration-upstream-security-open"
+          ],
+          "premises": [
+            "Sicherheit für mögliche Mängel dieses Werks beim maßgeblichen Vergütungsanlass frühestens seit Entstehung der Vergütung und die entsprechende Sicherheitsleistung des Unternehmers sind nach Inhalt und Zeitpunkt erfasst."
+          ]
+        },
+        {
+          "id": "bgb.641.3.1.withhold-reasonable-remuneration-after-due-date",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kann der Besteller die Beseitigung eines Mangels verlangen, so kann er nach der Fälligkeit die Zahlung eines angemessenen Teils der Vergütung verweigern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.Withholding.eligible",
+            "GermanLegalLean.BGB.WorkRemuneration.Withholding.allowedCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.withholding_depends_on_due_payment_and_calculates_only_the_appropriate_outstanding_amount",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.retention_caps_and_interest_at_actual_and_deemed_acceptance_follow_distinct_grounds",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.a_fully_paid_fee_leaves_no_amount_eligible_for_retention"
+          ],
+          "caseIds": [
+            "work-remuneration-double-necessary-repair-costs",
+            "work-remuneration-remaining-fee-caps-retention",
+            "work-remuneration-defect-removal-right-absent",
+            "work-remuneration-fee-already-fully-paid"
+          ],
+          "premises": [
+            "Fälligkeit derselben Vergütung und Anspruch auf Beseitigung dieses konkreten Mangels stehen fest."
+          ]
+        },
+        {
+          "id": "bgb.641.3.1.regular-double-repair-costs",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "angemessen ist in der Regel das Doppelte der für die Beseitigung des Mangels erforderlichen Kosten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.Withholding.eligible",
+            "GermanLegalLean.BGB.WorkRemuneration.Withholding.allowedCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.withholding_depends_on_due_payment_and_calculates_only_the_appropriate_outstanding_amount",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.retention_caps_and_interest_at_actual_and_deemed_acceptance_follow_distinct_grounds",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.a_fully_paid_fee_leaves_no_amount_eligible_for_retention"
+          ],
+          "caseIds": [
+            "work-remuneration-double-necessary-repair-costs",
+            "work-remuneration-remaining-fee-caps-retention",
+            "work-remuneration-defect-removal-right-absent",
+            "work-remuneration-fee-already-fully-paid"
+          ],
+          "premises": [
+            "Notwendige Mängelbeseitigungskosten und offener Teil derselben Werkvergütung sind in Cent belegt. In einem nachgewiesenen abweichenden Fall gilt der fallbezogen angemessene Betrag."
+          ]
+        },
+        {
+          "id": "bgb.641.4.1.interest-on-money-from-acceptance-unless-deferred",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine in Geld festgesetzte Vergütung hat der Besteller von der Abnahme des Werkes an zu verzinsen, sofern nicht die Vergütung gestundet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkRemuneration.InterestReview.fromAcceptance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkRemunerationCases.interest_at_acceptance_requires_money_unpaid_and_no_deferral",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.retention_caps_and_interest_at_actual_and_deemed_acceptance_follow_distinct_grounds"
+          ],
+          "caseIds": [
+            "work-remuneration-accrues-on-acceptance",
+            "work-remuneration-no-interest-on-deferred-fee"
+          ],
+          "premises": [
+            "Die bei Abnahme offene Geldvergütung ist für genau diesen Anspruch nachweislich nicht gestundet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "634",
+          "xmlDocumentId": "BJNR001950896BJNE065002377",
+          "sha256": "20f19bfe5b0d9e8aad7b39a671c341937c988d8a4fcbb739207dc5e15ce7aab7",
+          "pinpoint": "Nr. 1 und der konkrete Anspruch auf Nacherfüllung.",
+          "usedBy": [
+            "bgb.641.3.1.withhold-reasonable-remuneration-after-due-date",
+            "bgb.641.3.1.regular-double-repair-costs"
+          ]
+        },
+        {
+          "paragraph": "635",
+          "xmlDocumentId": "BJNR001950896BJNE065102377",
+          "sha256": "8785a928d98bcebf349a9180956b1cba321bdb0e817e89d97db75cb9486a6539",
+          "pinpoint": "Abs. 1 und 2 zur Beseitigung und ihren erforderlichen Kosten.",
+          "usedBy": [
+            "bgb.641.3.1.withhold-reasonable-remuneration-after-due-date",
+            "bgb.641.3.1.regular-double-repair-costs"
+          ]
+        },
+        {
+          "paragraph": "640",
+          "xmlDocumentId": "BJNR001950896BJNE065604123",
+          "sha256": "551069ac3534fac47c8ff662fc082efe857490ec9d949470b90995cff613b454",
+          "pinpoint": "Abnahme des konkret vergüteten Werks und gesetzliche Fiktion.",
+          "usedBy": [
+            "bgb.641.1.1.payment-on-acceptance-of-the-work",
+            "bgb.641.1.2.payment-for-the-part-at-its-acceptance",
+            "bgb.641.2.1.2.no-later-than-downstream-acceptance",
+            "bgb.641.4.1.interest-on-money-from-acceptance-unless-deferred"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentWorkAcceptanceAndRemuneration"
+  ]
+}

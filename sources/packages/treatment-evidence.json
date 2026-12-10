@@ -1,0 +1,349 @@
+{
+  "schemaVersion": 1,
+  "id": "treatment-evidence",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TreatmentEvidence",
+  "limits": [
+    "Das Modul entscheidet die gesetzlichen Beweislast- und Vermutungstatbestände der getrennten Absätze für die bezeichnete Behandlung und konkrete Rechtsgutsverletzung. Die abschließenden Voraussetzungen des Schadensersatzanspruchs bleiben eine eigenständige Prüfung.",
+    "Ein Gegenbeweis nach § 292 ZPO ist über Verfahren, Maßnahme und einzelne Vermutungsfolge zugeordnet. Sein festgestellter Erfolg ist von den Voraussetzungen der gesetzlichen Vermutung getrennt.",
+    "Für § 630h Absatz 2 werden § 630d und die maßnahmenbezogene Aufklärungsprüfung zu § 630e verbunden. Hypothetische Einwilligung setzt eine tatsächliche Zustimmung, ein belegtes Aufklärungsdefizit und einen fallbezogenen Beweis hinsichtlich dieses Patienten voraus.",
+    "§ 630h Absatz 3 verwendet den überprüften Verlustzeitpunkt und die zeitlich maßgebliche Aufbewahrungspflicht derselben Behandlungsakte. Die Vermutung betrifft das Unterbleiben der bezeichneten Maßnahme. Die Tatbestände nach Absatz 3 und Absatz 5 können auch bei vollständig unterlassener erster Maßnahme oder Befunderhebung im betreffenden Behandlungsverhältnis vorliegen."
+  ],
+  "sections": [
+    {
+      "paragraph": "630h",
+      "xmlDocumentId": "BJNR001950896BJNE272101129",
+      "sha256": "941bc097ff5dd95cba914788a84e9c7a329662ec115df0d739f514a88ebaad47",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.630h.1.1.error-presumed-for-realized-fully-controllable-risk",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Fehler des Behandelnden wird vermutet, wenn sich ein allgemeines Behandlungsrisiko verwirklicht hat, das für den Behandelnden voll beherrschbar war und das zur Verletzung des Lebens, des Körpers oder der Gesundheit des Patienten geführt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.LiabilityCase.scope",
+            "GermanLegalLean.BGB.TreatmentEvidence.Injury.established",
+            "GermanLegalLean.BGB.TreatmentEvidence.ControlledRisk.errorPresumed",
+            "GermanLegalLean.BGB.TreatmentEvidence.ContraryProof.rebutted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.only_a_realized_and_fully_controllable_risk_causing_the_injury_triggers_error_presumption",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.risk_and_injury_are_bound_and_causation_is_not_supplied_by_the_risk_presumption",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.prerequisites_and_contrary_proof_remain_specific_to_type_and_subject"
+          ],
+          "caseIds": [
+            "TH-BEHERRSCHBARES-RISIKO",
+            "TH-RISIKO-NICHT-BEHERRSCHBAR"
+          ],
+          "premises": [
+            "Ein voll beherrschbares allgemeines Risiko hat sich in genau der beurteilten Behandlung verwirklicht und die bezeichnete Verletzung verursacht."
+          ]
+        },
+        {
+          "id": "bgb.630h.2.1.provider-proves-consent-and-disclosure",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Behandelnde hat zu beweisen, dass er eine Einwilligung gemäß § 630d eingeholt und entsprechend den Anforderungen des § 630e aufgeklärt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.ConsentProof.burden",
+            "GermanLegalLean.BGB.TreatmentEvidence.ConsentProof.proved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.positive_proof_of_concrete_consent_and_disclosure_and_individual_hypothetical_choice",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.consent_burden_and_defective_disclosure_are_distinct_from_individual_counterfactual"
+          ],
+          "caseIds": [
+            "TH-EINWILLIGUNG-BEWIESEN",
+            "TH-HYPOTHETISCHE-EINWILLIGUNG"
+          ],
+          "premises": [
+            "Der Beweis betrifft dieselbe Behandlung, konkrete Einwilligung, Person und vormals zugeordnete Aufklärung. Der Beweiserfolg ist eigens festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.630h.2.2.hypothetical-consent-on-inadequate-disclosure",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Genügt die Aufklärung nicht den Anforderungen des § 630e, kann der Behandelnde sich darauf berufen, dass der Patient auch im Fall einer ordnungsgemäßen Aufklärung in die Maßnahme eingewilligt hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.HypotheticalConsent.canInvoke",
+            "GermanLegalLean.BGB.TreatmentEvidence.HypotheticalConsent.proved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.positive_proof_of_concrete_consent_and_disclosure_and_individual_hypothetical_choice",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.consent_burden_and_defective_disclosure_are_distinct_from_individual_counterfactual",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.hypothetical_consent_cannot_set_aside_proven_withdrawal_of_the_same_procedure"
+          ],
+          "caseIds": [
+            "TH-HYPOTHETISCHE-EINWILLIGUNG",
+            "TH-ENTSCHEIDUNGSKONFLIKT",
+            "TH-EINWILLIGUNG-WIDERRUFEN"
+          ],
+          "premises": [
+            "Ein konkretes Aufklärungsdefizit, die bis zur Durchführung fortbestehende tatsächliche Zustimmung, die hypothetische Entscheidung dieses Patienten und ein möglicher ernsthafter Entscheidungskonflikt werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.630h.3.1.undocumented-or-unpreserved-essential-measure-presumed-omitted",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Behandelnde eine medizinisch gebotene wesentliche Maßnahme und ihr Ergebnis entgegen § 630f Absatz 1 oder Absatz 2 nicht in der Behandlungsakte aufgezeichnet oder hat er die Behandlungsakte entgegen § 630f Absatz 3 nicht aufbewahrt, wird vermutet, dass er diese Maßnahme nicht getroffen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.LiabilityCase.context",
+            "GermanLegalLean.BGB.TreatmentEvidence.DocumentationProof.measurePresumedOmitted",
+            "GermanLegalLean.BGB.TreatmentEvidence.ContraryProof.rebutted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.documentation_failure_is_tied_to_the_specific_indicated_essential_measure",
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.omitted_first_measure_supports_evidence_presumptions_without_actual_treatment",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.record_and_reaction_duties_are_independent_material_conditions",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.complete_omission_does_not_need_positive_performance_but_risk_and_proficiency_do"
+          ],
+          "caseIds": [
+            "TH-DOKUMENTATION-FEHLT",
+            "TH-DOKUMENTATION-OFFEN",
+            "TH-AKTE-VOR-FRISTABLAUF-VERLOREN",
+            "TH-ERSTE-MASSNAHME-UNTERBLIEBEN"
+          ],
+          "premises": [
+            "Gebotene und wesentliche Maßnahme mit zugehörigem Akteninhalt. Die pflichtwidrig fehlende Aufzeichnung oder der dem Pflichtzeitraum zugeordnete Verlust der richtigen Akte ist belegt."
+          ]
+        },
+        {
+          "id": "bgb.630h.4.1.lack-of-proficiency-presumed-causal",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War ein Behandelnder für die von ihm vorgenommene Behandlung nicht befähigt, wird vermutet, dass die mangelnde Befähigung für den Eintritt der Verletzung des Lebens, des Körpers oder der Gesundheit ursächlich war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Injury.established",
+            "GermanLegalLean.BGB.TreatmentEvidence.Proficiency.causationPresumed",
+            "GermanLegalLean.BGB.TreatmentEvidence.ContraryProof.rebutted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.lack_of_proficiency_and_gross_error_attach_to_distinct_causal_findings",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.prerequisites_and_contrary_proof_remain_specific_to_type_and_subject",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.complete_omission_does_not_need_positive_performance_but_risk_and_proficiency_do"
+          ],
+          "caseIds": [
+            "TH-MANGELNDE-BEFAEHIGUNG"
+          ],
+          "premises": [
+            "Mangelnde Befähigung der konkret ausführenden Person für diese Behandlung und eingetretene Rechtsgutsverletzung des Patienten."
+          ]
+        },
+        {
+          "id": "bgb.630h.5.1.gross-error-capable-of-causing-actual-injury",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Liegt ein grober Behandlungsfehler vor und ist dieser grundsätzlich geeignet, eine Verletzung des Lebens, des Körpers oder der Gesundheit der tatsächlich eingetretenen Art herbeizuführen, wird vermutet, dass der Behandlungsfehler für diese Verletzung ursächlich war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.LiabilityCase.context",
+            "GermanLegalLean.BGB.TreatmentEvidence.GrossError.causationPresumed",
+            "GermanLegalLean.BGB.TreatmentEvidence.ContraryProof.rebutted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.lack_of_proficiency_and_gross_error_attach_to_distinct_causal_findings",
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.omitted_first_measure_supports_evidence_presumptions_without_actual_treatment",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.prerequisites_and_contrary_proof_remain_specific_to_type_and_subject",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.record_and_reaction_duties_are_independent_material_conditions",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.complete_omission_does_not_need_positive_performance_but_risk_and_proficiency_do"
+          ],
+          "caseIds": [
+            "TH-GROBER-FEHLER",
+            "TH-ERSTE-MASSNAHME-UNTERBLIEBEN"
+          ],
+          "premises": [
+            "Feststehender grober Behandlungsfehler und grundsätzliche Eignung für die konkret eingetretene Verletzungsart."
+          ]
+        },
+        {
+          "id": "bgb.630h.5.2.missing-required-finding-and-gross-hypothetical-inaction",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch dann, wenn es der Behandelnde unterlassen hat, einen medizinisch gebotenen Befund rechtzeitig zu erheben oder zu sichern, soweit der Befund mit hinreichender Wahrscheinlichkeit ein Ergebnis erbracht hätte, das Anlass zu weiteren Maßnahmen gegeben hätte, und wenn das Unterlassen solcher Maßnahmen grob fehlerhaft gewesen wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentEvidence.LiabilityCase.context",
+            "GermanLegalLean.BGB.TreatmentEvidence.FindingOmission.causationPresumed",
+            "GermanLegalLean.BGB.TreatmentEvidence.ContraryProof.rebutted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.missed_collection_or_preservation_uses_the_entire_hypothetical_chain",
+            "GermanLegalLean.BGB.TreatmentEvidence.Examples.omitted_first_measure_supports_evidence_presumptions_without_actual_treatment",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.prerequisites_and_contrary_proof_remain_specific_to_type_and_subject",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.record_and_reaction_duties_are_independent_material_conditions",
+            "GermanLegalLean.BGB.IndependentTreatmentAccessEvidence.complete_omission_does_not_need_positive_performance_but_risk_and_proficiency_do"
+          ],
+          "caseIds": [
+            "TH-BEFUND-FEHLT",
+            "TH-BEFUND-KEIN-GROBER-FOLGEFEHLER",
+            "TH-ERSTE-MASSNAHME-UNTERBLIEBEN"
+          ],
+          "premises": [
+            "Medizinisch gebotener Befund, versäumte rechtzeitige Erhebung oder Sicherung, wahrscheinliches Ergebnis, Reaktionsbedarf, hypothetisch grober Folgefehler und generelle Eignung für die Verletzungsart."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "280",
+          "xmlDocumentId": "BJNR001950896BJNE027302377",
+          "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+          "pinpoint": "Absatz 1. Allgemeine vertragliche Haftungsgrundlage als Anschluss zur Sonderbeweislast.",
+          "usedBy": [
+            "bgb.630h.1.1.error-presumed-for-realized-fully-controllable-risk",
+            "bgb.630h.5.1.gross-error-capable-of-causing-actual-injury"
+          ]
+        },
+        {
+          "paragraph": "630a",
+          "xmlDocumentId": "BJNR001950896BJNE271400377",
+          "sha256": "a4cf2dee04104daa8bd8d3f7fcc3aefd2b60506b92447c3fe1d3372bd3167116",
+          "pinpoint": "Absatz 2 zum geschuldeten fachlich anerkannten Standard.",
+          "usedBy": [
+            "bgb.630h.4.1.lack-of-proficiency-presumed-causal",
+            "bgb.630h.5.1.gross-error-capable-of-causing-actual-injury"
+          ]
+        },
+        {
+          "paragraph": "630d",
+          "xmlDocumentId": "BJNR001950896BJNE271701360",
+          "sha256": "0f066ccc90d5e9f09debfcf621efc05f3f93b0c57946bd208bfbab34b0049318",
+          "pinpoint": "Einholung der wirksamen Einwilligung in die konkret durchgeführte medizinische Maßnahme.",
+          "usedBy": [
+            "bgb.630h.2.1.provider-proves-consent-and-disclosure",
+            "bgb.630h.2.2.hypothetical-consent-on-inadequate-disclosure"
+          ]
+        },
+        {
+          "paragraph": "630e",
+          "xmlDocumentId": "BJNR001950896BJNE271800377",
+          "sha256": "5bdcad7899729c56e76f31c9c0c04c778cea056251ea8d327fef8747b90db8b1",
+          "pinpoint": "Aufklärung über die Maßnahme und konkretes Aufklärungsdefizit für den Einwand.",
+          "usedBy": [
+            "bgb.630h.2.1.provider-proves-consent-and-disclosure",
+            "bgb.630h.2.2.hypothetical-consent-on-inadequate-disclosure"
+          ]
+        },
+        {
+          "paragraph": "630f",
+          "xmlDocumentId": "BJNR001950896BJNE271901129",
+          "sha256": "8a90228aa42f53ec73c02cf310aecf392a5e28ef447d22676f93ef2de93bf1aa",
+          "pinpoint": "Absatz 1 und 2 über Aufzeichnung, Absatz 3 über die maßgebliche Aufbewahrung.",
+          "usedBy": [
+            "bgb.630h.3.1.undocumented-or-unpreserved-essential-measure-presumed-omitted"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zulässigkeit und Ergebnis eines Gegenbeweises im konkreten Verfahren werden eigenständig beurteilt.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Direktabruf für den Gegenbeweis nach § 292 Satz 1 ZPO.",
+      "sections": [
+        {
+          "paragraph": "292",
+          "xmlDocumentId": "BJNR005330950BJNE034402301",
+          "sha256": "5ab3f02f3d64782093c5616146f756f4e256c98b4c03b564274fc0e6e682a85b",
+          "pinpoint": "Satz 1 über den Beweis des Gegenteils einer gesetzlichen Tatsachenvermutung.",
+          "usedBy": [
+            "bgb.630h.1.1.error-presumed-for-realized-fully-controllable-risk",
+            "bgb.630h.3.1.undocumented-or-unpreserved-essential-measure-presumed-omitted",
+            "bgb.630h.4.1.lack-of-proficiency-presumed-causal",
+            "bgb.630h.5.1.gross-error-capable-of-causing-actual-injury",
+            "bgb.630h.5.2.missing-required-finding-and-gross-hypothetical-inaction"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-17-10488",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten",
+      "issuedAt": "2012-08-15",
+      "path": "sources/originals/bt-drs-17-10488/1710488.pdf",
+      "url": "https://dserver.bundestag.de/btd/17/104/1710488.pdf",
+      "retrievedAt": "2026-12-10T00:29:34Z",
+      "sha256": "a7f0ae009839fab7365275955147423a937f081832cdb68c530b3f59bf4c776e",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "S. 27–29",
+          "context": "Schadensersatzrechtlicher Ausgangspunkt, voll beherrschbarer Risikobereich, Aufklärung, Einwilligung und hypothetische Entscheidung.",
+          "usedBy": [
+            "bgb.630h.1.1.error-presumed-for-realized-fully-controllable-risk",
+            "bgb.630h.2.1.provider-proves-consent-and-disclosure",
+            "bgb.630h.2.2.hypothetical-consent-on-inadequate-disclosure"
+          ]
+        },
+        {
+          "pages": "S. 29–31",
+          "context": "Dokumentations- und Aufbewahrungspflichten, Anfängerfehler, grober Fehler und Befunderhebungs- oder Befundsicherungsfehler.",
+          "usedBy": [
+            "bgb.630h.3.1.undocumented-or-unpreserved-essential-measure-presumed-omitted",
+            "bgb.630h.4.1.lack-of-proficiency-presumed-causal",
+            "bgb.630h.5.1.gross-error-capable-of-causing-actual-injury",
+            "bgb.630h.5.2.missing-required-finding-and-gross-hypothetical-inaction"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentTreatmentAccessEvidence"
+  ]
+}

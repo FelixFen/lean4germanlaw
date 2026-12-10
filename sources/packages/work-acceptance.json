@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "work-acceptance",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.WorkAcceptanceCases",
+  "limits": [
+    "Die Vorschrift wird je konkretem Werk oder rechtlich selbständig abnahmefähigem Werkteil geprüft. Vertragsqualifikation und Abnahmefähigkeit des Teils werden der Fallakte entnommen.",
+    "Ausgeschlossenheit nach Werkbeschaffenheit, Wesentlichkeit des Mangels, Angemessenheit der Frist und Verbraucherstellung bedürfen zugeordneter Beurteilungen. Die Datei berechnet die Fristgrenze nicht selbst.",
+    "Eine Verweigerung mit konkreter Mangelangabe und eine Bejahung des Mangels sind verschiedene Vorgänge. Eine fehlende Verweigerung wird nur für den überprüften Zeitraum und die zugeordnete Aufforderung angenommen.",
+    "§ 640 Abs. 3 erfasst im Modell nur die bezeichnete Einschränkung der Rechte nach § 634 Nr. 1 bis 3. Weitere Anspruchsvoraussetzungen ergeben sich aus den jeweils einschlägigen Normen."
+  ],
+  "sections": [
+    {
+      "paragraph": "640",
+      "xmlDocumentId": "BJNR001950896BJNE065604123",
+      "sha256": "551069ac3534fac47c8ff662fc082efe857490ec9d949470b90995cff613b454",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.640.1.1.accept-contractually-produced-work",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Besteller ist verpflichtet, das vertragsmäßig hergestellte Werk abzunehmen, sofern nicht nach der Beschaffenheit des Werkes die Abnahme ausgeschlossen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkAcceptance.Scope.bound",
+            "GermanLegalLean.BGB.WorkAcceptance.Completion.established",
+            "GermanLegalLean.BGB.WorkAcceptance.DutyReview.eligible",
+            "GermanLegalLean.BGB.WorkAcceptance.DutyReview.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkAcceptanceCases.minor_defects_and_excluded_acceptance_separately_affect_the_duty_to_accept",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.actual_and_minor_defect_duties_depend_on_a_finished_acceptable_work"
+          ],
+          "caseIds": [
+            "work-acceptance-conforming-work",
+            "work-acceptance-minor-defects",
+            "work-acceptance-major-defect",
+            "work-acceptance-nature-excludes-acceptance"
+          ],
+          "premises": [
+            "Das konkrete Werk ist fertiggestellt, der vertragsgemäße Zustand oder die rechtlich eingeordneten unwesentlichen Mängel sind belegt. Die Beschaffenheit schließt eine Abnahme nicht aus."
+          ]
+        },
+        {
+          "id": "bgb.640.1.2.minor-defect-not-ground-for-refusal",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wegen unwesentlicher Mängel kann die Abnahme nicht verweigert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkAcceptance.DutyReview.refusalOnMinorDefectBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkAcceptanceCases.minor_defects_and_excluded_acceptance_separately_affect_the_duty_to_accept",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.actual_and_minor_defect_duties_depend_on_a_finished_acceptable_work"
+          ],
+          "caseIds": [
+            "work-acceptance-minor-defects",
+            "work-acceptance-major-defect",
+            "work-acceptance-nature-excludes-acceptance"
+          ],
+          "premises": [
+            "Der geltend gemachte Grund ist auf die zugeordneten und nachweislich unwesentlichen Mängel begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.640.2.1.acceptance-deemed-after-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als abgenommen gilt ein Werk auch, wenn der Unternehmer dem Besteller nach Fertigstellung des Werks eine angemessene Frist zur Abnahme gesetzt hat und der Besteller die Abnahme nicht innerhalb dieser Frist unter Angabe mindestens eines Mangels verweigert hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkAcceptance.Demand.qualified",
+            "GermanLegalLean.BGB.WorkAcceptance.Refusal.within",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.qualifyingRefusal",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.acceptedByExpiry",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkAcceptanceCases.acceptance_fiction_uses_both_the_dated_request_and_the_expired_reviewed_deadline",
+            "GermanLegalLean.BGB.WorkAcceptanceCases.a_timely_specific_refusal_blocks_the_fiction_without_deciding_whether_the_defect_exists",
+            "GermanLegalLean.BGB.WorkAcceptanceCases.an_unsequenced_completion_and_unrelated_files_do_not_prove_the_fiction",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.a_grounded_refusal_before_expiry_blocks_the_fiction_and_post_deadline_is_late",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.refusal_to_a_different_contractor_or_customer_cannot_replace_a_completed_case_file",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.actual_acceptance_before_expiry_and_the_defect_specific_reservation_are_distinct",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.the_order_between_completion_and_the_demand_remains_open_at_one_time_mark",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.an_acceptance_at_the_exclusive_boundary_does_not_displace_the_fiction",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.an_acceptance_for_a_different_contract_leaves_this_works_fiction_open"
+          ],
+          "caseIds": [
+            "work-acceptance-consumer-valid-hint",
+            "work-acceptance-deadline-not-expired",
+            "work-acceptance-timely-defect-refusal",
+            "work-acceptance-timely-refusal-without-defect",
+            "work-acceptance-refusal-history-open",
+            "work-acceptance-acceptance-before-deadline",
+            "work-acceptance-completion-and-request-same-time-unsequenced",
+            "work-acceptance-external-acceptance-record",
+            "work-acceptance-actual-at-first-instant-after-deadline"
+          ],
+          "premises": [
+            "Fertigstellung, Zugang der Aufforderung, angemessene Frist und ihr rechtlich bestimmter Ablauf werden zugeordnet. Eine überprüfte Akte ermöglicht Aussagen zu Verweigerung mit Mangelangabe und bereits erfolgter tatsächlicher Abnahme."
+          ]
+        },
+        {
+          "id": "bgb.640.2.2.hint-to-consumer-together-with-demand",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Besteller ein Verbraucher, so treten die Rechtsfolgen des Satzes 1 nur dann ein, wenn der Unternehmer den Besteller zusammen mit der Aufforderung zur Abnahme auf die Folgen einer nicht erklärten oder ohne Angabe von Mängeln verweigerten Abnahme hingewiesen hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkAcceptance.ConsequenceNotice.delivered",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.hintRequiredForFiction",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.hintDelivered",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.consumerProtectionMet"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkAcceptanceCases.consumer_fiction_requires_the_corresponding_warning_in_text_form",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.consumer_notice_requires_both_warnings_durable_personal_form_and_corresponding_receipt",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.a_warning_is_not_verified_with_a_demand_to_a_different_addressee"
+          ],
+          "caseIds": [
+            "work-acceptance-consumer-valid-hint",
+            "work-acceptance-no-consumer-hint",
+            "work-acceptance-wrong-warning-document",
+            "work-acceptance-wrong-request-recipient",
+            "work-acceptance-nonconsumer"
+          ],
+          "premises": [
+            "Verbraucherstellung, Gegenstand, empfangende Person, gleichzeitiger Zugang und Inhalt des konkreten Hinweises werden beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.640.2.2.consumer-hint-in-text-form",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der Hinweis muss in Textform erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkAcceptance.ConsequenceNotice.inTextForm",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.hintForm",
+            "GermanLegalLean.BGB.WorkAcceptance.DeemingReview.consumerProtectionMet"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkAcceptanceCases.consumer_fiction_requires_the_corresponding_warning_in_text_form",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.consumer_notice_requires_both_warnings_durable_personal_form_and_corresponding_receipt",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.a_warning_is_not_verified_with_a_demand_to_a_different_addressee"
+          ],
+          "caseIds": [
+            "work-acceptance-consumer-valid-hint",
+            "work-acceptance-only-oral-warning",
+            "work-acceptance-no-consumer-hint"
+          ],
+          "premises": [
+            "Der Formbefund gehört zur zugeordneten Hinweisdatei. Die Textform wird nach dem §-126b-Modell geprüft."
+          ]
+        },
+        {
+          "id": "bgb.640.3.1.defect-rights-reserved-on-knowing-acceptance",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nimmt der Besteller ein mangelhaftes Werk gemäß Absatz 1 Satz 1 ab, obschon er den Mangel kennt, so stehen ihm die in § 634 Nr. 1 bis 3 bezeichneten Rechte nur zu, wenn er sich seine Rechte wegen des Mangels bei der Abnahme vorbehält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkAcceptance.ActualAcceptance.qualified",
+            "GermanLegalLean.BGB.WorkAcceptance.KnownDefect.restriction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkAcceptanceCases.loss_of_sections_634_one_to_three_is_separately_checked_for_the_known_defect",
+            "GermanLegalLean.BGB.IndependentWorkAcceptanceAndRemuneration.actual_acceptance_before_expiry_and_the_defect_specific_reservation_are_distinct"
+          ],
+          "caseIds": [
+            "work-acceptance-known-defect-no-reservation",
+            "work-acceptance-known-defect-with-reservation",
+            "work-acceptance-unknown-knowledge-at-acceptance"
+          ],
+          "premises": [
+            "Der Auftraggeber erklärt die Abnahme tatsächlich. Der konkrete Mangel, seine Kenntnis und ein rechtlich ausreichender Vorbehalt sind für genau den Abnahmezeitpunkt geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR001950896BJNE244602360",
+          "sha256": "37afe311d4eb7197120454f4f73600e85533e5ecf13123082ca734dc2fde30bc",
+          "pinpoint": "Verbraucherstellung für diesen Werkvertrag.",
+          "usedBy": [
+            "bgb.640.2.2.hint-to-consumer-together-with-demand",
+            "bgb.640.2.2.consumer-hint-in-text-form"
+          ]
+        },
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Erklärung, Person und dauerhafter Datenträger beim zugeordneten Hinweis.",
+          "usedBy": [
+            "bgb.640.2.2.consumer-hint-in-text-form"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang des jeweiligen Vorgangs als zugeordneter Befund.",
+          "usedBy": [
+            "bgb.640.2.1.acceptance-deemed-after-deadline",
+            "bgb.640.2.2.hint-to-consumer-together-with-demand"
+          ]
+        },
+        {
+          "paragraph": "634",
+          "xmlDocumentId": "BJNR001950896BJNE065002377",
+          "sha256": "20f19bfe5b0d9e8aad7b39a671c341937c988d8a4fcbb739207dc5e15ce7aab7",
+          "pinpoint": "Nr. 1 bis 3 als Wirkungskreis des Vorbehaltserfordernisses.",
+          "usedBy": [
+            "bgb.640.3.1.defect-rights-reserved-on-knowing-acceptance"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentWorkAcceptanceAndRemuneration"
+  ]
+}

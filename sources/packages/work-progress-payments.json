@@ -1,0 +1,238 @@
+{
+  "schemaVersion": 1,
+  "id": "work-progress-payments",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.WorkProgressPayments",
+  "limits": [
+    "Die Berechnung prüft den konkret eingereichten Abschlag. Eine abweichend zusammengestellte Ersatzforderung benötigt entsprechend zugeordnete Positionen und Aufstellung.",
+    "Die Beweislast des Unternehmers wird vor wirksamer Abnahme für den konkreten Bewertungszeitpunkt geprüft. Die Richtung einer etwaigen späteren Beweislast folgt aus gesonderten Vorschriften.",
+    "Bemessung und Angemessenheit des Einbehalts verwenden notwendige Mangelbeseitigungskosten und weitere festgestellte Bezugsvoraussetzungen nach § 641 Abs. 3 entsprechend."
+  ],
+  "sections": [
+    {
+      "paragraph": "632a",
+      "xmlDocumentId": "BJNR001950896BJNE244304123",
+      "sha256": "309269a438395c286399b0312b3bd6b94dc991f5ad9a5bb46e7220538e12c160",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.632a.1.1.progress-payment-for-value-of-work-due-and-performed",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann von dem Besteller eine Abschlagszahlung in Höhe des Wertes der von ihm erbrachten und nach dem Vertrag geschuldeten Leistungen verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Position.eligible",
+            "GermanLegalLean.BGB.WorkProgressPayments.ProgressRequest.supported",
+            "GermanLegalLean.BGB.WorkProgressPayments.ProgressRequest.cents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.contractual_rendering_and_suitable_itemization_determine_the_amount",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG",
+            "WP-LISTE-MANGELHAFT",
+            "WP-LISTE-VOR-LEISTUNG"
+          ],
+          "premises": [
+            "Die eingereichte Abschlagsforderung enthält jede einzelne Position mit geschuldeter Leistung, tatsächlicher Erbringung und beziffertem Wert."
+          ]
+        },
+        {
+          "id": "bgb.632a.1.2.appropriate-withholding-for-nonconforming-work",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind die erbrachten Leistungen nicht vertragsgemäß, kann der Besteller die Zahlung eines angemessenen Teils des Abschlags verweigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Withholding.available",
+            "GermanLegalLean.BGB.WorkProgressPayments.Withholding.amount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.retention_of_appropriate_part_and_proof_burden_before_acceptance",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG"
+          ],
+          "premises": [
+            "Abweichung und Einbehalt sind derselben bereits erbrachten Position und demselben Abschlag zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.632a.1.3.contractor-proves-conformity-until-acceptance",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Beweislast für die vertragsgemäße Leistung verbleibt bis zur Abnahme beim Unternehmer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.AcceptanceReview.notAccepted",
+            "GermanLegalLean.BGB.WorkProgressPayments.ProgressRequest.conformityBurdenOnContractor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.retention_of_appropriate_part_and_proof_burden_before_acceptance",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG",
+            "WP-ABNAHME"
+          ],
+          "premises": [
+            "Die Beweislastfrage ist zeitlich geprüft. Entscheidend ist die rechtlich wirksame Abnahme des bezeichneten Werks."
+          ]
+        },
+        {
+          "id": "bgb.632a.1.4.corresponding-section-641-paragraph-3",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "§ 641 Abs. 3 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Withholding.amount",
+            "GermanLegalLean.BGB.WorkProgressPayments.Withholding.proportionEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.retention_of_appropriate_part_and_proof_burden_before_acceptance",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG"
+          ],
+          "premises": [
+            "Im geprüften Regelfall ist das Doppelte der erforderlichen Mangelbeseitigungskosten angesetzt. Ein rechtlich begründeter anderer Betrag folgt dem ausdrücklich beurteilten Umfang und bleibt auf den geforderten Abschlag begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.632a.1.5.itemization-permitting-prompt-and-reliable-review",
+          "absatz": "1",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Die Leistungen sind durch eine Aufstellung nachzuweisen, die eine rasche und sichere Beurteilung der Leistungen ermöglichen muss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Position.renderedAt",
+            "GermanLegalLean.BGB.WorkProgressPayments.Itemization.proves",
+            "GermanLegalLean.BGB.WorkProgressPayments.ProgressRequest.supported"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.contractual_rendering_and_suitable_itemization_determine_the_amount",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG",
+            "WP-LISTE-MANGELHAFT",
+            "WP-LISTE-VOR-LEISTUNG"
+          ],
+          "premises": [
+            "Konkrete zugegangene Aufstellung mit allen geprüften Positionen, die bei Zugang bereits erbracht oder bereitgestellt sind. Rasche und sichere Beurteilbarkeit werden getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.632a.1.6.necessary-materials-or-components-and-customers-choice",
+          "absatz": "1",
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 bis 5 gelten auch für erforderliche Stoffe oder Bauteile, die angeliefert oder eigens angefertigt und bereitgestellt sind, wenn dem Besteller nach seiner Wahl Eigentum an den Stoffen oder Bauteilen übertragen oder entsprechende Sicherheit hierfür geleistet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.MaterialStatus.ready",
+            "GermanLegalLean.BGB.WorkProgressPayments.Material.customerChoiceFulfilled",
+            "GermanLegalLean.BGB.WorkProgressPayments.Material.eligible",
+            "GermanLegalLean.BGB.WorkProgressPayments.Position.eligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.finished_materials_require_the_customers_choice_and_authorized_financial_security",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG",
+            "WP-BESTELLERWAHL",
+            "WP-GARANTIE-NICHT-BEFUGT"
+          ],
+          "premises": [
+            "Notwendigkeit, Lieferung oder besondere Anfertigung mit Bereitstellung, tatsächliche Bestellerwahl und entsprechende Leistung sind für jedes Material ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.632a.2.1.guarantee-or-payment-promise-of-qualified-institution",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Sicherheit nach Absatz 1 Satz 6 kann auch durch eine Garantie oder ein sonstiges Zahlungsversprechen eines im Geltungsbereich dieses Gesetzes zum Geschäftsbetrieb befugten Kreditinstituts oder Kreditversicherers geleistet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkProgressPayments.FinancialIssuer.qualifies",
+            "GermanLegalLean.BGB.WorkProgressPayments.FinancialSecurity.qualifies",
+            "GermanLegalLean.BGB.WorkProgressPayments.Material.customerChoiceFulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkProgressPayments.Examples.finished_materials_require_the_customers_choice_and_authorized_financial_security",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.progress_separates_rendered_value_customer_choice_security_and_burden_of_proof",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.an_advance_schedule_cannot_prove_later_rendered_work",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.itemization_and_security_must_be_present_at_the_relevant_cutoff"
+          ],
+          "caseIds": [
+            "WP-ABSCHLAG",
+            "WP-GARANTIE-NICHT-BEFUGT"
+          ],
+          "premises": [
+            "Instrument, konkreter Begünstigter, Umfang der Sicherheit, Ausstellergruppe und Geschäftsbetriebsbefugnis sind zugeordnet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "641",
+          "xmlDocumentId": "BJNR001950896BJNE065704140",
+          "sha256": "2f14033d9b6cd6076ff38ce47d85eeaf6fbed8b1e7e72acb4101a7a87242575a",
+          "pinpoint": "Absatz 3, Regelbetrag zur Zurückbehaltung und rechtliche Bezugsvoraussetzung",
+          "usedBy": [
+            "bgb.632a.1.4.corresponding-section-641-paragraph-3"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentEarlyWorkLaw"
+  ]
+}

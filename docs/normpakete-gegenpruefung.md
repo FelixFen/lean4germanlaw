@@ -530,6 +530,14 @@ Zehn unabhängige Gruppen zu §§ 630e–630f prüfen Aufklärung und Dokumentat
 
 Neun unabhängige Gruppen zu §§ 1872–1873 prüfen die tatsächliche Vermögensübergabe, die richtige Empfangsperson, den Versand der Schlussmitteilung und die Ergänzung der Schlussrechnung. Im Gegenfall kann eine später verstorbene Person vor ihrem Tod selbst empfangen. Für eine behauptete Übergabe an sie nach dem nachgewiesenen Tod liefert das Modell die Widerlegung. Ein nachweislich erst später berücksichtigter und notwendiger Nachtrag schließt ein vorheriges abschließendes Rechnungsergebnis im Vergleichsfall aus. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentClosingCare.lean) · [Bundesgesetzblatt 2025 I Nr. 109](../sources/originals/bgbl-2025-i-109/regelungstext.pdf)
 
+Elf unabhängige Gruppen zu §§ 630g–630h betreffen Einsicht, erste Abschrift, Gründe für eine Ablehnung, postmortale Rollen und die einzelnen Vermutungen. Eine Begründung vor Empfang des konkreten späteren Antrags erfüllt die dort geprüfte Pflicht nicht. Die Dokumentationsvermutung kann auch beim vollständigen Ausbleiben der rechtlich gebotenen Maßnahme greifen. Die einschlägige Pflicht oder Ausnahme aus dem Datenschutzrecht wird in der Fallakte zugeordnet. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentTreatmentAccessEvidence.lean)
+
+Zwölf unabhängige Gruppen zu §§ 631–635 betreffen die zugeordnete Vergütung, den Kostenanschlag auch bei gescheiterten Vertragsverhandlungen, den Abschlag, die Mängelprüfung und die Verjährung. Im kalenderbezogenen Abschlagsfall bleiben Aufstellung, bereitgestelltes Teil und Sicherheit eigenständige Voraussetzungen. Der Abschlag von 270 Euro ist in der Gegenprobe mit der zum maßgeblichen Zeitpunkt gestellten Sicherheit belegt. Bei einem behaupteten Ablauf vor Schluss gerade dieses Vertrags bleibt die daran geknüpfte Rücktrittsprüfung offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentEarlyWorkLaw.lean)
+
+Siebzehn unabhängige Gruppen zu §§ 640–641 prüfen unter anderem die Fertigstellung vor dem Empfang der Aufforderung, eine qualifizierte Verweigerung, die Zuordnung des Hinweises zum konkreten Besteller und Fälligkeitswege. Eine Zahlung Dritter vor Schluss des Werkvertrags kann die Vergütung in der Vergleichsakte frühestens mit Vertragsschluss fällig stellen. Bei endgültig ausgebliebener Auskunft kann die Fälligkeit feststehen, während der Eurobetrag offen ist. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkAcceptanceAndRemuneration.lean)
+
+Drei unabhängige Gruppen zu § 642 prüfen notwendige Mitwirkung, Annahmeverzug und die Berechnung mit belegtem Vergütungsanteil und Abzügen. Die Zuordnung der Ausgangsbeträge zur konkreten Verzugszeit wird im Modell als Fallfeststellung geprüft. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkCooperation.lean)
+
 ## Wiederholung
 
 ```bash

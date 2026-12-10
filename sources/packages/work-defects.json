@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "id": "work-defects",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.WorkDefects",
+  "limits": [
+    "Die Mangelprüfung bezieht sich auf den abgegrenzten Mangel und den dafür rechtlich erheblichen Zeitpunkt. Mehrere Positionen können getrennt beurteilt werden.",
+    "Für jede Rechtsfolge wird die konkrete Verweisnorm ausgewählt. Deren tatbestandlicher Befund und besondere vertragliche oder gesetzliche Bestimmungen werden der tatsächlich geprüften Rechtsfolge als Prämissen zugerechnet.",
+    "Kosten und Rückgewähr knüpfen an die konkrete Nacherfüllung an. Das Verlangen des Bestellers ist beim Wahlrecht des Unternehmers nach § 635 Abs. 1 gesondert ausgewiesen."
+  ],
+  "sections": [
+    {
+      "paragraph": "633",
+      "xmlDocumentId": "BJNR001950896BJNE064902377",
+      "sha256": "819fed2be8892289879ed8ee1425cc1c629a8061a52e586a89b35161c9de96d4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.633.1.1.work-free-of-material-and-legal-defects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer hat dem Besteller das Werk frei von Sach- und Rechtsmängeln zu verschaffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.deliveryOwed",
+            "GermanLegalLean.BGB.WorkDefects.Examination.scope",
+            "GermanLegalLean.BGB.WorkDefects.MaterialDefect.freeOfDefect",
+            "GermanLegalLean.BGB.WorkDefects.LegalDefect.freeOfDefect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-ABREDE"
+          ],
+          "premises": [
+            "Beim konkreten Werk werden Primärpflicht und tatsächlicher Befund getrennt geprüft. Betrachtungszeit und Umstände sind dem geprüften Mangel zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.633.2.1.agreed-quality",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Werk ist frei von Sachmängeln, wenn es die vereinbarte Beschaffenheit hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.Quality.base",
+            "GermanLegalLean.BGB.WorkDefects.Quality.measureMet",
+            "GermanLegalLean.BGB.WorkDefects.Quality.conforms",
+            "GermanLegalLean.BGB.WorkDefects.MaterialDefect.established",
+            "GermanLegalLean.BGB.WorkDefects.MaterialDefect.freeOfDefect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-ABREDE"
+          ],
+          "premises": [
+            "Die rechtswirksame Beschaffenheitsabrede betrifft genau den geprüften Aspekt. Die tatsächliche Beschaffenheit ist am maßgeblichen Zeitpunkt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.633.2.2.fallback-where-quality-unagreed",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Soweit die Beschaffenheit nicht vereinbart ist, ist das Werk frei von Sachmängeln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.Quality.base",
+            "GermanLegalLean.BGB.WorkDefects.Quality.conforms"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-VERWENDUNGSZWECK",
+            "WD-UEBLICHE-BESCHAFFENHEIT"
+          ],
+          "premises": [
+            "Das Fehlen einer Beschaffenheitsabrede wird für den jeweils geprüften Aspekt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.633.2.2.1.contractually-assumed-use",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "wenn es sich für die nach dem Vertrag vorausgesetzte, sonst",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.Quality.base",
+            "GermanLegalLean.BGB.WorkDefects.Quality.measureMet",
+            "GermanLegalLean.BGB.WorkDefects.Quality.conforms"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-VERWENDUNGSZWECK"
+          ],
+          "premises": [
+            "Der Vertrag setzt diese konkret bezeichnete Verwendung voraus. Die Eignung des Werks dafür ist belegt oder widerlegt."
+          ]
+        },
+        {
+          "id": "bgb.633.2.2.2.ordinary-use-usual-and-expected-quality",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "für die gewöhnliche Verwendung eignet und eine Beschaffenheit aufweist, die bei Werken der gleichen Art üblich ist und die der Besteller nach der Art des Werkes erwarten kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.Quality.base",
+            "GermanLegalLean.BGB.WorkDefects.Quality.measureMet",
+            "GermanLegalLean.BGB.WorkDefects.Quality.conforms"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-UEBLICHE-BESCHAFFENHEIT"
+          ],
+          "premises": [
+            "Fehlen einer Beschaffenheits- und Zweckabrede, gewöhnliche Gebrauchseignung, übliche und erwartbare Beschaffenheit werden getrennt beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.633.2.3.wrong-work-or-insufficient-quantity",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Einem Sachmangel steht es gleich, wenn der Unternehmer ein anderes als das bestellte Werk oder das Werk in zu geringer Menge herstellt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.EquatedDefect.established",
+            "GermanLegalLean.BGB.WorkDefects.MaterialDefect.established"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-ANDERES-WERK"
+          ],
+          "premises": [
+            "Herstellung eines bestimmten anderen Werks oder derselben Vertragssache in vergleichbar bezifferter geringerer Menge."
+          ]
+        },
+        {
+          "id": "bgb.633.3.1.no-enforceable-unassumed-third-party-rights",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Werk ist frei von Rechtsmängeln, wenn Dritte in Bezug auf das Werk keine oder nur die im Vertrag übernommenen Rechte gegen den Besteller geltend machen können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.ThirdPartyRight.constitutesDefect",
+            "GermanLegalLean.BGB.WorkDefects.LegalDefect.established",
+            "GermanLegalLean.BGB.WorkDefects.LegalDefect.freeOfDefect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.quality_hierarchy_wrong_work_short_quantity_and_third_party_rights",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition"
+          ],
+          "caseIds": [
+            "WD-RECHTSMANGEL"
+          ],
+          "premises": [
+            "Jedes gegen den Besteller geltend zu machende Recht und seine etwaige Übernahme werden konkret geprüft. Ein günstiger Vollständigkeitsbefund setzt geprüfte Drittrechte voraus."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "634",
+      "xmlDocumentId": "BJNR001950896BJNE065002377",
+      "sha256": "20f19bfe5b0d9e8aad7b39a671c341937c988d8a4fcbb739207dc5e15ce7aab7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.634.1.defect-and-applicable-remedy-conditions",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das Werk mangelhaft, kann der Besteller, wenn die Voraussetzungen der folgenden Vorschriften vorliegen und soweit nicht ein anderes bestimmt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.DefectCase.established",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN",
+            "WD-GRUNDLAGE-OFFEN"
+          ],
+          "premises": [
+            "Sach- oder Rechtsmangel, Eröffnung der Mängelrechte, Voraussetzungen der jeweiligen Verweisnorm und abweichende Bestimmungen sind getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.634.1.1.cure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "nach § 635 Nacherfüllung verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RemedyPath.permits",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available",
+            "GermanLegalLean.BGB.WorkDefects.CureRequest.valid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN"
+          ],
+          "premises": [
+            "Das konkrete Nacherfüllungsrecht stützt sich auf den nach § 635 geprüften Weg."
+          ]
+        },
+        {
+          "id": "bgb.634.1.2.self-remedy-and-necessary-expenses",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nach § 637 den Mangel selbst beseitigen und Ersatz der erforderlichen Aufwendungen verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RemedyPath.permits",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN"
+          ],
+          "premises": [
+            "Selbstvornahme und Aufwendungsersatz werden je mit den für die konkrete Folge geprüften Voraussetzungen des § 637 behandelt."
+          ]
+        },
+        {
+          "id": "bgb.634.1.3.withdrawal",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "nach den §§ 636, 323 und 326 Abs. 5 von dem Vertrag zurücktreten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RemedyPath.permits",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN"
+          ],
+          "premises": [
+            "Der bestimmte Rücktrittspfad nach §§ 636, 323 oder § 326 Abs. 5 und seine Voraussetzungen sind fallbezogen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.634.1.3.price-reduction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "nach § 638 die Vergütung mindern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RemedyPath.permits",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN"
+          ],
+          "premises": [
+            "Die Voraussetzungen des Minderungsrechts nach § 638 sind für diesen Besteller und diesen Mangel festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.634.1.4.damages",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "nach den §§ 636, 280, 281, 283 und 311a Schadensersatz",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RemedyPath.permits",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN",
+            "WD-GRUNDLAGE-OFFEN"
+          ],
+          "premises": [
+            "Der typisierte Schadensersatzpfad umfasst den Befund nach den einschlägigen Vorschriften einschließlich § 636, soweit er eingreift."
+          ]
+        },
+        {
+          "id": "bgb.634.1.4.wasted-expenditure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "nach § 284 Ersatz vergeblicher Aufwendungen verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RemedyPath.permits",
+            "GermanLegalLean.BGB.WorkDefects.RemedyReview.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.statutory_rights_require_both_this_defect_and_the_correct_remedy_conditions",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.legal_work_defect_uses_agreed_quality_and_the_linked_remedy_not_a_different_condition",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-RECHTSFOLGEN"
+          ],
+          "premises": [
+            "Die Voraussetzungen des § 284 für diesen Anspruch und Mangel sind gesondert geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "635",
+      "xmlDocumentId": "BJNR001950896BJNE065102377",
+      "sha256": "8785a928d98bcebf349a9180956b1cba321bdb0e817e89d97db75cb9486a6539",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.635.1.1.repair-or-new-work-selected-by-contractor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verlangt der Besteller Nacherfüllung, so kann der Unternehmer nach seiner Wahl den Mangel beseitigen oder ein neues Werk herstellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.CureRequest.identifiedCure",
+            "GermanLegalLean.BGB.WorkDefects.CureRequest.valid",
+            "GermanLegalLean.BGB.WorkDefects.CureElection.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.election_costs_disproportion_and_replacement_for_this_specific_defect",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-NACHERFUELLUNG"
+          ],
+          "premises": [
+            "Wahl der Art, richtiger Unternehmer sowie konkretes entsprechendes Nacherfüllungsverlangen des Bestellers sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.635.2.1.contractor-bears-necessary-cure-costs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer hat die zum Zwecke der Nacherfüllung erforderlichen Aufwendungen, insbesondere Transport-, Wege-, Arbeits- und Materialkosten zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.CureRequest.identifiedCure",
+            "GermanLegalLean.BGB.WorkDefects.CureExpense.borneByContractor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.election_costs_disproportion_and_replacement_for_this_specific_defect",
+            "GermanLegalLean.BGB.WorkDefects.Examples.apportioned_cure_costs_and_replacement_do_not_depend_on_an_additional_request",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-NACHERFUELLUNG",
+            "WD-KOSTEN-NICHT-ERFORDERLICH"
+          ],
+          "premises": [
+            "Die bezeichnete bezifferte Aufwendung ist zur konkret zugeordneten Nacherfüllung erforderlich. Ein zusätzliches Nacherfüllungsverlangen ist für diese Kostenzuordnung nicht vorausgesetzt."
+          ]
+        },
+        {
+          "id": "bgb.635.3.1.refusal-for-disproportionate-costs",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann die Nacherfüllung unbeschadet des § 275 Abs. 2 und 3 verweigern, wenn sie nur mit unverhältnismäßigen Kosten möglich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.RefusalReview.sameCure",
+            "GermanLegalLean.BGB.WorkDefects.RefusalReview.disproportionate",
+            "GermanLegalLean.BGB.WorkDefects.RefusalReview.otherGroundPreserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.election_costs_disproportion_and_replacement_for_this_specific_defect",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-NACHERFUELLUNG",
+            "WD-KOSTEN-NICHT-ERFORDERLICH"
+          ],
+          "premises": [
+            "Alle praktikablen Arten der konkreten Nacherfüllung sind in die Verhältnismäßigkeitsprüfung einbezogen. Der Befund nach § 275 Abs. 2 und 3 bleibt eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.635.4.1.return-of-defective-work-on-replacement",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Stellt der Unternehmer ein neues Werk her, so kann er vom Besteller Rückgewähr des mangelhaften Werkes nach Maßgabe der §§ 346 bis 348 verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkDefects.ReplacementReturn.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkDefects.Examples.election_costs_disproportion_and_replacement_for_this_specific_defect",
+            "GermanLegalLean.BGB.WorkDefects.Examples.apportioned_cure_costs_and_replacement_do_not_depend_on_an_additional_request",
+            "GermanLegalLean.BGB.IndependentEarlyWorkLaw.method_and_costs_belong_to_this_cure_and_replacement_to_the_same_original_work"
+          ],
+          "caseIds": [
+            "WD-NACHERFUELLUNG",
+            "WD-KOSTEN-NICHT-ERFORDERLICH"
+          ],
+          "premises": [
+            "Neuherstellung zur zugeordneten Nacherfüllung, genau bezeichnetes mangelhaftes Ursprungswerk und die §§ 346 bis 348 sind geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "275",
+          "xmlDocumentId": "BJNR001950896BJNE026802377",
+          "sha256": "4b294572e2afcce6510d914e4f695277e5cce8951639cb79373dd6851d9393b4",
+          "pinpoint": "Absatz 2 und 3, weitere Leistungsverweigerungsgründe",
+          "usedBy": [
+            "bgb.635.3.1.refusal-for-disproportionate-costs"
+          ]
+        },
+        {
+          "paragraph": "284",
+          "xmlDocumentId": "BJNR001950896BJNE027703377",
+          "sha256": "64384e5c08c231e83fe3e213a41c2b02d8ce267021749ecf9121ad3111ef7d1e",
+          "pinpoint": "Ersatz vergeblicher Aufwendungen",
+          "usedBy": [
+            "bgb.634.1.4.wasted-expenditure"
+          ]
+        },
+        {
+          "paragraph": "323",
+          "xmlDocumentId": "BJNR001950896BJNE031603360",
+          "sha256": "bfbe30e0e84c821b2adfa030d124315ac98e38d4bed0651bce0a8c236d8c4fae",
+          "pinpoint": "Rücktritt wegen nicht oder nicht vertragsgemäß erbrachter Leistung",
+          "usedBy": [
+            "bgb.634.1.3.withdrawal"
+          ]
+        },
+        {
+          "paragraph": "326",
+          "xmlDocumentId": "BJNR001950896BJNE031902377",
+          "sha256": "7c0b00b85dec1ab2010d5dac154bf3d4f3ed981e0b017c8172cf99e7796b460a",
+          "pinpoint": "Absatz 5, Rücktritt trotz Ausschluss der Leistungspflicht",
+          "usedBy": [
+            "bgb.634.1.3.withdrawal"
+          ]
+        },
+        {
+          "paragraph": "346",
+          "xmlDocumentId": "BJNR001950896BJNE033903377",
+          "sha256": "9b840898701b7dad44da833cc55f67b98d012d9ce5a2ef7170dde75603bf574e",
+          "pinpoint": "Rückgewähr und Rechtsfolgen des Rücktritts",
+          "usedBy": [
+            "bgb.635.4.1.return-of-defective-work-on-replacement"
+          ]
+        },
+        {
+          "paragraph": "347",
+          "xmlDocumentId": "BJNR001950896BJNE034002377",
+          "sha256": "0338abd0298e5f28841f7033cfb13e20ee6b37d3cdaafe6feb19e2c3e837fb38",
+          "pinpoint": "Nutzungen und Verwendungen nach Rücktritt",
+          "usedBy": [
+            "bgb.635.4.1.return-of-defective-work-on-replacement"
+          ]
+        },
+        {
+          "paragraph": "348",
+          "xmlDocumentId": "BJNR001950896BJNE034102377",
+          "sha256": "914f5c02744e74d7dcc526794c511783cf193fe10412876145ca37fd6dc4b8ec",
+          "pinpoint": "Erfüllung Zug um Zug",
+          "usedBy": [
+            "bgb.635.4.1.return-of-defective-work-on-replacement"
+          ]
+        },
+        {
+          "paragraph": "636",
+          "xmlDocumentId": "BJNR001950896BJNE065202377",
+          "sha256": "2d466bc627b6fc20e4688db95d9e253ad091ee96a890b405057696a6576c6de1",
+          "pinpoint": "Besondere Bestimmungen für Rücktritt und Schadensersatz",
+          "usedBy": [
+            "bgb.634.1.3.withdrawal",
+            "bgb.634.1.4.damages"
+          ]
+        },
+        {
+          "paragraph": "637",
+          "xmlDocumentId": "BJNR001950896BJNE065302377",
+          "sha256": "f2773a6d853fadabea41b66b4a8516eb84b2ba7d26d79c7333188ec8cfd53edd",
+          "pinpoint": "Selbstvornahme",
+          "usedBy": [
+            "bgb.634.1.2.self-remedy-and-necessary-expenses"
+          ]
+        },
+        {
+          "paragraph": "638",
+          "xmlDocumentId": "BJNR001950896BJNE065402377",
+          "sha256": "7dcba2769baae3f5ddb2708cc5737e30326259c5c5108f8c5be06a81298549dd",
+          "pinpoint": "Minderung",
+          "usedBy": [
+            "bgb.634.1.3.price-reduction"
+          ]
+        },
+        {
+          "paragraph": "280",
+          "xmlDocumentId": "BJNR001950896BJNE027302377",
+          "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+          "pinpoint": "Schadensersatz wegen Pflichtverletzung",
+          "usedBy": [
+            "bgb.634.1.4.damages"
+          ]
+        },
+        {
+          "paragraph": "281",
+          "xmlDocumentId": "BJNR001950896BJNE027402377",
+          "sha256": "b1c60c5791e6a812e29b8d4fe2640219564da65dcb3b9ea3f005d27716ec2445",
+          "pinpoint": "Schadensersatz statt der Leistung bei Nichtleistung oder Schlechtleistung",
+          "usedBy": [
+            "bgb.634.1.4.damages"
+          ]
+        },
+        {
+          "paragraph": "283",
+          "xmlDocumentId": "BJNR001950896BJNE027602377",
+          "sha256": "6e75ff78eec7b3fe3f41140ee3d8e9cb47eb8d133cd6fa3f903e6152d5b5685c",
+          "pinpoint": "Schadensersatz statt der Leistung bei Ausschluss der Leistungspflicht",
+          "usedBy": [
+            "bgb.634.1.4.damages"
+          ]
+        },
+        {
+          "paragraph": "311a",
+          "xmlDocumentId": "BJNR001950896BJNE260601377",
+          "sha256": "53a94421496c8a8cdefa1d12508cdc8f12f36019bc9e12a2fb37dfd43e50ecfb",
+          "pinpoint": "Absatz 2, anfängliches Leistungshindernis",
+          "usedBy": [
+            "bgb.634.1.4.damages"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentEarlyWorkLaw"
+  ]
+}
