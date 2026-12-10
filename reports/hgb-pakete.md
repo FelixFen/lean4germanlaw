@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+224 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1075 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 223 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 223 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 852 Beweisterme und 1811 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4280 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1075 der 1075 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 5 | 139 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -8293,6 +8293,48 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-rejected-goods-care-late-notice-causes-loss` | Die versäumte Nachricht vom Verkauf verursacht dem Verkäufer einen Schaden. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren · Der Käufer muss den Verkäufer vom vollzogenen Notverkauf unverzüglich benachrichtigen · Der Käufer haftet für den durch die unentschuldigte Unterlassung einer Benachrichtigung entstandenen Schaden | 0 | 0 |
 | `hgb-rejected-goods-care-notice-impracticable` | Die nachträgliche Benachrichtigung ist untunlich. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren | 2 | 0 |
 | `hgb-rejected-goods-care-prior-notice-omitted` | Die fehlende vorherige Nachricht von der Versteigerung verursacht einen Schaden. | Der Käufer muss die beanstandete Ware einstweilen sichern · Der Käufer hat seine vorläufige Sicherungspflicht erfüllt · Der Käufer darf die beanstandete Ware nach dem Verfahren des § 373 HGB notverkaufen lassen · Der vollzogene Notverkauf erfolgt auf Rechnung des Verkäufers · Käufer und Verkäufer dürfen bei der öffentlichen Versteigerung mitbieten · Der Käufer muss den Verkäufer vorher über die öffentliche Versteigerung informieren · Der Käufer muss den Verkäufer vom vollzogenen Notverkauf unverzüglich benachrichtigen · Der Käufer haftet für den durch die unentschuldigte Unterlassung einer Benachrichtigung entstandenen Schaden | 0 | 0 |
+
+## Personen der Schifffahrt nach §§ 476–480 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/shipping-persons.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/ShippingPersons.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 476 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 477 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 478 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 479 | 3 | 3 | 0 | 0 | Teilinventar |
+| § 480 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden die Begriffe Reeder, Ausrüster und Schiffsbesatzung, die Vertretungsmacht des Kapitäns nach § 479 Abs. 1 und die Zurechnung nach § 480. Das Tagebuch nach § 479 Abs. 2, der Inhalt der Verfrachterhaftung nach § 509 und die Haftung des Schädigers selbst werden nicht hergeleitet. Tatsachen wie Eigentum, Betreiben zum Erwerb durch Seefahrt und Anstellung werden als Belege eingegeben.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-shipping-owner-operates` | Der Eigentümer betreibt sein Schiff selbst zum Erwerb durch Seefahrt. | Der Betreiber ist Reeder nach § 476 HGB | 3 | 0 |
+| `hgb-shipping-charterer-operates-and-names-itself` | Ein Nichteigentümer betreibt das Schiff; der Eigentümer nennt dem Dritten Namen und Anschrift unverzüglich. | Der Betreiber ist Ausrüster nach § 477 Abs. 1 HGB · Der Ausrüster wird im Verhältnis zu diesem Dritten als Reeder angesehen · Der Eigentümer kann dem Dritten den Ausrüster entgegenhalten | 1 | 0 |
+| `hgb-shipping-charterer-operates-no-disclosure` | Ein Nichteigentümer betreibt das Schiff; der Eigentümer hat den Ausrüster nicht genannt. | Der Betreiber ist Ausrüster nach § 477 Abs. 1 HGB · Der Ausrüster wird im Verhältnis zu diesem Dritten als Reeder angesehen | 2 | 0 |
+| `hgb-shipping-disclosure-open` | Ein Nichteigentümer betreibt das Schiff; ob der Eigentümer den Ausrüster unverzüglich genannt hat, ist offen. | Der Betreiber ist Ausrüster nach § 477 Abs. 1 HGB · Der Ausrüster wird im Verhältnis zu diesem Dritten als Reeder angesehen | 1 | 1 |
+| `hgb-shipping-claimant-is-not-a-third-party` | Der Anspruch steht nicht einem Dritten, sondern dem Eigentümer selbst gegen den Betreiber zu. | Der Betreiber ist Ausrüster nach § 477 Abs. 1 HGB · Der Eigentümer kann dem Dritten den Ausrüster entgegenhalten | 2 | 0 |
+| `hgb-shipping-no-seafaring` | Das Schiff wird nicht zum Erwerb durch Seefahrt betrieben. | — | 4 | 0 |
+| `hgb-shipping-crew-employed-under-orders` | Ein beim Reeder angestelltes Besatzungsmitglied untersteht dem Kapitän. | Die Person gehört zur Schiffsbesatzung nach § 478 HGB | 0 | 0 |
+| `hgb-shipping-crew-captain` | Der Kapitän gehört als benannte Funktion zur Besatzung. | Die Person gehört zur Schiffsbesatzung nach § 478 HGB | 0 | 0 |
+| `hgb-shipping-crew-leased` | Ein von einem Dritten überlassener Matrose arbeitet unter den Anordnungen des Kapitäns. | Die Person gehört zur Schiffsbesatzung nach § 478 HGB | 0 | 0 |
+| `hgb-shipping-crew-independent-contractor` | Ein Werftmitarbeiter an Bord arbeitet nicht unter den Anordnungen des Kapitäns. | — | 1 | 0 |
+| `hgb-shipping-crew-employer-open` | Ob die Person angestellt oder überlassen ist, bleibt offen. | — | 0 | 1 |
+| `hgb-shipping-captain-ordinary-transaction` | Der Kapitän bestellt Bunkeröl, ein gewöhnliches Geschäft des Schiffsbetriebs. | Der Kapitän ist für den Reeder zu diesem gewöhnlichen Geschäft befugt | 2 | 0 |
+| `hgb-shipping-captain-freight-contract` | Der Kapitän schließt einen Frachtvertrag, der nicht zum gewöhnlichen Betrieb zählt. | Die Befugnis des Kapitäns erstreckt sich auf diesen Fracht- oder Konnossementsvorgang | 2 | 0 |
+| `hgb-shipping-captain-restriction-known` | Die Befugnis ist beschränkt; der Dritte kannte die Beschränkung. | Der Kapitän ist für den Reeder zu diesem gewöhnlichen Geschäft befugt · Der Dritte muss die Beschränkung der Befugnis gegen sich gelten lassen | 1 | 0 |
+| `hgb-shipping-captain-restriction-unknown-to-third` | Die Befugnis ist beschränkt; der Dritte kannte sie nicht und musste sie nicht kennen. | Der Kapitän ist für den Reeder zu diesem gewöhnlichen Geschäft befugt | 2 | 0 |
+| `hgb-shipping-captain-restriction-open` | Die Befugnis ist beschränkt; ob der Dritte sie kennen musste, ist offen. | Der Kapitän ist für den Reeder zu diesem gewöhnlichen Geschäft befugt | 1 | 1 |
+| `hgb-shipping-captain-not-the-captain` | Der Handelnde ist nicht Kapitän des Schiffes. | — | 3 | 0 |
+| `hgb-shipping-liability-crew-member` | Ein Besatzungsmitglied schädigt einen Dritten in Ausübung seiner Tätigkeit. | Der Reeder haftet neben dem Schädiger für den Schaden | 1 | 0 |
+| `hgb-shipping-liability-cargo-claim` | Ein Besatzungsmitglied beschädigt Ladung; der Ladungsbeteiligte nimmt den Reeder in Anspruch. | Der Reeder haftet neben dem Schädiger für den Schaden · Der Reeder haftet dem Ladungsbeteiligten nur wie ein Verfrachter (§ 509 HGB entsprechend) | 0 | 0 |
+| `hgb-shipping-liability-pilot` | Ein an Bord tätiger Lotse schädigt einen Dritten. | Der Reeder haftet neben dem Schädiger für den Schaden | 1 | 0 |
+| `hgb-shipping-liability-outside-duty` | Das Besatzungsmitglied handelte nicht in Ausübung seiner Tätigkeit. | — | 2 | 0 |
+| `hgb-shipping-liability-ausruester-towards-third` | Ein Ausrüster betreibt das Schiff; der Dritte nimmt den Ausrüster als Reeder in Anspruch. | Der Reeder haftet neben dem Schädiger für den Schaden | 1 | 0 |
+| `hgb-shipping-liability-damages-open` | Ob das Besatzungsmitglied dem Dritten schadensersatzpflichtig ist, bleibt offen. | — | 1 | 1 |
 
 ## Übliche Verkäufe und Empfangnahmen im Laden oder offenen Warenlager nach § 56 HGB
 
