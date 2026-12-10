@@ -460,6 +460,10 @@ Zwölf unabhängige Lean-Proben zu §§ 590b–592 prüfen unter anderem abweich
 
 Fünf unabhängige Kernelgruppen zu §§ 1863–1864 unterscheiden Amtsbeginn, Berichtserstellung und Gespräch. Ein nach der Berichtseinreichung tatsächlich geführtes Gespräch bleibt als Ereignis belegt. Der Befund rechtzeitiger Besprechung ist im Vergleichsfall widerlegt. Bei einer gemeinsamen Zeitmarke ohne feststehende Reihenfolge bleibt diese Frage offen. [Betreuungsberichte](../GermanLegalLean/Statutes/BGB/AdultCareReportsAndDisclosure.lean) · [Gesetzesänderung mit Datum](rechtsbefunde.md#unklare-berichtspflichten-am-ende-einer-betreuung)
 
+Sechs unabhängige Proben zu §§ 559–559b prüfen den Erhaltungsabzug, öffentliche und private Drittmittel, die Kappungsgrenzen, Textform und den Fälligkeitstermin. Die Gegenprobe zu § 559 vergleicht zwei Akten für eine Erhöhung zum 1. November 2027. Eine weitere Erhöhung mit feststehender Wirkung erst ab Dezember 2028 lässt den Betrag von 70 Euro unverändert. Bei einem möglicherweise einschlägigen Vorgang im Oktober 2027 mit offener rechtlicher Anrechenbarkeit bleibt die Höhe offen. [Modernisierungskosten und Kappung](../GermanLegalLean/Statutes/BGB/ModernisationRentIncrease.lean) · [Erklärung und Fälligkeit](../GermanLegalLean/Statutes/BGB/ModernisationRentDeclaration.lean)
+
+Die sechs im Repository abgelegten unabhängigen Kernelproben zum Verlöbnis unterscheiden Ersatzansprüche, tatsächlich angefallene Aufwendungen, die besondere Rückforderung nach Tod und den Lauf der Verjährung. Die anfängliche Regel wertete die unbekannte Auflösungsart als Widerlegung zweier Sonderfolgen. Nach der Korrektur bleiben sie offen. Die Probe zum 29. Februar 2032 prüft die aus der belegten Auflösung berechnete dreijährige Grundfrist bis zum 28. Februar 2035. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/EngagementCases.lean) · [Quellenakte](../sources/packages/engagement.json)
+
 ## Wiederholung
 
 ```bash
