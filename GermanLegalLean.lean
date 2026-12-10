@@ -8,3 +8,5 @@ import GermanLegalLean.Verification.EmploymentTransferCases
 import GermanLegalLean.Verification.ServiceRemunerationCases
 import GermanLegalLean.Verification.ServiceProtectionCases
 import GermanLegalLean.Verification.TestamentaryExecutorCases
+import GermanLegalLean.Verification.IndependentServiceDuration
+import GermanLegalLean.Verification.IndependentOrdinaryServiceTermination

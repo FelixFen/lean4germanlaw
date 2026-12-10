@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": 1,
+  "id": "service-termination",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ServiceTerminationCases",
+  "limits": [
+    "Das Modell behandelt den wirksamen Dienstvertrag und eine konkrete Kündigung oder Beendigungsfrage. Andere Kündigungsschutzregeln sowie bei einer Erklärung maßgebliche anderweitige Unwirksamkeitsgründe bleiben in eigenen Prüfungen.",
+    "§ 620 trennt Dienstvertrag, befristeten Arbeitsvertrag und Verbrauchervertrag über einen digitalen Dienst. Die Anwendung des TzBfG und der Beendigungserfolg nach seinem Spezialrecht bleiben fallbezogene Feststellungen.",
+    "Der Tag des Zugangs wird an die konkrete Abgabe und die Zugangsakte gebunden. Widersprüchliche Zeitangaben lassen die damit verbundenen Fristen offen.",
+    "§§ 621 und 622 rechnen Mindestabstände mit §§ 187–188. Das Profil verschiebt Kündigungstermine hier nicht nach § 193. Wo § 621 einen Werktag verlangt, werden Feiertage örtlich und für die Woche ausdrücklich belegt.",
+    "Die anrechenbaren vollendeten Jahre werden am rechtlich erheblichen Zugang festgestellt. Tarifgeltung, kürzere beziehungsweise längere Einzelvereinbarung und asymmetrische Belastung sind zugeordnete Rechtsbefunde. Teilzeitgewichte werden exakt in Viertelstellen berechnet.",
+    "Für § 624 sind Rechtsnatur, Lebenszeitbezug oder festes Ende und der rechtlich bestimmte Beginn der Dienstzeit Eingaben. Der Ablauf von fünf Jahren und die Sechsmonatsfrist werden auf Kalenderbasis berechnet.",
+    "§ 625 prüft einen beurteilten, für dieselbe Dienstfortsetzung unverzüglichen Widerspruch. Unbekannte oder unvollständig untersuchte Ereignisse ersetzen keine bestätigte Abwesenheit eines Widerspruchs."
+  ],
+  "sections": [
+    {
+      "paragraph": "620",
+      "xmlDocumentId": "BJNR001950896BJNE063604360",
+      "sha256": "a84f7609c8b32d84c965aa55a673e2eb7082f42b07ecaef18f9c088063096679",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.620.1.1.expiry-of-the-determined-service-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Dienstverhältnis endigt mit dem Ablauf der Zeit, für die es eingegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.FixedEnd.qualified",
+            "GermanLegalLean.BGB.ServiceContractDuration.FixedEnd.ordinaryExpiry"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.elapsed_period_indefinite_notice_and_special_regimes_are_distinct",
+            "GermanLegalLean.BGB.IndependentServiceDuration.duration_from_either_source_blocks_the_indefinite_route"
+          ],
+          "caseIds": [
+            "service-termination-fixed-term-elapsed",
+            "service-termination-fixed-term-pending"
+          ],
+          "premises": [
+            "Bestimmung und Ende der Dienstzeit, zeitliche Anwendbarkeit sowie Verhältnis zu arbeitsrechtlichem Spezialrecht sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.620.2.1.ordinary-termination-of-indefinite-service",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Dauer des Dienstverhältnisses weder bestimmt noch aus der Beschaffenheit oder dem Zwecke der Dienste zu entnehmen, so kann jeder Teil das Dienstverhältnis nach Maßgabe der §§ 621 bis 623 kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.Duration.indefiniteGuard",
+            "GermanLegalLean.BGB.ServiceContractDuration.Notice.bound",
+            "GermanLegalLean.BGB.ServiceContractDuration.Notice.ordinaryAvailability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.elapsed_period_indefinite_notice_and_special_regimes_are_distinct",
+            "GermanLegalLean.BGB.IndependentServiceDuration.duration_from_either_source_blocks_the_indefinite_route"
+          ],
+          "caseIds": [
+            "service-termination-indefinite-contract",
+            "service-termination-fixed-contract-ordinary-route-blocked"
+          ],
+          "premises": [
+            "Es gibt weder eine vereinbarte noch eine aus Zweck oder Beschaffenheit ableitbare Dauer. Die Kündigung stammt von einer der beiden Parteien und betrifft denselben Vertrag."
+          ]
+        },
+        {
+          "id": "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Arbeitsverträge, die auf bestimmte Zeit abgeschlossen werden, gilt das Teilzeit- und Befristungsgesetz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.Review.employment",
+            "GermanLegalLean.BGB.ServiceContractDuration.Duration.fixedEmploymentRegime",
+            "GermanLegalLean.BGB.ServiceContractDuration.FixedEmploymentExpiry.occurred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.elapsed_period_indefinite_notice_and_special_regimes_are_distinct",
+            "GermanLegalLean.BGB.IndependentServiceDuration.restricted_to_employment_and_independently_verified_effectiveness",
+            "GermanLegalLean.BGB.IndependentServiceDuration.calendar_fixed_employment_cannot_use_a_conflicting_later_legal_end"
+          ],
+          "caseIds": [
+            "service-termination-fixed-employment-special-regime",
+            "service-termination-fixed-employment-mismatched-calendar-end",
+            "service-termination-purpose-employment-later-effective-end",
+            "service-termination-civil-service-no-fixed-employment-law"
+          ],
+          "premises": [
+            "Wirksamkeit und konkrete Voraussetzungen des TzBfG sind belegt. Ein kalendermäßig befristeter Vertrag endet zum vereinbarten Zeitpunkt. Bei Zweckbefristung wird der belegte besondere Endzeitpunkt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.620.4.1.ending-a-consumer-contract-for-digital-services",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Verbrauchervertrag über eine digitale Dienstleistung kann auch nach Maßgabe der §§ 327c, 327m und 327r Absatz 3 und 4 beendet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.DigitalEndingReview.scope",
+            "GermanLegalLean.BGB.ServiceContractDuration.DigitalEndingReview.right",
+            "GermanLegalLean.BGB.ServiceContractDuration.DigitalGround.legalRightAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.digital_service_requires_binding_to_the_actual_consumer_contract",
+            "GermanLegalLean.BGB.IndependentServiceDuration.digital_non_provision_requires_the_same_service_consumer_and_transaction_time",
+            "GermanLegalLean.BGB.IndependentServiceDuration.serious_digital_defect_and_bar_on_triviality_are_imported",
+            "GermanLegalLean.BGB.IndependentServiceDuration.digital_change_uses_later_modification_and_observes_both_statutory_bars"
+          ],
+          "caseIds": [
+            "service-termination-consumer-digital-storage-not-provided",
+            "service-termination-same-digital-file-only-content",
+            "service-termination-digital-file-misaligned"
+          ],
+          "premises": [
+            "Die Auswertung verbindet dieselbe digitale Dienstleistung, den Verbrauchervertrag, den Anwendungszeitpunkt und die betroffene Vertragsreichweite mit der bestehenden Modellierung der Beendigungsgründe."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "621",
+      "xmlDocumentId": "BJNR001950896BJNE063702377",
+      "sha256": "7780007a9a16a26bd07fa63dd08938ec911ebbf34f08c646565dccb3d6c26702",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.621.1.1.next-day-for-daily-remuneration",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn die Vergütung nach Tagen bemessen ist, an jedem Tag für den Ablauf des folgenden Tages",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.daily",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.all_nonemployment_periods_have_effective_and_ineffective_witnesses",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.daily_weekly_and_monthly_access_boundaries"
+          ],
+          "caseIds": [
+            "service-termination-daily-allowed",
+            "service-termination-daily-too-soon"
+          ],
+          "premises": [
+            "Die Vergütung wird nach Tagen bemessen. Der Ablauf des auf den belegten Zugang folgenden Tages ist die erste berücksichtigte Endgrenze."
+          ]
+        },
+        {
+          "id": "bgb.621.1.2.first-working-day-for-the-following-saturday",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "wenn die Vergütung nach Wochen bemessen ist, spätestens am ersten Werktag einer Woche für den Ablauf des folgenden Sonnabends",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.weekly",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.all_nonemployment_periods_have_effective_and_ineffective_witnesses",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.daily_weekly_and_monthly_access_boundaries"
+          ],
+          "caseIds": [
+            "service-termination-weekly-monday-holiday-tuesday",
+            "service-termination-weekly-late",
+            "service-termination-weekly-holiday-unknown"
+          ],
+          "premises": [
+            "Wochenvergütung, der folgende Sonnabend und ein örtlich gültiger Kalender für Werktage sind dem konkreten Vertrag zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.621.1.3.fifteenth-for-the-calendar-month-end",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn die Vergütung nach Monaten bemessen ist, spätestens am 15. eines Monats für den Schluss des Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.monthly",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.all_nonemployment_periods_have_effective_and_ineffective_witnesses",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.daily_weekly_and_monthly_access_boundaries"
+          ],
+          "caseIds": [
+            "service-termination-monthly-fifteenth-allowed",
+            "service-termination-monthly-sixteenth-late"
+          ],
+          "premises": [
+            "Monatsvergütung und bestimmter Zugang werden gegen den 15. und das Ende des Kalendermonats verglichen."
+          ]
+        },
+        {
+          "id": "bgb.621.1.4.six-weeks-for-quarter-end",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "wenn die Vergütung nach Vierteljahren oder längeren Zeitabschnitten bemessen ist, unter Einhaltung einer Kündigungsfrist von sechs Wochen für den Schluss eines Kalendervierteljahrs",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.quarterEnd",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.all_nonemployment_periods_have_effective_and_ineffective_witnesses",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.six_week_quarter_limit_and_distinct_main_occupation"
+          ],
+          "caseIds": [
+            "service-termination-quarter-six-weeks",
+            "service-termination-quarter-one-day-late"
+          ],
+          "premises": [
+            "Bei mindestens vierteljährlicher Vergütung wird der terminbezogene Sechswochenabstand kalendarisch geprüft."
+          ]
+        },
+        {
+          "id": "bgb.621.1.5.termination-for-remuneration-not-based-on-periods",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "wenn die Vergütung nicht nach Zeitabschnitten bemessen ist, jederzeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.independentOfPeriods",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.all_nonemployment_periods_have_effective_and_ineffective_witnesses",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.six_week_quarter_limit_and_distinct_main_occupation"
+          ],
+          "caseIds": [
+            "service-termination-not-periodic-secondary",
+            "service-termination-not-periodic-principal-valid"
+          ],
+          "premises": [
+            "Die Vergütung ist unabhängig von Zeitabschnitten bemessen. Der Dienst beansprucht die Erwerbstätigkeit nachweislich nicht vollständig oder hauptsächlich."
+          ]
+        },
+        {
+          "id": "bgb.621.1.5.two-weeks-if-services-principally-occupy-provider",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "bei einem die Erwerbstätigkeit des Verpflichteten vollständig oder hauptsächlich in Anspruch nehmenden Dienstverhältnis ist jedoch eine Kündigungsfrist von zwei Wochen einzuhalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.twoWeeks",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.NonEmploymentReview.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.all_nonemployment_periods_have_effective_and_ineffective_witnesses",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.six_week_quarter_limit_and_distinct_main_occupation"
+          ],
+          "caseIds": [
+            "service-termination-not-periodic-principal-valid",
+            "service-termination-not-periodic-principal-too-soon",
+            "service-termination-not-periodic-secondary"
+          ],
+          "premises": [
+            "Die Erwerbstätigkeit wird vollständig oder hauptsächlich beansprucht. Die Frist von zwei Wochen wird am belegten Zugangstag berechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "622",
+      "xmlDocumentId": "BJNR001950896BJNE063807360",
+      "sha256": "54a507186433fc001974df2f7849ecaeba739d36c8b28ba4e0cbf7fe9651311f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.622.1.1.four-weeks-to-fifteenth-or-month-end",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Arbeitsverhältnis eines Arbeiters oder eines Angestellten (Arbeitnehmers) kann mit einer Frist von vier Wochen zum Fünfzehnten oder zum Ende eines Kalendermonats gekündigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.usesStatute",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.regular"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.four_week_and_probation_boundaries_are_distinct"
+          ],
+          "caseIds": [
+            "service-termination-employment-regular-date",
+            "service-termination-employment-below-four-weeks",
+            "service-termination-probation-last-day-of-six-months"
+          ],
+          "premises": [
+            "Die gesetzliche Grundfrist gilt für das Arbeitsverhältnis. Eine abweichende Probezeit oder Arbeitgeberfrist ist für den konkreten Zugang nicht einschlägig."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.1.employer-notice-at-2-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zwei Jahre bestanden hat, einen Monat zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately"
+          ],
+          "caseIds": [
+            "service-termination-seniority-2-reached",
+            "service-termination-seniority-2-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.2.employer-notice-at-5-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "fünf Jahre bestanden hat, zwei Monate zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately"
+          ],
+          "caseIds": [
+            "service-termination-seniority-5-reached",
+            "service-termination-seniority-5-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.3.employer-notice-at-8-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "acht Jahre bestanden hat, drei Monate zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.employer_seniority_changes_end_month_at_eighth_anniversary"
+          ],
+          "caseIds": [
+            "service-termination-seniority-8-reached",
+            "service-termination-seniority-8-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.4.employer-notice-at-10-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "zehn Jahre bestanden hat, vier Monate zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately"
+          ],
+          "caseIds": [
+            "service-termination-seniority-10-reached",
+            "service-termination-seniority-10-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.5.employer-notice-at-12-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "zwölf Jahre bestanden hat, fünf Monate zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately"
+          ],
+          "caseIds": [
+            "service-termination-seniority-12-reached",
+            "service-termination-seniority-12-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.6.employer-notice-at-15-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "15 Jahre bestanden hat, sechs Monate zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately"
+          ],
+          "caseIds": [
+            "service-termination-seniority-15-reached",
+            "service-termination-seniority-15-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.2.1.7.employer-notice-at-20-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 7,
+          "excerpt": "20 Jahre bestanden hat, sieben Monate zum Ende eines Kalendermonats",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Seniority.uses",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.contains",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.SeniorityBand.months",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.forSeniority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.every_employer_threshold_is_reached_separately"
+          ],
+          "caseIds": [
+            "service-termination-seniority-20-reached",
+            "service-termination-seniority-20-not-reached"
+          ],
+          "premises": [
+            "Kündigung durch den Arbeitgeber. Vollendete und rechtlich anrechenbare Jahre im Betrieb oder Unternehmen sind für den konkreten Zugangszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.622.3.1.two-weeks-during-at-most-six-months-probation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Während einer vereinbarten Probezeit, längstens für die Dauer von sechs Monaten, kann das Arbeitsverhältnis mit einer Frist von zwei Wochen gekündigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.Probation.active",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.duringProbation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.four_week_and_probation_boundaries_are_distinct",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.probation_has_a_six_month_limit_even_for_a_longer_agreement"
+          ],
+          "caseIds": [
+            "service-termination-probation-last-day-of-six-months",
+            "service-termination-probation-day-after-maximum"
+          ],
+          "premises": [
+            "Probezeitvereinbarung und gesetzlich maßgeblicher Fristbeginn sind belegt. Die Sechsmonatsgrenze ist kalendarisch bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.622.4.1.tariff-derogation-from-statutory-periods",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von den Absätzen 1 bis 3 abweichende Regelungen können durch Tarifvertrag vereinbart werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.TariffReview.differs",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.TariffReview.bindsByTariff",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.TariffReview.timing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.tariff_application_and_adoption_are_separate_grounds",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.normative_tariff_or_valid_agreed_adoption_controls_timing"
+          ],
+          "caseIds": [
+            "service-termination-normative-tariff",
+            "service-termination-tariff-outside-scope"
+          ],
+          "premises": [
+            "Eine konkret bezeichnete abweichende Tarifregel und ihre normative Geltung für denselben Arbeitsvertrag sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.622.4.2.contractual-adoption-for-nonbound-parties",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Geltungsbereich eines solchen Tarifvertrags gelten die abweichenden tarifvertraglichen Bestimmungen zwischen nicht tarifgebundenen Arbeitgebern und Arbeitnehmern, wenn ihre Anwendung zwischen ihnen vereinbart ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.TariffReview.differs",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.TariffReview.adopted",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.AgreedSchedule.permits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.tariff_application_and_adoption_are_separate_grounds",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.normative_tariff_or_valid_agreed_adoption_controls_timing"
+          ],
+          "caseIds": [
+            "service-termination-tariff-adopted-by-unbound-parties",
+            "service-termination-tariff-outside-scope"
+          ],
+          "premises": [
+            "Beide Parteien sind ungebunden, das Verhältnis liegt im Geltungsbereich und die Anwendung gerade dieser Regel wurde vereinbart."
+          ]
+        },
+        {
+          "id": "bgb.622.5.1.shorter-individual-agreement-only-in-enumerated-cases",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einzelvertraglich kann eine kürzere als die in Absatz 1 genannte Kündigungsfrist nur vereinbart werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.scope",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.shorter",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StatutoryNotice.paragraphOneControlsRole",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.AgreedSchedule.permits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.individual_exception_counts_workforce_and_detects_asymmetry",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.small_employer_clause_respects_seniority",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.conflicting_short_clause_leaves_four_week_floor_open"
+          ],
+          "caseIds": [
+            "service-termination-shorter-for-temporary-assistance",
+            "service-termination-quarters-equal-twenty-workers",
+            "service-termination-quarters-above-twenty-workers",
+            "service-termination-worker-asymmetry",
+            "service-termination-small-employer-does-not-shorten-seniority-period",
+            "service-termination-clause-three-weeks-and-file-four-weeks"
+          ],
+          "premises": [
+            "Für die konkret bestimmte kürzere Einzelregel wird eine der beiden Zulassungsalternativen in ihrem gesetzlichen Bereich geprüft. Bei feststehender längerer Arbeitgeberfrist aus Abs. 2 ist die Verkürzung nach Abs. 5 für diesen Kündigungsfall ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.622.5.1.1.temporary-work-without-continuation-past-three-months",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn ein Arbeitnehmer zur vorübergehenden Aushilfe eingestellt ist; dies gilt nicht, wenn das Arbeitsverhältnis über die Zeit von drei Monaten hinaus fortgesetzt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.TemporaryService.qualifies",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.temporaryAllows",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.shorter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.individual_exception_counts_workforce_and_detects_asymmetry",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.temporary_work_and_symmetry_match_the_pinned_conditions"
+          ],
+          "caseIds": [
+            "service-termination-shorter-for-temporary-assistance",
+            "service-termination-temporary-assistance-continued"
+          ],
+          "premises": [
+            "Vorübergehende Aushilfe und tatsächliche Fortsetzung über drei Monate sind separate Rechtsbefunde für dasselbe Arbeitsverhältnis."
+          ]
+        },
+        {
+          "id": "bgb.622.5.1.2.small-employer-with-at-least-four-weeks-notice",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "wenn der Arbeitgeber in der Regel nicht mehr als 20 Arbeitnehmer ausschließlich der zu ihrer Berufsbildung Beschäftigten beschäftigt und die Kündigungsfrist vier Wochen nicht unterschreitet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.EmployerSize.quarters",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.EmployerSize.smallEnough",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.clauseKeepsFourWeeks",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.smallAllows"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.individual_exception_counts_workforce_and_detects_asymmetry",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.weighted_workforce_and_minimum_term_are_independent",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.conflicting_short_clause_leaves_four_week_floor_open"
+          ],
+          "caseIds": [
+            "service-termination-quarters-equal-twenty-workers",
+            "service-termination-quarters-above-twenty-workers",
+            "service-termination-clause-three-weeks-and-file-four-weeks"
+          ],
+          "premises": [
+            "Vollständiger üblicher Personalbestand, Ausschluss der zu ihrer Berufsbildung Beschäftigten und eine rechtlich festgelegte Mindestfrist von vier Wochen sind belegt. Der strukturierte Klauselinhalt wird getrennt vom tatsächlich eingehaltenen Abstand geprüft."
+          ]
+        },
+        {
+          "id": "bgb.622.5.2.part-time-headcount-weights",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei der Feststellung der Zahl der beschäftigten Arbeitnehmer sind teilzeitbeschäftigte Arbeitnehmer mit einer regelmäßigen wöchentlichen Arbeitszeit von nicht mehr als 20 Stunden mit 0,5 und nicht mehr als 30 Stunden mit 0,75 zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.StaffRole.quarters",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.EmployerSize.quarters",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.EmployerSize.report"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.individual_exception_counts_workforce_and_detects_asymmetry",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.weighted_workforce_and_minimum_term_are_independent",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.conflicting_short_clause_leaves_four_week_floor_open"
+          ],
+          "caseIds": [
+            "service-termination-quarters-equal-twenty-workers",
+            "service-termination-quarters-above-twenty-workers"
+          ],
+          "premises": [
+            "Regelmäßige wöchentliche Arbeitszeit wird minutenweise bestimmt. Ein Vollgewicht, Dreiviertelgewicht, Halbgewicht und Ausbildungsstellen sind getrennt bewertet."
+          ]
+        },
+        {
+          "id": "bgb.622.5.3.longer-individual-periods-remain-possible",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die einzelvertragliche Vereinbarung längerer als der in den Absätzen 1 bis 3 genannten Kündigungsfristen bleibt hiervon unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.scope",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.longer",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.AgreedSchedule.permits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.individual_exception_counts_workforce_and_detects_asymmetry"
+          ],
+          "caseIds": [
+            "service-termination-longer-individual-agreement",
+            "service-termination-worker-asymmetry"
+          ],
+          "premises": [
+            "Die längere Einzelvereinbarung und ihr Vergleich mit der im Fall einschlägigen gesetzlichen Frist sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.622.6.1.employee-notice-period-no-longer-than-employer",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Kündigung des Arbeitsverhältnisses durch den Arbeitnehmer darf keine längere Frist vereinbart werden als für die Kündigung durch den Arbeitgeber.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.employeeAsymmetry",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.shorter",
+            "GermanLegalLean.BGB.EmploymentNoticePeriods.IndividualAgreement.longer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.individual_exception_counts_workforce_and_detects_asymmetry",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.temporary_work_and_symmetry_match_the_pinned_conditions"
+          ],
+          "caseIds": [
+            "service-termination-worker-asymmetry",
+            "service-termination-longer-individual-agreement"
+          ],
+          "premises": [
+            "Die für beide Rollen vereinbarten Fristen werden für denselben Sachverhalt rechtlich verglichen. Der Befund wird an derselben Klausel geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "623",
+      "xmlDocumentId": "BJNR001950896BJNE063905377",
+      "sha256": "99540690c3a318e838a26ab134de0eafe159fc4c3677c333ed5cbef517a205ea",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.623.1.writing-of-termination-or-mutual-release",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Beendigung von Arbeitsverhältnissen durch Kündigung oder Auflösungsvertrag bedürfen zu ihrer Wirksamkeit der Schriftform",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.EmploymentFormReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.EmploymentFormReview.writingObserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.writing_cannot_be_substituted_by_qualified_electronic_signature",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.employment_ending_requires_paper_or_applicable_written_substitute"
+          ],
+          "caseIds": [
+            "service-termination-original-signed-termination",
+            "service-termination-bilateral-signed-release",
+            "service-termination-electronic-employment-termination"
+          ],
+          "premises": [
+            "Die Formbefunde werden der einseitigen Kündigung oder dem beiderseitigen Auflösungsvertrag zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.623.1.electronic-form-excluded",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die elektronische Form ist ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceNoticePeriods.EmploymentFormReview.scope",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.EmploymentFormReview.electronicExcluded",
+            "GermanLegalLean.BGB.ServiceNoticePeriods.EmploymentFormReview.writingObserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.writing_cannot_be_substituted_by_qualified_electronic_signature",
+            "GermanLegalLean.BGB.IndependentOrdinaryServiceTermination.employment_ending_requires_paper_or_applicable_written_substitute"
+          ],
+          "caseIds": [
+            "service-termination-original-signed-termination",
+            "service-termination-bilateral-signed-release",
+            "service-termination-electronic-employment-termination"
+          ],
+          "premises": [
+            "Die elektronische Ersetzung der Schriftform nach §§ 126 Abs. 3, 126a ist für die konkret geprüfte Beendigung ausgeschlossen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "624",
+      "xmlDocumentId": "BJNR001950896BJNE064002377",
+      "sha256": "fbb41c80770c498a39cf89231c4a65a6316818bbdba7cfdb5e835e01c27af1b4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.624.1.service-provider-may-terminate-after-five-years",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist das Dienstverhältnis für die Lebenszeit einer Person oder für längere Zeit als fünf Jahre eingegangen, so kann es von dem Verpflichteten nach dem Ablauf von fünf Jahren gekündigt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.LongCommitment.qualifies",
+            "GermanLegalLean.BGB.ServiceContractDuration.FiveYearReview.limit",
+            "GermanLegalLean.BGB.ServiceContractDuration.FiveYearReview.afterFiveYears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.special_long_duration_route_and_actual_continuation",
+            "GermanLegalLean.BGB.IndependentServiceDuration.the_service_provider_and_both_exact_calendar_boundaries_matter",
+            "GermanLegalLean.BGB.IndependentServiceDuration.a_notice_at_or_after_the_contracts_fixed_exclusive_end_cannot_terminate_it"
+          ],
+          "caseIds": [
+            "service-termination-long-service-life-six-months",
+            "service-termination-long-service-six-months-too-short",
+            "service-termination-long-service-notice-after-final-date"
+          ],
+          "premises": [
+            "Lebenszeitbindung oder längere Festdauer, Beginn, rechtliche Kalenderbasis, Rolle des Kündigenden und Zugang nach Ablauf der fünf Jahre sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.624.2.six-months-notice",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigungsfrist beträgt sechs Monate.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.FiveYearReview.afterFiveYears",
+            "GermanLegalLean.BGB.ServiceContractDuration.FiveYearReview.permitsEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.special_long_duration_route_and_actual_continuation",
+            "GermanLegalLean.BGB.IndependentServiceDuration.the_service_provider_and_both_exact_calendar_boundaries_matter",
+            "GermanLegalLean.BGB.IndependentServiceDuration.a_notice_at_or_after_the_contracts_fixed_exclusive_end_cannot_terminate_it"
+          ],
+          "caseIds": [
+            "service-termination-long-service-life-six-months",
+            "service-termination-long-service-six-months-too-short",
+            "service-termination-long-service-notice-after-final-date"
+          ],
+          "premises": [
+            "Sechs Monate werden ab dem Zugang der konkreten Kündigung nach den Kalenderregeln geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "625",
+      "xmlDocumentId": "BJNR001950896BJNE064102377",
+      "sha256": "0641de17226197cb09b457fa07c83892c387099e803cf5a589b7eb99b0228c54",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.625.1.indefinite-continuation-known-to-other-party",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Dienstverhältnis nach dem Ablauf der Dienstzeit von dem Verpflichteten mit Wissen des anderen Teiles fortgesetzt, so gilt es als auf unbestimmte Zeit verlängert, sofern nicht der andere Teil unverzüglich widerspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceContractDuration.ContinuationFacts.scope",
+            "GermanLegalLean.BGB.ServiceContractDuration.ContinuationProtest.applies",
+            "GermanLegalLean.BGB.ServiceContractDuration.ProtestReview.established",
+            "GermanLegalLean.BGB.ServiceContractDuration.ContinuationFacts.indefinitelyContinues"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceTerminationCases.Examples.special_long_duration_route_and_actual_continuation",
+            "GermanLegalLean.BGB.IndependentServiceDuration.continued_service_requires_actual_work_and_knowledge_at_that_work",
+            "GermanLegalLean.BGB.IndependentServiceDuration.only_a_prompt_and_aligned_objection_blocks_continuation"
+          ],
+          "caseIds": [
+            "service-termination-continuation-no-timely-protest",
+            "service-termination-continuation-timely-protest",
+            "service-termination-continuation-protest-history-open"
+          ],
+          "premises": [
+            "Rechtliches Ende, tatsächliche Fortsetzung desselben Dienstes, Kenntnis der anderen Partei und unverzüglicher Widerspruch sind eigenständig geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "§ 126 Abs. 1 bis 4. Anforderungen und Ersetzung der Schriftform.",
+          "usedBy": [
+            "bgb.623.1.writing-of-termination-or-mutual-release",
+            "bgb.623.1.electronic-form-excluded"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "§ 126a. Ausschluss des dort geregelten elektronischen Formersatzes im § 623.",
+          "usedBy": [
+            "bgb.623.1.electronic-form-excluded"
+          ]
+        },
+        {
+          "paragraph": "127a",
+          "xmlDocumentId": "BJNR001950896BJNE011902377",
+          "sha256": "2b245232f83600887acde7270e6d26f7cc2975ac4b145e2e59906406e032948d",
+          "pinpoint": "§ 127a. Formfragen eines gerichtlichen Vergleichs als nachgewiesene Formgrundlage.",
+          "usedBy": [
+            "bgb.623.1.writing-of-termination-or-mutual-release"
+          ]
+        },
+        {
+          "paragraph": "128",
+          "xmlDocumentId": "BJNR001950896BJNE012002377",
+          "sha256": "c25652ffd5c7145a604abc23a91b97f9f9d479a37e400f108c8336e0c5af1801",
+          "pinpoint": "§ 128. Form des beurkundeten Vertrags und Nachweis beider Erklärungen.",
+          "usedBy": [
+            "bgb.623.1.writing-of-termination-or-mutual-release"
+          ]
+        },
+        {
+          "paragraph": "129",
+          "xmlDocumentId": "BJNR001950896BJNE012104129",
+          "sha256": "3e28fcb2c7a1f5d283e2b0be764d1c481a3fed3e67791eacfb83adc4f9b7f0ae",
+          "pinpoint": "§ 129 Abs. 4. Öffentliche Beglaubigung als Rechtsgrundlage der Schriftformprüfung.",
+          "usedBy": [
+            "bgb.623.1.writing-of-termination-or-mutual-release"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1. Zugang gerade dieser Erklärung bei dem bezeichneten Empfänger.",
+          "usedBy": [
+            "bgb.621.1.1.next-day-for-daily-remuneration",
+            "bgb.621.1.2.first-working-day-for-the-following-saturday",
+            "bgb.621.1.3.fifteenth-for-the-calendar-month-end",
+            "bgb.621.1.4.six-weeks-for-quarter-end",
+            "bgb.621.1.5.termination-for-remuneration-not-based-on-periods",
+            "bgb.621.1.5.two-weeks-if-services-principally-occupy-provider",
+            "bgb.622.1.1.four-weeks-to-fifteenth-or-month-end",
+            "bgb.622.2.1.1.employer-notice-at-2-years",
+            "bgb.622.2.1.2.employer-notice-at-5-years",
+            "bgb.622.2.1.3.employer-notice-at-8-years",
+            "bgb.622.2.1.4.employer-notice-at-10-years",
+            "bgb.622.2.1.5.employer-notice-at-12-years",
+            "bgb.622.2.1.6.employer-notice-at-15-years",
+            "bgb.622.2.1.7.employer-notice-at-20-years",
+            "bgb.622.3.1.two-weeks-during-at-most-six-months-probation",
+            "bgb.622.4.1.tariff-derogation-from-statutory-periods",
+            "bgb.622.4.2.contractual-adoption-for-nonbound-parties",
+            "bgb.622.5.1.shorter-individual-agreement-only-in-enumerated-cases",
+            "bgb.622.5.1.1.temporary-work-without-continuation-past-three-months",
+            "bgb.622.5.1.2.small-employer-with-at-least-four-weeks-notice",
+            "bgb.622.5.2.part-time-headcount-weights",
+            "bgb.622.5.3.longer-individual-periods-remain-possible",
+            "bgb.622.6.1.employee-notice-period-no-longer-than-employer",
+            "bgb.624.1.service-provider-may-terminate-after-five-years",
+            "bgb.624.2.six-months-notice",
+            "bgb.625.1.indefinite-continuation-known-to-other-party"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "§ 187 Abs. 1 und 2. Einordnung von Zugang oder kalendarischem Fristbeginn.",
+          "usedBy": [
+            "bgb.621.1.1.next-day-for-daily-remuneration",
+            "bgb.621.1.2.first-working-day-for-the-following-saturday",
+            "bgb.621.1.3.fifteenth-for-the-calendar-month-end",
+            "bgb.621.1.4.six-weeks-for-quarter-end",
+            "bgb.621.1.5.termination-for-remuneration-not-based-on-periods",
+            "bgb.621.1.5.two-weeks-if-services-principally-occupy-provider",
+            "bgb.622.1.1.four-weeks-to-fifteenth-or-month-end",
+            "bgb.622.2.1.1.employer-notice-at-2-years",
+            "bgb.622.2.1.2.employer-notice-at-5-years",
+            "bgb.622.2.1.3.employer-notice-at-8-years",
+            "bgb.622.2.1.4.employer-notice-at-10-years",
+            "bgb.622.2.1.5.employer-notice-at-12-years",
+            "bgb.622.2.1.6.employer-notice-at-15-years",
+            "bgb.622.2.1.7.employer-notice-at-20-years",
+            "bgb.622.3.1.two-weeks-during-at-most-six-months-probation",
+            "bgb.622.4.1.tariff-derogation-from-statutory-periods",
+            "bgb.622.4.2.contractual-adoption-for-nonbound-parties",
+            "bgb.622.5.1.shorter-individual-agreement-only-in-enumerated-cases",
+            "bgb.622.5.1.1.temporary-work-without-continuation-past-three-months",
+            "bgb.622.5.1.2.small-employer-with-at-least-four-weeks-notice",
+            "bgb.622.5.2.part-time-headcount-weights",
+            "bgb.622.5.3.longer-individual-periods-remain-possible",
+            "bgb.622.6.1.employee-notice-period-no-longer-than-employer",
+            "bgb.624.1.service-provider-may-terminate-after-five-years",
+            "bgb.624.2.six-months-notice"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "§ 188 Abs. 1 bis 3. Wochen- und Monatsabstände sowie fehlender Tag im Zielmonat.",
+          "usedBy": [
+            "bgb.621.1.1.next-day-for-daily-remuneration",
+            "bgb.621.1.2.first-working-day-for-the-following-saturday",
+            "bgb.621.1.3.fifteenth-for-the-calendar-month-end",
+            "bgb.621.1.4.six-weeks-for-quarter-end",
+            "bgb.621.1.5.termination-for-remuneration-not-based-on-periods",
+            "bgb.621.1.5.two-weeks-if-services-principally-occupy-provider",
+            "bgb.622.1.1.four-weeks-to-fifteenth-or-month-end",
+            "bgb.622.2.1.1.employer-notice-at-2-years",
+            "bgb.622.2.1.2.employer-notice-at-5-years",
+            "bgb.622.2.1.3.employer-notice-at-8-years",
+            "bgb.622.2.1.4.employer-notice-at-10-years",
+            "bgb.622.2.1.5.employer-notice-at-12-years",
+            "bgb.622.2.1.6.employer-notice-at-15-years",
+            "bgb.622.2.1.7.employer-notice-at-20-years",
+            "bgb.622.3.1.two-weeks-during-at-most-six-months-probation",
+            "bgb.622.4.1.tariff-derogation-from-statutory-periods",
+            "bgb.622.4.2.contractual-adoption-for-nonbound-parties",
+            "bgb.622.5.1.shorter-individual-agreement-only-in-enumerated-cases",
+            "bgb.622.5.1.1.temporary-work-without-continuation-past-three-months",
+            "bgb.622.5.1.2.small-employer-with-at-least-four-weeks-notice",
+            "bgb.622.5.2.part-time-headcount-weights",
+            "bgb.622.5.3.longer-individual-periods-remain-possible",
+            "bgb.622.6.1.employee-notice-period-no-longer-than-employer",
+            "bgb.624.1.service-provider-may-terminate-after-five-years",
+            "bgb.624.2.six-months-notice"
+          ]
+        },
+        {
+          "paragraph": "327c",
+          "xmlDocumentId": "BJNR001950896BJNE283800360",
+          "sha256": "18f89e49944bacadcb9d9d474a14d58883611db3a05ab5cbdb6017abd46d5fee",
+          "pinpoint": "§ 327c Abs. 1 bis 3. Konkrete Vertragsbeendigungsmöglichkeit wegen Nichtbereitstellung.",
+          "usedBy": [
+            "bgb.620.4.1.ending-a-consumer-contract-for-digital-services"
+          ]
+        },
+        {
+          "paragraph": "327m",
+          "xmlDocumentId": "BJNR001950896BJNE284800360",
+          "sha256": "7d9e8f7da8d13f7a816316cf30542b6417def705627e9a9c90f9a702a6800bb6",
+          "pinpoint": "§ 327m. Beendigungsmöglichkeit wegen eines Mangels der bezeichneten Dienstleistung.",
+          "usedBy": [
+            "bgb.620.4.1.ending-a-consumer-contract-for-digital-services"
+          ]
+        },
+        {
+          "paragraph": "327r",
+          "xmlDocumentId": "BJNR001950896BJNE285300360",
+          "sha256": "3da60f46a17c11561250c2a31075e84a25fdd3d99346100bc963d8e4ac55b9f2",
+          "pinpoint": "§ 327r Abs. 3 und 4. Beendigung bei erheblicher Änderung und begrenzte Ausnahmen.",
+          "usedBy": [
+            "bgb.620.4.1.ending-a-consumer-contract-for-digital-services"
+          ]
+        },
+        {
+          "paragraph": "611a",
+          "xmlDocumentId": "BJNR001950896BJNE275600123",
+          "sha256": "f0d30f93ce368357bb1bfc232eebc14eb751670abf5837d0c6a49400985fc69f",
+          "pinpoint": "§ 611a Abs. 1. Rechtlich zugeordnetes Arbeitsverhältnis.",
+          "usedBy": [
+            "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg",
+            "bgb.622.1.1.four-weeks-to-fifteenth-or-month-end",
+            "bgb.622.2.1.1.employer-notice-at-2-years",
+            "bgb.622.2.1.2.employer-notice-at-5-years",
+            "bgb.622.2.1.3.employer-notice-at-8-years",
+            "bgb.622.2.1.4.employer-notice-at-10-years",
+            "bgb.622.2.1.5.employer-notice-at-12-years",
+            "bgb.622.2.1.6.employer-notice-at-15-years",
+            "bgb.622.2.1.7.employer-notice-at-20-years",
+            "bgb.622.3.1.two-weeks-during-at-most-six-months-probation",
+            "bgb.622.4.1.tariff-derogation-from-statutory-periods",
+            "bgb.622.4.2.contractual-adoption-for-nonbound-parties",
+            "bgb.622.5.1.shorter-individual-agreement-only-in-enumerated-cases",
+            "bgb.622.5.1.1.temporary-work-without-continuation-past-three-months",
+            "bgb.622.5.1.2.small-employer-with-at-least-four-weeks-notice",
+            "bgb.622.5.2.part-time-headcount-weights",
+            "bgb.622.5.3.longer-individual-periods-remain-possible",
+            "bgb.622.6.1.employee-notice-period-no-longer-than-employer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tzbfg-gii-xml-20260506-175609",
+      "statute": "Teilzeit- und Befristungsgesetz (TzBfG)",
+      "path": "sources/originals/tzbfg-gii-xml-20260506-175609/tzbfg.zip",
+      "url": "https://www.gesetze-im-internet.de/tzbfg/xml.zip",
+      "retrievedAt": "2026-12-10T00:23:10Z",
+      "retrievalEvidence": "Direkter ZIP-Abruf aus Gesetze im Internet, XML Mitglied und ausgewählte Paragraphen gelesen und gehasht.",
+      "sha256": "b75b56b35f34cc3e19d7b06f2f845e0670623ec4a21e9c488c398058e64e0fa6",
+      "xmlSha256": "3bea4321d31330fba7a0dea7ee4d70c85c7ce8b70d881c22fa0def8461b35800",
+      "xmlMember": "BJNR196610000.xml",
+      "documentId": "BJNR196610000",
+      "providerBuildDate": "20260506175609",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 7 G v. 20.7.2022 I 1174"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zeitliche Anwendbarkeit des TzBfG und konkretes Ende aus dem zum Arbeitsverhältnis belegten gesetzlichen Regime sind Fallprämissen.",
+      "promulgationEvidence": "Der archivierte Abruf ist die nichtamtliche konsolidierte Fassung. Die individuelle Verkündungsgeschichte der TzBfG-Anschlussregeln wurde in diesem BGB-Paket nicht vollständig erschlossen.",
+      "sections": [
+        {
+          "paragraph": "3",
+          "xmlDocumentId": "BJNR196610000BJNE000700305",
+          "sha256": "0ed2a3199a43692e9f78fad2a168d086a38901b87357506b0df146be2946d3ce",
+          "pinpoint": "§ 3 Abs. 1. Kalendermäßige Befristung und Zweckbefristung.",
+          "usedBy": [
+            "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg"
+          ]
+        },
+        {
+          "paragraph": "14",
+          "xmlDocumentId": "BJNR196610000BJNE001804140",
+          "sha256": "caf9051ca00d3ac893001adf69a8b27ad67a2b0347622163618efae16f3e7119",
+          "pinpoint": "§ 14. Materielle und formelle Anforderungen an die Befristung.",
+          "usedBy": [
+            "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg"
+          ]
+        },
+        {
+          "paragraph": "15",
+          "xmlDocumentId": "BJNR196610000BJNE001901126",
+          "sha256": "90dc2c9f5b89060b4d9d323302b03b4ac2fddd79ba042024cfc86cfd5ede951b",
+          "pinpoint": "§ 15 Abs. 1 und 2. Ablauf der vereinbarten Zeit und besondere Voraussetzungen für das Ende einer Zweckbefristung.",
+          "usedBy": [
+            "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg"
+          ]
+        },
+        {
+          "paragraph": "16",
+          "xmlDocumentId": "BJNR196610000BJNE002001126",
+          "sha256": "6fc91faf50e159f79cc4b1ddfa3dd52807d001723d5a0889387b8f2e3934a8a3",
+          "pinpoint": "§ 16. Folgen einer rechtsunwirksamen Befristung.",
+          "usedBy": [
+            "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg"
+          ]
+        },
+        {
+          "paragraph": "17",
+          "xmlDocumentId": "BJNR196610000BJNE002100305",
+          "sha256": "09345eb48a94a32305917b7a62186c0508d71f02f245e760ad755e3e52cc5c98",
+          "pinpoint": "§ 17. Fallbezogene prozessuale Geltendmachung der Unwirksamkeit.",
+          "usedBy": [
+            "bgb.620.3.1.fixed-term-employment-subject-to-tzbfg"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentServiceDuration",
+    "GermanLegalLean.Verification.IndependentOrdinaryServiceTermination"
+  ]
+}

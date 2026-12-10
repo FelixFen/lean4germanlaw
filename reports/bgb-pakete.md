@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1655 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6562 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1639 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1624 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1667 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6621 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1651 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1636 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3043 Beweisterme und 11672 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13614 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3084 Beweisterme und 11776 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13708 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 487 | 402 |
+| 2 · Recht der Schuldverhältnisse | 889 | 493 | 396 |
 | 3 · Sachenrecht | 434 | 425 | 9 |
-| 4 · Familienrecht | 477 | 215 | 262 |
+| 4 · Familienrecht | 477 | 221 | 256 |
 | 5 · Erbrecht | 436 | 280 | 156 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -9564,6 +9564,47 @@ Lean prüfte 3043 Beweisterme und 11672 Regelbezeichner. Der Bericht bestätigt 
 | `fconv-valid-alternative-pricing` | Dieselbe Umstellung fällt unter eine wirksam vereinbarte Kursregel. Der danach ermittelte konkrete Wechselkurs ist bezeugt. | Der Darlehensnehmer kann die Umwandlung von CHF in EUR verlangen. · Der Gegenwert der unverändert verglichenen Restschuld liegt um mehr als 20 Prozent höher. · Für genau diese Umstellung greift die nachgewiesene andere Kursregel des Vertrags. | 4 | 0 |
 | `fconv-wrong-application-pricing` | Die vorgelegte Kursvereinbarung ist einem anderen Antrag zugeordnet. Für den Ausgangsfall bleibt eine wirksame Abweichung mit unvollständiger Akte offen. | Der Darlehensnehmer kann die Umwandlung von CHF in EUR verlangen. · Der Gegenwert der unverändert verglichenen Restschuld liegt um mehr als 20 Prozent höher. | 2 | 3 |
 
+## Folgen und Heilung unwirksamer Minderjährigenehen (§ 1305 BGB)
+
+[Quellenzuordnung](../sources/packages/foreign-minor-marriages.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ForeignMinorMarriages.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1305 | 17 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Anwendung der zeitlich zuständigen BGB- und EGBGB-Fassungen wird fallbezogen festgestellt. Die bestätigte Wahl eines Unwirksamkeitsgrunds setzt die Beurteilung von Art. 229 § 44 EGBGB voraus. Für Art. 13 Abs. 3 Nr. 1 kann die § 44 Abs. 4-Prüfung für beide Personen auch gesondert eingegeben werden. Der Zeitraum des Unterhalts wird nach dem gesetzlich angeordneten Regime ausgewiesen. Anspruchshöhe, Bedarf, Leistungsfähigkeit und konkrete Rangverteilung sind eigenständig zu prüfen.
+- Dreijahresablauf, früheste Wirksamkeit einer gerichtlichen Feststellung und Zuordnung zu einer Ehe verlangen geeignete Nachweise. Die angesetzte Fassung scheidet spätere Lebensgemeinschafts- und Trennungsfälle aus, wenn die gerichtliche Feststellung bereits wirksam war.
+- Geplante Ehe, tatsächliche wirksame Eheschließung, Rückwirkung für Ehefolgen und kindbezogene Vaterschaft sind jeweils an ihre rechtlichen Voraussetzungen gebunden. Die Rückwirkungsprüfung setzt eine bereits bei erneuter Eheschließung beachtliche gerichtliche Feststellung voraus. Gleich markierte Vorgänge ohne belegte Reihenfolge bleiben offen. Die Überleitung nach Art. 229 § 68 EGBGB setzt eine tatsächlich nach § 1305 Absatz 2 geheilte Ehe voraus und beschränkt die Prüfung genau auf die benannten Altgeschäfte nach §§ 1365 und 1369.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Volljährigkeit mit Vollendung des achtzehnten Lebensjahres.), § 1303 (Satz 2. Unwirksamkeit der Ehe bei Unterschreitung des Mindestalters. Satz 1. Volljährigkeit bei der Inlandseheschließung.), § 1309 (Ehefähigkeitszeugnis und allgemeine Befreiungsregelung.), § 1310 (Form der Eheschließung.), § 1311 (Erklärungen bei der Eheschließung.), § 1360 (Unterhalt während der ehelichen Lebensgemeinschaft.), § 1360a (Umfang des Familienunterhalts.), § 1360b (Zuvielleistung.), § 1365 (Verfügung über Vermögen im Ganzen. Bereich der Überleitungsvorschrift des Art. 229 § 68 EGBGB.), § 1369 (Verfügungen über Haushaltsgegenstände. Bereich der Überleitungsvorschrift des Art. 229 § 68 EGBGB.), § 1361 (Unterhalt bei Getrenntleben.), § 1584 (Rangverhältnisse mehrerer Unterhaltsverpflichteter.), § 1586 (Wiederverheiratung, Begründung einer Lebenspartnerschaft oder Tod des Berechtigten.), § 1586a (Wiederaufleben des Unterhaltsanspruchs.), § 1586b (Fortbestand der Pflicht beim Tod des Verpflichteten einschließlich der Haftungsgrenze.), § 1592 (Nummer 1. Vaterschaft kraft Ehe mit der Mutter zur Geburtszeit.), § 1594 (Rechtswirkungen und Voraussetzungen der Anerkennung.), § 1608 (Haftung des Ehegatten oder Lebenspartners.), § 1609 (Rangfolge mehrerer Unterhaltsberechtigter.), § 1615 (Erlöschen durch Tod. Für § 1305 Absatz 1 Satz 3 ausdrücklich verdrängt.), § 1569 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1570 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1571 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1572 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1573 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1574 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1575 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1576 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1577 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1578 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1578a (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1578b (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1579 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1580 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1581 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1582 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1583 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1585 (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1585a (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1585b (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.), § 1585c (Gesetzlich bestimmter Verweisungsbereich für nachehelichen Unterhalt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 13 Abs. 3 Nr. 1 EGBGB, Art. 229 § 44 Abs. 1 und 4 EGBGB, Art. 229 § 68 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FMM-COHABITATION` | Die allein ursprünglich unter sechzehnjährige Person lebt weiter in eheähnlicher Gemeinschaft. | Die §§ 1360 bis 1360b über Familienunterhalt sind entsprechend anzuwenden. · Die Haftungsrangfolgen der §§ 1608 und 1609 gelten entsprechend. | 4 | 0 |
+| `FMM-SEPARATION-BEFORE-THREE-YEARS` | Die ununterbrochene Trennung hat die kalendermäßige Dreijahresgrenze noch nicht erreicht. | Die §§ 1361 und 1586 über Trennungsunterhalt und seine Beendigung sind entsprechend anzuwenden. · Die Haftungsrangfolgen der §§ 1608 und 1609 gelten entsprechend. · Der Zeitpunkt der Trennung entspricht dem Eintritt der Rechtshängigkeit des Scheidungsantrags. | 5 | 0 |
+| `FMM-THREE-YEAR-BOUNDARY` | Die Dreijahresgrenze ist am geprüften Zeitpunkt erreicht. | Die §§ 1569 bis 1583 sowie 1585 bis 1586b über nachehelichen Unterhalt sind entsprechend anzuwenden. · Die Haftungsrangfolge des § 1584 gilt entsprechend. · Der Zeitpunkt der Trennung entspricht dem Eintritt der Rechtshängigkeit des Scheidungsantrags. · Der Ablauf des Dreijahreszeitraums ist das früheste hier einschlägige Ereignis, das für den Unterhalt der Scheidung gleichsteht. | 4 | 0 |
+| `FMM-JUDICIAL-DETERMINATION` | Die Unwirksamkeit ist schon vor Abschluss des Dreijahreszeitraums festgestellt. | Die §§ 1569 bis 1583 sowie 1585 bis 1586b über nachehelichen Unterhalt sind entsprechend anzuwenden. · Die Haftungsrangfolge des § 1584 gilt entsprechend. · Der Zeitpunkt der Trennung entspricht dem Eintritt der Rechtshängigkeit des Scheidungsantrags. · Die gerichtliche Feststellung ist das früheste hier einschlägige Ereignis, das für den Unterhalt der Scheidung gleichsteht. | 5 | 0 |
+| `FMM-EARLIER-DIVORCE-EQUIVALENT` | Die gerichtliche Feststellung war vor dem inzwischen ebenfalls belegten Dreijahresablauf wirksam. | Der Zeitpunkt der Trennung entspricht dem Eintritt der Rechtshängigkeit des Scheidungsantrags. · Die gerichtliche Feststellung ist das früheste hier einschlägige Ereignis, das für den Unterhalt der Scheidung gleichsteht. | 1 | 0 |
+| `FMM-DEATH-WHILE-DUTY-EXISTS` | Der andere Beteiligte stirbt bei fortbestehender Unterhaltspflicht aus einer Lebensgemeinschaft oder kurzer Trennung. | Für den Tod des Unterhaltspflichtigen gilt § 1586b. § 1615 findet auf diesen Fall keine Anwendung. | 0 | 0 |
+| `FMM-BOTH-UNDER-SIXTEEN` | Beide Beteiligten waren ursprünglich unter sechzehn und sind bei der erneuten Eheschließung volljährig. | Bei zwei ursprünglich unter sechzehnjährigen Personen greift die Unterhaltsanalogie des § 1305 Absatz 1 Satz 1 nicht. · Die Ehe wurde durch die wirksame erneute Eheschließung im Inland geheilt. · Für die Rechtsfolgen der Ehe ist vorbehaltlich besonderer Grenzen der Tag der ersten, unwirksamen Eheschließung maßgeblich. | 7 | 0 |
+| `FMM-PROSPECTIVE-RENEWAL` | Die Voraussetzungen der geplanten Inlandseheschließung sind geprüft. Die erneute Eheschließung steht zeitlich noch aus. | Für die so vorbereitete erneute Eheschließung sind die Beteiligten vom Ehefähigkeitszeugnis befreit. | 4 | 0 |
+| `FMM-RETROACTIVE-RENEWAL` | Die erneute Eheschließung ist wirksam. Beide Ausschlusstatbestände der Rückwirkung sind überprüft. | Die Ehe wurde durch die wirksame erneute Eheschließung im Inland geheilt. · Für die Rechtsfolgen der Ehe ist vorbehaltlich besonderer Grenzen der Tag der ersten, unwirksamen Eheschließung maßgeblich. · Die Vaterschaft folgt für dieses Kind aus § 1592 Nr. 1 aufgrund der rückwirkend geheilten Ehe. | 4 | 0 |
+| `FMM-INTERIM-MARRIAGE` | Einer der Beteiligten ging zwischen den Eheschließungen eine mittlerweile beendete Ehe mit einer dritten Person ein. | Die Ehe wurde durch die wirksame erneute Eheschließung im Inland geheilt. · Die zwischenzeitliche Eheschließung mit einer dritten Person schließt die Rückwirkung auch bei späterer Auflösung aus. | 2 | 0 |
+| `FMM-INTERIM-MARRIAGE-SAME-TIME` | Die Eheschließung mit einer dritten Person und die ursprüngliche Ehe tragen im Befund dieselbe Zeitmarke. | Die Ehe wurde durch die wirksame erneute Eheschließung im Inland geheilt. | 1 | 2 |
+| `FMM-PROTECTED-PRE-REFORM-TRANSACTION` | Vor dem 1. Juli 2024 ging ein damals nicht wirksam Verheirateter eine Verpflichtung zur Verfügung über Haushaltsgegenstände ein. | Art. 229 § 68 EGBGB schließt nach der Heilung die Anwendung der §§ 1365 und 1369 auf dieses Altgeschäft aus. | 0 | 0 |
+| `FMM-ON-REFORM-DATE` | Die gleichartige Verpflichtung erfolgte am 1. Juli 2024. | — | 1 | 0 |
+| `FMM-TRANSITION-EXCLUDES-INVALIDITY` | Die nach ausländischem Recht wirksame Ehe wurde ohne gewöhnlichen Aufenthalt in Deutschland bis zur Volljährigkeit geführt. | — | 7 | 0 |
+| `FMM-NO-RETROACTIVITY-AFTER-DETERMINATION` | Die gerichtliche Feststellung der Unwirksamkeit lag schon vor der wirksamen erneuten Eheschließung. | Die Ehe wurde durch die wirksame erneute Eheschließung im Inland geheilt. · Die gerichtliche Feststellung der Unwirksamkeit schließt die Rückwirkung aus. | 2 | 0 |
+| `FMM-FINAL-DETERMINATION-OR-ADOPTION` | Für dasselbe Kind liegt vor der erneuten Eheschließung eine rechtskräftige gerichtliche Statusentscheidung vor. | Für dieses Kind schließt die bereits rechtskräftige Vaterschafts- oder Annahmeentscheidung die Vaterschaft aufgrund rückwirkender Heilung aus. | 2 | 0 |
+| `FMM-RECOGNITION-OF-PATERNITY` | Die Vaterschaftsanerkennung für das bezeichnete Kind wurde bereits vor der erneuten Eheschließung wirksam. | Für dieses Kind schließt die bereits wirksame Vaterschaftsanerkennung die Vaterschaft aufgrund rückwirkender Heilung aus. | 2 | 0 |
+| `FMM-FURTHER-INVALIDITY` | Ein zusätzlicher eigener Unwirksamkeitsgrund betrifft dieselbe Ehe. | Der zusätzliche Unwirksamkeitsgrund schließt die Anwendung von § 1305 Absätzen 1 bis 3 aus. | 10 | 0 |
+| `FMM-UNVERIFIED-SEPARATION-BOUNDARY` | Die Trennung ist nachgewiesen. Das Ende des Dreijahreszeitraums ist rechtlich noch nicht festgestellt. | — | 2 | 4 |
+
 ## Gesetzliche und vereinbarte Form nach §§ 125–129 BGB
 
 [Quellenzuordnung](../sources/packages/form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Form.lean)
@@ -14647,6 +14688,46 @@ Lean prüfte 3043 Beweisterme und 11672 Regelbezeichner. Der Bericht bestätigt 
 | `BAU-555B-FREMDUMSTAND` | Die bauliche Veränderung beruht auf einer nicht zu vertretenden Auflage. Eine gleichzeitige Erhaltungsbeurteilung schließt Erhaltung aus. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Modernisierung beruht auf einem vom Vermieter nicht zu vertretenden Umstand. Erhaltung ist ausgeschlossen. | 8 | 0 |
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
+
+## Ehemündigkeit, Geschäftsunfähigkeit und Ehehindernisse (§§ 1303–1304 und 1306–1308 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-impediments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageImpediments.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1303 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1304 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1306 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1307 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1308 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die einzelnen Ehehindernisse werden zum rechtlich bestimmten Eheschließungszeitpunkt ausgewertet. Eheform, Heilung, Übergangsrecht und weitere Aufhebungsfolgen verlangen jeweils einen eigenen Befund.
+- Verwandtschaft wird aus zugeordneten Abstammungswegen geprüft. Beim Erlöschen durch Adoption wird das frühere Abstammungsverhältnis wiedergegeben. Die nur durch Annahme als Kind begründete Verwandtschaft und ihre mögliche Auflösung werden nach § 1308 eigenständig geprüft.
+- § 1308 Absatz 2 prüft die Befreiungsbefugnis des Familiengerichts und die gesetzliche Sollversagung für den konkret bezeichneten Antrag. Eine rechtlich begründete Abweichung von der Sollversagung ist in diesem Fall als eigene Tatsachen- und Rechtsprämisse erfasst.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Volljährigkeit mit Vollendung des achtzehnten Lebensjahres.), § 104 (Geschäftsunfähigkeit. Anders zu beurteilende Fälle vorübergehender Beeinträchtigung bleiben eigenständig.), § 1313 (Gerichtliche Aufhebung einer Ehe als eigener Rechtsvorgang.), § 1314 (Absatz 1. Gesonderte gesetzliche Aufhebungsgründe, bei § 1303 für Minderjährige ab sechzehn.), § 1589 (Verwandtschaft in gerader Linie und aufgrund gemeinsamen Elternteils in der Seitenlinie.), § 1754 (Kindesstellung durch die Annahme als Kind.), § 1755 (Erlöschen vorheriger Verwandtschaft bei den gesetzlich bestimmten Annahmen.), § 1764 (Wirksamkeit der Aufhebung des Annahmeverhältnisses und Folgen für die Verwandtschaft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 44 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MI-BELOW-SIXTEEN` | Bei der geplanten Eheschließung hat Mara das sechzehnte Lebensjahr noch nicht vollendet. | Die Ehe darf wegen des festgestellten minderjährigen Alters nicht eingegangen werden. · Mit der Person unter sechzehn Jahren kann zu diesem Zeitpunkt keine wirksame Ehe eingegangen werden. | 0 | 0 |
+| `MI-SIXTEEN-BUT-STILL-MINOR` | Bei der geplanten Eheschließung hat Mara das sechzehnte Lebensjahr bereits vollendet und ist minderjährig. | Die Ehe darf wegen des festgestellten minderjährigen Alters nicht eingegangen werden. | 1 | 0 |
+| `MI-AGE-AT-DIFFERENT-TIME` | Das belegte Alter von achtzehn Jahren betrifft erst einen späteren Prüfzeitpunkt. | — | 0 | 2 |
+| `MI-LASTING-INCAPACITY` | Bei der Eheschließung schließt eine nicht ihrer Natur nach vorübergehende krankhafte Störung die freie Willensbestimmung aus. | Die festgestellte Geschäftsunfähigkeit hindert diese Person an der Eingehung der Ehe. | 0 | 0 |
+| `MI-TEMPORARY-STATE` | Die konkrete Störung ist ihrer Natur nach vorübergehend. Der Befund prüft § 1304. | — | 1 | 0 |
+| `MI-EXISTING-MARRIAGE-AND-LIFE-PARTNERSHIP` | Je ein eigenständig geprüfter Fall einer noch bestehenden Ehe oder Lebenspartnerschaft mit einer dritten Person. | Die noch bestehende Ehe oder Lebenspartnerschaft mit der dritten Person hindert die neue Eheschließung. | 0 | 0 |
+| `MI-DISSOLVED-PRIOR-UNION` | Die frühere Ehe mit der dritten Person ist bereits wirksam beendet. | — | 1 | 0 |
+| `MI-LINEAL-GRANDPARENT` | Die beiden Beteiligten sind nach überprüfter Abstammung in gerader Linie verwandt. | Das Eheschließungsverbot erfasst Verwandte in gerader Linie sowie Voll- und Halbgeschwister. | 1 | 0 |
+| `MI-HALF-SIBLINGS-AFTER-ADOPTION` | Die rechtliche Verwandtschaft der Halbgeschwister ist infolge einer Annahme als Kind erloschen. | Das Eheschließungsverbot erfasst Verwandte in gerader Linie sowie Voll- und Halbgeschwister. · Das Ehehindernis bleibt trotz des durch Annahme als Kind erloschenen Verwandtschaftsverhältnisses bestehen. | 0 | 0 |
+| `MI-ADOPTIVE-SIBLINGS` | Die Geschwisterstellung beruht auf der fortbestehenden Annahme als Kind. Der Befreiungsantrag ist gestellt. | Wegen der durch Annahme als Kind begründeten Verwandtschaft soll die Ehe grundsätzlich unterbleiben. · Das Familiengericht kann im geprüften Fall die Befreiung für die seitlich verwandten künftigen Ehegatten erteilen. | 2 | 0 |
+| `MI-ADOPTION-DISSOLVED` | Das für die Verwandtschaft maßgebliche Annahmeverhältnis ist vor der Eheschließung wirksam aufgelöst. | Das Annahmeverhältnis ist bereits aufgelöst. Das hieraus abgeleitete Ehehindernis entfällt. | 1 | 0 |
+| `MI-UNCONFIRMED-DISSOLUTION` | Der angegebene Zeitpunkt einer möglichen späteren Auflösung ist nicht durch eine wirksame Entscheidung belegt. | — | 0 | 2 |
+| `MI-WAIVER-FOR-LINEAL-ADOPTIVE-KIN` | Die adoptive Verwandtschaft besteht in gerader Linie. | — | 2 | 0 |
+| `MI-IMPORTANT-REASONS-AGAINST-WAIVER` | Bei einem Befreiungsantrag für die adoptive Seitenlinie stehen der Eheschließung wichtige Gründe entgegen. | Aufgrund der wichtigen Gründe soll das Familiengericht die Befreiung versagen. | 1 | 0 |
 
 ## Pflegschaft für Minderjährige nach §§ 1809–1813 BGB
 
@@ -21206,6 +21287,98 @@ Lean prüfte 3043 Beweisterme und 11672 Regelbezeichner. Der Bericht bestätigt 
 | `service-remuneration-voluntary-policy-does-not-reduce-pay` | Es gibt eine freiwillige Police. Nach vollständiger Prüfung bestehen keine berücksichtigungsfähigen Versicherungsansprüche. | Bei der eingeordneten vorübergehenden persönlichen Verhinderung geht der Vergütungsanspruch dem Grund nach nicht verloren. · Nach Anrechnung bleiben 120000 Cent Vergütung. | 1 | 0 |
 | `service-remuneration-prevention-caused-by-own-fault` | Die vorübergehende persönliche Verhinderung ist durch eigenes Verschulden verursacht. | — | 3 | 0 |
 | `service-remuneration-legal-significance-of-duration-open` | Der Zeitraum ist dokumentiert. Die rechtliche Erheblichkeit seiner Dauer ist noch offen. | — | 0 | 3 |
+
+## Dauer, Kündigung, Form und Fortsetzung des Dienstverhältnisses (§§ 620–625 BGB)
+
+[Quellenzuordnung](../sources/packages/service-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceTerminationCases.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 620 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 621 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 622 | 17 | 0 | 0 | als vollständig ausgewiesen |
+| § 623 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 624 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 625 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell behandelt den wirksamen Dienstvertrag und eine konkrete Kündigung oder Beendigungsfrage. Andere Kündigungsschutzregeln sowie bei einer Erklärung maßgebliche anderweitige Unwirksamkeitsgründe bleiben in eigenen Prüfungen.
+- § 620 trennt Dienstvertrag, befristeten Arbeitsvertrag und Verbrauchervertrag über einen digitalen Dienst. Die Anwendung des TzBfG und der Beendigungserfolg nach seinem Spezialrecht bleiben fallbezogene Feststellungen.
+- Der Tag des Zugangs wird an die konkrete Abgabe und die Zugangsakte gebunden. Widersprüchliche Zeitangaben lassen die damit verbundenen Fristen offen.
+- §§ 621 und 622 rechnen Mindestabstände mit §§ 187–188. Das Profil verschiebt Kündigungstermine hier nicht nach § 193. Wo § 621 einen Werktag verlangt, werden Feiertage örtlich und für die Woche ausdrücklich belegt.
+- Die anrechenbaren vollendeten Jahre werden am rechtlich erheblichen Zugang festgestellt. Tarifgeltung, kürzere beziehungsweise längere Einzelvereinbarung und asymmetrische Belastung sind zugeordnete Rechtsbefunde. Teilzeitgewichte werden exakt in Viertelstellen berechnet.
+- Für § 624 sind Rechtsnatur, Lebenszeitbezug oder festes Ende und der rechtlich bestimmte Beginn der Dienstzeit Eingaben. Der Ablauf von fünf Jahren und die Sechsmonatsfrist werden auf Kalenderbasis berechnet.
+- § 625 prüft einen beurteilten, für dieselbe Dienstfortsetzung unverzüglichen Widerspruch. Unbekannte oder unvollständig untersuchte Ereignisse ersetzen keine bestätigte Abwesenheit eines Widerspruchs.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126 (§ 126 Abs. 1 bis 4. Anforderungen und Ersetzung der Schriftform.), § 126a (§ 126a. Ausschluss des dort geregelten elektronischen Formersatzes im § 623.), § 127a (§ 127a. Formfragen eines gerichtlichen Vergleichs als nachgewiesene Formgrundlage.), § 128 (§ 128. Form des beurkundeten Vertrags und Nachweis beider Erklärungen.), § 129 (§ 129 Abs. 4. Öffentliche Beglaubigung als Rechtsgrundlage der Schriftformprüfung.), § 130 (§ 130 Abs. 1. Zugang gerade dieser Erklärung bei dem bezeichneten Empfänger.), § 187 (§ 187 Abs. 1 und 2. Einordnung von Zugang oder kalendarischem Fristbeginn.), § 188 (§ 188 Abs. 1 bis 3. Wochen- und Monatsabstände sowie fehlender Tag im Zielmonat.), § 327c (§ 327c Abs. 1 bis 3. Konkrete Vertragsbeendigungsmöglichkeit wegen Nichtbereitstellung.), § 327m (§ 327m. Beendigungsmöglichkeit wegen eines Mangels der bezeichneten Dienstleistung.), § 327r (§ 327r Abs. 3 und 4. Beendigung bei erheblicher Änderung und begrenzte Ausnahmen.), § 611a (§ 611a Abs. 1. Rechtlich zugeordnetes Arbeitsverhältnis.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Teilzeit- und Befristungsgesetz (TzBfG) § 3 (§ 3 Abs. 1. Kalendermäßige Befristung und Zweckbefristung.), § 14 (§ 14. Materielle und formelle Anforderungen an die Befristung.), § 15 (§ 15 Abs. 1 und 2. Ablauf der vereinbarten Zeit und besondere Voraussetzungen für das Ende einer Zweckbefristung.), § 16 (§ 16. Folgen einer rechtsunwirksamen Befristung.), § 17 (§ 17. Fallbezogene prozessuale Geltendmachung der Unwirksamkeit.). [Archiv](../sources/originals/tzbfg-gii-xml-20260506-175609/tzbfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/tzbfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `service-termination-fixed-term-elapsed` | Die beim Dienstvertrag rechtlich vereinbarte Dauer ist überschritten. | Die rechtlich festgelegte Dienstzeit ist abgelaufen. | 0 | 0 |
+| `service-termination-fixed-term-pending` | Die vereinbarte Dauer läuft beim Prüfzeitpunkt fort. | — | 1 | 0 |
+| `service-termination-indefinite-contract` | Eine Dauer ist weder vereinbart noch aus Natur oder Zweck der Dienste bestimmbar. | Bei festgestellter unbestimmter Dauer ist eine Kündigung nach Maßgabe der §§ 621–623 zu prüfen. | 0 | 0 |
+| `service-termination-fixed-contract-ordinary-route-blocked` | Die Zeitdauer steht fest. | — | 1 | 0 |
+| `service-termination-fixed-employment-special-regime` | Der Arbeitsvertrag ist wirksam kalendermäßig befristet. Die ermittelte Zeitgrenze stimmt mit der vereinbarten Grenze überein. | Für den befristeten Arbeitsvertrag gilt das Teilzeit- und Befristungsgesetz. · Das durch die spezialgesetzlichen Belege bestimmte Ende ist eingetreten. | 0 | 0 |
+| `service-termination-fixed-employment-mismatched-calendar-end` | Bei unverändert gültiger kalendermäßiger Befristung liegt das behauptete Ende zwei Wochen nach der vereinbarten Zeitgrenze. | Für den befristeten Arbeitsvertrag gilt das Teilzeit- und Befristungsgesetz. | 1 | 0 |
+| `service-termination-purpose-employment-later-effective-end` | Der Zweck ist am Eingangstag erreicht. Nach dem belegten Spezialrecht tritt das Ende erst mit ausreichendem zeitlichem Abstand ein. | Für den befristeten Arbeitsvertrag gilt das Teilzeit- und Befristungsgesetz. · Das durch die spezialgesetzlichen Belege bestimmte Ende ist eingetreten. | 0 | 0 |
+| `service-termination-civil-service-no-fixed-employment-law` | Die befristeten Dienste bilden ein sonstiges Dienstverhältnis. | — | 2 | 0 |
+| `service-termination-consumer-digital-storage-not-provided` | Der bezahlte digitale Speicher wird nicht bereitgestellt. Die Leistungsverweigerung ist belegt. | Bei dem konkreten Verbrauchervertrag ist ein zusätzlicher Weg der Vertragsbeendigung nach den Vorschriften zu digitalen Produkten belegt. | 0 | 0 |
+| `service-termination-same-digital-file-only-content` | Die gleiche Akte betrifft lediglich digitalen Inhalt. | — | 1 | 0 |
+| `service-termination-digital-file-misaligned` | Der Digitaldienstbefund gehört zu einem anderen bezeichneten Dienstvertrag. | — | 0 | 1 |
+| `service-termination-daily-allowed` | Bei Tagesvergütung ist frühestens der Ablauf des Folgetags möglich. | Die bei Tagesvergütung relevante Grenze nach Zugang ist erreicht. | 5 | 0 |
+| `service-termination-daily-too-soon` | Der gewünschte Endtermin fällt noch auf den Zugangstag. | — | 6 | 0 |
+| `service-termination-weekly-monday-holiday-tuesday` | In der synthetischen örtlichen Kalenderakte ist der Montag Feiertag. Die Kündigung geht Dienstag zu. | Zugang lag spätestens am ersten Werktag der Woche für den einschlägigen Sonnabend. | 5 | 0 |
+| `service-termination-weekly-late` | Die Kündigung in derselben Kalenderwoche geht erst am Mittwoch zu. | — | 6 | 0 |
+| `service-termination-weekly-holiday-unknown` | Der örtlich einschlägige Werktagskalender ist unbekannt. | — | 5 | 1 |
+| `service-termination-monthly-fifteenth-allowed` | Die Kündigung zum Ende März geht am 15. März zu. | Die Kündigung ist spätestens am 15. für den Schluss des Kalendermonats zugegangen. | 5 | 0 |
+| `service-termination-monthly-sixteenth-late` | Die Kündigung zum Ende März geht am 16. März zu. | — | 6 | 0 |
+| `service-termination-quarter-six-weeks` | Der 18. Februar und der Quartalsschluss 31. März im Schaltjahr halten den nötigen Abstand. | Die Kündigung wahrt für den Quartalsschluss sechs Wochen. | 5 | 0 |
+| `service-termination-quarter-one-day-late` | Der Zugang am 19. Februar macht die Frist bis zum Quartalsschluss um einen Tag zu kurz. | — | 6 | 0 |
+| `service-termination-not-periodic-secondary` | Die Vergütung ist nicht zeitabschnittsbezogen und die Dienste beanspruchen nicht hauptsächlich die Erwerbstätigkeit. | Bei der geprüften Vergütungsform und einem bestätigten Nebenverhältnis ist der Termin frei. | 5 | 0 |
+| `service-termination-not-periodic-principal-valid` | Die Dienste beanspruchen hauptsächlich die Erwerbstätigkeit. Die Zweiwochenfrist ist gewahrt. | Beim geprüften Hauptdienstverhältnis ist die Zweiwochenfrist gewahrt. | 5 | 0 |
+| `service-termination-not-periodic-principal-too-soon` | Bei dem Hauptdienstverhältnis liegt nur ein Tag zu wenig zwischen Zugang und Ende. | — | 6 | 0 |
+| `service-termination-employment-regular-date` | Vier Wochen und der richtige Endtag sind belegt. | Die Grundfrist von vier Wochen zum 15. oder zum Monatsende ist gewahrt. | 8 | 0 |
+| `service-termination-employment-below-four-weeks` | Der Zugang verkürzt die Regelkündigungsfrist um einen Tag. | — | 9 | 0 |
+| `service-termination-probation-last-day-of-six-months` | Die Probezeit ist für neun Monate vereinbart. Der Zugang liegt noch im sechsten Monat. | Die Zweiwochenfrist innerhalb der rechtlich berücksichtigten Probezeit ist gewahrt. | 8 | 0 |
+| `service-termination-probation-day-after-maximum` | Beim Zugang ist die gesetzliche Sechsmonatsgrenze bereits erreicht. | — | 9 | 0 |
+| `service-termination-normative-tariff` | Diese abweichende Tarifregel gilt kraft Tarifrechts. | Der bezeichnete Tarifvertrag enthält eine abweichende und hier kraft Tarifrechts geltende Regel. · Der Kündigungstermin genügt der als einschlägig nachgewiesenen Tarifregel. | 1 | 0 |
+| `service-termination-tariff-adopted-by-unbound-parties` | Beide ungebundenen Parteien vereinbaren den im Geltungsbereich einschlägigen Tarif. | Die Parteien haben im Geltungsbereich wirksam die bezeichnete Tarifregel vereinbart. · Der Kündigungstermin genügt der als einschlägig nachgewiesenen Tarifregel. | 1 | 0 |
+| `service-termination-tariff-outside-scope` | Die verbindliche Geltung außerhalb des Tarifbereichs ist verneint. | — | 3 | 0 |
+| `service-termination-shorter-for-temporary-assistance` | Eine vorübergehende Aushilfe wird nicht über drei Monate hinaus fortgesetzt. | Die Einzelfallvoraussetzungen der Aushilferegel sind festgestellt. · Die bezeichnete einzelvertragliche Abweichung und der Termin erfüllen die geprüfte Ausnahme. | 3 | 1 |
+| `service-termination-temporary-assistance-continued` | Das Aushilfsarbeitsverhältnis wird über drei Monate hinaus fortgesetzt. | — | 5 | 1 |
+| `service-termination-quarters-equal-twenty-workers` | Die gewichtete übliche Beschäftigtenzahl beträgt genau 20. Der abweichende Termin wahrt vier Wochen. | Der Kleinbetriebsvorbehalt und die Mindestfrist von vier Wochen sind im konkreten Fall belegt. · Die festgestellte übliche Beschäftigtenzahl beträgt 80 Viertelstellen. · Die bezeichnete einzelvertragliche Abweichung und der Termin erfüllen die geprüfte Ausnahme. | 2 | 1 |
+| `service-termination-quarters-above-twenty-workers` | Eine weitere Kraft mit mehr als 20 Wochenstunden führt zu mehr als 20 gewichteten Beschäftigten. | Die festgestellte übliche Beschäftigtenzahl beträgt 83 Viertelstellen. | 5 | 0 |
+| `service-termination-small-employer-does-not-shorten-seniority-period` | Der Betrieb erreicht gewichtet genau zwanzig Beschäftigte. Der Arbeitgeber kündigt bei acht Jahren Betriebszugehörigkeit mit einer kürzeren einzelvertraglichen Frist. | Der Kleinbetriebsvorbehalt und die Mindestfrist von vier Wochen sind im konkreten Fall belegt. · Die festgestellte übliche Beschäftigtenzahl beträgt 80 Viertelstellen. | 3 | 1 |
+| `service-termination-clause-three-weeks-and-file-four-weeks` | Der Vertragsplan nennt drei Wochen. Derselbe Aktenbefund behauptet zugleich vier Wochen als Mindestfrist. | Die festgestellte übliche Beschäftigtenzahl beträgt 80 Viertelstellen. | 2 | 3 |
+| `service-termination-longer-individual-agreement` | Die für beide Seiten vereinbarte längere Frist wird gewahrt. | Die längere vereinbarte Frist ist im geprüften Umfang zulässig und gewahrt. | 2 | 3 |
+| `service-termination-worker-asymmetry` | Die Klausel belastet die kündigende Arbeitnehmerseite mit einer längeren Frist. | Eine für dieselbe Kündigungssituation längere Arbeitnehmerfrist ist nach § 622 Abs. 6 ausgeschlossen. | 2 | 3 |
+| `service-termination-original-signed-termination` | Die einseitige Kündigung liegt handschriftlich unterschrieben vor. | Die Erklärung erfüllt die für diese Beendigung erforderliche Schriftform. · Die elektronische Form ist für diese Beendigung gesetzlich ausgeschlossen. | 0 | 0 |
+| `service-termination-bilateral-signed-release` | Beide Parteien unterschreiben den Aufhebungsvertrag eigenhändig auf derselben Urkunde. | Die Erklärung erfüllt die für diese Beendigung erforderliche Schriftform. · Die elektronische Form ist für diese Beendigung gesetzlich ausgeschlossen. | 0 | 0 |
+| `service-termination-electronic-employment-termination` | Die Kündigung ist allein als qualifiziert elektronisch signierte Erklärung dokumentiert. | Die elektronische Form ist für diese Beendigung gesetzlich ausgeschlossen. | 1 | 0 |
+| `service-termination-long-service-life-six-months` | Ein auf Lebenszeit vereinbartes Dienstverhältnis. Der Dienstverpflichtete kündigt nach Ablauf von fünf Jahren mit sechs Monaten Abstand. | Nach fünf Jahren kann die dienstverpflichtete Person das erfasste langjährige Dienstverhältnis kündigen. · Die besondere Kündigung wahrt die Sechsmonatsfrist zum geprüften Ende. | 0 | 0 |
+| `service-termination-long-service-six-months-too-short` | Die gleiche Kündigung soll einen Tag vor Ablauf der Sechsmonatsfrist enden. | Nach fünf Jahren kann die dienstverpflichtete Person das erfasste langjährige Dienstverhältnis kündigen. | 1 | 0 |
+| `service-termination-long-service-notice-after-final-date` | Die nach mehr als fünf Jahren fest auslaufende Dienstzeit ist bei Zugang schon beendet. | — | 2 | 0 |
+| `service-termination-continuation-no-timely-protest` | Der Dienst wird nach Ablauf mit Wissen der anderen Partei fortgesetzt. Die vollständige Akte weist keinen Widerspruch aus. | Das wissentlich fortgesetzte Dienstverhältnis gilt im geprüften Fall als auf unbestimmte Zeit verlängert. | 0 | 0 |
+| `service-termination-continuation-timely-protest` | Gegen die konkrete Fortsetzung ist wirksam und unverzüglich widersprochen worden. | — | 1 | 0 |
+| `service-termination-continuation-protest-history-open` | Der rechtzeitige Widerspruch bleibt ohne vollständige Akte offen. | — | 0 | 1 |
+| `service-termination-seniority-2-reached` | Der Arbeitgeber kündigt bei genau 2 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 2 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 1 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-2-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 2 Jahren vor. | Die Grundfrist von vier Wochen zum 15. oder zum Monatsende ist gewahrt. | 8 | 0 |
+| `service-termination-seniority-5-reached` | Der Arbeitgeber kündigt bei genau 5 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 5 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 2 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-5-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 5 Jahren vor. | Bei mindestens 2 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 1 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-8-reached` | Der Arbeitgeber kündigt bei genau 8 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 8 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 3 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-8-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 8 Jahren vor. | Bei mindestens 5 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 2 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-10-reached` | Der Arbeitgeber kündigt bei genau 10 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 10 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 4 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-10-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 10 Jahren vor. | Bei mindestens 8 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 3 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-12-reached` | Der Arbeitgeber kündigt bei genau 12 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 12 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 5 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-12-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 12 Jahren vor. | Bei mindestens 10 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 4 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-15-reached` | Der Arbeitgeber kündigt bei genau 15 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 15 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 6 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-15-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 15 Jahren vor. | Bei mindestens 12 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 5 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-20-reached` | Der Arbeitgeber kündigt bei genau 20 anrechenbaren Jahren zu dem hier vorgesehenen Monatsende. | Bei mindestens 20 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 7 Monat(e) zum Monatsende. | 8 | 0 |
+| `service-termination-seniority-20-not-reached` | Beim Arbeitgeberzugang liegt genau ein Jahr weniger als die Schwelle von 20 Jahren vor. | Bei mindestens 15 Beschäftigungsjahren wahrt die Arbeitgeberkündigung in dieser Stufe 6 Monat(e) zum Monatsende. | 8 | 0 |
 
 ## Bestimmung, Rang und Komponenten der Aufrechnung (§ 396 BGB)
 

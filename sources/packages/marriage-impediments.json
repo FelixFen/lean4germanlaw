@@ -1,0 +1,419 @@
+{
+  "schemaVersion": 1,
+  "id": "marriage-impediments",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.MarriageImpediments",
+  "limits": [
+    "Die einzelnen Ehehindernisse werden zum rechtlich bestimmten Eheschließungszeitpunkt ausgewertet. Eheform, Heilung, Übergangsrecht und weitere Aufhebungsfolgen verlangen jeweils einen eigenen Befund.",
+    "Verwandtschaft wird aus zugeordneten Abstammungswegen geprüft. Beim Erlöschen durch Adoption wird das frühere Abstammungsverhältnis wiedergegeben. Die nur durch Annahme als Kind begründete Verwandtschaft und ihre mögliche Auflösung werden nach § 1308 eigenständig geprüft.",
+    "§ 1308 Absatz 2 prüft die Befreiungsbefugnis des Familiengerichts und die gesetzliche Sollversagung für den konkret bezeichneten Antrag. Eine rechtlich begründete Abweichung von der Sollversagung ist in diesem Fall als eigene Tatsachen- und Rechtsprämisse erfasst."
+  ],
+  "sections": [
+    {
+      "paragraph": "1303",
+      "xmlDocumentId": "BJNR001950896BJNE241003123",
+      "sha256": "f94026269de3e051aa8765e9c45dc25d63bc27a82d56a746e89bc5a60ffa5a0c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1303.1.marriage-requires-adulthood",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Ehe darf nicht vor Eintritt der Volljährigkeit eingegangen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.PersonAt.scope",
+            "GermanLegalLean.BGB.MarriageImpediments.PersonAt.useIfInScope",
+            "GermanLegalLean.BGB.MarriageImpediments.maturityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.maturity_distinguishes_under_sixteen_from_minors_who_are_at_least_sixteen"
+          ],
+          "caseIds": [
+            "MI-BELOW-SIXTEEN",
+            "MI-SIXTEEN-BUT-STILL-MINOR",
+            "MI-AGE-AT-DIFFERENT-TIME"
+          ],
+          "premises": [
+            "Das vollendete Alter ist für genau die betroffene Person zum Zeitpunkt der Eheschließung festgestellt. Volljährigkeit tritt nach § 2 mit achtzehn ein."
+          ]
+        },
+        {
+          "id": "bgb.1303.2.ineffective-marriage-before-age-sixteen",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Mit einer Person, die das 16. Lebensjahr nicht vollendet hat, kann eine Ehe nicht wirksam eingegangen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.PersonAt.scope",
+            "GermanLegalLean.BGB.MarriageImpediments.PersonAt.useIfInScope",
+            "GermanLegalLean.BGB.MarriageImpediments.maturityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.maturity_distinguishes_under_sixteen_from_minors_who_are_at_least_sixteen"
+          ],
+          "caseIds": [
+            "MI-BELOW-SIXTEEN",
+            "MI-SIXTEEN-BUT-STILL-MINOR",
+            "MI-AGE-AT-DIFFERENT-TIME"
+          ],
+          "premises": [
+            "Unwirksamkeit dieses Tatbestands setzt das Alter unter sechzehn bei Eheschließung voraus. Für historisch frühere Eheschließungen ist die Geltung der Übergangsvorschrift geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1304",
+      "xmlDocumentId": "BJNR001950896BJNE241102377",
+      "sha256": "9fe1336111744d6dcd393b5b9ab88848ad1936fe09c397c84e6281b31e81b7fd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1304.1.legal-incapacity-prevents-marriage",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer geschäftsunfähig ist, kann eine Ehe nicht eingehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.PersonAt.scope",
+            "GermanLegalLean.BGB.MarriageImpediments.PersonAt.useIfInScope",
+            "GermanLegalLean.BGB.MarriageImpediments.incapacityRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.incapacity_and_an_existing_union_require_the_correct_facts_at_celebration"
+          ],
+          "caseIds": [
+            "MI-LASTING-INCAPACITY",
+            "MI-TEMPORARY-STATE"
+          ],
+          "premises": [
+            "Geschäftsunfähigkeit nach § 104 wird der Person und dem maßgeblichen Zeitpunkt zugeordnet. Die gesonderte Aufhebungsmöglichkeit etwa bei Bewusstlosigkeit wird im Rahmen des § 1314 beurteilt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1306",
+      "xmlDocumentId": "BJNR001950896BJNE241303377",
+      "sha256": "c05b07826723388279e44eef43e023d971754ce0f14bb85ab5c3b3f6625c0722",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1306.1.existing-marriage-or-life-partnership-with-third-person",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Ehe darf nicht geschlossen werden, wenn zwischen einer der Personen, die die Ehe miteinander eingehen wollen, und einer dritten Person eine Ehe oder eine Lebenspartnerschaft besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.PriorUnion.qualifies",
+            "GermanLegalLean.BGB.MarriageImpediments.priorUnionRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.incapacity_and_an_existing_union_require_the_correct_facts_at_celebration"
+          ],
+          "caseIds": [
+            "MI-EXISTING-MARRIAGE-AND-LIFE-PARTNERSHIP",
+            "MI-DISSOLVED-PRIOR-UNION"
+          ],
+          "premises": [
+            "Die bereits bestehende Ehe oder Lebenspartnerschaft verbindet einen Beteiligten der neuen Eheschließung mit einer dritten Person. Ihr Fortbestand ist für den konkreten rechtlichen Stichtag ermittelt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1307",
+      "xmlDocumentId": "BJNR001950896BJNE241402377",
+      "sha256": "b2bcc3f3b44cc44804ab19040ca708c9252e0725703257718d117e3ed535f2e0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1307.1.lineal-and-sibling-marriage-prohibited",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Ehe darf nicht geschlossen werden zwischen Verwandten in gerader Linie sowie zwischen vollbürtigen und halbbürtigen Geschwistern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.KinshipPath.qualifies",
+            "GermanLegalLean.BGB.MarriageImpediments.DescentReview.prohibits",
+            "GermanLegalLean.BGB.MarriageImpediments.descentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.descent_in_a_straight_line_or_through_a_common_parent_persists_as_marriage_impediment"
+          ],
+          "caseIds": [
+            "MI-LINEAL-GRANDPARENT",
+            "MI-HALF-SIBLINGS-AFTER-ADOPTION"
+          ],
+          "premises": [
+            "Belegte Abstammungswege führen in gerader Linie voneinander ab oder für beide Beteiligte unmittelbar zu demselben Elternteil. Die rechtliche Zuordnung vor einem etwaigen Erlöschen bedarf eines eigenen Befunds."
+          ]
+        },
+        {
+          "id": "bgb.1307.2.prohibition-survives-extinction-of-kinship-through-adoption",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch, wenn das Verwandtschaftsverhältnis durch Annahme als Kind erloschen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.DescentReview.extinguished",
+            "GermanLegalLean.BGB.MarriageImpediments.DescentReview.prohibits",
+            "GermanLegalLean.BGB.MarriageImpediments.descentRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.descent_in_a_straight_line_or_through_a_common_parent_persists_as_marriage_impediment"
+          ],
+          "caseIds": [
+            "MI-HALF-SIBLINGS-AFTER-ADOPTION"
+          ],
+          "premises": [
+            "Das in gerader Linie oder unter Geschwistern belegte Abstammungsverhältnis ist rechtlich durch die genau zugeordnete Annahme als Kind erloschen. Das Eheverbot besteht fort."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1308",
+      "xmlDocumentId": "BJNR001950896BJNE241502377",
+      "sha256": "1b03d743f8afb693228e09dfb5731ea4b774a3d971587eda499d51c20a0feec0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1308.1.1.adoptive-kinship-ordinarily-precludes-marriage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Ehe soll nicht geschlossen werden zwischen Personen, deren Verwandtschaft im Sinne des § 1307 durch Annahme als Kind begründet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.AdoptiveReview.scope",
+            "GermanLegalLean.BGB.MarriageImpediments.AdoptiveReview.ordinaryBar",
+            "GermanLegalLean.BGB.MarriageImpediments.adoptiveRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.adoptive_impediment_and_waiver_depend_on_the_kind_and_current_status_of_kinship"
+          ],
+          "caseIds": [
+            "MI-ADOPTIVE-SIBLINGS",
+            "MI-ADOPTION-DISSOLVED"
+          ],
+          "premises": [
+            "Die einschlägige Verwandtschaft wurde durch die konkret bezeichnete Annahme als Kind begründet und das Annahmeverhältnis besteht bei der Eheschließung."
+          ]
+        },
+        {
+          "id": "bgb.1308.1.2.adoptive-marriage-impediment-ends-with-adoption",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn das Annahmeverhältnis aufgelöst worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.AdoptiveReview.ended",
+            "GermanLegalLean.BGB.MarriageImpediments.adoptiveRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.adoptive_impediment_and_waiver_depend_on_the_kind_and_current_status_of_kinship"
+          ],
+          "caseIds": [
+            "MI-ADOPTION-DISSOLVED",
+            "MI-ADOPTIVE-SIBLINGS",
+            "MI-UNCONFIRMED-DISSOLUTION"
+          ],
+          "premises": [
+            "Wirksame gerichtliche Auflösung und ihr Zeitpunkt sind genau dem Verwandtschaft erzeugenden Annahmeverhältnis zugeordnet. Ein belegter späterer Wirkungszeitpunkt lässt das Hindernis beim früheren Stichtag bestehen. Ein nur möglicherweise auflösender Beschluss genügt für diesen Schluss nicht."
+          ]
+        },
+        {
+          "id": "bgb.1308.2.1.family-court-may-exempt-side-line-adoptive-kin",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Familiengericht kann auf Antrag von dieser Vorschrift Befreiung erteilen, wenn zwischen dem Antragsteller und seinem künftigen Ehegatten durch die Annahme als Kind eine Verwandtschaft in der Seitenlinie begründet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.KinshipPath.sideLine",
+            "GermanLegalLean.BGB.MarriageImpediments.WaiverApplication.qualifies",
+            "GermanLegalLean.BGB.MarriageImpediments.waiverRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.adoptive_impediment_and_waiver_depend_on_the_kind_and_current_status_of_kinship"
+          ],
+          "caseIds": [
+            "MI-ADOPTIVE-SIBLINGS",
+            "MI-WAIVER-FOR-LINEAL-ADOPTIVE-KIN",
+            "MI-IMPORTANT-REASONS-AGAINST-WAIVER"
+          ],
+          "premises": [
+            "Das zuständige Familiengericht hat einen wirksamen Antrag. Antragsteller und künftiger Ehegatte sind durch die bezeichnete Annahme als Kind in der Seitenlinie verwandt."
+          ]
+        },
+        {
+          "id": "bgb.1308.2.2.important-reasons-ordinarily-require-refusing-exemption",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Befreiung soll versagt werden, wenn wichtige Gründe der Eingehung der Ehe entgegenstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.MarriageImpediments.WaiverApplication.reasons",
+            "GermanLegalLean.BGB.MarriageImpediments.waiverRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.MarriageImpediments.Examples.adoptive_impediment_and_waiver_depend_on_the_kind_and_current_status_of_kinship"
+          ],
+          "caseIds": [
+            "MI-IMPORTANT-REASONS-AGAINST-WAIVER",
+            "MI-ADOPTIVE-SIBLINGS"
+          ],
+          "premises": [
+            "Wichtiges Hindernis und etwaige rechtlich gerechtfertigte Abweichung von der Sollversagung sind für den konkreten Fall festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 44 Absatz 1 und 2 enthält Vorgaben für Ehen vor dem 22. Juli 2017. Die anwendbare Fassung ist für die Eheschließung eigenständig festgestellt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 44",
+          "citation": "Art. 229 § 44 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242000123",
+          "sha256": "c4958c18c35842084b8b89f05d1182e09c9d0dd7e0c37dc4acdf82fd2a36d923",
+          "excerpt": "für Ehen, die vor dem 22. Juli 2017 geschlossen worden sind, nicht anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.1303.1.marriage-requires-adulthood",
+            "bgb.1303.2.ineffective-marriage-before-age-sixteen"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die Anschlussnormen folgen dem archivierten Stand und werden für den konkreten Stichtag zugeordnet.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR001950896BJNE000202377",
+          "sha256": "6e13f64e7247665e6106655cbaf4b62c2794e28b27308e726e800e6f6d8510fa",
+          "pinpoint": "Volljährigkeit mit Vollendung des achtzehnten Lebensjahres.",
+          "usedBy": [
+            "bgb.1303.1.marriage-requires-adulthood"
+          ]
+        },
+        {
+          "paragraph": "104",
+          "xmlDocumentId": "BJNR001950896BJNE009503377",
+          "sha256": "9e22cbee5ffbe3a1925e20e02502cf131fe9caa9e0a2c8ada94d3ba153c2eb00",
+          "pinpoint": "Geschäftsunfähigkeit. Anders zu beurteilende Fälle vorübergehender Beeinträchtigung bleiben eigenständig.",
+          "usedBy": [
+            "bgb.1304.1.legal-incapacity-prevents-marriage"
+          ]
+        },
+        {
+          "paragraph": "1313",
+          "xmlDocumentId": "BJNR001950896BJNE242003140",
+          "sha256": "7e9b7d631bb0d18ed3cf934dcfcf1fe0f992abbae28fd6d62a14c66673cffb79",
+          "pinpoint": "Gerichtliche Aufhebung einer Ehe als eigener Rechtsvorgang.",
+          "usedBy": [
+            "bgb.1303.1.marriage-requires-adulthood",
+            "bgb.1304.1.legal-incapacity-prevents-marriage",
+            "bgb.1306.1.existing-marriage-or-life-partnership-with-third-person",
+            "bgb.1307.1.lineal-and-sibling-marriage-prohibited"
+          ]
+        },
+        {
+          "paragraph": "1314",
+          "xmlDocumentId": "BJNR001950896BJNE242103123",
+          "sha256": "73fc7d613c2179ae73bc9405e112ca37216f75662de4220c75ba897bf36548bd",
+          "pinpoint": "Absatz 1. Gesonderte gesetzliche Aufhebungsgründe, bei § 1303 für Minderjährige ab sechzehn.",
+          "usedBy": [
+            "bgb.1303.1.marriage-requires-adulthood",
+            "bgb.1304.1.legal-incapacity-prevents-marriage",
+            "bgb.1306.1.existing-marriage-or-life-partnership-with-third-person",
+            "bgb.1307.1.lineal-and-sibling-marriage-prohibited"
+          ]
+        },
+        {
+          "paragraph": "1589",
+          "xmlDocumentId": "BJNR001950896BJNE153702377",
+          "sha256": "13938dac8270daec22a34fc4b6300d2c168907d88f2edca1f3b6fe5751a1d6e6",
+          "pinpoint": "Verwandtschaft in gerader Linie und aufgrund gemeinsamen Elternteils in der Seitenlinie.",
+          "usedBy": [
+            "bgb.1307.1.lineal-and-sibling-marriage-prohibited",
+            "bgb.1308.1.1.adoptive-kinship-ordinarily-precludes-marriage",
+            "bgb.1308.2.1.family-court-may-exempt-side-line-adoptive-kin"
+          ]
+        },
+        {
+          "paragraph": "1754",
+          "xmlDocumentId": "BJNR001950896BJNE171903377",
+          "sha256": "3934ee5638b6551e6f15cc1b5b9d686b1c19219120587d28051a35b150d37d42",
+          "pinpoint": "Kindesstellung durch die Annahme als Kind.",
+          "usedBy": [
+            "bgb.1308.1.1.adoptive-kinship-ordinarily-precludes-marriage"
+          ]
+        },
+        {
+          "paragraph": "1755",
+          "xmlDocumentId": "BJNR001950896BJNE172003377",
+          "sha256": "cca193159a4ba4c44a0246069e84ea9c234d8a508f7ec6b1ccbe80bb94a50fd7",
+          "pinpoint": "Erlöschen vorheriger Verwandtschaft bei den gesetzlich bestimmten Annahmen.",
+          "usedBy": [
+            "bgb.1307.2.prohibition-survives-extinction-of-kinship-through-adoption"
+          ]
+        },
+        {
+          "paragraph": "1764",
+          "xmlDocumentId": "BJNR001950896BJNE172903140",
+          "sha256": "d026f72ec01267449844938a98bb181269bafbfa8333de003912082175bd841c",
+          "pinpoint": "Wirksamkeit der Aufhebung des Annahmeverhältnisses und Folgen für die Verwandtschaft.",
+          "usedBy": [
+            "bgb.1308.1.2.adoptive-marriage-impediment-ends-with-adoption"
+          ]
+        }
+      ]
+    }
+  ]
+}
