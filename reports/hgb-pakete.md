@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+225 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1095 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 225 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 225 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 853 Beweisterme und 1822 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4288 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1095 der 1095 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 6 | 138 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -6760,6 +6760,57 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-lost-bearer-instruments-bearer-on-demand` | Das unverzinsliche Inhaberpapier ist auf Sicht zahlbar. | Das unverzinsliche, auf Sicht zahlbare Inhaberpapier ist ausgenommen | 6 | 0 |
 | `hgb-lost-bearer-instruments-banknote` | Der Erwerb betrifft eine verlorene Banknote. | Banknoten sind ausgenommen | 6 | 0 |
 | `hgb-lost-bearer-instruments-instrument-kind-open` | Die rechtliche Art des konkret bezeichneten Papiers bleibt offen. | — | 2 | 5 |
+
+## Verjährung im Seehandel nach §§ 605–610 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/maritime-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/MaritimeLimitation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 605 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 606 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 607 | 13 | 13 | 0 | 0 | als vollständig ausgewiesen |
+| § 608 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 609 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 610 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden die Verjährungsfristen der §§ 605 und 606 nach Anspruchsart, der Fristbeginn nach § 607 mit dem Rückgriffsbeginn, die Hemmung durch Erklärung und Ablehnung nach § 608, die Zulässigkeit von Vereinbarungen nach § 609 und die Erstreckung auf außervertragliche Ansprüche nach § 610. Fristende ist der letzte Tag nach den §§ 187, 188 BGB; der Schluss des Jahres wird als Beginn am 1. Januar des Folgejahres gelesen, die Hemmung verlängert das Fristende um die Tage zwischen Erklärung und Ablehnung. Die Zuordnung eines Sachverhalts zu einer Anspruchsart, Rückgriffsansprüche als Ansprüche eigener Art, die Verjährungsdauer des Rückgriffs und weitere Hemmungs- und Neubeginngründe des BGB werden nicht hergeleitet; die Anspruchsart und alle Tage werden als Belege eingegeben.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-maritime-limitation-freight-last-day` | Gut wird am 10. März 2026 abgeliefert; der Prüftag ist der 9. März 2027, der letzte Tag der einjährigen Frist. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-03-09 · Die Verjährungsfrist beginnt am 2026-03-10 | 22 | 1 |
+| `hgb-maritime-limitation-freight-day-after` | Gleicher Fall, Prüftag ist der 10. März 2027, der Tag nach Fristende. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-03-09 · Die Verjährungsfrist beginnt am 2026-03-10 · Der Anspruch ist am Prüftag verjährt | 21 | 1 |
+| `hgb-maritime-limitation-freight-not-delivered` | Das Gut wurde nicht abgeliefert; die Frist beginnt mit dem Tag, an dem es hätte abgeliefert werden müssen. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-02-28 · Die Verjährungsfrist beginnt am 2026-03-01 · Der Anspruch ist am Prüftag verjährt | 21 | 0 |
+| `hgb-maritime-limitation-recourse-with-notice` | Rückgriff des Frachtschuldners; Unterrichtung innerhalb von drei Monaten, Frist beginnt mit Rechtskraft des Urteils. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-05-31 · Die Verjährungsfrist beginnt am 2026-06-01 | 23 | 0 |
+| `hgb-maritime-limitation-recourse-without-notice` | Rückgriff des Frachtschuldners ohne Unterrichtung; die allgemeine Ablieferungsregel gilt. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-03-09 · Die Verjährungsfrist beginnt am 2026-03-10 · Der Anspruch ist am Prüftag verjährt | 20 | 1 |
+| `hgb-maritime-limitation-ship-lease-year-end` | Anspruch aus Schiffsüberlassung entsteht im Mai 2026; die Frist beginnt erst am 1. Januar 2027. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-12-31 · Die Verjährungsfrist beginnt am 2027-01-01 | 23 | 0 |
+| `hgb-maritime-limitation-average-year-end-expired` | Beitrag zur Großen Haverei entsteht am 31. Dezember 2025; Fristende am 31. Dezember 2026, Prüftag 1. Januar 2027. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2026-12-31 · Die Verjährungsfrist beginnt am 2026-01-01 · Der Anspruch ist am Prüftag verjährt | 22 | 0 |
+| `hgb-maritime-limitation-passenger-injury` | Fahrgast wird am 28. Februar 2025 ausgeschifft und verletzt; die zweijährige Frist endet am 27. Februar 2027. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2027-02-27 · Die Verjährungsfrist beginnt am 2025-02-28 | 23 | 0 |
+| `hgb-maritime-limitation-passenger-death-capped` | Der Fahrgast stirbt mehr als ein Jahr nach der Ausschiffung; der Fristbeginn wird auf ein Jahr nach der Ausschiffung begrenzt. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2028-06-29 · Die Verjährungsfrist beginnt am 2026-06-30 · Der Anspruch ist am Prüftag verjährt | 22 | 0 |
+| `hgb-maritime-limitation-luggage-later-date` | Gepäck: Die Frist beginnt mit dem späteren Tag aus tatsächlicher und geschuldeter Ausschiffung. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2028-04-04 · Die Verjährungsfrist beginnt am 2026-04-05 | 23 | 0 |
+| `hgb-maritime-limitation-collision-suspended` | Zusammenstoß; Erklärung in Textform und textförmliche Ablehnung hemmen die Verjährung, eine weitere Erklärung nicht erneut. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2027-10-14 · Die Verjährungsfrist beginnt am 2025-08-14 · Die Verjährung ist durch die Erklärung gehemmt; letzter Tag 2027-10-14 · Die Hemmung endet mit der textförmlichen Ablehnung; letzter Tag 2027-10-14 · Eine weitere Erklärung hemmt nicht erneut; letzter Tag 2027-10-14 | 20 | 0 |
+| `hgb-maritime-limitation-collision-open-demand` | Zusammenstoß; die Erklärung liegt vor, der Schuldner hat noch nicht abgelehnt. | Der Anspruch verjährt in 2 Jahr(en); Fristende offen · Die Verjährungsfrist beginnt am 2025-08-14 · Die Verjährung ist durch die Erklärung gehemmt; Fristende offen | 21 | 1 |
+| `hgb-maritime-limitation-collision-formless-demand` | Zusammenstoß; die Erklärung erfolgte nicht in Textform und hemmt nicht. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2027-08-13 · Die Verjährungsfrist beginnt am 2025-08-14 · Der Anspruch ist am Prüftag verjährt | 22 | 0 |
+| `hgb-maritime-limitation-salvage-expired` | Bergelohn; die Frist beginnt mit dem Ende der Bergungsmaßnahmen und ist am Prüftag abgelaufen. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2027-11-29 · Die Verjährungsfrist beginnt am 2025-11-30 · Der Anspruch ist am Prüftag verjährt | 22 | 0 |
+| `hgb-maritime-limitation-time-charter-recourse` | Rückgriff des Zeitcharterschuldners; die Frist beginnt mit der Befriedigung des Gläubigers. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-09-14 · Die Verjährungsfrist beginnt am 2026-09-15 | 23 | 0 |
+| `hgb-maritime-limitation-reeder-claim-year-end` | Anspruch unter Reedern aus § 571 Abs. 2; die Frist beginnt zum Jahresende. | Der Anspruch verjährt in 1 Jahr(en); letzter Tag 2027-12-31 · Die Verjährungsfrist beginnt am 2027-01-01 | 23 | 0 |
+| `hgb-maritime-limitation-wreck-recourse` | Rückgriff wegen Wrackbeseitigung; die Frist beginnt mit der Befriedigung des Gläubigers. | Der Anspruch verjährt in 2 Jahr(en); letzter Tag 2028-01-31 · Die Verjährungsfrist beginnt am 2026-02-01 | 23 | 0 |
+| `hgb-maritime-limitation-freight-dates-open` | Für den Frachtanspruch fehlen Ablieferungs- und Sollablieferungstag. | Der Anspruch verjährt in 1 Jahr(en); Fristende offen | 21 | 3 |
+| `hgb-maritime-limitation-cargo-agreement-negotiated` | Ausgehandelte Verkürzung der Verjährung eines Güterschadensanspruchs. | Die Vereinbarung über die Verjährung des Güterschadensanspruchs ist zulässig | 3 | 1 |
+| `hgb-maritime-limitation-cargo-agreement-standard-terms` | Verkürzung in Allgemeinen Geschäftsbedingungen, nicht im Einzelnen ausgehandelt. | — | 4 | 1 |
+| `hgb-maritime-limitation-cargo-agreement-open` | Ob die Verkürzung ausgehandelt wurde, ist offen. | — | 3 | 2 |
+| `hgb-maritime-limitation-bill-of-lading-against-third` | Erleichternde Konnossementsbestimmung gegen den Empfänger als Dritten. | Die Vereinbarung über die Verjährung des Güterschadensanspruchs ist zulässig · Die erleichternde Konnossementsbestimmung ist Dritten gegenüber unwirksam | 3 | 0 |
+| `hgb-maritime-limitation-bill-of-lading-between-parties` | Erleichternde Konnossementsbestimmung zwischen den ursprünglichen Parteien. | Die Vereinbarung über die Verjährung des Güterschadensanspruchs ist zulässig | 4 | 0 |
+| `hgb-maritime-limitation-passenger-extension-in-text-form` | Der Beförderer erklärt in Textform die Verlängerung der Verjährung. | Die Verlängerung der Verjährung des Fahrgastanspruchs ist zulässig · Die Verlängerung ist in der gebotenen Textform erfolgt | 3 | 0 |
+| `hgb-maritime-limitation-passenger-extension-without-form` | Verlängerung durch Erklärung des Beförderers ohne Textform. | Die Verlängerung der Verjährung des Fahrgastanspruchs ist zulässig | 4 | 0 |
+| `hgb-maritime-limitation-passenger-extension-agreed-too-early` | Verlängerung vereinbart, bevor der Anspruchsgrund entstand, ohne Erklärung des Beförderers. | — | 5 | 0 |
+| `hgb-maritime-limitation-passenger-easing` | Verkürzung der Verjährungsfrist für Personenschäden eines Fahrgasts. | Die Erleichterung der Verjährung des Fahrgastanspruchs ist unzulässig | 4 | 0 |
+| `hgb-maritime-limitation-concurrent-tort-claim` | Der Ladungsbeteiligte stützt neben dem Frachtvertrag auch einen Deliktsanspruch. | Der außervertragliche Anspruch verjährt wie der vertragliche; letzter Tag 2027-03-09 | 0 | 0 |
+| `hgb-maritime-limitation-no-concurrent-claim` | Es besteht nur der vertragliche Anspruch. | — | 1 | 0 |
+| `hgb-maritime-limitation-contract-outside-section` | Der vertragliche Anspruch unterliegt nicht den Vorschriften dieses Abschnitts. | — | 1 | 0 |
+| `hgb-maritime-limitation-section-scope-open` | Ob der vertragliche Anspruch unter den Abschnitt fällt, ist offen. | — | 0 | 1 |
 
 ## Arbeitsverhältnisse bei nichtkaufmännischen Diensten nach § 83 HGB
 
