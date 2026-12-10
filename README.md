@@ -20,6 +20,7 @@ Normpakete zum Allgemeinen Teil des StGB. Wertungen wie Erforderlichkeit, Vermei
 
 - **§§ 12, 22–24** Verbrechen und Vergehen aus dem Regelstrafrahmen, Versuch, grober Unverstand, Rücktritt allein und bei mehreren Beteiligten
 - **§§ 15–21** Vorsatz und Fahrlässigkeit, Tatumstands- und Verbotsirrtum, Erfolgsqualifikation, Schuldunfähigkeit (Alter aus Geburts- und Tattag nach § 187 Abs. 2 BGB) und verminderte Schuldfähigkeit
+- **§§ 25–31** Täterschaft, Mittäterschaft, Anstiftung, Beihilfe, besondere persönliche Merkmale, eigene Schuld, Versuch der Beteiligung und Rücktritt davon
 - **§§ 32–35** Notwehr, Notwehrüberschreitung, rechtfertigender und entschuldigender Notstand einschließlich § 35 Abs. 2
 
 ```bash

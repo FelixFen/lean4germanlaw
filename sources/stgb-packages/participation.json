@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "id": "participation",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Participation",
+  "limits": [
+    "Abgrenzung von Täterschaft und Teilnahme (gemeinsamer Tatplan, wesentlicher Tatbeitrag, Werkzeugstellung des Vordermanns), Bestimmen, Hilfeleisten, Vorsatz und Freiwilligkeit sind festgestellte Wertungen. Das Paket entscheidet nicht zwischen Tatherrschaftslehre und subjektiver Theorie.",
+    "Ob ein Merkmal besonderes persönliches Merkmal ist und ob es strafbegründend oder strafändernd wirkt, wird je Tatbestand festgestellt.",
+    "§ 30 setzt ein Verbrechen nach § 12 voraus; die Einteilung stammt aus dem Paket zu §§ 12, 22–24. Kettenanstiftung, Exzess des Haupttäters und notwendige Teilnahme sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "25",
+      "xmlDocumentId": "BJNR001270871BJNE009202307",
+      "sha256": "6b9b11681fab484f947a381c29edcb20b7cebb3e8566de9f1f5e36606191bfaa",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.25.1.perpetrator-commits-personally-or-through-another",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Täter wird bestraft, wer die Straftat selbst oder durch einen anderen begeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.perpetrator"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.each_route_to_perpetration_suffices",
+            "GermanLegalLean.StGB.Participation.Examples.instigator_and_aider_are_exclusive_accessory_roles"
+          ],
+          "caseIds": [
+            "stgb-25-gunman",
+            "stgb-26-instigator"
+          ],
+          "premises": [
+            "Tatbeteiligung und Vorsatz sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.25.2.joint-commission-makes-each-a-perpetrator",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Begehen mehrere die Straftat gemeinschaftlich, so wird jeder als Täter bestraft (Mittäter).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.coPerpetration",
+            "GermanLegalLean.StGB.Participation.Participant.perpetrator"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.each_route_to_perpetration_suffices"
+          ],
+          "caseIds": [
+            "stgb-25-2-lookout",
+            "stgb-25-2-minor-role"
+          ],
+          "premises": [
+            "Gemeinsamer Tatplan und Gewicht des Tatbeitrags sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "26",
+      "xmlDocumentId": "BJNR001270871BJNE009302307",
+      "sha256": "f2cf5d728adfa02cc8ebd87bf2d0adeb3139fa78496f3d2db5dde91518fdced3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.26.1.intentional-determination-to-intentional-unlawful-act",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Anstifter wird gleich einem Täter bestraft, wer vorsätzlich einen anderen zu dessen vorsätzlich begangener rechtswidriger Tat bestimmt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.accessory",
+            "GermanLegalLean.StGB.Participation.Participant.instigator"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.instigator_and_aider_are_exclusive_accessory_roles",
+            "GermanLegalLean.StGB.Participation.Examples.accessory_liability_needs_an_intentional_unlawful_principal_act"
+          ],
+          "caseIds": [
+            "stgb-26-instigator",
+            "stgb-26-no-intentional-principal"
+          ],
+          "premises": [
+            "Tatbeteiligung und Vorsatz sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "27",
+      "xmlDocumentId": "BJNR001270871BJNE009402307",
+      "sha256": "f207fdfb67aa41d353797fae886f21bfbb9ddfc7c151edf4059657a6d5d2d4f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.27.1.intentional-assistance-to-intentional-unlawful-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Als Gehilfe wird bestraft, wer vorsätzlich einem anderen zu dessen vorsätzlich begangener rechtswidriger Tat Hilfe geleistet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.aider"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.instigator_and_aider_are_exclusive_accessory_roles",
+            "GermanLegalLean.StGB.Participation.Examples.accessory_liability_needs_an_intentional_unlawful_principal_act"
+          ],
+          "caseIds": [
+            "stgb-27-driver",
+            "stgb-26-instigator"
+          ],
+          "premises": [
+            "Tatbeteiligung und Vorsatz sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.27.2.2.aider-penalty-mandatorily-mitigated",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie ist nach § 49 Abs. 1 zu mildern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.aider"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.instigator_and_aider_are_exclusive_accessory_roles"
+          ],
+          "caseIds": [
+            "stgb-27-driver",
+            "stgb-26-instigator"
+          ],
+          "premises": [
+            "Die Bemessung bleibt außerhalb des Modells."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "28",
+      "xmlDocumentId": "BJNR001270871BJNE009502307",
+      "sha256": "4d46bf7281029c68839f9383ad90f2e6b462d1190aba499a69df1313cba55c20",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.28.1.missing-constitutive-personal-marks-mitigate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Fehlen besondere persönliche Merkmale (§ 14 Abs. 1), welche die Strafbarkeit des Täters begründen, beim Teilnehmer (Anstifter oder Gehilfe), so ist dessen Strafe nach § 49 Abs. 1 zu mildern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.constitutiveMitigation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.missing_constitutive_mark_mitigates_only_accessories"
+          ],
+          "caseIds": [
+            "stgb-28-1-embezzlement-aider",
+            "stgb-27-driver"
+          ],
+          "premises": [
+            "Das Merkmal ist als strafbegründend eingeordnet."
+          ]
+        },
+        {
+          "id": "stgb.28.2.modifying-personal-marks-apply-only-to-their-bearer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bestimmt das Gesetz, daß besondere persönliche Merkmale die Strafe schärfen, mildern oder ausschließen, so gilt das nur für den Beteiligten (Täter oder Teilnehmer), bei dem sie vorliegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.modifyingMarkApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.modifying_mark_applies_only_to_its_bearer"
+          ],
+          "caseIds": [
+            "stgb-28-2-own-mark",
+            "stgb-27-driver"
+          ],
+          "premises": [
+            "Das Merkmal ist als strafändernd eingeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "29",
+      "xmlDocumentId": "BJNR001270871BJNE009602307",
+      "sha256": "226775fd9b600e3d791ba1cad2b43fba989ebfc05b7efa2d47b54f9020862c6b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.29.1.each-participant-punished-by-own-guilt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Jeder Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Participant.punishedByOwnGuilt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.principal_guilt_does_not_matter_own_guilt_does"
+          ],
+          "caseIds": [
+            "stgb-29-guiltless-principal",
+            "stgb-26-no-intentional-principal"
+          ],
+          "premises": [
+            "Die eigene Schuld ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "30",
+      "xmlDocumentId": "BJNR001270871BJNE009702307",
+      "sha256": "c23bf4d952411c6c8189aa16cce3a6a2cd397f2e533efe493afb3487c0f27f53",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.30.1.1.attempted-instigation-to-felony",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen anderen zu bestimmen versucht, ein Verbrechen zu begehen oder zu ihm anzustiften, wird nach den Vorschriften über den Versuch des Verbrechens bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.punishable",
+            "GermanLegalLean.StGB.Participation.Conspiracy.discretionaryDischarge"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.preparation_is_punishable_only_for_felonies",
+            "GermanLegalLean.StGB.Participation.Examples.gross_ignorance_discharge_only_for_attempted_instigation"
+          ],
+          "caseIds": [
+            "stgb-30-hired-killer",
+            "stgb-30-theft-agreement"
+          ],
+          "premises": [
+            "Tatbeteiligung und Vorsatz sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.30.1.2.attempted-instigation-mandatory-mitigation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Jedoch ist die Strafe nach § 49 Abs. 1 zu mildern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.punishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.preparation_is_punishable_only_for_felonies"
+          ],
+          "caseIds": [
+            "stgb-30-hired-killer",
+            "stgb-30-theft-agreement"
+          ],
+          "premises": [
+            "Die Bemessung bleibt außerhalb des Modells."
+          ]
+        },
+        {
+          "id": "stgb.30.2.readiness-acceptance-or-agreement-to-felony",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer sich bereit erklärt, wer das Erbieten eines anderen annimmt oder wer mit einem anderen verabredet, ein Verbrechen zu begehen oder zu ihm anzustiften.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.punishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.preparation_is_punishable_only_for_felonies"
+          ],
+          "caseIds": [
+            "stgb-30-gang-leaves",
+            "stgb-30-theft-agreement"
+          ],
+          "premises": [
+            "Die Ernstlichkeit von Erklärung oder Verabredung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "31",
+      "xmlDocumentId": "BJNR001270871BJNE009802307",
+      "sha256": "cfc50a18e4e888cc98109d387b5fb8b11ee70e09979e43b2540d9d042dd582f2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.31.1.1.abandon-instigation-and-avert-danger",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 1,
+          "excerpt": "den Versuch aufgibt, einen anderen zu einem Verbrechen zu bestimmen, und eine etwa bestehende Gefahr, daß der andere die Tat begeht, abwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.ownRoute",
+            "GermanLegalLean.StGB.Participation.Conspiracy.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.each_preparation_has_its_own_withdrawal_route"
+          ],
+          "caseIds": [
+            "stgb-30-hired-killer",
+            "stgb-30-gang-leaves"
+          ],
+          "premises": [
+            "Freiwilligkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.31.1.2.abandon-plan-after-readiness",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 2,
+          "excerpt": "nachdem er sich zu einem Verbrechen bereit erklärt hatte, sein Vorhaben aufgibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.ownRoute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.each_preparation_has_its_own_withdrawal_route"
+          ],
+          "caseIds": [
+            "stgb-31-readiness-abandoned",
+            "stgb-30-gang-leaves"
+          ],
+          "premises": [
+            "Freiwilligkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.31.1.3.prevent-agreed-act",
+          "absatz": "1",
+          "satz": null,
+          "nummer": 3,
+          "excerpt": "die Tat verhindert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.ownRoute",
+            "GermanLegalLean.StGB.Participation.Conspiracy.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.each_preparation_has_its_own_withdrawal_route"
+          ],
+          "caseIds": [
+            "stgb-31-gang-prevents",
+            "stgb-30-gang-leaves"
+          ],
+          "premises": [
+            "Freiwilligkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.31.2.earnest-effort-suffices",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so genügt zu seiner Straflosigkeit sein freiwilliges und ernsthaftes Bemühen, die Tat zu verhindern",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Participation.Conspiracy.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Participation.Examples.earnest_effort_suffices_when_the_act_fails_independently"
+          ],
+          "caseIds": [
+            "stgb-30-gang-leaves",
+            "stgb-31-gang-prevents"
+          ],
+          "premises": [
+            "Ernsthaftigkeit des Bemühens ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
