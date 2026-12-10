@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2365 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9772 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2350 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2332 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2387 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9861 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2372 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2354 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 7509 Beweisterme und 19721 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19390 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 7624 Beweisterme und 19915 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19478 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6846 der 9861 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 831 | 58 |
+| 2 · Recht der Schuldverhältnisse | 889 | 850 | 39 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 416 | 61 |
+| 4 · Familienrecht | 477 | 419 | 58 |
 | 5 · Erbrecht | 436 | 436 | 0 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -16449,6 +16449,43 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `fn-land-transferred` | Die selbständig wirksame Übertragung des Grundstücks ist ab t=15 belegt. | Die Anerkennung begründet die Übertragungspflicht für den bezeichneten gewidmeten Gegenstand. · Eine tatsächlich bewirkte Übertragung dieses Vermögensgegenstands ist belegt. | 2 | 0 |
 | `fn-no-transfer-before-recognition` | Es liegt zunächst nur ein Stiftungsgeschäft vor. | — | 4 | 0 |
 
+## Gemeinschaft nach Bruchteilen und ihre Verwaltung
+
+[Quellenzuordnung](../sources/packages/fractional-community.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FractionalCommunityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 741 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 742 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 743 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 744 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 745 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 746 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 747 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 748 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die einzelnen Fallakten geben das gemeinschaftliche Recht und die betroffenen Quoten an. Andere Gesellschaftsformen, die Wirksamkeit des Erwerbstitels, endgültige Zahlbeträge bei mehreren Verbindlichkeiten und die Aufhebung der Gemeinschaft werden gesondert geprüft.
+- §§ 99–101 liefern den Hintergrund zu Art und zeitlicher Zuordnung der Früchte. Einzelfallprüfung der Fruchtentstehung und des Zuteilungszeitpunkts bleibt ausdrücklich vorausgesetzt. Der Anschluss an §§ 1008–1010 verwendet den vorhandenen Miteigentums- und Grundbuchpfad.
+- Bei Grundstücksmiteigentum prüft § 1010 Abs. 1 die Wirkung gegen den Sondernachfolger anhand der Eintragung beim geprüften Übergang. Die weitere Wirkung späterer Eintragungen und die Abgrenzung einer unteilbaren Begünstigung mit belastenden Bestandteilen bleiben offen.
+- Das Gewicht bekannter Zustimmungen oder Nichtzustimmungen liefert getrennte rationale Untergrenzen. Eine verbindliche rechtliche Prüfung eines Eingriffs, die Billigkeit, eine besondere Stimmrechtslage oder der genaue Inhalt einer Vereinbarung bleiben Fallprämissen.
+- Kostenquote, tatsächliche Zahlung und Erstattungsanspruch sind verschiedene Rechtsfragen. Eine fachkundige juristische Abnahme der Modellübersetzung ist nicht dokumentiert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `741-GEMEINSAMES-RECHT` | Drei Personen halten das bezeichnete Recht gemeinsam. Für eine Variante ist eine vorrangige gesetzliche Zuweisung festgestellt. | Die Regeln über die Gemeinschaft nach Bruchteilen greifen für die geprüfte Frage. | 1 | 1 |
+| `742-ANTEILE` | Im Zweifelsfall sind drei Berechtigte mit gleichem Anteil anzusetzen. Eine wirksam nachgewiesene Verteilung 3/5, 1/5, 1/5 ergibt eine andere Quote. | Kai hat im Fall der Zweifelsregel den Anteil 1/3. · Die ausdrückliche Quotenregel gibt Kai den Anteil 1/5. | 1 | 1 |
+| `743-FRUECHTE-UND-MITGEBRAUCH` | Der Erlös aus der gemeinschaftlichen Sache beträgt 200 Euro. Maßgeblich sind die Anteilsrechte bei Zeitmarke 30. Der Eingang erfolgt bei 32. Bei 41 ist ein Anteil bereits auf Mina übergegangen. | Ida stehen anteilig 120 Euro Fruchterlös zu. · Ida darf das Beet so nutzen, dass der Mitgebrauch der anderen unberührt bleibt. | 2 | 0 |
+| `744-ERHALTUNG` | Der lose Zaun muss für den Erhalt des gemeinsamen Objekts gesichert werden. Vor der Reparatur bei noch offenem Ablaufdatum und nach der Reparatur liegen unterschiedliche Belege vor. | Die Verwaltungsbefugnis steht den Teilhabern gemeinsam zu. · Ida kann die notwendige Erhaltungsmaßnahme einzeln treffen. · Die vorherige Einwilligung kann für die noch bevorstehende Sicherung verlangt werden. | 2 | 0 |
+| `745-MEHRHEIT-NACH-ANTEILEN` | Ida stimmt zu. Kai und Liv stimmen dagegen. Idas Quote beträgt im Ausgangsfall 3/5 und im Vergleichsfall genau 1/2. | Idas Stimme trägt den ordnungsgemäßen Beschluss unter den weiteren gesetzlichen Voraussetzungen. · Die Zustimmung von drei Fünfteln übersteigt die Hälfte der Anteile. | 1 | 1 |
+| `745-BILLIGKEIT-UND-GRENZEN` | Für dieselbe Maßnahme werden vorhandene Vereinbarungen, eine wesentliche Veränderung oder eine Beeinträchtigung von Kais Nutzungsanteil getrennt festgestellt. | Ida kann die konkret beurteilte billige Regelung verlangen, wenn bislang keine einschlägige Regelung gilt. · Die beurteilte Maßnahme ist eine wesentliche Veränderung des Gegenstands. · Die beantragte Regelung beeinträchtigt Kais quotenbezogene Nutzung ohne seine Zustimmung. · Bei Kais konkreter Zustimmung greift die individuelle Nutzungsschranke hier nicht. | 3 | 0 |
+| `746-SONDERNACHFOLGE` | Ida überträgt den bestimmten Anteil an Mina. Die Regelung der Nutzung wurde vorher wirksam getroffen. Im Vergleich liegt Gesamtrechtsnachfolge vor oder die Regelung ist ausgelaufen. | Die konkrete Regelung wirkt bei der Sondernachfolge zugunsten von Mina. · Die konkrete Regelung wirkt bei der Sondernachfolge gegen Mina. | 2 | 0 |
+| `746-GRUNDBUCHBINDUNG` | Mina übernimmt einen Miteigentumsanteil an einem Grundstück. Für die Wirkung gegen Mina prüfen wir die Eintragung, ein leeres Grundbuchdossier und die Eintragung einer anderen Klausel. | Die vor dem Übergang eingetragene Nutzungsregel bindet Mina in der geprüften Richtung. | 2 | 1 |
+| `747-ANTEIL-UND-GESAMTGEGENSTAND` | Ida verfügt erst über ihren Anteil. Im zweiten Fall verfügen alle über das ganze Recht. Für Varianten fehlt Kais Mitwirkung ausdrücklich oder Livs Mitwirkung ist unbekannt. | Ida ist für die Verfügung über ihren eigenen Anteil befugt. · Alle rechtlich Beteiligten wirken an der Verfügung über den Gesamtgegenstand mit. | 2 | 1 |
+| `748-ERHALTUNGSAUFWAND` | Die gemeinsam zu tragende Zaunreparatur kostet 180 Euro. Ida hält 3/5, Kai 1/5. Ein Vergleich betrifft ausschließlich private Aufwendungen. | Ida trägt den gemeinschaftlichen Erhaltungsaufwand im Innenverhältnis entsprechend ihrer Quote. · Idas Beitrag für die Erhaltung beträgt 108 Euro. · Kais Beitrag für die Erhaltung beträgt 36 Euro. | 1 | 1 |
+| `748-KOSTENARTEN` | Die getrennten Ausgaben betragen jeweils 180 Euro. Die Fälle betreffen eine Last der Sache, Verwaltungskosten und Kosten der gemeinschaftlichen Benutzung. | Lasten der gemeinsamen Sache begründen für Kai einen anteiligen Beitrag von 36 Euro. · Verwaltungskosten begründen für Kai einen anteiligen Beitrag von 36 Euro. · Kosten der gemeinschaftlichen Nutzung begründen für Kai einen anteiligen Beitrag von 36 Euro. | 0 | 0 |
+
 ## Fruchtbezug, Gewinnungskosten und Lasten (§§ 101–103 BGB)
 
 [Quellenzuordnung](../sources/packages/fruit-and-burden-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FruitAndBurdenAllocation.lean)
@@ -27435,6 +27472,88 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `716-ERSATZ-UND-VORSCHUSS` | Alma hat Vorbereitungskosten getragen. Davon unabhängig erleidet sie im laufenden Geschäft einen unmittelbaren Verlust. Für einen anderen, noch nicht finanzierten Aufwand verlangt sie Vorschuss. | Die konkret belegten, nach den Umständen für erforderlich gehaltenen Aufwendungen waren ersatzfähig · Der unmittelbar aus der Geschäftsbesorgung entstandene konkrete Verlust war zu ersetzen · Für den konkret geprüften zukünftigen erforderlichen Aufwand ist der Vorschuss nach dem Zugang des Verlangens geschuldet · Der Zinsbeginn der Aufwendungsersatzforderung knüpft an die tatsächliche Aufwendung bei Marke 27 an · Der Zinsbeginn beim unmittelbaren Verlust knüpft an seinen Eintritt bei Marke 33 an | 0 | 0 |
 | `716-HERAUSGABE-UND-EIGENNUTZUNG` | Alma erlangte aus dem Gesellschaftsgeschäft einen genau erfassten Geldbetrag. Sie verwendete einen konkreten Anteil davon für sich. Zum späteren Bewertungszeitpunkt ist die Herausgabe in einer Variante bereits erfolgt. | Die konkret aus der Geschäftsbesorgung erlangte Geldposition ist an die Gesellschaft herauszugeben · Der Zinsbeginn aus der privaten Verwendung ist bei Marke 37 auch nach späterer Herausgabe nachvollziehbar | 0 | 1 |
 
+## Auflösungsgründe der rechtsfähigen GbR
+
+[Quellenzuordnung](../sources/packages/partnership-dissolution-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipDissolutionGroundsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 729 | 10 | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Betrachtet wird die rechtsfähige GbR mit ausdrücklich gesetzter Anwendbarkeit des gepinnten BGB-Stands. Auswirkungen auf die nicht rechtsfähige Innengesellschaft werden bei der eigenen Vorschrift (§ 740a) gesondert bewertet.
+- Die gesetzliche Auflösung und der einzelne Auflösungsgrund samt Zeitpunkt sind die geprüften Folgen. Die gleichzeitige Anwendbarkeit mehrerer verschiedener Gründe ist möglich. Kündigungs-, Stimm-, Register-, Fortsetzungs- und Liquidationsfolgen haben eigene Voraussetzungen.
+- Tarif- oder Vertragsauslegung, Rechtskraftermittlung und gerichtliche Verfahrensvoraussetzungen sind konkret bezeichnete Rechtsprämissen. Die Rollenlisten, die Rechtsfähigkeit der beteiligten Personengesellschaft und die individuelle persönliche Haftung sind zeitbezogene Eingaben. Eine unbekannte Listenvollständigkeit trägt keine negative Mitgliedschaftsbehauptung.
+- Historisches Übergangsrecht und die Berechnung einer Vertragsfrist oder des tatsächlichen Eröffnungszeitpunkts werden in diesem Paket nicht erschlossen. Der Zeitvergleich setzt bestimmte, zugeordnete Vorgänge voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- InsO § 26 (Abs. 1. Konkrete Ablehnung bei voraussichtlich fehlender Kostendeckung und gesetzliche Ausnahmen für Vorschuss oder Stundung.), § 27 (Abs. 1 bis 3. Tatsächlicher Eröffnungsbeschluss, Verfahren, Schuldner und rechtlich bestimmter Eröffnungszeitpunkt.). [Archiv](../sources/originals/inso-gii-xml-20261204-215518/inso.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/inso/xml.zip)
+- FamFG § 394 (Insbesondere Abs. 4 S. 1 bis 3 zur Löschung der vermögenslosen eingetragenen Gesellschaft und Prüfung ihrer persönlich haftenden Gesellschafter. Das Registerverfahren bleibt vorgeprüfter Eingabebefund.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V729-befristung-abgelaufen` | Der fest vereinbarte Zeitraum ist abgelaufen. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-befristung-laeuft` | Der bestätigte Vertragszeitraum läuft beim Bewertungszeitpunkt noch. | — | 1 | 0 |
+| `V729-gesellschaftsinsolvenz` | Das Gericht hat die Insolvenz genau dieser Gesellschaft wirksam eröffnet. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-fremde-insolvenz` | Der Eröffnungsbeschluss betrifft allein den anderen Rechtsträger. | — | 1 | 0 |
+| `V729-nur-eroeffnungsantrag` | Ein Antrag liegt vor. Die Eröffnung dieses Verfahrens ist ausdrücklich nicht erfolgt. | — | 1 | 0 |
+| `V729-gesellschaftskuendigung` | Die Kündigung ist rechtswirksam und erfasst die ganze Gesellschaft. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-mitgliedschaftskuendigung` | Die rechtlich beurteilte Erklärung betrifft allein die Mitgliedschaft. | — | 1 | 0 |
+| `V729-kuendigungsumfang-offen` | Die Reichweite des vorliegenden Schreibens ist noch nicht rechtlich bestimmt. | — | 0 | 1 |
+| `V729-aufloesungsbeschluss` | Ein wirksamer Beschluss über die Auflösung dieser Gesellschaft steht fest. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-beschlussentwurf` | Der Entwurf wurde nicht wirksam als Auflösungsbeschluss angenommen. | — | 1 | 0 |
+| `V729-zweck-erreicht` | Das vereinbarte Reparatur- und Übergabeziel ist erreicht. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-zweck-unmoeglich` | Die Erreichung des konkret fortgeltenden Zwecks ist unmöglich geworden. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-vorlaeufiges-hindernis` | Das Hindernis ist vorübergehend. Rechtlich festgestellte Unmöglichkeit ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `V729-zweckbelege-widersprechen` | Für genau denselben Zweck und Zeitpunkt bezeugen zwei Akten sowohl Erreichung als auch Unmöglichkeit. | — | 0 | 1 |
+| `V729-ablehnung-rechtskraeftig` | Das auf die Gesellschaft bezogene Verfahren ist mangels Masse rechtskräftig abgelehnt. Persönlich haften ausschließlich die beiden GmbHs. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. · Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 1 | 0 |
+| `V729-rechtskraft-belegt-vorschussakte-offen` | Der bindende Beschluss belegt den Ablehnungsgrund mangels Masse. Die zugrunde gelegte Kostendeckung und Vorschussakte sind hier nicht verfügbar. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 1 | 1 |
+| `V729-ablehnung-noch-nicht-rechtskraeftig` | Die Ablehnung ist bereits ergangen. Die zeitlich später belegte Rechtskraft ist am Bewertungszeitpunkt noch nicht eingetreten. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 2 | 0 |
+| `V729-rechtskraft-vor-beschluss-streitig` | Ein im selben Verfahren positiv belegter Rechtskraftzeitpunkt liegt vor Erlass des Beschlusses. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 1 | 1 |
+| `V729-unmittelbar-natuerliche-person` | Clara haftet als Mitglied der GbR persönlich. Die zusätzliche Auflösung durch Ablehnungsrechtskraft scheidet aus. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 2 | 0 |
+| `V729-mittelbar-natuerliche-person` | Die persönlich haftende Hafen OHG hat mit Clara ihrerseits ein persönlich haftendes natürliches Mitglied. | Der zusätzliche Auflösungsgrund scheidet wegen der konkret nachgewiesenen Beteiligung mit mittelbarer persönlicher Haftung einer natürlichen Person aus. · Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 1 | 0 |
+| `V729-haftung-der-natuerlichen-person-offen` | Die konkrete persönliche Haftung der natürlichen Person in der zwischengeschalteten Gesellschaft ist offen. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 0 | 2 |
+| `V729-natuerlicher-gesellschafter-ohne-identitaet` | Eine persönlich haftende natürliche Person steht ohne Kennung im Mitgliederbestand. Ob sie den gesetzlichen Sonderauflösungsgrund ausschließt, bleibt offen. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 0 | 2 |
+| `V729-fremder-vertrag-der-mittelbaren-beteiligung` | Eine als persönlich haftend benannte Gesellschaft ist über die vorgelegte Akte einer anderen Gesellschaft zugeordnet. Die tatsächliche Zwischenstruktur bleibt offen. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 0 | 2 |
+| `V729-eindeutige-natuerliche-person-trotz-unvollstaendigem-eintrag` | Ein anderweitig unbestimmter Eintrag hindert den eigenständig belegten Ausschluss durch Clara nicht. | Die prognostizierte unzureichende Kostendeckung und die Voraussetzungen des § 26 Abs. 1 InsO sind gesondert für diese Ablehnung festgestellt. | 2 | 0 |
+| `V729-loeschung-wegen-vermoegenslosigkeit` | Die Löschung desselben Registereintrags und die Prüfung der konkreten Vermögenslosigkeit der Gesellschaft und beider persönlich haftenden Mitglieder stehen fest. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. · Die Vermögenslosigkeit der Gesellschaft und der persönlich haftenden Gesellschafter ist konkret geprüft. | 1 | 0 |
+| `V729-loeschung-vollzogen-einzelvermoegen-offen` | Die rechtlich vollzogene Löschung nach § 394 FamFG ist belegt. Der ursprüngliche Vermögensbestand ist in der vorgelegten Akte offen. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 1 | 1 |
+| `V729-keine-loeschung` | Die angeregte Löschung ist ausdrücklich nicht rechtlich vollzogen. | Die Vermögenslosigkeit der Gesellschaft und der persönlich haftenden Gesellschafter ist konkret geprüft. | 2 | 0 |
+| `V729-loeschung-vermoegensakte-fremd` | Die Vermögensakte nennt eine andere GmbH. Die Vermögenslage der beiden hier persönlich haftenden Personen bleibt ungeklärt. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 1 | 1 |
+| `V729-vereinbarter-todesfall` | Der Gesellschaftsvertrag bestimmt den konkret festgestellten Tod dieser Gesellschafterin wirksam als weiteren Auflösungsgrund. | Die rechtsfähige Gesellschaft ist aus genau diesem Grund aufgelöst. | 0 | 0 |
+| `V729-todesfall-ohne-aufloesungsabrede` | Der Tod ist festgestellt. Der Gesellschaftsvertrag enthält nach geprüfter Akte keine daran anknüpfende Auflösungsabrede. | — | 1 | 0 |
+
+## Außenentstehung und Vertretungsbefugnis nach §§ 719 und 720 BGB
+
+[Quellenzuordnung](../sources/packages/partnership-external-representation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipExternalRepresentationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 719 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 720 | 8 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Außenentstehung und Innenbestehen, tatsächliche Teilnahme und Registereintragung sowie Kenntnis des frühesten Zeitpunktes sind gesondert. Der erste Zeitpunkt setzt ausreichende Feststellungen zur Vorgeschichte voraus. Spätere Beendigung, Liquidation und Statuswechsel der Gesellschaft brauchen eigene zeitlich zugeordnete Prüfungen.
+- Die organschaftliche Vertretung nach § 720 ist von Geschäftsführungszuständigkeit, Einzelgeschäftsermächtigung, gewöhnlicher rechtsgeschäftlicher Vollmacht und passiver Empfangsvertretung abgegrenzt. Tatsächliche oder rechtliche Geltung der jeweiligen Vertretungsrolle muss zur Fallakte passen.
+- Scheinvertretung, eigenständige Registerpublizität nach § 707a, analoge Zurückweisung nach § 174 und weitere Wirksamkeitsvoraussetzungen der konkreten Erklärung bleiben eigenständige Anschlussfragen. Im Modell ist nur die konkret gestützte Art der Vertretungsbefugnis oder die Abgabe an einen bestimmten Zuständigen abgeleitet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 705 (Abs. 1 und 2, wirksame Gründung und Innenrechtsfähigkeit als gesonderte Fragen), § 707 (Abs. 1 und 2, tatsächlich wirksamer Registerweg, zuständiges Gericht und konkret eingetragene Gesellschaft), § 707a (Abs. 3, eigenständige Prüfung der Publizität des Registereintrags), § 715 (Abs. 5, wichtiger Grund, konkreter Beschluss sowie vollständiger oder teilweiser Entzug), § 130 (Abs. 1, eigenständige Voraussetzungen wirksamen Zugangs), § 164 (Abs. 1 und Abs. 3, Zugriffe der allgemeinen Stellvertretung bei Abgabe und passivem Empfang), § 174 (Eigenständiger Anschluss für eine konkret zu prüfende analoge Zurückweisung einseitiger Erklärung als Auslegungsfrage), § 177 (Gesonderte Wirksamkeitsfrage bei einem Vertrag ohne Vertretungsmacht). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 161–162, S. 162–164. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `719-TEILNAHME-EINTRAGUNG-UND-ABREDE` | Die tatsächliche Teilnahme um Marke 20 mit Zustimmung aller kann der Eintragung bei Marke 25 vorausgehen. Der erste Zeitpunkt bleibt in einer Variante offen, obwohl die Gesellschaft spätestens durch den Registereintrag nach außen entstanden ist. | Die gesellschaftsbezogene tatsächliche Teilnahme mit Zustimmung sämtlicher Gesellschafter trägt die Außenentstehung bei Marke 20 · Die bestätigte einstimmige Teilnahme trägt denselben Außenbeginn ohne separat dokumentierten gemeinsamen Willen · Bei vollständig ausgeschlossener früherer Teilnahme entsteht die Gesellschaft aufgrund des wirklichen Eintrags bei Marke 25 · Die wirksame Eintragung trägt bei gleicher Chronologie die Außenentstehung auch ohne gesonderten Beleg des gemeinsamen Teilnahmewillens · Der nachgewiesene historische Außenbeginn folgt bei Marke 25 auch ohne Feststellung des heutigen Registerstands · Ein vertraglich anders angesetzter späterer Beginn wirkt gegenüber der im Zwischenzeitpunkt handelnden Dritten nicht | 1 | 2 |
+| `720-ORGANVERTRETUNG-UND-ERMÄCHTIGUNG` | Alle geschäftlich handelnden Gesellschafter sind der Vertretungsordnung und dem Drittgeschäft genau zugeordnet. Gesonderte Varianten enthalten eine ausdrückliche vertragliche Einzelvertretung oder eine nur für bestimmte Einkäufe erteilte Ermächtigung. | Die nach der gesetzlichen Ausgangsregel gemeinsam handelnden Gesellschafter führen die Vertretung beim tatsächlich bezeichneten Geschäft · Die wirksame vertragliche Einzelvertretung trägt Almas gleiches Geschäft trotz nur eigenen Handelns · Die wirksame besondere Ermächtigung deckt die tatsächlich ausgeübte Alleinvertretung für den bestimmten Materialeinkauf · Die behauptete räumliche Beschränkung der tatsächlich anderweitig belegten Organvertretungsmacht kann der Dritten nicht entgegengehalten werden · Die konkrete Vertretungsbefugnis endet im Umfang des rechtlich passenden und wirksamen Entzugs | 1 | 0 |
+| `720-ABGABE-BEI-EINEM-VERTRETENDEN` | Die aktive Vertretung erfolgt normalerweise gemeinsam. Eine dritte Person gibt eine konkret bezeichnete Erklärung tatsächlich nur der vertretungsbefugten Alma gegenüber ab. | Die Abgabe gegenüber der einzigen tatsächlich angesprochenen Vertreterin genügt für den bezeichneten Empfängerweg | 1 | 1 |
+
 ## Errichtung, Rechtsfähigkeit und Sitz nach §§ 705 und 706 BGB
 
 [Quellenzuordnung](../sources/packages/partnership-formation-and-seat.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipFormationAndSeatCases.lean)
@@ -27460,6 +27579,70 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `705-GESELLSCHAFTSVERTRAG` | Drei Personen verpflichten sich um Zeitpunkt 10 wirksam zur Förderung eines gemeinsamen Zwecks. Vor diesem Zeitpunkt wurde keine wirksame Gründung festgestellt. | Der wirksam geschlossene Gesellschaftsvertrag errichtet die Gesellschaft · Der erklärte Teilnahme-Wille trägt die Fähigkeit der Gesellschaft, selbst Rechte und Pflichten zu haben | 2 | 0 |
 | `705-UNTERNEHMENSZWECK-UND-INNENGESELLSCHAFT` | Ein Unternehmen unter gemeinschaftlichem Namen ist als Gesellschaftszweck bestätigt. Eine separate Variante enthält einen tatsächlich festgestellten gegenteiligen gemeinsamen Willen. | Der gemeinsam festgelegte Unternehmensbetrieb unter dem gemeinsamen Namen trägt die Vermutung · Die Rechtsfähigkeit wird im Rahmen der belegten Vermutung gestützt · Die festgestellte gemeinsame Ausgestaltung widerlegt die Vermutung für diese Gesellschaft · Die Gesellschaft dient nach dem festgestellten gemeinsamen Willen den Rechtsverhältnissen der Beteiligten untereinander | 0 | 1 |
 | `706-SITZ-ZU-DREI-ZEITPUNKTEN` | Die Geschäfte werden tatsächlich in Lyon geführt. Köln ist als inländischer Vertragssitz vereinbart. Die einmalige Registereintragung ist bei Zeitmarke 25 erfolgt, ohne geklärte Reihenfolge zum in derselben Marke geprüften Vorgang. | Vor der ersten wirksamen Eintragung ist Lyon Verwaltungssitz · Nach der wirksamen Eintragung geht der vereinbarte inländische Sitz in Köln vor | 1 | 1 |
+
+## Informationsrechte, Geschäftsführendenpflichten und Rechnungsabschluss nach §§ 717 und 718 BGB
+
+[Quellenzuordnung](../sources/packages/partnership-information-and-accounts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipInformationAndAccountsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 717 | 9 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 718 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Individuelle Mitgliederrechte sind von den organschaftlichen Pflichten gegenüber der rechtsfähigen Gesellschaft abgegrenzt. Die entsprechende Anwendung von § 717 Abs. 1 im Innenverhältnis nach § 740 Abs. 2 verlangt den rechtlich zugeordneten Adressaten der begehrten Information.
+- Rechenschaft nach dem tatsächlichen Ende ist als Wortlaut-Lesart und als begründungsgebundene Lesart mit zusätzlichem Verlangen ausgewiesen. Das Verhältnis der beiden Lesarten ist eine Auslegungsfrage. Die Eingaben setzen bei strittiger Erforderlichkeit und vertraglicher Reichweite keine automatische Wertung ein.
+- Inhalt und Form der erforderlichen Rechenschaft nach § 259 und Rechnungslegung in der Liquidation nach § 736d werden hier nicht berechnet. Die termingebundene Auslegungsregel für Rechnungsabschluss und Gewinnverteilung wird getrennt geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 708 (Vertragliche Gestaltungsfreiheit unter dem Schutz der ausdrücklich zwingenden Teilfragen), § 740 (Abs. 2, Innen-GbR und entsprechender Anwendungsbereich ([§ 717 Abs. 1], § 718)), § 715 (Abs. 1–4, sachlich und zeitlich konkret geschäftsführungsbefugte Personen), § 130 (Abs. 1, rechtliche Wirkung der tatsächlich zugegangenen Aufforderung), § 666 (Vergleichbare Pflichtgliederung bei Auskunft und Rechenschaft des Beauftragten), § 259 (Inhalt der Rechenschaftspflicht als eigenständige Anschlussfrage), § 736d (Rechnungsabschluss im Liquidationsverfahren als gesonderter Anlass). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 159–160, S. 160, S. 160–161. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `717-EINSICHT-AUSZUG-UND-SCHUTZ` | Alma ist Gesellschafterin und begehrt Informationen über eine rechtlich konkret zugeordnete Buchung. Die Varianten unterscheiden Unterlage, Auszug, ergänzende Auskunft und vertragswidrig ausgeschlossenen Zugang. | Alma darf die konkret bezeichnete Unterlage der Gesellschaft einsehen · Alma darf einen Auszug aus der konkret bezeichneten Unterlage anfertigen · Alma kann die rechtlich ergänzende konkrete Auskunft in der bestimmten Gesellschaftsangelegenheit verlangen · Die Klausel steht der erforderlichen Wahrnehmung dieses eigenen Mitgliedschaftsrechts nicht entgegen · Rechtlich konkret begründeter Verdacht unredlicher Geschäftsführung und darauf zugeschnittene Einsicht tragen denselben Schutz | 0 | 1 |
+| `717-GESCHÄFTSFÜHRENDE-INFORMATION-UND-RECHENSCHAFT` | Béa führt zu den zuerst maßgeblichen Zeitpunkten das Geschäft. Später endet ihre Tätigkeit. Benötigte Nachricht, tatsächliches Auskunftsverlangen und das Ende lösen jeweils eine eigene Pflicht aus. | Béa muss die als erforderlich festgestellte Nachricht von sich aus der Gesellschaft mitteilen · Der rechtlich wirksame Zugang des konkreten Verlangens begründet die Auskunftspflicht · Die konkret beendete Tätigkeit begründet nach der Wortlaut-Lesart die Pflicht zur Rechenschaft · Die konkret ermittelte Vertragsklausel zum Ausschluss der gesetzlichen Rechenschaftspflicht ist unwirksam | 0 | 1 |
+| `717-RECHENSCHAFT-ZWEI-LESARTEN` | Béas Geschäftsführung endet nachweislich bei Marke 35. Im vollständig geklärten Grundfall verlangt die Gesellschaft bis zur Bewertung bei Marke 37 keine Rechenschaft. Die Variante mit wirksamem Verlangen enthält einen Zugang bei Marke 36. | Nach der Wortlaut-Lesart entsteht die abschließende Rechenschaftspflicht ohne gesondertes Verlangen · Nach der Lesart der Gesetzesbegründung begründen das Ende und das konkret wirksame Verlangen die abschließende Rechenschaftspflicht | 1 | 0 |
+| `718-KALENDERJAHRESENDE` | Das konkret geprüfte Kalenderjahr ist 2026. Die ermittelte Abrechnungsabrede und eine gesonderte Prüfung der Gewinnverteilung werden getrennt in die Fälle eingesetzt. | Die gesetzliche Ausgangsregel setzt den Rechnungsabschluss auf das Ende des 31. Dezember 2026 · Nach eigener vertraglicher Prüfung gilt derselbe Kalenderjahresstichtag auch für die Gewinnverteilung | 1 | 1 |
+
+## Liquidationsbeginn, andere Abwicklung und Liquidatoren nach §§ 735–736 BGB
+
+[Quellenzuordnung](../sources/packages/partnership-liquidation-basis.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipLiquidationBasisCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 735 | 8 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 736 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell knüpft an den tatsächlich ausgewerteten Auflösungsgrund des konkreten §-729-Sachverhalts an. Grundlage, noch maßgebliche Auflösungsphase und Anwendbarkeit der gepinnten Fassung werden mit zeitgebundenen Belegen geprüft. Art. 229 § 61 EGBGB bleibt bei denkbaren Übergangsfällen als ausdrücklich individuell geprüfte Voraussetzung sichtbar.
+- Beim nachträglichen Fund reicht ein tatsächlich bewiesener verteilungsfähiger Vermögensgegenstand. Eine unpassende Einzelakte klärt das Fehlen anderer geeigneter Vermögenspositionen nur mit vollständigem Zusatzbefund.
+- Eigenverwaltung und Insolvenzverwaltung betreffen das individuell belegte Mitgliedsverfahren. Die Zustimmung trägt nur die konkret zugeordnete Vereinbarung. Ein gesellschaftsvertraglicher Weg zu einer anderen Abwicklung ist von einer Änderung einer einzelnen Liquidationsregel zu unterscheiden.
+- Richterliche Ernennung, konkrete gerichtliche oder beschlossene Abberufung und materiell wirksame Anmeldung bleiben eigenständig. Prüfung von Erbfolge, Entstehung eines eröffneten Insolvenzverfahrens und der Reichweite des Gesellschaftsvertrags erfolgt auf Grundlage der bezeichneten fallbezogenen Belege.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 729 (Rechtlich tatsächlich maßgeblicher und datierter Auflösungsgrund), § 734 (Eine etwaige Fortsetzung der aufgelösten Gesellschaft ist eigenständig zeitlich relevant), § 726 (Rechtlich konkret zugeordnete Kündigung durch den Privatgläubiger eines Gesellschafters), § 714 (Eigene Voraussetzungen eines tatsächlichen wirksamen Beschlusses), § 736a (Abs. 1 S. 1, gesonderte Befugnis der gerichtlichen Berufung oder Abberufung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- InsO § 27 (Eröffnung und Bestellung des Insolvenzverwalters für das konkret bezeichnete Verfahren), § 270 (Abs. 1, wirksame Anordnung der Eigenverwaltung mit Verfügung durch Schuldner), § 270f (Abs. 2, Sachwalter anstelle des Verwalters bei eröffneter Eigenverwaltung). [Archiv](../sources/originals/inso-gii-xml-20261204-215518/inso.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/inso/xml.zip)
+- FamFG § 394 (Abs. 4, tatsächliche Löschung im Gesellschaftsregister wegen konkret festgestellter Vermögenslosigkeit). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+- EGBGB § 61 (Art. 229 § 61, Übergangsvorschrift zur früheren Fassung der §§ 723 bis 728). [Archiv](../sources/originals/gii-egbgb-direkt-20261209/gii-egbgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 182–183, S. 183–184. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `735-LIQUIDATION-VERMÖGEN-UND-INSOLVENZ` | Nach wirksamer Auflösung werden gewöhnliche Liquidation, Insolvenz über das Gesellschaftsvermögen und nach einer tatsächlichen Löschung neu gefundenes verteilbares Vermögen einzeln geprüft. | Die rechtswirksam aufgelöste Gesellschaft ist im gesetzlichen Regelweg zu liquidieren · Die tatsächlich eröffnete Insolvenz über das eigene Gesellschaftsvermögen verdrängt die gesellschaftsrechtliche Liquidation · Das nach der Vermögenslosigkeitslöschung tatsächlich gefundene verteilbare Guthaben eröffnet die Liquidation | 1 | 1 |
+| `735-ANDERE-ABWICKLUNG-UND-ZUSTIMMUNG` | Die Gesellschafter vereinbaren die Übernahme des abwickelnden Betriebs. Der vertragliche Auflösungsgrund entscheidet, ob eine zusätzliche Zustimmung des Gläubigers, des Insolvenzverwalters oder des Schuldners in Eigenverwaltung geprüft werden muss. | Die gewöhnliche andere Abwicklung ist wirksam vereinbart und verdrängt die gewöhnliche Liquidation · Die andere Abwicklung wird durch die wirksame Zustimmung des tatsächlich kündigenden Privatgläubigers gestützt · Die wirksame Zustimmung der bestellten Insolvenzverwalterin im konkret bezeichneten Verfahren trägt die andere Abwicklung · Die Zustimmung der Schuldnerin bei konkret geprüfter Eigenverwaltung trägt die andere Abwicklung · Die zulässige gesellschaftsvertragliche Regel geht beim konkret geprüften Überschuss der gesetzlichen Regel vor | 0 | 1 |
+| `736-AMT-VERWALTER-UND-MITERBEN` | Alma ist im gesetzlichen Regelweg berufen. Bei wirksamer Verwalterbestellung nach Auflösung übt Irina diese Stellung aus. Im Fall von Almas Tod sind mehrere Erben derselben Position festgestellt. | Die Berufung der bezeichneten Gesellschafterin folgt aus der gesetzlichen Ausgangsregel · Die bestellte Insolvenzverwalterin nimmt bei diesem Geschäft die Liquidationsposition der Mitgliedsschuldnerin wahr · Mehrere Erben, die der konkreten Liquidationsposition nachfolgen, müssen einen gemeinsamen Vertreter bestellen | 1 | 0 |
+| `736-EINZELBERUFUNG-BESCHLUSS-UND-GERICHT` | Luise gehört nicht der Gesellschaft an. Der Vertrag beruft sie im Grundfall zur Liquidatorin. Eine Variante will dieselbe Berufung nur auf eine allgemeine Mehrheitsklausel stützen. | Der konkret wirksame Gesellschaftsvertrag kann eine außenstehende Liquidatorin berufen · Die wirksame vertragliche Berufung belässt den besonderen gerichtlichen Weg unter seinen eigenen Voraussetzungen · Die für gewöhnliche Beschlüsse festgestellte Mehrheitsklausel umfasst die besondere Berufung im Zweifel nicht | 1 | 0 |
 
 ## Beschlussfassung, Geschäftsführung und Notbefugnisse nach §§ 714–715a BGB
 
@@ -27521,6 +27704,57 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `708-709-ABWEICHUNG-UND-BEITRAG` | Drei Mitglieder haben vergleichbare Reparaturleistungen vertraglich übernommen. In einer separaten Variante haben sie den Anteil am Gewinn durch eine wirksame Abrede geregelt. | Die konkret vereinbarte gesetzlich zulässige Gewinnverteilung kann den gesetzlichen Maßstab verdrängen · Almas tatsächlich vereinbarte Reparaturleistung kann als Förderung des gemeinsamen Zwecks ihr Beitrag sein · Bei bereits übernommenen gleichartigen Pflichten und verbleibendem Auslegungszweifel sind die Beiträge gleich | 2 | 0 |
 | `709-DREI-QUOTENSTUFEN` | Stimmen, Gewinn und Verlust folgen dem nachweislich einschlägigen gesetzlichen Maßstab. Die Fälle unterscheiden Werte im Verhältnis 3:2:1, vereinbarte Beitragswerte 600:300:100 und die Gleichheit ohne solche Vereinbarungen. | Für den ausdrücklich vereinbarten Beteiligungsmaßstab beträgt Almas Anteil ein Halb · Ohne Beteiligungsabrede trägt das Verhältnis der vertraglich bestimmten Beitragswerte für Alma drei Fünftel · Ohne Beteiligungsabrede und ohne vereinbarte Beitragswerte gilt für Béa ein Drittel | 0 | 1 |
 | `710-ZUSTIMMUNG-UND-BEIDE-FEHLBETRÄGE` | Die Gesellschaft erwägt eine zusätzliche Pflicht für Alma. Die konkrete Zustimmung ist in einer Variante schon Teil der Vertragsvereinbarung. Fehlbeträge bei Ausscheiden und Liquidation sind unabhängig rechtlich zugeordnet. | Die wirkliche Erhöhung von Almas bisherigem Beitrag setzt ihre eigene Zustimmung voraus · Die schon vertraglich erklärte und für genau diese Änderung wirksame Zustimmung trägt die Erhöhung · Die bereits rechtlich geprüfte Fehlbetragsregel beim Ausscheiden bleibt anwendbar · Die gesondert rechtlich geprüfte Fehlbetragsregel der Liquidation bleibt anwendbar | 1 | 0 |
+
+## Persönliche Gesellschafterhaftung, Gegenrechte und Vollstreckungstitel
+
+[Quellenzuordnung](../sources/packages/partnership-partner-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipPartnerLiabilityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 721 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 721a | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 721b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 722 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die persönliche Haftung betrifft die konkret erfasste Gesellschaftsschuld, die materiell geprüfte GbR-Stellung der bestimmten Person und den ausgewiesenen Zeitpunkt. Die tatsächliche Entstehung nach außen knüpft an die bereits geprüfte ausdrückliche Alternative des § 719 an: von allen Gesellschaftern getragener Außenakt oder tatsächlich wirksame Eintragung.
+- Rechtlich wirksame Begründung der Gesellschaftsschuld, aktueller Bestand, tatsächlicher Beitritt, Innenvereinbarung sowie wirksame Tilgung sind getrennt belegt. Die Teilbetragsrechnung hält den einmal zu erfüllenden Leistungsumfang nach §§ 421 und 422 fest. Allgemeine Rechtsgründe einer Anspruchsentstehung oder Tilgung werden im Einzelfall geprüft.
+- Für § 721b gehören tatsächliche Inanspruchnahme, konkret aus Gesellschaftssphäre erhebbarer Abwehrgrund, eigener Personenbezug, Gestaltungsrecht und dessen fortbestehende Reichweite zu getrennten Daten. Angegriffene gegenwärtige Schuld darf als solche offen sein oder bereits erloschen sein.
+- Die Titelprüfung betrifft ausschließlich die konkrete Zuordnung zum Gesellschaftsvermögen oder zum persönlichen Vollstreckungsziel nach § 722. Art des Titels, Zustellung, Klausel und weitere Voraussetzungen der ZPO bleiben konkrete eigenständige Einordnungen.
+- Eine nachweislich unmittelbar gegenüber diesem Gläubiger wirksame Vereinbarung wird für gerade diesen rechtlich festgestellten persönlichen Haftungsumfang separat geprüft. Die Reichweite bleibt bei nicht passender Akte offen. Die dispositive Innenabrede wirkt gegenüber Dritten im gesetzlichen Ausschnitt unabhängig davon nicht.
+- Nachhaftung bei tatsächlichem Ausscheiden und bei gesellschaftsrechtlichem Rollenwechsel sind eigenständige Anschlussmodule. Die geprüfte aktuelle GbR-Stellung wird im Gesellschaftsvermögens- oder Handelsregisterweg nicht pauschal fortgeschrieben.
+
+### Gelesene Quellen für externe Prämissen
+
+- ZPO § 704 (Vollstreckbare Endurteile als eigenständig vorausgesetzter Titelpfad), § 750 (Abs. 1 Konkret bezeichnete Beteiligte und Zustellung als eigenständige Vollstreckungsvoraussetzungen), § 794 (Abs. 1 weitere Vollstreckungstitel für die ausdrücklich anerkannte Rechtsform des vorgelegten Titels). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GBR721-TWO-CURRENT-PARTNERS-AND-SINGLE-REMAINING-DEBT` | Zwei Gesellschafter waren bei Begründung der Forderung Mitglieder. Eine feststehende Zahlung von 300 Euro wird beiden auf die gemeinsame Schuld von 1.000 Euro angerechnet. | Der Gesellschafter haftet dem genau bezeichneten Gläubiger für die konkrete Gesellschaftsverbindlichkeit als Gesamtschuldner persönlich. · Für die geprüfte gemeinsame Leistung verbleiben insgesamt 70000 EUR. Der Gläubiger kann den Rest insgesamt nur einmal erhalten. | 0 | 0 |
+| `GBR721-PAYMENT-OF-ALL-REMAINING-AMOUNTS` | Teilzahlung und anschließende Vollerfüllung betreffen dieselbe Gesellschaftsschuld. Die fortbestehende Beteiligung der geprüften Personen und das Erlöschen der Forderung werden getrennt ausgewertet. | Für die geprüfte gemeinsame Leistung verbleiben insgesamt 0 EUR. Der Gläubiger kann den Rest insgesamt nur einmal erhalten. | 1 | 0 |
+| `GBR721-DUPLICATED-PAYMENT-IS-DISPUTED` | Dieselbe bestätigte Teilzahlung wird zweimal in derselben Rechnung ausgewiesen. | — | 0 | 1 |
+| `GBR721-FUTURE-MEMBER-WAS-NOT-YET-OBLIGOR-IN-THAT-ROLE` | Die aktuelle Gesellschafterstellung beweist für sich keine Zahlung als Gesamtschuldner in der zuvor bestätigten Zeit ohne Mitgliedschaft. | — | 1 | 0 |
+| `GBR721-MISSING-OUTWARD-EXISTENCE-EVIDENCE` | Gesellschaftsvertrag und äußere Zielsetzung sind belegt. Ein Datenbeleg für tatsächliches Auftreten oder schon wirksame Eintragung fehlt. | — | 0 | 1 |
+| `GBR721-ACTUAL-CONSENTED-ACT-AND-REGISTRATION-ARE-ALTERNATIVE-OUTWARD-PATHS` | Für eine Fallakte ist der einstimmig getragene erste Außenakt und für die andere nur die tatsächlich wirksame Eintragung nachgewiesen. Der gesonderte gemeinsame Wille ist jeweils offen. | Der Gesellschafter haftet dem genau bezeichneten Gläubiger für die konkrete Gesellschaftsverbindlichkeit als Gesamtschuldner persönlich. | 0 | 0 |
+| `GBR721-FULLY-REVIEWED-ABSENCE-OF-OUTWARD-ESTABLISHMENT` | Eine vollständig geprüfte Geschichte bis zur behaupteten Schuldbegründung schließt beide rechtlichen Wege des Außenbeginns ausdrücklich aus. | — | 1 | 0 |
+| `GBR721-OUTWARD-ACT-AND-DEBT-USE-THE-SAME-IDENTIFIER-FOR-DISTINCT-EVENTS` | Ein feststehender Außenakt und die erst später wirksam begründete Schuld verwenden dieselbe Ereigniskennung für zwei Zeiten. | — | 0 | 1 |
+| `GBR721-CREDITOR-AGREEMENT-BINDS-THIS-CREDITOR-FOR-THIS-PERSON-AND-SCOPE` | Die Gläubigerin hat persönlich und wirksam vereinbart, dass die Gesellschafterin im hier geprüften Leistungsumfang nicht haftet. | Die konkret bezeichnete persönliche Haftung besteht dem gesetzlichen Ausgangspunkt nach. Dazu wird der konkrete Umfang möglicher Vereinbarungen im Außenverhältnis eigenständig geprüft. | 1 | 0 |
+| `GBR721-MISSING-ASSESSMENT-OF-A-CREDITOR-AGREEMENT` | Die persönliche Haftung dem gesetzlichen Ausgangspunkt nach ist belegt. Ob für den derzeit geforderten Umfang eine wirksame Außenabrede gilt, bleibt offen. | Die konkret bezeichnete persönliche Haftung besteht dem gesetzlichen Ausgangspunkt nach. Dazu wird der konkrete Umfang möglicher Vereinbarungen im Außenverhältnis eigenständig geprüft. | 0 | 1 |
+| `GBR721-EXACT-CURRENT-PARTNER-EXCLUSION-INEFFECTIVE-AGAINST-THE-THIRD-PARTY` | Der im konkreten Vertrag bezeichnete Haftungsausschluss betrifft exakt diesen persönlich haftenden Gesellschafter. Die geltend machende Gläubigerin ist hinsichtlich der Vereinbarung Dritte. | Der konkret bezeichnete vereinbarte Haftungsausschluss steht dem Anspruch dieses Dritten gegen den Gesellschafter nicht entgegen. | 0 | 0 |
+| `GBR721-ACTUAL-ACCESSION-ON-A-FORMER-DEBT` | Die Gesellschaft war bereits wirksam verpflichtet, als der dritte Gesellschafter tatsächlich eintrat. Derselbe Anspruch und ein für diesen Fall ausdrücklich vereinbarter Haftungsausschluss werden geprüft. | Die wirksam eingetretene Person haftet für die konkret vor ihrem Beitritt begründete Gesellschaftsverbindlichkeit persönlich wie die anderen Gesellschafter. · Der konkret bezeichnete vereinbarte Haftungsausschluss steht dem Anspruch dieses Dritten gegen den Gesellschafter nicht entgegen. | 0 | 0 |
+| `GBR721-LATER-DEBT-IS-NOT-COVERED-BY-PRE-ENTRY-PATH` | Der tatsächliche Eintritt ist belegt. Die in der geprüften Anspruchsakte bezeichnete Verbindlichkeit wurde erst danach begründet. | — | 1 | 0 |
+| `GBR721-ACTUAL-ENTRY-EXCLUDED` | Der behauptete Eintritt ist rechtlich in der Akte ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `GBR721-ONE-EVENT-ID-FOR-TWO-DISTINCT-ACTS` | Dieselbe Ereigniskennung wird als tatsächlicher Beitritt und Begründung der Verbindlichkeit gebraucht. | — | 0 | 1 |
+| `GBR721-PARTNER-CAN-RAISE-COMPANY-DEFENCE` | Die konkret in Anspruch genommene Person kann die gegenüber der Gesellschaft beurteilte und auf denselben Anspruch begrenzte Einrede erheben. | Der in Anspruch genommene Gesellschafter kann die der Gesellschaft in demselben Umfang zustehende Abwehrposition geltend machen. | 0 | 0 |
+| `GBR721-DEFENCE-SURVIVES-DISPUTE-ABOUT-CURRENT-OUTSTANDING` | Die konkret in Anspruch genommene Person kann die Abwehrposition aus der Gesellschaftssphäre auch bei bereits feststehendem Wegfall des ursprünglich begründeten Anspruchs geltend machen. | Der in Anspruch genommene Gesellschafter kann die der Gesellschaft in demselben Umfang zustehende Abwehrposition geltend machen. | 0 | 0 |
+| `GBR721-PERSONAL-OR-FOREIGN-DEFENCE` | Eine behauptete Abwehrposition betrifft nur einen persönlichen Grund oder eine fremde Verbindlichkeit. | — | 2 | 0 |
+| `GBR721-SET-OFF-AND-OTHER-CURRENT-WITHHOLDING-POWERS` | Die Gesellschaft hat ein Aufrechnungsrecht und ein anderes genau bezeichnetes Gestaltungsrecht, das bei Ausübung für diese Forderung zur Leistungsverweigerung berechtigt. | Der Gesellschafter darf die Befriedigung in diesem Umfang verweigern, solange das ausgewertete Gestaltungsrecht der Gesellschaft noch zusteht. | 0 | 0 |
+| `GBR721-NOT-YET-RESOLVED-OTHER-POWER` | Die gesetzliche Folge der Ausübung des konkret bezeichneten sonstigen Gestaltungsrechts ist in der Akte noch nicht belegt. | — | 0 | 1 |
+| `GBR721-DISCONTINUED-POWER` | Das in der Vergangenheit konkret zugeordnete Gestaltungsrecht besteht in der Akte ausdrücklich nicht mehr. | — | 1 | 0 |
+| `GBR721-COMPANY-TITLE-AND-PRIVATE-ACCOUNT` | Bei derselben Forderung liegen eine positive persönliche Haftungsprüfung und ein Titel gerade gegen die Gesellschaft vor. Die beiden Vermögensziele werden getrennt beurteilt. | Der Gesellschafter haftet dem genau bezeichneten Gläubiger für die konkrete Gesellschaftsverbindlichkeit als Gesamtschuldner persönlich. · Für die Zwangsvollstreckung in das Gesellschaftsvermögen ist das Titelerfordernis nach § 722 Abs. 1 erfüllt. · Aus dem vorgelegten Titel gegen die Gesellschaft findet gegen diesen Gesellschafter keine Zwangsvollstreckung statt. | 2 | 0 |
+| `GBR721-A-PERSONAL-TITLE-DOES-NOT-SATISFY-THE-COMPANY-TITLE-REQUIREMENT` | Die vorgesehene Vollstreckung betrifft Gesellschaftsvermögen. Der tatsächlich vorgelegte Titel richtet sich allein gegen die Gesellschafterin. | — | 2 | 0 |
+| `GBR721-UNKNOWN-WRIT` | Die Quelle eines möglichen konkreten Vollstreckungstitels ist noch nicht vorgelegt. | — | 1 | 1 |
 
 ## Wirkung der Eintragung und Verweisungen nach §§ 707a und 707b BGB
 
@@ -30425,6 +30659,30 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `HERAB-ZEITLICHE-BEGRENZUNG-AB-RECHTLICHEM-ENDE` | Am rechtlich festgestellten ersten nicht mehr erfassten Zeitpunkt 660 ist der maßgebliche Anspruchsteil nach dem zeitlichen Zusammenwirken der beiden Voraussetzungen beendet. | Die unbefristete Leistung wäre im konkret geprüften Umfang unbillig. Der Unterhalt ist zeitlich zu begrenzen. · Das rechtlich berücksichtigte Befristungsende des konkret geprüften Zeitraums ist bestimmt. · Der konkret geprüfte Unterhaltszeitraum liegt außerhalb des bis zum belegten Ende befristeten Anspruchs. · Für diesen Zeitpunkt liegt der Anspruchsteil außerhalb seiner bestätigten Befristung. | 0 | 0 |
 | `HERAB-VERBINDUNG-NUR-BEI-GEMEINSAM-GEPRUEFTER-WIRKUNG` | Vor Fristablauf bleibt nach zulässiger Kombination der herabgesetzte Bedarf. Die beiden Einzelmaßnahmen können in einer Vergleichsakte gestützt sein, während die gewahrten Kindesbelange ihrer gemeinsamen Anwendung entgegenstehen. | Nach gemeinsamer Prüfung von Betrag und Zeit bleiben innerhalb der Befristung 100000 Cent dieses konkreten Bedarfsteils. · Die unbefristete Leistung wäre im konkret geprüften Umfang unbillig. Der Unterhalt ist zeitlich zu begrenzen. · Die gesondert gerechtfertigte Herabsetzung und zeitliche Begrenzung können im geprüften Rahmen verbunden werden. | 1 | 2 |
 
+## Nacheheliche Leistungsfähigkeit, Billigkeit und Vermögensstamm nach § 1581 BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-capacity.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceCapacityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1581 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Eingabe unterscheidet konkret bestätigten Erwerb, verwendbare Vermögenspositionen, sonstige Verpflichtungen, angemessenen Eigenbedarf und volle ehebezogene Unterhaltsleistung. Gesetzlich beurteilte Beträge sind fallbezogen. Das Modell setzt keine pauschale Eigenbedarfsgrenze.
+- Nicht ausreichend dokumentierte Vermögenswerte blockieren den Nachweis der Gefährdung durch unvollständige Rechnungen. Ausreichende bestätigte Mittel können unabhängig von weiteren ungeklärten positiven Werten für die Vergleichsrechnung genügen.
+- Die besondere Billigkeit bestimmt die konkrete Restleistung in einem eigenen Befund. Eine arithmetische Unterdeckung bestimmt für sich allein keinen endgültigen Unterhaltsbetrag. Ansprüche anderer Unterhaltsberechtigter und Rang werden getrennt zugeordnet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1564 (Satz 2 bindet das betrachtete nacheheliche Unterhaltsverhältnis an Rechtskraft der konkreten Scheidung.), § 1577 (Eigenmittel des Berechtigten als von den Mittel- und Vermögensfragen des Verpflichteten getrennte Frage.), § 1578 (Maß der Leistung vor gesonderter Leistungsfähigkeitsprüfung.), § 1578b (Herabsetzung der Anspruchshöhe als vorausgehende, eigenständig geprüfte Frage.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LEIST-EIGENBEDARF-UND-SONSTIGE-VERPFLICHTUNGEN` | 60.000 Cent Unterhalt, 100.000 Cent angemessener Eigenbedarf und 20.000 Cent sonstige Verpflichtungen stehen 130.000 Cent Einkünften und 20.000 Cent nachgewiesenen einsetzbaren Vermögenswerten gegenüber. Ein weiterer ausreichender sicherer Betrag kann die Gefährdung widerlegen, ohne dass alle zusätzlichen Werte aufgelöst sind. | Volle Zahlung würde im geprüften Umfang den eigenen angemessenen Unterhalt des Verpflichteten gefährden. · Für die konkrete Leistungsfähigkeitsprüfung sind 20000 Cent aus dieser Vermögensposition zu berücksichtigen. · Der Verpflichtete braucht den bezeichneten Vermögensstamm wegen konkret festgestellter Unwirtschaftlichkeit oder Unbilligkeit nicht zu verwerten. · Für die konkrete Leistungsfähigkeitsprüfung sind 0 Cent aus dieser Vermögensposition zu berücksichtigen. · Für die konkrete Leistungsfähigkeitsprüfung sind 30000 Cent aus dieser Vermögensposition zu berücksichtigen. | 15 | 14 |
+| `LEIST-VERWERTUNG-DES-VERMOEGENSSTAMMS-DES-SCHULDNERS` | Eine konkrete Schuldnerposition braucht bei nachgewiesener Unwirtschaftlichkeit oder Unbilligkeit nicht verwertet zu werden. Bei rechtlich zumutbarer Verwertung ist ihr Betrag anzusetzen. Der Vermögensstamm der anderen Eheperson ist eine eigene Frage. | Der Verpflichtete braucht den bezeichneten Vermögensstamm wegen konkret festgestellter Unwirtschaftlichkeit oder Unbilligkeit nicht zu verwerten. · Für die konkrete Leistungsfähigkeitsprüfung sind 0 Cent aus dieser Vermögensposition zu berücksichtigen. · Für die konkrete Leistungsfähigkeitsprüfung sind 80000 Cent aus dieser Vermögensposition zu berücksichtigen. | 1 | 2 |
+| `LEIST-BEIDERSEITIGE-BILLIGKEIT-UND-VERBLEIBENDER-BETRAG` | Die beiderseitigen Bedürfnisse und wirtschaftlichen Verhältnisse führen im konkret beurteilten Fall zu 42.000 Cent verbleibendem Unterhalt. Der Betrag wird aus einem eigenen Billigkeitsbefund gewonnen. Unbezifferte, einseitige und betragsmäßig widersprüchliche Beurteilungen werden getrennt gezeigt. | Angesichts der Gefährdung seines angemessenen Eigenunterhalts muss der Verpflichtete nur im rechtlich beurteilten Billigkeitsumfang leisten. · Im konkret geprüften Billigkeitsumfang bleibt eine Leistung von 42000 Cent geschuldet. | 4 | 2 |
+
 ## Eigenverantwortung, Betreuung, Alter und Krankheit nach §§ 1569–1572 BGB
 
 [Quellenzuordnung](../sources/packages/post-divorce-care-age-health.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceCareCases.lean)
@@ -30454,6 +30712,31 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `NU-ALTER-ZUM-MASSGEBLICHEN-EINSATZZEITPUNKT` | Die altersbedingte Unzumutbarkeit wird zum Zeitpunkt der Scheidung, des Betreuungsendes oder nach Ende eines hierfür qualifizierten früheren Anspruchs beurteilt. Eine Ausbildung oder ein erst später vorliegender altersbezogener Befund ersetzt den erforderlichen Zeitpunkt nicht. | Im geprüften Umfang trägt die beim gesetzlich bezeichneten Ereignis bereits bestehende altersbedingte Einschränkung den Unterhaltsgrund. | 1 | 1 |
 | `NU-GESUNDHEITLICHE-EINSCHRAENKUNG-DURCHGAENGIG-SEIT-EINTRITT` | Die bezeichnete körperliche oder geistige Einschränkung wird von der jeweiligen Scheidung, dem Ende der Betreuung, dem Ende einer Ausbildung oder dem Wegfall der Voraussetzungen des § 1573 bis zum Zeitpunkt des geltend gemachten Unterhalts bewertet. | Krankheit trägt den Unterhaltsgrund im konkret geprüften Umfang seit dem zugeordneten gesetzlichen Einsatzzeitpunkt. | 1 | 1 |
 
+## Nacheheliche Auskunft, Belege und entsprechende Verzeichnisregeln nach § 1580 BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-disclosure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceDisclosureCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1580 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Auskunft betrifft konkret benannte geschiedene Ehegatten. Entsprechende Teile von § 1605 werden im Rahmen des § 1580 ausgeführt.
+- Eine rechtlich wirksame frühere Auskunft, ihr genauer sachlicher Umfang, der beurteilte Ablauf von zwei Jahren und die Glaubhaftmachung einer Veränderung sind getrennte Quellenprämissen. Die Zeitmarken der Demo bilden keine Kalenderrechnung.
+- Für Verzeichnis, Versicherung, gerichtliche Änderung und tatsächliche Abnahme werden die bestehenden §§ 260 und 261-Module mit demselben Gegenstand aufgerufen. Notwendigkeit der Auskunft und deren tatsächliche Erteilung bleiben unterschiedliche Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Rechtlich qualifizierter Zugang, soweit einschlägig. Als Eingabe nachgewiesen.), § 1564 (Satz 2 zur Auflösung der Ehe bei Rechtskraft der Entscheidung.), § 1605 (Absatz 1 Sätze 1 bis 3 und Absatz 2 für Erforderlichkeit, Belege, Verzeichnis-/Versicherungsfolgen und Wiederholung.), § 186 (Regelungsbereich der Fristenauslegung.), § 187 (Rechtlich bestimmter Beginn des Zeitraums nach früherer Auskunft.), § 188 (Rechtlich bestimmtes Ende der Jahresfrist als Eingabe.), § 259 (Absatz 3 zur geringen Bedeutung, entsprechend § 260 Absatz 3.), § 260 (Absätze 1 bis 3 zur Verzeichnispflicht, Bestandsversicherung und Ausnahme.), § 261 (Absätze 1 und 2 zur möglichen gerichtlichen Anpassung und Abnahmekosten.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `AUSK-GEGENSEITIGES-ERFORDERLICHES-VERLANGEN` | Nach rechtskräftiger Scheidung verlangen die früheren Ehegatten voneinander erforderliche Angaben über Einkommen und Vermögen. Die Auskunft dient der Feststellung möglichen Unterhalts. Ein vor Rechtskraft zugegangenes Begehren und eine ungeklärte Gleichmarke geben unterschiedliche Ergebnisse. | Der befragte frühere Ehegatte muss über Einkünfte im konkret erforderlichen Umfang Auskunft geben. · Dem rechtlich zugeordneten Auskunftsverlangen steht die konkret geprüfte Zweijahresregel nicht entgegen. · Der befragte frühere Ehegatte muss über Vermögen im konkret erforderlichen Umfang Auskunft geben. | 2 | 2 |
+| `AUSK-ZWEIJAHRESGRENZE-UND-GLAUBHAFTMACHUNG` | Das frühe Wiederholungsverlangen wird zu seinem Empfang geprüft. Eine glaubhafte deutliche Einkommenssteigerung oder ein nachträglicher Vermögenserwerb ermöglichen die vorzeitige Auskunft. Nach dem rechtlich bestimmten Ablauf greift die Sperre nicht mehr. Unklare und zeitlich widersprüchliche frühere Auskünfte werden ausgewiesen. | Der befragte frühere Ehegatte muss über Einkünfte im konkret erforderlichen Umfang Auskunft geben. · Dem rechtlich zugeordneten Auskunftsverlangen steht die konkret geprüfte Zweijahresregel nicht entgegen. | 2 | 10 |
+| `AUSK-EINKOMMENSBELEGE-UND-NACHHOLUNG` | Die konkret verlangte Arbeitgeberbescheinigung betrifft die Einkommenshöhe. Ein fortbestehendes altes Belegverlangen bleibt getrennt von der Frage, ob dieselbe Auskunft erneut verlangt werden kann. | Der auskunftspflichtige frühere Ehegatte hat auf dieses Verlangen die konkreten Belege über die Höhe der Einkünfte vorzulegen. | 2 | 0 |
+| `AUSK-BESTANDSVERZEICHNIS-VERSICHERUNG-BESCHLUSS-UND-KOSTEN` | Nach Vorlage eines Verzeichnisses ist rechtlich Anlass zu Sorgfaltszweifeln festgestellt. Das konkrete Verlangen, die gerichtliche Änderung, die tatsächliche Abnahme und dafür entstandene Kosten werden einzeln ausgewiesen. Ohne Anlass oder bei geringer Bedeutung scheidet die Pflicht zur Versicherung aus. | Der rechtlich bestimmte Bestand ist für die konkrete Auskunft durch ein Verzeichnis anzugeben. · Der Auskunftspflichtige muss auf das bezeichnete Verlangen hin den Bestand zu Protokoll an Eides statt versichern. · Das bezeichnete Gericht kann eine den Umständen entsprechende Änderung der Versicherung beschließen. · Der genau zugeordnete gerichtliche Beschluss zur Änderung der Versicherung ist tatsächlich wirksam. · Wer die rechtswirksam begehrte Versicherung verlangt, trägt die Kosten ihrer Abnahme. · Der Auskunftsuchende trägt die tatsächlich entstandenen und für diese Abnahme belegten Kosten. | 10 | 1 |
+
 ## Unterhalt bei Erwerbssuche, Einkommensdifferenz und Qualifikation nach §§ 1573–1574 BGB
 
 [Quellenzuordnung](../sources/packages/post-divorce-employment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceEmploymentCases.lean)
@@ -30481,6 +30764,33 @@ Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ERW-ARBEITSEINKOMMEN-UND-AUFSTOCKUNG` | Angemessene Arbeit deckt bei 72.000 Cent anrechenbaren Einkünften und 160.000 Cent vollem Unterhalt noch nicht den ganzen Bedarf. Die Differenz beträgt 88.000 Cent. Bei vollständig gedecktem Bedarf ist sie ausgeschlossen, bei fehlender Höhe bleibt die Bezifferung offen. | Das Einkommen aus angemessener Arbeit trägt den vollen Unterhalt im konkret geprüften Umfang nicht. Der verbleibende Teil begründet Aufstockungsunterhalt. · Der konkret belegte Unterschied zwischen anrechenbaren Einkünften und vollem Unterhalt beträgt 88000 Cent. | 2 | 10 |
 | `ERW-ANSCHLUSS-AN-WEGGEFALLENEN-UNTERHALT` | Ausbildungsunterhalt war konkret geschuldet und seine Voraussetzungen sind weggefallen. Fehlende Arbeit oder eine Einkommensdifferenz können Anschlussunterhalt tragen. Der Wegfall eines anderen Anspruchs ersetzt diesen Nachweis nicht. | Die Eheperson kann im bezeichneten offenen Unterhaltsteil wegen der seit der Scheidung nicht erreichbaren angemessenen Erwerbstätigkeit Unterhalt verlangen. · Nach Wegfall des konkreten früheren Unterhaltstatbestands ist Unterhalt wegen Nichterreichens einer angemessenen Erwerbstätigkeit zu prüfen. · Das Einkommen aus angemessener Arbeit trägt den vollen Unterhalt im konkret geprüften Umfang nicht. Der verbleibende Teil begründet Aufstockungsunterhalt. · Der konkret belegte Unterschied zwischen anrechenbaren Einkünften und vollem Unterhalt beträgt 88000 Cent. · Nach Wegfall des konkreten früheren Unterhaltstatbestands trägt die festgestellte Erwerbseinkommensdifferenz den ergänzenden Unterhaltsgrund. | 4 | 9 |
 | `ERW-VERLUST-VORHERIGER-EINKUENFTE-UND-TEILDECKUNG` | Angemessenes Einkommen geht trotz nachgewiesener Bemühung verloren. Ein belegter bislang nicht nachhaltig gedeckter Bedarf und eine nur teilweise nachhaltige Deckung werden unterschieden. 80.000 Cent nachhaltige Deckung ergeben bei 160.000 Cent vollem Bedarf einen Unterschied von 80.000 Cent. | Wegen des konkret belegten Einkommensverlusts nach gescheiterter nachhaltiger Sicherung kommt Unterhalt für den geprüften Teil in Betracht. · Bei lediglich teilweiser nachhaltiger Sicherung kann die Eheperson den ungedeckten Unterschied verlangen. · Der konkret bezifferte Unterschied zwischen nachhaltig gesichertem und vollem Unterhalt beträgt 80000 Cent. | 9 | 4 |
+
+## Grobe Unbilligkeit und konkret begründete Unterhaltsbeschränkungen nach § 1579 BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-gross-hardship.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceGrossHardshipCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1579 | 9 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die quantifizierte Reichweite einer Versagung oder Herabsetzung und die zeitliche Begrenzung werden für den konkret bezeichneten Anspruchsteil und Zeitpunkt als eigene Rechtsfolgen geprüft.
+- Schwere, Mutwilligkeit, Nähe eines Angehörigen und Vergleichbarkeit eines weiteren Grundes sind fallweise Beurteilungsprämissen. Die Fallakte gibt keine allgemeinen strafrechtlichen oder familienrechtlichen Definitionen vor.
+- Die Geldkollision bedeutet zwei nach den eingegebenen Belegen gleichzeitig wirksame und unvereinbare Ergebnisse für denselben Teil. Sie belegt keinen Widerspruch im unveränderten gesetzlichen Wortlaut.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1360 (Gesetzlicher Ausgangspunkt zur konkreten früheren Familienunterhaltspflicht.), § 1567 (Rechtlich beurteiltes Getrenntleben als zeitlicher Vergleichspunkt.), § 1570 (Zeitraum der Pflege oder Erziehung eines gemeinschaftlichen Kindes als Teil der konkreten Dauerprüfung.), § 1578b (Eigenständige Regel zur Herabsetzung und zeitlichen Begrenzung, mit wiederverwendeter Prüfung gewahrter Kindesbelange.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- StGB § 12 (Strafrechtliche Einordnung als Verbrechen oder Vergehen einschließlich Absatz 3.), § 15 (Vorsätzliche Handlung und gesetzlich eigens vorgesehene Fahrlässigkeit.). [Archiv](../sources/originals/stgb-gii-xml-20260928-220002/stgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/stgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `HART-KURZE-EHE-UND-VERFESTIGTE-LEBENSGEMEINSCHAFT` | Kurze Ehedauer wird unter Berücksichtigung der konkret geprüften Betreuungszeit eingeordnet. Eine verfestigte Lebensgemeinschaft muss am Unterhaltszeitpunkt vorliegen. Gegenläufige Belege zum selben Grund bleiben streitig und ein anderer belegter Grund ist eigenständig. | Ein konkret geprüfter gesetzlicher Grund trägt die grobe Unbilligkeit der Inanspruchnahme. Welche Rechtsfolge unter Wahrung der Kindesbelange greift, bedarf eigener Prüfung. · Die Voraussetzungen dieses konkreten gesetzlichen Grundes sind für den geprüften Unterhaltsteil gestützt. | 4 | 5 |
+| `HART-VERBRECHEN-ODER-SCHWERES-VORSAETZLICHES-VERGEHEN` | Im synthetischen Beispiel ist ein Verbrechen gegen den Verpflichteten oder ein schweres vorsätzliches Vergehen gegen seine rechtlich nahe verwandte Person gesondert belegt. Eine falsch zugeordnete Opferrolle oder fehlender Vorsatz beim Vergehen trägt den Zweig nicht. | Ein konkret geprüfter gesetzlicher Grund trägt die grobe Unbilligkeit der Inanspruchnahme. Welche Rechtsfolge unter Wahrung der Kindesbelange greift, bedarf eigener Prüfung. · Die Voraussetzungen dieses konkreten gesetzlichen Grundes sind für den geprüften Unterhaltsteil gestützt. | 4 | 0 |
+| `HART-MUTWILLIGE-BEDUERFTIGKEIT-ODER-VERMOEGENSINTERESSEN` | Die mutwillige verursachte aktuelle Bedürftigkeit und der eigenständige Verstoß gegen schwere konkrete Vermögensinteressen sind verschiedene Wege. Ein fehlender Ursachebezug und unaufgeklärte Mutwilligkeit führen zu unterschiedlichen Befunden. | Ein konkret geprüfter gesetzlicher Grund trägt die grobe Unbilligkeit der Inanspruchnahme. Welche Rechtsfolge unter Wahrung der Kindesbelange greift, bedarf eigener Prüfung. · Die Voraussetzungen dieses konkreten gesetzlichen Grundes sind für den geprüften Unterhaltsteil gestützt. | 2 | 2 |
+| `HART-LAENGERE-PFLICHTVERLETZUNG-VOR-TRENNUNG-ODER-SCHWERES-FEHLVERHALTEN` | Geprüft werden getrennt eine gröbliche Verletzung der Familienunterhaltspflicht noch vor der Trennung, ein offensichtlich schweres zurechenbares Fehlverhalten und ein anderer konkret gleich schwerer Grund. Die Gleichmarke vor Trennung erfordert eine rechtlich belegte Reihenfolge. | Ein konkret geprüfter gesetzlicher Grund trägt die grobe Unbilligkeit der Inanspruchnahme. Welche Rechtsfolge unter Wahrung der Kindesbelange greift, bedarf eigener Prüfung. · Die Voraussetzungen dieses konkreten gesetzlichen Grundes sind für den geprüften Unterhaltsteil gestützt. | 6 | 2 |
+| `HART-VERSAGUNG-HERABSETZUNG-BEFRISTUNG-UND-BELEGKOLLISION` | Versagung, Herabsetzung und Befristung werden einzeln unter Beachtung der Kindesbelange geprüft. In einer bewusst widersprüchlichen Akte sind Versagung und fortgeltende Herabsetzung im selben Umfang als tatsächlich wirksam erfasst. Der Vergleich meldet 0 gegenüber 62.500 Cent. Eine bloß erwogene Versagung löst dies nicht aus. | Wegen der festgestellten groben Unbilligkeit kommt die Versagung im konkret geprüften Umfang in Betracht. · Nach der konkret ausgewählten Rechtsfolge bleiben in diesem Anspruchsteil 0 Cent. · Wegen der festgestellten groben Unbilligkeit kommt die Herabsetzung im konkret geprüften Umfang in Betracht. · Nach der konkret ausgewählten Rechtsfolge bleiben in diesem Anspruchsteil 62500 Cent. · Wegen der festgestellten groben Unbilligkeit kommt eine zeitliche Begrenzung im konkret geprüften Umfang in Betracht. · Der Anspruchsteil liegt nach der wegen grober Unbilligkeit maßgeblichen Befristung außerhalb seiner Dauer. · Für diese Rechtsfrage liegen zwei gleichzeitig als wirksam festgestellte Rechtsfolgen mit 0 und 62500 Cent vor. | 3 | 1 |
 
 ## Nachehelicher Lebensbedarf und Schadensaufwand nach §§ 1578–1578a BGB
 
