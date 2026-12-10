@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-49 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 126 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+53 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 135 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 94 Beweisterme und 114 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 127 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 103 Beweisterme und 126 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 139 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 95 der 126 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 104 der 135 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 49 | 91 |
+| 1 · Allgemeiner Teil | 140 | 53 | 87 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -297,6 +297,38 @@ Für 95 der 126 modellierten Paketaussagen enthalten die ausdrücklich zugeordne
 | `stgb-31-gang-prevents` | Das Mitglied verhindert den verabredeten Raub durch eine Warnung. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
 | `stgb-31-readiness-abandoned` | Ein Beteiligter erklärt sich zu einem Raub bereit und gibt das Vorhaben freiwillig auf. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
 | `stgb-30-theft-agreement` | Die Beteiligten verabreden einen Diebstahl. | — | 3 | 0 |
+
+## Strafaussetzung und Aussetzung des Strafrestes nach §§ 56, 56a, 57, 57a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/probation.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Probation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 56 | 3 | 3 | 0 | 0 | Teilinventar |
+| § 56a | 1 | 1 | 0 | 0 | Teilinventar |
+| § 57 | 3 | 3 | 0 | 0 | Teilinventar |
+| § 57a | 2 | 2 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Strafen, Verbüßung und Bewährungszeit werden in vollen Monaten erfasst; zwei Drittel und die Hälfte werden exakt ohne Rundung verglichen.
+- Prognose, Sicherheitsinteresse, Einwilligung, besondere Umstände, Verteidigung der Rechtsordnung und besondere Schwere der Schuld sind Eingaben.
+- Auflagen und Weisungen (§§ 56b–56d), Widerruf (§§ 56f, 56g), Anrechnung (§ 57 Abs. 4, § 57a Abs. 2), Sperrfristen (§ 57 Abs. 7, § 57a Abs. 4) und Bewährungshilfe sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-56-1-eight-months` | Acht Monate, günstige Prognose. | Das Gericht setzt die Vollstreckung zur Bewährung aus | 1 | 0 |
+| `stgb-56-3-defence` | Acht Monate, aber die Verteidigung der Rechtsordnung gebietet die Vollstreckung. | — | 2 | 0 |
+| `stgb-56-2-twenty-months` | Zwanzig Monate, günstige Prognose und besondere Umstände. | Das Gericht kann die Vollstreckung zur Bewährung aussetzen | 1 | 0 |
+| `stgb-56-2-no-special` | Zwanzig Monate ohne besondere Umstände. | — | 2 | 0 |
+| `stgb-56a-too-short` | Bewährungszeit von einem Jahr. | — | 2 | 0 |
+| `stgb-57-1-two-thirds` | Drei Jahre, 24 Monate verbüßt. | Das Gericht setzt den Strafrest zur Bewährung aus | 1 | 1 |
+| `stgb-57-1-too-early` | Drei Jahre, 23 Monate verbüßt. | — | 2 | 1 |
+| `stgb-57-2-first-sentence` | Erstverbüßung von zwei Jahren, ein Jahr verbüßt. | Das Gericht kann den Strafrest schon zur Halbstrafe aussetzen | 2 | 0 |
+| `stgb-57-2-under-six-months` | Erstverbüßung von zehn Monaten, fünf verbüßt. | — | 3 | 0 |
+| `stgb-57-3-remainder` | Zehn Jahre, 80 Monate verbüßt, Bewährungszeit drei Jahre unter dem Strafrest. | — | 3 | 0 |
+| `stgb-57a-fifteen-years` | Lebenslang, fünfzehn Jahre verbüßt. | Das Gericht setzt den Rest der lebenslangen Freiheitsstrafe zur Bewährung aus | 2 | 0 |
+| `stgb-57a-gravity` | Lebenslang, besondere Schwere der Schuld festgestellt. | — | 3 | 0 |
 
 ## Notwehr und Notstand nach §§ 32–35 StGB
 

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "id": "probation",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Probation",
+  "limits": [
+    "Strafen, Verbüßung und Bewährungszeit werden in vollen Monaten erfasst; zwei Drittel und die Hälfte werden exakt ohne Rundung verglichen.",
+    "Prognose, Sicherheitsinteresse, Einwilligung, besondere Umstände, Verteidigung der Rechtsordnung und besondere Schwere der Schuld sind Eingaben.",
+    "Auflagen und Weisungen (§§ 56b–56d), Widerruf (§§ 56f, 56g), Anrechnung (§ 57 Abs. 4, § 57a Abs. 2), Sperrfristen (§ 57 Abs. 7, § 57a Abs. 4) und Bewährungshilfe sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "56",
+      "xmlDocumentId": "BJNR001270871BJNE012504307",
+      "sha256": "b0c79c722043c4a5c3a4cd9ca8574008700b6c53ff7a327b66f705f1e769380c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.56.1.1.suspension-up-to-one-year",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Verurteilung zu Freiheitsstrafe von nicht mehr als einem Jahr setzt das Gericht die Vollstreckung der Strafe zur Bewährung aus,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Suspension.mandatory",
+            "GermanLegalLean.StGB.Probation.Suspension.discretionary",
+            "GermanLegalLean.StGB.Probation.Suspension.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.up_to_one_year_with_good_prognosis_must_be_suspended"
+          ],
+          "caseIds": [
+            "stgb-56-1-eight-months",
+            "stgb-56-3-defence"
+          ],
+          "premises": [
+            "Die Prognose ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.56.2.1.suspension-up-to-two-years-special-circumstances",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann unter den Voraussetzungen des Absatzes 1 auch die Vollstreckung einer höheren Freiheitsstrafe, die zwei Jahre nicht übersteigt, zur Bewährung aussetzen, wenn nach der Gesamtwürdigung von Tat und Persönlichkeit des Verurteilten besondere Umstände vorliegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Suspension.discretionary",
+            "GermanLegalLean.StGB.Probation.Suspension.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.up_to_two_years_needs_special_circumstances"
+          ],
+          "caseIds": [
+            "stgb-56-2-twenty-months",
+            "stgb-56-2-no-special"
+          ],
+          "premises": [
+            "Besondere Umstände sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.56.3.defence-of-legal-order",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Verurteilung zu Freiheitsstrafe von mindestens sechs Monaten wird die Vollstreckung nicht ausgesetzt, wenn die Verteidigung der Rechtsordnung sie gebietet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Suspension.notBlocked",
+            "GermanLegalLean.StGB.Probation.Suspension.mandatory",
+            "GermanLegalLean.StGB.Probation.Suspension.discretionary",
+            "GermanLegalLean.StGB.Probation.Suspension.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.defence_of_legal_order_blocks_only_from_six_months"
+          ],
+          "caseIds": [
+            "stgb-56-3-defence",
+            "stgb-56-1-eight-months"
+          ],
+          "premises": [
+            "Die Abwägung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "56a",
+      "xmlDocumentId": "BJNR001270871BJNE012602307",
+      "sha256": "367c64b6fc2c13ac594cda85b079428a9d5f0916cb92a482bd159b9f836ca5f3",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.56a.1.2.probation-two-to-five-years",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie darf fünf Jahre nicht überschreiten und zwei Jahre nicht unterschreiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Suspension.periodValid",
+            "GermanLegalLean.StGB.Probation.Parole.periodValid",
+            "GermanLegalLean.StGB.Probation.Suspension.mandatory",
+            "GermanLegalLean.StGB.Probation.Suspension.discretionary",
+            "GermanLegalLean.StGB.Probation.Suspension.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.probation_period_must_lie_between_two_and_five_years"
+          ],
+          "caseIds": [
+            "stgb-56a-too-short",
+            "stgb-56-1-eight-months"
+          ],
+          "premises": [
+            "Die Bewährungszeit ist bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "57",
+      "xmlDocumentId": "BJNR001270871BJNE013307123",
+      "sha256": "0bcf1ffc2ff53282346b88d92a3b663f0713327e2456b52a4bbc5ab6f29e194f",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.57.1.1.remainder-after-two-thirds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zwei Drittel der verhängten Strafe, mindestens jedoch zwei Monate, verbüßt sind,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Parole.common",
+            "GermanLegalLean.StGB.Probation.Parole.twoThirds",
+            "GermanLegalLean.StGB.Probation.Parole.half",
+            "GermanLegalLean.StGB.Probation.Parole.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.two_thirds_exactly_suffices_one_month_less_does_not",
+            "GermanLegalLean.StGB.Probation.Examples.two_thirds_bar_is_never_below_half_bar"
+          ],
+          "caseIds": [
+            "stgb-57-1-two-thirds",
+            "stgb-57-1-too-early"
+          ],
+          "premises": [
+            "Sicherheitsinteresse und Einwilligung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.57.2.remainder-after-half",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schon nach Verbüßung der Hälfte einer zeitigen Freiheitsstrafe, mindestens jedoch von sechs Monaten, kann das Gericht die Vollstreckung des Restes zur Bewährung aussetzen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Parole.half",
+            "GermanLegalLean.StGB.Probation.Parole.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.half_time_for_first_sentence_up_to_two_years"
+          ],
+          "caseIds": [
+            "stgb-57-2-first-sentence",
+            "stgb-57-2-under-six-months"
+          ],
+          "premises": [
+            "Erstverbüßung oder besondere Umstände sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.57.3.1.probation-not-shorter-than-remainder",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Bewährungszeit darf, auch wenn sie nachträglich verkürzt wird, die Dauer des Strafrestes nicht unterschreiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Parole.remainder",
+            "GermanLegalLean.StGB.Probation.Parole.periodValid",
+            "GermanLegalLean.StGB.Probation.Parole.twoThirds",
+            "GermanLegalLean.StGB.Probation.Parole.half",
+            "GermanLegalLean.StGB.Probation.Parole.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.probation_may_not_be_shorter_than_the_remainder"
+          ],
+          "caseIds": [
+            "stgb-57-3-remainder",
+            "stgb-57-1-two-thirds"
+          ],
+          "premises": [
+            "Die Bewährungszeit ist bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "57a",
+      "xmlDocumentId": "BJNR001270871BJNE013404377",
+      "sha256": "e65b66e4ae1ed4cc53e66ba913d0e5cf7a11114191b0a18d2dbab76794c7073e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.57a.1.1.life-remainder-after-fifteen-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "fünfzehn Jahre der Strafe verbüßt sind,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Parole.lifeRelease",
+            "GermanLegalLean.StGB.Probation.Parole.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.life_remainder_after_fifteen_years_unless_particular_gravity"
+          ],
+          "caseIds": [
+            "stgb-57a-fifteen-years",
+            "stgb-57a-gravity"
+          ],
+          "premises": [
+            "Die Schwere der Schuld ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.57a.3.1.five-years-probation-after-life",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Dauer der Bewährungszeit beträgt fünf Jahre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Probation.Parole.lifeRelease"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Probation.Examples.life_remainder_after_fifteen_years_unless_particular_gravity"
+          ],
+          "caseIds": [
+            "stgb-57a-fifteen-years",
+            "stgb-57a-gravity"
+          ],
+          "premises": [
+            "Die Bewährungszeit ist bestimmt."
+          ]
+        }
+      ]
+    }
+  ]
+}
