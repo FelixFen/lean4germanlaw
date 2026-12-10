@@ -1,0 +1,27 @@
+name: Rechtskartographie prüfen
+
+on:
+  pull_request:
+    paths:
+      - 'scripts/cartography.py'
+      - 'scripts/test_cartography.py'
+      - 'sources/cartography/**'
+      - 'docs/rechtskartographie.*'
+      - 'reports/bgb-pakete.json'
+      - '.github/workflows/cartography.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '0 4 * * 1'
+
+jobs:
+  check-cartography:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Kartografie-Tests und SVG-Geometrie prüfen
+        run: |
+          python3 -m unittest scripts/test_cartography.py -v
+          python3 scripts/cartography.py --check
