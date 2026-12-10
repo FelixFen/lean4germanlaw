@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-56 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 144 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 36 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 36 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+60 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 152 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 39 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 39 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 109 Beweisterme und 136 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 147 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 114 Beweisterme und 147 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 157 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 111 der 144 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 119 der 152 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 56 | 84 |
+| 1 · Allgemeiner Teil | 140 | 60 | 80 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -393,6 +393,36 @@ Für 111 der 144 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-35-self-caused` | Die Täterin hat die Gefahr selbst verursacht und hätte sie hinnehmen müssen. | Die Strafe kann nach § 49 Abs. 1 gemildert werden | 1 | 0 |
 | `stgb-35-2-unavoidable-mistake` | Die Täterin nimmt eine Rettungslage unvermeidbar irrig an. | Der Täter wird wegen unvermeidbaren Irrtums über entschuldigende Umstände nicht bestraft | 1 | 0 |
 | `stgb-35-2-avoidable-mistake` | Die Täterin hätte bei gebotener Prüfung erkannt, dass keine Gefahr bestand. | Der Täter wird bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern | 1 | 0 |
+
+## Schwellen der Strafzumessung nach §§ 46a, 47, 59, 60 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/sentencing-thresholds.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/SentencingThresholds.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 46a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 47 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 59 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 60 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die verwirkte Strafe ist Eingabe, ebenso alle Wertungen: Unerlässlichkeit der kurzen Freiheitsstrafe, Täter-Opfer-Ausgleich, Prognose, besondere Umstände, Verteidigung der Rechtsordnung und Schwere der Tatfolgen.
+- Ob das Gericht von einer Kannvorschrift (§ 46a, § 59) Gebrauch macht, ist nicht modelliert; das Paket stellt nur fest, dass die Voraussetzungen vorliegen.
+- Einziehung neben der Verwarnung (§ 59 Abs. 1 Satz 2, Abs. 2 Satz 1) und die weiteren Vorschriften zur Verwarnung (§§ 59a–59c) sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-47-1-short` | Drei Monate verwirkt, keine besonderen Umstände. | — | 6 | 0 |
+| `stgb-47-1-indispensable` | Drei Monate, die Freiheitsstrafe ist unerlässlich. | Die Freiheitsstrafe darf verhängt werden | 5 | 0 |
+| `stgb-47-2-fine` | Das Gesetz droht nur Freiheitsstrafe ab drei Monaten an; drei Monate sind verwirkt. | Das Gericht verhängt Geldstrafe von mindestens 90 Tagessätzen | 5 | 0 |
+| `stgb-46a-dispense` | Ein Jahr verwirkt, Täter-Opfer-Ausgleich gelungen. | Die Freiheitsstrafe darf verhängt werden · Die Strafe kann nach § 49 Abs. 1 gemildert werden · Das Gericht kann nach § 46a von Strafe absehen | 3 | 0 |
+| `stgb-46a-too-high` | Dreizehn Monate verwirkt, Täter-Opfer-Ausgleich gelungen. | Die Freiheitsstrafe darf verhängt werden · Die Strafe kann nach § 49 Abs. 1 gemildert werden | 4 | 0 |
+| `stgb-59-warning` | 90 Tagessätze, günstige Prognose und besondere Umstände. | Das Gericht kann verwarnen und die Verurteilung vorbehalten | 5 | 0 |
+| `stgb-59-too-high` | 181 Tagessätze verwirkt. | — | 6 | 0 |
+| `stgb-59-2-measure` | Neben der Verwarnung ist eine Maßregel angeordnet. | — | 6 | 0 |
+| `stgb-60-dispense` | Der Täter wurde bei dem von ihm verschuldeten Unfall schwer verletzt; ein Jahr verwirkt. | Die Freiheitsstrafe darf verhängt werden · Das Gericht sieht von Strafe ab | 4 | 0 |
+| `stgb-60-too-high` | Dreizehn Monate verwirkt. | Die Freiheitsstrafe darf verhängt werden | 5 | 0 |
 
 ## Gesetzlichkeit, zeitliche und örtliche Geltung nach §§ 1–4, 8, 9 StGB
 

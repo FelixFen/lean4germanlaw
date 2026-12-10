@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 1,
+  "id": "sentencing-thresholds",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.SentencingThresholds",
+  "limits": [
+    "Die verwirkte Strafe ist Eingabe, ebenso alle Wertungen: Unerlässlichkeit der kurzen Freiheitsstrafe, Täter-Opfer-Ausgleich, Prognose, besondere Umstände, Verteidigung der Rechtsordnung und Schwere der Tatfolgen.",
+    "Ob das Gericht von einer Kannvorschrift (§ 46a, § 59) Gebrauch macht, ist nicht modelliert; das Paket stellt nur fest, dass die Voraussetzungen vorliegen.",
+    "Einziehung neben der Verwarnung (§ 59 Abs. 1 Satz 2, Abs. 2 Satz 1) und die weiteren Vorschriften zur Verwarnung (§§ 59a–59c) sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "46a",
+      "xmlDocumentId": "BJNR001270871BJNE060601307",
+      "sha256": "69dbdf3a643afd1457354c1dea43027296c410566c414f1560366e8f91797794",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.46a.1.offender-victim-reconciliation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann das Gericht die Strafe nach § 49 Abs. 1 mildern oder, wenn keine höhere Strafe als Freiheitsstrafe bis zu einem Jahr oder Geldstrafe bis zu dreihundertsechzig Tagessätzen verwirkt ist, von Strafe absehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year"
+          ],
+          "caseIds": [
+            "stgb-46a-dispense",
+            "stgb-46a-too-high"
+          ],
+          "premises": [
+            "Der Ausgleich ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "47",
+      "xmlDocumentId": "BJNR001270871BJNE011602307",
+      "sha256": "9d0f01ed0bfb4be8ca71d9f3c44b67eefac22c62079444d65009951aa7d35947",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.47.1.short-prison-only-if-indispensable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Freiheitsstrafe unter sechs Monaten verhängt das Gericht nur, wenn besondere Umstände, die in der Tat oder der Persönlichkeit des Täters liegen, die Verhängung einer Freiheitsstrafe zur Einwirkung auf den Täter oder zur Verteidigung der Rechtsordnung unerläßlich machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability"
+          ],
+          "caseIds": [
+            "stgb-47-1-short",
+            "stgb-47-1-indispensable"
+          ],
+          "premises": [
+            "Die Unerlässlichkeit ist bewertet."
+          ]
+        },
+        {
+          "id": "stgb.47.2.1.fine-instead-of-short-prison",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Droht das Gesetz keine Geldstrafe an und kommt eine Freiheitsstrafe von sechs Monaten oder darüber nicht in Betracht, so verhängt das Gericht eine Geldstrafe, wenn nicht die Verhängung einer Freiheitsstrafe nach Absatz 1 unerläßlich ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month"
+          ],
+          "caseIds": [
+            "stgb-47-2-fine",
+            "stgb-47-1-short"
+          ],
+          "premises": [
+            "Die Strafdrohung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.47.2.2.thirty-rates-per-month-of-raised-minimum",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "dabei entsprechen dreißig Tagessätze einem Monat Freiheitsstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month"
+          ],
+          "caseIds": [
+            "stgb-47-2-fine",
+            "stgb-47-1-short"
+          ],
+          "premises": [
+            "Das erhöhte Mindestmaß ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "59",
+      "xmlDocumentId": "BJNR001270871BJNE013605123",
+      "sha256": "44d2a1016b9d2550be9e37aa1cbf8ac48d5f5bbbede4f482e4c4d1d4d0754ee2",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.59.1.1.warning-with-reserved-fine",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand Geldstrafe bis zu einhundertachtzig Tagessätzen verwirkt, so kann das Gericht ihn neben dem Schuldspruch verwarnen, die Strafe bestimmen und die Verurteilung zu dieser Strafe vorbehalten,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure"
+          ],
+          "caseIds": [
+            "stgb-59-warning",
+            "stgb-59-too-high"
+          ],
+          "premises": [
+            "Prognose und besondere Umstände sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.59.2.2.no-warning-beside-measures",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Neben Maßregeln der Besserung und Sicherung ist die Verwarnung mit Strafvorbehalt nicht zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure"
+          ],
+          "caseIds": [
+            "stgb-59-2-measure",
+            "stgb-59-warning"
+          ],
+          "premises": [
+            "Die Anordnung einer Maßregel ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "60",
+      "xmlDocumentId": "BJNR001270871BJNE014002307",
+      "sha256": "191c77aa56ac0110f9bd426a8ed04c74bd70b87dcc486c8e50a3205ab4d7335a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.60.1.dispense-with-penalty",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht sieht von Strafe ab, wenn die Folgen der Tat, die den Täter getroffen haben, so schwer sind, daß die Verhängung einer Strafe offensichtlich verfehlt wäre.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year"
+          ],
+          "caseIds": [
+            "stgb-60-dispense",
+            "stgb-60-too-high"
+          ],
+          "premises": [
+            "Die Tatfolgen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.60.2.not-above-one-year",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Täter für die Tat eine Freiheitsstrafe von mehr als einem Jahr verwirkt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense",
+            "GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year"
+          ],
+          "caseIds": [
+            "stgb-60-too-high",
+            "stgb-60-dispense"
+          ],
+          "premises": [
+            "Die verwirkte Strafe ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
