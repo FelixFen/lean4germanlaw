@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2448 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10122 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2433 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2415 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2470 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10218 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2455 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2437 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 7952 Beweisterme und 20540 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19821 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 8044 Beweisterme und 20753 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19881 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 7000 der 10122 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 7049 der 10218 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
 | 2 · Recht der Schuldverhältnisse | 889 | 889 | 0 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 441 | 36 |
+| 4 · Familienrecht | 477 | 463 | 14 |
 | 5 · Erbrecht | 436 | 436 | 0 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -5330,6 +5330,45 @@ Für 7000 der 10122 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `VERM-ACQUISITION-OPEN` | Ob die Eltern für eine andere Rechnung erwerben wollen, ist offen. | — | 2 | 2 |
 | `VERM-ACQUISITION-MOVABLE-RIGHT` | Erwerb eines Rechts an einer der bezeichneten beweglichen Sachen mit Kindesmitteln. | Das bezeichnete sonstige Recht geht nach der entsprechenden Erwerbsregel auf das Kind über | 3 | 0 |
 | `VERM-ACQUISITION-ASSIGNABLE` | Ein anderes Recht wird erworben. Zur Übertragung des Rechts genügt nach Prüfung ein Abtretungsvertrag. | Das bezeichnete sonstige Recht geht nach der entsprechenden Erwerbsregel auf das Kind über | 3 | 0 |
+
+## Ausstattung aus Eltern- und Kindesvermögen, Umfang der Schenkung und Gewährleistung
+
+[Quellenzuordnung](../sources/packages/child-advancement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildAdvancementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1624 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1625 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Anlass und Zweck der genau bezeichneten Ausstattung sowie rechtliche Elternstellung, wirksame Verfügung und gegebenenfalls die maßgebliche vereinbarte Lebenspartnerschaft sind konkret beurteilte Fakten. Es wird keine neue inländische Lebenspartnerschaft nach Änderung des LPartG fingiert.
+- Die Vermögensverhältnisse und weiteren Umstände ergeben die Angemessenheitsgrenze als gebundene Bewertungsprämisse. Eine feste Betragsgrenze, Währungsumrechnung oder allgemeine Teilung gemischter Quellen wird nicht unterstellt. Unterschiedliche belegte Ausschnitte sind getrennt zu prüfen.
+- Die Gewährleistung nach § 1624 Abs. 2 verwendet Mangelbegriffe der vorhandenen Schenkungsmodelle und wertet die Zweige aus §§ 523–524 für die gebundene Ausstattung aus. Tatbestandliche Klassifikation, Arglist, Kausalität, Erwerbszeitkenntnis sowie die konkrete entsprechende Anwendbarkeit eines Kaufrechtsanschlusses können rechtlich festgestellte Prämissen sein. Ein gewährleistungsrelevantes vorher wirksames Ausstattungsversprechen wird gesondert zugeordnet.
+- Die entsprechende Wirkung erfasst die typisierten Gewährleistungsfälle der Ausstattung aus Elternvermögen. Persönliche Gewährleistung in einem aus Kindesvermögen finanzierten Vorgang wird nur bei zusätzlicher konkreter Rechtsbeurteilung übernommen. Ein neuer Kaufpreisanspruch entsteht im Gewährleistungsanschluss nicht.
+- § 1625 liefert eine Herkunftsvermutung bei sicherer Verwaltungszuständigkeit und konkret verbleibendem Zweifel. Elterliche Vermögenssorge und Ausschlüsse nach § 1638 sowie in dieser Angelegenheit aktive Betreuungsbestellung sind angebunden. Der Vormundschaftsumfang wird konkret aus dem Beschluss nachgewiesen. Verfügungsmacht, gerichtliche Genehmigung, etwaige Schenkungsverbote und erbrechtliche Ausgleichung bleiben gesondert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `child-advancement-qualified-partial-excess` | Selim unterstützt Noas selbständige wirtschaftliche Stellung ohne vorherige Pflicht. Die Ausstattung ist 7.800 Euro wert. Die individuell ermittelte Angemessenheitsgrenze beträgt 5.000 Euro. | Der konkrete Vorgang erfasst eine Ausstattung dieses Kindes aus dem Elternvermögen. · Die Ausstattung aus Elternvermögen fällt bei den festgestellten Zwecken auch ohne vorherige Rechtspflicht unter § 1624. · Schenkungsanteil nach § 1624 Abs. 1: 280000 Cent EUR. Innerhalb des angemessenen Maßes: 500000 Cent EUR. | 2 | 0 |
+| `child-advancement-fully-within-appropriate-limit` | Der bestätigte Ausstattungswert von 4.400 Euro ist in diesem Fall insgesamt angemessen. | Der konkrete Vorgang erfasst eine Ausstattung dieses Kindes aus dem Elternvermögen. · Die Ausstattung aus Elternvermögen fällt bei den festgestellten Zwecken auch ohne vorherige Rechtspflicht unter § 1624. · Schenkungsanteil nach § 1624 Abs. 1: 0 Cent EUR. Innerhalb des angemessenen Maßes: 440000 Cent EUR. | 2 | 0 |
+| `child-advancement-another-concrete-purpose` | Die überprüfte Zuwendung verfolgt einen anderen Zweck als Begründung oder Erhaltung der Wirtschaft oder Lebensstellung. | — | 5 | 0 |
+| `child-advancement-different-currencies` | Der Wert ist in Euro, die Angemessenheitsgrenze in einer unverbundenen CHF-Beurteilung angegeben. | Der konkrete Vorgang erfasst eine Ausstattung dieses Kindes aus dem Elternvermögen. · Die Ausstattung aus Elternvermögen fällt bei den festgestellten Zwecken auch ohne vorherige Rechtspflicht unter § 1624. | 2 | 1 |
+| `child-advancement-father-while-managing-under-custody` | Der Vater verwaltet das genau bezeichnete Kindesvermögen kraft Vermögenssorge. Nach konkreter Prüfung bleibt die Herkunft der gewährten Ausstattung ungeklärt. | Bei dieser Ausstattung durch den Vater gilt im Zweifel Herkunft aus verwaltetem Kindesvermögen. | 4 | 0 |
+| `child-advancement-mother-while-managing-under-guardianship` | Die Mutter verwaltet die Fondsposition in einer bestätigten Vormundschaft. Nach Herkunftsprüfung verbleibt ein echter Zweifel. | Bei dieser Ausstattung durch die Mutter gilt im Zweifel Herkunft aus verwaltetem Kindesvermögen. | 4 | 0 |
+| `child-advancement-father-while-managing-under-adult-care` | Der Vater verwaltet das genau zugeordnete Vermögen seines volljährigen Kindes aufgrund aktiver gerichtlich bestellter Betreuung. Die Mittelherkunft aus diesem oder seinem Vermögen ist zweifelhaft. | Bei dieser Ausstattung durch den Vater gilt im Zweifel Herkunft aus verwaltetem Kindesvermögen. | 4 | 0 |
+| `child-advancement-postal-appointment-does-not-administer-child-assets` | Dieselbe konkrete Betreuungsurkunde weist nur die Postangelegenheit aus. Die zugleich behauptete Vermögensverwaltung ist damit im geprüften Ausschnitt streitig. | — | 1 | 4 |
+| `child-advancement-inheritance-exclusion-contradicts-custody` | Für das gleiche Vermögen steht die rechtliche Verwaltungszuordnung zum Vater neben einer belegten ihn ausschließenden testamentarischen Verfügung. | — | 1 | 4 |
+| `child-advancement-origin-not-investigated` | Die zuständige elterliche Verwaltung ist belegt. Eine Untersuchung der Finanzierungsquelle fehlt. | — | 1 | 4 |
+| `child-advancement-nongift-hidden-legal-defect` | Die angemessene, daher als Schenkung mit null bewertete Ausstattung verursacht durch den arglistig verschwiegenen Rechtsmangel einen festgestellten Schaden. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Der Ausstattende schuldet Ersatz des durch das arglistige Verschweigen von Nicht übernommenes Recht eines Dritten am Werkstattdrucker entstandenen Schadens. | 0 | 0 |
+| `child-advancement-nongift-hidden-physical-defect` | Der Schenkermaßstab gilt auch für die angemessene Ausstattung. Der rechtsrelevante Fehler wurde konkret verschwiegen und verursachte einen Schaden. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Der Ausstattende schuldet Ersatz des durch das arglistige Verschweigen von Schwere Störung der Druckwalze entstandenen Schadens. | 0 | 0 |
+| `child-advancement-lawful-disclosure-no-claim-on-this-basis` | Für den Sachmangel steht fest, dass er bei der konkreten Ausstattung nicht arglistig verschwiegen wurde. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. | 1 | 0 |
+| `child-advancement-legal-defect-in-later-acquired-thing` | Nach dem vorausgegangenen verbindlichen Versprechen erwirbt Selim den Gegenstand. Bei Erwerb blieb ihm der Rechtsmangel grob fahrlässig unbekannt. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Das Kind kann wegen Nicht übernommenes Recht eines Dritten am Werkstattdrucker Schadensersatz wegen Nichterfüllung verlangen. | 0 | 0 |
+| `child-advancement-later-generic-delivery-with-defect` | Selim verspricht einen nur der Gattung nach bestimmten Drucker, erwirbt später das konkret gelieferte Gerät und kennt den Sachmangel. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Das Kind kann wegen Schwere Störung der Druckwalze Lieferung einer fehlerfreien Sache anstelle der tatsächlich geleisteten Sache verlangen. | 0 | 0 |
+| `child-advancement-later-individual-delivery-no-generic-replacement` | Die Sache war bereits beim Versprechen individuell bestimmt. Der geprüfte besondere Gattungsanspruch greift deshalb nicht. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. | 1 | 0 |
+| `child-advancement-damages-instead-of-generic-replacement` | Beim Gattungsweg ist der Fehler außerdem arglistig verschwiegen. Ein kausal entstandener Schaden ist belegt. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Das Kind kann wegen Schwere Störung der Druckwalze bei Wahl dieses Wegs Schadensersatz wegen Nichterfüllung statt Ersatzlieferung verlangen. | 0 | 0 |
+| `child-advancement-legal-defect-corresponding-purchase-rule` | Die genau bestimmte Rechtsmängelvorschrift des Kaufrechts ist für den konkreten Anschluss geprüft. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Die bezeichnete Kaufvorschrift § 435 kann im hier überprüften Gewährleistungsumfang entsprechend herangezogen werden. | 0 | 0 |
+| `child-advancement-physical-defect-corresponding-purchase-rule` | Die Kaufgewährleistungsregel ist entsprechend auf den konkret belegten Sachmangelanspruch des Kindes geprüft. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Die bezeichnete Kaufvorschrift § 438 kann auf den konkret festgestellten Sachmangelanspruch entsprechend angewandt werden. | 0 | 0 |
 
 ## Kirchliche Stiftungen, öffentliche Organhaftung und Insolvenz (§§ 88–89 BGB)
 
@@ -23293,6 +23332,83 @@ Für 7000 der 10122 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
 
+## Rückwirkender Unterhalt, Vorausleistung, Tod und anwendbare Vorschriften
+
+[Quellenzuordnung](../sources/packages/maintenance-arrears-and-survival.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MaintenanceArrearsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1613 | 10 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1614 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1615 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1615a | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Eine Auskunftsaufforderung, der Rechtszustand des Verzugs und Rechtshängigkeit beziehen sich jeweils auf genau den Unterhaltsteil. Rückwirkung bis zum Monatsersten setzt das Bestehen des Anspruchsgrundes an diesem Tag voraus.
+- Der rechtliche und tatsächliche Befund zum unregelmäßigen außergewöhnlich hohen Bedarf, zum Hindernis sowie zur konkreten Härte bleibt ausdrücklich zugeordnet. Ein innerhalb der Einjahresgrenze eingetretener, einschlägiger Verzug oder Rechtshängigkeit ist selbständig zu beweisen. Eine etwaige auf diesen Fall anwendbare Kalenderkorrektur ist einzeln geprüft.
+- Die kalendarisch bestimmbare Dreimonatswirkung bei vorausgezahlter Geldrente wird vom Zeitabschnitt eines im konkreten Umfang berechtigten Schuldners getrennt. Vorausleistung und erneute Bedürftigkeit werden je tatsächlich festgestellt.
+- Bei Tod werden Befund, bestehende oder erloschene Ansprüche und die Höhe eines etwaigen Bestattungskostenanspruchs getrennt. Die Rechtsnachfolge des konkreten Erben und die tatsächliche Erlangbarkeit seiner Zahlung sind vorgelagerte anspruchsbezogene Feststellungen.
+- Der Vorrang der §§ 1615l bis 1615n wird für den konkret geregelten Ausschnitt geprüft. Die materiellen Regeln zur Unterhaltspflicht aus Anlass der Geburt, zur Geburtssituation und zu besonderen Bestattungskosten sind eigene Vorschriften.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1, rechtlich wirksamer Zugang konkret empfangsbedürftiger Willenserklärung als eigener Befund), § 286 (Verzug hinsichtlich der konkret geschuldeten Unterhaltsleistung), § 187 (Abs. 1 und 2, die konkrete Frist oder der Zeitabschnitt beginnt an der rechtlich maßgeblichen Tagesgrenze), § 188 (Abs. 2 und 3, kalenderjährliche beziehungsweise dreimonatige Berechnung und fehlender Kalendertag), § 193 (Mögliche kalendarische Rechtsfrage bei einer Verschiebung des Auslauftermins als gesondert konkret bestimmte Prämisse), § 760 (Abs. 2, drei Monate bei Geldrenten, Beschaffenheit und Zweck bei anderer Rente), § 1922 (Abs. 1, Rechtsnachfolge im Erbfall als eigene rechtliche Voraussetzung der beurteilten Erbenposition), § 1968 (Gesonderte Belastung des Erben mit den Beerdigungskosten), § 1592 (Nr. 1, Vaterschaft aufgrund Ehe mit der Mutter bei der Geburt), § 1593 (Eheauflösung durch Tod und die dort begrenzte weitere Vaterschaftszuordnung), § 1615l (Besondere Unterhaltsfolgen aus Anlass der Geburt), § 1615m (Besondere Verpflichtung zu Bestattungskosten der Mutter), § 1615n (Besondere Fortwirkung in den dort bezeichneten Fällen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 261 (Abs. 1, Rechtshängigkeit durch Erhebung der Klage als konkret rechtlich eingeordneter Zeitpunkt). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+- FamFG § 113 (Abs. 1, zivilprozessualer Anschluss in Familienstreitsachen). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `1613-AUSLOESER-UND-MONATSANFANG` | Drei verschiedene Ereignisse können Rückstände desselben genau bezeichneten Anspruchs eröffnen. Für die Auskunft am 14. Juni kommt es zusätzlich auf den am Monatsersten bestehenden Anspruchsgrund an. | Die wirksam zugegangene Auskunftsaufforderung trägt den Rückstand für den konkret beurteilten Monat · Tatsächlich eingetretener Verzug trägt Zahlung für den anschließenden bereits vor der Erhebung liegenden Anspruchsteil · Die tatsächlich rechtshängige Klage betrifft diesen Unterhalt und trägt den konkret später entstandenen Teil · Der konkret bestätigte Rechtsgrund am ersten Tag des Auslösermonats eröffnet den früheren Anspruchsteil | 0 | 1 |
+| `1613-SONDERBEDARF-EINJAHR` | Ein außergewöhnlich hoher unregelmäßiger Sonderbedarf ist entstanden. Die Varianten legen die Anspruchserhebung auf den letzten Tag und danach. Ein konkret geprüftes Verzugsereignis wird vor oder nach Entstehung angesetzt. | Der Sonderbedarf kann am letzten Tag des beurteilten Jahres ohne einen Auslöser nach Absatz 1 verlangt werden · Nach Ablauf des Jahres reicht der für genau diesen Bedarf rechtzeitig festgestellte Verzug aus | 1 | 0 |
+| `1613-HINDERNIS-HAERTE-UND-DRITTER` | Ein früherer Teil war konkret an der Geltendmachung gehindert. Zwei individuell festgestellte Teilbeträge und der Ersatz für die Leistung eines Dritten werden gesondert geprüft. | Der rechtlich bestätigte Zeitraum der Verhinderung eröffnet eine Ausnahme für denselben Unterhaltsteil · Ein tatsächliches dem Verpflichteten rechtlich zugeordnetes Hindernis trägt die Wirkung für genau den beurteilten Zeitraum · Die konkret beurteilte Härte erlaubt 350 EUR und 300 EUR in den zwei bestimmten Teilbeträgen · Dieselbe rechtlich bestimmte Härtegrenze wirkt bei der Ersatzforderung der konkret belegt einspringenden Karla | 1 | 0 |
+| `1614-ZUKUNFT-UND-VORAUSLEISTUNG` | Eine Unterhaltsverzichtsabrede erfasst eine erst spätere Leistung. Die erneute Bedürftigkeit in anderen Varianten lässt die vorausgezahlten Abschnitte unterschiedlich wirken. | Die konkret ausgewiesene Vereinbarung verzichtet auf Unterhalt für die Zukunft und ist gesetzlich unzulässig · Der konkrete 31. August liegt noch innerhalb des § 760 Abs. 2 zugeordneten Dreimonatsabschnitts · Für genau diese eigene wirksame Bestimmung wurde der 1. September als innerhalb des angemessenen Abschnitts belegt | 1 | 0 |
+| `1615-ERLOESCHEN-ERHALTUNG-UND-BEERDIGUNG` | Die unterhaltsberechtigte Maja stirbt. Geprüft werden ein künftiger Anspruchsteil, Rückstände und jeweils schon oder noch nicht fällige Vorausleistungen. Der vom Erben zu erlangende Teil der Bestattungskosten wird ermittelt. | Der konkret beurteilte spätere Anspruchsteil erlischt mit dem tatsächlich nachgewiesenen Tod der Partei · Der bereits vorher entstandene konkrete Schadensersatz wegen Nichterfüllung bleibt erhalten · Die im konkret bezeichneten Todeszeitpunkt fällige Vorausleistung bleibt erhalten · Von 1.200 EUR Bestattungskosten trägt der Unterhaltspflichtige die 800 EUR, die vom Erben nicht zu erlangen sind | 1 | 0 |
+| `1615A-ALLGEMEINER-ABWEICHENDER-WEG` | Für genau diese Familie sind die in Betracht kommenden ehebezogenen Vaterschafts- und Ehekonstellationen einzeln festgestellt. Danach wird eine konkret abweichende Sonderregel geprüft. | Die allgemeinen Vorschriften gelten für den bezeichneten Anspruch im konkret erfassten Familienverhältnis · Die zugeordnete Sondervorschrift zum Geburtsunterhalt hat im tatsächlich abweichend geregelten Teil Vorrang | 1 | 0 |
+
+## Unterhaltsform, Mindestbeträge und Kindergeldanrechnung
+
+[Quellenzuordnung](../sources/packages/maintenance-performance-and-minimum.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MaintenancePerformanceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1612 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1612a | 10 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1612b | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1612c | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Unterhalt dem Grunde nach, seine Leistungsart, Bedarf, Kindergeldabzug und Leistungsfähigkeit sind je selbständig geprüft. Ein konkret bezogener Monatsbetrag oder eine belegte gesetzliche Unterhaltsgrundlage kann für den geprüften Kontext gesondert festgestellt sein.
+- Die höhere Altersstufe nutzt den Monat des gemäß §§ 187 und 188 BGB berechneten Zeitpunkts der Vollendung. Für die Altersgrenze von 18 Jahren ist der konkret geprüfte Leistungstag maßgeblich. Der Barunterhalt oberhalb oder nach Ablauf der Minderjährigkeit bleibt eine eigene Unterhaltsprüfung.
+- Der Abgleich der Mindestunterhaltsverordnung prüft die sechs Tabellenwerte aus BGBl. 2024 I Nr. 359 gegen die BGB-Altersquoten und die Beträge aus dem 15. Existenzminimumbericht. Die Zahlenprüfung belegt arithmetische Vereinbarkeit in diesen Jahren. Die einschlägige Fassung für weitere Leistungsjahre, Ressortnachfolge und sonstige Rechtmäßigkeitsanforderungen brauchen je eine eigene Prüfung.
+- Die im Verkündungstext zitierte Bezeichnungsänderung betrifft die Fortgeltung bereits zugewiesener Zuständigkeiten nach § 1 Abs. 2 ZustAnpG. Für die konkret ausgeübte Ermächtigung braucht die fortbestehende Ressortzuständigkeit eine eigene zeitlich und sachlich gebundene Feststellung.
+- Anrechnungsrechnungen und Bezug zu § 1606 Abs. 3 Satz 2 sind ausführbar. Feststellung des Anspruchs auf Kindergeld oder eine mit ihm zusammentreffende andere Leistung, die rechtliche Bezifferung eines konkreten Ausschlusses und die Abgrenzung der Positionen bei gleichzeitigem Leistungsbezug sind vorgelagerte Fallaufgaben.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1601 (Persönliche Unterhaltszuordnung zu Verwandten in gerader Linie), § 1602 (Spezielle Bedürftigkeitsprüfung im konkret zugeordneten Grund des Unterhalts), § 1603 (Leistungsfähigkeit als eigene Voraussetzung des konkret geltend gemachten Unterhalts), § 1606 (Abs. 3 Satz 2, die bezeichnete Betreuung erfüllt im erfassten Fall die Pflicht des betreuenden Elternteils), § 187 (Abs. 2, Bestimmung des Rechtsalters aus dem rechtlich zugeordneten Geburtstag), § 188 (Abs. 2 und 3, kalendarische Vollendung eines Lebensjahres), § 1615 (Abs. 1, Verhältnis zwischen Sterbemonat und tatsächlichem Erlöschen für weitere Unterhaltspositionen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- MinUhV § 1 (§ 1 Nr. 1 bis 3, sechs Beträge für die drei Altersstufen ab 1. Januar 2025 und ab 1. Januar 2026.), § 2 (Ursprüngliches Inkrafttreten der Mindestunterhaltsverordnung am 1. Januar 2016.). [Archiv](../sources/originals/minuhv-gii-xml-20261210-170106/minuhv.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/minuhv/xml.zip)
+- ZustAnpG 2002 § 1 (Abs. 2, Bezeichnungsänderung und unveränderte gesetzlich oder verordnungsrechtlich zugewiesene Zuständigkeit; Abs. 3, Bekanntmachung der konkret wirksamen Änderung.). [Archiv](../sources/originals/zustanpg-gii-xml-20261210-171230/zustanpg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zustanpg_2002/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Bericht über die Höhe des steuerfrei zu stellenden Existenzminimums von Erwachsenen und Kindern für das Jahr 2026 (15. Existenzminimumbericht), BT-Drs. 20/13550, S. S. 11, Übersicht 4. [Archiv](../sources/originals/bt-drs-20-13550/2013550.pdf) · [Bundestag](https://dserver.bundestag.de/btd/20/135/2013550.pdf)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 359, Eingangsformel, § 1612a Abs. 4 BGB sowie Anpassung der Zuständigkeit für das ausstellende Ministerium., Art. 1, § 1 Nr. 1 bis 3 in der geänderten Fassung., Art. 2, Inkrafttreten am 1. Januar 2025.. Die Änderungsverordnung trat nach Art. 2 am 1. Januar 2025 in Kraft. Art. 1 setzt in der Änderung des § 1 die weiteren Mindestbeträge ab 1. Januar 2026 fest. [Archiv](../sources/originals/bgbl-2024-i-359/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/359/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `1612-GELDRENTE-UND-GESTATTUNG` | Der rechtlich bestätigte Anspruch wird monatlich erfüllt. Ein besonderer Grund kann einen Antrag auf eine andere Leistungsart tragen. Die rechtlich erteilte Gestattung wird gesondert belegt. | Die konkret beurteilte Unterhaltspflicht wird als Geldrente erfüllt · Pat darf aus dem konkret festgestellten besonderen Grund um Gestattung der anderen Leistungsart verlangen · Die rechtlich erteilte Gestattung erfasst die konkret angebotene andere Leistung | 1 | 1 |
+| `1612-BESTIMMUNG-HAUSHALT` | Der konkret verpflichtete Elternteil trifft für das unverheiratete minderjährige Kind im Voraus eine Bestimmung. Die Aufnahme in seinen Haushalt deckt in einer Variante den ganzen bestimmten Zeitraum. | Art und Zeitraum des Unterhalts sind wirksam im Voraus bestimmt; die Belange des Kindes sind angemessen berücksichtigt · Die tatsächliche Haushaltsaufnahme deckt bei fehlender Personensorge den wirksam bestimmten Zeitraum | 1 | 0 |
+| `1612-GANZER-STERBEMONAT` | Der feststehende Unterhalt beträgt im ausgewiesenen Monat 557 EUR in Geld. Die Leistungsmonat- und Sterbedaten betreffen genau die berechtigte Person. | Die Geldrente des konkret zugeordneten Monats ist im Voraus zu zahlen · Der Verpflichtete schuldet trotz des Todes der berechtigten Person in diesem Monat die vollen 557 EUR | 2 | 0 |
+| `1612A-ALTER-GRENZEN-UND-PROZENTSATZ` | Janne lebt getrennt vom hier verpflichteten Elternteil und wird erst später im geprüften Juni zwölf Jahre alt. Die Quote und die Rechtslage für das Kind werden konkret zugeordnet. | Janne kann den tabellarischen Mindestunterhalt als Grundlage eines Prozentsatzes im konkret geprüften Zeitraum verwenden · Die höhere Stufe gilt schon ab dem Beginn des Monats der Vollendung des zwölften Lebensjahres · Die Eingabe 105,789 Prozent ergibt ohne Aufrundung des Prozentsatzes 105,7 Prozent · 653 EUR monatlicher Mindestunterhalt bei 105,7 Prozent ergibt auf volle Euro gerundet 691 EUR | 1 | 1 |
+| `1612A-VERORDNUNG-SECHS-VERGLEICHE` | Für die Beträge der Mindestunterhaltsverordnung kommen die Jahreswerte von 6.648 EUR für 2025 und 6.696 EUR für 2026 aus dem 15. Existenzminimumbericht zum Einsatz. Verglichen werden sechs eingegrenzte Rechenwerte. | Das belegte sächliche Existenzminimum 2026 beträgt für die Rechnung 6.696 EUR im Jahr · 2025 entsprechen die 482 EUR der ersten Stufe 87 Prozent des monatlichen Mindestbedarfs nach Aufrundung · 2025 entsprechen die 554 EUR der zweiten Stufe 100 Prozent des monatlichen Mindestbedarfs · 2025 entsprechen die 649 EUR der dritten Stufe 117 Prozent des monatlichen Mindestbedarfs nach Aufrundung · 2026 entsprechen die 486 EUR der ersten Stufe 87 Prozent des monatlichen Mindestbedarfs nach Aufrundung · 2026 entsprechen die 558 EUR der zweiten Stufe 100 Prozent des monatlichen Mindestbedarfs · 2026 entsprechen die 653 EUR der dritten Stufe 117 Prozent des monatlichen Mindestbedarfs nach Aufrundung · Die bezeichnete Festsetzung durch Rechtsverordnung fällt unter die Zuständigkeit des gesetzlich benannten Ministeriums · Diese Ermächtigung für die Festsetzung setzt keine Zustimmung des Bundesrats voraus | 0 | 1 |
+| `1612B-GELDANRECHNUNG-CARE` | Synthetischer Fall mit gesondert ausgewiesenem Kindergelderhöhungsbetrag für ein nicht gemeinschaftliches Kind. Die Rechnung prüft den Halb- und Vollabzug am konkret belegten anfänglichen Barbedarf von 558 EUR. | Das diesem Kind zugeordnete Kindergeld trägt bei der geprüften Betreuung zur Deckung des Barbedarfs bei · Die Hälfte des berücksichtigungsfähigen Grundbetrags von 240 EUR wird wegen zugeordneter Betreuung angerechnet · Bei rechtlich geprüfter Nichtanwendbarkeit der Betreuungsregel werden 240 EUR angerechnet · Der aus dem ursprünglichen Bedarf und dem zulässigen Abzug berechnete verbleibende Barbedarf beträgt 438 EUR | 1 | 0 |
+| `1612C-KINDGELD-AUSSCHLUSS-TEILBETRAG` | Eine regelmäßig wiederkehrende fiktive Leistung von 140 EUR schließt Kindergeld für einen bezifferten Teil von 120 EUR aus. Die Varianten prüfen fehlenden und ungeklärten Ausschluss. | Bei berücksichtigter Betreuung werden 60 EUR des konkret zugeordneten Teils der Ersatzleistung angerechnet | 1 | 1 |
+
 ## Verzinsung, Aufwendungen, Beendigung und Fortbestand des Auftrags (§§ 668–674 BGB)
 
 [Quellenzuordnung](../sources/packages/mandate-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MandateEndingCases.lean)
@@ -27672,6 +27788,39 @@ Für 7000 der 10122 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `675a-BINDEND-GEREGELTE-AUSLAGE` | Die verbindlich geregelte Auslage hat eine eigene Zuordnung. Über das separate Bearbeitungsentgelt liegt dazu keine Prüfung vor. | Die geprüfte Rechtsgrundlage regelt diese Auslage bereits verbindlich | 1 | 1 |
 | `675b-VOR-GENAU-UND-NACH-GRENZE` | Der wirksame Vorschriftszeitpunkt des konkreten Systems ist belegt. Der tatsächliche Widerrufszeitpunkt liegt einmal davor, einmal auf der Grenze und einmal später. | Auf der Grenze ist der Widerruf ausgeschlossen · Rechtlich erst nach der Grenze maßgeblicher Widerruf ist ausgeschlossen | 1 | 0 |
 | `675b-HERAUSGABEANSPRUCH-UND-GRENZE-OFFEN` | Eine Abrechnung betrifft einen Herausgabeanspruch auf Wertpapiere. Im Gegenfall bleibt der konkrete Ausschlusszeitpunkt offen. | Der Widerruf des so bezeichneten Auftrags ist ausgeschlossen | 1 | 1 |
+
+## Beistand, Rücksicht und Haushaltsleistungen zwischen Eltern und Kindern
+
+[Quellenzuordnung](../sources/packages/parent-child-household.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildFamilyObligationsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1618 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1619 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1620 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1618 ergibt gegenseitige Pflichten zum Beistand und zur Rücksicht für die nachgewiesene Paarbeziehung. Art einer erforderlichen konkreten Hilfe, Durchsetzbarkeit, Unterhaltsansprüche und Sanktionen bedürfen einer eigenständigen Grundlage.
+- Für § 1619 werden die Kräfte und die Lebensstellung anhand der konkreten Tätigkeit rechtlich beurteilt. Arbeitsverträge, Jugendarbeitsschutz und etwaiger Lohn oder Schadensersatz sind unabhängig. Tatsächliche Leistung folgt nur aus einem gesonderten gebundenen Ereignis.
+- § 1620 greift bei Kindervermögen und den beiden konkreten Leistungswegen. Das vollendete Lebensalter ist vorgegeben. Auslegungsprüfung nach § 133 und ausdrücklich verbleibender Zweifel werden unterschieden. Ein bestimmter oder feststehend fehlender Ersatzwille verdrängt die Zweifelsannahme. Eine Ersatzgrundlage nach anderen Vorschriften wird nicht entschieden.
+- Die bestehenden §-2057a-Querverweise zu §§ 1619 und 1620 bleiben erhalten. Die erbrechtliche Ausgleichungsfrage setzt ihre eigenständigen Tatbestandsmerkmale voraus. Das archivierte Wegfallkennzeichen für §§ 1621 bis 1623 erzeugt keine Regel.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `parent-child-confirmed-direct-parentage` | Rahim und Ava haben ein bestätigtes unmittelbares Eltern-Kind-Verhältnis. | Rahim Sommer schuldet Ava Sommer Beistand nach § 1618 BGB. · Rahim Sommer schuldet Ava Sommer Rücksicht nach § 1618 BGB. · Ava Sommer schuldet Rahim Sommer Beistand nach § 1618 BGB. · Ava Sommer schuldet Rahim Sommer Rücksicht nach § 1618 BGB. | 0 | 0 |
+| `parent-child-parentage-still-open` | Die rechtliche Elternstellung am maßgeblichen Zeitpunkt ist in der Fallakte nicht geklärt. | — | 0 | 4 |
+| `parent-child-owed-household-service` | Das Kind lebt im Haushalt und erhält Unterhalt. Die konkrete angemessene Hausarbeit wurde tatsächlich geleistet. | Im konkret geprüften Umfang schuldet das Kind dem Elternteil diese Dienste. · Die konkret nach § 1619 geschuldeten Dienste sind durch einen gesondert belegten Leistungsvorgang erbracht worden. | 0 | 0 |
+| `parent-child-owed-business-service` | Das Kind wird im elterlichen Haushalt erzogen. Die bezeichnete zumutbare Tätigkeit gehört zum Geschäft des Elternteils; eine Leistung ist noch nicht belegt. | Im konkret geprüften Umfang schuldet das Kind dem Elternteil diese Dienste. | 0 | 1 |
+| `parent-child-nonmember` | Das Kind lebt nicht mehr im elterlichen Hausstand. Die häusliche Leistung ist ihm daher auf diesem Weg nicht geschuldet. | — | 2 | 0 |
+| `parent-child-child-overburdened` | Die konkret angefragte Tätigkeit ist aufgrund der Lebensstellung rechtlich nicht angemessen. | — | 2 | 0 |
+| `parent-child-child-strength-unknown` | Zugehörigkeit und Erziehung sind geklärt, aber die Kräfte des Kindes für diesen Dienst noch nicht. | — | 0 | 2 |
+| `parent-child-adult-child-pays-household-expense` | Ava ist am Zahlungstag gerade volljährig und zahlt aus eigenen Mitteln die gemeinsame Stromrechnung. Ein Ersatzwille bleibt nach Auslegung zweifelhaft. | Das volljährige Kind hat zur Deckung der Haushaltskosten eine Aufwendung oder Überlassung aus eigenem Vermögen erbracht. · Im konkret festgestellten Zweifel wird fehlende Ersatzabsicht bei der bezeichneten Haushaltsleistung vermutet. | 0 | 0 |
+| `parent-child-adult-child-contributes-own-property` | Ava überlässt dem Elternteil eigene Mittel zum Ersatz des Haushaltsvorrats. Die Auslegung eines Ersatzwunsches ist für genau diese Überlassung rechtlich nicht eindeutig. | Das volljährige Kind hat zur Deckung der Haushaltskosten eine Aufwendung oder Überlassung aus eigenem Vermögen erbracht. · Im konkret festgestellten Zweifel wird fehlende Ersatzabsicht bei der bezeichneten Haushaltsleistung vermutet. | 0 | 0 |
+| `parent-child-underage-household-expense` | Beim tatsächlichen Zahlungsvorgang war das Kind siebzehn. Die Auslegung des Ersatzwillens ist weiter eine eigene Frage. | — | 2 | 0 |
+| `parent-child-known-reimbursement-intent` | Die Auslegung ergibt, dass Ava bei der Aufwendung Ersatz verlangen wollte. Eine solche Feststellung verdrängt die Zweifelsregel. | Das volljährige Kind hat zur Deckung der Haushaltskosten eine Aufwendung oder Überlassung aus eigenem Vermögen erbracht. | 1 | 0 |
+| `parent-child-unreviewed-reimbursement-intent` | Die nach § 1620 einschlägige Leistung ist belegt; der damalige Ersatzwille wurde noch nicht geprüft. | Das volljährige Kind hat zur Deckung der Haushaltskosten eine Aufwendung oder Überlassung aus eigenem Vermögen erbracht. | 0 | 1 |
+| `parent-child-foreign-funds` | Die identifizierte Zahlung stammt ausdrücklich aus fremdem Vermögen. | — | 2 | 0 |
 
 ## Elterliche Sorge, Vertretung und Minderjährigenhaftung nach §§ 1626–1629a BGB
 
@@ -33243,6 +33392,112 @@ Für 7000 der 10122 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `rr-permission-wrong-997-time` | Die übergebene § 997-Akte betrifft einen späteren Zeitpunkt. Für den gewählten Bewertungszeitpunkt trägt sie kein Wegnahmerecht. | — | 4 | 0 |
 | `rr-restore-after-taking` | Alma hat die vom damaligen Wegnahmerecht erfasste Trennwand tatsächlich weggenommen. Das Recht besteht am Bewertungszeitpunkt nicht mehr fort. | Nach der tatsächlichen Wegnahme muss der Wegnehmende die Hauptsache auf eigene Kosten in ihren vorigen Stand setzen. | 3 | 0 |
 | `rr-wrong-installation-taken` | Herausgenommen wurde eine andere Einrichtung. Für die bezeichnete Trennwand zieht das keinen § 258-Herstellungsanspruch nach sich. | Der Herausgabeempfänger muss nach belegter Besitzerlangung die noch ausstehende berechtigte Wegnahme grundsätzlich gestatten. · Der Besitzer darf die Gestattung bis zur ausreichenden Sicherheitsleistung für den mit der konkreten Wegnahme verbundenen Schaden verweigern. | 2 | 0 |
+
+## Gesamtgut und gegenseitige Auskunft nach §§ 1604–1605 BGB
+
+[Quellenzuordnung](../sources/packages/relative-community-disclosure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RelativeCommunityDisclosureCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1604 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1605 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der ausgewiesene Wert des Gesamtguts betrifft die gesetzlich geprüfte unterhaltsrechtliche Bemessung. Eine dingliche Zuordnung oder Geldverteilung wird dadurch nicht verändert.
+- Zugang, Gleichmarken und rechtliches Ende der Zweijahresfrist sind gebundene Sachverhalte. Umfang einer früheren Auskunft, rechtliche Beachtlichkeit und tatsächliche ordnungsgemäße Vorlage bleiben getrennt.
+- Die entsprechenden §-260- und §-261-Abzweigungen nutzen das tatsächlich implementierte Verzeichnis- und Versicherungsmodell. Zeitpunkte des eigentlichen Auskunftsverlangens, des Eidverlangens, des tatsächlich erlassenen Beschlusses und der Abnahmekosten werden eigenständig ausgewiesen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1415 (Rechtliche Einordnung der Gütergemeinschaft im maßgeblichen Zeitraum.), § 1416 (Bestand des Gesamtguts wird rechtlich der genau betroffenen Ehe und Masse zugeordnet.), § 1589 (Geradlinige Rechtsbeziehungen werden nach dem vorhandenen Abstammungsmodell geprüft.), § 1601 (Unterhaltsbeziehung zwischen Verwandten in gerader Linie.), § 1602 (Beide bedürftige Seiten mit tatsächlich ausgeführter Bedürftigkeitsprüfung.), § 130 (Rechtlich wirksamer Zugang des konkret bezeichneten Verlangens als eigenständige Eingabe.), § 186 (Anwendbare gesetzliche Regeln der Fristberechnung können der extern ausdrücklich bestimmten Zeitgrenze zugrunde liegen.), § 187 (Rechtlich bestimmter Beginn der Zweijahresfrist als externe Datengrundlage.), § 188 (Rechtlich bestimmtes Ende der Zweijahresfrist als externe Datengrundlage.), § 259 (Absatz 3 als der in § 260 Absatz 3 bezeichnete Ausschluss bei geringer Bedeutung.), § 260 (Verzeichnis, Sorgfaltszweifel und Bestandsversicherung auf Verlangen für die gebundene Auskunft.), § 261 (Gerichtliche Änderung und Kostentragung der konkret zugeordneten Abnahme.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `VERWANDTENMASSSTAB-GESAMTGUT-UND-ZWEI-BEDUERFTIGE-SEITEN` | Eine aktuelle Gütergemeinschaft mit Gesamtgut in Höhe von 27.000 Euro wird bei Verwandtenunterhalt wie dem verpflichteten Ehegatten zugehörig behandelt. Die gleichzeitige Bedürftigkeit auf der anderen Seite löst einen Verwandtschaftsvergleich aus. Ende, anachronistische Entstehung und ausreichende Mittel auf der anderen Seite sind Gegenfälle. | Für den gesetzlich geprüften Verwandtenunterhalt wird das gesamte konkret zugeordnete Gesamtgut so berücksichtigt, als gehörte es dem Verpflichteten. · Der rechtlich zugeordnete Bestand für diese Zurechnung beträgt 2700000 Cent. · Die konkret bezeichneten Bedürftigen werden jeweils mit ihrem rechtlich einschlägigen Verhältnis behandelt. Diese Beziehungen werden im Gesamtgutvergleich gegenüber beiden Ehegatten zugrunde gelegt. | 2 | 1 |
+| `VERWANDTENMASSSTAB-EINKUENFTE-VERMOEGEN-UND-BELEGE` | Einkommens- und Vermögensauskunft ist im konkret erforderlichen Umfang auch in umgekehrter Rollenverteilung möglich. Arbeitgeberbelege betreffen die Einkommenshöhe. Eine schon bestehende Belegpflicht kann trotz eingeschränkter neuer Auskunft fortgelten. | Die verpflichtete Person hat die für die Unterhaltsfrage konkret erforderliche Auskunft zu erteilen. · Die gesetzliche Zweijahresgrenze steht dem konkret bezeichneten erneuten oder ersten Auskunftsverlangen nicht entgegen. · Der konkret erforderliche Beleg über die Höhe der Einkünfte ist auf das wirksame Verlangen vorzulegen. | 8 | 0 |
+| `VERWANDTENMASSSTAB-ERNEUTE-AUSKUNFT-VOR-ODER-AB-ZWEI-JAHREN` | Vor Ablauf der rechtlich ermittelten zwei Jahre trägt entweder glaubhaft wesentlich höheres Einkommen oder weiterer Vermögenserwerb. Unvollständige oder entgegenstehende Feststellungen zur gleichen Veränderung bleiben sichtbar. | Die verpflichtete Person hat die für die Unterhaltsfrage konkret erforderliche Auskunft zu erteilen. · Die gesetzliche Zweijahresgrenze steht dem konkret bezeichneten erneuten oder ersten Auskunftsverlangen nicht entgegen. | 2 | 6 |
+| `VERWANDTENMASSSTAB-VERZEICHNIS-VERSICHERUNG-GERICHT-UND-KOSTEN` | Das Bestandsverzeichnis, begründete Zweifel, eine eidesstattliche Versicherung, der Gerichtsakt und die konkret später entstandenen Kosten sind an dieselbe Auskunftsakte gebunden. Geringfügigkeit und Kosten einer fremden Abnahmestelle sind Gegenfälle. | Die verpflichtete Person hat die für die Unterhaltsfrage konkret erforderliche Auskunft zu erteilen. · Die gesetzliche Zweijahresgrenze steht dem konkret bezeichneten erneuten oder ersten Auskunftsverlangen nicht entgegen. · Der konkret zugeordnete Bestand ist entsprechend § 260 durch ein Verzeichnis mitzuteilen. · Bei den nachgewiesenen Sorgfaltszweifeln besteht auf Verlangen eine Pflicht zur eidesstattlichen Versicherung. · Das zuständige Gericht kann die bezeichnete Änderung der Versicherung beschließen. · Die der Versicherung konkret zugeordnete Änderung ist durch wirksamen Beschluss festgestellt. · Die gesetzliche Kostentragung für die Abnahme der geschuldeten Versicherung trifft die verlangende Person. · Wer die Abnahme verlangt, trägt die für diese Versicherung rechtlich zugeordneten tatsächlich angefallenen Abnahmekosten. | 6 | 0 |
+
+## Bedarf, Aufwandsvermutung und Härte nach §§ 1610–1611 BGB
+
+[Quellenzuordnung](../sources/packages/relative-needs-hardship.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RelativeNeedsAndHardshipCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1610 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1610a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1611 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Einzelne Positionen des angemessenen Lebensbedarfs werden nur mit rechtlich bestimmter Zuordnung vorgenommen. Summierung und Abzug der eigenen Mittel werden ausgeführt. Quellen, typisierte Beurteilungen und Beträge stehen als getrennte Eingaben fest.
+- Die Aufwandsvermutung betrifft den für dieselbe konkrete Schadensfolge rechtlich bestimmten Mindestaufwand. Sozialrechtliche Anspruchsgrundlagen, Verrechnung von Leistungen und umfassende Beweiswürdigung werden separat beurteilt.
+- Die Härtegründe, Ursächlichkeit, Gesamtwürdigung der Billigkeit und angemessene Beitragshöhe sind rechtlich beurteilte Fallprämissen. Konkrete zeitliche und sachliche Anwendung, Wegfall, Kindesausnahme und Sperre der Verlagerung werden ausgeführt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Minderjährigkeit als rechtlich bestimmt vollendetes Lebensalter.), § 1589 (Räumlich und zeitlich gebundene geradlinige Abstammungsbeziehung des konkreten Unterhalts.), § 1601 (Eigenständig geprüfter Unterhalt zwischen Verwandten in gerader Linie.), § 1602 (Bedürftigkeit und eigene Mittel bleiben getrennt vom nach § 1610 berechneten Bedarf.), § 1607 (Ersatz wegen Leistungsfähigkeit ist eine gesonderte gesetzliche Grundlage außerhalb der in § 1611 geregelten Verlagerung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 292 (Zulässigkeit des Beweises des Gegenteils bei gesetzlicher Vermutung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `UNTERHALTSBEMESSUNG-LEBENSSTELLUNG-AUSBILDUNG-UND-ERZIEHUNG` | Rechtlich festgestellte Lebenshaltung von 100.000 Cent und einzeln belegte Kosten von 15.000 Cent für eine angemessene Berufsvorbereitung und 14.000 Cent für rechtlich erforderliche Erziehung ergeben einen Bedarf von 129.000 Cent. Dubletten, eindeutig ausgeschlossene Positionen und unbewertete Positionen haben unterschiedliche Folgen. | Der angemessene Unterhalt bemisst sich nach der rechtlich zugeordneten Lebensstellung der bedürftigen Person. · Die konkret zugeordnete Kostenposition gehört im geprüften Umfang zum gesetzlichen Lebensbedarf. · Die zugeordnete Position trägt 100000 Cent zum Unterhaltsbedarf bei. · Die zugeordnete Position trägt 15000 Cent zum Unterhaltsbedarf bei. · Die zugeordnete Position trägt 14000 Cent zum Unterhaltsbedarf bei. · Der rechtlich vollständig geprüfte Bedarf umfasst 129000 Cent. · Die zugeordnete Position trägt 0 Cent zum Unterhaltsbedarf bei. · Der rechtlich vollständig geprüfte Bedarf umfasst 100000 Cent. | 1 | 13 |
+| `UNTERHALTSBEMESSUNG-GESUNDHEITSSCHADEN-VERMUTUNG-UND-GEGENBEWEIS` | Die für eine konkret festgestellte Schadensaufwendung in Anspruch genommenen Sozialleistungen von 7.400 Cent begründen eine Mindestvermutung. Ein bewiesener Aufwand von 6.100 Cent kann sie widerlegen. Bloße Behauptung, streitige Zahlen, fremder Aufwand und fehlende Inanspruchnahme werden getrennt geprüft. | Für die konkret zugeordnete Aufwendung wird eine Mindesthöhe von 7400 Cent vermutet. · Der für diese Aufwendung rechtlich geführte Beweis geringerer Kosten widerlegt die Mindestvermutung. | 4 | 9 |
+| `UNTERHALTSBEMESSUNG-DREI-HAERTEGRUENDE-UND-BILLIGKEITSGRENZE` | Sittlich schuldhaft verursachte Bedürftigkeit, gröbliche Vernachlässigung einer früheren eigenen Pflicht und eine vorsätzliche schwere Verfehlung haben eigene Voraussetzungen. Der beurteilte Beitrag von 36.000 Cent und vollständiges Entfallen bei belegter grober Unbilligkeit werden gesondert ausgewiesen. | Der konkret bezeichnete gesetzliche Grund einer möglichen Beschränkung ist im vorliegenden Anspruch nachgewiesen. · Der rechtlich beurteilte billige Beitrag beträgt 36000 Cent. · Die nach dem konkreten Härtegrund geprüfte Unterhaltspflicht entfällt wegen grober Unbilligkeit ganz. | 17 | 4 |
+| `UNTERHALTSBEMESSUNG-MINDERJAEHRIGENAUSNAHME-UND-KEINE-VERLAGERUNG` | Auch ein positiver Härtegrund führt bei Unterhalt der Eltern an ihr minderjähriges Kind nicht zur Beschränkung. Bei tatsächlich verringerter oder entfallener Pflicht ist der darauf gestützte alleinige Zugriff auf andere Verpflichtete gesperrt. | Der konkret bezeichnete gesetzliche Grund einer möglichen Beschränkung ist im vorliegenden Anspruch nachgewiesen. · Gegenüber dem minderjährigen Kind findet die besondere Beschränkung auf diese elterliche Unterhaltspflicht keine Anwendung. · Der rechtlich beurteilte billige Beitrag beträgt 36000 Cent. · Die andere Person kann wegen genau dieser Beschränkung nicht anstelle des ursprünglichen Verpflichteten in Anspruch genommen werden. · Die nach dem konkreten Härtegrund geprüfte Unterhaltspflicht entfällt wegen grober Unbilligkeit ganz. · Im belegten Härtefall wird nur der rechtlich billige Beitrag geschuldet. · Der rechtlich beurteilte billige Beitrag beträgt 95000 Cent. | 16 | 3 |
+
+## Haftungsrang und Ersatzhaftung unter Verwandten nach §§ 1606–1607 BGB
+
+[Quellenzuordnung](../sources/packages/relative-priority.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RelativePriorityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1606 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1607 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rang nach Linie und Grad, konkrete Haftungsfähigkeit und tatsächliche Zahlung sind eigenständige Befunde. Die anteilige Berechnung zeigt den Fall zweier gleich naher mit rechtlich vergleichbaren Gewichten.
+- Das Modell prüft die nachfolgende Person im bezeichneten konkreten Anspruchsteil. Wenn weitere Verwandte dazwischen haften können, muss die Zuordnung zur gesetzlich nachfolgenden Person geklärt sein.
+- Eine bezifferte Übergangsgrenze berücksichtigt tatsächlich geleisteten Unterhalt und den noch offenen ursprünglichen Anspruch. Bei belegter positiver Zahlung und belegtem ursprünglichem Anspruch kann der Grund auch vor vollständiger Bezifferung bestehen. Ein genau belegter positiver Betrag desselben Gegenstands trägt seinen Positivbefund selbst.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1589 (Feststellung der geraden Linie sowie des näheren oder entfernteren Grades durch die rechtlich gesicherte Abstammungskette.), § 1601 (Rechtlicher Grund der Unterhaltsbeziehung zwischen geradlinig Verwandten.), § 1602 (Bedürftigkeit ist für die konkrete Pflicht und den zu ersetzenden Anspruchsteil geprüft.), § 1603 (Gewöhnliche Leistungsfähigkeit und gesteigerte Elternpflicht als zwei zeitlich gebundene Ausfallprüfungen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `VERWANDTENRANG-GERADE-LINIEN-GRADE-ANTEILE-UND-BETREUUNG` | Abkömmlinge haften vor der aufsteigenden Linie. In derselben Richtung geht ein näherer Grad vor. Zwei gleich nahe Eltern tragen den rechtlich bewerteten Bedarfsteil entsprechend 28.000 und 52.000 Cent. Tatsächliche Pflege eines Minderjährigen erfüllt die gewöhnliche Beitragspflicht im dafür belegten Regelfall. | Die konkret bezeichnete Person aus der absteigenden Linie haftet vor dem Verwandten der aufsteigenden Linie. · Der konkret nähere Verwandte haftet vor dem entfernteren Verwandten derselben Linie. · Die gleich nahen Verwandten haften in diesem Teil anteilig nach ihren festgestellten Erwerbs- und Vermögensverhältnissen. · Die Haftungsanteile betragen 28000 Cent und 52000 Cent. · Mit tatsächlicher Pflege und Erziehung erfüllt der Elternteil im konkret geprüften Regelfall seine Beitragspflicht. | 9 | 0 |
+| `VERWANDTENRANG-NACHRANG-UND-RECHTSVERFOLGUNG` | Im konkreten Fall beträgt der Bedarf 80.000 Cent und die gewöhnliche Leistungsfähigkeit 30.000 Cent. Der abgegrenzte Anspruchsteil von 50.000 Cent kann den Nächsten treffen. Bei einschlägiger gesteigerter Pflicht oder offenem eigenem Haftungsgrund wird neu geprüft. | Der nachfolgende Verwandte haftet in dem nach § 1603 belegten Ausfallbereich bis zu 50000 Cent im Rahmen der eigenen Pflicht. · Der nachfolgende Verwandte haftet im konkret belegten Umfang des inländischen Rechtsverfolgungshindernisses. | 2 | 2 |
+| `VERWANDTENRANG-ERSATZZAHLUNG-UND-BENACHTEILIGUNGSVERBOT` | Der nachgeordnete Verwandte, ein nicht pflichtiger Verwandter, der Ehegatte des anderen Elternteils und der als Vater tatsächlich leistende Dritte werden über getrennte Tatbestände geprüft. Bereits erfolgter Übergang und nachteilige Geltendmachung bleiben getrennt. | Der Anspruch geht mit der Ersatzleistung im Umfang von 22001 Cent auf Moritz Frey über. · Die bezeichnete Geltendmachung des übergegangenen Anspruchs wahrt das gesetzliche Benachteiligungsverbot. · Der Anspruch geht mit der Ersatzleistung im Umfang von 18000 Cent auf Moritz Frey über. · Der Anspruch geht im Umfang der rechtlich zugeordneten tatsächlichen Leistung auf Moritz Frey über. · Der Anspruch geht mit der Ersatzleistung im Umfang von 22001 Cent auf Ida Frey über. · Der Anspruch geht mit der Ersatzleistung im Umfang von 22001 Cent auf Ehefrau Jo Frey über. · Der Anspruch geht mit der Ersatzleistung im Umfang von 22001 Cent auf Ludwig Frey über. | 4 | 0 |
+
+## Ehepartner- und Berechtigtenrang nach §§ 1608–1609 BGB
+
+[Quellenzuordnung](../sources/packages/relative-spouse-ranking.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RelativeSpouseRankingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1608 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1609 | 9 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1608 Absatz 2 ist in der gepinnten Textfassung weggefallen.
+- Die eigene Ehegatten- oder Lebenspartnerpflicht und die in demselben Umfang rechtlich zu bestimmten Mittel werden getrennt erfasst. Der entsprechend übergegangene Anspruch bleibt an die tatsächliche Zahlung und den bestehenden Ursprungsanspruch gebunden.
+- Der ausführbare §-1609-Vergleich erfasst konkret geprüfte Personen und Teilverhältnisse. Einzelne Ränge lassen sich auch bei einer offenen Rangzuordnung eines anderen Beteiligten prüfen. Widersprüchliche Beziehungsbelege sowie explizit streitige Rechtsgrundlagen derselben einzelnen Unterhaltsposition bleiben streitig. Die Gesamtverteilung an alle ranggleichen Berechtigten benötigt eigene Betragsgrundlagen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1360 (Eigenständiger gesetzlicher Familienunterhalt der aktuellen Ehegatten als fachliche Pflichtprämisse.), § 1360a (Rechtlich geprüfter Umfang des konkreten ehelichen Unterhalts.), § 1361 (Rechtlich festgestellter spezieller Trennungsunterhalt kann die eigenständige Pflicht des Ehegatten begründen.), § 1578b (Absatz 1 Sätze 2 und 3: Nachteile der Selbstversorgung und einschlägige eheliche Gestaltung.), § 1601 (Geradliniger Verwandtenunterhalt gegenüber dem Bedürftigen.), § 1603 (Absatz 2 Satz 2 und rechtliche Bewertung für die Gleichstellung erwachsener Kinder.), § 1607 (Absatz 2 Ersatz und Übergang, Absatz 4 Benachteiligungsverbot; tatsächlicher Auswertungsanschluss.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Lebenspartnerschaftsgesetz (LPartG) § 1 (Für die konkret bezeichnete fortbestehende Lebenspartnerschaft bleibt der rechtliche Anwendungsbereich maßgeblich.), § 5 (Eigenständiger Lebenspartnerschaftsunterhalt und entsprechender Anschluss an § 1609.), § 12 (Eigenständiger Lebenspartnerschaftsunterhalt bei Trennung und entsprechender Anschluss an § 1609.), § 16 (Lebenspartnerschaft nach Aufhebung: eigener Unterhaltsgrund mit entsprechender Rangregel.). [Archiv](../sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/lpartg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GESETZLICHER-UNTERHALTSRANG-EHE-ODER-LEBENSPARTNERSCHAFT-UND-TEILFAEHIGKEIT` | Der Bedarf von 90.000 Cent wird nach angemessenem Eigenunterhalt im Umfang von 60.000 Cent vorrangig vom aktuellen Ehegatten oder Lebenspartner getragen. Bei 30.000 Cent unzureichender Leistungsfähigkeit tritt die Verwandtschaft vor. Eine eindeutig beendete Ehe ist ein Gegenfall. | Der Ehegatte oder rechtlich gleichgestellte Lebenspartner haftet im konkret tragbaren Umfang vor dem Verwandten. · Der Verwandte haftet im konkret nachgewiesenen Umfang fehlender Leistungsfähigkeit des Ehegatten oder Lebenspartners vorrangig. | 2 | 1 |
+| `GESETZLICHER-UNTERHALTSRANG-ERSATZFUER-BEHINDERTE-RECHTSVERFOLGUNG` | Ein direkter Anspruch gegen den Ehegatten ist im Inland erheblich erschwert. Eine bestätigte Ersatzleistung von 70.000 Cent führt bei 60.000 Cent bestehender ursprünglicher Pflicht zu einem Übergang von höchstens 60.000 Cent. Eine zum Nachteil der berechtigten Person ausgeübte Geltendmachung ist gesondert ausgeschlossen. | Der Ehegatte oder rechtlich gleichgestellte Lebenspartner haftet im konkret tragbaren Umfang vor dem Verwandten. · Der Verwandte haftet im konkret nachgewiesenen Umfang fehlender Leistungsfähigkeit des Ehegatten oder Lebenspartners vorrangig. · Der gesetzlich zugeordnete Verwandte muss in diesem belegten Umfang wegen des inländischen Rechtsverfolgungshindernisses Ersatzunterhalt leisten. · Der Unterhaltsanspruch geht durch die belegte Leistung im Umfang von 60000 Cent auf den Verwandten über. · Bei dieser Geltendmachung des übergegangenen Anspruchs bleibt das Benachteiligungsverbot gewahrt. | 3 | 0 |
+| `GESETZLICHER-UNTERHALTSRANG-SIEBEN-RANGSTUFEN-BEI-MANGEL` | Bei 235.000 Cent rechtlich zugeordnetem Unterhalt und 115.000 Cent verfügbaren Mitteln werden sieben gesetzliche Rangstufen geprüft. Die Gleichstellung unter 21 Jahren und der Vorrang näherer Verwandter innerhalb der siebten Stufe ergeben sich aus eigenen Befunden. | Wegen gleichzeitig mehrerer Berechtigter und nicht ausreichender Leistungsfähigkeit ist die Rangfolge des § 1609 einschlägig. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 1. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 2. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 3. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 4. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 5. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 6. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 7. · Siebte Stufe näher geht im konkret geprüften Rangvergleich Siebte Stufe ferner vor. | 1 | 0 |
+| `GESETZLICHER-UNTERHALTSRANG-GEGENBELEGE-VOLLE-DECKUNG-UND-GLEICHE-PERSON` | Volle Leistungsfähigkeit lässt die Mangelrangfolge nicht eingreifen. Doppelte Zeilen einer Person und fremde Zeitpunkte werden nicht als mehrere Personen gezählt. Ein streitiger Einzelanspruch verdrängt die beiden unabhängigen Ränge anderer Berechtigter nicht. | Wegen gleichzeitig mehrerer Berechtigter und nicht ausreichender Leistungsfähigkeit ist die Rangfolge des § 1609 einschlägig. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 1. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 2. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 3. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 4. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 5. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 6. · Die rechtlich zugeordnete Rangnummer dieser berechtigten Person ist 7. | 15 | 3 |
 
 ## Unterhaltsgrund, Bedürftigkeit und Leistungsfähigkeit nach §§ 1601–1603 BGB
 
