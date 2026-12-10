@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-95 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 248 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 63 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 63 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+97 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 258 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 65 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 65 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 172 Beweisterme und 289 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 275 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 178 Beweisterme und 299 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 288 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 187 der 248 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 194 der 258 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 29 | 377 |
+| 2 · Besonderer Teil | 406 | 31 | 375 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -245,6 +245,38 @@ Für 187 der 248 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-7-2-2-foreigner` | Ein Ausländer wird in Deutschland betroffen; ein Auslieferungsersuchen bleibt aus. | Das deutsche Strafrecht gilt für die Auslandstat wegen der Person des Täters | 1 | 0 |
 | `stgb-7-2-2-extradited` | Der Ausländer wird ausgeliefert. | — | 2 | 0 |
 | `stgb-7-domestic` | Die Tat wurde im Inland begangen; § 3 ist einschlägig. | — | 2 | 0 |
+
+## Urkundenfälschung und Fälschung technischer Aufzeichnungen nach §§ 267, 268 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/forgery.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Forgery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 267 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 268 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Urkundenqualität, Täuschung im Rechtsverkehr, Tathandlungen, Regelbeispiele und Bandenmerkmale sind Eingaben; Echtheit, Aussteller und Beweisfunktion werden nicht gesondert geprüft.
+- Die Regelbeispiele des § 267 Abs. 3 Satz 2 Nr. 1 bis 4 werden als Nummernliste eingegeben; eine Geringwertigkeitsklausel besteht nicht.
+- Bei § 268 Abs. 5 gelten § 267 Abs. 3 und 4 entsprechend (Modellannahme: dieselbe Prüfung auf die technische Aufzeichnung angewandt). Die Bande muss nach § 267 Abs. 4 auf Straftaten der §§ 263 bis 264 oder 267 bis 269 gerichtet sein; dies ist Eingabe.
+- Der Versuch wird als nicht vollendete Tat mit unmittelbarem Ansetzen modelliert; Rücktritt (§ 24) und §§ 269, 270 sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-267-fake-contract` | Der Täter stellt einen Vertrag mit fremder Unterschrift her, um ihn im Rechtsverkehr vorzulegen. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-alter-certificate` | Eine echte Bescheinigung wird nachträglich in den Noten verändert und bei der Bewerbung vorgelegt. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-use-fake-licence` | Der Täter legt bei einer Kontrolle einen gefälschten Führerschein vor. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-2-attempt` | Der Täter setzt zur Herstellung der Urkunde an, wird aber vorher gestört. | Versuchte Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-267-3-commercial` | Der Täter fälscht gewerbsmäßig Verträge. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Urkundenfälschung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 1 | 0 |
+| `stgb-267-4-gang` | Eine Bande fälscht gewerbsmäßig Ausweispapiere. | Urkundenfälschung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Urkundenfälschung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßige Bandenurkundenfälschung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 0 | 0 |
+| `stgb-267-no-intent-to-deceive` | Die Fälschung entsteht als Requisite für einen Film, ohne Täuschung im Rechtsverkehr. | — | 3 | 0 |
+| `stgb-267-copy-no-document` | Eine einfache Fotokopie hat keine Urkundenqualität. | — | 3 | 0 |
+| `stgb-268-tachograph` | Die Aufzeichnung eines Fahrtenschreibers wird verfälscht und der Behörde vorgelegt. | Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-268-3-interference` | Der Täter stört einen Zähler, sodass er falsche Werte aufzeichnet. | Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-268-4-attempt` | Der Täter setzt zur Manipulation der Aufzeichnung an, wird aber gestoppt. | Versuchte Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-268-5-gang` | Eine Bande manipuliert gewerbsmäßig Fahrtenschreiber. | Fälschung technischer Aufzeichnungen: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall (§ 268 Abs. 5 i. V. m. § 267 Abs. 3): Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßige Bandenfälschung (§ 268 Abs. 5 i. V. m. § 267 Abs. 4): Freiheitsstrafe von 1 Jahr bis 10 Jahren | 0 | 0 |
+| `stgb-268-no-technical-record` | Ein handschriftlicher Vermerk ist keine selbsttätig erzeugte technische Aufzeichnung. | — | 3 | 0 |
 
 ## Betrug, besonders schwerer Fall, gewerbsmäßiger Bandenbetrug und Antragserfordernis nach § 263 StGB
 
