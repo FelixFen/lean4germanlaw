@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-219 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1065 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 219 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 219 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+226 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1096 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 226 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 226 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 847 Beweisterme und 1798 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4257 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 854 Beweisterme und 1839 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4286 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1092 der 1096 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Handelsgesellschaften und stille Gesellschaft | 74 | 25 | 49 |
 | 3 · Handelsbücher | 182 | 2 | 180 |
 | 4 · Handelsgeschäfte | 150 | 79 | 71 |
-| 5 · Seehandel | 144 | 0 | 144 |
+| 5 · Seehandel | 144 | 7 | 137 |
 
 ## Haftung und Forderungsübergang bei Geschäftserwerb nach § 25 HGB
 
@@ -6760,6 +6760,56 @@ Für 1065 der 1065 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-lost-bearer-instruments-bearer-on-demand` | Das unverzinsliche Inhaberpapier ist auf Sicht zahlbar. | Das unverzinsliche, auf Sicht zahlbare Inhaberpapier ist ausgenommen | 6 | 0 |
 | `hgb-lost-bearer-instruments-banknote` | Der Erwerb betrifft eine verlorene Banknote. | Banknoten sind ausgenommen | 6 | 0 |
 | `hgb-lost-bearer-instruments-instrument-kind-open` | Die rechtliche Art des konkret bezeichneten Papiers bleibt offen. | — | 2 | 5 |
+
+## Allgemeine Haftungsbeschränkung im Seehandel nach §§ 611–617 HGB
+
+[Quellenzuordnung](../sources/hgb-packages/maritime-liability-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/HGB/MaritimeLiabilityLimitation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 611 | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 612 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 613 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 614 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 615 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 616 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 617 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden aus den §§ 611 bis 617 die Regeln des HGB selbst: die Beschränkbarkeit der Haftung für Seeforderungen, Bunkerölschäden, Ansprüche nach dem Haftungsübereinkommen von 1992 und Verschmutzungsschäden außerhalb davon (§ 611 Absätze 1 bis 3), die Ausschlüsse für Dienstverträge inländischen Rechts und Rechtsverfolgungskosten (§ 611 Absatz 4), die ergänzende Geltung der §§ 612 bis 617, der gesonderte und ausschließliche Höchstbetrag für Wrackansprüche samt Ausnahme für vertraglich vereinbartes Entgelt (§ 612), die Halbierung des Höchstbetrags für Schiffe bis 250 Tonnen (§ 613), der Vorrang von Hafen- und Wasserstraßenschäden (§ 614), die Deckelung der Lotsenhaftung bei 2 000 Tonnen und zwölf Fahrgästen samt Fonds und Lotsen außerhalb des Schiffes (§ 615), der Wegfall der Beschränkung bei qualifiziertem Verhalten Vertretungsberechtigter, die Beschränkung der Gesellschafterhaftung (§ 616) und die Geltendmachung ohne Fonds (§ 617). Die Höchstbeträge der Übereinkommen werden nie berechnet, sondern als Eingaben (in den Beispielen Platzhalter in Rechnungseinheiten) verwendet; die Hälfte nach § 613 wird ganzzahlig abgerundet. Die Voraussetzungen des Artikels 1 (berechtigte Personen), des Artikels 2 und 3 (beschränkbare und ausgenommene Ansprüche) und des Artikels 4 (qualifiziertes Verhalten) des Übereinkommens, die Berechnung nach den Artikeln 6, 7 und 9, das Fondsverfahren nach Artikel 11 und die Schifffahrtsrechtliche Verteilungsordnung werden als Belege eingegeben und nicht hergeleitet. Die Ausnahme für vertraglich vereinbartes Entgelt wird als Alles-oder-nichts-Beleg gelesen, obwohl § 612 Absatz 1 Satz 2 teilweise Ausnahmen („soweit“) zulässt. Der entsprechend anzuwendende Verweis in § 615 Absatz 4 wird nur für den gesonderten, ausschließlichen Höchstbetrag modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `hgb-maritime-liability-sea-claim` | Der Reeder beruft sich auf die Haftungsbeschränkung für eine Seeforderung. | Die Haftung für Seeforderungen kann nach dem Haftungsbeschränkungsübereinkommen beschränkt werden · Die §§ 612 bis 617 gelten ergänzend zu den Übereinkommen | 5 | 0 |
+| `hgb-maritime-liability-bunker-oil` | Es geht um Bunkerölverschmutzungsschäden. | Die Haftung für Bunkerölverschmutzungsschäden kann nach dem Haftungsbeschränkungsübereinkommen beschränkt werden · Die §§ 612 bis 617 gelten ergänzend zu den Übereinkommen | 5 | 0 |
+| `hgb-maritime-liability-oil-liability-1992` | Der Anspruch beruht auf dem Haftungsübereinkommen von 1992. | Die Haftung nach dem Haftungsübereinkommen von 1992 kann nach dem Haftungsbeschränkungsübereinkommen beschränkt werden · Die §§ 612 bis 617 gelten ergänzend zu den Übereinkommen | 5 | 0 |
+| `hgb-maritime-liability-pollution-by-analogy` | Es geht um Verschmutzungsschäden, auf die das Übereinkommen von 1992 nicht anzuwenden ist. | Die Haftung für Verschmutzungsschäden außerhalb des Haftungsübereinkommens von 1992 kann entsprechend beschränkt werden · Die §§ 612 bis 617 gelten ergänzend zu den Übereinkommen | 5 | 0 |
+| `hgb-maritime-liability-employment-domestic` | Ein Besatzungsmitglied macht Ansprüche aus einem Dienstvertrag inländischen Rechts geltend. | Die Haftung für Ansprüche aus Dienstverträgen inländischen Rechts kann nicht beschränkt werden | 6 | 0 |
+| `hgb-maritime-liability-legal-costs` | Verlangt werden die Kosten der Rechtsverfolgung. | Die Haftung für Kosten der Rechtsverfolgung kann nicht beschränkt werden | 6 | 0 |
+| `hgb-maritime-liability-not-entitled` | Der Schuldner ist keine nach Artikel 1 berechtigte Person. | — | 7 | 0 |
+| `hgb-maritime-liability-separate-caps` | Aus einem Ereignis entstehen Verschmutzungsansprüche und sonstige Ansprüche; jede Gruppe bleibt in ihrem Höchstbetrag. | Die Höchstbeträge gelten gesondert für die Verschmutzungsansprüche und für die übrigen Ansprüche | 0 | 0 |
+| `hgb-maritime-liability-pollution-over-cap` | Die Verschmutzungsansprüche greifen auf den Höchstbetrag der übrigen Ansprüche zu. | — | 1 | 0 |
+| `hgb-maritime-liability-wreck-raising` | Verlangt werden die Kosten der Hebung des gesunkenen Schiffes. | Für die Kosten der Hebung oder Beseitigung des Schiffes gilt ein gesonderter Haftungshöchstbetrag · Der Wrackanspruch unterliegt der Haftungsbeschränkung · Der Höchstbetrag errechnet sich nach Artikel 6 Absatz 1 Buchstabe b des Übereinkommens · Der Höchstbetrag gilt für alle Wrackansprüche aus demselben Ereignis gegen denselben Personenkreis · Der Höchstbetrag steht ausschließlich für Wrackansprüche zur Verfügung | 2 | 0 |
+| `hgb-maritime-liability-cargo-removal` | Verlangt werden die Kosten der Beseitigung der Ladung. | Für die Kosten der Beseitigung der Ladung gilt ein gesonderter Haftungshöchstbetrag · Der Wrackanspruch unterliegt der Haftungsbeschränkung · Der Höchstbetrag errechnet sich nach Artikel 6 Absatz 1 Buchstabe b des Übereinkommens · Der Höchstbetrag gilt für alle Wrackansprüche aus demselben Ereignis gegen denselben Personenkreis · Der Höchstbetrag steht ausschließlich für Wrackansprüche zur Verfügung | 2 | 0 |
+| `hgb-maritime-liability-contractual-fee` | Der Anspruch betrifft ein mit dem Haftpflichtigen vertraglich vereinbartes Entgelt. | Für die Kosten der Hebung oder Beseitigung des Schiffes gilt ein gesonderter Haftungshöchstbetrag · Der Wrackanspruch unterliegt nicht der Haftungsbeschränkung, soweit er ein vertraglich vereinbartes Entgelt betrifft · Der Höchstbetrag errechnet sich nach Artikel 6 Absatz 1 Buchstabe b des Übereinkommens · Der Höchstbetrag gilt für alle Wrackansprüche aus demselben Ereignis gegen denselben Personenkreis · Der Höchstbetrag steht ausschließlich für Wrackansprüche zur Verfügung | 2 | 0 |
+| `hgb-maritime-liability-wreck-fund-shared` | Aus dem Wrack-Höchstbetrag wurden auch andere Ansprüche befriedigt. | Für die Kosten der Hebung oder Beseitigung des Schiffes gilt ein gesonderter Haftungshöchstbetrag · Der Wrackanspruch unterliegt der Haftungsbeschränkung · Der Höchstbetrag errechnet sich nach Artikel 6 Absatz 1 Buchstabe b des Übereinkommens · Der Höchstbetrag gilt für alle Wrackansprüche aus demselben Ereignis gegen denselben Personenkreis | 3 | 0 |
+| `hgb-maritime-liability-small-ship` | Ein Küstenschiff mit 250 Tonnen erhält die Hälfte des Höchstbetrags. | Das Schiff fällt unter die Sonderregel für Schiffe bis zu 250 Tonnen · Der Haftungshöchstbetrag beträgt die Hälfte des Betrags für ein Schiff von 2 000 Tonnen | 0 | 0 |
+| `hgb-maritime-liability-ship-just-over-250` | Das Schiff hat 251 Tonnen. | — | 2 | 0 |
+| `hgb-maritime-liability-harbour-first` | Ein Hafenbetrieb verlangt Ersatz für die Beschädigung einer Kaianlage. | Der Anspruch wegen Beschädigung von Hafenanlagen und Wasserstraßen geht den sonstigen Ansprüchen vor · Das Recht der Ansprüche wegen Tod oder Körperverletzung nach Artikel 6 Absatz 2 bleibt unberührt | 0 | 0 |
+| `hgb-maritime-liability-personal-injury` | Der Vorrang soll gegenüber einem Anspruch wegen Körperverletzung gelten. | — | 2 | 0 |
+| `hgb-maritime-liability-pilot-large-ship` | Der an Bord tätige Lotse haftet für Schäden an einem Schiff mit 5 000 Tonnen. | Der Lotse haftet höchstens nach einem Raumgehalt von 2 000 Tonnen · Errichtung, Verteilung und Wirkungen des Fonds richten sich nach Artikel 11 · Artikel 11 Absatz 3 des Übereinkommens ist nicht anzuwenden | 2 | 0 |
+| `hgb-maritime-liability-pilot-passengers` | Der Lotse haftet für Personenschäden; das Schiff darf 20 Fahrgäste befördern. | Der Lotse haftet höchstens nach zwölf Fahrgästen · Errichtung, Verteilung und Wirkungen des Fonds richten sich nach Artikel 11 · Artikel 11 Absatz 3 des Übereinkommens ist nicht anzuwenden | 2 | 0 |
+| `hgb-maritime-liability-pilot-small-ship` | Der Lotse lotst ein Schiff mit 1 500 Tonnen. | Der Lotse haftet höchstens nach einem Raumgehalt von 2 000 Tonnen · Errichtung, Verteilung und Wirkungen des Fonds richten sich nach Artikel 11 | 3 | 0 |
+| `hgb-maritime-liability-pilot-off-board` | Ein Lotse berät von Land aus; sein Höchstbetrag steht nur den Ansprüchen gegen ihn zur Verfügung. | Der Lotse außerhalb des Schiffes kann seine Haftung mit gesondertem, ihm vorbehaltenem Höchstbetrag beschränken | 4 | 0 |
+| `hgb-maritime-liability-company-organ` | Ein Geschäftsführer der Reederei-GmbH handelt mit Schädigungsabsicht. | Der Schuldner kann seine Haftung nicht beschränken · Der Schaden ist einem Vertretungsberechtigten zuzurechnen · Die Handlung schließt die Haftungsbeschränkung nach Artikel 4 aus | 2 | 0 |
+| `hgb-maritime-liability-no-representative` | Der Schaden geht auf einen einfachen Mitarbeiter zurück. | Die Handlung schließt die Haftungsbeschränkung nach Artikel 4 aus | 4 | 0 |
+| `hgb-maritime-liability-no-article-4-conduct` | Das Verhalten des Vertretungsberechtigten ist nicht qualifiziert. | Der Schaden ist einem Vertretungsberechtigten zuzurechnen | 4 | 0 |
+| `hgb-maritime-liability-co-owner-correspondent` | Der Korrespondentreeder verursacht den Schaden qualifiziert; ein Mitreeder wird in Anspruch genommen. | Die Handlung schließt die Haftungsbeschränkung nach Artikel 4 aus · Der Mitreeder kann seine Haftung nicht beschränken | 3 | 0 |
+| `hgb-maritime-liability-partner-personal` | Ein Gesellschafter einer Reederei-KG beruft sich auf die Beschränkung seiner persönlichen Haftung. | Der Schuldner kann seine Haftung nicht beschränken · Der Schaden ist einem Vertretungsberechtigten zuzurechnen · Die Handlung schließt die Haftungsbeschränkung nach Artikel 4 aus · Der Gesellschafter kann seine persönliche Haftung beschränken | 1 | 0 |
+| `hgb-maritime-liability-no-fund` | Die Haftungsbeschränkung wird ohne errichteten Fonds geltend gemacht. | Errichtung und Verteilung des Fonds bestimmen sich nach der Schifffahrtsrechtlichen Verteilungsordnung · Die Haftungsbeschränkung kann auch ohne errichteten Fonds geltend gemacht werden · § 305a der Zivilprozessordnung bleibt unberührt | 0 | 0 |
+| `hgb-maritime-liability-fund-established` | Ein Fonds ist errichtet. | Errichtung und Verteilung des Fonds bestimmen sich nach der Schifffahrtsrechtlichen Verteilungsordnung · Die Haftungsbeschränkung kann auch ohne errichteten Fonds geltend gemacht werden · § 305a der Zivilprozessordnung bleibt unberührt | 0 | 0 |
+| `hgb-maritime-liability-not-invoked` | Der Schuldner beruft sich nicht auf die Haftungsbeschränkung. | Errichtung und Verteilung des Fonds bestimmen sich nach der Schifffahrtsrechtlichen Verteilungsordnung · § 305a der Zivilprozessordnung bleibt unberührt | 1 | 0 |
 
 ## Arbeitsverhältnisse bei nichtkaufmännischen Diensten nach § 83 HGB
 
