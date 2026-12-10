@@ -46,6 +46,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 249–252** Raub, schwerer Raub nach Abs. 1 und 2 mit minder schweren Fällen, Raub mit Todesfolge, räuberischer Diebstahl
 - **§§ 253, 255, 259** Erpressung mit Verwerflichkeitsklausel und Regelbeispielen, räuberische Erpressung, Hehlerei mit Antragserfordernis
 - **§ 263** Betrug: Grundtatbestand und Versuch, besonders schwerer Fall mit Geringwertigkeitsklausel, gewerbsmäßiger Bandenbetrug, Antragserfordernis
+- **§ 266** Untreue (Missbrauchs- und Treubruchstatbestand), besonders schwere Fälle und Antrag nach §§ 247, 248a
 - **§ 265a** Erschleichen von Leistungen mit Subsidiarität, Versuch und Antrag nach §§ 247, 248a
 - **§§ 267, 268** Urkundenfälschung und Fälschung technischer Aufzeichnungen mit Versuch, Regelbeispielen und gewerbsmäßiger Bandenbegehung
 - **§§ 306–306d** Brandstiftung, schwere und besonders schwere Brandstiftung, Brandstiftung mit Todesfolge, fahrlässige Brandstiftung

@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "id": "breach-of-trust",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Breach",
+  "limits": [
+    "Modelliert sind § 266 Abs. 1 (Mißbrauchs- und Treubruchstatbestand mit Vermögensbetreuungspflicht und Nachteil) und Abs. 2 (§ 243 Abs. 2, §§ 247, 248a, 263 Abs. 3 entsprechend).",
+    "Vermögensbetreuungspflicht, Befugnis, Pflichtverletzung, Einverständnis, Nachteil (Gesamtsaldierung), Geringwertigkeit und Regelbeispiele werden nicht ausgelegt, sondern eingegeben.",
+    "Die Verbindung von Mißbrauchs- und Treubruchstatbestand wird als Alternative geprüft; ein Konkurrenzverhältnis oder Gefährdungsschaden wird nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "266",
+      "xmlDocumentId": "BJNR001270871BJNE045903307",
+      "sha256": "182b6376d37ff4646cba67be69b92c5b11243e02eb707e741f2c8800a38098a0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.266.1.1.abuse-of-authority",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Befugnis, über fremdes Vermögen zu verfügen oder einen anderen zu verpflichten, mißbraucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Breach.Conduct.abuse",
+            "GermanLegalLean.StGB.Breach.Conduct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Breach.Examples.abuse_of_authority_needs_a_fiduciary_duty"
+          ],
+          "caseIds": [
+            "stgb-266-attorney",
+            "stgb-266-ordinary-debtor",
+            "stgb-266-consent",
+            "stgb-266-no-authority"
+          ],
+          "premises": [
+            "Betreuungspflicht, Befugnis und Mißbrauch sind Eingaben."
+          ]
+        },
+        {
+          "id": "stgb.266.1.1.breach-of-fiduciary-duty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die ihm kraft Gesetzes, behördlichen Auftrags, Rechtsgeschäfts oder eines Treueverhältnisses obliegende Pflicht, fremde Vermögensinteressen wahrzunehmen, verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Breach.Conduct.breach",
+            "GermanLegalLean.StGB.Breach.Conduct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Breach.Examples.breach_of_duty_fails_with_consent_or_without_disadvantage"
+          ],
+          "caseIds": [
+            "stgb-266-manager",
+            "stgb-266-no-disadvantage",
+            "stgb-266-consent",
+            "stgb-266-ordinary-debtor"
+          ],
+          "premises": [
+            "Pflichtverletzung, Einverständnis und Nachteil sind Eingaben."
+          ]
+        },
+        {
+          "id": "stgb.266.2.1.serious-case-by-reference",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "263 Abs. 3 gelten entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Breach.Conduct.seriousCase",
+            "GermanLegalLean.StGB.Breach.Conduct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Breach.Examples.large_scale_loss_is_especially_serious_unless_petty"
+          ],
+          "caseIds": [
+            "stgb-266-large-scale",
+            "stgb-266-petty-no-serious",
+            "stgb-266-manager"
+          ],
+          "premises": [
+            "Das Regelbeispiel (Nr. 1 bis 5) wird festgestellt; § 243 Abs. 2 schließt es bei Geringwertigkeit aus."
+          ]
+        },
+        {
+          "id": "stgb.266.2.1.petty-value-and-complaint-apply",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 243 Abs. 2 und die §§ 247, 248a",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Breach.Conduct.complaintRequired",
+            "GermanLegalLean.StGB.Breach.Conduct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Breach.Examples.relatives_and_petty_losses_need_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-266-relative",
+            "stgb-266-petty-complaint",
+            "stgb-266-manager"
+          ],
+          "premises": [
+            "Angehörigenstellung und Geringwertigkeit sind Eingaben."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

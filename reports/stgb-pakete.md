@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-120 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 334 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 85 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 85 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+121 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 338 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 86 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 86 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 225 Beweisterme und 407 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 401 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 229 Beweisterme und 412 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 411 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 250 der 334 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 254 der 338 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 69 | 71 |
-| 2 · Besonderer Teil | 406 | 51 | 355 |
+| 2 · Besonderer Teil | 406 | 52 | 354 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -115,6 +115,33 @@ Für 250 der 334 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-226-2-intended` | Der Täter sticht gezielt ins Auge, um es zu zerstören. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Schwere Körperverletzung: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
 | `stgb-226-unforeseeable` | Die Erblindung war für den Täter nicht vorhersehbar. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 4 | 0 |
 | `stgb-229-cyclist` | Ein Radfahrer übersieht einen Fußgänger und verletzt ihn. | Fahrlässige Körperverletzung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+
+## Untreue nach § 266 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/breach-of-trust.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Breach.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 266 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 266 Abs. 1 (Mißbrauchs- und Treubruchstatbestand mit Vermögensbetreuungspflicht und Nachteil) und Abs. 2 (§ 243 Abs. 2, §§ 247, 248a, 263 Abs. 3 entsprechend).
+- Vermögensbetreuungspflicht, Befugnis, Pflichtverletzung, Einverständnis, Nachteil (Gesamtsaldierung), Geringwertigkeit und Regelbeispiele werden nicht ausgelegt, sondern eingegeben.
+- Die Verbindung von Mißbrauchs- und Treubruchstatbestand wird als Alternative geprüft; ein Konkurrenzverhältnis oder Gefährdungsschaden wird nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-266-attorney` | Dirk Maurer überweist als Generalbevollmächtigter Vermögen seines Auftraggebers auf ein eigenes Konto. | Untreue (Mißbrauchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-266-manager` | Ines Vogt, Geschäftsführerin, zahlt Gesellschaftsgeld für private Zwecke aus. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-266-ordinary-debtor` | Dirk Maurer zahlt eine Kaufpreisschuld nicht; er ist bloßer Vertragsschuldner ohne Betreuungspflicht. | — | 4 | 0 |
+| `stgb-266-no-disadvantage` | Ines Vogt entnimmt Geld, legt aber den vollen Gegenwert sofort zurück; es entsteht kein Nachteil. | — | 4 | 0 |
+| `stgb-266-consent` | Alle Gesellschafter haben der Auszahlung zugestimmt. | — | 4 | 0 |
+| `stgb-266-large-scale` | Ines Vogt verursacht einen Vermögensverlust großen Ausmaßes bei der Gesellschaft. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Untreue: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 2 | 0 |
+| `stgb-266-petty-no-serious` | Ein Regelbeispiel läge vor, der Schaden ist aber geringwertig; die Strafzumessungsregel entfällt. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-266-relative` | Ines Vogt schädigt das Vermögen ihrer Mutter, die sie als Betreuerin vertritt. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-266-petty-complaint` | Geringwertiger Nachteil; die Staatsanwaltschaft verneint das öffentliche Interesse. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
+| `stgb-266-no-authority` | Dirk Maurer handelt ohne Vertretungsmacht; die Befugnis fehlt, und eine Pflichtverletzung ist nicht festgestellt. | — | 4 | 0 |
 
 ## Anordnung der Unterbringung nach §§ 62, 63, 64 StGB
 
