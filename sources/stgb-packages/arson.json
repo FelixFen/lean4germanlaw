@@ -1,0 +1,300 @@
+{
+  "schemaVersion": 1,
+  "id": "arson",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Arson",
+  "limits": [
+    "Vorsatz, Fahrlässigkeit, Leichtfertigkeit, Kausalität der Folgen (Gesundheitsgefahr, schwere Gesundheitsschädigung, Tod) sowie die Auslegung von Inbrandsetzen, Zerstörung durch Brandlegung und der Räumlichkeiten nach § 306a Abs. 1 sind Eingaben; die Nummern des § 306 Abs. 1 und des § 306b Abs. 2 sind nicht einzeln geführt.",
+    "§ 306a Abs. 1 und 2 verlangen keine fremde Sache; für Abs. 2 ist das eine Modellannahme (Meinungsstand). § 306b Abs. 1 und § 306c knüpfen an jede der Grundtaten an; § 306b Abs. 2 nur an § 306a Abs. 1 und 2.",
+    "§ 306c droht lebenslange Freiheitsstrafe oder nicht unter zehn Jahren an; modelliert ist der zeitige Rahmen von 10 bis 15 Jahren, die lebenslange Strafe steht im Text des Befunds. Das Höchstmaß der zeitigen Freiheitsstrafe ist 15 Jahre (§ 38 Abs. 2).",
+    "§ 306e (tätige Reue) und § 306f (Herbeiführen einer Brandgefahr) sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "306",
+      "xmlDocumentId": "BJNR001270871BJNE050803307",
+      "sha256": "a85efc2dafff976a60f15d6d0363edf34551244c3c38cc3ab64b93ade9f5ab11",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306.1.1.arson-of-foreign-objects",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer fremde 1.Gebäude oder Hütten, 2.Betriebsstätten oder technische Einrichtungen, namentlich Maschinen, 3.Warenlager oder -vorräte, 4.Kraftfahrzeuge, Schienen-, Luft- oder Wasserfahrzeuge, 5.Wälder, Heiden oder Moore oder 6.land-, ernährungs- oder forstwirtschaftliche Anlagen oder Erzeugnisse in Brand setzt oder durch eine Brandlegung ganz oder teilweise zerstört, wird mit Freiheitsstrafe von einem Jahr bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.basicRange",
+            "GermanLegalLean.StGB.Arson.Fire.basicObject",
+            "GermanLegalLean.StGB.Arson.Fire.basicCase",
+            "GermanLegalLean.StGB.Arson.Fire.rangeBasic",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.own_object_is_not_arson_but_an_inhabited_one_is_paragraph_306a",
+            "GermanLegalLean.StGB.Arson.Examples.setting_on_fire_or_destruction_is_required"
+          ],
+          "caseIds": [
+            "stgb-306-barn",
+            "stgb-306-own-car",
+            "stgb-306-no-fire",
+            "stgb-306-destroyed",
+            "stgb-306-less-severe"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306.2.1.less-serious-cases",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.lessSevereRange",
+            "GermanLegalLean.StGB.Arson.Fire.rangeBasic",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.less_severe_ranges"
+          ],
+          "caseIds": [
+            "stgb-306-less-severe",
+            "stgb-306-barn"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "306a",
+      "xmlDocumentId": "BJNR001270871BJNE063001307",
+      "sha256": "86cf4ec4ee4eb50ce13dc55051f8e6f6c433341511834861daa20af572575e09",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306a.1.1.arson-of-inhabited-premises",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe nicht unter einem Jahr wird bestraft, wer 1.ein Gebäude, ein Schiff, eine Hütte oder eine andere Räumlichkeit, die der Wohnung von Menschen dient, 2.eine Kirche oder ein anderes der Religionsausübung dienendes Gebäude oder 3.eine Räumlichkeit, die zeitweise dem Aufenthalt von Menschen dient, zu einer Zeit, in der Menschen sich dort aufzuhalten pflegen, in Brand setzt oder durch eine Brandlegung ganz oder teilweise zerstört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.inhabitedRange",
+            "GermanLegalLean.StGB.Arson.Fire.inhabitedObject",
+            "GermanLegalLean.StGB.Arson.Fire.inhabitedCase",
+            "GermanLegalLean.StGB.Arson.Fire.rangeInhabited",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.own_object_is_not_arson_but_an_inhabited_one_is_paragraph_306a"
+          ],
+          "caseIds": [
+            "stgb-306a-1-own-house",
+            "stgb-306a-1-church",
+            "stgb-306a-1-holiday-home-empty",
+            "stgb-306-barn"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306a.2.1.arson-with-danger-to-health",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer eine in § 306 Abs. 1 Nr. 1 bis 6 bezeichnete Sache in Brand setzt oder durch eine Brandlegung ganz oder teilweise zerstört und dadurch einen anderen Menschen in die Gefahr einer Gesundheitsschädigung bringt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.Fire.dangerObject",
+            "GermanLegalLean.StGB.Arson.Fire.dangerCase",
+            "GermanLegalLean.StGB.Arson.Fire.rangeInhabited",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.danger_to_health_makes_a_commercial_fire_paragraph_306a_2"
+          ],
+          "caseIds": [
+            "stgb-306a-2-danger",
+            "stgb-306-barn"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306a.3.1.less-serious-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen der Absätze 1 und 2 ist die Strafe Freiheitsstrafe von sechs Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.lessSevereRange",
+            "GermanLegalLean.StGB.Arson.Fire.rangeInhabited",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.less_severe_ranges"
+          ],
+          "caseIds": [
+            "stgb-306a-3-less-severe",
+            "stgb-306a-1-own-house"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "306b",
+      "xmlDocumentId": "BJNR001270871BJNE063101307",
+      "sha256": "dfb5516561564b55f28440428a0daf3c4e02f5317eafad9a0d71639611ab49eb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306b.1.1.severe-harm",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch eine Brandstiftung nach § 306 oder § 306a eine schwere Gesundheitsschädigung eines anderen Menschen oder eine Gesundheitsschädigung einer großen Zahl von Menschen verursacht, wird mit Freiheitsstrafe nicht unter zwei Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.severeHarmRange",
+            "GermanLegalLean.StGB.Arson.Fire.baseCase",
+            "GermanLegalLean.StGB.Arson.Fire.severeHarmCase",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.severe_harm_and_severest_cases_build_on_the_basic_offences"
+          ],
+          "caseIds": [
+            "stgb-306b-1-severe-harm",
+            "stgb-306a-1-own-house"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306b.2.1.severest-arson",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf Freiheitsstrafe nicht unter fünf Jahren ist zu erkennen, wenn der Täter in den Fällen des § 306a 1.einen anderen Menschen durch die Tat in die Gefahr des Todes bringt, 2.in der Absicht handelt, eine andere Straftat zu ermöglichen oder zu verdecken oder 3.das Löschen des Brandes verhindert oder erschwert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.severestRange",
+            "GermanLegalLean.StGB.Arson.Fire.severestCase",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.severe_harm_and_severest_cases_build_on_the_basic_offences"
+          ],
+          "caseIds": [
+            "stgb-306b-2-death-danger",
+            "stgb-306b-2-concealing",
+            "stgb-306b-2-no-residence"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "306c",
+      "xmlDocumentId": "BJNR001270871BJNE063201307",
+      "sha256": "7add64e3b1b3bd3a143b4b6a2189900576c36e7972ecb067f9102e8ec5003e8c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306c.1.death-recklessly-caused",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verursacht der Täter durch eine Brandstiftung nach den §§ 306 bis 306b wenigstens leichtfertig den Tod eines anderen Menschen, so ist die Strafe lebenslange Freiheitsstrafe oder Freiheitsstrafe nicht unter zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.deathRange",
+            "GermanLegalLean.StGB.Arson.Fire.deathCase",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.death_needs_gross_negligence"
+          ],
+          "caseIds": [
+            "stgb-306c-death",
+            "stgb-306c-not-negligent"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "306d",
+      "xmlDocumentId": "BJNR001270871BJNE063301307",
+      "sha256": "e332648275feba0a588e341d50a1f6dba904573cbc5445dbe32280ee55d4db1c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.306d.1.1.negligent-arson",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des § 306 Abs. 1 oder des § 306a Abs. 1 fahrlässig handelt oder in den Fällen des § 306a Abs. 2 die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.negligentRange",
+            "GermanLegalLean.StGB.Arson.Fire.negligentCase",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.negligence_replaces_intent_in_paragraph_306d"
+          ],
+          "caseIds": [
+            "stgb-306d-1-negligent",
+            "stgb-306-barn"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.306d.2.1.negligent-arson-and-danger",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in den Fällen des § 306a Abs. 2 fahrlässig handelt und die Gefahr fahrlässig verursacht, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Arson.negligentDangerRange",
+            "GermanLegalLean.StGB.Arson.Fire.negligentDangerCase",
+            "GermanLegalLean.StGB.Arson.Fire.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Arson.Examples.negligence_replaces_intent_in_paragraph_306d"
+          ],
+          "caseIds": [
+            "stgb-306d-2-negligent-danger",
+            "stgb-306d-1-negligent"
+          ],
+          "premises": [
+            "Brandstiftung, Räumlichkeit, Gefahr, Folgen, Leichtfertigkeit und minder schwerer Fall sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

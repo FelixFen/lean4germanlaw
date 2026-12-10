@@ -2,16 +2,56 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-106 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 299 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 73 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 73 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+111 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 309 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 78 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 78 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 199 Beweisterme und 347 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 333 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 206 Beweisterme und 370 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 351 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 219 der 299 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 228 der 309 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 40 | 366 |
+| 2 · Besonderer Teil | 406 | 45 | 361 |
+
+## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
+
+[Quellenzuordnung](../sources/stgb-packages/arson.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Arson.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 306 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 306a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 306b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 306c | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 306d | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Vorsatz, Fahrlässigkeit, Leichtfertigkeit, Kausalität der Folgen (Gesundheitsgefahr, schwere Gesundheitsschädigung, Tod) sowie die Auslegung von Inbrandsetzen, Zerstörung durch Brandlegung und der Räumlichkeiten nach § 306a Abs. 1 sind Eingaben; die Nummern des § 306 Abs. 1 und des § 306b Abs. 2 sind nicht einzeln geführt.
+- § 306a Abs. 1 und 2 verlangen keine fremde Sache; für Abs. 2 ist das eine Modellannahme (Meinungsstand). § 306b Abs. 1 und § 306c knüpfen an jede der Grundtaten an; § 306b Abs. 2 nur an § 306a Abs. 1 und 2.
+- § 306c droht lebenslange Freiheitsstrafe oder nicht unter zehn Jahren an; modelliert ist der zeitige Rahmen von 10 bis 15 Jahren, die lebenslange Strafe steht im Text des Befunds. Das Höchstmaß der zeitigen Freiheitsstrafe ist 15 Jahre (§ 38 Abs. 2).
+- § 306e (tätige Reue) und § 306f (Herbeiführen einer Brandgefahr) sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-306-barn` | Der Täter zündet die fremde Scheune an. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-306-less-severe` | Ein Jugendlicher zündet einen fremden Gartenschuppen an, der am Rand des Dorfes steht, minder schwerer Fall. | Brandstiftung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 7 | 0 |
+| `stgb-306-own-car` | Der Täter zündet sein eigenes Auto an. | — | 8 | 0 |
+| `stgb-306-no-fire` | Der Täter hält ein Feuerzeug an die fremde Scheune, doch nichts fängt Feuer. | — | 8 | 0 |
+| `stgb-306-destroyed` | Das Warenlager brennt durch die Brandlegung ganz nieder. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-306a-1-own-house` | Der Eigentümer zündet nachts sein bewohntes Haus an. | Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 7 | 0 |
+| `stgb-306a-1-church` | Der Täter legt vor dem Gottesdienst Feuer in der Kirche. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 6 | 0 |
+| `stgb-306a-1-holiday-home-empty` | Das fremde Ferienhaus brennt außerhalb der Saison, niemand pflegt sich dort aufzuhalten. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-306a-2-danger` | Der Täter zündet die fremde Lagerhalle an, der Nachbar gerät in Gefahr einer Rauchvergiftung. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 2: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 6 | 0 |
+| `stgb-306a-3-less-severe` | Der Täter zündet einen bewohnten Wohnwagen an, alle sind rechtzeitig draußen, minder schwerer Fall. | Brandstiftung: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 6 | 0 |
+| `stgb-306b-1-severe-harm` | Eine Bewohnerin erleidet im brennenden Haus schwere Brandverletzungen. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Besonders schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 2 Jahren bis 15 Jahren | 5 | 0 |
+| `stgb-306b-2-death-danger` | Der Bewohner kann sich nur durch einen Sprung aus dem Fenster retten, Lebensgefahr. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Besonders schwere Brandstiftung nach Absatz 2: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 5 | 0 |
+| `stgb-306b-2-concealing` | Der Täter zündet das bewohnte Haus an, um einen Einbruch zu verdecken. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Besonders schwere Brandstiftung nach Absatz 2: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 5 | 0 |
+| `stgb-306b-2-no-residence` | Lebensgefahr in einer leeren Scheune genügt für § 306b Abs. 2 nicht. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 7 | 0 |
+| `stgb-306c-death` | Der Bewohner erstickt im brennenden Haus, der Täter nahm den Tod leichtfertig in Kauf. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Brandstiftung mit Todesfolge: lebenslange Freiheitsstrafe oder Freiheitsstrafe von 10 Jahren bis 15 Jahren | 5 | 0 |
+| `stgb-306c-not-negligent` | Die Bewohnerin stirbt aus eigenem, unvorhersehbarem Entschluss bei der Rettung eines Haustiers. | Brandstiftung: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Schwere Brandstiftung nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 6 | 0 |
+| `stgb-306d-1-negligent` | Der Handwerker lässt beim Flämmen fahrlässig die fremde Scheune in Brand geraten. | Fahrlässige Brandstiftung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 7 | 0 |
+| `stgb-306d-2-negligent-danger` | Der Funke eines Schweißgeräts setzt die fremde Halle fahrlässig in Brand und gefährdet einen Arbeiter fahrlässig. | Fahrlässige Brandstiftung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Fahrlässige Brandstiftung mit fahrlässiger Gefahr: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
