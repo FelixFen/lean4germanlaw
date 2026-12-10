@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 1,
+  "id": "enforcement-limitation",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.EnforcementLimitation",
+  "limits": [
+    "Die Frist läuft ab Rechtskraft in Jahren beziehungsweise Monaten; der letzte Tag ist der Tag vor dem entsprechenden Kalendertag. Ruhenstage nach § 79a werden als Zahl eingegeben und angehängt.",
+    "Maßnahmen (§ 79 Abs. 1 und 4), Sicherungsverwahrung und die Ruhenstatbestände im Einzelnen (§ 79a Nr. 1–3) sind nicht modelliert; § 79 Abs. 5 ist nur für zugleich verhängte Strafen erfasst.",
+    "Ob die Verlängerung nach § 79b vor Fristablauf gerichtlich angeordnet wurde, ist Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "79",
+      "xmlDocumentId": "BJNR001270871BJNE019605123",
+      "sha256": "78033eebcae42e1e0f430adc9898a2fc846c3e2f03d8fb9ba24a8eebc56c0255",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.79.1.no-enforcement-after-limitation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine rechtskräftig verhängte Strafe oder Maßnahme (§ 11 Abs. 1 Nr. 8) darf nach Ablauf der Verjährungsfrist nicht mehr vollstreckt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.two_years_prison_runs_ten_years"
+          ],
+          "caseIds": [
+            "stgb-79-3-5-fine",
+            "stgb-79-last-day"
+          ],
+          "premises": [
+            "Die Rechtskraft ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.2.life-imprisonment-never-time-barred",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vollstreckung von lebenslangen Freiheitsstrafen verjährt nicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.source",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.life_imprisonment_is_never_barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3"
+          ],
+          "caseIds": [
+            "stgb-79-2-life"
+          ],
+          "premises": [
+            "Die Strafe ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.3.1.twenty-five-years-above-ten-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "fünfundzwanzig Jahre bei Freiheitsstrafe von mehr als zehn Jahren,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.source",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3"
+          ],
+          "caseIds": [
+            "stgb-79-3-1-long-prison"
+          ],
+          "premises": [
+            "Die Strafe ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.3.2.twenty-years-above-five-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "zwanzig Jahre bei Freiheitsstrafe von mehr als fünf Jahren bis zu zehn Jahren,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.source",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3"
+          ],
+          "caseIds": [
+            "stgb-79-3-2-prison"
+          ],
+          "premises": [
+            "Die Strafe ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.3.3.ten-years-above-one-year",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "zehn Jahre bei Freiheitsstrafe von mehr als einem Jahr bis zu fünf Jahren,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.source",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3",
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.two_years_prison_runs_ten_years"
+          ],
+          "caseIds": [
+            "stgb-79-3-3-prison",
+            "stgb-79-last-day"
+          ],
+          "premises": [
+            "Die Strafe ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.3.4.five-years-up-to-one-year-or-fine-above-thirty-rates",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "fünf Jahre bei Freiheitsstrafe bis zu einem Jahr und bei Geldstrafe von mehr als dreißig Tagessätzen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.source",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3",
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.joint_fine_runs_as_long_as_the_prison_sentence"
+          ],
+          "caseIds": [
+            "stgb-79-3-4-fine",
+            "stgb-79-5-joint"
+          ],
+          "premises": [
+            "Die Strafe ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.3.5.three-years-fine-up-to-thirty-rates",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "drei Jahre bei Geldstrafe bis zu dreißig Tagessätzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.source",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.periods_follow_the_brackets_of_section_79_paragraph_3",
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years"
+          ],
+          "caseIds": [
+            "stgb-79-3-5-fine",
+            "stgb-79-5-joint"
+          ],
+          "premises": [
+            "Die Strafe ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.79.5.1.joint-penalties-not-earlier-than-each-other",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so verjährt die Vollstreckung der einen Strafe oder Maßnahme nicht früher als die der anderen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.joint_fine_runs_as_long_as_the_prison_sentence"
+          ],
+          "caseIds": [
+            "stgb-79-5-joint",
+            "stgb-79-3-5-fine"
+          ],
+          "premises": [
+            "Die Strafen sind zugleich verhängt."
+          ]
+        },
+        {
+          "id": "stgb.79.6.limitation-starts-with-finality",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verjährung beginnt mit der Rechtskraft der Entscheidung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.jointLastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years",
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.two_years_prison_runs_ten_years"
+          ],
+          "caseIds": [
+            "stgb-79-3-5-fine",
+            "stgb-79-3-3-prison"
+          ],
+          "premises": [
+            "Der Tag der Rechtskraft ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "79a",
+      "xmlDocumentId": "BJNR001270871BJNE019703123",
+      "sha256": "3722002fdf57c6dffe61d36ccba439df0002ccdd8ef3130eaaefeb2ebf0586b1",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.79a.limitation-suspended",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verjährung ruht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.suspension_and_extension_postpone_the_end"
+          ],
+          "caseIds": [
+            "stgb-79a-suspended",
+            "stgb-79-3-3-prison"
+          ],
+          "premises": [
+            "Die Ruhenstage sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "79b",
+      "xmlDocumentId": "BJNR001270871BJNE019802307",
+      "sha256": "93bbd9bf9e5d2fc1834d679b7b364756f288b14b1bc95f50a84f1f15ba5e4a50",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.79b.extension-by-half-once",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann die Verjährungsfrist vor ihrem Ablauf auf Antrag der Vollstreckungsbehörde einmal um die Hälfte der gesetzlichen Verjährungsfrist verlängern, wenn der Verurteilte sich in einem Gebiet aufhält, aus dem seine Auslieferung oder Überstellung nicht erreicht werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.extended",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.extensionValid",
+            "GermanLegalLean.StGB.EnforcementLimitation.Penalty.lastDay",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred",
+            "GermanLegalLean.StGB.EnforcementLimitation.Judgment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.EnforcementLimitation.Examples.suspension_and_extension_postpone_the_end"
+          ],
+          "caseIds": [
+            "stgb-79b-extended",
+            "stgb-79b-not-abroad"
+          ],
+          "premises": [
+            "Die gerichtliche Verlängerung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Limitation"
+  ]
+}

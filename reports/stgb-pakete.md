@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-46 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 115 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+49 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 126 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 88 Beweisterme und 105 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 116 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 94 Beweisterme und 114 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 127 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 85 der 115 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 95 der 126 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 46 | 94 |
+| 1 · Allgemeiner Teil | 140 | 49 | 91 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -102,6 +102,36 @@ Für 85 der 115 modellierten Paketaussagen enthalten die ausdrücklich zugeordne
 | `stgb-77d-after-judgment` | Die Rücknahme wird erst nach rechtskräftigem Abschluss erklärt. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
 | `stgb-77-not-injured` | Ein Unbeteiligter stellt den Antrag. | — | 1 | 0 |
 | `stgb-77b-holiday-open` | Die Feiertagslage am Fristende ist nicht festgestellt. | — | 0 | 1 |
+
+## Vollstreckungsverjährung nach §§ 79–79b StGB
+
+[Quellenzuordnung](../sources/stgb-packages/enforcement-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/EnforcementLimitation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 79 | 9 | 8 | 0 | 0 | Teilinventar |
+| § 79a | 1 | 1 | 0 | 0 | Teilinventar |
+| § 79b | 1 | 1 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Die Frist läuft ab Rechtskraft in Jahren beziehungsweise Monaten; der letzte Tag ist der Tag vor dem entsprechenden Kalendertag. Ruhenstage nach § 79a werden als Zahl eingegeben und angehängt.
+- Maßnahmen (§ 79 Abs. 1 und 4), Sicherungsverwahrung und die Ruhenstatbestände im Einzelnen (§ 79a Nr. 1–3) sind nicht modelliert; § 79 Abs. 5 ist nur für zugleich verhängte Strafen erfasst.
+- Ob die Verlängerung nach § 79b vor Fristablauf gerichtlich angeordnet wurde, ist Eingabe.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-79-3-5-fine` | Geldstrafe von 20 Tagessätzen, rechtskräftig am 4. Mai 2020, Stichtag 4. Mai 2023. | Die Strafe darf nicht mehr vollstreckt werden · Die Vollstreckungsverjährung endet mit Ablauf des 2023-05-03 | 1 | 0 |
+| `stgb-79-3-3-prison` | Zwei Jahre Freiheitsstrafe, rechtskräftig am 15. Januar 2015, Stichtag 15. Januar 2025. | Die Strafe darf nicht mehr vollstreckt werden · Die Vollstreckungsverjährung endet mit Ablauf des 2025-01-14 | 1 | 0 |
+| `stgb-79-last-day` | Am letzten Tag der Frist darf noch vollstreckt werden. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-01-14 | 2 | 0 |
+| `stgb-79-2-life` | Lebenslange Freiheitsstrafe. | Die Vollstreckung verjährt nicht | 2 | 0 |
+| `stgb-79-5-joint` | Sechs Monate Freiheitsstrafe und 20 Tagessätze zugleich, Stichtag 4. Mai 2024. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-05-03 | 2 | 0 |
+| `stgb-79a-suspended` | Die Vollstreckung war 30 Tage aufgeschoben. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-02-13 | 2 | 0 |
+| `stgb-79b-extended` | Die Frist wurde verlängert; der Verurteilte ist nicht auslieferbar. | Die Vollstreckungsverjährung endet mit Ablauf des 2030-01-14 | 2 | 0 |
+| `stgb-79b-not-abroad` | Die Verlängerung stützt sich auf einen Aufenthalt, der die Auslieferung nicht hindert. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-01-14 | 2 | 0 |
+| `stgb-79-3-1-long-prison` | Zwölf Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2040-01-14 | 2 | 0 |
+| `stgb-79-3-2-prison` | Acht Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2035-01-14 | 2 | 0 |
+| `stgb-79-3-4-fine` | Geldstrafe von 90 Tagessätzen. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-05-03 | 2 | 0 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
