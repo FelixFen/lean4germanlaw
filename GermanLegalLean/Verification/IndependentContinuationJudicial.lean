@@ -1,0 +1,150 @@
+import GermanLegalLean.Statutes.BGB.ContinuedCommunityJudicial
+
+namespace GermanLegalLean.Verification.IndependentContinuationJudicial
+
+open GermanLegalLean.BGB
+
+open FamilySupport MarriageContracts MarriageContractCare MarriageContractEffects
+open CommunityAssetHoldings CommunityJointManagement CommunityAssetAdministration CommunityLiquidation
+open MarriageImpediments (Key)
+
+set_option maxRecDepth 32000
+set_option maxHeartbeats 55000000
+
+private def spouses : Key := ⟨"Ehe X58", "Viola Stenzel", "Sven Krause"⟩
+private def contract : MarriageContracts.Contract :=
+  ⟨spouses,"Ehevertrag CH72",.known 80,880,.existing ⟨spouses,80,880,.yes,.yes,.no⟩,.yes,.yes⟩
+private def party (who : String) : SpouseParticipation :=
+  ⟨who,who,.personally,⟨some 50,.no,.no,.no,.no,.no⟩,.noneApplicable .yes⟩
+private def appearance (who : String) : Appearance := ⟨who,who,"Gemeinsamer Termin K91",.known 80,.yes⟩
+private def agreement : OperativeAgreement :=
+  ⟨contract,⟨contract.id,"Vereinbarung einer Gütergemeinschaft",.yes,[.chooseCommunity],.yes⟩,
+    .jointNotarial ⟨contract.id,"Gemeinsamer Termin K91","Notarin M57","Urkunde F24",appearance spouses.first,appearance spouses.second,.yes⟩,
+    party spouses.first,party spouses.second,.noRestrictiveReferrals .yes,.known 120,.yes,.yes,.yes⟩
+private def joint (atTime : Tick) : JointManagement :=
+  ⟨⟨agreement,atTime,.yes⟩,.joint "Verwaltungsklausel K4" .yes⟩
+private def priorCommunity : Community := (joint 335).community
+open ContinuedCommunityEntry
+
+private def lost : DeathOfSpouse := ⟨priorCommunity,426,spouses.first,spouses.second,"Nachlass N80",.known 369,.yes,.yes,.unknown⟩
+private def continuation : ContinuationInstrument := .agreed agreement .yes .yes
+private def common : Descendant := ⟨"Karim Stenzel",.yes,.yes,.yes⟩
+private def onlyDecedent : Descendant := ⟨"Ben Stenzel",.yes,.no,.yes⟩
+private def remote : Descendant := ⟨"Anja Stenzel",.yes,.yes,.unknown⟩
+private def visuallyDuplicate : Descendant := {common with legallyDescendsFromSurvivor := .no}
+private def otherCommon : Descendant := ⟨"Ein eigenständig belegtes gemeinsames Kind",.yes,.yes,.yes⟩
+private def localRoster : DescendantRoster := ⟨[common,onlyDecedent],.individuallyChecked,.yes⟩
+private def localReview : ContinuationReview := ⟨lost,continuation,localRoster⟩
+private def namedLiving (id : String) : IntestateSuccession.Person := ⟨id,{atFall := .living}⟩
+private def hypothetically : IntestateSuccession.Facts := {
+  context := ⟨"Hypothetische Quote für dieselbe Gütergemeinschaft","Nachlass ohne die Fortsetzung",
+    spouses.first,lost.estateId,369,426,.yes,.yes,.yes⟩
+  family := {
+    people := [namedLiving spouses.second,namedLiving common.person,namedLiving onlyDecedent.person,namedLiving remote.person]
+    legalRelationshipsReviewed := .yes
+    descendants := ⟨[.line common.person .yes .yes [.line remote.person .yes .yes []],
+      .line onlyDecedent.person .yes .yes []],.yes⟩
+  }
+  spouse := some ⟨spouses.second,.yes,.no,.no,.no,.no,.no,.no,.noneEstablished,.unknown⟩
+  spouseHistoryClosed := .yes
+}
+private def computedRoster : DescendantRoster := ⟨[common,onlyDecedent,remote],.computed hypothetically .yes,.yes⟩
+private def reviewedWithLaw : ContinuationReview := ⟨lost,continuation,computedRoster⟩
+private def openIssue (g : Guard) : Bool := !g.established && !g.established false
+private def hasDispute (g : Guard) : Bool := g.gaps.any (·.evidence == .disputed)
+
+open ContinuedCommunityRefusal
+open InheritanceAcceptance (NominalPeriod)
+
+private def timeFrame : CalendarLimit := ⟨381,413,.sixWeeks,.yes,.no,none,.unknown⟩
+private def timeEvidence : RefusalClock :=
+  ⟨contract.id,spouses.second,.known 373,.known 381,.no,.no,some 381,none,.yes,timeFrame⟩
+open ContinuedCommunityAssets
+
+private def refusal : RefusalReview := ⟨reviewedWithLaw,timeEvidence,.none .yes,.none .yes⟩
+private def continuing : ActiveContinuation := ⟨refusal,.none .yes,"Fortgesetzte Masse V18",.yes⟩
+open ContinuedCommunitySuccession
+
+private def compatible : ContinuationReview :=
+  {localReview with roster.candidates := [common,onlyDecedent,otherCommon]}
+private def inForce : ActiveContinuation := {continuing with proceeding.continuation := compatible}
+private def departing : ContinuedInterest := ⟨inForce.continuedPool,common.person,"Anteil der Linie Karim",.atFirstDeath,.yes⟩
+private def further : ContinuedInterest := ⟨inForce.continuedPool,otherCommon.person,"Anteil der Linie Ursula",.atFirstDeath,.yes⟩
+private def activeRoster : InterestRoster := ⟨[further],.yes⟩
+private def exit : DescendantExit := ⟨inForce,departing,.known 409,.yes,.no,activeRoster⟩
+private def potential : SubstituteDescendant := ⟨remote.person,departing.person,.yes,.yes,.yes⟩
+open ContinuedCommunityEnding
+
+private def closedReview : ActiveContinuation := {
+  inForce with
+  proceeding.continuation.death.assessedAt := 700
+  continuedPoolStillExistsAtAssessment := .no
+}
+private def context : EndContext := ⟨closedReview,spouses.second,.known 490,.yes,.unknown⟩
+open ContinuedCommunityJudicial
+
+private def applicationRights : PetitionReview :=
+  ⟨closedReview,departing,spouses.second,450,.yes,none,none,none,none⟩
+private def risk : ManagementRiskForClaimant :=
+  ⟨inForce.continuedPool,spouses.second,departing.person,450,.no,.yes,.yes,.yes⟩
+private def maintained : MaintenanceRiskForClaimant :=
+  ⟨spouses.second,departing.person,"Konkrete Unterhaltspflicht M3",450,.yes,.yes,.yes⟩
+private def carer : CareForSurvivor :=
+  ⟨inForce.continuedPool,spouses.second,"Verena Waltz","Bestellung P17",450,.yes,.yes⟩
+private def parental : ParentRightsReview :=
+  ⟨spouses.second,departing.person,450,.actualForfeiture "Zugeordneter Beschluss J21" .yes⟩
+private def procedure : ActualPetition :=
+  ⟨"Wirksamer Antrag E54",departing.person,spouses.second,"Familiengericht Q2","6 F 19/26",.known 450,.yes,.yes,.unknown⟩
+private def finalDecision : CourtTerminationDecision :=
+  ⟨procedure.court,procedure.docket,"Beschluss B9",procedure.applicant,procedure.application,.known 485,.known 490,.yes,.yes,.unknown,.unknown⟩
+private def finalReview : JudicialTerminationReview := ⟨context,applicationRights,procedure,finalDecision⟩
+
+theorem the_four_independent_grounds_require_the_individual_applicants_right_person_and_specific_situation :
+    ({applicationRights with management := some risk}.mayApply).established ∧
+    ({applicationRights with management := some {risk with unableToManageThisPool := .yes,misusesManagementOfThisPool := .no}}.managementCause).established ∧
+    ({applicationRights with management := some {risk with meaningfulConnectionOfDangerToInabilityOrAbuse := .no}}.managementCause).established false ∧
+    openIssue ({applicationRights with management := some {risk with affectedChild := further.person}}.managementCause) ∧
+    ({applicationRights with maintenance := some maintained}.mayApply).established ∧
+    ({applicationRights with maintenance := some {maintained with survivorHasViolatedThisDuty := .no}}.maintenanceCause).established false ∧
+    ({applicationRights with care := some carer}.mayApply).established ∧
+    ({applicationRights with care := some {carer with scopeReallyCoversThisPoolsAdministration := .no}}.careCause).established false ∧
+    ({applicationRights with parental := some parental}.mayApply).established ∧
+    ({applicationRights with parental := some {parental with basis := .hypotheticalForfeiture .no .yes}}.mayApply).established ∧
+    ({applicationRights with parental := some {parental with basis := .hypotheticalForfeiture .yes .yes}}.parentalCause).established false := by decide
+
+theorem finality_and_effects_on_another_participant_do_not_require_reproving_the_substantive_grounds :
+    openIssue applicationRights.mayApply ∧ finalReview.ordered.established ∧ finalReview.ends.established ∧
+    (finalReview.affects further).established ∧
+    ({finalReview with formal.effectsAt := .known 485}.ends).established false ∧
+    ({finalReview with decision.finality := .known 710}.ends).established false ∧
+    openIssue ({finalReview with decision.finality := {}}.ends) ∧
+    ({finalReview with decision.application := "Nicht derselbe Antrag"}.ends).established false := by decide
+
+theorem a_foreign_court_file_stays_open_without_confirmed_case_transfer_and_later_petition_is_refuted :
+    openIssue ({finalReview with decision.court := "Familiengericht F6",decision.docket := "Anderes Az"}.ends) ∧
+    ({finalReview with
+      decision.court := "Familiengericht F6"
+      decision.docket := "Anderes Az"
+      decision.exactProceduralLinkDespiteTransfer := .yes}.ends).established ∧
+    ({finalReview with filed.filed := .known 486}.ends).established false := by decide
+
+theorem the_actual_petition_must_follow_creation_of_this_community_even_when_status_was_assessed_later :
+    let prior := {finalReview with filed.filed := .known 350}
+    let coarse := {finalReview with filed.filed := .known 369}
+    (prior.entitlement.qualification legalEndSource).established ∧ prior.ordered.established false ∧ prior.ends.established false ∧
+    openIssue coarse.ends ∧ ({coarse with filed.applicationFollowsEntryWithinSameTick := .yes}.ends).established := by decide
+
+theorem conflicting_current_records_share_a_real_instant_and_a_single_known_state_remains_available :
+    let conflict := {applicationRights with assessmentOfRight := 700}
+    let coherent := {conflict with context.continuedPoolStillExistsAtAssessment := .yes,thisContinuationLegallyActiveAtAssessment := .unknown}
+    let historical := {applicationRights with context.continuedPoolStillExistsAtAssessment := .no}
+    openIssue (conflict.qualification petitionSource) ∧ hasDispute (conflict.qualification petitionSource) ∧
+    (coherent.qualification petitionSource).established ∧ (historical.qualification petitionSource).established := by decide
+
+#print axioms the_four_independent_grounds_require_the_individual_applicants_right_person_and_specific_situation
+#print axioms finality_and_effects_on_another_participant_do_not_require_reproving_the_substantive_grounds
+#print axioms a_foreign_court_file_stays_open_without_confirmed_case_transfer_and_later_petition_is_refuted
+#print axioms the_actual_petition_must_follow_creation_of_this_community_even_when_status_was_assessed_later
+#print axioms conflicting_current_records_share_a_real_instant_and_a_single_known_state_remains_available
+
+end GermanLegalLean.Verification.IndependentContinuationJudicial

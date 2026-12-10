@@ -94,17 +94,18 @@ def Loss.verified (l : Loss) (b : Instrument) (c : Circulation) (asOf : Tick) (s
     fact source "Die bestimmte Person hatte die konkrete Urkunde als bisheriger Inhaber inne"
       l.wasTheFormerHolderAtTheLoss]
 
-def Loss.continues (l : Loss) (asOf : Tick) (source : String) : Guard :=
-  match l.laterLocation with
+def LaterLocation.continues (later : LaterLocation) (document : Key)
+    (lossEvent : Occurrence) (kind : LossKind) (asOf : Tick) (source : String) : Guard :=
+  match later with
   | .recovered key returned ends priorMissing =>
-    if key != l.key || returned.name == l.act.name || returned.atTime < l.act.atTime then
+    if key != document || returned.name == lossEvent.name || returned.atTime < lossEvent.atTime then
       gap source "Das Wiederauffinden muss demselben verlorenen Original und seiner rechtlichen Zeitfolge zugeordnet sein"
     else if returned.atTime > asOf then
       fact source "Das rechtliche Abhandenkommen dauerte bis zum früheren Prüfzeitpunkt an" priorMissing
     else
       let recovery := Guard.all [returned.observed asOf "Belegtes Wiederauffinden der ursprünglichen Urkunde" [source],
         fact source "Das Original ist nach dem konkret geprüften Vorgang rechtlich nicht mehr abhandengekommen" ends]
-      match l.kind with
+      match kind with
       | .missing =>
         if recovery.established then .deny recovery
         else if ends == .disputed || returned.established == .disputed then
@@ -118,9 +119,12 @@ def Loss.continues (l : Loss) (asOf : Tick) (source : String) : Guard :=
       (if complete == .no then .unknown else complete)
     else gap source "Abhandenkommen nach dem letzten nachgewiesenen Zustand"
   | .disputed => fact source "Fortdauer des Abhandenkommens ist streitig" .disputed
-  | .unknown => match l.kind with
+  | .unknown => match kind with
     | .missing => gap source "Fortdauer des Abhandenkommens zum rechtlich maßgeblichen Zeitpunkt"
     | .destroyed => .top
+
+def Loss.continues (l : Loss) (asOf : Tick) (source : String) : Guard :=
+  l.laterLocation.continues l.key l.act l.kind asOf source
 
 def maySeekAnnulment (b : Instrument) (c : Circulation) (l : Loss) (x : CancellationTerms) (asOf : Tick) : Guard :=
   .all [l.verified b c asOf cancellationSource,l.continues asOf cancellationSource,.deny (x.proceduralBar b)]
@@ -169,8 +173,8 @@ structure Annulment where
   decisionAfterApplicationIfAtSameTime : Evidence := .unknown
   deriving Repr
 
-def Annulment.effective (o : Annulment) (a : Application) (b : Instrument) (asOf : Tick) (source : String) : Guard :=
-  if o.key != b.key || o.key != a.key || o.proceeding != a.proceeding || o.court != a.court ||
+def Annulment.effectiveForKey (o : Annulment) (a : Application) (key : Key) (asOf : Tick) (source : String) : Guard :=
+  if o.key != key || o.key != a.key || o.proceeding != a.proceeding || o.court != a.court ||
      o.obtainedBy != a.applicant || o.proceeding.isEmpty then
     gap source "Ausschließungsbeschluss über dieselbe Urkunde und aus demselben Verfahren"
   else .all [
@@ -181,6 +185,9 @@ def Annulment.effective (o : Annulment) (a : Application) (b : Instrument) (asOf
       o.actuallyDeclaresThisPaperVoid,
     fact source "Der konkret zugeordnete Ausschließungsbeschluss ist im geprüften Zeitpunkt rechtlich wirksam"
       o.orderHasOperativeEffectAtAssessment]
+
+def Annulment.effective (o : Annulment) (a : Application) (b : Instrument) (asOf : Tick) (source : String) : Guard :=
+  o.effectiveForKey a b.key asOf source
 
 inductive BanTiming where
   | duringProceeding (afterOpeningAtSameTime : Evidence)
@@ -202,9 +209,9 @@ structure PaymentBan where
   afterRequestAtSameTime : Evidence := .unknown
   deriving Repr
 
-def PaymentBan.applies (z : PaymentBan) (a : Application) (b : Instrument) (asOf : Tick) : Guard :=
-  if z.key != b.key || z.key != a.key || z.proceeding != a.proceeding || z.court != a.court ||
-     z.obtainedBy != a.applicant || z.addressee != b.key.issuer || z.proceeding.isEmpty then
+def PaymentBan.appliesForKey (z : PaymentBan) (a : Application) (key : Key) (asOf : Tick) : Guard :=
+  if z.key != key || z.key != a.key || z.proceeding != a.proceeding || z.court != a.court ||
+     z.obtainedBy != a.applicant || z.addressee != key.issuer || z.proceeding.isEmpty then
     gap informationSource "Gerichtlich veranlasste Zahlungssperre im konkreten Verfahren gegenüber dem Aussteller"
   else
     let procedure := match z.timing with
@@ -225,6 +232,9 @@ def PaymentBan.applies (z : PaymentBan) (a : Application) (b : Instrument) (asOf
       z.actualOrderForThisBearerPaper,
     fact informationSource "Die operative Wirkung genau dieser Zahlungssperre für die bezeichnete Leistung ist festgestellt"
       z.operativeAtAssessment]
+
+def PaymentBan.applies (z : PaymentBan) (a : Application) (b : Instrument) (asOf : Tick) : Guard :=
+  z.appliesForKey a b.key asOf
 
 inductive AssistanceKind where
   | information | certificate
