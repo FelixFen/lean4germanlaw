@@ -16,7 +16,7 @@ from tax_paragraph_sources import load_paragraphs, RULE_FILES
 from tax_sources import load_inventory, read_snapshot, SOURCE_DIR
 from tax_table_rules import render_tables
 from tax_annex_rules import render_annexes
-from tax_provisions import passage_counts
+from tax_provisions import inspect_annex, passage_counts
 from verify_tax_paragraphs import tax_demo, verify_paragraphs
 from verify_packages import (FINDING_STATUS, LEAN_NAME, check_witnesses, known_sources,
                              read_json, unique_object, verify_audit_names, write_audit)
@@ -171,8 +171,19 @@ def main():
         if (SOURCE_DIR / "rules" / file).read_text(encoding="utf-8") != render(root):
             raise ValueError(f"{file} weicht von den Daten der archivierten Fassung ab.")
     catalog = load_paragraphs()
-    wording = {s["law"]: passage_counts(read_snapshot(s), catalog[s["law"].lower()])
-               for s in read_json(SOURCE_DIR / "manifest.json")}
+    wording = {}
+    for source in read_json(SOURCE_DIR / "manifest.json"):
+        law = source["law"]
+        document = read_snapshot(source)
+        counts = passage_counts(document, catalog[law.lower()])
+        for name in (n.findtext("metadaten/enbez") or "" for n in document.findall("norm")):
+            if name.startswith("Anlage "):
+                annex = inspect_annex(source, name, document)
+                counts["annexes"] += 1
+                counts["activeAnnexes"] += annex["status"] == "Regeltext"
+        if counts["listItems"] != counts["listItemsLinked"]:
+            raise ValueError(f"{law}: aktive Nummer oder Buchstabe ohne Regelbeleg")
+        wording[law] = counts
     if args.inventory:
         for book in inventory:
             book["wordingCoverage"] = wording[book["law"]]

@@ -177,5 +177,89 @@
     "expected": [
       "refuted"
     ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50g",
+    "description": "Die gemeinsame Mutter hält 25 Prozent am ersten und 24,99 Prozent am zweiten Unternehmen.",
+    "outcome": "Die beteiligten ersten und zweiten Unternehmen gelten als verbunden.",
+    "conditions": "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten >= 2500 && Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten >= 2500 && Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig",
+    "facts": {
+      "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten": 2500,
+      "Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten": 2499,
+      "Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50g",
+    "description": "Die gemeinsame Mutter hält 25 Prozent am ersten und 25 Prozent am zweiten Unternehmen.",
+    "outcome": "Die beteiligten ersten und zweiten Unternehmen gelten als verbunden.",
+    "conditions": "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten >= 2500 && Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten >= 2500 && Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig",
+    "facts": {
+      "Unmittelbare Beteiligung des dritten Unternehmens am ersten in Basispunkten": 2500,
+      "Unmittelbare Beteiligung des dritten Unternehmens am zweiten in Basispunkten": 2500,
+      "Alle an dieser Beteiligung beteiligten Unternehmen sind in der EU ansässig": true
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50j",
+    "description": "14,99 Prozent liegen unter der Schwelle für den Ausschluss der Zusatzvoraussetzungen.",
+    "outcome": "Die zusätzlichen Anspruchsvoraussetzungen der Absätze 1 bis 3 greifen nicht ein.",
+    "conditions": "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten >= 1500",
+    "facts": {
+      "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten": 1499
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 50j",
+    "description": "15 Prozent erreichen der Schwelle für den Ausschluss der Zusatzvoraussetzungen.",
+    "outcome": "Die zusätzlichen Anspruchsvoraussetzungen der Absätze 1 bis 3 greifen nicht ein.",
+    "conditions": "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten >= 1500",
+    "facts": {
+      "DBA-Steuersatz bezogen auf den Bruttokapitalertrag in Basispunkten": 1500
+    },
+    "expected": [
+      "supported"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "Genau 25 Vieheinheiten lösen keinen Zuschlag für weitere Einheiten aus.",
+    "outcome": "Für den Anteil oberhalb von 25 Vieheinheiten beträgt der Zuschlag 300 EUR/Vieheinheit. Bruchteile werden anteilig angesetzt.",
+    "conditions": "Gewinnermittlung nach § 13a ist anwendbar && Tierbestand in Hundertsteln einer Vieheinheit > 2500",
+    "facts": {
+      "Tierbestand in Hundertsteln einer Vieheinheit": 2500,
+      "Gewinnermittlung nach § 13a ist anwendbar": true
+    },
+    "expected": [
+      "refuted"
+    ]
+  },
+  {
+    "law": "estg",
+    "paragraph": "§ 13a",
+    "description": "Die erste Hundertstel-Vieheinheit oberhalb der Freimenge ist anteilig anzusetzen.",
+    "outcome": "Für den Anteil oberhalb von 25 Vieheinheiten beträgt der Zuschlag 300 EUR/Vieheinheit. Bruchteile werden anteilig angesetzt.",
+    "conditions": "Gewinnermittlung nach § 13a ist anwendbar && Tierbestand in Hundertsteln einer Vieheinheit > 2500",
+    "facts": {
+      "Tierbestand in Hundertsteln einer Vieheinheit": 2501,
+      "Gewinnermittlung nach § 13a ist anwendbar": true
+    },
+    "expected": [
+      "supported"
+    ]
   }
 ]

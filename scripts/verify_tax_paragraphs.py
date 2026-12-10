@@ -167,6 +167,9 @@ def verify_paragraphs(catalog, builds):
                 raise ValueError(f"{law}: Paragraphenbestand stimmt nicht mit dem XML überein")
             for entry in entries:
                 section = sections[entry["paragraph"]]
+                for unit, item in section["subsections"].items():
+                    if any(entry["rules"][i - 1].get("sourceUnit") != unit for i in item["rules"]):
+                        raise ValueError(f"{law} {entry['paragraph']}: Absatzangabe für die Lean-Auswahl fehlt: {unit}")
                 projected = [{k: r[k] for k in ("anchor", "conditions", "outcome", "sourceUnit", "sourcePath") if k in r}
                              for r in entry["rules"]]
                 if entry["sourceStatus"] != section["status"] or projected != section["rules"]:
@@ -220,7 +223,18 @@ def verify_cli_inputs(cwd, source_build):
             or [rule["status"] for rule in entry["rules"]] != ["supported"]):
         raise ValueError("Tax-CLI lieferte für 999 Cent außerhalb des Repositories einen falschen Befund.")
 
+    scoped = ["--paragraph", "estg", "105", "--absatz", "1", "--facts", "-"]
+    result = invoke(scoped, json.dumps({amount: 999}))
+    if result.returncode:
+        raise ValueError(f"Tax-CLI bei Absatzauswahl fehlgeschlagen: {result.stderr}")
+    subsection = json.loads(result.stdout)["result"]
+    if (subsection["subsection"] != "Abs. 1" or not subsection["rules"]
+            or any(r["sourceUnit"] != "Abs. 1" for r in subsection["rules"])
+            or subsection["rules"][0]["status"] != "supported"):
+        raise ValueError("Absatzauswahl bei § 105 Abs. 1 EStG fehlerhaft")
+
     rejected = [
+        (["--paragraph", "estg", "105", "--absatz", "1b"], "", "kein aktiver Absatz"),
         (facts, json.dumps({"Berechnete Mobilitätsprämie in Euro": 9}), "unbekanntes Eingabefeld"),
         (facts, json.dumps({amount: -1}), "nichtnegative ganze Zahl erwartet"),
         (facts, json.dumps({amount: 1.5}), "nichtnegative ganze Zahl erwartet"),

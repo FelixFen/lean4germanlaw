@@ -22,7 +22,7 @@ private def render (selected : List (BGB.Package × String)) : String :=
 private def usage := String.intercalate "\n" [
   "lake exe tax-demo [--json | --package GESETZ]",
   "lake exe tax-demo --paragraphs GESETZ",
-  "lake exe tax-demo --paragraph GESETZ NUMMER [--facts DATEI.json]",
+  "lake exe tax-demo --paragraph GESETZ NUMMER [--absatz NUMMER|unnummeriert] [--facts DATEI.json]",
   "lake exe tax-demo --cases GESETZ DATEI.json",
   "lake exe tax-demo --bemessung [SCHRITT DATEI.json]",
   "lake exe tax-demo --agrarsatz DATEI.json",
@@ -59,10 +59,16 @@ private def readJson (path : String) : IO Lean.Json := do
   return json
 
 private def paragraphResult (entries : List Tax.Paragraph) (number : String) (facts : Lean.Json)
-    (ruleNumber : Option Nat := none) :
+    (ruleNumber : Option Nat := none) (subsection : Option String := none) :
     Except String Lean.Json := do
   let name := if number.startsWith "§ " then number else "§ " ++ number
   let some p := entries.find? (·.name == name) | throw s!"Unbekannter Paragraph: {name}"
+  if let some raw := subsection then
+    let label := if raw == "unnummeriert" || raw.startsWith "Abs. " then raw else "Abs. " ++ raw
+    let rules := p.rules.filter (·.sourceUnit == some label)
+    if rules.isEmpty then throw s!"{name}: kein aktiver Absatz {label}"
+    let result ← ({ p with rules } : Tax.Paragraph).assess facts
+    return result.setObjVal! "subsection" (Lean.toJson label)
   match ruleNumber with
   | none => p.assess facts
   | some (n + 1) =>
@@ -96,6 +102,10 @@ private def catalogCommand (law : String) (args : List String) : IO UInt32 := do
           paragraphResult entries number (← input.getObjVal? "facts") selected
         pure (Lean.toJson results)
       | [number] => IO.ofExcept (paragraphResult entries number (Lean.Json.mkObj []))
+      | [number, "--absatz", unit] =>
+        IO.ofExcept (paragraphResult entries number (Lean.Json.mkObj []) none (some unit))
+      | [number, "--absatz", unit, "--facts", file] =>
+        IO.ofExcept (paragraphResult entries number (← readJson file) none (some unit))
       | [number, "--facts", file] =>
         IO.ofExcept (paragraphResult entries number (← readJson file))
       | _ => throw (IO.userError usage)

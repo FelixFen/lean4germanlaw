@@ -28,21 +28,24 @@ def table_rules(root):
     def emit(number, anchor, conditions, outcome):
         records.append((number, anchor, conditions, outcome))
 
+    def cell(scope, row, column, value):
+        return f"{scope} / Tabellenzeile {row} / Zelle {column} | {value}"
+
     def tables(number):
         return [table_rows(t) for t in paragraphs[number].findall("textdaten/text/Content/P//table")]
 
     # These are lookup results. The actual allowances have additional caps,
     # reductions and case-specific adjustments in the surrounding subsections.
-    for number, key, heading, anchor in [
+    for number, key, heading, scope in [
         ("§ 19", "Maßgebliches Kalenderjahr des Versorgungsbeginns", "Jahr des Versorgungsbeginns",
-         "Abs. 2 | der Höchstbetrag des Versorgungsfreibetrags und der Zuschlag zum Versorgungsfreibetrag"),
+         "Abs. 2"),
         ("§ 24a", "Auf die Vollendung des 64. Lebensjahres folgendes Kalenderjahr",
          "Das auf die Vollendung des 64. Lebensjahres folgende Kalenderjahr",
-         "der Höchstbetrag des Altersentlastungsbetrags sind der nachstehenden Tabelle zu entnehmen")]:
+         "unnummeriert")]:
         data, = tables(number)
         if data[0][0] != heading:
             raise ValueError(f"{number}: unerwarteter Tabellenkopf {data[0]}")
-        for year, rate, cap, *supplement in data[2:]:
+        for row, (year, rate, cap, *supplement) in enumerate(data[2:], 3):
             condition = range_test(key, year)
             if year.startswith("bis "):
                 condition = f"{key} >= 1 && " + condition
@@ -51,23 +54,23 @@ def table_rules(root):
                 outcome = f"Die Tabelle zum Versorgungsfreibetrag ergibt {rate} Prozent, einen Höchstbetrag von {cap} Euro und einen Zuschlag von {extra} Euro vor individuellen Kürzungen."
             else:
                 outcome = f"Die Tabelle zum Altersentlastungsbetrag ergibt {rate} Prozent und einen Höchstbetrag von {cap} Euro."
-            emit(number, anchor, condition, outcome)
+            emit(number, cell(scope, row, 1, year), condition, outcome)
 
     pension, annuity = tables("§ 22")
     if pension[0][0] != "Jahr des Rentenbeginns" or annuity[0][-1] != "Ertragsanteil in %":
         raise ValueError("§ 22: unerwartete Rententabellen")
     key = "Maßgebliches Jahr des Rentenbeginns für die Tabelle nach § 22 Nr. 1 Satz 3 Buchstabe a Doppelbuchstabe aa"
-    for first_year, first_rate, second_year, second_rate in pension[1:]:
-        for year, rate in [(first_year, first_rate), (second_year, second_rate)]:
+    for row, (first_year, first_rate, second_year, second_rate) in enumerate(pension[1:], 2):
+        for column, year, rate in [(1, first_year, first_rate), (3, second_year, second_rate)]:
             # The XML says "ab 2006"; a distinct row specifies every following year.
             condition = range_test(key, "2006" if year == "ab 2006" else year)
             if year.startswith("bis "):
                 condition = f"{key} >= 1 && " + condition
-            emit("§ 22", "Jahr des Rentenbeginns und dem in diesem Jahr maßgebenden Prozentsatz",
+            emit("§ 22", cell("unnummeriert / 1. / a) / aa)", row, column, year),
                  condition, f"Der Tabellenwert für den Besteuerungsanteil beträgt {rate} Prozent.")
-    for years, rate in annuity[1:]:
+    for row, (years, rate) in enumerate(annuity[1:], 2):
         key = "Bei Beginn der lebenslangen Leibrente vollendetes Lebensjahr für die Ertragsanteilstabelle"
-        emit("§ 22", "Der Ertrag des Rentenrechts (Ertragsanteil) ist aus der nachstehenden Tabelle zu entnehmen",
+        emit("§ 22", cell("unnummeriert / 1. / a) / bb)", row, 1, years),
              range_test(key, years), f"Der Tabellenwert für den Ertragsanteil beträgt {rate} Prozent.")
 
     disability, *_ = tables("§ 33b")
@@ -77,7 +80,7 @@ def table_rules(root):
         if not money:
             raise ValueError(f"§ 33b: unbekannte Betragsangabe {amount}")
         upper = int(disability[i + 1][0]) - 1 if i + 1 < len(disability) else 100
-        emit("§ 33b", "Abs. 3 | Die Höhe des Pauschbetrags nach Satz 2 richtet sich nach dem dauernden Grad der Behinderung",
+        emit("§ 33b", cell("Abs. 3", i + 1, 1, grade),
              range_test(key, f"{grade} bis {upper}") + " && !Die Person ist hilflos, blind oder taubblind",
              f"Der Tabellenbetrag des jährlichen Behinderten-Pauschbetrags beträgt {money[1]} Euro.")
     return records

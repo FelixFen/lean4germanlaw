@@ -1,10 +1,11 @@
 """Inspect a subsection of the pinned tax law together with its executable branches."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 import re
 import sys
+from xml.etree import ElementTree as ET
 
 from tax_paragraph_sources import ACTIVE, load_paragraphs, subsection_keys
 from tax_xml_text import matches_path, normalize, passages
@@ -25,6 +26,15 @@ def linked_passages(node, section, indices):
                    and pattern.search(p["text"])]
         if len(matched) == 1:
             matched[0]["directRules"].append(index)
+    table_rows = defaultdict(list)
+    for p in chunks:
+        if len(p["path"]) >= 2 and p["path"][-2].startswith("Tabellenzeile "):
+            key = (tuple(p["itemIds"]), tuple(p["path"][:-1]))
+            table_rows[key].append(p)
+    for cells in table_rows.values():
+        indices = sorted({i for cell in cells for i in cell["directRules"]})
+        for cell in cells:
+            cell["tableRowRules"] = indices
     return chunks
 
 
@@ -59,7 +69,9 @@ def verify_text(node, chunks):
 EXCEPTION_WORDING = re.compile(
     r"\b(?:abweichend|ausgenommen|es sei denn|mit Ausnahme|nicht anzuwenden|"
     r"(?:gilt|gelten) (?:jedoch )?nicht|Satz \d+ bleibt unberührt|sofern nicht|"
-    r"soweit nicht|wenn nicht|dies gilt auch|entsprechend anzuwenden)\b", re.I)
+    r"soweit nicht|wenn nicht|dies gilt auch|entsprechend anzuwenden|ausnahmsweise|"
+    r"Ausnahme\w*|unbeschadet|unberührt|stattdessen|keine Anwendung|nicht anwendbar|"
+    r"(?:gilt|gelten) (?:entsprechend|sinngemäß)|nur (?:dann,? )?wenn)\b", re.I)
 
 
 def passage_counts(root, sections):
@@ -69,7 +81,11 @@ def passage_counts(root, sections):
         if section["status"] != ACTIVE:
             continue
         norm = norms[section["doknr"]]
-        for node in norm.findall("textdaten/text/Content/P"):
+        content = norm.find("textdaten/text/Content")
+        if (content is None or (content.text or "").strip() or
+                any(child.tag != "P" or (child.tail or "").strip() for child in content)):
+            raise ValueError(f"{section['doknr']}: Inhalt außerhalb der bekannten Absatzstruktur")
+        for node in content:
             for key in subsection_keys(node):
                 unit = section["subsections"][key]
                 chunks = linked_passages(node, section, unit["rules"])
@@ -96,6 +112,32 @@ def passage_counts(root, sections):
                 totals["listItems"] += len(nonempty_items)
                 totals["listItemsLinked"] += len(nonempty_items & linked_items)
     return totals
+
+
+def inspect_annex(source, name, root):
+    norm = next((n for n in root.findall("norm") if n.findtext("metadaten/enbez") == name), None)
+    if norm is None:
+        raise ValueError(f"{source['law']}: unbekannte Anlage {name}")
+    content = norm.find("textdaten/text/Content")
+    blocks = []
+    if content is not None:
+        for node in content:
+            if node.tag == "BR":
+                continue
+            if node.tag not in {"P", "Title", "table"}:
+                raise ValueError(f"{name}: unbekannter Gliederungstyp {node.tag}")
+            if node.tag == "table":
+                wrapper = ET.Element("Content")
+                wrapper.append(node)
+                chunks = passages(wrapper)
+            else:
+                chunks = passages(node)
+            blocks.append({"type": node.tag, "passages": chunks})
+        verify_text(content, [p for block in blocks for p in block["passages"]])
+    title = normalize("".join(norm.find("metadaten/titel").itertext()))
+    return {"law": source["law"].lower(), "annex": name, "title": title, "doknr": norm.get("doknr"),
+            "sourceBuild": source["builddate"], "status": "weggefallen" if title == "(weggefallen)" else ACTIVE,
+            "blocks": blocks}
 
 
 def inspect(law, paragraph, subsection):
@@ -125,6 +167,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("law", choices=("estg", "ao", "ustg"))
     parser.add_argument("paragraph", nargs="?")
+    parser.add_argument("--anlage", help="Anlagennummer, z. B. 1a")
     parser.add_argument("--absatz", help="Absatznummer, z. B. 1a, oder unnummeriert")
     parser.add_argument("--coverage", action="store_true", help="Direkte Fundstellen eines ganzen Gesetzes zählen")
     args = parser.parse_args()
@@ -132,13 +175,16 @@ if __name__ == "__main__":
     if label is not None and label != "unnummeriert" and not label.startswith("Abs. "):
         label = "Abs. " + label
     try:
-        if args.coverage and args.paragraph is None and label is None:
+        if args.anlage and args.paragraph is None and not args.coverage and label is None:
+            source = next(s for s in read_json(SOURCE_DIR / "manifest.json") if s["law"].lower() == args.law)
+            payload = inspect_annex(source, "Anlage " + args.anlage, read_snapshot(source))
+        elif args.coverage and not args.anlage and args.paragraph is None and label is None:
             source = next(s for s in read_json(SOURCE_DIR / "manifest.json") if s["law"].lower() == args.law)
             payload = passage_counts(read_snapshot(source), load_paragraphs()[args.law])
-        elif not args.coverage and args.paragraph is not None:
+        elif not args.coverage and not args.anlage and args.paragraph is not None:
             payload = inspect(args.law, args.paragraph, label)
         else:
-            parser.error("Paragraph oder --coverage angeben")
+            parser.error("Einen Paragraphen, --anlage oder --coverage angeben")
         sys.stdout.buffer.write((json.dumps(payload, ensure_ascii=False, indent=2) + "\n").encode())
     except (OSError, ValueError) as error:
         sys.exit(str(error))

@@ -10,7 +10,8 @@ RULE_DIR = SOURCE_DIR / "rules"
 RULE_FILES = {
     "estg": ("estg.tsv", "estg-tabellen.tsv", "estg-anwendung.tsv", "estg-kindergeld-zulagen.tsv",
              "estg-26-61.tsv", "estg-anlagen.tsv", "estg-44b-50j.tsv", "estg-51.tsv"),
-    "ao": ("ao-001-180.tsv", "ao-181-260.tsv", "ao-261-415.tsv", "ao-mustersatzung.tsv"),
+    "ao": ("ao-001-180.tsv", "ao-181-260.tsv", "ao-261-415.tsv", "ao-mustersatzung.tsv",
+           "ao-weitere-1-180.tsv", "ao-weitere-181-415.tsv"),
     "ustg": ("ustg.tsv", "ustg-einzelfaelle.tsv", "ustg-1-14c.tsv"),
 }
 RULE_FIELDS = ("paragraph", "anchor", "conditions", "outcome")

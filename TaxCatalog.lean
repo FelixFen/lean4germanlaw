@@ -14,7 +14,8 @@ def catalog (law : String) : Except String (List Paragraph) := do
         include_str "sources/tax/rules/estg-51.tsv"]
     | "ao" => pure [include_str "sources/tax/rules/ao-001-180.tsv",
         include_str "sources/tax/rules/ao-181-260.tsv", include_str "sources/tax/rules/ao-261-415.tsv",
-        include_str "sources/tax/rules/ao-mustersatzung.tsv"]
+        include_str "sources/tax/rules/ao-mustersatzung.tsv",
+        include_str "sources/tax/rules/ao-weitere-1-180.tsv", include_str "sources/tax/rules/ao-weitere-181-415.tsv"]
     | "ustg" => pure [include_str "sources/tax/rules/ustg.tsv", include_str "sources/tax/rules/ustg-einzelfaelle.tsv",
         include_str "sources/tax/rules/ustg-1-14c.tsv"]
     | _ => throw s!"Unbekanntes Steuergesetz: {law}"
