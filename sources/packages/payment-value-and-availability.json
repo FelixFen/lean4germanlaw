@@ -1,0 +1,552 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-value-and-availability",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentValueAndAvailabilityCases",
+  "limits": [
+    "Verfügbarkeit, tatsächliche Kontogutschrift, Valuta, Belastung und Sperre betreffen unterschiedliche Vorgänge. § 675t Abs. 1 Satz 2 wird unabhängig von der Umrechnungsfrage in Satz 1 geprüft.",
+    "Amtlicher Bankkalender, Zeitzone, Verbraucherstatus, Begriffszuordnung einer Kartenzahlung und der rechtlich noch unverzügliche Wertstellungstag sind konkret einzutragende Beurteilungen. Eingang am geschäftsfreien Tag und fehlende Zeitauflösung können den Grenzbefund offen lassen.",
+    "Regelung zu Empfängern ohne Konto und Bargeldeinzahlung unterscheiden EWR-Innenteil und Außenteil; für Abweichungen je Position ist eine wirksame Vereinbarung nachzuweisen. Andere gesetzliche oder vertragliche Sicherungsrechte werden separat beurteilt."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentValueAndAvailability",
+    "GermanLegalLean.Statutes.BGB.PaymentAccountDebitsAndHolds",
+    "GermanLegalLean.Statutes.BGB.PaymentInstrumentForTransaction",
+    "GermanLegalLean.Statutes.BGB.PaymentTransferContext",
+    "GermanLegalLean.Verification.IndependentPaymentValueRefundAndLiability"
+  ],
+  "sections": [
+    {
+      "paragraph": "675t",
+      "xmlDocumentId": "BJNR001950896BJNE267501123",
+      "sha256": "2959b4b60a84b7709c66b453a7d61ce2b1ce30c0de7f3fc83689f19a6dc0329a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675t.1.1.prompt-availability-after-receipt-on-payee-provider-account",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlungsempfängers ist verpflichtet, dem Zahlungsempfänger den Zahlungsbetrag unverzüglich verfügbar zu machen, nachdem der Betrag auf dem Konto des Zahlungsdienstleisters eingegangen ist, wenn dieser",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Context.bound",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.SettlementReceipt.bound",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.SettlementReceipt.availabilityOwed",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.AvailabilityAct.bound",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.AvailabilityAct.promptlyFulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.conversion_availability_and_credit_value_date_are_separate_positions",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.amount_availability_and_later_credit_with_prior_value_date_are_separate",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_foreign_end_provider_cannot_support_the_third_currency_inside_exception",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_locality_assignment_does_not_replace_the_specific_transition"
+          ],
+          "caseIds": [
+            "675t-EMPFANG-UND-UMRECHNUNG"
+          ],
+          "premises": [
+            "Tatsächlicher Eingang bei der konkret betroffenen Empfängerbank, identifizierte Zahlungsposition, gesetzlich geeignete Umrechnungslage und tatsächliche unverzügliche Verfügbarkeit."
+          ]
+        },
+        {
+          "id": "bgb.675t.1.1.1.no-currency-conversion-required",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "keine Währungsumrechnung vornehmen muss",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Conversion.inScope",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.SettlementReceipt.availabilityOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.conversion_availability_and_credit_value_date_are_separate_positions",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.amount_availability_and_later_credit_with_prior_value_date_are_separate",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_foreign_end_provider_cannot_support_the_third_currency_inside_exception"
+          ],
+          "caseIds": [
+            "675t-EMPFANG-UND-UMRECHNUNG"
+          ],
+          "premises": [
+            "Für den konkret bezeichneten Geldeingang ist keine Währungsumrechnung erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.675t.1.1.2.only-conversion-between-eea-currencies",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nur eine Währungsumrechnung zwischen dem Euro und einer Währung eines Vertragsstaates des Abkommens über den Europäischen Wirtschaftsraum oder zwischen den Währungen zweier Vertragsstaaten des Abkommens über den Europäischen Wirtschaftsraum vornehmen muss.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Conversion.inScope",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.SettlementReceipt.availabilityOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.conversion_availability_and_credit_value_date_are_separate_positions",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.amount_availability_and_later_credit_with_prior_value_date_are_separate",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_foreign_end_provider_cannot_support_the_third_currency_inside_exception"
+          ],
+          "caseIds": [
+            "675t-EMPFANG-UND-UMRECHNUNG"
+          ],
+          "premises": [
+            "Rechtlich bestimmte EWR-Währungen sind beide Seiten der einzigen nötigen Umrechnung."
+          ]
+        },
+        {
+          "id": "bgb.675t.1.2.value-credit-no-later-than-business-day-of-provider-receipt",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sofern der Zahlungsbetrag auf einem Zahlungskonto des Zahlungsempfängers gutgeschrieben werden soll, ist die Gutschrift, auch wenn sie nachträglich erfolgt, so vorzunehmen, dass der Zeitpunkt, den der Zahlungsdienstleister für die Berechnung der Zinsen bei Gutschrift oder Belastung eines Betrags auf einem Zahlungskonto zugrunde legt (Wertstellungsdatum), spätestens der Geschäftstag ist, an dem der Zahlungsbetrag auf dem Konto des Zahlungsdienstleisters des Zahlungsempfängers eingegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.SettlementReceipt.withLatestCreditValue",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CreditValue.bound",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CreditValue.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.conversion_availability_and_credit_value_date_are_separate_positions",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.amount_availability_and_later_credit_with_prior_value_date_are_separate",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.actual_consumer_value_date_is_required_and_must_meet_its_bound"
+          ],
+          "caseIds": [
+            "675t-EMPFANG-UND-UMRECHNUNG"
+          ],
+          "premises": [
+            "Konkret zugeordnete Empfängerkontogutschrift, Geschäftstag des Geldeingangs auf dem Bankkonto und belegte zinswirksame Valuta. Tatsächlicher Buchungstag bleibt getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675t.1.3.prompt-availability-even-without-payee-account",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt auch dann, wenn der Zahlungsempfänger kein Zahlungskonto unterhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.BeneficiaryAccount.position",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.SettlementReceipt.availabilityOwed",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Terms.statuteApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.conversion_availability_and_credit_value_date_are_separate_positions",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.the_without_account_variance_needs_its_own_valid_territorial_or_currency_basis",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_foreign_end_provider_cannot_support_the_third_currency_inside_exception"
+          ],
+          "caseIds": [
+            "675t-KONTOLOS-UND-EWR-ABWEICHUNG"
+          ],
+          "premises": [
+            "Ausdrücklich bestätigtes Fehlen eines Zahlungskontos des Empfängers, übrige Voraussetzungen des Satzes 1 und keine wirksame Abweichung."
+          ]
+        },
+        {
+          "id": "bgb.675t.2.1.consumer-cash-deposit-promptly-available-and-value-dated",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahlt ein Verbraucher Bargeld auf ein Zahlungskonto bei einem Zahlungsdienstleister in der Währung des betreffenden Zahlungskontos ein, so stellt dieser Zahlungsdienstleister sicher, dass der Betrag dem Zahlungsempfänger unverzüglich nach dem Zeitpunkt der Entgegennahme verfügbar gemacht und wertgestellt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CashDeposit.bound",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CashDeposit.consumerOwed",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CashDeposit.consumerFulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.consumer_cash_and_nonconsumer_deposit_use_different_verified_deadlines",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.cash_deposit_has_its_own_consumer_clock_and_same_currency_condition",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.actual_consumer_value_date_is_required_and_must_meet_its_bound"
+          ],
+          "caseIds": [
+            "675t-BAREINZAHLUNG"
+          ],
+          "premises": [
+            "Verbrauchereigenschaft der einzahlenden Person für die geprüfte Beziehung, tatsächlich bar entgegengenommener Betrag in Kontowährung, konkret belegte Verfügbarkeit und rechtlich bestimmte Unverzüglichkeit von Wertstellung und Verfügbarmachung."
+          ]
+        },
+        {
+          "id": "bgb.675t.2.2.business-user-cash-deposit-by-next-business-day",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Zahlungsdienstnutzer kein Verbraucher, so muss dem Zahlungsempfänger der Geldbetrag spätestens an dem auf die Entgegennahme folgenden Geschäftstag verfügbar gemacht und wertgestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CashDeposit.withBusinessDeadline",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CashDeposit.businessFulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.consumer_cash_and_nonconsumer_deposit_use_different_verified_deadlines",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.cash_deposit_has_its_own_consumer_clock_and_same_currency_condition"
+          ],
+          "caseIds": [
+            "675t-BAREINZAHLUNG"
+          ],
+          "premises": [
+            "Positiv festgestellte Nichtverbrauchereigenschaft des einzahlenden Nutzers. Bargeldannahme und kalenderbezogen folgender Geschäftstag des zuständigen Anbieters sind rechtlich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.675t.3.1.value-date-no-earlier-than-account-debit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Belastung auf dem Zahlungskonto des Zahlers ist so vorzunehmen, dass das Wertstellungsdatum frühestens der Zeitpunkt ist, an dem dieses Zahlungskonto mit dem Zahlungsbetrag belastet wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.Debit.bound",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.Debit.valueDatePermissible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.actual_authorization_of_debit_timing_is_independent_of_interest_value_date",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.debit_date_and_required_order_receipt_do_not_collapse"
+          ],
+          "caseIds": [
+            "675t-BELASTUNG-UND-ZUGANG"
+          ],
+          "premises": [
+            "Belegter tatsächlicher Belastungszeitpunkt des konkreten Zahlungskontos und tatsächlich für die Zinsen verwendete Wertstellung."
+          ]
+        },
+        {
+          "id": "bgb.675t.3.2.no-account-debit-before-receipt-of-order",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Zahlungskonto des Zahlers darf nicht belastet werden, bevor der Zahlungsauftrag seinem Zahlungsdienstleister zugegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.ReceiptAtDebit.priorOrAtCharge",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.Debit.permissibleTiming",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.Debit.premature"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.actual_authorization_of_debit_timing_is_independent_of_interest_value_date",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.debit_date_and_required_order_receipt_do_not_collapse"
+          ],
+          "caseIds": [
+            "675t-BELASTUNG-UND-ZUGANG"
+          ],
+          "premises": [
+            "Rechtlicher allgemeiner Zugang beim tatsächlichen Zahlerdienstleister und abgrenzbarer Zeitpunkt der Belastung. Ausführungscutoff nach § 675n Abs. 1 Satz 3 und Abs. 2 ist eine andere Rechtsfrage."
+          ]
+        },
+        {
+          "id": "bgb.675t.4.1.hold-available-funds-for-card-based-payment",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unbeschadet sonstiger gesetzlicher oder vertraglicher Rechte ist der Zahlungsdienstleister des Zahlers im Fall eines kartengebundenen Zahlungsvorgangs berechtigt, einen verfügbaren Geldbetrag auf dem Zahlungskonto des Zahlers zu sperren, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.CardContext.bound",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.HeldAmount.bound",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.HeldAmount.entitled",
+            "GermanLegalLean.BGB.PaymentInstrumentForTransaction.appliesByTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.exact_card_hold_consent_and_two_independent_release_triggers",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.later_payment_uses_the_documented_continuing_card_agreement",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.a_card_hold_depends_on_an_effective_exact_amount_authorization_and_route"
+          ],
+          "caseIds": [
+            "675t-KARTENSPERRE-UND-FREIGABE"
+          ],
+          "premises": [
+            "Tatsächlich reservierter verfügbarer Betrag des zugeordneten Kontos, kartengebundene Empfängerauslösung und genaue Zustimmung zur Sperre. Andere Sicherheitsrechte werden gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.675t.4.1.1.payment-triggered-by-or-through-payee",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Zahlungsvorgang vom oder über den Zahlungsempfänger ausgelöst worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.CardContext.recipientInitiated",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.HeldAmount.entitled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.exact_card_hold_consent_and_two_independent_release_triggers",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.later_payment_uses_the_documented_continuing_card_agreement",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.a_card_hold_depends_on_an_effective_exact_amount_authorization_and_route"
+          ],
+          "caseIds": [
+            "675t-KARTENSPERRE-UND-FREIGABE"
+          ],
+          "premises": [
+            "Rechtlich festgestellte Auslösung der konkreten Zahlung durch oder über den identifizierten Empfänger."
+          ]
+        },
+        {
+          "id": "bgb.675t.4.1.2.payer-consents-to-exact-held-amount",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Zahler auch der genauen Höhe des zu sperrenden Geldbetrags zugestimmt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.AmountConsent.covers",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.HeldAmount.entitled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.exact_card_hold_consent_and_two_independent_release_triggers",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.later_payment_uses_the_documented_continuing_card_agreement",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.a_card_hold_depends_on_an_effective_exact_amount_authorization_and_route"
+          ],
+          "caseIds": [
+            "675t-KARTENSPERRE-UND-FREIGABE"
+          ],
+          "premises": [
+            "Ausdrückliche wirksame Zustimmung des Zahlers zur genauen betroffenen Sperrhöhe. Bloße Deckungsbestätigung ist kein Rechtsgrund der Sperre."
+          ]
+        },
+        {
+          "id": "bgb.675t.4.2.prompt-release-on-exact-amount-notice-or-order-receipt",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Den gesperrten Geldbetrag gibt der Zahlungsdienstleister des Zahlers unbeschadet sonstiger gesetzlicher oder vertraglicher Rechte unverzüglich frei, nachdem ihm entweder der genaue Zahlungsbetrag mitgeteilt worden oder der Zahlungsauftrag zugegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.ExactPaymentNotice.withTrigger",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.MatchingOrderReceipt.withTrigger",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.Triggers.withEither",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.HeldAmount.releaseOwed",
+            "GermanLegalLean.BGB.PaymentAccountDebitsAndHolds.ReleaseAct.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.exact_card_hold_consent_and_two_independent_release_triggers",
+            "GermanLegalLean.Verification.IndependentDebitAndHolds.each_matched_release_trigger_and_the_remaining_balance_have_separate_evidence"
+          ],
+          "caseIds": [
+            "675t-KARTENSPERRE-UND-FREIGABE"
+          ],
+          "premises": [
+            "Belegter konkreter Sperrvorgang. Einer von zwei tatsächlich zugeordneten Auslösern trägt die Pflicht. Rechtlich bestätigte unverzügliche Freigabe oder gesondert rechtmäßige Belastung des anteiligen Betrags."
+          ]
+        },
+        {
+          "id": "bgb.675t.5.1.1.no-account-availability-may-be-varied-for-designated-eea-component",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "kann von § 675t Absatz 1 Satz 3 für die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs abgewichen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Context.thirdCurrencyInside",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Context.noAccountRuleMayDepart",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Terms.statuteApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.conversion_availability_and_credit_value_date_are_separate_positions",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.the_without_account_variance_needs_its_own_valid_territorial_or_currency_basis",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_foreign_end_provider_cannot_support_the_third_currency_inside_exception",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.a_locality_assignment_does_not_replace_the_specific_transition"
+          ],
+          "caseIds": [
+            "675t-KONTOLOS-UND-EWR-ABWEICHUNG"
+          ],
+          "premises": [
+            "Nur die bezeichnete Position bei fehlendem Empfängerkonto, nur der EWR-Innenteil im Fall von § 675d Abs. 6 Satz 1 Nr. 1 Buchst. a."
+          ]
+        },
+        {
+          "id": "bgb.675t.5.1.2.cash-deposit-rule-excluded-for-designated-eea-component",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ist § 675t Absatz 2 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.Context.cashRuleExcludedInside",
+            "GermanLegalLean.BGB.PaymentValueAndAvailability.CashDeposit.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentValueAndAvailabilityCases.consumer_cash_and_nonconsumer_deposit_use_different_verified_deadlines",
+            "GermanLegalLean.Verification.IndependentValueAndAvailability.cash_deposit_has_its_own_consumer_clock_and_same_currency_condition"
+          ],
+          "caseIds": [
+            "675t-BAREINZAHLUNG"
+          ],
+          "premises": [
+            "Konkret zugeordneter EWR-Innenteil der Drittstaatenwährungszahlung unter § 675d Abs. 6 Satz 1 Nr. 1 Buchst. a."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 Satz 1 Nr. 1 Buchst. a zur genau abgegrenzten räumlichen Ausnahme",
+          "usedBy": [
+            "bgb.675t.5.1.1.no-account-availability-may-be-varied-for-designated-eea-component",
+            "bgb.675t.5.1.2.cash-deposit-rule-excluded-for-designated-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 2 zu Außenteilen und Abs. 3 zu eng begrenzter Nicht-Euro-Abrede",
+          "usedBy": [
+            "bgb.675t.1.3.prompt-availability-even-without-payee-account",
+            "bgb.675t.2.1.consumer-cash-deposit-promptly-available-and-value-dated",
+            "bgb.675t.5.1.1.no-account-availability-may-be-varied-for-designated-eea-component",
+            "bgb.675t.5.1.2.cash-deposit-rule-excluded-for-designated-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 4 zum jeweiligen konkreten Zahlungsauftrag und Zahlungsvorgang",
+          "usedBy": [
+            "bgb.675t.4.1.hold-available-funds-for-card-based-payment",
+            "bgb.675t.3.2.no-account-debit-before-receipt-of-order"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1 zum allgemeinen Zugang und Unterschied zur reinen Ausführungszeitfiktion in Abs. 1 Satz 3 und Abs. 2",
+          "usedBy": [
+            "bgb.675t.3.2.no-account-debit-before-receipt-of-order",
+            "bgb.675t.4.2.prompt-release-on-exact-amount-notice-or-order-receipt"
+          ]
+        },
+        {
+          "paragraph": "675s",
+          "xmlDocumentId": "BJNR001950896BJNE267401123",
+          "sha256": "4a637681665b4513719cfcdc42729289946dce9afd258ea8a796b339c3dbc405",
+          "pinpoint": "Abs. 1 zum vorhergehenden Geldeingang beim Empfängerdienstleister als eigenständigem Status",
+          "usedBy": [
+            "bgb.675t.1.1.prompt-availability-after-receipt-on-payee-provider-account",
+            "bgb.675t.1.2.value-credit-no-later-than-business-day-of-provider-receipt"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "45",
+          "xmlDocumentId": "BJNR244610017BJNE004601000",
+          "sha256": "aeb24da4396aa7dec57b8ec25877401826d631a0571b1052ef1f64f1718bde70",
+          "pinpoint": "Abs. 3 zur nicht durch bloße Deckungsbestätigung eingeräumten Sperrbefugnis",
+          "usedBy": [
+            "bgb.675t.4.1.hold-available-funds-for-card-based-payment",
+            "bgb.675t.4.1.2.payer-consents-to-exact-held-amount"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Gesetzesbegründung getrennt vom geltenden BGB.",
+      "locations": [
+        {
+          "pages": "Druck-S. 161–162",
+          "context": "Währungspaar, wirklicher Auftragseingang, konkrete Sperrzustimmung, Freigabe und genaue Drittstaatengrenze.",
+          "usedBy": [
+            "bgb.675t.1.1.2.only-conversion-between-eea-currencies",
+            "bgb.675t.3.2.no-account-debit-before-receipt-of-order",
+            "bgb.675t.4.1.2.payer-consents-to-exact-held-amount",
+            "bgb.675t.4.2.prompt-release-on-exact-amount-notice-or-order-receipt",
+            "bgb.675t.5.1.1.no-account-availability-may-be-varied-for-designated-eea-component",
+            "bgb.675t.5.1.2.cash-deposit-rule-excluded-for-designated-eea-component"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675t.1.1.prompt-availability-after-receipt-on-payee-provider-account",
+            "bgb.675t.2.1.consumer-cash-deposit-promptly-available-and-value-dated",
+            "bgb.675t.4.1.hold-available-funds-for-card-based-payment"
+          ]
+        }
+      ]
+    }
+  ]
+}

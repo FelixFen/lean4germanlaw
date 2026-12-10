@@ -38,9 +38,9 @@ structure ProceduralConclusion where
   legallyEndsThisProceeding : Evidence := .unknown
   deriving Repr
 
-def ProceduralConclusion.applies (p : ProceduralConclusion) (b : Instrument) (a : Application)
+def ProceduralConclusion.appliesForKey (p : ProceduralConclusion) (key : Key) (a : Application)
     (asOf : Tick) : Guard :=
-  if p.key != b.key || a.key != b.key || p.proceeding != a.proceeding then
+  if p.key != key || a.key != key || p.proceeding != a.proceeding then
     gap dispositionSource "Erledigung desselben Aufgebotsverfahrens zu dieser Urkunde"
   else .all [
     a.submitted.observed asOf "Antrag im konkret beendeten Aufgebotsverfahren" [dispositionSource],
@@ -48,6 +48,10 @@ def ProceduralConclusion.applies (p : ProceduralConclusion) (b : Instrument) (a 
       (a.submitted.atTime ≤ p.disposition.atTime),
     p.calendar.establishedFor p.disposition asOf dispositionSource,
     fact dispositionSource "Die bezeichnete Wirkung erledigt das genau zugeordnete Verfahren rechtlich" p.legallyEndsThisProceeding]
+
+def ProceduralConclusion.applies (p : ProceduralConclusion) (b : Instrument) (a : Application)
+    (asOf : Tick) : Guard :=
+  p.appliesForKey b.key a asOf
 
 structure PreliminaryWindow where
   key : Key
@@ -61,9 +65,9 @@ structure PreliminaryWindow where
   firstFiling : Option CalendarEvent := none
   deriving Repr
 
-def PreliminaryWindow.calendarBoundary (p : PreliminaryWindow) (b : Instrument) (a : Application)
+def PreliminaryWindow.calendarBoundaryForKey (p : PreliminaryWindow) (key : Key) (a : Application)
     (asOf : Tick) : Guard × Option Date :=
-  if p.key != b.key || a.key != b.key || p.proceeding != a.proceeding then
+  if p.key != key || a.key != key || p.proceeding != a.proceeding then
     (gap timingSource "Sechsmonatsfrist für dasselbe frühere Zahlungsverbot und Aufgebotsverfahren",none)
   else
     let date := match p.adjustedBoundary with
@@ -83,9 +87,13 @@ def PreliminaryWindow.calendarBoundary (p : PreliminaryWindow) (b : Instrument) 
       | none => gap timingSource "Rechtlich festgelegte Grenze der Sechsmonatsfrist nach erforderlicher Anpassung"]
     (g, if g.established then date else none)
 
-def PreliminaryWindow.completedWithoutFiling (p : PreliminaryWindow) (b : Instrument) (a : Application)
+def PreliminaryWindow.calendarBoundary (p : PreliminaryWindow) (b : Instrument) (a : Application)
+    (asOf : Tick) : Guard × Option Date :=
+  p.calendarBoundaryForKey b.key a asOf
+
+def PreliminaryWindow.completedWithoutFilingForKey (p : PreliminaryWindow) (key : Key) (a : Application)
     (z : PaymentBan) (asOfTick : Tick) (asOf : Date) : Guard × Option Date :=
-  let (calendar,boundary) := p.calendarBoundary b a asOfTick
+  let (calendar,boundary) := p.calendarBoundaryForKey key a asOfTick
   let proof := Guard.all [calendar,
     match z.timing with
     | .priorToProceeding .. => .top
@@ -113,6 +121,10 @@ def PreliminaryWindow.completedWithoutFiling (p : PreliminaryWindow) (b : Instru
       .all [elapsed,complete,absent]]
   (proof,if proof.established then boundary else none)
 
+def PreliminaryWindow.completedWithoutFiling (p : PreliminaryWindow) (b : Instrument) (a : Application)
+    (z : PaymentBan) (asOfTick : Tick) (asOf : Date) : Guard × Option Date :=
+  p.completedWithoutFilingForKey b.key a z asOfTick asOf
+
 structure StayReview where
   key : Key
   applicant : String
@@ -129,16 +141,19 @@ structure StayReview where
   proceedingOpening : Option CalendarEvent := none
   deriving Repr
 
-def StayReview.start (r : StayReview) (b : Instrument) : Guard :=
-  if r.key != b.key || r.applicant.isEmpty || r.applicant != r.ban.obtainedBy ||
+def StayReview.startForKey (r : StayReview) (key : Key) : Guard :=
+  if r.key != key || r.applicant.isEmpty || r.applicant != r.ban.obtainedBy ||
      r.applicant != r.application.applicant ||
      r.relevantOrderReviewAt > r.asOfTick then
     gap requestSource "Hemmung durch genau die erwirkte Zahlungssperre und zugunsten des konkreten Antragstellers"
   else .all [
-    r.ban.applies r.application b r.relevantOrderReviewAt,
+    r.ban.appliesForKey r.application key r.relevantOrderReviewAt,
     r.requestedDate.establishedFor r.ban.requested r.asOfTick requestSource,
     .check "Der rechtlich normalisierte Antragsbeginn liegt im betrachteten Kalenderhorizont"
       (compare r.requestedDate.day r.asOf != .gt)]
+
+def StayReview.start (r : StayReview) (b : Instrument) : Guard :=
+  r.startForKey b.key
 
 private def orderedEnd (start : Date) (confirmation : Guard) (ending : Option Date) (source : String) :
     Guard × Option Date :=
@@ -165,11 +180,11 @@ private def StayReview.openingCalendar (r : StayReview) (source : String) : Guar
     (.all [checked,fact source "Die belegten Kalendertage der Einleitung widersprechen der Akte zur Zahlungssperre" .disputed],[])
   else (checked,days)
 
-def StayReview.procedureEnded (r : StayReview) (b : Instrument) : Guard × Option Date :=
+def StayReview.procedureEndedForKey (r : StayReview) (key : Key) : Guard × Option Date :=
   match r.courtConclusion with
   | some closure =>
     let (opening,days) := r.openingCalendar dispositionSource
-    let confirmed := Guard.all [r.start b,opening,closure.applies b r.application r.asOfTick,
+    let confirmed := Guard.all [r.startForKey key,opening,closure.appliesForKey key r.application r.asOfTick,
       .check "Kalendergrenze der Erledigung liegt innerhalb des erfassten Horizonts"
         (compare closure.calendar.day r.asOf != .gt)]
     let g := if confirmed.established && days.any (fun day => compare closure.calendar.day day == .lt) then
@@ -178,7 +193,10 @@ def StayReview.procedureEnded (r : StayReview) (b : Instrument) : Guard × Optio
     orderedEnd r.requestedDate.day g (some closure.calendar.day) dispositionSource
   | none => (gap dispositionSource "Belegte Erledigung genau des zugeordneten Aufgebotsverfahrens",none)
 
-def StayReview.preliminaryEnded (r : StayReview) (b : Instrument) : Guard × Option Date :=
+def StayReview.procedureEnded (r : StayReview) (b : Instrument) : Guard × Option Date :=
+  r.procedureEndedForKey b.key
+
+def StayReview.preliminaryEndedForKey (r : StayReview) (key : Key) : Guard × Option Date :=
   if let .duringProceeding _ := r.ban.timing then (.bottom,none)
   else match r.preliminaryWindow with
   | some opportunity =>
@@ -186,18 +204,21 @@ def StayReview.preliminaryEnded (r : StayReview) (b : Instrument) : Guard × Opt
       | some found => some found
       | none => r.proceedingOpening
     let window := {opportunity with firstFiling := opening}
-    let (closure,date) := window.completedWithoutFiling b r.application r.ban r.asOfTick r.asOf
-    orderedEnd r.requestedDate.day (.all [r.start b,(r.openingCalendar preliminarySource).1,closure]) date preliminarySource
+    let (closure,date) := window.completedWithoutFilingForKey key r.application r.ban r.asOfTick r.asOf
+    orderedEnd r.requestedDate.day (.all [r.startForKey key,(r.openingCalendar preliminarySource).1,closure]) date preliminarySource
   | none => (gap preliminarySource "Je nach Zeitlage Hinderniswegfall und fehlende Einleitung binnen sechs Monaten",none)
+
+def StayReview.preliminaryEnded (r : StayReview) (b : Instrument) : Guard × Option Date :=
+  r.preliminaryEndedForKey b.key
 
 private def earlier (a b : Option Date) : Option Date := match a,b with
   | some x,some y => some (if compare x y == .gt then y else x)
   | some x,none | none,some x => some x
   | none,none => none
 
-def StayReview.asEpisode (r : StayReview) (b : Instrument) : Episode :=
-  let procedure := r.procedureEnded b
-  let preliminary := r.preliminaryEnded b
+def StayReview.asEpisodeForKey (r : StayReview) (key : Key) : Episode :=
+  let procedure := r.procedureEndedForKey key
+  let preliminary := r.preliminaryEndedForKey key
   let candidate := earlier procedure.2 preliminary.2
   let disputed := (procedure.1.gaps true ++ preliminary.1.gaps true).any (·.evidence == .disputed)
   let unresolvedThrough := r.noEarlierEndingBeforeDay.filter (fun day => compare day r.asOf != .gt)
@@ -205,10 +226,12 @@ def StayReview.asEpisode (r : StayReview) (b : Instrument) : Episode :=
     if (procedure.2.isSome && preliminary.2.isSome) || procedure.1.established false || preliminary.1.established false then
       candidate
     else candidate.filter (fun date => unresolvedThrough.any (fun horizon => compare horizon date != .lt))
-  let start : Branch (Finding Date) := ⟨"bearer-payment-stay", [pauseSource,requestSource], b.key.promise,
-    .known r.requestedDate.day,r.start b,none⟩
+  let start : Branch (Finding Date) := ⟨"bearer-payment-stay", [pauseSource,requestSource], key.promise,
+    .known r.requestedDate.day,r.startForKey key,none⟩
   let boundary := if disputed then .disputed else final.elim .unknown .known
   let closing : Closing := ⟨boundary,if disputed then none else unresolvedThrough,[dispositionSource,preliminarySource]⟩
   ⟨start,closing,none⟩
+
+def StayReview.asEpisode (r : StayReview) (b : Instrument) : Episode := r.asEpisodeForKey b.key
 
 end GermanLegalLean.BGB.BearerPaymentStay
