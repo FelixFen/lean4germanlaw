@@ -49,6 +49,7 @@ import GermanLegalLean.Statutes.BGB.AdultCareUrgentIntervention
 import GermanLegalLean.Statutes.BGB.AdultCareRemoval
 import GermanLegalLean.Statutes.BGB.AdultCareTermination
 import GermanLegalLean.Statutes.BGB.AdultCareScopeChange
+import GermanLegalLean.Statutes.BGB.AdultCarePostTermination
 import GermanLegalLean.Statutes.BGB.AppropriationAndAbandonment
 import GermanLegalLean.Statutes.BGB.AssociationDecisions
 import GermanLegalLean.Statutes.BGB.AssociationDissolution
@@ -190,6 +191,7 @@ import GermanLegalLean.Statutes.BGB.LimitationSuspension
 import GermanLegalLean.Statutes.BGB.JustificationAndSelfHelp
 import GermanLegalLean.Statutes.BGB.SecurityPerformance
 import GermanLegalLean.Statutes.BGB.MovablesTitle
+import GermanLegalLean.Statutes.BGB.ShipGoodFaithAcquisition
 import GermanLegalLean.Statutes.BGB.Objects
 import GermanLegalLean.Statutes.BGB.FruitAndBurdenAllocation
 import GermanLegalLean.Statutes.BGB.ParentalCustody
@@ -263,6 +265,7 @@ import GermanLegalLean.Statutes.BGB.Engagement
 import GermanLegalLean.Statutes.BGB.MarriageImpediments
 import GermanLegalLean.Statutes.BGB.ForeignMinorMarriages
 import GermanLegalLean.Statutes.BGB.MarriageEligibilityCertificates
+import GermanLegalLean.Statutes.BGB.MarriageCelebration
 import GermanLegalLean.Statutes.BGB.PurchaseObligationsAndLegalDefects
 import GermanLegalLean.Statutes.BGB.PurchaseProductConformity
 import GermanLegalLean.Statutes.BGB.PurchaseRiskAndCosts
@@ -461,7 +464,7 @@ def packages : List Package := [
   LandRegisterTransactions.package, LandRegisterRank.package, PriorityNotice.package,
   LandRegisterPresumptions.package, LandRegisterCorrection.package, LandOwnershipAndImmissions.package, BoundaryRelations.package,
   ConveyanceByAgreement.package,
-  MovablesTitle.package, AcquisitivePrescription.package, AccessionAndProcessing.package, AcquisitionOfProducts.package,
+  MovablesTitle.package, ShipGoodFaithAcquisition.package, AcquisitivePrescription.package, AccessionAndProcessing.package, AcquisitionOfProducts.package,
   AppropriationAndAbandonment.package, FindAndCustody.package, FindCompletion.package,
   OwnershipClaims.package, OwnershipExpenseClaims.package, OwnershipProtectionAndCoownership.package,
   LandEasements.package, UsufructEstablishmentAndDuties.package, UsufructDutiesAndEnd.package,
@@ -470,7 +473,7 @@ def packages : List Package := [
   MortgageEstablishmentAndScope.package, MortgageAdditionalCollateral.package, MortgageOnMultipleParcels.package,
   MortgageProtection.package, MortgageDefensesAndRegister.package, MortgageOwnerSatisfaction.package,
   MortgageRealizationAndRedemption.package, MortgageTransferAndLetterReliance.package,
-  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package, PledgeProtectionAndSubstitution.package, PledgeReturnAndClaims.package, OrdinaryPledgeSaleAuthority.package, OrdinaryPledgeSaleProcedure.package, OrdinaryPledgeSaleCompletion.package, OrdinaryPledgeSaleEffects.package, PledgeProceedsAndSuccession.package, PledgeEnding.package, StatutoryAndSharedPledges.package, CommercialPledgeEnforcement.package, PledgesOnRightsEstablishment.package, PledgesOnRightsAdministration.package, PledgedClaimNotice.package, PledgedClaimCollection.package, PledgedClaimTermination.package, PledgedClaimCollectionDuties.package, PledgedClaimProceeds.package, PledgedClaimInterest.package, PledgedClaimPriority.package, SpecialPledgeObjects.package, PledgedSecurities.package, Engagement.package, MarriageImpediments.package, ForeignMinorMarriages.package, MarriageEligibilityCertificates.package,
+  MortgageDefensesAndDocumentRequirements.package, MortgageOwnerAndDebtorProtection.package, MortgageDispositionAndExclusion.package, JointMortgageEffectsAndOwnerCharge.package, MortgageArrearsAndDeletion.package, MortgageReplacementAndSecurity.package, MortgageSpecialFormsAndGroundCharge.package, GroundChargeEffects.package, RentCharges.package, MovablePledges.package, PledgeIncidentsAndCare.package, PledgeProtectionAndSubstitution.package, PledgeReturnAndClaims.package, OrdinaryPledgeSaleAuthority.package, OrdinaryPledgeSaleProcedure.package, OrdinaryPledgeSaleCompletion.package, OrdinaryPledgeSaleEffects.package, PledgeProceedsAndSuccession.package, PledgeEnding.package, StatutoryAndSharedPledges.package, CommercialPledgeEnforcement.package, PledgesOnRightsEstablishment.package, PledgesOnRightsAdministration.package, PledgedClaimNotice.package, PledgedClaimCollection.package, PledgedClaimTermination.package, PledgedClaimCollectionDuties.package, PledgedClaimProceeds.package, PledgedClaimInterest.package, PledgedClaimPriority.package, SpecialPledgeObjects.package, PledgedSecurities.package, Engagement.package, MarriageImpediments.package, ForeignMinorMarriages.package, MarriageEligibilityCertificates.package, MarriageCelebration.package,
   KinshipAndParentage.package,
   PaternityProceedings.package, ParentalCustody.package, PersonalCustodyScope.package,
   CareAdministration.package, CareAdministrationSafeguards.package, CustodyDuringSeparation.package, CustodyContactAndCare.package,
@@ -478,7 +481,7 @@ def packages : List Package := [
   AdoptionEligibilityAndChildConsent.package, AdoptionConsentsAndProcedure.package, AdoptionStatusAndName.package,
   AdoptionDissolution.package, PartnerChildAdoption.package, AdultAdoption.package, GuardianshipAppointment.package,
   GuardianshipSelectionAndOfficial.package, GuardianshipDutiesAndCare.package,
-  GuardianshipFosterAndAssets.package, GuardianshipExemptionsAndRemoval.package, GuardianshipReplacementAndClose.package, MinorCuratorship.package, AdultCareAppointment.package, AdultCareRolesAndAcceptance.package, AdultCarePowerOversight.package, AdultCareDutiesAndWishes.package, AdultCareRepresentation.package, AdultCareConsentReservation.package, AdultCareLiability.package, AdultCarePatientDirectives.package, AdultCareMedicalDecision.package, AdultCareSpecialConsent.package, AdultCareLibertyProtection.package, AdultCareClinicalProtection.package, AdultCareHousingAndContact.package, AdultCareAssetInventory.package, AdultCareAssetManagement.package, AdultCareLiquidityAndCustody.package, AdultCareDepositBlocking.package, AdultCareAssetNotices.package, AdultCareTransactionApprovals.package, AdultCarePropertyAndEstateApprovals.package, AdultCareBusinessAndContractApprovals.package, AdultCareOtherTransactions.package, AdultCareApprovalProcedure.package, AdultCareUnilateralApproval.package, AdultCareRelief.package, AdultCareJudicialOversight.package, AdultCareReportsAndDisclosure.package, AdultCareAccounting.package, AdultCareUrgentIntervention.package, AdultCareRemoval.package, AdultCareTermination.package, AdultCareScopeChange.package,
+  GuardianshipFosterAndAssets.package, GuardianshipExemptionsAndRemoval.package, GuardianshipReplacementAndClose.package, MinorCuratorship.package, AdultCareAppointment.package, AdultCareRolesAndAcceptance.package, AdultCarePowerOversight.package, AdultCareDutiesAndWishes.package, AdultCareRepresentation.package, AdultCareConsentReservation.package, AdultCareLiability.package, AdultCarePatientDirectives.package, AdultCareMedicalDecision.package, AdultCareSpecialConsent.package, AdultCareLibertyProtection.package, AdultCareClinicalProtection.package, AdultCareHousingAndContact.package, AdultCareAssetInventory.package, AdultCareAssetManagement.package, AdultCareLiquidityAndCustody.package, AdultCareDepositBlocking.package, AdultCareAssetNotices.package, AdultCareTransactionApprovals.package, AdultCarePropertyAndEstateApprovals.package, AdultCareBusinessAndContractApprovals.package, AdultCareOtherTransactions.package, AdultCareApprovalProcedure.package, AdultCareUnilateralApproval.package, AdultCareRelief.package, AdultCareJudicialOversight.package, AdultCareReportsAndDisclosure.package, AdultCareAccounting.package, AdultCareUrgentIntervention.package, AdultCareRemoval.package, AdultCareTermination.package, AdultCareScopeChange.package, AdultCarePostTermination.package,
   IntestateSuccession.package, SuccessionArrangements.package, InheritanceAcceptance.package,
   InheritanceAvoidance.package, EstateInterimAdministration.package, EstateLiabilities.package,
   EstateAdministration.package, EstateAdministrationConclusion.package, EstateInventory.package,

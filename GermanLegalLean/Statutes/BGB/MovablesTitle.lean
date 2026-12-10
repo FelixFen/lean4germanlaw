@@ -13,6 +13,8 @@ def assignmentSource := "bgb.931.1.assignment"
 def faith929Source := "bgb.932.1.1.good-faith-929"
 def faithPriorSource := "bgb.932.1.2.prior-possession-from-transferor"
 def knowledgeSource := "bgb.932.2.1.knowledge-and-gross-negligence"
+def shipDeliverySource := "bgb.932a.1.title-at-delivery-of-unregistered-ship"
+def shipShareSource := "bgb.932a.1.co-possession-for-share-in-unregistered-ship"
 def faithConstitutumSource := "bgb.933.1.good-faith-at-later-delivery"
 def faithAssignmentIndirectSource := "bgb.934.1.assignment-with-indirect-possession"
 def faithAssignmentThirdSource := "bgb.934.1.possession-from-third-party"
@@ -204,6 +206,9 @@ structure Basic where
   exceptions935 : Exceptions935 := {}
   deriving Repr
 
+private def Basic.shipLossExceptions (basic : Basic) : Exceptions935 :=
+  {basic.exceptions935 with instrument := .ordinary}
+
 private def branch {α : Type} (context : Context) (id : String) (sources : List String)
     (outcome : α) (guard : Guard) (event : Observation := .unknown) : Branch α :=
   ⟨id, sources, context.object.label, outcome, guard, event.when?.bind Moment.tick?⟩
@@ -249,7 +254,8 @@ def goodFaithBarriers (basic : Basic) (candidate : Branch Acquisition) : List (B
   | some prerequisites =>
     let c := basic.context
     let event := candidate.outcome.event
-    let standard := .deny basic.exceptions935.guard
+    let exceptions := if candidate.outcome.route == .ship then basic.shipLossExceptions else basic.exceptions935
+    let standard := .deny exceptions.guard
     [branch c (candidate.id ++ "-bad-faith") [knowledgeSource]
       "Der geprüfte gutgläubige Erwerbsweg scheitert an Kenntnis oder grober Fahrlässigkeit."
       (.all [prerequisites, titleBadFaith c event]) event,
@@ -293,22 +299,66 @@ structure ShipFacts where
   immediateTransferAgreed : Evidence := .unknown
   deriving Repr
 
+def ShipFacts.agreement (ship : ShipFacts) (basic : Basic) : Guard :=
+  .all [basic.agreed shipSource,basic.context.object.thing.isKind .movable shipSource,
+    .fact "Seeschiff oder Anteil an einem Seeschiff" ship.seagoing [shipSource],
+    .fact "Seeschiff ist nicht im Schiffsregister eingetragen" ship.notRegistered [shipSource],
+    .fact "Sofortiger Eigentumsübergang vereinbart" ship.immediateTransferAgreed [shipSource]]
+
 def byShip (basic : Basic) (ship : ShipFacts) : Branch Acquisition :=
   let context := basic.context
   let event := basic.agreement.event
   branch context "929a-ship-owner" [shipSource] (acquisitionFor context .ship .byOwner event)
-    (.all [basic.agreed shipSource, context.object.thing.isKind .movable shipSource,
-      .fact "Seeschiff oder Anteil an einem Seeschiff" ship.seagoing [shipSource],
-      .fact "Seeschiff ist nicht im Schiffsregister eingetragen" ship.notRegistered [shipSource],
-      .fact "Sofortiger Eigentumsübergang vereinbart" ship.immediateTransferAgreed [shipSource],
-      transferOwner context event [shipSource]]) event
+    (.all [ship.agreement basic,transferOwner context event [shipSource]]) event
 
-def shipDocumentClaims (basic : Basic) (ship : ShipFacts) : List (Branch String) :=
-  let acquisition := byShip basic ship
+inductive ShipDeliveryKind where
+  | wholeShip | coPossessionForShare
+  deriving BEq, Repr
+
+structure ShipDelivery where
+  act : Act
+  kind : ShipDeliveryKind
+  fulfillsIdentifiedDisposition : Evidence := .unknown
+  deriving Repr
+
+def ShipDelivery.qualifies (delivery : ShipDelivery) (basic : Basic) : Guard :=
+  let c := basic.context
+  let (kind,source,label) :=
+    if c.object.share.isNone then
+      (ShipDeliveryKind.wholeShip,shipDeliverySource,"Der Veräußerer übergibt das konkret bezeichnete Schiff an den Erwerber")
+    else
+      (ShipDeliveryKind.coPossessionForShare,shipShareSource,"Der Veräußerer räumt für den bezeichneten Anteil Mitbesitz am Schiff ein")
+  .all [.check "Besitzverschaffung entspricht dem Erwerbsgegenstand" (delivery.kind == kind),
+    delivery.act.guard c c.seller c.buyer label [source],
+    .fact "Die Besitzverschaffung gehört zur bezeichneten dinglichen Einigung"
+      delivery.fulfillsIdentifiedDisposition [source],
+    ordered basic.agreement.event delivery.act.event [source],
+    basic.aliveAt delivery.act.event [source]]
+
+def byShipGoodFaith (basic : Basic) (ship : ShipFacts) (delivery : ShipDelivery) : Branch Acquisition :=
+  let c := basic.context
+  let event := delivery.act.event
+  let source := if c.object.share.isNone then shipDeliverySource else shipShareSource
+  let id := if c.object.share.isNone then "932a-delivered-ship" else "932a-share-with-co-possession"
+  let instrument : Guard := match basic.exceptions935.instrument with
+    | .money | .bearerPaper | .disputed =>
+      .fact "Die Einordnung als Seeschiff ist mit dem Instrumentbefund unvereinbar oder streitig" .disputed [source,cashSource]
+    | _ => .top
+  let requirements := .all [ship.agreement basic,delivery.qualifies basic,
+    .deny (transferOwner c basic.agreement.event [source]),instrument]
+  goodFaithBranch {basic with exceptions935 := basic.shipLossExceptions} id [shipSource,source]
+    (acquisitionFor c .ship .goodFaith event (some delivery.act))
+    requirements (transferOwner c event [source])
+
+private def shipDeedClaims (basic : Basic) (acquisition : Branch Acquisition) (id : String) :
+    List (Branch String) :=
   [basic.context.seller, basic.context.buyer].map fun party =>
-    branch basic.context s!"929a-document-{party}" [shipSource, shipDeedSource]
+    branch basic.context s!"{id}-{party}" (acquisition.sources ++ [shipDeedSource])
       s!"{party} kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen."
       acquisition.guard acquisition.outcome.event
+
+def shipDocumentClaims (basic : Basic) (ship : ShipFacts) : List (Branch String) :=
+  shipDeedClaims basic (byShip basic ship) "929a-document"
 
 structure Constitutum where
   arrangement : Act
@@ -376,6 +426,7 @@ inductive Path where
   | delivery (delivery : Act)
   | existingPossession
   | ship (ship : ShipFacts)
+  | shipWithPossession (ship : ShipFacts) (delivery : ShipDelivery)
   | constitutum (facts : Constitutum)
   | assignment (facts : Assignment)
   deriving Repr
@@ -384,6 +435,7 @@ def acquisitions (basic : Basic) : Path → List (Branch Acquisition)
   | .delivery delivery => byDelivery basic delivery
   | .existingPossession => byExistingPossession basic
   | .ship ship => [byShip basic ship]
+  | .shipWithPossession ship delivery => [byShip basic ship,byShipGoodFaith basic ship delivery]
   | .constitutum facts => byConstitutum basic facts
   | .assignment facts => byAssignment basic facts
 
@@ -438,7 +490,8 @@ structure RightTrigger where
 
 private def possessionFor936 (c : Context) (right : ThirdPartyRight) (title : Acquisition) : Act :=
   let deliveryCompletesTitle := title.mode == .goodFaith &&
-    (title.route == .constitutum || (title.route == .assignment && title.indirectAtAssignment == .no))
+    (title.route == .ship || title.route == .constitutum ||
+      (title.route == .assignment && title.indirectAtAssignment == .no))
   let recorded := if deliveryCompletesTitle then title.fromPossession
     else right.ownershipFollowingPossession.or title.fromPossession
   recorded.getD (missingAct c c.seller c.buyer)
@@ -523,7 +576,11 @@ def demoCase (description : String) (basic : Basic) (path : Path) (rights : List
   let titles := acquisitions basic path
   let barriers := (titles.flatMap (goodFaithBarriers basic)).filter (·.supported)
   let effects := rights.flatMap fun right => titles.flatMap (thirdPartyEffects c right)
-  let deeds := match path with | .ship ship => shipDocumentClaims basic ship | _ => []
+  let deeds := match path with
+    | .ship ship => shipDocumentClaims basic ship
+    | .shipWithPossession ship delivery =>
+      shipDocumentClaims basic ship ++ shipDeedClaims basic (byShipGoodFaith basic ship delivery) "929a-good-faith-document"
+    | _ => []
   ⟨c.id, description, titles.map (Branch.map (acquisitionText c)) ++ barriers ++ deeds ++ effects.map (Branch.map rightText),
     c.asOf.tick?, [],
     ["Dingliche Einigung, Besitz und Eigentum sind getrennte Fallprämissen. Der Eigentumstatbestand dieser Route wird zum ausgewiesenen Zeitpunkt geprüft."]⟩

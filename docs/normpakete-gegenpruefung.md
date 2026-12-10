@@ -508,6 +508,12 @@ Vier weitere auditierte Gruppen prüfen § 1309. Sie unterscheiden das Ehefähig
 
 Sechs axiomfreie Proben zu § 1871 prüfen den Bedarf je Aufgabenbereich, eine freie Ablehnung unabhängig vom Änderungsantrag und den Einwilligungsvorbehalt nach einem Betreuerwechsel. Die zunächst nachgewiesene Wirksamkeit der Bekanntgabe an den früheren Betreuer und der fortgeltende Vorbehalt werden unter dem neuen Amt geprüft. Sein aktueller Bedarf wird für genau den bezeichneten Erklärungskreis beurteilt. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCareChange.lean)
 
+Fünf unabhängige und dauerhaft auditierte Gruppen zu § 932a prüfen die Übergabe des Schiffs, die Einräumung von Mitbesitz am Anteil, Kenntnis bei diesem Vorgang und Abhandenkommen. Ein zugeordneter tatsächlicher Versteigerungsfall kann die gesetzliche Ausnahme tragen. Die widersprüchliche Einordnung desselben Schiffs als Geld oder Inhaberpapier liefert diese Ausnahme nicht. Das Erlöschen eines Drittrechts wird beim maßgeblichen Besitzvorgang eigenständig geprüft. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentShipGoodFaith.lean)
+
+Acht unabhängige Gruppen zu §§ 1310–1312 betreffen die Erklärungen vor dem bezeichneten Standesbeamten, weitere amtliche Vorgänge, die gemeinsame Anwesenheit und die optionalen zusätzlichen Zeugen. Widersprüchliche Datumsangaben zu Vorgängen mit gleicher Zeitmarke lassen die an das Zusammenleben geknüpfte Heilung offen. Die Erklärung außerhalb der Gegenwart des handelnden Standesbeamten widerlegt den konkret geprüften Verfahrensbefund. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriageCelebration.lean)
+
+Drei axiomfreie unabhängige Gruppen zu § 1874 prüfen eine Entlassung bei fortbestehender Betreuung, den Wissensstand des Dritten beim einzelnen Rechtsgeschäft und eilbedürftige Angelegenheiten nach dem Tod. Der Vergleich der Auslegungsprofile folgt der im Wortlaut bezeichneten Beendigung und der ausdrücklich weiter reichenden Erläuterung in der Gesetzesbegründung. Der Eilfall wird auf Aufgabenbereich und Handlungsfähigkeit der Erben bezogen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCarePostTermination.lean) · [BT-Drs. 19/24445, S. 311](../sources/originals/bt-drs-19-24445/1924445.pdf#page=311)
+
 ## Wiederholung
 
 ```bash

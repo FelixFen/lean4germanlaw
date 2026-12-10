@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1689 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6692 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1673 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1658 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1694 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6710 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1678 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1663 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3180 Beweisterme und 11962 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13849 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13893 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
 | 2 · Recht der Schuldverhältnisse | 889 | 506 | 383 |
-| 3 · Sachenrecht | 434 | 425 | 9 |
-| 4 · Familienrecht | 477 | 225 | 252 |
+| 3 · Sachenrecht | 434 | 426 | 8 |
+| 4 · Familienrecht | 477 | 229 | 248 |
 | 5 · Erbrecht | 436 | 285 | 151 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -1932,6 +1932,45 @@ Lean prüfte 3180 Beweisterme und 11962 Regelbezeichner. Der Bericht bestätigt 
 | `PATIENTENVERFUEGUNG-CREATION-OBLIGATION-AND-CONTRACT-CONDITION` | Ein Anbieter fordert die Errichtung einer Patientenverfügung und macht davon den Abschluss des bezeichneten Vertrags abhängig. | Die bezeichnete Person kann zur Errichtung der Patientenverfügung nicht verpflichtet werden. · Der Vertragsschluss darf nicht von dieser Errichtung oder Vorlage abhängig gemacht werden. | 0 | 0 |
 | `PATIENTENVERFUEGUNG-PRODUCTION-CONDITION` | Die vertragliche Bedingung betrifft die Vorlage einer bestehenden Patientenverfügung. | Der Vertragsschluss darf nicht von dieser Errichtung oder Vorlage abhängig gemacht werden. | 1 | 0 |
 | `PATIENTENVERFUEGUNG-UNRELATED-CONTRACT-CONDITION` | Der rechtlich bestimmte Vertragsgegenstand macht weder Errichtung noch Vorlage zur Bedingung. | — | 2 | 0 |
+
+## Fortführung von Angelegenheiten nach § 1874 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-post-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCarePostTermination.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1874 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 906, Art. 1 Nr. 21 auf PDF-Seite 25 enthält den geprüften § 1874. Art. 16 Absatz 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttreten.
+- Das Wegfallen der Befugnis bei erster tatsächlicher oder rechtlich anzurechnender Kenntnis wird für den früheren Betreuer und den konkret beteiligten Dritten separat geprüft. Positiv belegt werden Eintritt oder Fehlen bis zu einem geprüften Zeitpunkt. Bei derselben Zeitmarke bleibt die Reihenfolge der Ereignisse offen.
+- Die Befugnis bleibt auf Angelegenheiten im tatsächlich zugewiesenen Aufgabenkreis und auf das genau bezeichnete Ende begrenzt. Betreuerpflichten außerhalb der Zeitfrage, die Wirksamkeit eines konkreten Rechtsgeschäfts nach sonstigen Regeln sowie Ausschlagung, Nachlassverwaltung und Erbenermittlung sind eigenständige Fragen.
+- Wann eine Angelegenheit keinen Aufschub duldet und ob gerade der Erbe sie zu diesem Zeitpunkt bereits besorgen kann, sind zugeordnete fachliche Eingaben. Die beiden Auslegungsprofile für Absatz 1 führen getrennte Bewertungen desselben Sachverhalts; das Paket entscheidet diese Auslegungsfrage nicht.
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 311. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FORTFUEHRUNG-UNAWARE-AT-ACT` | Nach sofort wirksamer Aufhebung liegen Kenntnis und Kennenmüssen erst beim späteren Aktennachweis vor · Wortlautprofil nach § 1870 | Für diese Angelegenheit im übertragenen Aufgabenkreis besteht die befristete Fortführungsbefugnis aus § 1874 Absatz 1 Satz 1. | 0 | 0 |
+| `FORTFUEHRUNG-SHOULD-KNOW-BEFORE-ACT` | Bei der Handlung bestand bereits Kennenmüssen. Die tatsächliche Kenntnis folgt später · Wortlautprofil nach § 1870 | — | 1 | 0 |
+| `FORTFUEHRUNG-SAME-TIME-ORDER-OPEN` | Aufhebung und Handlung tragen dieselbe Zeitmarke. Ihre Reihenfolge ist nicht belegt · Wortlautprofil nach § 1870 | — | 0 | 1 |
+| `FORTFUEHRUNG-SAME-TIME-KNOWLEDGE-OPEN` | Beginn des Kennenmüssens und Handlung liegen an derselben Zeitmarke. Ihre Reihenfolge ist nicht belegt · Wortlautprofil nach § 1870 | — | 0 | 1 |
+| `FORTFUEHRUNG-HOLDER-KNOWLEDGE-UNCONFIRMED` | Ob die frühere Betreuerin das Ende bei der Handlung tatsächlich kannte, ist ungeklärt · Wortlautprofil nach § 1870 | — | 0 | 1 |
+| `FORTFUEHRUNG-UNASSIGNED-AFFAIR` | Die konkret geprüfte Angelegenheit gehörte bereits früher nicht zum Aufgabenkreis · Wortlautprofil nach § 1870 | — | 1 | 0 |
+| `FORTFUEHRUNG-ONLY-DISMISSAL-WORDING` | Die Betreuerin wird wirksam entlassen. Die Betreuung selbst besteht fort · Wortlautprofil nach § 1870 | — | 2 | 0 |
+| `FORTFUEHRUNG-ONLY-DISMISSAL-MATERIALS` | Die Betreuerin wird wirksam entlassen. Die Betreuung selbst besteht fort · Profil nach BT-Drs. 19/24445 S. 311 | Für diese Angelegenheit im übertragenen Aufgabenkreis besteht die befristete Fortführungsbefugnis aus § 1874 Absatz 1 Satz 1. | 1 | 0 |
+| `FORTFUEHRUNG-INFORMED-THIRD-PARTY` | Der mitwirkende Lieferdienst kennt die Aufhebung bereits bei dem genau bezeichneten Geschäft · Wortlautprofil nach § 1870 | Für diese Angelegenheit im übertragenen Aufgabenkreis besteht die befristete Fortführungsbefugnis aus § 1874 Absatz 1 Satz 1. · Der Dritte kann sich bei genau diesem Geschäft wegen seiner Kenntnis oder seines Kennenmüssens nicht auf die Fortführungsbefugnis berufen. | 1 | 0 |
+| `FORTFUEHRUNG-THIRD-PARTY-MUST-KNOW` | Der Lieferdienst kennt das Ende nicht, muss es aber bei diesem Geschäft kennen · Wortlautprofil nach § 1870 | Für diese Angelegenheit im übertragenen Aufgabenkreis besteht die befristete Fortführungsbefugnis aus § 1874 Absatz 1 Satz 1. · Der Dritte kann sich bei genau diesem Geschäft wegen seiner Kenntnis oder seines Kennenmüssens nicht auf die Fortführungsbefugnis berufen. | 1 | 0 |
+| `FORTFUEHRUNG-THIRD-PARTY-ABSENCE-PROVED` | Beim zugeordneten Geschäft fehlten auch beim Lieferdienst Kenntnis und Kennenmüssen nachweislich · Wortlautprofil nach § 1870 | Für diese Angelegenheit im übertragenen Aufgabenkreis besteht die befristete Fortführungsbefugnis aus § 1874 Absatz 1 Satz 1. · Eine Fortführungsbefugnis besteht. Für diesen Dritten ist die Wissensschranke des § 1874 Absatz 1 Satz 2 bei demselben Geschäft ausgeschlossen. | 1 | 0 |
+| `FORTFUEHRUNG-THIRD-PARTY-ABSENCE-OUTDATED` | Die fehlende tatsächliche Kenntnis des Lieferdienstes ist nur bis vor dem Geschäft belegt · Wortlautprofil nach § 1870 | Für diese Angelegenheit im übertragenen Aufgabenkreis besteht die befristete Fortführungsbefugnis aus § 1874 Absatz 1 Satz 1. | 0 | 2 |
+| `FORTFUEHRUNG-DEATH-URGENT-HEIR-UNABLE` | Trotz Kenntnis des Todes ist eine Angelegenheit unaufschiebbar. Der Erbe kann diese noch nicht erledigen · Wortlautprofil nach § 1870 | Die bezeichnete unaufschiebbare Angelegenheit ist nach dem Ende durch Tod im bisherigen Aufgabenkreis zu besorgen, solange der Erbe dies noch nicht kann. | 1 | 0 |
+| `FORTFUEHRUNG-DEATH-HEIR-ABLE` | Nach dem Tod kann der Erbe die konkrete Angelegenheit bereits erledigen · Wortlautprofil nach § 1870 | — | 2 | 0 |
+| `FORTFUEHRUNG-DEATH-HEIR-ABILITY-OPEN` | Nach dem Tod ist die Fähigkeit des Erben für die konkrete Angelegenheit offen · Wortlautprofil nach § 1870 | — | 1 | 1 |
+| `FORTFUEHRUNG-DEATH-DEFERRABLE-AFFAIR` | Die nach dem Tod geprüfte Angelegenheit duldet Aufschub · Wortlautprofil nach § 1870 | — | 2 | 0 |
+| `FORTFUEHRUNG-DEATH-ONLY-AFTER-CARE-ENDED` | Die gerichtliche Aufhebung wurde schon vor dem späteren Tod wirksam · Wortlautprofil nach § 1870 | — | 2 | 0 |
 
 ## Vorsorgevollmacht und Kontrollbetreuung nach § 1820 BGB
 
@@ -14949,6 +14988,47 @@ Lean prüfte 3180 Beweisterme und 11962 Regelbezeichner. Der Bericht bestätigt 
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
 
+## Standesamtliche Eheschließung, Heilung und Trauung (§§ 1310–1312 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-celebration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageCelebration.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1310 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1311 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1312 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Eheschließungsform nach deutschem Recht wird für genau die bezeichnete Eheschließung geprüft. Persönliche Erklärungen, tatsächliche Zeremonie und materiellrechtliche Eheschließungsvoraussetzungen beruhen auf den jeweils bezeichneten Befunden.
+- Die Heilung knüpft an den rechtlich vollständigen amtlichen Vorgang und den belegten Zeitraum des Zusammenlebens an. Der im Lauf ausgegebene Zeitpunkt kennzeichnet den geprüften Nachweisstand des Zusammenlebens.
+- Registervorgänge, personenstandsrechtliche Zuständigkeit und die gesetzliche Bescheinigung einer familienrechtlichen Erklärung sind fallbezogen zugeordnet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 186 (Gesetzlich bestimmte Zeiträume.), § 187 (Absatz 1. Ereignis als Beginn des maßgeblichen Zeitraums.), § 188 (Absätze 2 und 3. Kalenderjahr und fehlender Kalendertag.), § 1303 (Ehemündigkeit als materielle Voraussetzung.), § 1313 (Aufhebung durch rechtskräftige richterliche Entscheidung.), § 1314 (Absatz 1 Nummer 2 erfasst § 1311. Absatz 2 nennt die besonderen Aufhebungsgründe für § 1310 Absatz 1 Satz 3 Nummer 1.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 13 Abs. 3 und 4 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MC-ORDINARY-CELEBRATION` | Beide Beteiligte erklären persönlich und gleichzeitig anwesend, dass sie die Ehe eingehen wollen. Der Standesbeamte stellt beiden die Frage einzeln und spricht anschließend die Eheverbindung aus. | Die Erklärungen vor dem Standesbeamten entsprechen der ordentlichen Form der Eheschließung. · Beide Beteiligten haben ihre Erklärungen persönlich bei gleichzeitiger Anwesenheit abgegeben. · Beide Erklärungen sind ohne Bedingung und ohne Zeitbestimmung abgegeben. · Der Standesbeamte hat beide einzeln befragt und nach beider Ja die rechtmäßige Eheverbindung ausgesprochen. · Ein oder zwei Zeugen waren bei dieser Trauung auf Wunsch beider Eheschließenden anwesend. | 1 | 0 |
+| `MC-PUBLICLY-ACTING-OFFICER` | Die Person übt das Amt öffentlich aus und trägt diese Ehe selbst in das Eheregister ein. Sie wurde nicht zum Standesbeamten bestellt. | Die Erklärungen vor dem Standesbeamten entsprechen der ordentlichen Form der Eheschließung. · Die öffentlich handelnde Person gilt für diese Ehe aufgrund des zugeordneten Eheregistereintrags als Standesbeamter. · Beide Beteiligten haben ihre Erklärungen persönlich bei gleichzeitiger Anwesenheit abgegeben. · Beide Erklärungen sind ohne Bedingung und ohne Zeitbestimmung abgegeben. | 0 | 0 |
+| `MC-APPARENT-OFFICER-WITHOUT-OWN-ENTRY` | Eine andere Person als der öffentlich auftretende Nichtstandesbeamte trägt die Ehe in das Register ein. | Beide Beteiligten haben ihre Erklärungen persönlich bei gleichzeitiger Anwesenheit abgegeben. · Beide Erklärungen sind ohne Bedingung und ohne Zeitbestimmung abgegeben. | 2 | 0 |
+| `MC-CONDITIONAL-DECLARATION` | Ein Beteiligter verbindet seine Erklärung mit einer Bedingung. | Beide Beteiligten haben ihre Erklärungen persönlich bei gleichzeitiger Anwesenheit abgegeben. | 3 | 0 |
+| `MC-DECLARATION-WITHOUT-BOTH-PRESENT` | Bei einer der persönlich abgegebenen Erklärungen war die andere Person nicht anwesend. | Beide Erklärungen sind ohne Bedingung und ohne Zeitbestimmung abgegeben. | 3 | 0 |
+| `MC-COOPERATION-BEFORE-APPOINTMENT` | Die Voraussetzungen und das Fehlen der bezeichneten Versagungsgründe sind vor dem Trauungstermin festgestellt. | Liegen die Eheschließungsvoraussetzungen vor, darf der Standesbeamte seine Mitwirkung nicht verweigern. | 2 | 0 |
+| `MC-OBVIOUS-ANNULMENT-GROUND` | Der Fall weist einen offenkundigen Aufhebungsgrund nach § 1314 Absatz 2 auf. | Wegen offenkundiger Aufhebbarkeit nach § 1314 Absatz 2 muss der Standesbeamte seine Mitwirkung verweigern. | 2 | 0 |
+| `MC-FOREIGN-LAW-AGE-ANNULMENT` | Die Aufhebung einer beabsichtigten Eheschließung kommt nach Art. 13 Absatz 3 EGBGB in Betracht. | Wegen Unwirksamkeit oder in Betracht kommender Aufhebung nach Art. 13 Absatz 3 EGBGB muss die Mitwirkung unterbleiben. | 2 | 0 |
+| `MC-MARRIAGE-REGISTER-TEN-YEARS` | Seit der maßgeblichen Eintragung in das Eheregister haben die Beteiligten zehn Jahre als Ehegatten miteinander gelebt. | Der bezeichnete Vorgang erfüllt für diese Ehe eine der amtlichen Anerkennungsvoraussetzungen der Heilung. · Die Ehe gilt nach § 1310 Absatz 3 als geschlossen, weil Erklärungen, amtlicher Vorgang und Zusammenleben belegt sind. | 0 | 0 |
+| `MC-COMMON-CHILD-REGISTER` | Bei der Beurkundung der Geburt des gemeinsamen Kindes wurde auf die bezeichnete Eheschließung im Geburtenregister hingewiesen. Die Ehegatten haben seitdem zehn Jahre zusammengelebt. | Der bezeichnete Vorgang erfüllt für diese Ehe eine der amtlichen Anerkennungsvoraussetzungen der Heilung. · Die Ehe gilt nach § 1310 Absatz 3 als geschlossen, weil Erklärungen, amtlicher Vorgang und Zusammenleben belegt sind. | 0 | 0 |
+| `MC-FAMILY-DECLARATION-UNTIL-DEATH` | Die amtlich entgegengenommene Erklärung erforderte die Ehe. Nach der gesetzlich vorgesehenen Bescheinigung lebten die Beteiligten bis zum Tod eines von ihnen mindestens fünf Jahre als Ehegatten. | Der bezeichnete Vorgang erfüllt für diese Ehe eine der amtlichen Anerkennungsvoraussetzungen der Heilung. · Die Ehe gilt nach § 1310 Absatz 3 als geschlossen, weil Erklärungen, amtlicher Vorgang und Zusammenleben belegt sind. | 0 | 0 |
+| `MC-DEATH-BEFORE-FIVE-YEARS` | Ein Beteiligter starb vor der gesetzlichen Fünfjahresgrenze seit dem amtlichen Vorgang. | Der bezeichnete Vorgang erfüllt für diese Ehe eine der amtlichen Anerkennungsvoraussetzungen der Heilung. | 1 | 0 |
+| `MC-CONFLICTING-CALENDAR-DATES` | Amtlicher Vorgang und Ende des Zusammenlebens tragen dieselbe Zeitmarke. Die dazu angegebenen Kalenderdaten widersprechen einander. | Der bezeichnete Vorgang erfüllt für diese Ehe eine der amtlichen Anerkennungsvoraussetzungen der Heilung. | 0 | 1 |
+| `MC-LATE-OR-MISSING-ANNOUNCEMENT` | Der vorgesehene Ausspruch ist für die Trauung nicht belegt. Die Erklärungsform ist ansonsten geprüft. | Die Erklärungen vor dem Standesbeamten entsprechen der ordentlichen Form der Eheschließung. · Beide Beteiligten haben ihre Erklärungen persönlich bei gleichzeitiger Anwesenheit abgegeben. · Beide Erklärungen sind ohne Bedingung und ohne Zeitbestimmung abgegeben. · Ein oder zwei Zeugen waren bei dieser Trauung auf Wunsch beider Eheschließenden anwesend. | 2 | 0 |
+| `MC-ANSWER-OUTSIDE-THE-REGISTRARS-PRESENCE` | Eine der bezeichneten Erklärungen wurde außerhalb der Anwesenheit des Standesbeamten abgegeben. | Ein oder zwei Zeugen waren bei dieser Trauung auf Wunsch beider Eheschließenden anwesend. | 1 | 0 |
+| `MC-REGISTRAR-IS-THE-ONLY-NAMED-WITNESS` | Als einziger Trauzeuge ist der Standesbeamte angegeben, der diese Ehe schließt. | Der Standesbeamte hat beide einzeln befragt und nach beider Ja die rechtmäßige Eheverbindung ausgesprochen. | 1 | 0 |
+| `MC-WITNESSES-WITHOUT-JOINT-WISH` | Die Zeugenteilnahme war nicht von beiden Beteiligten gewünscht. | Der Standesbeamte hat beide einzeln befragt und nach beider Ja die rechtmäßige Eheverbindung ausgesprochen. | 1 | 0 |
+
 ## Ehefähigkeitszeugnis und Befreiung (§ 1309 BGB)
 
 [Quellenzuordnung](../sources/packages/marriage-eligibility-certificates.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageEligibilityCertificates.lean)
@@ -21815,6 +21895,37 @@ Lean prüfte 3180 Beweisterme und 11962 Regelbezeichner. Der Bericht bestätigt 
 | `T389-open-overlap` | Die Aufrechnungslage und der Zugang sind belegt. Zur Höhe der Gegenforderung gibt es widersprüchliche Unterlagen. | Die beiden Forderungen sind gegenseitig und ihre Leistungen gleichartig. · Der Aufrechnende kann die Gegenleistung abgesehen von Einreden fordern und seine Hauptleistung bewirken. · Für diese beiden Forderungen kann der berechtigte Teil aufrechnen. · Die Aufrechnungserklärung ist dem anderen Teil im geprüften Umfang wirksam vermittelt und bedingungs- und zeitbestimmungsfrei. | 3 | 1 |
 | `T389-earlier-date-for-another-pair` | Der aufgefundene Altbeleg betrifft eine andere Hauptforderung. | Die beiden Forderungen sind gegenseitig und ihre Leistungen gleichartig. · Der Aufrechnende kann die Gegenleistung abgesehen von Einreden fordern und seine Hauptleistung bewirken. · Für diese beiden Forderungen kann der berechtigte Teil aufrechnen. · Die Aufrechnungserklärung ist dem anderen Teil im geprüften Umfang wirksam vermittelt und bedingungs- und zeitbestimmungsfrei. | 3 | 1 |
 | `T389-first-position-stated-after-notice` | Der geprüfte zeitliche Befund setzt das erste Gegenüberstehen erst nach Zugang der Erklärung an. | Die beiden Forderungen sind gegenseitig und ihre Leistungen gleichartig. · Der Aufrechnende kann die Gegenleistung abgesehen von Einreden fordern und seine Hauptleistung bewirken. · Für diese beiden Forderungen kann der berechtigte Teil aufrechnen. · Die Aufrechnungserklärung ist dem anderen Teil im geprüften Umfang wirksam vermittelt und bedingungs- und zeitbestimmungsfrei. | 4 | 0 |
+
+## Gutgläubiger Erwerb eines nicht eingetragenen Seeschiffs oder eines Anteils (§ 932a BGB)
+
+[Quellenzuordnung](../sources/packages/ship-good-faith.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ShipGoodFaithAcquisition.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 932a | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die rechtlich ausreichende Übergabe oder Mitbesitzeinräumung, die Eintragungslage und der Zusammenhang mit genau dieser dinglichen Einigung werden fallbezogen belegt.
+- Das Auslegungsprofil wendet die Gutglaubensdefinition des § 932 Abs. 2 und das Abhandenkommen nach § 935 auf den Erwerb nach § 932a an. Als Ausnahme kommen bei einem Schiff die qualifizierten Versteigerungswege in Betracht. Mit der Schiffseigenschaft unvereinbare Instrumentbefunde werden als streitig ausgewiesen. Ein möglicherweise anderer Erwerbstatbestand bei später erlangter Berechtigung des Veräußerers braucht einen eigenen Befund.
+- Das Erlöschen eines Rechts Dritter am konkret bezeichneten Gegenstand bleibt eine getrennte Frage nach § 936. Die Besitzverschaffung, die den Eigentumserwerb vollendet, wird bei der Bewertung des Rechts desselben Gegenstands weiterverwendet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 929a (Abs. 1–2. Nicht eingetragenes Seeschiff, Einigung und Urkundenanspruch.), § 932 (Abs. 2. Kenntnis und grobe Fahrlässigkeit zum maßgeblichen Erwerbszeitpunkt.), § 935 (Abs. 1–2. Abhandenkommen und Zuschlagsausnahmen.), § 936 (Abs. 1 Satz 3 und Abs. 2. Besitzerwerb und guter Glaube in Ansehung der Belastung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ship-good-faith-full-ship-delivery` | Bei der dinglichen Einigung fehlt das Eigentum der Veräußerin. Die spätere Übergabe des bezeichneten Schiffs trägt den gutgläubigen Erwerb. | Kapitänin Jansen erwirbt Eigentum gutgläubig bei fehlendem Eigentum des Veräußerers am 2026-09-28 (Tagessekunde 200). · Reederei Ringel kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Kapitänin Jansen kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. | 3 | 0 |
+| `ship-good-faith-no-delivery` | Der Veräußerer überlässt das bezeichnete Schiff bisher nicht. Allein die Einigung trägt diesen Erwerbsweg nicht. | — | 6 | 0 |
+| `ship-good-faith-buyer-knows-at-handover` | Die Erwerberin erfährt erst bei der Übergabe, dass die Veräußerin nicht Eigentümerin ist. | Der geprüfte gutgläubige Erwerbsweg scheitert an Kenntnis oder grober Fahrlässigkeit. | 6 | 0 |
+| `ship-good-faith-gross-negligence-open` | Der Befund zur groben Fahrlässigkeit bei Übergabe steht aus. | — | 3 | 3 |
+| `ship-good-faith-stolen-ship` | Das Schiff wurde dem Eigentümer gestohlen. Die Fallakte belegt keine einschlägige Ausnahme. | Abhandenkommen beim Eigentümer sperrt den geprüften gutgläubigen Erwerbsweg. | 6 | 0 |
+| `ship-good-faith-instrument-conflict` | Die Akte bezeichnet das gestohlene Schiff widersprüchlich auch als Inhaberpapier. Das trägt keine Ausnahme für diesen Erwerbsweg. | — | 6 | 0 |
+| `ship-good-faith-public-auction` | Eine rechtlich qualifizierte öffentliche Versteigerung eröffnet den geprüften Erwerb trotz belegten Abhandenkommens. | Kapitänin Jansen erwirbt Eigentum gutgläubig bei fehlendem Eigentum des Veräußerers am 2026-09-28 (Tagessekunde 200). · Reederei Ringel kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Kapitänin Jansen kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. | 3 | 0 |
+| `ship-good-faith-share-with-co-possession` | Für den bezeichneten Viertelanteil wird der Erwerberin Mitbesitz am Schiff eingeräumt. | Kapitänin Jansen erwirbt Eigentum gutgläubig bei fehlendem Eigentum des Veräußerers am 2026-09-28 (Tagessekunde 200). · Reederei Ringel kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Kapitänin Jansen kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. | 3 | 0 |
+| `ship-good-faith-wrong-possession-kind` | Vorgang und Anteil beziehen sich auf dieselben Personen. Eine Übergabe ohne den für diesen Anteil erforderlichen Mitbesitz genügt nicht. | — | 6 | 0 |
+| `ship-good-faith-extinction-uses-title-completing-possession` | Für das Pfandrecht sind Besitz und Kenntnis beim Rechtsübergang maßgeblich. Eine spätere Kenntnis zum anderen Besitzakt ändert diesen Befund nicht. | Kapitänin Jansen erwirbt Eigentum gutgläubig bei fehlendem Eigentum des Veräußerers am 2026-09-28 (Tagessekunde 200). · Reederei Ringel kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Kapitänin Jansen kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Das bezeichnete Recht Pfandrecht P10 erlischt. | 8 | 0 |
 
 ## Grundschuld, Rentenschuld, Order- und Inhaberpapiere als Pfand §§ 1291–1293 BGB
 
