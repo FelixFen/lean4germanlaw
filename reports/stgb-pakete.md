@@ -2,16 +2,48 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-11 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 19 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 11 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 11 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+15 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 30 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 15 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 15 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 24 Beweisterme und 29 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 28 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 34 Beweisterme und 39 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 40 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 18 der 19 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 29 der 30 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 11 | 129 |
+| 1 · Allgemeiner Teil | 140 | 15 | 125 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
+
+## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/attempt-and-withdrawal.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/AttemptAndWithdrawal.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 12 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 22 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 23 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 24 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Einteilung nach § 12 wird aus dem Mindestmaß der Freiheitsstrafe im Regelstrafrahmen und einer etwaigen Geldstrafenalternative berechnet. Sonderstrafrahmen für besonders schwere oder minder schwere Fälle und Milderungen des Allgemeinen Teils bleiben nach § 12 Abs. 3 außer Betracht.
+- Tatentschluss, unmittelbares Ansetzen, grober Unverstand, Abschluss des Versuchs (unbeendet oder beendet) und Freiwilligkeit sind festgestellte Wertungen. Der fehlgeschlagene Versuch und der Rücktritt vom vorbereitenden Verhalten sind nicht eigens modelliert.
+- Ob das Gesetz die Versuchsstrafbarkeit eines Vergehens bestimmt, wird je Tatbestand festgestellt. Die Bemessung einer gemilderten Strafe und das Absehen von Strafe bleiben dem Gericht vorbehalten.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-12-robbery` | Raub ist im Regelstrafrahmen mit Freiheitsstrafe nicht unter einem Jahr bedroht; der minder schwere Fall bleibt außer Betracht. | Die Tat ist ein Verbrechen | 1 | 0 |
+| `stgb-12-theft` | Diebstahl ist mit Freiheitsstrafe oder Geldstrafe bedroht. | Die Tat ist ein Vergehen | 1 | 0 |
+| `stgb-23-theft-attempt` | Der Täter greift bereits in die fremde Jackentasche, wird aber gestört. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 1 | 0 |
+| `stgb-23-trespass-attempt` | Versuchter Hausfriedensbruch; das Gesetz bestimmt die Versuchsstrafbarkeit nicht. | — | 3 | 0 |
+| `stgb-22-preparation` | Der Täter beschafft nur Werkzeug und setzt noch nicht unmittelbar an. | — | 3 | 0 |
+| `stgb-23-3-voodoo` | Die Täterin will durch einen Zauberspruch töten. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Das Gericht kann von Strafe absehen oder sie nach § 49 Abs. 2 mildern | 0 | 0 |
+| `stgb-24-abandoned` | Der Täter lässt von der Tasche ab, obwohl er ungestört weitermachen könnte. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
+| `stgb-24-not-voluntary` | Der Täter gibt nur auf, weil eine Polizeistreife naht. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 2 | 0 |
+| `stgb-24-rescue` | Nach dem tödlich gemeinten Stich ruft die Täterin aus eigenem Antrieb den Notarzt; das Opfer überlebt. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
+| `stgb-24-voluntariness-open` | Warum der Täter aufgehört hat, ist nicht festgestellt. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 1 | 1 |
+| `stgb-24-2-accomplice-leaves` | Ein Mittäter beim Raub geht einfach nach Hause, die anderen machen weiter. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 2 | 0 |
+| `stgb-24-2-accomplice-prevents` | Der Mittäter warnt die Polizei, die den Raub verhindert. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
