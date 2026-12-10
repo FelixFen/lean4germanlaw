@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-26 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 59 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 26 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 26 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+32 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 74 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 32 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 32 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 50 Beweisterme und 57 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 67 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 60 Beweisterme und 70 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 78 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 55 der 59 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 64 der 74 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 26 | 114 |
+| 1 · Allgemeiner Teil | 140 | 32 | 108 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -187,3 +187,36 @@ Für 55 der 59 modellierten Paketaussagen enthalten die ausdrücklich zugeordnet
 | `stgb-35-self-caused` | Die Täterin hat die Gefahr selbst verursacht und hätte sie hinnehmen müssen. | Die Strafe kann nach § 49 Abs. 1 gemildert werden | 1 | 0 |
 | `stgb-35-2-unavoidable-mistake` | Die Täterin nimmt eine Rettungslage unvermeidbar irrig an. | Der Täter wird wegen unvermeidbaren Irrtums über entschuldigende Umstände nicht bestraft | 1 | 0 |
 | `stgb-35-2-avoidable-mistake` | Die Täterin hätte bei gebotener Prüfung erkannt, dass keine Gefahr bestand. | Der Täter wird bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern | 1 | 0 |
+
+## Gesetzlichkeit, zeitliche und örtliche Geltung nach §§ 1–4, 8, 9 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/time-and-place.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/TimeAndPlace.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2 | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 3 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 4 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 8 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 9 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Fassungen einer Strafvorschrift werden mit Inkrafttreten und einem festgestellten Rang der Strafdrohung erfasst; welche Fassung milder ist, ist eine Wertung im Einzelfall und geht als Rang ein. Rang 0 bedeutet, dass die Tat nicht mehr mit Strafe bedroht ist.
+- § 1 wird gegen die beim Beginn der Handlung geltende Fassung geprüft. Ob eine Vorschrift ein Zeitgesetz ist und ob ein Gesetz nach § 2 Abs. 4 Satz 2 etwas anderes bestimmt, ist festgestellt.
+- Die Örtlichkeit nach §§ 3, 4 und 9 beruht auf festgestellten Handlungs- und Erfolgsorten. Die Auslandstaten nach §§ 5–7 sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-2-milder-later` | Nach der Tat wird die Strafdrohung erst verschärft und vor dem Urteil gemildert. | Die Tat kann bestraft werden · Strafe, Nebenfolgen und Einziehung richten sich nach der Fassung F2026 · Über Maßregeln wird nach der Fassung F2026 entschieden | 0 | 0 |
+| `stgb-2-harsher-later` | Die Strafdrohung wird nach der Tat verschärft. | Die Tat kann bestraft werden · Strafe, Nebenfolgen und Einziehung richten sich nach der Fassung F2020 · Über Maßregeln wird nach der Fassung F2025 entschieden | 0 | 0 |
+| `stgb-2-2-continuing` | Die Tat dauert über eine Verschärfung hinaus an. | Die Tat kann bestraft werden · Strafe, Nebenfolgen und Einziehung richten sich nach der Fassung F2025 · Über Maßregeln wird nach der Fassung F2025 entschieden | 0 | 0 |
+| `stgb-2-3-repealed` | Die Strafvorschrift wird vor dem Urteil aufgehoben. | Strafe, Nebenfolgen und Einziehung richten sich nach der Fassung Aufhebung2026 · Über Maßregeln wird nach der Fassung Aufhebung2026 entschieden | 1 | 0 |
+| `stgb-1-retroactive` | Die Handlung lag vor dem Inkrafttreten der Strafvorschrift. | — | 3 | 0 |
+| `stgb-2-4-temporary` | Verstoß gegen ein befristetes Gesetz, das vor dem Urteil ausläuft. | Die Tat kann bestraft werden · Strafe, Nebenfolgen und Einziehung richten sich nach der Fassung Zeitgesetz2025 · Über Maßregeln wird nach der Fassung Auslaufen2025 entschieden | 0 | 0 |
+| `stgb-2-4-exception` | Das Auslaufgesetz bestimmt, dass Altfälle nicht mehr verfolgt werden. | Strafe, Nebenfolgen und Einziehung richten sich nach der Fassung Auslaufen2025 · Über Maßregeln wird nach der Fassung Auslaufen2025 entschieden | 1 | 0 |
+| `stgb-9-1-result-in-germany` | Ein Schuss über die Grenze trifft im Inland. | Das deutsche Strafrecht gilt für die Tat | 0 | 0 |
+| `stgb-4-flag` | Die Tat geschieht im Ausland an Bord eines Schiffs unter deutscher Flagge. | Das deutsche Strafrecht gilt für die Tat | 0 | 0 |
+| `stgb-3-foreign` | Handlung und Erfolg liegen vollständig im Ausland. | — | 1 | 0 |
+| `stgb-9-2-domestic-helper` | Ein Gehilfe unterstützt von Köln aus eine Auslandstat, die am Tatort straflos ist. | Das deutsche Strafrecht gilt für die Teilnahme | 0 | 0 |
