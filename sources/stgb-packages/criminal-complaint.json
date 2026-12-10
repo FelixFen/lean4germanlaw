@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "id": "criminal-complaint",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.CriminalComplaint",
+  "limits": [
+    "Das Fristende wird aus dem Kenntnistag über die BGB-Fristen (§ 187 Abs. 1, § 188 Abs. 2) berechnet und bei Sonnabend, Sonntag oder einem am Ort anerkannten allgemeinen Feiertag auf den nächsten Werktag verschoben. Fehlt die Feiertagslage für einen Kandidatentag, bleibt das Ergebnis offen.",
+    "Übergang des Antragsrechts beim Tod (§ 77 Abs. 2, § 77b Abs. 4, § 77d Abs. 2), Vertretung (§ 77 Abs. 3, § 77b Abs. 2 Satz 2), Dienstvorgesetzte (§ 77a), wechselseitige Taten (§ 77c), Ruhen bei Sühneversuch (§ 77b Abs. 5) und Ermächtigung oder Strafverlangen (§ 77e) sind nicht modelliert.",
+    "Ob die Tat nur auf Antrag verfolgbar ist und ob ein besonderes öffentliches Interesse den Antrag ersetzt, regelt der jeweilige Tatbestand und ist nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "77",
+      "xmlDocumentId": "BJNR001270871BJNE018604320",
+      "sha256": "fbd5a3e27fb6da2d00b3c07972b60bfb446f805a247c553935c82e86592c8402",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.77.1.injured-person-may-file",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Tat nur auf Antrag verfolgbar, so kann, soweit das Gesetz nichts anderes bestimmt, der Verletzte den Antrag stellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.effective",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.prosecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.only_the_injured_may_file",
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.timely_complaint_allows_prosecution_late_complaint_does_not"
+          ],
+          "caseIds": [
+            "stgb-77b-timely",
+            "stgb-77-not-injured"
+          ],
+          "premises": [
+            "Die Verletzteneigenschaft ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.77.4.each-entitled-person-independently",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere antragsberechtigt, so kann jeder den Antrag selbständig stellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.prosecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.each_entitled_person_has_a_separate_period"
+          ],
+          "caseIds": [
+            "stgb-77b-3-second-victim",
+            "stgb-77b-late"
+          ],
+          "premises": [
+            "Alle Antragsberechtigten sind erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "77b",
+      "xmlDocumentId": "BJNR001270871BJNE018805308",
+      "sha256": "3d271ada0f8f8c7db1c63672e71f30241929e83610350da1e31d993d597a0d85",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.77b.1.1.three-month-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Tat, die nur auf Antrag verfolgbar ist, wird nicht verfolgt, wenn der Antragsberechtigte es unterläßt, den Antrag bis zum Ablauf einer Frist von drei Monaten zu stellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.deadline",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.timely",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.effective",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.prosecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.three_months_end_on_the_same_calendar_day",
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.timely_complaint_allows_prosecution_late_complaint_does_not"
+          ],
+          "caseIds": [
+            "stgb-77b-timely",
+            "stgb-77b-late"
+          ],
+          "premises": [
+            "Eingang des Antrags ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.77b.1.2.weekend-or-holiday-extends-to-next-working-day",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fällt das Ende der Frist auf einen Sonntag, einen allgemeinen Feiertag oder einen Sonnabend, so endet die Frist mit Ablauf des nächsten Werktags.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.deadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.weekend_and_easter_holidays_extend_the_period",
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.unknown_holiday_leaves_the_period_open"
+          ],
+          "caseIds": [
+            "stgb-77b-easter",
+            "stgb-77b-holiday-open"
+          ],
+          "premises": [
+            "Die Feiertage am Ort sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.77b.2.1.period-starts-after-day-of-knowledge",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt mit Ablauf des Tages, an dem der Berechtigte von der Tat und der Person des Täters Kenntnis erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.deadline",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.deadlineFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.three_months_end_on_the_same_calendar_day"
+          ],
+          "caseIds": [
+            "stgb-77b-timely",
+            "stgb-77b-late"
+          ],
+          "premises": [
+            "Kenntnis von Tat und Täter ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.77b.3.separate-periods",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere antragsberechtigt oder mehrere an der Tat beteiligt, so läuft die Frist für und gegen jeden gesondert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.deadlineFor",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.prosecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.each_entitled_person_has_a_separate_period"
+          ],
+          "caseIds": [
+            "stgb-77b-3-second-victim",
+            "stgb-77b-late"
+          ],
+          "premises": [
+            "Kenntnis je Berechtigtem ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "77d",
+      "xmlDocumentId": "BJNR001270871BJNE019003320",
+      "sha256": "4722b4d5144ed1ecc568d9347159f32017202552e26bfd684e6ae6c9fbf6715e",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.77d.1.1.complaint-may-be-withdrawn",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Antrag kann zurückgenommen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.withdrawalEffective",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.effective",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.prosecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.withdrawal_until_final_judgment_is_final"
+          ],
+          "caseIds": [
+            "stgb-77d-withdrawn",
+            "stgb-77b-timely"
+          ],
+          "premises": [
+            "Die Rücknahmeerklärung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.77d.1.2.withdrawal-until-final-judgment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zurücknahme kann bis zum rechtskräftigen Abschluß des Strafverfahrens erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.withdrawalEffective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.withdrawal_until_final_judgment_is_final"
+          ],
+          "caseIds": [
+            "stgb-77d-after-judgment",
+            "stgb-77d-withdrawn"
+          ],
+          "premises": [
+            "Der Zeitpunkt der Rechtskraft ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.77d.1.3.withdrawn-complaint-cannot-be-refiled",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ein zurückgenommener Antrag kann nicht nochmals gestellt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.effective",
+            "GermanLegalLean.StGB.CriminalComplaint.Proceedings.prosecutable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.CriminalComplaint.Examples.withdrawal_until_final_judgment_is_final"
+          ],
+          "caseIds": [
+            "stgb-77d-withdrawn",
+            "stgb-77b-timely"
+          ],
+          "premises": [
+            "Der erneute Antrag ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.Deadlines"
+  ]
+}

@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-39 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 95 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+42 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 104 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 74 Beweisterme und 90 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 97 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 81 Beweisterme und 96 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 105 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 74 der 95 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 82 der 104 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 39 | 101 |
+| 1 · Allgemeiner Teil | 140 | 42 | 98 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -44,6 +44,33 @@ Für 74 der 95 modellierten Paketaussagen enthalten die ausdrücklich zugeordnet
 | `stgb-24-voluntariness-open` | Warum der Täter aufgehört hat, ist nicht festgestellt. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 1 | 1 |
 | `stgb-24-2-accomplice-leaves` | Ein Mittäter beim Raub geht einfach nach Hause, die anderen machen weiter. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 2 | 0 |
 | `stgb-24-2-accomplice-prevents` | Der Mittäter warnt die Polizei, die den Raub verhindert. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
+
+## Strafantrag, Antragsfrist und Rücknahme nach §§ 77, 77b, 77d StGB
+
+[Quellenzuordnung](../sources/stgb-packages/criminal-complaint.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/CriminalComplaint.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 77 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 77b | 4 | 3 | 0 | 0 | Teilinventar |
+| § 77d | 3 | 3 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Das Fristende wird aus dem Kenntnistag über die BGB-Fristen (§ 187 Abs. 1, § 188 Abs. 2) berechnet und bei Sonnabend, Sonntag oder einem am Ort anerkannten allgemeinen Feiertag auf den nächsten Werktag verschoben. Fehlt die Feiertagslage für einen Kandidatentag, bleibt das Ergebnis offen.
+- Übergang des Antragsrechts beim Tod (§ 77 Abs. 2, § 77b Abs. 4, § 77d Abs. 2), Vertretung (§ 77 Abs. 3, § 77b Abs. 2 Satz 2), Dienstvorgesetzte (§ 77a), wechselseitige Taten (§ 77c), Ruhen bei Sühneversuch (§ 77b Abs. 5) und Ermächtigung oder Strafverlangen (§ 77e) sind nicht modelliert.
+- Ob die Tat nur auf Antrag verfolgbar ist und ob ein besonderes öffentliches Interesse den Antrag ersetzt, regelt der jeweilige Tatbestand und ist nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-77b-timely` | Kenntnis am 10. März 2026, Antrag am 10. Juni 2026. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
+| `stgb-77b-late` | Der Antrag geht einen Tag nach Fristende ein. | — | 1 | 0 |
+| `stgb-77b-easter` | Kenntnis am 3. Januar; das Fristende fällt auf Karfreitag, die Frist endet am Dienstag nach Ostern. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
+| `stgb-77b-3-second-victim` | Die erste Verletzte ist zu spät, der zweite Verletzte stellt rechtzeitig Antrag. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
+| `stgb-77d-withdrawn` | Die Verletzte nimmt den Antrag zurück und stellt ihn später erneut. | — | 1 | 0 |
+| `stgb-77d-after-judgment` | Die Rücknahme wird erst nach rechtskräftigem Abschluss erklärt. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
+| `stgb-77-not-injured` | Ein Unbeteiligter stellt den Antrag. | — | 1 | 0 |
+| `stgb-77b-holiday-open` | Die Feiertagslage am Fristende ist nicht festgestellt. | — | 0 | 1 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 
