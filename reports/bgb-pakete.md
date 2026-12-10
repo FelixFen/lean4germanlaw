@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2000 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8257 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1983 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1968 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2002 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8267 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 18. Für 1985 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1969 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5319 Beweisterme und 15460 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 16860 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5327 Beweisterme und 15477 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 16879 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5819 der 8257 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5825 der 8267 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 641 | 248 |
+| 2 · Recht der Schuldverhältnisse | 889 | 642 | 247 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 333 | 144 |
-| 5 · Erbrecht | 436 | 344 | 92 |
+| 5 · Erbrecht | 436 | 345 | 91 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -13007,6 +13007,43 @@ Für 5819 der 8257 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `fba-burden-last-day` | Einmalige Last wird vor dem rechtlich abgegrenzten Ende der Verpflichtung zu entrichten. | Die bezeichnete Person trägt die andere Last wegen der Zahlungspflicht im Bezugszeitraum. | 1 | 0 |
 | `fba-burden-after` | Einmalige Last ist erstmals an der exklusiven Endmarke zu entrichten. | — | 2 | 0 |
 | `fba-burden-special` | Eine einschlägige abweichende Regelung ist belegt. | — | 2 | 0 |
+
+## Geförderte Heizungsmodernisierung nach § 559e BGB
+
+[Quellenzuordnung](../sources/packages/funded-heating-rent-increase.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FundedHeatingRentIncreaseCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 559e | 9 | 5 | 0 | 2 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der geförderte Weg und der Rückgriff auf § 559 bei nachgewiesen ausgebliebener Förderung sind getrennte Befunde. Die Berechnung verwendet die belegte Aufteilung der Wohnungskosten und Drittmittel.
+- Für im Sinne des § 43 GModG abgegrenzte Kosten fällt die Pauschale weg. Ihre rechtlich umlagefähige Höhe bleibt eine eigene Fallprämisse.
+- Der rechnerische Jahres- und Monatsbetrag setzt voraus, dass § 559f nicht einschlägig ist oder die zugeordnete Wärmepumpenprüfung denselben vollen Kostenbetrag ergibt. Für halbierte Aufwendungen ist der Ausgangsbetrag im § 559f-Paket prüfbar. Die Kombination mit den weiteren Abzügen bleibt offen.
+- Die Kappung verwendet die belegte Wohnfläche und eine vollständige Erhöhungshistorie für dieselbe Miete. Härte und Kostenverteilung werden separat geprüft. Der Verweis auf §§ 559b bis 559d ersetzt die Prüfung von Erklärung, Zugang, Fälligkeit, Verfahren und Verhalten nicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- GModG § 43 (§ 43 GModG). [Archiv](../sources/originals/gmodg-gii-xml-20260928-220007/geg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/geg/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2026 I Nr. 226, Art. 6 Nr. 2, Neufassung des § 559e Abs. 2 BGB, Art. 9 Abs. 1, Inkrafttreten der BGB-Änderung. Art. 6 Nr. 2 und 3 gelten nach Art. 9 Abs. 1 seit dem 29. Juli 2026. Die rechtliche Anwendbarkeit auf ein bestimmtes Vorhaben ist gesondert festzustellen. [Archiv](../sources/originals/bgbl-2026-i-226/bgbl-2026-226.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2026/226/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `funded-heating-ordinary-example` | Die förderfähige Modernisierung hat nachgewiesene Drittmittel. Der Monatsbetrag von 25 Euro hält die Heizungsgrenze ein. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · Jahresbetrag nach Abzug der Drittmittel: 112000 Cent · Der geltend gemachte Monatsbetrag wahrt die berechneten Höchstgrenzen · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 3 | 0 |
+| `funded-heating-no-funding` | Die Anlage ist grundsätzlich förderfähig. Die vollständige Akte belegt ausgebliebene Förderung. | Bei ausbleibender Förderung kommt der Weg nach § 559 in Betracht | 8 | 0 |
+| `funded-heating-unknown-funding` | Die Förderfähigkeit ist belegt. Ob Förderung erfolgt ist, bleibt offen. | — | 2 | 7 |
+| `funded-heating-ineligible` | Die Maßnahme erfüllt die Voraussetzungen der Zuschussförderung nachweislich nicht. | — | 9 | 0 |
+| `funded-heating-mixed-costs` | Ein einzeln zugeordneter Anteil der Aufwendungen betrifft § 43 GModG. Sein rechtlich umlagefähiger Betrag ist festgestellt. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · Jahresbetrag nach Abzug der Drittmittel: 113000 Cent · Der geltend gemachte Monatsbetrag wahrt die berechneten Höchstgrenzen · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Für diesen Kostenanteil entfällt die 15-Prozent-Pauschale · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 2 | 0 |
+| `funded-heating-combined-caps` | Die Heizungsgrenze und wegen der zusätzlichen Erhöhungsberechtigung auch die allgemeine Grenze sind anzuwenden. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · Jahresbetrag nach Abzug der Drittmittel: 112000 Cent · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Rest bei gleichzeitig einschlägigen allgemeinen und besonderen Grenzen: 1000 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 3 | 0 |
+| `funded-heating-excess-by-one-cent` | Der verlangte Monatsbetrag überschreitet die besondere Kappungsgrenze um einen Cent. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · Jahresbetrag nach Abzug der Drittmittel: 112000 Cent · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 4 | 0 |
+| `funded-heating-pump-costs-open` | Die Anrechenbarkeit der vollen Kosten nach § 559f ist noch offen. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 3 | 2 |
+| `funded-heating-pump-full-costs` | Die Wärmepumpe ist diesem Erhöhungsweg und diesen Kosten zugeordnet. Das nach 1996 errichtete Gebäude ist vom Nachweis ausgenommen. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · Jahresbetrag nach Abzug der Drittmittel: 112000 Cent · Der geltend gemachte Monatsbetrag wahrt die berechneten Höchstgrenzen · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 3 | 0 |
+| `funded-heating-pump-half-costs` | Die vollständige Akte belegt weder einen ausreichenden Nachweis noch eine Gebäudeausnahme. Die Paketberechnung mit halbiertem Ansatz bleibt offen. | Geförderter Erhöhungsweg nach § 559e Abs. 1 Satz 1 · 15 Prozent pauschaler Erhaltungsabzug für den betroffenen Kostenanteil · Rest der besonderen Heizungsgrenze im Monat: 2500 Cent · Kostenverteilung und wirtschaftliche Härte sind geprüft. §§ 559b bis 559d sind entsprechend heranzuziehen. | 3 | 2 |
+| `funded-heating-protection` | Die konkret belegte Abrede umgeht die Heizungs-Kappungsgrenze zum Nachteil des Mieters. | Die zum Nachteil des Mieters von § 559e abweichende Vereinbarung ist unwirksam | 0 | 0 |
 
 ## Schenkung, Annahme und Form nach §§ 516–518 BGB
 
@@ -29764,6 +29801,30 @@ Für 5819 der 8257 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TES-SUB-LEGACY` | Der Vermächtnisnehmer ist ausdrücklich mit dem Untervermächtnis beschwert. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. · Die bezeichnete Aufgabe fällt in den besonderen Amtsauftrag zur Ausführung der Beschwer dieses Vermächtnisnehmers. | 0 | 0 |
 | `TES-HEIR-BURDEN` | Der Beschwerte ist im Prüfzeitpunkt nur als Erbe belegt. | — | 2 | 0 |
 | `TES-UNLINKED-TASK` | Die Tätigkeit ist zugewiesen, betrifft aber die Beschwer einer anderen Person. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. | 1 | 0 |
+
+## Unbeschränkbare Testierfreiheit nach § 2302 BGB
+
+[Quellenzuordnung](../sources/packages/testamentary-freedom.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryFreedom.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2302 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Prüfung betrifft die vertragliche Verpflichtung zur Errichtung, Nichterrichtung, Aufhebung oder Nichtaufhebung einer konkret bezeichneten Verfügung von Todes wegen.
+- Die rechtliche Einordnung als Verpflichtung, unmittelbare Verfügung oder unverbindliche Erklärung ist ein ausdrücklich bezeichneter Fallbefund. Die Wirksamkeit einer Verfügung oder weiterer Bestimmungen einer Vereinbarung wird gesondert beurteilt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `testamentary-freedom-make` | Die Vertragspartei verpflichtet sich, ein bestimmtes Testament zu errichten. | Nichtigkeit der Vereinbarung über die Errichtung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-refrain-making` | Die Vertragspartei verpflichtet sich, die bezeichnete Verfügung nicht zu errichten. | Nichtigkeit der Vereinbarung über die Unterlassen der Errichtung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-revoke` | Die Vertragspartei verpflichtet sich, ihr Testament aufzuheben. | Nichtigkeit der Vereinbarung über die Aufhebung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-refrain-revoking` | Die Vertragspartei verpflichtet sich, ihr Testament nicht aufzuheben. | Nichtigkeit der Vereinbarung über die Unterlassen der Aufhebung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-direct-disposition` | Die Erklärung ist die unmittelbare Verfügung selbst. | — | 1 | 0 |
+| `testamentary-freedom-wish` | Die Parteien haben nur einen unverbindlichen Wunsch festgehalten. | — | 1 | 0 |
+| `testamentary-freedom-unknown` | Die rechtliche Einordnung des Wortlauts als Verpflichtung ist offen. | — | 0 | 1 |
+| `testamentary-freedom-future-agreement` | Die konkrete Vereinbarung wird erst nach dem Prüfungsstichtag geschlossen. | — | 1 | 0 |
 
 ## BGB §§ 2087–2094 – Erbeinsetzung, Erbteile und Anwachsung
 
