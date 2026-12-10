@@ -2,7 +2,9 @@
 
 GermanLegalLean verbindet jeden der 2.484 Paragraphen mit Quellentext in der gespeicherten BGB-Fassung mit mindestens einer ausführbaren Lean-Regel. Der Paketbericht zeigt, welche Aussagen im Einzelnen modelliert, fallbezogen vorausgesetzt oder offen sind. Die Geschäftsfähigkeitsdemo zu §§ 104–113 BGB einschließlich § 105a zeigt gestützte und verdrängte Rechtsfolgen, bedingte Ergebnisse, widersprüchliche Eingaben und Konfliktzeugen. [Aktueller Arbeitsstand](STATUS.md) · [Aussagen und Fälle](reports/bgb-pakete.md)
 
-**[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)**
+**[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)** · **[Rechtskartographie Deutschland (GiI-Gesamtbestand & BGB-Abdeckung)](docs/rechtskartographie.md)**
+
+![Rechtskartographie Deutschland](docs/rechtskartographie.svg)
 
 ## Ausführen
 
