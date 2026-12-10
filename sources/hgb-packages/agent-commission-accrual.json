@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-commission-accrual",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.AgentCommissionAccrualCases",
+  "limits": [
+    "Jede Prüfung gilt für eine wirtschaftlich abgrenzbare Tranche desselben provisionsfähigen Geschäfts. Deren Entgelt, Provisionsanteil, Ausführung und endgültiger Ausfall werden festgestellt. Verschiedene Tranchen dürfen sich nicht überschneiden.",
+    "Welche Umstände endgültige Nichtleistung, fehlendes Vertretenmüssen, eine angemessene Vorschusshöhe oder eine wirksame abweichende Abrede begründen, ist im Einzelfall zu ermitteln.",
+    "Monatsende und frühere Vorschussfälligkeit sind Kalendertage. Die Bestimmung des Abrechnungszeitraums nach § 87c und eine anwendbare Verschiebung nach § 193 BGB werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "87a",
+      "xmlDocumentId": "BJNR002190897BJNE010001309",
+      "sha256": "dc53477c0c8c34a4a63f0657ec65027b4b3849719aa735bdd31e048ca76f9ad5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.87a.1.1.principal-performance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sobald und soweit der Unternehmer das Geschäft ausgeführt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.principalTrigger"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.principal_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-performed",
+            "hgb-agent-commission-accrual-outstanding",
+            "hgb-agent-commission-accrual-deferred",
+            "hgb-agent-commission-accrual-execution-open"
+          ],
+          "premises": [
+            "Die Ausführung dieser Geschäftstranche durch den Unternehmer löst nach der gesetzlichen Grundregel Provision aus"
+          ]
+        },
+        {
+          "id": "hgb.87a.1.2.advance-under-alternate-arrangement",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "mit der Ausführung des Geschäfts durch den Unternehmer Anspruch auf einen angemessenen Vorschuß",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.advanceEntitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.advance_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-deferred",
+            "hgb-agent-commission-accrual-before-deadline",
+            "hgb-agent-commission-accrual-performed",
+            "hgb-agent-commission-accrual-alternative-open"
+          ],
+          "premises": [
+            "Bei abweichender Entstehungsabrede entsteht durch Unternehmerleistung ein angemessener Vorschussanspruch"
+          ]
+        },
+        {
+          "id": "hgb.87a.1.2.latest-advance-date",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der spätestens am letzten Tag des folgenden Monats fällig ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.advanceMatured"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.advanceDue_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-deferred",
+            "hgb-agent-commission-accrual-later-date",
+            "hgb-agent-commission-accrual-earlier",
+            "hgb-agent-commission-accrual-before-deadline",
+            "hgb-agent-commission-accrual-performed",
+            "hgb-agent-commission-accrual-alternative-open"
+          ],
+          "premises": [
+            "Der Vorschuss wird spätestens am letzten Tag des Folgemonats fällig"
+          ]
+        },
+        {
+          "id": "hgb.87a.1.3.mandatory-customer-performance-trigger",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "sobald und soweit der Dritte das Geschäft ausgeführt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.customerTrigger"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.customer_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-customer",
+            "hgb-agent-commission-accrual-deferred",
+            "hgb-agent-commission-accrual-agreed",
+            "hgb-agent-commission-accrual-customer-open"
+          ],
+          "premises": [
+            "Die Leistung des Dritten begründet den Provisionsanspruch unabhängig von der Entstehungsabrede"
+          ]
+        },
+        {
+          "id": "hgb.87a.2.1.established-third-party-nonperformance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Steht fest, daß der Dritte nicht leistet, so entfällt der Anspruch auf Provision",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.customerLoss"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.loss_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-lost",
+            "hgb-agent-commission-accrual-unpaid",
+            "hgb-agent-commission-accrual-received",
+            "hgb-agent-commission-accrual-caused-nonpayment",
+            "hgb-agent-commission-accrual-failure-open"
+          ],
+          "premises": [
+            "Feststehender eigenständiger Kundenausfall lässt den Anspruch im betroffenen Umfang entfallen"
+          ]
+        },
+        {
+          "id": "hgb.87a.2.1.return-payments-received",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bereits empfangene Beträge sind zurückzugewähren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.repayment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.repayment_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-lost",
+            "hgb-agent-commission-accrual-unpaid",
+            "hgb-agent-commission-accrual-received",
+            "hgb-agent-commission-accrual-repayment-open"
+          ],
+          "premises": [
+            "Für die ausgefallene Tranche empfangene Provision ist zurückzugewähren"
+          ]
+        },
+        {
+          "id": "hgb.87a.3.1.nonexecution-or-deviation-by-principal",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ganz oder teilweise nicht oder nicht so ausführt, wie es abgeschlossen worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.principalFailure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.failed_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-failed",
+            "hgb-agent-commission-accrual-different",
+            "hgb-agent-commission-accrual-excused",
+            "hgb-agent-commission-accrual-performed",
+            "hgb-agent-commission-accrual-outstanding",
+            "hgb-agent-commission-accrual-deviation-open"
+          ],
+          "premises": [
+            "Feststehende ganze, teilweise oder abweichende Ausführung löst den Ausgangstatbestand des Absatzes 3 aus"
+          ]
+        },
+        {
+          "id": "hgb.87a.3.2.unattributable-nonexecution",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn und soweit diese auf Umständen beruht, die vom Unternehmer nicht zu vertreten sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.excusedLoss"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.excused_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-excused",
+            "hgb-agent-commission-accrual-failed",
+            "hgb-agent-commission-accrual-different",
+            "hgb-agent-commission-accrual-attribution-open"
+          ],
+          "premises": [
+            "Der nicht zu vertretende Teil der Nichtausführung führt zum Wegfall"
+          ]
+        },
+        {
+          "id": "hgb.87a.4.1.settlement-month-end",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "am letzten Tag des Monats fällig, in dem nach § 87c Abs. 1 über den Anspruch abzurechnen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.commissionMatured"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.due_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-performed",
+            "hgb-agent-commission-accrual-customer",
+            "hgb-agent-commission-accrual-not-yet-due",
+            "hgb-agent-commission-accrual-lost",
+            "hgb-agent-commission-accrual-month-open"
+          ],
+          "premises": [
+            "Die verdiente Provision ist mit Erreichen des letzten Tages des Abrechnungsmonats fällig"
+          ]
+        },
+        {
+          "id": "hgb.87a.5.1.ineffectiveness-of-adverse-terms",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von Absatz 2 erster Halbsatz, Absätzen 3 und 4 abweichende, für den Handelsvertreter nachteilige Vereinbarungen sind unwirksam",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Review.adverseClauseVoid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccrual.Examples.mandatory_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accrual-harmful-loss",
+            "hgb-agent-commission-accrual-harmful-failure",
+            "hgb-agent-commission-accrual-harmful-delay",
+            "hgb-agent-commission-accrual-repayment-clause",
+            "hgb-agent-commission-accrual-harmless",
+            "hgb-agent-commission-accrual-harm-open"
+          ],
+          "premises": [
+            "Die nachteilige Abweichung betrifft einen der in Absatz 5 bezeichneten Regelungsgegenstände"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Maßgeblich ist die Geltung der genannten Vorschriften für das geprüfte Handelsvertreterverhältnis.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "87",
+          "xmlDocumentId": "BJNR002190897BJNE009901309",
+          "sha256": "6bb27e50e9c57f007056bebb7695f52f8cbd0d36cf4134aa05bf1b0828f4a996",
+          "pinpoint": "§ 87 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.87a.1.1.principal-performance",
+            "hgb.87a.1.2.advance-under-alternate-arrangement",
+            "hgb.87a.1.2.latest-advance-date",
+            "hgb.87a.1.3.mandatory-customer-performance-trigger",
+            "hgb.87a.2.1.established-third-party-nonperformance",
+            "hgb.87a.2.1.return-payments-received",
+            "hgb.87a.3.1.nonexecution-or-deviation-by-principal",
+            "hgb.87a.3.2.unattributable-nonexecution",
+            "hgb.87a.4.1.settlement-month-end",
+            "hgb.87a.5.1.ineffectiveness-of-adverse-terms"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Der Handelsvertreter hat Anspruch auf Provision"
+            }
+          ]
+        },
+        {
+          "paragraph": "87c",
+          "xmlDocumentId": "BJNR002190897BJNE010200300",
+          "sha256": "5437b849ef61894a92b62414375b2ba13879fb7a74706518c26ac65515dcb935",
+          "pinpoint": "§ 87c Abs. 1 HGB",
+          "usedBy": [
+            "hgb.87a.4.1.settlement-month-end"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Die Abrechnung hat unverzüglich, spätestens bis zum Ende des nächsten Monats, zu erfolgen"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

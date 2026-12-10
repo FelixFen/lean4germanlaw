@@ -29,12 +29,12 @@ def caseJson (input : PackageCase) : String :=
 def packageJson (package : Package) : String :=
   obj [("id", str package.id), ("title", str package.title), ("cases", arrayOf caseJson package.cases)]
 
-def json (packages : List Package) : String :=
-  obj [("schemaVersion", num 1), ("normSet", str pinnedNormSet),
+def json (packages : List Package) (normSet : String := pinnedNormSet) : String :=
+  obj [("schemaVersion", num 1), ("normSet", str normSet),
     ("profile", str Profile.baseline.id), ("packages", arrayOf packageJson packages)]
 
-def summary (packages : List Package) : String :=
-  String.intercalate "\n" <| s!"Normenstand {pinnedNormSet}" :: packages.map fun package =>
+def summary (packages : List Package) (normSet : String := pinnedNormSet) : String :=
+  String.intercalate "\n" <| s!"Normenstand {normSet}" :: packages.map fun package =>
     s!"{package.id} · {package.title} · {package.cases.length} Fälle"
 
 end GermanLegalLean.PackageReport

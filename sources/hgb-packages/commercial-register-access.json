@@ -1,0 +1,624 @@
+{
+  "schemaVersion": 1,
+  "id": "commercial-register-access",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CommercialRegisterAccessCases",
+  "limits": [
+    "Aussagen zum Registerzugang beziehen sich auf das Registerblatt und die einsehbaren Dokumente. Zulässige Inhalte eines konkreten Registerordners richten sich auch nach HRV und § 12 HGB.",
+    "Die Zulässigkeit des einzelnen Abrufs wird anhand der zugehörigen Registerblätter geprüft. Eine gebündelte Anfrage für mehrere Unterlagen desselben Rechtsträgers ist ein Einzelabruf im Sinne des dokumentierten Auslegungsmaßstabs.",
+    "Die Zehnjahresgrenze knüpft an den Antragszeitpunkt an. Wenn Vorwärts- und Rückvergleich am Schalttagsrand auseinanderfallen, verlangt die Prüfung einen gesonderten Rechtsbefund zur Einordnung der Grenzsekunde.",
+    "Die Modellierung prüft Zuständigkeit, Vorlage und Übermittlungsweg. Formangaben der HRV, Antragsregistrierung nach § 13 Abs. 4 URV, Vorgaben für Vertrauensdienste nach der Verordnung (EU) Nr. 910/2014 und registerdatenschutzrechtliche Ansprüche sind gesondert anzuwenden.",
+    "Die zuständige Stelle des anderen Landes sowie die Existenz und Rechtswirkung landesrechtlicher Verordnungen oder der einzelnen Vereinbarungen müssen für den konkreten Vorgang festgestellt werden."
+  ],
+  "sections": [
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR002190897BJNE001307360",
+      "sha256": "03bf724d959a51dd350c5a25c073e1ea90a21ef4961a2de6675aabe523616943",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.9.1.1.information-purpose-individual-retrieval",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "jedem zu Informationszwecken durch einzelne Abrufe gestattet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Material.publicInspection",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Retrieval.allowed",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Material.belongsToRegister"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.single_retrieval_covers_qualified_material_for_information"
+          ],
+          "caseIds": [
+            "hgb-register-access-entry",
+            "hgb-register-access-document",
+            "hgb-register-access-same-sheet-bundle",
+            "hgb-register-access-restricted-document",
+            "hgb-register-access-bulk",
+            "hgb-register-access-purpose-open"
+          ],
+          "premises": [
+            "BT-Drs. 19/30523, S. 100 und § 52 HRV. Ein einzelner Abruf kann mehrere Unterlagen desselben Registerblatts umfassen."
+          ]
+        },
+        {
+          "id": "hgb.9.1.2.state-system-and-administration",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "für die Abwicklung des elektronischen Abrufverfahrens zuständig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.StateSystem.originalCompetence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.state_competences_and_agreements_preserve_the_designated_recipient"
+          ],
+          "caseIds": [
+            "hgb-register-access-assigned-state",
+            "hgb-register-access-foreign-state"
+          ],
+          "premises": [
+            "Für die konkret geprüfte Abwicklungsaufgabe ist das zuständige Land ermittelt."
+          ]
+        },
+        {
+          "id": "hgb.9.1.3.state-ordinance-for-competence",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Landesregierung kann die Zuständigkeit durch Rechtsverordnung abweichend regeln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.StateOrdinance.authorised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.state_competences_and_agreements_preserve_the_designated_recipient"
+          ],
+          "caseIds": [
+            "hgb-register-access-government-ordinance",
+            "hgb-register-access-delegated-ordinance",
+            "hgb-register-access-late-delegation"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.1.3.ordinance-delegation",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "diese Ermächtigung durch Rechtsverordnung auf die Landesjustizverwaltung übertragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Delegation.authorises",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.StateOrdinance.authorised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.state_competences_and_agreements_preserve_the_designated_recipient"
+          ],
+          "caseIds": [
+            "hgb-register-access-delegated-ordinance",
+            "hgb-register-access-late-delegation"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.1.4.joint-state-system",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "ein länderübergreifendes, zentrales elektronisches Informations- und Kommunikationssystem bestimmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.JointSystem.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.state_competences_and_agreements_preserve_the_designated_recipient"
+          ],
+          "caseIds": [
+            "hgb-register-access-central-system",
+            "hgb-register-access-same-state-twice"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.1.5.processing-by-agreement",
+          "absatz": "1",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "eine Übertragung der Abwicklungsaufgaben auf das Unternehmensregister vereinbaren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.ProcessingAgreement.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.state_competences_and_agreements_preserve_the_designated_recipient"
+          ],
+          "caseIds": [
+            "hgb-register-access-other-state-processing",
+            "hgb-register-access-same-state-processing",
+            "hgb-register-access-company-register-processing"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.2.1.age-of-paper-file",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "weniger als zehn Jahre vor dem Zeitpunkt der Antragstellung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.CourtRequest.paperTransmission",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.withinTenYears",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Medium.paperStatus"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.paper_transmission_and_transcript_have_distinct_age_rules"
+          ],
+          "caseIds": [
+            "hgb-register-access-just-under-ten",
+            "hgb-register-access-exactly-ten",
+            "hgb-register-access-already-digital",
+            "hgb-register-access-filing-date-open",
+            "hgb-register-access-leap-boundary-open"
+          ],
+          "premises": [
+            "Einreichungs- und Antragszeitpunkt betreffen dasselbe Schriftstück. Ein abweichender Schaltjahresrand verlangt einen ergänzenden rechtlichen Befund."
+          ]
+        },
+        {
+          "id": "hgb.9.3.1.court-certifies-conformity",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf Antrag durch das Gericht beglaubigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Certification.courtCertification"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.certification_and_waiver_have_separate_consequences"
+          ],
+          "caseIds": [
+            "hgb-register-access-certified-match",
+            "hgb-register-access-wrong-content"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.3.2.authentication-by-trust-service",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Authentifizierung durch einen Vertrauensdienst nach der Verordnung (EU) Nr. 910/2014",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Certification.authenticated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.certification_and_waiver_have_separate_consequences"
+          ],
+          "caseIds": [
+            "hgb-register-access-certified-match",
+            "hgb-register-access-missing-trust-service",
+            "hgb-register-access-trust-service-open"
+          ],
+          "premises": [
+            "Einschlägige Authentifizierung durch einen Vertrauensdienst gemäß der anwendbaren eIDAS-Verordnung ist für die übermittelten Daten zu prüfen."
+          ]
+        },
+        {
+          "id": "hgb.9.4.1.register-print",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von den Eintragungen und den eingereichten Dokumenten kann ein Ausdruck verlangt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.CourtRequest.print"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.certification_and_waiver_have_separate_consequences"
+          ],
+          "caseIds": [
+            "hgb-register-access-official-print",
+            "hgb-register-access-restricted-copy",
+            "hgb-register-access-already-digital",
+            "hgb-register-access-exactly-ten"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.4.2.paper-transcript",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "nur in Papierform vorliegen, kann eine Abschrift gefordert werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.CourtRequest.transcript",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Medium.paperStatus"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.paper_transmission_and_transcript_have_distinct_age_rules"
+          ],
+          "caseIds": [
+            "hgb-register-access-exactly-ten",
+            "hgb-register-access-already-digital"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.4.3.official-form-unless-waived",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "als amtlicher Ausdruck zu fertigen, wenn nicht auf die Beglaubigung verzichtet wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.CourtRequest.officialForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.certification_and_waiver_have_separate_consequences"
+          ],
+          "caseIds": [
+            "hgb-register-access-official-print",
+            "hgb-register-access-just-under-ten",
+            "hgb-register-access-print-waived"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.5.1.negative-register-certificate",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "weitere Eintragungen nicht vorhanden sind oder dass eine bestimmte Eintragung nicht erfolgt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.NegativeCertificate.required"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.certificates_of_absence_require_matching_and_complete_register_results"
+          ],
+          "caseIds": [
+            "hgb-register-access-no-further-entry",
+            "hgb-register-access-no-specific-entry",
+            "hgb-register-access-entry-was-found",
+            "hgb-register-access-incomplete-search"
+          ],
+          "premises": [
+            "Der geprüfte Registerbestand ist auf die verlangte Bescheinigung desselben Gegenstands oder derselben Eintragung bezogen."
+          ]
+        },
+        {
+          "id": "hgb.9.6.1.company-register-inspection",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Einsichtnahme in das Unternehmensregister gilt Absatz 1 Satz 1 entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.companyInspection",
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Retrieval.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.company_register_access_distinguishes_public_relay_and_deposit_requests"
+          ],
+          "caseIds": [
+            "hgb-register-access-company-public-access",
+            "hgb-register-access-company-deposit-not-public"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.6.2.forwarding-to-register-court",
+          "absatz": "6",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "auch über das Unternehmensregister an das Gericht vermittelt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.CourtRelay.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.company_register_access_distinguishes_public_relay_and_deposit_requests"
+          ],
+          "caseIds": [
+            "hgb-register-access-court-relay",
+            "hgb-register-access-wrong-court-relay"
+          ],
+          "premises": []
+        },
+        {
+          "id": "hgb.9.6.3.permanent-deposit-copy",
+          "absatz": "6",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "nur auf Antrag durch Übermittlung einer Kopie",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.DepositRequest.accessByCopy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterAccess.Examples.company_register_access_distinguishes_public_relay_and_deposit_requests"
+          ],
+          "caseIds": [
+            "hgb-register-access-copy-of-deposit",
+            "hgb-register-access-no-deposit-request",
+            "hgb-register-access-deposit-without-copy"
+          ],
+          "premises": [
+            "Für betroffene Rechnungslegungsunterlagen und Unternehmensberichte ist Art. 88 Abs. 2 EGHGB zu beachten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hdlregvfg-gii-xml-20260506180030",
+      "statute": "HRV",
+      "path": "sources/originals/hdlregvfg-gii-xml-20260506180030/hdlregvfg.zip",
+      "url": "https://www.gesetze-im-internet.de/hdlregvfg/xml.zip",
+      "retrievedAt": "2026-12-10T09:37:47+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "784dcfb0eecafe9032f9bcddb4b8643111fbf74b39c409b9e8619c60f5d917a1",
+      "xmlSha256": "95cf1569a4506df61aa7fe32c3f4bda0946ff4b589281fa6b7b14fdb32b130aa",
+      "xmlMember": "BJNR705150937.xml",
+      "documentId": "BJNR705150937",
+      "providerBuildDate": "20260506180030",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 36 G v. 8.12.2025 I Nr. 319"
+      ],
+      "temporalApplicability": "Prüfung der einschlägigen HRV-Fassung zu Dokumentgegenstand, Registerblatt, Ausgabeart und zuständiger Stelle.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "9",
+          "xmlDocumentId": "BJNR705150937BJNE001610125",
+          "sha256": "d69ad277a649ff18de664fcfc65105bdecb068195696df34381fa76c6dbcf735",
+          "pinpoint": "§ 9 Abs. 1 Satz 1 und 2 und Abs. 2 HRV",
+          "usedBy": [
+            "hgb.9.1.1.information-purpose-individual-retrieval",
+            "hgb.9.2.1.age-of-paper-file"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "der unbeschränkten Einsicht unterliegenden Dokumente"
+            }
+          ]
+        },
+        {
+          "paragraph": "10",
+          "xmlDocumentId": "BJNR705150937BJNE001702125",
+          "sha256": "da93e43e7fc48a22750e4be0117973721aae4cbc31ed6677064af223e6060cc7",
+          "pinpoint": "§ 10 Abs. 2 HRV",
+          "usedBy": [
+            "hgb.9.1.1.information-purpose-individual-retrieval"
+          ]
+        },
+        {
+          "paragraph": "29",
+          "xmlDocumentId": "BJNR705150937BJNE003608125",
+          "sha256": "ba47c090102dfe57ada51461e0efb5ad9a42dfd6330c8f206b050dafd0df8662",
+          "pinpoint": "§ 29 Abs. 1 Nr. 1 und 2 HRV",
+          "usedBy": [
+            "hgb.9.3.1.court-certifies-conformity",
+            "hgb.9.3.2.authentication-by-trust-service",
+            "hgb.9.4.1.register-print",
+            "hgb.9.5.1.negative-register-certificate"
+          ]
+        },
+        {
+          "paragraph": "30",
+          "xmlDocumentId": "BJNR705150937BJNE003703310",
+          "sha256": "b8777b2d4ff519a375b7595bbeee6b76596aec28d1980da8211404f182415063",
+          "pinpoint": "§ 30 Abs. 4 HRV",
+          "usedBy": [
+            "hgb.9.4.3.official-form-unless-waived",
+            "hgb.9.4.2.paper-transcript"
+          ]
+        },
+        {
+          "paragraph": "30a",
+          "xmlDocumentId": "BJNR705150937BJNE009602125",
+          "sha256": "caa342b58e7f3e573d4e6cfddbccead936c57966e9277624c1d08c417c43d034",
+          "pinpoint": "§ 30a Abs. 1 bis 5 HRV",
+          "usedBy": [
+            "hgb.9.4.1.register-print",
+            "hgb.9.4.3.official-form-unless-waived",
+            "hgb.9.3.1.court-certifies-conformity",
+            "hgb.9.3.2.authentication-by-trust-service"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "Ausdrucke aus dem Registerordner"
+            }
+          ]
+        },
+        {
+          "paragraph": "31",
+          "xmlDocumentId": "BJNR705150937BJNE003801310",
+          "sha256": "125b07f2b59b70d513575ee4e16292f99b0b434c7fbe39eee2e5eff924e560a9",
+          "pinpoint": "§ 31 HRV",
+          "usedBy": [
+            "hgb.9.5.1.negative-register-certificate"
+          ]
+        },
+        {
+          "paragraph": "52",
+          "xmlDocumentId": "BJNR705150937BJNE006803125",
+          "sha256": "8af6bfecfee2e6a0ea8370ea134c72bfc0e82374c6f959f685e152f85e616eb9",
+          "pinpoint": "§ 52 Satz 2 und 3 HRV",
+          "usedBy": [
+            "hgb.9.1.1.information-purpose-individual-retrieval"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "jeweils nur einzeln für jedes Registerblatt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Der Normenstand ist für denselben Vorgang zu prüfen. Für § 9c Abs. 1 bis 5 gilt Art. 88 Abs. 1 EGHGB.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "8b",
+          "xmlDocumentId": "BJNR002190897BJNE099017360",
+          "sha256": "4df3f1b2040d6f34559732dccb3b3e64531cdfdf5cb16d172f543e1cbc2ac86f",
+          "pinpoint": "§ 8b Abs. 2 HGB",
+          "usedBy": [
+            "hgb.9.6.1.company-register-inspection",
+            "hgb.9.6.3.permanent-deposit-copy"
+          ]
+        },
+        {
+          "paragraph": "12",
+          "xmlDocumentId": "BJNR002190897BJNE001604360",
+          "sha256": "9e79e522ea2b622219709458c6277a434ec42ae4197c7e71efe80e15233b7d4b",
+          "pinpoint": "§ 12 Abs. 1 Satz 5 HGB",
+          "usedBy": [
+            "hgb.9.1.1.information-purpose-individual-retrieval"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "urv-gii-xml-20241010214011",
+      "statute": "URV",
+      "path": "sources/originals/urv-gii-xml-20241010214011/urv.zip",
+      "url": "https://www.gesetze-im-internet.de/urv/xml.zip",
+      "retrievedAt": "2026-12-10T09:34:04+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "9e028efd07adf4554f827c758c913a34da1c5e6e1dadc95eec2332718ce972de",
+      "xmlSha256": "c89a9e4b18d222af142fc7d4ca77d3e1f48085c61d9e4dd72cd819caf5825028",
+      "xmlMember": "BJNR021700007.xml",
+      "documentId": "BJNR021700007",
+      "providerBuildDate": "20241010214011",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 1 V v. 8.10.2024 I Nr. 303"
+      ],
+      "temporalApplicability": "§ 18 URV bestimmt den Geschäftsjahresübergang für die dort genannten Vorschriften in der Fassung vom 1. August 2022.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR021700007BJNE001403360",
+          "sha256": "5b21147f49861fa558685120f634a87cfd398a56085fceba59102c0b3a87ba00",
+          "pinpoint": "§ 13 Abs. 1 bis 4 URV",
+          "usedBy": [
+            "hgb.9.6.1.company-register-inspection",
+            "hgb.9.6.3.permanent-deposit-copy"
+          ],
+          "passages": [
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "nur nach vorheriger Registrierung möglich"
+            }
+          ]
+        },
+        {
+          "paragraph": "18",
+          "xmlDocumentId": "BJNR021700007BJNE001901360",
+          "sha256": "033d8969cf89e0d8c4daf120c559279194fd401c982558271f31ef9a7eeeebfe",
+          "pinpoint": "§ 18 URV",
+          "usedBy": [
+            "hgb.9.6.3.permanent-deposit-copy"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgbeg-gii-xml-20261109215504",
+      "statute": "EGHGB",
+      "path": "sources/originals/hgbeg-gii-xml-20261109215504/hgbeg.zip",
+      "url": "https://www.gesetze-im-internet.de/hgbeg/xml.zip",
+      "retrievedAt": "2026-12-10T09:34:04+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "dd00f69b7b003a63435330b3592c53a89dcee846de7522058ffa97fa4bd90cdd",
+      "xmlSha256": "8e16969ff0a3dbd5cc18a67265805dd5afdc9a7919569ef69eb03ed78e365ee9",
+      "xmlMember": "BJNR004370897.xml",
+      "documentId": "BJNR004370897",
+      "providerBuildDate": "20261109215504",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 8 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Die Übergangsvorschriften beziehen sich auf die jeweils genannte Fassung und den konkret bezeichneten Vorgang oder Berichtszeitraum.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "provision": "Art 88",
+          "xmlDocumentId": "BJNR004370897BJNE008100360",
+          "sha256": "9c883859a2fe5f60d7e26f64abc1982bc6c74b1847f5ce9f2d54a39d87b6f2c9",
+          "pinpoint": "Art. 88 Abs. 2 EGHGB",
+          "usedBy": [
+            "hgb.9.6.3.permanent-deposit-copy"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "§ 9 Absatz 6 Satz 3"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-30523",
+      "type": "legislative-material",
+      "title": "BT-Drs. 19/30523, Beschlussempfehlung und Bericht zum DiRUG",
+      "issuedAt": "2021-06-09",
+      "retrievedAt": "2026-12-10T09:43:28+00:00",
+      "url": "https://dserver.bundestag.de/btd/19/305/1930523.pdf",
+      "path": "sources/originals/bt-drs-19-30523/1930523.pdf",
+      "sha256": "a9b25e7b9d646606f360d725fe9b0fec4ad34c35cdf11f7b29955750046edb23",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "100",
+          "context": "Einzelner Abruf umfasst ein Registerblatt mit den einsehbaren Unterlagen desselben Rechtsträgers.",
+          "usedBy": [
+            "hgb.9.1.1.information-purpose-individual-retrieval"
+          ]
+        }
+      ]
+    }
+  ]
+}

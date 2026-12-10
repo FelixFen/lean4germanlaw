@@ -1,0 +1,19 @@
+import GermanLegalLean.Statutes.HGB.CommercialTransactionPresumptionsCases
+
+namespace GermanLegalLean.HGB.Verification
+
+open CommercialTransactionPresumptions.Examples
+
+set_option maxHeartbeats 600000
+
+theorem section_three_hundred_forty_four_consumer_scope_is_independent :
+    doubted.presumptionForLegalTransaction.established ∧ consumer.presumptionForLegalTransaction.established false := by decide
+
+theorem section_three_hundred_forty_four_private_debt_can_be_shown_in_document_or_known :
+    withDebt.presumptionForDebtInstrument.established ∧ privateDebt.presumptionForDebtInstrument.established false ∧
+    knownPrivateDebt.presumptionForDebtInstrument.established false := by decide
+
+#print axioms section_three_hundred_forty_four_consumer_scope_is_independent
+#print axioms section_three_hundred_forty_four_private_debt_can_be_shown_in_document_or_known
+
+end GermanLegalLean.HGB.Verification

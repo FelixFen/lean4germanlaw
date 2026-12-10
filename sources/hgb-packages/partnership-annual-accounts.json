@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-annual-accounts",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.PartnershipAnnualAccountsCases",
+  "limits": [
+    "Die Falllogik erfasst die gesellschaftsrechtliche Aufstellungspflicht und das Jahresergebnis als belegten Eingabewert. Bewertung, Bilanzansatz, Geschäftsjahresabgrenzung und Fristen des Bilanzrechts werden eigenständig geprüft.",
+    "Die gesetzlichen Gewichte werden auf einen vollständig bestimmten Gesellschafterbestand angewandt. Scheitert die Feststellung vorrangiger Vereinbarungen an der Beweislage, bleibt die Quote offen.",
+    "Die Ergebniszuteilung verwendet exakte Brüche in Cent-Einheiten. Buchungstechnik, Rundung, Abrechnung bei einem unterjährigen Gesellschafterwechsel und abweichende Ergebnisverwendung sind gesondert zu beurteilen."
+  ],
+  "sections": [
+    {
+      "paragraph": "120",
+      "xmlDocumentId": "BJNR002190897BJNE014901360",
+      "sha256": "f7afc96e886f9078f0623edfc57a86ee7c1ac81345b198f0fa632966dff4940e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.120.1.1.managers-prepare-annual-accounts",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gegenüber der Gesellschaft zur Aufstellung des Jahresabschlusses",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Accounts.inScope",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Accounts.preparationOwedBy",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Accounts.complete"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Examples.managers_owe_preparation_to_company_and_both_components_are_required"
+          ],
+          "caseIds": [
+            "hgb-partnership-annual-accounts-agreed-participation",
+            "hgb-partnership-annual-accounts-second-partner",
+            "hgb-partnership-annual-accounts-contribution-ratio",
+            "hgb-partnership-annual-accounts-equal-parts",
+            "hgb-partnership-annual-accounts-fractional-cent",
+            "hgb-partnership-annual-accounts-partial-agreement",
+            "hgb-partnership-annual-accounts-zero-ratio",
+            "hgb-partnership-annual-accounts-zero-share",
+            "hgb-partnership-annual-accounts-ratio-open",
+            "hgb-partnership-annual-accounts-contribution-open",
+            "hgb-partnership-annual-accounts-different-contractual-rule",
+            "hgb-partnership-annual-accounts-profit-loss-missing",
+            "hgb-partnership-annual-accounts-balance-sheet-missing",
+            "hgb-partnership-annual-accounts-accounts-not-prepared",
+            "hgb-partnership-annual-accounts-unresolved-net-amount",
+            "hgb-partnership-annual-accounts-unappointed-partner",
+            "hgb-partnership-annual-accounts-another-fiscal-year",
+            "hgb-partnership-annual-accounts-not-yet-closed",
+            "hgb-partnership-annual-accounts-loss",
+            "hgb-partnership-annual-accounts-balanced-result"
+          ],
+          "premises": [
+            "Die gesellschaftsrechtliche Aufstellungspflicht gegenüber der Gesellschaft trifft die geschäftsführungsbefugten Gesellschafter und erfasst Bilanz sowie Gewinn- und Verlustrechnung."
+          ]
+        },
+        {
+          "id": "hgb.120.1.2.determine-each-partners-share",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "den Anteil am Gewinn oder Verlust zu ermitteln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Distribution.select",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Distribution.weights",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Accounts.determinesShares",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Accounts.shareCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Examples.ratios_use_agreement_then_agreed_contributions_then_equal_parts"
+          ],
+          "caseIds": [
+            "hgb-partnership-annual-accounts-agreed-participation",
+            "hgb-partnership-annual-accounts-second-partner",
+            "hgb-partnership-annual-accounts-contribution-ratio",
+            "hgb-partnership-annual-accounts-equal-parts",
+            "hgb-partnership-annual-accounts-fractional-cent",
+            "hgb-partnership-annual-accounts-partial-agreement",
+            "hgb-partnership-annual-accounts-zero-ratio",
+            "hgb-partnership-annual-accounts-zero-share",
+            "hgb-partnership-annual-accounts-ratio-open",
+            "hgb-partnership-annual-accounts-contribution-open",
+            "hgb-partnership-annual-accounts-different-contractual-rule",
+            "hgb-partnership-annual-accounts-profit-loss-missing",
+            "hgb-partnership-annual-accounts-balance-sheet-missing",
+            "hgb-partnership-annual-accounts-accounts-not-prepared",
+            "hgb-partnership-annual-accounts-unresolved-net-amount",
+            "hgb-partnership-annual-accounts-unappointed-partner",
+            "hgb-partnership-annual-accounts-another-fiscal-year",
+            "hgb-partnership-annual-accounts-not-yet-closed",
+            "hgb-partnership-annual-accounts-loss",
+            "hgb-partnership-annual-accounts-balanced-result"
+          ],
+          "premises": [
+            "Die Beteiligungsquote geht dem Verhältnis der vereinbarten Beitragswerte vor. Bei Fehlen beider Grundlagen erfolgt die Verteilung nach Köpfen."
+          ]
+        },
+        {
+          "id": "hgb.120.2.1.credit-profit-to-capital-share",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der einem Gesellschafter zukommende Gewinn wird dem Kapitalanteil des Gesellschafters zugeschrieben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.CapitalAccount.resultDelta",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.CapitalAccount.afterAllocation",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.CapitalAccount.adjustsInDirection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Examples.capital_adjustment_is_exact_and_signed"
+          ],
+          "caseIds": [
+            "hgb-partnership-annual-accounts-agreed-participation",
+            "hgb-partnership-annual-accounts-second-partner",
+            "hgb-partnership-annual-accounts-contribution-ratio",
+            "hgb-partnership-annual-accounts-equal-parts",
+            "hgb-partnership-annual-accounts-fractional-cent",
+            "hgb-partnership-annual-accounts-partial-agreement",
+            "hgb-partnership-annual-accounts-zero-ratio",
+            "hgb-partnership-annual-accounts-zero-share",
+            "hgb-partnership-annual-accounts-ratio-open",
+            "hgb-partnership-annual-accounts-contribution-open",
+            "hgb-partnership-annual-accounts-different-contractual-rule",
+            "hgb-partnership-annual-accounts-profit-loss-missing",
+            "hgb-partnership-annual-accounts-balance-sheet-missing",
+            "hgb-partnership-annual-accounts-accounts-not-prepared",
+            "hgb-partnership-annual-accounts-unresolved-net-amount",
+            "hgb-partnership-annual-accounts-unappointed-partner",
+            "hgb-partnership-annual-accounts-another-fiscal-year",
+            "hgb-partnership-annual-accounts-not-yet-closed",
+            "hgb-partnership-annual-accounts-loss",
+            "hgb-partnership-annual-accounts-balanced-result"
+          ],
+          "premises": [
+            "Der einem Gesellschafter zugewiesene positive Ergebnisanteil erhöht seinen Kapitalanteil."
+          ]
+        },
+        {
+          "id": "hgb.120.2.1.debit-loss-from-capital-share",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der auf einen Gesellschafter entfallende Verlust wird davon abgeschrieben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.CapitalAccount.resultDelta",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.CapitalAccount.afterAllocation",
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.CapitalAccount.adjustsInDirection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipAnnualAccounts.Examples.capital_adjustment_is_exact_and_signed"
+          ],
+          "caseIds": [
+            "hgb-partnership-annual-accounts-agreed-participation",
+            "hgb-partnership-annual-accounts-second-partner",
+            "hgb-partnership-annual-accounts-contribution-ratio",
+            "hgb-partnership-annual-accounts-equal-parts",
+            "hgb-partnership-annual-accounts-fractional-cent",
+            "hgb-partnership-annual-accounts-partial-agreement",
+            "hgb-partnership-annual-accounts-zero-ratio",
+            "hgb-partnership-annual-accounts-zero-share",
+            "hgb-partnership-annual-accounts-ratio-open",
+            "hgb-partnership-annual-accounts-contribution-open",
+            "hgb-partnership-annual-accounts-different-contractual-rule",
+            "hgb-partnership-annual-accounts-profit-loss-missing",
+            "hgb-partnership-annual-accounts-balance-sheet-missing",
+            "hgb-partnership-annual-accounts-accounts-not-prepared",
+            "hgb-partnership-annual-accounts-unresolved-net-amount",
+            "hgb-partnership-annual-accounts-unappointed-partner",
+            "hgb-partnership-annual-accounts-another-fiscal-year",
+            "hgb-partnership-annual-accounts-not-yet-closed",
+            "hgb-partnership-annual-accounts-loss",
+            "hgb-partnership-annual-accounts-balanced-result"
+          ],
+          "premises": [
+            "Der auf den Gesellschafter entfallende negative Ergebnisanteil mindert seinen Kapitalanteil."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die Anschlussnormen betreffen die Geschäftsführungsbefugnis, den handelsrechtlichen Abschluss und die anschließende Feststellung.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "116",
+          "xmlDocumentId": "BJNR002190897BJNE014501360",
+          "sha256": "70a741b057995bf6edfc1ab67ea9701da3a5e9fbd38648bb28855b1e77159800",
+          "pinpoint": "§ 116 Abs. 1 HGB, Geschäftsführungsberechtigung",
+          "usedBy": [
+            "hgb.120.1.1.managers-prepare-annual-accounts"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "alle Gesellschafter berechtigt und verpflichtet"
+            }
+          ]
+        },
+        {
+          "paragraph": "121",
+          "xmlDocumentId": "BJNR002190897BJNE015001360",
+          "sha256": "432dbefa779506f01b7f52ac4b05826fddf56ef4eb1277ae3cd4a50881250336",
+          "pinpoint": "§ 121 HGB, gesonderter Feststellungsbeschluss",
+          "usedBy": [
+            "hgb.120.1.1.managers-prepare-annual-accounts"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "entscheiden die Gesellschafter durch Beschluss"
+            }
+          ]
+        },
+        {
+          "paragraph": "242",
+          "xmlDocumentId": "BJNR002190897BJNE003701140",
+          "sha256": "aa4b8a41eec5f398df69a7884e3cc5d5ce1ab002215732e62e96f021408de431",
+          "pinpoint": "§ 242 Abs. 3 HGB, Inhalt des Jahresabschlusses",
+          "usedBy": [
+            "hgb.120.1.1.managers-prepare-annual-accounts"
+          ],
+          "passages": [
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "Die Bilanz und die Gewinn- und Verlustrechnung bilden den Jahresabschluß"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Die Anschlussregel bestimmt die Rangfolge für die Gewinn- und Verlustquoten.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "709",
+          "xmlDocumentId": "BJNR001950896BJNE073703360",
+          "sha256": "6ef62948d768c4fd9e6724e3fd306029f8fbed325103941ba89cf6b2e9525c32",
+          "pinpoint": "§ 709 Abs. 3 Satz 1 BGB, vereinbarte Beteiligungsverhältnisse",
+          "usedBy": [
+            "hgb.120.1.2.determine-each-partners-share",
+            "hgb.120.2.1.credit-profit-to-capital-share",
+            "hgb.120.2.1.debit-loss-from-capital-share"
+          ],
+          "passages": [
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "vorrangig nach den vereinbarten Beteiligungsverhältnissen"
+            },
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "nach dem Verhältnis der vereinbarten Werte der Beiträge"
+            },
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "einen gleichen Anteil am Gewinn und Verlust"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "title": "BT-Drs. 19/27635, Entwurf des Gesetzes zur Modernisierung des Personengesellschaftsrechts",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "issuedAt": "2021-03-17",
+      "retrievedAt": "2026-12-10T14:11:37.003192+00:00",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "238–239",
+          "context": "Begründung zur Aufstellungspflicht der Geschäftsführungsbefugten, Rangfolge der Ergebnisquoten und Änderung des Kapitalanteils.",
+          "usedBy": [
+            "hgb.120.1.1.managers-prepare-annual-accounts",
+            "hgb.120.1.2.determine-each-partners-share",
+            "hgb.120.2.1.credit-profit-to-capital-share",
+            "hgb.120.2.1.debit-loss-from-capital-share"
+          ]
+        }
+      ]
+    }
+  ]
+}

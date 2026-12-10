@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "id": "employee-compensation-basis",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.EmployeeCompensationBasisCases",
+  "limits": [
+    "Feste Vertragsbezüge sind bereits in einen vergleichbaren Monatswert umgerechnet. Die zeitliche Zuordnung von Provisionen, Sachbezügen und der Anteil einer angebrochenen Periode werden als bewertete Eingaben übernommen.",
+    "Der Monatsendtermin bildet die gesetzliche Regel ab. Verzug und eine etwaige Verschiebung des Leistungstags nach allgemeinen Regeln werden nicht beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "74b",
+      "xmlDocumentId": "BJNR002190897BJNE008100300",
+      "sha256": "11e8fcd8037dadcb3d285e103f10d85d05126f87c7368abbc72b7dc6f4a0fb38",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.74b.1.1.month-end",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "am Schlusse jedes Monats zu zahlen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Review.monthEndReached"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Examples.each_month_ends_on_its_own_calendar_day"
+          ],
+          "caseIds": [
+            "hgb-employee-compensation-basis-leap-month-end",
+            "hgb-employee-compensation-basis-older-earnings",
+            "hgb-employee-compensation-basis-before-month-end",
+            "hgb-employee-compensation-basis-no-entitlement",
+            "hgb-employee-compensation-basis-overstated-average",
+            "hgb-employee-compensation-basis-recent-variation",
+            "hgb-employee-compensation-basis-wrong-divisor",
+            "hgb-employee-compensation-basis-expenses-added",
+            "hgb-employee-compensation-basis-history-open"
+          ],
+          "premises": [
+            "Der Entschädigungsanspruch besteht für den bezeichneten Monat."
+          ]
+        },
+        {
+          "id": "hgb.74b.2.1.variable-benefits-three-years",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nach dem Durchschnitt der letzten drei Jahre in Ansatz zu bringen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Review.threeYearAverage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Examples.only_the_latest_thirty_six_months_count"
+          ],
+          "caseIds": [
+            "hgb-employee-compensation-basis-leap-month-end",
+            "hgb-employee-compensation-basis-older-earnings",
+            "hgb-employee-compensation-basis-before-month-end",
+            "hgb-employee-compensation-basis-no-entitlement",
+            "hgb-employee-compensation-basis-overstated-average",
+            "hgb-employee-compensation-basis-recent-variation",
+            "hgb-employee-compensation-basis-wrong-divisor",
+            "hgb-employee-compensation-basis-expenses-added",
+            "hgb-employee-compensation-basis-history-open"
+          ],
+          "premises": [
+            "Erfasst sind Provisionen und sonstige wechselnde Vertragsbezüge unter der bei Beendigung geltenden Regelung."
+          ]
+        },
+        {
+          "id": "hgb.74b.2.2.younger-contract-term",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "nach dem Durchschnitt des Zeitraums, für den die Bestimmung in Kraft war",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Review.shorterAverage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Examples.shorter_agreement_uses_actual_duration"
+          ],
+          "caseIds": [
+            "hgb-employee-compensation-basis-leap-month-end",
+            "hgb-employee-compensation-basis-older-earnings",
+            "hgb-employee-compensation-basis-before-month-end",
+            "hgb-employee-compensation-basis-no-entitlement",
+            "hgb-employee-compensation-basis-overstated-average",
+            "hgb-employee-compensation-basis-recent-variation",
+            "hgb-employee-compensation-basis-wrong-divisor",
+            "hgb-employee-compensation-basis-expenses-added",
+            "hgb-employee-compensation-basis-history-open"
+          ],
+          "premises": [
+            "Bei jüngerer Vergütungsregel wird deren tatsächliche Laufzeit einschließlich eines anteiligen Monats verwendet."
+          ]
+        },
+        {
+          "id": "hgb.74b.3.1.special-service-expenses",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zum Ersatze besonderer Auslagen dienen sollen, die infolge der Dienstleistung entstehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Review.basisWithoutExpenses"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.EmployeeCompensationBasis.Examples.expenses_do_not_raise_the_compensation_basis"
+          ],
+          "caseIds": [
+            "hgb-employee-compensation-basis-leap-month-end",
+            "hgb-employee-compensation-basis-older-earnings",
+            "hgb-employee-compensation-basis-before-month-end",
+            "hgb-employee-compensation-basis-no-entitlement",
+            "hgb-employee-compensation-basis-overstated-average",
+            "hgb-employee-compensation-basis-recent-variation",
+            "hgb-employee-compensation-basis-wrong-divisor",
+            "hgb-employee-compensation-basis-expenses-added",
+            "hgb-employee-compensation-basis-history-open"
+          ],
+          "premises": [
+            "Zweckgebundener Ersatz besonderer dienstbedingter Auslagen ist von Vergütung zu unterscheiden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die Berechnung betrifft eine Karenzentschädigung aus der bei Beendigung maßgebenden Vergütungsabrede.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "74",
+          "xmlDocumentId": "BJNR002190897BJNE007900300",
+          "sha256": "39666c18be9c3b53cb6468257d11071203a3ec66af7e5eea186a4d57614887d1",
+          "pinpoint": "§ 74 Abs. 2 HGB",
+          "usedBy": [
+            "hgb.74b.1.1.month-end",
+            "hgb.74b.2.1.variable-benefits-three-years",
+            "hgb.74b.2.2.younger-contract-term",
+            "hgb.74b.3.1.special-service-expenses"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "der von dem Handlungsgehilfen zuletzt bezogenen vertragsmäßigen Leistungen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": []
+}

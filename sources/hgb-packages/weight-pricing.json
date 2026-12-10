@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "id": "weight-pricing",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.WeightPricingCases",
+  "limits": [
+    "Erfüllungsort, wirksame Vertragsregel und für Ware, Branche und Geschäft einschlägiger Handelsgebrauch sind geprüfte Fallprämissen. Das Nichtbestehen einer einschlägigen Regel muss festgestellt sein. Ein Handelsbrauch eines anderen Orts belegt keine Abweichung.",
+    "Ein vertraglicher Bruttoansatz setzt die rechtliche Wirksamkeit der Vereinbarung voraus. Das Modell entscheidet die Reichweite zwingender Vorschriften, insbesondere § 26 MessEG, nicht.",
+    "Tara wird in Gramm oder exakten Bruchteilen von Gramm berechnet. Prüfung und Rundung der Messung, Multiplikation mit dem Preis je Gewichtseinheit und Verrechnung mit Gutgewicht oder Refaktie sind gesonderte Schritte.",
+    "Gutgewicht und Refaktie werden nur in der für dieses Los maßgeblichen, bereits ermittelten Höhe geprüft. Die Refaktie in Cent ist eine eigenständige Vergütungsposition. Allgemeine Gewährleistungsansprüche und die rechtzeitige Mängelanzeige nach § 377 bedürfen gesonderter Prüfung."
+  ],
+  "sections": [
+    {
+      "paragraph": "380",
+      "xmlDocumentId": "BJNR002190897BJNE026800300",
+      "sha256": "8d8f1a6620d525a6e0a41cd2297bd1fa4359db67bcbd2f94923ba4acbd6a5d4c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.380.1.1.weight-price-excludes-packaging-by-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Kaufpreis nach dem Gewichte der Ware zu berechnen, so kommt das Gewicht der Verpackung (Taragewicht) in Abzug, wenn nicht aus dem Vertrag oder dem Handelsgebrauche des Ortes, an welchem der Verkäufer zu erfüllen hat, sich ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WeightPricing.Review.exactTare",
+            "GermanLegalLean.HGB.WeightPricing.Review.billableWeight",
+            "GermanLegalLean.HGB.WeightPricing.Review.governingTare",
+            "GermanLegalLean.HGB.WeightPricing.Terms.governing",
+            "GermanLegalLean.HGB.WeightPricing.LocalUsage.atPlace"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WeightPricing.Examples.standard_tare_uses_actual_packaging_weight_when_weight_determines_price",
+            "GermanLegalLean.HGB.WeightPricing.Examples.valid_contract_controls_before_usage_at_sellers_place"
+          ],
+          "caseIds": [
+            "hgb-weight-pricing-measured-tare",
+            "hgb-weight-pricing-piece-pricing",
+            "hgb-weight-pricing-tare-unmeasured",
+            "hgb-weight-pricing-impossible-measurement",
+            "hgb-weight-pricing-local-fixed-tare",
+            "hgb-weight-pricing-other-town",
+            "hgb-weight-pricing-different-trade",
+            "hgb-weight-pricing-place-open",
+            "hgb-weight-pricing-contract-disputed",
+            "hgb-weight-pricing-contract-gross",
+            "hgb-weight-pricing-one-commercial-party"
+          ],
+          "premises": [
+            "Gewichtsabhängiger Kaufpreis eines bezeichneten Loses im Handelskauf",
+            "Wirksame Vertragsregel vor örtlichem Handelsgebrauch",
+            "Genaues Verpackungsgewicht als Auffangregel"
+          ]
+        },
+        {
+          "id": "hgb.380.2.1.fixed-or-proportional-tare",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ob und in welcher Höhe das Taragewicht nach einem bestimmten Ansatz oder Verhältnisse statt nach genauer Ausmittelung abzuziehen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WeightPricing.Review.fixedOrProportionalTare",
+            "GermanLegalLean.HGB.WeightPricing.Review.tareMethod",
+            "GermanLegalLean.HGB.WeightPricing.Review.billableWeight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WeightPricing.Examples.valid_contract_controls_before_usage_at_sellers_place",
+            "GermanLegalLean.HGB.WeightPricing.Examples.proportional_deduction_is_exact_and_requires_a_valid_share"
+          ],
+          "caseIds": [
+            "hgb-weight-pricing-local-fixed-tare",
+            "hgb-weight-pricing-other-town",
+            "hgb-weight-pricing-place-open",
+            "hgb-weight-pricing-contract-disputed",
+            "hgb-weight-pricing-proportional-tare",
+            "hgb-weight-pricing-rounded-fraction",
+            "hgb-weight-pricing-invalid-proportion"
+          ],
+          "premises": [
+            "Vertrag oder einschlägiger Handelsgebrauch am Erfüllungsort des Verkäufers",
+            "Feste Tarapauschale oder gültiger proportionaler Ansatz",
+            "Bruttogewicht und exakte Berechnung"
+          ]
+        },
+        {
+          "id": "hgb.380.2.1.buyer-weight-allowance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ob und wieviel als Gutgewicht zugunsten des Käufers zu berechnen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WeightPricing.Review.buyerWeightAllowance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WeightPricing.Examples.buyer_allowance_requires_a_governing_term_and_the_exact_positive_amount"
+          ],
+          "caseIds": [
+            "hgb-weight-pricing-measured-tare",
+            "hgb-weight-pricing-weight-allowance",
+            "hgb-weight-pricing-allowance-wrong-town",
+            "hgb-weight-pricing-allowance-open"
+          ],
+          "premises": [
+            "Vertrag oder örtlicher Handelsgebrauch",
+            "Maßgebliches zusätzliches Gewicht zugunsten des Käufers"
+          ]
+        },
+        {
+          "id": "hgb.380.2.1.compensation-for-defective-parts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "als Vergütung für schadhafte oder unbrauchbare Teile (Refaktie) gefordert werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WeightPricing.Review.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WeightPricing.Examples.compensation_requires_a_governing_term_and_affected_goods"
+          ],
+          "caseIds": [
+            "hgb-weight-pricing-measured-tare",
+            "hgb-weight-pricing-compensation-agreed",
+            "hgb-weight-pricing-sound-goods",
+            "hgb-weight-pricing-defect-disputed"
+          ],
+          "premises": [
+            "Schadhafte oder unbrauchbare Teile des betroffenen Loses",
+            "Vertragliche oder handelsübliche Vergütung in festgestellter Höhe"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Handelsgeschäft, Vermutung, Handelsgebrauch und Anwendung beim einseitigen Handelskauf im archivierten HGB-Stand.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR002190897BJNE023001307",
+          "sha256": "00ec11c8342a00b8017db550d71cb861903e966598b68a1ebf64d7a9354d28b2",
+          "pinpoint": "§ 343 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.380.1.1.weight-price-excludes-packaging-by-default",
+            "hgb.380.2.1.fixed-or-proportional-tare",
+            "hgb.380.2.1.buyer-weight-allowance",
+            "hgb.380.2.1.compensation-for-defective-parts"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Handelsgeschäfte sind alle Geschäfte eines Kaufmanns, die zum Betriebe seines Handelsgewerbes gehören."
+            }
+          ]
+        },
+        {
+          "paragraph": "344",
+          "xmlDocumentId": "BJNR002190897BJNE023100300",
+          "sha256": "a26f01843d00af455cb648833483f72843e192beca68ea9ef0c7faf07368fad3",
+          "pinpoint": "§ 344 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.380.1.1.weight-price-excludes-packaging-by-default",
+            "hgb.380.2.1.fixed-or-proportional-tare",
+            "hgb.380.2.1.buyer-weight-allowance",
+            "hgb.380.2.1.compensation-for-defective-parts"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Die von einem Kaufmanne vorgenommenen Rechtsgeschäfte gelten im Zweifel als zum Betriebe seines Handelsgewerbes gehörig."
+            }
+          ]
+        },
+        {
+          "paragraph": "345",
+          "xmlDocumentId": "BJNR002190897BJNE023200300",
+          "sha256": "f432c7650256d922175112537c9f8d37c445ad731225e152af309c9a735d73a2",
+          "pinpoint": "§ 345 HGB",
+          "usedBy": [
+            "hgb.380.1.1.weight-price-excludes-packaging-by-default",
+            "hgb.380.2.1.fixed-or-proportional-tare",
+            "hgb.380.2.1.buyer-weight-allowance",
+            "hgb.380.2.1.compensation-for-defective-parts"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "Auf ein Rechtsgeschäft, das für einen der beiden Teile ein Handelsgeschäft ist, kommen die Vorschriften über Handelsgeschäfte für beide Teile gleichmäßig zur Anwendung"
+            }
+          ]
+        },
+        {
+          "paragraph": "346",
+          "xmlDocumentId": "BJNR002190897BJNE023300300",
+          "sha256": "65fec4c492ea5e1cbbe1ba2b7a5a333314a620a028aeb656c5dfb5ba6736964b",
+          "pinpoint": "§ 346 HGB",
+          "usedBy": [
+            "hgb.380.1.1.weight-price-excludes-packaging-by-default",
+            "hgb.380.2.1.fixed-or-proportional-tare",
+            "hgb.380.2.1.buyer-weight-allowance",
+            "hgb.380.2.1.compensation-for-defective-parts"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "auf die im Handelsverkehre geltenden Gewohnheiten und Gebräuche Rücksicht zu nehmen."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Der Leistungsort wird im konkreten Kauf aus den anwendbaren Umständen und Regeln des archivierten BGB bestimmt und als Fallprämisse übergeben.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "269",
+          "xmlDocumentId": "BJNR001950896BJNE026202377",
+          "sha256": "c7edf0b3448e78d1e9e3378a97b58490f6d84bd9e00e87a004aaa6320758a67d",
+          "pinpoint": "§ 269 Abs. 1 bis 3 BGB",
+          "usedBy": [
+            "hgb.380.1.1.weight-price-excludes-packaging-by-default",
+            "hgb.380.2.1.buyer-weight-allowance",
+            "hgb.380.2.1.compensation-for-defective-parts",
+            "hgb.380.2.1.fixed-or-proportional-tare"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Ist ein Ort für die Leistung weder bestimmt noch aus den Umständen, insbesondere aus der Natur des Schuldverhältnisses, zu entnehmen"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "der Ort der Niederlassung an die Stelle des Wohnsitzes."
+            },
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "Aus dem Umstand allein, dass der Schuldner die Kosten der Versendung übernommen hat"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": []
+}

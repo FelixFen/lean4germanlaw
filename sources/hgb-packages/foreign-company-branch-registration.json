@@ -1,0 +1,377 @@
+{
+  "schemaVersion": 1,
+  "id": "foreign-company-branch-registration",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.ForeignCompanyBranchRegistrationCases",
+  "limits": [
+    "Die Fassung des MoMiG ab 1. November 2008 ergänzt die inländische Geschäftsanschrift und spätere Änderungen einzutragender Tatsachen. Art. 65 EGHGB regelt den Übergang für ältere Registerbestände.",
+    "Für die Zweigniederlassung bleibt der Bezirk im Inland zuständig. Die Einordnung des ausländischen Unternehmens und der Inhalt seines Gründungsrechts sind eigenständige Fallfeststellungen.",
+    "Die Ausnahme in Abs. 3 betrifft den allgemeinen Verweis auf Hauptniederlassungs- oder Sitzregeln. Die ausdrücklichen Anforderungen von Abs. 1 und 2 und die besonderen Vorschriften der §§ 13e bis 13g sind eigenständig zu prüfen.",
+    "Der Nachweis, welche ausländische Regel im konkreten Fall eine Abweichung nötig macht, und welche der deutschen Regeln sinngemäß ist, wird für den einzelnen Vorgang geführt."
+  ],
+  "sections": [
+    {
+      "paragraph": "13d",
+      "xmlDocumentId": "BJNR002190897BJNE082503140",
+      "sha256": "d086f9f259d2f220bb54d1161f4deca067e0c9e9c8b8b8281bfe4149905eed2b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.13d.1.1.court-at-domestic-branch",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei dem Gericht zu erfolgen, in dessen Bezirk die Zweigniederlassung besteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.ForeignHeadOffice.foreignLocation",
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.ForeignHeadOffice.scope",
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.BranchProcess.venue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.Examples.venue_depends_on_the_domestic_branch_and_the_correct_foreign_location"
+          ],
+          "caseIds": [
+            "hgb-foreign-head-foreign-merchant",
+            "hgb-foreign-head-foreign-trading-company",
+            "hgb-foreign-head-foreign-legal-person",
+            "hgb-foreign-head-wrong-court",
+            "hgb-foreign-head-district-open",
+            "hgb-foreign-head-domestic-seat",
+            "hgb-foreign-head-foreign-branch"
+          ],
+          "premises": [
+            "Die maßgebliche Hauptniederlassung oder der Gesellschaftssitz liegt im Ausland. Zweigniederlassung und zuständiger inländischer Gerichtsbezirk sind bestimmt."
+          ]
+        },
+        {
+          "id": "hgb.13d.2.1.branch-location-and-domestic-address",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "den Ort und die inländische Geschäftsanschrift der Zweigniederlassung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.EstablishmentRecord.locationAndAddress"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.Examples.the_establishment_entry_records_domestic_address_and_any_existing_suffix"
+          ],
+          "caseIds": [
+            "hgb-foreign-head-location-and-address",
+            "hgb-foreign-head-place-missing",
+            "hgb-foreign-head-foreign-address",
+            "hgb-foreign-head-address-open"
+          ],
+          "premises": [
+            "Die Eintragung betrifft die Errichtung dieser Zweigniederlassung und die Geschäftsanschrift gehört zu ihr."
+          ]
+        },
+        {
+          "id": "hgb.13d.2.2.record-firm-suffix",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist auch dieser einzutragen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.EstablishmentRecord.recordsSuffix"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.Examples.the_establishment_entry_records_domestic_address_and_any_existing_suffix"
+          ],
+          "caseIds": [
+            "hgb-foreign-head-location-and-address",
+            "hgb-foreign-head-no-suffix",
+            "hgb-foreign-head-omitted-suffix"
+          ],
+          "premises": [
+            "Der Firma ist ein Zusatz beigefügt, wenn dieser als Teil der tatsächlich geführten Firma festgestellt ist."
+          ]
+        },
+        {
+          "id": "hgb.13d.3.1.corresponding-head-office-rules",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorschriften für Hauptniederlassungen oder Niederlassungen am Sitz der Gesellschaft sinngemäß",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.CorrespondingRules.inScope",
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.CorrespondingRules.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.Examples.corresponding_rules_leave_room_for_necessary_foreign_law_deviations_and_special_company_forms"
+          ],
+          "caseIds": [
+            "hgb-foreign-head-corresponding-filing",
+            "hgb-foreign-head-corresponding-publication",
+            "hgb-foreign-head-corresponding-change",
+            "hgb-foreign-head-rule-unrelated",
+            "hgb-foreign-head-foreign-law-requires-deviation",
+            "hgb-foreign-head-foreign-law-open",
+            "hgb-foreign-head-stock-corporation"
+          ],
+          "premises": [
+            "Eine dem Zweigniederlassungsvorgang entsprechende Hauptniederlassungs- oder Sitzregel ist bestimmt."
+          ]
+        },
+        {
+          "id": "hgb.13d.3.1.capital-company-exceptions",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "mit Ausnahme von Aktiengesellschaften, Kommanditgesellschaften auf Aktien und Gesellschaften mit beschränkter Haftung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.ForeignHeadOffice.specialCapitalCompany",
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.CorrespondingRules.inScope"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.Examples.corresponding_rules_leave_room_for_necessary_foreign_law_deviations_and_special_company_forms"
+          ],
+          "caseIds": [
+            "hgb-foreign-head-stock-corporation",
+            "hgb-foreign-head-partnership-limited-by-shares",
+            "hgb-foreign-head-limited-liability-company",
+            "hgb-foreign-head-corresponding-filing"
+          ],
+          "premises": [
+            "Die ausländische Gesellschaftsform ist der jeweils einschlägigen gesetzlichen Kategorie zuzuordnen. §§ 13e bis 13g HGB regeln die ergänzenden Anforderungen."
+          ]
+        },
+        {
+          "id": "hgb.13d.3.1.foreign-law-deviation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht das ausländische Recht Abweichungen nötig macht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.CorrespondingRules.requiresDeviation",
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.CorrespondingRules.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ForeignCompanyBranchRegistration.Examples.corresponding_rules_leave_room_for_necessary_foreign_law_deviations_and_special_company_forms"
+          ],
+          "caseIds": [
+            "hgb-foreign-head-foreign-law-requires-deviation",
+            "hgb-foreign-head-foreign-law-open",
+            "hgb-foreign-head-corresponding-filing"
+          ],
+          "premises": [
+            "Die Auslandsrechtsprüfung ergibt, ob gerade für den geprüften Regelungsgegenstand eine Abweichung nötig ist."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hdlregvfg-gii-xml-20260506180030",
+      "statute": "HRV",
+      "path": "sources/originals/hdlregvfg-gii-xml-20260506180030/hdlregvfg.zip",
+      "url": "https://www.gesetze-im-internet.de/hdlregvfg/xml.zip",
+      "retrievedAt": "2026-12-10T09:37:47+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "784dcfb0eecafe9032f9bcddb4b8643111fbf74b39c409b9e8619c60f5d917a1",
+      "xmlSha256": "95cf1569a4506df61aa7fe32c3f4bda0946ff4b589281fa6b7b14fdb32b130aa",
+      "xmlMember": "BJNR705150937.xml",
+      "documentId": "BJNR705150937",
+      "providerBuildDate": "20260506180030",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 36 G v. 8.12.2025 I Nr. 319"
+      ],
+      "temporalApplicability": "Die einschlägige Fassung ist auf Einordnung des Unternehmens und die konkrete inländische Zweigniederlassung anzuwenden.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR705150937BJNE002003125",
+          "sha256": "7522d185e27225da1fa70ef0c87839bc7dd014d8f13591f45ec4f328f379f331",
+          "pinpoint": "§ 13 Abs. 1 HRV",
+          "usedBy": [
+            "hgb.13d.1.1.court-at-domestic-branch"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "unter einer in derselben Abteilung fortlaufenden Nummer"
+            }
+          ]
+        },
+        {
+          "paragraph": "40",
+          "xmlDocumentId": "BJNR705150937BJNE004711125",
+          "sha256": "2c8347700153cfb2da9f7778ec6f1977ad6b25ccb413e7295c5372eb522aaa06",
+          "pinpoint": "§ 40 Nr. 2 Buchstabe b HRV",
+          "usedBy": [
+            "hgb.13d.2.1.branch-location-and-domestic-address",
+            "hgb.13d.2.2.record-firm-suffix"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "der inländischen Geschäftsanschrift und, falls der Firma für eine Zweigniederlassung ein Zusatz beigefügt ist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die einschlägige Fassung ist auf Einordnung des Unternehmens und die konkrete inländische Zweigniederlassung anzuwenden.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "13e",
+          "xmlDocumentId": "BJNR002190897BJNE082605360",
+          "sha256": "377dfaa497cf151531d6d8f646c98b4925d213dcb987acdb8c3d122ef62164f1",
+          "pinpoint": "§ 13e Abs. 1 HGB",
+          "usedBy": [
+            "hgb.13d.3.1.capital-company-exceptions",
+            "hgb.13d.1.1.court-at-domestic-branch"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "gelten ergänzend zu § 13d"
+            }
+          ]
+        },
+        {
+          "paragraph": "13f",
+          "xmlDocumentId": "BJNR002190897BJNE082705360",
+          "sha256": "c0e06ad3a0cd00ee099ec1361ce80620c822ebbbcd6e5c4bfafe3e1a7ae206e0",
+          "pinpoint": "§ 13f Abs. 1 und 7 HGB",
+          "usedBy": [
+            "hgb.13d.3.1.capital-company-exceptions"
+          ],
+          "passages": [
+            {
+              "absatz": "7",
+              "nummer": null,
+              "excerpt": "sinngemäß für Zweigniederlassungen von Kommanditgesellschaften auf Aktien mit Sitz im Ausland"
+            }
+          ]
+        },
+        {
+          "paragraph": "13g",
+          "xmlDocumentId": "BJNR002190897BJNE082803360",
+          "sha256": "2064ab08b42b6621e96ec293e030d9f6650018427f8b64dc302663e69681f9ae",
+          "pinpoint": "§ 13g Abs. 1 HGB",
+          "usedBy": [
+            "hgb.13d.3.1.capital-company-exceptions"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Gesellschaften mit beschränkter Haftung mit Sitz im Ausland gelten ergänzend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgbeg-gii-xml-20261109215504",
+      "statute": "EGHGB",
+      "path": "sources/originals/hgbeg-gii-xml-20261109215504/hgbeg.zip",
+      "url": "https://www.gesetze-im-internet.de/hgbeg/xml.zip",
+      "retrievedAt": "2026-12-10T09:34:04+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "dd00f69b7b003a63435330b3592c53a89dcee846de7522058ffa97fa4bd90cdd",
+      "xmlSha256": "8e16969ff0a3dbd5cc18a67265805dd5afdc9a7919569ef69eb03ed78e365ee9",
+      "xmlMember": "BJNR004370897.xml",
+      "documentId": "BJNR004370897",
+      "providerBuildDate": "20261109215504",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 8 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Die einschlägige Fassung ist auf Einordnung des Unternehmens und die konkrete inländische Zweigniederlassung anzuwenden.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "provision": "Art 65",
+          "xmlDocumentId": "BJNR004370897BJNE005701140",
+          "sha256": "81b8236bcd351232cb2e0aae15d0576051180d7c64461e12053781122a713638",
+          "pinpoint": "Art. 65 EGHGB",
+          "usedBy": [
+            "hgb.13d.2.1.branch-location-and-domestic-address"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "die inländische Geschäftsanschrift bei dem Gericht nach den §§ 13, 13d, 13e, 29 und 106"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-16-960",
+      "type": "legislative-material",
+      "title": "BT-Drs. 16/960, Entwurf eines Gesetzes über elektronische Handelsregister und Genossenschaftsregister sowie das Unternehmensregister",
+      "issuedAt": "2006-03-15",
+      "url": "https://dserver.bundestag.de/btd/16/009/1600960.pdf",
+      "retrievedAt": "2026-12-10T10:34:56+00:00",
+      "path": "sources/originals/bt-drs-16-960/1600960.pdf",
+      "sha256": "85c155f2a06f3b8182d26a9a58250a940873ec774102d5634f76877d39e2521c",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "46",
+          "context": "Fortgeltung der speziellen Auslandszweigniederlassungsregelung und Entbehrlichkeit von Unterschriftszeichnungen.",
+          "usedBy": [
+            "hgb.13d.1.1.court-at-domestic-branch",
+            "hgb.13d.3.1.corresponding-head-office-rules"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-16-6140",
+      "type": "legislative-material",
+      "title": "BT-Drs. 16/6140",
+      "issuedAt": "2007-07-25",
+      "url": "https://dserver.bundestag.de/btd/16/061/1606140.pdf",
+      "retrievedAt": "2026-12-10T10:49:23+00:00",
+      "path": "sources/originals/bt-drs-16-6140/1606140.pdf",
+      "sha256": "32e35a2d561164ee2d2a0c0ce7a2a0e10e3d8fa7bfafd2c4132e2cdc8a34fabe",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "49",
+          "context": "Angabe und Aktualisierung der inländischen Geschäftsanschrift bei Zweigniederlassungen.",
+          "usedBy": [
+            "hgb.13d.2.1.branch-location-and-domestic-address",
+            "hgb.13d.3.1.corresponding-head-office-rules"
+          ]
+        }
+      ]
+    }
+  ]
+}

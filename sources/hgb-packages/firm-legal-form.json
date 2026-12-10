@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "firm-legal-form",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.FirmLegalForm",
+  "limits": [
+    "Die Prüfung setzt die tatsächliche Rechtsform und die Zuordnung des Wortlauts als Zusatz der konkreten Firma voraus.",
+    "Aus der Firma allein wird keine tatsächliche persönliche Haftung abgeleitet. Persönliche Haftung aus der Gesellschafterstellung und die gesellschaftsrechtliche Kette sind anhand eigenständiger Nachweise festzustellen.",
+    "Die Zulässigkeit der Firmenfortführung, eine weitergehende Irreführung sowie bilanzrechtliche Rechtsfolgen nach § 264a HGB sind getrennte Prüfungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR002190897BJNE002701307",
+      "sha256": "9b15f006b5d577edd05a7a8153e323fa9c1abe4fe0763fe21e0a30700fd69ef1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.19.1.1.designation-required-also-for-continued-firms",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auch wenn sie nach den §§ 21, 22, 24 oder nach anderen gesetzlichen Vorschriften fortgeführt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FirmLegalForm.LegalForm.underSection19",
+            "GermanLegalLean.HGB.FirmLegalForm.FirmForm.designationRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FirmLegalForm.Examples.the_covered_forms_keep_the_designation_requirement_on_continuation"
+          ],
+          "caseIds": [
+            "hgb-form-label-new-firm",
+            "hgb-form-label-continued-firm",
+            "hgb-form-label-form-outside-subsection"
+          ],
+          "premises": [
+            "Die Firma wird von einem Einzelkaufmann, einer offenen Handelsgesellschaft oder einer Kommanditgesellschaft geführt. Die Pflicht gilt für eine neu gebildete und eine fortgeführte Firma."
+          ]
+        },
+        {
+          "id": "hgb.19.1.1.no1.sole-merchant-designation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "oder eine allgemein verständliche Abkürzung dieser Bezeichnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FirmLegalForm.FormLabel.matches",
+            "GermanLegalLean.HGB.FirmLegalForm.FirmForm.individualLabel"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FirmLegalForm.Examples.sole_merchant_labels_include_the_statutory_and_clear_abbreviated_forms"
+          ],
+          "caseIds": [
+            "hgb-form-label-sole-male-long",
+            "hgb-form-label-sole-female-long",
+            "hgb-form-label-sole-neutral-short",
+            "hgb-form-label-sole-male-short",
+            "hgb-form-label-sole-female-short",
+            "hgb-form-label-sole-label-missing",
+            "hgb-form-label-private-code",
+            "hgb-form-label-sole-unknown-label"
+          ],
+          "premises": [
+            "Der Rechtsformzusatz bezeichnet den Einzelkaufmann oder die Einzelkauffrau in ausgeschriebener oder allgemein verständlich abgekürzter Form. Die gesetzlich genannten Abkürzungen sind Beispiele."
+          ]
+        },
+        {
+          "id": "hgb.19.1.1.no2.general-partnership-designation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Bezeichnung \"offene Handelsgesellschaft\" oder eine allgemein verständliche Abkürzung dieser Bezeichnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FirmLegalForm.FormLabel.matches",
+            "GermanLegalLean.HGB.FirmLegalForm.FirmForm.generalLabel"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FirmLegalForm.Examples.the_general_partnership_label_describes_the_actual_form"
+          ],
+          "caseIds": [
+            "hgb-form-label-general-long",
+            "hgb-form-label-general-short",
+            "hgb-form-label-general-alternate-short",
+            "hgb-form-label-wrong-legal-form"
+          ],
+          "premises": [
+            "Der in der konkreten Firma enthaltene Zusatz bezeichnet die offene Handelsgesellschaft allgemein verständlich."
+          ]
+        },
+        {
+          "id": "hgb.19.1.1.no3.limited-partnership-designation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die Bezeichnung \"Kommanditgesellschaft\" oder eine allgemein verständliche Abkürzung dieser Bezeichnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FirmLegalForm.FormLabel.matches",
+            "GermanLegalLean.HGB.FirmLegalForm.FirmForm.limitedLabel"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FirmLegalForm.Examples.a_limited_partnership_need_not_spell_out_an_understandable_abbreviation"
+          ],
+          "caseIds": [
+            "hgb-form-label-limited-short",
+            "hgb-form-label-limited-long",
+            "hgb-form-label-limited-missing",
+            "hgb-form-label-continued-limited-missing"
+          ],
+          "premises": [
+            "Der in der konkreten Firma enthaltene Zusatz bezeichnet die Kommanditgesellschaft allgemein verständlich."
+          ]
+        },
+        {
+          "id": "hgb.19.2.1.liability-warning-without-naturally-personal-liability",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "welche die Haftungsbeschränkung kennzeichnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FirmLegalForm.LiabilityPath.connects",
+            "GermanLegalLean.HGB.FirmLegalForm.LiabilityDisclosure.naturalPersonLiable",
+            "GermanLegalLean.HGB.FirmLegalForm.LiabilityDisclosure.warningRequired",
+            "GermanLegalLean.HGB.FirmLegalForm.LiabilityDisclosure.warningSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FirmLegalForm.Examples.a_warning_is_required_when_no_natural_person_is_personally_liable_through_membership"
+          ],
+          "caseIds": [
+            "hgb-form-label-corporate-general-partner",
+            "hgb-form-label-general-partnership-no-person",
+            "hgb-form-label-continued-warning-missing",
+            "hgb-form-label-natural-general-partner",
+            "hgb-form-label-natural-person-third-tier",
+            "hgb-form-label-limited-investors-only",
+            "hgb-form-label-ownership-roster-open",
+            "hgb-form-label-sole-merchant",
+            "hgb-form-label-unproved-liability-link"
+          ],
+          "premises": [
+            "Die persönliche unbeschränkte Haftung einer natürlichen Person kann unmittelbar oder über eine durchgehende Kette persönlich haftender Gesellschafter bestehen. Die Haftung muss auf der Gesellschafterstellung beruhen.",
+            "Kann nach vollständiger Prüfung für die offene Handelsgesellschaft oder Kommanditgesellschaft keine solche Haftung festgestellt werden, ist ein verständlicher Haftungshinweis in ihrer Firma erforderlich."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Rechtsform, Firmenfortführung und persönliche Haftung werden für denselben Rechtsträger zum maßgeblichen Zeitpunkt geprüft.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "21",
+          "xmlDocumentId": "BJNR002190897BJNE002801307",
+          "sha256": "4f8a3482523114968bbed3c90bc695cd573fad4af68918b4c277bccc4b951fd5",
+          "pinpoint": "§ 21 HGB, Fortführung bei Namensänderung",
+          "usedBy": [
+            "hgb.19.1.1.designation-required-also-for-continued-firms"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "so kann die bisherige Firma fortgeführt werden"
+            }
+          ]
+        },
+        {
+          "paragraph": "22",
+          "xmlDocumentId": "BJNR002190897BJNE002901307",
+          "sha256": "ba82d23aaab15f6b790dbc43b4b2d9d623970c5279316f58796a024aa6de277e",
+          "pinpoint": "§ 22 Abs. 1 HGB, Fortführung bei Erwerb",
+          "usedBy": [
+            "hgb.19.1.1.designation-required-also-for-continued-firms",
+            "hgb.19.2.1.liability-warning-without-naturally-personal-liability"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "in die Fortführung der Firma ausdrücklich willigen"
+            }
+          ]
+        },
+        {
+          "paragraph": "24",
+          "xmlDocumentId": "BJNR002190897BJNE003101307",
+          "sha256": "51caf11830a848ecf147acd1c7f81cadda54f7000dd0b3aceee5f416514e1e5a",
+          "pinpoint": "§ 24 Abs. 1 HGB, Fortführung bei Änderungen im Gesellschafterbestand",
+          "usedBy": [
+            "hgb.19.1.1.designation-required-also-for-continued-firms",
+            "hgb.19.2.1.liability-warning-without-naturally-personal-liability"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "so kann ungeachtet dieser Veränderung die bisherige Firma fortgeführt werden"
+            }
+          ]
+        },
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR002190897BJNE015601360",
+          "sha256": "ea13da5bbc0f7fe2d7489affa575e1d9ad41fea4b2267647b25fb277afa4321b",
+          "pinpoint": "§ 126 HGB, persönliche Haftung für Gesellschaftsschulden",
+          "usedBy": [
+            "hgb.19.2.1.liability-warning-without-naturally-personal-liability"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "den Gläubigern als Gesamtschuldner persönlich"
+            }
+          ]
+        },
+        {
+          "paragraph": "161",
+          "xmlDocumentId": "BJNR002190897BJNE019701360",
+          "sha256": "0578d5f70bd81329d60380e60bb2da255289f1ff18ba78de92f399a68c9118ac",
+          "pinpoint": "§ 161 Abs. 1 und 2 HGB, persönlich haftende Gesellschafter und Kommanditisten",
+          "usedBy": [
+            "hgb.19.1.1.no3.limited-partnership-designation",
+            "hgb.19.2.1.liability-warning-without-naturally-personal-liability"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "während bei dem anderen Teile der Gesellschafter eine Beschränkung der Haftung nicht stattfindet"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "die für die offene Handelsgesellschaft geltenden Vorschriften entsprechende Anwendung"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [
+    {
+      "id": "olg-hamm-30-u-142-06",
+      "url": "https://nrwe.justiz.nrw.de/olgs/hamm/j2007/30_U_142_06urteil20070330.html",
+      "title": "OLG Hamm, Urteil vom 30. März 2007 – 30 U 142/06",
+      "path": "sources/originals/olg-hamm-30-u-142-06/30_U_142_06urteil20070330.html",
+      "retrievedAt": "2026-12-10T12:36:58+00:00",
+      "sha256": "4c5e95c05f731c84c9554448b336a1bf56df90d4f50cf142c2cfdad371ad3470",
+      "citation": "30 U 142/06",
+      "mediaType": "text/html",
+      "locations": [
+        {
+          "paragraph": 90,
+          "pinpoint": "Gründe, Hinweiswirkung des gebräuchlichen Firmenzusatzes",
+          "usedBy": [
+            "hgb.19.2.1.liability-warning-without-naturally-personal-liability"
+          ],
+          "excerpts": [
+            "um im Rechtsverkehr deutlich zu machen, dass keine natürliche Person persönlich haftet"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-13-8444",
+      "type": "legislative-material",
+      "title": "BT-Drs. 13/8444, Entwurf des Handelsrechtsreformgesetzes",
+      "url": "https://dserver.bundestag.de/btd/13/084/1308444.pdf",
+      "path": "sources/originals/bt-drs-13-8444/1308444.pdf",
+      "issuedAt": "1997-08-29",
+      "retrievedAt": "2026-12-10T09:14:05Z",
+      "sha256": "d8123401de9b936e096ed5b998531484d966a86c8620aa4b0e1a6f33c785af74",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "55–56",
+          "context": "Begründung zu Art. 3 Nr. 12, generell verständliche Rechtsformzusätze und Haftungskennzeichnung auch bei mehrstufigen Gesellschaften.",
+          "usedBy": [
+            "hgb.19.1.1.designation-required-also-for-continued-firms",
+            "hgb.19.1.1.no1.sole-merchant-designation",
+            "hgb.19.1.1.no2.general-partnership-designation",
+            "hgb.19.1.1.no3.limited-partnership-designation",
+            "hgb.19.2.1.liability-warning-without-naturally-personal-liability"
+          ]
+        }
+      ]
+    }
+  ]
+}

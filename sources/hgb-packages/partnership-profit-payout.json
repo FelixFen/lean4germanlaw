@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-profit-payout",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.PartnershipProfitPayoutCases",
+  "limits": [
+    "Die Prüfung erfasst den gesetzlichen Auszahlungstatbestand. Wirksame Thesaurierung, gesonderte Entnahmerechte und Ansprüche ausgeschiedener Gesellschafter sind eigenständig zu beurteilen.",
+    "Ob und ab welchem Betrag eine Auszahlung offenbar schädlich ist, bleibt eine eigenständige Bewertung des konkreten Sachverhalts. Die Betragsberechnung beschränkt die Auszahlung auf den kleineren der beiden nach Satz 2 verbleibenden Beträge.",
+    "Offene Beiträge, wirksames Auszahlungsverlangen und rechtlicher Bestand des Feststellungsbeschlusses werden anhand des Sachverhalts festgestellt."
+  ],
+  "sections": [
+    {
+      "paragraph": "122",
+      "xmlDocumentId": "BJNR002190897BJNE015101360",
+      "sha256": "35dbac754b570a3c89a951508b403c2a333138b013322fecfcbd3e6abd1c1df8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.122.1.1.pay-profit-share-from-approved-accounts",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aufgrund des festgestellten Jahresabschlusses Anspruch auf Auszahlung seines ermittelten Gewinnanteils",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.shareCents",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.accrues",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.due",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.payableCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Examples.approved_accounts_determine_the_right_but_demand_triggers_maturity"
+          ],
+          "caseIds": [
+            "hgb-partnership-profit-payout-full-payout",
+            "hgb-partnership-profit-payout-no-demand",
+            "hgb-partnership-profit-payout-premature-demand",
+            "hgb-partnership-profit-payout-wrong-statement-demand",
+            "hgb-partnership-profit-payout-unapproved",
+            "hgb-partnership-profit-payout-annulled-approval",
+            "hgb-partnership-profit-payout-loss",
+            "hgb-partnership-profit-payout-valid-retention-agreement",
+            "hgb-partnership-profit-payout-share-open",
+            "hgb-partnership-profit-payout-non-partner",
+            "hgb-partnership-profit-payout-partly-harmful-payout",
+            "hgb-partnership-profit-payout-fully-harmful-payout",
+            "hgb-partnership-profit-payout-harm-only-above-claim",
+            "hgb-partnership-profit-payout-harm-open",
+            "hgb-partnership-profit-payout-due-contribution-outstanding",
+            "hgb-partnership-profit-payout-debt-exceeds-profit",
+            "hgb-partnership-profit-payout-contribution-paid",
+            "hgb-partnership-profit-payout-contribution-not-agreed",
+            "hgb-partnership-profit-payout-contribution-not-due",
+            "hgb-partnership-profit-payout-two-outstanding-contributions",
+            "hgb-partnership-profit-payout-contribution-due-open",
+            "hgb-partnership-profit-payout-combined-caps"
+          ],
+          "premises": [
+            "Der individuell ermittelte positive Gewinnanteil kann aufgrund des festgestellten Abschlusses mit einem darauf bezogenen Auszahlungsverlangen fällig werden."
+          ]
+        },
+        {
+          "id": "hgb.122.1.2.limit-payout-to-prevent-manifest-harm",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "soweit die Auszahlung zum offenbaren Schaden der Gesellschaft gereicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.capAgainstHarm",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.limitedAgainstHarm",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.payableCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Examples.only_the_amount_causing_manifest_harm_is_held_back",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Examples.both_ceiling_values_are_checked_against_the_same_payment"
+          ],
+          "caseIds": [
+            "hgb-partnership-profit-payout-full-payout",
+            "hgb-partnership-profit-payout-no-demand",
+            "hgb-partnership-profit-payout-premature-demand",
+            "hgb-partnership-profit-payout-wrong-statement-demand",
+            "hgb-partnership-profit-payout-unapproved",
+            "hgb-partnership-profit-payout-annulled-approval",
+            "hgb-partnership-profit-payout-loss",
+            "hgb-partnership-profit-payout-valid-retention-agreement",
+            "hgb-partnership-profit-payout-share-open",
+            "hgb-partnership-profit-payout-non-partner",
+            "hgb-partnership-profit-payout-partly-harmful-payout",
+            "hgb-partnership-profit-payout-fully-harmful-payout",
+            "hgb-partnership-profit-payout-harm-only-above-claim",
+            "hgb-partnership-profit-payout-harm-open",
+            "hgb-partnership-profit-payout-due-contribution-outstanding",
+            "hgb-partnership-profit-payout-debt-exceeds-profit",
+            "hgb-partnership-profit-payout-contribution-paid",
+            "hgb-partnership-profit-payout-contribution-not-agreed",
+            "hgb-partnership-profit-payout-contribution-not-due",
+            "hgb-partnership-profit-payout-two-outstanding-contributions",
+            "hgb-partnership-profit-payout-contribution-due-open",
+            "hgb-partnership-profit-payout-combined-caps"
+          ],
+          "premises": [
+            "Die Auszahlung ist in dem Umfang ausgeschlossen, in dem sie zu einem offenbaren Schaden der Gesellschaft führen würde."
+          ]
+        },
+        {
+          "id": "hgb.122.1.2.withhold-unpaid-due-contribution",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "der Gesellschafter seinen vereinbarten Beitrag trotz Fälligkeit nicht geleistet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Contribution.unpaidDue",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.unpaidContributionsCents",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.limitedByContribution",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Claim.payableCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Examples.only_unpaid_due_agreed_contributions_limit_the_payment",
+            "GermanLegalLean.HGB.PartnershipProfitPayout.Examples.both_ceiling_values_are_checked_against_the_same_payment"
+          ],
+          "caseIds": [
+            "hgb-partnership-profit-payout-full-payout",
+            "hgb-partnership-profit-payout-no-demand",
+            "hgb-partnership-profit-payout-premature-demand",
+            "hgb-partnership-profit-payout-wrong-statement-demand",
+            "hgb-partnership-profit-payout-unapproved",
+            "hgb-partnership-profit-payout-annulled-approval",
+            "hgb-partnership-profit-payout-loss",
+            "hgb-partnership-profit-payout-valid-retention-agreement",
+            "hgb-partnership-profit-payout-share-open",
+            "hgb-partnership-profit-payout-non-partner",
+            "hgb-partnership-profit-payout-partly-harmful-payout",
+            "hgb-partnership-profit-payout-fully-harmful-payout",
+            "hgb-partnership-profit-payout-harm-only-above-claim",
+            "hgb-partnership-profit-payout-harm-open",
+            "hgb-partnership-profit-payout-due-contribution-outstanding",
+            "hgb-partnership-profit-payout-debt-exceeds-profit",
+            "hgb-partnership-profit-payout-contribution-paid",
+            "hgb-partnership-profit-payout-contribution-not-agreed",
+            "hgb-partnership-profit-payout-contribution-not-due",
+            "hgb-partnership-profit-payout-two-outstanding-contributions",
+            "hgb-partnership-profit-payout-contribution-due-open",
+            "hgb-partnership-profit-payout-combined-caps"
+          ],
+          "premises": [
+            "Der offene vereinbarte und fällige Beitrag begrenzt den auszahlbaren Gewinnanteil bis zur offenen Höhe."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Aufstellung, Ergebnisverteilung und Feststellung werden für das konkrete Geschäftsjahr geprüft.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "108",
+          "xmlDocumentId": "BJNR002190897BJNE013604360",
+          "sha256": "eeb6cb099005b20013e0a1963fcea42773737f9bfa6b0132a1144d726890fda2",
+          "pinpoint": "§ 108 HGB, vertragliche Abweichungen",
+          "usedBy": [
+            "hgb.122.1.1.pay-profit-share-from-approved-accounts"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "durch den Gesellschaftsvertrag abgewichen werden"
+            }
+          ]
+        },
+        {
+          "paragraph": "120",
+          "xmlDocumentId": "BJNR002190897BJNE014901360",
+          "sha256": "f7afc96e886f9078f0623edfc57a86ee7c1ac81345b198f0fa632966dff4940e",
+          "pinpoint": "§ 120 Abs. 1 Satz 2 HGB, Ermittlung des einzelnen Anteils",
+          "usedBy": [
+            "hgb.122.1.1.pay-profit-share-from-approved-accounts"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "den Anteil am Gewinn oder Verlust zu ermitteln"
+            }
+          ]
+        },
+        {
+          "paragraph": "121",
+          "xmlDocumentId": "BJNR002190897BJNE015001360",
+          "sha256": "432dbefa779506f01b7f52ac4b05826fddf56ef4eb1277ae3cd4a50881250336",
+          "pinpoint": "§ 121 HGB, Feststellungsbeschluss",
+          "usedBy": [
+            "hgb.122.1.1.pay-profit-share-from-approved-accounts"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "entscheiden die Gesellschafter durch Beschluss"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "title": "BT-Drs. 19/27635, Entwurf des Gesetzes zur Modernisierung des Personengesellschaftsrechts",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "issuedAt": "2021-03-17",
+      "retrievedAt": "2026-12-10T14:11:37.003192+00:00",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "240",
+          "context": "Begründung zur Vollausschüttung, Fälligkeit durch Geltendmachung und betragsmäßigen Beschränkung bei offenbarem Schaden oder offenen fälligen Beiträgen.",
+          "usedBy": [
+            "hgb.122.1.1.pay-profit-share-from-approved-accounts",
+            "hgb.122.1.2.limit-payout-to-prevent-manifest-harm",
+            "hgb.122.1.2.withhold-unpaid-due-contribution"
+          ]
+        }
+      ]
+    }
+  ]
+}

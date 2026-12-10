@@ -1,0 +1,365 @@
+{
+  "schemaVersion": 1,
+  "id": "procuration-lifecycle",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.ProcurationLifecycleCases",
+  "limits": [
+    "Die Berechtigung des konkreten Erklärenden, die Wirksamkeit einer öffentlichen Erklärung und der Eintritt eines selbständigen Erlöschensgrunds sind nach dem Einzelfall festzustellen.",
+    "Vergütungsgrund, Höhe, Fälligkeit, Handelsregisteranmeldung und Registerpublizität werden als gesonderte Rechtsfragen behandelt.",
+    "Die Bestellung eines neuen Prokuristen und eine eigenständige Handlungsvollmacht werden nach ihren eigenen Voraussetzungen beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "52",
+      "xmlDocumentId": "BJNR002190897BJNE006300300",
+      "sha256": "0c74e6492edd394eaaa98ce92f781d154e996f318689da400086e12969a18294",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.52.1.1.revocable-independently-of-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ohne Rücksicht auf das der Erteilung zugrunde liegende Rechtsverhältnis jederzeit widerruflich",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.revocableByLaw",
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.contractCannotPreventRevocation",
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.effectivelyRevoked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Examples.revocation_ignores_contractual_bar_but_requires_authority_notice_and_timing"
+          ],
+          "caseIds": [
+            "hgb-procuration-lifecycle-active",
+            "hgb-procuration-lifecycle-revoked",
+            "hgb-procuration-lifecycle-despite-contract",
+            "hgb-procuration-lifecycle-pay-not-due",
+            "hgb-procuration-lifecycle-pay-open",
+            "hgb-procuration-lifecycle-third-party-notice",
+            "hgb-procuration-lifecycle-stranger-notice",
+            "hgb-procuration-lifecycle-public-notice",
+            "hgb-procuration-lifecycle-unauthorised",
+            "hgb-procuration-lifecycle-another-grant",
+            "hgb-procuration-lifecycle-not-received",
+            "hgb-procuration-lifecycle-receipt-open",
+            "hgb-procuration-lifecycle-after-cutoff",
+            "hgb-procuration-lifecycle-before-grant",
+            "hgb-procuration-lifecycle-attempted-assignment",
+            "hgb-procuration-lifecycle-assignment-after-revocation",
+            "hgb-procuration-lifecycle-no-assignment",
+            "hgb-procuration-lifecycle-wrong-assignor",
+            "hgb-procuration-lifecycle-principal-death",
+            "hgb-procuration-lifecycle-receipt-after-death",
+            "hgb-procuration-lifecycle-heirs-revoke",
+            "hgb-procuration-lifecycle-outsider-after-death",
+            "hgb-procuration-lifecycle-procurist-death",
+            "hgb-procuration-lifecycle-business-ends",
+            "hgb-procuration-lifecycle-contract-end-only"
+          ],
+          "premises": [
+            "§ 52 Abs. 1 HGB verdrängt einen vertraglichen Ausschluss des Widerrufs.",
+            "Abgabe, Zugang oder sonstiges Wirksamwerden, Befugnis und zeitliche Zuordnung zur erteilten Prokura werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "hgb.52.1.1.agreed-remuneration-unaffected",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unbeschadet des Anspruchs auf die vertragsmäßige Vergütung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.remunerationUnaffected"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Examples.revocation_leaves_an_existing_contractual_pay_claim_intact"
+          ],
+          "caseIds": [
+            "hgb-procuration-lifecycle-active",
+            "hgb-procuration-lifecycle-revoked",
+            "hgb-procuration-lifecycle-despite-contract",
+            "hgb-procuration-lifecycle-pay-not-due",
+            "hgb-procuration-lifecycle-pay-open",
+            "hgb-procuration-lifecycle-third-party-notice",
+            "hgb-procuration-lifecycle-stranger-notice",
+            "hgb-procuration-lifecycle-public-notice",
+            "hgb-procuration-lifecycle-unauthorised",
+            "hgb-procuration-lifecycle-another-grant",
+            "hgb-procuration-lifecycle-not-received",
+            "hgb-procuration-lifecycle-receipt-open",
+            "hgb-procuration-lifecycle-after-cutoff",
+            "hgb-procuration-lifecycle-before-grant",
+            "hgb-procuration-lifecycle-attempted-assignment",
+            "hgb-procuration-lifecycle-assignment-after-revocation",
+            "hgb-procuration-lifecycle-no-assignment",
+            "hgb-procuration-lifecycle-wrong-assignor",
+            "hgb-procuration-lifecycle-principal-death",
+            "hgb-procuration-lifecycle-receipt-after-death",
+            "hgb-procuration-lifecycle-heirs-revoke",
+            "hgb-procuration-lifecycle-outsider-after-death",
+            "hgb-procuration-lifecycle-procurist-death",
+            "hgb-procuration-lifecycle-business-ends",
+            "hgb-procuration-lifecycle-contract-end-only"
+          ],
+          "premises": [
+            "Der wirksame Widerruf lässt den für den konkreten Zeitraum nach dem Grundverhältnis geschuldeten Vergütungsanspruch unberührt."
+          ]
+        },
+        {
+          "id": "hgb.52.2.1.procuration-not-transferable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Prokura ist nicht übertragbar",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.AssignmentAttempt.transferBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Examples.assignment_of_procuration_is_barred_without_changing_original_grant"
+          ],
+          "caseIds": [
+            "hgb-procuration-lifecycle-active",
+            "hgb-procuration-lifecycle-revoked",
+            "hgb-procuration-lifecycle-despite-contract",
+            "hgb-procuration-lifecycle-pay-not-due",
+            "hgb-procuration-lifecycle-pay-open",
+            "hgb-procuration-lifecycle-third-party-notice",
+            "hgb-procuration-lifecycle-stranger-notice",
+            "hgb-procuration-lifecycle-public-notice",
+            "hgb-procuration-lifecycle-unauthorised",
+            "hgb-procuration-lifecycle-another-grant",
+            "hgb-procuration-lifecycle-not-received",
+            "hgb-procuration-lifecycle-receipt-open",
+            "hgb-procuration-lifecycle-after-cutoff",
+            "hgb-procuration-lifecycle-before-grant",
+            "hgb-procuration-lifecycle-attempted-assignment",
+            "hgb-procuration-lifecycle-assignment-after-revocation",
+            "hgb-procuration-lifecycle-no-assignment",
+            "hgb-procuration-lifecycle-wrong-assignor",
+            "hgb-procuration-lifecycle-principal-death",
+            "hgb-procuration-lifecycle-receipt-after-death",
+            "hgb-procuration-lifecycle-heirs-revoke",
+            "hgb-procuration-lifecycle-outsider-after-death",
+            "hgb-procuration-lifecycle-procurist-death",
+            "hgb-procuration-lifecycle-business-ends",
+            "hgb-procuration-lifecycle-contract-end-only"
+          ],
+          "premises": [
+            "Geprüft wird die versuchte Übertragung der bei ihrem Versuch bestehenden eigenen Prokura."
+          ]
+        },
+        {
+          "id": "hgb.52.3.1.procuration-survives-death-of-principal",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Prokura erlischt nicht durch den Tod des Inhabers des Handelsgeschäfts",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.survivesHolderDeath",
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.continues",
+            "GermanLegalLean.HGB.ProcurationLifecycle.Review.extinguished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ProcurationLifecycle.Examples.only_independent_cause_or_effective_revocation_ends_procuration_after_holders_death"
+          ],
+          "caseIds": [
+            "hgb-procuration-lifecycle-active",
+            "hgb-procuration-lifecycle-revoked",
+            "hgb-procuration-lifecycle-despite-contract",
+            "hgb-procuration-lifecycle-pay-not-due",
+            "hgb-procuration-lifecycle-pay-open",
+            "hgb-procuration-lifecycle-third-party-notice",
+            "hgb-procuration-lifecycle-stranger-notice",
+            "hgb-procuration-lifecycle-public-notice",
+            "hgb-procuration-lifecycle-unauthorised",
+            "hgb-procuration-lifecycle-another-grant",
+            "hgb-procuration-lifecycle-not-received",
+            "hgb-procuration-lifecycle-receipt-open",
+            "hgb-procuration-lifecycle-after-cutoff",
+            "hgb-procuration-lifecycle-before-grant",
+            "hgb-procuration-lifecycle-attempted-assignment",
+            "hgb-procuration-lifecycle-assignment-after-revocation",
+            "hgb-procuration-lifecycle-no-assignment",
+            "hgb-procuration-lifecycle-wrong-assignor",
+            "hgb-procuration-lifecycle-principal-death",
+            "hgb-procuration-lifecycle-receipt-after-death",
+            "hgb-procuration-lifecycle-heirs-revoke",
+            "hgb-procuration-lifecycle-outsider-after-death",
+            "hgb-procuration-lifecycle-procurist-death",
+            "hgb-procuration-lifecycle-business-ends",
+            "hgb-procuration-lifecycle-contract-end-only"
+          ],
+          "premises": [
+            "Der Tod des Geschäftsinhabers allein beendet die Prokura nicht. Ein wirksamer Widerruf oder ein selbständiger Erlöschensgrund bleibt möglich."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die bezeichnete Prokura muss für die betroffene Person wirksam erteilt worden sein.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "48",
+          "xmlDocumentId": "BJNR002190897BJNE005900300",
+          "sha256": "d94a23f235f6760aaf3b289140931e7cb71222b028e7a221dd68e5c6766103ed",
+          "pinpoint": "§ 48 Abs. 1 HGB, ausdrückliche Erteilung",
+          "usedBy": [
+            "hgb.52.1.1.revocable-independently-of-contract",
+            "hgb.52.2.1.procuration-not-transferable",
+            "hgb.52.3.1.procuration-survives-death-of-principal"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "mittels ausdrücklicher Erklärung erteilt werden"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "an mehrere Personen gemeinschaftlich erfolgen"
+            }
+          ]
+        },
+        {
+          "paragraph": "53",
+          "xmlDocumentId": "BJNR002190897BJNE006402377",
+          "sha256": "29be6d1b6bac231e9b7f4103aa6861cd4e52997335eec8c3d4cfcfcb113b091d",
+          "pinpoint": "§ 53 Abs. 2 HGB, gesonderte Anmeldepflicht beim Erlöschen",
+          "usedBy": [
+            "hgb.52.1.1.revocable-independently-of-contract",
+            "hgb.52.3.1.procuration-survives-death-of-principal"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "Das Erlöschen der Prokura ist in gleicher Weise wie die Erteilung zur Eintragung anzumelden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Abgabe, Wirksamwerden und Eintritt der Rechtsnachfolge sind nach ihrem jeweiligen Zeitpunkt zu prüfen.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1 BGB, Wirksamwerden mit Zugang",
+          "usedBy": [
+            "hgb.52.1.1.revocable-independently-of-contract",
+            "hgb.52.3.1.procuration-survives-death-of-principal"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "in dem Zeitpunkt wirksam, in welchem sie ihm zugeht"
+            },
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "wenn der Erklärende nach der Abgabe stirbt oder geschäftsunfähig wird"
+            }
+          ]
+        },
+        {
+          "paragraph": "167",
+          "xmlDocumentId": "BJNR001950896BJNE015902377",
+          "sha256": "fca644920e1086eb97ee671f89ff2985c1ebfd3bc689be01447dc52f79fd3716",
+          "pinpoint": "§ 167 Abs. 1 BGB, zulässige Erklärungsempfänger",
+          "usedBy": [
+            "hgb.52.1.1.revocable-independently-of-contract"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "gegenüber dem zu Bevollmächtigenden oder dem Dritten, dem gegenüber die Vertretung stattfinden soll"
+            }
+          ]
+        },
+        {
+          "paragraph": "168",
+          "xmlDocumentId": "BJNR001950896BJNE016002377",
+          "sha256": "ef420c7b994c1b6c156d581f488aff74b9da60bfe7c516abc384a15166c37f65",
+          "pinpoint": "§ 168 BGB, Grundverhältnis und entsprechende Anwendung des § 167 Abs. 1 BGB",
+          "usedBy": [
+            "hgb.52.1.1.revocable-independently-of-contract",
+            "hgb.52.3.1.procuration-survives-death-of-principal"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "Auf die Erklärung des Widerrufs findet die Vorschrift des § 167 Abs. 1 entsprechende Anwendung"
+            },
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "Das Erlöschen der Vollmacht bestimmt sich nach dem ihrer Erteilung zugrunde liegenden Rechtsverhältnis"
+            }
+          ]
+        },
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "§ 1922 Abs. 1 BGB, Gesamtrechtsnachfolge",
+          "usedBy": [
+            "hgb.52.3.1.procuration-survives-death-of-principal"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "geht deren Vermögen (Erbschaft) als Ganzes auf eine oder mehrere andere Personen (Erben) über"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": []
+}

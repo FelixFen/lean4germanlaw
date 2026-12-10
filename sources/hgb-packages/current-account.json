@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "id": "current-account",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CurrentAccountCases",
+  "limits": [
+    "Die Vereinbarung der laufenden Rechnung, der Abrechnungsvorgang und die Wirksamkeit der Kündigung werden als nachweisbedürftige Tatsachen geprüft.",
+    "Der jeweilige Überschuss wird als ermittelter Betrag übernommen. Buchung, Saldoberechnung und Anerkenntnis werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "355",
+      "xmlDocumentId": "BJNR002190897BJNE024200300",
+      "sha256": "a40046c6f84e42a40a6e03355b34e6905433c9da17f6289fab08cc5e7f41d72b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.355.1.1.current-account",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in regelmäßigen Zeitabschnitten durch Verrechnung und Feststellung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CurrentAccount.Relation.isCurrentAccount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CurrentAccount.Examples.a_merchant_and_the_periodic_mutual_settlement_are_required"
+          ],
+          "caseIds": [
+            "hgb-current-account-closing-includes-interest",
+            "hgb-current-account-one-sided-record",
+            "hgb-current-account-no-periodic-settlement",
+            "hgb-current-account-account-open",
+            "hgb-current-account-interim-statement",
+            "hgb-current-account-closure-open",
+            "hgb-current-account-different-schedule",
+            "hgb-current-account-schedule-disputed",
+            "hgb-current-account-zero-balance",
+            "hgb-current-account-mid-period-termination",
+            "hgb-current-account-restricted-termination",
+            "hgb-current-account-no-termination",
+            "hgb-current-account-termination-balance-open",
+            "hgb-current-account-balance-from-earlier-period"
+          ],
+          "premises": [
+            "Mindestens ein Beteiligter ist Kaufmann. Die Geschäftsverbindung erfasst beiderseitige Ansprüche, Leistungen und Zinsen zur regelmäßigen Verrechnung und Saldierung."
+          ]
+        },
+        {
+          "id": "hgb.355.1.1.surplus-interest-including-interest",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auch soweit in der Rechnung Zinsen enthalten sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CurrentAccount.Closing.surplusInterest",
+            "GermanLegalLean.HGB.CurrentAccount.Closing.interestBaseMinor",
+            "GermanLegalLean.HGB.CurrentAccount.Closing.accrualStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CurrentAccount.Examples.interest_begins_at_closing_on_the_whole_net_balance"
+          ],
+          "caseIds": [
+            "hgb-current-account-closing-includes-interest",
+            "hgb-current-account-one-sided-record",
+            "hgb-current-account-no-periodic-settlement",
+            "hgb-current-account-account-open",
+            "hgb-current-account-interim-statement",
+            "hgb-current-account-closure-open",
+            "hgb-current-account-different-schedule",
+            "hgb-current-account-schedule-disputed",
+            "hgb-current-account-zero-balance",
+            "hgb-current-account-mid-period-termination",
+            "hgb-current-account-restricted-termination",
+            "hgb-current-account-no-termination",
+            "hgb-current-account-termination-balance-open",
+            "hgb-current-account-balance-from-earlier-period"
+          ],
+          "premises": [
+            "Der berechtigte Teilnehmer kann ab dem Tag des tatsächlichen Rechnungsabschlusses Zinsen vom gesamten Überschuss einschließlich schon eingestellter Zinsen verlangen."
+          ]
+        },
+        {
+          "id": "hgb.355.2.1.default-annual-closing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "jährlich einmal, sofern nicht ein anderes bestimmt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CurrentAccount.Relation.annualClosing"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CurrentAccount.Examples.one_annual_closing_is_the_default_failing_an_alternative"
+          ],
+          "caseIds": [
+            "hgb-current-account-closing-includes-interest",
+            "hgb-current-account-one-sided-record",
+            "hgb-current-account-no-periodic-settlement",
+            "hgb-current-account-account-open",
+            "hgb-current-account-interim-statement",
+            "hgb-current-account-closure-open",
+            "hgb-current-account-different-schedule",
+            "hgb-current-account-schedule-disputed",
+            "hgb-current-account-zero-balance",
+            "hgb-current-account-mid-period-termination",
+            "hgb-current-account-restricted-termination",
+            "hgb-current-account-no-termination",
+            "hgb-current-account-termination-balance-open",
+            "hgb-current-account-balance-from-earlier-period"
+          ],
+          "premises": [
+            "Für die laufende Rechnung gilt ohne wirksame anderweitige Bestimmung ein Rechnungsabschluss pro Jahr."
+          ]
+        },
+        {
+          "id": "hgb.355.3.1.ordinary-termination",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auch während der Dauer einer Rechnungsperiode jederzeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CurrentAccount.Termination.ordinaryTermination"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CurrentAccount.Examples.mid_period_termination_creates_payment_claim_only_for_a_resulting_surplus"
+          ],
+          "caseIds": [
+            "hgb-current-account-closing-includes-interest",
+            "hgb-current-account-one-sided-record",
+            "hgb-current-account-no-periodic-settlement",
+            "hgb-current-account-account-open",
+            "hgb-current-account-interim-statement",
+            "hgb-current-account-closure-open",
+            "hgb-current-account-different-schedule",
+            "hgb-current-account-schedule-disputed",
+            "hgb-current-account-zero-balance",
+            "hgb-current-account-mid-period-termination",
+            "hgb-current-account-restricted-termination",
+            "hgb-current-account-no-termination",
+            "hgb-current-account-termination-balance-open",
+            "hgb-current-account-balance-from-earlier-period"
+          ],
+          "premises": [
+            "Die laufende Rechnung ist im Zweifel auch während einer laufenden Rechnungsperiode kündbar."
+          ]
+        },
+        {
+          "id": "hgb.355.3.1.payment-after-termination",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nach der Rechnung ein Überschuß gebührt, dessen Zahlung beanspruchen kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CurrentAccount.Termination.paymentAfterTermination"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CurrentAccount.Examples.mid_period_termination_creates_payment_claim_only_for_a_resulting_surplus"
+          ],
+          "caseIds": [
+            "hgb-current-account-closing-includes-interest",
+            "hgb-current-account-one-sided-record",
+            "hgb-current-account-no-periodic-settlement",
+            "hgb-current-account-account-open",
+            "hgb-current-account-interim-statement",
+            "hgb-current-account-closure-open",
+            "hgb-current-account-different-schedule",
+            "hgb-current-account-schedule-disputed",
+            "hgb-current-account-zero-balance",
+            "hgb-current-account-mid-period-termination",
+            "hgb-current-account-restricted-termination",
+            "hgb-current-account-no-termination",
+            "hgb-current-account-termination-balance-open",
+            "hgb-current-account-balance-from-earlier-period"
+          ],
+          "premises": [
+            "Nach wirksamer Kündigung steht dem Teilnehmer die Auszahlung des sich aus dieser Rechnung ergebenden Überschusses zu."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Für den nach § 355 Abs. 1 verzinslichen Überschuss bestimmt § 352 Abs. 2 die Höhe.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "provision": "§ 352",
+          "xmlDocumentId": "BJNR002190897BJNE023901305",
+          "sha256": "0974f2cbb6cd48799cd867b1fe3c7fdfcc5b259af790e7000e2714d0b8c4f73c",
+          "pinpoint": "§ 352 Abs. 2 HGB, Zinshöhe für den offenen HGB-Satz",
+          "usedBy": [
+            "hgb.355.1.1.surplus-interest-including-interest"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "fünf vom Hundert für das Jahr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Ansprüche auf Zinsen außerhalb des § 355 HGB unterliegen ihrer eigenen Grundlage.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "provision": "§ 248",
+          "xmlDocumentId": "BJNR001950896BJNE024102377",
+          "sha256": "3a12f362ec9eaef77dc3049af3fe4026e074dac2814f5d7c7c24302618f72573",
+          "pinpoint": "§ 248 BGB, Zinseszinsvereinbarungen",
+          "usedBy": [
+            "hgb.355.1.1.surplus-interest-including-interest"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "dass fällige Zinsen wieder Zinsen tragen sollen"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

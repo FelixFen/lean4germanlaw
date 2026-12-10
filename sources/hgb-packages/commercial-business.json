@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "id": "commercial-business",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CommercialBusiness",
+  "limits": [
+    "Die Zugehörigkeit eines Betriebs zum allgemeinen Gewerberecht, der tatsächliche Betrieb und das Erfordernis kaufmännischer Organisation werden für denselben Unternehmensträger und Zeitpunkt festgestellt.",
+    "Die Vorschrift nennt keine festen Größenkriterien. Die fachliche Einschätzung von Art oder Umfang und die zeitliche Anwendbarkeit bleiben eigene Fallprämissen. Sonderwege einschließlich § 3 HGB werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR002190897BJNE000401307",
+      "sha256": "9ed08d57e5313ad9939dca384a5b5fd160362d6ac7e35c19c5c35338486fc968",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.1.1.1.operator-of-commercial-business-is-merchant",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kaufmann im Sinne dieses Gesetzbuchs ist, wer ein Handelsgewerbe betreibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialBusiness.Assessment.merchant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialBusiness.Examples.proved_trade_and_need_for_commercial_organisation_support_merchant_status",
+            "GermanLegalLean.HGB.CommercialBusiness.Examples.commercial_organisation_alone_does_not_establish_status"
+          ],
+          "caseIds": [
+            "hgb-merchant-commercial-organisation-required", "hgb-merchant-no-operation",
+            "hgb-merchant-agricultural-operation"
+          ],
+          "premises": ["Betreiber und konkreter Gewerbebetrieb sind am Stichtag zugeordnet."]
+        },
+        {
+          "id": "hgb.1.2.1.trade-except-where-commercial-organisation-is-unnecessary",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nach Art oder Umfang einen in kaufmännischer Weise eingerichteten Geschäftsbetrieb nicht erfordert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialBusiness.Assessment.trade",
+            "GermanLegalLean.HGB.CommercialBusiness.Assessment.commercialOrganisation",
+            "GermanLegalLean.HGB.CommercialBusiness.Assessment.commercialBusiness",
+            "GermanLegalLean.HGB.CommercialBusiness.Assessment.smallTrade"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialBusiness.Examples.absence_and_uncertainty_of_need_have_distinct_results"
+          ],
+          "caseIds": [
+            "hgb-merchant-commercial-organisation-required", "hgb-merchant-small-trade",
+            "hgb-merchant-organisation-open"
+          ],
+          "premises": ["Ob Art oder Umfang kaufmännische Organisation erfordern, wird am Einzelfall festgestellt."]
+        }
+      ]
+    }
+  ]
+}

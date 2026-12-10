@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 1,
+  "id": "commercial-register-entry",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CommercialRegisterEntry",
+  "limits": [
+    "Der Eintritt der beiden Voraussetzungen bildet den Wirksamkeitszeitpunkt der konkreten Eintragung im Datenspeicher.",
+    "Die Verordnungsprüfung betrifft § 8a Abs. 2. Erfüllung der sonstigen Erlassvoraussetzungen und Auslegung der konkreten Bundes- und Landesverordnungen verlangen eigene Prüfungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "8a",
+      "xmlDocumentId": "BJNR002190897BJNE079507360",
+      "sha256": "65ecc5fdda57619d334a6873c1340cb9f993cbbbe512ea4c68d7d81f21397a8f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.8a.1.1.effect-from-storage-and-durable-reproduction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf Dauer inhaltlich unverändert in lesbarer Form wiedergegeben werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.EntryAssessment.matches",
+            "GermanLegalLean.HGB.CommercialRegisterEntry.EntryAssessment.effect",
+            "GermanLegalLean.HGB.CommercialRegisterEntry.EntryAssessment.effectiveAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.Examples.effect_requires_both_events_for_the_same_entry"
+          ],
+          "caseIds": [
+            "hgb-register-entry-both-events",
+            "hgb-register-entry-wrong-entry",
+            "hgb-register-entry-temporary-readability",
+            "hgb-register-entry-future-readability"
+          ],
+          "premises": [
+            "Aufnahme und dauerhafte Wiedergabefähigkeit betreffen genau die identifizierte Eintragung im rechtlich bestimmten Datenspeicher."
+          ]
+        },
+        {
+          "id": "hgb.8a.2.1.state-ordinances-with-federal-priority",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit nicht durch das Bundesministerium der Justiz nach § 387 Abs. 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.OrdinanceAssessment.scope",
+            "GermanLegalLean.HGB.CommercialRegisterEntry.OrdinanceAssessment.emitterAuthorised",
+            "GermanLegalLean.HGB.CommercialRegisterEntry.OrdinanceAssessment.authorised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.Examples.federal_priority_and_formats_bound_state_ordinances"
+          ],
+          "caseIds": [
+            "hgb-register-ordinance-state-government",
+            "hgb-register-ordinance-federal-priority",
+            "hgb-register-ordinance-federal-scope-open",
+            "hgb-register-ordinance-delegation-matched"
+          ],
+          "premises": [
+            "Die rechtliche Reichweite der Bundesverordnung nach § 387 Abs. 2 FamFG ist für denselben Regelungsgegenstand festgestellt."
+          ]
+        },
+        {
+          "id": "hgb.8a.2.2.transfer-and-document-format-details",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Einzelheiten der Datenübermittlung regeln sowie die Form zu übermittelnder elektronischer Dokumente festlegen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.Matter.isDetail",
+            "GermanLegalLean.HGB.CommercialRegisterEntry.OrdinanceAssessment.detailAuthority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.Examples.federal_priority_and_formats_bound_state_ordinances"
+          ],
+          "caseIds": [
+            "hgb-register-ordinance-format-suitable",
+            "hgb-register-ordinance-format-unsuitable"
+          ],
+          "premises": [
+            "Eignung des Regelungsdetails für die Bearbeitung durch das Gericht wird eigenständig beurteilt."
+          ]
+        },
+        {
+          "id": "hgb.8a.2.3.delegation-to-state-justice-administration",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Landesregierungen können die Ermächtigung durch Rechtsverordnung auf die Landesjustizverwaltungen übertragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.Delegation.covers",
+            "GermanLegalLean.HGB.CommercialRegisterEntry.OrdinanceAssessment.delegatedAuthority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRegisterEntry.Examples.delegation_must_be_effective_at_enactment"
+          ],
+          "caseIds": [
+            "hgb-register-ordinance-delegation-matched",
+            "hgb-register-ordinance-delegation-late",
+            "hgb-register-ordinance-state-government"
+          ],
+          "premises": [
+            "Reichweite und Wirksamkeit der Übertragungsverordnung werden für dasselbe Land und dieselbe Regelung geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Die Reichweite einer einschlägigen Bundesverordnung ist für das konkret geprüfte Regelungsdetail zu ermitteln.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR258700008BJNE039305125",
+          "sha256": "5e27f4fbe5a40b1a8ba6fe2633d17ecf56344e3cdb47090b305f08d29f3c81b7",
+          "pinpoint": "§ 387 Abs. 2 Satz 1 FamFG",
+          "usedBy": [
+            "hgb.8a.2.1.state-ordinances-with-federal-priority"
+          ]
+        }
+      ]
+    }
+  ]
+}
