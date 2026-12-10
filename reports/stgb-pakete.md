@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-143 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 458 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 95 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 95 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+146 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 471 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 97 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 97 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 281 Beweisterme und 573 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 569 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 287 Beweisterme und 595 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 587 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 361 der 458 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 368 der 471 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 66 | 340 |
+| 2 · Besonderer Teil | 406 | 69 | 337 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -992,6 +992,44 @@ Für 361 der 458 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-261-9-foreign` | Das Geld stammt aus Steuerbetrug im Ausland, der auch dort strafbar und im Inland rechtswidrig wäre. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Auslandstat steht der inländischen rechtswidrigen Tat als Vortat gleich | 6 | 0 |
 | `stgb-261-9-foreign-eu` | Das Geld stammt aus Menschenhandel im Ausland; die Tat ist dort straflos, aber nach EU-Vorgaben mit Strafe zu bedrohen. | Geldwäsche: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Auslandstat steht der inländischen rechtswidrigen Tat als Vortat gleich | 6 | 0 |
 | `stgb-261-9-foreign-unpunished` | Das Geld stammt aus einer Auslandstat, die am Tatort straflos ist und keine EU-Vorgabe erfasst. | — | 8 | 0 |
+
+## Begünstigung und Strafvereitelung nach §§ 257, 258, 258a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/obstruction.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Obstruction.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 257 | 4 | 2 | 0 | 0 | Teilinventar |
+| § 258 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 258a | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 257 Abs. 1 bis 3, § 258 Abs. 1 bis 6 und § 258a Abs. 1 bis 3. § 257 Abs. 4 (Antrag, Ermächtigung, Strafverlangen, § 248a sinngemäß) ist nicht modelliert; deshalb ist das Inventar zu § 257 nicht vollständig.
+- Vortat, Absicht, Vorsatz beziehungsweise Wissentlichkeit, Angehörigeneigenschaft (§ 11 Abs. 1 Nr. 1), Amtsträgerstellung und Berufung zur Mitwirkung sind Eingaben. Ob die Hilfe die Vorteile tatsächlich sichert, ob eine bloße Hilfe zur Flucht (dann § 258) vorliegt und ob der Erfolg der Vereitelung eingetreten ist, stellt der Anwender fest.
+- Die Deckelung nach § 257 Abs. 2 und § 258 Abs. 3 wird nur über die Höchstdauer der Freiheitsstrafe der Vortat gebildet (Minimum über maxMonths); die Geldstrafe und die Mindeststrafen der Vortat bleiben unberücksichtigt, ebenso Qualifikationen und Milderungen der Vortat.
+- § 258 Abs. 5 wird auch für § 258a angewendet; die Vorsatz-Selbstbegünstigung ist als Eingabe abgebildet. Die Teilnahme am Vortäter, Konkurrenzen sowie die Frage, wann der Versuch beginnt oder die Vereitelung vollendet ist, werden nicht geprüft.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-257-1-secure` | Berta versteckt die Beute ihres Bekannten Paul, damit er die Vorteile seines Diebstahls behält. | Begünstigung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Begünstigung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-257-1-flight-help` | Berta fährt den Dieb Paul zum Bahnhof, damit er der Polizei entkommt; Vorteile sichern will sie nicht. | Strafvereitelung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-257-1-no-prior-offence` | Berta hilft, aber Paul hat keine rechtswidrige Tat begangen. | — | 14 | 0 |
+| `stgb-257-2-capped` | Die Vortat ist ein geringfügiger Diebstahl mit Höchststrafe von sechs Monaten; die Begünstigung ist darauf gedeckelt. | Begünstigung: Freiheitsstrafe von 1 Monat bis 6 Monaten oder Geldstrafe von 5 bis 360 Tagessätzen · Begünstigung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 6 Monaten oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-257-3-participant` | Berta hat beim Diebstahl selbst als Mittäterin mitgewirkt und verwahrt später die Beute. | Straflos: wegen Beteiligung an der Vortat strafbar | 13 | 0 |
+| `stgb-257-3-instigator` | Berta, Mittäterin der Vortat, stiftet den unbeteiligten Max an, die Beute zu verstecken. | Begünstigung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Begünstigung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafbar trotz Beteiligung: Anstiftung eines Unbeteiligten zur Begünstigung | 11 | 0 |
+| `stgb-258-1-frustrate` | Berta gibt gegenüber der Polizei wissentlich ein falsches Alibi für Paul und vereitelt dessen Bestrafung. | Strafvereitelung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-258-1-not-deliberate` | Berta vereitelt unabsichtlich und ohne es zu wissen die Bestrafung, weil sie sich irrt. | — | 14 | 0 |
+| `stgb-258-2-enforcement` | Berta versteckt den verurteilten Paul vor dem Strafvollzug. | Vollstreckungsvereitelung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-258-3-capped` | Die Vortat ist mit höchstens einem Jahr bedroht; die Strafvereitelung ist darauf gedeckelt. | Strafvereitelung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-258-4-attempt` | Berta will Paul decken, die Polizei durchschaut das falsche Alibi sofort; der Erfolg bleibt aus. | Versuchte Strafvereitelung ist strafbar | 13 | 0 |
+| `stgb-258-5-self` | Berta und Paul haben die Tat gemeinsam begangen; Berta deckt ihn und zugleich sich selbst. | Straflos: Selbstbegünstigung | 13 | 0 |
+| `stgb-258-6-relative` | Bertas Bruder Paul hat getötet; Berta gibt ihm ein falsches Alibi. | Straffrei: Tat zugunsten eines Angehörigen | 13 | 0 |
+| `stgb-258a-1-official` | Kommissar Kurt unterschlägt Beweismittel und vereitelt in dem von ihm mitgeführten Verfahren die Bestrafung. | Strafvereitelung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung im Amt: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 11 | 0 |
+| `stgb-258a-1-not-official` | Berta, eine Privatperson, unterschlägt Beweismittel; § 258a gilt für sie nicht. | Strafvereitelung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 12 | 0 |
+| `stgb-258a-1-less-severe` | Kommissar Kurt vereitelt die Bestrafung in einem minder schweren Fall. | Strafvereitelung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung, Strafrahmen durch die Vortat gedeckelt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Strafvereitelung im Amt: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Strafvereitelung im Amt, minder schwerer Fall: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
+| `stgb-258a-2-attempt` | Staatsanwältin Sara will ein Verfahren hintertreiben; die Absicht scheitert. | Versuchte Strafvereitelung ist strafbar · Versuchte Strafvereitelung im Amt ist strafbar | 12 | 0 |
+| `stgb-258a-3-relative` | Kommissar Kurt unterschlägt Beweise zugunsten seines Bruders; das Angehörigenprivileg gilt für ihn nicht. | Straffrei: Tat zugunsten eines Angehörigen · Strafvereitelung im Amt: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Strafbar im Amt trotz Angehörigen und ohne Deckelung durch die Vortat | 11 | 0 |
 
 ## Erschleichen von Leistungen nach § 265a StGB
 

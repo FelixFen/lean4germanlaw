@@ -50,6 +50,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 242–244, 248a** Diebstahl als erstes Paket des Besonderen Teils: Grundtatbestand, Regelbeispiele mit Geringwertigkeitsklausel, Qualifikationen mit Strafrahmen, Antragserfordernis
 - **§§ 246, 247, 248b** Unterschlagung (subsidiär) und veruntreuende Unterschlagung, Haus- und Familiendiebstahl als absolutes Antragsdelikt, unbefugter Gebrauch eines Fahrzeugs
 - **§§ 249–252** Raub, schwerer Raub nach Abs. 1 und 2 mit minder schweren Fällen, Raub mit Todesfolge, räuberischer Diebstahl
+- **§§ 257–258a** Begünstigung, Strafvereitelung, Strafvereitelung im Amt mit Deckelung durch die Vortat und Angehörigenprivileg
 - **§§ 253, 255, 259** Erpressung mit Verwerflichkeitsklausel und Regelbeispielen, räuberische Erpressung, Hehlerei mit Antragserfordernis
 - **§ 261** Geldwäsche mit Tathandlungen, Leichtfertigkeit, Selbstgeldwäsche, Verpflichteten, besonders schweren Fällen, tätiger Reue und Auslandsvortat
 - **§ 263** Betrug: Grundtatbestand und Versuch, besonders schwerer Fall mit Geringwertigkeitsklausel, gewerbsmäßiger Bandenbetrug, Antragserfordernis
