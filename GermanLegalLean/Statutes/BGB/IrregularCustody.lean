@@ -42,7 +42,11 @@ def Terms.binding (a : Terms) (c : Contract) (d : Deposit) (event : Occurrence) 
     a.agreed event a.effectiveByTriggerAtSharedMark,
   fact source "Beide Parteien haben die konkret beanstandete unregelmäßige Verwahrungsabrede tatsächlich wirksam getroffen"
     a.partiesActuallyAgreedTheseTerms,
-  fact source "Gegenstand der genau geprüften Hinterlegung ist als vertretbare Sache eingeordnet" a.assetLegallyFungible,
+  (match c.objectKind with
+  | .animal _ => .all [c.correspondingRule .fungibility event.atTime Objects.fungibleSource,
+    .fact "Der konkrete Tierbestand ist nach Verkehrspraxis bei entsprechender Anwendung des § 91 vertretbar"
+      a.assetLegallyFungible [Objects.analogousSource,Objects.fungibleSource,source]]
+  | _ => fact source "Gegenstand der genau geprüften Hinterlegung ist als vertretbare Sache eingeordnet" a.assetLegallyFungible),
   a.forSecurities c]
 
 def Terms.securitiesExpressRequirement (a : Terms) (c : Contract) : Guard := .all [
@@ -66,6 +70,7 @@ structure TitleTransfer where
 
 def TitleTransfer.activates (o : TitleTransfer) (c : Contract) (d : Deposit) (source : String) : Guard := .all [
   o.terms.binding c d o.transferred source,
+  c.correspondingRule .ownershipTransferLoan o.transferred.atTime source,
   ({ref := o.terms.ref,event := o.transferred} : Point).bound c.ref c.asOf source "Eigentumsübergang auf den Verwahrer ist für diese hinterlegte Sache belegt",
   chronology source [c.concluded,d.handover,o.transferred,o.terms.agreed],
   followsOrCoincides source "Eigentum ging für diese Hinterlegung bei oder nach der konkreten Übergabe über"
@@ -89,6 +94,7 @@ def ConsumptionPermission.withAppropriation (p : ConsumptionPermission) (c : Con
     | none => .check "Gestattung für sich genügt ohne tatsächliche Aneignung nicht" false
     | some taking => .all [
       p.terms.binding c d taking.event source,
+      c.correspondingRule .appropriationLoan taking.event.atTime source,
       taking.bound c.ref c.asOf source "Verwahrer eignet sich den hierfür konkret überlassenen Bestand tatsächlich an",
       chronology source [c.concluded,d.handover,p.terms.agreed,taking.event],
       PaidBusinessManagement.ordered source "Aneignung betrifft genau den bereits hinterlegten Bestand"
@@ -136,6 +142,9 @@ private def Transition.regimeGuard (r : Regime) (c : Contract) (source : String)
   | .ordinaryMovable known | .fungibleGoods known | .securities known => .all [
     .check "Sachverweisung gilt nur für gerade diese anderen vertretbaren Sachen" (r == .commodityLoan),
     fact source "Verweisung betrifft eine tatsächlich vom Geld zu unterscheidende konkrete Sache" known]
+  | .animal a => .all [
+    .check "Für den Tierbestand kommt nur die Sach-, nicht die Gelddarlehensverweisung in Betracht" (r == .commodityLoan),
+    a.custodySubject]
   | .immovable => .bottom
   | .unknown => gap source "Klassifikation des tatsächlich hinterlegten Bestands als Geld oder andere vertretbare Sache"
   | .disputed => fact source "Geld- oder Sachqualität des konkret hinterlegten Gegenstands ist streitig" .disputed
@@ -186,6 +195,7 @@ def ReturnArrangement.usesCustodyLaw (a : ReturnArrangement) (t : Transition) (c
   let coherent := chronology source ([c.concluded,d.handover,assessed.event] ++ t.knownEvents c ++ relevant)
   if !coherent.established then coherent else
   .all [assessed.bound c.ref c.asOf source "Konkret zu entscheidende Rückgabezeit oder Rückgabeort ist bestimmt",
+    c.correspondingRule (if which == .time then .loanReturnTime else .loanReturnPlace) assessed.event.atTime source,
     t.withRegimeAt c d kind assessed.event.atTime (fun _ => .top),
     match a with
     | .custodyRulesInResidualDoubt verified =>

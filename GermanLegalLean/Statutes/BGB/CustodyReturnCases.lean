@@ -4,7 +4,7 @@ import GermanLegalLean.Statutes.BGB.CustodyAgreementsCases
 namespace GermanLegalLean.BGB.CustodyReturnCases
 
 open CustodyAgreements CustodyReturn CustodyRemuneration IrregularCustody
-open CustodyAgreementsCases (box c depot happened amountIs openResult overdueFee)
+open CustodyAgreementsCases (box c depot happened amountIs openResult overdueFee dog dogDeposit dogWith dogSafekeeping dogContract reviewed)
 
 def asksForReturn : Demand := ⟨box,.depositorReturns,box.depositor,box.keeper,happened "Hinterlegerin verlangt Rückgabe" 20,
   happened "Rückforderung geht dem Verwahrer zu" 25,.yes,.yes,.unknown,.unknown,.unknown,.yes,.yes⟩
@@ -116,6 +116,49 @@ theorem time_and_place_retain_separate_custody_rules_in_legal_doubt :
 private def result (id label : String) (sources : List String) (g : Guard) : Branch String := ⟨id,sources,box.contract,label,g,none⟩
 private def demo (id desc : String) (findings : List (Branch String)) : PackageCase := ⟨id,desc,findings,some c.asOf,[],[]⟩
 
+def dogReturn : Demand := {asksForReturn with ref := dog}
+def dogReturnRule := reviewed dog .demandReturn
+def dogLimitationRule := reviewed dog .returnLimitation
+def dogReturnContract := dogWith [dogSafekeeping,dogReturnRule,dogLimitationRule]
+def dogMoneyUse := {ownUse with point := {ownUse.point with action := ⟨dog,ownUse.point.action.event⟩},cashObject := dog.object}
+
+def livestock : Ref := ⟨"BESTAND-1","Tara Hinterlegerin","Fina Verwahrerin","Tiere derselben bezeichneten Art und Verkehrsklasse"⟩
+def livestockDeposit := {depot with
+  ref := livestock
+  handedBy := livestock.depositor
+  receivedBy := livestock.keeper
+  handover := happened "Der einzeln zugeordnete Bestand wird tatsächlich übergeben" 12}
+def livestockDuty := reviewed livestock .safekeeping
+def livestockFungibility := reviewed livestock .fungibility
+def livestockTitleRule := reviewed livestock .ownershipTransferLoan
+def livestockWith (reviews : List AnimalRuleReview) : Contract := {c with
+  ref := livestock
+  concluded := happened "Hinterlegungsvereinbarung zum bezeichneten Tierbestand" 10
+  objectKind := .animal ⟨.yes,.yes,reviews⟩}
+def livestockContract := livestockWith [livestockDuty,livestockFungibility,livestockTitleRule]
+def livestockTerms : Terms := ⟨livestock,livestockDeposit.handover,.yes,.yes,.yes,.unknown⟩
+def livestockTransfer : TitleTransfer := ⟨livestockTerms,livestockDeposit.handover,.yes,.yes,.unknown⟩
+def livestockLoan : Transition := .transferOwnership livestockTransfer
+def nonfungibleLivestockLoan : Transition :=
+  .transferOwnership {livestockTransfer with terms := {livestockTerms with assetLegallyFungible := .no}}
+
+theorem animal_return_and_the_start_of_limitation_need_separate_actual_findings:
+    (dogReturn.returnOwed dogReturnContract dogDeposit).established ∧
+    (dogReturn.withReturnLimitationStart dogReturnContract dogDeposit (tickIs 25)).established ∧
+    openResult (dogReturn.returnOwed dogContract dogDeposit) ∧
+    openResult (dogReturn.withReturnLimitationStart (dogWith [dogSafekeeping,dogReturnRule]) dogDeposit (tickIs 25)) ∧
+    (dogMoneyUse.interestOwed dogReturnContract dogDeposit).established false := by decide +kernel
+
+theorem an_animal_batch_does_not_become_a_commodity_loan_without_an_individual_fungibility_finding:
+    (livestockLoan.commodityLoanAt livestockContract livestockDeposit 12).established ∧
+    (livestockLoan.moneyLoanAt livestockContract livestockDeposit 12).established false ∧
+    (nonfungibleLivestockLoan.commodityLoanAt livestockContract livestockDeposit 12).established false ∧
+    openResult (livestockLoan.commodityLoanAt (livestockWith [livestockDuty,livestockTitleRule]) livestockDeposit 12) ∧
+    openResult (livestockLoan.commodityLoanAt (livestockWith [livestockDuty,livestockFungibility]) livestockDeposit 12) := by decide +kernel
+
+private def animalResult (r : Ref) (id label : String) (sources : List String) (g : Guard) : Branch String :=
+  ⟨id,sources,r.object,label,g,none⟩
+
 def cases : List PackageCase := [
   demo "695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN" "Beide Personen verlangen die Rückabwicklung der tatsächlich hinterlegten Sache. Das erste wirksame Verlangen und die jeweilige Vertragsdauer werden getrennt ausgewertet." [
     result "rückgabe" "Hinterleger kann die tatsächlich hinterlegte Sache auch vor Ende einer festgelegten Zeit zurückfordern" [depositorDemandSource] (asksForReturn.returnOwed c depot),
@@ -155,7 +198,26 @@ def cases : List PackageCase := [
     result "zeitnach-verwahrung" "Für die Rückgabezeit verbleibt es im rechtlich belegten Zweifelsfall bei den Vorschriften des Verwahrungsvertrags" [custodyReturnTimeSource]
       (timeStillCustody.usesCustodyLaw fromAppropriation cashContract moneyDeposit .moneyLoan .time actualReview),
     result "ortnach-verwahrung" "Das gleiche gesetzliche Zweifelprinzip gilt eigenständig für den Rückgabeort" [custodyReturnPlaceSource]
-      (timeStillCustody.usesCustodyLaw fromAppropriation cashContract moneyDeposit .moneyLoan .place actualReview)]]
+      (timeStillCustody.usesCustodyLaw fromAppropriation cashContract moneyDeposit .moneyLoan .place actualReview)],
+  demo "695-698-TIERVERWAHRUNG-RÜCKGABE" "Die wirksame Rückforderung eines tatsächlich in der Pension abgegebenen Tiers geht bei Zeitmarke 25 zu. Aufbewahrung, Rückforderung und Verjährungsbeginn haben je einen eigenen Befund zur Anwendbarkeit auf diese Verwahrung." [
+    animalResult dog "rückgabe" "Der Verwahrer muss das konkret bezeichnete Tier zurückgeben"
+      [depositorDemandSource,Objects.analogousSource] (dogReturn.returnOwed dogReturnContract dogDeposit),
+    animalResult dog "verjährungsbeginn" "Die Verjährung des Rückgabeanspruchs beginnt mit dem tatsächlich wirksamen ersten Zugang bei Zeitmarke 25"
+      [depositorClockSource,Objects.analogousSource] (dogReturn.withReturnLimitationStart dogReturnContract dogDeposit (tickIs 25)),
+    animalResult dog "kein-übergang-der-regel" "Die Rückforderung trägt den Beginn auch ohne Prüfung entgegenstehender Regeln für diese Fristfrage"
+      [depositorClockSource,Objects.analogousSource]
+      (dogReturn.withReturnLimitationStart (dogWith [dogSafekeeping,dogReturnRule]) dogDeposit (tickIs 25)),
+    animalResult dog "tiergegenstand-kein-geld" "Die Aufbewahrung und Verwendung des Tiers löst Verzinsung als hinterlegtes Geld aus"
+      [ownMoneySource,Objects.animalSource] (dogMoneyUse.interestOwed dogReturnContract dogDeposit)],
+  demo "700-TIERBESTAND-UND-VERTRETBARKEIT" "In einem synthetischen Lagergeschäft ist für den bezeichneten Tierbestand die Vertretbarkeit nach der Verkehrspraxis individuell rechtlich festgestellt. Der Besitz- und Eigentumsübergang und die Ersatzpflicht bei genau dieser Hinterlegung sind gesondert belegt." [
+    animalResult livestock "sachdarlehen" "Die Vorschriften über das Sachdarlehen gelten für das belegte Geschäft über den vertretbaren Tierbestand"
+      [titleGoodsSource,Objects.analogousSource,Objects.fungibleSource] (livestockLoan.commodityLoanAt livestockContract livestockDeposit 12),
+    animalResult livestock "keine-vertretbarkeit" "Die Verweisung gilt auch bei ausdrücklich verneinter Vertretbarkeit des Bestands"
+      [titleGoodsSource,Objects.analogousSource,Objects.fungibleSource]
+      (nonfungibleLivestockLoan.commodityLoanAt livestockContract livestockDeposit 12),
+    animalResult livestock "anwendungsbereich-offen" "Die Aufbewahrung und Vertretbarkeit entscheiden schon ohne eigene § 700-Prüfung über das Sachdarlehen"
+      [titleGoodsSource,Objects.analogousSource,Objects.fungibleSource]
+      (livestockLoan.commodityLoanAt (livestockWith [livestockDuty,livestockFungibility]) livestockDeposit 12)]]
 
 def package : Package := ⟨"custody-return-and-fees","Rückgabe, Vergütung und unregelmäßige Verwahrung nach §§ 695–700 BGB",cases⟩
 

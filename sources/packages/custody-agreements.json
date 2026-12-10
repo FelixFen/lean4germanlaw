@@ -6,12 +6,14 @@
   "limits": [
     "Wirksamkeit der Verwahrungsabrede, rechtswirksam zugeordnete tatsächliche Übergabe, erwartete Entgeltlichkeit und Fremdrollen können ausdrücklich fallbezogene Rechtsbeurteilungen sein.",
     "Eigene Sorgfalt, grobes Verschulden, Gefahr, sachgerechte Aufwendung, rechtzeitige Warnung und kausale Schadensidentität sind unterschiedliche Beurteilungen. Aus der Haftungsbeschränkung bei gestatteter Drittverwahrung folgt keine generelle Freizeichnung für sonstige eigene Pflichtverletzungen.",
-    "Das Paket prüft den konkret erfassten Schadensgrund nach § 694 und die drei gesetzlichen Ausnahmen. Andere deliktische oder vertragliche Schadensfragen können einen eigenen Prüfgegenstand bilden."
+    "Das Paket prüft den konkret erfassten Schadensgrund nach § 694 und die drei gesetzlichen Ausnahmen. Andere deliktische oder vertragliche Schadensfragen können einen eigenen Prüfgegenstand bilden.",
+    "Ein lebendes Tier wird als eigener Gegenstand erfasst. Nach § 90a Satz 3 entscheidet für jede erfasste Rechtsfrage eine auf diese Verwahrung und den maßgeblichen Zeitpunkt bezogene Prüfung, ob eine andere Bestimmung entgegensteht. Eine unbekannte Rechtslage bleibt offen. Die abweichende Spezialvorschrift im ersten Fallpaar ist eine ausdrücklich fiktive Modellprämisse."
   ],
   "proofModules": [
     "GermanLegalLean.Statutes.BGB.CustodyAgreements",
     "GermanLegalLean.Statutes.BGB.CustodyPerformance",
-    "GermanLegalLean.Verification.IndependentCustodyRules"
+    "GermanLegalLean.Verification.IndependentCustodyRules",
+    "GermanLegalLean.Verification.IndependentCustodyAnimals"
   ],
   "sections": [
     {
@@ -32,19 +34,29 @@
             "GermanLegalLean.BGB.CustodyAgreements.ObjectKind.movable",
             "GermanLegalLean.BGB.CustodyAgreements.Contract.formed",
             "GermanLegalLean.BGB.CustodyAgreements.Deposit.safekeepingOwed",
-            "GermanLegalLean.BGB.CustodyAgreements.CustodyAt.during"
+            "GermanLegalLean.BGB.CustodyAgreements.CustodyAt.during",
+            "GermanLegalLean.BGB.CustodyAgreements.AnimalSubject.custodySubject",
+            "GermanLegalLean.BGB.CustodyAgreements.OtherAnimalRule.permitsCorrespondingApplication",
+            "GermanLegalLean.BGB.CustodyAgreements.AnimalSubject.correspondingRule",
+            "GermanLegalLean.BGB.CustodyAgreements.Contract.correspondingRule"
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.CustodyAgreementsCases.the_actual_movables_deposit_and_the_implied_fee_use_separate_facts",
+            "GermanLegalLean.BGB.CustodyAgreementsCases.animal_safekeeping_requires_corresponding_application_for_the_actual_subject",
             "GermanLegalLean.Verification.IndependentCustodyRules.deposit_and_implied_pay_depend_on_different_acts_and_the_correct_object",
             "GermanLegalLean.Verification.IndependentCustodyRules.an_expressly_denied_linked_occurrence_cannot_be_used_as_positive_evidence",
-            "GermanLegalLean.Verification.IndependentCustodyRules.legally_attributed_delivery_and_acceptance_can_both_use_a_different_actual_actor"
+            "GermanLegalLean.Verification.IndependentCustodyRules.legally_attributed_delivery_and_acceptance_can_both_use_a_different_actual_actor",
+            "GermanLegalLean.Verification.IndependentCustodyAnimals.the_same_living_animal_is_outside_the_literal_thing_category_but_has_the_concrete_analogous_custody_path",
+            "GermanLegalLean.Verification.IndependentCustodyAnimals.correspondence_proof_depends_on_the_particular_issue_animal_and_period",
+            "GermanLegalLean.Verification.IndependentCustodyAnimals.concordant_overlapping_reviews_can_support_while_a_contrary_finding_remains_disputed"
           ],
           "caseIds": [
-            "688-689-VERWAHRUNG-UND-VERGÜTUNG"
+            "688-689-VERWAHRUNG-UND-VERGÜTUNG",
+            "688-689-TIERPENSION-ANWENDUNGSBEREICH"
           ],
           "premises": [
-            "Ein konkret wirksam geschlossener Verwahrungsvertrag und tatsächliche Übergabe genau dieser beweglichen Sache. Die rechtliche Zuordnung einer Übergabe- oder Empfangsperson wird ausdrücklich erfasst."
+            "Ein konkret wirksam geschlossener Verwahrungsvertrag und tatsächliche Übergabe genau dieser beweglichen Sache. Die rechtliche Zuordnung einer Übergabe- oder Empfangsperson wird ausdrücklich erfasst.",
+            "Das lebende Tier ist keine Sache. Die auf dieses Tier bezogene Aufbewahrung ist nur bei entsprechendem beweglichem Anwendungsbereich und konkret festgestellter Anwendbarkeit des § 688 erfasst."
           ]
         }
       ]
@@ -67,13 +79,16 @@
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.CustodyAgreementsCases.the_actual_movables_deposit_and_the_implied_fee_use_separate_facts",
+            "GermanLegalLean.BGB.CustodyAgreementsCases.a_fee_requires_its_own_animal_rule_assessment",
             "GermanLegalLean.Verification.IndependentCustodyRules.deposit_and_implied_pay_depend_on_different_acts_and_the_correct_object"
           ],
           "caseIds": [
-            "688-689-VERWAHRUNG-UND-VERGÜTUNG"
+            "688-689-VERWAHRUNG-UND-VERGÜTUNG",
+            "688-689-TIERPENSION-ANWENDUNGSBEREICH"
           ],
           "premises": [
-            "Konkrete, dem echten Vertragsabschluss zugeordnete Markt- und Erwartungsumstände sowie Beurteilung einer vorrangigen ausdrücklichen Abrede."
+            "Konkrete, dem echten Vertragsabschluss zugeordnete Markt- und Erwartungsumstände sowie Beurteilung einer vorrangigen ausdrücklichen Abrede.",
+            "Eine für die Aufbewahrung geprüfte entsprechende Anwendbarkeit reicht nicht für die Vergütungsfrage."
           ]
         }
       ]
@@ -451,6 +466,27 @@
           "pinpoint": "S. 1–2, konkrete Befreiung und Sicherheitsrecht bei noch nicht fälliger Verbindlichkeit",
           "usedBy": [
             "bgb.693.0.1.depositor-reimburses-reasonably-necessary-custody-expenses"
+          ]
+        },
+        {
+          "paragraph": "90a",
+          "xmlDocumentId": "BJNR001950896BJNE236602377",
+          "sha256": "001aab97002f29f7028ccbcc18a9005c3a757c48b31fb5ae0445e3e34c19ead3",
+          "pinpoint": "S. 1 und 3, Trennung zwischen Einordnung als Tier und entsprechender Sachregel, eigene jeweilige Anwendbarkeitsprüfung",
+          "usedBy": [
+            "bgb.688.0.1.contractual-duty-to-keep-entrusted-movable",
+            "bgb.689.0.1.fee-deemed-implied-when-custody-expected-only-for-pay",
+            "bgb.690.0.1.free-custodian-answers-for-usual-care-in-own-affairs",
+            "bgb.691.0.1.no-deposit-with-third-party-in-residual-doubt",
+            "bgb.691.0.2.permitted-third-party-placement-limits-own-fault-to-placement",
+            "bgb.691.0.3.assistant-fault-attributed-under-section-278",
+            "bgb.692.0.1.custodian-may-change-storage-method-if-informed-approval-could-be-expected",
+            "bgb.692.0.2.notify-and-await-decision-before-change-unless-delay-dangerous",
+            "bgb.693.0.1.depositor-reimburses-reasonably-necessary-custody-expenses",
+            "bgb.694.0.1.depositor-replaces-damage-caused-by-thing-condition",
+            "bgb.694.0.1.exception-if-depositor-neither-knew-nor-ought-to-know-of-danger",
+            "bgb.694.0.1.exception-for-relevant-warning-to-custodian",
+            "bgb.694.0.1.exception-if-custodian-knew-danger-without-warning"
           ]
         }
       ]

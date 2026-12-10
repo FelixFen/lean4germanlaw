@@ -38,7 +38,8 @@ structure Demand where
 def Demand.bound (r : Demand) (c : Contract) (d : Deposit) (direction : DemandDirection) (source : String) : Guard :=
   let who := if direction == .depositorReturns then c.ref.depositor else c.ref.keeper
   let other := if direction == .depositorReturns then c.ref.keeper else c.ref.depositor
-  .all [d.safekeepingOwed c,
+  let question := if direction == .depositorReturns then CustodyQuestion.demandReturn else .demandRetaking
+  .all [d.safekeepingOwed c,c.correspondingRule question r.reached.atTime source,
     .check "Verlangen betrifft die tatsächlich hinterlegte Sache und richtet sich an den gerade zuständigen Vertragspartner"
       (r.ref == c.ref && r.direction == direction && r.byParticipant == who && r.toParticipant == other),
     ({ref := r.ref,event := r.made} : Point).bound c.ref c.asOf source "Bezeichnetes Verlangen wurde tatsächlich erklärt",
@@ -60,6 +61,7 @@ def Demand.returnOwed (r : Demand) (c : Contract) (d : Deposit) : Guard :=
 
 def Demand.withReturnLimitationStart (r : Demand) (c : Contract) (d : Deposit) (next : Tick → Guard) : Guard := .all [
   r.returnOwed c d,
+  c.correspondingRule .returnLimitation r.reached.atTime depositorClockSource,
   fact depositorClockSource "Dies ist das erste wirksame Rückgabeverlangen für dieselbe noch offene Rückgabepflicht"
     r.firstEffectiveDemandForThisSameDuty,
   fact depositorClockSource "Verjährungsbeginn knüpft an den tatsächlichen rechtlichen Zugang der konkreten Rückforderung an" .yes,
@@ -130,6 +132,7 @@ def Demand.retakingOwed (r : Demand) (c : Contract) (d : Deposit) (period : Peri
 def Demand.withRetakeLimitationStart (r : Demand) (c : Contract) (d : Deposit) (period : Period) (p : ImportantReason)
     (next : Tick → Guard) : Guard := .all [
   r.retakingOwed c d period p,
+  c.correspondingRule .retakingLimitation r.reached.atTime keeperClockSource,
   fact keeperClockSource "Dies ist das erste wirksame Rücknahmeverlangen für dieselbe noch offene Rücknahmepflicht"
     r.firstEffectiveDemandForThisSameDuty,
   fact keeperClockSource "Verjährungsbeginn ist an das wirksame Rücknahmeverlangen gebunden" .yes,
@@ -144,6 +147,7 @@ structure ReturnPlace where
 
 def ReturnPlace.owedThere (p : ReturnPlace) (c : Contract) (d : Deposit) (checkPlace : String → Guard) : Guard := .all [
   d.safekeepingOwed c,
+  c.correspondingRule .returnPlace p.returnIsRequiredAt.atTime placeSource,
   ({ref := p.ref,event := p.returnIsRequiredAt} : Point).bound c.ref c.asOf placeSource "Konkret maßgeblicher Rückgabevorgang ist belegt",
   chronology placeSource [c.concluded,d.handover,p.returnIsRequiredAt],
   .check "Rückgabevorgang liegt in dem Zeitraum nach Übergabe der Sache" (d.handover.atTime ≤ p.returnIsRequiredAt.atTime),
@@ -188,6 +192,11 @@ def MoneyUse.interestOwed (u : MoneyUse) (c : Contract) (d : Deposit) : Guard :=
   | .cash denomination known => .all [.check "Währung des hinterlegten Geldes ist bestimmt" !denomination.isEmpty,
     fact ownMoneySource "Die Verwahrung betrifft tatsächlich diesen hinterlegten Geldbestand" known]
   | .ordinaryMovable _ | .fungibleGoods _ | .securities _ | .immovable => .bottom
+  | .animal a =>
+    if a.identifiedAsAnimal == .yes then
+      .deny (fact ownMoneySource "Die hier hinterlegte Tierposition ist kein hinterlegter Geldbestand" a.identifiedAsAnimal)
+    else if a.identifiedAsAnimal == .disputed then fact ownMoneySource "Einordnung des hinterlegten Gegenstands ist streitig" .disputed
+    else gap ownMoneySource "Einordnung des hinterlegten Gegenstands als Geld oder Tier"
   | .unknown => gap ownMoneySource "Ob der verwahrte Gegenstand hinterlegtes Geld ist"
   | .disputed => fact ownMoneySource "Geldeigenschaft des konkret Verwahrten ist streitig" .disputed),
   fact ownMoneySource "Verwahrer hat gerade diesen ihm hinterlegten Geldbestand in dem bezeichneten Umfang tatsächlich für sich verwendet"

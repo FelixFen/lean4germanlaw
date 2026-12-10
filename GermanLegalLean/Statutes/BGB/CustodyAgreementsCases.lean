@@ -108,6 +108,39 @@ theorem damage_from_the_identified_hazard_is_subject_to_three_independent_defens
 private def result (id label : String) (sources : List String) (g : Guard) : Branch String := ⟨id,sources,box.contract,label,g,none⟩
 private def demo (id desc : String) (findings : List (Branch String)) : PackageCase := ⟨id,desc,findings,some c.asOf,[],[]⟩
 
+def dog : Ref := ⟨"PENSION-01","Jana Hinterlegerin","Bruno Verwahrer","Hund Kito"⟩
+def dogDeposit : Deposit := {depot with ref := dog, handover := happened "Hund Kito wird in der Pension übergeben" 12}
+
+def reviewed (r : Ref) (q : CustodyQuestion) : AnimalRuleReview := ⟨r,q,10,70,.noDifferentRule .yes⟩
+
+def dogWith (reviews : List AnimalRuleReview) : Contract := {c with
+  ref := dog
+  concluded := happened "Eigenständiger Verwahrungsvertrag für Hund Kito" 10
+  objectKind := .animal ⟨.yes,.yes,reviews⟩}
+
+def dogSafekeeping := reviewed dog .safekeeping
+def dogContract := dogWith [dogSafekeeping]
+def hypotheticalOverride := {dogSafekeeping with otherRule := .differentRule "Fiktive, genau für diese Aufbewahrung geltende Vorschrift" .yes}
+def dogFee : FeeReview := ⟨dog,dogContract.concluded,.yes,.yes⟩
+
+theorem animal_safekeeping_requires_corresponding_application_for_the_actual_subject:
+    (dogDeposit.safekeepingOwed dogContract).established ∧ dogContract.objectKind.movable.established false ∧
+    (dogDeposit.safekeepingOwed (dogWith [hypotheticalOverride])).established false ∧
+    (dogDeposit.safekeepingOwed {dogContract with effectiveAgreementForSafekeeping := .no}).established false ∧
+    openResult (dogDeposit.safekeepingOwed (dogWith [])) ∧
+    openResult (dogDeposit.safekeepingOwed (dogWith [{dogSafekeeping with fromTime := 13}])) ∧
+    openResult (dogDeposit.safekeepingOwed (dogWith [{dogSafekeeping with ref := box}])) ∧
+    (dogDeposit.safekeepingOwed (dogWith [dogSafekeeping,{dogSafekeeping with fromTime := 11,throughTime := 21}])).established ∧
+    (dogDeposit.safekeepingOwed (dogWith [hypotheticalOverride,hypotheticalOverride])).established false ∧
+    openResult (dogDeposit.safekeepingOwed (dogWith [dogSafekeeping,hypotheticalOverride])) := by decide +kernel
+
+theorem a_fee_requires_its_own_animal_rule_assessment:
+    openResult (dogFee.implied dogContract) ∧
+    (dogFee.implied (dogWith [dogSafekeeping,reviewed dog .impliedFee])).established := by decide +kernel
+
+private def animalResult (id label : String) (sources : List String) (g : Guard) : Branch String :=
+  ⟨id,sources,dog.object,label,g,none⟩
+
 def cases : List PackageCase := [
   demo "688-689-VERWAHRUNG-UND-VERGÜTUNG" "Die Hinterlegerin übergibt genau die vereinbarte Aktenkiste. Die Verwahrung ist unter den bestätigten konkreten Umständen nur entgeltlich zu erwarten." [
     result "aufbewahren" "Der Verwahrer muss die tatsächlich übergebene bewegliche Sache aufbewahren" [dutySource]
@@ -152,7 +185,20 @@ def cases : List PackageCase := [
     result "vorwissen" "Der Verwahrer kannte die gefährliche Beschaffenheit im maßgeblichen Zeitpunkt unabhängig von einer Anzeige" [knowledgeSource]
       ({hazard with custodianActuallyKnewWithoutWarningAtLegallyRelevantTime := .yes}.custodianKnew c depot),
     result "andere-warnung" "Eine Warnung über eine andere Eigenschaft klärt die konkrete Ersatzpflicht" [warningSource,hazardSource]
-      (damage.entitlement c depot hazard (.actual {warned with about := "Fremde Gefahr"} .yes .unknown))]]
+      (damage.entitlement c depot hazard (.actual {warned with about := "Fremde Gefahr"} .yes .unknown))],
+  demo "688-689-TIERPENSION-ANWENDUNGSBEREICH" "Kito wurde aufgrund eines eigenständigen Aufbewahrungsvertrags übergeben. Die rechtliche Prüfung einer anderen Bestimmung ist für die Aufbewahrung und für die Vergütung getrennt eingetragen. Die verdrängende Regel in der Gegenvariante ist fiktiv." [
+    animalResult "aufbewahrung" "Der Verwahrer muss das in seiner Pension tatsächlich übergebene Tier aufbewahren"
+      [dutySource,Objects.analogousSource] (dogDeposit.safekeepingOwed dogContract),
+    animalResult "keine-sache" "Das als Tier eingeordnete Verwahrungsobjekt ist keine Sache"
+      [Objects.animalSource] (.deny dogContract.objectKind.movable),
+    animalResult "fiktive-spezialregel" "Auch bei der unterstellten entgegenstehenden Spezialbestimmung entsteht die entsprechende gewöhnliche Aufbewahrungspflicht"
+      [dutySource,Objects.analogousSource] (dogDeposit.safekeepingOwed (dogWith [hypotheticalOverride])),
+    animalResult "erst-später-geprüft" "Die erst später erfasste Prüfung der Sonderregeln trägt die Pflicht schon am Übergabetag"
+      [dutySource,Objects.analogousSource] (dogDeposit.safekeepingOwed (dogWith [{dogSafekeeping with fromTime := 13}])),
+    animalResult "vergütung-offen" "Allein die Prüfung der ausdrücklich vereinbarten Aufbewahrung trägt auch die Anwendung der Vergütungsregel"
+      [feeSource,Objects.analogousSource] (dogFee.implied dogContract),
+    animalResult "vergütung-geprüft" "Die Vergütung gilt nach Prüfung dieser eigenen Rechtsfrage als stillschweigend vereinbart"
+      [feeSource,Objects.analogousSource] (dogFee.implied (dogWith [dogSafekeeping,reviewed dog .impliedFee]))]]
 
 def package : Package := ⟨"custody-agreements","Vertrag, Verwahrungspflichten, Aufwendungen und Schadensersatz nach §§ 688–694 BGB",cases⟩
 

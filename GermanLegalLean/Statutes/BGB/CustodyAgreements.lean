@@ -1,4 +1,5 @@
 import GermanLegalLean.Statutes.BGB.PaidBusinessManagement
+import GermanLegalLean.Statutes.BGB.Objects
 
 namespace GermanLegalLean.BGB.CustodyAgreements
 
@@ -38,11 +39,82 @@ def Point.bound (p : Point) (r : Ref) (asOf : Tick) (source label : String) : Gu
   .check "Beleg gehört zur konkret bezeichneten Verwahrung und ihrem Gegenstand" (p.ref == r && !p.event.name.isEmpty),
   p.event.observed asOf label [source]]
 
+inductive CustodyQuestion where
+  | safekeeping | impliedFee | gratuitousCare | defaultThirdCustody | allowedThirdCustody | assistance
+  | changeMethod | changeProcedure | expenses | dangerousCondition
+  | demandReturn | returnLimitation | demandRetaking | retakingLimitation | returnPlace
+  | feeAfterEnd | periodicFee | earlyEndFee
+  | fungibility | ownershipTransferLoan | appropriationLoan | loanReturnTime | loanReturnPlace
+  deriving BEq, Repr
+
+inductive OtherAnimalRule where
+  | noDifferentRule (ruleAssessmentComplete : Evidence)
+  | differentRule (citation : String) (applicableToThisIssueAndTime : Evidence)
+  | unknown | disputed
+  deriving Repr
+
+def OtherAnimalRule.permitsCorrespondingApplication (a : OtherAnimalRule) (source : String) : Guard :=
+  let sources := [Objects.analogousSource,source]
+  match a with
+  | .noDifferentRule checked =>
+    if checked == .yes then
+      .fact "Für diese Rechtsfrage und den bezeichneten Zeitraum ist keine entgegenstehende Bestimmung einschlägig" checked sources
+    else if checked == .disputed then
+      .fact "Eine entgegenstehende Bestimmung ist für diese Rechtsfrage streitig" checked sources
+    else .fact "Die Prüfung einer für diese Rechtsfrage entgegenstehenden Bestimmung steht aus" .unknown sources
+  | .differentRule citation applicable =>
+    if citation.isEmpty then .fact "Die angeblich entgegenstehende Bestimmung muss bezeichnet sein" .unknown sources
+    else if applicable == .yes then
+      .deny (.fact s!"Die andere Bestimmung ({citation}) regelt diese konkrete Frage im geprüften Zeitraum" applicable sources)
+    else if applicable == .disputed then
+      .fact s!"Die Anwendbarkeit der anderen Bestimmung ({citation}) ist für diese Rechtsfrage streitig" applicable sources
+    else .fact "Die Prüfung möglicher anderer Bestimmungen ist mit dieser Einzelbeurteilung noch nicht abgeschlossen" .unknown sources
+  | .unknown => .fact "Einschlägige andere Bestimmungen für genau diese Rechtsfrage" .unknown sources
+  | .disputed => .fact "Eine andere Bestimmung für genau diese Rechtsfrage ist streitig" .disputed sources
+
+structure AnimalRuleReview where
+  ref : Ref
+  question : CustodyQuestion
+  fromTime : Tick
+  throughTime : Tick
+  otherRule : OtherAnimalRule := .unknown
+  deriving Repr
+
+structure AnimalSubject where
+  identifiedAsAnimal : Evidence := .unknown
+  belongsToMovableScopeOfCustody : Evidence := .unknown
+  reviewedRules : List AnimalRuleReview := []
+  deriving Repr
+
+def AnimalSubject.custodySubject (a : AnimalSubject) : Guard := .all [
+  .fact "Der konkret bezeichnete Gegenstand ist rechtlich als lebendes Tier festgestellt" a.identifiedAsAnimal [Objects.animalSource],
+  .fact "Das Tier fällt in den bei entsprechender Anwendung des § 688 erfassten beweglichen Gegenstandsbereich"
+    a.belongsToMovableScopeOfCustody [Objects.analogousSource,dutySource]]
+
+def AnimalSubject.correspondingRule (a : AnimalSubject) (r : Ref) (q : CustodyQuestion) (atTime : Tick)
+    (source : String) : Guard :=
+  let matching := a.reviewedRules.filter (fun p => p.ref == r && p.question == q && p.fromTime ≤ atTime && atTime ≤ p.throughTime)
+  let applicability := match matching with
+    | [] => .fact "Geprüfte Anwendung der bezeichneten Sachvorschrift gerade auf diese Tierverwahrung zu diesem Zeitpunkt fehlt"
+        .unknown [Objects.analogousSource,source]
+    | reviews =>
+      let decisions := reviews.map (fun review => review.otherRule.permitsCorrespondingApplication source)
+      let support := Guard.any decisions
+      let rejection := Guard.any (decisions.map Guard.deny)
+      if (support.established && rejection.established) ||
+          (support.premises.any fun premise => premise.evidence == .disputed) then
+        .fact "Für dieselbe Verwahrung, Rechtsfrage und denselben Zeitpunkt ist die Anwendbarkeit unterschiedlich beurteilt"
+          .disputed [Objects.analogousSource,source]
+      else if rejection.established then .deny rejection
+      else support
+  .all [a.custodySubject,applicability]
+
 inductive ObjectKind where
   | ordinaryMovable (established : Evidence)
   | fungibleGoods (established : Evidence)
   | cash (currency : String) (isMoney : Evidence)
   | securities (physicalMovableInstrument : Evidence)
+  | animal (subject : AnimalSubject)
   | immovable | unknown | disputed
   deriving Repr
 
@@ -52,6 +124,12 @@ def ObjectKind.movable (k : ObjectKind) : Guard :=
   | .cash denomination known => .all [.check "Währung des körperlichen Geldes ist bestimmt" !denomination.isEmpty,
     fact dutySource "Das vereinbarte körperliche Geld ist sachlich als beweglicher Gegenstand erfasst" known]
   | .securities known => fact dutySource "Das bezeichnete Wertpapier besteht in einer konkret beweglichen Urkunde" known
+  | .animal a =>
+    if a.identifiedAsAnimal == .yes then
+      .deny (.fact "Das konkret als Tier eingeordnete Verwahrungsobjekt ist nach § 90a Satz 1 keine Sache"
+        a.identifiedAsAnimal [Objects.animalSource])
+    else .fact "Tier- oder Sachqualität des Verwahrungsobjekts bleibt zu bestimmen"
+      (if a.identifiedAsAnimal == .disputed then .disputed else .unknown) [Objects.animalSource]
   | .immovable => .check "Der bezeichnete Gegenstand ist eine bewegliche Sache" false
   | .unknown => gap dutySource "Sachenrechtliche Einordnung des konkreten Verwahrungsgegenstands"
   | .disputed => fact dutySource "Beweglichkeit des konkreten Verwahrungsgegenstands ist streitig" .disputed
@@ -65,10 +143,17 @@ structure Contract where
   pinnedLawApplies : Evidence := .unknown
   deriving Repr
 
+def Contract.correspondingRule (c : Contract) (q : CustodyQuestion) (atTime : Tick) (source : String) : Guard :=
+  match c.objectKind with
+  | .animal a => a.correspondingRule c.ref q atTime source
+  | _ => .top
+
 def Contract.formed (c : Contract) (source : String) : Guard := .all [
   c.ref.identified,
   ({ref := c.ref,event := c.concluded} : Point).bound c.ref c.asOf source "Der bezeichnete Verwahrungsvertrag ist geschlossen",
-  c.objectKind.movable,
+  (match c.objectKind with
+  | .animal a => a.custodySubject
+  | _ => c.objectKind.movable),
   fact source "Genau die bezeichnete Aufbewahrung wurde rechtlich wirksam vereinbart" c.effectiveAgreementForSafekeeping,
   fact source "Der gepinnte zivilrechtliche Normenstand ist für dieses Verwahrungsverhältnis einschlägig" c.pinnedLawApplies]
 
@@ -86,7 +171,8 @@ structure Deposit where
 
 def Deposit.safekeepingOwed (d : Deposit) (c : Contract) : Guard := .all [
   c.formed dutySource,
-  .check "Akte bezeichnet die identische bewegliche Sache und die tatsächlich an der Übergabe beteiligten Personen"
+  c.correspondingRule .safekeeping (max c.concluded.atTime d.handover.atTime) dutySource,
+  .check "Akte bezeichnet den identischen Verwahrungsgegenstand und die tatsächlich an der Übergabe beteiligten Personen"
     (d.ref == c.ref && !d.handedBy.isEmpty && !d.receivedBy.isEmpty),
   (if d.handedBy == c.ref.depositor then .top
    else fact dutySource "Die tatsächlich übergebende Person handelte rechtlich wirksam für genau diesen Hinterleger"
@@ -129,6 +215,7 @@ structure FeeReview where
 
 def FeeReview.implied (f : FeeReview) (c : Contract) : Guard := .all [
   c.formed feeSource,
+  c.correspondingRule .impliedFee c.concluded.atTime feeSource,
   if f.ref != c.ref || !sameEvent f.attachedToConclusion c.concluded then
     gap feeSource "Vergütungserwartung muss die konkret zustande gekommene Aufbewahrungsvereinbarung betreffen"
   else if f.attachedToConclusion.established == .no && c.concluded.established == .yes then
@@ -148,6 +235,7 @@ structure CareReview where
 
 def CareReview.ownStandard (r : CareReview) (c : Contract) (d : Deposit) : Guard := .all [
   r.conduct.during c d ownCareSource,
+  c.correspondingRule .gratuitousCare r.conduct.action.event.atTime ownCareSource,
   fact ownCareSource "Der Verwahrer übernahm genau diese Aufbewahrung unentgeltlich" r.custodyUndertakenWithoutCharge]
 
 def CareReview.answersForFault (r : CareReview) (c : Contract) (d : Deposit) : Guard := .all [
@@ -195,6 +283,7 @@ def ThirdPerson.boundAs (q : ThirdPerson) (c : Contract) (d : Deposit) (expected
 
 def ThirdPerson.placedWithPermission (q : ThirdPerson) (c : Contract) (d : Deposit) (p : PermissionReview) : Guard := .all [
   q.boundAs c d .independentCustodian delegatedFaultSource,
+  c.correspondingRule .allowedThirdCustody q.custody.action.event.atTime delegatedFaultSource,
   fact delegatedFaultSource "Die selbständige Drittverwahrung der konkret hinterlegten Sache erfolgte tatsächlich"
     q.actuallyActedInThatRoleForThisCustody,
   match p with
@@ -216,6 +305,7 @@ def ThirdPerson.placedWithPermission (q : ThirdPerson) (c : Contract) (d : Depos
 
 def ThirdPerson.defaultBars (q : ThirdPerson) (c : Contract) (d : Deposit) (p : PermissionReview) : Guard := .all [
   q.boundAs c d .independentCustodian thirdDefaultSource,
+  c.correspondingRule .defaultThirdCustody q.custody.action.event.atTime thirdDefaultSource,
   match p with
   | .residualDoubt checked => fact thirdDefaultSource "Nach Prüfung verbleibt der rechtlich maßgebliche Zweifel an der Erlaubnis einer selbständigen Drittverwahrung" checked
   | .explicitlyExcluded verified =>
@@ -243,6 +333,7 @@ def ThirdPerson.assistantFaultAttributed (q : ThirdPerson) (c : Contract) (d : D
     otherConduct := some ⟨q.delegate,.usedForPerformance,q.actuallyActedInThatRoleForThisCustody,q.assistantFaultInThisPerformance⟩}
   let rule := (PerformanceStandards.responsibilityRules f).find? (fun branch => branch.id == "attribution-of-fault-of-others")
   .all [q.boundAs c d .assisting servantSource,
+    c.correspondingRule .assistance q.custody.action.event.atTime servantSource,
     (rule.map (·.guard)).getD (gap servantSource "Einschlägige Zurechnung genau für diese Hilfsperson nach § 278")]
 
 end GermanLegalLean.BGB.CustodyAgreements

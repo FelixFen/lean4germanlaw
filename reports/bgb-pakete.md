@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2294 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9441 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2279 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2263 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2321 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9567 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 22. Für 2306 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2288 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 7077 Beweisterme und 18841 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19021 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 7250 Beweisterme und 19197 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19169 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6683 der 9567 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 788 | 101 |
+| 2 · Recht der Schuldverhältnisse | 889 | 800 | 89 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 393 | 84 |
-| 5 · Erbrecht | 436 | 431 | 5 |
+| 4 · Familienrecht | 477 | 403 | 74 |
+| 5 · Erbrecht | 436 | 436 | 0 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -10756,6 +10756,32 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `consumer-withdrawal-restitution-later-home-delivery` | Die Ware wurde erst zwei Tage nach dem Vertragsschluss in Ennas Wohnung gebracht und ist nicht per Post rücksendbar. | Der letzte Tag für diese Rückgewähr ist der 2031-03-24. · Der letzte Tag für diese Rückgewähr ist der 2031-03-26. · Die Zahlung für die ursprüngliche Lieferung ist im gesetzlichen Umfang zu erstatten. · Die Höhe der Versandkostenerstattung ist bestimmt. Der ermittelte Betrag beträgt 600 Cent. · Die wahlbedingten Zusatzkosten der ursprünglichen Lieferung sind vom Ersatz ausgenommen. Der ermittelte Betrag beträgt 900 Cent. · Der Unternehmer muss dasselbe Zahlungsmittel wie bei der ursprünglichen Zahlung verwenden. · Die nachgewiesene Rückzahlung verwendet ein zulässiges Zahlungsmittel. · Der Unternehmer kann die Rückzahlung bis zum Erhalt der Ware oder eines Versandnachweises verweigern. · Die Verbraucherin trägt die konkret bezeichneten unmittelbaren Rücksendekosten. · Die Nutzungs- und Inhaltsregeln des § 327p sind für dieses Digitalprodukt entsprechend anzuwenden. | 5 | 0 |
 | `consumer-withdrawal-restitution-unrelated-digital-product` | Die geprüfte digitale Leistung gehört zu einem anderen Vertrag. | Der letzte Tag für diese Rückgewähr ist der 2031-03-24. · Der letzte Tag für diese Rückgewähr ist der 2031-03-26. · Die Zahlung für die ursprüngliche Lieferung ist im gesetzlichen Umfang zu erstatten. · Die Höhe der Versandkostenerstattung ist bestimmt. Der ermittelte Betrag beträgt 600 Cent. · Die wahlbedingten Zusatzkosten der ursprünglichen Lieferung sind vom Ersatz ausgenommen. Der ermittelte Betrag beträgt 900 Cent. · Der Unternehmer muss dasselbe Zahlungsmittel wie bei der ursprünglichen Zahlung verwenden. · Die nachgewiesene Rückzahlung verwendet ein zulässiges Zahlungsmittel. · Der Unternehmer kann die Rückzahlung bis zum Erhalt der Ware oder eines Versandnachweises verweigern. · Die Verbraucherin trägt die konkret bezeichneten unmittelbaren Rücksendekosten. | 6 | 0 |
 
+## Vorweggenommener Verzicht und seine Aufhebung nach § 1517 BGB
+
+[Quellenzuordnung](../sources/packages/continued-community-advance-waiver.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityAdvanceWaiverCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1517 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der zugrunde gelegte konsolidierte Text enthält in § 1517 Absatz 1 Satz 2 die Doppelformulierung „Abs. 2 Absatz 2“. Maßgeblich für die entsprechend übernommene Form und Bindung sind nach der ausdrücklich genannten Satznummer die heutigen Sätze 2 und 3. Die eigenständige Zulässigkeit einer Vertretung der zustimmenden Person erfordert einen konkreten Rechtsnachweis.
+- Bei der nach § 1517 Absatz 2 entsprechenden Wiederverwendung der §§ 2346 bis 2352 ist der formale Gegenstand der konkret bezeichnete Fortsetzungsanteil. Eine private Erbenstellung oder ein Pflichtteil am gewöhnlichen Nachlass wird dadurch selbstständig geprüft. Der alleinige Verzicht auf einen selbstständigen Pflichtteils- oder Zuwendungsanspruch und abgetrennte Teilanteile nach Teilaufhebung brauchen eigene Sachzuordnung.
+- Konkret geprüfte Vertragsauslegung steht vor den Zweifelsregeln. Die tatsächliche anteilsbezogene Begünstigung und der mögliche Fall einer zulässigen späteren Zustimmung sind rechtliche Eingaben mit konkretem Bezugszeitpunkt. Die gesetzliche Reichweite einer Erstreckung wird für den jeweils bezeichneten weiteren Abkömmling geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1483 (Anteilsberechtigung und Entstehung der konkret betroffenen Fortsetzung.), § 1491 (Getrennt geregelter Verzicht aus bereits eingetretener Fortsetzung.), § 1516 (Absatz 2 Satz 2 zur notariellen Beurkundung und Satz 3 zur Unwiderruflichkeit.), § 2346 (Entsprechend verwendete vertragliche Verzichtsstruktur.), § 2347 (Persönliche Erklärung des kontrahierenden Erblassers und gesetzliche Vertretung bei Geschäftsunfähigkeit.), § 2348 (Erfordernis der notariellen Beurkundung des beurteilten Vertrags.), § 2349 (Erstreckung des Verzichteffekts bei entsprechend erfasstem Abkömmling und fehlender abweichender Erklärung.), § 2350 (Zweifelsregeln zur konkret benannten und zur familiären Begünstigung.), § 2351 (Form und Parteivoraussetzungen bei Aufhebung der konkret erfassten Vereinbarung.), § 2352 (Eigenständig zuzuordnende testamentarische oder erbvertragliche Zuwendung. Der entsprechende Anteilverzicht wird gegen diesen anderen Gegenstand abgegrenzt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGVV-VORWEGGENOMMENER-ANTEILSVERZICHT-MIT-NOTARIELLER-ZUSTIMMUNG` | Das gemeinsame Kind vereinbart zu Lebzeiten mit dem später zuerst verstorbenen Ehegatten den Verzicht auf den konkret bezeichneten Fortsetzungsanteil. Der andere Ehegatte stimmt wirksam zu. Der spätere Widerrufsversuch bleibt erfolglos. | Der rechtlich erfasste Vertrag über den künftigen Anteil an der Fortsetzung ist mit der besonderen Zustimmung des anderen Ehegatten wirksam. · Die konkrete Zustimmung ist in entsprechender Anwendung der Sätze 2 und 3 notariell beurkundet und unwiderruflich. · Der später rechtlich zugeordnete Versuch, gerade diese wirksam erklärte Zustimmung zu widerrufen, bleibt ohne Erfolg. · Im konkreten Erbfall erfasst der wirksame, entsprechend ausgelegte Verzicht genau den bezeichneten Anteil an der Fortsetzung. Die Erbfolge aus dem privaten Nachlass wird eigenständig beurteilt. | 0 | 1 |
+| `FGVV-EIGENE-RECHTLICHE-VERTRETUNGSPRUEFUNG-UND-FORM` | Eine in dieser besonderen Konstellation rechtlich geprüfte Vertretererklärung kann die eigene Zustimmungsvoraussetzung erfüllen. Offen bleibt eine ungeklärte Vertretungsmacht. Eine nicht notariell beurkundete Zustimmung ist unwirksam. | Der rechtlich erfasste Vertrag über den künftigen Anteil an der Fortsetzung ist mit der besonderen Zustimmung des anderen Ehegatten wirksam. · Die konkrete Zustimmung ist in entsprechender Anwendung der Sätze 2 und 3 notariell beurkundet und unwiderruflich. | 2 | 8 |
+| `FGVV-AUFHEBUNG-VERLANGT-EIGENE-ZUSTIMMUNG` | Der Aufhebungsvertrag verlangt eine neue zugeordnete Zustimmung. Die zu einer anderen Urkunde erklärte frühere Zustimmung genügt dafür nicht. Bei Teilaufhebung bleibt der beurteilte verbleibende Umfang gesondert zu klären. | Der Aufhebungsvertrag für den konkret bezeichneten Verzicht ist im gesetzlich geprüften Umfang mit eigener Zustimmung des anderen Ehegatten wirksam. | 1 | 6 |
+| `FGVV-VERTRAGSSCHLUSS-UND-TOD-IN-GLEICHER-ZEITMARKE` | Der Vertragsschluss und der später eingetretene Tod können in derselben Zeitmarke dokumentiert sein. Erst die belegte Reihenfolge trägt die Fortsetzungsprüfung. Gegenläufige Angaben bleiben streitig. | Im konkreten Erbfall erfasst der wirksame, entsprechend ausgelegte Verzicht genau den bezeichneten Anteil an der Fortsetzung. Die Erbfolge aus dem privaten Nachlass wird eigenständig beurteilt. | 0 | 5 |
+| `FGVV-ZWEIFEL-BEGUENSTIGTE-UND-ERSTRECKUNG` | Die nach ausreichender Auslegung einschlägige Begünstigungsregel wird nach dem tatsächlichen Eintritt der festgestellten Voraussetzungen geprüft. Die rechtlich geprüfte geänderte Abrede kann einen weiteren Abkömmling von der Erstreckung ausnehmen. | Im konkreten Erbfall erfasst der wirksame, entsprechend ausgelegte Verzicht genau den bezeichneten Anteil an der Fortsetzung. Die Erbfolge aus dem privaten Nachlass wird eigenständig beurteilt. · Der entsprechende Verzicht erfasst im gesetzlich zugeordneten Umfang den bezeichneten Abkömmling des Verzichtenden. | 2 | 5 |
+
 ## Gesamtgut, Vorbehaltsgut und Sondergut der fortgesetzten Gütergemeinschaft (§§ 1485–1486 BGB)
 
 [Quellenzuordnung](../sources/packages/continued-community-assets.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityAssetsCases.lean)
@@ -11198,6 +11224,30 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGL-WIDERSPRUCH-PERSOENLICHE-HAFTUNGSGRUNDLAGEN` | Für dieselbe persönliche Schuld sind sowohl ein selbstständiger persönlicher Schuldgrund als auch der ausschließliche Eintritt durch die Fortsetzung ausdrücklich behauptet. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. | 0 | 3 |
 | `FGL-NICHT-ANTEILSBERECHTIGTES-KIND` | Das Kind aus der anderen Beziehung hat für die konkrete Schuld keine anteilsberechtigte Stellung in der Fortsetzung. | — | 1 | 0 |
 
+## Zwingende gesetzliche Grenzen und Aufhebung der Fortsetzungsabrede nach § 1518 BGB
+
+[Quellenzuordnung](../sources/packages/continued-community-mandatory-rules.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityMandatoryRulesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1518 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Diese Prüfung erfasst einzelne belegte Kollisionen einer konkreten Regelung. Den übrigen Vorschriften innerhalb des Verweisungsbereichs wird im allgemeinen Pfad eine konkrete Vergleichsfrage und nachgewiesene Unvereinbarkeit zugeordnet. Eine erschöpfende Suche über alle denkbaren letztwilligen Anordnungen und Verträge ist eigenständig.
+- Für den konkreten Widerspruch müssen die verglichenen Wirkungen nach Gegenstand, Zeit und Normfassung zusammenpassen. Die in § 1518 als erhalten bezeichnete Ehevertragsbefugnis wird in ihrem konkreten sachlichen Umfang berücksichtigt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1408 (Abschluss und mögliche Änderung güterrechtlicher Regelungen durch Ehevertrag.), § 1410 (Form des konkret aufgehobenen beziehungsweise aufhebenden Ehevertrags.), § 1483 (Beginn des Bereichs der verwiesenen Vorschriften und konkret zugeordnete Fortsetzungsabrede.), § 1508 (Der Wortlaut lautet „(weggefallen)“. Eine ausschließlich hier verortete zwingende Rechtsfolge wird nicht gestützt.), § 1512 (Konkret überprüfbare gesetzliche Halbgrenze.), § 1515 (Konkret überprüfbarer Ertragswert als Mindestpreis für eine gesetzlich erfasste Landgutanordnung.), § 1516 (Zustimmungserfordernis für konkret geregelte testamentarische Einzelverfügungen.), § 1517 (Letzte Vorschrift im von Satz 1 bezeichneten Anwendungsfeld.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGZR-MINDESTHAELFTE-ZUSTIMMUNG-UND-IDENTISCHER-WIRKUNGSUMFANG` | Das verbleibende Viertel widerspricht der tatsächlich einschlägigen Halbgrenze. Ein erhaltener Halbanteil ist zulässig. Fehlende Zustimmung, anderer Zeitpunkt, abweichender Normenstand und unbezifferte Vorgaben werden jeweils separat geprüft. | Die konkret bezeichnete testamentarische oder vertragliche Anordnung ist in dem Umfang unzulässig, in dem sie der hier anwendbaren Vorschrift über die Fortsetzung widerspricht. | 1 | 4 |
+| `FGZR-VERTRAGLICHE-ANORDNUNG-UND-ABWEICHUNGSBEFUGNIS` | Ein Vertrag regelt insoweit widersprüchlich, als eine für denselben Umfang verbürgte gesetzliche Rechtsfolge entgegensteht. Eine zulässige Abweichung, der weggefallene § 1508 und eine ungeklärte Unvereinbarkeit führen jeweils zu eigenen Antworten. | Die konkret bezeichnete testamentarische oder vertragliche Anordnung ist in dem Umfang unzulässig, in dem sie der hier anwendbaren Vorschrift über die Fortsetzung widerspricht. | 3 | 2 |
+| `FGZR-WIRKSAME-EHEVERTRAGLICHE-AUFHEBUNG-DER-FORTSETZUNGSABREDE` | Die Ehegatten heben ihre eindeutig zugeordnete Fortsetzungsabrede in einem formwirksamen Ehevertrag auf. Das Recht hierzu bleibt auch nach der Widerspruchsprüfung erhalten. | Die konkret fortsetzende ehevertragliche Vereinbarung wird durch die formwirksame neue Abrede derselben Ehegatten aufgehoben. · Die Aufhebung wurde vor dem fraglichen Erbfall wirksam. Der frühere Ehevertrag trägt die konkret bezeichnete Fortsetzung für diesen Tod daher nicht mehr. · Die konkret bezeichnete testamentarische oder vertragliche Anordnung ist in dem Umfang unzulässig, in dem sie der hier anwendbaren Vorschrift über die Fortsetzung widerspricht. | 1 | 0 |
+| `FGZR-ZWEIFEL-AN-FORM-ZUORDNUNG-ODER-RECHTZEITIGKEIT` | Die Prüfung der Aufhebung erfasst die Form, den aufgehobenen Vertrag und den Zeitpunkt. Bei gleicher Todesmarke entscheidet die eigens festgestellte zeitliche Zuordnung. | Die konkret fortsetzende ehevertragliche Vereinbarung wird durch die formwirksame neue Abrede derselben Ehegatten aufgehoben. · Die Aufhebung wurde vor dem fraglichen Erbfall wirksam. Der frühere Ehevertrag trägt die konkret bezeichnete Fortsetzung für diesen Tod daher nicht mehr. | 1 | 5 |
+
 ## Frühere Belastungen und Abfindung für Anteilsverzicht (§§ 1500–1501 BGB)
 
 [Quellenzuordnung](../sources/packages/continued-community-offsets.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityOffsetsCases.lean)
@@ -11517,6 +11567,32 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGZT-LEBZEITIGE-ZUSTIMMUNG-UND-VORAB-FESTGELEGTE-KLAUSEL` | Die Wirksamkeit der Zustimmung und die Folgen eines Widerrufsversuchs werden bereits vor dem Erbfall geprüft. Bei vorgezogener Zustimmung gehört der rechtlich bestimmte Inhalt der erst später zu errichtenden Klausel zur Akte. | Die genau bezeichnete Einzelverfügung fällt unter das Erfordernis der Zustimmung des anderen Ehegatten. · Die für diese Klausel wirksam erklärte Zustimmung ist bereits zum beurteilten Zeitpunkt unwiderruflich. · Der spätere Versuch, die im konkreten Umfang wirksame Zustimmung zu widerrufen, bleibt ohne Erfolg. | 2 | 2 |
 | `FGZT-GEMEINSCHAFTLICHES-TESTAMENT-MIT-EIGENHAENDIGER-MITUNTERZEICHNUNG` | Beide Ehegatten haben die Klausel im ordnungsgemäßen gemeinschaftlichen eigenhändigen Testament getragen. Eine erstmals nach dem Erbfall aufgebrachte Mitunterzeichnung scheidet aus. | Die Ehegatten haben die konkret bezeichnete Klausel im gemeinschaftlichen Testament passend erklärt. · Die besonderen Voraussetzungen zur Form und Beteiligung des anderen Ehegatten für genau diese Klausel sind belegt. | 2 | 2 |
 | `FGZT-EINZELKLAUSEL-OHNE-ERFORDERLICHE-ZUSTIMMUNG` | Die nach § 1516 notwendige Zustimmung ist ausdrücklich ausgeschlossen. | Für die Wirksamkeit der konkret eingeordneten Einzelverfügung ist die Zustimmung des anderen Ehegatten erforderlich. | 1 | 0 |
+
+## Testamentarisches Übernahmerecht und Landgutbewertung nach § 1515 BGB
+
+[Quellenzuordnung](../sources/packages/continued-community-testamentary-takeover.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityTestamentaryTakeoverCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1515 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Gegenstand, Person, Fortsetzung, Teilungszeitpunkt und tatsächlicher Vollzug werden für das gesetzte testamentarische Übernahmerecht getrennt geprüft. Ein mögliches eigenständiges gesetzliches Übernahmerecht oder sonstige Ansprüche auf Zeitpunkt, Erfüllung und Fortbestand des Wertersatzes werden getrennt beurteilt.
+- Ob ein Betrieb oder eine Sache rechtlich Landgut ist und wie sein nachgewiesener nachhaltiger Reinertrag zum Ertragswert führt, sind konkret zuordenbare Beurteilungen. Für eine bezifferte Anordnung wird die gesetzliche Ertragswert-Untergrenze geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1483 (Ehevertragliche Fortsetzung, gemeinschaftliche Abkömmlinge und ursprünglicher konkreter Todesfall.), § 1502 (Eigenständig geregelte gesetzliche Übernahmerechte; die generische Bindung von Gegenständen und Zeitpunkten wird wiederverwendet.), § 1516 (Form und Beteiligung des anderen Ehegatten für die konkrete Übernahmeklausel.), § 2049 (Absatz 1 zur Ertragsbewertung bei verbleibendem Zweifel. Absatz 2 zur bisherigen wirtschaftlichen Bestimmung, ordnungsgemäßen Bewirtschaftung und nachhaltig erzielbarem Reinertrag.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGTU-EINZELSACHE-ODER-GANZES-GESAMTGUT-BEI-TEILUNG` | Der bezeichnete anteilsberechtigte Abkömmling darf je nach konkreter Klausel einen Gegenstand oder die ganze Masse gegen Wertersatz übernehmen. | Dem konkret bezeichneten Beteiligten steht bei der Teilung das testamentarisch eingeräumte Übernahmerecht gegen Wertersatz zu. | 7 | 3 |
+| `FGTU-ANDERER-BEGUENSTIGTER-BRAUCHT-PASSENDE-ZUSTIMMUNG` | Der Gegenstand bleibt gleich. Die notarielle Zustimmung zum Übernahmerecht des ersten Abkömmlings gehört zu genau dieser Auswahl. Erst eine passend zugeordnete Zustimmung trägt die Anordnung für eine andere Person. | Dem konkret bezeichneten Beteiligten steht bei der Teilung das testamentarisch eingeräumte Übernahmerecht gegen Wertersatz zu. | 4 | 3 |
+| `FGTU-LANDGUT-PREIS-ZWISCHEN-ERTRAGSWERT-UND-BELEGTER-ANORDNUNG` | Der bestätigte Ertragswert des konkreten Landguts beträgt 95.000 Cent. Eine Festlegung auf 120.000 Cent erfüllt die Mindestgrenze. 90.000 Cent genügen nicht. | Dem konkret bezeichneten Beteiligten steht bei der Teilung das testamentarisch eingeräumte Übernahmerecht gegen Wertersatz zu. · Der Preis nach dem konkret beurteilten Ertragswertmaßstab beträgt 95000 Cent. · Der Preis nach dem konkret beurteilten Ertragswertmaßstab beträgt 120000 Cent. | 8 | 5 |
+| `FGTU-ERTRAGSWERT-BEI-ECHTEM-ZWEIFEL-UND-OFFENE-AUSLEGUNG` | Ein nach der Auslegung tatsächlich verbleibender Zweifel löst die Ertragswertregel aus. Eine noch nicht geprüfte Auslegung oder ein Befund zu einem fremden Landgut bleibt offen. | Dem konkret bezeichneten Beteiligten steht bei der Teilung das testamentarisch eingeräumte Übernahmerecht gegen Wertersatz zu. · Der Preis nach dem konkret beurteilten Ertragswertmaßstab beträgt 95000 Cent. · Nach der abgeschlossenen Auslegung bleibt für die gesetzlich gebundene Landgutübernahme ein relevanter Zweifel über den Preis. Es gilt der Ertragswert. · Der im konkreten Fall zulässige Wertansatz folgt aus Ertragswert oder einer den Ertragswert erreichenden Preisbestimmung. | 2 | 9 |
+| `FGTU-UEBERLEBENDER-KANN-DAS-LANDGUT-UEBERNEHMEN` | Die speziell zugewiesene Landgutübernahme gilt für den konkret überlebenden Ehegatten. Der allgemeine Aufgriff einer anderen Sache steht ihm allein nach dieser testamentarischen Regel nicht zu. | Dem konkret bezeichneten Beteiligten steht bei der Teilung das testamentarisch eingeräumte Übernahmerecht gegen Wertersatz zu. · Der Preis nach dem konkret beurteilten Ertragswertmaßstab beträgt 120000 Cent. · Bei der wirksamen Ausübung ist eine Wertersatzpflicht in Höhe von 120000 Cent entstanden. | 4 | 1 |
+| `FGTU-WERTERSATZ-ENTSTEHT-DURCH-TATSAECHLICHE-AUSUEBUNG` | Der Wertersatz von 1.200 Cent entsteht durch die belegte Ausübung. Die spätere Teilung beseitigt die frühere Entstehung nicht. Ohne bisherige Bezifferung bleibt der rechtliche Grund bestehen. | Dem konkret bezeichneten Beteiligten steht bei der Teilung das testamentarisch eingeräumte Übernahmerecht gegen Wertersatz zu. · Bei der wirksamen Ausübung ist eine Wertersatzpflicht in Höhe von 1200 Cent entstanden. · Die wirksame Ausübung trägt den Wertersatz dem Grunde nach. Die Bezifferung hängt vom konkret belegten Wertansatz ab. | 10 | 0 |
 
 ## Unwürdigkeit des Anteils und entsprechende Anfechtung (§ 1506 BGB)
 
@@ -11869,6 +11945,32 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `UE-FISKUS-EINGETRAGEN` | Der Verzicht wurde zu t=14 eingetragen. Der Fiskus des richtigen Landes wird zu t=30 als Eigentümer eingetragen. | V hat das Grundstückseigentum durch Erklärung und Eintragung des Verzichts aufgegeben. · Fiskus Land L hat das Grundstückseigentum durch seine Eintragung als Eigentümer erworben. | 1 | 0 |
 | `UE-FISKUS-ANEIGNUNG-OFFEN` | Der richtige Landesfiskus ist eingetragen. Ob das Grundstück bei Eintragung noch für die Aneignung verfügbar war, ist ungeklärt. | V hat das Grundstückseigentum durch Erklärung und Eintragung des Verzichts aufgegeben. | 1 | 1 |
 
+## Gerichtliche Sachverständigenhaftung nach § 839a BGB
+
+[Quellenzuordnung](../sources/packages/court-expert-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CourtExpertCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 839a | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Materielle Unrichtigkeit, qualifiziertes Verschulden und prozessuale Beteiligtenstellung werden als Fallwertungen vorgegeben.
+- Das Gericht und das Verfahren sind festgelegt. Die Dauer oder Rechtskraft des Verfahrens wird nicht als zusätzliche Anspruchsvoraussetzung angesetzt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 839 (§ 839 Abs. 3 als tatsächlich ausgeführte Prüfung des entsprechend anwendbaren Rechtsmittelausschlusses.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `court-expert-gross-negligence` | Das unrichtige Gutachten beruht auf grober Fahrlässigkeit. Die darauf gestützte Entscheidung verursacht einen Schaden. | Die gerichtliche Ernennung und das im relevanten Punkt unrichtige Gutachten sind belegt. · Für die konkrete Unrichtigkeit ist vorsätzliches oder grob fahrlässiges Handeln belegt. · Die auf dem Gutachten beruhende Entscheidung verursachte den Schaden einer Verfahrensbeteiligten. · Die gerichtlich ernannte Sachverständige schuldet Ersatz für diesen Schaden. | 1 | 0 |
+| `court-expert-private-appointment` | Das Gutachten stammt vom selben Sachverständigen. Eine gerichtliche Ernennung ist ausdrücklich ausgeschlossen. | Für die konkrete Unrichtigkeit ist vorsätzliches oder grob fahrlässiges Handeln belegt. · Die auf dem Gutachten beruhende Entscheidung verursachte den Schaden einer Verfahrensbeteiligten. | 3 | 0 |
+| `court-expert-simple-negligence` | Für dasselbe Gutachten ist nur einfache Fahrlässigkeit festgestellt. | Die gerichtliche Ernennung und das im relevanten Punkt unrichtige Gutachten sind belegt. · Die auf dem Gutachten beruhende Entscheidung verursachte den Schaden einer Verfahrensbeteiligten. | 3 | 0 |
+| `court-expert-other-report` | Die Entscheidung ist einer anderen Begutachtung zugeordnet. Die Kette zum geprüften Gutachten bleibt offen. | Die gerichtliche Ernennung und das im relevanten Punkt unrichtige Gutachten sind belegt. · Für die konkrete Unrichtigkeit ist vorsätzliches oder grob fahrlässiges Handeln belegt. | 1 | 2 |
+| `court-expert-second-link-refuted` | Die Entscheidung stützt sich auf dasselbe Gutachten. Sie hat den bezeichneten Ausfall erwiesenermaßen nicht verursacht. | Die gerichtliche Ernennung und das im relevanten Punkt unrichtige Gutachten sind belegt. · Für die konkrete Unrichtigkeit ist vorsätzliches oder grob fahrlässiges Handeln belegt. | 3 | 0 |
+| `court-expert-missed-remedy` | Ein konkret wirksamer und schuldhaft versäumter Rechtsbehelf hätte den Schaden verhindert. | Die gerichtliche Ernennung und das im relevanten Punkt unrichtige Gutachten sind belegt. · Für die konkrete Unrichtigkeit ist vorsätzliches oder grob fahrlässiges Handeln belegt. · Die auf dem Gutachten beruhende Entscheidung verursachte den Schaden einer Verfahrensbeteiligten. · Das schuldhafte Versäumen eines tatsächlich schadensabwendenden Rechtsbehelfs schließt Ersatz entsprechend § 839 Abs. 3 BGB aus. | 1 | 0 |
+
 ## Folgen des Annahmeverzugs (§§ 300–304 BGB)
 
 [Quellenzuordnung](../sources/packages/creditor-default-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CreditorDefaultEffects.lean)
@@ -11963,7 +12065,7 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 688 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 688 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 | § 689 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 | § 690 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 | § 691 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
@@ -11976,10 +12078,11 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 - Wirksamkeit der Verwahrungsabrede, rechtswirksam zugeordnete tatsächliche Übergabe, erwartete Entgeltlichkeit und Fremdrollen können ausdrücklich fallbezogene Rechtsbeurteilungen sein.
 - Eigene Sorgfalt, grobes Verschulden, Gefahr, sachgerechte Aufwendung, rechtzeitige Warnung und kausale Schadensidentität sind unterschiedliche Beurteilungen. Aus der Haftungsbeschränkung bei gestatteter Drittverwahrung folgt keine generelle Freizeichnung für sonstige eigene Pflichtverletzungen.
 - Das Paket prüft den konkret erfassten Schadensgrund nach § 694 und die drei gesetzlichen Ausnahmen. Andere deliktische oder vertragliche Schadensfragen können einen eigenen Prüfgegenstand bilden.
+- Ein lebendes Tier wird als eigener Gegenstand erfasst. Nach § 90a Satz 3 entscheidet für jede erfasste Rechtsfrage eine auf diese Verwahrung und den maßgeblichen Zeitpunkt bezogene Prüfung, ob eine andere Bestimmung entgegensteht. Eine unbekannte Rechtslage bleibt offen. Die abweichende Spezialvorschrift im ersten Fallpaar ist eine ausdrücklich fiktive Modellprämisse.
 
 ### Gelesene Quellen für externe Prämissen
 
-- BGB § 90 (Bewegliche Sache als konkrete körperliche Sache, § 688), § 276 (Abs. 1 S. 1 und Abs. 2 zur Verantwortlichkeit), § 277 (Eigenübliche Sorgfalt befreit nicht von Haftung wegen grober Fahrlässigkeit), § 278 (S. 1–2, eigener §-278-Pfad für Gehilfen), § 130 (Abs. 1, Zugang bei der konkret bestimmten Mitteilung als gesonderter Rechtsbefund), § 257 (S. 1–2, konkrete Befreiung und Sicherheitsrecht bei noch nicht fälliger Verbindlichkeit). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- BGB § 90 (Bewegliche Sache als konkrete körperliche Sache, § 688), § 276 (Abs. 1 S. 1 und Abs. 2 zur Verantwortlichkeit), § 277 (Eigenübliche Sorgfalt befreit nicht von Haftung wegen grober Fahrlässigkeit), § 278 (S. 1–2, eigener §-278-Pfad für Gehilfen), § 130 (Abs. 1, Zugang bei der konkret bestimmten Mitteilung als gesonderter Rechtsbefund), § 257 (S. 1–2, konkrete Befreiung und Sicherheitsrecht bei noch nicht fälliger Verbindlichkeit), § 90a (S. 1 und 3, Trennung zwischen Einordnung als Tier und entsprechender Sachregel, eigene jeweilige Anwendbarkeitsprüfung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
@@ -11988,6 +12091,7 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `692-ÄNDERUNG-DER-AUFBEWAHRUNG` | Eine andere Unterbringung wird aufgrund konkreter Umstände erwogen. Vorgang, Anzeige und Antwort der Hinterlegerin liegen in belegter Reihenfolge vor. | Der Verwahrer durfte unter den konkreten Umständen informierte Billigung annehmen · Die Anzeige ging vor der Änderung zu und die konkrete Entschließung wurde abgewartet · Bei belegter Gefahr darf ohne vorangehendes Abwarten gehandelt werden | 1 | 0 |
 | `693-AUFWAND-UND-FREISTELLUNG` | Der Verwahrer beschafft nach Vertragsschluss vor der Übergabe eine geeignete Box. Die separate Variante behandelt eine noch offene Lieferantenrechnung. | Der rechtlich erforderliche und tatsächlich bezahlte Aufwand ist mit 14,50 Euro zu ersetzen · Eine eigene noch offene, genau dafür eingegangene Verbindlichkeit trägt die Freistellung | 1 | 0 |
 | `694-SCHADEN-DURCH-BESCHAFFENHEIT` | Eine konkret gefährliche Eigenschaft der übergebenen Sache verursacht beim Verwahrer einen bezifferten Schaden. Kenntnis, Erkennbarkeit und Warnung werden in jeweils eigenen Fällen variiert. | Hinterleger haftet für den kausal verursachten Schaden von 41 Euro · Die konkret gefährliche Beschaffenheit war dem Hinterleger weder bekannt noch erkennbar · Rechtzeitig erfolgte einschlägige Warnung begründet die Ausnahme · Der Verwahrer kannte die gefährliche Beschaffenheit im maßgeblichen Zeitpunkt unabhängig von einer Anzeige | 0 | 1 |
+| `688-689-TIERPENSION-ANWENDUNGSBEREICH` | Kito wurde aufgrund eines eigenständigen Aufbewahrungsvertrags übergeben. Die rechtliche Prüfung einer anderen Bestimmung ist für die Aufbewahrung und für die Vergütung getrennt eingetragen. Die verdrängende Regel in der Gegenvariante ist fiktiv. | Der Verwahrer muss das in seiner Pension tatsächlich übergebene Tier aufbewahren · Das als Tier eingeordnete Verwahrungsobjekt ist keine Sache · Die Vergütung gilt nach Prüfung dieser eigenen Rechtsfrage als stillschweigend vereinbart | 1 | 2 |
 
 ## Umgang, Auskunft und einzelne Sorgebefugnisse nach §§ 1684–1693 BGB
 
@@ -12275,19 +12379,21 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | § 695 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 | § 696 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
 | § 697 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
-| § 698 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 698 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 | § 699 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
-| § 700 | 7 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 700 | 7 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
 - Zur Verjährung wird nur der besondere gesetzliche Fristbeginn für das erste wirksame Verlangen am festgestellten Zugangszeitpunkt verglichen. Fristlänge, Hemmung, allgemeine sonstige Wirksamkeitsvoraussetzungen und Rechtswirkungen anderer Aufforderungen bleiben eigenständige Prüfungen.
 - Rechtlicher Rückgabeort, Fälligkeit, wirklicher Zugang, rechtlich wichtiger Grund, Gebührengrund, Bewertung eines Leistungsanteils und maßgebliche Endzeitpunkte sind ausdrücklich gebundene Beurteilungen. § 698 bestimmt Grund und Beginn. Zinssatz und Berechnung der geschuldeten Zinsbeträge werden hier nicht geprüft.
 - Die §-700-Ableitung unterscheidet Geld- und Sachverweisung als Rechtsfolgen und weist den genauen Beginn aus. Konkrete Höhe, Zins, Gleichartigkeit und übrige gesetzliche Pflichten des jeweils einschlägigen Darlehens sind im betreffenden Darlehenspfad zu beurteilen. Zeit und Ort der Rückgabe sind getrennte Fragen und folgen im begründeten Zweifelsfall der Verwahrungsregel.
+- Ein lebendes Tier wird als eigener Gegenstand erfasst. Nach § 90a Satz 3 entscheidet für jede erfasste Rechtsfrage eine auf diese Verwahrung und den maßgeblichen Zeitpunkt bezogene Prüfung, ob eine andere Bestimmung entgegensteht. Eine unbekannte Rechtslage bleibt offen. Die abweichende Spezialvorschrift im ersten Fallpaar ist eine ausdrücklich fiktive Modellprämisse.
+- Die Verzinsung des § 698 bleibt auf tatsächlich hinterlegtes Geld bezogen. Bei Tieren benötigt die Sachdarlehensverweisung eine gebundene Feststellung der Vertretbarkeit nach § 91 und ihrer entsprechenden Anwendbarkeit. Ein Tier gilt durch die Anwendung einer Sachregel nicht als Sache, Geld oder Wertpapier.
 
 ### Gelesene Quellen für externe Prämissen
 
-- BGB § 130 (Abs. 1, Zuordnung des Zugangs einer Erklärung und Verlangens), § 688 (Vertrag und Übergabe der konkret hinterlegten Sache), § 689 (Stillschweigend vereinbarte Vergütung als einer der Gebührengründe), § 91 (Vertretbare bewegliche Sachen nach ihrer Eigenschaft im Verkehr), § 488 (Abs. 1–3, Rechtsfolgen Gelddarlehen und Unterscheidung der Rückgabefragen), § 607 (Abs. 1–2, Sachdarlehen über andere vertretbare Sachen und gleichartige Rückgewähr), § 695 (Rückforderung durch Hinterleger und besonderer Fristbeginn), § 696 (Rücknahmeverlangen durch Verwahrer und besondere zeitliche Grenzen), § 697 (Rechtlicher Ort der Rückgabe und keine gesetzliche Bringpflicht). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- BGB § 130 (Abs. 1, Zuordnung des Zugangs einer Erklärung und Verlangens), § 688 (Vertrag und Übergabe der konkret hinterlegten Sache), § 689 (Stillschweigend vereinbarte Vergütung als einer der Gebührengründe), § 91 (Vertretbare bewegliche Sachen nach ihrer Eigenschaft im Verkehr. Eigene rechtliche Bestimmung bei entsprechender Anwendung auf Tierbestand nach § 90a Satz 3.), § 488 (Abs. 1–3, Rechtsfolgen Gelddarlehen und Unterscheidung der Rückgabefragen), § 607 (Abs. 1–2, Sachdarlehen über andere vertretbare Sachen und gleichartige Rückgewähr), § 695 (Rückforderung durch Hinterleger und besonderer Fristbeginn), § 696 (Rücknahmeverlangen durch Verwahrer und besondere zeitliche Grenzen), § 697 (Rechtlicher Ort der Rückgabe und keine gesetzliche Bringpflicht), § 90a (S. 1 und 3, keine Geldfiktion bei Tieren, gesonderte Anwendung der Rückgabe- und sonstigen Verwahrungsregeln sowie gegebenenfalls §§ 91 und 700). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
@@ -12295,6 +12401,8 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `697-698-AUFBEWAHRUNGSORT-UND-GELDVERWENDUNG` | Eine Sache soll am geschuldeten Aufbewahrungsort zurückgegeben werden. In der separaten Geldvariante verwendet der Verwahrer einen konkret bezeichneten Teilbetrag im eigenen Interesse. | Die wirkliche Rückgabe erfolgt am rechtlich geschuldeten Ort · Die gesetzliche Ausgangsregel erfordert kein Bringen zum Wohnort des Hinterlegers · Ab eigener Verwendung genau des hinterlegten Geldes beginnt die Verzinsung | 0 | 1 |
 | `699-FÄLLIGKEIT-UND-ANTEIL` | Die Vertragsvergütung bemisst sich in Rechtsvarianten nach Gesamtbetrag, Zeitabschnitten oder einer ausdrücklichen Abrede zu vorzeitiger Beendigung. | Mit tatsächlicher Beendigung nach Ablauf der regulären Zeit ist die Gesamtvergütung fällig · Der konkret vollständig abgelaufene Zeittarif von 6,50 Euro ist fällig · Vorzeitiges Ende lässt den konkret festgestellten Teil in Höhe von 22 Euro fällig werden · Wirksam vereinbarte abweichende Vergütung beträgt 35 Euro | 0 | 0 |
 | `700-VERWAHRUNG-UND-DARLEHENSREGIME` | Wechsel zum Darlehensrecht bei festgestellter Art des Bestands. Eigentumsübergang und spätere tatsächlich vollzogene Aneignung werden getrennt geprüft. | Eigentumsübertragung mit begründeter Rückgewährpflicht trägt ab Übergabe die Gelddarlehensregeln · Bei konkret übertragener fungibler Sachposition gelten die Sachdarlehensregeln · Nach tatsächlicher Aneignung des wirksam zum Verbrauch überlassenen Geldes gilt das Gelddarlehensrecht · Nach tatsächlicher Aneignung des wirksam zum Verbrauch überlassenen anderen Bestands gilt das Sachdarlehensrecht · Für die Rückgabezeit verbleibt es im rechtlich belegten Zweifelsfall bei den Vorschriften des Verwahrungsvertrags · Das gleiche gesetzliche Zweifelprinzip gilt eigenständig für den Rückgabeort | 1 | 0 |
+| `695-698-TIERVERWAHRUNG-RÜCKGABE` | Die wirksame Rückforderung eines tatsächlich in der Pension abgegebenen Tiers geht bei Zeitmarke 25 zu. Aufbewahrung, Rückforderung und Verjährungsbeginn haben je einen eigenen Befund zur Anwendbarkeit auf diese Verwahrung. | Der Verwahrer muss das konkret bezeichnete Tier zurückgeben · Die Verjährung des Rückgabeanspruchs beginnt mit dem tatsächlich wirksamen ersten Zugang bei Zeitmarke 25 | 1 | 1 |
+| `700-TIERBESTAND-UND-VERTRETBARKEIT` | In einem synthetischen Lagergeschäft ist für den bezeichneten Tierbestand die Vertretbarkeit nach der Verkehrspraxis individuell rechtlich festgestellt. Der Besitz- und Eigentumsübergang und die Ersatzpflicht bei genau dieser Hinterlegung sind gesondert belegt. | Die Vorschriften über das Sachdarlehen gelten für das belegte Geschäft über den vertretbaren Tierbestand | 1 | 1 |
 
 ## Geldersatz, entgangener Gewinn und Mitverursachung (§§ 250–254 BGB)
 
@@ -13502,6 +13610,72 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `356-PAID-DIGITAL-CONSENT-AND-KNOWLEDGE-CONFLICT` | Dasselbe Ereignis soll Zustimmung und Kenntnisbestätigung an zwei verschiedenen Tagen belegen. | Der Unternehmer hat mit der Leistung für den bezeichneten digitalen Inhalt begonnen. · Der Verbraucher hat den vorzeitigen Beginn vorher ausdrücklich gestattet. · Der Verbraucher hat die konkrete Kenntnis vom Verlust bei Leistungsbeginn bestätigt. · Unternehmer hat eine zugeordnete Bestätigung nach § 312f zur Verfügung gestellt. | 1 | 1 |
 | `356-PAID-DIGITAL-TIMELINE-CONFLICT` | Bestätigung und Beginn des Downloads tragen dieselbe Ereigniskennung mit zwei belegten Zeiten. | Der Unternehmer hat mit der Leistung für den bezeichneten digitalen Inhalt begonnen. · Der Verbraucher hat den vorzeitigen Beginn vorher ausdrücklich gestattet. · Der Verbraucher hat die konkrete Kenntnis vom Verlust bei Leistungsbeginn bestätigt. · Unternehmer hat eine zugeordnete Bestätigung nach § 312f zur Verfügung gestellt. | 1 | 1 |
 
+## Ehewohnung, Vertragswechsel und neue Vermietung nach § 1568a BGB
+
+[Quellenzuordnung](../sources/packages/divorce-dwelling.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DivorceDwellingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1568a | 13 | 11 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die gesetzliche Wohnungszuweisung, dingliche Vorfragen, bestehender oder verlangter Mietvertrag und spätere Kündigung sind jeweils sachlich und zeitlich zugeordnet.
+- Bruchteilseigentum mit der fordernden Eheperson, ein dingliches Recht allein und ein dingliches Recht mit einer dritten Person werden für die Ausnahmeregel unterschieden. Der fallweise juristisch geprüfte Eigentums- oder Rechtstitel bleibt Eingabe.
+- Die Rechtskraft der Scheidung und der Wohnungszuweisung sowie der Fortbestand des Mietvertrags unmittelbar vor jedem möglichen Auslöser haben eigene Eingaben. Die früheste Wirkung wird nur im belegten Geltungsbereich ausgegeben.
+- Die Monatsfrist nach Kenntnis und die Jahresfrist nach Rechtskraft erscheinen als rechtlich berechnete Termine. Feiertage, § 193, Zustellung, mögliche Rückwirkung einer demnächst erfolgten Zustellung sowie die genaue Berechnung der gesetzlichen Kündigungsfrist bleiben fallweise beurteilte Anschlüsse. Synthetische Zeitmarken bilden keine Kalenderrechnung.
+- Für die Anspruchsbeträge werden keine tatsächlichen Mietpreise geschätzt. Angemessenheit, Zweifel und örtliche Vergleichsmiete sind fachlich gegebene Eingaben.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Allgemeiner rechtlich qualifizierter Zugang, soweit beim geprüften Erklärungsakt einschlägig.), § 186 (Fristenauslegung, entsprechend den Tatbeständen der §§ 187 bis 193.), § 187 (Beginn der nach rechtlich erheblichem Ereignis bemessenen Frist.), § 188 (Nach Monaten und Jahren bemessene Frist als eigenständig bestimmtes Ende.), § 193 (Wo anwendbar, Korrektur bestimmter Fristenden bei Feiertagen oder Sonnabend.), § 558 (Absatz 2 als Bezug für die rechtlich beurteilte ortsübliche Vergleichsmiete.), § 563 (Nur Absatz 4 dient als entsprechender Maßstab für die besondere Vermieterkündigung.), § 573d (Konkrete gesetzliche Kündigungsfrist und eigene weitere Voraussetzungen als Prüfanschluss.), § 575 (Absatz 1 Satz 1 Nummern 1 bis 3 und erforderliche Schriftmitteilung bei Vertragsschluss als Grundlage für das Befristungsverlangen.), § 1564 (Satz 2: Rechtskraft der Endentscheidung in der Scheidungssache als gesondertes Ereignis.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 116 (Absätze 1 und 2: Entscheidungsform und Rechtskraft in Ehesachen.), § 137 (Absätze 1 und 2 Nummer 3: Ehewohnungssache als Folgesache bei den gesetzlich bestimmten Voraussetzungen.), § 148 (Unwirksamkeit von Entscheidungen in Folgesachen vor Rechtskraft des Scheidungsausspruchs.), § 200 (Absatz 1 Nummer 2 nennt das Verfahren nach § 1568a BGB.), § 202 (Gesonderte Rechtshängigkeit einer Ehesache und Abgabe der bei anderem Gericht anhängigen Ehewohnungssache.), § 203 (Absätze 1 und 3: verfahrenseinleitender Antrag und Angaben in Ehewohnungssachen.), § 204 (Beteiligte in den betreffenden Ehewohnungssachen.), § 209 (Absatz 2: Wirksamkeit der Endentscheidung mit Rechtskraft. Die Sonderregel zur sofortigen Wirksamkeit betrifft § 200 Absatz 1 Nummer 1.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `EHW-BEDARF-UND-DINGLICHE-RECHTE` | Der höhere Wohnbedarf ist festgestellt. Ein Nießbrauch des anderen Ehegatten und eines Dritten setzt die Hürde der unbilligen Härte. Ein gemeinsam mit der anfragenden Person gehaltenes Recht fällt nicht darunter. Bei ungeklärter Akte bleibt die Hürde offen. | Höherer Bedarf oder andere Billigkeitsgründe begründen die allgemeinen Voraussetzungen der Wohnungsüberlassung. · Der Ehegatte kann von der anderen Eheperson anlässlich der Scheidung die Überlassung der konkreten Ehewohnung verlangen. · Eine konkret zugeordnete dingliche Rechtsposition des anderen Ehegatten verlangt für die Überlassung zusätzlich die Abwendung unbilliger Härte. | 5 | 4 |
+| `EHW-MIETERWECHSEL-NUR-EINMAL` | Die gemeinsame Mitteilung kommt zur Marke 490 an. Die Wohnungszuweisung wird früh rechtskräftig, entfaltet im Verbund aber erst mit der Scheidung zur Marke 450 Wirkung. Ein bisheriger Alleinmieter wird ersetzt, ein gemeinsamer Mietvertrag wird allein fortgesetzt. | Die zugegangene gemeinsame Mitteilung erfüllt einen gesetzlichen Anknüpfungstatbestand für den einmaligen Wechsel. · Die übernehmende Eheperson tritt im konkreten bisherigen Mietvertrag an Stelle des zur Überlassung verpflichteten Ehegatten ein. · Die übernehmende Eheperson führt das konkrete, bisher von beiden eingegangene Mietverhältnis allein fort. · Die wirksame rechtskräftige Wohnungszuweisung erfüllt einen gesetzlichen Anknüpfungstatbestand für den einmaligen Wechsel. | 22 | 4 |
+| `EHW-VERBUND-WIRKT-NACH-SCHEIDUNGSRECHTSKRAFT` | Rechtskraft der Wohnungszuweisung bei Marke 430, Prüfung bei 442, Scheidung erst bei 450. Die konkrete Folgesache kann den Vertragswechsel vor der Rechtskraft der Scheidung noch nicht auslösen. | Eine Hürde aus einem Dienst- oder Arbeitsverhältnis für das Begründungsverlangen der Eheperson ist ausgeschlossen oder im konkreten Fall überwunden. · Die überlassungsberechtigte Eheperson kann Begründung eines Mietverhältnisses zu ortsüblichen Bedingungen verlangen. · Die zur Vermietung berechtigte Person kann Begründung eines Mietverhältnisses zu ortsüblichen Bedingungen verlangen. | 5 | 1 |
+| `EHW-FRIST-RECHTSHAENGIGKEIT-UND-ALTWECHSEL` | Ablauf zum rechtlich berechneten Fristende 850 nach Scheidungsrechtskraft 450. Rechtshängigkeit genau des Eintrittsanspruchs bei 840 erhält ihn. Ein fremdes Verfahren oder eine ungeklärte Gleichmarke reicht als Beleg nicht. Ein bereits bei 490 bewirkter Wechsel wird nicht rückgängig. | Der noch offene Eintrittsanspruch ist nach Rechtskraft der Scheidung und Ablauf der Jahresfrist mangels rechtzeitiger Rechtshängigkeit erloschen. · Die zugegangene gemeinsame Mitteilung erfüllt einen gesetzlichen Anknüpfungstatbestand für den einmaligen Wechsel. · Die übernehmende Eheperson tritt im konkreten bisherigen Mietvertrag an Stelle des zur Überlassung verpflichteten Ehegatten ein. · Eine Hürde aus einem Dienst- oder Arbeitsverhältnis für das Begründungsverlangen der Eheperson ist ausgeschlossen oder im konkreten Fall überwunden. · Der noch geltend gemachte Anspruch auf Begründung eines Mietverhältnisses ist aufgrund der konkret geprüften Jahresfrist erloschen. | 16 | 6 |
+| `EHW-VERMIETERBEFUGNIS-UND-KUENDIGUNG` | Der Vermieter erfährt nach dem endgültigen Wechsel bei Marke 495 davon. Bei berechneter Monatsfrist und wichtigem Grund kann er unter Beachtung der gesetzlichen Kündigungsfrist kündigen. Die konkrete wirksame Ausübung ist eine eigene Folge. | Der Vermieter kann innerhalb der Kenntnisfrist aus wichtigem Grund in der Person des Eintretenden außerordentlich mit gesetzlicher Frist kündigen. · Der Vermieter hat diese besondere Kündigungsbefugnis beim konkret übernommenen Mietverhältnis rechtlich wirksam ausgeübt. | 1 | 3 |
+| `EHW-DIENSTWOHNUNG-UND-FEHLENDES-MIETVERHAELTNIS` | Ohne Mietvertrag können beide gesetzlich bezeichneten Seiten die Begründung verlangen. In der Dienstwohnung trägt das konkrete Einverständnis des Dritten oder die Abwendung einer schweren Härte das Begehren der Eheperson. Fehlende Zustimmung ist von unbekannter Zustimmung zu unterscheiden. | Eine Hürde aus einem Dienst- oder Arbeitsverhältnis für das Begründungsverlangen der Eheperson ist ausgeschlossen oder im konkreten Fall überwunden. · Die überlassungsberechtigte Eheperson kann Begründung eines Mietverhältnisses zu ortsüblichen Bedingungen verlangen. · Die zur Vermietung berechtigte Person kann Begründung eines Mietverhältnisses zu ortsüblichen Bedingungen verlangen. | 7 | 2 |
+| `EHW-BEFRISTUNG-UND-MIETE` | Rechtlich geprüfter Eigenbedarf und Schriftmitteilung tragen die verlangte angemessene Befristung. Eine selbständig beurteilte Unbilligkeit kann eine eigene Grundlage sein. Angemessene Miete ist auch ohne feststehende Betragshöhe beanspruchbar. Im konkreten Zweifel ist die ortsübliche Vergleichsmiete ausgewiesen. | Der Vermieter darf eine angemessene Befristung bis zur bestimmten Marke 900 verlangen. · Mangels Mieteinigung kann der Vermieter eine angemessene Miete verlangen. · Die konkret geprüfte angemessene Miete beträgt 82000 Cent. · Im konkreten Zweifel gilt die ortsübliche Vergleichsmiete von 79500 Cent. | 1 | 1 |
+
+## Scheidungsentscheidung, Trennung und Härtefälle nach §§ 1564–1568 BGB
+
+[Quellenzuordnung](../sources/packages/divorce-requirements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DivorceRequirementsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1564 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1565 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1566 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1567 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1568 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1568 Absatz 2 ist im gepinnten BGB-Text ausdrücklich weggefallen und enthält keine ausführbare materielle Aussage.
+- Rechtlich berechnete vollendete Trennungsjahre werden für denselben Beginn und Bewertungszeitpunkt als Eingabe übernommen. Zeitmarken der Demo sind synthetisch und bilden weder eine Berechnung von Kalenderjahren noch eine Berechnung des verfahrensrechtlichen Fristendes ab.
+- Wirksame prozessuale Anträge, Zustimmungen, ordnungsgemäße Aufnahme sowie die bis zum maßgeblichen Ende der mündlichen Verhandlung zu prüfende Fortgeltung der Zustimmung sind getrennt bezeichnet. Der konkrete Rechtskraftzeitpunkt und die sonstigen Verfahrensvoraussetzungen bleiben fallgebundene Eingaben.
+- Die Voraussetzungen des § 1568 bleiben auf den geprüften Zeitpunkt und die konkret zugeordneten, fachlich bewerteten Kindesinteressen oder Härteumstände bezogen. Eine Vermutung des Scheiterns ersetzt diese andere Prüfung nicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Die gesetzlich relevante Minderjährigkeit wird als rechtlich zugeordneter Eingabewert geprüft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 114 (Anwaltliche Vertretung und besondere Vollmacht. Ausnahme des Absatzes 4 Nummer 3 für Zustimmung und Widerruf.), § 116 (Absatz 1: Beschluss. Absatz 2: Wirksamkeit der Endentscheidung in Ehesachen mit Rechtskraft.), § 121 (Nummer 1 zur Scheidung als Ehesache.), § 122 (Zuständigkeit des rechtlich bestimmten Familiengerichts.), § 124 (Eingang der Antragsschrift und entsprechendes Klageschriftverfahren.), § 133 (Beteiligte Personen und erforderliche Inhalte der Antragsschrift als einschlägige Verfahrensprüfung.), § 134 (Zustimmung zu Niederschrift oder im mündlichen Termin, Widerruf bis zum Schluss der maßgeblichen mündlichen Verhandlung.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `EHSCH-BESCHLUSS-UND-RECHTSKRAFT-GETRENNT` | Ein Ehegatte hat den Antrag gestellt. Der spätere gerichtliche Beschluss löst die Ehe mit Rechtskraft auf. Bis dahin und bei einer fremden Gerichtsakte fehlt der maßgebliche Nachweis. | Die konkret belegte gerichtliche Scheidungsentscheidung folgt auf den Antrag mindestens eines Ehegatten. · Die Ehe wurde mit der Rechtskraft der bezeichneten richterlichen Entscheidung aufgelöst. · Die tatsächliche Trennungsdauer und die konkret zugeordneten Verfahrenshandlungen tragen die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 9 | 6 |
+| `EHSCH-EIN-JAHR-MIT-BEIDEN-ANTRAEGEN-ODER-WIRKSAMER-ZUSTIMMUNG` | Ein rechtlich vollendetes Trennungsjahr trägt die unwiderlegbare Vermutung bei beiden Anträgen oder der wirksamen Zustimmung des Antragsgegners. Ein Antragsteller kann sich nicht selbst in dieser Rolle zustimmen. | Die tatsächliche Trennungsdauer und die konkret zugeordneten Verfahrenshandlungen tragen die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 14 | 14 |
+| `EHSCH-ZUSTIMMUNGSFORM-UND-ZEITLICHE-ZUORDNUNG` | Die Zustimmung vor der Eheschließung scheidet aus. Eine Erklärung noch vor dem Gerichtsantrag kann erst mit einer genau geklärten rechtlichen Verbindung tragen. Eine fehlende Prüfung der Form bleibt offen. | Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die tatsächliche Trennungsdauer und die konkret zugeordneten Verfahrenshandlungen tragen die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 13 | 17 |
+| `EHSCH-DREI-JAHRE-AUCH-OHNE-GEMEINSAMEN-ANTRAG` | Nach den konkret festgestellten drei Trennungsjahren greift die Vermutung unabhängig von einer Zustimmung des anderen Ehegatten. Andere Scheidungsvoraussetzungen sind gesondert geprüft. | Die festgestellte Trennung seit drei Jahren trägt die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 3 | 3 |
+| `EHSCH-FRUEHE-SCHEIDUNG-UND-PERSONENBEZOGENE-HAERTE` | Vor einem Jahr stellt der Antragsteller die Unzumutbarkeit aufgrund einer rechtlich dem anderen Ehegatten zugeordneten Ursache dar. Ein in dieser Hinsicht fremder Grund reicht nicht. | Die eheliche Lebensgemeinschaft besteht nicht mehr, und ihre Wiederherstellung ist aufgrund der konkreten Prognose nicht zu erwarten. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Der für die konkret beantragte Scheidung vor einem vollendeten Trennungsjahr maßgebliche besondere Härtegrund ist belegt. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 13 | 6 |
+| `EHSCH-TRENNUNG-IN-GEMEINSAMER-WOHNUNG-UND-VERSONEHNUNGSVERSUCH` | Auch in derselben Wohnung kann die häusliche Gemeinschaft aufgehoben sein. Kürzeres Zusammenleben zur Versöhnung lässt die Trennungsfristen für die Vermutungen weiterlaufen. | Die konkret belegte kurze Wiederaufnahme des Zusammenlebens zum Zweck der Versöhnung unterbricht oder hemmt die Fristen des § 1566 nicht. · Die tatsächliche Trennungsdauer und die konkret zugeordneten Verfahrenshandlungen tragen die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 6 | 7 |
+| `EHSCH-SCHEITERN-TROTZ-VORUEBERGEHENDEM-SCHEIDUNGSHINDERNIS` | Trotz gescheiterter Ehe können besonders begründete Belange eines minderjährigen Kindes oder des ablehnenden Antragsgegners die Scheidung hindern. Ein rechtlich nicht einschlägiger Kindesfall und ungeklärte Akten sind getrennt. | Die festgestellte Trennung seit drei Jahren trägt die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die konkret durch Kindesbelange oder Härte für den ablehnenden Antragsgegner belegte Ausnahmelage steht der Scheidung derzeit entgegen. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. · Die tatsächliche Trennungsdauer und die konkret zugeordneten Verfahrenshandlungen tragen die unwiderlegbare gesetzliche Vermutung des Scheiterns. | 14 | 19 |
+| `EHSCH-EINANDER-WIDERSPRECHENDE-AKTEN-ZUM-SELBEN-VORGANG` | Ein ausdrücklich später beginnender Trennungsabschnitt widerspricht der angeblich bereits aktuellen Trennung. Derselbe Kindesstatus kann streitig sein, während ein weiteres Kind eigenständig ein Hindernis trägt. Eine fremde Person widerspricht als solche nicht dem festgestellten Antragsgegner. | Die festgestellte Trennung seit drei Jahren trägt die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die konkret geprüfte häusliche Gemeinschaft ist bei erkennbarer Ablehnung ihrer Wiederherstellung aufgehoben. Eine Trennung innerhalb derselben Wohnung kann ausreichen. · Die konkret durch Kindesbelange oder Härte für den ablehnenden Antragsgegner belegte Ausnahmelage steht der Scheidung derzeit entgegen. · Die tatsächliche Trennungsdauer und die konkret zugeordneten Verfahrenshandlungen tragen die unwiderlegbare gesetzliche Vermutung des Scheiterns. · Die gesetzlichen materiellen Voraussetzungen stützen die beantragte Scheidung zum überprüften Zeitpunkt. | 13 | 15 |
+
 ## Anweisung, Annahme und Erfüllung nach §§ 783–788 BGB
 
 [Quellenzuordnung](../sources/packages/documentary-directions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DocumentaryDirectionCases.lean)
@@ -13672,6 +13846,30 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ecp-burden-performance` | Der Schuldner bestreitet die Verwirkung mit der Behauptung tatsächlicher Erfüllung der bezeichneten Hauptverpflichtung. | Der Schuldner muss im konkret bezeichneten Streit die von ihm behauptete Erfüllung beweisen. | 1 | 0 |
 | `ecp-burden-other-defense` | Der Schuldner bestreitet die Verwirkung aus einem anderen Grund. | — | 2 | 0 |
 | `ecp-burden-omission` | Der Schuldner bestreitet die Zuwiderhandlung gegen die geschuldete Unterlassung. | Für die Unterlassungsverpflichtung greift diese spezielle Beweislast des Schuldners nicht. | 1 | 0 |
+
+## Deutsch-französischer Wahlgüterstand nach § 1519 BGB
+
+[Quellenzuordnung](../sources/packages/elective-accrued-gains.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ElectiveAccruedGainsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1519 | 3 | 3 | 0 | 1 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Konkreter Wortlaut des § 1519 aus archiviertem BGB-XML. Die Ausnahme nach § 1412 und die entsprechende prozessuale Befugnis nach § 1368 werden als vom BGB bestimmte Rechtsfolgen geprüft.
+- Abkommen vom 4. Februar 2010: Der amtliche Originalwortlaut konnte im derzeitigen Abruf nicht als Datei verifiziert werden. Die Xaver-Route und deren eingebettetes Medium lieferten HTML-Archivseiten. Weitere geprüfte amtliche Pfade lieferten 404 oder eine Ablehnung des Netzwerks. Fassungs- und Inkrafttretensnachweis des Vertrags sowie die Behandlung einzelner Artikel bleiben noch zu ermitteln. Zustimmungspflicht und übrige Abkommensvoraussetzungen sind bewusst konkret qualifizierte Fallprämissen. Die bedingten Lean-Nachweise begründen keine fachliche Abnahme des Abkommens.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1368 (Entsprechend anwendbare eigenständige gerichtliche Geltendmachung eines Rechts aus der konkreten unwirksamen Verfügung.), § 1408 (Konkrete Güterstandswahl durch Ehevertrag.), § 1410 (Ehegüterrechtliche Form des konkreten Vertrags.), § 1412 (Ausgeschlossener hypothetischer Drittwirkungstatbestand sowie Zuordnung von Rechtsgeschäft und Rechtshängigkeit eines Rechtsstreits.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `WGZG-BEURTEILTE-WAHL-SPEZIFISCH-DES-ABKOMMENSGUETERSTANDS` | Die tatsächlich wirksame Wahl des bezeichneten Güterstands ist als Fallprämisse rechtlich geprüft. Ein anderer Güterstand und die noch ungeklärten Abkommensvoraussetzungen führen zu anderen Befunden. | Für den wirksam gewählten Güterstand gilt nach dem BGB das bezeichnete deutsch-französische Abkommen vom 4. Februar 2010. Die Voraussetzungen seiner einzelnen Rechtsfolgen sind eigenständig zu prüfen. | 2 | 1 |
+| `WGZG-RECHT-AUS-DER-KONKRET-UNWIRKSAMEN-VERFUEGUNG` | Die ausdrücklich bestätigte erforderliche Zustimmung fehlt. Der andere Ehegatte kann das bezeichnete Recht gegen den konkret beteiligten Dritten geltend machen. Ein bloßes Verpflichtungsgeschäft und eine nicht geklärte Zustimmungsfrage werden eigenständig ausgewertet. | Der andere Ehegatte kann das konkret aus der Unwirksamkeit folgende Recht gerichtlich gegen den beteiligten Dritten geltend machen. | 1 | 2 |
+| `WGZG-PARAGRAPH-1412-FUER-KONKRETEN-DRITTVORGANG-AUSGESCHLOSSEN` | Die Klausel ist im konkret beurteilten Geschäft oder Rechtsstreit des gewählten Güterstands einzeln zugeordnet. Bei einem früheren Geschäft vor der Wahl oder ungeklärter Wirksamkeit trägt dieser Weg nicht. | § 1412 BGB findet auf den konkret zugeordneten Drittvorgang der Wahl-Zugewinngemeinschaft keine Anwendung. Die tatsächlichen Drittwirkungen sind nach den anwendbaren Vorschriften eigenständig zu beurteilen. | 1 | 1 |
+| `WGZG-RECHTSKRAFT-UND-MASSGEBLICHE-ZEIT-DES-GUETERSTANDS` | Rechtshängigkeit, Urteil und Rechtskraft des konkret bezeichneten Verfahrens sind getrennt. Widersprüchlich zu frühe Rechtskraft und ein ungeklärter rechtlicher Stichtag werden als eigene Eingabelücken ausgewiesen. | § 1412 BGB findet auf den konkret zugeordneten Drittvorgang der Wahl-Zugewinngemeinschaft keine Anwendung. Die tatsächlichen Drittwirkungen sind nach den anwendbaren Vorschriften eigenständig zu beurteilen. | 0 | 3 |
 
 ## §§ 312h–312j BGB – Vertragswechsel und elektronischer Vertragsschluss
 
@@ -18685,6 +18883,91 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ISAL-FAMILY-ITEM-EXPRESSLY-INCLUDED` | Die Parteien haben genau diese Familienunterlagen ausdrücklich in den Kauf einbezogen. | — | 1 | 0 |
 | `ISAL-INTERPRETATION-OF-FAMILY-ITEM-COVERAGE-UNASSESSED` | Die Gegenstände sind als Familienbilder eingeordnet. Die vertragliche Einbeziehung ist noch nicht ausgelegt. | — | 0 | 1 |
 
+## Weiterverkauf, andere Nachlassveräußerung und besondere Regeln der Schenkung
+
+[Quellenzuordnung](../sources/packages/inheritance-sale-analogies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleAnalogies.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2385 | 5 | 4 | 0 | 4 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die gesetzliche entsprechende Anwendung wird aus dem nachgewiesenen Veräußerungsweg und der Form ermittelt. Der konkret anschauliche § 2374-Weg verbindet die Eingaben derselben Übertragung mit den bereits geprüften Voraussetzungen für einen einzelnen vorhandenen Gegenstand oder ein eingetretenes Surrogat.
+- Die weitere Anpassung der allgemeinen Regeln über spätere Vorteile oder besondere Vertragsteile, sonstige Haftung des Verkäufers, Innenverhältnis, Gefahrübergang, Außenhaftung, Inventar und Anzeige auf jeden einzelnen Vertrag nach § 2385 Absatz 1 bleibt ein ausdrücklich offener Anschluss. Ihre direkten Erbschaftskaufpfade laufen im jeweiligen eigenen Modul.
+- Die für Schenkungen speziell geregelte Ausnahme betrifft die bezeichneten Arten vorangegangenen Verbrauchs oder unentgeltlicher Verfügung und die Gewährleistung für Rechtsmängel. Der davon getrennte Anspruch wegen Arglist bleibt nur bei eigenständiger Angabe der Kausalität und des Schadens im konkret bezeichneten Fall ausführbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 127a (Die gerichtliche Protokollform kann die gesetzlich erforderliche notarielle Aufnahme für genau den geprüften Vertrag ersetzen.), § 128 (Formwirksame getrennte Aufnahme von Antrag und Annahme in der gesetzlich vorgesehenen Reihenfolge.), § 311a (Absatz 1. Das tatsächliche Fehlen von Rechten wird im einzelnen Verpflichtungsgeschäft eigenständig von dessen Bestehen geprüft.), § 516 (Gesonderte rechtliche Einordnung der konkreten unentgeltlichen Zuwendung.), § 518 (Beurkundung und nachweislich vollständige Bewirkung der Leistung im entsprechenden Umfang.), § 2371 (Maßgebliche Form und abgegrenzter Nachlass.), § 2374 (Gemeinsame konkrete Gegenstandsfeststellungen und gegebenenfalls angepasster Zeitpunkt der entsprechenden Herausgabe.), § 2375 (Die Ausnahme vom Ersatz betrifft die in Absatz 1 genannten konkreten vor der Schenkung eingetretenen Vermögensvorgänge.), § 2376 (Rechtsmängel nach der entsprechend adaptierten Grundvorschrift.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ISAN-RESALE-OF-A-CONTRACTUALLY-ACQUIRED-ESTATE` | Der Verkäufer hat diesen bereits angefallenen Nachlass zuvor vertraglich erworben. Beim formwirksamen Weiterverkauf ist das im genau geprüften Ausschnitt vorhandene Grundstück zu übertragen. | Die Vorschriften über den Erbschaftskauf finden auf den konkreten Verkauf der zuvor vertraglich erworbenen Erbschaft entsprechend Anwendung. · In entsprechender Anwendung von § 2374 muss der Veräußerer diesen konkret erfassten Gegenstand oder das zugeordnete Recht im genau bestimmten Umfang übertragen. | 1 | 0 |
+| `ISAN-OTHER-TRANSFER-DOES-NOT-SUPPORT-DELIVERY` | Der Gegenstandsbeleg ist auf einen anderen als den geprüften Vertrag bezogen. | — | 1 | 0 |
+| `ISAN-PRIOR-ACQUISITION-ALLEGED-BEFORE-DEATH` | Der konkret vorgebrachte frühere Erwerbsakt wäre vor dem belegten Erbfall erfolgt. | — | 2 | 0 |
+| `ISAN-DID-EARLIER-CONTRACT-TRANSFER-THIS-SAME-ESTATE` | Die Anwendung auf den Weiterverkauf hängt von der noch offenen vertragsbezogenen Erwerbswirkung eines konkret bezeichneten früheren Geschäfts ab. | — | 1 | 1 |
+| `ISAN-PRIVATE-WRITING-DOES-NOT-PERFECT-RESALE-FORM` | Die behauptete anderweitig feststehende Form bezeichnet gerade nur die Privatschrift über den Weiterverkauf. | — | 2 | 0 |
+| `ISAN-OTHER-ALIENATION-OF-THE-ORIGINALLY-INHERITED-ESTATE` | Der eigenständig formwirksame Erwerbsvertrag ist auf die Übertragung genau des bereits ererbten Nachlasses gerichtet. | Für den konkret bezeichneten anderen Vertrag über die angefallene oder anderweit erworbene Erbschaft gelten die Erbschaftskaufvorschriften in dem rechtlich geprüften entsprechenden Umfang. | 1 | 0 |
+| `ISAN-VALIDLY-RECORDED-GIFT-OF-VESTED-ESTATE` | Der bereits angefallene Nachlass wird durch tatsächlich beurkundete Vereinbarung im bezeichneten Umfang verschenkt. | Für den konkret bezeichneten anderen Vertrag über die angefallene oder anderweit erworbene Erbschaft gelten die Erbschaftskaufvorschriften in dem rechtlich geprüften entsprechenden Umfang. | 1 | 0 |
+| `ISAN-PRIVATE-WRITING-WITHOUT-EFFECTIVE-GIFT` | Eine formlose Schenkungsabrede wurde nur privatschriftlich geschlossen. Eine formheilende Leistung fehlt in dieser Akte. | — | 2 | 0 |
+| `ISAN-GIFT-HEALED-BY-FULL-PERFORMANCE` | Die für das privatschriftliche Schenkungsversprechen geschuldete Leistung ist vollständig bewirkt. Maßgeblicher Zeitpunkt für den konkret erfassten Übertragungsausschnitt ist der tatsächliche Wirksamkeitsvorgang. | Für den konkret bezeichneten anderen Vertrag über die angefallene oder anderweit erworbene Erbschaft gelten die Erbschaftskaufvorschriften in dem rechtlich geprüften entsprechenden Umfang. · In entsprechender Anwendung von § 2374 muss der Veräußerer diesen konkret erfassten Gegenstand oder das zugeordnete Recht im genau bestimmten Umfang übertragen. | 1 | 0 |
+| `ISAN-GIFT-ONLY-PARTLY-PERFORMED` | Die konkret zugeordnete Heilungsakte weist nur eine Teilbewirkung des Versprechens aus. | — | 2 | 0 |
+| `ISAN-DONOR-EXEMPT-FOR-PRIOR-CONSUMPTION` | Ein identifizierter Nachlassgegenstand wurde vom Schenker vor Wirksamkeit der Schenkung im genannten Umfang verbraucht. | Der Schenker schuldet für den konkret festgestellten vorherigen Verbrauch, die unentgeltliche Veräußerung oder die unentgeltliche Belastung keinen Ersatz nach der entsprechend angepassten Erbschaftskaufregel. | 0 | 0 |
+| `ISAN-DONOR-EXEMPT-FOR-PRIOR-GRATUITOUS-DISPOSAL` | Der Schenker hatte einen bezeichneten Nachlassgegenstand bereits vor der Schenkung unentgeltlich veräußert. | Der Schenker schuldet für den konkret festgestellten vorherigen Verbrauch, die unentgeltliche Veräußerung oder die unentgeltliche Belastung keinen Ersatz nach der entsprechend angepassten Erbschaftskaufregel. | 0 | 0 |
+| `ISAN-DONOR-EXEMPT-FOR-PRIOR-GRATUITOUS-ENCUMBRANCE` | Vor der Schenkung belastet der Schenker den konkret identifizierten Nachlassgegenstand unentgeltlich. | Der Schenker schuldet für den konkret festgestellten vorherigen Verbrauch, die unentgeltliche Veräußerung oder die unentgeltliche Belastung keinen Ersatz nach der entsprechend angepassten Erbschaftskaufregel. | 0 | 0 |
+| `ISAN-LOSS-AFTER-EFFECTIVE-GIFT` | Die erfasste Verfügung liegt erst nach der zugeordneten Schenkung. | — | 1 | 0 |
+| `ISAN-DEPLETION-BEFORE-THE-FORM-WAS-CURED` | Der zugeordnete Nachlassgegenstand wird vor der tatsächlichen Bewirkung der formheilenden Schenkungsleistung verbraucht. | Der Schenker schuldet für den konkret festgestellten vorherigen Verbrauch, die unentgeltliche Veräußerung oder die unentgeltliche Belastung keinen Ersatz nach der entsprechend angepassten Erbschaftskaufregel. | 0 | 0 |
+| `ISAN-NO-ORDINARY-TITLE-WARRANTY-FOR-THE-SPECIFIC-GIFT-DEFECT` | Die beurteilte Nachlasspflichtteilslast betrifft genau die geschenkte Erbschaft. | Für den bezeichneten Rechtsmangel der konkret geschenkten Erbschaft schuldet der Schenker die Gewährleistung nach § 2376 nicht. | 0 | 0 |
+| `ISAN-FRAUDULENTLY-CONCEALED-DEFECT-CAUSES-PROVEN-DAMAGE` | Arglistiges Verschweigen gerade dieser Pflichtteilslast führt nachweislich zu dem konkret bezifferten Schaden der beschenkten Person. | Für den bezeichneten Rechtsmangel der konkret geschenkten Erbschaft schuldet der Schenker die Gewährleistung nach § 2376 nicht. · Der Schenker hat wegen des konkret festgestellten arglistigen Verschweigens den dadurch entstandenen Schaden in Höhe von 36000 kleinste Währungseinheiten EUR zu ersetzen. | 0 | 0 |
+| `ISAN-GIFT-DEFECT-KNOWN-BUT-NO-FRAUD` | Der Rechtsmangel der geschenkten Erbschaft ist belegt. Arglistiges Verschweigen ist nach fallbezogener Prüfung verneint. | Für den bezeichneten Rechtsmangel der konkret geschenkten Erbschaft schuldet der Schenker die Gewährleistung nach § 2376 nicht. | 1 | 0 |
+| `ISAN-FRAUD-WITH-UNRELATED-DAMAGE` | Arglist ist belegt. Der tatsächlich eingetretene Schaden ist ausdrücklich auf eine andere Ursache zurückzuführen. | — | 1 | 0 |
+| `ISAN-DAMAGE-ALIAS-TO-CONCLUSION` | Die positiv belegte Schenkungsabrede und der tatsächlich später eingetretene Schaden teilen eine Ereigniskennung. | — | 0 | 1 |
+| `ISAN-CONCEALMENT-BEFORE-HEALING-OF-THE-GIFT` | Der Schenker verschweigt den Rechtsmangel nach dem Versprechen und vor Wirksamkeit durch vollständige Bewirkung. Der konkrete hierdurch entstandene Schaden ist positiv belegt. | Für den bezeichneten Rechtsmangel der konkret geschenkten Erbschaft schuldet der Schenker die Gewährleistung nach § 2376 nicht. · Der Schenker hat wegen des konkret festgestellten arglistigen Verschweigens den dadurch entstandenen Schaden in Höhe von 36000 kleinste Währungseinheiten EUR zu ersetzen. | 0 | 0 |
+
+## Außenhaftung, Nachlassinventar, Anzeige und Einsicht nach dem Erbschaftskauf
+
+[Quellenzuordnung](../sources/packages/inheritance-sale-creditor-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleCreditorProtection.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2382 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2383 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2384 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Pflicht gegenüber Nachlassgläubigern ist von der vertraglichen Zuweisung der Pflicht zur Leistung an Gläubiger im Innenverhältnis getrennt. Bereits geleistete Zahlungen und andere eigenständig festgestellte Haftungsgründe werden auf denselben Ausschnitt bezogen.
+- Die zugeordnete unbeschränkte Haftung kann in einem anderen Gläubigerverhältnis anders beurteilt sein. Die für die Käuferhaftung erfasste rechtliche Begrenzung, die Zugehörigkeit von Ansprüchen aus dem Kauf und die Wirkung eines bereits errichteten Inventars sind separate Beweisfragen.
+- Die Unverzüglichkeit, bereits tatsächlich beim Gericht vorhandene Anzeige und das für Einsicht glaubhaft gemachte konkrete Interesse werden als an Ereignisse und fallbezogene rechtliche Prüfung gebundene Prämissen geführt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1967 (Einordnung als Nachlassverbindlichkeit und die zugeordnete ursprüngliche Erbenhaftung.), § 1975 (Eigenständig eingeordnete Regeln über Haftungsbeschränkung des Erben und ihre Wirksamkeit.), § 1994 (Ein exakt zugeordneter Inventarfristablauf kann in der konkret geprüften Konstellation unbeschränkte Haftung bewirken.), § 2001 (Tatsächlich aufgenommenes Inventar mit Inhalt zum Erbfall.), § 2002 (Zuständige Mitwirkung bei der Aufnahme durch den Erben.), § 2003 (Amtliche Aufnahme und deren eingeschlägige Voraussetzungen.), § 2005 (Haftungswirkung in den konkret rechtlich beurteilten Fällen unrichtigen Inventars.), § 2036 (Unabhängiger möglicher Wegfall bestimmter Haftung im besonderen Miterbenfall bei Übertragung, soweit im konkret ausgewerteten Forderungsverhältnis begründet.), § 2378 (Vorangehende Saldenberechnung und getrennte interne Verpflichtung.), § 2379 (Die intern zugeordnete Zeit- und Lastenwirkung bleibt für dasselbe Gläubigerverhältnis getrennt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 342 (Sachlich einschlägiges Nachlassverfahren in der zugeordneten gerichtlichen Akte. Die Anzeige und das Einsichtsrecht folgen aus § 2384 BGB.), § 343 (Örtliche Zuständigkeit für genau diesen angefallenen Nachlass.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ISCR-CREDITOR-RETAINS-700-AFTER-PARTIAL-PERFORMANCE` | Nach 300 Euro Teilerfüllung hat der Nachlassgläubiger noch 700 Euro offene Forderung. Käufer und Verkäuferin haften im belegten Ausschnitt. Der vertragliche Innenausgleich ändert die Außenhaftung nicht. | Der Käufer haftet dem bezeichneten Nachlassgläubiger für den geprüften Restbetrag von 70000 kleinste Währungseinheiten EUR. · Im konkret festgestellten Umfang bleibt die Verkäuferperson nach dem Kauf für dieselbe Nachlassverbindlichkeit dem Gläubiger verpflichtet. · Für genau diese Forderung besteht die Haftung gegenüber dem Gläubiger, obwohl die Zahlungspflicht des Käufers gegenüber dem Verkäufer im konkreten Innenverhältnis ausgeschlossen ist. · Die belegte Vereinbarung zwischen Verkäufer und Käufer kann die gesetzliche Außenhaftung gegenüber diesem Gläubiger weder ausschließen noch beschränken. | 0 | 0 |
+| `ISCR-CLAUSE-RELATES-TO-AN-UNRELATED-DEBT` | Die unter beiden Vertragspartnern getroffene Vereinbarung betrifft eine fremde Verbindlichkeit. | Der Käufer haftet dem bezeichneten Nachlassgläubiger für den geprüften Restbetrag von 70000 kleinste Währungseinheiten EUR. · Im konkret festgestellten Umfang bleibt die Verkäuferperson nach dem Kauf für dieselbe Nachlassverbindlichkeit dem Gläubiger verpflichtet. · Für genau diese Forderung besteht die Haftung gegenüber dem Gläubiger, obwohl die Zahlungspflicht des Käufers gegenüber dem Verkäufer im konkreten Innenverhältnis ausgeschlossen ist. | 1 | 0 |
+| `ISCR-DEBT-ALREADY-FULLY-PAID` | Der erfasste Teil der Nachlassverbindlichkeit ist vollständig erfüllt. | Die belegte Vereinbarung zwischen Verkäufer und Käufer kann die gesetzliche Außenhaftung gegenüber diesem Gläubiger weder ausschließen noch beschränken. | 3 | 0 |
+| `ISCR-SELLER-ALREADY-UNRESTRICTED-AT-SALE` | Der vor Kaufabschluss belegte eigene Haftungsgrund führt bei derselben konkreten Forderung zur unbeschränkten Haftung. | Für die konkret festgestellte Käuferhaftung gegenüber dem Nachlassgläubiger sind die Vorschriften über die Haftungsbeschränkung des Erben anwendbar. · Der Käufer haftet im konkret belegten Umfang unbeschränkt, in dem der Verkäufer schon beim Abschluss unbeschränkt haftete. | 1 | 0 |
+| `ISCR-SELLER-UNRESTRICTED-ONLY-AFTER-CONCLUSION` | Der einzig vorliegende Haftungsgrund wurde erst nach Abschluss des Kaufs verwirklicht. | Für die konkret festgestellte Käuferhaftung gegenüber dem Nachlassgläubiger sind die Vorschriften über die Haftungsbeschränkung des Erben anwendbar. | 0 | 2 |
+| `ISCR-INVALID-UNRESTRICTED-LIABILITY-DATE-BEFORE-DEATH` | Der für den ausgeführten Erbfall angegebene Haftungseintritt soll vor dem Erbfall liegen. Beide Daten sind positiv dokumentiert. | Für die konkret festgestellte Käuferhaftung gegenüber dem Nachlassgläubiger sind die Vorschriften über die Haftungsbeschränkung des Erben anwendbar. | 0 | 2 |
+| `ISCR-SAME-CLAIM-WITH-CONFLICTING-LIABILITY-PROOFS` | Die konkrete Forderung wird zugleich als unbeschränkt und mit gültiger Begrenzung der Käuferhaftung ausgewiesen. | Für die konkret festgestellte Käuferhaftung gegenüber dem Nachlassgläubiger sind die Vorschriften über die Haftungsbeschränkung des Erben anwendbar. | 0 | 2 |
+| `ISCR-PARTICULAR-PURCHASE-CLAIM-IS-AN-ESTATE-ASSET` | Die Käuferhaftung ist für die bestimmte Schuld auf die Erbschaft beschränkt. Ein konkret bestimmter Anspruch aus genau diesem Kauf gehört im gesetzlichen Wirkungsumfang dazu. | Für die konkret festgestellte Käuferhaftung gegenüber dem Nachlassgläubiger sind die Vorschriften über die Haftungsbeschränkung des Erben anwendbar. · Bei der belegten Beschränkung der Käuferhaftung auf die Erbschaft gilt der konkret bezeichnete Anspruch des Käufers aus dem Erbschaftskauf als Bestandteil der Erbschaft. | 1 | 0 |
+| `ISCR-SELLERS-INVENTORY-CAN-BENEFIT-BUYER` | Die Verkäuferin hat das ordnungsgemäße Inventar des genau verkauften Nachlasses errichtet. Der Käufer haftet im geprüften Ausschnitt beschränkt. | Das tatsächlich wirksam errichtete Inventar kommt der anderen Vertragspartei im ausgewerteten Ausschnitt zugute, soweit ihre Haftung darin begrenzt ist. | 0 | 0 |
+| `ISCR-BUYERS-INVENTORY-CAN-BENEFIT-SELLER` | Das genau zugeordnete Inventar hat der Käufer nach Vertragsschluss wirksam errichtet. Die andere Vertragspartei haftet in diesem Ausschnitt beschränkt. | Das tatsächlich wirksam errichtete Inventar kommt der anderen Vertragspartei im ausgewerteten Ausschnitt zugute, soweit ihre Haftung darin begrenzt ist. | 0 | 0 |
+| `ISCR-UNRESTRICTED-OTHER-SIDE-DOES-NOT-USE-INVENTORY` | Der andere Teil haftet für die konkrete Verbindlichkeit unbeschränkt. | — | 1 | 0 |
+| `ISCR-INVENTORY-FOR-A-DIFFERENT-HEIR-AND-SHARE` | Das bezeichnete Inventarverfahren betrifft tatsächlich eine andere Person und einen anderen Erbteil. | — | 1 | 0 |
+| `ISCR-TIMELY-BUYERS-NOTICE-SUBSTITUTES` | Die Verkäuferanzeige bleibt offen. Der Käufer zeigt den genau bezeichneten Vertrag und seinen Namen unverzüglich dem zuständigen Gericht an. | Der Verkäufer schuldet dem Nachlassgläubiger die unverzügliche Anzeige des genau bezeichneten Kaufs und des Käufers beim Nachlassgericht. · Für den konkret bezeichneten Erbschaftskauf ersetzt die beim zuständigen Gericht wirksam eingegangene Käuferanzeige die Anzeige des Verkäufers. · Der konkret zugeordnete Zugang der erforderlichen Anzeige erfüllte das rechtlich beurteilte Unverzüglichkeitserfordernis. | 0 | 0 |
+| `ISCR-TWO-VERIFIED-RECEIPTS-PRESERVE-EARLIEST-TIMELY-RECEIPT` | Eigene Verkäuferanzeige und spätere Käuferanzeige sind wirksam. Der erste tatsächlich unverzügliche Eingang ist als Zeitpunkt ausweisbar. | Der Verkäufer schuldet dem Nachlassgläubiger die unverzügliche Anzeige des genau bezeichneten Kaufs und des Käufers beim Nachlassgericht. · Für den konkret bezeichneten Erbschaftskauf ersetzt die beim zuständigen Gericht wirksam eingegangene Käuferanzeige die Anzeige des Verkäufers. · Der konkret zugeordnete Zugang der erforderlichen Anzeige erfüllte das rechtlich beurteilte Unverzüglichkeitserfordernis. | 0 | 0 |
+| `ISCR-BUYERS-NOTICE-GOES-TO-ANOTHER-COURT` | Der Käufer sendet eine Anzeige über genau diesen Vertrag an das für den Fall ausdrücklich andere Gericht. | Der Verkäufer schuldet dem Nachlassgläubiger die unverzügliche Anzeige des genau bezeichneten Kaufs und des Käufers beim Nachlassgericht. | 1 | 1 |
+| `ISCR-UNCONFIRMED-RECEIPT-OF-THE-ONLY-NOTICE` | Die eigene Nachricht ist zugeordnet, der Eingang beim zuständigen Gericht ist ungeklärt. | Der Verkäufer schuldet dem Nachlassgläubiger die unverzügliche Anzeige des genau bezeichneten Kaufs und des Käufers beim Nachlassgericht. | 0 | 2 |
+| `ISCR-CONFLICTING-NOTIFICATION-EVENT-IDENTITIES` | Zwei beim Nachlassgericht eingegangene Anzeigen sind unter derselben Ereigniskennung mit verschiedenen Zeiten geführt. | Der Verkäufer schuldet dem Nachlassgläubiger die unverzügliche Anzeige des genau bezeichneten Kaufs und des Käufers beim Nachlassgericht. | 0 | 2 |
+| `ISCR-COURT-INSPECTION-OF-THE-EXACT-NOTICE` | Die konkret bezeichnete Person verlangt Einsicht in die beim Gericht vorliegende Anzeige und macht ein rechtliches Interesse für genau diese Anzeige glaubhaft. | Das zuständige Nachlassgericht hat dieser Person aufgrund des glaubhaft gemachten rechtlichen Interesses Einsicht in die konkret bezeichnete Anzeige zu gestatten. | 0 | 0 |
+| `ISCR-INSPECTION-WITH-UNASSESSED-LEGAL-INTEREST` | Das konkrete Ersuchen ist gestellt. Das hierfür geltend gemachte rechtliche Interesse wurde noch nicht rechtlich eingeordnet. | — | 0 | 1 |
+
 ## Herausgabe, vorvertraglicher Wertverlust und besondere Haftung beim Erbschaftskauf
 
 [Quellenzuordnung](../sources/packages/inheritance-sale-delivery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleDelivery.lean)
@@ -19046,6 +19329,60 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `IWFM-NOTARIAL-RECORD-RELATES-TO-ANOTHER-INTEREST` | Die notarielle Urkunde trägt dieselben Personennamen. Sie bezieht sich konkret nur auf einen anderen Vertragsgegenstand. | Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. | 5 | 0 |
 | `IWFM-REGISTERED-LIFE-PARTNERSHIP` | Die nach dem konkreten Befund bestehende Lebenspartnerschaft wird für den Erbverzicht nach dem LPartG entsprechend behandelt. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 3 | 0 |
 | `IWFM-CONTRACT-AFTER-THE-TESTATOR-DIED` | Die in der Akte eingetragene Vereinbarung liegt ausdrücklich nach dem amtlich belegten Tod des Erblassers. | — | 6 | 0 |
+
+## Haftung des Gastwirts, Wertsachen und Schadensanzeige nach §§ 701–703 BGB
+
+[Quellenzuordnung](../sources/packages/innkeeper-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InnkeeperLiabilityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 701 | 12 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 702 | 8 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 703 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tatsächliche Aufnahme, allgemeine oder individuelle Einbringungsanweisung, gegebene oder scheinbare Bestellung, zeitlicher Obhutsbereich und Sachklassifikation werden individuell festgestellt. Die Eigenschaft einer Sache als Fahrzeug, Tier oder im Fahrzeug belassene Sache betrifft die hier geprüfte Schadensersatzpflicht.
+- Angemessene Frist der vorherigen oder nachherigen Obhut, höhere Gewalt, ursächliche Beschaffenheit, rechtlich maßgebliche Unterbringungsgebühr und Einordnung einer Sache als Kostbarkeit werden nicht automatisch angenommen. Der Tagespreis und die Höhe des Schadens werden für dieses Modell in Euro-Cent bewertet.
+- Die Berechnung nach § 702 ermittelt den Betrag vor möglichem Erlöschen. `recoverableAmount` verbindet ihn mit der §-703-Prüfung. Rechtzeitig zugegangene Anzeige, tatsächliche Kenntnis und Reichweite konkreter Verschuldens- oder Aufbewahrungsbelege werden unabhängig davon festgestellt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1, gesondert festgestellter rechtlicher Zugang der konkret zugeordneten Erklärung), § 276 (Abs. 1–2, Einordnung eines konkret schadensursächlichen Verschuldens), § 90a (Lebende Tiere und gesetzliche Ausnahme von der Anwendung der Sachregeln), § 688 (Vertragliche Verwahrung als getrennte Rechtsfrage gegenüber tatsächlicher Obhutsübernahme). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN` | Ein gewerbsmäßig aufgenommener Gast bringt einen Koffer ein. Wege der Einbringung, tatsächliche spätere Rückgabe und einzelne Haftungsausnahmen werden variiert. | Der genau bezeichnete Verlust im erfassten Bereich trägt den Ersatzanspruch des konkret aufgenommenen Gastes · Sache wurde während der Aufnahme im Betrieb eingebracht · Sache wurde an den vom wirklichen Gastwirt allgemein bestimmten Ort gebracht · Die zur konkreten Tätigkeit als zuständig anzusehende Person nahm die Sache draußen in Obhut · Obhut nach dem Auszug ist im rechtlich feststehenden angemessenen Zeitraum erfasst · Kausalität der konkret als Begleiter eingeordneten Person trägt die Ausnahme · Die nachgewiesene stoffliche Beschaffenheit verursacht den konkreten Schaden · Höhere Gewalt verursacht denselben individuell belegten Verlust · Der konkret eingebrachte Gegenstand ist selbst ein Fahrzeug und fällt unter die Ausnahme · Genau dieser Gegenstand wurde im Fahrzeug belassen · Die Ersatzregel erfasst das konkret bezeichnete lebende Tier nicht | 1 | 0 |
+| `702-BETRAGSGRENZEN-UND-UNBESCHRÄNKTHEIT` | Am bestimmten Tagespreis bemessene Grenzen. Besondere Obhut, Verschulden und rechtswidrige Ablehnung ändern jeweils eigenständig die Reichweite. | Der rechtlich maßgebliche Tagespreis führt zu einer Regelgrenze von 1.200 Euro · Für Geld gilt im Fall die besondere Obergrenze von 800 Euro · Eigener Verschuldensbefund trägt den tatsächlich festgestellten Schaden ohne gesetzliche Betragsgrenze · Tatsächlich übernommene Aufbewahrung hebt die gesetzliche Begrenzung auf · Rechtswidrig verweigerte Aufbewahrung hebt die gesetzliche Begrenzung auf | 0 | 0 |
+| `702-AUFNAHMEVONWERTSACHEN` | Ein konkret aufgenommenes Aufbewahrungsangebot bezieht sich auf Geld. Umfang, Gefährlichkeit und gültige Behältnisanforderung werden betrachtet. | Die angebotene Wertsache ist aufzubewahren · Eine konkret gefährliche Anlage trifft die gesetzliche Ausnahme zur Aufbewahrungspflicht · Gastwirt darf ein verschlossenes oder versiegeltes Behältnis für die zu übernehmende Sache verlangen | 1 | 0 |
+| `703-SCHADENSANZEIGE-UND-FORDERUNGSERHALT` | Tatsächliche Kenntnis und rechtzeitige Anzeige werden getrennt überprüft. Die fehlende Anzeige verwirkt die konkrete Forderung in der gesetzlichen Grundvariante. | Auch bei pflichtwidrig verweigerter Aufbewahrung kann der Anspruch wegen fehlender unverzüglicher Anzeige erlöschen · Dieselbe Akte ergibt vor Prüfung des Erlöschens einen unbeschränkten Schaden von 10.000 Euro · Tatsächliche Übernahme der Aufbewahrung blockiert das Erlöschen · Konkretes Verschulden des Gastwirts blockiert das Erlöschen | 1 | 1 |
+
+## Gastwirtpfandrecht, Entfernung, Sicherheit und Drittpfändung nach § 704 BGB
+
+[Quellenzuordnung](../sources/packages/innkeeper-lien.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InnkeeperLienCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 704 | 11 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Gesichert sind zugeordnete offene Beherbergungs-, Bedarfs- und Auslagenpositionen am eingebrachten Eigentum des Gastes. Einzelne Sachverhaltsbeurteilungen wie Besitz, Eigentum, wirksame gerichtliche Geltendmachung, sonstige Pfändbarkeit und tatsächliche Sicherheitswirkung bleiben gesondert bestimmt.
+- § 704 verweist auf § 562 Abs. 1 S. 2 sowie §§ 562a–562d. § 562 Abs. 2 ist nicht Teil dieser Verweisung. Die relative Jahresgrenze betrifft bei belegter entsprechender Anwendbarkeit nur die Durchsetzung des rechtlich zugeordneten Älterteils gegenüber dem konkret weiteren pfändenden Gläubiger.
+- Eine rechtlich bestätigte Sperre für einen Gegenstand bei der Gastwirtersatzpflicht aus § 701 Abs. 4 wird nicht in die beschlossene Pfändbarkeit des § 704 übertragen. Tier oder Fahrzeug und der Sonderfall aus § 811 ZPO benötigen die jeweils zugeordnete Pfändungsbeurteilung.
+- Die Monatsfrist wird aus tatsächlicher erster Kenntnis berechnet. Rechtsgrund und Zuordnung einer gerichtlichen Geltendmachung werden als fallbezogene Feststellungen ausgeführt. Anforderungen an eigentliche Klageschrift, Zustellung und Zwangsvollstreckung sind gesonderte Prüfungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 562 (Abs. 1 S. 2, Ausschluss unpfändbarer Sachen), § 562a (S. 1–2, Entfernung, Unkenntnis, Widerspruch und rechtlicher Umfang des Widerspruchs), § 562b (Abs. 1 S. 1–2 und Abs. 2 S. 1–2, Verhinderung, Besitznahme, Rückführung und Erlöschen), § 562c (S. 1–2, Abwendung der Geltendmachung und Freigabe der einzelnen Sache), § 562d (Relative Durchsetzungsbeschränkung gegenüber anderem Pfändungsgläubiger), § 187 (Abs. 1, Ereignistag bei Monatsfrist nach Erstkenntnis), § 188 (Abs. 2–3, Monat und letzte mögliche Monatsmarke), § 193 (Rechtlich geprüfte Verschiebung der Monatsfrist für gerichtliche Geltendmachung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 811 (Abs. 1 Nr. 7, konkret eingeordneter unpfändbarer Trauring; eigenständige Prüfung anderer Gegenstände). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `704-WELCHE-SACHE-UND-FORDERUNG` | Dem Gast tatsächlich gehörende Gegenstände, verschiedene Forderungen aus demselben Aufenthalt und konkrete Unpfändbarkeit werden unabhängig geprüft. | Die offene Unterkunftsforderung trägt den gesetzlichen Pfandanspruch am konkret eingebrachten Eigentum · Eine konkret zugeordnete tatsächliche Auslage für die erfasste erbrachte Leistung ist gesichert · Der eingebrachte Trauring ist unpfändbar und bleibt von diesem Gastwirtpfandrecht ausgenommen | 0 | 1 |
+| `704-ENTFERNUNG-WIDERSPRUCH-SICHERHEIT` | Der Gast zieht tatsächlich aus. Entfernungsbefugnis, bekannte oder unbekannte Entfernung und wirksame Sicherheit werden zu den jeweiligen Ereignissen geprüft. | Tatsächliche Entfernung ohne Wissen des Gastwirts lässt das Pfandrecht vorläufig bestehen · Eine gewöhnliche Entfernung darf auch bei vorhandener Pfandbindung nicht beanstandet werden · Eine später wirksam geleistete Sicherheit sperrt die frühere zulässige Verhinderung der Entfernung nicht · Bei endgültigem Auszug greift die gesetzlich zugeordnete Besitznahmebefugnis · Wirklich gedeckte Sicherheit wendet die Geltendmachung ab · In Höhe des wirklich bewerteten Koffers wirksam gestellte Sicherheit befreit gerade diesen Gegenstand | 0 | 0 |
+| `704-RÜCKHOLEN-UND-MONATSFRIST` | Die Sache wurde ohne Wissen des Gastwirts entfernt. Die konkret maßgebliche Kenntnis tritt am 12. Oktober ein. Gerichtliche Geltendmachung am 12. oder 13. November führt zu verschiedenen Ergebnissen. | Gerichtlich rechtzeitig behauptete Verpflichtung zur Herausgabe dieser Sache kann ausgeübt werden · Nach dem tatsächlichen Auszug betrifft das ausdrücklich geprüfte Verlangen die Überlassung des Besitzes · Gerichtlich erst nach der maßgeblichen Monatsgrenze geltend gemachter Anspruch erhält das Pfandrecht nicht · Konkrete gerichtliche Geltendmachung wahrt die Monatsfrist | 0 | 0 |
+| `704-RELATIVER-VORRANG-DRITTPFÄNDUNG` | Bei einem längeren Aufenthalt pfändet ein konkret anderer Vollstreckungsgläubiger den Koffer. Alter und neuer Beherbergungsabschnitt werden einzeln zugeordnet. | Für den vor dem letzten Jahr liegenden konkret nachgewiesenen Teil ist die Geltendmachung gegenüber genau diesem Gläubiger ausgeschlossen | 1 | 1 |
 
 ## Besichtigung, Urkundeneinsicht und Vorlegung nach §§ 809–811 BGB
 
@@ -25124,6 +25461,36 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `SV-SCHADEN-ZIEL-OFFEN` | Die Ersatzpflicht für den Sachschaden steht fest. Der genaue hypothetische Zustand bleibt offen. | Ausgangspunkt des Ersatzes ist die Herstellung des Zustands ohne haftungsbegründendes Ereignis. · Gläubiger darf statt Herstellung den dafür erforderlichen Geldbetrag verlangen. · Einbeziehbare Umsatzsteuer bei Sachbeschädigung beträgt 9000 Cent. · Erforderlicher Geldbetrag für die Wahl des Geldersatzes beträgt 109000 Cent. | 0 | 1 |
 | `SV-SCHADEN-HAFTUNG-OFFEN` | Ein Sachschaden und sein Vergleichszustand sind beschrieben. Ob der Betroffene Schadensersatz schuldet, ist offen. | — | 0 | 5 |
 
+## Amtspflichtverletzung und gerichtliche Privilegien nach § 839 BGB
+
+[Quellenzuordnung](../sources/packages/official-duty-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OfficialDutyCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 839 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Amtspflicht, Drittbezogenheit, Rechtsbegriff des Urteils und Strafbarkeit der konkreten Handlung stammen aus gesonderten Fallfeststellungen.
+- Subsidiarität wird im unmittelbar modellierten Wortlaut je bezeichnetem Schadensanteil geprüft. Außerhalb davon bedarf es einer weiteren Einordnung der Anspruchsgrundlage und etwaiger bereichsspezifischer Ausnahmen.
+- Der Anspruchsgrund aus § 839 wird vor der Zuordnung des außen haftenden Rechtsträgers nach Art. 34 Satz 1 GG geprüft. Rückgriff, Ausnahmen von der verfassungsrechtlichen Grundzuordnung und Rechtsweg sind eigene Anschlussfragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- Art. 34 Satz 1 GG. [Archiv](../sources/originals/gg-gii-xml-20260506-174650/BJNR000010949.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/gg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `official-duty-negligence-without-other-recovery` | Eine fahrlässige drittbezogene Amtspflichtverletzung verursacht Kosten. Anderweitiger Ersatz ist ausgeschlossen. | Die konkret geprüfte Amtspflichtverletzung trägt den Haftungsgrund nach § 839 BGB. · Fahrlässigkeit und ein belegter Ausfall anderweitigen Ersatzes eröffnen den Haftungsweg. | 1 | 0 |
+| `official-duty-available-other-recovery` | Für genau dieselbe Schadensposition steht nachweislich eine andere realisierbare Ersatzquelle zur Verfügung. | — | 3 | 0 |
+| `official-duty-intent-despite-other-recovery` | Dieselbe Amtspflichtverletzung war vorsätzlich. Die andere Ersatzquelle bleibt vorhanden. | Die konkret geprüfte Amtspflichtverletzung trägt den Haftungsgrund nach § 839 BGB. | 2 | 0 |
+| `official-duty-ordinary-judgment` | Die Amtspflichtverletzung geschah bei einem Urteil. Eine Straftat dieser Pflichtverletzung ist ausdrücklich ausgeschlossen. | Fahrlässigkeit und ein belegter Ausfall anderweitigen Ersatzes eröffnen den Haftungsweg. | 3 | 0 |
+| `official-duty-criminal-duty-breach` | Bei der richterlichen Entscheidung erfüllt gerade die Pflichtverletzung den konkret geprüften Straftatbestand. | Die konkret geprüfte Amtspflichtverletzung trägt den Haftungsgrund nach § 839 BGB. · Fahrlässigkeit und ein belegter Ausfall anderweitigen Ersatzes eröffnen den Haftungsweg. · Für die Pflichtverletzung bei einer gerichtlichen Entscheidung greift die strafrechtliche Ausnahme. | 1 | 0 |
+| `official-duty-delay` | Die fahrlässig verzögerte Entscheidung ist als pflichtwidriges Unterlassen festgestellt. | Die konkret geprüfte Amtspflichtverletzung trägt den Haftungsgrund nach § 839 BGB. · Fahrlässigkeit und ein belegter Ausfall anderweitigen Ersatzes eröffnen den Haftungsweg. · Bei Verweigerung oder Verzögerung der Amtsausübung greift das Urteilsprivileg nicht. | 1 | 0 |
+| `official-duty-missed-remedy` | Milo hat schuldhaft ein konkretes Rechtsmittel versäumt, das die Ersatzkosten vermieden hätte. | Fahrlässigkeit und ein belegter Ausfall anderweitigen Ersatzes eröffnen den Haftungsweg. · Schuldhaftes Unterlassen eines nachgewiesen schadensabwendenden Rechtsmittels schließt den Ersatz aus. | 1 | 0 |
+| `official-duty-disputed-remedy` | Für dasselbe versäumte Rechtsmittel widersprechen sich die Befunde, ob es den Schaden abgewendet hätte. | Fahrlässigkeit und ein belegter Ausfall anderweitigen Ersatzes eröffnen den Haftungsweg. | 0 | 2 |
+| `official-duty-public-duty` | Die zugeordnete Amtsperson handelte im konkret anvertrauten öffentlichen Amt. Die Körperschaft ist festgestellt. | Die nach Art. 34 Satz 1 GG grundsätzlich verantwortliche Körperschaft ist als Anspruchsgegnerin zugeordnet. | 1 | 0 |
+
 ## Veränderungen von Betriebskosten § 560 BGB
 
 [Quellenzuordnung](../sources/packages/operating-cost-changes.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OperatingCostChanges.lean)
@@ -26915,6 +27282,32 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `PARTNERKIND-STATUS-WRONG-TIME` | Der qualifizierte Lebensgemeinschaftsbefund gilt für t=19, der gerichtliche Ausspruch erfolgte bei t=20. | Die Voraussetzungen des Partnerkindfalls tragen die entsprechende Anwendung der Stiefkindvorschriften dieses Untertitels. · Das mindestens vierjährige eheähnliche Zusammenleben erfüllt den ersten gesetzlichen Regeltatbestand. · Der Partnerkindfall, die Einzelannahme und der anwendbare Zweig der Dritt-Ehegatteneinwilligung sind für diesen Sachverhalt geprüft. | 12 | 0 |
 | `PARTNERKIND-STATUS-CONSENT-UNSATISFIED` | Die gesondert prüfbare Herleitung im Partnerkindfall scheitert an fehlender gesetzlich erforderlicher Dritt-Ehegatteneinwilligung. | Die Voraussetzungen des Partnerkindfalls tragen die entsprechende Anwendung der Stiefkindvorschriften dieses Untertitels. · Das mindestens vierjährige eheähnliche Zusammenleben erfüllt den ersten gesetzlichen Regeltatbestand. · Die Ehe mindestens eines Partners mit einem Dritten begründet die gesetzliche Regelannahme gegen die Verfestigung. · Gesetzliche Regelindizien in beide Richtungen sind belegt. Die entsprechende Anwendung richtet sich nach der fallbezogenen rechtlichen Einordnung. · Der mit einem Dritten verheiratete Annehmende kann in diesem Partnerkindfall nur allein annehmen. · Für die Einzelannahme ist im bezeichneten Dritt-Ehegattenfall grundsätzlich die Einwilligung dieses Ehegatten erforderlich. · Die Voraussetzungen einer möglichen gerichtlichen Ersetzung der Dritt-Ehegatteneinwilligung liegen vor. | 8 | 0 |
 | `PARTNERKIND-NAME-AND-RELATIONSHIP` | Die entsprechend anwendbaren Namens- und Verwandtschaftsregeln werden am zugestellten Annahmebeschluss für dieselben Beteiligten ausgewertet. | Die Voraussetzungen des Partnerkindfalls tragen die entsprechende Anwendung der Stiefkindvorschriften dieses Untertitels. · Das mindestens vierjährige eheähnliche Zusammenleben erfüllt den ersten gesetzlichen Regeltatbestand. · Der Partnerkindfall, die Einzelannahme und der anwendbare Zweig der Dritt-Ehegatteneinwilligung sind für diesen Sachverhalt geprüft. · Die Bestimmung in der gemeinsamen Namensspur ist rechtzeitig und erfüllt deren Anforderungen an Auswahl, Erklärung und Form. · Die Bestimmung unter den Voraussetzungen der gesetzlichen Kindesanschließung führt zum Geburtsnamen West-Ost. · Durch die Stiefkindannahme bleibt der andere, nicht dem fortfallenden Elternteil zugeordnete Verwandtschaftslink bestehen. | 19 | 0 |
+
+## Errichtung, Rechtsfähigkeit und Sitz nach §§ 705 und 706 BGB
+
+[Quellenzuordnung](../sources/packages/partnership-formation-and-seat.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipFormationAndSeatCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 705 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 706 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Wirksamkeit der konkreten vertraglichen Ausgestaltung, Vertretung beim Abschluss und Beurteilung des gemeinsamen Gesellschaftszwecks bleiben gebundene Feststellungen. Die Vermutung liefert eine eigene Rechtsfolge und ersetzt die Prüfung tatsächlich widersprechender Akten nicht.
+- § 719 Abs. 1 dient als Anschluss für das Entstehen gegenüber Dritten. Die Prüfung einer einzelnen Erklärung, §§ 714, 720, eines möglicherweise früheren Entstehungsdatums und einer abweichenden Vertragsbestimmung nach § 719 Abs. 2 ist gesondert zu führen.
+- § 740 Abs. 2 erfasst die dort genannten Innenregeln auch für eine nicht rechtsfähige Gesellschaft. Die Prüfung des eigenen Gesellschaftsvermögens bedarf der rechtlichen Einordnung nach §§ 713 und 740 Abs. 1.
+- Verwaltungssitz und inländischer Vertragssitz werden für die aktuelle Rechtsfrage bestimmt. Das Registerverfahren, seine Wirkungen, durch Sachenrecht zusätzlich ausgelöste Voreintragungserfordernisse und Auslandsrecht sind eigene Prüfungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 719 (Abs. 1, tatsächliches Auftreten mit Zustimmung und spätestens wirksame Eintragung), § 740 (Abs. 1–2, Innenrecht und eigenes Gesellschaftsvermögen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `705-GESELLSCHAFTSVERTRAG` | Drei Personen verpflichten sich um Zeitpunkt 10 wirksam zur Förderung eines gemeinsamen Zwecks. Vor diesem Zeitpunkt wurde keine wirksame Gründung festgestellt. | Der wirksam geschlossene Gesellschaftsvertrag errichtet die Gesellschaft · Der erklärte Teilnahme-Wille trägt die Fähigkeit der Gesellschaft, selbst Rechte und Pflichten zu haben | 2 | 0 |
+| `705-UNTERNEHMENSZWECK-UND-INNENGESELLSCHAFT` | Ein Unternehmen unter gemeinschaftlichem Namen ist als Gesellschaftszweck bestätigt. Eine separate Variante enthält einen tatsächlich festgestellten gegenteiligen gemeinsamen Willen. | Der gemeinsam festgelegte Unternehmensbetrieb unter dem gemeinsamen Namen trägt die Vermutung · Die Rechtsfähigkeit wird im Rahmen der belegten Vermutung gestützt · Die festgestellte gemeinsame Ausgestaltung widerlegt die Vermutung für diese Gesellschaft · Die Gesellschaft dient nach dem festgestellten gemeinsamen Willen den Rechtsverhältnissen der Beteiligten untereinander | 0 | 1 |
+| `706-SITZ-ZU-DREI-ZEITPUNKTEN` | Die Geschäfte werden tatsächlich in Lyon geführt. Köln ist als inländischer Vertragssitz vereinbart. Die einmalige Registereintragung ist bei Zeitmarke 25 erfolgt, ohne geklärte Reihenfolge zum in derselben Marke geprüften Vorgang. | Vor der ersten wirksamen Eintragung ist Lyon Verwaltungssitz · Nach der wirksamen Eintragung geht der vereinbarte inländische Sitz in Köln vor | 1 | 1 |
 
 ## Anfechtung und gerichtliche Feststellung der Vaterschaft nach §§ 1600–1600d BGB
 
@@ -36028,6 +36421,52 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `V2170-kosten-erst-nach-zahlung-unverhaeltnismaessig` | Beim späteren Bewertungszeitpunkt ist die Verschaffung nur noch unverhältnismäßig teuer. An der früheren Zahlung bestand diese Voraussetzung nachweislich noch nicht. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Bei noch bestehender Pflicht kann sich der Beschwerte durch Wertentrichtung befreien, wenn Verschaffung nur mit unverhältnismäßigen Aufwendungen möglich ist. | 5 | 3 |
 | `V2170-kosten-bei-zahlung-unverhaeltnismaessig` | Zur Zeit der Wertzahlung war die Verschaffung nur mit unverhältnismäßigem Aufwand möglich. Später wäre sie zu gewöhnlichen Kosten möglich. | Die konkrete Zuwendung an Aydın ist nach § 2169 Abs. 1 aufgrund des belegten Willens auch für den Nichtnachlassfall wirksam. · Vera trifft hinsichtlich der belegten Zuwendung gegenüber Aydın die Verschaffungsregel des § 2170 Abs. 1. · Der Beschwerte hat sich infolge der bestätigten Wertentrichtung im bezeichneten Verschaffungsverhältnis befreit. | 5 | 3 |
 
+## Vermachte Schiffe, Schiffsbauwerke und Schiffshypotheken
+
+[Quellenzuordnung](../sources/packages/testamentary-legacy-ships.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyShipsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2168a | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die archivierte konsolidierte BGB-Fassung ist für das jeweilige Fallbeispiel als anwendbar festgestellt. Geprüft werden die aktuell gepinnten Verweisungswirkungen des § 2168a BGB auf § 2165 Abs. 2 sowie §§ 2166 und 2167. Der eigenständige Anwendungsbereich des § 2165 Abs. 1 und des § 2168 bleibt unberührt.
+- Fallprämissen belegen deutsche Eintragung, die konkret belastete Sache, die materielle Inhaberschaft, den tatsächlichen Bestand der Schiffshypothek und der gesicherten Forderung. Beim Schiffsbauwerk sind der vorgelagerte Registerstatus nach §§ 76 bis 78 SchRG und die wirksame Eigentumsübertragung in demselben Register festgestellt. Die Berechnung eines Finanzierungs- oder Kollisionsrechts, ein Registerwechsel infolge der Fertigstellung und ausländische Register bedürfen weiterer Prüfung.
+- Die Entscheidung berücksichtigt den konkret geprüften Erwerbszeitpunkt sowie die rechtliche Einordnung von Erbe und Vermächtnisnehmer zu diesem Zeitpunkt. Die vertragsrechtliche Wirksamkeit einzelner Erklärungen, Vertretung und die vorgelagerten Wirkungen einer Einigung nach dem SchRG sind bezeichnete rechtliche Prämissen.
+- Betragsprofil der §§ 2166 und 2167 sind getrennte Obergrenzen derselben Schuld. Maßgeblich sind nichtnegative Deckungswerte, die erlangbare Drittberichtigung und bei gleichem Umfang der Gesamtsicherheit anteilige Haftung. Gemischte Nachlass- und Fremdobjekte, Teilanteile an demselben Schiff, mehrere konkurrierende Werte oder Rangakten sowie mehrere Berechtigungszweige bedürfen gesonderter Klärung.
+- Fälligkeit, Gläubigeranspruch, Verwertung, Anerkennung ausländischer Register, Wertschätzung an sich, Rundung und weitere Erfüllungs- oder Anfechtungsfragen bleiben eigene Prüffragen. Die im Gesetz verwendete Zweifelsregel setzt eine positiv festgestellte rechtliche Auslegung voraus. Eine abweichende Klausel kann eine eigene Pflicht begründen, deren Reichweite hier offen bleibt.
+
+### Gelesene Quellen für externe Prämissen
+
+- SchRG § 1 (Deutsche Eintragung und sachlicher Geltungsbereich. Auslandsfälle bleiben gesondert.), § 2 (Abs. 1. Wirksame dingliche Einigung beim Seeschiff.), § 3 (Abs. 1. Wirksame Einigung und zugeordnete Registereintragung beim Binnenschiff. Abs. 2 und 3 als vorgeschaltete rechtliche Prüfung.), § 8 (Abs. 1 bis 3. Sicherung derselben Forderung durch die rechtlich identifizierte Schiffshypothek. Bruchteile bleiben gesondert.), § 15 (Abs. 1 bis 3. Registervermutung ersetzt nicht die Prüfung der rechtlichen Zuordnung.), § 25 (Abs. 1 und 2. Konkreter relativer Rang unter mehreren Schiffshypotheken.), § 28 (Abs. 1 und 2. Identische gemeinsame Sicherung derselben Forderung und mögliche wirksame Verteilung.), § 57 (Abs. 1 und 3. Fortbestand der Schiffshypothek und gesonderte Eigentümerbefugnis bei ihrem Erlöschen.), § 75 (Abs. 1. Nennung des Höchstbetrags und gesonderte Feststellung der Forderung.), § 76 (Abs. 1 und 2. Begriff des Schiffsbauwerks und vorgelagerte rechtliche Voraussetzungen.), § 77 (Register für Schiffsbauwerke und geltende Schiffshypothekenvorschriften.), § 78 (Wirksame Eintragung der Schiffshypothek als Anknüpfung für § 3 SchRG am Schiffsbauwerk.), § 81 (Besonderer Fortbestand beim Abschluss des Baus. Der Registerwechsel bleibt gesonderte Anschlussfrage.). [Archiv](../sources/originals/schrg-gii-xml-20260506-174939/schrg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/schrg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V2168a-eigene-hypothek-mitvermacht` | Auslegung der belegten eigenen Schiffshypothek führt zur Mitvermächtniswirkung. Das Schiff ist hier kein Nachlassgegenstand. | Die Umstände ergeben, dass gerade diese testatoreigene Schiffshypothek mitvermacht ist. | 1 | 0 |
+| `V2168a-eigene-hypothek-ausgeschlossen` | Die einschlägigen Umstände schließen die eigene Schiffshypothek aus dem Vermächtnis aus. | Die Umstände ergeben, dass gerade diese testatoreigene Schiffshypothek vom Vermächtnis nicht erfasst ist. | 1 | 0 |
+| `V2168a-eigene-hypothek-auslegung-offen` | Der Auslegungszweifel lässt die Reichweite offen. | — | 0 | 2 |
+| `V2168a-registrierung-widerlegt` | Die einschlägige Eintragung ist ausdrücklich widerlegt. | — | 2 | 0 |
+| `V2168a-auslaendisches-register-offen` | Die Sache ist in einem ausländischen Register eingetragen. Die anwendbare rechtliche Zuordnung bleibt offen. | — | 1 | 1 |
+| `V2168a-registrierung-und-offene-rechtsinhaberschaft` | Registerbezug ist belegt. Die tatsächliche Rechtsinhaberschaft beim Erbfall bleibt offen. | — | 1 | 1 |
+| `V2168a-seeschiff-rangabzug` | Das Seeschiff geht mit der wirksamen Einigung über. Von 60.000 Euro Wert gehen 20.000 Euro vorrangige Last ab. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 40000 EUR. · Vermächtnisnehmerin Lea schuldet Erbe Finn die rechtzeitige Befriedigung von Bank R bis 40000 EUR. | 4 | 0 |
+| `V2168a-binnenschiff-eintragung` | Beim Binnenschiff ist die Einigung bei t=290 belegt. Die Eintragung bei t=340 bestimmt den späteren Eigentumserwerb. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=340. · Der aus der geprüften Rangakte bereinigte Wert beträgt 40000 EUR. · Vermächtnisnehmerin Lea schuldet Erbe Finn die rechtzeitige Befriedigung von Bank R bis 40000 EUR. | 4 | 0 |
+| `V2168a-schiffsbauwerk-eintragung` | Ein Schiffsbauwerk mit wirksamer Schiffshypothek wird dem Vermächtnisnehmer bei t=340 im Register zugeordnet. Der Erblasser war der Schuldnerin gegenüber zur Berichtigung verpflichtet. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=340. · Der aus der geprüften Rangakte bereinigte Wert beträgt 40000 EUR. · Vermächtnisnehmerin Lea schuldet Erbe Finn die rechtzeitige Befriedigung von Bank R bis 40000 EUR. | 4 | 0 |
+| `V2168a-schiffsbauwerk-eintragung-offen` | Für das registrierte Bauwerk fehlt die konkrete Eintragung des Eigentumsübergangs. | — | 3 | 4 |
+| `V2168a-binnenschiff-vorzeitige-wertakte` | Die Bewertung setzt den Eigentumsübergang mit der Einigung gleich, obwohl die nachgewiesene Eintragung später erfolgte. | — | 5 | 2 |
+| `V2168a-schiffsbauwerk-wert-am-erbfall` | Die Wertakte bezieht sich auf den Erbfall. Der spätere gesetzliche Wertzeitpunkt ist unabhängig belegt. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=340. | 3 | 3 |
+| `V2168a-drittberichtigung-begrenzt` | Der Erbe kann 50.000 Euro der 70.000 Euro gesicherten Schuld von einem konkret verpflichteten Dritten erlangen. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 40000 EUR. · Die wegen der erlangbaren Drittleistung verbleibende Obergrenze beträgt 20000 EUR. · Vermächtnisnehmerin Lea schuldet Erbe Finn die rechtzeitige Befriedigung von Bank R bis 20000 EUR. | 3 | 0 |
+| `V2168a-drittberichtigung-deckt-alles` | Die ganze gesicherte Forderung kann vom Dritten erlangt werden. Die Obergrenze beträgt null. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 40000 EUR. · Die wegen der erlangbaren Drittleistung verbleibende Obergrenze beträgt 0 EUR. · Eine belegte Obergrenze schließt einen positiven Umfang der geprüften Befriedigungspflicht aus. | 3 | 0 |
+| `V2168a-nullobergrenze-trotz-offenem-rang` | Die Drittberichtigung deckt die ganze Schuld. Der Einzelwert bleibt wegen offenem Rang ungeklärt. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Die wegen der erlangbaren Drittleistung verbleibende Obergrenze beträgt 0 EUR. · Eine belegte Obergrenze schließt einen positiven Umfang der geprüften Befriedigungspflicht aus. | 3 | 1 |
+| `V2168a-hoechstbetrag-ausgeschlossen` | Die geprüfte Schiffshypothek ist eine Höchstbetragsschiffshypothek. | Für die bezeichnete Höchstbetragsschiffshypothek gilt der gesetzliche Pflicht- und Berechnungsweg aus §§ 2166, 2167 BGB nicht. | 6 | 0 |
+| `V2168a-vorrang-offen` | Der relative Vorrang der bezeichneten Last bleibt offen. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. | 3 | 3 |
+| `V2168a-fremder-gegenstand` | Ein ermittelter Wert gehört zu einem anderen Schiff. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. | 3 | 3 |
+| `V2168a-gesamtschiffshypothek-quote` | Rangbereinigte Werte von 30.000 und 90.000 Euro ergeben ein Viertel der gesicherten 90.000 Euro. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 30000 EUR. · Die Verhältnisrechnung begrenzt die Pflicht auf 22500 EUR. Die Summe der rangbereinigten Werte beträgt 120000 EUR. · Vermächtnisnehmerin Lea schuldet Erbe Finn die rechtzeitige Befriedigung von Bank R bis 22500 EUR. | 3 | 0 |
+| `V2168a-gesamtschiffshypothek-offener-zweitwert` | Der Wert und Rangabzug des vermachten Schiffs sind festgestellt. Der Vergleichswert eines anderen Schiffs fehlt. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 30000 EUR. | 2 | 3 |
+| `V2168a-gesamtschiffshypothek-fremde-rangakte` | Rang und Wert des anderen Schiffs wurden im Verhältnis zu einer anderen Hypothek ermittelt. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 30000 EUR. | 2 | 3 |
+| `V2168a-widersprechende-wertakten` | Zwei bestätigte Wertakten geben für den vermachten Gegenstand beim selben Eigentumsübergang unterschiedliche Beträge an. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. | 2 | 4 |
+| `V2168a-gesamtschiffshypothek-doppeltes-objekt` | Dieselbe Schiffseintragung wird zweimal im Gruppeninventar berücksichtigt. Das Modell meldet den Widerspruch. | Maßgeblicher Zeitpunkt für die Wertrechnung ist der Eigentumsübergang bei t=290. · Der aus der geprüften Rangakte bereinigte Wert beträgt 30000 EUR. | 2 | 3 |
+
 ## Ersatzvermächtnis und sein Vorrang (§ 2190 BGB)
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-substitution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacySubstitution.lean)
@@ -36320,6 +36759,42 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `tort-animal-supervision-contract-too-late` | Der Vertrag zur Aufsicht wurde erst nach dem schadensursächlichen Tierverhalten abgeschlossen. | — | 3 | 0 |
 | `tort-animal-keeper-victim-open` | Die Halterin wurde selbst geschädigt. Ihre Einordnung im Verhältnis zur vertraglichen Aufseherin bleibt offen. | — | 0 | 1 |
 
+## Einsturz, Ablösung, Besitz und Unterhaltung nach §§ 836–838 BGB
+
+[Quellenzuordnung](../sources/packages/tort-building-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortBuildingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 836 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 837 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 838 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Eigentum, rechtlich qualifizierter Eigenbesitz, tatsächlicher Besitz und Nutzung werden fallbezogen geprüft.
+- Rechtlich bestimmtes Fristende bleibt Eingabe. Für ein tatsächliches Schadensereignis wird keine pauschale Verlängerung nach § 193 abgeleitet.
+- Die Verlagerung nach § 837 gilt für die konkret betroffene Besitzposition. Die Ausdehnung der Nachhaftung nach § 836 Abs. 2 auf frühere besondere Rechtsbesitz- oder Unterhaltungspositionen benötigt eine ausdrücklich zugeordnete Einordnung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 872 (Eigenbesitz als Besitz der Sache als eigenes Gut.), § 187 (Anschluss für ein rechtlich bestimmtes Jahresende; Berechnung extern.), § 188 (Anschluss für ein rechtlich bestimmtes Jahresende; Berechnung extern.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-building-land-possessor` | Eine fehlerhaft befestigte Lagerhausplatte beschädigt das Fahrzeug. Eigenbesitz und fehlende Gefahrenabwehr sind belegt. | Der Eigenbesitzer haftet für den konkreten Schaden aus der Ablösung. · Der tatsächliche Besitz besteht in der Rolle des Eigenbesitzers. | 1 | 0 |
+| `tort-building-caretaking-owner` | Der Eigenbesitzer hat die gebotene Sorgfalt zur Abwendung dieser konkreten Gefahr nachweislich beobachtet. | Der tatsächliche Besitz besteht in der Rolle des Eigenbesitzers. · Die gebotene Sorgfalt zur Abwendung der konkreten Gefahr schließt die Eigenbesitzerhaftung aus. | 1 | 0 |
+| `tort-building-tenant` | Der tatsächliche Besitzer hält das Grundstück fremdnützig. Eigenbesitz ist ausdrücklich ausgeschlossen. | — | 3 | 0 |
+| `tort-building-separate-building-possession` | Lara hält das Bauwerk auf fremdem Boden in Ausübung ihres Erbbaurechts. | Der tatsächliche Besitz besteht in der Rolle des Eigenbesitzers. · Die Werkbesitzerin kraft Rechts haftet an Stelle des Grundstücksbesitzers. | 2 | 0 |
+| `tort-building-mere-use` | Lara nutzt das Bauwerk ohne das einschlägige Besitzrecht. Die Suche nach weiteren Besitzpositionen bleibt offen. | Der tatsächliche Besitz besteht in der Rolle des Eigenbesitzers. | 2 | 1 |
+| `tort-building-last-day` | Die Ablösung ereignet sich genau am rechtlich bestimmten Ende der Jahresfrist. Andere Entlastungen sind ausgeschlossen. | Die frühere Besitzperson haftet für das Ereignis innerhalb der rechtlich bestimmten Jahresfrist. | 2 | 0 |
+| `tort-building-after-year` | Das rechtlich bestimmte Jahresende lag vor der Ablösung. | — | 3 | 0 |
+| `tort-building-care-before-transfer` | Ari hat in der eigenen früheren Besitzzeit die für die konkrete Gefahr gebotene Sorgfalt beobachtet. | Zuvor gebotene Sorgfalt schließt die Haftung für die konkrete Gefahr aus. | 2 | 0 |
+| `tort-building-intervening-possessor` | Eine spätere Zwischenbesitzerin hätte die Gefahr vor dem Einsturz durch gebotene Maßnahmen beseitigen können. | Eine konkrete Abwendungsmöglichkeit eines späteren Besitzers schließt die Nachhaftung aus. | 2 | 0 |
+| `tort-building-contractual-maintenance` | Sibel übernahm vor der Ablösung die Unterhaltung der Werkhalle für den nachgewiesenen Besitzer. | Die für das betroffene Werk unterhaltungspflichtige Person haftet. | 0 | 0 |
+| `tort-building-undertaking-for-other-work` | Der nachgewiesene Unterhaltungsvertrag für denselben Besitzer erfasst ein anderes Werk. | — | 1 | 0 |
+| `tort-building-use-right-maintenance` | Sibels eigene Nutzungsposition verpflichtet sie zur Unterhaltung der Werkhalle. | Die für das betroffene Werk unterhaltungspflichtige Person haftet. | 0 | 0 |
+| `tort-building-maintained` | Die Unterhaltungspflicht folgte aus der konkreten eigenen Nutzungsposition. Die Gefahr wurde mit gebotener Sorgfalt behandelt. | — | 1 | 0 |
+
 ## Deliktische Anspruchsgrundlagen nach §§ 823–826 BGB
 
 [Quellenzuordnung](../sources/packages/tort-foundations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortFoundationsCases.lean)
@@ -36392,6 +36867,37 @@ Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `tort-participation-assistance-disproved` | Die konkret behauptete Hilfe ist widerlegt. | — | 1 | 0 |
 | `tort-participation-instigation` | Die bestätigte Anstiftung geht der Haupttathandlung voraus. | Die rechtlich qualifizierte Teilnahme trägt die Haftungsfolge für diese Person. | 0 | 0 |
 | `tort-participation-late-instigation` | Die vermeintliche Anstiftung liegt nach der erfassten Haupttathandlung und vor dem daraus später eintretenden Schaden. | — | 1 | 0 |
+
+## Gesamtschuld und Innenlast nach § 840 BGB
+
+[Quellenzuordnung](../sources/packages/tort-multiple-debtors.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortMultipleDebtorCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 840 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Außenhaftung wird für einen konkret bestimmten gemeinsamen Anteil geprüft. Die innere alleinige Last lässt die Außenhaftung beider Positionen bestehen.
+- § 829 wird mit der Aufsichtsakte und dem gesetzlichen Höchstbetrag ausgewertet. Für Rechtsgrundlagen ohne konkreten Höchstbetrag muss der gemeinsame Schadensumfang gesondert belegt sein.
+- § 840 setzt ausdrückliche Haftungspositionen voraus. Die eigens geprüften Übergaben stammen aus §§ 823, 829 und 831 bis 839a; sonstige eigenständige Haftungsgründe benötigen einen gesondert qualifizierten Anschluss.
+- Ausgleichsbeträge nach § 426, Erfüllung und Konkurrenz weiterer Innenverteilungsregeln werden außerhalb dieser gezielten Abweichung geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 421 (Gesamtschuld als Außenverhältnis; die Erfüllung wird getrennt geprüft.), § 426 (Gesondertes Innenverhältnis, in dem eine abweichende Lastordnung gelten kann.), § 829 (Tatsächlich geprüfter Anspruch aus Billigkeitsgründen mit einer für den Umfang relevanten Betragsgrenze.), § 831 (Ausgangshaftung für den Verrichtungsgehilfen.), § 832 (Konkrete Aufsicht für den Schädiger als Voraussetzung der besonderen Innenlast.), § 833 (Beispiel einer selbständig modellierten Außenhaftung unter § 840 Abs. 3.), § 837 (Eigenständige Haftung bei Rechtsbesitz am Werk.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-multiple-for-same-damage` | Beide Außenansprüche betreffen die Werkstattreparatur. Vera und die vertraglich zur Aufsicht verpflichtete Amina haften für denselben Schadensanteil. | Für denselben Schaden haften mehrere Personen als Gesamtschuldner. · Im Innenverhältnis trägt die verantwortlich schädigende Person die konkrete Last allein. | 1 | 0 |
+| `tort-multiple-other-loss` | Die geprüfte Forderung betrifft eine andere Tür am Nachbargrundstück. | — | 3 | 0 |
+| `tort-multiple-one-debtor` | Zwei Befunde betreffen dieselbe verantwortliche Person. | — | 3 | 0 |
+| `tort-multiple-disputed-chronology` | In zwei festgestellten Angaben steht dieselbe Schadensereigniskennung für verschiedene Schadenszeiten. | — | 1 | 2 |
+| `tort-multiple-equitable-scope` | Von 100 Euro sind 72 Euro aus der Aufsichtshaftung tatsächlich zu erlangen. Für den verbleibenden Anteil von 28 Euro greifen die Billigkeits- und Unterhaltsgrenzen. | Für denselben Schaden haften mehrere Personen als Gesamtschuldner. · Bei der Billigkeitshaftung des Schädigers trägt die Aufsichtspflichtige die interne Last allein. | 1 | 0 |
+| `tort-multiple-beyond-equitable-scope` | Geprüft werden 28,01 Euro. Die belegte Billigkeitshaftung des Kindes beträgt 28 Euro. | — | 3 | 0 |
+| `tort-multiple-shared-amount-open` | Beide Haftungsgründe stehen fest. Der gemeinsame Betrag ist bei der betragsbeschränkten Billigkeitshaftung noch offen. | — | 1 | 2 |
+| `tort-multiple-building-holder-and-third-party` | Der Eigenbesitzer hat die gesetzlich gebotene Vorsorge versäumt. Die konkret bezeichnete Dritte haftet aus eigener schuldhafter Schädigung. | Beide haften gegenüber dem Geschädigten. · Im Innenverhältnis trägt die verantwortliche Dritte den geprüften Anteil allein. | 0 | 0 |
+| `tort-multiple-unknown-third-party` | Die beiden Außenansprüche sind weiterhin geprüft. Die Dritteigenschaft für die geltend gemachte interne Lastverteilung ist offen. | — | 0 | 1 |
 
 ## Haftung aus Verrichtung und Aufsicht nach §§ 831–832 BGB
 

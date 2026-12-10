@@ -59,7 +59,7 @@ structure Delivery where
   includedInTheContractAfterAnyRelevant2373Construction : Evidence := .unknown
   deriving Repr
 
-def Delivery.acquiredBefore (d : Delivery) (r : Review) (rec : Occurrence) : Guard :=
+def Delivery.acquiredBefore (d : Delivery) (r : Review) (rec : Occurrence) (effect : Occurrence := r.contract.agreedAt) : Guard :=
   let a := r.contract
   let s := d.origin.source
   .all [.check "Der tatsächlich erlangte Gegenstand oder das Recht ist mit konkretem Erwerbsereignis belegt" !rec.name.isEmpty,
@@ -67,13 +67,13 @@ def Delivery.acquiredBefore (d : Delivery) (r : Review) (rec : Occurrence) : Gua
     (if a.opening.name == rec.name && a.opening.established == .yes && rec.established == .yes && a.opening.atTime != rec.atTime then
       fact s "Erbfall und späterer Erwerb tragen dieselbe Ereigniskennung mit verschiedenen Zeiten" .disputed
      else .check "Der bezeichnete Erwerb fällt beim oder nach dem konkreten Erbfall an" (a.estate.fallAt ≤ rec.atTime)),
-    strictlyBefore rec a.agreedAt s "Für diesen Tatbestand hat der Verkäufer gerade diese Position vor dem Kauf erlangt"]
+    strictlyBefore rec effect s "Für diesen Tatbestand hat der Veräußerer gerade diese Position vor dem maßgeblichen Vertragserwerb erlangt"]
 
-def Delivery.constructedScope (d : Delivery) (r : Review) : Guard :=
+def Delivery.withinTheTransfer (d : Delivery) (r : Review) (effect : Occurrence := r.contract.agreedAt) : Guard :=
   let a := r.contract
   let s := d.origin.source
-  .all [r.valid,.check "Bezeichneter Gegenstand, Ausschnitt und maßgeblicher Zeitpunkt sind diesem Erbschaftskauf zugeordnet"
-    (d.parcel.bound r && d.measuredAt == a.agreedAt.atTime),
+  .all [.check "Bezeichneter Gegenstand, Ausschnitt und maßgeblicher Zeitpunkt sind genau diesem Erbschaftsvertrag zugeordnet"
+    (d.parcel.bound r && d.measuredAt == effect.atTime),
     fact s "Der ausgewertete Gegenstand ist beim Verkauf in der rechtlich geprüften Stellung des Verkäufers vorhanden"
       d.actuallyAvailableForTheSellerAtConclusion,
     fact s "Diese Position gehört im konkreten Auslegungsergebnis zur gekauften Erbschaft"
@@ -83,31 +83,33 @@ def Delivery.constructedScope (d : Delivery) (r : Review) : Guard :=
     | .exerciseOfAnEstateRight right received linked => .all [
       .check "Das vor dem Erwerb bestehende Recht und die erlangte Ersatzposition sind einzeln bezeichnet"
         (!right.isEmpty && right != d.parcel.asset),
-      d.acquiredBefore r received,
+      d.acquiredBefore r received effect,
       fact s "Der Verkäufer erlangte diese Position in diesem Umfang tatsächlich aufgrund des bezeichneten Nachlassrechts" linked]
     | .substituteForLoss original _ loss received linked => .all [
       .check "Der konkrete ursprüngliche Gegenstand, sein Schaden und die erlangte Position sind einzeln bezeichnet"
         (!original.isEmpty && original != d.parcel.asset && !loss.name.isEmpty),
       loss.observed a.estate.asOf "Tatsächliche Zerstörung, Beschädigung oder Entziehung des bezeichneten Gegenstands" [s],
       strictlyBefore a.opening loss s "Der bezeichnete Gegenstand erleidet den konkret beurteilten Verlust im bereits angefallenen Nachlass",
-      strictlyBefore loss a.agreedAt s "Der konkrete Verlust ist vom späteren Kaufabschluss als eigener Vorgang unterschieden",
+      strictlyBefore loss effect s "Der konkrete Verlust und das spätere maßgebliche Ereignis des Vertragserwerbs sind eigene Vorgänge",
       (if loss.atTime == received.atTime && loss.name != received.name then
         gap s "Schadensereignis und Erwerb des Ersatzes sind bei gleicher Zeitmarke rechtlich geordnet"
        else strictlyBefore loss received s "Ersatz tritt auf den konkret vorher eingetretenen Verlust des Gegenstands ein"),
-      d.acquiredBefore r received,
+      d.acquiredBefore r received effect,
       fact s "Der konkret erlangte Ersatz ist dem ausgewerteten Schaden am bezeichneten Nachlassgegenstand kausal zugeordnet" linked]
     | .transactionAboutThisEstate agreement made received linked => .all [
       .check "Eigenständiges mit dem Nachlass verbundenes früheres Rechtsgeschäft ist konkret bezeichnet"
         (!agreement.isEmpty && agreement != a.deed && !made.name.isEmpty),
       made.observed a.estate.asOf "Früheres auf die Erbschaft bezogenes Rechtsgeschäft" [s],
-      strictlyBefore made a.agreedAt s "Das frühere bezogene Rechtsgeschäft ist vom beurteilten Kaufabschluss unterschieden",
+      strictlyBefore made effect s "Das frühere bezogene Rechtsgeschäft ist vom beurteilten Vertragserwerb unterschieden",
       (if made.name == received.name && made.atTime == received.atTime then .top
        else strictlyBefore made received s "Die konkret erlangte Position folgt dem zugehörigen Rechtsgeschäft"),
-      d.acquiredBefore r received,
+      d.acquiredBefore r received effect,
       fact s "Der belegte Erwerb ist Folge des bezeichneten in diesem Umfang rechtlich auf die Erbschaft bezogenen Geschäfts" linked]
     | .unrelated => .bottom
     | .unknown => gap s "Herkunft des konkret ausgewerteten Gegenstands oder Rechts ist ermittelt"
     | .disputed => fact s "Herkunft der genau bezeichneten Position ist streitig" .disputed]
+
+def Delivery.constructedScope (d : Delivery) (r : Review) : Guard := .all [r.valid,d.withinTheTransfer r]
 
 def AssetKind.description : AssetKind → String
   | .tangible => "Sache herausgeben"

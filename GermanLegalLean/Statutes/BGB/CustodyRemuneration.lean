@@ -78,6 +78,7 @@ def Ending.bound (e : Ending) (c : Contract) (d : Deposit) (f : Fee) (source : S
 
 def Ending.ordinaryFixedFeeDue (e : Ending) (c : Contract) (d : Deposit) (f : Fee) (p : Period) (next : Nat → Guard) : Guard := .all [
   e.bound c d f endSource,
+  c.correspondingRule .feeAfterEnd e.atEnd.event.atTime endSource,
   (match p with
   | .indefinite known => fact endSource "Keine bestimmte Zeit für diese Aufbewahrung vereinbart" known
   | .fixed t => .all [chronology endSource ([c.concluded,d.handover,e.atEnd.event,t.agreed] ++ f.events c),
@@ -106,6 +107,7 @@ structure ChargePeriod where
 def ChargePeriod.due (s : ChargePeriod) (c : Contract) (d : Deposit) (f : Fee) (untilEnd : Point)
     (next : Nat → Guard) : Guard := .all [
   d.safekeepingOwed c,
+  c.correspondingRule .periodicFee untilEnd.event.atTime periodsSource,
   untilEnd.bound c.ref c.asOf periodsSource "Der konkret bezifferte Vergütungsabschnitt ist abgelaufen",
   .check "Vergütung betrifft genau den betrachteten Zeitabschnitt und dieselbe vereinbarte Verwahrung"
     (s.ref == c.ref && s.feeId == f.feeId && !s.sliceId.isEmpty),
@@ -173,6 +175,7 @@ inductive EarlyTerms where
 def Ending.earlyFee (e : Ending) (c : Contract) (d : Deposit) (f : Fee) (period : CustodyReturn.FixedPeriod)
     (review : EarlyTerms) (share : PerformedShare) (next : Nat → Guard) : Guard := .all [
   e.bound c d f earlySource,
+  c.correspondingRule .earlyEndFee e.atEnd.event.atTime earlySource,
   chronology earlySource ([c.concluded,d.handover,e.atEnd.event,period.agreed] ++ f.events c),
   period.withEndAt c e.atEnd.event earlySource fun ends => .all [
     .check "Aufbewahrung endete vor dem konkret bestimmten Ende ihrer Dauer" (e.atEnd.event.atTime < ends),

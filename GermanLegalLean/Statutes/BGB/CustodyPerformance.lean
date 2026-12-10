@@ -102,12 +102,14 @@ def Change.knownEarlierRefusal (a : Change) (c : Contract) (d : Deposit) : Guard
 
 def Change.substantivePower (a : Change) (c : Contract) (d : Deposit) : Guard := .all [
   a.bound c d changeSource,
+  c.correspondingRule .changeMethod a.custody.action.event.atTime changeSource,
   fact changeSource "Nach den tatsächlichen Umständen durfte der Verwahrer annehmen, dass der informierte Hinterleger die konkrete Änderung billigen würde"
     a.informedApprovalCouldReasonablyBeExpected,
   .deny (a.knownEarlierRefusal c d)]
 
 def Change.dutyToNotifyAndWait (a : Change) (c : Contract) (d : Deposit) : Guard := .all [
   a.bound c d changeNoticeSource,
+  c.correspondingRule .changeProcedure a.custody.action.event.atTime changeNoticeSource,
   .deny (fact changeNoticeSource "Mit dem Aufschub dieser konkreten Änderung ist eine Gefahr verbunden" a.whetherDelayIsDangerous)]
 
 structure ChangeProcedure where
@@ -143,6 +145,7 @@ def ChangeProcedure.fulfilled (n : ChangeProcedure) (a : Change) (c : Contract) 
 
 def Change.permittedWithProcedure (a : Change) (c : Contract) (d : Deposit) (notice : Datum (Option ChangeProcedure)) : Guard := .all [
   a.substantivePower c d,
+  c.correspondingRule .changeProcedure a.custody.action.event.atTime changeNoticeSource,
   .any [fact changeNoticeSource "Belegte Gefahr bei Aufschub lässt die vorangehende Anzeige- und Wartepflicht in diesem Fall entfallen" a.whetherDelayIsDangerous,
     notice.checked "Nachweis tatsächlich zugegangener Vorabmitteilung und abgewarteter Entscheidung" [changeNoticeSource] fun
       | none => .bottom
@@ -167,6 +170,7 @@ structure Expense where
 
 def Expense.eligible (o : Expense) (c : Contract) (d : Deposit) : Guard := .all [
   c.formed expenseSource,
+  c.correspondingRule .expenses o.occurred.atTime expenseSource,
   .check "Ausgabe ist konkret bestimmt und dem Verwahrer dieses Vertrags zugeordnet"
     (o.ref == c.ref && !o.expense.isEmpty && o.expendedBy == c.ref.keeper),
   ({ref := o.ref,event := o.occurred} : Point).bound c.ref c.asOf expenseSource "Der Verwahrer hat den konkret bezeichneten Aufwand tatsächlich getätigt",
@@ -226,6 +230,7 @@ structure Hazard where
 
 def Hazard.bound (h : Hazard) (c : Contract) (d : Deposit) : Guard := .all [
   d.safekeepingOwed c,
+  c.correspondingRule .dangerousCondition d.handover.atTime hazardSource,
   .check "Die bezeichnete Beschaffenheit betrifft genau diese hinterlegte Sache und den tatsächlichen Hinterlegungszeitpunkt"
     (h.ref == c.ref && !h.id.isEmpty && sameEvent h.propertyAtDeposit d.handover),
   chronology hazardSource [d.handover,h.propertyAtDeposit],
