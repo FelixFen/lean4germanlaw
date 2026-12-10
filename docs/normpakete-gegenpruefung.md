@@ -500,6 +500,14 @@ Sieben axiomfreie Gruppen zu §§ 2201–2202 prüfen die Eignung beim Amtsantri
 
 Zehn axiomfreie Gruppen zu §§ 2203–2205 betreffen die Annahme nach dem Erbfall, Aufgaben, Anhörungen und Befugnisse. Ein belegter, aber nicht identifizierter weiterer Miterbe lässt die vollständige Anhörung offen. Eine vor Amtsantritt durchgeführte Anhörung wird bei gesondert belegter rechtlicher Zurechnung berücksichtigt. Die Wirkung eines konkreten testamentarischen Verfügungsverbots wird im Vergleichsfall bis § 2208 verfolgt. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorDuties.lean)
 
+Dreizehn unabhängig geschriebene und dauerhaft auditierte Gruppen prüfen §§ 566a–567b. Bei der Aufrechnung können zwei Ausschlüsse eigenständig greifen. Gleiche Zeitmarken ohne belegte Reihenfolge lassen davon abhängige Ausschlüsse offen. Bei zwei nachgewiesenen Veräußerungen vor der Wohnungsübergabe können Anspruch, Kündigungsempfänger und Haftungsbefreiung davon abhängen, welcher Erwerber in das Mietverhältnis eingetreten ist. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentLeaseTitleEffects.lean)
+
+Sieben unabhängige Gruppen prüfen §§ 626–630. Eine sicher vor der unverschobenen Zweiwochenfrist zugegangene Kündigung bleibt bei unklarem Feiertagskalender rechtzeitig. Bei einem möglichen späteren Zugang am Fristrand entscheidet der örtliche Kalender mit. Für angemessene Stellensuchzeit vergleichen die Proben den beantragten Zeitraum mit dem belegten Ende desselben Dienstverhältnisses. Die drei Quellmanipulationen zur HTML-Einzelnorm § 109 GewO wurden jeweils abgelehnt. Sie betrafen abweichendes Zitat, falsche Dokumentkennung und einen falschen Absatz. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExtraordinaryServiceTermination.lean) · [§ 109 GewO im archivierten Original](../sources/originals/gewo-109-gii-20261210/gewo-109.html)
+
+Vier weitere auditierte Gruppen prüfen § 1309. Sie unterscheiden das Ehefähigkeitszeugnis, geeignete gleichgestellte Dokumente und eine zulässige gerichtliche Befreiung. Die sechsmonatige Geltung des Zeugnisses wird gegen einen früheren belegten Ablauf und gegen ein späteres Ausstellungsdatum geprüft. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriageCertificates.lean)
+
+Sechs axiomfreie Proben zu § 1871 prüfen den Bedarf je Aufgabenbereich, eine freie Ablehnung unabhängig vom Änderungsantrag und den Einwilligungsvorbehalt nach einem Betreuerwechsel. Die zunächst nachgewiesene Wirksamkeit der Bekanntgabe an den früheren Betreuer und der fortgeltende Vorbehalt werden unter dem neuen Amt geprüft. Sein aktueller Bedarf wird für genau den bezeichneten Erklärungskreis beurteilt. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCareChange.lean)
+
 ## Wiederholung
 
 ```bash

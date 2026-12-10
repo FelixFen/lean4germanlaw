@@ -5,6 +5,7 @@ import argparse
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta
 import gzip
+from html import unescape
 import json
 from pathlib import Path
 import re
@@ -123,15 +124,54 @@ def archived_package_source(record, extension, url_pattern):
     return path
 
 
+def verify_gii_section_html(record, claims):
+    identity = record["id"]
+    path = archived_package_source(
+        record, ".html", r"https://www\.gesetze-im-internet\.de/[a-z_0-9]+/__\d+[a-z]?\.html")
+    entries = require_list(record["sections"], f"Fundstellen für {identity}")
+    if (len(entries) != 1 or record["encoding"] != "iso-8859-1" or record["status"] != "external-premise"
+            or not all(nonempty_string(record[key]) for key in
+                       ("providerStand", "temporalApplicability", "promulgationEvidence"))):
+        raise ValueError(f"Einzelnorm, Kodierung oder Fassungsangaben für {identity} weichen ab.")
+    raw = path.read_text(encoding=record["encoding"])
+    entry = entries[0]
+    paragraph = entry["paragraph"]
+    document = entry["htmlDocumentId"]
+    heading = re.search(r"<h1>(.*?)</h1>", raw, re.S)
+
+    def plain_text(fragment):
+        return " ".join(unescape(re.sub(r"<[^>]*>", " ", fragment)).split())
+
+    label = f'{record["statute"]} § {paragraph}'
+    if (not re.fullmatch(r"[1-9][0-9]*[a-z]?", paragraph)
+            or not record["url"].endswith(f"/__{paragraph}.html")
+            or heading is None or not plain_text(heading[1]).startswith(label + " ")
+            or not re.fullmatch(r"BJNR\d+BJNE\d+", document) or f'name="{document}"' not in raw):
+        raise ValueError(f"Dokumentkennung oder Überschrift für {identity} weicht ab.")
+    linked = identifiers(entry["usedBy"], f"Aussagen für {identity} § {paragraph}")
+    passages = require_list(entry["passages"], f"Wortlautanker für {identity}")
+    if not linked or not linked <= claims or not passages or not nonempty_string(entry["pinpoint"]):
+        raise ValueError(f"Für {identity} fehlt eine aussagenbezogene Fundstelle.")
+    paragraphs = [plain_text(match) for match in re.findall(r'<div class="jurAbsatz">(.*?)</div>', raw, re.S)]
+    for passage in passages:
+        number, quote = passage["absatz"], passage["excerpt"]
+        if (type(number) is not int or number < 1 or not nonempty_string(quote)
+                or not any(text.startswith(f"({number}) ") and quote in text for text in paragraphs)):
+            raise ValueError(f"Abweichendes Zitat in {identity}, Absatz {number}.")
+
+
 def verify_external_sources(package):
     records = require_list(package.get("externalSources", []), f"Anschlussquellen für {package['id']}")
     identifiers([record["id"] for record in records], f"Anschlussquellen für {package['id']}", r"[a-z0-9][a-z0-9-]*")
     claims = {claim["id"] for claim in claims_of(package)}
     for record in records:
         identity = record["id"]
-        path = archived_package_source(record, ".zip", r"https://www\.gesetze-im-internet\.de/[a-z_0-9]+/xml\.zip")
         if not all(nonempty_string(record[key]) for key in ("statute", "retrievalEvidence")):
             raise ValueError(f"Gesetzesbezeichnung oder Abrufnachweis für {identity} fehlt.")
+        if record.get("mediaType") == "text/html":
+            verify_gii_section_html(record, claims)
+            continue
+        path = archived_package_source(record, ".zip", r"https://www\.gesetze-im-internet\.de/[a-z_0-9]+/xml\.zip")
         with ZipFile(path) as archive:
             data = archive.read(record["xmlMember"])
         if sha256(data) != record["xmlSha256"]:

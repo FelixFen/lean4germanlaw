@@ -1,0 +1,674 @@
+{
+  "schemaVersion": 1,
+  "id": "extraordinary-service-termination",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ExtraordinaryServiceTerminationCases",
+  "limits": [
+    "Das Modell untersucht ein konkretes Dienstverhältnis und einen bestimmten Kündigungsvorgang. Eigenständige Schutzvorschriften wie KSchG und SGB IX werden als beurteilte Schnittstellen geführt.",
+    "Die rechtliche Relevanz der Kenntnis, der maßgebliche Vergleichszeitraum und die Unzumutbarkeit nach Abwägung bedürfen eines fall- und beteiligtenbezogenen Befunds. Die unverschobene Zweiwochenfrist wird kalendarisch berechnet. Die taggenaue Verschiebung nach § 193 erfordert den belegten Feiertagsort und den örtlichen Befund.",
+    "Dienste höherer Art, besonderes Vertrauen und Zumutbarkeit der Ersatzbeschaffung sind dokumentierte Beurteilungspunkte. Die Folgen der Unzeit beziehen sich auf die Kündigung des Dienstverpflichteten.",
+    "Anteilige Vergütung und zurechenbarer Interessenverlust werden in vollständig zugeordneten Centbeträgen ausgewertet. Die Rückabwicklung nach §§ 346 oder 812 ff. und die Schadenshöhe werden für den einzelnen Anspruch gesondert beurteilt.",
+    "§ 629 bewertet ein bestimmtes Verlangen und den zugeordneten Zeitraum bis zum maßgeblichen Ende des Dienstverhältnisses. Eine andere als die hier konkret modellierte außerordentliche Kündigung benötigt einen zugeordneten Rechtsbefund. Weitere Rechtsfolgen der Freistellung bleiben an den einschlägigen Vertrag oder weitere Normen gebunden.",
+    "§ 630 führt das Arbeitszeugnis in den Anwendungsbereich von § 109 GewO. Das Paket wertet die Einzelnorm der GewO als Anschlussquelle aus. Deren sämtliche Ansprüche und Rechtsfolgen bilden keinen eigenen ausführbaren Regelbestand."
+  ],
+  "sections": [
+    {
+      "paragraph": "626",
+      "xmlDocumentId": "BJNR001950896BJNE064202377",
+      "sha256": "c5f8f351237345b12e357c1ba99f7c3a2271483c6ef088bc2cf06f3ab5fa3003",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.626.1.1.immediate-termination-after-balancing-important-cause",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Dienstverhältnis kann von jedem Vertragsteil aus wichtigem Grund ohne Einhaltung einer Kündigungsfrist gekündigt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.CauseReview.supported",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ContinuationHorizon.qualifies",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ForCause.core",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ForCause.effect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.timely_two_week_exercise_is_bound_to_earliest_knowledge_and_calendar",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.actual_knowledge_starts_the_legally_calculated_two_weeks_and_the_weekend_boundary",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.the_certified_early_cancellation_is_timely_even_without_a_holiday_calendar"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-knowledge-weekend-and-local-holiday",
+            "extraordinary-service-termination-continuation-still-reasonable"
+          ],
+          "premises": [
+            "Die maßgeblichen Tatsachen, der rechtlich einschlägige Fortsetzungszeitraum und die Interessenabwägung sind nachgewiesene Beurteilungen für den konkreten Kündigungsvorgang."
+          ]
+        },
+        {
+          "id": "bgb.626.2.1.exercise-within-two-weeks",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung kann nur innerhalb von zwei Wochen erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.KnowledgeFile.firstAfter",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.KnowledgeFile.unshiftedFirstAfter",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.KnowledgeFile.within",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ForCause.core"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.timely_two_week_exercise_is_bound_to_earliest_knowledge_and_calendar",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.actual_knowledge_starts_the_legally_calculated_two_weeks_and_the_weekend_boundary",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.the_certified_early_cancellation_is_timely_even_without_a_holiday_calendar"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-knowledge-weekend-and-local-holiday",
+            "extraordinary-service-termination-one-day-after-calendar-limit",
+            "extraordinary-service-termination-unresolved-start-of-knowledge",
+            "extraordinary-service-termination-access-before-unshifted-deadline"
+          ],
+          "premises": [
+            "Fristbeginn und Zugang sind festgestellt. Für einen Zugang ab der unverschobenen Grenze wird der rechtlich maßgebliche Werktags- und Feiertagskalender benötigt."
+          ]
+        },
+        {
+          "id": "bgb.626.2.2.earliest-relevant-knowledge-starts-period",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt mit dem Zeitpunkt, in dem der Kündigungsberechtigte von den für die Kündigung maßgebenden Tatsachen Kenntnis erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.KnowledgeFile.anchors",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.KnowledgeFile.firstAfter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.timely_two_week_exercise_is_bound_to_earliest_knowledge_and_calendar",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.actual_knowledge_starts_the_legally_calculated_two_weeks_and_the_weekend_boundary",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.the_certified_early_cancellation_is_timely_even_without_a_holiday_calendar"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-knowledge-weekend-and-local-holiday",
+            "extraordinary-service-termination-unresolved-start-of-knowledge"
+          ],
+          "premises": [
+            "Früheste rechtlich ausreichende Kenntnis gehört zur kündigenden Partei und genau den maßgebenden Tatsachen."
+          ]
+        },
+        {
+          "id": "bgb.626.2.3.give-reasons-in-writing-without-delay-on-request",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Kündigende muss dem anderen Teil auf Verlangen den Kündigungsgrund unverzüglich schriftlich mitteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReasonDemand.requiresResponse",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReasonResponse.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.demanded_reasons_are_independent_of_legal_effect",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.a_real_written_request_for_reasons_is_separate_from_validity_of_the_notice"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-reasons-request-and-prompt-reply",
+            "extraordinary-service-termination-late-reasons-separate-from-termination"
+          ],
+          "premises": [
+            "Zugang des konkreten Verlangens, einschlägige schriftliche Begründung und Unverzüglichkeit werden zeitlich zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "627",
+      "xmlDocumentId": "BJNR001950896BJNE064302377",
+      "sha256": "d83980f0519a12dc18741043aedd39e3828ce218d86e6bcac513552a2ed8eaa1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.627.1.1.ending-confidential-higher-level-service-without-important-cause",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ohne in einem dauernden Dienstverhältnis mit festen Bezügen zu stehen, Dienste höherer Art zu leisten hat, die auf Grund besonderen Vertrauens übertragen zu werden pflegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.HighTrustService.inScope",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.HighTrustService.exercised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.trust_route_and_ill_timing_have_separate_conditions",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.trust_based_exercise_is_distinct_from_an_untimely_providers_liability"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-high-trust-with-available-replacement",
+            "extraordinary-service-termination-high-trust-fixed-permanent-pay",
+            "extraordinary-service-termination-high-trust-permanent-without-fixed-pay"
+          ],
+          "premises": [
+            "Dienstverhältnis außerhalb von § 622, höhere Dienste, typischer Vertrauensbezug und das Fehlen der Kombination Dauerverhältnis mit festen Bezügen sind fallbezogen festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.627.2.1.leave-time-to-replace-services",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpflichtete darf nur in der Art kündigen, dass sich der Dienstberechtigte die Dienste anderweit beschaffen kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.scope",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.canSecure",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.trust_route_and_ill_timing_have_separate_conditions",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.trust_based_exercise_is_distinct_from_an_untimely_providers_liability"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-high-trust-with-available-replacement",
+            "extraordinary-service-termination-unjustified-ill-time-causes-loss"
+          ],
+          "premises": [
+            "Die Kündigung stammt vom Dienstverpflichteten. Die Möglichkeit gleichwertiger Beschaffung und ihr Zeitbezug sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.627.2.1.important-cause-for-ill-timed-termination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, dass ein wichtiger Grund für die unzeitige Kündigung vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.scope",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.excuses",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.trust_route_and_ill_timing_have_separate_conditions",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.trust_based_exercise_is_distinct_from_an_untimely_providers_liability"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-important-cause-for-ill-time",
+            "extraordinary-service-termination-unjustified-ill-time-causes-loss"
+          ],
+          "premises": [
+            "Der wichtige Grund trägt gerade die Kündigung zur Unzeit, also trotz ausgeschlossener Beschaffungsmöglichkeit."
+          ]
+        },
+        {
+          "id": "bgb.627.2.2.damages-for-unjustified-ill-timed-termination",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kündigt er ohne solchen Grund zur Unzeit, so hat er dem Dienstberechtigten den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.ReplacementAccess.unjustifiedIllTiming",
+            "GermanLegalLean.BGB.ExtraordinaryServiceTermination.IllTimedLoss.mustCompensate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.trust_route_and_ill_timing_have_separate_conditions",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.trust_based_exercise_is_distinct_from_an_untimely_providers_liability"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-unjustified-ill-time-causes-loss",
+            "extraordinary-service-termination-important-cause-for-ill-time"
+          ],
+          "premises": [
+            "Konkreter kausaler Schaden durch die unzeitige Kündigung des Dienstverpflichteten ohne wichtigen Grund."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "628",
+      "xmlDocumentId": "BJNR001950896BJNE064403377",
+      "sha256": "1972700dc8e146d298642cbc653b56167943eb7ea6e8f4a97c5de4ef5cd09d9b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.628.1.1.proportionate-fee-for-prior-services",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird nach dem Beginn der Dienstleistung das Dienstverhältnis auf Grund des § 626 oder des § 627 gekündigt, so kann der Verpflichtete einen seinen bisherigen Leistungen entsprechenden Teil der Vergütung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.EndingFacts.confirmed",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.PerformancePeriod.started",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.PartFee.calculatedBasis",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.PartFee.remaining"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.proportional_fee_restitution_and_termination_damage_are_separated",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.only_causal_loss_of_interest_reduces_the_precisely_attributable_fee"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-prior-performance-with-partial-loss-of-interest",
+            "extraordinary-service-termination-breach-by-other-party-causes-termination"
+          ],
+          "premises": [
+            "Das Dienstverhältnis endet nach einem der beiden gesetzlichen Kündigungswege. Die begonnene Leistung und ihr anteiliger Wert in Cent sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.628.1.2.no-fee-for-prior-services-that-lose-interest-through-termination",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so steht ihm ein Anspruch auf die Vergütung insoweit nicht zu, als seine bisherigen Leistungen infolge der Kündigung für den anderen Teil kein Interesse haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.TerminationProvocation.induced",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.InterestLoss.reduces",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.PartFee.remaining"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.proportional_fee_restitution_and_termination_damage_are_separated",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.only_causal_loss_of_interest_reduces_the_precisely_attributable_fee"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-prior-performance-with-partial-loss-of-interest",
+            "extraordinary-service-termination-breach-by-other-party-causes-termination"
+          ],
+          "premises": [
+            "Wer gekündigt hat, welches vertragswidrige Verhalten die Kündigung verursacht hat und welcher Anteil rechtlich durch den Interessenwegfall entfällt, werden gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.628.1.3.recover-prepayment-under-section-346",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist die Vergütung für eine spätere Zeit im Voraus entrichtet, so hat der Verpflichtete sie nach Maßgabe des § 346",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.AdvanceFee.restitutionBasis",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.AdvanceFee.bySection346"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.proportional_fee_restitution_and_termination_damage_are_separated",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.only_causal_loss_of_interest_reduces_the_precisely_attributable_fee"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-prior-performance-with-partial-loss-of-interest",
+            "extraordinary-service-termination-advance-and-no-provider-responsibility"
+          ],
+          "premises": [
+            "Der dem späteren Zeitraum zugeordnete Vorschuss und das Vertretenmüssen der dienstverpflichteten Partei sind belegt. Die Rückgewähr richtet sich nach dem eigens erschlossenen § 346."
+          ]
+        },
+        {
+          "id": "bgb.628.1.3.recover-prepayment-under-enrichment-without-responsibility",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "wenn die Kündigung wegen eines Umstands erfolgt, den er nicht zu vertreten hat, nach den Vorschriften über die Herausgabe einer ungerechtfertigten Bereicherung zurückzuerstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.AdvanceFee.restitutionBasis",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.AdvanceFee.byEnrichment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.proportional_fee_restitution_and_termination_damage_are_separated",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.only_causal_loss_of_interest_reduces_the_precisely_attributable_fee"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-advance-and-no-provider-responsibility",
+            "extraordinary-service-termination-prior-performance-with-partial-loss-of-interest"
+          ],
+          "premises": [
+            "Die dienstverpflichtete Partei hat gerade den zur Kündigung führenden Umstand nachweislich nicht zu vertreten. Die Bereicherungsvorschriften bestimmen den Umfang der Herausgabe gesondert."
+          ]
+        },
+        {
+          "id": "bgb.628.2.1.damage-caused-by-breach-inducing-termination",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Kündigung durch vertragswidriges Verhalten des anderen Teiles veranlasst, so ist dieser zum Ersatz des durch die Aufhebung des Dienstverhältnisses entstehenden Schadens verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.TerminationProvocation.induced",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.EndingDamage.recoverable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.proportional_fee_restitution_and_termination_damage_are_separated",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.only_causal_loss_of_interest_reduces_the_precisely_attributable_fee"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-breach-by-other-party-causes-termination",
+            "extraordinary-service-termination-prior-performance-with-partial-loss-of-interest"
+          ],
+          "premises": [
+            "Ein konkreter Vertragsverstoß des anderen Teils veranlasst die Kündigung. Der Schaden folgt aus der Aufhebung gerade dieses Dienstverhältnisses."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "629",
+      "xmlDocumentId": "BJNR001950896BJNE064502377",
+      "sha256": "9a0d64c3c74c16a9edd4e5190c163c169c2c6d94cd3cddb912d367eb1884850e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.629.1.time-for-job-search-on-request",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach der Kündigung eines dauernden Dienstverhältnisses hat der Dienstberechtigte dem Verpflichteten auf Verlangen angemessene Zeit zum Aufsuchen eines anderen Dienstverhältnisses zu gewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.SearchRequest.timeOwed",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.SearchLimit.duringService"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.request_and_long_term_service_trigger_search_and_certificate_separately",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.job_search_is_direction_neutral_and_certificates_keep_the_special_employment_regime",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.the_proven_end_of_the_same_service_excludes_the_later_job_search_request"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-reasonable-job-search-on-request",
+            "extraordinary-service-termination-job-search-time-unreasonable",
+            "extraordinary-service-termination-job-search-after-effective-end"
+          ],
+          "premises": [
+            "Wirksame Kündigung und rechtlich bestimmtes Ende des konkreten dauernden Dienstverhältnisses, Zugang des Verlangens und Zeitraum der Stellensuche werden zeitlich zugeordnet. Die Angemessenheit ist eine Fallbeurteilung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "630",
+      "xmlDocumentId": "BJNR001950896BJNE064605125",
+      "sha256": "543b7f0e832f680202c336377e1f6c9d97b4af3876284681fe2b638ba352d629",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.630.1.basic-service-certificate-with-duration",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Beendigung eines dauernden Dienstverhältnisses kann der Verpflichtete von dem anderen Teil ein schriftliches Zeugnis über das Dienstverhältnis und dessen Dauer fordern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateReview.civilScope",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateDemand.basicOwed",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateIssued.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.request_and_long_term_service_trigger_search_and_certificate_separately",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.job_search_is_direction_neutral_and_certificates_keep_the_special_employment_regime"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-qualified-electronic-certificate-with-consent",
+            "extraordinary-service-termination-employment-certificate-special-law"
+          ],
+          "premises": [
+            "Das konkrete dauernde Dienstverhältnis ist beendet. Das Verlangen und das bezeichnete Zeugnis betreffen seine Dauer und die zugehörigen Dienste."
+          ]
+        },
+        {
+          "id": "bgb.630.2.extend-certificate-to-performance-and-conduct-on-request",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Zeugnis ist auf Verlangen auf die Leistungen und die Führung im Dienst zu erstrecken.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateDemand.qualifiedOwed",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateIssued.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.request_and_long_term_service_trigger_search_and_certificate_separately",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.job_search_is_direction_neutral_and_certificates_keep_the_special_employment_regime"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-qualified-electronic-certificate-with-consent",
+            "extraordinary-service-termination-only-basic-certificate-requested"
+          ],
+          "premises": [
+            "Die dienstverpflichtete Person verlangt für dasselbe Zeugnis die Angaben zu Leistung und Führung."
+          ]
+        },
+        {
+          "id": "bgb.630.3.electronic-certificate-with-provider-consent",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Zeugnis kann mit Einwilligung des Verpflichteten in elektronischer Form erteilt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateDemand.electronicAllowed",
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateIssued.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.request_and_long_term_service_trigger_search_and_certificate_separately",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.job_search_is_direction_neutral_and_certificates_keep_the_special_employment_regime"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-qualified-electronic-certificate-with-consent",
+            "extraordinary-service-termination-no-certificate-electronic-consent"
+          ],
+          "premises": [
+            "Die einwilligende Person und die elektronisch erteilte Fassung sind derselben Zeugniserteilung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.630.4.employee-certificate-governed-by-section-109-gewo",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Wenn der Verpflichtete ein Arbeitnehmer ist, findet § 109 der Gewerbeordnung Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceTerminationConsequences.CertificateReview.employeeRegime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ExtraordinaryServiceTerminationCases.Examples.request_and_long_term_service_trigger_search_and_certificate_separately",
+            "GermanLegalLean.BGB.IndependentExtraordinaryServiceTermination.job_search_is_direction_neutral_and_certificates_keep_the_special_employment_regime"
+          ],
+          "caseIds": [
+            "extraordinary-service-termination-employment-certificate-special-law",
+            "extraordinary-service-termination-qualified-electronic-certificate-with-consent"
+          ],
+          "premises": [
+            "Die rechtliche Arbeitnehmerstellung und die Beendigung sind belegt. Zeugnisinhalt und Spezialanforderungen werden durch § 109 GewO bestimmt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Abs. 1–4. Schriftform und Formersatz für die bezeichnete Erklärung.",
+          "usedBy": [
+            "bgb.626.1.1.immediate-termination-after-balancing-important-cause",
+            "bgb.626.2.3.give-reasons-in-writing-without-delay-on-request",
+            "bgb.630.1.basic-service-certificate-with-duration"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "Elektronische Form und qualifizierte elektronische Signatur.",
+          "usedBy": [
+            "bgb.630.3.electronic-certificate-with-provider-consent",
+            "bgb.626.1.1.immediate-termination-after-balancing-important-cause"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1, 3 und 4. Zugang der konkreten Kündigung und der zugeordneten Willenserklärungen.",
+          "usedBy": [
+            "bgb.626.1.1.immediate-termination-after-balancing-important-cause",
+            "bgb.626.2.1.exercise-within-two-weeks",
+            "bgb.626.2.2.earliest-relevant-knowledge-starts-period",
+            "bgb.626.2.3.give-reasons-in-writing-without-delay-on-request",
+            "bgb.627.1.1.ending-confidential-higher-level-service-without-important-cause",
+            "bgb.629.1.time-for-job-search-on-request"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Anwendungsbereich der kalendarischen Auslegungsvorschriften.",
+          "usedBy": [
+            "bgb.626.2.1.exercise-within-two-weeks"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1. Beginn der Zweiwochenfrist mit Kenntnis als Ereignis.",
+          "usedBy": [
+            "bgb.626.2.1.exercise-within-two-weeks",
+            "bgb.626.2.2.earliest-relevant-knowledge-starts-period"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2. Ende nach Wochen bemessener Fristen.",
+          "usedBy": [
+            "bgb.626.2.1.exercise-within-two-weeks"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Verschiebung des Fristendes bei Samstag, Sonntag oder örtlichem gesetzlichen Feiertag.",
+          "usedBy": [
+            "bgb.626.2.1.exercise-within-two-weeks"
+          ]
+        },
+        {
+          "paragraph": "346",
+          "xmlDocumentId": "BJNR001950896BJNE033903377",
+          "sha256": "9b840898701b7dad44da833cc55f67b98d012d9ce5a2ef7170dde75603bf574e",
+          "pinpoint": "Abs. 1–4. § 628 Abs. 1 Satz 3 verweist auf die Rückgewährregeln.",
+          "usedBy": [
+            "bgb.628.1.3.recover-prepayment-under-section-346"
+          ]
+        },
+        {
+          "paragraph": "622",
+          "xmlDocumentId": "BJNR001950896BJNE063807360",
+          "sha256": "54a507186433fc001974df2f7849ecaeba739d36c8b28ba4e0cbf7fe9651311f",
+          "pinpoint": "Arbeitsverhältnis als Bezugspunkt des ausdrücklichen Ausschlusses in § 627 Abs. 1.",
+          "usedBy": [
+            "bgb.627.1.1.ending-confidential-higher-level-service-without-important-cause"
+          ]
+        },
+        {
+          "paragraph": "623",
+          "xmlDocumentId": "BJNR001950896BJNE063905377",
+          "sha256": "99540690c3a318e838a26ab134de0eafe159fc4c3677c333ed5cbef517a205ea",
+          "pinpoint": "Schriftform der Kündigung eines Arbeitsverhältnisses mit Ausschluss elektronischer Form.",
+          "usedBy": [
+            "bgb.626.1.1.immediate-termination-after-balancing-important-cause"
+          ]
+        },
+        {
+          "paragraph": "812",
+          "xmlDocumentId": "BJNR001950896BJNE084102377",
+          "sha256": "d322aad39b53132cc5ee0c291461c0e69ec854881042a0e10fa7abbd624f0583",
+          "pinpoint": "Abs. 1. Ausgangspunkt der in § 628 Abs. 1 Satz 3 bezeichneten Bereicherungsvorschriften.",
+          "usedBy": [
+            "bgb.628.1.3.recover-prepayment-under-enrichment-without-responsibility"
+          ]
+        },
+        {
+          "paragraph": "818",
+          "xmlDocumentId": "BJNR001950896BJNE084702377",
+          "sha256": "01deefa5d8f27f7cec546e9a7c92af7a33f17f81b06af1c61d72a12695fdfd6f",
+          "pinpoint": "Umfang des Herausgabeanspruchs als externe Bereicherungsfrage.",
+          "usedBy": [
+            "bgb.628.1.3.recover-prepayment-under-enrichment-without-responsibility"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gewo-109-gii-20261210",
+      "statute": "Gewerbeordnung",
+      "mediaType": "text/html",
+      "encoding": "iso-8859-1",
+      "path": "sources/originals/gewo-109-gii-20261210/gewo-109.html",
+      "url": "https://www.gesetze-im-internet.de/gewo/__109.html",
+      "retrievedAt": "2026-12-10T00:53:37Z",
+      "retrievalEvidence": "Archivierter unveränderter Direktabruf der staatlich bereitgestellten HTML-Einzelnorm; Gesamt-ZIP nicht erreichbar.",
+      "sha256": "d20de7867c2f6c9c2a70c7d95c7d685818e1edeff11c1f26e1965b5cbffdead5",
+      "providerStand": "Auf der abgerufenen Einzelnormseite nicht angegeben.",
+      "status": "external-premise",
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der Einzelnorm noch nicht ermittelt.",
+      "promulgationEvidence": "Nichtamtliche Konsolidierung. Für diese Anschlussquelle gesondert noch nicht erschlossen.",
+      "sections": [
+        {
+          "paragraph": "109",
+          "htmlDocumentId": "BJNR002450869BJNE024001119",
+          "pinpoint": "Abs. 1–3. Art und Dauer, qualifiziertes Zeugnis, Verständlichkeit und elektronische Erteilung.",
+          "usedBy": [
+            "bgb.630.4.employee-certificate-governed-by-section-109-gewo"
+          ],
+          "passages": [
+            {
+              "absatz": 1,
+              "excerpt": "Der Arbeitnehmer hat bei Beendigung eines Arbeitsverhältnisses Anspruch auf ein schriftliches Zeugnis."
+            },
+            {
+              "absatz": 1,
+              "excerpt": "Leistung und Verhalten im Arbeitsverhältnis (qualifiziertes Zeugnis)"
+            },
+            {
+              "absatz": 2,
+              "excerpt": "Das Zeugnis muss klar und verständlich formuliert sein."
+            },
+            {
+              "absatz": 3,
+              "excerpt": "Das Zeugnis kann mit Einwilligung des Arbeitnehmers in elektronischer Form erteilt werden."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentExtraordinaryServiceTermination"
+  ]
+}

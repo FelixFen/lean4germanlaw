@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1674 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6641 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1658 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1643 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1689 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6692 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1673 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1658 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13759 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3180 Beweisterme und 11962 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13849 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 493 | 396 |
+| 2 · Recht der Schuldverhältnisse | 889 | 506 | 383 |
 | 3 · Sachenrecht | 434 | 425 | 9 |
-| 4 · Familienrecht | 477 | 223 | 254 |
+| 4 · Familienrecht | 477 | 225 | 252 |
 | 5 · Erbrecht | 436 | 285 | 151 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -2409,6 +2409,62 @@ Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt 
 | `BETREUERROLLEN-ASSOCIATION-EMPLOYEE-CONSENT` | Der anerkannte Verein willigt in die genau zugeordnete Bestellung seines Mitarbeiters als Vereinsbetreuer ein. | Die ausgewählte Person muss die Betreuung unter den konkret als zumutbar eingeordneten Umständen übernehmen. · Die ausgewählte Person hat die Bereitschaft zur konkret bezeichneten Betreuung erklärt. · Die eigene Bereitschaft lag rechtlich vor der konkreten Bestellung vor. · Der anerkannte Verein hat für die konkrete Bestellung seines als Betreuer tätigen Mitarbeiters eingewilligt. | 1 | 0 |
 | `BETREUERROLLEN-WRONG-ORDER-FOR-ASSOCIATION-EMPLOYEE-CONSENT` | Die Einwilligung desselben Vereins betrifft eine andere Bestellung. | Die ausgewählte Person muss die Betreuung unter den konkret als zumutbar eingeordneten Umständen übernehmen. · Die ausgewählte Person hat die Bereitschaft zur konkret bezeichneten Betreuung erklärt. · Die eigene Bereitschaft lag rechtlich vor der konkreten Bestellung vor. | 2 | 0 |
 | `BETREUERROLLEN-AUTHORITY-EMPLOYEE-CONSENT` | Die zuständige Behörde willigt in die konkrete Bestellung ihres Mitarbeiters ein. | Die ausgewählte Person muss die Betreuung unter den konkret als zumutbar eingeordneten Umständen übernehmen. · Die ausgewählte Person hat die Bereitschaft zur konkret bezeichneten Betreuung erklärt. · Die eigene Bereitschaft lag rechtlich vor der konkreten Bestellung vor. · Die Betreuungsbehörde hat in die konkrete Bestellung ihres Mitarbeiters als Betreuer eingewilligt. | 1 | 0 |
+
+## Aufhebung und Änderung der Betreuung und des Einwilligungsvorbehalts nach § 1871 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-scope-change.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareScopeChange.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1871 | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 905, Art. 1 Nr. 21 (PDF-Seite 24) enthält § 1871 im geprüften Wortlaut. Art. 16 Absatz 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttreten.
+- Bei der Gesamtaufhebung müssen die geprüften Aufgaben die gesamte Betreuung erfassen. Bei mehreren Betreuern oder feineren Teilbereichen werden die Aufgabenzuordnung und ihre Reichweite als eigene Fallbefunde benötigt. Alternativen durch Vollmacht oder hinreichende Hilfe werden für den konkreten Aufgabenbereich hergeleitet.
+- Die §-1871-Absatz-2-Prüfung unterscheidet ursprünglichen und späteren Antrag sowie gerichtliche Einleitung von Amts wegen. Der Befund zum freien Willen ist auf den jetzt beantragten Umfang bezogen.
+- Die gerichtliche Verpflichtung und die entsprechende Prüfung der Voraussetzungen werden modelliert. Tatsächlicher Erlass und Wirksamwerden der einzelnen Abänderungsbeschlüsse sowie Eigenarten der Verfahrensführung und etwaige Rechtsmittel werden getrennt geprüft.
+- Der Einwilligungsvorbehalt ist eine eigene Anordnung mit abgegrenzten Erklärungskreisen. Klinische Gefahr, mögliche Alternativen und materielle rechtliche Einordnung der Erklärungskreise sind auf ihren konkreten Umfang bezogen.
+
+### Gelesene Quellen für externe Prämissen
+
+- FamFG § 287 (Absätze 1 und 2 über das Wirksamwerden der gerichtlichen Entscheidung zum Umfang und Bestand der Bestellung oder zum Vorbehalt.), § 293 (Absätze 1 bis 4 über das Verfahren zur Erweiterung der Betreuung oder des Einwilligungsvorbehalts einschließlich entsprechender Anordnungsvoraussetzungen und Anhörung.), § 294 (Absätze 1 bis 3 über das Verfahren bei Aufhebung oder Einschränkung der Betreuung oder des Einwilligungsvorbehalts.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 307–308. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `BETREUUNGSUMFANG-NO-CARE-SCOPE-REMAINS` | Die Voraussetzungen bestehen für keinen der vollständig erfassten Aufgabenbereiche fort. | Die Betreuung ist aufzuheben, weil ihre Voraussetzungen vollständig entfallen sind. · Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. | 8 | 0 |
+| `BETREUUNGSUMFANG-ONLY-ACCOUNTING-NEED-CEASED` | Für laufende Zahlungen wird die Betreuung entbehrlich. Die Gesundheitsangelegenheiten erfordern sie weiterhin. | Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. · Der Aufgabenkreis ist um den entbehrlich gewordenen Bereich einzuschränken. Andere Voraussetzungen bestehen fort. | 9 | 0 |
+| `BETREUUNGSUMFANG-OTHER-AREA-UNEXAMINED` | Zu laufenden Zahlungen ist der Wegfall belegt. Der Bedarf im anderen Bereich ist offen. | Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. | 6 | 4 |
+| `BETREUUNGSUMFANG-ENTIRE-CARE-SCOPE-UNCONFIRMED` | Die Voraussetzungen in den Akten eines Betreuers sind entfallen. Die weiteren Aufgaben der Betreuung sind noch zu prüfen. | Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. | 6 | 3 |
+| `BETREUUNGSUMFANG-WRONG-REQUIREMENT-DATE` | Die Feststellung zum Wegfall der finanziellen Voraussetzungen stammt von einem anderen Prüfzeitpunkt. | — | 9 | 2 |
+| `BETREUUNGSUMFANG-FREE-APPLICATION-TO-END-CARE` | Die auf Antrag eingerichtete Betreuung soll auf eine frei gebildete und wirksame Bitte der betreuten Person aufgehoben werden. | Die auf Antrag eingerichtete Betreuung ist auf den einschlägigen Aufhebungsantrag hin aufzuheben. | 10 | 0 |
+| `BETREUUNGSUMFANG-NECESSARY-RETENTION-ON-NONFREE-REQUEST` | Die eine Aufgabe bleibt erforderlich. Der Antrag auf vollständige Aufhebung beruht nach Feststellung nicht auf freiem Willen. | Fortbestehende Erforderlichkeit und der Befund zum freien Willen tragen die Ausnahme vom Antragsgrund. · Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. · Der Aufgabenkreis ist um den entbehrlich gewordenen Bereich einzuschränken. Andere Voraussetzungen bestehen fort. | 8 | 0 |
+| `BETREUUNGSUMFANG-FREE-WILL-ASSESSMENT-OPEN` | Der aktuelle Antrag ist wirksam eingegangen. Ob er auf einem frei gebildeten Willen beruht, steht offen. | — | 9 | 2 |
+| `BETREUUNGSUMFANG-CARE-STARTED-ON-COURTS-INITIATIVE` | Der aktuelle Antrag liegt vor. Die Betreuung wurde von Amts wegen und ohne ursprünglichen eigenen Antrag eingerichtet. | — | 11 | 0 |
+| `BETREUUNGSUMFANG-NARROWING-REQUEST-FOR-ONE-AREA` | Die betreute Person beantragt frei gebildet die Einschränkung der auf Antrag eingerichteten Betreuung um den Bereich Zahlungen. | Der Betreueraufgabenkreis ist entsprechend dem wirksamen Antrag einzuschränken. | 10 | 0 |
+| `BETREUUNGSUMFANG-NARROWING-REQUEST-RETENTION-NECESSARY` | Gerade der von der Bitte erfasste Bereich bleibt erforderlich, und der Änderungsantrag beruht erwiesenermaßen nicht auf freiem Willen. | Der rechtlich erforderliche Aufgabenbereich fällt unter die Ausnahme vom Antragsgrund. | 10 | 0 |
+| `BETREUUNGSUMFANG-INDEPENDENT-FREE-WILL-BARS-RETENTION` | Der Antrag beruht nicht auf freiem Willen. Die betreute Person lehnt den einzigen noch fachlich erforderlichen Betreuungsbereich in einer eigenständigen Entscheidung mit freiem Willen ab. | Die Betreuung ist aufzuheben, weil ihre Voraussetzungen vollständig entfallen sind. · Die auf Antrag eingerichtete Betreuung ist auf den einschlägigen Aufhebungsantrag hin aufzuheben. · Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. | 7 | 0 |
+| `BETREUUNGSUMFANG-INDEPENDENT-FREE-WILL-BARS-RETAINING-REQUESTED-AREA` | Der Änderungsantrag beruht nicht auf freiem Willen. Eine eigenständige freie Entscheidung schließt die Aufrechterhaltung gerade des betroffenen Bereichs aus. | Die Voraussetzungen für die weitere Betreuung in diesem Bereich sind entfallen. · Der Aufgabenkreis ist um den entbehrlich gewordenen Bereich einzuschränken. Andere Voraussetzungen bestehen fort. · Der Betreueraufgabenkreis ist entsprechend dem wirksamen Antrag einzuschränken. | 8 | 0 |
+| `BETREUUNGSUMFANG-NEW-INDISPENSABLE-AREA` | Ein bisher fehlender notwendiger Aufgabenbereich ist bezeichnet. Die entsprechend anzuwendenden Bestellungsvoraussetzungen sind belegt. | Die neu bezeichnete Aufgabe lässt den Bedarf nach einer Erweiterung entstehen. · Der Aufgabenkreis ist unter entsprechender Anwendung der geprüften Bestellungsvoraussetzungen zu erweitern. | 0 | 0 |
+| `BETREUUNGSUMFANG-ALREADY-ASSIGNED-AREA` | Der als Erweiterung bezeichnete Aufgabenbereich steht bereits im Bestellungsbeschluss. | — | 2 | 0 |
+| `BETREUUNGSUMFANG-RENAMING-EXISTING-SCOPE` | Ein anders formulierter Auftrag ist nach fachlicher Prüfung bereits vom bisherigen sachlichen Umfang erfasst. | — | 2 | 0 |
+| `BETREUUNGSUMFANG-EXPANSION-BARRED-BY-FREE-WILL` | Die betreute Person lehnt die bezeichnete Erweiterung mit freiem Willen ab. | — | 2 | 0 |
+| `BETREUUNGSUMFANG-EXPANSION-PROCEDURAL-GROUND-OPEN` | Der zusätzliche Bedarf ist belegt. Die Grundlage der Einleitung für die Erweiterung bleibt offen. | Die neu bezeichnete Aufgabe lässt den Bedarf nach einer Erweiterung entstehen. | 0 | 1 |
+| `BETREUUNGSUMFANG-EXPANSION-ADDITIONAL-APPOINTMENT-REVIEW-OPEN` | Die Erforderlichkeit ist festgestellt. Die weiteren entsprechend geltenden Anforderungen an die Bestellung sind noch offen. | Die neu bezeichnete Aufgabe lässt den Bedarf nach einer Erweiterung entstehen. | 0 | 1 |
+| `BETREUUNGSUMFANG-CONSENT-RESERVATION-WHOLLY-UNNECESSARY` | Die rechtlich erforderliche Gefahr besteht in keinem erfassten Erklärungskreis mehr. | Der Einwilligungsvorbehalt ist vollständig aufzuheben. | 2 | 0 |
+| `BETREUUNGSUMFANG-CONSENT-RESERVATION-PARTLY-UNNECESSARY` | Die Vermögensgefahr bei Guthabenverfügungen ist entfallen. Für die Darlehensaufnahme bleibt der Vorbehalt erforderlich. | Der bisherige Einwilligungsvorbehalt ist um diesen Erklärungskreis einzuschränken. | 2 | 0 |
+| `BETREUUNGSUMFANG-CONSENT-RISK-OPEN-IN-ONE-PART` | Der Wegfall für Guthabenverfügungen ist belegt. Der Bedarf bei Darlehensaufnahmen steht noch offen. | — | 0 | 3 |
+| `BETREUUNGSUMFANG-CONSENT-ORDER-UNPROVED-APPOINTED-ROLE` | Die Änderung wäre ihrem Inhalt nach begründet. Die im Fall behauptete wirksame Betreuerbestellung ist ausdrücklich widerlegt. | — | 3 | 0 |
+| `BETREUUNGSUMFANG-CONSENT-RESERVATION-FOR-PROVED-SUCCESSOR` | Der Vorbehalt wurde dem damaligen Betreuer bekannt gegeben und gilt in der wirksamen Nachfolgebestellung fort. Beide Erklärungskreise sind aktuell entbehrlich. | Der Einwilligungsvorbehalt ist vollständig aufzuheben. | 2 | 0 |
+| `BETREUUNGSUMFANG-CONSENT-RESERVATION-CONTINUITY-OPEN` | Der ursprüngliche Vorbehalt und die Nachfolgebestellung sind belegt. Ob der Vorbehalt dabei fortbesteht, bleibt offen. | — | 2 | 1 |
+| `BETREUUNGSUMFANG-CONSENT-NEED-FINDING-PREDATES-SUCCESSION` | Der Vorbehalt besteht in der Nachfolgebestellung fort. Der Bedarfsbefund für den fraglichen Erklärungskreis stammt aus der Zeit davor. | — | 0 | 3 |
+| `BETREUUNGSUMFANG-CONSENT-RESERVATION-EXPANSION` | Für einen bisher ausgeschlossenen Erklärungskreis wird ein zusätzlicher Vorbehalt wegen konkreter Gefahr rechtlich erforderlich. | Der Vorbehalt ist auf den beurteilten weiteren Erklärungskreis zu erstrecken. | 3 | 0 |
+| `BETREUUNGSUMFANG-CONSENT-EXPANSION-EXCLUDED-DECLARATIONS` | Der vorgeschlagene Erklärungskreis gehört nach rechtlicher Prüfung zu einer von § 1825 ausgeschlossenen Kategorie. | — | 4 | 0 |
+| `BETREUUNGSUMFANG-CONSENT-EXPANSION-OPPOSED-BY-FREE-WILL` | Der neue Erklärungskreis würde gegen den freien Willen der betreuten Person einbezogen. | — | 4 | 0 |
 
 ## Besondere Einwilligung, gerichtliche Genehmigung und Wartefrist nach § 1830 BGB
 
@@ -9330,6 +9386,57 @@ Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt 
 | `TA-SCHEINEINTRAGUNG-FLURSTUECK` | Das Grundstück ist im ersten Tauschversprechen bestimmt. Die konkrete Eintragung eines materiell nicht bestehenden Rechts ist für genau dieses Grundstück festgestellt. | Für diese konkrete Leistung im Tausch ist der bezeichnete Mangel im entsprechenden kaufrechtlichen Umfang nachgewiesen. | 0 | 0 |
 | `TA-MINDERUNGSFOLGE-OFFEN` | Der Mangel der Fräse steht fest. Berechnung, Reichweite und Voraussetzungen der Minderung bei dieser Sachgegenleistung bleiben offen. | Für diese konkrete Leistung im Tausch ist der bezeichnete Mangel im entsprechenden kaufrechtlichen Umfang nachgewiesen. | 0 | 1 |
 
+## Außerordentliche Kündigung, Teilvergütung, Stellensuche und Zeugnis (§§ 626–630 BGB)
+
+[Quellenzuordnung](../sources/packages/extraordinary-service-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ExtraordinaryServiceTerminationCases.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 626 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 627 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 628 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 629 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 630 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell untersucht ein konkretes Dienstverhältnis und einen bestimmten Kündigungsvorgang. Eigenständige Schutzvorschriften wie KSchG und SGB IX werden als beurteilte Schnittstellen geführt.
+- Die rechtliche Relevanz der Kenntnis, der maßgebliche Vergleichszeitraum und die Unzumutbarkeit nach Abwägung bedürfen eines fall- und beteiligtenbezogenen Befunds. Die unverschobene Zweiwochenfrist wird kalendarisch berechnet. Die taggenaue Verschiebung nach § 193 erfordert den belegten Feiertagsort und den örtlichen Befund.
+- Dienste höherer Art, besonderes Vertrauen und Zumutbarkeit der Ersatzbeschaffung sind dokumentierte Beurteilungspunkte. Die Folgen der Unzeit beziehen sich auf die Kündigung des Dienstverpflichteten.
+- Anteilige Vergütung und zurechenbarer Interessenverlust werden in vollständig zugeordneten Centbeträgen ausgewertet. Die Rückabwicklung nach §§ 346 oder 812 ff. und die Schadenshöhe werden für den einzelnen Anspruch gesondert beurteilt.
+- § 629 bewertet ein bestimmtes Verlangen und den zugeordneten Zeitraum bis zum maßgeblichen Ende des Dienstverhältnisses. Eine andere als die hier konkret modellierte außerordentliche Kündigung benötigt einen zugeordneten Rechtsbefund. Weitere Rechtsfolgen der Freistellung bleiben an den einschlägigen Vertrag oder weitere Normen gebunden.
+- § 630 führt das Arbeitszeugnis in den Anwendungsbereich von § 109 GewO. Das Paket wertet die Einzelnorm der GewO als Anschlussquelle aus. Deren sämtliche Ansprüche und Rechtsfolgen bilden keinen eigenen ausführbaren Regelbestand.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126 (Abs. 1–4. Schriftform und Formersatz für die bezeichnete Erklärung.), § 126a (Elektronische Form und qualifizierte elektronische Signatur.), § 130 (Abs. 1, 3 und 4. Zugang der konkreten Kündigung und der zugeordneten Willenserklärungen.), § 186 (Anwendungsbereich der kalendarischen Auslegungsvorschriften.), § 187 (Abs. 1. Beginn der Zweiwochenfrist mit Kenntnis als Ereignis.), § 188 (Abs. 2. Ende nach Wochen bemessener Fristen.), § 193 (Verschiebung des Fristendes bei Samstag, Sonntag oder örtlichem gesetzlichen Feiertag.), § 346 (Abs. 1–4. § 628 Abs. 1 Satz 3 verweist auf die Rückgewährregeln.), § 622 (Arbeitsverhältnis als Bezugspunkt des ausdrücklichen Ausschlusses in § 627 Abs. 1.), § 623 (Schriftform der Kündigung eines Arbeitsverhältnisses mit Ausschluss elektronischer Form.), § 812 (Abs. 1. Ausgangspunkt der in § 628 Abs. 1 Satz 3 bezeichneten Bereicherungsvorschriften.), § 818 (Umfang des Herausgabeanspruchs als externe Bereicherungsfrage.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Gewerbeordnung § 109 (Abs. 1–3. Art und Dauer, qualifiziertes Zeugnis, Verständlichkeit und elektronische Erteilung.). [Archiv](../sources/originals/gewo-109-gii-20261210/gewo-109.html) · [Gesetze im Internet](https://www.gesetze-im-internet.de/gewo/__109.html)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `extraordinary-service-termination-knowledge-weekend-and-local-holiday` | Kenntnis am 1. April. Die zwei Wochen enden am Samstag, der Montag ist nach der für den Erklärungsort geführten Akte Feiertag. Der Zugang am Dienstagabend ist rechtzeitig. | Die zugeordneten Tatsachen und die fallbezogene Interessenabwägung tragen einen wichtigen Grund. · Die Kündigung ist innerhalb der rechtlich ermittelten Zweiwochenfrist zugegangen. · Die früheste rechtlich erhebliche Kenntnis von den maßgebenden Tatsachen ist bestimmt. · Die geprüfte außerordentliche Kündigung ist nach den benannten Voraussetzungen wirksam. | 0 | 0 |
+| `extraordinary-service-termination-one-day-after-calendar-limit` | Der Zugang liegt nach Ablauf des auf den Dienstag verschobenen Fristendes. | Die zugeordneten Tatsachen und die fallbezogene Interessenabwägung tragen einen wichtigen Grund. · Die früheste rechtlich erhebliche Kenntnis von den maßgebenden Tatsachen ist bestimmt. | 2 | 0 |
+| `extraordinary-service-termination-unresolved-start-of-knowledge` | Unklar bleibt, wann der Kündigungsberechtigte erstmals über hinreichende Kenntnis verfügte. | Die zugeordneten Tatsachen und die fallbezogene Interessenabwägung tragen einen wichtigen Grund. | 0 | 3 |
+| `extraordinary-service-termination-access-before-unshifted-deadline` | Der Zugang liegt sicher vor dem unverschobenen Fristende. Der örtliche Feiertagskalender bleibt offen. | Die zugeordneten Tatsachen und die fallbezogene Interessenabwägung tragen einen wichtigen Grund. · Die Kündigung ist innerhalb der rechtlich ermittelten Zweiwochenfrist zugegangen. · Die früheste rechtlich erhebliche Kenntnis von den maßgebenden Tatsachen ist bestimmt. · Die geprüfte außerordentliche Kündigung ist nach den benannten Voraussetzungen wirksam. | 0 | 0 |
+| `extraordinary-service-termination-continuation-still-reasonable` | Die maßgebenden Tatsachen sind belegt, die Fortsetzung ist aber nach Abwägung zumutbar. | Die Kündigung ist innerhalb der rechtlich ermittelten Zweiwochenfrist zugegangen. · Die früheste rechtlich erhebliche Kenntnis von den maßgebenden Tatsachen ist bestimmt. | 2 | 0 |
+| `extraordinary-service-termination-reasons-request-and-prompt-reply` | Der andere Vertragsteil verlangt die Gründe. Die kündigende Partei antwortet mit zugeordneter schriftlicher Mitteilung. | Der bezeichnete Kündigungsgrund ist auf das Verlangen unverzüglich schriftlich mitzuteilen. · Die verlangte Begründung ist nach dem zugeordneten Inhalt, Zugang und Formbefund rechtzeitig mitgeteilt. | 0 | 0 |
+| `extraordinary-service-termination-late-reasons-separate-from-termination` | Die schriftliche Antwort auf das wirksame Verlangen ist verspätet. Die Kündigungsprüfung bleibt eigenständig. | Die zugeordneten Tatsachen und die fallbezogene Interessenabwägung tragen einen wichtigen Grund. · Die Kündigung ist innerhalb der rechtlich ermittelten Zweiwochenfrist zugegangen. · Die früheste rechtlich erhebliche Kenntnis von den maßgebenden Tatsachen ist bestimmt. · Die geprüfte außerordentliche Kündigung ist nach den benannten Voraussetzungen wirksam. · Der bezeichnete Kündigungsgrund ist auf das Verlangen unverzüglich schriftlich mitzuteilen. | 1 | 0 |
+| `extraordinary-service-termination-high-trust-with-available-replacement` | Die anspruchsvollen Vertrauensdienste können rechtzeitig anderweitig beschafft werden. | Das besonders vertrauensgeprägte Dienstverhältnis erfüllt die geprüften Voraussetzungen der Kündigung nach § 627. · Zeit und Umstände lassen die anderweitige Beschaffung gerade der benötigten Dienste zu. | 2 | 0 |
+| `extraordinary-service-termination-high-trust-fixed-permanent-pay` | Die rechtliche Einordnung als dauerndes Dienstverhältnis mit festen Bezügen ist belegt. | — | 4 | 0 |
+| `extraordinary-service-termination-high-trust-permanent-without-fixed-pay` | Der Vertrauensdienst ist von Dauer. Feste Bezüge sind für das konkrete Verhältnis verneint. | Das besonders vertrauensgeprägte Dienstverhältnis erfüllt die geprüften Voraussetzungen der Kündigung nach § 627. · Die unzeitige Kündigung ohne wichtigen Grund verursacht diesen zu ersetzenden Schaden. | 2 | 0 |
+| `extraordinary-service-termination-unjustified-ill-time-causes-loss` | Anderweitige Beschaffung ist unmöglich und ein wichtiger Grund für die Kündigung zur Unzeit fehlt. Ein Schaden entsteht. | Das besonders vertrauensgeprägte Dienstverhältnis erfüllt die geprüften Voraussetzungen der Kündigung nach § 627. · Die unzeitige Kündigung ohne wichtigen Grund verursacht diesen zu ersetzenden Schaden. | 2 | 0 |
+| `extraordinary-service-termination-important-cause-for-ill-time` | Anderweitige Beschaffung ist unmöglich. Ein wichtiger Grund rechtfertigt gerade die Kündigung zur Unzeit. | Das besonders vertrauensgeprägte Dienstverhältnis erfüllt die geprüften Voraussetzungen der Kündigung nach § 627. · Bei fehlender Beschaffungsmöglichkeit rechtfertigt ein wichtiger Grund gerade diese Kündigung zur Unzeit. | 2 | 0 |
+| `extraordinary-service-termination-prior-performance-with-partial-loss-of-interest` | Ein Wert von 550 Euro gehört zu den früheren Leistungen. Nach der Kündigung fällt ihr rechtliches Interesse im Umfang von 140 Euro weg. | Der Umfang der tatsächlich schon erbrachten Dienste bestimmt den Ausgangsbetrag. · Der ermittelte Vergütungsanspruch entfällt im Umfang des durch diese Kündigung verursachten Interessenwegfalls. · Die verbleibende Vergütung beträgt 41000 Cent. · Der für die spätere Dienstzeit zugeordnete Vorschuss ist nach Maßgabe des § 346 zurückzugewähren. | 2 | 0 |
+| `extraordinary-service-termination-breach-by-other-party-causes-termination` | Die andere Partei verursacht durch einen konkret belegten Vertragsverstoß die Kündigung und den damit verbundenen Schaden. | Der Umfang der tatsächlich schon erbrachten Dienste bestimmt den Ausgangsbetrag. · Die verbleibende Vergütung beträgt 55000 Cent. · Der für die spätere Dienstzeit zugeordnete Vorschuss ist nach Maßgabe des § 346 zurückzugewähren. · Der für die Kündigung veranlassende Vertragsteil schuldet Ersatz des konkreten Aufhebungsschadens. | 2 | 0 |
+| `extraordinary-service-termination-advance-and-no-provider-responsibility` | Für den Kündigungsgrund fehlt ein Vertretenmüssen der dienstverpflichteten Person ausdrücklich. | Der Umfang der tatsächlich schon erbrachten Dienste bestimmt den Ausgangsbetrag. · Der ermittelte Vergütungsanspruch entfällt im Umfang des durch diese Kündigung verursachten Interessenwegfalls. · Die verbleibende Vergütung beträgt 41000 Cent. · Für die Rückgewähr des Vorschusses gelten die Vorschriften zur ungerechtfertigten Bereicherung. | 2 | 0 |
+| `extraordinary-service-termination-reasonable-job-search-on-request` | Nach Kündigung wird innerhalb der noch ausstehenden Dienstzeit angemessene Zeit für die Stellensuche verlangt. | Die zeitlich zugeordnete angemessene Zeit für die Suche nach anderen Diensten ist zu gewähren. | 0 | 0 |
+| `extraordinary-service-termination-job-search-time-unreasonable` | Die konkret verlangte Dauer ist nach dem fallbezogenen Befund unangemessen. | — | 1 | 0 |
+| `extraordinary-service-termination-job-search-after-effective-end` | Die Dienstzeit ist durch die sofortige Beendigung schon abgelaufen. Das Verlangen betrifft einen späteren Zeitraum. | — | 1 | 0 |
+| `extraordinary-service-termination-qualified-electronic-certificate-with-consent` | Ein Dauerdienst endet. Leistung und Führung sind verlangt, elektronische Erteilung ist ausdrücklich erlaubt. | Die dienstverpflichtete Person kann ein Zeugnis über das Dienstverhältnis und dessen Dauer verlangen. · Das Zeugnis ist nach dem belegten Verlangen auf Leistung und Führung zu erstrecken. · Die elektronische Erteilung ist bei der zugeordneten Einwilligung zulässig. · Erteilung, Inhalt und die maßgebliche Form des konkreten Zeugnisses sind belegt. | 1 | 0 |
+| `extraordinary-service-termination-no-certificate-electronic-consent` | Die Zustimmung zur elektronischen Erteilung ist ausdrücklich verneint. | Die dienstverpflichtete Person kann ein Zeugnis über das Dienstverhältnis und dessen Dauer verlangen. · Das Zeugnis ist nach dem belegten Verlangen auf Leistung und Führung zu erstrecken. | 3 | 0 |
+| `extraordinary-service-termination-only-basic-certificate-requested` | Die dienstverpflichtete Person verlangt ein einfaches Zeugnis. Leistung und Führung wurden nicht ausdrücklich verlangt. | Die dienstverpflichtete Person kann ein Zeugnis über das Dienstverhältnis und dessen Dauer verlangen. · Die elektronische Erteilung ist bei der zugeordneten Einwilligung zulässig. · Erteilung, Inhalt und die maßgebliche Form des konkreten Zeugnisses sind belegt. | 2 | 0 |
+| `extraordinary-service-termination-employment-certificate-special-law` | Ein beendetes Arbeitsverhältnis unterliegt der besonderen Zeugnisvorschrift der Gewerbeordnung. | Beim beendeten Arbeitsverhältnis gilt § 109 der Gewerbeordnung. | 4 | 0 |
+
 ## § 507 BGB: Form, Pflichtangaben und Übergabe beim Teilzahlungsgeschäft
 
 [Quellenzuordnung](../sources/packages/financing-instalment-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FinancingInstalmentForm.lean)
@@ -13518,6 +13625,43 @@ Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt 
 | `LD-MIETE-KENNTNIS-UND-ANZEIGE-GEPRUEFT` | Der gesetzliche Befreiungstatbestand aus § 536 trägt bei überprüfter Kenntnis und Anzeige. | Der geprüfte Fall trägt Mietbefreiung bei vollständigem Gebrauchsausfall nach Prüfung der hier bezeichneten Kenntnis- und Anzeigesperren. | 1 | 0 |
 | `LD-MIETE-WEGEN-ABHILFESPERRE-GESPERRT` | Der auf dieselbe Tauglichkeitseinbuße bezogene Mietbefreiungstatbestand unterliegt der Unterlassungssperre wegen vereitelter Abhilfe. | — | 2 | 0 |
 
+## Belastung, Übernahme und Weiterveräußerung vermieteten Wohnraums (§§ 567–567b BGB)
+
+[Quellenzuordnung](../sources/packages/lease-encumbrances.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseEncumbrances.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 567 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 567a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 567b | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die wirksame dingliche Belastung, die Ausübung des konkret zugeordneten Rechts, die Gebrauchswirkung und der Umfang der Beeinträchtigung werden als fallbezogene Rechtsbefunde geprüft.
+- Die Veräußerung oder Belastung vor der Überlassung erfordert die zugeordnete Übernahme der Erfüllungspflichten gegenüber dem Vermieter. Die Rechtswirkungen der jeweils bezeichneten Anschlussnormen werden entsprechend eröffnet.
+- Weiterveräußerung und Belastung werden beim nachgewiesenen Fortbestand des konkreten Wohnraummietvertrags geprüft. Der Fall kann mit einem unmittelbaren Eintritt nach § 566 Abs. 1 oder mit den zugeordneten Übernahmebefunden nach § 567a beginnen. Bestehende Eigentumszeit und weiterer Eigentumsübergang müssen zeitlich übereinstimmen. Nichterfüllung und Befreiung werden am einschlägigen Pflichtumfang und an der dafür maßgeblichen Mitteilung und Kündigung gesondert geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 566 (Abs. 1 und Abs. 2 werden als unterschiedliche Anschlussnormen für Eintritt und Haftung zugeordnet.), § 566a (Mietsicherheit in den Fällen entsprechender Anwendung.), § 566b (Vorausverfügung über Miete in den Fällen entsprechender Anwendung.), § 566c (Rechtsgeschäfte über die Mietforderung in den Fällen entsprechender Anwendung.), § 566d (Aufrechnung in den Fällen entsprechender Anwendung.), § 566e (Mitteilung über Eigentumsübergang in den Fällen entsprechender Anwendung.), § 873 (Dingliche Einigung und Eintragung bei rechtsgeschäftlicher Belastung von Grundstücken.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 63, PDF-S. 63. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LEC-567-GEBRAUCH-ENTZOGEN` | Der Vermieter belastet die Wohnung nach Überlassung mit einem Recht Darias. Seine Ausübung entzieht dem Mieter den vertragsgemäßen Gebrauch. | Wegen des Entzugs des vertragsgemäßen Gebrauchs durch Ausübung des zugeordneten Rechts gelten die §§ 566 bis 566e BGB entsprechend. | 1 | 0 |
+| `LEC-567-GEBRAUCH-BESCHRAENKT` | Die Ausübung des Rechts beschränkt den vertragsgemäßen Gebrauch des Kellerraums. | Daria Dao ist dem Mieter gegenüber verpflichtet, die Rechtsausübung im Umfang der Beeinträchtigung zu unterlassen: Benutzung des mitvermieteten Kellerraums. | 1 | 0 |
+| `LEC-567-RECHT-BLOSS-BESTELLT` | Das Recht ist bestellt. Die bezeichnete Ausübung ist widerlegt. | — | 2 | 0 |
+| `LEC-567A-VERAEUSSERUNG-VOR-UEBERLASSUNG` | Das Eigentum geht vor Überlassung der Wohnung über. Der Erwerber übernimmt gegenüber der Vermieterin die Erfüllung der Mietpflichten. | Für die Veräußerung vor der Überlassung mit übernommener Pflichterfüllung gilt dieselbe Eintrittsfolge wie nach § 566 Abs. 1 BGB. | 0 | 0 |
+| `LEC-567A-PFLICHTEN-NICHT-UEBERNOMMEN` | Der Erwerb liegt vor Überlassung. Die behauptete Abrede zur Erfüllungsübernahme ist widerlegt. | — | 1 | 0 |
+| `LEC-567A-FRUEHE-BELASTUNG-MIT-PFLICHTUEBERNAHME` | Der Vermieter belastet den Wohnraum vor Überlassung. Der Rechtsinhaber übernimmt die bezeichneten Pflichten und beschränkt später die vertragliche Nutzung durch Ausübung des Rechts. | Bei der festgestellten Beschränkung nach der Belastung und Pflichtübernahme gilt die Unterlassungspflicht des § 567 Satz 2 BGB. | 1 | 0 |
+| `LEC-567B-WEITERE-VERAEUSSERUNG-UND-ERSATZ` | Die erste Erwerberin veräußert dieselbe Wohnung. Der weitere Erwerber erfüllt eine während seiner Eigentumszeit entstandene Pflicht nicht und schuldet Ersatz. | Für die weitere Verfügung gelten § 566 Abs. 1 und §§ 566a bis 567a BGB entsprechend. · Die Nichterfüllung des weiteren Erwerbers eröffnet die Haftung des ursprünglichen Vermieters nach § 566 Abs. 2 BGB. · Der ursprüngliche Vermieter haftet für den Schaden aus der Nichterfüllung des weiteren Erwerbers. | 0 | 0 |
+| `LEC-567B-WEITERE-BELASTUNG` | Die erste Erwerberin belastet den vermieteten Wohnraum während ihrer Eigentumszeit erneut. | Für die weitere Verfügung gelten § 566 Abs. 1 und §§ 566a bis 567a BGB entsprechend. | 0 | 0 |
+| `LEC-567B-WEITERVERAEUSSERUNG-VOR-UEBERLASSUNG` | Beide Eigentumsübertragungen liegen vor Überlassung. Die beiden Erwerber übernehmen gegenüber dem jeweiligen Vermieter die Erfüllung der Mietpflichten. | Für die weitere Verfügung gelten § 566 Abs. 1 und §§ 566a bis 567a BGB entsprechend. | 0 | 0 |
+| `LEC-567B-PFLICHT-ERFUELLT` | Der weitere Erwerber erfüllt die konkrete mietvertragliche Pflicht. | Für die weitere Verfügung gelten § 566 Abs. 1 und §§ 566a bis 567a BGB entsprechend. | 2 | 0 |
+
 ## Unterlassung bei vertragswidrigem Mietgebrauch und Mietdauer
 
 [Quellenzuordnung](../sources/packages/lease-enforcement-and-duration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseEnforcementAndDuration.lean)
@@ -14023,6 +14167,44 @@ Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt 
 | `LS-KLAUSEL-OHNE-NACHTEIL` | Die für genau dieses Mietverhältnis festgestellte Klausel ist ausdrücklich als nicht zum Nachteil des Mieters von § 553 abweichend eingeordnet. | — | 1 | 0 |
 | `LS-KLAUSEL-AUS-ANDEREM-VERTRAG` | Das einzige vorgelegte Klauseldokument gehört zu einem anderen Vertrag. Die Wirksamkeit einer möglichen Klausel dieses Vertrags bleibt offen. | — | 0 | 1 |
 
+## Mietforderungen beim Eigentumswechsel (§§ 566b–566d BGB)
+
+[Quellenzuordnung](../sources/packages/lease-rent-after-transfer.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRentAfterTransfer.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 566b | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 566c | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 566d | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der betroffene Teil der Mietforderung muss der Berechtigung des Erwerbers und dem gesetzlich maßgeblichen Kalendermonat zugeordnet sein. § 566b verwendet den Eigentumsübergang und § 566c die tatsächliche Kenntnis des Mieters.
+- Die Kenntnis des Erwerbers von einer Verfügung wird zum Eigentumsübergang geprüft. Die Kenntnis des Mieters vom Eigentumsübergang wird bei Vornahme des Mietgeschäfts und für die Anknüpfungszeiten der Aufrechnung geprüft. Bei einer gemeinsamen Zeitmarke ohne festgelegte Reihenfolge bleibt der zeitbezogene Kenntnisbefund offen.
+- § 566d bewertet die mögliche Aufrechnung. Der rechtlich maßgebliche Zeitpunkt der Vergleichszahlung und die übrigen Aufrechnungsvoraussetzungen sind nachgewiesene Facheingaben. Die wirksame Aufrechnungserklärung und eine daraus folgende Erlöschenswirkung werden eigenständig geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 387 (Die übrigen Voraussetzungen der Aufrechnung sind für das konkrete Forderungspaar nachzuweisen. Maßgebliche Sonderregel zur Beziehung der Beteiligten ist § 566d.), § 388 (Aufrechnungserklärung als eigenständige Voraussetzung einer tatsächlich bereits ausgeübten Aufrechnung.), § 565 (Abs. 2 ordnet die entsprechende Anwendung der drei Vorschriften für die gewerbliche Weitervermietung an.), § 566 (Für die unmittelbare Anwendung ist der Eigentumsübergang an den als Vermieter eingetretenen Erwerber belegt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 63, PDF-S. 63. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LRT-566B-LAUFENDER-MONAT` | Die vorherige Mietabtretung betrifft April. Das Eigentum geht am 16. April über. | Die Verfügung des bisherigen Vermieters ist für den laufenden Monat des Eigentumsübergangs wirksam. | 1 | 0 |
+| `LRT-566B-FOLGEMONAT-NACH-FUENFZEHNTEM` | Die vorherige Verfügung betrifft Mai. Das Eigentum geht am 16. April über. | Nach dem Eigentumsübergang ab dem 16. ist die Verfügung auch für den folgenden Monat wirksam. | 1 | 0 |
+| `LRT-566B-KEIN-FOLGEMONAT-AM-FUENFZEHNTEN` | Die vorherige Verfügung betrifft Mai. Das Eigentum geht am 15. April über. | — | 2 | 0 |
+| `LRT-566B-KENNTNIS-BEI-UEBERGANG` | Die Erwerberin kennt bei Eigentumsübergang am 16. April die Vorausverfügung über die Juni-Miete. | Der Erwerber muss die ihm beim Übergang bekannte Verfügung für den angegebenen späteren Mietmonat gegen sich gelten lassen. | 2 | 0 |
+| `LRT-566B-SPAETERER-KENNTNISBEFUND` | Die Kenntnis am Tag nach dem Übergang ist belegt. Die Kenntnis beim Übergang selbst bleibt offen. | — | 2 | 1 |
+| `LRT-566C-MIETE-FUER-KENNTNISMONAT` | Der Mieter entrichtet die April-Miete vor dem Eigentumsübergang und erfährt im April vom vollzogenen Übergang. | Das Geschäft über diese Miete ist dem Erwerber im gesetzlich maßgeblichen Monatsrahmen gegenüber wirksam. | 2 | 0 |
+| `LRT-566C-FOLGEMONAT-BEI-SPAETER-KENNTNIS` | Der Mieter entrichtet die Miete für Mai im Voraus. Am 18. April erfährt er vom Übergang. | Erste Kenntnis nach dem 15. lässt das Rechtsgeschäft auch für den nächsten Mietmonat wirken. | 2 | 0 |
+| `LRT-566C-ZAHLUNG-NACH-KENNTNIS` | Der Mieter zahlt trotz bereits erlangter Kenntnis am 20. April weiterhin an den alten Vermieter. | Das nach dem Eigentumsübergang in Kenntnis dieses Übergangs vorgenommene Rechtsgeschäft ist dem Erwerber gegenüber unwirksam. | 2 | 0 |
+| `LRT-566D-AUFRECHNUNG-MOEGLICH` | Die Gegenforderung wurde vor Kenntnis erworben und rechtzeitig fällig. Eine Zahlung an den bisherigen Vermieter wäre im geprüften Umfang wirksam. | Der Mieter kann mit der bezeichneten Gegenforderung gegen diese Mietforderung des Erwerbers aufrechnen. | 2 | 0 |
+| `LRT-566D-GEGENFORDERUNG-NACH-KENNTNIS-ERWORBEN` | Der Mieter hat die Gegenforderung nach Kenntnis vom Eigentumsübergang erworben. | Der Erwerb der Gegenforderung nach tatsächlicher Kenntnis vom Eigentumsübergang schließt die Aufrechnung aus. | 2 | 0 |
+| `LRT-566D-GEGENFORDERUNG-NACH-KENNTNIS-UND-MIETE-FAELLIG` | Die frühere Gegenforderung wird erst nach Kenntnis und nach der betreffenden Miete fällig. | Die Fälligkeit der Gegenforderung nach Kenntnis und nach Fälligkeit der Miete schließt die Aufrechnung aus. | 2 | 0 |
+
 ## Fälligkeit, Aufrechnung und Zurückbehaltung der Miete § 556b BGB
 
 [Quellenzuordnung](../sources/packages/lease-rent-payment-and-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRentPaymentAndRemedies.lean)
@@ -14110,6 +14292,38 @@ Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt 
 | `LS-VORAUSZAHLUNG-FREMDER-MIETZEITRAUM` | Der bezeichnete Mietabschnitt beginnt noch vor Beendigung. Der Beleg grenzt bislang keinen rechtlich relevanten späteren Anteil aus. | — | 5 | 0 |
 | `LS-VORAUSZAHLUNG-NACHTEILIGE-WOHNRAUMKLAUSEL` | Ein vertraglicher Ausschluss der Rückerstattung zum Nachteil des Mieters ist bei der konkret zugeordneten Wohnraummiete vereinbart. | Die konkret geprüfte nachteilige Abweichung vom Recht auf Rückerstattung ist im Wohnraummietverhältnis unwirksam. | 0 | 0 |
 | `LS-VORAUSZAHLUNG-GEWERBLICHE-KLAUSEL` | Dieselbe geprüfte Klausel ist hier in einem Gewerberaummietvertrag vereinbart. Ihre Wirksamkeit nach weiteren Vorschriften bleibt eine eigene Frage. | — | 1 | 0 |
+
+## Mietsicherheit und Mitteilung beim Vermieterwechsel (§§ 566a, 566e BGB)
+
+[Quellenzuordnung](../sources/packages/lease-security-and-transfer-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseSecurityAndTransferNotice.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 566a | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 566e | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Vertragsbezug und die konkrete Leistung der Sicherheit sind festgestellt. Der Eigentumswechsel nach § 566 wird aus dem unveränderten Vertragsbezug und der dinglichen Prüfung übernommen.
+- Der Rückgewähranspruch wird beim belegten Mietende dem Grunde und Umfang nach geprüft. Die Unmöglichkeit der Rückerlangung vom Erwerber ist ein gesonderter Rechtsbefund.
+- Die Wirkung der Mitteilung wird für die Mietforderung geprüft. Die rechtlich einschlägige Zustimmung der benannten Person und der Zugang der zugeordneten Rücknahme müssen feststehen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 542 (Rechtliche Beendigung des konkreten Mietverhältnisses als Voraussetzung der Rückgewährprüfung.), § 551 (Mietsicherheit und ihr Bezug zu Pflichten aus dem konkreten Mietverhältnis.), § 565 (Abs. 2 ordnet die entsprechende Anwendung für die gewerbliche Weitervermietung an.), § 566 (Eigentumsübergang in der Vermieterstellung. Die titulierte Eigentumsübertragung und die Mitteilung zum Mietzins werden getrennt beurteilt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 63, PDF-S. 63. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LST-566A-GELEISTETE-SICHERHEIT` | Der Mieter hat die Mietsicherheit an den bisherigen Vermieter geleistet. Der Käufer ist dinglich in die Vermieterstellung eingetreten. | Uwe Seidel tritt in die durch die geleistete Mietsicherheit begründeten Rechte und Pflichten ein. | 0 | 0 |
+| `LST-566A-RUECKGEWAEHR-VOM-ERWERBER-NICHT-ERLANGBAR` | Die Wohnraummiete ist endgültig beendet. Die rechtlich geschuldete Rückgewähr kann der Mieter vom Erwerber nicht erlangen. | Uwe Seidel tritt in die durch die geleistete Mietsicherheit begründeten Rechte und Pflichten ein. · Jan Blum bleibt dem Mieter zur Rückgewähr der bezeichneten Sicherheit verpflichtet. | 0 | 0 |
+| `LST-566A-RUECKGEWAEHR-ERLANGBAR` | Die Wohnraummiete ist beendet und der Mieter kann die betreffende Sicherheit vom Erwerber erlangen. | Uwe Seidel tritt in die durch die geleistete Mietsicherheit begründeten Rechte und Pflichten ein. | 1 | 0 |
+| `LST-566E-MITGETEILTER-WECHSEL-AUSGEBLIEBEN` | Der Vermieter teilt den benannten Wechsel der Mieterin rechtlich wirksam mit. Eine tatsächliche Eigentumsübertragung ist ausgeblieben. | Jan Blum muss Kaya Pohl gegenüber für die Mietforderung die mitgeteilte Übertragung auf Uwe Seidel gegen sich gelten lassen. · Die Mitteilung bleibt dem Mieter gegenüber in Ansehung der Mietforderung bindend. | 0 | 0 |
+| `LST-566E-KEINE-ZUSTIMMUNG` | Der frühere Vermieter erklärt die Rücknahme ohne die erforderliche Zustimmung der in der Mitteilung benannten Person. | Jan Blum muss Kaya Pohl gegenüber für die Mietforderung die mitgeteilte Übertragung auf Uwe Seidel gegen sich gelten lassen. · Die Mitteilung bleibt dem Mieter gegenüber in Ansehung der Mietforderung bindend. | 1 | 0 |
+| `LST-566E-ZUSTIMMUNG-ZUR-RUECKNAHME` | Die in der Mitteilung benannte Person hat der konkreten Rücknahme zugestimmt. | Jan Blum muss Kaya Pohl gegenüber für die Mietforderung die mitgeteilte Übertragung auf Uwe Seidel gegen sich gelten lassen. · Die Mitteilung ist mit rechtlich einschlägiger Zustimmung der ursprünglich als Erwerber bezeichneten Person zurückgenommen. | 1 | 0 |
 
 ## Begrenzung, Teilzahlungen und Anlage der Mietsicherheit nach § 551 BGB
 
@@ -14734,6 +14948,39 @@ Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt 
 | `BAU-555B-FREMDUMSTAND` | Die bauliche Veränderung beruht auf einer nicht zu vertretenden Auflage. Eine gleichzeitige Erhaltungsbeurteilung schließt Erhaltung aus. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Modernisierung beruht auf einem vom Vermieter nicht zu vertretenden Umstand. Erhaltung ist ausgeschlossen. | 8 | 0 |
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
+
+## Ehefähigkeitszeugnis und Befreiung (§ 1309 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-eligibility-certificates.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageEligibilityCertificates.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1309 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Zeugnisprüfung bezieht sich auf einen bezeichneten Beteiligten und den beabsichtigten Eheschließungstag. Die Zuordnung einer Urkunde zur EU-Verordnung oder zu einem Staatsvertrag ist eine rechtlich geprüfte Eingabe.
+- Die Sechsmonatsgrenzen betreffen die Geltung der Urkunde oder Befreiung. Besondere Fälle und wirksam erteilte Befreiungen werden der konkreten Eheschließung zugeordnet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 186 (Gesetzliche Zeitbestimmungen.), § 187 (Absatz 1. Beginn nach dem auslösenden Ereignis.), § 188 (Absätze 2 und 3. Monatsdauer und fehlender Kalendertag.), § 1305 (Absatz 2 Satz 2. Gesetzliche Zeugnisbefreiung für die bezeichnete erneute Eheschließung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 13 Abs. 1 und 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MEC-ORDINARY-FOREIGN-AUTHORITY` | Das Zeugnis der zuständigen Behörde des Heimatstaates ist rechtzeitig beigebracht. | Für diese Eheschließung gilt das grundsätzliche Erfordernis eines Ehefähigkeitszeugnisses. · Das Dokument gehört für diese Eheschließung zu den gesetzlichen Ehefähigkeitszeugnissen. · Ein einschlägiges, am Eheschließungstag gültiges Ehefähigkeitszeugnis ist beigebracht. | 1 | 0 |
+| `MEC-EUROPEAN-EQUIVALENT` | Die beigebrachte Urkunde der zuständigen Stelle erfüllt die Merkmale der in Satz 2 bezeichneten EU-Verordnung. | Für diese Eheschließung gilt das grundsätzliche Erfordernis eines Ehefähigkeitszeugnisses. · Das Dokument gehört für diese Eheschließung zu den gesetzlichen Ehefähigkeitszeugnissen. · Ein einschlägiges, am Eheschließungstag gültiges Ehefähigkeitszeugnis ist beigebracht. | 1 | 0 |
+| `MEC-TREATY-EQUIVALENT` | Eine nach dem maßgeblichen Staatsvertrag zuständige Stelle hat die Bescheinigung ausgestellt. | Für diese Eheschließung gilt das grundsätzliche Erfordernis eines Ehefähigkeitszeugnisses. · Das Dokument gehört für diese Eheschließung zu den gesetzlichen Ehefähigkeitszeugnissen. · Ein einschlägiges, am Eheschließungstag gültiges Ehefähigkeitszeugnis ist beigebracht. | 1 | 0 |
+| `MEC-UNCOVERED-FOREIGN-DOCUMENT` | Das vorgelegte Schriftstück stammt nach der Prüfung aus keiner der vorgesehenen Quellen. | Für diese Eheschließung gilt das grundsätzliche Erfordernis eines Ehefähigkeitszeugnisses. | 3 | 0 |
+| `MEC-GERMAN-LAW-OVERRIDES` | Für dieses Ehehindernis ist anstelle des einschlägigen ausländischen Rechts deutsches Recht nach Art. 13 Absatz 2 EGBGB maßgeblich. | — | 4 | 0 |
+| `MEC-RENEWAL-EXEMPTION` | Die besondere Befreiung für eine erneute Eheschließung nach § 1305 ist festgestellt. | — | 4 | 0 |
+| `MEC-SIX-MONTH-BOUNDARY` | Die geplante Eheschließung liegt erstmals außerhalb der ab Monatsende berechneten gesetzlichen Geltungszeit. | Für diese Eheschließung gilt das grundsätzliche Erfordernis eines Ehefähigkeitszeugnisses. · Das Dokument gehört für diese Eheschließung zu den gesetzlichen Ehefähigkeitszeugnissen. · Ein früher ausgestelltes Ehefähigkeitszeugnis hat am Eheschließungstag durch Zeitablauf seine Geltung verloren. | 1 | 0 |
+| `MEC-SHORTER-TERM` | Das frühere Ende der ausdrücklich kürzer angegebenen Geltungszeit ist erreicht. | Für diese Eheschließung gilt das grundsätzliche Erfordernis eines Ehefähigkeitszeugnisses. · Das Dokument gehört für diese Eheschließung zu den gesetzlichen Ehefähigkeitszeugnissen. · Ein früher ausgestelltes Ehefähigkeitszeugnis hat am Eheschließungstag durch Zeitablauf seine Geltung verloren. | 1 | 0 |
+| `MEC-STATELESS-ABROAD` | Die staatenlose Person hat ihren gewöhnlichen Aufenthalt im Ausland. Die Befreiung wurde zuständig erteilt. | Die gesetzliche Regelgruppe für eine Befreiung durch den zuständigen Präsidenten des Oberlandesgerichts ist erfüllt. · Für diese Eheschließung gilt die wirksam erteilte Befreiung innerhalb ihrer Sechsmonatsdauer. | 1 | 0 |
+| `MEC-STATE-DOES-NOT-ISSUE` | Die Behörden des Heimatstaats stellen keine Ehefähigkeitszeugnisse im Sinne des Absatzes 1 aus. | Die gesetzliche Regelgruppe für eine Befreiung durch den zuständigen Präsidenten des Oberlandesgerichts ist erfüllt. · Für diese Eheschließung gilt die wirksam erteilte Befreiung innerhalb ihrer Sechsmonatsdauer. | 1 | 0 |
+| `MEC-EXCEPTIONAL-CASE` | Trotz im Heimatstaat grundsätzlich bestehender Zeugnisausstellung liegt ein besonderer Fall vor. | Der zuständige Präsident darf wegen des festgestellten besonderen Falls eine Befreiung erteilen. · Für diese Eheschließung gilt die wirksam erteilte Befreiung innerhalb ihrer Sechsmonatsdauer. | 1 | 0 |
+| `MEC-WAIVER-EXPIRED` | Die geplante Eheschließung liegt außerhalb der Sechsmonatsdauer der Befreiung. | Die gesetzliche Regelgruppe für eine Befreiung durch den zuständigen Präsidenten des Oberlandesgerichts ist erfüllt. | 2 | 0 |
 
 ## Ehemündigkeit, Geschäftsunfähigkeit und Ehehindernisse (§§ 1303–1304 und 1306–1308 BGB)
 

@@ -1,0 +1,381 @@
+{
+  "schemaVersion": 1,
+  "id": "lease-rent-after-transfer",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LeaseRentAfterTransfer",
+  "limits": [
+    "Der betroffene Teil der Mietforderung muss der Berechtigung des Erwerbers und dem gesetzlich maßgeblichen Kalendermonat zugeordnet sein. § 566b verwendet den Eigentumsübergang und § 566c die tatsächliche Kenntnis des Mieters.",
+    "Die Kenntnis des Erwerbers von einer Verfügung wird zum Eigentumsübergang geprüft. Die Kenntnis des Mieters vom Eigentumsübergang wird bei Vornahme des Mietgeschäfts und für die Anknüpfungszeiten der Aufrechnung geprüft. Bei einer gemeinsamen Zeitmarke ohne festgelegte Reihenfolge bleibt der zeitbezogene Kenntnisbefund offen.",
+    "§ 566d bewertet die mögliche Aufrechnung. Der rechtlich maßgebliche Zeitpunkt der Vergleichszahlung und die übrigen Aufrechnungsvoraussetzungen sind nachgewiesene Facheingaben. Die wirksame Aufrechnungserklärung und eine daraus folgende Erlöschenswirkung werden eigenständig geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "566b",
+      "xmlDocumentId": "BJNR001950896BJNE247501377",
+      "sha256": "04060f93ecc042d3ce01cb9c0334210b8f0666e333ff52d23d992598da28b112",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.566b.1.1.prior-rent-disposition-binds-for-transfer-month",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Vermieter vor dem Übergang des Eigentums über die Miete verfügt, die auf die Zeit der Berechtigung des Erwerbers entfällt, so ist die Verfügung wirksam, soweit sie sich auf die Miete für den zur Zeit des Eigentumsübergangs laufenden Kalendermonat bezieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentPortion.bound",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.beforeTransfer",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.sameMonth",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.disposition_boundary_is_transfer_day_and_late_month_requires_actual_knowledge",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.prior_disposition_depends_on_the_fifteenth_and_the_buyers_actual_knowledge"
+          ],
+          "caseIds": [
+            "LRT-566B-LAUFENDER-MONAT"
+          ],
+          "premises": [
+            "Vor dem nachgewiesenen Eigentumsübergang hat der bisherige Vermieter über die zugeordnete Miete verfügt. Der geprüfte Mietabschnitt steht dem Erwerber zu und entfällt auf den Kalendermonat des Übergangs."
+          ]
+        },
+        {
+          "id": "bgb.566b.1.2.prior-rent-disposition-binds-for-next-month-after-fifteenth",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Geht das Eigentum nach dem 15. Tag des Monats über, so ist die Verfügung auch wirksam, soweit sie sich auf die Miete für den folgenden Kalendermonat bezieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.nextMonth",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.followingMonth",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.disposition_boundary_is_transfer_day_and_late_month_requires_actual_knowledge",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.prior_disposition_depends_on_the_fifteenth_and_the_buyers_actual_knowledge"
+          ],
+          "caseIds": [
+            "LRT-566B-FOLGEMONAT-NACH-FUENFZEHNTEM",
+            "LRT-566B-KEIN-FOLGEMONAT-AM-FUENFZEHNTEN"
+          ],
+          "premises": [
+            "Der tatsächliche Eigentumsübergang liegt ab dem 16. Kalendertag. Die Verfügung betrifft den auf seinen Kalendermonat unmittelbar folgenden Mietmonat."
+          ]
+        },
+        {
+          "id": "bgb.566b.2.1.acquirer-bound-for-later-rent-if-aware-at-transfer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Verfügung über die Miete für eine spätere Zeit muss der Erwerber gegen sich gelten lassen, wenn er sie zur Zeit des Übergangs des Eigentums kennt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.laterWithKnowledge",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.monthProtectedThrough",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.PriorDisposition.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.disposition_boundary_is_transfer_day_and_late_month_requires_actual_knowledge",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.prior_disposition_depends_on_the_fifteenth_and_the_buyers_actual_knowledge",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.knowledge_proved_only_a_day_later_leaves_knowledge_at_transfer_open"
+          ],
+          "caseIds": [
+            "LRT-566B-KENNTNIS-BEI-UEBERGANG",
+            "LRT-566B-SPAETERER-KENNTNISBEFUND"
+          ],
+          "premises": [
+            "Tatsächliche Kenntnis gerade dieser Verfügung ist für diesen Erwerber im Augenblick des Eigentumsübergangs festgestellt. Eine Feststellung für eine spätere Zeit lässt die Kenntnis beim Übergang offen. Der betroffene Mietmonat liegt nach dem durch Abs. 1 gesicherten Zeitraum."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "566c",
+      "xmlDocumentId": "BJNR001950896BJNE247601377",
+      "sha256": "6cb070e71e8d15e39d08a16d5cba912b859aa5261329ca4ead362c5035e20db6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.566c.1.tenant-transaction-counts-through-month-of-knowledge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Rechtsgeschäft, das zwischen dem Mieter und dem Vermieter über die Mietforderung vorgenommen wird, insbesondere die Entrichtung der Miete, ist dem Erwerber gegenüber wirksam, soweit es sich nicht auf die Miete für eine spätere Zeit als den Kalendermonat bezieht, in welchem der Mieter von dem Übergang des Eigentums Kenntnis erlangt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.bound",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.ordinary",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.effective",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.TenantKnowledge.throughKnowledgeMonth",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.tenant_payment_uses_knowledge_month_unless_already_known_when_paid",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.shared_event_markers_leave_knowledge_order_open",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.tenant_transactions_use_the_knowledge_month_the_actual_counterparty_and_the_bar"
+          ],
+          "caseIds": [
+            "LRT-566C-MIETE-FUER-KENNTNISMONAT"
+          ],
+          "premises": [
+            "Das Rechtsgeschäft wird mit dem bisherigen Vermieter über den konkret bezeichneten Mietanteil vorgenommen. Der tatsächliche Kenntnismonat des Mieters gilt als Obergrenze. Der Ausschluss nach Satz 3 wird gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.566c.2.next-month-protected-with-knowledge-after-fifteenth",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Erlangt der Mieter die Kenntnis nach dem 15. Tag des Monats, so ist das Rechtsgeschäft auch wirksam, soweit es sich auf die Miete für den folgenden Kalendermonat bezieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.extension",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.TenantKnowledge.followingKnowledgeMonth",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.TenantKnowledge.monthProtected",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.tenant_payment_uses_knowledge_month_unless_already_known_when_paid",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.shared_event_markers_leave_knowledge_order_open",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.tenant_transactions_use_the_knowledge_month_the_actual_counterparty_and_the_bar"
+          ],
+          "caseIds": [
+            "LRT-566C-FOLGEMONAT-BEI-SPAETER-KENNTNIS",
+            "LRT-566C-ZAHLUNG-NACH-KENNTNIS"
+          ],
+          "premises": [
+            "Bei tatsächlicher Kenntnisnahme ab dem 16. wird die Miete für den unmittelbar folgenden Kalendermonat erfasst. Der Ausschluss nach Satz 3 wird gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.566c.3.transaction-after-transfer-and-with-knowledge-ineffective",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ein Rechtsgeschäft, das nach dem Übergang des Eigentums vorgenommen wird, ist jedoch unwirksam, wenn der Mieter bei der Vornahme des Rechtsgeschäfts von dem Übergang des Eigentums Kenntnis hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.excluded",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.knowinglyAfterTransfer",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.TenantKnowledge.byTime",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.RentTransaction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.tenant_payment_uses_knowledge_month_unless_already_known_when_paid",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.shared_event_markers_leave_knowledge_order_open",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.tenant_transactions_use_the_knowledge_month_the_actual_counterparty_and_the_bar",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.unresolved_same_time_order_keeps_the_knowledge_exclusions_open"
+          ],
+          "caseIds": [
+            "LRT-566C-ZAHLUNG-NACH-KENNTNIS"
+          ],
+          "premises": [
+            "Eigentum ist bereits übergegangen und der Mieter kennt den vollzogenen Übergang bei Vornahme des Rechtsgeschäfts. Die Kenntnis dieses Mieters und der tatsächliche Vornahmezeitpunkt sind zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "566d",
+      "xmlDocumentId": "BJNR001950896BJNE247701377",
+      "sha256": "1c1b6ee018383243e49f8c65fdf111aef98f72396c44bc7aa70c1b51453b10a5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.566d.1.tenant-may-set-off-against-acquirer-with-qualifying-payment-position",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die Entrichtung der Miete an den Vermieter nach § 566c dem Erwerber gegenüber wirksam ist, kann der Mieter gegen die Mietforderung des Erwerbers eine ihm gegen den Vermieter zustehende Forderung aufrechnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.scope",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.possiblePayment",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.permitted",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.actual_payment_not_required_and_setoff_exclusions_are_independent",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.shared_event_markers_leave_knowledge_order_open",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.both_setoff_exclusions_operate_independently_and_rent_maturity_equality_is_allowed",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.unresolved_same_time_order_keeps_the_knowledge_exclusions_open"
+          ],
+          "caseIds": [
+            "LRT-566D-AUFRECHNUNG-MOEGLICH"
+          ],
+          "premises": [
+            "Es ist bestimmt, ob eine Zahlung derselben Miete an den bisherigen Vermieter am rechtlich maßgeblichen Vergleichszeitpunkt gegenüber dem Erwerber gewirkt hätte. Das nach Parteien und Anspruch zugeordnete Forderungspaar erfüllt die übrigen Aufrechnungsvoraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.566d.2.counterclaim-acquired-after-knowledge-bars-setoff",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Aufrechnung ist ausgeschlossen, wenn der Mieter die Gegenforderung erworben hat, nachdem er von dem Übergang des Eigentums Kenntnis erlangt hat,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.afterKnowledgeAcquisition",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.TenantKnowledge.byTime",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.permitted",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.actual_payment_not_required_and_setoff_exclusions_are_independent",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.shared_event_markers_leave_knowledge_order_open",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.both_setoff_exclusions_operate_independently_and_rent_maturity_equality_is_allowed",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.unresolved_same_time_order_keeps_the_knowledge_exclusions_open"
+          ],
+          "caseIds": [
+            "LRT-566D-GEGENFORDERUNG-NACH-KENNTNIS-ERWORBEN"
+          ],
+          "premises": [
+            "Der tatsächliche Erwerb dieser Gegenforderung liegt rechtlich nach erster tatsächlicher Kenntnis des vollzogenen Eigentumsübergangs."
+          ]
+        },
+        {
+          "id": "bgb.566d.2.counterclaim-due-after-both-knowledge-and-rent-bars-setoff",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder wenn die Gegenforderung erst nach der Erlangung der Kenntnis und später als die Miete fällig geworden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.lateMaturity",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.TenantKnowledge.byTime",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.permitted",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.SetoffReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.actual_payment_not_required_and_setoff_exclusions_are_independent",
+            "GermanLegalLean.BGB.LeaseRentAfterTransfer.Examples.shared_event_markers_leave_knowledge_order_open",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.both_setoff_exclusions_operate_independently_and_rent_maturity_equality_is_allowed",
+            "GermanLegalLean.BGB.IndependentLeaseTitleEffects.unresolved_same_time_order_keeps_the_knowledge_exclusions_open"
+          ],
+          "caseIds": [
+            "LRT-566D-GEGENFORDERUNG-NACH-KENNTNIS-UND-MIETE-FAELLIG"
+          ],
+          "premises": [
+            "Die zugeordnete Gegenforderung ist sowohl nach tatsächlicher Kenntnis als auch nach dem festgestellten Fälligkeitszeitpunkt genau dieser Miete fällig geworden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Geprüfter GiI-Direktabruf. Das ZIP enthält bytegleich das XML des konsolidierten BGB-Pins.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Rechtsfassung und Geltungsbereich werden für den konkreten Mietvertrag und die jeweils zugeordneten Ereignisse geprüft.",
+      "promulgationEvidence": "Nichtamtlicher konsolidierter Normtext. Verkündungsdaten werden im Quellenarchiv gesondert nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "387",
+          "xmlDocumentId": "BJNR001950896BJNE038002377",
+          "sha256": "9a5c7d757c3d66df7cce9ca6fd0f8e3191e4604c7cdcf122a579c92eef29fc41",
+          "pinpoint": "Die übrigen Voraussetzungen der Aufrechnung sind für das konkrete Forderungspaar nachzuweisen. Maßgebliche Sonderregel zur Beziehung der Beteiligten ist § 566d.",
+          "usedBy": [
+            "bgb.566d.1.tenant-may-set-off-against-acquirer-with-qualifying-payment-position"
+          ]
+        },
+        {
+          "paragraph": "388",
+          "xmlDocumentId": "BJNR001950896BJNE038102377",
+          "sha256": "0515f9da5697c7a55defb89ea0e9be70210488d28f55d70b6d02497531780910",
+          "pinpoint": "Aufrechnungserklärung als eigenständige Voraussetzung einer tatsächlich bereits ausgeübten Aufrechnung.",
+          "usedBy": [
+            "bgb.566d.1.tenant-may-set-off-against-acquirer-with-qualifying-payment-position"
+          ]
+        },
+        {
+          "paragraph": "565",
+          "xmlDocumentId": "BJNR001950896BJNE057103377",
+          "sha256": "87a26656d6bbc4e2c15f52e6cf770a4324f7f8b9a2c6474132ca549bcf734ab1",
+          "pinpoint": "Abs. 2 ordnet die entsprechende Anwendung der drei Vorschriften für die gewerbliche Weitervermietung an.",
+          "usedBy": [
+            "bgb.566b.1.1.prior-rent-disposition-binds-for-transfer-month",
+            "bgb.566b.1.2.prior-rent-disposition-binds-for-next-month-after-fifteenth",
+            "bgb.566b.2.1.acquirer-bound-for-later-rent-if-aware-at-transfer",
+            "bgb.566c.1.tenant-transaction-counts-through-month-of-knowledge",
+            "bgb.566c.2.next-month-protected-with-knowledge-after-fifteenth",
+            "bgb.566c.3.transaction-after-transfer-and-with-knowledge-ineffective",
+            "bgb.566d.1.tenant-may-set-off-against-acquirer-with-qualifying-payment-position",
+            "bgb.566d.2.counterclaim-acquired-after-knowledge-bars-setoff",
+            "bgb.566d.2.counterclaim-due-after-both-knowledge-and-rent-bars-setoff"
+          ]
+        },
+        {
+          "paragraph": "566",
+          "xmlDocumentId": "BJNR001950896BJNE057702377",
+          "sha256": "b6662f884df2fffd080f73673d7a93d53077688a9e1199b0edd442df22714ca9",
+          "pinpoint": "Für die unmittelbare Anwendung ist der Eigentumsübergang an den als Vermieter eingetretenen Erwerber belegt.",
+          "usedBy": [
+            "bgb.566b.1.1.prior-rent-disposition-binds-for-transfer-month",
+            "bgb.566b.1.2.prior-rent-disposition-binds-for-next-month-after-fifteenth",
+            "bgb.566b.2.1.acquirer-bound-for-later-rent-if-aware-at-transfer",
+            "bgb.566c.1.tenant-transaction-counts-through-month-of-knowledge",
+            "bgb.566c.2.next-month-protected-with-knowledge-after-fifteenth",
+            "bgb.566c.3.transaction-after-transfer-and-with-knowledge-ineffective",
+            "bgb.566d.1.tenant-may-set-off-against-acquirer-with-qualifying-payment-position",
+            "bgb.566d.2.counterclaim-acquired-after-knowledge-bars-setoff",
+            "bgb.566d.2.counterclaim-due-after-both-knowledge-and-rent-bars-setoff"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-14-4553",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz)",
+      "issuedAt": "2000-11-09",
+      "normativeTemporalApplicability": null,
+      "url": "https://dserver.bundestag.de/btd/14/045/1404553.pdf",
+      "path": "sources/originals/bt-drs-14-4553/1404553.pdf",
+      "retrievedAt": "2026-12-10T00:00:06Z",
+      "sha256": "a8993ab5e86cf259242fea8dffe9d0228ec6e0a6c0d388a051f323e7b266ee5c",
+      "locations": [
+        {
+          "pages": "Gedruckte S. 63, PDF-S. 63",
+          "context": "Begründung zu § 566b Entwurf, inhaltliche Übernahme und Aufteilung in zwei Absätze.",
+          "usedBy": [
+            "bgb.566b.1.1.prior-rent-disposition-binds-for-transfer-month",
+            "bgb.566b.1.2.prior-rent-disposition-binds-for-next-month-after-fifteenth",
+            "bgb.566b.2.1.acquirer-bound-for-later-rent-if-aware-at-transfer"
+          ]
+        },
+        {
+          "pages": "Gedruckte S. 63, PDF-S. 63",
+          "context": "Begründung zu §§ 566c und 566d Entwurf, im Sachgehalt übernommener Schutz bei Mietgeschäften und Aufrechnung.",
+          "usedBy": [
+            "bgb.566c.1.tenant-transaction-counts-through-month-of-knowledge",
+            "bgb.566c.2.next-month-protected-with-knowledge-after-fifteenth",
+            "bgb.566c.3.transaction-after-transfer-and-with-knowledge-ineffective",
+            "bgb.566d.1.tenant-may-set-off-against-acquirer-with-qualifying-payment-position",
+            "bgb.566d.2.counterclaim-acquired-after-knowledge-bars-setoff",
+            "bgb.566d.2.counterclaim-due-after-both-knowledge-and-rent-bars-setoff"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentLeaseTitleEffects"
+  ]
+}
