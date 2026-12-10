@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2139 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8842 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2124 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2108 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2152 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8897 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2137 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2121 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 6158 Beweisterme und 17050 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17999 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 6263 Beweisterme und 17233 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 18112 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6233 der 8842 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 713 | 176 |
+| 2 · Recht der Schuldverhältnisse | 889 | 718 | 171 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 363 | 114 |
-| 5 · Erbrecht | 436 | 381 | 55 |
+| 4 · Familienrecht | 477 | 368 | 109 |
+| 5 · Erbrecht | 436 | 384 | 52 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -4683,6 +4683,48 @@ Für 6233 der 8842 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `bearer-paper-procedure-substitution-before-order` | Der Beschluss ergeht erst nach dem Prüfzeitpunkt. | — | 3 | 0 |
 | `bearer-paper-procedure-wrong-applicant` | Eine andere frühere Inhaberin verlangt Ersatz, obwohl sie den Beschluss nicht erwirkt hat. | Die Rechte aus der Urkunde können aufgrund des Beschlusses eigenständig geltend gemacht werden. | 0 | 2 |
 
+## Vorlegungsfrist und Zahlungssperre nach §§ 801–802 BGB
+
+[Quellenzuordnung](../sources/packages/bearer-presentation-and-stay.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/BearerPeriodCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 801 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 802 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Vorlegung zur Einlösung und gerichtliche Geltendmachung werden als einzelne qualifizierte Aktenereignisse festgestellt. Fehlende Akteneinträge reichen erst bei bestätigter Vollständigkeit für eine negative Folgerung.
+- Aus der konkreten Begebung, Fälligkeit, Scheinart und der Urkundenbestimmung folgt die bestimmte Vorlegungsfrist. Beginn und Dauer der abweichenden Regel werden unabhängig erfasst. Kalender und Ereigniszeiten sind auf Tagesebene rechtlich normalisiert.
+- Eine Verjährungshemmung ohne §-802-Sperre beeinflusst nur die Verjährung. Für die Vorlegungsfrist braucht die modellierte Hemmung eine tatsächlich erwirkte Zahlungssperre zur konkreten Akte, zum Inhaberpapier und Antragsteller. Spätere Aktenstände sind für einen früheren Stichtag gesondert abzugrenzen.
+- Die Suche zählt einzelne Kalendertage bis zur konfigurierten Grenze, wenn ein belegter Hemmungsabschnitt eingreift. Eine verbleibende offene Endgrenze oder ausgeschöpfte Suchgrenze kann den betroffenen Ablauf offenlassen.
+- Normalisierte Zeitpunkte und die entsprechende Einwirkung von §§ 206, 210 und 211 auf die Voranordnungsfrist bleiben typisierte externe Feststellungen. Eine spätere gerichtliche Aufhebung oder eine Einredeentscheidung folgen daraus nicht automatisch.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 186 (Allgemeine Fristenregeln als Ausgangspunkt der im Modell rechtlich bestimmten Kalendergrenzen.), § 187 (Unterscheidung von Ereignis- und Tagesbeginn bei der ersten gezählten Fristeinheit.), § 188 (Bestimmung des letzten Tages bei Jahres-, Monats- und Tagesfristen.), § 193 (Konkrete Feiertags- oder Werktagsverschiebung bleibt, soweit einschlägig, als gesonderte Kalenderfrage festzustellen.), § 206 (Entsprechende Hemmung infolge höherer Gewalt als Voraussetzung zur Bestimmung der Sechsmonatsgrenze.), § 209 (Der rechtlich relevante Hemmungsabschnitt wird bei der Verjährung nicht mitgezählt. Die §-802-Vorlegungshemmung hat eigenen Tatbestand.), § 210 (Nachweis einer besonderen Ablaufhemmung für die entsprechende Sechsmonatsfrist.), § 211 (Nachweis einer besonderen Ablaufhemmung bei Nachlassbezug für die entsprechende Sechsmonatsfrist.), § 214 (Verjährung und Erlöschen sind verschieden. Einrede und weitere Wirkungen sind gesondert zu prüfen.), § 793 (Bezeichnung und tatsächliche Begebung der wirksamen Inhaberschuldverschreibung als Gegenstand des Fristlaufs.), § 799 (Das Aufgebotsverfahren und die Zahlungssperre benötigen eigene dem Papier zugeordnete Voraussetzungen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 478 (Ausschließungsbeschluss als möglicher gerichtlicher Verfahrensabschluss. Die konkrete rechtliche Erledigung wird belegt.), § 480 (Gerichtliche Zahlungssperre aufgrund eigenen Antrags im betreffenden Aufgebotsverfahren.), § 482 (Gesetzlich eingeordnete frühere Anordnung und gerichtliche Aufhebung. § 802 bestimmt die Fristwirkung eigenständig.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `bearer-period-ordinary-expiry` | Die 30-jährige Vorlegungsfrist ist abgelaufen. Die vollständige Akte schließt vorherige Geltendmachung aus. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2056-01-11. · Der Anspruch ist mangels rechtzeitiger Geltendmachung erloschen. | 4 | 1 |
+| `bearer-period-still-in-time` | Der Stichtag liegt am letzten Vorlegungstag. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2056-01-11. | 5 | 1 |
+| `bearer-period-unknown-docket` | Die Frist endet. Ob rechtzeitig vorgelegt oder geklagt wurde, ist nicht vollständig ermittelt. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2056-01-11. | 4 | 2 |
+| `bearer-period-physical-presentation` | Die Urkunde wurde dem Aussteller zur Einlösung vorgelegt. Die Frist für die Verjährung knüpft erst an das Ende der Vorlegungsfrist an. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2056-01-11. · Der erste Kalendertag nach Ablauf der Verjährungsfrist bei rechtzeitiger Geltendmachung ist der 2058-01-11. | 5 | 0 |
+| `bearer-period-judicial-assertion` | Rechtzeitig wird der durch die Urkunde bezeichnete Anspruch gerichtlich geltend gemacht. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2056-01-11. · Die rechtzeitige gerichtliche Geltendmachung steht der Vorlage gleich. | 5 | 0 |
+| `bearer-period-coupon-year-end` | Der Zinsschein wird im Januar fällig. Die vierjährige gesetzliche Frist knüpft an den Jahresschluss an. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2031-01-01. · Der Anspruch ist mangels rechtzeitiger Geltendmachung erloschen. · Für den bezeichneten Schein gilt die vierjährige gesetzliche Vorlegungsfrist. · Die gesetzliche Frist des Scheins knüpft an den Schluss seines Fälligkeitsjahrs an. | 2 | 1 |
+| `bearer-period-amended-duration-and-beginning` | Die Urkunde bestimmt Beginn und Dauer der Frist wirksam. Die sonst maßgebliche Fälligkeitsangabe bleibt offen. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2026-01-11. · Der Anspruch ist mangels rechtzeitiger Geltendmachung erloschen. · Eine wirksame Bestimmung der konkreten Urkunde ändert Beginn oder Dauer. | 3 | 1 |
+| `bearer-period-paused-presentation-clock` | Eine tatsächliche Sperre hemmt die wirksam auf zehn Tage festgelegte Frist. Der gezählte Zeitraum verlängert sich um fünf Tage. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2026-01-16. · Eine wirksame Bestimmung der konkreten Urkunde ändert Beginn oder Dauer. | 4 | 1 |
+| `bearer-period-unrelated-suspension` | Eine auf die Verjährung beschränkte Aussetzung verändert das Ende der Vorlegungsfrist nicht. | Der erste Kalendertag nach der Vorlegungsfrist ist der 2026-01-11. · Der Anspruch ist mangels rechtzeitiger Geltendmachung erloschen. · Eine wirksame Bestimmung der konkreten Urkunde ändert Beginn oder Dauer. | 3 | 1 |
+| `bearer-period-later-evidence-file` | Die Gerichtsakte zur Zahlungssperre wurde für einen späteren Zeithorizont geprüft. Der frühere Aktenstand fehlt. | Eine wirksame Bestimmung der konkreten Urkunde ändert Beginn oder Dauer. | 2 | 4 |
+| `bearer-period-closed-proceeding` | Die Sperre ist gerichtlich erlassen. Der Hemmungsbeginn liegt beim eigenen Sperrantrag. Das Aufgebotsverfahren ist nachweislich erledigt. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. · Das belegte Ende wegen Erledigung des Verfahrens ist der 2026-01-08. | 2 | 0 |
+| `bearer-period-no-court-order` | Der Antrag ist gestellt, ein gerichtlicher Erlass ist ausdrücklich verneint. | — | 5 | 0 |
+| `bearer-period-contradictory-closure` | Die Angaben zum Ende des Verfahrens widersprechen sich. Nach dem Verfahrensablauf liegt das Ende nach dem Sperrantrag, nach dem angegebenen Kalendertag davor. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. | 2 | 1 |
+| `bearer-period-closure-before-proceeding` | Die bestätigten Kalendertage setzen die gerichtliche Erledigung vor die Einleitung dieses Aufgebotsverfahrens. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. · Nach dem Hinderniswegfall rechtlich berechnete Fristgrenze ist der 2026-08-06. | 1 | 1 |
+| `bearer-period-preliminary-not-filed` | Die vorläufige Sperre wurde vor dem Aufgebot verfügt. Nach Wegfall des Hindernisses laufen sechs Monate ohne rechtzeitige Einleitung ab. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. · Das belegte Ende wegen abgelaufener Einleitungsfrist ist der 2026-08-06. · Nach dem Hinderniswegfall rechtlich berechnete Fristgrenze ist der 2026-08-06. | 0 | 1 |
+| `bearer-period-preliminary-filed-timely` | Nach der Voranordnung wurde das Aufgebot innerhalb des maßgeblichen Fensters beantragt. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. · Nach dem Hinderniswegfall rechtlich berechnete Fristgrenze ist der 2026-08-06. | 1 | 1 |
+| `bearer-period-preliminary-window-open` | Eine mögliche Veränderung der Sechsmonatsfrist nach entsprechender Anwendung der gesetzlichen Vorschriften ist noch offen. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. | 0 | 3 |
+
 ## Überbau, Notweg, Grenzabmarkung und Grenzanlagen (§§ 912–924 BGB)
 
 [Quellenzuordnung](../sources/packages/boundary-relations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/BoundaryRelations.lean)
@@ -7057,6 +7099,93 @@ Für 6233 der 8842 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPP-ACTUAL-ACCEPTANCE-EXCLUDES-PARENT` | Der Elternteil des Erblassers tritt hinter der Tochter zurück. Diese nimmt die konkret bezeichnete hinterlassene Erbschaft tatsächlich wirksam an. | Die festgestellte Annahme durch den näheren Abkömmling schließt den Pflichtteil der bezeichneten Person im genau geprüften Umfang aus. | 0 | 1 |
 | `CPP-ACCEPTANCE-OF-DIFFERENT-BENEFIT` | Die korrekte Annahmeakte erfasst eine andere erbrechtliche Position als den behaupteten Umfang der Sperre. | — | 1 | 1 |
 | `CPP-UNRESOLVED-ACCEPTANCE` | Die Familienordnung und der mögliche Umfang stehen fest. Die tatsächliche Annahme der hinterlassenen Zuwendung ist offen. | — | 0 | 2 |
+
+## Kürzungsbefugnis bei übernommener sekundärer Beschwer nach § 2322 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-secondary-burden.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareSecondaryBurden.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2322 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Erbausschlagung verwendet die vorhandene auf den konkret beschwerten Erbteil bezogene Prüfspur des § 2306. Die Vermächtnisausschlagung nutzt den tatsächlichen oder rechtlich fingierten Wahlvorgang. Eigenständige Sondergründe einer Erbausschlagung, die außerhalb dieser geprüften Erbteilakte liegen, sind als weitere Anbindungen erforderlich.
+- Der Erwerbsbeleg bestätigt eine Rechtsstellung zum ausdrücklich benannten Zeitpunkt. Der genaue wirtschaftlich verbleibende Wert bei voller Erfüllung, die rechtlich gebundene Zuordnung des neuen Beschwerten und vorrangige abweichende Anordnungen sind fallbezogen belegt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1940 (Rechtliche Einordnung der sekundären Auflage), § 2147 (Konkrete Beschwer des Erben oder Vermächtnisnehmers), § 2161 (Fortbestand der Beschwer und Zuordnung zum unmittelbaren Begünstigten des Wegfalls), § 2180 (Ausschlagung des bisherigen beschwerten Vermächtnisses), § 2192 (Entsprechende Zuordnung der Auflage), § 2306 (Prüfung der Ausschlagung eines konkret beschwerten Erbteils), § 2307 (Tatsächliche oder fingierte Vermächtnisausschlagung), § 2324 (Gesondert zu prüfende abweichende letztwillige Regel). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPSE-DISCLAMATION-OF-LEGACY-CARRYING-CHARGE` | Anna schlägt das zugeordnete Vermächtnis aus. Beate erlangt dadurch den Vermögensanteil mit der konkreten Auflage. Nach der vollen Auflage verblieben 100000 Cent gegenüber 240000 Cent zugeordneter Pflichtteilslast. | Zur Deckung der zugeordneten Pflichtteilslast können bis zu 140000 kleinere Währungseinheiten (EUR) dieser sekundären Beschwer gekürzt werden. | 0 | 0 |
+| `CPSE-DISCLAMATION-OF-INHERITANCE-CARRYING-LEGACY` | Die rechtlich und zeitlich wirksame Erbausschlagung Annas führt zum konkret erfassten Erwerb Beates. Das genau mit diesem ausgeschlagenen Erbteil verbundene Untervermächtnis belastet jetzt Beate. | Zur Deckung der zugeordneten Pflichtteilslast können bis zu 140000 kleinere Währungseinheiten (EUR) dieser sekundären Beschwer gekürzt werden. | 0 | 0 |
+| `CPSE-DISCLAMATION-OF-INHERITANCE-CARRYING-CHARGE` | Der ausgeschlagene Erbteil ist mit der konkret nachweisbar auf den Begünstigten übergegangenen Auflage verbunden. | Zur Deckung der zugeordneten Pflichtteilslast können bis zu 140000 kleinere Währungseinheiten (EUR) dieser sekundären Beschwer gekürzt werden. | 0 | 0 |
+| `CPSE-DISCLAMATION-OF-LEGACY-CARRYING-LEGACY` | Das ausgeschlagene Vermächtnis trägt im selben rechtlichen Ausschnitt ein Untervermächtnis, das dem Begünstigten zugeordnet wurde. | Zur Deckung der zugeordneten Pflichtteilslast können bis zu 140000 kleinere Währungseinheiten (EUR) dieser sekundären Beschwer gekürzt werden. | 0 | 0 |
+| `CPSE-LIMITED-BY-THE-SECONDARY-BURDEN-ITSELF` | Der notwendige Deckungsbetrag übersteigt den Wert der allein hier betrachteten sekundären Auflage von 70000 Cent. | Zur Deckung der zugeordneten Pflichtteilslast können bis zu 70000 kleinere Währungseinheiten (EUR) dieser sekundären Beschwer gekürzt werden. | 0 | 0 |
+| `CPSE-NO-COVERAGE-DEFICIT` | Der nach voller Erfüllung der Auflage vorhandene Wert deckt die ganze konkret zugeordnete Pflichtteilslast. | — | 1 | 0 |
+| `CPSE-OTHER-UNCHANGED-LEGAL-POSITION` | Die Zugehörigkeit der weiteren Beschwer wird für einen anderen Ausschnitt der Erbfolge behauptet als für den tatsächlich ausgeschlagenen. | — | 1 | 0 |
+| `CPSE-CARRYING-THE-BURDEN-OPEN` | Der konkrete Erwerb ist belegt. Die Zuordnung der weiteren Beschwer zur ausgeschlagenen Position ist offen. | — | 0 | 1 |
+| `CPSE-ASSESSMENT-BEFORE-WITHDRAWAL` | Als Bestätigung der konkret erworbenen Position ist ein Ereignis angegeben, das vor der wirksamen Ausschlagung lag. | — | 1 | 0 |
+| `CPSE-TWO-CONFLICTING-INITIAL-BEARERS` | Dieselbe Auflage hat in den beiden vorgelegten Rechtsakten verschiedene zuerst beschwerte Personen. | — | 0 | 1 |
+| `CPSE-SEPARATE-ACTS-SHARE-EVENT-IDENTITY` | Wirksame Ausschlagung und spätere Bestätigung des Erwerbs sollen bei unterschiedlichen festgestellten Zeitpunkten dieselbe Kennung tragen. | — | 0 | 1 |
+| `CPSE-ORIGINAL-PERSON-BURDENED-IN-A-DIFFERENT-CAPACITY` | Die ursprüngliche Person ist für das Untervermächtnis nur als Erbin, nicht in der Stellung aus gerade diesem ausgeschlagenen Vermächtnis beschwert. | — | 1 | 0 |
+
+## Grenze der gewöhnlichen Leistungsverweigerung nach § 2323 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-statutory-reduction-limit.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareStatutoryReductionLimit.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2323 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Eine durch § 2320 gemeinsam begrenzte Pflichtteils- und Vermächtnislast reicht bei unklarer Verteilung nicht als bezifferter Anteil derselben Pflichtteilsforderung. Zwei widersprechende abgeschlossene Zuordnungen bleiben streitig.
+- Die Rückführung eines Betrags auf den verbleibenden weiteren Erben setzt eine für dieselbe Last vollständig ermittelte Zweierbeziehung voraus. In einer umfangreicheren Verteilung muss der konkret geprüfte Lastanteil eigens belegt sein.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2318 (Abs. 1. Ausgeführte verhältnismäßige Leistungsverweigerung vor und nach der Sonderzuordnung), § 2320 (Interne Lastenzuordnung nach dem rechtlich bestimmten Vorteil bei Erbersetzung), § 2321 (Interne Lastenzuordnung nach genau dieser Vermächtnisausschlagung), § 2322 (Lastenzuordnung und individuelle Kürzung der tatsächlich übernommenen sekundären Beschwer). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPSL-REVIEWED-SPECIAL-ALLOCATION-REDUCES-ORDINARY-WITHHOLDING` | Von 300000 Cent Pflichtteilslast treffen Beate aufgrund der geprüften Sonderzuordnung 240000 Cent. Auf die übrigen 60000 Cent kann sie keine verhältnismäßige Verweigerung stützen. | Für 60000 kleinere Währungseinheiten (EUR) der Pflichtteilslast gibt § 2318 Absatz 1 diesem Erben kein Verweigerungsrecht. · Die verhältnismäßige Leistungsverweigerung nach den ermittelten Grenzen reicht bis 48000 kleinere Währungseinheiten (EUR). | 1 | 1 |
+| `CPSL-ENTIRE-ORDINARY-WITHHOLDING-EXCLUDED` | Der in Anspruch genommene Erbe trägt im maßgeblichen Innenverhältnis keinen Teil der konkreten Pflichtteilslast. | Für 300000 kleinere Währungseinheiten (EUR) der Pflichtteilslast gibt § 2318 Absatz 1 diesem Erben kein Verweigerungsrecht. | 2 | 1 |
+| `CPSL-SAME-CLAIM-BEARS-FULL-LOAD` | Die einschlägige gesetzliche Lastenzuordnung belässt die konkreten 300000 Cent beim selben Erben. | Die verhältnismäßige Leistungsverweigerung nach den ermittelten Grenzen reicht bis 60000 kleinere Währungseinheiten (EUR). | 2 | 1 |
+| `CPSL-COMPETING-ALLOCATION-FILES` | Zwei als abschließend bestätigte Zuordnungen verteilen beim selben Erben dieselbe Last verschieden. | — | 0 | 1 |
+| `CPSL-SAME-CLAIM-ORIGINAL-FILE-DISPUTED` | Die schon als streitig erfasste Zuweisung derselben vorher berechneten Pflichtteilslast steht einer neuen bezifferten Zuordnung gegenüber. | — | 0 | 1 |
+| `CPSL-OPEN-CASH-ALLOCATION` | Der konkret auf die Pflichtteilsforderung entfallende Teil der Sonderzuordnung ist nicht ermittelt. | — | 0 | 1 |
+
+## Abweichende Lastenzuweisung durch Verfügung von Todes wegen nach § 2324 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-testamentary-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareTestamentaryAllocation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2324 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Testament und einseitige Verfügung in einem Erbvertrag werden an die konkrete Urkunde und Klausel gebunden. Fortgeltung und rechtliche Auslegung der erbrechtlichen Anordnung sind für den Einzelfall ausdrücklich beurteilt.
+- Die ausführbaren Abweichungen betreffen eine genau zugewiesene Innenlast oder eine bestätigte Kürzungsgrenze. Andere mögliche Ausgestaltungen einer erbrechtlichen Verfügung benötigen eine gesonderte typisierte Rechtsfolge. Die kontextabhängige Schutzgrenze für einen Vermächtnisnehmer bleibt bei der tatsächlichen Kürzungsberechnung geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1937 (Einordnung des Testaments als Verfügung von Todes wegen), § 2299 (Einseitige Verfügung im Erbvertrag und die dafür anwendbaren Regeln), § 2318 (Abs. 1. Verhältnismäßige Verweigerung, von der im geprüften Umfang abgewichen werden kann), § 2320 (Zuordnung nach Vorteil beim Eintritt eines Erben), § 2321 (Zuordnung nach Vorteil aus Vermächtnisausschlagung), § 2322 (Kürzung bei übergegangener weiterer Beschwer), § 2323 (Verhältnismäßige Nichtanwendbarkeit der gewöhnlichen Verweigerung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPTA-EXACT-TESTAMENTARY-SHARE-AMONG-HEIRS` | Das Testament weist einen bestimmten Teil von 175000 Cent aus der belegten Pflichtteilslast ausdrücklich Beate im Verhältnis zu Dora zu. | Die konkret zugeordnete Verfügung weist 175000 kleinere Währungseinheiten (EUR) der Pflichtteilslast im Verhältnis zu Dora Alt zu. | 0 | 0 |
+| `CPTA-CANNOT-ASSIGN-A-LARGER-PART-OF-THE-SAME-LOAD` | Die konkrete Zuordnung von 450000 Cent soll dieselbe nur 300000 Cent betragende Pflichtteilslast betreffen. | — | 1 | 0 |
+| `CPTA-SPECIFIC-ORDINARY-REDUCTION-CAP` | Das Testament ordnet für den genau bezeichneten Vermächtnisausschnitt bei Nils eine abweichende Kürzungsgrenze von 20000 Cent an. | Die konkret angeordnete Kürzungsgrenze beträgt 20000 kleinere Währungseinheiten (EUR). · Die konkret abweichende Kürzungsgrenze beträgt 20000. Nach der gewöhnlichen Regel wären es 60000 kleinere Währungseinheiten (EUR). | 0 | 0 |
+| `CPTA-SAME-SCOPE-BUT-WRONG-RECIPIENT` | Die Verfügung erfasst eine Innenbeziehung mit Anton; die konkrete gerichtete Vermächtnisleistung ist jedoch Nils zugeordnet. | — | 1 | 0 |
+| `CPTA-MODIFIES-THE-IDENTIFIED-HEIR-SUBSTITUTION` | Die wirksame Verfügung ordnet innerhalb des konkret bestimmten Erbteils anstelle des gesetzlichen Regelfalls einen Betrag von 125000 Cent zu. | Die intern zu tragende Last beträgt 125000 kleinere Währungseinheiten (EUR). | 0 | 0 |
+| `CPTA-SIMILAR-CLAUSE-DIFFERENT-SCOPE` | Dieselbe Vertrags- oder Testamentsklausel wird für einen anderen rechtlich getrennten Leistungsumfang auf dieselbe Art der Kürzung angewandt. | — | 1 | 0 |
+| `CPTA-THIRD-PARTY-CLAIM-OUTSIDE-THIS-POWER` | Eine interne Verfügung soll unmittelbar den Umfang des Pflichtteilsanspruchs des externen Gläubigers bestimmen. | — | 1 | 0 |
+| `CPTA-INDEPENDENT-MINIMA-OUTSIDE-THIS-POWER` | Dieselbe erbrechtliche Verfügung wird zur Abweichung von eigenen Mindestpflichtteilen oder der gesonderten Einrede nach der Teilung angeführt. | — | 3 | 0 |
+| `CPTA-CLAUSE-EFFECT-OPEN` | Die testamentarisch behauptete Regel ist bezeichnet. Entscheidend bleibt die noch offene rechtliche Feststellung, ob sie im gerade geprüften Umfang wirksam ist. | — | 0 | 1 |
 
 ## Pflichtteilslast bei Vermächtnis und Auflage nach § 2318 BGB
 
@@ -10076,6 +10205,48 @@ Für 6233 der 8842 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `consumer-withdrawal-restitution-later-home-delivery` | Die Ware wurde erst zwei Tage nach dem Vertragsschluss in Ennas Wohnung gebracht und ist nicht per Post rücksendbar. | Der letzte Tag für diese Rückgewähr ist der 2031-03-24. · Der letzte Tag für diese Rückgewähr ist der 2031-03-26. · Die Zahlung für die ursprüngliche Lieferung ist im gesetzlichen Umfang zu erstatten. · Die Höhe der Versandkostenerstattung ist bestimmt. Der ermittelte Betrag beträgt 600 Cent. · Die wahlbedingten Zusatzkosten der ursprünglichen Lieferung sind vom Ersatz ausgenommen. Der ermittelte Betrag beträgt 900 Cent. · Der Unternehmer muss dasselbe Zahlungsmittel wie bei der ursprünglichen Zahlung verwenden. · Die nachgewiesene Rückzahlung verwendet ein zulässiges Zahlungsmittel. · Der Unternehmer kann die Rückzahlung bis zum Erhalt der Ware oder eines Versandnachweises verweigern. · Die Verbraucherin trägt die konkret bezeichneten unmittelbaren Rücksendekosten. · Die Nutzungs- und Inhaltsregeln des § 327p sind für dieses Digitalprodukt entsprechend anzuwenden. | 5 | 0 |
 | `consumer-withdrawal-restitution-unrelated-digital-product` | Die geprüfte digitale Leistung gehört zu einem anderen Vertrag. | Der letzte Tag für diese Rückgewähr ist der 2031-03-24. · Der letzte Tag für diese Rückgewähr ist der 2031-03-26. · Die Zahlung für die ursprüngliche Lieferung ist im gesetzlichen Umfang zu erstatten. · Die Höhe der Versandkostenerstattung ist bestimmt. Der ermittelte Betrag beträgt 600 Cent. · Die wahlbedingten Zusatzkosten der ursprünglichen Lieferung sind vom Ersatz ausgenommen. Der ermittelte Betrag beträgt 900 Cent. · Der Unternehmer muss dasselbe Zahlungsmittel wie bei der ursprünglichen Zahlung verwenden. · Die nachgewiesene Rückzahlung verwendet ein zulässiges Zahlungsmittel. · Der Unternehmer kann die Rückzahlung bis zum Erhalt der Ware oder eines Versandnachweises verweigern. · Die Verbraucherin trägt die konkret bezeichneten unmittelbaren Rücksendekosten. | 6 | 0 |
 
+## Gesamtgut, Vorbehaltsgut und Sondergut der fortgesetzten Gütergemeinschaft (§§ 1485–1486 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-assets.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityAssetsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1485 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1486 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Untersucht wird die konkrete fortbestehende fortgesetzte Gütergemeinschaft nach Eintritt und einer etwaigen Ablehnung. Wirkungen ihrer späteren Aufhebung oder Auseinandersetzung folgen in eigenen Abschnitten.
+- Eine widerstreitende Aktenlage zum konkreten Zufall, zur gesetzlichen Sonder- oder Vorbehaltsgutseigenschaft oder zur zeitlichen Zuordnung bleibt sichtbar. Die normale Zugehörigkeit zur fortgesetzten Masse setzt Prüfung der für den Gegenstand einschlägigen Ausnahmen voraus.
+- Bei der entsprechenden Registermitwirkung werden die konkrete rechtliche Beteiligtenstellung und das registerfähige oder eingetragene Recht beurteilt. Technische Berichtigungsvorgänge und besondere Nachweisformen bleiben gesondert zu prüfen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1416 (Absätze 2 und 3. Kraft Gesetzes gemeinschaftliche Gegenstände und entsprechende Registermitwirkung.), § 1417 (Absätze 1 und 2. Sondergutsqualität und Ausschluss.), § 1418 (Absätze 1 und 2. Ausschluss, frühere rechtliche Einordnung und neue Gründe nach Nummern 2 und 3.), § 1483 (Absätze 1 und 2. Eintritt der Fortsetzung und Zuordnung gegenüber anderen Abkömmlingen.), § 1484 (Ablehnung der Fortsetzung.), § 1487 (Absatz 1. Parteienbezug im Verhältnis zur früheren Verwaltung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGV-BISHERIGES-GESAMTGUT-SETZT-SICH-FORT` | Der zugeordnete Gegenstand gehörte bis zum ersten Todesfall zum ehelichen Gesamtgut. Er fällt keinem anderen Abkömmling besonders zu. | Der konkret bezeichnete Gegenstand gehört im geprüften Umfang zum Gesamtgut der fortgesetzten Gütergemeinschaft. · Der konkret zum Gesamtgut gehörende Gegenstand wird entsprechend § 1416 Absatz 2 kraft Gesetzes gemeinschaftlich. · Der bezeichnete Beteiligte kann im konkret entsprechenden Fall Mitwirkung an der Berichtigung des einschlägigen Registers verlangen. | 4 | 0 |
+| `FGV-HISTORISCHER-TITEL-TROTZ-SPAETEREN-VERLUSTS` | Das Grundstück wurde beim Eintritt gemeinschaftlich und später wirksam aus der Masse veräußert. Geprüft werden getrennt der Erwerb, der aktuelle Massebestand und die Registermitwirkung. | Der konkret zum Gesamtgut gehörende Gegenstand wird entsprechend § 1416 Absatz 2 kraft Gesetzes gemeinschaftlich. | 6 | 0 |
+| `FGV-HISTORISCHER-TITEL-TROTZ-SPAETERER-BEENDIGUNG` | Das Schiff wurde wirksam während der Fortsetzung erworben. Erst später wurde die Gütergemeinschaft beendet. | Der konkret zum Gesamtgut gehörende Gegenstand wird entsprechend § 1416 Absatz 2 kraft Gesetzes gemeinschaftlich. | 5 | 0 |
+| `FGV-KONKRETER-ZUFALL-AN-NICHT-ANTEILSBERECHTIGTES-KIND` | Der bezeichnete Gegenstand fällt bei der Nachlasszuordnung gerade dem Kind aus der anderen Beziehung zu, dessen Erbteil ohne Fortsetzung bestimmt ist. | Der andere Abkömmling erwirbt den konkreten Gegenstand entsprechend seiner nach § 1483 Absatz 2 bestimmten Stellung. | 6 | 0 |
+| `FGV-ZUFALLSFESTSTELLUNG-BETRIFFT-ANDERES-OBJEKT` | Die vorgelegte Zuweisung betrifft einen anderen Gegenstand. Die konkrete Zuordnung des Grundstücks ist offen. | — | 3 | 3 |
+| `FGV-ERWERB-DES-UEBERLEBENDEN-AUS-DEM-NACHLASS` | Kai erwirbt den Titel nachweislich aus Hannas Nachlass. Vorbehalts- beziehungsweise Sondergutseigenschaft sind für diesen Gegenstand geprüft. | Der konkret bezeichnete Gegenstand gehört im geprüften Umfang zum Gesamtgut der fortgesetzten Gütergemeinschaft. · Der konkret zum Gesamtgut gehörende Gegenstand wird entsprechend § 1416 Absatz 2 kraft Gesetzes gemeinschaftlich. | 4 | 0 |
+| `FGV-SPAETERER-ERWERB-DES-UEBERLEBENDEN` | Kai erwirbt das Schiff nach Eintritt der Fortsetzung. Die zugehörige Berichtigung des Schiffsregisters wird mit dem berechtigten gemeinsamen Kind geprüft. | Der konkret bezeichnete Gegenstand gehört im geprüften Umfang zum Gesamtgut der fortgesetzten Gütergemeinschaft. · Der konkret zum Gesamtgut gehörende Gegenstand wird entsprechend § 1416 Absatz 2 kraft Gesetzes gemeinschaftlich. · Der bezeichnete Beteiligte kann im konkret entsprechenden Fall Mitwirkung an der Berichtigung des einschlägigen Registers verlangen. | 4 | 0 |
+| `FGV-ERWERB-GLEICHE-ZEITMARKE-WIE-EINTRITT` | Der spätere Erwerb des Überlebenden soll an derselben Zeitmarke wie der Eintritt der Fortsetzung stattgefunden haben. Die Reihenfolge innerhalb dieser Marke ist offen. | — | 4 | 2 |
+| `FGV-EIGENES-VERMOEGEN-DES-KINDES-BEI-EINTRITT` | Die Münzsammlung gehörte schon bei Eintritt dem gemeinsamen Kind selbst. | Das bei Eintritt vorhandene oder später persönlich erworbene Vermögen dieses gemeinsamen Abkömmlings gehört nicht zur fortgesetzten Masse. | 5 | 0 |
+| `FGV-SPAETERER-EIGENER-ERWERB-DES-KINDES` | Das gemeinsame Kind kauft nach Eintritt ein davon getrenntes eigenes Recht. | Das bei Eintritt vorhandene oder später persönlich erworbene Vermögen dieses gemeinsamen Abkömmlings gehört nicht zur fortgesetzten Masse. | 5 | 0 |
+| `FGV-VORBEHALTSGUT-HISTORISCH-FORTWIRKEND` | Kais früheres Vorbehaltsgut ist durch konkrete historische Beurteilung zugeordnet und verbleibt in dieser Eigenschaft bei ihm. | Diese Position gehört zum Vorbehaltsgut des überlebenden Ehegatten. | 4 | 1 |
+| `FGV-VORBEHALTSGUT-DURCH-LETZTWILLIGE-BESTIMMUNG` | Der testamentarische Erwerb aus Hannas Nachlass wird in der wirksamen letztwilligen Verfügung ausdrücklich dem Vorbehaltsgut Kais zugeordnet. | Diese Position gehört zum Vorbehaltsgut des überlebenden Ehegatten. | 5 | 0 |
+| `FGV-VORBEHALTSGUT-DURCH-ZUWENDUNG-EINES-DRITTEN` | Der Dritte wendet Kai einen Gegenstand unentgeltlich zu und bestimmt dabei die Vorbehaltseigenschaft. | Diese Position gehört zum Vorbehaltsgut des überlebenden Ehegatten. | 5 | 0 |
+| `FGV-GLEICHE-ZEITMARKE-ABER-FREMDER-ERBLASSER` | Für einen Gegenstand aus Hannas Nachlass ist nur eine Vorbehaltsbestimmung aus dem Testament einer anderen Person belegt. Beide konkreten Daten liegen an derselben Zeitmarke. | — | 3 | 3 |
+| `FGV-VORBEHALTSBESTIMMUNG-OFFEN` | Der konkrete unentgeltliche Erwerb steht fest. Die damalige Vorbehaltsbestimmung des Dritten ist noch nicht geprüft. | — | 3 | 3 |
+| `FGV-VORBEHALTSGUT-ERSATZ-FUER-BESCHAEDIGUNG` | Die konkret bezeichnete Vorbehaltsposition des Überlebenden war bei der Beschädigung dem Vorbehaltsgut zugeordnet. Der spätere Ersatz ist genau diesem Ereignis zugeordnet. | Diese Position gehört zum Vorbehaltsgut des überlebenden Ehegatten. | 5 | 0 |
+| `FGV-VORBEHALTSGUT-URSACHE-VOR-TOD-ERSATZ-DANACH` | Kais Vorbehaltsgut wurde noch in der ehelichen Gütergemeinschaft beschädigt. Der zugeordnete Ersatz wurde erst während der Fortsetzung erworben. | Diese Position gehört zum Vorbehaltsgut des überlebenden Ehegatten. | 5 | 0 |
+| `FGV-VORBEHALTSGUT-FREMDER-URSPRUNG` | Der vorgelegte historische Status betrifft eine andere Gütergemeinschaft. | — | 3 | 3 |
+| `FGV-SONDERGUT-HISTORISCH-FORTWIRKEND` | Die konkrete früher nicht durch Rechtsgeschäft übertragbare Rechtsposition bleibt dem Überlebenden als Sondergut zugeordnet. | Diese Position gehört zum Sondergut des überlebenden Ehegatten. | 4 | 1 |
+| `FGV-SONDERGUT-AUS-ERWERB-DES-UEBERLEBENDEN` | Das in der Fortsetzung erworbene Recht ist nach der konkret geprüften gesetzlichen Regel nicht durch Rechtsgeschäft übertragbar. | Diese Position gehört zum Sondergut des überlebenden Ehegatten. | 5 | 0 |
+
 ## Nachlasszuordnung und Eintritt der fortgesetzten Gütergemeinschaft (§§ 1482–1483 BGB)
 
 [Quellenzuordnung](../sources/packages/continued-community-entry.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityEntryCases.lean)
@@ -10108,6 +10279,87 @@ Für 6233 der 8842 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGE-WIDERSPRUCH-ABSTAMMUNG` | Zwei Aktenzeilen widersprechen sich zur Abstammung desselben Kindes vom überlebenden Ehegatten. | Der konkret wirksame Ehevertrag ordnet für den Todesfall die Fortsetzung zwischen dem Überlebenden und den gesetzlich berufenen gemeinschaftlichen Abkömmlingen an. | 0 | 7 |
 | `FGE-WIDERSPRUCH-BERUFUNGSBEFUND` | Das Rechenergebnis und eine gesonderte Feststellung widersprechen sich zur gesetzlichen Berufung des gemeinsamen Kindes. | Der konkret wirksame Ehevertrag ordnet für den Todesfall die Fortsetzung zwischen dem Überlebenden und den gesetzlich berufenen gemeinschaftlichen Abkömmlingen an. | 0 | 5 |
 | `FGE-ABLEHNUNGSSTAND-OFFEN` | Vertrag und gemeinsame gesetzliche Berufung sind belegt. Die Rechtswirkung einer etwaigen Ablehnung ist noch offen. | Der konkret wirksame Ehevertrag ordnet für den Todesfall die Fortsetzung zwischen dem Überlebenden und den gesetzlich berufenen gemeinschaftlichen Abkömmlingen an. | 0 | 5 |
+
+## Rechtsstellung, Verwaltung und Ablauf intern geschuldeter Leistungen bei Fortsetzung (§ 1487 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-governance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityGovernanceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1487 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die entsprechende Stellung einer einzelnen Person und das jeweilige materielle Erfordernis werden aus der fortgesetzten Gütergemeinschaft abgeleitet. Eine konkret wirksame Vertretung des gesamten Rechtskreises und die Vollständigkeit einer Einwilligung werden eigenständig geprüft.
+- Die entsprechende Anwendung der §§ 1427 und 1366 wird mit derselben geprüften Verfahrenslogik für den konkreten Vertrag ausgeführt. Die Verfahrenszuordnung und gesetzliche Stellung eines beteiligten Abkömmlings werden für die Fortsetzung getrennt ermittelt.
+- Verschuldete Minderung, Zugehörigkeit eines Bereicherungsanspruchs und Nettowert einer Verwendung sind als rechtlich und tatsächlich zugeordnete Positionen erfasst. Weitergehende Berechnungen, Rechtsbehelfe und Vollstreckung werden gesondert bestimmt.
+- Vorausgesetzt werden der Nachweis des konkreten fortgesetzten Gesamtguts und, für den Ablauf des Aufschubs, sein ausdrücklich geprüftes Ende. Die besonderen einzelnen Beendigungsgründe werden in den folgenden Vorschriften ausgewertet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1366 (Absätze 1, 3 und 4. Vertrag ohne Einwilligung und Verfahren anschließender Genehmigung.), § 1367 (Einseitiges Geschäft ohne erforderliche Einwilligung.), § 1419 (Absätze 1 und 2. Einzelverfügung, Teilung und Aufrechnung.), § 1422 (Sätze 1 und 2. Verwaltungsmacht und fehlende persönliche Verpflichtung der anderen Seite.), § 1423 (Sätze 1 und 2. Geschäfte über das Gesamtgut im Ganzen.), § 1424 (Sätze 1 und 2. Grundstück, eingetragenes Schiff und Schiffsbauwerk.), § 1425 (Absätze 1 und 2. Schenkungen, frühere Versprechen und Ausnahme.), § 1426 (Ersetzung im gerichtlich konkret zugeordneten Verfahren.), § 1427 (Absätze 1 und 2. Genehmigungsverfahren und Widerruf des Dritten.), § 1428 (Eigenständige gerichtliche Geltendmachung ohne notwendige Mitwirkung des Verwalters.), § 1434 (Herausgabe der konkret aus unzulässigem Geschäft erlangten Bereicherung.), § 1435 (Sätze 1 und 3. Verwaltungspflicht und Ersatz bei Minderung.), § 1436 (Sätze 1 und 2. Vertretung im Aufgabenkreis und bei Bestellung der anderen Seite.), § 1445 (Absätze 1 und 2. Wertverwendung zwischen Gesamtgut und eigenem Vorbehaltsgut oder Sondergut.), § 1483 (Absatz 1. Bestimmung der anteilsberechtigten Personen.), § 1494 (Beendigung durch Tod des überlebenden Ehegatten.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGR-NUR-UEBERLEBENDER-VERWALTET` | Kai hat die Stellung des Alleinverwalters. Das gemeinsame Kind ist anteilsberechtigt. Eine bloß beabsichtigte Besitzergreifung wird getrennt von einer tatsächlichen Handlung geprüft. | Der konkret bezeichnete Überlebende hat die rechtliche Stellung des Ehegatten, der das Gesamtgut allein verwaltet. · Der anteilsberechtigte Abkömmling hat die im Verweis für die andere Seite bestimmte rechtliche Stellung. · Der Überlebende ist in seinem Verwaltungsbereich zur Besitzergreifung an der bezeichneten Sache befugt. | 1 | 0 |
+| `FGR-KONTOFORDERUNG-KEINE-SACHE` | Kai will an einer reinen Kreditforderung Besitz ergreifen. Die eingeordnete Rechtsposition ist keine Sache. | — | 2 | 0 |
+| `FGR-ANTEIL-NICHT-EINZELN-VERFUEGBAR` | Der anteilsberechtigte Abkömmling möchte innerhalb der noch fortgesetzten Gütergemeinschaft allein über seinen Anteil verfügen oder Teilung verlangen. | Der Beteiligte kann über seinen Anteil am Gesamtgut nicht einzeln verfügen. · Der Beteiligte kann die Teilung des noch fortgesetzten Gesamtguts aus diesem Sachverhalt nicht verlangen. | 0 | 0 |
+| `FGR-AUFRECHNUNG-OHNE-GESAMTGUTSHAFTUNG` | Die Hauptforderung gehört zur fortgesetzten Masse. Die Gegenforderung kann nach ausdrücklicher Beurteilung nicht aus der Masse berichtigt werden. | Die konkret bezeichnete Gegenforderung kann bei fehlender Befriedigungsmöglichkeit aus dem Gesamtgut nicht gegen diese Gesamtgutsforderung aufgerechnet werden. | 0 | 0 |
+| `FGR-VERFUEGUNG-UEBER-GESAMTGUT-IM-GANZEN` | Kai will sich zur Verfügung über das gesamte fortgesetzte Gesamtgut verpflichten. | Das bezeichnete Geschäft des Überlebenden setzt nach den entsprechend anwendbaren Voraussetzungen die konkret benötigte Einwilligung voraus. | 0 | 0 |
+| `FGR-BESONDERER-GRUNDBESITZ-UND-REGISTRIERTES-SCHIFF` | Die von Kai beabsichtigten Geschäfte betreffen das konkret bezeichnete Grundstück oder ein eingetragenes Schiff. | Das bezeichnete Geschäft des Überlebenden setzt nach den entsprechend anwendbaren Voraussetzungen die konkret benötigte Einwilligung voraus. · Das Familiengericht kann auf den konkret bezeichneten Antrag die Einwilligung dieser Person im geprüften Umfang ersetzen. | 0 | 0 |
+| `FGR-GUTSGESCHENK-UND-ANSTANDSAUSNAHME` | Eine gewöhnliche Schenkung aus dem Gesamtgut und die tatsächlich als sittlich gebotene Schenkung beurteilte Alternative haben getrennte gesetzliche Voraussetzungen. | Das bezeichnete Geschäft des Überlebenden setzt nach den entsprechend anwendbaren Voraussetzungen die konkret benötigte Einwilligung voraus. | 2 | 0 |
+| `FGR-VERTRAG-OHNE-EINWILLIGUNG-GENEHMIGUNGSABHAENGIG` | Der Grundstücksvertrag wurde ohne die erforderliche Einwilligung geschlossen. Der gemeinsame Abkömmling ist für alle im Verfahren rechtlich erforderlichen Positionen eingeordnet. | Der ohne die erforderliche Einwilligung geschlossene Vertrag hängt im geprüften Umfang von der Genehmigung ab. · Der Dritte kann den Vertrag bei erfüllter Kenntnisprüfung bis zur Genehmigung widerrufen. | 4 | 0 |
+| `FGR-AUFFORDERUNG-UND-ABLAUF` | Der Überlebende hat die Aufforderung des Dritten empfangen. Die rechtlich berechnete Zweiwochenfrist ist abgelaufen. Eine wirksame Genehmigung fehlt ausdrücklich. | Mit Empfang der Aufforderung ist die Genehmigung dem Dritten innerhalb der Zweiwochenfrist zu erklären. · Mangels fristgerechter Genehmigung gilt diese als verweigert. Der Vertrag ist im geprüften Umfang unwirksam. | 4 | 0 |
+| `FGR-GENEHMIGUNG-NACH-AUFFORDERUNG` | Die Genehmigung ist aufgrund belegter Verfahrenszuordnung und richtiger Empfängerstellung beim Dritten innerhalb der Frist eingegangen. | Mit Empfang der Aufforderung ist die Genehmigung dem Dritten innerhalb der Zweiwochenfrist zu erklären. · Die nachträgliche Genehmigung trägt die Wirksamkeit dieses Vertrags im geprüften Zustimmungsumfang. | 6 | 0 |
+| `FGR-VERTRETUNG-IM-GENEHMIGUNGSVERFAHREN-OFFEN` | Ein Beteiligter ist anteilsberechtigt. Ob er die gesamte für die Genehmigung erforderliche geklärte Stellung innehat, bleibt offen. | — | 4 | 2 |
+| `FGR-EINSEITIG-UND-GERICHTLICHE-GELTENDMACHUNG` | Kai verfügt einseitig ohne erforderliche Einwilligung über ein konkret bezeichnetes Recht. Die eigenständige gerichtliche Geltendmachung durch den konkret berechtigten Abkömmling ist für das Recht festgestellt. | Das konkret vorgenommene einseitige Geschäft ist wegen der fehlenden erforderlichen Einwilligung unwirksam. · Der konkret dazu befugte anteilsberechtigte Abkömmling kann das Recht gegen Dritte gerichtlich ohne Mitwirkung des Überlebenden geltend machen. | 0 | 0 |
+| `FGR-HERAUSGABE-KONKRETER-BEREICHERUNG` | Das Geschäft ohne die erforderliche Einwilligung führte nachweislich zu einer bestimmten Bereicherung der Masse; der konkrete Herausgabegrund ist geprüft. | Die konkret erlangte Bereicherung ist nach den einschlägigen Vorschriften aus dem Gesamtgut herauszugeben. | 0 | 0 |
+| `FGR-VERWALTUNGSPFLICHT-UND-KONKRETER-NETTOVERLUST` | Der Überlebende hat ordnungsgemäß zu verwalten. Durch die konkrete nicht genehmigte Verfügung tritt nach Bewertung aller eingegangenen Gegenwerte ein Nettogesamtgutsverlust von 100 Euro ein. | Der Überlebende ist zur ordnungsgemäßen Verwaltung des fortgesetzten Gesamtguts verpflichtet. · Der konkret festgestellte und rechtlich zugeordnete Nettogesamtgutsverlust von 10000 Cent ist zu ersetzen. | 0 | 0 |
+| `FGR-VERSCHULDETE-UNTERLASSUNG-OHNE-RECHTSGESCHAEFT` | Der Überlebende unterließ schuldhaft eine konkret zugeordnete Erhaltungsmaßnahme. Daraus entstand der belegte Nettogesamtgutsverlust auch ohne Rechtsgeschäft. | Der konkret festgestellte und rechtlich zugeordnete Nettogesamtgutsverlust von 10000 Cent ist zu ersetzen. | 0 | 0 |
+| `FGR-BETREUER-IM-EINSCHLAEGIGEN-AUFGABENKREIS` | Der rechtswirksam bestellte und für die Verwaltung zuständige Betreuer ist selbst der anteilsberechtigte Abkömmling. | Der bezeichnete Betreuer vertritt den Überlebenden bei den konkret erfassten Rechten und Pflichten der Gesamtgutsverwaltung. | 0 | 0 |
+| `FGR-WERTERSATZ-BEI-VERWENDUNG-IN-BEIDEN-RICHTUNGEN` | Eine Verwendung aus der Masse in eigenes Vorbehaltsgut und eine eigenständige Verwendung aus Sondergut zugunsten der Masse werden getrennt beziffert geprüft. | Der Überlebende muss dem fortgesetzten Gesamtgut den Wert des konkret für sein eigenes Vorbehaltsgut oder Sondergut Verwendeten ersetzen. Der konkret bestimmte Wert beträgt 14000 Cent. · Der konkret bestimmte Wertersatz beträgt 14000 Cent. · Der Überlebende kann Ersatz des konkret für das fortgesetzte Gesamtgut verwendeten eigenen Vorbehaltsguts oder Sonderguts verlangen. Der konkret bestimmte Wert beträgt 9000 Cent. · Der konkret bestimmte Wertersatz beträgt 9000 Cent. | 0 | 0 |
+| `FGR-TATSAECHLICHER-EINBAU-OHNE-RECHTSGESCHAEFT` | Der Überlebende hat Material aus dem fortgesetzten Gesamtgut tatsächlich in eine eigene private Anlage eingebaut. Ein davon getrenntes Rechtsgeschäft wurde ausdrücklich nicht vorgenommen. | Der Überlebende muss dem fortgesetzten Gesamtgut den Wert des konkret für sein eigenes Vorbehaltsgut oder Sondergut Verwendeten ersetzen. Der konkret bestimmte Wert beträgt 14000 Cent. · Der konkret bestimmte Wertersatz beträgt 14000 Cent. | 0 | 0 |
+| `FGR-VERWENDUNG-ERWIESEN-WERT-OFFEN` | Der konkrete Vermögenseinsatz für das Gesamtgut und der gesetzliche Ersatzgrund stehen fest. Der maßgebliche Wert ist noch ungeklärt. | Der Überlebende kann Ersatz des konkret für das fortgesetzte Gesamtgut verwendeten eigenen Vorbehaltsguts oder Sonderguts verlangen. | 0 | 1 |
+| `FGR-BEIDE-INTERNEN-LEISTUNGEN-VOR-BEENDIGUNG-AUFGESCHOBEN` | Kai schuldet der fortgesetzten Masse Ersatz und hat aufgrund eines anderen belegten Vorgangs auch eine Innenforderung. Die Fortsetzung besteht weiterhin. | Die bezeichnete Leistung des Überlebenden zum fortgesetzten Gesamtgut ist nach dieser Vorschrift erst nach Beendigung zu leisten. · Die bezeichnete Leistung des Überlebenden zum fortgesetzten Gesamtgut bleibt vor Beendigung der Fortsetzung aufgeschoben. · Die bezeichnete Leistung aus dem fortgesetzten Gesamtgut an den Überlebenden ist nach dieser Vorschrift erst nach Beendigung zu leisten. · Die bezeichnete Leistung aus dem fortgesetzten Gesamtgut an den Überlebenden bleibt vor Beendigung der Fortsetzung aufgeschoben. | 2 | 0 |
+| `FGR-AUFSCHUB-ENDET-BEI-TATSAECHLICHER-BEENDIGUNG` | Die gesetzlich zugeordnete Fortsetzung ist rechtswirksam beendet. Der zuvor bestehende besondere Zahlungsaufschub entfällt. | Die bezeichnete Leistung aus dem fortgesetzten Gesamtgut an den Überlebenden ist nach dieser Vorschrift erst nach Beendigung zu leisten. · Für die konkret bezeichnete interne Leistung ist der gesetzliche Aufschub nach der Beendigung entfallen. | 1 | 0 |
+| `FGR-WIDERSPRUCH-ENDE-UND-FORTBESTAND` | Zur selben Bewertung sind rechtswirksame Beendigung und der Fortbestand derselben konkreten Fortsetzung belegt. | Die bezeichnete Leistung aus dem fortgesetzten Gesamtgut an den Überlebenden ist nach dieser Vorschrift erst nach Beendigung zu leisten. | 0 | 2 |
+| `FGR-WIDERSPRUCH-FORTBESTAND-UND-FESTGESTELLTES-ENDE` | Die rechtlich maßgebliche Akte bezeichnet die Fortsetzung zum selben Zeitpunkt als bestehend und beendet. | Die bezeichnete Leistung des Überlebenden zum fortgesetzten Gesamtgut ist nach dieser Vorschrift erst nach Beendigung zu leisten. | 0 | 2 |
+
+## Gesamtgutsschulden und persönliche Haftung bei fortgesetzter Gütergemeinschaft (§§ 1488–1489 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityLiabilityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1488 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1489 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Betrachtet wird die fortgesetzte Gütergemeinschaft im konkreten laufenden Zustand. Ihre spätere Beendigung, Auseinandersetzung und danach weiter geltende Haftung werden gesondert geprüft.
+- § 1489 Absatz 2 ordnet den geprüften Fall und den historischen Bestand dem entsprechenden Regelungsrahmen der Erbenhaftung zu. Welche weiteren konkreten Beschränkungen eingreifen, wird nach den Voraussetzungen der jeweils einschlägigen Anschlussvorschriften bewertet.
+- Das Modell prüft den Anfangsbestand anhand rechtlich eingeordneter Gegenstände und ihres Eintrittszeitpunkts. Die vollständige historische Bestandsliste oder ein unabhängig positiv erfasster Einzelgegenstand sind getrennte Eingaben.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1437 (Grundsätze früherer Gesamtgutshaftung bei Alleinverwaltung.), § 1459 (Grundsätze früherer Gesamtgutshaftung bei gemeinschaftlicher Verwaltung.), § 1483 (Wirksamer Eintritt und Bestimmung der anteilsberechtigten gemeinsamen Abkömmlinge.), § 1485 (Bestand des fortgesetzten Gesamtguts.), § 1967 (Absätze 1 und 2. Erbenhaftung für Nachlassverbindlichkeiten und Begriff.), § 1975 (Beschränkung der Erbenhaftung in den dort bezeichneten Fällen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGL-EIGENE-VERBINDLICHKEIT-DES-UEBERLEBENDEN` | Kai hat eine eigenständig begründete persönliche Schuld. Geprüft werden die Zugehörigkeit zur fortgesetzten Masse und die eigene persönliche Haftung. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Durch die fortgesetzte Gütergemeinschaft allein entsteht für diesen anteilsberechtigten Abkömmling keine persönliche Haftung für die bezeichnete Verbindlichkeit. | 3 | 0 |
+| `FGL-SCHULD-DES-VERSTORBENEN-BEREITS-GESAMTGUTSSCHULD` | Die konkret bezeichnete Schuld der Verstorbenen war in der früheren ehelichen Gütergemeinschaft eine Gesamtgutsverbindlichkeit. Kais persönliche Haftung beruht allein auf der Fortsetzung. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Für diese ausschließlich durch die Fortsetzung entstandene persönliche Haftung gelten die Regeln über die Haftung eines Erben für Nachlassverbindlichkeiten entsprechend. · Für die entsprechende Erbenhaftung tritt der Bestand des fortgesetzten Gesamtguts im Zeitpunkt des Eintritts an die Stelle des Nachlasses. · Für den bezeichneten Gegenstand gehörte mindestens ein belegter Rechtstitel zum Anfangsbestand der entsprechenden Haftungsmasse. · Durch die fortgesetzte Gütergemeinschaft allein entsteht für diesen anteilsberechtigten Abkömmling keine persönliche Haftung für die bezeichnete Verbindlichkeit. | 0 | 0 |
+| `FGL-SCHULD-DES-VERSTORBENEN-FRUEHER-NICHT-GESAMTGUTSSCHULD` | Die zugeordnete Verbindlichkeit der Verstorbenen war nach gesonderter Prüfung keine Verbindlichkeit der früheren ehelichen Gütergemeinschaft. | — | 1 | 0 |
+| `FGL-FRUEHERE-HAFTUNG-AUS-ANDERER-GLAEUBIGERAKTE` | Der vorgelegte frühere Befund zur Gesamtgutshaftung betrifft eine Forderung eines anderen Gläubigers. | — | 0 | 1 |
+| `FGL-ALTERNATIVE-EIGENE-SCHULD-DES-ABKOEMMLINGS` | Das gemeinsame Kind handelt selbst und begründet eine eigene Verbindlichkeit. Diese wird getrennt von einer Verbindlichkeit des überlebenden Ehegatten oder der Verstorbenen bewertet. | — | 2 | 0 |
+| `FGL-ANFANGSBESTAND-GEGEBEN` | Das Grundstück stand im rechtlich bestätigten Anfangsbestand an Tag 410. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Für diese ausschließlich durch die Fortsetzung entstandene persönliche Haftung gelten die Regeln über die Haftung eines Erben für Nachlassverbindlichkeiten entsprechend. · Für die entsprechende Erbenhaftung tritt der Bestand des fortgesetzten Gesamtguts im Zeitpunkt des Eintritts an die Stelle des Nachlasses. · Für den bezeichneten Gegenstand gehörte mindestens ein belegter Rechtstitel zum Anfangsbestand der entsprechenden Haftungsmasse. | 0 | 0 |
+| `FGL-ZWEI-TITEL-AM-SELBEN-GEGENSTAND` | Für denselben Gegenstand ist ein eigener Titel der Anfangsmasse belegt. Das behauptete fremde Vollrecht fällt dagegen nicht in die beschränkte Haftungsmasse. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Für diese ausschließlich durch die Fortsetzung entstandene persönliche Haftung gelten die Regeln über die Haftung eines Erben für Nachlassverbindlichkeiten entsprechend. · Für die entsprechende Erbenhaftung tritt der Bestand des fortgesetzten Gesamtguts im Zeitpunkt des Eintritts an die Stelle des Nachlasses. · Für den bezeichneten Gegenstand gehörte mindestens ein belegter Rechtstitel zum Anfangsbestand der entsprechenden Haftungsmasse. · Der konkret bezeichnete Rechtstitel der Vermögensposition gehört zum für diese Verbindlichkeit maßgeblichen Anfangsbestand. | 1 | 0 |
+| `FGL-NACH-EINTRITT-ERWORBENES-OBJEKT` | Die Maschine wurde zwar in der Fortsetzung erworben, aber erst an Tag 485 und damit nach dem für die entsprechende Erbenhaftung maßgeblichen Anfangsbestand. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Für diese ausschließlich durch die Fortsetzung entstandene persönliche Haftung gelten die Regeln über die Haftung eines Erben für Nachlassverbindlichkeiten entsprechend. · Für die entsprechende Erbenhaftung tritt der Bestand des fortgesetzten Gesamtguts im Zeitpunkt des Eintritts an die Stelle des Nachlasses. | 1 | 0 |
+| `FGL-BESTANDSLISTE-AM-FALSCHEN-TAG` | Die vorgelegte Bestandsliste stammt von Tag 510. Der maßgebliche Eintritt war an Tag 410. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Für diese ausschließlich durch die Fortsetzung entstandene persönliche Haftung gelten die Regeln über die Haftung eines Erben für Nachlassverbindlichkeiten entsprechend. · Für die entsprechende Erbenhaftung tritt der Bestand des fortgesetzten Gesamtguts im Zeitpunkt des Eintritts an die Stelle des Nachlasses. | 0 | 1 |
+| `FGL-ANFANGSLISTE-WIDERSPRUCH-ZUM-SELBEN-TITEL` | Die historischen Aufzeichnungen ordnen denselben Rechtstitel einmal der historischen Anfangsmasse zu und schließen ihn in einer anderen belastbaren Zeile ausdrücklich aus. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. · Für diese ausschließlich durch die Fortsetzung entstandene persönliche Haftung gelten die Regeln über die Haftung eines Erben für Nachlassverbindlichkeiten entsprechend. · Für die entsprechende Erbenhaftung tritt der Bestand des fortgesetzten Gesamtguts im Zeitpunkt des Eintritts an die Stelle des Nachlasses. | 0 | 1 |
+| `FGL-NACH-BEENDIGUNG-FORTBESTEHEN-DER-PERSOENLICHEN-HAFTUNG-OFFEN` | Die fortgesetzte Gütergemeinschaft ist inzwischen beendet. Die noch einschlägige persönliche Haftung für die konkrete Forderung ist nach Beendigung gesondert zu beurteilen. | — | 1 | 4 |
+| `FGL-NACH-BEENDIGUNG-GEPRUEFTE-NICHTEXISTENZ-DER-SCHULD` | Die Masse ist beendet. Für die aktuelle Prüfung ist das Erlöschen genau der konkret bezeichneten Schuld nachgewiesen. | — | 5 | 0 |
+| `FGL-WIDERSPRUCH-PERSOENLICHE-HAFTUNGSGRUNDLAGEN` | Für dieselbe persönliche Schuld sind sowohl ein selbstständiger persönlicher Schuldgrund als auch der ausschließliche Eintritt durch die Fortsetzung ausdrücklich behauptet. | Die konkret zugeordnete Verbindlichkeit fällt unter die Verbindlichkeiten der fortgesetzten Gütergemeinschaft. · Der überlebende Ehegatte haftet persönlich gegenüber dem bezeichneten Gläubiger für diese Verbindlichkeit der fortgesetzten Gütergemeinschaft. | 0 | 3 |
+| `FGL-NICHT-ANTEILSBERECHTIGTES-KIND` | Das Kind aus der anderen Beziehung hat für die konkrete Schuld keine anteilsberechtigte Stellung in der Fortsetzung. | — | 1 | 0 |
 
 ## Ablehnung der fortgesetzten Gütergemeinschaft (§ 1484 BGB)
 
@@ -24914,6 +25166,102 @@ Für 6233 der 8842 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675m-SPERRE-NACH-ANZEIGE` | Ab dem tatsächlichen Zugang der Meldung um die bezeichnete Zeit muss jede weitere einschlägige Nutzung verhindert werden. | Tatsächlich zugegangene Anzeige begründet eigenständige Pflicht des Ausgebers · Anbieter unterbindet alle einschlägigen Nutzungen ab Zugang | 1 | 0 |
 | `675m-ACHTZEHN-MONATE` | Die Anfrage zum Nachweis bezieht sich exakt auf die vor 18 Kalendermonaten eingegangene Anzeige. Letzte Sekunde und erster Tag danach werden verglichen. | Anfrage am letzten geschützten Kalendertag trägt den Anspruch auf Beweismittel · Gesetzlich verlangte Möglichkeit zum Beweis ist tatsächlich bereitgestellt | 1 | 0 |
 | `675m-KARTENAUSGEBER-UND-ANTWORT` | Ein anderer Kartenausgeber hat tatsächliche Betragsverfügbarkeit angefragt. Der Zahler verlangt Identifizierungsdaten und die tatsächlich erteilte Nein-Antwort. | Zahler kann die Daten des tatsächlich ersuchenden Kartenausgebers verlangen · Tatsächlich erteilte Nein-Antwort wird korrekt an genau den Nutzer weitergereicht · Mitteilung ist bei belegter Erteilung der Antwort auch ohne bekannten Inhalt geschuldet | 2 | 1 |
+
+## Zugang und kalenderbezogene Terminvereinbarungen nach § 675n BGB
+
+[Quellenzuordnung](../sources/packages/payment-order-access.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentOrderAccessCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675n | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Erfasste Zahlungsdienstverhältnisse nach dem zugeordneten aktuellen Rechtsstand. §§ 675c und 675f liefern die Vertragsschnittstelle. Art. 229 § 45 EGBGB und Zugang im Sinne des § 130 bleiben rechtlich zugeordnete Voraussetzungen.
+- Keine automatische Uhrzonenrechnung und kein allgemeiner Bankkalender. Bewiesene kalendarische Suche hat einen Horizont von 40 Tagen in der jeweils gewählten Richtung. Derselbe Marker ohne belegte Ereignisreihenfolge bleibt offen.
+- Zugangsfiktionen der Ausführungsfrist werden allein für § 675s Abs. 1 bereitgestellt. Spezielle Nichtzugangsfiktion bei berechtigter Ausführungsablehnung folgt aus § 675o Abs. 3.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1 zu unabhängig rechtlich zu bestimmendem Zugang), § 675f (Abs. 1, Abs. 2 und Abs. 4 zur konkreten Zahlungsdienstbeziehung und zum erteilten Zahlungsauftrag), § 675s (Abs. 1 als ausschließlicher Zweck der bezeichneten Annahmeschwelle und Terminregelung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. Druck-S. 107–108. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675n-ZUGANG-UND-ANNAHMESCHWELLE` | Ein Auftrag geht Freitag nach der konkret belegten gültigen Annahmeschwelle ein. | Der Auftrag ist am Freitag tatsächlich beim zuständigen Zahlungsdienstleister zugegangen · Allgemeiner Zugang bleibt am Geschäftstag Freitag · Nur für die Ausführungsfrist wird der folgende Geschäftstag Montag maßgeblich | 1 | 0 |
+| `675n-GESCHAEFTSTAG-UND-KALENDER` | Der Auftrag erreicht Samstag den Anbieter. Die Kalenderakte des konkret maßgeblichen Zahlungsdienstleisters variiert. | An nachweislich geschäftsfreiem Samstag eingegangener Auftrag gilt Montag als zugegangen · Samstag ist beim eigenen nachweislich zur Ausführung tätigen Anbieter Geschäftstag | 0 | 2 |
+| `675n-AUSFUEHRUNGSVEREINBARUNG` | Fester Tag, Fristende und Mittelbereitstellung werden auf genau diesen Auftrag und seinen Zahlungskontext bezogen. | Der vereinbarte Geschäftstag ist für die Frist als Zugangsbezug maßgeblich · Vereinbartes Fristende am geschäftsfreien Sonntag führt für die Ausführungsfrist auf Montag · Termin der tatsächlich zugeordneten Mittelbereitstellung ist für die Ausführungsfrist entscheidend | 1 | 1 |
+
+## Zahlungsauftragsablehnung, Mitteilung und Zugangsfiktion nach § 675o BGB
+
+[Quellenzuordnung](../sources/packages/payment-order-refusal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentOrderRefusalCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675o | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Mitteilungszeit ist auf einen gesondert rechtlich zugeordneten Fristbefund nach § 675s Abs. 1 oder die Feststellung, dass hier nur Unverzüglichkeit als Zeitgrenze gilt, angewiesen.
+- Weitere gesetzliche Ablehnungsgründe und konkrete Offenlegungsverbote bleiben fallbezogene Beurteilungen. Einzelne Ablehnung oder Unkenntnis trägt für sich keine generelle Ablehnungsbefugnis.
+- Zahlungsdienstleister des Empfängers und Auslösedienste haben in der erfassten eigenen Rechtsbeziehung einen inhaltlich zugeordneten Mitteilungstatbestand. Die besondere Entgeltbefugnis und Nichtzugangsfiktion sind an die erfasste rechtmäßige Ablehnung beim Zahlerdienstleister geknüpft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1 zum rechtlich zugeordneten Zugang der Mitteilung), § 675f (Abs. 5 zur gesetzlichen Entgeltzulassung und zu den tatsächlichen Kosten), § 675i (Abs. 2 Nr. 4 zur Vereinbarung für ein Kleinbetragsinstrument, wenn die Nichtausführung aus den Umständen hervorgeht), § 675j (Abs. 1 und Abs. 2 zum gesondert festzustellenden Autorisierungsbefund), § 675n (Abs. 1 zum tatsächlichen Zugang und dessen eigenständigem Rechtsbezug), § 675s (Abs. 1 zur Referenzfrist und Art der Nichtzugangswirkung), § 675y (Zweck der gesetzlichen Fiktion bei Nichtausführung oder fehlerhafter Ausführung), § 675z (Gesetzlich bezeichneter Zweck der Nichtzugangsfiktion im Haftungsbereich). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZAG § 1 (Abs. 21 und Abs. 33 zur rechtlichen Zuordnung von Lastschrift und Zahlungsauslösedienst). [Archiv](../sources/originals/zag-gii-xml-20260702-215526/zag.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zag_2018/xml.zip)
+- GwG § 47 (Abs. 1 Nr. 1 und Abs. 2 zur konkret geprüften Informationssperre und ihren Ausnahmen). [Archiv](../sources/originals/gwg-gii-xml-20260831-215514/gwg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/gwg_2017/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. Druck-S. 108. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 158. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675o-AUTORISIERT-UND-AUSFUEHRBAR` | Der Zahlungsdienstleister des Zahlers lehnt einen erfassten Auftrag tatsächlich ab. Autorisierung, Bedingungen und gesetzliche Zulässigkeit werden getrennt geprüft. | Ablehnung eines autorisierten, die Ausführungsbedingungen erfüllenden und im Übrigen gesetzeskonformen Auftrags ist verboten | 0 | 1 |
+| `675o-MITTEILUNG-ZEIT-UND-GRUENDE` | Nutzer erhält eine konkrete Benachrichtigung. Rechtzeitigkeit, Inhalte und das begrenzte gesetzliche Offenlegungsverbot werden einzeln betrachtet. | Tatsächliche Ablehnungsmitteilung erfolgt zulässig innerhalb der rechtlich maßgeblichen Frist · Nur der rechtlich geschützte Grund darf bei weiter erteilter Information fehlen | 2 | 0 |
+| `675o-AUSLOESER-UND-EMPFAENGERBANK` | Auslösedienst und Empfängerbank können jeweils vor Zugang bei der Zahlerbank ablehnen. Jeder erreicht den Nutzer seines konkret zugeordneten Dienstes. | Ablehnung der Auslösung ist dem Nutzer unverzüglich mitgeteilt · Die Händlerbank unterrichtet ihren Zahlungsempfänger über die tatsächlich zugeordnete Ablehnung | 2 | 1 |
+| `675o-GEBUEHR-UND-ZUGANGSFIKTION` | Der Auftrag ist tatsächlich zugegangen. Bei berechtigt abgelehnter Ausführung bleiben Gebührentatbestand und gesetzlich beschränkte Nichtzugangsfiktion getrennt. | Wirksam vereinbarte und kostenangemessene Gebühr für den berechtigten Ablehnungsvorgang ist geschuldet · Nur für die erfasste Ausführungsfrist gilt der Auftrag als nicht zugegangen | 2 | 0 |
+
+## Widerruf, Widerruflichkeit und besondere Zeitgrenzen nach § 675p BGB
+
+[Quellenzuordnung](../sources/packages/payment-order-revocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentOrderRevocationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675p | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Widerrufsmöglichkeit und real erklärter Widerruf haben getrennte Typen. § 675j Abs. 2 übernimmt den zeitlichen Befund für eine gesondert prüfbare Erklärung zum Widerruf der Zustimmung.
+- Für spät eingehende Zustimmung einer anderen Partei zur früheren Widerrufserklärung braucht es eine rechtliche Feststellung ihres Wirkungszeitpunkts. Klärungsbedarf bei nachweislich kollidierenden Sonderfristen sowie bei fehlender Reihenfolge im selben Zeitmarker.
+- Wirkung einer Kleinbetragsabrede und besondere Regeln des bezeichneten Zahlungssystems haben einen eigenen Prüfungspfad. Erstattung nach § 675x bleibt eigenständig.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1 zum rechtlichen Zugang konkret bezeichneter Erklärungen), § 675f (Abs. 5 zu Rahmenvertragsentgelt und Kosten), § 675i (Abs. 2 Nr. 5 zur wirksam vereinbarten Kleinbetragsausnahme nach Übermittlung oder Erteilung der Zustimmung), § 675j (Abs. 2 zur Zeitgrenze für den gesonderten Widerruf der Zustimmung), § 675n (Abs. 1 zur normalen Zugangsprüfung und Abs. 2 zur rechtmäßigen Terminabrede), § 675x (Eigenständig vorbehaltenes Erstattungsrecht). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZAG § 1 (Abs. 21 zur Lastschrift, Abs. 33 zum konkreten Zahlungsauslösedienst). [Archiv](../sources/originals/zag-gii-xml-20260702-215526/zag.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zag_2018/xml.zip)
+- KWG § 1 (Abs. 16 zur rechtlich einzuordnenden Systemstellung im gesetzgeberischen Verweisungszusammenhang). [Archiv](../sources/originals/kwg-gii-xml-20261208-215505/kwg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/kredwg/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. Druck-S. 109. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 158–159. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675p-WIDERRUFSZEIT-UND-ERKLAERUNG` | Zeitliche Möglichkeit besteht vor dem zugeordneten Bankzugang. Der tatsächlich zugegangene Widerruf und der eigenständige Widerruf der Zustimmung werden getrennt geprüft. | Auftragswiderruf ist beim geprüften Zeitpunkt vor Bankzugang noch möglich · Die getrennt festgestellte Erklärung widerruft den bezeichneten Auftrag wirksam | 1 | 0 |
+| `675p-ZUSTIMMUNG-AUSLOESUNG-UND-LASTSCHRIFT` | Bei Zahlung über einen Auslösedienst wird die vor dem Bankzugang zugegangene Zustimmung verglichen. Eine Lastschrift hat einen separat bestimmten vorhergehenden Geschäftstag. | Vor tatsächlich zugegangener Zustimmung zum Auslösungsweg ist ein Widerruf möglich · Bei Lastschrift ist Widerruf am letzten vorgeschalteten Geschäftstag bis Tagesende möglich | 2 | 1 |
+| `675p-TERMIN-WIDERRUF` | Für den tatsächlich bereits vereinbarten Termin wird der vorige Geschäftstag ermittelt. Eine erst später vereinbarte Verschiebung wird gesondert geprüft. | Widerruf ist am Ende des für den vereinbarten Termin maßgeblichen vorherigen Geschäftstags möglich | 1 | 0 |
+| `675p-SPAETZULASSUNG-UND-ENTGELT` | Später Widerruf ist im jeweiligen Zahlungsdienstverhältnis konkret vereinbart. Bei Empfängerauslösung bleiben Zustimmung und tatsächlicher Vollzug separat nachzuweisen. | Wirksame besondere Vereinbarung ermöglicht den späteren Auftragswiderruf · Auch der zuständige Zahlungsempfänger hat konkret zugestimmt und die Zahlung ist nicht vollendet · Der begründet zugelassene späte Widerruf wurde bearbeitet. Die wirksam vereinbarte Gebühr ist belegbar | 1 | 0 |
+| `675p-ZAHLUNGSVERKEHRSSYSTEM` | Für genau den bezeichneten Auftrag zwischen Teilnehmern bestimmt die konkrete Systemregel einen Zeitanker. | Bei Erreichen des tatsächlich bestimmten Zeitpunktes ist der Teilnehmerauftrag unwiderruflich | 1 | 0 |
 
 ## Quittung, Kosten, Überbringermacht und Schuldschein (§§ 368–371 BGB)
 
