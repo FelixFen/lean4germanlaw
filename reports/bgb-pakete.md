@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2087 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8604 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2072 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2056 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2097 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8657 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2082 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2066 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5778 Beweisterme und 16378 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17571 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5847 Beweisterme und 16525 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17644 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 683 | 206 |
+| 2 · Recht der Schuldverhältnisse | 889 | 689 | 200 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 351 | 126 |
-| 5 · Erbrecht | 436 | 371 | 65 |
+| 5 · Erbrecht | 436 | 375 | 61 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -6363,6 +6363,62 @@ Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPB-NO-DEFICIT-EQUAL-SHARE` | Der hinterlassene Erbteil entspricht genau der Hälfte des gesetzlichen Erbteils. | — | 2 | 0 |
 | `CPB-VALUATION-BURDEN-TREATMENT-OPEN` | Der Anspruchsgrund wegen der kleinen Quote ist belegt. Die Behandlung der in § 2306 genannten Belastungen in der Bewertung ist offen. | Der hinterlassene Erbteil unterschreitet die Hälfte des gesetzlichen Erbteils. Der Anspruchsteller kann vom bezeichneten Miterben den fehlenden Wert als Zusatzpflichtteil verlangen. | 0 | 1 |
 
+## Bedingte, ungewisse oder unsichere Nachlasspositionen für den Pflichtteil nach § 2313 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-conditional-valuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareConditionalValuation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2313 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Bewertung betrifft konkret bezeichnete Rechte und Verbindlichkeiten, deren rechtliche Einordnung, Bedingungseintritt oder Klärung zeitlich und sachlich begutachtet ist. Anfangsansatz und spätere Ausgleichungsgrundlage werden getrennt ausgewertet.
+- Die Auswirkung auf den Pflichtteilsbetrag wird nur bei eindeutig demselben berücksichtigten Inventarposten sowie belegter Quoten- und Bewertungsgrundlage berechnet. Erfüllung der Verwaltungspflichten und weitere Rechtsfolgen bleiben eigenständige Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 158 (Aufschiebende und auflösende Bedingung), § 2303 (Anwendbare Pflichtteilsquote und Anspruchsposition), § 2311 (Konkreter Nachlasswert für den Pflichtteil). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPCV-SUSPENSIVE-RIGHT-LATER-OCCURS` | Das Recht ist beim Erbfall aufschiebend bedingt. Der spätere Eintritt erhöht den in dieser Fallakte berechneten Pflichtteilswert. | Die aufschiebend bedingte Position bleibt für den zunächst zum Erbfall angesetzten Nachlasswert außer Ansatz. · Die Wertänderung des Pflichtteils in dieser Rechnung beträgt 100000 kleinere Währungseinheiten (EUR). | 2 | 2 |
+| `CPCV-RESOLUTIVE-LIABILITY-LATER-DROPS` | Die auflösend bedingte Verbindlichkeit wird zunächst angesetzt. Durch den späteren Bedingungseintritt fällt sie weg. | Die auflösend bedingte Position geht zunächst wie eine unbedingte Position in die Bewertung ein. · Die veränderte Rechtslage erfordert eine entsprechende Ausgleichung. · Der anfängliche Geldansatz beträgt 400000 kleinere Währungseinheiten (EUR). | 2 | 2 |
+| `CPCV-RESOLUTIVE-LIABILITY-WITH-OPEN-VALUE` | Die Schuld ist nachweislich auflösend bedingt. Ihr fachlich ermittelter Betrag zum Erbfall steht noch aus. | Die auflösend bedingte Position geht zunächst wie eine unbedingte Position in die Bewertung ein. | 2 | 4 |
+| `CPCV-UNCERTAIN-RIGHT-PENDING-ESTABLISHMENT` | Das ungewisse Nachlassrecht bleibt beim Wertansatz vorläufig außer Ansatz, der Erbe muss für dessen Feststellung sorgen. | Die geprüfte ungewisse, unsichere oder zweifelhafte Position wird wie eine aufschiebend bedingte Position behandelt. · Der konkret bezeichnete Erbe muss für die Feststellung des ungewissen Nachlassrechts sorgen, soweit die Maßnahme ordnungsmäßiger Verwaltung entspricht. | 3 | 1 |
+| `CPCV-INSECURE-RIGHT-NOT-PROPER-TO-PURSUE` | Eine Verfolgung des unsicheren Rechts entspricht im konkreten Umfang nachweislich keiner ordnungsmäßigen Verwaltung. | Die geprüfte ungewisse, unsichere oder zweifelhafte Position wird wie eine aufschiebend bedingte Position behandelt. | 4 | 1 |
+| `CPCV-INSECURE-RIGHT-OWED-TO-PURSUE` | Die konkret erforderliche Verfolgung des unsicheren Nachlassrechts entspricht ordnungsmäßiger Verwaltung. | Die geprüfte ungewisse, unsichere oder zweifelhafte Position wird wie eine aufschiebend bedingte Position behandelt. · Der konkret bezeichnete Erbe muss das unsichere Nachlassrecht im Umfang ordnungsmäßiger Verwaltung verfolgen. | 3 | 1 |
+| `CPCV-DOUBTFUL-DEBT-BECOMES-ESTABLISHED` | Die beim Erbfall zweifelhafte Verbindlichkeit wird später rechtlich bestätigt und geht dann als Abzug ein. | Die veränderte Rechtslage erfordert eine entsprechende Ausgleichung. · Die geprüfte ungewisse, unsichere oder zweifelhafte Position wird wie eine aufschiebend bedingte Position behandelt. | 2 | 2 |
+| `CPCV-CONDITION-ALREADY-OCCURRED-BEFORE-DEATH` | Der zugeordnete Bedingungseintritt vor dem Erbfall widerspricht dem Beleg einer beim Erbfall noch aufschiebend bedingten Rechtsposition. | — | 2 | 4 |
+
+## Anrechnung konkret bestimmter früherer Zuwendungen nach § 2315 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-credit.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareCredit.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2315 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die den Nachlass erhöhende historische Zuwendung und der anschließend auf den konkreten Pflichtteil anzurechnende Wert werden konsequent getrennt berechnet. Die berechnete Anrechnung übersteigt den nach Hinzurechnung errechneten Pflichtteil nicht.
+- Die Auswertung betrifft eine genau bezeichnete Zuwendung je Fall. Bei § 2051 Absatz 1 prüft der Modellanschluss die konkrete gesetzliche Nachrückerlinie und die zuvor dem ausgefallenen Abkömmling zugeordnete Anrechnungsposition. Gegenüberliegende Ansprüche und weitere Zuwendungs- oder Ausgleichungstatbestände werden in eigenen Regeln geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2051 (Abs. 1. Gesetzlicher Nachrücker bei weggefallenem Abkömmling), § 1924 (Stammbezogene gesetzliche Erbfolge beim Eintritt von Abkömmlingen), § 1953 (Rechtsfolge der wirksamen Ausschlagung als möglicher Ausfallgrund), § 2303 (Quote der Hälfte des gesetzlichen Erbteils), § 2311 (Wert und Bestand des Nachlasses als ursprüngliche Bemessungsgrundlage). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPCR-CREDIT-FROM-EXPRESS-DIRECTION` | Eine genau bezeichnete lebzeitige Zuwendung wird mit der rechtlich verknüpften Anrechnungsbestimmung und ihrem historischen Wert in die Berechnung aufgenommen. | Von der Pflichtteilssumme werden 2000000 angerechnet. Verbleibender Pflichtteil: 1000000 kleinere Währungseinheiten (EUR). · Die Bemessung erhöht sich rechnerisch von 10000000 auf 12000000 kleinere Währungseinheiten (EUR). · Bei der konkret zugeordneten früheren Zuwendung beträgt der zugrunde gelegte Wert 2000000 kleinere Währungseinheiten (EUR) zum Zuwendungszeitpunkt. | 0 | 1 |
+| `CPCR-VALUE-AT-WRONG-DATE` | Der belegte Zuwendungswert wird zu Unrecht erst für den Zeitpunkt des Erbfalls angegeben. | Die konkret bezeichnete Zuwendung ist auf den Pflichtteil des Anspruchstellers anzurechnen. | 2 | 1 |
+| `CPCR-OTHER-KIND-OF-DIRECTION` | Die Anordnung betrifft ausdrücklich nur einen Ausgleich bei der Erbauseinandersetzung. | — | 3 | 1 |
+| `CPCR-DIRECTION-ONLY-AFTER-TRANSFER` | Die Anrechnungsbestimmung ist erst nach der vollzogenen Zuwendung abgegeben worden. | — | 3 | 1 |
+| `CPCR-ALREADY-INCLUDED-IN-ESTATE-BASIS` | Die übergebene Bemessungsgrundlage enthält genau diese Zuwendung bereits als Hinzurechnung. | Die konkret bezeichnete Zuwendung ist auf den Pflichtteil des Anspruchstellers anzurechnen. · Bei der konkret zugeordneten früheren Zuwendung beträgt der zugrunde gelegte Wert 2000000 kleinere Währungseinheiten (EUR) zum Zuwendungszeitpunkt. | 1 | 1 |
+| `CPCR-NEGATIVE-NET-BEFORE-ATTRIBUTION` | Der zunächst negative Nettoansatz erhöht sich durch die historische Zuwendung. Die Anrechnung erreicht den ganzen aus dem erhöhten Ansatz berechneten Pflichtteil. | Von der Pflichtteilssumme werden 250000 angerechnet. Verbleibender Pflichtteil: 0 kleinere Währungseinheiten (EUR). · Die Bemessung erhöht sich rechnerisch von -1000000 auf 1000000 kleinere Währungseinheiten (EUR). · Bei der konkret zugeordneten früheren Zuwendung beträgt der zugrunde gelegte Wert 2000000 kleinere Währungseinheiten (EUR) zum Zuwendungszeitpunkt. | 0 | 1 |
+| `CPCR-CREDIT-TRANSFERS-TO-THE-DESCENDANT` | Die Tochter des vorverstorbenen ursprünglich Bedachten tritt in seinen genau geprüften gesetzlichen Stamm ein und trägt dessen Anrechnung. | Von der Pflichtteilssumme werden 2000000 angerechnet. Verbleibender Pflichtteil: 1000000 kleinere Währungseinheiten (EUR). · Die Bemessung erhöht sich rechnerisch von 10000000 auf 12000000 kleinere Währungseinheiten (EUR). · Bei der konkret zugeordneten früheren Zuwendung beträgt der zugrunde gelegte Wert 2000000 kleinere Währungseinheiten (EUR) zum Zuwendungszeitpunkt. · Der konkret bezeichnete Nachrücker muss sich als an die Stelle des ausgefallenen Abkömmlings tretende Person die zugeordnete Zuwendung anrechnen lassen. | 0 | 0 |
+| `CPCR-DIFFERENT-DESCENDANT-LINE` | Die nach dem Erbfall berücksichtigte Person kommt über eine andere gesetzliche Linie zum Zuge und ersetzt die zunächst bedachte Person nicht. | — | 4 | 0 |
+
 ## Anfechtung der Ausschlagung nach unbekanntem Wegfall einer Belastung gemäß § 2308 BGB
 
 [Quellenzuordnung](../sources/packages/compulsory-share-disclaimer-avoidance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareDisclaimerAvoidance.lean)
@@ -6429,6 +6485,62 @@ Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPE-CONTRADICTORY-TIMELY-ACCEPTANCE` | Die für diese Zuwendung vollständige negative Antwortakte widerspricht der tatsächlich vor Ablauf belegten wirksamen Annahme. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. · Der beschwerte Erbe kann die Annahmeerklärung zum konkret bezeichneten Vermächtnis mit angemessener Frist verlangen. | 0 | 3 |
 | `CPE-LEGACY-RESPONSE-RECORD-OPEN` | Die Frist ist abgelaufen. Ob für das Vermächtnis rechtzeitig die Annahme erklärt wurde, ist noch offen. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. · Der beschwerte Erbe kann die Annahmeerklärung zum konkret bezeichneten Vermächtnis mit angemessener Frist verlangen. | 0 | 3 |
 | `CPE-REQUEST-FROM-NONHEIR` | Der bezeichnete Auffordernde hat zwar die Stellung eines Vermächtnisnehmers, ist jedoch kein Erbe. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. | 2 | 2 |
+
+## Wert eines übernommenen Landguts für den Pflichtteil nach § 2312 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-farm-valuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareFarmValuation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2312 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die fachlich ermittelte Landguteigenschaft, der vollständige Inhalt der konkreten Verfügung und die Ertragsbewertung sind ausdrücklich zugeordnete Eingaben. Der bestehende erbrechtliche Zweifelsweg des § 2049 wird mit seinem Gutachten ausgeführt.
+- Der konkret positive Wert kann dieselbe Position zur Auswertung von § 2311 übernehmen. Ein abweichender Preis außerhalb der Grenzen trägt keine positive Wertfeststellung nach § 2312 Absatz 1 Satz 2. Die übrige Wertbestimmung bleibt eine eigene Rechtsfrage.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2049 (Abs. 1 und 2. Zweifelsregel und Maßstab für den Ertragswert), § 2303 (Personenkreis aus Abs. 1 und 2), § 2311 (Bemessung der konkret bewerteten Nachlassposition). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPF-EARNINGS-VALUE-AFTER-TAKEOVER` | Der übernehmende Miterbe hat das Landgut tatsächlich übernommen. Der gesetzlich bestimmte Zweifelsfall nach § 2049 und der daran gebundene Ertragswert sind belegt. | Der angesetzte Ertragswert beträgt 19000000 kleinere Währungseinheiten (EUR). · Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 2 | 0 |
+| `CPF-PRESUMPTION-UNRESOLVED` | Ob die zunächst unvollständige Auslegung ein rechtlich beachtlicher Zweifelsfall ist, bleibt offen. | Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 2 | 1 |
+| `CPF-TAKEOVER-NEVER-EXERCISED` | Das geprüfte Recht ist eingeräumt, die konkret behauptete Übernahme fand ausdrücklich nicht statt. | Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 3 | 0 |
+| `CPF-OTHER-PRICE-AT-UPPER-LIMIT` | Der durch Verfügung bestimmte Übernahmepreis liegt genau auf der zulässigen Obergrenze des Schätzungswerts. | Der ausdrücklich bestimmte Übernahmepreis beträgt 27000000 kleinere Währungseinheiten (EUR). · Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 2 | 0 |
+| `CPF-OTHER-PRICE-ABOVE-UPPER-LIMIT` | Der ausdrücklich bestimmte Preis überschreitet den Schätzungswert. | Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 3 | 0 |
+| `CPF-SOLE-HEIR-INSTRUCTION` | Ein einziger Erbe erwirbt das Landgut. Eine ausdrückliche Anordnung bestimmt einen Wert innerhalb der genannten gesetzlichen Grenzen. | Der Wert des Landguts bei Alleinerbschaft beträgt 22000000 kleinere Währungseinheiten (EUR). · Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 2 | 0 |
+| `CPF-SOLE-HEIR-WITHOUT-VERIFIED-INSTRUCTION` | Der Erwerb durch den Alleinerben ist belegt. Für die konkrete Pflichtteilsbewertung ist die Erblasseranordnung ungeklärt. | Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 2 | 1 |
+| `CPF-ACQUIRER-NOT-IN-THE-PROTECTED-CLASS` | Der konkrete übernehmende Erbe steht in keiner für § 2303 maßgeblichen Familienrolle. | — | 4 | 0 |
+
+## Auskunft, Verzeichnisaufnahme und Kosten nach § 2314 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareInformation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2314 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Art des Verlangens, sein rechtlich wirksamer Zugang beim genau bezeichneten Verpflichteten und die tatsächliche Leistung werden einzeln bewertet. Für die Vorlage des gewöhnlichen Bestandsverzeichnisses wird die entsprechende bereits geprüfte § 260-Schnittstelle genutzt.
+- Die Zuständigkeit der amtlichen oder notariellen Stelle und die rechtliche Zuordnung konkret entstandener Kosten zur beantragten Maßnahme sind fachlich belegte Eingaben. Die Höhe von Gebühren und die vollständige rechtliche Prüfung des Bestands bleiben eigenständige Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 260 (Abs. 1. Bestandsverzeichnis und tatsächliche Vorlage), § 130 (Rechtlich zugeordneter Zugang des Verlangens), § 2303 (Grund und Person des Pflichtteils), § 2311 (Eigene Bewertung des Nachlassbestands). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPI-INFORMATION-AND-ORDINARY-INVENTORY` | Die pflichtteilsberechtigte Nichterbin verlangt Auskunft und erhält das vollständig geprüfte Verzeichnis. | Der bezeichnete Erbe schuldet dem pflichtteilsberechtigten Nichterben die konkret verlangte Auskunft über den Nachlassbestand. · Das für genau dieses Verlangen erforderliche Bestandsverzeichnis ist nachweislich vorgelegt. | 3 | 2 |
+| `CPI-CLAIMANT-ALSO-HEIR` | Die konkret bezeichnete pflichtteilsberechtigte Person ist zugleich selbst Erbe. | — | 5 | 2 |
+| `CPI-UNKNOWN-HEIR-STATUS` | Ob die konkret verlangende Person zugleich Erbe ist, bleibt offen. | — | 3 | 4 |
+| `CPI-DEMANDS-TO-ATTEND-INVENTORY` | Die Nichterbin verlangt wirksam ihre Zuziehung zur Aufnahme des gesetzlich vorgesehenen Verzeichnisses. | Der Pflichtteilsberechtigte hat die Zuziehung bei der Aufnahme des nach § 260 vorzulegenden Verzeichnisses wirksam verlangt. | 4 | 2 |
+| `CPI-DEMANDS-VALUATION` | Die Nichterbin verlangt wirksam Wertermittlung für die konkret bezeichneten Gegenstände des Nachlasses. | Die Wertermittlung für die konkret bezeichneten Nachlassgegenstände ist wirksam verlangt. | 4 | 2 |
+| `CPI-NOTARIAL-INVENTORY-AND-CHARGES` | Der bezeichnete zuständige Notar nimmt das verlangte Verzeichnis tatsächlich auf. Kosten sind für diese Aufnahme entstanden. | Der Pflichtteilsberechtigte hat die Aufnahme des Verzeichnisses durch die bezeichnete zuständige amtliche oder notarielle Stelle wirksam verlangt. · Das verlangte Bestandsverzeichnis ist durch die zuständige Stelle in der rechtlich verlangten Funktion aufgenommen worden. · Die zugeordneten Kosten von 123400 kleineren Währungseinheiten (EUR) trägt der Nachlass. | 4 | 0 |
+| `CPI-OFFICIAL-INVENTORY-WRONG-AUTHORITY` | Die Verzeichniserstellung ist erfolgt, aber die für diese Aufnahme erforderliche Zuständigkeit ist ausdrücklich verneint. | Der Pflichtteilsberechtigte hat die Aufnahme des Verzeichnisses durch die bezeichnete zuständige amtliche oder notarielle Stelle wirksam verlangt. | 5 | 1 |
+| `CPI-COST-OF-ANOTHER-MEASURE` | Die geltend gemachte Gebühr ist mit einem anderen Verlangen verbunden. | Der Pflichtteilsberechtigte hat die Aufnahme des Verzeichnisses durch die bezeichnete zuständige amtliche oder notarielle Stelle wirksam verlangt. | 5 | 1 |
 
 ## Pflichtteilsrang von Eltern und entfernteren Abkömmlingen nach § 2309 BGB
 
@@ -19606,6 +19718,39 @@ Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `mandate-unrelated-proceeds` | Das Originalangebot wurde bei einem anderen Geschäft erlangt. | — | 3 | 0 |
 | `mandate-origin-disputed` | Die Zuordnung des tatsächlich erlangten Originals zum Auftrag ist streitig. | — | 1 | 2 |
 
+## Einseitig zwingendes Zahlungsdiensterecht nach § 675e BGB
+
+[Quellenzuordnung](../sources/packages/mandatory-payment-service-terms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentTermsMandatoryCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675e | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Ausschluss bestimmter Regelungen, die mögliche vereinbarte Abbedingung übriger Vorschriften und die Wirkung auf die konkrete Informationsanforderung werden einzeln geprüft. Geprüfte Abweichung darf als ganz oder teilweise erfasst sein; ihr sachlicher Umfang wird am konkreten Satz beziehungsweise Absatz festgemacht.
+- Eine Nicht-Euro-Zahlung kann auch innerhalb des EWR abgewickelt werden. Die besondere Abbedingbarkeit ist insoweit auf die beiden in Absatz 3 ausdrücklich bezeichneten Teile des § 675t begrenzt.
+- Das Leseprofil für § 675e Abs. 2 folgt dem genau geprüften Bezug auf die außerhalb des EWR abgewickelten Bestandteile beziehungsweise das Fehlen eines beteiligten EWR-Dienstleisters nach dem Wortlaut und BT-Drs. 18/11495 Druckseiten 152–153. Für einen sachlich getrennten inneren Bestandteil kann derselbe Zahlungsvorgang anders zu beurteilen sein.
+- Anwendbares deutsches Recht, Verbrauchereigenschaft oder deren Ausschluss, nachteiliger Inhalt und Reichweite einer anderweitigen Gesetzesbestimmung sind eigenständige Rechtsfeststellungen. Die Stellung als Nichtverbraucher allein bewirkt keine vertragliche Abbedingung. Die Richtlinie (EU) 2015/2366 wird aus den Materialien als Auslegungsbezug angegeben; der direkte EU-Abruf der Originaldatei blieb ungeklärt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 13 (Einordnung der konkret betroffenen Zahlungsdienstnutzer als Verbraucher), § 675c (Sachlicher Anwendungsbereich für den zurechenbaren Zahlungsdienstvertrag), § 675f (Abs. 3 für das seit dem Stichtag auch in Altverträgen geschützte Nutzungsrecht), § 675d (Abs. 6 Satz 1 Nr. 1 und 2 für räumliche Sonderfälle sowie Abs. 1 bis 5 für den Verbraucherausschluss), § 675s (Abs. 1, einer der innerhalb des § 675e Abs. 2 Nr. 1 benannten Teile), § 675t (Abs. 1 Satz 3 und Abs. 2 im Nicht-Euro-Fall und Abs. 2 in räumlichen Sonderfällen), § 675x (Abs. 1 im räumlichen Sonderfall der Ausschlussliste), § 675y (Abs. 1 bis 4 im räumlichen Sonderfall der Ausschlussliste), § 675z (Satz 3 im räumlichen Sonderfall der Ausschlussliste), § 676b (Abs. 2 und 4 zur Möglichkeit abweichender Fristen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB, Art. 229 § 45 Abs. 4 EGBGB, Art. 248 § 19 EGBGB für die dort genannten weiteren Informationspflichten. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 152–153. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675e-NACHTEIL-VERBOT` | Eine konkret vereinbarte Erstattung liegt unter der gesetzlichen Leistung. In einem Vergleich ist eine konkrete andere Ermächtigung festgestellt. | Die konkrete benachteiligende Abrede ist gesetzlich verboten · Eine eigenständig festgestellte gesetzliche Ermächtigung gestattet die konkrete Abrede | 0 | 1 |
+| `675e-ALTVERTRAG-ONLINEZUGANG` | Ein Altvertrag schränkt einen fremden Zahlungsdienst für ein Onlinekonto ein. Der Stichtag und die genaue betroffene Vorschrift werden unterschieden. | Nach Stichtag ist die ausschließende Abrede zum konkreten Altvertrag gesetzlich verboten | 2 | 0 |
+| `675e-DRITTSTAATENABSCHNITT` | Dieselbe Zahlung hat einen Bestandteil im und außerhalb des EWR. Daneben ist eine Zahlung ohne beteiligten vertraglichen EWR-Zahlungsdienstleister beschrieben. | Eine konkret benannte Vorschrift der Ausschlussliste gilt für die Zahlung ohne einschlägigen Zahlungsdienstleister im EWR nicht · Die genau benannte Erstattungsregel ist für den außerhalb des EWR getätigten Bestandteil ausgeschlossen · Übrige Zahlungsdienstvorschrift darf durch die konkrete Abrede im äußeren Bestandteil geändert werden | 1 | 0 |
+| `675e-NICHTEURO-UND-WERTSTELLUNG` | Bei Zahlung in Dollar oder schwedischen Kronen ist die Vereinbarung zu einer ausdrücklich genannten Wertstellungsregel zugrunde gelegt. | Die bezeichnete Abweichung von § 675t Abs. 1 Satz 3 ist für den Nicht-Euro-Vorgang zulässig | 2 | 0 |
+| `675e-UNTERNEHMER-BESTIMMTE-NORM` | Für den Zahlungsdienstnutzer ist belegt, dass er kein Verbraucher ist. Die vereinbarte Nichtanwendung betrifft im Vergleich eine nicht aufgeführte Vorschrift. | Die konkret bezeichnete allgemeine Informationspflicht darf abbedungen werden | 2 | 0 |
+| `675e-UNTERNEHMER-ANDERE-FRIST` | Ein Nichtverbraucher vereinbart eine andere rechtlich konkret bestimmte Frist. Geprüft werden die in § 676b bezeichneten Tatbestände. | Eine andere Frist zu § 676b Abs. 2 darf vereinbart werden · Eine andere Frist zu § 676b Abs. 4 darf vereinbart werden | 1 | 0 |
+
 ## Werklieferung und Herstellung digitaler Produkte nach § 650 BGB
 
 [Quellenzuordnung](../sources/packages/manufactured-deliveries.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ManufacturedDeliveryCases.lean)
@@ -23962,6 +24107,48 @@ Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `pr-creditor-unavailability-other-document` | Die bewiesene Behauptung über Rückgabeunfähigkeit bezieht sich auf ein anderes Dokument. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. | 2 | 0 |
 | `pr-admission-publicly-authenticated` | Die Schuld ist erloschen, Gero behauptet Rückgabeunfähigkeit und gibt ein öffentlich beglaubigtes Anerkenntnis für dieselbe Schuld ab. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. · Nach der zugeordneten Behauptung der Rückgabeunfähigkeit kann der Schuldner das öffentlich beglaubigte Anerkenntnis des Erlöschens verlangen. · Das öffentlich beglaubigte Anerkenntnis des Erlöschens dieser Forderung ist abgegeben. | 0 | 0 |
 | `pr-admission-premature` | Das ausgewählte öffentliche Anerkenntnis ist vor der belegten vollständigen Schuldtilgung datiert. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. · Nach der zugeordneten Behauptung der Rückgabeunfähigkeit kann der Schuldner das öffentlich beglaubigte Anerkenntnis des Erlöschens verlangen. | 1 | 0 |
+
+## Zahlungsdienstinformation, Entgelte und Gebietsgrenzen nach § 675d BGB
+
+[Quellenzuordnung](../sources/packages/payment-service-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentInformationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675d | 18 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Jede Informationsposition ordnet Anbieter, Adressat, Rolle, Vertrags- oder Zahlungsvorgangsart und die genaue EGBGB-Anforderung zu. Rahmen- und Einzelzahlungsformen, Art. 248 § 1, Auskunft für Zahlungsinitiierung, Kontoinformation und Zahlungsnachlauf haben eigene Prüfwege. Der vollständige, gesetzlich einschlägige Inhalt jeder Position ist als rechtlich zugeordneter Beleg erforderlich. Bei Kleinbetragsinstrumenten, Sondermodalitäten und rechtlichen Ausnahmen bleibt die Beurteilung der jeweiligen besonderen Tatbestandsvoraussetzungen sichtbar.
+- Art. 229 § 45 Abs. 1–3 EGBGB unterscheidet die Entstehung des Schuldverhältnisses und den Beginn der Abwicklung eines einzelnen Zahlungsvorgangs. Historische Rechtsfolgen vor dem Stichtag werden nicht abgeleitet. Deutsches IPR und die rechtliche Qualifikation der beteiligten Stellen bleiben ausdrückliche Voraussetzungen.
+- Die tatsächlichen Standorte der vertraglich beteiligten Stellen und der konkret geprüfte Zahlungsbestandteil werden getrennt erfasst. Das Leseprofil zu rein zwischengeschalteten Stellen und zu beteiligten Zahlungsauslösedienstleistern stützt sich auf BT-Drs. 18/11495 Druckseiten 151–152. Es folgt nicht aus der Währungsbezeichnung allein.
+- Der ausweislich der Materialien maßgebliche EU-Bezug ist Richtlinie (EU) 2015/2366, insbesondere Art. 2, 33, 44–46 und 60. Der Originalabruf über EUR-Lex (CELEX 32015L2366) und alternativ das Amt für Veröffentlichungen wurde jeweils mit HTTP 403 beantwortet. Das Modell leitet die geprüften Folgen aus BGB und EGBGB ab und führt die amtliche legislative Erläuterung als Auslegungsquelle. Art. 8 der Verordnung (EU) 2015/751, auf den Art. 248 § 4 Abs. 1 Nr. 2 Buchst. g verweist, bleibt als externer Inhaltsbezug erfasst.
+- Die Voraussetzungen eines Gebührenanspruchs aus weiteren Vorschriften bleiben gesondert zu prüfen. Für die in § 675d Abs. 5 Satz 2 bezeichnete Instrumentengebühr sind volle Betragshöhe und Bekanntgabezeitpunkt eigene Nachweise. Die Bargeldquittung ist unabhängig davon prüfbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675c (Abs. 4, § 675d Abs. 2 Satz 2 und Abs. 3 bleiben ausdrücklich anwendbar), § 675f (Abs. 1, 2 und 4 als Grundlage zur Vertragsart, zum Zahlungsvorgang und zur Leistung), § 675i (Abs. 1 als Voraussetzungenbezug der Kleinbetragsprüfung nach Art. 248 § 11), § 675s (Abs. 1, sachlicher Bezug der drei Ausnahmen zur Höchstfrist), § 675x (Sachlicher Bezug der vorvertraglichen Erstattungsinformation), § 675e (Abs. 4, eine rechtswirksam abbedungene Informationspflicht kann entfallen), § 270a (Entgeltzulässigkeit aus eigener Rechtsgrundlage bleibt von der Information getrennt). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1 bis 3 EGBGB, Art. 248 § 1 EGBGB, Art. 248 § 2 EGBGB, Art. 248 § 3 EGBGB, Art. 248 § 4 Abs. 1–3 EGBGB, darunter Abs. 1 Nr. 2 Buchst. e und Nr. 5 Buchst. g, Art. 248 § 5 EGBGB, Art. 248 § 6 insbesondere Nr. 1 EGBGB, Art. 248 § 7 EGBGB, Art. 248 § 8 EGBGB, Art. 248 § 9 EGBGB, Art. 248 § 10 EGBGB, Art. 248 § 11 EGBGB, Art. 248 § 12 EGBGB, Art. 248 § 13 Abs. 1–5 EGBGB, insbesondere Abs. 1 Satz 1 Nr. 2, Art. 248 § 13a EGBGB, Art. 248 § 14 EGBGB, Art. 248 § 15 EGBGB, Art. 248 § 16 EGBGB, Art. 248 § 17 Abs. 1 und 2 EGBGB, Art. 248 § 17a EGBGB, Art. 248 § 18 EGBGB, Art. 248 § 19 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 149–150, Druck-S. 150, Druck-S. 151–152. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675d-RAHMEN-VORVERTRAG-FORM` | Entgeltinformationen werden vor der Erklärung auf Papier, erst nach ihrer Abgabe oder nur vorübergehend bereitgestellt. | Die Entgeltinformation ist für die konkrete Vertragsanbahnung geschuldet · Die tatsächliche Information in Papierform wahrt die Anforderung | 2 | 0 |
+| `675d-ABWEICHENDE-INFORMATIONSWEGE` | Geprüft werden eine rechtlich zugelassene Nachholung, die besondere Kleinbetragsunterrichtung und eine tatsächlich eingehaltene monatliche Rahmeninformation. | Die rechtlich ausnahmsweise nachzuholende Information wurde rechtzeitig in der erforderlichen Form bereitgestellt · Die für dieses Kleinbetragsinstrument festgestellte Grundinformation ist ordnungsgemäß erteilt · Die zulässig vereinbarte monatliche Unterrichtung mit unveränderter Speicherung erfüllt die Informationspflicht | 1 | 1 |
+| `675d-UEBERGANG-EINZELZAHLUNG` | Das ältere Schuldverhältnis bestand vor dem 13. Januar 2018. Der einzelne Zahlungsvorgang wurde erst an diesem Stichtag abgewickelt. | Die ab dem Stichtag abgewickelte Einzelzahlung unterliegt dem neuen Stand | 1 | 0 |
+| `675d-ZAHLUNGSAUSLOESUNG` | Die Auslösung und die mögliche spätere Ausführung sind verschiedene Zeitpunkte. Die konkret beauftragte Auslösung wurde unverzüglich dem Zahler bestätigt. | Die mit dem Auslöser verbundene Information erfüllt die konkrete Pflicht | 1 | 0 |
+| `675d-KONTOINFORMATION-ABREDE` | Bei einem Kontoinformationsdienst sind Zeit und Form gesondert vereinbart. Ohne diese Abrede bleibt die konkrete Information erforderlich. | Die gesetzliche Informationspflicht des Kontoauskunftsdienstes besteht · Die konkret zugeordnete Form- und Zeitabrede ist eröffnet · Die Unterrichtung wurde in der vereinbarten Weise bereitgestellt · Ohne Abrede kann die eigenständig beurteilte Information erfüllt werden | 0 | 0 |
+| `675d-BEWEISLAST-IM-STREIT` | Die ordnungsgemäße Unterrichtung über eine genau bezeichnete Informationsposition ist streitig. | Der Dienstleister trägt die Beweislast für die streitige Unterrichtung | 1 | 0 |
+| `675d-SONDERENTGELT-INFORMATION` | Ein auf Verlangen bereitgestellter zusätzlicher Kontoauszug wird häufiger, mit zusätzlichem Inhalt oder postalisch statt im vereinbarten Portal erbracht. | Entgeltvereinbarung für häufigere verlangte Information ist zulässig · Entgeltvereinbarung für verlangte Information oberhalb des Pflichtumfangs ist zulässig · Entgeltvereinbarung für das verlangte abweichende Kommunikationsmittel ist zulässig · Entgeltvereinbarung ist wegen erst nachträglich ausgeübten Verlangens unzulässig | 0 | 0 |
+| `675d-ENTGELT-ZAHLUNGSEMPFAENGER` | Vollständige Instrumentengebühr wird vorher, erst danach oder ohne belegten Betrag mitgeteilt. | Die genau bezeichnete Instrumentengebühr ist zuvor mitzuteilen · Zuvor vollständig bekannt gemachte und anderweitig zulässige Gebühr ist vom Zahler geschuldet | 1 | 1 |
+| `675d-BARGELDABHEBUNG-ZWEI-MITTEILUNGEN` | Unabhängiger Abhebungsdienstleister erteilt Auskunft vor Abhebung und stellt nach Empfang des Bargeldes eine Quittung. | Die Unterrichtung vor der Abhebung ist erfüllt · Die Information auf der Quittung nach Empfang des Bargelds ist erfüllt | 0 | 0 |
+| `675d-ENTGELT-DRITTER` | Ein konkret bestimmter Dritter teilt vor der Auslösung des Zahlungsvorgangs die volle Höhe seines Entgelts mit. | Der Dritte ist zur Unterrichtung für genau dieses Instrumententgelt verpflichtet · Das vorher vollständig bekanntgemachte und eigenständig zulässige Entgelt ist geschuldet | 0 | 0 |
+| `675d-DRITTSTAATENWAEHRUNG` | Zwei im EWR belegene Zahlungsdienstleister wickeln einen Dollar-Zahlungsvorgang in getrennten Teilen ab. | Nr. 1 Buchstabe a ist für die zugeordneten Einrichtungen und die Währung erfüllt · Der außerhalb des EWR ausgeführte Teil unterliegt der Ausnahme · Entsprechend bezeichnete Fristeninformation entfällt im inneren Teil · Andere Entgeltinformationen bleiben für den inneren Teil geschuldet | 0 | 0 |
+| `675d-GEMISCHTE-BETEILIGUNG` | Je ein Zahlungsdienstleister ist im und außerhalb des EWR belegen, der untersuchte Zahlungsbestandteil liegt im EWR. | Nr. 1 Buchstabe b ist erfüllt · Die genau benannte Fristeninformation entfällt im inneren Teil · Die genau benannte Information über Erstattung beim Einzug entfällt im inneren Teil · Der außerhalb des EWR ausgeführte Teil desselben Zahlungsvorgangs unterliegt der Ausnahme | 0 | 0 |
+| `675d-STREITIGER-DIENSTLEISTERSTANDORT` | Die Akte enthält eine streitige Empfängerrolle oder zwei gegensätzliche geografische Feststellungen über dieselbe Stelle. Eindeutig unterscheidbare Einrichtungen dürfen verschieden belegen sein. | Rechtlich zugeordnete, voneinander verschiedene Einrichtungen und Anbieter tragen den räumlichen Ausnahmebefund | 0 | 2 |
+| `675d-OHNE-EWR-VERTRAGSPARTNER` | Zahlungsdienstleister des Zahlers und des Empfängers sind außerhalb des EWR. Nur eine reine Abwicklungsstelle ist im EWR. | Kein für den Nutzer vertraglich beteiligter Zahlungsdienstleister ist im EWR belegen | 1 | 0 |
 
 ## Anwendungsbereich des Zahlungsdiensterechts nach § 675c BGB
 
@@ -28687,6 +28874,54 @@ Für 6076 der 8604 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `T389-open-overlap` | Die Aufrechnungslage und der Zugang sind belegt. Zur Höhe der Gegenforderung gibt es widersprüchliche Unterlagen. | Die beiden Forderungen sind gegenseitig und ihre Leistungen gleichartig. · Der Aufrechnende kann die Gegenleistung abgesehen von Einreden fordern und seine Hauptleistung bewirken. · Für diese beiden Forderungen kann der berechtigte Teil aufrechnen. · Die Aufrechnungserklärung ist dem anderen Teil im geprüften Umfang wirksam vermittelt und bedingungs- und zeitbestimmungsfrei. | 3 | 1 |
 | `T389-earlier-date-for-another-pair` | Der aufgefundene Altbeleg betrifft eine andere Hauptforderung. | Die beiden Forderungen sind gegenseitig und ihre Leistungen gleichartig. · Der Aufrechnende kann die Gegenleistung abgesehen von Einreden fordern und seine Hauptleistung bewirken. · Für diese beiden Forderungen kann der berechtigte Teil aufrechnen. · Die Aufrechnungserklärung ist dem anderen Teil im geprüften Umfang wirksam vermittelt und bedingungs- und zeitbestimmungsfrei. | 3 | 1 |
 | `T389-first-position-stated-after-notice` | Der geprüfte zeitliche Befund setzt das erste Gegenüberstehen erst nach Zugang der Erklärung an. | Die beiden Forderungen sind gegenseitig und ihre Leistungen gleichartig. · Der Aufrechnende kann die Gegenleistung abgesehen von Einreden fordern und seine Hauptleistung bewirken. · Für diese beiden Forderungen kann der berechtigte Teil aufrechnen. · Die Aufrechnungserklärung ist dem anderen Teil im geprüften Umfang wirksam vermittelt und bedingungs- und zeitbestimmungsfrei. | 4 | 0 |
+
+## Vergleich, Schuldversprechen und Schuldanerkenntnis nach §§ 779–782 BGB
+
+[Quellenzuordnung](../sources/packages/settlement-and-debt-instruments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SettlementAndDebtInstrumentCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 779 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 780 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 781 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 782 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 779 verarbeitet die rechtlich zugeordnete Einigung und den im Inhalt der Einigung als feststehend gesetzten Lebenssachverhalt zum Zeitpunkt des Abschlusses. Die rechtliche Einordnung des Nachgebens und die kontrafaktische Feststellung bleiben Fallbeurteilungen.
+- §§ 780 und 781 betreffen die rechtlich einzuordnenden konstitutiven Schuldinstrumente. Eine Überschrift oder rechtlich unverbindliche Beweiserklärung genügt nicht zur Einordnung. Sonstige Gültigkeitsanforderungen werden gesondert beurteilt.
+- Die Formakte für das bezeichnete Geschäft verwendet §§ 125 ff. BGB. Qualifikation und zeitliche Anwendbarkeit anderer Formpflichten oder von Formheilungen bleiben benannte Beurteilungen. Der vom Formmangel betroffene Ausschnitt wird von der Gesamtwirksamkeit getrennt.
+- Der Ausschluss elektronischer Erteilung wird bei bestehender gesetzlicher Schriftform geprüft. Die handelsrechtliche Freistellung wird auf § 350 HGB und auf das konkret nachgewiesene Handelsgeschäft des Schuldners begrenzt.
+- § 782 betrifft die besondere gesetzliche Schriftform der konkreten Erteilung. Für die Vergleichsausnahme werden Wirksamkeit des relevanten Vergleichs abgesehen von der Einzelform und der tatsächlich rechtlich zusammenhängende Erteilungsakt verlangt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 125 (Rechtsfolgen einer anderen gesetzlichen Formanforderung werden über die konkrete Formakte und sonstige Gültigkeitsregeln gesondert geprüft.), § 126 (Schriftform der tatsächlich maßgeblichen Erteilung und gesetzliche Formäquivalente.), § 126a (Elektronische Form als konkret geprüfte Art von Schriftformersatz.), § 127a (Gerichtlich protokollierter Vergleich kann bei vorliegenden besonderen Voraussetzungen die Beurkundung ersetzen.), § 128 (Beleg nacheinander beurkundeter Erklärungen des konkret formbedürftigen Vertrags bei passender Formakte.), § 129 (Öffentliche Beglaubigung als mögliche gesetzliche Form oder Formäquivalent.), § 130 (Zugang beim aus dem konkreten Schuldinstrument bezeichneten Gläubiger.), § 154 (Einigung über die zu vereinbarenden Punkte und gegebenenfalls vorbehaltene Beurkundung bleiben gesonderte Fallfeststellungen.), § 311b (Beispiel besonderer gesetzlicher Form einer konkret geprüften anerkannten Verbindlichkeit. Die mögliche Heilung des Grundgeschäfts bleibt eigenständig.), § 492 (Gesetzliche Schriftform des konkret abgegrenzten Immobiliar-Verbraucherdarlehens und der dazu widersprechenden Erteilungsakte.), § 518 (Beispiel besonderer Beurkundungsform eines schenkweise abgegebenen selbständigen Schuldversprechens oder Anerkenntnisses.), § 779 (Konkrete Vergleichseigenschaft und geprüfte Unwirksamkeitsgründe aus fehlerhafter Tatsachengrundlage für die Ausnahme.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- HGB § 343 (Einordnung des konkret geprüften Geschäfts als zum Betrieb des Handelsgewerbes gehörig.), § 344 (Vermutungen zum Geschäftsbezug und zu unterschriebenen Schuldscheinen gehen in die gesonderte rechtliche Fallfeststellung ein.), § 345 (Aussage über zweiseitige Anwendung unter Vorbehalt des ausdrücklichen Seitenbezugs in § 350 HGB.), § 350 (Schrift-/Elektronikform der §§ 780 und 781 Sätze 1 und 2 gilt bei einem Handelsgeschäft des Schuldners nicht.). [Archiv](../sources/originals/hgb-gii-xml-20261204-215503/hgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/hgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `settlement-and-debt-false-assumed-fact` | Zwei Parteien geben nach. Eine im Vertrag als feststehend behandelte Tatsache ist nachweislich falsch und bei richtiger Kenntnis wäre der Streit nicht entstanden. | Der bezeichnete Vertrag beseitigt einen bestehenden Streit oder eine Ungewissheit durch gegenseitiges Nachgeben. · Der Vergleich ist wegen einer kausal erheblichen falschen Tatsachengrundlage nach § 779 Abs. 1 unwirksam. | 1 | 0 |
+| `settlement-and-debt-one-sided-concession` | Nur eine Partei gibt nach. Ein gegenseitiger Vergleich ist in diesem Fall nicht belegt. | — | 3 | 0 |
+| `settlement-and-debt-underlying-claim-realization` | Beide Parteien legen die Unsicherheit der Verwirklichung einer bestimmten Forderung durch gegenseitiges Nachgeben bei. | Der bezeichnete Vertrag beseitigt einen bestehenden Streit oder eine Ungewissheit durch gegenseitiges Nachgeben. · Die belegte Unsicherheit über die Verwirklichung des konkreten Anspruchs ist der Ungewissheit über sein Bestehen gleichgestellt. | 1 | 0 |
+| `settlement-and-debt-fact-in-dispute` | Die als falsch beurteilte Annahme war gerade Gegenstand des Streits. | Der bezeichnete Vertrag beseitigt einen bestehenden Streit oder eine Ungewissheit durch gegenseitiges Nachgeben. | 2 | 0 |
+| `settlement-and-debt-different-dispute-would-exist` | Die falsche Annahme steht fest. Auch bei richtiger Kenntnis wäre der Streit entstanden. | Der bezeichnete Vertrag beseitigt einen bestehenden Streit oder eine Ungewissheit durch gegenseitiges Nachgeben. | 2 | 0 |
+| `settlement-and-debt-conflicting-witnesses` | Zwei Belege widersprechen sich für dieselbe untersuchte Tatsache. | Der bezeichnete Vertrag beseitigt einen bestehenden Streit oder eine Ungewissheit durch gegenseitiges Nachgeben. | 1 | 1 |
+| `settlement-and-debt-complementary-witnesses` | Für dieselbe Tatsache belegt eine Akte die Abweichung und eine zweite deren Bedeutung für die Entstehung des Streits. | Der bezeichnete Vertrag beseitigt einen bestehenden Streit oder eine Ungewissheit durch gegenseitiges Nachgeben. · Der Vergleich ist wegen einer kausal erheblichen falschen Tatsachengrundlage nach § 779 Abs. 1 unwirksam. | 1 | 0 |
+| `settlement-and-debt-signed-promise` | Die maßgebliche Erklärung ist eigenhändig unterzeichnet, dem Gläubiger zugegangen und als selbständiges Schuldversprechen angenommen. | Für die maßgebliche Erteilung greift die allgemeine gesetzliche Schriftform. · Die geprüften Formanforderungen des konkret bezeichneten Vertrags sind erfüllt. | 5 | 0 |
+| `settlement-and-debt-ordinary-electronic-promise` | Das private Schuldversprechen wurde ausschließlich elektronisch erteilt. Keine einschlägige Ausnahme. | Für die maßgebliche Erteilung greift die allgemeine gesetzliche Schriftform. · Die festgestellte elektronische Erteilung genügt der anwendbaren Grundform nicht. · Das konkret eingeordnete Schuldinstrument weist einen belegten Mangel der geprüften Form auf. | 4 | 0 |
+| `settlement-and-debt-ordinary-electronic-acknowledgment` | Ein privates Schuldanerkenntnis wurde ausschließlich elektronisch erteilt. Andere Ausnahmetatbestände sind ausgeschlossen. | Für die maßgebliche Erteilung greift die allgemeine gesetzliche Schriftform. · Die festgestellte elektronische Erteilung genügt der anwendbaren Grundform nicht. · Das konkret eingeordnete Schuldinstrument weist einen belegten Mangel der geprüften Form auf. | 4 | 0 |
+| `settlement-and-debt-trading-acknowledgment` | Belegtes Handelsgeschäft auf Seiten des Erklärenden, elektronische Erteilung und kein Anwendungsfall besonderer Form. | Die geprüften Formanforderungen des konkret bezeichneten Vertrags sind erfüllt. | 6 | 0 |
+| `settlement-and-debt-ordinary-oral-acknowledgment` | Nur mündliche private Erteilung. Belegte Abwesenheit von Vergleich und Abrechnung. | Für die maßgebliche Erteilung greift die allgemeine gesetzliche Schriftform. · Das konkret eingeordnete Schuldinstrument weist einen belegten Mangel der geprüften Form auf. | 5 | 0 |
+| `settlement-and-debt-oral-debt-after-accounting` | Ein bestimmtes Schuldanerkenntnis wird aufgrund der ihm nachweislich zugrunde liegenden Abrechnung mündlich erteilt. | Die geprüften Formanforderungen des konkret bezeichneten Vertrags sind erfüllt. · Die einschlägige Abrechnung lässt die allgemeine Schriftform der Erteilung entfallen. | 5 | 0 |
+| `settlement-and-debt-oral-debt-during-settlement` | Ein mündliches Anerkenntnis ist Teil einer konkret geprüften Einigung. | Die geprüften Formanforderungen des konkret bezeichneten Vertrags sind erfüllt. · Die Erteilung im bezeichneten Vergleich lässt die allgemeine Schriftform entfallen. | 5 | 0 |
+| `settlement-and-debt-oral-debt-ineffective-settlement` | Das mündliche Anerkenntnis ist ausdrücklich Teil einer rechtsfehlerhaften Einigung. Deren Grundlage scheitert an § 779 Abs. 1. | Für die maßgebliche Erteilung greift die allgemeine gesetzliche Schriftform. · Das konkret eingeordnete Schuldinstrument weist einen belegten Mangel der geprüften Form auf. | 5 | 0 |
+| `settlement-and-debt-statutory-form-still-required` | Die Abrechnung nimmt die Schriftform. Die für das zugrunde liegende Geschäft erforderliche besondere Form ist beim Anerkennungsvertrag ausdrücklich nicht gewahrt. | Die für das konkret bezeichnete Geschäft vorgeschriebene besondere Form ist zu beachten. · Das konkret eingeordnete Schuldinstrument weist einen belegten Mangel der geprüften Form auf. · Die einschlägige Abrechnung lässt die allgemeine Schriftform der Erteilung entfallen. | 4 | 0 |
+| `settlement-and-debt-statutory-form-proved` | Die anerkannte Schuld und die gesetzlich bestimmte besondere Form sind zugeordnet. Der Anerkennungsvertrag ist notariell beurkundet. | Die für das konkret bezeichnete Geschäft vorgeschriebene besondere Form ist zu beachten. · Die geprüften Formanforderungen des konkret bezeichneten Vertrags sind erfüllt. | 5 | 0 |
+| `settlement-and-debt-promise-gift-form` | Die für dieses schenkweise erteilte Schuldversprechen vorgeschriebene Beurkundung ist belegt. | Die für das konkret bezeichnete Geschäft vorgeschriebene besondere Form ist zu beachten. · Die geprüften Formanforderungen des konkret bezeichneten Vertrags sind erfüllt. | 5 | 0 |
+| `settlement-and-debt-oral-and-notarial-file` | Zwei Unterlagen derselben Anerkennung bezeichnen die maßgebliche Erteilung als ausschließlich mündlich und als gesetzlich beurkundet. | Die für das konkret bezeichnete Geschäft vorgeschriebene besondere Form ist zu beachten. | 4 | 2 |
+| `settlement-and-debt-electronic-and-paper-file` | Die maßgebliche Anerkennung ist in einer Akte als rein elektronisch und in einer anderen als auf Papier beiderseits eigenhändig unterzeichnet belegt. | Die für das konkret bezeichnete Geschäft vorgeschriebene besondere Form ist zu beachten. | 4 | 2 |
+| `settlement-and-debt-form-basis-not-known` | Mündliche Erteilung ist belegt. Eine dazu gehörende Abrechnung oder ein Vergleich sind noch unaufgeklärt. | — | 2 | 5 |
 
 ## Gutgläubiger Erwerb eines nicht eingetragenen Seeschiffs oder eines Anteils (§ 932a BGB)
 
