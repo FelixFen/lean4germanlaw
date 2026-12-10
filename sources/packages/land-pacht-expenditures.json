@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-expenditures",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtExpenditures",
+  "limits": [
+    "Notwendige Verwendung, kausaler Mehrwert über die Pachtzeit, private Zustimmung oder wirksame gerichtliche Ersetzung und Zahlungszumutbarkeit sind zugeordnete Einzelstellungen. Der auf den Endpunkt bezogene Mehrwert wird in Cent übernommen.",
+    "Das Gericht kann Verwendungen zulassen, Mehrwert und Zahlungsmodalitäten bestimmen oder über Fortsetzung entscheiden. Ersatz bei Beendigung und Fortsetzungsbefugnis beruhen auf verschiedenen Prämissen. Das hypothetische Ende für die Fortsetzungsprüfung ist gesondert bezeichnet.",
+    "Berechtigtes Interesse und Angemessenheit werden ausdrücklich geprüft. Tatsächlich gezahlte Entschädigung zur Abwendung und ein vertraglich vorgesehener Ausgleich zum Ausschluss haben eigene Eingaben.",
+    "Der reguläre Sechsmonatsablauf wird mit den vorhandenen Kalenderregeln geprüft. Die für den Anspruch geltende Werktagsbehandlung, das rechtlich eingeordnete Pachtende, wirksame Fristverlängerungen und eine Verjährung des Rückgabeanspruchs bleiben als fallbezogene Belege sichtbar.",
+    "Einrichtungsmaßnahmen müssen während der rechtlich bestimmbaren Pachtzeit erfolgen. Widersprechende Zeitpunkte desselben rechtlichen Endes bleiben bei Mehrwertersatz und Pächterverjährung streitig. Vor feststehendem konsistentem Ende wird für diese widersprüchlichen Angaben keine Verjährungsfrist berechnet."
+  ],
+  "sections": [
+    {
+      "paragraph": "590b",
+      "xmlDocumentId": "BJNR001950896BJNE235002377",
+      "sha256": "c7b0834b42173d71f3a90fb49089fe5e140509206ac34c91e836c675f1a8e13a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.590b.1.1.reimburse-necessary-expenditure",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter ist verpflichtet, dem Pächter die notwendigen Verwendungen auf die Pachtsache zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.incurred",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.necessaryReimbursement",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.necessaryExpensesAndPersistentAddedValueHaveDifferentConditions"
+          ],
+          "caseIds": [
+            "LNA-NOTWENDIGE-VERWENDUNG",
+            "LNA-MEHRWERT-BEI-ENDE"
+          ],
+          "premises": [
+            "Tatsächliche Verwendung des Pächters auf die konkrete Pachtsache und rechtliche Notwendigkeit im geprüften Umfang."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "591",
+      "xmlDocumentId": "BJNR001950896BJNE060603377",
+      "sha256": "cc81578999b26c869a1a0caff0ec2524919efb6a554a425cf9480eba2f182427",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.591.1.1.reimburse-approved-persistent-value",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit die Verwendungen den Wert der Pachtsache über die Pachtzeit hinaus erhöhen (Mehrwert).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Consent.applies",
+            "GermanLegalLean.BGB.LandPachtExpenditures.RetainedValue.established",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.valueReimbursement",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.necessaryExpensesAndPersistentAddedValueHaveDifferentConditions",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.fixtureAndExpenditureMustPrecedeAnUnambiguousPachtEnd"
+          ],
+          "caseIds": [
+            "LNA-MEHRWERT-BEI-ENDE",
+            "LNA-MEHRWERT-OFFEN",
+            "LNA-NUR-FORTSETZUNG",
+            "LNA-MEHRWERT-ENDDATEN-STREITIG"
+          ],
+          "premises": [
+            "Zustimmung, nicht notwendige tatsächliche Verwendung, konkretes Pachtende, kausaler überdauernder Mehrwert. Der Fortsetzungsfall verdrängt diese Zahlungsfolge.",
+            "Beendigungsnachweis und bekannter Endzeitpunkt der Pachtakte werden verglichen. Bei übereinstimmendem oder anderweitig feststehendem Ende muss die Verwendung zeitlich davor liegen."
+          ]
+        },
+        {
+          "id": "bgb.591.2.1.court-may-replace-refused-approval",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Weigert sich der Verpächter, den Verwendungen zuzustimmen, so kann die Zustimmung auf Antrag des Pächters durch das Landwirtschaftsgericht ersetzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.courtBasis",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.courtMayReplace",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-ZUSTIMMUNG-ERSETZBAR",
+            "LNA-ZUSTIMMUNG-NACH-KUENDIGUNG"
+          ],
+          "premises": [
+            "Erheblicher Antrag und Verweigerung, Eignung zur Erhaltung oder nachhaltigen Verbesserung der Rentabilität und Zumutbarkeit nach Interessenabwägung."
+          ]
+        },
+        {
+          "id": "bgb.591.2.2.notice-or-less-than-three-years-excludes-replacement",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Pachtvertrag gekündigt ist oder das Pachtverhältnis in weniger als drei Jahren endet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.courtMayReplace",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-ZUSTIMMUNG-ERSETZBAR",
+            "LNA-ZUSTIMMUNG-NACH-KUENDIGUNG"
+          ],
+          "premises": [
+            "Wirksame Kündigung oder für den Prüfzeitpunkt bestimmte Restzeit unter drei Jahren."
+          ]
+        },
+        {
+          "id": "bgb.591.2.3.conditions-and-requirements-on-replacement",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Landwirtschaftsgericht kann die Zustimmung unter Bedingungen und Auflagen ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.courtMayReplace",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Consent.applies",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-ZUSTIMMUNG-ERSETZBAR",
+            "LNA-ZUSTIMMUNG-NACH-KUENDIGUNG"
+          ],
+          "premises": [
+            "Befugnis zur bedingten Substitution und konkret bereits wirksamer gerichtlicher Beschluss bilden eigene Prüfungen."
+          ]
+        },
+        {
+          "id": "bgb.591.3.1.court-may-fix-added-value",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Landwirtschaftsgericht kann auf Antrag auch über den Mehrwert Bestimmungen treffen und ihn festsetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.ValuationApplication.mayDetermine",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-MEHRWERT-BEI-ENDE",
+            "LNA-MEHRWERT-OFFEN",
+            "LNA-NUR-FORTSETZUNG"
+          ],
+          "premises": [
+            "Antrag zur konkret zugeordneten Mehrwertbestimmung, kausaler fortbestehender Mehrwert und Zustimmung."
+          ]
+        },
+        {
+          "id": "bgb.591.3.2.court-may-require-instalments-with-conditions",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es kann bestimmen, dass der Verpächter den Mehrwert nur in Teilbeträgen zu ersetzen hat, und kann Bedingungen für die Bewilligung solcher Teilzahlungen festsetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.ValuationApplication.mayOrderInstalments",
+            "GermanLegalLean.BGB.LandPachtExpenditures.PaymentAssessment.unreasonableEvenInParts",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-MEHRWERT-BEI-ENDE",
+            "LNA-NUR-FORTSETZUNG"
+          ],
+          "premises": [
+            "Antrag und exakt zugeordneter Mehrwert. Unzumutbarkeit auch in Teilbeträgen verdrängt den Zahlungsweg."
+          ]
+        },
+        {
+          "id": "bgb.591.3.3.continue-on-existing-terms-until-value-compensated",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "so kann der Pächter nur verlangen, dass das Pachtverhältnis zu den bisherigen Bedingungen so lange fortgesetzt wird, bis der Mehrwert der Pachtsache abgegolten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.PaymentAssessment.unreasonableEvenInParts",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.continuation",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Expenditure.valueReimbursement",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-NUR-FORTSETZUNG",
+            "LNA-MEHRWERT-BEI-ENDE"
+          ],
+          "premises": [
+            "Unzumutbarkeit des Ersatzes beim ansonsten einschlägigen Pachtende auch in Teilbeträgen. Die Fortsetzung reicht bis zur Abgeltung zu bisherigen Bedingungen."
+          ]
+        },
+        {
+          "id": "bgb.591.3.4.court-decides-disputed-continuation",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Kommt keine Einigung zustande, so entscheidet auf Antrag das Landwirtschaftsgericht über eine Fortsetzung des Pachtverhältnisses.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.ValuationApplication.mayDecideContinuation",
+            "GermanLegalLean.BGB.LandPachtExpenditures.expenditureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.courtReplacementAndPaymentModalitiesHaveSeparateConsequences"
+          ],
+          "caseIds": [
+            "LNA-NUR-FORTSETZUNG",
+            "LNA-EINIGUNG-UEBER-FORTSETZUNG"
+          ],
+          "premises": [
+            "Rechtlich einschlägiger Antrag zur Fortsetzung und ausdrücklich geklärtes Ausbleiben einer Einigung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "591a",
+      "xmlDocumentId": "BJNR001950896BJNE235102377",
+      "sha256": "52fd35c50b73dad8c1df59ce23c31d7e7145e80aaa54ac544d3dbd13b98de866",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.591a.1.1.tenant-may-remove-installed-fixture",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Pächter ist berechtigt, eine Einrichtung, mit der er die Sache versehen hat, wegzunehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Fixture.removalRight",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Fixture.mayExerciseRemoval",
+            "GermanLegalLean.BGB.LandPachtExpenditures.fixtureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.actualPaymentAndContractualExclusionAreIndependentLimitsOnFixtureRemoval",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.fixtureAndExpenditureMustPrecedeAnUnambiguousPachtEnd"
+          ],
+          "caseIds": [
+            "LNA-WEGNAHME-ABGEWENDET",
+            "LNA-BERECHTIGTES-WEGNAHMEINTERESSE",
+            "LNA-WEGNAHME-NACH-PACHTENDE"
+          ],
+          "premises": [
+            "Die Einrichtung wurde durch den Pächter auf genau diesem Pachtgegenstand tatsächlich angebracht. Die ausübbare Befugnis berücksichtigt beide gesetzlichen Grenzen.",
+            "Die Einrichtung wurde innerhalb des rechtlich maßgeblichen Pachtzeitraums eingebaut."
+          ]
+        },
+        {
+          "id": "bgb.591a.1.2.compensation-unless-tenant-legitimate-interest",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Verpächter kann die Ausübung des Wegnahmerechts durch Zahlung einer angemessenen Entschädigung abwenden, es sei denn, dass der Pächter ein berechtigtes Interesse an der Wegnahme hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.FixturePayment.averts",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Fixture.mayExerciseRemoval",
+            "GermanLegalLean.BGB.LandPachtExpenditures.fixtureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.actualPaymentAndContractualExclusionAreIndependentLimitsOnFixtureRemoval"
+          ],
+          "caseIds": [
+            "LNA-WEGNAHME-ABGEWENDET",
+            "LNA-BERECHTIGTES-WEGNAHMEINTERESSE",
+            "LNA-WEGNAHMEINTERESSE-OFFEN"
+          ],
+          "premises": [
+            "Tatsächliche angemessene Entschädigung für genau die Einrichtung, kein berechtigtes Wegnahmeinteresse."
+          ]
+        },
+        {
+          "id": "bgb.591a.1.3.exclusion-effective-only-with-adequate-compensation",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung, durch die das Wegnahmerecht des Pächters ausgeschlossen wird, ist nur wirksam, wenn ein angemessener Ausgleich vorgesehen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.RemovalExclusion.effectiveInThisRespect",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Fixture.mayExerciseRemoval",
+            "GermanLegalLean.BGB.LandPachtExpenditures.fixtureFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.actualPaymentAndContractualExclusionAreIndependentLimitsOnFixtureRemoval"
+          ],
+          "caseIds": [
+            "LNA-BERECHTIGTES-WEGNAHMEINTERESSE",
+            "LNA-AUSSCHLUSS-GEGEN-AUSGLEICH"
+          ],
+          "premises": [
+            "Zugeordnete Vereinbarung und vertraglich vorgesehener angemessener Ausgleich."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "591b",
+      "xmlDocumentId": "BJNR001950896BJNE235202377",
+      "sha256": "6ccda4320c8fdd1966a91077de258acc038c757efb27b701fad4ae3b553af481",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.591b.1.1.six-month-period-for-specified-claims",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ansprüche des Pächters auf Ersatz von Verwendungen oder auf Gestattung der Wegnahme einer Einrichtung verjähren in sechs Monaten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.LimitationClaim.landlordClaim",
+            "GermanLegalLean.BGB.LandPachtExpenditures.LimitationClaim.tenantClaim",
+            "GermanLegalLean.BGB.LandPachtExpenditures.ExpiryClock.elapsed",
+            "GermanLegalLean.BGB.LandPachtExpenditures.limitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.sameSixMonthPeriodRunsFromDifferentAnchors"
+          ],
+          "caseIds": [
+            "LNA-VERPAECHTERFRIST-ABGELAUFEN",
+            "LNA-PAECHTERFRIST-ABGELAUFEN"
+          ],
+          "premises": [
+            "Erfasste Anspruchsart und ohne Auslassungen zugeordneter Sechsmonatsablauf. Gesetzliche Anker werden getrennt bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.591b.2.1.landlord-period-starts-with-possession-return",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verjährung der Ersatzansprüche des Verpächters beginnt mit dem Zeitpunkt, in welchem er die Sache zurückerhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.PossessionRecovery.established",
+            "GermanLegalLean.BGB.LandPachtExpenditures.LimitationClaim.landlordElapsed",
+            "GermanLegalLean.BGB.LandPachtExpenditures.limitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.sameSixMonthPeriodRunsFromDifferentAnchors"
+          ],
+          "caseIds": [
+            "LNA-VERPAECHTERFRIST-LAEUFT",
+            "LNA-VERPAECHTERFRIST-ABGELAUFEN",
+            "LNA-RUECKERHALT-OFFEN"
+          ],
+          "premises": [
+            "Tatsächlicher rechtlich erheblicher Besitzrückerhalt der Pachtsache an den Verpächter oder eine zugeordnete Empfangsperson."
+          ]
+        },
+        {
+          "id": "bgb.591b.2.2.tenant-period-starts-with-pacht-end",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Verjährung der Ansprüche des Pächters beginnt mit der Beendigung des Pachtverhältnisses.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.legalEndClock",
+            "GermanLegalLean.BGB.LandPachtExpenditures.LimitationClaim.tenantElapsed",
+            "GermanLegalLean.BGB.LandPachtExpenditures.limitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.sameSixMonthPeriodRunsFromDifferentAnchors",
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.fixtureAndExpenditureMustPrecedeAnUnambiguousPachtEnd"
+          ],
+          "caseIds": [
+            "LNA-PAECHTERFRIST-ABGELAUFEN",
+            "LNA-VERPAECHTERFRIST-LAEUFT",
+            "LNA-PAECHTERFRIST-ENDDATEN-STREITIG"
+          ],
+          "premises": [
+            "Rechtlich endgültige Beendigung des Pachtverhältnisses und korrespondierender kalendarischer Ansatz.",
+            "Bei verschiedenen belegten Zeitpunkten desselben rechtlichen Pachtendes bleibt der Fristbeginn streitig."
+          ]
+        },
+        {
+          "id": "bgb.591b.3.1.landlord-claims-barred-with-return-claim",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mit der Verjährung des Anspruchs des Verpächters auf Rückgabe der Sache verjähren auch die Ersatzansprüche des Verpächters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.ReturnLimitation.alsoBars",
+            "GermanLegalLean.BGB.LandPachtExpenditures.limitationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtExpenditures.Examples.sameSixMonthPeriodRunsFromDifferentAnchors"
+          ],
+          "caseIds": [
+            "LNA-RUECKGABEANSPRUCH-VERJAEHRT",
+            "LNA-RUECKERHALT-OFFEN"
+          ],
+          "premises": [
+            "Eigenständig verjährter Rückgabeanspruch des Verpächters am selben Pachtgegenstand mit belegter Verjährungsgrenze."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Sachliche Einordnung und zeitliche Anwendbarkeit der gepinnten konsolidierten Regel werden für den Fall ausdrücklich festgestellt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Sachlicher Anwendungsbereich der Landpacht einschließlich Forstbezug.",
+          "usedBy": [
+            "bgb.590b.1.1.reimburse-necessary-expenditure",
+            "bgb.591.1.1.reimburse-approved-persistent-value",
+            "bgb.591a.1.1.tenant-may-remove-installed-fixture",
+            "bgb.591b.1.1.six-month-period-for-specified-claims"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Anwendungsbereich der gesetzlichen Fristenrechnung.",
+          "usedBy": [
+            "bgb.591b.1.1.six-month-period-for-specified-claims"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Absätze 1 und 2 zur Bestimmung des kalendarischen Fristbeginns.",
+          "usedBy": [
+            "bgb.591b.2.1.landlord-period-starts-with-possession-return",
+            "bgb.591b.2.2.tenant-period-starts-with-pacht-end"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Absätze 2 und 3 zur gesetzlichen Berechnung der Sechsmonatsgrenze.",
+          "usedBy": [
+            "bgb.591b.1.1.six-month-period-for-specified-claims"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Etwaige Werktagsverschiebung nach rechtlich belegter Anwendbarkeit auf die konkrete Verjährungsfrage.",
+          "usedBy": [
+            "bgb.591b.1.1.six-month-period-for-specified-claims"
+          ]
+        },
+        {
+          "paragraph": "209",
+          "xmlDocumentId": "BJNR001950896BJNE020108377",
+          "sha256": "62022f0fc1039b0a61a5f16707b36b2c434c9571cf01ec6e5777ef0d493d6fd4",
+          "pinpoint": "Wirkung der Hemmung als Teil der Eingaben zu einer rechtlich ermittelten Fristverlängerung.",
+          "usedBy": [
+            "bgb.591b.1.1.six-month-period-for-specified-claims"
+          ]
+        },
+        {
+          "paragraph": "212",
+          "xmlDocumentId": "BJNR001950896BJNE020402377",
+          "sha256": "5149d06b2a80d03468826dc04a117617c2e2730536befc4ff622a15dde18a1d2",
+          "pinpoint": "Neubeginn als mögliche eingangsbelegte Änderung des Verjährungslaufs.",
+          "usedBy": [
+            "bgb.591b.1.1.six-month-period-for-specified-claims"
+          ]
+        }
+      ]
+    }
+  ]
+}

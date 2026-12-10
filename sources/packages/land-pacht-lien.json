@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-lien",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtLien",
+  "limits": [
+    "Forderung aus Landpacht und Eigentum samt Einbringung oder Fruchteigenschaft werden konkret zugeordnet. Pfandentstehung und Geltendmachung für künftige Entschädigungsforderungen werden getrennt geprüft.",
+    "Das Modell entscheidet keine allgemeine Zwangsvollstreckungsfrage. Pfändbarkeit und die zwei genau verwiesenen Fallgruppen zu Gegenständen und Tieren sind explizite Beurteilungen. Die Ausnahme verlangt tatsächlichen Landwirtschaftsbetrieb durch den Pächter.",
+    "Der Verweis auf §§ 562a bis 562c ist durch eigene ausführbare Landpachtzweige für Erlöschen, Widerspruch, Selbsthilfe, Besitz, Herausgabe, Monatsablauf und Sicherheitsleistung belegt. Einzelfragen der rechtlichen Fristberechnung und der Angemessenheit allgemeiner Sicherheiten sind fallbezogene Belege.",
+    "Die vollzogene Entfernung ist an die zuvor belegte Einbringung oder Fruchtentstehung gebunden. Nur die so zugeordnete Entfernung löst die Prüfung von Erlöschen, Rückforderung und Monatsfrist aus."
+  ],
+  "sections": [
+    {
+      "paragraph": "592",
+      "xmlDocumentId": "BJNR001950896BJNE060706125",
+      "sha256": "024c47ec5de9005272ce9bb4b38b8b9712e5fc6f9ad5b457c06f2a39b56f801b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.592.1.1.pacht-lien-on-tenant-items-and-fruits",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verpächter hat für seine Forderungen aus dem Pachtverhältnis ein Pfandrecht an den eingebrachten Sachen des Pächters sowie an den Früchten der Pachtsache.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtLien.SecuredClaim.qualifies",
+            "GermanLegalLean.BGB.LandPachtLien.ObjectOrigin.qualifies",
+            "GermanLegalLean.BGB.LandPachtLien.Lien.arises",
+            "GermanLegalLean.BGB.LandPachtLien.lienFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtLien.Examples.lienUsesPreciseTenantItemFruitAndAgriculturalExpansion"
+          ],
+          "caseIds": [
+            "LPP-EINGEBRACHTE-SACHE",
+            "LPP-FRUCHT-DIESER-PACHTSACHE"
+          ],
+          "premises": [
+            "Konkret geschuldete Forderung aus der Landpacht. Eine eingebrachte Sache gehört dem Pächter oder ist Frucht der Pachtsache."
+          ]
+        },
+        {
+          "id": "bgb.592.1.2.no-enforcement-for-future-compensation-claims",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für künftige Entschädigungsforderungen kann das Pfandrecht nicht geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtLien.SecuredClaim.futureCompensation",
+            "GermanLegalLean.BGB.LandPachtLien.Lien.enforceableBeforeAdditionalLimits",
+            "GermanLegalLean.BGB.LandPachtLien.lienFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtLien.Examples.lienUsesPreciseTenantItemFruitAndAgriculturalExpansion"
+          ],
+          "caseIds": [
+            "LPP-KUENFTIGE-ENTSCHAEDIGUNG",
+            "LPP-EINGEBRACHTE-SACHE"
+          ],
+          "premises": [
+            "Ausdrückliche rechtliche Einordnung der genau geprüften Forderung als künftige Entschädigungsforderung."
+          ]
+        },
+        {
+          "id": "bgb.592.1.3.attachable-things-and-farm-specific-exceptions",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "betreibt der Pächter Landwirtschaft, erstreckt sich das Pfandrecht auch auf Sachen im Sinne des § 811 Absatz 1 Nummer 1 Buchstabe b und Tiere im Sinne des § 811 Absatz 1 Nummer 8 Buchstabe b der Zivilprozessordnung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtLien.EnforcementException.applies",
+            "GermanLegalLean.BGB.LandPachtLien.Lien.attachable",
+            "GermanLegalLean.BGB.LandPachtLien.Lien.arises",
+            "GermanLegalLean.BGB.LandPachtLien.lienFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtLien.Examples.lienUsesPreciseTenantItemFruitAndAgriculturalExpansion"
+          ],
+          "caseIds": [
+            "LPP-LANDWIRTSCHAFTSAUSNAHME-SACHE",
+            "LPP-LANDWIRTSCHAFTSAUSNAHME-TIER",
+            "LPP-AUSNAHME-AUSSERHALB-LANDWIRTSCHAFT",
+            "LPP-PFANDUMFANG-OFFEN"
+          ],
+          "premises": [
+            "Rechtliche Pfändbarkeit. Ausdehnung für Gegenstand oder Tier aus einem genau in Satz 3 verwiesenen ZPO-Tatbestand bei tatsächlicher Landwirtschaft."
+          ]
+        },
+        {
+          "id": "bgb.592.1.4.apply-lease-lien-removal-and-security-rules",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die Vorschriften der §§ 562a bis 562c gelten entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtLien.Removal.mayObject",
+            "GermanLegalLean.BGB.LandPachtLien.Removal.lostOnRemoval",
+            "GermanLegalLean.BGB.LandPachtLien.Removal.mayPreventWithoutCourt",
+            "GermanLegalLean.BGB.LandPachtLien.Removal.mayTakePossessionDuringExit",
+            "GermanLegalLean.BGB.LandPachtLien.Removal.mayReclaim",
+            "GermanLegalLean.BGB.LandPachtLien.Removal.mayDemandPossessionAfterExit",
+            "GermanLegalLean.BGB.LandPachtLien.RecoveryWindow.missed",
+            "GermanLegalLean.BGB.LandPachtLien.AlternativeSecurity.avertsEnforcement",
+            "GermanLegalLean.BGB.LandPachtLien.AlternativeSecurity.releasesIndividualItem",
+            "GermanLegalLean.BGB.LandPachtLien.removalFindings",
+            "GermanLegalLean.BGB.LandPachtLien.securityFindings",
+            "GermanLegalLean.BGB.LandPachtLien.ObjectOrigin.attachmentEvent",
+            "GermanLegalLean.BGB.LandPachtLien.Removal.completed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtLien.Examples.removalAndKnowledgeTriggerIndependentWaysToLoseLien",
+            "GermanLegalLean.BGB.LandPachtLien.Examples.actualSecurityOfItemValueChangesOnlyAlignedCollateral",
+            "GermanLegalLean.BGB.LandPachtLien.Examples.earlierRemovalCannotExtinguishLienInTheItemIntroducedLater"
+          ],
+          "caseIds": [
+            "LPP-ENTFERNUNG-BEKANNT",
+            "LPP-SELBSTHILFE-BEIM-AUSZUG",
+            "LPP-ENTFERNUNG-OHNE-KENNTNIS",
+            "LPP-MONAT-OHNE-KLAGE",
+            "LPP-RECHTZEITIGE-KLAGE",
+            "LPP-GERICHTLICHE-GELTENDMACHUNG-OFFEN",
+            "LPP-EINZELNE-SACHE-BEFREIT",
+            "LPP-WERT-VERFEHLT",
+            "LPP-SICHERHEIT-GEGEN-GELTENDMACHUNG",
+            "LPP-ENTFERNUNG-VOR-EINBRINGUNG"
+          ],
+          "premises": [
+            "Konkret betroffene Pfandsache, Zeitpunkt und Kenntnis der Entfernung, rechtlicher Widerspruch und Auszug prüfen die Voraussetzungen der Selbsthilfe und Rückforderung. Monatsablauf und Geltendmachung für den bezeichneten Anspruch werden getrennt beurteilt. Nachweis der tatsächlichen Leistung einer insgesamt ausreichenden oder dem einzelnen Sachewert entsprechenden Sicherheit.",
+            "Entfernung der identischen Sache muss ihrer Einbringung oder Fruchtentstehung zeitlich folgen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Sachliche Einordnung und zeitliche Anwendbarkeit der gepinnten konsolidierten Regel werden für den Fall ausdrücklich festgestellt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Sachlicher Anwendungsbereich der Landpacht.",
+          "usedBy": [
+            "bgb.592.1.1.pacht-lien-on-tenant-items-and-fruits"
+          ]
+        },
+        {
+          "paragraph": "562a",
+          "xmlDocumentId": "BJNR001950896BJNE246801377",
+          "sha256": "6c03c4b4d0841e093facf6a70d28bd37083cac983be4af4b3bac6c3b759b65ba",
+          "pinpoint": "Beide Sätze zu Entfernung vom Grundstück und gesetzlichen Grenzen des Widerspruchs.",
+          "usedBy": [
+            "bgb.592.1.4.apply-lease-lien-removal-and-security-rules"
+          ]
+        },
+        {
+          "paragraph": "562b",
+          "xmlDocumentId": "BJNR001950896BJNE246901377",
+          "sha256": "cfd89d7cd5cdc198e7130e92ee37b9d303f9bb8ee9e7f010ae4aea2aca79cdc5",
+          "pinpoint": "Beide Absätze zu Selbsthilfe, Besitz, Herausgabe und Erlöschen nach einem Monat ab Kenntnis.",
+          "usedBy": [
+            "bgb.592.1.4.apply-lease-lien-removal-and-security-rules"
+          ]
+        },
+        {
+          "paragraph": "562c",
+          "xmlDocumentId": "BJNR001950896BJNE247001377",
+          "sha256": "fd3da79101d470873bcd4fe33239702871f2d4c145a858bb20264d500c5685fc",
+          "pinpoint": "Beide Sätze zu Sicherheitsleistung und wertbezogener Befreiung einzelner Sachen.",
+          "usedBy": [
+            "bgb.592.1.4.apply-lease-lien-removal-and-security-rules"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "GiI nennt die Bekanntmachung vom 5.12.2005, BGBl. I S. 3202. Die Einzelverkündung von § 292 Satz 1 ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "811",
+          "xmlDocumentId": "BJNR005330950BJNE101008125",
+          "sha256": "9f42514075c9409b6bfc5a3a7fa0340f5fe2ea9306125efe41ca7188f959120c",
+          "pinpoint": "Absatz 1 Nummer 1 Buchstabe b und Nummer 8 Buchstabe b. Gesetzlich bezeichneter Schutz von Erwerbsgegenständen und Erwerbstieren.",
+          "usedBy": [
+            "bgb.592.1.3.attachable-things-and-farm-specific-exceptions"
+          ]
+        }
+      ]
+    }
+  ]
+}
