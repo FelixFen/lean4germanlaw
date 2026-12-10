@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1715 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6793 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1699 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1684 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1728 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6876 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1712 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1697 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3295 Beweisterme und 12170 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13994 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3390 Beweisterme und 12363 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14134 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 4769 der 6793 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 4815 der 6876 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 516 | 373 |
+| 2 · Recht der Schuldverhältnisse | 889 | 522 | 367 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 229 | 248 |
+| 4 · Familienrecht | 477 | 236 | 241 |
 | 5 · Erbrecht | 436 | 288 | 148 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -1363,6 +1363,90 @@ Für 4769 der 6793 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `KLINISCHER-SCHUTZ-TRANSFER-WITH-OWN-APPROVAL` | Eigenständige Verbringung gegen den natürlichen Willen ist den gesetzlichen Voraussetzungen zugeordnet. Eine nur auf diese Verbringung bezogene gerichtliche Genehmigung ist belegt. | Materielle Voraussetzungen der Verbringung und deren gesonderte gerichtliche Genehmigung sind belegt. | 1 | 0 |
 | `KLINISCHER-SCHUTZ-TRANSFER-URGENT-FOLLOW-UP-AND-ENDING` | Eigenständiger Verbringungsvorgang begann in qualifizierter Eillage bei t59. Nachholung wurde unverzüglich veranlasst. Im späteren Prüfzeitpunkt ist eine Voraussetzung weggefallen. | Die Genehmigung ist für die in der Eillage begonnene Verbringung unverzüglich nachzuholen. · Die unverzügliche Nachholung der Genehmigung für diesen Verlauf ist veranlasst. · Die geschützte Maßnahme ist nach belegt weggefallenen Voraussetzungen im entsprechenden Umfang zu beenden. | 0 | 0 |
 | `KLINISCHER-SCHUTZ-TRANSFER-PROXY-SPECIFIC` | Die schriftliche Vollmacht erfasst die konkret bezeichnete Verbringung ausdrücklich. | Materielle Voraussetzungen der Verbringung und deren gesonderte gerichtliche Genehmigung sind belegt. | 1 | 0 |
+
+## Herausgabe und Rechnungsabschluss nach § 1872 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-closing-accounts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareClosingAccounts.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1872 | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ausgewertet wird § 1872 in der ab 1. Januar 2026 geltenden Fassung des KostBRÄG 2025. § 1872 Absatz 1 behält die bereits 2021 verkündete Herausgabepflicht. Der damalige Absatz 4 ist zu Absatz 3 geworden; Satz 3 kommt hinzu. Übergangsfälle werden gesondert beurteilt.
+- Erfasst sind vollständiges Ende und konkret nachgewiesener Betreuerwechsel. Das rechtlich bestimmte Ausscheiden im Wechsel ist eine typisierte Eingabe. Der Tod des Betreuers und Aufgaben von Nachlassbeteiligten erfordern eine genaue rechtliche Zurechnung des Handelns zur Verantwortung für das frühere Amt.
+- Welche Person aufgrund Erbrechts oder eines anderen Rechtsgrunds empfangsberechtigt ist und wie die zivilrechtliche Rechenschaft etwa nach § 259 zu erfolgen hat, benötigt einen eigenen Befund. Die allgemeine Herausgabepflicht bleibt auch bei unbekanntem Empfänger auswertbar.
+- Die Betreuungsereignisse können eine gleiche Zeitmarke haben. Bei erforderlicher Reihenfolge bleibt die Frage dann offen. Detaillierte Inhalte von Rechnungslegungen werden für den eingegrenzten Zeitraum und den konkreten Abschluss als Aktenbefunde geprüft.
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 20/14259, Entwurf eines Gesetzes zur Neuregelung der Vormünder- und Betreuervergütung und zur Entlastung von Betreuungsgerichten und Betreuern, S. 36–37. [Archiv](../sources/originals/bt-drs-20-14259/2014259.pdf) · [Bundestag](https://dserver.bundestag.de/btd/20/142/2014259.pdf)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2025 I Nr. 109, Art. 4 Nr. 4 Buchstaben b und c. Anfügung in Absatz 1 und Neufassung des Absatzes 2., Art. 4 Nr. 4 Buchstaben e und f. Neunummerierung von Absatz 4, Anfügung von Satz 3 und Neufassung der Befreiungsvorschrift., Art. 13 Abs. 1 zum Inkrafttreten. Art. 4 Nr. 4 und 5 treten nach Art. 13 Abs. 1 am 1. Januar 2026 in Kraft. Die Absätze 2 bis 4 betreffen andere Vorschriften. [Archiv](../sources/originals/bgbl-2025-i-109/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2025/109/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `VERMOEGENSABSCHLUSS-FULL-END-HANDOVER-AND-DEMAND` | Nach der Aufhebung geht das verwaltete Guthaben an die berechtigte ehemals betreute Person. Sie verlangt Rechenschaft. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. · Der Vermögensgegenstand oder die Unterlage ist nach dem Ende an den jeweils Berechtigten herausgegeben worden. · Auf das nachgewiesene Verlangen des berechtigten Empfängers ist Rechenschaft über diese Verwaltung abzulegen. | 3 | 0 |
+| `VERMOEGENSABSCHLUSS-UNKNOWN-HEIR` | Nach Ende der Betreuung durch Tod steht die Herausgabepflicht fest. Die Berechtigung des als Erben benannten Empfängers ist offen. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. | 3 | 1 |
+| `VERMOEGENSABSCHLUSS-DIRECT-TRANSFER-TO-DECEASED` | Nach dem belegten Tod kann das verwaltete Guthaben nicht mehr an die verstorbene Person selbst herausgegeben werden. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-REQUESTER-WITHOUT-ENTITLEMENT` | Eine nicht zum Empfang berechtigte Person verlangt Rechenschaft. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-FULL-OVERVIEW-CORRECT-COURT` | Beide Versicherungen und die regelmäßigen Einnahmen und Ausgaben sind in der beim Betreuungsgericht eingegangenen Übersicht enthalten. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. · Die zugeordnete Vermögensübersicht mit beiden Versicherungen ist beim Betreuungsgericht eingegangen. · Die Sollvorgabe zu regelmäßigen Einnahmen und Ausgaben ist durch Angaben oder eine belegte Ausnahme erfüllt. | 3 | 0 |
+| `VERMOEGENSABSCHLUSS-OVERVIEW-WRONG-COURT` | Die ansonsten vollständige Übersicht wird beim Nachlassgericht eingereicht. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. | 5 | 0 |
+| `VERMOEGENSABSCHLUSS-OVERVIEW-ASSURANCE-OMITTED` | Die Vollständigkeit der eingereichten Übersicht wird nicht versichert. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. · Die Sollvorgabe zu regelmäßigen Einnahmen und Ausgaben ist durch Angaben oder eine belegte Ausnahme erfüllt. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-OVERVIEW-RECURRING-OMITTED` | Regelmäßige Einnahmen und Ausgaben fehlen ohne einschlägige Ausnahme. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. · Die zugeordnete Vermögensübersicht mit beiden Versicherungen ist beim Betreuungsgericht eingegangen. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-OVERVIEW-RECURRING-EXCEPTION` | Für die ausnahmsweise entbehrlichen Sollangaben gibt es einen belegten Grund. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an die gesetzlich zuständige Person herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. · Die zugeordnete Vermögensübersicht mit beiden Versicherungen ist beim Betreuungsgericht eingegangen. · Die Sollvorgabe zu regelmäßigen Einnahmen und Ausgaben ist durch Angaben oder eine belegte Ausnahme erfüllt. | 3 | 0 |
+| `VERMOEGENSABSCHLUSS-CHANGE-OF-GUARDIAN-AND-ACCOUNT` | Die neue Betreuung übernimmt den fortdauernden Vorgang und erhält die im alten Amt erlangten Unterlagen. Das Betreuungsgericht erhält die Schlussrechnung. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. · Der Vermögensgegenstand oder die Unterlage ist nach dem Ende an den jeweils Berechtigten herausgegeben worden. · Die Schlussrechnung über den ausstehenden Verwaltungsabschnitt ist beim Betreuungsgericht eingereicht. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-CHANGE-HANDOVER-WRONG-RECIPIENT` | Die Herausgabe im fortbestehenden Verfahren geht an eine Person ohne Nachfolgebestellung. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. | 5 | 0 |
+| `VERMOEGENSABSCHLUSS-OPEN-PRIOR-ACCOUNT` | Ob eine frühere Rechnungslegung beim Gericht vorlag, wurde noch nicht geklärt. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. | 4 | 1 |
+| `VERMOEGENSABSCHLUSS-PERIOD-ALREADY-SUBMITTED` | Die Schlussrechnung knüpft an das Ende der früher abgedeckten Periode an. Der spätere Eingangszeitpunkt ist eigens belegt. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. · Die Schlussrechnung über den ausstehenden Verwaltungsabschnitt ist beim Betreuungsgericht eingereicht. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-ACCOUNT-USES-FILING-DATE-AS-START` | Die Schlussrechnung knüpft erst am späteren Eingang der alten Rechnung an. Die dazwischen liegende Zeit bleibt unbehandelt. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. | 5 | 0 |
+| `VERMOEGENSABSCHLUSS-ACCOUNT-NEVER-SUBMITTED-BEFORE` | Das Gericht hatte noch keine Rechnung erhalten. Die Schlussrechnung erfasst die Verwaltung seit Amtsbeginn. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. · Die Schlussrechnung über den ausstehenden Verwaltungsabschnitt ist beim Betreuungsgericht eingereicht. | 4 | 0 |
+| `VERMOEGENSABSCHLUSS-ACCOUNT-PREMATURE` | Der Eingang des als Schlussrechnung bezeichneten Dokuments ist lange vor Ende des Amtes erfolgt. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Für die Verwaltung seit der letzten eingereichten Rechnungslegung ist eine Schlussrechnung beim Betreuungsgericht einzureichen. | 5 | 0 |
+| `VERMOEGENSABSCHLUSS-STATUTORY-RELIEF-AT-DEPARTURE` | Die in diesem Umfang bis zum Ausscheiden gesetzlich befreite Ehepartnerin legt die Vermögensübersicht vor. Die Übergabe wird getrennt geprüft. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. · Eine Vermögensübersicht mit Versicherung der Richtigkeit und Vollständigkeit ist beim Betreuungsgericht für diesen Abschluss einzureichen. · Die für diesen Abschluss erforderliche Vermögensübersicht soll Angaben zu regelmäßigen Einnahmen und Ausgaben enthalten. · Bei diesem Amtswechsel genügt aufgrund der fortgeltenden Befreiung nach § 1859 die Vermögensübersicht zur abschließenden Rechnungslegung. · Der Vermögensgegenstand oder die Unterlage ist nach dem Ende an den jeweils Berechtigten herausgegeben worden. · Die zugeordnete Vermögensübersicht mit beiden Versicherungen ist beim Betreuungsgericht eingegangen. · Die Sollvorgabe zu regelmäßigen Einnahmen und Ausgaben ist durch Angaben oder eine belegte Ausnahme erfüllt. | 2 | 0 |
+| `VERMOEGENSABSCHLUSS-RELIEF-TIME-OPEN` | Eine frühere Befreiungsakte deckt den Zeitpunkt des tatsächlichen Ausscheidens nicht ab. | Das verwaltete Vermögen und alle im Rahmen der Betreuung erhaltenen Unterlagen sind an den wirksam bestellten neuen Betreuer herauszugeben. | 1 | 4 |
+
+## Schlussmitteilung und gerichtliche Rechnungsprüfung nach § 1873 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-closing-supervision.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareClosingSupervision.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1873 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ausgewertet wird § 1873 in der ab 1. Januar 2026 geltenden Neufassung des KostBRÄG 2025. Die Schlussmitteilung nach vollständigem Betreuungsende und die gerichtliche Prüfung nach Betreuerwechsel sind unterschiedliche Vorgänge.
+- Absatz 1 betrachtet Abschlussmitteilungen nach genau diesem Betreuungsende. Für nachgewiesene Tätigkeiten nach § 1874 werden der konkrete Gegenstand, tatsächliche Vornahme und befugnis- beziehungsweise pflichtbezogene Grundlage geprüft. Auslegungsfragen zu einer später nötig werdenden ergänzenden Schlussmitteilung bleiben offen.
+- Absatz 2 prüft dokumentgebunden die Prüfung und Ergänzung, soweit erforderlich. Die Prüfung der Abschlussrechnung im Sinne der Vorschrift setzt weder eine bereits richtige Rechnung noch deren zivilrechtliche Bindungswirkung voraus. Rechtmäßigkeit im Detail und Bindung gegenüber späteren Dritten benötigen eigenständige Befunde.
+- Ob das Gericht den zulässigen Übermittlungsweg gewählt hat und wem das Ergebnis nach einem späteren erneuten Ausscheiden sonst zuzustellen wäre, erfordert bei entsprechenden Fällen einen eigenen Rechtsbefund.
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 20/14259, Entwurf eines Gesetzes zur Neuregelung der Vormünder- und Betreuervergütung und zur Entlastung von Betreuungsgerichten und Betreuern, S. 37–38. [Archiv](../sources/originals/bt-drs-20-14259/2014259.pdf) · [Bundestag](https://dserver.bundestag.de/btd/20/142/2014259.pdf)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2025 I Nr. 109, Art. 4 Nr. 5. Vollständige Neufassung von § 1873., Art. 13 Abs. 1 zum Inkrafttreten. Art. 4 Nr. 4 und 5 treten nach Art. 13 Abs. 1 am 1. Januar 2026 in Kraft. Die Absätze 2 bis 4 betreffen andere Vorschriften. [Archiv](../sources/originals/bgbl-2025-i-109/regelungstext.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2025/109/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ABSCHLUSSAUFSICHT-FULL-END-NOTICE` | Die Mitteilung an das Betreuungsgericht schildert auch, warum einzelne Unterlagen der betroffenen Person noch nicht übergeben werden konnten. | Der Betreuer hat nach vollständiger Beendigung Angaben über die Herausgabe von Vermögen und Unterlagen an das Betreuungsgericht zu übersenden. · Die zugeordnete Schlussmitteilung enthält Angaben zur Herausgabe von Vermögen und Unterlagen und ist nach dem Betreuungsende dem zuständigen Gericht übersandt worden. · Der vollständig geprüfte Befund nach § 1874 ist in der Schlussmitteilung berücksichtigt. | 1 | 0 |
+| `ABSCHLUSSAUFSICHT-NOTICE-OMITS-DOCUMENTS` | Die Mitteilung erwähnt das verwaltete Vermögen, lässt die Herausgabe der Unterlagen jedoch aus. | Der Betreuer hat nach vollständiger Beendigung Angaben über die Herausgabe von Vermögen und Unterlagen an das Betreuungsgericht zu übersenden. · Der vollständig geprüfte Befund nach § 1874 ist in der Schlussmitteilung berücksichtigt. | 2 | 0 |
+| `ABSCHLUSSAUFSICHT-NOTICE-INCOMPLETE-ACTIVITY-INVENTORY` | Ob nach dem Ende Angelegenheiten nach § 1874 besorgt wurden, ist offen. | Der Betreuer hat nach vollständiger Beendigung Angaben über die Herausgabe von Vermögen und Unterlagen an das Betreuungsgericht zu übersenden. · Die zugeordnete Schlussmitteilung enthält Angaben zur Herausgabe von Vermögen und Unterlagen und ist nach dem Betreuungsende dem zuständigen Gericht übersandt worden. | 0 | 2 |
+| `ABSCHLUSSAUFSICHT-NOTICE-RECORDS-POST-END-ACTION` | Nach Ende der Betreuung wird eine frühere Angelegenheit vor Kennenmüssen des Endes tatsächlich besorgt und in der Mitteilung erfasst. | Der Betreuer hat nach vollständiger Beendigung Angaben über die Herausgabe von Vermögen und Unterlagen an das Betreuungsgericht zu übersenden. · Die zugeordnete Schlussmitteilung enthält Angaben zur Herausgabe von Vermögen und Unterlagen und ist nach dem Betreuungsende dem zuständigen Gericht übersandt worden. · Die Schlussmitteilung muss auch Angaben zu den nach § 1874 tatsächlich besorgten Angelegenheiten enthalten. · Der vollständig geprüfte Befund nach § 1874 ist in der Schlussmitteilung berücksichtigt. | 0 | 0 |
+| `ABSCHLUSSAUFSICHT-NOTICE-OMITS-POST-END-ACTION` | Die mit vollständigem Aktenbeleg nach § 1874 besorgte Angelegenheit steht nicht in der Mitteilung. | Der Betreuer hat nach vollständiger Beendigung Angaben über die Herausgabe von Vermögen und Unterlagen an das Betreuungsgericht zu übersenden. · Die zugeordnete Schlussmitteilung enthält Angaben zur Herausgabe von Vermögen und Unterlagen und ist nach dem Betreuungsende dem zuständigen Gericht übersandt worden. · Die Schlussmitteilung muss auch Angaben zu den nach § 1874 tatsächlich besorgten Angelegenheiten enthalten. | 1 | 0 |
+| `ABSCHLUSSAUFSICHT-END-CAUSES-CONTRADICT` | Die Abschlussakte belegt Aufhebung, die Tätigkeitsakte wegen behaupteten Todes eine Eilpflicht. Die Zeitmarken stimmen überein. | Der Betreuer hat nach vollständiger Beendigung Angaben über die Herausgabe von Vermögen und Unterlagen an das Betreuungsgericht zu übersenden. · Die zugeordnete Schlussmitteilung enthält Angaben zur Herausgabe von Vermögen und Unterlagen und ist nach dem Betreuungsende dem zuständigen Gericht übersandt worden. | 0 | 2 |
+| `ABSCHLUSSAUFSICHT-AUDIT-REVIEW-AND-SUPPLEMENT` | Das Gericht prüft die beim Amtswechsel eingereichte Schlussrechnung sachlich und rechnerisch, holt die erforderliche Ergänzung ein und übersendet das Ergebnis der Nachfolgeperson. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Die sachliche und rechnerische Prüfung genau dieser Abschlussunterlage ist belegt. · Das Gericht muss die bei dieser gerichtlichen Prüfung erforderliche Ergänzung herbeiführen. · Das Gericht hat die konkret erforderliche Ergänzung dieser Abschlussunterlage herbeigeführt. · Das Ergebnis der abgeschlossenen sachlichen und rechnerischen Prüfung ist dem neuen Betreuer zu übersenden. · Das Ergebnis genau dieser sachlichen und rechnerischen Prüfung ist der rechtlich bestellten Nachfolgeperson übersandt. | 0 | 0 |
+| `ABSCHLUSSAUFSICHT-AUDIT-NO-DEFECT` | Die Abschlussunterlage weist keinen festgestellten Ergänzungsbedarf auf. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Die sachliche und rechnerische Prüfung genau dieser Abschlussunterlage ist belegt. · Das Ergebnis der abgeschlossenen sachlichen und rechnerischen Prüfung ist dem neuen Betreuer zu übersenden. · Das Ergebnis genau dieser sachlichen und rechnerischen Prüfung ist der rechtlich bestellten Nachfolgeperson übersandt. | 2 | 0 |
+| `ABSCHLUSSAUFSICHT-AUDIT-ARITHMETIC-OMITTED` | Die Sachprüfung ergibt eine Lücke. Eine rechnerische Prüfung ist noch nicht erfolgt. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Das Gericht muss die bei dieser gerichtlichen Prüfung erforderliche Ergänzung herbeiführen. · Das Gericht hat die konkret erforderliche Ergänzung dieser Abschlussunterlage herbeigeführt. | 3 | 0 |
+| `ABSCHLUSSAUFSICHT-AUDIT-NO-CHANGE` | Die gesamte Betreuung ist beendet. Das Gericht erhält die Vermögensübersicht. | — | 4 | 2 |
+| `ABSCHLUSSAUFSICHT-AUDIT-STATUTORY-OVERVIEW` | Beim belegten Amtswechsel hat die bisherige Betreuerin die nach § 1859 ausreichende Vermögensübersicht eingereicht. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Die sachliche und rechnerische Prüfung genau dieser Abschlussunterlage ist belegt. · Das Gericht muss die bei dieser gerichtlichen Prüfung erforderliche Ergänzung herbeiführen. | 0 | 3 |
+| `ABSCHLUSSAUFSICHT-SUPPLEMENT-STILL-ABSENT` | Das Gericht stellt den Ergänzungsbedarf fest. Die nötige Ergänzung ist noch nicht herbeigeführt. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Die sachliche und rechnerische Prüfung genau dieser Abschlussunterlage ist belegt. · Das Gericht muss die bei dieser gerichtlichen Prüfung erforderliche Ergänzung herbeiführen. | 3 | 0 |
+| `ABSCHLUSSAUFSICHT-RESULT-SENT-BEFORE-SUPPLEMENT` | Das angebliche endgültige Ergebnis wird vor Eingang der erforderlichen Ergänzung versandt. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Die sachliche und rechnerische Prüfung genau dieser Abschlussunterlage ist belegt. · Das Gericht muss die bei dieser gerichtlichen Prüfung erforderliche Ergänzung herbeiführen. · Das Gericht hat die konkret erforderliche Ergänzung dieser Abschlussunterlage herbeigeführt. · Das Ergebnis der abgeschlossenen sachlichen und rechnerischen Prüfung ist dem neuen Betreuer zu übersenden. | 1 | 0 |
+| `ABSCHLUSSAUFSICHT-RESULT-TO-OUTGOING` | Das Prüfungsergebnis wird der falschen Person übersandt. | Das Betreuungsgericht hat die für den Amtswechsel vorgelegte Abschlussunterlage sachlich und rechnerisch zu prüfen. · Die sachliche und rechnerische Prüfung genau dieser Abschlussunterlage ist belegt. · Das Gericht muss die bei dieser gerichtlichen Prüfung erforderliche Ergänzung herbeiführen. · Das Gericht hat die konkret erforderliche Ergänzung dieser Abschlussunterlage herbeigeführt. · Das Ergebnis der abgeschlossenen sachlichen und rechnerischen Prüfung ist dem neuen Betreuer zu übersenden. | 1 | 0 |
 
 ## Einwilligungsvorbehalt und entsprechende Rechtsfolgen nach § 1825 BGB
 
@@ -14990,6 +15074,115 @@ Für 4769 der 6793 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
 
+## Ausschluss der Eheaufhebung (§ 1315 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-annulment-exclusions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageAnnulmentExclusions.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1315 | 9 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Jeder Ausschluss betrifft einen konkreten bereits dem Eheverhältnis zugeordneten Aufhebungsgrund. Bestätigung, erhebliche Härte und Rechtskraft werden mit ihren jeweils maßgeblichen Zeitpunkten geprüft.
+- Gerichtliche Aufhebung, Verfahrensrechte und materielle Folgen sind eigenständige Fragen. Beim Ausschluss nach § 1315 Absatz 2 Nummer 2 ist der Antragsstand genau bei Ablauf der maßgeblichen Zeitspanne oder beim früheren Tod vorausgesetzt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Volljährigkeit.), § 104 (Geschäftsunfähigkeit.), § 186 (Gesetzliche Zeitbestimmungen.), § 187 (Absatz 1. Ereignis als Beginn.), § 188 (Absätze 2 und 3. Jahresdauer und fehlender Kalendertag.), § 1303 (Verbot vor Volljährigkeit.), § 1304 (Verbot der Eheschließung bei Geschäftsunfähigkeit.), § 1306 (Verbindung mit einer dritten Person als Ehehindernis.), § 1311 (Persönliche Erklärungen; Anwesenheit und unbedingte Abgabe.), § 1313 (Aufhebung durch rechtskräftige richterliche Entscheidung.), § 1314 (Einzelne Aufhebungsgründe, an denen die Ausschlüsse des § 1315 ansetzen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 44 Abs. 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MAE-ADULT-CONFIRMATION` | Die bei Eheschließung minderjährige Person bestätigt die Ehe nach Eintritt der Volljährigkeit. | Die nach Volljährigkeit wirksame Bestätigung schließt die Aufhebung aus. | 4 | 0 |
+| `MAE-HARDSHIP` | Außergewöhnliche Umstände machen eine Aufhebung für diese ursprünglich minderjährige Person besonders hart. | Die außergewöhnlichen Umstände und die schwere Härte für den betroffenen Ehegatten schließen die Aufhebung aus. | 0 | 0 |
+| `MAE-CONFIRMATION-AFTER-CAPACITY` | Der zur Bestätigung berechtigte Ehegatte erklärt seinen Fortsetzungswillen nach Wegfall der Geschäftsunfähigkeit. | Die nach Wegfall der Geschäftsunfähigkeit wirksame Bestätigung schließt die Aufhebung aus. | 4 | 0 |
+| `MAE-CONFIRMATION-AFTER-RECOVERY` | Der betroffene Ehegatte erklärt seinen Fortsetzungswillen nach Wegfall der vorübergehenden Störung. | Die nach Wegfall der Bewusstlosigkeit oder Störung wirksame Bestätigung schließt die Aufhebung aus. | 4 | 0 |
+| `MAE-CONFIRMATION-AFTER-DISCOVERY` | Der getäuschte Ehegatte erklärt seinen Fortsetzungswillen nach Entdeckung der Täuschung. | Die nach Entdeckung oder Ende der Zwangslage wirksame Bestätigung schließt die Aufhebung aus. | 4 | 0 |
+| `MAE-CONFIRMATION-DURING-INCAPACITY` | Die vormals minderjährige Person hat das notwendige Alter erreicht, ist aber bei ihrer Bestätigung geschäftsunfähig. | Die Bestätigung eines geschäftsunfähigen Ehegatten ist unwirksam. | 4 | 0 |
+| `MAE-LATER-FINALITY` | Die frühere Lebenspartnerschaft wurde vor der neuen Ehe aufgehoben. Der Ausspruch wurde erst nach der neuen Eheschließung rechtskräftig. | Der vor der neuen Eheschließung erfolgte und erst danach rechtskräftige Ausspruch schließt die Aufhebung wegen dieser früheren Verbindung aus. | 0 | 0 |
+| `MAE-SPOUSAL-LIFE-AFTER-SHAM` | Die Ehegatten lebten nach der Eheschließung als solche miteinander. | Nach der Eheschließung gelebte Ehe schließt die Aufhebung wegen der ursprünglichen Vereinbarung aus. | 1 | 0 |
+| `MAE-FIVE-YEARS-WITHOUT-APPLICATION` | Als fünf Jahre des Zusammenlebens vollendet sind, ist keine Aufhebung beantragt. | Das gesetzlich verlangte Zusammenleben ohne rechtzeitigen Aufhebungsantrag schließt die Aufhebung wegen des Formverstoßes aus. | 1 | 0 |
+| `MAE-LATER-COHABITATION-EVIDENCE` | Der Zeitraum ist über die fünfjährige Grenze hinaus belegt. Für den Ausschluss ist der Antragsstand bei Vollendung der fünf Jahre maßgeblich. | Das gesetzlich verlangte Zusammenleben ohne rechtzeitigen Aufhebungsantrag schließt die Aufhebung wegen des Formverstoßes aus. | 1 | 0 |
+| `MAE-THREE-YEARS-UNTIL-DEATH` | Ein Beteiligter stirbt nach drei vollendeten Jahren des Zusammenlebens. Bei seinem Tod ist keine Aufhebung beantragt. | Das gesetzlich verlangte Zusammenleben ohne rechtzeitigen Aufhebungsantrag schließt die Aufhebung wegen des Formverstoßes aus. | 1 | 0 |
+| `MAE-PENDING-BY-BOUNDARY` | Bei Vollendung der fünf Jahre ist die Aufhebung der geprüften Ehe bereits beantragt. | — | 2 | 0 |
+
+## Richterliche Eheaufhebung und Aufhebungsgründe (§§ 1313–1314 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-annulment-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageAnnulmentGrounds.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1313 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1314 | 9 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die richterliche Aufhebungsentscheidung und ihr Rechtskraftzeitpunkt sind eigene Rechtsbefunde. Die materielle und verfahrensrechtliche Beurteilung eines Antrags wird für den konkret erfassten Aufhebungsgrund durchgeführt.
+- Erklärungen, Zustände und subjektive Voraussetzungen der gesetzlichen Aufhebungsgründe werden bei der jeweils betroffenen Eheschließung geprüft. Die Anschlussbefunde zu Ausschluss, Antragsberechtigung und Frist sind dem konkreten Antrag zugeordnet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Eintritt der Volljährigkeit mit Vollendung des achtzehnten Lebensjahres.), § 104 (Geschäftsunfähigkeit.), § 105 (Absatz 2. Bewusstlosigkeit und vorübergehende Störung der Geistestätigkeit als rechtliche Zustände.), § 1303 (Satz 1. Verbot vor Eintritt der Volljährigkeit. Satz 2. Unwirksamkeit unter sechzehn.), § 1304 (Geschäftsunfähigkeit als Ehehindernis.), § 1306 (Eingehung der Ehe bei bestehender Ehe oder Lebenspartnerschaft mit Drittem.), § 1307 (Verwandtenehe und Erlöschen der Verwandtschaft durch Adoption.), § 1311 (Persönliche Abgabe, gleichzeitige Anwesenheit, Bedingungs- und Zeitbestimmungsverbot.), § 1315 (Ausschluss einer Aufhebung aufgrund des genauen gesetzlichen Aufhebungsgrunds.), § 1316 (Antragsberechtigung und Vertretung.), § 1317 (Antragsfrist und Sperre bei bereits aufgelöster Ehe.), § 1318 (Gesonderte Folgen der Aufhebung.), § 1353 (Absatz 1. Gesetzliche Verpflichtung zur ehelichen Lebensgemeinschaft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 44 Abs. 1 und 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MAG-PENDING-FINALITY` | Das Gericht hat auf Antrag die Ehe aufgehoben. Die Entscheidung ist noch nicht rechtskräftig. | Das Gericht hat auf den bezeichneten Antrag die Aufhebung der Ehe ausgesprochen. · Der Aufhebungsantrag erfüllt im geprüften Umfang die gesetzlichen Voraussetzungen. | 1 | 0 |
+| `MAG-EFFECT-AT-FINALITY` | Der genau dem Antrag zugeordnete Aufhebungsbeschluss ist rechtskräftig. | Das Gericht hat auf den bezeichneten Antrag die Aufhebung der Ehe ausgesprochen. · Die Ehe ist seit Rechtskraft der richterlichen Aufhebungsentscheidung aufgelöst. · Der Aufhebungsantrag erfüllt im geprüften Umfang die gesetzlichen Voraussetzungen. | 0 | 0 |
+| `MAG-REQUIREMENTS-FOR-APPLICATION` | Gesetzliche Aufhebungsgrundlage und Voraussetzungen des konkreten Antrags sind nachgewiesen. | Das Gericht hat auf den bezeichneten Antrag die Aufhebung der Ehe ausgesprochen. · Der Aufhebungsantrag erfüllt im geprüften Umfang die gesetzlichen Voraussetzungen. | 1 | 0 |
+| `MAG-MINOR-AGED-SIXTEEN` | Ein Beteiligter war bei Eheschließung noch minderjährig und hatte das sechzehnte Lebensjahr vollendet. | Die Eheschließung mit der sechzehn- oder siebzehnjährigen Person begründet den Aufhebungsgrund wegen Minderjährigkeit. | 0 | 0 |
+| `MAG-AGE-BELOW-SIXTEEN` | Die Person hatte das sechzehnte Lebensjahr nicht vollendet. Der besondere Aufhebungsgrund für Minderjährige ab sechzehn kommt aus diesem Umstand nicht in Betracht. | — | 1 | 0 |
+| `MAG-INCAPACITY` | Bei der Eheschließung lag eine nicht nur vorübergehende Geschäftsunfähigkeit vor. | Die Eheschließung entgegen dem Verbot der Geschäftsunfähigkeit begründet einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-EXISTING-LIFE-PARTNERSHIP` | Eine Lebenspartnerschaft mit einer dritten Person bestand noch bei der Eheschließung. | Die Ehe oder Lebenspartnerschaft mit einer dritten Person begründet für diese Eheschließung einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-PROHIBITED-KINSHIP` | Die Eheschließenden haben einen belegten gemeinsamen Elternteil und sind Geschwister. | Die Eheschließung entgegen dem Verbot der maßgeblichen Abstammungsverwandtschaft begründet einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-PERSONAL-DECLARATION-DEFECT` | Die Beteiligten waren bei Abgabe einer Erklärung nicht gleichzeitig anwesend. | Der festgestellte Verstoß gegen § 1311 begründet einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-UNCONSCIOUSNESS` | Der konkret geprüfte Ehegatte war bei Eheschließung bewusstlos. | Bewusstlosigkeit oder vorübergehende Störung zur Eheschließung begründet einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-UNRECOGNIZED-WEDDING` | Ein Ehegatte hat bei Eheschließung den Charakter der Handlung als Eheschließung nicht erkannt. | Die Unkenntnis des Ehegatten, dass es sich um eine Eheschließung handelte, begründet einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-FRAUD` | Der andere Ehegatte hat über entscheidungserhebliche nichtvermögensbezogene Umstände arglistig getäuscht. | Die entscheidungserhebliche arglistige Täuschung begründet einen Aufhebungsgrund. | 2 | 0 |
+| `MAG-FINANCIAL-EXCEPTION` | Die entscheidungserhebliche Täuschung betrifft Vermögensverhältnisse. | Die Täuschung über Vermögensverhältnisse fällt unter den gesetzlichen Ausschluss des Täuschungsgrunds. | 2 | 0 |
+| `MAG-THIRD-PARTY-EXCEPTION` | Ein Dritter täuschte den Ehegatten. Der andere Ehegatte wusste im maßgeblichen Zeitpunkt nichts davon. | Die Täuschung des Dritten ohne Kenntnis des anderen Ehegatten fällt unter den gesetzlichen Ausschluss. | 2 | 0 |
+| `MAG-UNLAWFUL-THREAT` | Eine widerrechtliche Drohung bestimmte den bedrohten Ehegatten zur Eheschließung. | Die zur Eheschließung bestimmende widerrechtliche Drohung begründet einen Aufhebungsgrund. | 0 | 0 |
+| `MAG-SHAM-AGREEMENT` | Beide Eheschließenden waren sich bei Eheschließung darüber einig, die Pflichten nach § 1353 Absatz 1 auszuschließen. | Die gemeinsame Absicht, bei Eheschließung keine Verpflichtung nach § 1353 Absatz 1 zu begründen, trägt den Aufhebungsgrund. | 0 | 0 |
+
+## Antragsberechtigung und Fristen der Eheaufhebung (§§ 1316–1317 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-annulment-procedure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageAnnulmentProcedure.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1316 | 8 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1317 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Berechtigung knüpft an den konkret bezeichneten Aufhebungsgrund an. Art und Fortbestand der in jedem Land zuständigen Stelle sowie die zugrunde liegenden Verordnungen sind als fallbezogene Rechtsbefunde erfasst.
+- Der Fristlauf verwendet rechtlich normalisierte Kalendertage, die vollständige Hemmungsakte und den maßgeblichen Feiertagsort. Bei § 1317 Absatz 2 ist die etwaige weitere Anwendung der besonderen zeitlichen Schutzwirkungen ein zugeordneter Rechtsbefund.
+- Die Fristberechnung für den bezeichneten Antrag hält bei fehlenden rechtlichen Daten, ungeklärter Wechselwirkung der Fristwirkungen oder an der einstellbaren Berechnungsgrenze den Endpunkt offen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Volljährigkeit.), § 104 (Geschäftsunfähigkeit.), § 186 (Gesetzliche Zeitbestimmungen.), § 187 (Absatz 1. Ereignis als Fristauslöser.), § 188 (Absätze 2 und 3. Letzter Tag und kalendermäßiger Fristablauf.), § 193 (Nächster Werktag für gesetzlich zugeordnete Handlungsfrist.), § 206 (Höhere Gewalt in den letzten sechs Monaten der Frist.), § 209 (Hemmungszeit wird bei der Zeitberechnung nicht eingerechnet.), § 210 (Absatz 1 Satz 1. Mindestgrenze bei fehlender gesetzlicher Vertretung.), § 1303 (Ehemündigkeit und Eheschließung trotz Minderjährigkeit.), § 1306 (Verbindung mit einer dritten Person.), § 1314 (Aufhebungsgründe, insbesondere Absatz 2 Nummer 2 bis 4.), § 1315 (Absatz 1 Satz 1 Nummer 1 Buchstabe a und Satz 2. Bestätigung nach Volljährigkeit.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MAP-THIRD-PERSON` | Die betroffene dritte Person aus der früheren Verbindung stellt den Antrag wegen des § 1306. | Für diesen gesetzlichen Aufhebungsgrund ist die bezeichnete Person oder Behörde antragsberechtigt. | 5 | 0 |
+| `MAP-DESIGNATED-AUTHORITY` | Nach der belegten Übertragung hat die oberste Landesbehörde die konkret zuständige Verwaltungsbehörde durch Rechtsverordnung bestimmt. | Für diesen gesetzlichen Aufhebungsgrund ist die bezeichnete Person oder Behörde antragsberechtigt. · Die zuständige Verwaltungsbehörde ist für dieses Verfahren durch Rechtsverordnung bestimmt. · Eine Rechtsverordnung der Landesregierung räumt der obersten Landesbehörde die Bestimmung der zuständigen Behörde ein. | 3 | 0 |
+| `MAP-AFFECTED-SPOUSE` | Der selbst von der Täuschung betroffene Ehegatte stellt den Antrag. | Dieser Antrag ist dem vom persönlichen Aufhebungsgrund betroffenen Ehegatten rechtlich zugeordnet. | 5 | 0 |
+| `MAP-LEGAL-REPRESENTATIVE` | Die gesetzliche Vertreterin stellt den Antrag für den geschäftsunfähigen und getäuschten Ehegatten. | Dieser Antrag ist dem vom persönlichen Aufhebungsgrund betroffenen Ehegatten rechtlich zugeordnet. · Der gesetzliche Vertreter kann den Antrag für den geschäftsunfähigen Ehegatten stellen. | 4 | 0 |
+| `MAP-MINOR-PERSONAL` | Der betroffene minderjährige Ehegatte stellt den Antrag wegen des Minderjährigenverstoßes selbst. | Für diesen gesetzlichen Aufhebungsgrund ist die bezeichnete Person oder Behörde antragsberechtigt. · Der minderjährige Ehegatte stellt den Antrag in dieser Sache selbst und bedarf keiner Vertreterzustimmung. | 4 | 0 |
+| `MAP-SHOULD-PETITION` | Die Behörde hat einen Aufhebungsgrund wegen Geschäftsunfähigkeit geprüft. Eine außergewöhnliche Härte ist ausgeschlossen. | Die zuständige Verwaltungsbehörde soll den Aufhebungsantrag nach der einschlägigen Sollregel stellen. | 1 | 0 |
+| `MAP-EXCEPTIONAL-HARDSHIP` | Die Aufhebung wäre für einen Ehegatten oder ein Kind aus der Ehe unzumutbar hart. | — | 2 | 0 |
+| `MAP-MUST-PETITION-FOR-MINORITY` | Ein Minderjährigenverstoß steht fest. Eine wirksame Bestätigung nach Volljährigkeit ist ausgeschlossen. | Die zuständige Verwaltungsbehörde muss den Antrag wegen des Minderjährigenverstoßes stellen. | 1 | 0 |
+| `MAP-FRAUD-WEEKEND-BOUNDARY` | Die Jahresfrist nach Entdeckung der Täuschung endet rechnerisch an einem Samstag. Der Antrag geht am folgenden Werktag ein. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. · Der letzte Tag der angepassten Antragsfrist ist der 2025-03-03. · Der Aufhebungsantrag wahrt die auf diesen Grund zugeschnittene Frist. · Der Ehegatte konnte innerhalb von sechs Monaten nach dem Wegfall der Geschäftsunfähigkeit selbst den Antrag stellen. | 1 | 0 |
+| `MAP-THREAT-THREE-YEAR-PERIOD` | Der Antrag wegen Drohung ist während der Dreijahresfrist nach Ende der Zwangslage gestellt. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. · Der letzte Tag der angepassten Antragsfrist ist der 2026-03-02. · Der Aufhebungsantrag wahrt die auf diesen Grund zugeschnittene Frist. | 2 | 0 |
+| `MAP-REPRESENTATIVE-KNOWLEDGE` | Die Jahresfrist der gesetzlichen Vertreterin beginnt erst mit ihrer späteren Kenntnis. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. · Der Aufhebungsantrag wahrt die auf diesen Grund zugeschnittene Frist. | 2 | 1 |
+| `MAP-APPARENT-DISCOVERY-BEFORE-WEDDING` | Die Akte nennt einen Zeitpunkt vor der tatsächlichen Eheschließung als Entdeckung des Irrtums über gerade diese Eheschließung. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. | 5 | 0 |
+| `MAP-FORCE-MAJEURE-SUSPENSION` | Die höherer Gewalt zugerechnete Hinderung liegt in den letzten sechs Monaten und ist kalendermäßig erfasst. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. · Der letzte Tag der angepassten Antragsfrist ist der 2025-03-06. · Der Aufhebungsantrag wahrt die auf diesen Grund zugeschnittene Frist. · Der Ehegatte konnte innerhalb von sechs Monaten nach dem Wegfall der Geschäftsunfähigkeit selbst den Antrag stellen. | 1 | 0 |
+| `MAP-REPRESENTATION-PROTECTION` | Der maßgebliche Wegfall des Schutzgrunds wegen fehlender Vertretung bestimmt einen späteren Mindestablauf. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. · Der letzte Tag der angepassten Antragsfrist ist der 2025-12-10. · Der Aufhebungsantrag wahrt die auf diesen Grund zugeschnittene Frist. | 1 | 1 |
+| `MAP-RESTORED-CAPACITY` | Ein Ehegatte stellt innerhalb von sechs Monaten nach Wegfall seiner Geschäftsunfähigkeit selbst den Antrag, nachdem sein Vertreter die alte Frist versäumt hatte. | Die Ehe bestand beim bezeichneten Antrag noch. Ein bereits aufgelöstes Eheverhältnis sperrt den Antrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. · Der letzte Tag der angepassten Antragsfrist ist der 2025-03-03. · Der Ehegatte konnte innerhalb von sechs Monaten nach dem Wegfall der Geschäftsunfähigkeit selbst den Antrag stellen. | 2 | 0 |
+| `MAP-ALREADY-DISSOLVED` | Die betreffende Ehe war beim geprüften Antrag bereits aufgelöst. | Die bereits eingetretene Auflösung dieser Ehe sperrt den bezeichneten Aufhebungsantrag. · Fristauslöser und rechtlich zugeordneter Fristbeginn sind bestimmt. | 4 | 0 |
+
 ## Standesamtliche Eheschließung, Heilung und Trauung (§§ 1310–1312 BGB)
 
 [Quellenzuordnung](../sources/packages/marriage-celebration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageCelebration.lean)
@@ -24865,6 +25058,201 @@ Für 4769 der 6793 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `tpb-demand-after-rejection` | Der Dritte hat sein Recht zurückgewiesen. Die Leistung ist ihm nach der rechtlich geprüften Fallannahme weiterhin schuldrechtlich zugedacht. | Der Versprechensempfänger kann die geschuldete Leistung an den Dritten verlangen. | 1 | 0 |
 | `tpb-demand-to-self` | Der Versprechensempfänger verlangt die Leistung an sich selbst. | — | 2 | 0 |
 | `tpb-demand-other-will` | Besondere Bestimmung schließt die Befugnis des Versprechensempfängers aus. | — | 2 | 0 |
+
+## Einwilligung vor medizinischen Maßnahmen nach § 630d BGB
+
+[Quellenzuordnung](../sources/packages/treatment-consent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentConsent.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630d | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Maßnahme und Durchführungsgrenze sind bezeichnet. Einwilligungsfähigkeit bei Erklärung und Durchführungsgrenze ist gesondert belegt. Gleiche Zeitmarken lassen die genaue Reihenfolge offen.
+- Der Aufklärungsbefund und eine gesetzliche Ausnahme ergeben sich aus der konkreten Prüfung nach § 630e Absatz 1 bis 4. Das Paket bindet deren Ergebnis an Empfänger, Maßnahme, Einwilligung und Zeitpunkt.
+- Die Verfügung verwendet die dokumentierte Festlegung, den Widerrufsstand und die Deckung der aktuellen Lage nach § 1827 Absatz 1 Satz 1. Für eine positive Festlegung wird entsprechend BT-Drs. 17/10488 S. 23–24 die vorherige Aufklärung oder ein wirksamer Verzicht eigens geprüft. Eine Untersagung braucht diesen Befund nicht.
+- Besondere gesetzliche Anforderungen wie eine einschlägige gerichtliche Genehmigung und mutmaßlicher Patientenwille im Eilfall sind eigene fallbezogene Rechtsbefunde.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 630e (Absätze 1 bis 4. Aufklärungsinhalt, Form, Zeitpunkt, Ausnahme und richtiger Empfänger.), § 1827 (Absatz 1 Satz 1 zur Festlegung und ihrer Passung sowie Satz 3 zum Widerruf.), § 1820 (Absatz 2 Nummer 1 zu Form und Umfang spezieller Vollmachten.), § 1829 (Gerichtliche Genehmigung bestimmter medizinischer Entscheidungen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 23–24, S. 24. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TW-PERSOENLICH` | Einwilligungsfähiger Patient erteilt nach Aufklärung eine Einwilligung | Einwilligung des Patienten vor Durchführung einzuholen · Vorherige wirksame persönliche Einwilligung · Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung · Durchführung ist hinsichtlich Einwilligung und ihrer Voraussetzungen zulässig | 6 | 0 |
+| `TW-SPAETE-AUFKLAERUNG` | Aufklärung nach Erteilung der Einwilligung | Einwilligung des Patienten vor Durchführung einzuholen · Weitere Einwilligungserfordernisse sind geprüft und gewahrt | 9 | 0 |
+| `TW-VERTRETUNG` | Der konkret Berechtigte willigt nach eigener Aufklärung ein | Einwilligung der hierzu berechtigten Person einzuholen · Vorherige wirksame Einwilligung der hierzu berechtigten Person · Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung · Durchführung ist hinsichtlich Einwilligung und ihrer Voraussetzungen zulässig | 6 | 0 |
+| `TW-FREMDER-WIDERRUF` | Widerruf betrifft eine andere Einwilligung | Einwilligung des Patienten vor Durchführung einzuholen · Vorherige wirksame persönliche Einwilligung · Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung · Durchführung ist hinsichtlich Einwilligung und ihrer Voraussetzungen zulässig | 6 | 0 |
+| `TW-WIDERRUF` | Formfreier Widerruf vor Durchführung | Einwilligung des Patienten vor Durchführung einzuholen · Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung · Konkrete Einwilligung ist vor der Maßnahme widerrufen | 7 | 0 |
+| `TW-VERFUEGUNG-JA` | Verfügung gestattet die konkrete Behandlung ohne erneute Vertreterentscheidung | Einschlägige Patientenverfügung gestattet die Maßnahme · Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Durchführung ist hinsichtlich Einwilligung und ihrer Voraussetzungen zulässig | 6 | 2 |
+| `TW-VERFUEGUNG-NEIN` | Untersagung in einer anwendbaren Verfügung steht auch im Notfall entgegen | Einschlägige Patientenverfügung untersagt die Maßnahme · Weitere Einwilligungserfordernisse sind geprüft und gewahrt | 7 | 2 |
+| `TW-DRINGEND` | Unaufschiebbare Behandlung entspricht dem mutmaßlichen Willen | Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Unaufschiebbare Maßnahme ohne rechtzeitig erreichbare Einwilligung · Durchführung ist hinsichtlich Einwilligung und ihrer Voraussetzungen zulässig | 5 | 3 |
+| `TW-DRINGEND-WILLE-OFFEN` | Mutmaßlicher Wille bleibt bei unaufschiebbarer Behandlung offen | Weitere Einwilligungserfordernisse sind geprüft und gewahrt | 4 | 6 |
+| `TW-DRINGEND-WIDERRUF` | Dokumentierter Widerruf vor der dringenden Maßnahme | Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung · Konkrete Einwilligung ist vor der Maßnahme widerrufen | 8 | 0 |
+| `TW-DRINGEND-WIDERRUF-STREITIG` | Berechtigung zum dokumentierten Widerruf vor der dringenden Maßnahme ist streitig | Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung | 5 | 4 |
+| `TW-DRINGEND-AKTENKONFLIKT` | Widersprüchliche Befunde zur persönlichen Einwilligung vor der dringenden Maßnahme | Weitere Einwilligungserfordernisse sind geprüft und gewahrt · Aufklärung des Einwilligenden nach § 630e vor der Erklärung | 6 | 3 |
+| `TW-ZUSATZREGEL` | Weitergehendes Einwilligungserfordernis ist nicht erfüllt | Einwilligung der hierzu berechtigten Person einzuholen · Vorherige wirksame Einwilligung der hierzu berechtigten Person · Aufklärung des Einwilligenden nach § 630e vor der Erklärung | 8 | 0 |
+
+## Behandlung, Vergütung, fachlicher Standard und Dienstvertragsrecht nach §§ 630a, 630b BGB
+
+[Quellenzuordnung](../sources/packages/treatment-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentContracts.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 630b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Zusagende Vertragspartei und konkret ausführende Fachperson können verschieden sein. Die Ausführung muss der zusagenden Partei zugerechnet werden können.
+- Der Patientenanteil setzt eine bezifferte vereinbarte Vergütung und den auf dieselbe Position entfallenden Anteil Dritter voraus. Rechtsgrund der Drittzahlung und ein etwaiger Tarif werden im Fall bestimmt.
+- Anerkennung und Reichweite des zeitlich maßgeblichen Fachstandards sowie Wirksamkeit der abweichenden Abrede sind fachliche und rechtliche Befunde.
+- § 630b prüft die ergänzende Anwendbarkeit einer vorgelegten Dienstvertragsregel auf eine konkrete Frage. Ihre eigenen Voraussetzungen werden nach der einschlägigen Vorschrift beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 611 (Absätze 1 und 2. Allgemeine dienstvertragliche Rollen und zugesagte Dienste.), § 612 (Absätze 1 und 2 zur Vergütungserwartung und Bestimmung einer nicht vereinbarten Höhe.), § 622 (Kündigungsfristen für Arbeitsverhältnisse als Abgrenzung des § 630b.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 17–19, S. 19–20, S. 20–21. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TC-ZUSAGE-ANTEIL` | Klinik schuldet Behandlung, Kasse trägt einen bezifferten Teil | Zugesagte medizinische Behandlung geschuldet · Patient schuldet den ungedeckten Teil der vereinbarten Vergütung | 0 | 0 |
+| `TC-DRITTDECKUNG` | Dritter ist für den gesamten vereinbarten Betrag zahlungspflichtig | Zugesagte medizinische Behandlung geschuldet | 1 | 0 |
+| `TC-DECKUNG-OFFEN` | Rechtliche Zahlungspflicht eines Dritten ist offen | Zugesagte medizinische Behandlung geschuldet | 0 | 1 |
+| `TC-KEINE-HUMANBEHANDLUNG` | Nicht am Menschen erbrachte Leistung liegt außerhalb der Behandlungsnorm | — | 2 | 0 |
+| `TC-STANDARD` | Zurechenbare Behandlung nach dem damals allgemein anerkannten fachlichen Standard | Gesetzlicher Standard gilt · Standards im Behandlungszeitpunkt eingehalten | 1 | 0 |
+| `TC-SPAETERER-STANDARD` | Fachbefund gehört zu einem späteren Zeitpunkt | Gesetzlicher Standard gilt | 1 | 1 |
+| `TC-VOR-VERTRAG` | Geprüfter Behandlungsvorgang liegt vor dem Vertragsschluss | — | 3 | 0 |
+| `TC-STANDARD-VERFEHLT` | Die konkrete Maßnahme verfehlt den damals geltenden fachlichen Standard | Gesetzlicher Standard gilt | 2 | 0 |
+| `TC-ANDERE-ABREDE` | Wirksam vereinbarter anderer Standard wird eingehalten | Wirksam abweichend vereinbarter Standard eingehalten | 2 | 0 |
+| `TC-DIENSTRECHT` | Allgemeines Dienstrecht ergänzt eine offene Rechtsfrage | Bezeichnete Dienstvertragsregel ist ergänzend anwendbar | 0 | 0 |
+| `TC-ARBEITSRECHT` | Arbeitsrechtliche Vorschrift wird nicht über § 630b angewendet | — | 1 | 0 |
+| `TC-SPEZIALREGEL` | Spezielle Regel des Behandlungsvertrags entscheidet die Frage | — | 1 | 0 |
+
+## Aufklärung vor der Einwilligung nach § 630e BGB
+
+[Quellenzuordnung](../sources/packages/treatment-disclosure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentDisclosure.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630e | 11 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Aufklärungsanlass, Maßnahme, Empfänger und Entscheidungszeitpunkt bleiben vom tatsächlichen Gespräch getrennt. Umfang der wesentlichen Umstände, geeignete Alternativen und angemessene Bedenkzeit sind fallbezogen.
+- Eine rechtlich geeignete mündliche Kommunikation aus der Ferne wird als konkrete Fallbeurteilung erfasst. Schriftliche oder elektronische Unterlagen können das mündliche Gespräch in Textform ergänzen.
+- Die Aushändigung unterschriebener Unterlagen hat einen eigenen Nachweis mit Empfänger, Dokumentkennung und Zeitpunkt. Die Ersatzentscheidung und zusätzliche patientengerechte Erläuterung werden eigenständig beurteilt.
+- Der Aufklärungsnachweis kann über Disclosure.forConsent für genau den bezeichneten Empfänger und die konkrete Erklärung in die Prüfung nach § 630d übernommen werden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 630d (Absatz 1 Satz 2 zu Einwilligungsunfähigkeit und Berechtigung sowie Absatz 2 zur vorherigen Aufklärung.), § 126b (Satz 1 und Satz 2 Nummern 1 und 2 zur Textform für ergänzende Unterlagen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 24–25, S. 25–26. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TD-MUENDLICH` | Aufklärung über Maßnahme, Risiken und Behandlungsalternativen | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Befugte Person erteilt die mündliche Aufklärung · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich · Aufklärung erfüllt oder wirksam entbehrlich | 2 | 0 |
+| `TD-ALTERNATIVEN-FEHLEN` | Wesentlich unterschiedliche Behandlungsalternativen wurden übergangen | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Befugte Person erteilt die mündliche Aufklärung · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich | 4 | 0 |
+| `TD-ALTERNATIVEN-UNVOLLSTAENDIG` | Nur eine von mehreren behaupteten Alternativen ist bezeichnet | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Befugte Person erteilt die mündliche Aufklärung · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich | 2 | 3 |
+| `TD-UNTERLAGEN-ALLEIN` | Aufklärung ausschließlich durch Unterlagen | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich | 4 | 0 |
+| `TD-SELBSTAUFKLAERUNG` | Der Patient spricht ausschließlich mit sich selbst | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich | 4 | 0 |
+| `TD-SPAET` | Aufklärung ging der Einwilligung zeitlich nicht voraus | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig | 6 | 0 |
+| `TD-TEILVERZICHT` | Wirksamer Verzicht auf die konkret bezeichnete Risikoaufklärung | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Befugte Person erteilt die mündliche Aufklärung · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich · Aufklärung erfüllt oder wirksam entbehrlich | 2 | 0 |
+| `TD-AUSNAHME` | Nachgewiesene Unaufschiebbarkeit macht die Aufklärung im konkreten Fall entbehrlich | Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Aufklärung ist insgesamt ausnahmsweise entbehrlich · Aufklärung erfüllt oder wirksam entbehrlich | 5 | 0 |
+| `TD-VERTRETUNG` | Die einwilligungsberechtigte Vertreterin ist aufgeklärt | Aufklärung über alle für die Einwilligung wesentlichen Umstände geschuldet · Wesentliche Einzelumstände wurden hinreichend behandelt · Konkrete Behandlungsalternativen sind aufklärungspflichtig · Befugte Person erteilt die mündliche Aufklärung · Aufklärung liegt vor der Einwilligung und erlaubt eine wohlüberlegte Entscheidung · Aufklärung war für den richtigen Empfänger verständlich · Der konkret zur Einwilligung Berechtigte ist aufzuklären · Aufklärung erfüllt oder wirksam entbehrlich | 1 | 0 |
+| `TD-TEXT-ERGAENZUNG` | Die in Textform erhaltene Unterlage ergänzt das mündliche Gespräch | Unterlage ergänzt das mündliche Aufklärungsgespräch | 0 | 0 |
+| `TD-ABSCHRIFT` | Abschrift der konkret unterzeichneten Unterlage wird ausgehändigt | Geschuldete Abschrift der unterzeichneten Unterlage ist ausgehändigt | 0 | 0 |
+| `TD-PATIENT-ZUSAETZLICH` | Zusätzliche Erläuterung bei ausreichendem Verständnis des Patienten | Verständnisgerechte Erläuterung gegenüber dem Patienten geschuldet · Verständnisgerechte Erläuterung gegenüber dem Patienten belegt | 1 | 0 |
+| `TD-PATIENT-WOHL` | Erläuterung würde dem Wohl des Patienten zuwiderlaufen | — | 3 | 0 |
+| `TD-PATIENT-AUSNAHME` | Die konkret geprüfte Ausnahmesituation betrifft die Erläuterung des Patienten | Verständnisgerechte Erläuterung gegenüber dem Patienten belegt · Der Ausnahmegrund erfasst die konkrete Erläuterung | 1 | 0 |
+
+## Behandlungsakte und Aufbewahrung nach § 630f BGB
+
+[Quellenzuordnung](../sources/packages/treatment-documentation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentDocumentation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630f | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Unmittelbarer zeitlicher Zusammenhang wird für die Behandlungsakte und für den einzelnen Eintrag fallbezogen festgestellt. Die gesetzlichen Kategorien sind für einzelne Einträge typisiert. Wesentlichkeit eines konkreten Eintrags für gegenwärtige oder künftige Behandlung wird fachlich bewertet.
+- Die konkrete nachträgliche Änderung muss Ursprungsinhalt und tatsächliche Änderungszeit erkennbar lassen. Für elektronische Akten wird die Sicherstellung durch das eingesetzte Verfahren zusätzlich festgestellt.
+- Die kalendarische Regelfrist knüpft nach §§ 187, 188 an den nachgewiesenen Behandlungsabschluss an. Eine tatsächlich einschlägige andere Rechtsvorschrift wird mit ihrem rechtlich ermittelten Ende übernommen. Der Zeitpunkt des Verlusts muss zur ermittelten Aufbewahrungspflicht passen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 187 (Absatz 1. Behandlungsabschluss ist das fristauslösende Ereignis.), § 188 (Absatz 2. Bestimmung des letzten Kalendertages einer Jahresfrist.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 25–26. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TF-AKTE` | Zeitnahe elektronische Dokumentation einer fachlich wesentlichen Wirkung | Behandlungsakte zur zeitnahen Dokumentation geschuldet · Behandlungsakte in zulässiger Form und zeitlichem Zusammenhang geführt · Konkreter Vorgang oder Arztbrief muss aufgenommen werden · Konkreter Vorgang oder Arztbrief rechtzeitig aufgenommen | 0 | 0 |
+| `TF-PAPIER` | Die Behandlungsakte wird in Papierform geführt | Behandlungsakte zur zeitnahen Dokumentation geschuldet · Behandlungsakte in zulässiger Form und zeitlichem Zusammenhang geführt · Konkreter Vorgang oder Arztbrief muss aufgenommen werden · Konkreter Vorgang oder Arztbrief rechtzeitig aufgenommen | 0 | 0 |
+| `TF-SPAETER-EINTRAG` | Eintragung ohne unmittelbaren zeitlichen Zusammenhang | Behandlungsakte zur zeitnahen Dokumentation geschuldet · Behandlungsakte in zulässiger Form und zeitlichem Zusammenhang geführt · Konkreter Vorgang oder Arztbrief muss aufgenommen werden | 1 | 0 |
+| `TF-VOR-VERTRAG` | Durchführung und Eintragung liegen vor dem betreffenden Behandlungsvertrag | Behandlungsakte zur zeitnahen Dokumentation geschuldet · Behandlungsakte in zulässiger Form und zeitlichem Zusammenhang geführt | 2 | 0 |
+| `TF-ARZTBRIEF` | Der konkrete Arztbrief ist in die Behandlungsakte aufgenommen | Behandlungsakte zur zeitnahen Dokumentation geschuldet · Behandlungsakte in zulässiger Form und zeitlichem Zusammenhang geführt · Konkreter Vorgang oder Arztbrief muss aufgenommen werden · Konkreter Vorgang oder Arztbrief rechtzeitig aufgenommen | 0 | 0 |
+| `TF-NACHTRAG` | Ursprungsinhalt und Zeitpunkt bleiben bei der Änderung der elektronischen Akte erkennbar | Änderung wahrt Ursprungsinhalt und Änderungszeit · Elektronische Aktenführung sichert Ursprungsinhalt und Änderungszeit | 0 | 0 |
+| `TF-URSPRUNG-UEBERSCHRIEBEN` | Der frühere Inhalt einer geänderten Eintragung ist nicht mehr erkennbar | — | 2 | 0 |
+| `TF-AENDERUNGSZEIT-FEHLT` | Zeitliche Nachvollziehbarkeit der elektronischen Änderung fehlt | — | 2 | 0 |
+| `TF-ZEHN-JAHRE` | Letzter Tag der gesetzlichen Zehnjahresfrist | Behandlungsakte ist zu diesem Zeitpunkt aufzubewahren · Verlust der Akte während der maßgeblichen Aufbewahrungszeit | 0 | 0 |
+| `TF-ABLAUF` | Der Zeitpunkt liegt jenseits der Zehnjahresfrist | Verlust der Akte während der maßgeblichen Aufbewahrungszeit | 1 | 0 |
+| `TF-FACHVORSCHRIFT` | Eine anderweitige Vorschrift bestimmt für diese Akte eine andere Frist | — | 2 | 0 |
+
+## Mitwirkung und Information im Behandlungsvertrag nach § 630c BGB
+
+[Quellenzuordnung](../sources/packages/treatment-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TreatmentInformation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 630c | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Absatz 1 begründet eine gemeinsame Mitwirkungsobliegenheit. Folgen eines Versäumnisses werden nach ihrer eigenen Vorschrift beurteilt.
+- Die Mitteilungspflicht knüpft an Fehlerumstände und Auslöser an. Der tatsächliche Fehler wird erst für die Beweisverwendung gesondert geprüft. Die Angehörigenstellung richtet sich nach § 52 Absatz 1 StPO.
+- Die Textform wird mit dem bestehenden § 126b-Modul geprüft. Andere Formvorschriften bleiben Befunde mit eigener Fundstelle.
+- Eine Ausnahme betrifft genau den bezeichneten Informationsgegenstand. Eingriffsaufklärung nach § 630e BGB wird gesondert beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Satz 1 und Satz 2 Nummern 1 und 2 zur lesbaren Erklärung auf dauerhaftem Datenträger.), § 630e (Eingriffsaufklärung als Voraussetzung der Einwilligung nach § 630d Absatz 2.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- StPO § 52 (Absatz 1 Nummern 1, 2, 2a und 3 zum Angehörigenkreis.). [Archiv](../sources/originals/gii-stpo-direkt-20261210/stpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/stpo/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten, S. S. 21, S. 21–22, S. 22–23. [Archiv](../sources/originals/bt-drs-17-10488/1710488.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710488.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TI-MITWIRKUNG` | Beide Vertragsparteien sollen an der Durchführung mitwirken | Mitwirkungsobliegenheit des Behandelnden · Mitwirkungsobliegenheit des Patienten | 0 | 0 |
+| `TI-BEGINN` | Wesentliche Umstände werden zu Beginn verständlich erläutert | Verständliche Behandlungsinformation geschuldet · Alle wesentlichen Behandlungsumstände verständlich erläutert | 0 | 0 |
+| `TI-VERLAUF` | Im Verlauf ist keine weitere Erläuterung erforderlich | Alle wesentlichen Behandlungsumstände verständlich erläutert | 1 | 0 |
+| `TI-UNVERSTAENDLICH` | Eine erfolgte Erläuterung war für den Patienten unverständlich | Verständliche Behandlungsinformation geschuldet | 1 | 0 |
+| `TI-FEHLER-NACHFRAGE` | Nachfrage und erkennbare Fehlerumstände, Bußgeldverfahren gegen geschützten Angehörigen | Information über erkennbare Fehlerumstände geschuldet · Beweisverwendung setzt Zustimmung des Behandelnden voraus · Konkrete Beweisverwendung ist wegen fehlender Zustimmung gesperrt | 1 | 0 |
+| `TI-FEHLER-GEFAHR` | Gesundheitsgefahr macht Information auch ohne Nachfrage erforderlich | Information über erkennbare Fehlerumstände geschuldet · Beweisverwendung setzt Zustimmung des Behandelnden voraus · Konkrete Beweisverwendung ist wegen fehlender Zustimmung gesperrt | 1 | 0 |
+| `TI-FEHLER-ZUSTIMMUNG` | Behandelnder stimmt der Verwendung im bezeichneten Verfahren zu | Information über erkennbare Fehlerumstände geschuldet · Beweisverwendung setzt Zustimmung des Behandelnden voraus · Zustimmung zur konkreten Beweisverwendung ist belegt | 1 | 0 |
+| `TI-FEHLER-ZIVIL` | Beweisverwendung in einem Zivilverfahren | Information über erkennbare Fehlerumstände geschuldet | 3 | 0 |
+| `TI-FEHLER-VERWANDTSCHAFT` | Dritter Grad einer Schwägerschaft in Seitenlinie fällt aus dem Personenkreis | Information über erkennbare Fehlerumstände geschuldet | 3 | 0 |
+| `TI-KOSTEN-TEXTFORM` | Konkrete Anhaltspunkte, Textform vor Behandlung und gesonderte strengere Form | Behandlungsbezogene Kosteninformation geschuldet · Bezifferte Kosteninformation rechtzeitig in Textform erteilt · Eine weitergehende Formanforderung bleibt anzuwenden | 2 | 0 |
+| `TI-KOSTEN-VERZICHT` | Ausdrücklicher Verzicht auf die konkrete Kosteninformation | Bezifferte Kosteninformation rechtzeitig in Textform erteilt · Eine weitergehende Formanforderung bleibt anzuwenden · Die bezeichnete Information ist ausnahmsweise entbehrlich | 2 | 0 |
+| `TI-KOSTEN-ZU-SPAET` | Kostenbezifferung erst nach Behandlungsbeginn | Behandlungsbezogene Kosteninformation geschuldet · Eine weitergehende Formanforderung bleibt anzuwenden | 3 | 0 |
+| `TI-KOSTEN-DATENTRAEGER-FREMD` | Der Textformbefund gehört zu einer anderen Übermittlung | Behandlungsbezogene Kosteninformation geschuldet · Eine weitergehende Formanforderung bleibt anzuwenden | 2 | 1 |
+| `TI-DRINGLICHKEIT` | Unaufschiebbarkeit macht genau diese Information entbehrlich | Bezifferte Kosteninformation rechtzeitig in Textform erteilt · Eine weitergehende Formanforderung bleibt anzuwenden · Die bezeichnete Information ist ausnahmsweise entbehrlich | 2 | 0 |
 
 ## Pflichten, Behelfe und Beendigung beim Nießbrauch nach §§ 1045–1058 BGB
 

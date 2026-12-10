@@ -1,0 +1,321 @@
+{
+  "schemaVersion": 1,
+  "id": "treatment-consent",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TreatmentConsent",
+  "limits": [
+    "Maßnahme und Durchführungsgrenze sind bezeichnet. Einwilligungsfähigkeit bei Erklärung und Durchführungsgrenze ist gesondert belegt. Gleiche Zeitmarken lassen die genaue Reihenfolge offen.",
+    "Der Aufklärungsbefund und eine gesetzliche Ausnahme ergeben sich aus der konkreten Prüfung nach § 630e Absatz 1 bis 4. Das Paket bindet deren Ergebnis an Empfänger, Maßnahme, Einwilligung und Zeitpunkt.",
+    "Die Verfügung verwendet die dokumentierte Festlegung, den Widerrufsstand und die Deckung der aktuellen Lage nach § 1827 Absatz 1 Satz 1. Für eine positive Festlegung wird entsprechend BT-Drs. 17/10488 S. 23–24 die vorherige Aufklärung oder ein wirksamer Verzicht eigens geprüft. Eine Untersagung braucht diesen Befund nicht.",
+    "Besondere gesetzliche Anforderungen wie eine einschlägige gerichtliche Genehmigung und mutmaßlicher Patientenwille im Eilfall sind eigene fallbezogene Rechtsbefunde."
+  ],
+  "sections": [
+    {
+      "paragraph": "630d",
+      "xmlDocumentId": "BJNR001950896BJNE271701360",
+      "sha256": "0f066ccc90d5e9f09debfcf621efc05f3f93b0c57946bd208bfbab34b0049318",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.630d.1.1.obtain-patient-consent-before-medical-measure",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vor Durchführung einer medizinischen Maßnahme, insbesondere eines Eingriffs in den Körper oder die Gesundheit, ist der Behandelnde verpflichtet, die Einwilligung des Patienten einzuholen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.Intervention.inCase",
+            "GermanLegalLean.BGB.TreatmentConsent.CapacityReview.capable",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.base",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.personal",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.personalConsent",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.ownConsentOwed",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.consentAllowsMeasure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.personal_consent_with_prior_disclosure_and_later_still_valid",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.ordinary_consent_requires_the_actual_authorized_actor_and_that_actors_prior_information"
+          ],
+          "caseIds": [
+            "TW-PERSOENLICH",
+            "TW-SPAETE-AUFKLAERUNG",
+            "TW-WIDERRUF"
+          ],
+          "premises": [
+            "Die Einwilligungsfähigkeit des Patienten, die konkrete Erklärung und der Zeitpunkt vor Durchführung sind eigenständige Befunde."
+          ]
+        },
+        {
+          "id": "bgb.630d.1.2.authorized-person-if-patient-incapable",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Patient einwilligungsunfähig, ist die Einwilligung eines hierzu Berechtigten einzuholen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.Representative.authorized",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.represented",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.representativeConsent",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.representativeConsentOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.incapacity_requires_a_concretely_authorized_and_informed_representative",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.ordinary_consent_requires_the_actual_authorized_actor_and_that_actors_prior_information",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.patient_directives_require_this_situation_and_can_bind_by_refusal_or_be_revoked"
+          ],
+          "caseIds": [
+            "TW-VERTRETUNG",
+            "TW-VERFUEGUNG-JA",
+            "TW-ZUSATZREGEL"
+          ],
+          "premises": [
+            "Die spezifische Einwilligungsunfähigkeit, die persönlich und sachlich zugeordnete Vertretungsbefugnis und vorrangige Verfügungen sind geprüft."
+          ]
+        },
+        {
+          "id": "bgb.630d.1.2.applicable-directive-permits-or-prohibits",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "soweit nicht eine Patientenverfügung nach § 1827 Absatz 1 Satz 1 die Maßnahme gestattet oder untersagt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.Intervention.adultKey",
+            "GermanLegalLean.BGB.TreatmentConsent.MedicalDirective.applies",
+            "GermanLegalLean.BGB.TreatmentConsent.Directives.complete",
+            "GermanLegalLean.BGB.TreatmentConsent.Directives.directionFound",
+            "GermanLegalLean.BGB.TreatmentConsent.Directives.governs",
+            "GermanLegalLean.BGB.TreatmentConsent.Directives.noneApplies",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.directiveDirection",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.directiveCompatible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.applicable_directive_works_in_both_directions_even_without_available_representative",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.ordinary_consent_requires_the_actual_authorized_actor_and_that_actors_prior_information",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.patient_directives_require_this_situation_and_can_bind_by_refusal_or_be_revoked"
+          ],
+          "caseIds": [
+            "TW-VERFUEGUNG-JA",
+            "TW-VERFUEGUNG-NEIN",
+            "TW-VERTRETUNG"
+          ],
+          "premises": [
+            "Schriftliche Festlegung des aktuell einwilligungsunfähigen Patienten, ihre Richtung und ihr Bezug zur konkreten Lebens- und Behandlungssituation."
+          ]
+        },
+        {
+          "id": "bgb.630d.1.3.other-consent-requirements-preserved",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Weitergehende Anforderungen an die Einwilligung aus anderen Vorschriften bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.AdditionalReview.satisfied",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.consentAllowsMeasure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.incapacity_requires_a_concretely_authorized_and_informed_representative",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.patient_directives_require_this_situation_and_can_bind_by_refusal_or_be_revoked"
+          ],
+          "caseIds": [
+            "TW-VERTRETUNG",
+            "TW-ZUSATZREGEL"
+          ],
+          "premises": [
+            "Die einschlägige besondere Einwilligungsanforderung ist bezeichnet und zusätzlich geprüft."
+          ]
+        },
+        {
+          "id": "bgb.630d.1.4.urgent-measure-matches-presumed-will",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Kann eine Einwilligung für eine unaufschiebbare Maßnahme nicht rechtzeitig eingeholt werden, darf sie ohne Einwilligung durchgeführt werden, wenn sie dem mutmaßlichen Willen des Patienten entspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.UrgentReview.prerequisites",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.personalConsentConflicts",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.recordedRefusal",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.emergencyPermission",
+            "GermanLegalLean.BGB.TreatmentConsent.Review.consentAllowsMeasure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.urgent_inability_to_obtain_consent_and_presumed_will_are_separate",
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.applicable_directive_works_in_both_directions_even_without_available_representative",
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.withdrawal_and_conflicting_assent_file_cannot_be_bypassed_as_an_emergency",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.a_prior_confirmed_withdrawal_defeats_emergency_permission_as_well",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.the_conflicting_ordinary_consent_file_leaves_the_emergency_route_unresolved",
+            "GermanLegalLean.BGB.IndependentTreatmentWithdrawal.a_documented_disputed_prior_withdrawal_holds_the_emergency_route_open"
+          ],
+          "caseIds": [
+            "TW-DRINGEND",
+            "TW-DRINGEND-WILLE-OFFEN",
+            "TW-DRINGEND-WIDERRUF",
+            "TW-DRINGEND-WIDERRUF-STREITIG",
+            "TW-DRINGEND-AKTENKONFLIKT",
+            "TW-VERFUEGUNG-NEIN"
+          ],
+          "premises": [
+            "Unaufschiebbarkeit, Unmöglichkeit rechtzeitiger Einwilligung und mutmaßlicher Wille gerade dieses Patienten sind geklärt."
+          ]
+        },
+        {
+          "id": "bgb.630d.2.1.prior-disclosure-under-630e",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Wirksamkeit der Einwilligung setzt voraus, dass der Patient oder im Fall des Absatzes 1 Satz 2 der zur Einwilligung Berechtigte vor der Einwilligung nach Maßgabe von § 630e Absatz 1 bis 4 aufgeklärt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.DisclosureReview.sufficient",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.afterDisclosure",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.base"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.personal_consent_with_prior_disclosure_and_later_still_valid",
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.incapacity_requires_a_concretely_authorized_and_informed_representative",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.ordinary_consent_requires_the_actual_authorized_actor_and_that_actors_prior_information"
+          ],
+          "caseIds": [
+            "TW-PERSOENLICH",
+            "TW-SPAETE-AUFKLAERUNG",
+            "TW-VERTRETUNG"
+          ],
+          "premises": [
+            "Aufklärung für diese Maßnahme gegenüber genau der einwilligenden Person vor ihrer konkreten Erklärung."
+          ]
+        },
+        {
+          "id": "bgb.630d.3.1.withdrawal-at-any-time-without-form-or-reasons",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Einwilligung kann jederzeit und ohne Angabe von Gründen formlos widerrufen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TreatmentConsent.Withdrawal.revokes",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.withdrawn",
+            "GermanLegalLean.BGB.TreatmentConsent.ConsentFile.base"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TreatmentConsent.Examples.withdrawal_without_form_or_reasons_changes_only_the_subsequent_position",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.ordinary_withdrawal_changes_the_subsequent_permission_only",
+            "GermanLegalLean.BGB.IndependentTreatmentContracts.a_prior_confirmed_withdrawal_defeats_emergency_permission_as_well"
+          ],
+          "caseIds": [
+            "TW-PERSOENLICH",
+            "TW-FREMDER-WIDERRUF",
+            "TW-WIDERRUF"
+          ],
+          "premises": [
+            "Eindeutiger Widerruf gerade dieser Einwilligung, Berechtigung und zeitliche Wirkung zur geprüften Durchführung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Maßgeblich ist der zugeordnete gespeicherte Wortlaut. Sein Einsatz im konkreten Vorgang ist als Fallbefund ausgewiesen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "630e",
+          "xmlDocumentId": "BJNR001950896BJNE271800377",
+          "sha256": "5bdcad7899729c56e76f31c9c0c04c778cea056251ea8d327fef8747b90db8b1",
+          "pinpoint": "Absätze 1 bis 4. Aufklärungsinhalt, Form, Zeitpunkt, Ausnahme und richtiger Empfänger.",
+          "usedBy": [
+            "bgb.630d.2.1.prior-disclosure-under-630e",
+            "bgb.630d.1.2.applicable-directive-permits-or-prohibits"
+          ]
+        },
+        {
+          "paragraph": "1827",
+          "xmlDocumentId": "BJNR001950896BJNE179502360",
+          "sha256": "71957a35d49004c63d37378d8f92c7b684427e55c29aeac809166981b975e907",
+          "pinpoint": "Absatz 1 Satz 1 zur Festlegung und ihrer Passung sowie Satz 3 zum Widerruf.",
+          "usedBy": [
+            "bgb.630d.1.2.authorized-person-if-patient-incapable",
+            "bgb.630d.1.2.applicable-directive-permits-or-prohibits",
+            "bgb.630d.1.4.urgent-measure-matches-presumed-will"
+          ]
+        },
+        {
+          "paragraph": "1820",
+          "xmlDocumentId": "BJNR001950896BJNE178805360",
+          "sha256": "f7eaa89b8c533ccfb6ccfc2eaac0173c149bec160a7d1d1f91b3cf3bff3abd26",
+          "pinpoint": "Absatz 2 Nummer 1 zu Form und Umfang spezieller Vollmachten.",
+          "usedBy": [
+            "bgb.630d.1.2.authorized-person-if-patient-incapable",
+            "bgb.630d.1.3.other-consent-requirements-preserved"
+          ]
+        },
+        {
+          "paragraph": "1829",
+          "xmlDocumentId": "BJNR001950896BJNE179704360",
+          "sha256": "698d5f45b03c209d0ebba28b5559e19b1427cfb9c7b5f9f387658a3185791e9b",
+          "pinpoint": "Gerichtliche Genehmigung bestimmter medizinischer Entscheidungen.",
+          "usedBy": [
+            "bgb.630d.1.2.authorized-person-if-patient-incapable",
+            "bgb.630d.1.3.other-consent-requirements-preserved"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-17-10488",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Verbesserung der Rechte von Patientinnen und Patienten",
+      "issuedAt": "2012-08-15",
+      "path": "sources/originals/bt-drs-17-10488/1710488.pdf",
+      "url": "https://dserver.bundestag.de/btd/17/104/1710488.pdf",
+      "retrievedAt": "2026-12-10T00:29:34Z",
+      "sha256": "a7f0ae009839fab7365275955147423a937f081832cdb68c530b3f59bf4c776e",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "S. 23–24",
+          "context": "Einwilligung, Entscheidungsfähigkeit, Befugnis, Verfügung, besondere Erfordernisse und Eilfall.",
+          "usedBy": [
+            "bgb.630d.1.1.obtain-patient-consent-before-medical-measure",
+            "bgb.630d.1.2.authorized-person-if-patient-incapable",
+            "bgb.630d.1.2.applicable-directive-permits-or-prohibits",
+            "bgb.630d.1.3.other-consent-requirements-preserved",
+            "bgb.630d.1.4.urgent-measure-matches-presumed-will"
+          ]
+        },
+        {
+          "pages": "S. 24",
+          "context": "Vorherige Aufklärung und formfreier Widerruf ohne Gründe.",
+          "usedBy": [
+            "bgb.630d.2.1.prior-disclosure-under-630e",
+            "bgb.630d.3.1.withdrawal-at-any-time-without-form-or-reasons"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentTreatmentContracts",
+    "GermanLegalLean.Verification.IndependentTreatmentWithdrawal"
+  ]
+}

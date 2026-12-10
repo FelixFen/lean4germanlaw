@@ -522,6 +522,14 @@ Elf unabhängige Gruppen zu §§ 573–573d prüfen unter anderem Eigenbedarf, T
 
 Acht axiomfreie Gruppen zu §§ 2206–2208 prüfen, für welchen bestimmten Nachlassgegenstand Befugnisse bestehen und welche Mitwirkung eines Erben geschuldet ist. Eine lückenhafte Gegenstandsliste lässt die Zuordnung eines nicht verzeichneten Gegenstands offen. Sie erlaubt aus sich heraus weder die Freigabe noch den Ausschluss einer Verfügung über diesen Gegenstand. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorCommitments.lean)
 
+Zwölf unabhängige Gruppen zu §§ 1313–1317 prüfen die tatsächliche rechtskräftige Aufhebung, den einschlägigen Antragsgrund, eine spätere Bestätigung und die Fristen. Bei der Fünfjahresregel zum Zusammenleben bezeichnet das Modell den maßgeblichen Ablauf und hält ihn getrennt vom späteren Ende der belegten Wohn- oder Lebensgemeinschaft. Eine angebliche Entdeckung des Irrtums über die Eingehung der Ehe vor dem Zeitpunkt eben dieser Eheschließung stützt im Vergleichsfall keinen Fristbeginn. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriageAnnulment.lean)
+
+Elf axiomfreie unabhängige Gruppen zu §§ 630a–630d prüfen unter anderem Behandlungszeit, Kosteninformation, Übermittlung in Textform, Einwilligungsbefugnis und Widerruf. Ein ausdrücklich belegter wirksamer Widerruf kann die Einwilligung für die spätere Maßnahme ebenso wie die Notfallbefugnis im geprüften Sachverhalt sperren. Ein streitig belegter Widerruf lässt beide Fragen offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentTreatmentContracts.lean) · [Streitiger Widerruf](../GermanLegalLean/Verification/IndependentTreatmentWithdrawal.lean)
+
+Zehn unabhängige Gruppen zu §§ 630e–630f prüfen Aufklärung und Dokumentation. Die zugerechnete Aufklärung wird für das konkrete Gespräch und die tatsächlich aufklärende Person geprüft. Eine unvollständig beschriebene Alternative hält den Vollständigkeitsbefund offen. Dauer der Aufbewahrung, erkennbare Änderung der Akte und Zugehörigkeit des konkreten Vorgangs zur Behandlung werden einzeln ausgewertet. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentTreatmentDisclosureAndDocumentation.lean)
+
+Neun unabhängige Gruppen zu §§ 1872–1873 prüfen die tatsächliche Vermögensübergabe, die richtige Empfangsperson, den Versand der Schlussmitteilung und die Ergänzung der Schlussrechnung. Im Gegenfall kann eine später verstorbene Person vor ihrem Tod selbst empfangen. Für eine behauptete Übergabe an sie nach dem nachgewiesenen Tod liefert das Modell die Widerlegung. Ein nachweislich erst später berücksichtigter und notwendiger Nachtrag schließt ein vorheriges abschließendes Rechnungsergebnis im Vergleichsfall aus. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentClosingCare.lean) · [Bundesgesetzblatt 2025 I Nr. 109](../sources/originals/bgbl-2025-i-109/regelungstext.pdf)
+
 ## Wiederholung
 
 ```bash
