@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import registry from '../data/laws.json';
@@ -60,8 +60,11 @@ interface CorpusSource {
   revision?: string;
 }
 
+type LiveReports = { inventory: string; packages: string; caseArchive: string };
+
 interface LawSource {
   archive?: string;
+  liveReports?: LiveReports;
   inventory?: string;
   packages?: string;
   versions?: string;
@@ -98,13 +101,31 @@ export function amendmentSources(law: Law) {
   return { versions, promulgation };
 }
 
+function liveReportsFor(law: Law) {
+  const reports = lawSources[law].liveReports;
+  if (!reports) return;
+  const available = Object.values(reports).filter(path => existsSync(resolve(process.cwd(), '..', path)));
+  if (!available.length) return;
+  if (available.length !== Object.values(reports).length) throw new Error(`Incomplete ${law.toUpperCase()} report set. Regenerate all reports.`);
+  return reports;
+}
+
 export function caseArchiveSource(law: Law) {
-  return lawSources[law].caseArchive;
+  return liveReportsFor(law)?.caseArchive ?? lawSources[law].caseArchive;
+}
+
+export function visualizationSources(law: Law) {
+  const files = lawSources[law];
+  const live = liveReportsFor(law);
+  const corpus = live ? Object.values(live) : [files.archive, files.inventory, files.packages, files.caseArchive];
+  const optional = live ? [] : [...Object.values(files.timelines ?? {}), ...(files.audits ?? []).map(item => item.report)];
+  return [...new Set([...corpus, files.versions, files.promulgation, ...optional].filter((path): path is string => Boolean(path)))];
 }
 
 const auditReports = new Map<string, LawAudit>();
 
 export function supplementaryViews(provision: ProvisionData) {
+  if (liveReportsFor(provision.law)) return { timeline: undefined, audit: undefined };
   const files = lawSources[provision.law];
   const timelinePath = files.timelines?.[provision.section];
   const timeline = timelinePath ? readLawFile<CaseStudy>(timelinePath) : undefined;
@@ -124,6 +145,8 @@ export function supplementaryViews(provision: ProvisionData) {
 
 function loadSource(law: Law): CorpusSource {
   const files = lawSources[law];
+  const live = liveReportsFor(law);
+  if (live) return { inventory: readLawFile(live.inventory), report: readLawFile(live.packages) };
   if (files.archive) return readLawFile(files.archive);
   if (!files.inventory || !files.packages) throw new Error(`Missing corpus files for ${law}`);
   return { inventory: readLawFile(files.inventory), report: readLawFile(files.packages) };
@@ -164,7 +187,7 @@ function loadCorpus(law: Law) {
   } else {
     for (const chapter of inventory.chapters) {
       for (const row of chapter.provisions) {
-        if (!row.paragraph || !row.text || !['complete', 'pending'].includes(row.status)) continue;
+        if (!row.paragraph || !row.text || !['complete', 'partial', 'pending'].includes(row.status)) continue;
         include(row.paragraph, row.title, row.text, row.xmlDocumentId, inventory.books[chapter.book], chapter.title);
       }
     }

@@ -53,7 +53,7 @@ export function amendmentFor(provision: ProvisionData) {
     })) : [];
   return {
     law, section, change, older: report.older, newer: report.newer, currentModelSnapshot: provision.snapshot,
-    edits: compareParagraphs(change.before.paragraphs, change.after.paragraphs), impact, neighbors, citations, effective,
+    edits: compareParagraphs(change.before.paragraphs ?? [], change.after.paragraphs ?? []), impact, neighbors, citations, effective,
   };
 }
 

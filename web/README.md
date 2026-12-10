@@ -41,6 +41,17 @@ bun run export:law <gesetz> <git-revision> <zielverzeichnis>
 
 Der Export liest `reports/<gesetz>-inventar.json`, `reports/<gesetz>-pakete.json` und `reports/<gesetz>-pakete-faelle.json.gz`. Das Ergebnis kann als `archive` und `caseArchive` eingetragen werden. Die Normseite benötigt für weitere §§ oder weitere Fälle keine eigene Ansicht.
 
+## Berichte und Visualisierungsindex aktualisieren
+
+```sh
+bash scripts/verify.sh
+bash scripts/verify.sh --statute hgb   # im Checkout mit HGB-Prüfer
+```
+
+Nach erfolgreicher Lean-Prüfung kompiliert derselbe Lauf mit Bun alle Normseiten und schreibt `web/data/visualization-index.json`. Der Index enthält pro § die tatsächlich verfügbaren Ansichten und Prüfsummen der Eingabedateien. Er wird zusammen mit den Berichten eingecheckt. Die Normseite verwendet für das HGB den lokalen Berichtsstand, sobald Inventar, Paketbericht und Fallarchiv zusammen vorliegen. Mitgelieferte Pilotnachweise aus einem gepinnten HGB-Export erscheinen im dazugehörigen Archivstand.
+
+Nach separater Berichtserzeugung genügt `bun run reports:sync` in `web/`. Mit `--check` prüft der Befehl den eingecheckten Index, ohne ihn zu ersetzen. Die CI prüft diesen Index für alle §§, reproduziert den gepinnten HGB-Audit und erzeugt bei Änderungen an Lean-Quellen oder Berichten die betroffenen Lean-Berichte neu. `bash scripts/verify.sh --check-reports` führt den BGB-Berichtsvergleich auch lokal aus. Beim Vergleich von gzip-Archiven zählt der entpackte Inhalt.
+
 ## Fassungsvergleich
 
 `/bgb/130#fassungsvergleich` verbindet die Textänderungen mit aktuellen Modellregeln, Fallbezügen und weiteren §§ im selben Normpaket. Die markierten Verknüpfungen sind Prüfpunkte für den neuen Wortlaut. Die beiden Archive werden mit ihren Quellständen gezeigt. Das Datum des Inkrafttretens erscheint bei strukturiert belegten Verkündungsnachweisen separat.

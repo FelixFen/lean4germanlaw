@@ -7,8 +7,8 @@ export interface VersionMeta {
 export interface VersionText {
   heading: string;
   presence: string;
-  paragraphs: string[];
-  notes: string[];
+  paragraphs?: string[];
+  notes?: string[];
 }
 
 export interface VersionChange {

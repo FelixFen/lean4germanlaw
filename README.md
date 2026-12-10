@@ -21,7 +21,7 @@ lake exe legal-demo --package objects
 bash scripts/verify.sh --clean
 ```
 
-Der letzte Befehl erzeugt die Berichte zur BGB-Inventur und zur Fallauswertung, das Axiomprotokoll und den Fassungsvergleich neu. Für einen einzelnen Fall steht `lake exe legal-demo --case FALL-ID --json` zur Verfügung. Ein weiterer synthetischer Fall lässt sich als `LegalCase` in [Cases.lean](GermanLegalLean/Examples/Cases.lean) hinzufügen und über `allCases` in der Demo aufrufen. `LegalCase.assess` ist der Lean-Einstiegspunkt für andere Programme.
+Der letzte Befehl erzeugt die Berichte zur BGB-Inventur und zur Fallauswertung, das Axiomprotokoll und den Fassungsvergleich neu. Mit installiertem Bun aktualisiert er auch den [Visualisierungsindex des Normenexplorers](web/README.md#berichte-und-visualisierungsindex-aktualisieren). Für einen einzelnen Fall steht `lake exe legal-demo --case FALL-ID --json` zur Verfügung. Ein weiterer synthetischer Fall lässt sich als `LegalCase` in [Cases.lean](GermanLegalLean/Examples/Cases.lean) hinzufügen und über `allCases` in der Demo aufrufen. `LegalCase.assess` ist der Lean-Einstiegspunkt für andere Programme.
 
 ## Gesamtes BGB durchlaufen
 

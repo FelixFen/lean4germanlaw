@@ -65,8 +65,8 @@ export default function AmendmentImpact({ data, comparisonStatements = [] }: { d
       {metadata.length > 0 && <details className="feature-disclosure">
         <summary>Weitere Änderungen · {metadata.map(part => metadataLabels[part] ?? part).join(', ')}</summary>
         <div className="edition-text">
-          <article><h3>Älterer Archivstand</h3><p>{change.before.heading}</p><p>{change.before.notes.filter(Boolean).join(' · ')}</p></article>
-          <article><h3>Jüngerer Archivstand</h3><p>{change.after.heading}</p><p>{change.after.notes.filter(Boolean).join(' · ')}</p></article>
+          <article><h3>Älterer Archivstand</h3><p>{change.before.heading}</p><p>{(change.before.notes ?? []).filter(Boolean).join(' · ')}</p></article>
+          <article><h3>Jüngerer Archivstand</h3><p>{change.after.heading}</p><p>{(change.after.notes ?? []).filter(Boolean).join(' · ')}</p></article>
         </div>
       </details>}
       <div className="impact-map" aria-label="Prüfpfade der ausgewählten Änderung">
