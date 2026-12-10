@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-84 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 217 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 54 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 54 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+88 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 224 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 58 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 58 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 154 Beweisterme und 231 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 230 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 160 Beweisterme und 249 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 243 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 160 der 217 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 166 der 224 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 18 | 388 |
+| 2 · Besonderer Teil | 406 | 22 | 384 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -523,6 +523,39 @@ Für 160 der 217 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-57-3-remainder` | Zehn Jahre, 80 Monate verbüßt, Bewährungszeit drei Jahre unter dem Strafrest. | — | 3 | 0 |
 | `stgb-57a-fifteen-years` | Lebenslang, fünfzehn Jahre verbüßt. | Das Gericht setzt den Rest der lebenslangen Freiheitsstrafe zur Bewährung aus | 2 | 0 |
 | `stgb-57a-gravity` | Lebenslang, besondere Schwere der Schuld festgestellt. | — | 3 | 0 |
+
+## Raub, schwerer Raub, Raub mit Todesfolge und räuberischer Diebstahl nach §§ 249–252 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/robbery.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Robbery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 249 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 250 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 251 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 252 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tatbestandsmerkmale, Qualifikationen, Leichtfertigkeit, minder schwere Fälle und das Betroffensein auf frischer Tat sind Eingaben; Gewalt, Drohung und die Wegnahme werden nicht weiter ausgelegt.
+- Das Höchstmaß der zeitigen Freiheitsstrafe ist 15 Jahre (§ 38 Abs. 2). § 251 droht lebenslange Freiheitsstrafe oder nicht unter zehn Jahren an; modelliert ist der zeitige Rahmen von 10 bis 15 Jahren, die lebenslange Strafe wird nur im Text des Befunds genannt, Range.life steht für allein angedrohte lebenslange Strafe.
+- Bei § 250 werden Absatz 2 und Absatz 3 vor Absatz 1 gewählt; die Verbindung mehrerer Qualifikationen und die Strafzumessung im Einzelnen sind nicht Teil des Pakets. Absatz 1 und Absatz 2 sind je als ein Satz ohne Einzelmodellierung der Nummern geführt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-249-violence` | Der Täter schlägt das Opfer nieder und nimmt die Handtasche. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-249-threat` | Der Täter droht mit dem Tod und lässt sich die Geldbörse geben. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-249-less-severe` | Ein Schüler nimmt einem Mitschüler unter leichter Gewalt das Handy ab, minder schwerer Fall. | Raub: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 4 | 0 |
+| `stgb-249-no-force` | Der Taschendieb zieht die Börse heimlich aus der Tasche. | — | 5 | 0 |
+| `stgb-250-1-weapon-carried` | Der Täter führt bei dem Überfall ein Messer bei sich. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-250-1-no-weapon` | Der Täter überfällt das Opfer ohne Waffe oder Werkzeug. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-250-1-gang` | Zwei Bandenmitglieder rauben gemeinsam einen Geldtransport. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-250-2-weapon-used` | Der Täter sticht mit dem Messer zu. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 3 Jahren bis 15 Jahren · Schwerer Raub nach Absatz 2: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 2 | 0 |
+| `stgb-250-3-less-severe` | Der Täter führt eine Spielzeugpistole mit Metallgriff bei sich, minder schwerer Fall. | Raub: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Schwerer Raub nach Absatz 1: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-251-grossly-negligent` | Das Opfer stirbt nach dem Niederschlagen, der Täter nahm den Tod leichtfertig in Kauf. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Raub mit Todesfolge: lebenslange Freiheitsstrafe oder Freiheitsstrafe von 10 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-251-not-negligent` | Das Opfer stirbt Tage später an einem nicht vorhersehbaren Herzfehler. | Raub: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-252-retention` | Der Ladendieb schlägt den Detektiv nieder, um die Beute zu behalten. | Räuberischer Diebstahl, gleich einem Räuber zu bestrafen: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 4 | 0 |
+| `stgb-252-no-retention-intent` | Der gestellte Dieb schlägt aus Wut zu, die Beute lässt er fallen. | — | 5 | 0 |
 
 ## Notwehr und Notstand nach §§ 32–35 StGB
 
