@@ -1,0 +1,427 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-execution-deadlines",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentExecutionDeadlinesCases",
+  "limits": [
+    "Geschäftstage übernimmt das Modul aus dem konkreten Kalender des maßgeblichen Zahlungsdienstleisters. Ein fehlender Tag, streitige Markierungen oder die Suchgrenze von 40 Kalendertagen lassen den Folgetag offen.",
+    "Ein Geldeingang bei der Empfängerbank, der Eingang eines Zahlungsauftrags und die Buchung auf dem Konto des Zahlungsempfängers haben getrennte Ereignistypen. Die Endpunkte der beiden gesetzlichen Fristen liegen auf verschiedenen Seiten der Zahlungskette.",
+    "Das Ende der Mitteilungsfrist bei tatsächlicher Ablehnung wird aus der zu diesem Zeitpunkt maßgeblichen Ausführungszeit bestimmt. Die Auswirkung der Nichtzugangsfiktion auf § 675s bleibt gesondert ausgewiesen.",
+    "Die konkrete Zeitgrenze für taggenaue Lastschriftverrechnung ist ein rechtlich und technisch belastbarer Eingabebefund. Genaue Wirkungen außerhalb des § 675s sowie nach dem allgemeinen Auftragsrecht werden gesondert beurteilt."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentExecutionDeadlines",
+    "GermanLegalLean.Statutes.BGB.PaymentTransferContext",
+    "GermanLegalLean.Statutes.BGB.PaymentTransferAmounts",
+    "GermanLegalLean.Verification.IndependentPaymentExecution"
+  ],
+  "sections": [
+    {
+      "paragraph": "675s",
+      "xmlDocumentId": "BJNR001950896BJNE267401123",
+      "sha256": "4a637681665b4513719cfcdc42729289946dce9afd258ea8a796b339c3dbc405",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlers ist verpflichtet sicherzustellen, dass der Zahlungsbetrag spätestens am Ende des auf den Zugangszeitpunkt des Zahlungsauftrags folgenden Geschäftstags beim Zahlungsdienstleister des Zahlungsempfängers eingeht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayerPlan.withAnchor",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayerPlan.withExecutionDeadline",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayerPlan.noticeLimitAtRefusal",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.Clearance.removesReceipt",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.Arrival.withCountablePayment",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ArrivalFile.withOutcome",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ArrivalFile.timely"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.paper_forward_business_day_and_separate_non_euro_terms_use_distinct_clocks",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.exact_funds_and_station_control_compliance_while_future_or_unknown_stays_open",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.timely_notice_and_post_refusal_execution_are_different_questions",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.small_amount_payment_uses_the_exact_agreed_alternative_deadline",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.ordinary_paper_and_four_day_agreement_derive_distinct_calendar_ends",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.money_at_payee_bank_and_customer_credit_are_separate_through_the_last_event",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.lawful_refusal_suppresses_the_execution_clock_without_removing_the_earlier_notice_limit"
+          ],
+          "caseIds": [
+            "675s-GESCHAEFTSTAG-UND-PAPIER",
+            "675s-GELDEINGANG-UND-FRISTENDE",
+            "675s-ABLEHNUNG-UND-MITTEILUNGSFRIST"
+          ],
+          "premises": [
+            "Rechtlicher Zugang nach § 675n. Geschäftstagsakte des zuständigen Dienstleisters, belegte vollständige Geldempfangsposition und gegebenenfalls gesetzliche Nichtzugangsfiktion für genau diesen Auftrag."
+          ]
+        },
+        {
+          "id": "bgb.675s.1.2.agreed-no-more-than-four-business-days-for-eea-non-euro-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für Zahlungsvorgänge innerhalb des Europäischen Wirtschaftsraums, die nicht in Euro erfolgen, können ein Zahler und sein Zahlungsdienstleister eine Frist von maximal vier Geschäftstagen vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.FourDayTerms.withAgreedLength",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayerPlan.withExecutionDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.paper_forward_business_day_and_separate_non_euro_terms_use_distinct_clocks",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.geographic_subparts_have_only_the_named_displacements",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.ordinary_paper_and_four_day_agreement_derive_distinct_calendar_ends"
+          ],
+          "caseIds": [
+            "675s-GESCHAEFTSTAG-UND-PAPIER"
+          ],
+          "premises": [
+            "Rechtlich vollständig im EWR ausgelöster und durchgeführter Nicht-Euro-Vorgang und konkret wirksame Fristabrede von höchstens vier Geschäftstagen. Es besteht keine automatische Verlängerung."
+          ]
+        },
+        {
+          "id": "bgb.675s.1.3.paper-initiation-may-add-one-business-day-to-sentence-one",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für in Papierform ausgelöste Zahlungsvorgänge können die Fristen nach Satz 1 um einen weiteren Geschäftstag verlängert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PaperExtension.applies",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayerPlan.withExecutionDeadline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.paper_forward_business_day_and_separate_non_euro_terms_use_distinct_clocks",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.ordinary_paper_and_four_day_agreement_derive_distinct_calendar_ends"
+          ],
+          "caseIds": [
+            "675s-GESCHAEFTSTAG-UND-PAPIER"
+          ],
+          "premises": [
+            "Tatsächlich in Papierform ausgelöster Auftrag und wirksam genutzte Verlängerung für die Frist nach Absatz 1 Satz 1."
+          ]
+        },
+        {
+          "id": "bgb.675s.2.1.payees-provider-forwards-by-agreed-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem vom oder über den Zahlungsempfänger ausgelösten Zahlungsvorgang ist der Zahlungsdienstleister des Zahlungsempfängers verpflichtet, den Zahlungsauftrag dem Zahlungsdienstleister des Zahlers innerhalb der zwischen dem Zahlungsempfänger und seinem Zahlungsdienstleister vereinbarten Fristen zu übermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayeePlan.bound",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayeePlan.withAgreedDeadline",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ForwardedOrder.inTime",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ForwardedOrder.timelyUnderAgreement",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ForwardingRegime.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.agreed_forwarding_and_direct_debit_settlement_keep_different_cutoffs",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.payee_bank_transmission_has_two_distinct_time_questions"
+          ],
+          "caseIds": [
+            "675s-WEITERLEITUNG-UND-VERRECHNUNG"
+          ],
+          "premises": [
+            "Rechtlich zutreffend ausgelöste Zahlung, eigenes Verhältnis des Empfängers, einschlägige Fristabrede und tatsächliche Weiterleitung der konkret bezeichneten Anweisung an die Zahlerbank."
+          ]
+        },
+        {
+          "id": "bgb.675s.2.2.direct-debit-order-must-allow-settlement-on-reported-due-date",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Fall einer Lastschrift ist der Zahlungsauftrag so rechtzeitig zu übermitteln, dass die Verrechnung an dem vom Zahlungsempfänger mitgeteilten Fälligkeitstag ermöglicht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.DirectDebitSettlement.withDeadline",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ForwardedOrder.inTime",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ForwardedOrder.timelyForSettlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.agreed_forwarding_and_direct_debit_settlement_keep_different_cutoffs",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.payee_bank_transmission_has_two_distinct_time_questions"
+          ],
+          "caseIds": [
+            "675s-WEITERLEITUNG-UND-VERRECHNUNG"
+          ],
+          "premises": [
+            "Belegte Lastschrift, konkret mitgeteilter Fälligkeitstag und rechtlich zugeordnete Verrechnungsgrenze des verwendeten Zahlungssystems."
+          ]
+        },
+        {
+          "id": "bgb.675s.3.1.default-and-paper-periods-excluded-in-designated-eea-component",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wenn einer der Fälle des § 675d Absatz 6 Satz 1 Nummer 1 vorliegt, ist § 675s Absatz 1 Satz 1 und 3 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.shortPeriodExcluded",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.PayerPlan.withExecutionDeadline",
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.insideNamedException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.geographic_subparts_have_only_the_named_displacements",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.three_statutory_scope_exceptions_have_distinct_cases"
+          ],
+          "caseIds": [
+            "675s-EWR-AUSNAHMEN"
+          ],
+          "premises": [
+            "Fallkonstellation Buchstabe a oder b, jeweils genau der EWR-Innenteil. Erfasst gewöhnliche Frist und Papierverlängerung."
+          ]
+        },
+        {
+          "id": "bgb.675s.3.2.1.non-euro-agreed-period-excluded-in-specific-eea-component",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "ist auch § 675s Absatz 1 Satz 2 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.agreedPeriodExcluded",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.FourDayTerms.withAgreedLength",
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.insideExceptionalCurrency"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.geographic_subparts_have_only_the_named_displacements",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.three_statutory_scope_exceptions_have_distinct_cases"
+          ],
+          "caseIds": [
+            "675s-EWR-AUSNAHMEN"
+          ],
+          "premises": [
+            "Fallkonstellation nur Buchstabe a und konkret betroffener EWR-Innenteil."
+          ]
+        },
+        {
+          "id": "bgb.675s.3.2.2.forwarding-deviation-possible-only-for-specific-eea-component",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "kann von § 675s Absatz 2 für die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs abgewichen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.forwardingMayDepartInEea",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlines.ForwardingRegime.applies",
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.insideExceptionalCurrency"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.geographic_subparts_have_only_the_named_displacements",
+            "GermanLegalLean.BGB.PaymentExecutionDeadlinesCases.agreed_forwarding_and_direct_debit_settlement_keep_different_cutoffs",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionPeriods.three_statutory_scope_exceptions_have_distinct_cases"
+          ],
+          "caseIds": [
+            "675s-EWR-AUSNAHMEN"
+          ],
+          "premises": [
+            "Fallkonstellation Buchstabe a für genau den EWR-Innenteil. Eine wirksame Abrede zur konkret betreffenden Weiterleitungsfrist wird eigenständig belegt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 Satz 1 Nr. 1 Buchst. a und b getrennt für genau den abgegrenzten Innenteil",
+          "usedBy": [
+            "bgb.675s.3.1.default-and-paper-periods-excluded-in-designated-eea-component",
+            "bgb.675s.3.2.1.non-euro-agreed-period-excluded-in-specific-eea-component",
+            "bgb.675s.3.2.2.forwarding-deviation-possible-only-for-specific-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 2 Nr. 1 und 2 zum Außenteil und positiv belegten vertraglichen Abweichungen im fortgeltenden Bereich",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+            "bgb.675s.1.2.agreed-no-more-than-four-business-days-for-eea-non-euro-payment",
+            "bgb.675s.2.1.payees-provider-forwards-by-agreed-deadline",
+            "bgb.675s.2.2.direct-debit-order-must-allow-settlement-on-reported-due-date"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 1, 2 und 4 für Anbieter-Zuordnung, Auftrag und den Geldvorgang",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+            "bgb.675s.2.1.payees-provider-forwards-by-agreed-deadline"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 6 für tatsächlich zugeordnete alternative Kleinbetragsfristen",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+            "bgb.675s.1.2.agreed-no-more-than-four-business-days-for-eea-non-euro-payment",
+            "bgb.675s.1.3.paper-initiation-may-add-one-business-day-to-sentence-one"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1 und 2 zum Fristbeginn mit Zugang, Geschäftstagsregel und Terminabrede",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+            "bgb.675s.1.2.agreed-no-more-than-four-business-days-for-eea-non-euro-payment",
+            "bgb.675s.1.3.paper-initiation-may-add-one-business-day-to-sentence-one"
+          ]
+        },
+        {
+          "paragraph": "675o",
+          "xmlDocumentId": "BJNR001950896BJNE267001123",
+          "sha256": "16b57d9bb7d6f6b2a404cc67ea92140f9764e769dcf4a9956a34af946235da2d",
+          "pinpoint": "Abs. 1 zur Mitteilungsfrist und Abs. 3 zur auf die Ausführungsprüfung bezogenen Nichtzugangsfiktion",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 21 zum rechtlichen Lastschrifttatbestand",
+          "usedBy": [
+            "bgb.675s.2.2.direct-debit-order-must-allow-settlement-on-reported-due-date"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-16-11643",
+      "path": "sources/originals/bt-drs-16-11643/1611643.pdf",
+      "url": "https://dserver.bundestag.de/btd/16/116/1611643.pdf",
+      "sha256": "d33a8723c074c131698b1fc2c649eaad4dbe007ab35b0bff131e80f675a44c4c",
+      "retrievedAt": "2026-12-10T10:58:03.923732Z",
+      "issuedAt": "2009-01-21",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die ursprüngliche Begründung erläutert die zusätzliche beleggebundene Bearbeitung und die Ausführungswege. Normative Fristen stammen aus der aktuell gepinnten Fassung.",
+      "locations": [
+        {
+          "pages": "Druck-S. 110",
+          "context": "Fristende beim Empfängerdienstleister, Papierverlängerung nur für Satz 1 und gesonderter Übermittlungszeitpunkt der Lastschrift.",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+            "bgb.675s.1.2.agreed-no-more-than-four-business-days-for-eea-non-euro-payment",
+            "bgb.675s.1.3.paper-initiation-may-add-one-business-day-to-sentence-one",
+            "bgb.675s.2.1.payees-provider-forwards-by-agreed-deadline",
+            "bgb.675s.2.2.direct-debit-order-must-allow-settlement-on-reported-due-date"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die aktuelle Norm spiegelt die begrenzten geographischen Ausnahmen. Die Gesetzesbegründung ist gesonderter Auslegungsbeleg.",
+      "locations": [
+        {
+          "pages": "Druck-S. 160–161",
+          "context": "Exakte EWR-Innenteil-Ausnahmen und Außenteil nach § 675e.",
+          "usedBy": [
+            "bgb.675s.3.1.default-and-paper-periods-excluded-in-designated-eea-component",
+            "bgb.675s.3.2.1.non-euro-agreed-period-excluded-in-specific-eea-component",
+            "bgb.675s.3.2.2.forwarding-deviation-possible-only-for-specific-eea-component"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675s.1.1.amount-reaches-recipients-provider-by-following-business-day",
+            "bgb.675s.2.1.payees-provider-forwards-by-agreed-deadline",
+            "bgb.675s.3.1.default-and-paper-periods-excluded-in-designated-eea-component"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-instrument-blocking",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentInstrumentBlockingCases",
+  "limits": [
+    "Nutzerinstrument, Zahlungsdienstvertrag, Vereinbarung, Sperrvorgang und rechtlich beurteilte Sicherheits-, Verdachts- oder Risikotatsachen werden eindeutig zeitlich und nach Beteiligten zugeordnet. Die Schwelle des wesentlich erhöhten Risikos wird nicht aus einer frei gewählten Zahl abgeleitet.",
+    "Das Modell hält Sperrbefugnis, Informationspflicht, tatsächliche Mitteilung, Gründeangabe und Entsperrung auseinander. 'Möglichst vor' und 'unverzüglich nach' werden anhand der konkreten Möglichkeit und geprüften Rechtzeitigkeit ausgewertet.",
+    "§ 47 Abs. 1 Nr. 1 GwG steht als nachgewiesener Anschluss für das gewählte synthetische Offenlegungsbeispiel. Die Wirksamkeit des Verbots für die konkret betroffene Verdachtsmeldung und das Fehlen einer einschlägigen Ausnahme sind sichtbare externe Prämissen.",
+    "Die Berechtigung einer Zugangsverweigerung nach § 52 Abs. 1 ZAG und die Folge des § 675k Abs. 3 beim tatsächlichen Ausschluss sind getrennt. Aufsichtsmeldung und Wiedergewährung nach dem ZAG bleiben eigene Folgefragen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentInstrumentBlocking",
+    "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking"
+  ],
+  "sections": [
+    {
+      "paragraph": "675k",
+      "xmlDocumentId": "BJNR001950896BJNE266601123",
+      "sha256": "984fc28cca7fbf8e3a6f8cfe9aaa402c702639791e761073c546c9369a5b685b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675k.1.1.agreed-amount-limits-on-use-of-the-payment-instrument",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In Fällen, in denen die Zustimmung mittels eines Zahlungsinstruments erteilt wird, können der Zahler und der Zahlungsdienstleister Betragsobergrenzen für die Nutzung dieses Zahlungsinstruments vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.SpendingLimit.agreed",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.LimitUse.exceeds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.specific_payment_instrument_and_strict_amount_comparison_are_both_checked",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.the_threshold_and_each_legal_condition_for_blocking_are_independent"
+          ],
+          "caseIds": [
+            "675k-BETRAGSOBERGRENZE"
+          ],
+          "premises": [
+            "Obergrenze und Zustimmungsmethode beruhen auf genau bezeichneten Abreden. Betrag und Nutzungsumfang sind rechtlich und rechnerisch vergleichbar. Überschreitung allein entscheidet etwaige Haftung noch nicht."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.1.agreed-authority-to-block",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahler und Zahlungsdienstleister können vereinbaren, dass der Zahlungsdienstleister das Recht hat, ein Zahlungsinstrument zu sperren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Block.occurred",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Block.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.blocking_requires_the_agreement_and_at_least_one_relevant_statutory_ground",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.the_threshold_and_each_legal_condition_for_blocking_are_independent",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.an_admissible_reason_cannot_substitute_for_a_different_contracted_ground"
+          ],
+          "caseIds": [
+            "675k-SPERRGRUENDE"
+          ],
+          "premises": [
+            "Wirksam vereinbarte Befugnis war für dieses Instrument schon beim tatsächlichen Sperrvorgang vorhanden. Mindestens ein konkret vereinbarter gesetzlicher Grund ist belegt."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.1.1.security-related-objective-ground",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "sachliche Gründe im Zusammenhang mit der Sicherheit des Zahlungsinstruments dies rechtfertigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Ground.admitsBlocking",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Block.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.blocking_requires_the_agreement_and_at_least_one_relevant_statutory_ground",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.the_threshold_and_each_legal_condition_for_blocking_are_independent",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.an_admissible_reason_cannot_substitute_for_a_different_contracted_ground"
+          ],
+          "caseIds": [
+            "675k-SPERRGRUENDE"
+          ],
+          "premises": [
+            "Sachlicher Sicherheitsgrund betrifft das konkret gesperrte Instrument und rechtfertigt im Einzelfall seine Sperre."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.1.2.suspected-unauthorized-or-fraudulent-use",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Verdacht einer nicht autorisierten oder einer betrügerischen Verwendung des Zahlungsinstruments besteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Ground.admitsBlocking",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Block.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.blocking_requires_the_agreement_and_at_least_one_relevant_statutory_ground",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.the_threshold_and_each_legal_condition_for_blocking_are_independent",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.an_admissible_reason_cannot_substitute_for_a_different_contracted_ground"
+          ],
+          "caseIds": [
+            "675k-SPERRGRUENDE"
+          ],
+          "premises": [
+            "Verdacht nicht autorisierter oder betrügerischer Nutzung betrifft genau das gesperrte Instrument. Beide Varianten werden getrennt instanziiert."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.1.3.substantially-increased-default-risk-with-credit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "bei einem Zahlungsinstrument mit Kreditgewährung ein wesentlich erhöhtes Risiko besteht, dass der Zahler seiner Zahlungspflicht nicht nachkommen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Ground.admitsBlocking",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Block.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.blocking_requires_the_agreement_and_at_least_one_relevant_statutory_ground",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.the_threshold_and_each_legal_condition_for_blocking_are_independent",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.an_admissible_reason_cannot_substitute_for_a_different_contracted_ground"
+          ],
+          "caseIds": [
+            "675k-SPERRGRUENDE"
+          ],
+          "premises": [
+            "Instrument räumt konkret Kredit ein. Wesentlich erhöhtes Risiko konkreter Nichterfüllung ist eigenständig rechtlich beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.2.notify-payer-before-if-possible-or-promptly-after-block",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "den Zahler über die Sperrung des Zahlungsinstruments möglichst vor, spätestens jedoch unverzüglich nach der Sperrung zu unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Block.owesNotice",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.deliveredFor",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.timely",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.forBlock"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.notification_tests_timing_and_may_withhold_only_the_part_required_by_law",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.prior_notice_or_partial_lawful_reasons_and_independent_timing_are_checked_for_this_block",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.opposite_temporal_directions_at_the_same_timestamp_keep_the_notice_disputed"
+          ],
+          "caseIds": [
+            "675k-SPERRMITTEILUNG"
+          ],
+          "premises": [
+            "Unterrichtung erreicht den tatsächlichen Zahler zu genau dieser Sperre. Ist Vorabmitteilung nicht möglich, muss die spätere Mitteilung unverzüglich erfolgen. Erfassung einer sonst rechtswidrigen Sperre unter dieser Pflicht wird gesondert rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.3.state-reasons-for-block",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In der Unterrichtung sind die Gründe für die Sperrung anzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.ReasonsContent.suffices",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.forBlock"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.notification_tests_timing_and_may_withhold_only_the_part_required_by_law",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.prior_notice_or_partial_lawful_reasons_and_independent_timing_are_checked_for_this_block"
+          ],
+          "caseIds": [
+            "675k-SPERRMITTEILUNG"
+          ],
+          "premises": [
+            "Alle einschlägigen Gründe, die rechtlich mitgeteilt werden dürfen, sind in der tatsächlich zugeordneten Mitteilung enthalten."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.4.withhold-reasons-if-disclosure-breaks-law",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die Angabe von Gründen darf unterbleiben, soweit der Zahlungsdienstleister hierdurch gegen gesetzliche Verpflichtungen verstoßen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.ReasonsContent.suffices",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.forBlock"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.notification_tests_timing_and_may_withhold_only_the_part_required_by_law",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.prior_notice_or_partial_lawful_reasons_and_independent_timing_are_checked_for_this_block"
+          ],
+          "caseIds": [
+            "675k-SPERRMITTEILUNG"
+          ],
+          "premises": [
+            "Aussage zum gesetzlichen Offenlegungsverbot gilt für genau den geschützten Grund. § 47 Abs. 1 Nr. 1 GwG ist im Fall als einschlägig vorausgesetzt, zusammen mit Meldung nach § 43 Abs. 1 und fehlender einschlägiger Ausnahme."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.5.unblock-or-replace-after-reasons-cease",
+          "absatz": "2",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister ist verpflichtet, das Zahlungsinstrument zu entsperren oder dieses durch ein neues Zahlungsinstrument zu ersetzen, wenn die Gründe für die Sperrung nicht mehr gegeben sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Clearance.mustRestore",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Restoration.actual",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Restoration.performed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.clearance_restoration_and_information_about_actual_unblocking_are_different_events",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.lifting_and_replacing_the_instrument_are_distinct_and_receipt_is_required_for_the_notice"
+          ],
+          "caseIds": [
+            "675k-ENTSPERRUNG-ODER-ERSATZ"
+          ],
+          "premises": [
+            "Sämtliche weiterhin tragenden Gründe der genau bezeichneten Sperre sind entfallen. Entsperrung des alten Instruments und tatsächlicher Ersatz durch ein anderes sind getrennte Erfüllungswege."
+          ]
+        },
+        {
+          "id": "bgb.675k.2.6.promptly-notify-user-of-unblocking",
+          "absatz": "2",
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer ist über eine Entsperrung unverzüglich zu unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Restoration.owesReleaseNotice",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Restoration.releaseNotice"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.clearance_restoration_and_information_about_actual_unblocking_are_different_events",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.lifting_and_replacing_the_instrument_are_distinct_and_receipt_is_required_for_the_notice",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.the_notice_of_restoration_cannot_reuse_the_initial_block_identity_at_a_different_time"
+          ],
+          "caseIds": [
+            "675k-ENTSPERRUNG-ODER-ERSATZ"
+          ],
+          "premises": [
+            "Tatsächliche Entsperrung des konkreten Instruments löst die Pflicht aus. Bloßer Ersatz und wann die Gründe entfallen sind bleiben davon getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675k.3.1.notify-user-reasons-for-access-refusal-using-agreed-form",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der kontoführende Zahlungsdienstleister einem Zahlungsauslöse- oder Kontoinformationsdienstleister den Zugang zum Zahlungskonto des Zahlungsdienstnutzers verweigert, ist er verpflichtet, den Zahlungsdienstnutzer in einer im Zahlungsdiensterahmenvertrag zu vereinbarenden Form über die Gründe zu unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.AccessRefusal.owed",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.AccessRefusal.allowedUnderSection52Zag",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.forAccessRefusal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.access_refusal_notice_is_separate_from_authority_timing_and_form",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.refusing_account_access_ties_the_separate_legal_information_to_the_actual_roles_and_form"
+          ],
+          "caseIds": [
+            "675k-ZUGANGSVERWEIGERUNG"
+          ],
+          "premises": [
+            "Tatsächliche Verweigerung durch den konkret kontoführenden Anbieter ist Voraussetzung. Formangabe gehört zum Rahmenvertrag und zur wirklichen Mitteilung. Die Sperrbefugnis nach § 52 ZAG bleibt eine getrennte Frage."
+          ]
+        },
+        {
+          "id": "bgb.675k.3.2.notify-before-if-possible-or-promptly-after-access-refusal",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Unterrichtung muss möglichst vor, spätestens jedoch unverzüglich nach der Verweigerung des Zugangs erfolgen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.timely",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.forAccessRefusal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.access_refusal_notice_is_separate_from_authority_timing_and_form",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.refusing_account_access_ties_the_separate_legal_information_to_the_actual_roles_and_form"
+          ],
+          "caseIds": [
+            "675k-ZUGANGSVERWEIGERUNG"
+          ],
+          "premises": [
+            "Tatsächlicher Zugang der Mitteilung ist auf den konkreten Verweigerungszeitpunkt bezogen. War eine vorherige Mitteilung unmöglich, ist Unverzüglichkeit der nachfolgenden Mitteilung separat festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.675k.3.3.withhold-reasons-to-comply-with-legal-obligation",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Angabe von Gründen darf unterbleiben, soweit der kontoführende Zahlungsdienstleister hierdurch gegen gesetzliche Verpflichtungen verstoßen würde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.ReasonsContent.suffices",
+            "GermanLegalLean.BGB.PaymentInstrumentBlocking.Notice.forAccessRefusal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentBlockingCases.access_refusal_notice_is_separate_from_authority_timing_and_form",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.refusing_account_access_ties_the_separate_legal_information_to_the_actual_roles_and_form"
+          ],
+          "caseIds": [
+            "675k-ZUGANGSVERWEIGERUNG"
+          ],
+          "premises": [
+            "Reichweite der konkreten gesetzlichen Verschwiegenheit bestimmt, welcher Grund nicht angegeben werden darf. Mitteilung über die Zugangsverweigerung und übrige mitzuteilende Gründe bleiben geschuldet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675c",
+          "xmlDocumentId": "BJNR001950896BJNE265801123",
+          "sha256": "2ecc41bc064842346eb64cb83f9d34dcbc2574ba573337ef4c88cbfb61e44252",
+          "pinpoint": "Abs. 3 zur ZAG-Begriffsanbindung",
+          "usedBy": [
+            "bgb.675k.1.1.agreed-amount-limits-on-use-of-the-payment-instrument",
+            "bgb.675k.3.1.notify-user-reasons-for-access-refusal-using-agreed-form"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 1 Satz 3 und 4, vereinbarte konkrete Nutzung zur Autorisierung",
+          "usedBy": [
+            "bgb.675k.1.1.agreed-amount-limits-on-use-of-the-payment-instrument"
+          ]
+        },
+        {
+          "paragraph": "675l",
+          "xmlDocumentId": "BJNR001950896BJNE266701123",
+          "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+          "pinpoint": "Abs. 1 zu dem separat geprüften Verhältnis von Meldepflicht und Sperrereignis",
+          "usedBy": [
+            "bgb.675k.2.1.agreed-authority-to-block",
+            "bgb.675k.2.2.notify-payer-before-if-possible-or-promptly-after-block"
+          ]
+        },
+        {
+          "paragraph": "675m",
+          "xmlDocumentId": "BJNR001950896BJNE266801123",
+          "sha256": "a535fb9fb03cc3ade9d874fcd82651bb7b3e949f615b660cf0821d5e90f168ba",
+          "pinpoint": "Abs. 1 Satz 1 Nr. 3 und 5 zu eigenständigen Sperr- und Verhinderungsverpflichtungen",
+          "usedBy": [
+            "bgb.675k.2.5.unblock-or-replace-after-reasons-cease",
+            "bgb.675k.2.6.promptly-notify-user-of-unblocking"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 20, 33 und 34 zu Zahlungsinstrument und Zahlungsauslöse- beziehungsweise Kontoinformationsdienst",
+          "usedBy": [
+            "bgb.675k.1.1.agreed-amount-limits-on-use-of-the-payment-instrument",
+            "bgb.675k.2.1.agreed-authority-to-block",
+            "bgb.675k.3.1.notify-user-reasons-for-access-refusal-using-agreed-form"
+          ]
+        },
+        {
+          "paragraph": "52",
+          "xmlDocumentId": "BJNR244610017BJNE005300000",
+          "sha256": "4b0d75aebf60b67eb4a830c60e66d8e48a8ecd2fb4e1a822d08848798494e920",
+          "pinpoint": "Abs. 1 für gesonderte Rechtmäßigkeit der Verweigerung, Abs. 2 und 3 als eigenständige, hier offene Aufgaben",
+          "usedBy": [
+            "bgb.675k.3.1.notify-user-reasons-for-access-refusal-using-agreed-form",
+            "bgb.675k.3.2.notify-before-if-possible-or-promptly-after-access-refusal"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gwg-gii-xml-20260831-215514",
+      "statute": "GwG",
+      "path": "sources/originals/gwg-gii-xml-20260831-215514/gwg.zip",
+      "url": "https://www.gesetze-im-internet.de/gwg_2017/xml.zip",
+      "sha256": "a88fbcc78ef9cb6e831a4c7495c5a5c774a533f2dfcdf93385b0882fc733cb88",
+      "retrievedAt": "2026-12-10T10:27:55.580870403Z",
+      "retrievalEvidence": "Originales ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung, HTTP 200.",
+      "xmlMember": "BJNR182210017.xml",
+      "xmlSha256": "e6c3dda080da5cbf6a3b3657feb8184380c09542c154e3bad8828dc2230f3d2f",
+      "documentId": "BJNR182210017",
+      "providerBuildDate": "20260831215514",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 12 Abs. 4 G v. 29.6.2026 I Nr. 197",
+        "Änderung durch Art. 41 Nr. 1 G v. 2.12.2024 I Nr. 387 mWv 6.12.2024 ist nicht ausführbar, da § 50c nicht vorhanden ist",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten ist",
+        "Ersetzt G 7613-2 v. 13.8.2008 I 1690 (GwG 2008)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konkrete zeitliche Anwendungsbereich der hier betroffenen Melde- und Verschwiegenheitspflichten ist gesondert festzustellen.",
+      "promulgationEvidence": "Der Anbieter nennt das Ausfertigungsdatum 23. Juni 2017, BGBl I 2017, 1822, und die letzte Änderung laut Standzeile. Einzelverkündung und historische Fassungsfolge des § 47 sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "47",
+          "xmlDocumentId": "BJNR182210017BJNE004802128",
+          "sha256": "92dc953bb0e3e450c225cd7e26119fbbb7c6dcc5e5c08fa98ee176e3ba2c3e62",
+          "pinpoint": "Abs. 1 Nr. 1 und Abs. 2 zum Umfang der konkreten Informationssperre und zu Ausnahmen",
+          "usedBy": [
+            "bgb.675k.2.4.withhold-reasons-if-disclosure-breaks-law",
+            "bgb.675k.3.3.withhold-reasons-to-comply-with-legal-obligation"
+          ]
+        },
+        {
+          "paragraph": "43",
+          "xmlDocumentId": "BJNR182210017BJNE004404128",
+          "sha256": "05419413b46a71a952297e28298785c5c09d38617856ab60c614c6bfa2b7671d",
+          "pinpoint": "Abs. 1 zu der in § 47 Abs. 1 Nr. 1 ausdrücklich bezeichneten Meldung",
+          "usedBy": [
+            "bgb.675k.2.4.withhold-reasons-if-disclosure-breaks-law",
+            "bgb.675k.3.3.withhold-reasons-to-comply-with-legal-obligation"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Gesetzesbegründung erläutert die Anpassung der verwendeten Begriffe und die Anschlussregel des ZAG. Die aktuelle Vorschrift wird eigenständig wortlautgebunden geprüft.",
+      "locations": [
+        {
+          "pages": "Druck-S. 156",
+          "context": "Hinweis auf Art. 68 Abs. 5 der Zweiten Zahlungsdiensterichtlinie und die Verbindung von tatsächlicher Zugangsverweigerung, § 52 ZAG und der Mitteilung an den Zahlungsdienstnutzer.",
+          "usedBy": [
+            "bgb.675k.3.1.notify-user-reasons-for-access-refusal-using-agreed-form",
+            "bgb.675k.3.2.notify-before-if-possible-or-promptly-after-access-refusal",
+            "bgb.675k.3.3.withhold-reasons-to-comply-with-legal-obligation"
+          ]
+        }
+      ]
+    }
+  ]
+}

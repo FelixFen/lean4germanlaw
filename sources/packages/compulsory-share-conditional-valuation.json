@@ -1,0 +1,246 @@
+{
+  "schemaVersion": 1,
+  "id": "compulsory-share-conditional-valuation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CompulsoryShareConditionalValuation",
+  "sections": [
+    {
+      "paragraph": "2313",
+      "xmlDocumentId": "BJNR001950896BJNE225902377",
+      "sha256": "97ebd63f94d0bb9f69e642621de732bcfabb515bd98b3050cbf920421eb16a93",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2313.1.1.suspensively-conditioned-right-or-debt-is-omitted-initially",
+          "excerpt": "Bei der Feststellung des Wertes des Nachlasses bleiben Rechte und Verbindlichkeiten, die von einer aufschiebenden Bedingung abhängig sind, außer Ansatz.",
+          "status": "modeled",
+          "premises": [
+            "Rechte und Verbindlichkeiten sind mit ihrem genauen Rechtsgrund für den Erbfall als aufschiebend bedingt eingeordnet. Ein entgegenstehender zeitlich früherer Bedingungseintritt wird kenntlich gemacht."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.bound",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.initial",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.forAssessment",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.conflictsWithInitial",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.positive_and_negative_amounts_change_only_on_an_exactly_linked_later_event",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.legal_changes_use_the_right_directions_and_a_proved_initial_inventory",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_same_book_entry_in_another_currency_cannot_receive_an_unconverted_change",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_prior_negative_finding_does_not_conflict_with_an_initially_conditional_right"
+          ],
+          "caseIds": [
+            "CPCV-SUSPENSIVE-RIGHT-LATER-OCCURS",
+            "CPCV-CONDITION-ALREADY-OCCURRED-BEFORE-DEATH"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2313.1.2.resolutively-conditioned-right-or-debt-is-included-initially",
+          "excerpt": "Rechte und Verbindlichkeiten, die von einer auflösenden Bedingung abhängig sind, kommen als unbedingte in Ansatz.",
+          "status": "modeled",
+          "premises": [
+            "Die Belastung oder das Recht ist für den Erbfall als auflösend bedingt festgestellt. Die dazugehörige bewertete Position wird entsprechend ihrem Vorzeichen in die anfängliche Rechnung eingestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.bound",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.initial",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.forAssessment",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Direction.signed",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.positive_and_negative_amounts_change_only_on_an_exactly_linked_later_event",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.legal_changes_use_the_right_directions_and_a_proved_initial_inventory",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_same_book_entry_in_another_currency_cannot_receive_an_unconverted_change",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.an_unresolved_estimate_does_not_block_initial_legal_inclusion_of_a_resolutive_right"
+          ],
+          "caseIds": [
+            "CPCV-RESOLUTIVE-LIABILITY-LATER-DROPS",
+            "CPCV-RESOLUTIVE-LIABILITY-WITH-OPEN-VALUE",
+            "CPCV-SUSPENSIVE-RIGHT-LATER-OCCURS"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "id": "bgb.2313.1.3.adjustment-when-the-legal-condition-occurs",
+          "excerpt": "Tritt die Bedingung ein, so hat die der veränderten Rechtslage entsprechende Ausgleichung zu erfolgen.",
+          "status": "modeled",
+          "premises": [
+            "Derselben konkreten bedingten Position ist ein späterer rechtlich wirksamer Eintritt zugeordnet. Die Auswirkung auf den Pflichtteil wird bei hierzu vollständig geklärter ursprünglicher Wertposition und Quote tatsächlich exakt berechnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.bound",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.current",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.delta",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.entryOf",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.effectOnCompulsoryValue",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.positive_and_negative_amounts_change_only_on_an_exactly_linked_later_event",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.only_a_correctly_assessed_estate_position_changes_the_exact_compulsory_share_value",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.legal_changes_use_the_right_directions_and_a_proved_initial_inventory",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_same_book_entry_in_another_currency_cannot_receive_an_unconverted_change",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_prior_negative_finding_does_not_conflict_with_an_initially_conditional_right"
+          ],
+          "caseIds": [
+            "CPCV-SUSPENSIVE-RIGHT-LATER-OCCURS",
+            "CPCV-RESOLUTIVE-LIABILITY-LATER-DROPS",
+            "CPCV-CONDITION-ALREADY-OCCURRED-BEFORE-DEATH"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2313.2.1.uncertain-insecure-and-doubtful-positions-treated-as-suspensive",
+          "excerpt": "Für ungewisse oder unsichere Rechte sowie für zweifelhafte Verbindlichkeiten gilt das Gleiche wie für Rechte und Verbindlichkeiten, die von einer aufschiebenden Bedingung abhängig sind.",
+          "status": "modeled",
+          "premises": [
+            "Ungewisses Recht, unsicheres Recht und zweifelhafte Verbindlichkeit werden unterschieden und getrennt typisiert. Erst die rechtlich zugeordnete spätere Klärung kann den Ansatz ändern."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Kind.omits",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Kind.doubtful",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.bound",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.initial",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.forAssessment",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.current",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Change.delta",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.positive_and_negative_amounts_change_only_on_an_exactly_linked_later_event",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_administration_step_attaches_to_the_specific_insecure_or_uncertain_right"
+          ],
+          "caseIds": [
+            "CPCV-UNCERTAIN-RIGHT-PENDING-ESTABLISHMENT",
+            "CPCV-INSECURE-RIGHT-OWED-TO-PURSUE",
+            "CPCV-DOUBTFUL-DEBT-BECOMES-ESTABLISHED"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2313.2.2.heir-must-establish-uncertain-right-within-proper-administration",
+          "excerpt": "Der Erbe ist dem Pflichtteilsberechtigten gegenüber verpflichtet, für die Feststellung eines ungewissen und für die Verfolgung eines unsicheren Rechts zu sorgen, soweit es einer ordnungsmäßigen Verwaltung entspricht.",
+          "status": "modeled",
+          "premises": [
+            "Ungewisses Recht und die im konkret geprüften Umfang ordnungsmäßige Feststellungsmaßnahme sind zugeordnet. Erbe und Pflichtteilsberechtigter sind konkret festgestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.AdministrationReview.bound",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.uncertain_and_insecure_rights_have_distinct_duties_within_proper_administration",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_administration_step_attaches_to_the_specific_insecure_or_uncertain_right"
+          ],
+          "caseIds": [
+            "CPCV-UNCERTAIN-RIGHT-PENDING-ESTABLISHMENT",
+            "CPCV-INSECURE-RIGHT-NOT-PROPER-TO-PURSUE"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2313.2.2.heir-must-pursue-insecure-right-within-proper-administration",
+          "excerpt": "Der Erbe ist dem Pflichtteilsberechtigten gegenüber verpflichtet, für die Feststellung eines ungewissen und für die Verfolgung eines unsicheren Rechts zu sorgen, soweit es einer ordnungsmäßigen Verwaltung entspricht.",
+          "status": "modeled",
+          "premises": [
+            "Unsicheres Recht und die im konkret geprüften Umfang ordnungsmäßige Verfolgungsmaßnahme sind zugeordnet. Erbe und Pflichtteilsberechtigter sind konkret festgestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.AdministrationReview.bound",
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Position.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareConditionalValuation.Examples.uncertain_and_insecure_rights_have_distinct_duties_within_proper_administration",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_administration_step_attaches_to_the_specific_insecure_or_uncertain_right"
+          ],
+          "caseIds": [
+            "CPCV-INSECURE-RIGHT-OWED-TO-PURSUE",
+            "CPCV-INSECURE-RIGHT-NOT-PROPER-TO-PURSUE",
+            "CPCV-UNCERTAIN-RIGHT-PENDING-ESTABLISHMENT"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die Bewertung betrifft konkret bezeichnete Rechte und Verbindlichkeiten, deren rechtliche Einordnung, Bedingungseintritt oder Klärung zeitlich und sachlich begutachtet ist. Anfangsansatz und spätere Ausgleichungsgrundlage werden getrennt ausgewertet.",
+    "Die Auswirkung auf den Pflichtteilsbetrag wird nur bei eindeutig demselben berücksichtigten Inventarposten sowie belegter Quoten- und Bewertungsgrundlage berechnet. Erfüllung der Verwaltungspflichten und weitere Rechtsfolgen bleiben eigenständige Fragen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "158",
+          "xmlDocumentId": "BJNR001950896BJNE015002377",
+          "sha256": "89a91261e22f7bb6559db21164ed3c45faf128ec09bee50240f22e5ed4aad874",
+          "pinpoint": "Aufschiebende und auflösende Bedingung",
+          "usedBy": [
+            "bgb.2313.1.1.suspensively-conditioned-right-or-debt-is-omitted-initially",
+            "bgb.2313.1.2.resolutively-conditioned-right-or-debt-is-included-initially",
+            "bgb.2313.1.3.adjustment-when-the-legal-condition-occurs"
+          ]
+        },
+        {
+          "paragraph": "2303",
+          "xmlDocumentId": "BJNR001950896BJNE224902377",
+          "sha256": "5a0d54689e62c974487e994776bde8d7e6d0c06b35c758cf5ebf70972fc41a5a",
+          "pinpoint": "Anwendbare Pflichtteilsquote und Anspruchsposition",
+          "usedBy": [
+            "bgb.2313.1.3.adjustment-when-the-legal-condition-occurs",
+            "bgb.2313.2.2.heir-must-establish-uncertain-right-within-proper-administration",
+            "bgb.2313.2.2.heir-must-pursue-insecure-right-within-proper-administration"
+          ]
+        },
+        {
+          "paragraph": "2311",
+          "xmlDocumentId": "BJNR001950896BJNE225702377",
+          "sha256": "1a341b2061fb24cc985767450bb05b860ff9ceebda8be036a492bd3d195b9090",
+          "pinpoint": "Konkreter Nachlasswert für den Pflichtteil",
+          "usedBy": [
+            "bgb.2313.1.1.suspensively-conditioned-right-or-debt-is-omitted-initially",
+            "bgb.2313.1.2.resolutively-conditioned-right-or-debt-is-included-initially",
+            "bgb.2313.1.3.adjustment-when-the-legal-condition-occurs",
+            "bgb.2313.2.1.uncertain-insecure-and-doubtful-positions-treated-as-suspensive"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentConditionalEstateValuation"
+  ]
+}

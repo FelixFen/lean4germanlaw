@@ -1,0 +1,417 @@
+{
+  "schemaVersion": 1,
+  "id": "bearer-debt-instruments",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.BearerDebtInstrumentCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.BearerDebtInstruments",
+    "GermanLegalLean.Statutes.BGB.BearerDebtPerformance",
+    "GermanLegalLean.Verification.IndependentBearerPaper"
+  ],
+  "limits": [
+    "Das Paket behandelt die papiergebundene Inhaberschuldverschreibung und die ihr zugeordneten Rollen. Andere Wertpapierformen, Berechtigungsketten und eine genaue Kalenderberechnung werden gesondert beurteilt.",
+    "§ 793 unterscheidet rechtliche Verfügungsmacht, Inhaberbesitz, fälligen Anspruch, tatsächliche Leistung und den aus Belegen errechneten Erlöschensumfang. Andere Leistungshindernisse bleiben ausdrücklich offen, wenn kein Nachweis vorliegt.",
+    "§ 794 unterscheidet eine authentisch wirksam ausgestellte Urkunde, tatsächliche Ausgabe und den Ausgabewillen. Der spätere Tod oder die spätere Geschäftsunfähigkeit allein sperren die Ausgabe nicht.",
+    "§ 795 ist im gepinnten BGB weggefallen und im Inventar entsprechend markiert.",
+    "§ 797 erfasst die Einlösung gegen Aushändigung und das Eigentum des Ausstellers am übergebenen Original. Die weitere Rechtslage bei anderweitiger Besitzüberlassung wird gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "793",
+      "xmlDocumentId": "BJNR001950896BJNE082102377",
+      "sha256": "b323f1d06805b4253448a307cf23927ca9d2c24f603c83752a55543d12c6f07b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.793.1.1.bearer-entitled-to-dispose-may-claim-the-promised-performance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Inhaber von ihm die Leistung nach Maßgabe des Versprechens verlangen, es sei denn, dass er zur Verfügung über die Urkunde nicht berechtigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtInstruments.Instrument.issued",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Instrument.due",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Holding.actual",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Holding.mayClaim",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Circulation.binds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.lawful_possession_alone_does_not_supply_disposal_power_or_a_due_claim",
+            "GermanLegalLean.Verification.IndependentBearerPaper.the_current_holder_can_demand_only_the_promised_due_performance_when_entitled_to_dispose",
+            "GermanLegalLean.Verification.IndependentBearerPaper.paying_the_verified_bearer_is_different_from_the_bearers_legal_claim_or_the_proved_amount"
+          ],
+          "caseIds": [
+            "bearer-debt-eligible-bearer",
+            "bearer-debt-ineligible-bearer",
+            "bearer-debt-power-unsettled",
+            "bearer-debt-promise-not-due"
+          ],
+          "premises": [
+            "Tatsächlicher Besitz des Originals, rechtliche Verfügungsmacht, konkrete Übernahme des Leistungsversprechens und Fälligkeit sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.793.1.2.issuer-is-discharged-even-by-performance-to-an-unauthorized-bearer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Aussteller wird jedoch auch durch die Leistung an einen nicht zur Verfügung berechtigten Inhaber befreit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redemption.actual",
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redemption.dischargedAmount",
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redemption.despiteLackOfDisposal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.payment_to_the_actual_bearer_reduces_only_the_outstanding_debt_even_without_disposal_power",
+            "GermanLegalLean.Verification.IndependentBearerPaper.paying_the_verified_bearer_is_different_from_the_bearers_legal_claim_or_the_proved_amount"
+          ],
+          "caseIds": [
+            "bearer-debt-paid-nonowner",
+            "bearer-debt-paid-nonholder",
+            "bearer-debt-fractional-payment",
+            "bearer-debt-other-barrier-open"
+          ],
+          "premises": [
+            "Tatsächliche Leistung an den wirklichen Inhaber ist von seiner materiellen Berechtigung getrennt. Der Umfang ist bei bezifferten Belegen durch die offene Schuld und die bewirkte Leistung begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.793.2.1.document-may-require-a-special-form-of-signature",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gültigkeit der Unterzeichnung kann durch eine in die Urkunde aufgenommene Bestimmung von der Beobachtung einer besonderen Form abhängig gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtInstruments.RequiredSignature.applicable",
+            "GermanLegalLean.BGB.BearerDebtInstruments.SignatureRegime.specialRequirement",
+            "GermanLegalLean.BGB.BearerDebtInstruments.SignatureRegime.valid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.a_mechanical_name_signature_suffices_under_the_general_rule_and_the_agreed_additional_form_matters",
+            "GermanLegalLean.Verification.IndependentBearerPaper.printed_name_is_adequate_under_the_ordinary_rule_while_a_specific_clause_can_change_it",
+            "GermanLegalLean.Verification.IndependentBearerPaper.a_foreign_or_failed_scope_review_of_a_special_clause_does_not_refute_the_current_paper",
+            "GermanLegalLean.Verification.IndependentBearerPaper.failure_to_exclude_a_special_signature_requirement_leaves_the_actual_issuance_open"
+          ],
+          "caseIds": [
+            "bearer-debt-signature-condition-unmet",
+            "bearer-debt-signature-condition-met",
+            "bearer-debt-special-form-of-another-document",
+            "bearer-debt-eligible-bearer"
+          ],
+          "premises": [
+            "Wirksame Formklausel und ihre Einhaltung betreffen genau die unterzeichnete Schuldverschreibung. Angaben zu einer anderen Urkunde begründen keinen negativen Formbefund."
+          ]
+        },
+        {
+          "id": "bgb.793.2.2.mechanically-reproduced-name-signature-suffices",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zur Unterzeichnung genügt eine im Wege der mechanischen Vervielfältigung hergestellte Namensunterschrift.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtInstruments.Signature.ordinary",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Instrument.printedFormSuffices"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.a_mechanical_name_signature_suffices_under_the_general_rule_and_the_agreed_additional_form_matters",
+            "GermanLegalLean.Verification.IndependentBearerPaper.printed_name_is_adequate_under_the_ordinary_rule_while_a_specific_clause_can_change_it",
+            "GermanLegalLean.Verification.IndependentBearerPaper.failure_to_exclude_a_special_signature_requirement_leaves_the_actual_issuance_open"
+          ],
+          "caseIds": [
+            "bearer-debt-eligible-bearer",
+            "bearer-debt-signature-condition-unmet",
+            "bearer-debt-signature-condition-met"
+          ],
+          "premises": [
+            "Reproduzierter Namenszug und Zurechnung zum Aussteller sind festgestellt. Eine wirksam auferlegte Sonderform bleibt gesondert zu beurteilen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "794",
+      "xmlDocumentId": "BJNR001950896BJNE082202377",
+      "sha256": "6602a02a63fdeb05d4cd943e1026ca9ca12b7a3bd56557235ec766113c7f6574",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.794.1.1.issuer-bound-on-theft-loss-or-other-involuntary-circulation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn sie ihm gestohlen worden oder verloren gegangen oder wenn sie sonst ohne seinen Willen in den Verkehr gelangt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtInstruments.Circulation.actual",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Circulation.involuntary",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Circulation.binds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.theft_and_loss_require_actual_circulation_and_different_documents_neither_prove_nor_disprove_it",
+            "GermanLegalLean.Verification.IndependentBearerPaper.involuntary_circulation_is_bound_to_the_actual_issued_document_and_its_cause",
+            "GermanLegalLean.Verification.IndependentBearerPaper.an_unrelated_voluntary_issue_remains_open_as_to_this_paper"
+          ],
+          "caseIds": [
+            "bearer-debt-issued-after-theft",
+            "bearer-debt-issued-after-loss",
+            "bearer-debt-issued-against-will",
+            "bearer-debt-theft-without-circulation"
+          ],
+          "premises": [
+            "Diebstahl, Verlust und anderer unfreiwilliger Vorgang sind voneinander unterscheidbar und werden mit tatsächlicher Inverkehrgabe gerade dieser Urkunde verbunden."
+          ]
+        },
+        {
+          "id": "bgb.794.2.1.later-death-or-incapacity-before-issue-does-not-prevent-validity",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Urkunde ausgegeben wird, nachdem der Aussteller gestorben oder geschäftsunfähig geworden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtInstruments.IssuerEvent.noExclusionFromLaterEvent",
+            "GermanLegalLean.BGB.BearerDebtInstruments.Circulation.actual"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.a_new_personal_condition_between_valid_issuance_and_release_is_not_an_independent_bar",
+            "GermanLegalLean.Verification.IndependentBearerPaper.the_separate_death_result_holds_even_when_the_legal_route_is_open"
+          ],
+          "caseIds": [
+            "bearer-debt-event-after-issuance",
+            "bearer-debt-personal-event-with-open-will",
+            "bearer-debt-event-before-issuance"
+          ],
+          "premises": [
+            "Rechtlich wirksame Ausstellung, späteres persönliches Ereignis des Ausstellers und tatsächliche Ausgabe sind gesondert festgestellt. Offenheit zur Art der Begebung blockiert den begrenzten Befund über das spätere persönliche Ereignis nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "796",
+      "xmlDocumentId": "BJNR001950896BJNE082402377",
+      "sha256": "0f5da81a5943e33fd909c20ef937c471570038446e4c2dc655bcf4023606e037",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.796.1.only-defences-of-issue-content-or-immediately-against-holder",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nur solche Einwendungen entgegensetzen, welche die Gültigkeit der Ausstellung betreffen oder sich aus der Urkunde ergeben oder dem Aussteller unmittelbar gegen den Inhaber zustehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtPerformance.Objection.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.the_three_defence_bases_have_distinct_scope_and_no_release_intent_is_insufficient_in_section_794",
+            "GermanLegalLean.Verification.IndependentBearerPaper.objections_about_the_specific_paper_and_current_holder_can_be_examined_even_before_validity_is_decided",
+            "GermanLegalLean.Verification.IndependentBearerPaper.the_absent_will_defence_is_excluded_by_proved_voluntary_or_proved_involuntary_issuance"
+          ],
+          "caseIds": [
+            "bearer-debt-defect-of-issuance",
+            "bearer-debt-instrument-text-defence",
+            "bearer-debt-immediate-holder-defence",
+            "bearer-debt-outside-defence",
+            "bearer-debt-no-intent-to-release"
+          ],
+          "premises": [
+            "Drei sachliche Einwendungskategorien werden für genau diese Urkunde und diesen Inhaber geprüft. Ein allein fehlender Ausgabewille stützt bei einer belegten Begebung keinen Einwand gegen die Schuldverschreibung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "797",
+      "xmlDocumentId": "BJNR001950896BJNE082502377",
+      "sha256": "0ab6f5badaa6e2dd30cf11f503286a11958d29a861b989fd1cbe53796f627f45",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.797.1.performance-duty-only-against-surrender-of-bearer-instrument",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Aussteller ist nur gegen Aushändigung der Schuldverschreibung zur Leistung verpflichtet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redelivery.base",
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redelivery.claimAgainstSurrender"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.tender_preserves_the_counterperformance_distinction_and_ownership_requires_actual_surrender",
+            "GermanLegalLean.Verification.IndependentBearerPaper.only_actual_receipt_of_the_document_gives_issuer_title_and_a_concurrent_offer_can_support_performance"
+          ],
+          "caseIds": [
+            "bearer-debt-proper-tender",
+            "bearer-debt-old-tender-with-open-continuation",
+            "bearer-debt-actual-return-from-nonowner"
+          ],
+          "premises": [
+            "Tatsächliche Aushändigung oder rechtlich hinreichendes Zug-um-Zug-Angebot für die konkrete Leistungsfrage werden getrennt von der materiellen Berechtigung geprüft."
+          ]
+        },
+        {
+          "id": "bgb.797.2.surrender-transfers-document-ownership-even-from-unauthorized-bearer",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Mit der Aushändigung erwirbt er das Eigentum an der Urkunde, auch wenn der Inhaber zur Verfügung über sie nicht berechtigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redelivery.issuerAcquiresOwnership",
+            "GermanLegalLean.BGB.BearerDebtPerformance.Redelivery.acquiresDespiteLackOfDisposal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerDebtInstrumentCases.tender_preserves_the_counterperformance_distinction_and_ownership_requires_actual_surrender",
+            "GermanLegalLean.Verification.IndependentBearerPaper.only_actual_receipt_of_the_document_gives_issuer_title_and_a_concurrent_offer_can_support_performance"
+          ],
+          "caseIds": [
+            "bearer-debt-proper-tender",
+            "bearer-debt-actual-return-from-nonowner"
+          ],
+          "premises": [
+            "Die Originalurkunde muss dem Aussteller bei Einlösung tatsächlich ausgehändigt werden. Ein bloßes Angebot vermittelt in diesem Vorgang kein Eigentum."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierte Fassung der Anschlussstellen zu Geschäftsfähigkeit, Form, Erfüllung und Besitz. Die Anwendbarkeit älterer Fassungen in anderen Fällen ist noch nicht ermittelt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "104",
+          "xmlDocumentId": "BJNR001950896BJNE009503377",
+          "sha256": "9e22cbee5ffbe3a1925e20e02502cf131fe9caa9e0a2c8ada94d3ba153c2eb00",
+          "pinpoint": "Eintritt der Geschäftsunfähigkeit und rechtlich maßgeblicher Zeitpunkt der Ausstellung.",
+          "usedBy": [
+            "bgb.793.1.1.bearer-entitled-to-dispose-may-claim-the-promised-performance",
+            "bgb.794.2.1.later-death-or-incapacity-before-issue-does-not-prevent-validity"
+          ]
+        },
+        {
+          "paragraph": "105",
+          "xmlDocumentId": "BJNR001950896BJNE009602377",
+          "sha256": "a65e45a59d93cfc1686f24f3b8046afec86c705de5b66c45f3492004a4ab2e6c",
+          "pinpoint": "Rechtliche Wirksamkeit der konkreten Ausstellung bei den nach § 105 beachtlichen Voraussetzungen.",
+          "usedBy": [
+            "bgb.793.1.1.bearer-entitled-to-dispose-may-claim-the-promised-performance",
+            "bgb.794.2.1.later-death-or-incapacity-before-issue-does-not-prevent-validity"
+          ]
+        },
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Einordnung gesetzlicher Schrift- und andere geeignete Beurkundungsanforderungen. § 793 Abs. 2 hat eine besondere Regel zur Unterzeichnung.",
+          "usedBy": [
+            "bgb.793.2.1.document-may-require-a-special-form-of-signature",
+            "bgb.793.2.2.mechanically-reproduced-name-signature-suffices"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Gesonderte rechtliche Bedeutung des späteren Todes oder Eintritts der Geschäftsunfähigkeit bei einer abgegebenen Erklärung.",
+          "usedBy": [
+            "bgb.794.2.1.later-death-or-incapacity-before-issue-does-not-prevent-validity"
+          ]
+        },
+        {
+          "paragraph": "274",
+          "xmlDocumentId": "BJNR001950896BJNE026702377",
+          "sha256": "ca9708423886b2d0da839a6a7d7538b7450fa804fecc3d62290cb473a710b0b9",
+          "pinpoint": "Ordnungsgemäße Zug-um-Zug-Lage wird mit dem Einlösungsfall und fortbestehender Aushändigung verknüpft.",
+          "usedBy": [
+            "bgb.797.1.performance-duty-only-against-surrender-of-bearer-instrument"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Tatsächliche Erfüllung des bezeichneten Leistungsversprechens wird mit den besonderen Inhaberwirkungen verknüpft.",
+          "usedBy": [
+            "bgb.793.1.2.issuer-is-discharged-even-by-performance-to-an-unauthorized-bearer"
+          ]
+        },
+        {
+          "paragraph": "854",
+          "xmlDocumentId": "BJNR001950896BJNE088302377",
+          "sha256": "a395eb4190595aa98a7b758560e99e1788b0dbc1cbbf397117a612d4c5a48aef",
+          "pinpoint": "Tatsächlicher Inhaberbesitz ist von rechtlicher Verfügungsberechtigung zu unterscheiden.",
+          "usedBy": [
+            "bgb.793.1.1.bearer-entitled-to-dispose-may-claim-the-promised-performance",
+            "bgb.793.1.2.issuer-is-discharged-even-by-performance-to-an-unauthorized-bearer",
+            "bgb.797.2.surrender-transfers-document-ownership-even-from-unauthorized-bearer"
+          ]
+        },
+        {
+          "paragraph": "929",
+          "xmlDocumentId": "BJNR001950896BJNE095902377",
+          "sha256": "c4abe19dafadf379e35d0b787d90604c887cfe119f15e2b8155fe86d3088d71d",
+          "pinpoint": "Die besondere Eigentumswirkung nach § 797 Satz 2 wird von gewöhnlicher Übereignung und einem bloßen Angebot getrennt.",
+          "usedBy": [
+            "bgb.797.2.surrender-transfers-document-ownership-even-from-unauthorized-bearer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Gepinnter Wortlaut des § 480 FamFG als möglicher Anschluss für die konkret geprüfte Zahlungssperre. Historische Anwendbarkeit noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "480",
+          "xmlDocumentId": "BJNR258700008BJNE048600000",
+          "sha256": "1886ade41d4b76c524fbb4792127f22996e62aa2eba2a0c22913b8398adb5ce4",
+          "pinpoint": "Rechtlich einschlägige Zahlungssperre ist ein gesonderter, für das konkrete Papier und die konkret bewirkte Leistung zu prüfender Gerichtsakt.",
+          "usedBy": [
+            "bgb.793.1.2.issuer-is-discharged-even-by-performance-to-an-unauthorized-bearer"
+          ]
+        }
+      ]
+    }
+  ]
+}

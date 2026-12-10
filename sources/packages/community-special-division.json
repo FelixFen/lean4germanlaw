@@ -1,0 +1,463 @@
+{
+  "schemaVersion": 1,
+  "id": "community-special-division",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CommunitySpecialDivisionCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.CommunitySpecialDivision",
+    "GermanLegalLean.Verification.IndependentCommunitySpecialDivision"
+  ],
+  "sections": [
+    {
+      "paragraph": "1478",
+      "xmlDocumentId": "BJNR001950896BJNE144402377",
+      "sha256": "fd4da9fbb530756657e411308a9997cf5e359d0b27add23cea3ca7a55b1dc4d1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1478.1.1.divorced-spouses-receive-contributions-on-demand",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Ehe geschieden, bevor die Auseinandersetzung beendet ist, so ist auf Verlangen eines Ehegatten jedem von ihnen der Wert dessen zurückzuerstatten, was er in die Gütergemeinschaft eingebracht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.SpouseDemand.bound",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.SpouseDemand.temporalFits",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.DivorceRestitution.applies",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.DivorceRestitution.rule",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.bound",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.counts",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.totalOf",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.total",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.measured",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.refundNumerator",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.contribution_request_of_one_spouse_after_divorce_triggers_both_while_partition_is_pending",
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.proportional_refund_consumes_at_most_the_available_pool_and_exactly_tracks_contributions",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.legal_divorce_before_partition_and_a_single_spouses_request_support_the_two_entitlements"
+          ],
+          "caseIds": [
+            "TBS-NUR-EINER-VERLANGT-ERSTATTUNG-FUER-BEIDE",
+            "TBS-VOLLSTAENDIGE-DECKUNG-BEIDER-BEITRAEGE",
+            "TBS-OHNE-VERLANGEN",
+            "TBS-SCHEIDUNG-ERST-NACH-BEWERTUNG",
+            "TBS-AUSEINANDERSETZUNG-BEREITS-BEENDET",
+            "TBS-SCHEIDUNG-UND-GUETERSTAND-WIDERSPRECHEN-SICH"
+          ],
+          "premises": [
+            "Rechtskräftige Scheidung derselben Ehe und noch nicht abgeschlossene Auseinandersetzung sind belegt. Ein Verlangen eines Ehegatten trägt die Ansprüche beider. Bei unklarer Reihenfolge oder fortwirkendem früheren Verlangen braucht es die ausdrückliche rechtliche Verfahrenszuordnung.",
+            "Der tatsächlich oder kraft Absatz 2 eingebrachte Beitrag wird für beide Ehegatten genau einmal je Gegenstand und zur rechtlich zugeordneten Einbringungszeit erfasst."
+          ]
+        },
+        {
+          "id": "bgb.1478.1.1.shortfall-proportional-to-contributions",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "reicht hierzu der Wert des Gesamtguts nicht aus, so ist der Fehlbetrag von den Ehegatten nach dem Verhältnis des Wertes des von ihnen Eingebrachten zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.measured",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.shortfall",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.denominator",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.lossNumerator",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.refundNumerator",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.unequal_contributions_share_a_shortfall_in_proportion_without_rounding",
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.proportional_refund_consumes_at_most_the_available_pool_and_exactly_tracks_contributions",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.the_shortfall_is_charged_in_the_ratio_of_known_contributions"
+          ],
+          "caseIds": [
+            "TBS-NUR-EINER-VERLANGT-ERSTATTUNG-FUER-BEIDE",
+            "TBS-VOLLSTAENDIGE-DECKUNG-BEIDER-BEITRAEGE",
+            "TBS-EINKUENFTE-EINORDNUNG-OFFEN",
+            "TBS-WERTERMITTLUNG-AM-FALSCHEN-TAG"
+          ],
+          "premises": [
+            "Der für die Erstattung rechtlich verfügbare Gesamtgutswert ist konkret und nach den vorrangigen sowie gesonderten Positionen bewertet. Normative Voraussetzung und betragsmäßige Deckung sind getrennt.",
+            "Jeder Anteil am Fehlbetrag wird exakt als Verhältnis der konkret nachgewiesenen Einbringungswerte berechnet. Ein nicht belegter Wert wird in der rechtlichen Bewertung nicht durch Null ersetzt."
+          ]
+        },
+        {
+          "id": "bgb.1478.2.1.1.items-owned-when-community-began-count",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Gegenstände, die einem Ehegatten beim Eintritt der Gütergemeinschaft gehört haben,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.ContributionBasis.source",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.bound",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.counts",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.ownership_at_entry_and_each_privileged_route_are_separately_checked",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.relevant_contribution_is_valued_at_its_legal_entry_rather_than_acquisition_or_review"
+          ],
+          "caseIds": [
+            "TBS-BEI-EINTRITT-EIGENES-VERMOEGEN",
+            "TBS-NUR-EINER-VERLANGT-ERSTATTUNG-FUER-BEIDE"
+          ],
+          "premises": [
+            "Eigentum oder Rechtsträgerschaft des identifizierten Ehegatten und rechtlich maßgeblicher Eintritt derselben Gütergemeinschaft sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1478.2.1.2.privileged-acquisitions-count",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Gegenstände, die ein Ehegatte von Todes wegen oder mit Rücksicht auf ein künftiges Erbrecht, durch Schenkung oder als Ausstattung erworben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.ContributionBasis.source",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.bound",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.privilegedRoute",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.counts",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.ownership_at_entry_and_each_privileged_route_are_separately_checked",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.private_gift_after_dissolution_does_not_count_and_death_dependent_right_has_own_boundary"
+          ],
+          "caseIds": [
+            "TBS-NUR-EINER-VERLANGT-ERSTATTUNG-FUER-BEIDE",
+            "TBS-ERWERB-VON-TODES-WEGEN",
+            "TBS-ERWERB-WEGEN-KUENFTIGEM-ERBRECHT",
+            "TBS-AUSSTATTUNG-REGULAER",
+            "TBS-SCHENKUNG-ERST-NACH-ENDE-DER-GUETERGEMEINSCHAFT",
+            "TBS-SCHENKUNG-AN-DERSELBEN-ZEITMARKE-WIE-ENDE"
+          ],
+          "premises": [
+            "Die vier Erwerbsarten sind getrennte Eingaben. Erwerb desselben Gegenstands, Einbringung in die konkret noch bestehende Gütergemeinschaft und Einkünftebeurteilung werden getrennt geprüft. Beim selben Tick wie das Ende bleibt die Reihenfolge für gewöhnliche Beiträge offen."
+          ]
+        },
+        {
+          "id": "bgb.1478.2.1.2.acquisition-classified-as-income-excluded",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "es sei denn, dass der Erwerb den Umständen nach zu den Einkünften zu rechnen war",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.privilegedRoute",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.counts",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.excludedAsIncome",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.ownership_at_entry_and_each_privileged_route_are_separately_checked",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.private_gift_after_dissolution_does_not_count_and_death_dependent_right_has_own_boundary"
+          ],
+          "caseIds": [
+            "TBS-SCHENKUNG-IST-HIER-EINKUNFT",
+            "TBS-EINKUENFTE-EINORDNUNG-OFFEN"
+          ],
+          "premises": [
+            "Ob ein Erwerb im konkreten Fall zu den Einkünften zählt, bleibt eine nach Herkunft und Umfang bestimmte Beurteilungsprämisse. Ein unbekanntes Merkmal lässt die Berücksichtigung offen."
+          ]
+        },
+        {
+          "id": "bgb.1478.2.1.3.rights-expiring-at-or-conditioned-on-death-count",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die Rechte, die mit dem Tode eines Ehegatten erlöschen oder deren Erwerb durch den Tod eines Ehegatten bedingt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.ContributionBasis.source",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.bound",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.counts",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.death_dependency_and_valuation_by_legal_contribution_do_not_follow_date_of_acquisition",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.private_gift_after_dissolution_does_not_count_and_death_dependent_right_has_own_boundary"
+          ],
+          "caseIds": [
+            "TBS-RECHT-ERLISCHT-MIT-TOD",
+            "TBS-ERWERB-DURCH-TOD-BEDINGT"
+          ],
+          "premises": [
+            "Erlöschen und bedingter Erwerb sind unterschiedliche Eigenschaften des konkret zugeordneten Rechts. Das maßgebliche Todesereignis muss einen Ehegatten derselben Ehe betreffen. Bei diesen typisierten Rechten kann der qualifizierte Einbringungszeitpunkt bei der Beendigung liegen."
+          ]
+        },
+        {
+          "id": "bgb.1478.3.1.contribution-is-valued-when-brought-in",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Wert des Eingebrachten bestimmt sich nach der Zeit der Einbringung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.amount",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.valued",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.Contribution.rules",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.measured",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.RestitutionAccount.totalOf"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.death_dependency_and_valuation_by_legal_contribution_do_not_follow_date_of_acquisition",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.relevant_contribution_is_valued_at_its_legal_entry_rather_than_acquisition_or_review",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.the_shortfall_is_charged_in_the_ratio_of_known_contributions"
+          ],
+          "caseIds": [
+            "TBS-BEI-EINTRITT-EIGENES-VERMOEGEN",
+            "TBS-NUR-EINER-VERLANGT-ERSTATTUNG-FUER-BEIDE",
+            "TBS-WERTERMITTLUNG-AM-FALSCHEN-TAG"
+          ],
+          "premises": [
+            "Beim Ehegatten und Gegenstand werden rechtlicher Einbringungszeitpunkt, Datum der konkreten Wertermittlung und Betrag ausdrücklich verglichen. Ein früherer Erwerbswert trägt den Zweig nur bei maßgeblich derselben Zeitmarke."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1479",
+      "xmlDocumentId": "BJNR001950896BJNE144504308",
+      "sha256": "be91bcd5b02345a68de2620fcc468903371c02bc2683a56bf5ff9d66883a8dca",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Gütergemeinschaft auf Grund der §§ 1447, 1448 oder des § 1469 durch richterliche Entscheidung aufgehoben, so kann der Ehegatte, der die richterliche Entscheidung erwirkt hat, verlangen, dass die Auseinandersetzung so erfolgt, wie wenn der Anspruch auf Auseinandersetzung in dem Zeitpunkt rechtshängig geworden wäre, in dem der Antrag auf Aufhebung der Gütergemeinschaft gestellt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CommunitySpecialDivision.TerminationGround.source",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.SpouseDemand.bound",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.SpouseDemand.temporalFits",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.JudicialCutoff.endingMatches",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.JudicialCutoff.operativePetition",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.JudicialCutoff.applies",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.JudicialCutoff.fictionalPendency",
+            "GermanLegalLean.BGB.CommunitySpecialDivision.JudicialCutoff.rule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CommunitySpecialDivisionCases.the_successful_petition_creates_a_distinct_fictional_pendency_date_after_judicial_termination",
+            "GermanLegalLean.Verification.IndependentCommunitySpecialDivision.the_exact_successful_petition_controls_the_constructive_pendency"
+          ],
+          "caseIds": [
+            "TBS-FIKTION-DATUM-DES-ERFOLGREICHEN-AUFHEBUNGSANTRAGS",
+            "TBS-FIKTION-AUS-AUFHEBUNG-NACH-1447",
+            "TBS-FIKTION-AUS-AUFHEBUNG-NACH-1448",
+            "TBS-FIKTION-ANTRAG-AUS-ANDERER-AKTE",
+            "TBS-FIKTION-VERLANGEN-DES-ANDEREN-EHEGATTEN",
+            "TBS-FIKTION-EINZIGER-ANTRAG-ERST-NACH-ERLASS",
+            "TBS-FIKTION-RECHTSKRAFT-OFFEN",
+            "TBS-FIKTION-VERWEISUNG-BELEGT"
+          ],
+          "premises": [
+            "Für genau diese Gütergemeinschaft und die erfolgreiche Person sind tragender Aufhebungsgrund, Antrag, Gericht, Erlass, Rechtskraft und ein etwaiger Aktenübergang zugeordnet.",
+            "Die tatsächliche Beendigung richtet sich nach der Rechtskraft. Die gesetzliche Fiktion betrifft die Rechtshängigkeit des Auseinandersetzungsanspruchs und verlegt sie bei wirksamem Verlangen auf die Stellung genau des erfolgreichen Aufhebungsantrags."
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Erstattung beim noch ungeteilten Gesamtgut ist von einer späteren konkreten Vollstreckung oder einer bereits abgeschlossenen Auseinandersetzung zu unterscheiden.",
+    "Die in beiden Ehegatten individuell zugeordneten Einbringungswerte bestimmen eine mathematisch exakte Bruchrechnung in Cent. Konkrete Gutachterbewertung, verbleibende Quoten für spätere Schritte und tatsächliche Rundung sind eigenständige Fragen.",
+    "Beim fiktiven Stichtag wird der gerichtliche Aufhebungsausspruch als beurkundete und den tatsächlichen Verfahrensdaten zugeordnete Rechtsgrundlage vorausgesetzt. Die materiellen Aufhebungsgründe sind in den bezeichneten Familienpaketen gesondert prüfbar.",
+    "§ 1479 liefert ausschließlich den fingierten Rechtshängigkeitszeitpunkt in der konkreten Auseinandersetzung. Erforderliche Einzelbewertungen zum dann einschlägigen Stichtag werden gesondert ermittelt."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Einbringung, Rechtskraft, wirksames Verlangen und Abrechnungsfrage sind für diese Fassung zeitlich zugeordnet.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "1447",
+          "xmlDocumentId": "BJNR001950896BJNE141304308",
+          "sha256": "622ac315ac3b7ad0e87addf971ac50df804663dcfce37d5d21a8f03e36bb35f7",
+          "pinpoint": "Aufhebung bei früherer Alleinverwaltung auf Antrag des nicht verwaltenden Ehegatten.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1448",
+          "xmlDocumentId": "BJNR001950896BJNE141403308",
+          "sha256": "866ab7876b871c0db441abbab43fcc277908d236a42f2df94af5f0dfbabd54a4",
+          "pinpoint": "Aufhebung auf Verlangen des bisher allein verwaltenden Ehegatten.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1449",
+          "xmlDocumentId": "BJNR001950896BJNE141504140",
+          "sha256": "b856c4111ed41881ed8912863fed587ac8372993ab37b56cdbbdc10d2ad46a26",
+          "pinpoint": "Absatz 1. Wirksame Aufhebung und Rechtskraft.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1469",
+          "xmlDocumentId": "BJNR001950896BJNE143504308",
+          "sha256": "298ec8fe6c415184bc5b2764a76b514d8827291d950e3204497df6e7692f185d",
+          "pinpoint": "Aufhebung bei früherer gemeinschaftlicher Verwaltung.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1470",
+          "xmlDocumentId": "BJNR001950896BJNE143603140",
+          "sha256": "b856c4111ed41881ed8912863fed587ac8372993ab37b56cdbbdc10d2ad46a26",
+          "pinpoint": "Absatz 1. Wirksame Aufhebung und Rechtskraft.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1471",
+          "xmlDocumentId": "BJNR001950896BJNE143702377",
+          "sha256": "6f68e6231008881ce70e46a5d4e6f518c909b995e9ec7345632f2a48d5515294",
+          "pinpoint": "Absatz 1. Auseinandersetzung nach der Beendigung.",
+          "usedBy": [
+            "bgb.1478.1.1.divorced-spouses-receive-contributions-on-demand",
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1474",
+          "xmlDocumentId": "BJNR001950896BJNE144002377",
+          "sha256": "bd7f5333a4dc374818a4ca6a4eb298d375563304326feb63e26e084e9dc13aab",
+          "pinpoint": "Abweichende Vereinbarung in der konkreten Auseinandersetzung.",
+          "usedBy": [
+            "bgb.1478.1.1.divorced-spouses-receive-contributions-on-demand",
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "1564",
+          "xmlDocumentId": "BJNR001950896BJNE149203140",
+          "sha256": "82382f70ad4aec4bc21aa516fc40bc5ea7e5904005bf3bd113719a64c8acfc48",
+          "pinpoint": "Sätze 1 und 2. Gerichtliche Scheidung und maßgeblicher Eintritt der Rechtskraft.",
+          "usedBy": [
+            "bgb.1478.1.1.divorced-spouses-receive-contributions-on-demand"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Beurkundete Rechtskraft in der Ehesache oder im konkret zugeordneten Güterrechtsverfahren.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "113",
+          "xmlDocumentId": "BJNR258700008BJNE011703131",
+          "sha256": "2940b6487da1ff40089bff11c0e9fbf141e3ddff9fda3e55121a76c095fe37e9",
+          "pinpoint": "Absätze 1 und 5. Vorschriften und Bezeichnungen in Ehesachen und Familienstreitsachen.",
+          "usedBy": [
+            "bgb.1478.1.1.divorced-spouses-receive-contributions-on-demand",
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "116",
+          "xmlDocumentId": "BJNR258700008BJNE012000000",
+          "sha256": "019fe36638975f76ebdf05b53fc18195293f5b813c122681e49c07938751779e",
+          "pinpoint": "Absätze 1 bis 3. Entscheidungsform sowie Rechtskraft und Wirksamkeit.",
+          "usedBy": [
+            "bgb.1478.1.1.divorced-spouses-receive-contributions-on-demand",
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "261",
+          "xmlDocumentId": "BJNR258700008BJNE026701308",
+          "sha256": "53e14a7ad39c7d5f2ea6535fa50334f509fd673ac02749ce7bbd61979c4f1c8d",
+          "pinpoint": "Absatz 1. Ansprüche aus dem ehelichen Güterrecht.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Tatsächliche Antragstellung und hiervon gesonderter verfahrensrechtlicher Eintritt der Rechtshängigkeit.",
+      "promulgationEvidence": "Der Anbieter nennt die Bekanntmachung vom 5.12.2005 in BGBl. I S. 3202 und Art. 3 des Gesetzes vom 20.5.2026 in BGBl. 2026 I Nr. 152. Einzelverkündung und Geltungszeitraum der verwendeten Vorschriften wurden noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "253",
+          "xmlDocumentId": "BJNR005330950BJNE030005125",
+          "sha256": "e2dd50a5baca5a4991135cdcd75f55e269c44b76d9ae4472824364728ab5db79",
+          "pinpoint": "Absatz 1. Erhebung durch Zustellung.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        },
+        {
+          "paragraph": "261",
+          "xmlDocumentId": "BJNR005330950BJNE030803301",
+          "sha256": "65655127dc100339c61e55e2eeaf840c98ed8bd630249bd56f97f7eb29e80ddd",
+          "pinpoint": "Absatz 1. Wirkung der Erhebung für die Rechtshängigkeit.",
+          "usedBy": [
+            "bgb.1479.1.fiction-of-pendency-at-petition-by-successful-spouse"
+          ]
+        }
+      ]
+    }
+  ]
+}

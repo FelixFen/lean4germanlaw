@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-provider-recourse",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentProviderRecourseCases",
+  "limits": [
+    "Die übrige Haftung gegenüber dem Nutzer, rechtlich wirksame Erfüllung einschließlich nicht monetärer Positionen, der Verantwortungsbereich eines anderen Beteiligten und konkreter eigener Euro-Schaden sind auf denselben Zahlungsvorgang bezogene Feststellungen.",
+    "Das Auftragsdossier und das im Abs.-2-Weg genutzte Ausführungsdossier betreffen beide dieselbe konkrete Zahlung und denselben Kontoführer. Die Variante des Regresses für eine unautorisierte Belastung ohne zuordenbare Auftragsakte muss eigenständig beurteilt werden.",
+    "Ein erfolgreicher technischer Einzelnachweis entscheidet weder die gesamte Haftung im Innenverhältnis noch den Nutzeranspruch automatisch."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentProviderRecourse",
+    "GermanLegalLean.Verification.IndependentPaymentRecourseAndExclusions"
+  ],
+  "sections": [
+    {
+      "paragraph": "676a",
+      "xmlDocumentId": "BJNR001950896BJNE268301123",
+      "sha256": "cc96ac571c05bcbd2a88f4f67d9047a9fd6133d8ca0e46297e23ad9af095bfe0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "den Ersatz des Schadens verlangen, der ihm aus der Erfüllung der Ansprüche eines Zahlungsdienstnutzers gemäß den §§ 675u, 675y und 675z entsteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.UnderlyingPosition.identified",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.Fulfilment.bound",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.Responsibility.bound",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.recourseAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.actual_discharge_and_not_a_pending_debt_carries_quantified_internal_recourse",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.recourse_follows_actual_discharge_and_causally_identified_own_loss",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.the_bank_and_initiation_provider_have_different_roles_and_the_own_scope_has_no_bank_booking"
+          ],
+          "caseIds": [
+            "676a-INNENAUSGLEICH-NACH-ERFÜLLUNG"
+          ],
+          "premises": [
+            "Rechtlich zugeordneter Nutzeranspruch, tatsächliche Erfüllung, Verantwortung eines konkret beteiligten Anbieters oder Mittlers und eigener dadurch entstandener Verlust."
+          ]
+        },
+        {
+          "id": "bgb.676a.2.1.initiation-provider-proves-authentication-in-authorization-dispute",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "muss der Zahlungsauslösedienstleister nachweisen, dass in seinem Verantwortungsbereich eine Authentifizierung erfolgt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.InterProviderDispute.bound",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.AuthorizationDispute.burden",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.AuthorizationDispute.authenticationProved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.authentication_recording_and_disruption_for_the_exact_executed_payment",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.the_bank_and_initiation_provider_have_different_roles_and_the_own_scope_has_no_bank_booking",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.inconsistent_routes_prevent_the_same_executed_payment_from_being_proved"
+          ],
+          "caseIds": [
+            "676a-STREIT-ÜBER-AUTORISIERUNG"
+          ],
+          "premises": [
+            "Tatsächliche Ausführung, konkrete Bestreitung der Autorisierung im Innenstreit und tatsächliche einschlägige technische Prüfung im Verantwortungsbereich des bezeichneten Auslösers."
+          ]
+        },
+        {
+          "id": "bgb.676a.2.1.initiation-provider-proves-recording-of-executed-payment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Zahlungsvorgang ordnungsgemäß aufgezeichnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.AuthorizationDispute.recordingProved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.authentication_recording_and_disruption_for_the_exact_executed_payment",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.the_bank_and_initiation_provider_have_different_roles_and_the_own_scope_has_no_bank_booking",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.inconsistent_routes_prevent_the_same_executed_payment_from_being_proved"
+          ],
+          "caseIds": [
+            "676a-STREIT-ÜBER-AUTORISIERUNG"
+          ],
+          "premises": [
+            "Vorliegender Nachweis des bezeichneten Auslösers zu genau diesem ausgeführten Vorgang und seiner eigenen richtigen Protokollierung."
+          ]
+        },
+        {
+          "id": "bgb.676a.2.1.initiation-provider-proves-no-technical-disruption-in-authorization-dispute",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sowie nicht durch eine Störung beeinträchtigt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.AuthorizationDispute.noDisruptionProved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.authentication_recording_and_disruption_for_the_exact_executed_payment",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.the_bank_and_initiation_provider_have_different_roles_and_the_own_scope_has_no_bank_booking",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.inconsistent_routes_prevent_the_same_executed_payment_from_being_proved"
+          ],
+          "caseIds": [
+            "676a-STREIT-ÜBER-AUTORISIERUNG"
+          ],
+          "premises": [
+            "Einzeln geprüfter Beleg, dass gerade dieser ausgeführte Vorgang bei diesem Auslöser von keiner technischen Störung beeinträchtigt war."
+          ]
+        },
+        {
+          "id": "bgb.676a.3.1.1.initiation-provider-proves-order-reached-account-servicer",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Zahlungsauftrag dem kontoführenden Zahlungsdienstleister gemäß § 675n zugegangen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.burden",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.receiptProved",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.proofSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.dispute_about_execution_uses_real_legal_receipt_but_needs_no_cleared_payment",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.an_execution_dispute_requires_legal_receipt_but_neither_proved_completion_nor_bank_booking",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.inconsistent_routes_prevent_the_same_executed_payment_from_being_proved"
+          ],
+          "caseIds": [
+            "676a-STREIT-ÜBER-DURCHFÜHRUNG"
+          ],
+          "premises": [
+            "Streit um Durchführung erlaubt die erfolglos gebliebene Zahlung. Eigenständiger enger §-675n-Zugangsbeleg bei genau dem zuständigen Kontoführer."
+          ]
+        },
+        {
+          "id": "bgb.676a.3.1.2.initiation-provider-proves-recording-in-execution-dispute",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Zahlungsvorgang im Verantwortungsbereich des Zahlungsauslösedienstleisters ordnungsgemäß aufgezeichnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.recordingProved",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.proofSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.dispute_about_execution_uses_real_legal_receipt_but_needs_no_cleared_payment",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.an_execution_dispute_requires_legal_receipt_but_neither_proved_completion_nor_bank_booking",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.inconsistent_routes_prevent_the_same_executed_payment_from_being_proved"
+          ],
+          "caseIds": [
+            "676a-STREIT-ÜBER-DURCHFÜHRUNG"
+          ],
+          "premises": [
+            "Genau dem Auslöser und Auftrag zugeordnetes technisches Protokoll."
+          ]
+        },
+        {
+          "id": "bgb.676a.3.1.2.initiation-provider-proves-no-technical-disruption-in-execution-dispute",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "sowie nicht durch eine Störung beeinträchtigt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.noDisruptionProved",
+            "GermanLegalLean.BGB.PaymentProviderRecourse.ExecutionDispute.proofSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentProviderRecourseCases.dispute_about_execution_uses_real_legal_receipt_but_needs_no_cleared_payment",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.an_execution_dispute_requires_legal_receipt_but_neither_proved_completion_nor_bank_booking",
+            "GermanLegalLean.Verification.IndependentPaymentProviderRecourse.inconsistent_routes_prevent_the_same_executed_payment_from_being_proved"
+          ],
+          "caseIds": [
+            "676a-STREIT-ÜBER-DURCHFÜHRUNG"
+          ],
+          "premises": [
+            "Eigenständiger Nachweis zur fehlenden Beeinträchtigung durch eine Störung im Bereich des konkret in Anspruch genommenen Auslösers."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675u",
+          "xmlDocumentId": "BJNR001950896BJNE267601123",
+          "sha256": "79b3c8f7edb1422a090dfc645e37fdb1212b5056da6a9868d8756bbb9dbe0d81",
+          "pinpoint": "S. 2–5, ein erfüllter Nutzeranspruch kann den Innenregress veranlassen",
+          "usedBy": [
+            "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim"
+          ]
+        },
+        {
+          "paragraph": "675y",
+          "xmlDocumentId": "BJNR001950896BJNE268001123",
+          "sha256": "00f7b56ae7c8a63900bdf2a407765f943a8bad9694153ef9e3c8b314760f24b9",
+          "pinpoint": "Abs. 1–7, getrennte konkrete Erstattung beziehungsweise Berichtigung",
+          "usedBy": [
+            "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim"
+          ]
+        },
+        {
+          "paragraph": "675z",
+          "xmlDocumentId": "BJNR001950896BJNE268101123",
+          "sha256": "f9cf802559e884b96c18b62c8006cb99f627c42b1cdea4aafe01f440202b8289",
+          "pinpoint": "S. 1–6, eigenständige konkret erfüllte Schadensposition",
+          "usedBy": [
+            "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim"
+          ]
+        },
+        {
+          "paragraph": "675w",
+          "xmlDocumentId": "BJNR001950896BJNE267801123",
+          "sha256": "f46438fb3969b071d0044f2404354d534db35b8c4f0cb547c0a184a01cfd41aa",
+          "pinpoint": "S. 2, technische Authentifizierung",
+          "usedBy": [
+            "bgb.676a.2.1.initiation-provider-proves-authentication-in-authorization-dispute"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1, rechtlicher Zugang beim bezeichneten Kontoführer",
+          "usedBy": [
+            "bgb.676a.3.1.1.initiation-provider-proves-order-reached-account-servicer"
+          ]
+        },
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 S. 1 Nr. 1, getrennte Gebietsgrenzen der Zahlungshaftung",
+          "usedBy": [
+            "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 2–4, Abgrenzung Kontoführer, Auslöser und Auftrag",
+          "usedBy": [
+            "bgb.676a.2.1.initiation-provider-proves-authentication-in-authorization-dispute",
+            "bgb.676a.3.1.1.initiation-provider-proves-order-reached-account-servicer"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die Materialien erläutern die Rolle des Regresses und des technischen Nachweises. Maßgeblich ist der aktuelle Wortlaut.",
+      "locations": [
+        {
+          "pages": "177–178",
+          "context": "Haftungsgrund, fehlende Vertragspflicht zwischen Anbietern und ausdrücklich getrennte Nachweise bei Autorisierung und Durchführung",
+          "usedBy": [
+            "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim",
+            "bgb.676a.2.1.initiation-provider-proves-authentication-in-authorization-dispute",
+            "bgb.676a.2.1.initiation-provider-proves-recording-of-executed-payment",
+            "bgb.676a.2.1.initiation-provider-proves-no-technical-disruption-in-authorization-dispute",
+            "bgb.676a.3.1.1.initiation-provider-proves-order-reached-account-servicer",
+            "bgb.676a.3.1.2.initiation-provider-proves-recording-in-execution-dispute",
+            "bgb.676a.3.1.2.initiation-provider-proves-no-technical-disruption-in-execution-dispute"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.676a.1.1.compensation-for-loss-from-discharging-users-payment-claim",
+            "bgb.676a.2.1.initiation-provider-proves-authentication-in-authorization-dispute",
+            "bgb.676a.2.1.initiation-provider-proves-recording-of-executed-payment",
+            "bgb.676a.2.1.initiation-provider-proves-no-technical-disruption-in-authorization-dispute",
+            "bgb.676a.3.1.1.initiation-provider-proves-order-reached-account-servicer",
+            "bgb.676a.3.1.2.initiation-provider-proves-recording-in-execution-dispute",
+            "bgb.676a.3.1.2.initiation-provider-proves-no-technical-disruption-in-execution-dispute"
+          ]
+        }
+      ]
+    }
+  ]
+}

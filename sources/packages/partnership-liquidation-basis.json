@@ -1,0 +1,587 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "partnership-liquidation-basis",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipLiquidationBasisCases",
+  "limits": [
+    "Das Modell knüpft an den tatsächlich ausgewerteten Auflösungsgrund des konkreten §-729-Sachverhalts an. Grundlage, noch maßgebliche Auflösungsphase und Anwendbarkeit der gepinnten Fassung werden mit zeitgebundenen Belegen geprüft. Art. 229 § 61 EGBGB bleibt bei denkbaren Übergangsfällen als ausdrücklich individuell geprüfte Voraussetzung sichtbar.",
+    "Beim nachträglichen Fund reicht ein tatsächlich bewiesener verteilungsfähiger Vermögensgegenstand. Eine unpassende Einzelakte klärt das Fehlen anderer geeigneter Vermögenspositionen nur mit vollständigem Zusatzbefund.",
+    "Eigenverwaltung und Insolvenzverwaltung betreffen das individuell belegte Mitgliedsverfahren. Die Zustimmung trägt nur die konkret zugeordnete Vereinbarung. Ein gesellschaftsvertraglicher Weg zu einer anderen Abwicklung ist von einer Änderung einer einzelnen Liquidationsregel zu unterscheiden.",
+    "Richterliche Ernennung, konkrete gerichtliche oder beschlossene Abberufung und materiell wirksame Anmeldung bleiben eigenständig. Prüfung von Erbfolge, Entstehung eines eröffneten Insolvenzverfahrens und der Reichweite des Gesellschaftsvertrags erfolgt auf Grundlage der bezeichneten fallbezogenen Belege."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipLiquidationBasis",
+    "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis"
+  ],
+  "sections": [
+    {
+      "paragraph": "735",
+      "xmlDocumentId": "BJNR001950896BJNE076303360",
+      "sha256": "ce8b0cef42fd8df46ca9b30bba7be4a6031778726d6a094a5c0dc0cec41f4d2f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.735.1.1.liquidation-follows-dissolution",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Auflösung der Gesellschaft findet die Liquidation statt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.Phase.applies",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.baseline",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.ordinaryLiquidation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.company_insolvency_and_later_asset_discovery_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.dissolution_and_actual_insolvency_are_distinct_and_one_positive_opening_displaces_liquidation_in_its_scope"
+          ],
+          "caseIds": [
+            "735-LIQUIDATION-VERMÖGEN-UND-INSOLVENZ"
+          ],
+          "premises": [
+            "Zeitlich und sachlich bestätigte wirksame Auflösung nach § 729. Die gesellschaftsrechtliche Liquidation kann insbesondere durch das tatsächlich eröffnete Insolvenzverfahren oder eine wirksame andere Abwicklungsart verdrängt sein."
+          ]
+        },
+        {
+          "id": "bgb.735.1.1.open-company-insolvency-displaces-liquidation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht über das Vermögen der Gesellschaft das Insolvenzverfahren eröffnet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.CompanyInsolvency.doesNotDisplaceLiquidation",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.baseline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.company_insolvency_and_later_asset_discovery_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.dissolution_and_actual_insolvency_are_distinct_and_one_positive_opening_displaces_liquidation_in_its_scope"
+          ],
+          "caseIds": [
+            "735-LIQUIDATION-VERMÖGEN-UND-INSOLVENZ"
+          ],
+          "premises": [
+            "Tatsächliche rechtlich wirksame Eröffnung über das Vermögen dieser Gesellschaft und maßgebliche Fortwirkung im geprüften Zeitpunkt. Insolvenz eines Mitglieds ist eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.735.1.2.liquidation-after-assetless-deletion-only-for-later-discovered-distributable-assets",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "findet eine Liquidation nur statt, wenn sich nach der Löschung herausstellt, dass noch Vermögen vorhanden ist, das der Verteilung unterliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AssetInvestigation.meetsDeletionCondition",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.baseline",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.ordinaryLiquidation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.company_insolvency_and_later_asset_discovery_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.dissolution_and_actual_insolvency_are_distinct_and_one_positive_opening_displaces_liquidation_in_its_scope"
+          ],
+          "caseIds": [
+            "735-LIQUIDATION-VERMÖGEN-UND-INSOLVENZ"
+          ],
+          "premises": [
+            "Rechtlich zugeordnete Löschung dieser Gesellschaft gerade wegen Vermögenslosigkeit. Das Vermögen muss nach dem konkret belegten Löschungsereignis als vorhanden und verteilbar festgestellt sein."
+          ]
+        },
+        {
+          "id": "bgb.735.2.1.partners-may-agree-another-form-of-winding-up",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesellschafter können anstelle der Liquidation eine andere Art der Abwicklung vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AlternativePlan.effective",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.otherForm",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.WindingUp.ordinaryLiquidation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.alternative_settlements_depend_on_consent_of_the_right_person_in_its_protected_branch",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.approval_by_the_exact_terminating_creditor_controls_the_operative_alternative_way"
+          ],
+          "caseIds": [
+            "735-ANDERE-ABWICKLUNG-UND-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Tatsächlich geltende wirksame gesellschaftsvertragliche Vereinbarung einer anderen Abwicklungsart. Wirksame Zustimmung besonders geschützter Personen ist für tatsächlich einschlägige Sondergründe zusätzlich erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.735.2.2.consent-of-the-terminating-private-creditor",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "durch die Kündigung eines Privatgläubigers eines Gesellschafters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.SettlementConsent.matches",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AlternativePlan.consentFor",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AlternativePlan.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.alternative_settlements_depend_on_consent_of_the_right_person_in_its_protected_branch",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.approval_by_the_exact_terminating_creditor_controls_the_operative_alternative_way"
+          ],
+          "caseIds": [
+            "735-ANDERE-ABWICKLUNG-UND-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Vertraglicher Auflösungsgrund ist genau die Kündigung des individuell bezeichneten Privatgläubigers des betroffenen Gesellschafters. Seine wirksame Zustimmung betrifft gerade die aktuell geprüfte Abrede."
+          ]
+        },
+        {
+          "id": "bgb.735.2.2.consent-of-the-insolvent-members-administrator",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "durch die Eröffnung des Insolvenzverfahrens über das Vermögen eines Gesellschafters aufgelöst, bedarf eine Vereinbarung über eine andere Art der Abwicklung der Zustimmung des Privatgläubigers oder des Insolvenzverwalters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.EstateAuthority.operatesAt",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.SettlementConsent.matches",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AlternativePlan.consentFor",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AlternativePlan.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.alternative_settlements_depend_on_consent_of_the_right_person_in_its_protected_branch",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.approval_by_the_exact_terminating_creditor_controls_the_operative_alternative_way"
+          ],
+          "caseIds": [
+            "735-ANDERE-ABWICKLUNG-UND-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Fall der vertraglichen Auflösung durch tatsächliche Eröffnung der konkret bezeichneten Mitgliedsinsolvenz. Wirksam zustimmende Person ist der hierfür konkret bestellte Insolvenzverwalter, sofern kein Eigenverwaltungsfall vorliegt."
+          ]
+        },
+        {
+          "id": "bgb.735.2.3.consent-of-the-debtor-under-self-administration",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist im Insolvenzverfahren Eigenverwaltung angeordnet, tritt an die Stelle der Zustimmung des Insolvenzverwalters die Zustimmung des Schuldners.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.EstateAuthority.operatesAt",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.SettlementConsent.matches",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AlternativePlan.consentFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.alternative_settlements_depend_on_consent_of_the_right_person_in_its_protected_branch",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.approval_by_the_exact_terminating_creditor_controls_the_operative_alternative_way"
+          ],
+          "caseIds": [
+            "735-ANDERE-ABWICKLUNG-UND-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Gerichtlich dem konkreten Verfahren über das Vermögen des betroffenen Gesellschafters zugeordnete Eigenverwaltung und wirksame Zustimmung genau dieses Schuldners zu genau der Abwicklungsart."
+          ]
+        },
+        {
+          "id": "bgb.735.3.1.liquidation-chapter-governs-unless-contract-lawfully-varies-it",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidation erfolgt nach den folgenden Vorschriften dieses Kapitels, sofern sich nicht aus dem Gesellschaftsvertrag etwas anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.LiquidationTopic.text",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.LiquidationClause.applies",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.ChapterReview.statutoryFor",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.ChapterReview.contractGoverns"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.provisions_and_contractual_derogations_are_applied_to_their_actual_legal_topics",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.only_distributable_and_later_discovered_property_can_support_liquidation_after_assetless_deletion"
+          ],
+          "caseIds": [
+            "735-ANDERE-ABWICKLUNG-UND-ZUSTIMMUNG"
+          ],
+          "premises": [
+            "Wirksamkeit einer Vertragsabweichung ist für die konkrete Liquidationsfrage zugeordnet. Vertraglicher Ausschluss einer zwingenden gerichtlichen Befugnis oder registerbezogenen gesetzlichen Pflicht folgt daraus nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "736",
+      "xmlDocumentId": "BJNR001950896BJNE076405360",
+      "sha256": "0535c5e6be3e1bc529136faeb09a0b522ff350d2dc11f2f72d2b87509132ece1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.736.1.1.all-members-serve-as-liquidators-by-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zur Liquidation sind alle Gesellschafter berufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.MemberAt.atMarker",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.MemberAt.calledByDefault"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.appointment_in_default_substitution_and_common_representation_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.actor_specific_self_administration_and_later_administrator_substitution_require_the_particular_office",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.a_concrete_appointment_and_the_independent_court_route_are_distinct_from_an_ordinary_vote_clause"
+          ],
+          "caseIds": [
+            "736-AMT-VERWALTER-UND-MITERBEN"
+          ],
+          "premises": [
+            "Tatsächlich erfasste Mitgliedschaft zum geprüften Zeitpunkt und gesetzlicher Berufungsweg. Eigenständig wirksame abweichende Berufung und tatsächlich ausgeübte Ersatzrolle bleiben getrennte Prüfgegenstände."
+          ]
+        },
+        {
+          "id": "bgb.736.2.1.appointed-member-insolvency-administrator-acts-in-the-members-place",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist über das Vermögen eines Gesellschafters das Insolvenzverfahren eröffnet und ein Insolvenzverwalter bestellt worden, tritt dieser an die Stelle des Gesellschafters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.EstateAuthority.operatesAt",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.AdministratorSubstitution.actsInMembersPlace"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.appointment_in_default_substitution_and_common_representation_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.actor_specific_self_administration_and_later_administrator_substitution_require_the_particular_office"
+          ],
+          "caseIds": [
+            "736-AMT-VERWALTER-UND-MITERBEN"
+          ],
+          "premises": [
+            "Tatsächliches Verfahren über das Vermögen des konkreten beteiligten Gesellschafters, wirksame Bestellung des bezeichneten Insolvenzverwalters und Zuordnung zu genau dieser Liquidationsposition. Die Verfahrenseröffnung kann nach der Auflösung liegen."
+          ]
+        },
+        {
+          "id": "bgb.736.3.1.coheirs-appoint-one-common-representative",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mehrere Erben eines Gesellschafters haben einen gemeinsamen Vertreter zu bestellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.JointHeirs.mustAppoint",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.CommonAppointment.effects"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.appointment_in_default_substitution_and_common_representation_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.one_representative_requires_the_separate_proof_of_participation_by_every_relevant_coheir"
+          ],
+          "caseIds": [
+            "736-AMT-VERWALTER-UND-MITERBEN"
+          ],
+          "premises": [
+            "Mindestens zwei tatsächliche Erben des konkret bezeichneten Mitglieds sind der gemeinsamen Liquidationsposition zugeordnet. Die gemeinsame Bestellung ist von der Pflicht zur Bestellung getrennt."
+          ]
+        },
+        {
+          "id": "bgb.736.4.1.contract-or-resolution-can-appoint-selected-members-or-outsiders",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch Vereinbarung im Gesellschaftsvertrag oder durch Beschluss der Gesellschafter können auch einzelne Gesellschafter oder andere Personen zu Liquidatoren berufen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.Selection.appoints"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.appointment_is_distinct_from_majority_rule_and_preserves_an_independent_court_route",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.a_concrete_appointment_and_the_independent_court_route_are_distinct_from_an_ordinary_vote_clause",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.an_expressly_inapplicable_generic_majority_clause_cannot_authorize_an_office_change"
+          ],
+          "caseIds": [
+            "736-EINZELBERUFUNG-BESCHLUSS-UND-GERICHT"
+          ],
+          "premises": [
+            "Konkret wirksame und sachlich zugeordnete Berufung eines Einzelnen durch den Gesellschaftsvertrag, durch wirksam einstimmigen Beschluss oder durch eigens erfasste Mehrheitsentscheidung."
+          ]
+        },
+        {
+          "id": "bgb.736.4.2.designated-court-appointment-remains-available",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Recht, einen solchen Liquidator nach § 736a Absatz 1 Satz 1 zu berufen, bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.Selection.leavesCourtRouteAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.appointment_is_distinct_from_majority_rule_and_preserves_an_independent_court_route",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.a_concrete_appointment_and_the_independent_court_route_are_distinct_from_an_ordinary_vote_clause",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.an_expressly_inapplicable_generic_majority_clause_cannot_authorize_an_office_change"
+          ],
+          "caseIds": [
+            "736-EINZELBERUFUNG-BESCHLUSS-UND-GERICHT"
+          ],
+          "premises": [
+            "Ausdrücklich zugeordnete wirksame Berufung verdrängt den eigenständig zu prüfenden gesetzlichen Weg der gerichtlichen Berufung nicht."
+          ]
+        },
+        {
+          "id": "bgb.736.5.1.general-majority-clause-does-not-in-doubt-cover-office-appointment-or-removal",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat nach dem Gesellschaftsvertrag die Mehrheit der Stimmen zu entscheiden, gilt dies im Zweifel nicht für die Berufung und Abberufung eines Liquidators.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.VotingTerms.doesNotCoverInDoubt",
+            "GermanLegalLean.BGB.PartnershipLiquidationBasis.Selection.appoints"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationBasisCases.appointment_is_distinct_from_majority_rule_and_preserves_an_independent_court_route",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationBasis.an_expressly_inapplicable_generic_majority_clause_cannot_authorize_an_office_change"
+          ],
+          "caseIds": [
+            "736-EINZELBERUFUNG-BESCHLUSS-UND-GERICHT"
+          ],
+          "premises": [
+            "Wirksame allgemeine Mehrheitsklausel für gewöhnliche Angelegenheiten. Eine auf den konkreten Liquidatorenbeschluss wirksam erstreckte Mehrheit wird als eigener Fall geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "729",
+          "xmlDocumentId": "BJNR001950896BJNE075704360",
+          "sha256": "5a37a0faa8d830a7d7f1078a559c3b69407c637c48536284aeaa2219c59b6a40",
+          "pinpoint": "Rechtlich tatsächlich maßgeblicher und datierter Auflösungsgrund",
+          "usedBy": [
+            "bgb.735.1.1.liquidation-follows-dissolution",
+            "bgb.735.1.1.open-company-insolvency-displaces-liquidation",
+            "bgb.735.1.2.liquidation-after-assetless-deletion-only-for-later-discovered-distributable-assets",
+            "bgb.735.2.1.partners-may-agree-another-form-of-winding-up",
+            "bgb.735.2.2.consent-of-the-terminating-private-creditor",
+            "bgb.735.2.2.consent-of-the-insolvent-members-administrator",
+            "bgb.735.2.3.consent-of-the-debtor-under-self-administration"
+          ]
+        },
+        {
+          "paragraph": "734",
+          "xmlDocumentId": "BJNR001950896BJNE076203360",
+          "sha256": "e515a52f6cad69587cb32d780a3495d3420c5d58e1d4c8f3d24843ad429726c1",
+          "pinpoint": "Eine etwaige Fortsetzung der aufgelösten Gesellschaft ist eigenständig zeitlich relevant",
+          "usedBy": [
+            "bgb.735.1.1.liquidation-follows-dissolution",
+            "bgb.735.3.1.liquidation-chapter-governs-unless-contract-lawfully-varies-it"
+          ]
+        },
+        {
+          "paragraph": "726",
+          "xmlDocumentId": "BJNR001950896BJNE075403360",
+          "sha256": "f1c4f1412c94c11cb6197b309e09629a77cffb97f4cb5d80e0e6f0a120482459",
+          "pinpoint": "Rechtlich konkret zugeordnete Kündigung durch den Privatgläubiger eines Gesellschafters",
+          "usedBy": [
+            "bgb.735.2.2.consent-of-the-terminating-private-creditor"
+          ]
+        },
+        {
+          "paragraph": "714",
+          "xmlDocumentId": "BJNR001950896BJNE074203360",
+          "sha256": "d72127514634ec22c32a2b9745f63e67c0b82c61f3d63afa6dddde85f90d1699",
+          "pinpoint": "Eigene Voraussetzungen eines tatsächlichen wirksamen Beschlusses",
+          "usedBy": [
+            "bgb.736.4.1.contract-or-resolution-can-appoint-selected-members-or-outsiders",
+            "bgb.736.5.1.general-majority-clause-does-not-in-doubt-cover-office-appointment-or-removal"
+          ]
+        },
+        {
+          "paragraph": "736a",
+          "xmlDocumentId": "BJNR001950896BJNE291200360",
+          "sha256": "063128ee9eefffdd613e282d4ef355171c1dc3569567ff53b328da57f1af1b9d",
+          "pinpoint": "Abs. 1 S. 1, gesonderte Befugnis der gerichtlichen Berufung oder Abberufung",
+          "usedBy": [
+            "bgb.736.4.2.designated-court-appointment-remains-available"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inso-gii-xml-20261204-215518",
+      "statute": "InsO",
+      "url": "https://www.gesetze-im-internet.de/inso/xml.zip",
+      "path": "sources/originals/inso-gii-xml-20261204-215518/inso.zip",
+      "retrievedAt": "2026-12-09T09:56:03Z",
+      "retrievalEvidence": "Direktabruf des archivierten ZIP im Arbeitsverzeichnis. UTC-Dateizeit beim abgeschlossenen Download.",
+      "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+      "xmlSha256": "0d9d8900a42f7a597979a82f32652bf8ffb6f2c5c52ad03c0f3c75ac8582e9e7",
+      "xmlMember": "BJNR286600994.xml",
+      "documentId": "BJNR286600994",
+      "providerBuildDate": "20261204215518",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 6 G v. 15.7.2024 I Nr. 236",
+        "Mittelbare Änderung durch Art. 33 G v. 8.12.2025 I Nr. 319 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konkret zugeordnete Eröffnungs- oder Ablehnungsbeschluss und die rechtliche Wirkung sind Fallprämissen. Historische Anwendbarkeit der InsO im Paket nicht gesondert ermittelt.",
+      "promulgationEvidence": "Fundstelle der Insolvenzordnung nach GiI-Metadaten BGBl. I 1994 S. 2866. Das Verkündungsoriginal und die Übergangsregelungen sind für diese Schnittstelle nicht erschlossen.",
+      "sections": [
+        {
+          "paragraph": "27",
+          "xmlDocumentId": "BJNR286600994BJNE002905125",
+          "sha256": "655da30116b08cc289b9e15d0d79cb587c35d2783b5a6895e6215eee0d63fb00",
+          "pinpoint": "Eröffnung und Bestellung des Insolvenzverwalters für das konkret bezeichnete Verfahren",
+          "usedBy": [
+            "bgb.735.1.1.open-company-insolvency-displaces-liquidation",
+            "bgb.735.2.2.consent-of-the-insolvent-members-administrator",
+            "bgb.736.2.1.appointed-member-insolvency-administrator-acts-in-the-members-place"
+          ]
+        },
+        {
+          "paragraph": "270",
+          "xmlDocumentId": "BJNR286600994BJNE028603125",
+          "sha256": "0dd857edf9051829258f01b48c0ea9a73b02cbd7e30ce8aa7ab91adacf6d8648",
+          "pinpoint": "Abs. 1, wirksame Anordnung der Eigenverwaltung mit Verfügung durch Schuldner",
+          "usedBy": [
+            "bgb.735.2.3.consent-of-the-debtor-under-self-administration"
+          ]
+        },
+        {
+          "paragraph": "270f",
+          "xmlDocumentId": "BJNR286600994BJNE043901125",
+          "sha256": "9852c122a05c901c87d62bd2009f77f847cfbc8568c5c33cbcc3dba51373336e",
+          "pinpoint": "Abs. 2, Sachwalter anstelle des Verwalters bei eröffneter Eigenverwaltung",
+          "usedBy": [
+            "bgb.735.2.2.consent-of-the-insolvent-members-administrator",
+            "bgb.735.2.3.consent-of-the-debtor-under-self-administration",
+            "bgb.736.2.1.appointed-member-insolvency-administrator-acts-in-the-members-place"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Der tatsächlich vollzogene Registerakt und sein Befund nach § 394 FamFG sind konkret zugeordnete Fallprämissen. Historische Anwendbarkeit der FamFG-Fassung nicht gesondert ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "394",
+          "xmlDocumentId": "BJNR258700008BJNE040002125",
+          "sha256": "ddc352d094930af41244741a96dbecf5c51246cbb770ce4a95b7a5c230161e1f",
+          "pinpoint": "Abs. 4, tatsächliche Löschung im Gesellschaftsregister wegen konkret festgestellter Vermögenslosigkeit",
+          "usedBy": [
+            "bgb.735.1.2.liquidation-after-assetless-deletion-only-for-later-discovered-distributable-assets"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gii-egbgb-direkt-20261209",
+      "statute": "EGBGB",
+      "path": "sources/originals/gii-egbgb-direkt-20261209/gii-egbgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "3dfff3c277041cd68a0840e8c18d8e01d30eabf126eb1f96310e1dca1a0595db",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "xmlMember": "BJNR006049896.xml",
+      "documentId": "BJNR006049896",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anwendungszeitraum der Anschlussnormen bleibt auf den konkreten Fall und dessen gesetzlich zugeordneten Bezugspunkt bezogen.",
+      "promulgationEvidence": "Konsolidierter nichtamtlicher Abruf. Amtliche Verkündungsnachweise werden getrennt in der Quellenhistorie geführt.",
+      "sections": [
+        {
+          "paragraph": "61",
+          "xmlDocumentId": "BJNR006049896BJNE247600360",
+          "sha256": "7d5bf4de1088b651d97795adfb42ab01329de54a193fe8175995a97f584dc1b7",
+          "pinpoint": "Art. 229 § 61, Übergangsvorschrift zur früheren Fassung der §§ 723 bis 728",
+          "usedBy": [
+            "bgb.735.1.1.liquidation-follows-dissolution",
+            "bgb.735.3.1.liquidation-chapter-governs-unless-contract-lawfully-varies-it"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.735.1.1.liquidation-follows-dissolution",
+            "bgb.735.1.1.open-company-insolvency-displaces-liquidation",
+            "bgb.735.1.2.liquidation-after-assetless-deletion-only-for-later-discovered-distributable-assets",
+            "bgb.735.2.1.partners-may-agree-another-form-of-winding-up",
+            "bgb.735.2.2.consent-of-the-terminating-private-creditor",
+            "bgb.735.2.2.consent-of-the-insolvent-members-administrator",
+            "bgb.735.2.3.consent-of-the-debtor-under-self-administration",
+            "bgb.735.3.1.liquidation-chapter-governs-unless-contract-lawfully-varies-it"
+          ],
+          "pages": "S. 182–183",
+          "context": "Auflösung, nachträglich gefundenes verteilungsfähiges Vermögen, gesellschaftsvertraglich andere Abwicklung und die genau bestimmten Zustimmungsfälle."
+        },
+        {
+          "usedBy": [
+            "bgb.736.1.1.all-members-serve-as-liquidators-by-default",
+            "bgb.736.2.1.appointed-member-insolvency-administrator-acts-in-the-members-place",
+            "bgb.736.3.1.coheirs-appoint-one-common-representative",
+            "bgb.736.4.1.contract-or-resolution-can-appoint-selected-members-or-outsiders",
+            "bgb.736.4.2.designated-court-appointment-remains-available",
+            "bgb.736.5.1.general-majority-clause-does-not-in-doubt-cover-office-appointment-or-removal"
+          ],
+          "pages": "S. 183–184",
+          "context": "Gesetzliche und abweichende Berufung, Vertretung durch den Insolvenzverwalter im Platz des Gesellschafters, gemeinsame Erbenvertretung und Mehrheitsklausel."
+        }
+      ]
+    }
+  ]
+}
