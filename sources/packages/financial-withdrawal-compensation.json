@@ -1,0 +1,737 @@
+{
+  "schemaVersion": 1,
+  "id": "financial-withdrawal-compensation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FinancialWithdrawalCompensationCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.FinancialWithdrawalCompensation",
+    "GermanLegalLean.Statutes.BGB.WithdrawalCompensationBasis",
+    "GermanLegalLean.Verification.IndependentFinancialCompensation"
+  ],
+  "limits": [
+    "Fassung seit dem 20. November 2026 mit den von § 506 und § 491 abhängigen Zeitvoraussetzungen. Für eigenständig bezeichnete Finanzdienstleistungen und die konkrete Ausübung bleibt die Anwendbarkeit eine zugeordnete Prämisse. Altregelungen werden nicht fortgeschrieben.",
+    "§ 357b Abs. 1 behandelt bei Wirksamwerden des Widerrufs bereits empfangene Leistungen mit dokumentiertem Zeitbezug. Die Fristen aus Abgabe und Zugang werden getrennt abgebildet. Die konkrete maßgebliche Endtagsbehandlung ist als rechtliche Prämisse bezeichnet.",
+    "Die entsprechend geltenden § 357a Abs. 1 und 2 sind ausführbar angeschlossen. Die Zuordnung der in Bezug genommenen Teilregeln des § 357 Abs. 5 bis 7 ist ausführbar. Deren vollständige gemeinsame Fallprüfung wird über den gesonderten Anwendungsanschluss weitergeführt.",
+    "Die digitale Wertersatzregel wird unmittelbar mit der Ausnahme nach § 506 Abs. 4 und im verbleibenden Fall mit der Verweisung aus Abs. 3 Satz 4 ausgewertet. Die hier geprüften Profile sind künstliche Vergleichsannahmen für den verkündeten Verweis. Ebenso ausdrücklich ist die zusätzliche Frage nach der Stellung der gesonderten Rechtsfolgenwarnung.",
+    "Bewertet werden Geldwerte in Eurocent und ausdrücklich rechtlich vergleichbare Leistungsanteile. Quoten bleiben exakt. Die Sollzinsberechnung setzt einen einzigen durchgehenden Auszahlungs- und Rückzahlungsvorgang, den vereinbarten festen Jahreszins in Basispunkten und eine nachgewiesene Zinstagekonvention voraus. Variable Zinsen, Fremdwährungen und mehrere Valutierungen bleiben gesonderte Berechnungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "357b",
+      "xmlDocumentId": "BJNR001950896BJNE273703360",
+      "sha256": "f527bb2a3eebd880232b918a4fda7919b789dd203b3b003ff6c8694916cf6fcc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.357b.1.1.return-received-performance-within-thirty-days",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die empfangenen Leistungen sind spätestens nach 30 Tagen zurückzugewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.refundScope",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.ReturnClock.start",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.ReturnClock.limit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.thirty_day_return_clock_distinguishes_declaration_from_access",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.return_clock_and_deposit_proof_change_the_legal_limit_and_expenses_stay_separate",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.a_payment_at_the_shared_withdrawal_marker_needs_its_own_sequence_proof"
+          ],
+          "caseIds": [
+            "357b-RETURN-BY-CONSUMER",
+            "357b-RETURN-BY-TRADER",
+            "357b-RETURN-WRONG-TIME",
+            "357b-RETURN-SHARED-TICK-OPEN"
+          ],
+          "premises": [
+            "Ein tatsächlich empfangener Gegenstand ist der rückgewährpflichtigen Partei im wirksam widerrufenen Vertrag zugeordnet. Die Abgabe durch den Verbraucher und der Zugang beim Unternehmer bestimmen nach § 355 Abs. 3 den jeweils eigenen Fristbeginn. Die Frist ist kalendarisch berechnet. Endtagsbehandlung und ein etwaiger gemeinsamer Zeitmarker von Empfang und Widerrufswirkung erfordern gesonderte Belege."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.1.compensate-early-financial-service",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Falle des Widerrufs von außerhalb von Geschäftsräumen geschlossenen Verträgen oder Fernabsatzverträgen über Finanzdienstleistungen ist der Verbraucher zur Zahlung von Wertersatz für die vom Unternehmer bis zum Widerruf erbrachte Dienstleistung verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.serviceRoute",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Product.guard",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.financial_service_requires_advance_warning_and_express_early_consent"
+          ],
+          "caseIds": [
+            "357b-FINANCIAL-ADVICE",
+            "357b-FINANCIAL-LATE-WARNING",
+            "357b-FINANCIAL-NO-CONSENT"
+          ],
+          "premises": [
+            "Rechtlicher Widerruf, Finanzdienstleistungscharakter, Vertriebsweg und tatsächlich erbrachte Dienstleistung sind getrennt festgestellt. Der rechtlich maßgebliche Wirkungszeitpunkt und die bis dahin erbrachte Leistung sind konkret zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.1.1.consequence-advice-before-declaration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "vor Abgabe seiner Vertragserklärung auf diese Rechtsfolge hingewiesen worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Warning.beforeContractStatement",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.warningGiven"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.financial_service_requires_advance_warning_and_express_early_consent"
+          ],
+          "caseIds": [
+            "357b-FINANCIAL-ADVICE",
+            "357b-FINANCIAL-LATE-WARNING"
+          ],
+          "premises": [
+            "Der rechtzeitig vermittelte Hinweis muss die konkrete Wertersatzfolge für denselben Verbraucher und Leistungsgegenstand erläutern. Bei gleicher Zeitmarke ist die Reihenfolge gesondert festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.1.2.express-agreement-to-early-service",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "ausdrücklich zugestimmt hat, dass der Unternehmer vor Ende der Widerrufsfrist mit der Ausführung der Dienstleistung beginnt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.earlyConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.financial_service_requires_advance_warning_and_express_early_consent"
+          ],
+          "caseIds": [
+            "357b-FINANCIAL-ADVICE",
+            "357b-FINANCIAL-NO-CONSENT"
+          ],
+          "premises": [
+            "Die ausdrückliche Zustimmung vor dem tatsächlichen Beginn bezieht sich auf die Ausführung der konkreten Dienstleistung vor dem maßgeblichen Fristende."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Falle des Widerrufs von Verträgen über eine Finanzierungshilfe, die von der Ausnahme des § 506 Absatz 4 erfasst sind, gelten auch § 357 Absatz 5 bis 7 und § 357a Absatz 1 und 2 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.exceptedAid",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.correspondence",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.correspondingGoodsOwed",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.correspondingGoodsCompensation",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.correspondingServiceCompensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.exceptional_aid_refers_to_named_rules_and_has_its_own_digital_branch",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.the_reference_only_includes_the_specified_rules_and_coexists_with_the_own_digital_claim"
+          ],
+          "caseIds": [
+            "357b-AID-EXCEPTION-REFERS",
+            "357b-AID-EXCEPTION-ABSENT"
+          ],
+          "premises": [
+            "Qualifizierte Finanzierungshilfe und Reichweite der Ausnahme sind fallbezogen über § 506 und § 491 ermittelt. Die Verweisung ermittelt ihre einzelnen gesetzlichen Ziele; § 357a Abs. 1 und 2 sind ausführbar angebunden. § 357 Abs. 5 bis 7 erhalten die bezeichnete Verweisungszuordnung und ihre eigene nachgelagerte Sachprüfung."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.3.compensate-nonphysical-digital-content",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Ist Gegenstand des Vertrags über die Finanzierungshilfe die Lieferung von nicht auf einem körperlichen Datenträger befindlichen digitalen Inhalten, hat der Verbraucher Wertersatz für die bis zum Widerruf gelieferten digitalen Inhalte zu leisten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Product.guard",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.route",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.exceptional_aid_refers_to_named_rules_and_has_its_own_digital_branch",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.the_reference_only_includes_the_specified_rules_and_coexists_with_the_own_digital_claim"
+          ],
+          "caseIds": [
+            "357b-DIGITAL-AID",
+            "357b-DIGITAL-PHYSICAL",
+            "357b-DIGITAL-NO-WARNING",
+            "357b-DIGITAL-CONSENT-OPEN"
+          ],
+          "premises": [
+            "Absatz 2 Satz 3 wird im unmittelbaren Prüfzweig für die in Satz 2 bezeichnete Finanzierungshilfe ausgewertet. Bei Finanzierungshilfen nach Absatz 3 Satz 4 werden die Regeln mit dem dortigen Informationsanschluss entsprechend geprüft. Der tatsächlich gelieferte Inhalt und das Fehlen eines körperlichen Datenträgers sind fallbezogen belegt."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.3.1.digital-compensation-advice-before-declaration",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 1,
+          "excerpt": "vor Abgabe seiner Vertragserklärung auf diese Rechtsfolge hingewiesen worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Warning.beforeContractStatement",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.warningGiven"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.exceptional_aid_refers_to_named_rules_and_has_its_own_digital_branch",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.the_reference_only_includes_the_specified_rules_and_coexists_with_the_own_digital_claim"
+          ],
+          "caseIds": [
+            "357b-DIGITAL-AID",
+            "357b-DIGITAL-NO-WARNING"
+          ],
+          "premises": [
+            "Die Wertersatzwarnung ist dem nicht körperlich gelieferten digitalen Vertragsprodukt und der konkret später abgegebenen Erklärung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.3.2.express-agreement-to-early-digital-delivery",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": 2,
+          "excerpt": "ausdrücklich zugestimmt hat, dass der Unternehmer vor Ende der Widerrufsfrist mit der Lieferung der digitalen Inhalte beginnt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.earlyConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.exceptional_aid_refers_to_named_rules_and_has_its_own_digital_branch",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.the_reference_only_includes_the_specified_rules_and_coexists_with_the_own_digital_claim"
+          ],
+          "caseIds": [
+            "357b-DIGITAL-AID",
+            "357b-DIGITAL-CONSENT-OPEN"
+          ],
+          "premises": [
+            "Konkrete Zustimmung zur vorzeitigen Lieferung genau dieses digitalen Inhalts sowie deren Reihenfolge zum tatsächlichen Beginn sind eigenständig erfasst."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.4.valuation-by-agreed-consideration",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Ist im Vertrag eine Gegenleistung bestimmt, ist sie bei der Berechnung des Wertersatzes zu Grunde zu legen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Consideration.fixedInAgreement",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Appraisal.agreed",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Appraisal.otherMeasure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.fixed_consideration_and_actual_share_are_distinct_from_market_value"
+          ],
+          "caseIds": [
+            "357b-FINANCIAL-ADVICE",
+            "357b-FINANCIAL-NO-AGREED-AMOUNT",
+            "357b-FINANCIAL-MARKET-AMOUNT",
+            "357b-CROSS-REFERENCE-WITHDRAWAL-ONLY"
+          ],
+          "premises": [
+            "Vertraglich bestimmte Gegenleistung und rechtlich vergleichbare Leistungseinheiten werden getrennt belegt. Bei fehlender Gegenleistungsbestimmung bleibt die weitere Betragsberechnung ausdrücklich offen."
+          ]
+        },
+        {
+          "id": "bgb.357b.2.5.market-value-for-disproportionate-price",
+          "absatz": "2",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Ist der vereinbarte Gesamtpreis unverhältnismäßig hoch, ist der Wertersatz auf der Grundlage des Marktwerts der erbrachten Leistung zu berechnen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Appraisal.market"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.fixed_consideration_and_actual_share_are_distinct_from_market_value"
+          ],
+          "caseIds": [
+            "357b-FINANCIAL-MARKET-AMOUNT",
+            "357b-FINANCIAL-ADVICE"
+          ],
+          "premises": [
+            "Weder Unverhältnismäßigkeit noch Marktwert folgen aus einer automatisch gesetzten Grenze. Ein konkret belegter Marktwert erstreckt sich genau auf die bereits erbrachte Leistung."
+          ]
+        },
+        {
+          "id": "bgb.357b.3.1.agreed-borrowing-rate-between-payment-and-repayment",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Falle des Widerrufs von Verbraucherdarlehensverträgen hat der Darlehensnehmer für den Zeitraum zwischen der Auszahlung und der Rückzahlung des Darlehens den vereinbarten Sollzins zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.loanRoute",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Interest.rateApplies",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Interest.cashFlow",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Interest.baseline",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Interest.baselinePayable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.actual_disbursement_and_return_bound_interest_and_mortgage_proof_displaces_it"
+          ],
+          "caseIds": [
+            "357b-ADVANCE-AND-REPAYMENT",
+            "357b-RATE-BEFORE-ACTUAL-REPAYMENT",
+            "357b-MORTGAGE-LOWER-USE",
+            "357b-MORTGAGE-USES-OTHER-CREDIT"
+          ],
+          "premises": [
+            "Für eine genaue rechnerische Auswertung sind eine tatsächliche Auszahlung, eine vollständige Rückzahlung, ein fester Sollzins und die einschlägige Zinstagekonvention belegt. Ohne Rückzahlung kann der Bewertungsmaßstab bereits feststehen und die Gesamtberechnung noch offen bleiben."
+          ]
+        },
+        {
+          "id": "bgb.357b.3.2.proof-of-lower-mortgage-use-value",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Bei einem Immobiliar-Verbraucherdarlehen kann nachgewiesen werden, dass der Wert des Gebrauchsvorteils niedriger war als der vereinbarte Sollzins.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.MortgageUse.lower"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.actual_disbursement_and_return_bound_interest_and_mortgage_proof_displaces_it"
+          ],
+          "caseIds": [
+            "357b-MORTGAGE-LOWER-USE",
+            "357b-MORTGAGE-HIGHER-USE",
+            "357b-MORTGAGE-USE-NOT-KNOWN",
+            "357b-MORTGAGE-USES-OTHER-CREDIT"
+          ],
+          "premises": [
+            "Einordnung als Immobiliar-Verbraucherdarlehen und Wertnachweis für denselben Auszahlungs- und Rückzahlungszeitraum bilden eigene Prämissen. Der Vergleich erfolgt gegen den berechneten Sollzinsbetrag."
+          ]
+        },
+        {
+          "id": "bgb.357b.3.3.only-the-lower-verified-amount",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In diesem Fall ist nur der niedrigere Betrag geschuldet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.MortgageUse.displacesInterest",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Interest.baselinePayable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.actual_disbursement_and_return_bound_interest_and_mortgage_proof_displaces_it"
+          ],
+          "caseIds": [
+            "357b-MORTGAGE-LOWER-USE",
+            "357b-MORTGAGE-HIGHER-USE",
+            "357b-MORTGAGE-USE-NOT-KNOWN",
+            "357b-MORTGAGE-USES-OTHER-CREDIT"
+          ],
+          "premises": [
+            "Die geringere nachgewiesene Bemessung verdrängt im bezeichneten Zeitraum die Zahlung des höheren Betrags. Die Auswertung zeigt die beiden Fallzweige getrennt."
+          ]
+        },
+        {
+          "id": "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Im Falle des Widerrufs von Verträgen über eine Finanzierungshilfe gemäß § 506, die nicht von der Ausnahme des § 506 Absatz 4 erfasst sind, gilt auch Absatz 2 entsprechend mit der Maßgabe, dass an die Stelle der Unterrichtung über das Widerrufsrecht die Pflichtangaben nach Artikel 247 § 12 Absatz 1 in Verbindung mit § 6 Absatz 1 Satz 1 Nummer 7 und Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche, die das Widerrufsrecht betreffen, treten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Case.otherAid",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.FinancialDisclosures.article247",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.FinancialDisclosures.recordedNr7",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.Supplied.route",
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.CrossReferenceReading.id"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.promulgated_cross_reference_has_a_specific_interpretation_difference",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.the_documented_printed_number_does_not_by_itself_award_the_hypothetical_price",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.the_old_financing_remains_outside_even_with_complete_substantive_positive_records",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.postwithdrawal_financing_disclosure_cannot_support_the_charge"
+          ],
+          "caseIds": [
+            "357b-CROSS-REFERENCE-OPEN",
+            "357b-CROSS-REFERENCE-WITHDRAWAL-ONLY",
+            "357b-CROSS-REFERENCE-NUMBER-17",
+            "357b-CROSS-REFERENCE-BOTH-COMPLETE",
+            "357b-CROSS-REFERENCE-PROCEDURE-MISSING",
+            "357b-CROSS-REFERENCE-POST-WITHDRAWAL-INFORMATION",
+            "357b-CROSS-REFERENCE-SHARED-TICK-OPEN",
+            "357b-CROSS-REFERENCE-ALIAS",
+            "357b-OLD-FINANCING"
+          ],
+          "premises": [
+            "Die verkündete Nummer 7 bezeichnet den Sollzins. Nummer 17 erfasst das Bestehen oder Nichtbestehen des Widerrufsrechts. Das neutrale Profil hält die Entscheidung bei relevanter Differenz offen. Zwei ausdrücklich künstliche Leseprofile vergleichen denselben Aktenstand. Die Angaben müssen im maßgeblichen Zeitpunkt des Widerrufs bereits vorgelegen haben. Der genaue rechtlich erforderliche Zeitpunkt und der Bezug der separat formulierten Wertersatzwarnung bleiben bezeichnete Beurteilungs- und Auslegungsprämissen."
+          ]
+        },
+        {
+          "id": "bgb.357b.3.5.only-nonrecoverable-expense-paid-to-public-body",
+          "absatz": "3",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Darüber hinaus hat der Darlehensnehmer dem Darlehensgeber nur die Aufwendungen zu ersetzen, die der Darlehensgeber gegenüber öffentlichen Stellen erbracht hat und nicht zurückverlangen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensation.PublicExpense.reimbursable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FinancialWithdrawalCompensationCases.public_expense_requires_actual_payment_to_public_recipient_and_no_recovery",
+            "GermanLegalLean.Verification.IndependentFinancialCompensation.return_clock_and_deposit_proof_change_the_legal_limit_and_expenses_stay_separate"
+          ],
+          "caseIds": [
+            "357b-ADVANCE-AND-REPAYMENT",
+            "357b-PUBLIC-FEE-RECOVERABLE",
+            "357b-PRIVATE-EXPENSE",
+            "357b-RECOVERY-UNKNOWN"
+          ],
+          "premises": [
+            "Die Ausgabe ist für das konkrete Darlehen tatsächlich geleistet. Der Empfänger ist als öffentliche Stelle festgestellt. Die Möglichkeit zur Rückforderung wird mit positivem, negativem, offenem oder streitigem Beleg erfasst."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Der Ereignistag wird bei der Dreißigtagesfrist nicht mitgezählt.",
+          "usedBy": [
+            "bgb.357b.1.1.return-received-performance-within-thirty-days"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Kalendarisches Ende der Dreißigtagesfrist.",
+          "usedBy": [
+            "bgb.357b.1.1.return-received-performance-within-thirty-days"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Kalendarische Anpassung bei festgestellter Anwendbarkeit und belegten Feiertagen.",
+          "usedBy": [
+            "bgb.357b.1.1.return-received-performance-within-thirty-days"
+          ]
+        },
+        {
+          "paragraph": "312b",
+          "xmlDocumentId": "BJNR001950896BJNE261104360",
+          "sha256": "5d7617c902e97419abac7433ba904e2aaf464115bd90d24030b70ff17821f06c",
+          "pinpoint": "Außergeschäftsraumabschluss bei Finanzdienstleistungen.",
+          "usedBy": [
+            "bgb.357b.2.1.compensate-early-financial-service"
+          ]
+        },
+        {
+          "paragraph": "312c",
+          "xmlDocumentId": "BJNR001950896BJNE261205360",
+          "sha256": "c72d3888085be4c1dbafcc7e4b25410b374b2196c48038b9cdea3ec47a328be3",
+          "pinpoint": "Ausschließlich genutzte Fernkommunikationsmittel und organisiertes Vertriebssystem.",
+          "usedBy": [
+            "bgb.357b.2.1.compensate-early-financial-service"
+          ]
+        },
+        {
+          "paragraph": "312g",
+          "xmlDocumentId": "BJNR001950896BJNE261408129",
+          "sha256": "53ab5a79b24faab0ce34ffa392fdf05a4f7be2ec059dcb98416e85118cd6dcb3",
+          "pinpoint": "Grund des Widerrufs und Abgrenzung gesetzlicher Widerrufsrechte.",
+          "usedBy": [
+            "bgb.357b.1.1.return-received-performance-within-thirty-days",
+            "bgb.357b.2.1.compensate-early-financial-service",
+            "bgb.357b.2.1.1.consequence-advice-before-declaration",
+            "bgb.357b.2.1.2.express-agreement-to-early-service",
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.2.3.1.digital-compensation-advice-before-declaration",
+            "bgb.357b.2.3.2.express-agreement-to-early-digital-delivery",
+            "bgb.357b.2.4.valuation-by-agreed-consideration",
+            "bgb.357b.2.5.market-value-for-disproportionate-price",
+            "bgb.357b.3.1.agreed-borrowing-rate-between-payment-and-repayment",
+            "bgb.357b.3.2.proof-of-lower-mortgage-use-value",
+            "bgb.357b.3.3.only-the-lower-verified-amount",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures",
+            "bgb.357b.3.5.only-nonrecoverable-expense-paid-to-public-body"
+          ]
+        },
+        {
+          "paragraph": "355",
+          "xmlDocumentId": "BJNR001950896BJNE261805360",
+          "sha256": "cf79a669cd07a7fa4e7cc2cda7b2b0aa569cb7e99497d2274a0b2d21f09e6462",
+          "pinpoint": "Wirksame Erklärung, Zugang und kalendarisch getrennte Anknüpfung der Rückgewähr für Verbraucher und Unternehmer.",
+          "usedBy": [
+            "bgb.357b.1.1.return-received-performance-within-thirty-days",
+            "bgb.357b.2.1.compensate-early-financial-service",
+            "bgb.357b.2.1.1.consequence-advice-before-declaration",
+            "bgb.357b.2.1.2.express-agreement-to-early-service",
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.2.3.1.digital-compensation-advice-before-declaration",
+            "bgb.357b.2.3.2.express-agreement-to-early-digital-delivery",
+            "bgb.357b.2.4.valuation-by-agreed-consideration",
+            "bgb.357b.2.5.market-value-for-disproportionate-price",
+            "bgb.357b.3.1.agreed-borrowing-rate-between-payment-and-repayment",
+            "bgb.357b.3.2.proof-of-lower-mortgage-use-value",
+            "bgb.357b.3.3.only-the-lower-verified-amount",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures",
+            "bgb.357b.3.5.only-nonrecoverable-expense-paid-to-public-body"
+          ]
+        },
+        {
+          "paragraph": "357",
+          "xmlDocumentId": "BJNR001950896BJNE262006360",
+          "sha256": "af3faa09b759706b2fc1a0da0f967d42f04257031151b10e919586c154680807",
+          "pinpoint": "Entsprechende Anwendung der ausdrücklich in Bezug genommenen Absätze 5 bis 7.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four"
+          ]
+        },
+        {
+          "paragraph": "357a",
+          "xmlDocumentId": "BJNR001950896BJNE289400360",
+          "sha256": "27bc77670a6fe3c1533195a920a99b15c955e837036c3378e5dc9d49605fee06",
+          "pinpoint": "Entsprechende Anwendung der Absätze 1 und 2 für Wertersatz wegen Warenwertverlust und bereits erbrachter Leistung.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four"
+          ]
+        },
+        {
+          "paragraph": "491",
+          "xmlDocumentId": "BJNR001950896BJNE048510360",
+          "sha256": "40cb21f9e9a0a95b9d6f38ff153f9a659af070997c97f7f4a106b3339c33cb04",
+          "pinpoint": "Einordnung als Verbraucherdarlehen, Abgrenzung des Immobiliar-Verbraucherdarlehens und Verweisung über § 506 Abs. 4.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures",
+            "bgb.357b.3.1.agreed-borrowing-rate-between-payment-and-repayment",
+            "bgb.357b.3.2.proof-of-lower-mortgage-use-value",
+            "bgb.357b.3.3.only-the-lower-verified-amount",
+            "bgb.357b.3.5.only-nonrecoverable-expense-paid-to-public-body"
+          ]
+        },
+        {
+          "paragraph": "495",
+          "xmlDocumentId": "BJNR001950896BJNE048909360",
+          "sha256": "aa8f0233a5806503d0564849d709a2c9a054a85dd5e33ea76e8590bfcd2d3f68",
+          "pinpoint": "Gesonderte Zuordnung des ausgeübten Widerrufsrechts für Darlehen und entsprechend für Finanzierungshilfen.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures",
+            "bgb.357b.3.1.agreed-borrowing-rate-between-payment-and-repayment"
+          ]
+        },
+        {
+          "paragraph": "506",
+          "xmlDocumentId": "BJNR001950896BJNE049309360",
+          "sha256": "bbfdfed589cff51cff0fa4f426b803f050320df026012bb21b8498d0a9175b93",
+          "pinpoint": "Zahlungsaufschub und sonstige Finanzierungshilfe mit ausdrücklichem Bezug auf den Anwendungsumfang der Ausnahme in Abs. 4.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Aktuelle Pflichtangaben nach Art. 247 EGBGB verwendet. Der durch Art. 229 § 71 geregelte Bestandsschutz ist getrennt berücksichtigt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 1 EGBGB",
+          "status": "external-premise",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "die vor dem 20. November 2026 bestanden, sind dieses Gesetz und das Bürgerliche Gesetzbuch jeweils in der vor dem 20. November 2026 geltenden Fassung weiter anzuwenden",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 71",
+          "citation": "Art. 229 § 71 Abs. 2 EGBGB",
+          "status": "external-premise",
+          "xmlDocumentId": "BJNR006049896BJNE249600360",
+          "sha256": "65c5744e0bc9ae62e99b806a140366e34b93380f1e8aedc064805dfd5f3ea46a",
+          "excerpt": "Abweichend von Absatz 1 Satz 1 sind auf unbefristete Allgemein-Verbraucherdarlehensverträge und entsprechende Finanzierungshilfen",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 12",
+          "citation": "Art. 247 § 12 Abs. 1 EGBGB",
+          "status": "external-premise",
+          "xmlDocumentId": "BJNR006049896BJNE233705360",
+          "sha256": "bcb412947db68f0db63d672e0ee14f5aed697f6453b5d5d747dfadf5bbcbb0d9",
+          "excerpt": "Die §§ 1 bis 11 gelten entsprechend für die in § 506 Absatz 1 und 1a des Bürgerlichen Gesetzbuchs bezeichneten Verträge über Finanzierungshilfen.",
+          "usedBy": [
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 6",
+          "citation": "Art. 247 § 6 Abs. 1 Satz 1 Nr. 7 EGBGB",
+          "status": "external-premise",
+          "xmlDocumentId": "BJNR006049896BJNE233105360",
+          "sha256": "600ee00f9e6feeb95faf07105bf5a1b3166c1f71e371ea346435cbdec96d99d8",
+          "excerpt": "den Sollzinssatz oder gegebenenfalls die Sollzinssätze",
+          "usedBy": [
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 6",
+          "citation": "Art. 247 § 6 Abs. 1 Satz 1 Nr. 17 EGBGB",
+          "status": "external-premise",
+          "xmlDocumentId": "BJNR006049896BJNE233105360",
+          "sha256": "600ee00f9e6feeb95faf07105bf5a1b3166c1f71e371ea346435cbdec96d99d8",
+          "excerpt": "das Bestehen oder Nichtbestehen eines Widerrufsrechts",
+          "usedBy": [
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 247",
+          "provision": "§ 6",
+          "citation": "Art. 247 § 6 Abs. 2 EGBGB",
+          "status": "external-premise",
+          "xmlDocumentId": "BJNR006049896BJNE233105360",
+          "sha256": "600ee00f9e6feeb95faf07105bf5a1b3166c1f71e371ea346435cbdec96d99d8",
+          "excerpt": "Angaben zur Frist und zu anderen Umständen für die Erklärung des Widerrufs",
+          "usedBy": [
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures",
+            "bgb.357b.1.1.return-received-performance-within-thirty-days"
+          ]
+        }
+      ]
+    }
+  ],
+  "promulgationSources": [
+    {
+      "id": "bgbl-2026-i-139",
+      "type": "promulgation",
+      "url": "https://www.recht.bund.de/bgbl/1/2026/139/regelungstext.pdf?__blob=publicationFile&v=1",
+      "path": "sources/originals/bgbl-2026-i-139/regelungstext.pdf",
+      "sha256": "498ddd09c3dbaf9d91824601b61ab5e8a91167a5d5e58322a94f5858c4eab36b",
+      "retrievedAt": "2026-12-09T17:09:55Z",
+      "title": "Gesetz zur Umsetzung der Richtlinie (EU) 2023/2225 über Verbraucherkreditverträge und zur Regelung der Förderung klimaneutraler Mobilität",
+      "citation": "BGBl. 2026 I Nr. 139",
+      "issuedAt": "2026-05-12",
+      "promulgatedAt": "2026-05-18",
+      "textPath": "sources/extracts/bgbl-2026-i-139.txt",
+      "textSha256": "7e87c09f41a560c925c757d74bb9b8e34a3c2f574dde495ac5023a6f168981f4",
+      "extraction": "layout",
+      "temporalApplicability": "Art. 1 Nr. 5 gilt nach Art. 16 Abs. 1 seit dem 20. November 2026. Art. 229 § 71 EGBGB hält für die bezeichneten Altverträge die frühere Fassung aufrecht.",
+      "locations": [
+        {
+          "pdfPages": [
+            2
+          ],
+          "pinpoint": "Art. 1 Nr. 3 Buchstabe b und Nr. 5. Änderungswortlaut des § 357b und Vergleich mit der Verweisung in § 356b Abs. 2 Satz 5.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ],
+          "excerpts": [
+            "§ 357b wird wie folgt geändert",
+            "In Absatz 2 Satz 2 und 3 wird jeweils die Angabe „entgeltliche“ gestrichen",
+            "Nummer 7 und Absatz 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche, die das Widerrufsrecht betreffen",
+            "Nummer 17 und Absatz 2 Satz 1 und 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht informiert wurde"
+          ]
+        },
+        {
+          "pdfPages": [
+            14,
+            15
+          ],
+          "pinpoint": "Art. 2 Nr. 4 Buchstabe g zu Art. 247 § 6 Abs. 1 Satz 1 Nr. 7 und 17 EGBGB.",
+          "usedBy": [
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ],
+          "excerpts": [
+            "7. den Sollzinssatz oder gegebenenfalls die Sollzinssätze",
+            "17. das Bestehen oder Nichtbestehen eines Widerrufsrechts"
+          ]
+        },
+        {
+          "pdfPages": [
+            10,
+            37
+          ],
+          "pinpoint": "Art. 2 Nr. 2 und Art. 16 Abs. 1. Bestandsschutz und Inkrafttreten.",
+          "usedBy": [
+            "bgb.357b.2.2.corresponding-rules-for-aid-under-section-506-four",
+            "bgb.357b.2.3.compensate-nonphysical-digital-content",
+            "bgb.357b.3.4.corresponding-rules-for-aid-with-article-247-disclosures"
+          ],
+          "excerpts": [
+            "Nach Artikel 229 § 70 wird der folgende § 71 eingefügt",
+            "Dieses Gesetz tritt vorbehaltlich des Absatzes 2 am 20. November 2026 in Kraft"
+          ]
+        }
+      ]
+    }
+  ]
+}
