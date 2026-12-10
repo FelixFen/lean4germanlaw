@@ -82,8 +82,8 @@ def passage_counts(root, sections):
             continue
         norm = norms[section["doknr"]]
         content = norm.find("textdaten/text/Content")
-        if (content is None or (content.text or "").strip() or
-                any(child.tag != "P" or (child.tail or "").strip() for child in content)):
+        if (content is None or (content.text or "").strip()
+                or any(child.tag != "P" or (child.tail or "").strip() for child in content)):
             raise ValueError(f"{section['doknr']}: Inhalt außerhalb der bekannten Absatzstruktur")
         for node in content:
             for key in subsection_keys(node):

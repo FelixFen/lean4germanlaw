@@ -183,6 +183,8 @@ def main():
                 counts["activeAnnexes"] += annex["status"] == "Regeltext"
         if counts["listItems"] != counts["listItemsLinked"]:
             raise ValueError(f"{law}: aktive Nummer oder Buchstabe ohne Regelbeleg")
+        if counts["exceptionWording"] != counts["exceptionsDirect"]:
+            raise ValueError(f"{law}: ausdrücklich formulierte Ausnahme oder Verweisung ohne Direktbeleg")
         wording[law] = counts
     if args.inventory:
         for book in inventory:
