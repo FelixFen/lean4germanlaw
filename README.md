@@ -4,6 +4,15 @@ GermanLegalLean prüft das vollständige Inventar der gespeicherten BGB-Fassung 
 
 **[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)**
 
+## HGB-Pilot
+
+Der Pilot prüft Handelsgewerbe und Kaufmannseigenschaft nach § 1 HGB im archivierten HGB-Stand. Die fachliche Einschätzung, ob der Betrieb eine kaufmännische Einrichtung erfordert, bleibt eine Fallprämisse. [Quellenmanifest](sources/hgb-manifest.json) · [Paketquellen](sources/hgb-packages/)
+
+```bash
+lake exe hgb-demo --json
+python3 scripts/verify_hgb.py
+```
+
 ## Ausführen
 
 Vorausgesetzt sind Lean und Lake aus der stabilen Toolchain **Lean 4.19.0**, beispielsweise über Elan mit der Datei `lean-toolchain`. Der formale Kern verwendet Init und Std. Für Quellenprüfung und Markdown-Ausgabe kommt die Python-3-Standardbibliothek hinzu. Nach Einrichtung der Toolchain läuft der Build mit den gespeicherten Quellen offline.
