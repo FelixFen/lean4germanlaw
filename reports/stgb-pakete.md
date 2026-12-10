@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-103 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 291 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 70 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 70 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+106 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 299 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 73 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 73 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 194 Beweisterme und 337 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 321 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 199 Beweisterme und 347 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 333 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 213 der 291 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 219 der 299 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 37 | 369 |
+| 2 · Besonderer Teil | 406 | 40 | 366 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -162,6 +162,37 @@ Für 213 der 291 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-69a-4-provisional` | Vier Monate vorläufige Entziehung; Sperre drei Monate. | Das Gericht entzieht die Fahrerlaubnis · Sperre bis zum Ablauf des 2026-05-31, vorzeitige Aufhebung frühestens nach 3 Monaten | 0 | 0 |
 | `stgb-69a-1-lifetime` | Sperre für immer, weil fünf Jahre nicht ausreichen. | Das Gericht entzieht die Fahrerlaubnis · Sperre für immer | 0 | 0 |
 | `stgb-69a-too-long` | Eine befristete Sperre von 61 Monaten. | Das Gericht entzieht die Fahrerlaubnis | 1 | 0 |
+
+## Unterschlagung, Haus- und Familiendiebstahl und unbefugter Gebrauch eines Fahrzeugs nach §§ 246, 247, 248b StGB
+
+[Quellenzuordnung](../sources/stgb-packages/embezzlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Embezzlement.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 246 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 247 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 248b | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Zueignung, Anvertrautsein, Angehörigeneigenschaft, häusliche Gemeinschaft, Fahrzeugart und der entgegenstehende Wille sind Eingaben.
+- Die Subsidiarität ist als Eingabe modelliert ("in anderen Vorschriften mit schwererer Strafe bedroht"); welche Vorschrift schwerer straft, wird nicht geprüft.
+- Strafantragsfrist (§ 77b), Antragsberechtigung und die Geringwertigkeit nach § 248a sind nicht Teil des Pakets; § 247 knüpft an eine festgestellte Unterschlagung oder einen festgestellten Diebstahl an.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-246-keeping-found-wallet` | Jan Voss behält eine gefundene fremde Geldbörse samt Inhalt. | Unterschlagung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-246-wallet-returned` | Jan Voss steckt die gefundene Geldbörse ein, um sie dem Fundbüro zu bringen. | — | 5 | 0 |
+| `stgb-246-entrusted-laptop` | Jan Voss verkauft den ihm geliehenen Laptop. | Unterschlagung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Veruntreuende Unterschlagung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-246-attempt` | Jan Voss wird gestellt, bevor er die Sache verkaufen kann. | Versuchte Unterschlagung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-246-subsidiary-theft` | Die Zueignung erfolgt durch Wegnahme; der Diebstahl ist schwerer bedroht. | — | 5 | 0 |
+| `stgb-247-spouse-theft` | Jan Voss nimmt seiner Ehefrau Schmuck weg. | Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-247-flatmate-embezzlement` | Jan Voss behält das Fahrrad seines Mitbewohners, mit dem er in häuslicher Gemeinschaft lebt. | Unterschlagung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-247-stranger` | Jan Voss behält das Fahrrad eines Fremden. | Unterschlagung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-248b-joyride` | Kim Roth fährt mit dem Auto eines Nachbarn eine Runde und stellt es zurück. | Unbefugter Gebrauch eines Fahrzeugs: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-248b-theft-intent` | Kim Roth will das Auto behalten; die schwerer bedrohte Tat verdrängt § 248b. | — | 5 | 0 |
+| `stgb-248b-bicycle` | Kim Roth nimmt das Fahrrad ihres Bruders ohne Erlaubnis in Gebrauch. | Unbefugter Gebrauch eines Fahrzeugs: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 3 | 0 |
+| `stgb-248b-tram` | Kim Roth fährt unbefugt eine Straßenbahn, die an Gleise gebunden ist. | — | 5 | 0 |
 
 ## Vollstreckungsverjährung nach §§ 79–79b StGB
 

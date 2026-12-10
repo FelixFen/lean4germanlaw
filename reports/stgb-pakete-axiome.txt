@@ -50,6 +50,16 @@ gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.findings : Unit
 gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths : Unit
 gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.unsuitableGuard : Unit
 gllRule GermanLegalLean.StGB.DrivingBan.Withdrawal.withdraws : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.complaintRequired : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.elements : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.entrustedCase : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.findings : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.range : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.Incident.vehicle : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.basicPenalty : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.entrustedPenalty : Unit
+gllRule GermanLegalLean.StGB.Embezzlement.usePenalty : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Judgment.barred : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Judgment.extended : Unit
 gllRule GermanLegalLean.StGB.EnforcementLimitation.Judgment.extensionValid : Unit
@@ -70,16 +80,6 @@ gllRule GermanLegalLean.StGB.Extortion.Receiving.elements : Unit
 gllRule GermanLegalLean.StGB.Extortion.Receiving.findings : Unit
 gllRule GermanLegalLean.StGB.Extortion.basicRange : Unit
 gllRule GermanLegalLean.StGB.Extortion.severeRange : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.creditApplies : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.credited : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.findings : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.imposed : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.open : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.relief : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.substitute : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.total : Unit
-gllRule GermanLegalLean.StGB.Fine.Fine.valid : Unit
-gllRule GermanLegalLean.StGB.Fine.substituteDays : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_finished_attempt_needs_prevention_or_earnest_effort : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_participant_cannot_withdraw_by_merely_abandoning : Unit
 gllProof GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.abandoning_an_unfinished_attempt_exempts : Unit
@@ -120,6 +120,11 @@ gllProof GermanLegalLean.StGB.DrivingBan.Examples.bar_must_respect_the_minimum_a
 gllProof GermanLegalLean.StGB.DrivingBan.Examples.drunk_driving_regularly_leads_to_withdrawal : Unit
 gllProof GermanLegalLean.StGB.DrivingBan.Examples.licence_already_in_custody_counts_from_finality : Unit
 gllProof GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.embezzlement_is_subsidiary_and_attempt_is_punishable : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.entrusted_things_carry_the_higher_range : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.keeping_a_found_wallet_needs_appropriation : Unit
+gllProof GermanLegalLean.StGB.Embezzlement.Examples.theft_and_embezzlement_against_relatives_need_a_complaint : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.joint_fine_runs_as_long_as_the_prison_sentence : Unit
 gllProof GermanLegalLean.StGB.EnforcementLimitation.Examples.life_imprisonment_is_never_barred : Unit
@@ -133,12 +138,6 @@ gllProof GermanLegalLean.StGB.Extortion.Examples.receiving_needs_property_offenc
 gllProof GermanLegalLean.StGB.Extortion.Examples.reprehensibility_decides_unlawfulness : Unit
 gllProof GermanLegalLean.StGB.Extortion.Examples.robber_like_punishment_needs_violence_or_threat_to_life : Unit
 gllProof GermanLegalLean.StGB.Extortion.Examples.severe_case_needs_commercial_or_gang_and_no_rebuttal : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one : Unit
-gllProof GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment : Unit
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.attempted' does not depend on any axioms
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.discretionaryDischarge' does not depend on any axioms
 'GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.punishable' does not depend on any axioms
@@ -238,6 +237,21 @@ gllProof GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_
 'GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.DrivingBan.Withdrawal.unsuitableGuard' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.DrivingBan.Withdrawal.withdraws' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Embezzlement.Examples.embezzlement_is_subsidiary_and_attempt_is_punishable' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.entrusted_things_carry_the_higher_range' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.joyriding_needs_a_vehicle_and_no_higher_penalty' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.keeping_a_found_wallet_needs_appropriation' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Examples.theft_and_embezzlement_against_relatives_need_a_complaint' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.complaintRequired' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.elements' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.entrustedCase' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.range' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.unauthorisedUse' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.Incident.vehicle' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.basicPenalty' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.entrustedPenalty' does not depend on any axioms
+'GermanLegalLean.StGB.Embezzlement.usePenalty' does not depend on any axioms
 'GermanLegalLean.StGB.EnforcementLimitation.Examples.fine_of_twenty_rates_is_barred_after_three_years' depends on axioms: [propext,
  Quot.sound]
 'GermanLegalLean.StGB.EnforcementLimitation.Examples.joint_fine_runs_as_long_as_the_prison_sentence' depends on axioms: [propext,
@@ -275,22 +289,16 @@ gllProof GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_
 'GermanLegalLean.StGB.Extortion.Receiving.findings' does not depend on any axioms
 'GermanLegalLean.StGB.Extortion.basicRange' does not depend on any axioms
 'GermanLegalLean.StGB.Extortion.severeRange' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.creditApplies' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.credited' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.findings' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.imposed' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.open' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.relief' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.substitute' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.total' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.Fine.valid' does not depend on any axioms
-'GermanLegalLean.StGB.Fine.substituteDays' does not depend on any axioms
+gllRule GermanLegalLean.StGB.Fine.Fine.creditApplies : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.credited : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.findings : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.imposed : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.open : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.relief : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.substitute : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.total : Unit
+gllRule GermanLegalLean.StGB.Fine.Fine.valid : Unit
+gllRule GermanLegalLean.StGB.Fine.substituteDays : Unit
 gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.againstGerman : Unit
 gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.findings : Unit
 gllRule GermanLegalLean.StGB.ForeignActs.ForeignAct.foreignOffender : Unit
@@ -383,16 +391,12 @@ gllRule GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationLessRange : Uni
 gllRule GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationRange : Unit
 gllRule GermanLegalLean.StGB.LibertyOffences.severeCoercionRange : Unit
 gllRule GermanLegalLean.StGB.LibertyOffences.threatRange : Unit
-gllRule GermanLegalLean.StGB.Limitation.Case.absoluteLimit : Unit
-gllRule GermanLegalLean.StGB.Limitation.Case.expiry : Unit
-gllRule GermanLegalLean.StGB.Limitation.Case.judgmentInTime : Unit
-gllRule GermanLegalLean.StGB.Limitation.Case.ownInterruptions : Unit
-gllRule GermanLegalLean.StGB.Limitation.Case.start : Unit
-gllRule GermanLegalLean.StGB.Limitation.Case.timeBarred : Unit
-gllRule GermanLegalLean.StGB.Limitation.Threat.source : Unit
-gllRule GermanLegalLean.StGB.Limitation.Threat.years : Unit
-gllRule GermanLegalLean.StGB.Limitation.chain : Unit
-gllRule GermanLegalLean.StGB.Limitation.lastDay : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one : Unit
+gllProof GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment : Unit
 gllProof GermanLegalLean.StGB.ForeignActs.Examples.act_against_a_german_abroad_needs_punishability_at_the_place : Unit
 gllProof GermanLegalLean.StGB.ForeignActs.Examples.domestic_acts_are_not_governed_by_section_7 : Unit
 gllProof GermanLegalLean.StGB.ForeignActs.Examples.foreigner_needs_presence_and_failed_extradition : Unit
@@ -443,15 +447,22 @@ gllProof GermanLegalLean.StGB.LibertyOffences.Examples.qualification_needs_week_
 gllProof GermanLegalLean.StGB.LibertyOffences.Examples.qualified_and_death_ranges : Unit
 gllProof GermanLegalLean.StGB.LibertyOffences.Examples.severe_coercion_is_a_rebuttable_rule : Unit
 gllProof GermanLegalLean.StGB.LibertyOffences.Examples.threat_of_felony_is_paragraph_2_other_offences_paragraph_1 : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.first_instance_judgment_before_expiry_prevents_expiry : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.five_years_run_to_the_day_before_the_anniversary : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.interruption_against_another_person_has_no_effect : Unit
-gllProof
-  GermanLegalLean.StGB.Limitation.Examples.interruption_restarts_but_not_after_expiry_and_not_beyond_twice_the_period : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.later_result_postpones_the_start : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.murder_never_becomes_time_barred : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.periods_follow_the_maximum_penalty : Unit
-gllProof GermanLegalLean.StGB.Limitation.Examples.special_case_ranges_do_not_change_the_period : Unit
+'GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.creditApplies' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.credited' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.findings' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.imposed' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.open' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.relief' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.substitute' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.total' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.Fine.valid' does not depend on any axioms
+'GermanLegalLean.StGB.Fine.substituteDays' does not depend on any axioms
 'GermanLegalLean.StGB.ForeignActs.Examples.act_against_a_german_abroad_needs_punishability_at_the_place' does not depend on any axioms
 'GermanLegalLean.StGB.ForeignActs.Examples.domestic_acts_are_not_governed_by_section_7' does not depend on any axioms
 'GermanLegalLean.StGB.ForeignActs.Examples.foreigner_needs_presence_and_failed_extradition' does not depend on any axioms
@@ -593,28 +604,16 @@ gllProof GermanLegalLean.StGB.Limitation.Examples.special_case_ranges_do_not_cha
 'GermanLegalLean.StGB.LibertyOffences.qualifiedDeprivationRange' does not depend on any axioms
 'GermanLegalLean.StGB.LibertyOffences.severeCoercionRange' does not depend on any axioms
 'GermanLegalLean.StGB.LibertyOffences.threatRange' does not depend on any axioms
-'GermanLegalLean.StGB.Limitation.Case.absoluteLimit' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Case.expiry' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Case.judgmentInTime' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Case.ownInterruptions' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Case.start' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Case.timeBarred' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.first_instance_judgment_before_expiry_prevents_expiry' depends on axioms: [propext,
- Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.five_years_run_to_the_day_before_the_anniversary' depends on axioms: [propext,
- Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.interruption_against_another_person_has_no_effect' depends on axioms: [propext,
- Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.interruption_restarts_but_not_after_expiry_and_not_beyond_twice_the_period' depends on axioms: [propext,
- Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.later_result_postpones_the_start' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.murder_never_becomes_time_barred' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.Examples.periods_follow_the_maximum_penalty' does not depend on any axioms
-'GermanLegalLean.StGB.Limitation.Examples.special_case_ranges_do_not_change_the_period' does not depend on any axioms
-'GermanLegalLean.StGB.Limitation.Threat.source' does not depend on any axioms
-'GermanLegalLean.StGB.Limitation.Threat.years' does not depend on any axioms
-'GermanLegalLean.StGB.Limitation.chain' depends on axioms: [propext, Quot.sound]
-'GermanLegalLean.StGB.Limitation.lastDay' depends on axioms: [propext, Quot.sound]
+gllRule GermanLegalLean.StGB.Limitation.Case.absoluteLimit : Unit
+gllRule GermanLegalLean.StGB.Limitation.Case.expiry : Unit
+gllRule GermanLegalLean.StGB.Limitation.Case.judgmentInTime : Unit
+gllRule GermanLegalLean.StGB.Limitation.Case.ownInterruptions : Unit
+gllRule GermanLegalLean.StGB.Limitation.Case.start : Unit
+gllRule GermanLegalLean.StGB.Limitation.Case.timeBarred : Unit
+gllRule GermanLegalLean.StGB.Limitation.Threat.source : Unit
+gllRule GermanLegalLean.StGB.Limitation.Threat.years : Unit
+gllRule GermanLegalLean.StGB.Limitation.chain : Unit
+gllRule GermanLegalLean.StGB.Limitation.lastDay : Unit
 gllRule GermanLegalLean.StGB.MeasureDuration.Detention.ended : Unit
 gllRule GermanLegalLean.StGB.MeasureDuration.Detention.findings : Unit
 gllRule GermanLegalLean.StGB.MeasureDuration.Detention.maximumEnd : Unit
@@ -696,17 +695,15 @@ gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.defending : Uni
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.justified : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.selfDefence : Unit
 gllRule GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.situation : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison : Unit
-gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.first_instance_judgment_before_expiry_prevents_expiry : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.five_years_run_to_the_day_before_the_anniversary : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.interruption_against_another_person_has_no_effect : Unit
+gllProof
+  GermanLegalLean.StGB.Limitation.Examples.interruption_restarts_but_not_after_expiry_and_not_beyond_twice_the_period : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.later_result_postpones_the_start : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.murder_never_becomes_time_barred : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.periods_follow_the_maximum_penalty : Unit
+gllProof GermanLegalLean.StGB.Limitation.Examples.special_case_ranges_do_not_change_the_period : Unit
 gllProof GermanLegalLean.StGB.MeasureDuration.Examples.addiction_treatment_ends_after_two_years : Unit
 gllProof
   GermanLegalLean.StGB.MeasureDuration.Examples.preventive_detention_ends_after_ten_years_without_serious_danger : Unit
@@ -779,12 +776,28 @@ gllProof
   GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.special_legal_relationship_excludes_excuse_and_mitigation : Unit
 gllProof
   GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.unavoidable_mistake_is_not_punished_avoidable_mistake_is_mitigated : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year : Unit
-gllProof
-  GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability : Unit
-gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure : Unit
+'GermanLegalLean.StGB.Limitation.Case.absoluteLimit' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Case.expiry' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Case.judgmentInTime' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Case.ownInterruptions' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Case.start' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Case.timeBarred' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.first_instance_judgment_before_expiry_prevents_expiry' depends on axioms: [propext,
+ Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.five_years_run_to_the_day_before_the_anniversary' depends on axioms: [propext,
+ Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.interruption_against_another_person_has_no_effect' depends on axioms: [propext,
+ Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.interruption_restarts_but_not_after_expiry_and_not_beyond_twice_the_period' depends on axioms: [propext,
+ Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.later_result_postpones_the_start' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.murder_never_becomes_time_barred' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.Examples.periods_follow_the_maximum_penalty' does not depend on any axioms
+'GermanLegalLean.StGB.Limitation.Examples.special_case_ranges_do_not_change_the_period' does not depend on any axioms
+'GermanLegalLean.StGB.Limitation.Threat.source' does not depend on any axioms
+'GermanLegalLean.StGB.Limitation.Threat.years' does not depend on any axioms
+'GermanLegalLean.StGB.Limitation.chain' depends on axioms: [propext, Quot.sound]
+'GermanLegalLean.StGB.Limitation.lastDay' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.MeasureDuration.Detention.ended' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.MeasureDuration.Detention.findings' depends on axioms: [propext, Quot.sound]
 'GermanLegalLean.StGB.MeasureDuration.Detention.maximumEnd' depends on axioms: [propext, Quot.sound]
@@ -928,22 +941,17 @@ gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_u
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.justified' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.selfDefence' does not depend on any axioms
 'GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.situation' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison' does not depend on any axioms
-'GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning' does not depend on any axioms
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison : Unit
+gllRule GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning : Unit
 gllRule GermanLegalLean.StGB.Theft.Theft.complaintRequired : Unit
 gllRule GermanLegalLean.StGB.Theft.Theft.elements : Unit
 gllRule GermanLegalLean.StGB.Theft.Theft.exampleApplies : Unit
@@ -1005,6 +1013,12 @@ gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.trespass : Unit
 gllRule GermanLegalLean.StGB.TrespassAndDamage.Incident.trespassComplaint : Unit
 gllRule GermanLegalLean.StGB.TrespassAndDamage.damagePenalty : Unit
 gllRule GermanLegalLean.StGB.TrespassAndDamage.trespassPenalty : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year : Unit
+gllProof
+  GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability : Unit
+gllProof GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure : Unit
 gllProof GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things : Unit
 gllProof GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges : Unit
 gllProof GermanLegalLean.StGB.Theft.Examples.missing_intent_to_appropriate_is_no_theft : Unit
@@ -1037,6 +1051,22 @@ gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.public_interest_replace
 gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.refusing_to_leave_is_trespass : Unit
 gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.smashing_a_window_is_damage : Unit
 gllProof GermanLegalLean.StGB.TrespassAndDamage.Examples.temporary_or_trivial_change_is_no_alteration : Unit
+'GermanLegalLean.StGB.SentencingThresholds.Examples.dispense_for_severe_consequences_up_to_one_year' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.fine_instead_of_short_prison_with_thirty_rates_per_month' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.reconciliation_dispense_only_up_to_one_year' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.short_prison_needs_indispensability' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Examples.warning_needs_fine_up_to_180_rates_and_no_measure' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.atMostOneYearOrFine' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.dispense' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.findings' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineInstead' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.fineMinimumRates' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonAllowed' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.prisonOverOneYear' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciled' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.reconciliationDispense' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.shortPrison' does not depend on any axioms
+'GermanLegalLean.StGB.SentencingThresholds.Sentencing.warning' does not depend on any axioms
 'GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things' does not depend on any axioms
 'GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges' does not depend on any axioms
 'GermanLegalLean.StGB.Theft.Examples.missing_intent_to_appropriate_is_no_theft' does not depend on any axioms
