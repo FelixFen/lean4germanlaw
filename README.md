@@ -6,11 +6,12 @@ GermanLegalLean prüft das vollständige Inventar der gespeicherten BGB-Fassung 
 
 ## HGB-Pilot
 
-Der Pilot prüft Handelsgewerbe und Kaufmannseigenschaft nach §§ 1–2 HGB im archivierten HGB-Stand. § 2 erfasst die freiwillige Eintragung und die Löschung auf Antrag. Die fachliche Einschätzung, ob der Betrieb eine kaufmännische Einrichtung erfordert, bleibt eine Fallprämisse. [Quellenmanifest](sources/hgb-manifest.json) · [Paketquellen](sources/hgb-packages/)
+Abschnitt **Kaufleute** umfasst §§ 1–3 und §§ 5–7 HGB. § 4 ist im gepinnten Stand als weggefallen verzeichnet. Der Pilot erfasst Kaufmannseigenschaft, Eintragung, Land- und Forstwirtschaft, Berufung auf den Registereintrag, Handelsgesellschaften und öffentlich-rechtliche Beschränkungen. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md) · [Paketbericht](reports/hgb-pakete.md)
 
 ```bash
 lake exe hgb-demo --json
-python3 scripts/verify_hgb.py
+python3 scripts/verify_hgb.py --section 010010
+python3 scripts/verify_hgb.py --inventory
 ```
 
 ## Ausführen

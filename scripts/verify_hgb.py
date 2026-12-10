@@ -3,34 +3,47 @@
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from xml.etree import ElementTree as ET
 from zipfile import BadZipFile, ZipFile
 
-from fetch_sources import ROOT, normalized_text, section_digest, sections, sha256
+from bgb_inventory import Row
+from fetch_sources import ROOT, normalized_text, section_digest, sections, sha256, stand
 from verify_packages import (
-    import_modules, prepare_audit, read_json, require_list, require_strings,
-    verify_audit, verify_runtime, verify_statement,
+    ALLOWED_AXIOMS, archived_package_source, compare_candidate, import_modules, json_report, make_report, markdown,
+    md_cell, prepare_audit_shards, read_json, report_index, require_list, require_strings, verify_audit,
+    verify_external_sources, verify_interpretive_sources, verify_promulgation_sources, verify_runtime,
+    verify_statement, write_case_archive,
 )
+
+
+def read_hgb(xml):
+    root = ET.fromstring(xml)
+    if root.tag != "dokumente" or root.get("doknr") != "BJNR002190897":
+        raise ValueError("Das XML gehört nicht zum GiI-Dokument BJNR002190897.")
+    return root
+
+
+def load_archive(source):
+    archive = archived_package_source(source, ".zip", r"https://www\.gesetze-im-internet\.de/hgb/xml\.zip")
+    with ZipFile(archive) as zipped:
+        xml = zipped.read(source["xmlMember"])
+    root = read_hgb(xml)
+    if (sha256(xml) != source["xmlSha256"] or root.get("doknr") != source["documentId"]
+            or root.get("builddate") != source["providerBuildDate"] or stand(root) != source["providerStand"]):
+        raise ValueError("Hash oder Dokumentdaten des HGB-XML weichen ab.")
+    return xml, root
 
 
 def load_source():
     source = read_json(ROOT / "sources/hgb-manifest.json")
-    archive = ROOT / source["path"]
-    if source["statute"] != "HGB" or sha256(archive.read_bytes()) != source["sha256"]:
-        raise ValueError("Das archivierte HGB stimmt nicht mit dem Quellenmanifest überein.")
-    with ZipFile(archive) as zipped:
-        xml = zipped.read(source["xmlMember"])
-    root = ET.fromstring(xml)
-    if (sha256(xml) != source["xmlSha256"] or root.tag != "dokumente"
-            or root.get("doknr") != source["documentId"]
-            or root.get("builddate") != source["providerBuildDate"]):
-        raise ValueError("Hash oder Dokumentdaten des HGB-XML weichen ab.")
-
+    _, root = load_archive(source)
     return source, root
 
 
@@ -66,9 +79,18 @@ def load_packages(source, root):
                 raise ValueError(f"§ {number} hat keine verzeichneten Aussagen.")
             for statement in statements:
                 verify_statement(statement, number, node, {}, statement_ids)
+        verify_external_sources(package)
+        verify_interpretive_sources(package)
+        verify_promulgation_sources(package)
         packages.append(package)
     if not packages:
         raise ValueError("Keine HGB-Normpakete gefunden.")
+    if source.get("interpretiveSources"):
+        verify_interpretive_sources({
+            "id": "hgb",
+            "sections": [section for package in packages for section in package["sections"]],
+            "interpretiveSources": source["interpretiveSources"],
+        })
     return packages
 
 
@@ -132,7 +154,14 @@ def inventory(source, root, packages):
             else:
                 raise ValueError(f"HGB-Norm ohne erkennbare Einordnung: {label}.")
             marker = {"paragraph": number, "label": label, "status": status}
-        chapters[chapter]["provisions"].append(marker)
+        body = node.find("textdaten/text")
+        notes = node.findall("textdaten/fussnoten") + node.findall("textdaten/text/Footnotes")
+        chapters[chapter]["provisions"].append(dict(
+            marker, xmlDocumentId=document_id,
+            title=" ".join(node.findtext("metadaten/titel", "").split()),
+            text=normalized_text(body) if body is not None else "",
+            footnotes=[normalized_text(note) for note in notes if normalized_text(note)],
+        ))
     statuses = [p["status"] for c in chapters.values() for p in c["provisions"]]
     return {
         "normSet": source["id"], "xmlRecords": len(root), "books": books,
@@ -142,20 +171,124 @@ def inventory(source, root, packages):
     }
 
 
-def verify(source, packages):
+def report_rows(coverage):
+    for book, title in coverage["books"].items():
+        yield Row(0, "", "book", int(book) // 10, "", "", book, title, "", "", "structure", "structure")
+        for chapter in coverage["chapters"]:
+            if chapter["book"] != book:
+                continue
+            for entry in chapter["provisions"]:
+                if entry["text"]:
+                    yield Row(0, entry["xmlDocumentId"], "section", int(book) // 10, entry["label"],
+                              entry["paragraph"], chapter["code"], entry["title"], entry["text"],
+                              "\n".join(entry["footnotes"]), entry["status"], "text")
+
+
+def inventory_markdown(coverage):
+    lines = [
+        "# Strukturelles Inventar des Handelsgesetzbuchs", "",
+        f"Geprüfter Normenstand `{coverage['normSet']}` mit {coverage['xmlRecords']} XML-Datensätzen "
+        f"und {coverage['provisionsWithText']} Paragraphen mit Normtext.",
+        "[Vollständiges Inventar](hgb-inventar.json) · [Quellenmanifest](../sources/hgb-manifest.json)", "",
+        "| Buch und Abschnitt | Titel | Normtext | Modelliert | Teilweise | Ausstehend |",
+        "|---|---|---:|---:|---:|---:|",
+    ]
+    for chapter in coverage["chapters"]:
+        statuses = [entry["status"] for entry in chapter["provisions"]]
+        complete, partial, missing = (statuses.count(s) for s in ("complete", "partial", "pending"))
+        lines.append(f"| `{chapter['code']}` | {md_cell(chapter['title'])} | {complete + partial + missing} "
+                     f"| {complete} | {partial} | {missing} |")
+    return "\n".join(lines) + "\n"
+
+
+def compare_version(source, root, packages, candidate):
+    result = compare_candidate(source, packages, candidate, read_candidate=read_hgb)
+    baseline = sections(root)
+    updated = sections(read_hgb(candidate.read_bytes()))
+    result["inventoryChanges"] = {
+        "added": sorted(updated.keys() - baseline.keys()),
+        "removed": sorted(baseline.keys() - updated.keys()),
+        "changed": sorted(k for k in baseline.keys() & updated.keys()
+                          if section_digest(baseline[k]) != section_digest(updated[k])
+                          or baseline[k].get("doknr") != updated[k].get("doknr")),
+    }
+    return result
+
+
+def audit_packages(packages, scratch):
+    shards = scratch / "audit"
+    prepare_audit_shards(packages, shards)
+    files = sorted(shards.glob("Part*.lean"))
+    workers = os.environ.get("GLL_AUDIT_JOBS", "2")
+    if not re.fullmatch(r"[1-9][0-9]?", workers):
+        raise ValueError("GLL_AUDIT_JOBS muss eine positive Zahl zwischen 1 und 99 sein.")
+
+    def run_shard(path):
+        return subprocess.check_output(["lake", "env", "lean", str(path)], cwd=ROOT)
+
+    audit_log = scratch / "hgb-pakete-axiome.txt"
+    with ThreadPoolExecutor(max_workers=int(workers)) as executor, audit_log.open("wb") as target:
+        for output in executor.map(run_shard, files):
+            target.write(output)
+    return audit_log, verify_audit(packages, audit_log)
+
+
+def audit_counterchecks(source, scratch):
+    log = scratch / "hgb-gegenproben-axiome.txt"
+    expected, outputs = [], []
+    for path in source.get("countercheckFiles", []):
+        proof_file = (ROOT / path).resolve()
+        if not proof_file.is_relative_to(ROOT / "GermanLegalLean/Verification") or proof_file.suffix != ".lean":
+            raise ValueError(f"Ungültiger HGB-Gegenprobenpfad {path}.")
+        source_text = proof_file.read_text(encoding="utf-8")
+        expected.extend(re.findall(r"^#print axioms (\S+)$", source_text, re.M))
+        outputs.append(subprocess.check_output(["lake", "env", "lean", str(proof_file)], cwd=ROOT, text=True))
+    audit = "".join(outputs)
+    entries = re.findall(r"^'([^']+)' (?:does not depend on any axioms|depends on axioms: \[([^\]]*)\])$", audit, re.M)
+    if not expected or sorted(name.rsplit(".", 1)[-1] for name, _ in entries) != sorted(expected):
+        raise ValueError("Axiomprotokoll der HGB-Gegenproben stimmt nicht mit den Prüfdateien überein.")
+    for name, axioms in entries:
+        if {item.strip() for item in axioms.split(",") if item.strip()} - ALLOWED_AXIOMS:
+            raise ValueError(f"Unzulässige Axiome in der HGB-Gegenprobe {name}.")
+    log.write_text(audit, encoding="utf-8")
+    return log
+
+
+def verify(source, root, packages, coverage, clean):
+    if clean:
+        subprocess.run(["lake", "clean"], cwd=ROOT, check=True)
     subprocess.run(["lake", "build", "hgb-demo"], cwd=ROOT, check=True)
-    with tempfile.TemporaryDirectory(prefix="verify-hgb-") as directory:
+    directory_path = ROOT / "reports"
+    directory_path.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=".verify-hgb-", dir=directory_path) as directory:
         scratch = Path(directory)
-        audit_lean = scratch / "Audit.lean"
-        audit_log = scratch / "audit.txt"
         runtime = scratch / "runtime.json"
-        prepare_audit(packages, audit_lean)
-        with audit_log.open("wb") as out:
-            subprocess.run(["lake", "env", "lean", str(audit_lean)], cwd=ROOT, stdout=out, check=True)
         with runtime.open("wb") as out:
             subprocess.run(["lake", "exe", "hgb-demo", "--json"], cwd=ROOT, stdout=out, check=True)
-        audit = verify_audit(packages, audit_log)
         runs = verify_runtime(packages, source, {}, runtime)
+        audit_log, audit = audit_packages(packages, scratch)
+        countercheck_log = audit_counterchecks(source, scratch)
+        report = make_report(source, list(report_rows(coverage)), {}, packages, audit, runs)
+        candidate, _ = load_archive(source["comparison"])
+        candidate_path = scratch / "candidate.xml"
+        candidate_path.write_bytes(candidate)
+        comparison = compare_version(source, root, packages, candidate_path)
+        comparison["candidate"]["archivePath"] = source["comparison"]["path"]
+        index = scratch / "hgb-pakete.json"
+        archive = scratch / "hgb-pakete-faelle.json.gz"
+        write_case_archive(archive, report)
+        index.write_text(json_report(report_index(report, archive)), encoding="utf-8")
+        artifacts = {
+            "hgb-pakete.md": markdown(report, index, archive, statute="HGB",
+                                      manifest="hgb-manifest.json", package_directory="hgb-packages"),
+            "hgb-inventar.json": json_report(coverage),
+            "hgb-inventar.md": inventory_markdown(coverage),
+            "hgb-fassungsvergleich.json": json_report(comparison),
+        }
+        for file, text in artifacts.items():
+            (scratch / file).write_text(text, encoding="utf-8")
+        for path in (audit_log, countercheck_log, index, archive, *(scratch / file for file in artifacts)):
+            path.replace(directory_path / path.name)
     cases = sum(len(run["cases"]) for run in runs.values())
     print(f"{len(packages)} HGB-Normpakete mit {len(audit['proofNames'])} Lean-Nachweisen und {cases} Fällen geprüft.")
 
@@ -164,7 +297,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--inventory", action="store_true", help="HGB-Inventur und Modellabdeckung als JSON")
-    mode.add_argument("--section", help="vollständige Modellabdeckung eines HGB-Abschnitts verlangen")
+    mode.add_argument("--compare", type=Path, help="Änderungen zu einem entpackten HGB-XML als JSON")
+    parser.add_argument("--section", help="vollständige Modellabdeckung eines HGB-Abschnitts verlangen")
+    parser.add_argument("--clean", action="store_true", help="HGB-Build vor der Prüfung neu erstellen")
     args = parser.parse_args()
     try:
         source, root = load_source()
@@ -172,6 +307,8 @@ if __name__ == "__main__":
         coverage = inventory(source, root, packages)
         if args.inventory:
             print(json.dumps(coverage, ensure_ascii=False, indent=2))
+        elif args.compare:
+            print(json.dumps(compare_version(source, root, packages, args.compare), ensure_ascii=False, indent=2))
         else:
             if args.section:
                 chapter = next((c for c in coverage["chapters"] if c["code"] == args.section), None)
@@ -181,7 +318,7 @@ if __name__ == "__main__":
                 if missing:
                     raise ValueError(f"Abschnitt {chapter['title']}: {', '.join(missing)} noch nicht vollständig modelliert.")
                 print(f"Abschnitt {chapter['title']}: Modellabdeckung geprüft.")
-            verify(source, packages)
+            verify(source, root, packages, coverage, args.clean)
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, BadZipFile, subprocess.CalledProcessError) as error:
         print(str(error), file=sys.stderr)
         raise SystemExit(1) from error
