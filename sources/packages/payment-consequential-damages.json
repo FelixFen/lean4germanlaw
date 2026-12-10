@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-consequential-damages",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentConsequentialDamagesCases",
+  "limits": [
+    "Anspruchsidentität, verbleibende Anspruchsvoraussetzungen nach anderen Rechtsgrundlagen, wesentliche Ursache, Verschulden, Wirksamkeit einer Abrede und Euro-Bewertung bleiben ausdrücklich zugeordnete Beurteilungen.",
+    "Geprüfte Höchstgrenze ist die gesetzlich bezeichnete Haftungsbegrenzung auf 12.500 Euro. Weitere individualvertragliche Lösungen, Vergleiche, ausländische Regeln sowie allgemeine Ansprüche bei territorialeingeschränktem Satz 3 benötigen eine gesonderte Beurteilung.",
+    "Ist weder ein tatsächlich erteilter Auftrag noch dessen Zugehörigkeit zum konkreten Zahlungsvorgang feststellbar, bleibt die in diesem Paket ausführbare §-675z-Bewertung offen beziehungsweise außerhalb ihrer Voraussetzungen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentConsequentialDamages",
+    "GermanLegalLean.Verification.IndependentPaymentConsequentialDamagesAndProof"
+  ],
+  "sections": [
+    {
+      "paragraph": "675z",
+      "xmlDocumentId": "BJNR001950896BJNE268101123",
+      "sha256": "f9cf802559e884b96c18b62c8006cb99f627c42b1cdea4aafe01f440202b8289",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 675u und 675y sind hinsichtlich der dort geregelten Ansprüche eines Zahlungsdienstnutzers abschließend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Claim.bound",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Claim.otherBasisDisplaced",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Claim.additionalPosition",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Loss.bound",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.IndependentBasis.supports",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.independentlySupportedClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_exact_special_position_displaces_another_ground_but_separate_loss_needs_its_own_basis",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_separate_loss_and_the_two_exhaustive_special_remedies_are_allocated_individually",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.rejection_of_one_special_remedy_does_not_establish_an_independent_loss"
+          ],
+          "caseIds": [
+            "675z-EIGENER-FOLGESCHADEN"
+          ],
+          "premises": [
+            "Anspruchsidentität und Feststellungen zu weiteren Anspruchsgrundlagen werden pro Position erhoben und an das bezeichnete Dienstverhältnis gebunden."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.2.agreed-cap-for-separate-execution-loss",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "kann auf 12 500 Euro begrenzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Loss.fromExecutionDefect",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Clearance.removesReceiptForDamages",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.CapAgreement.binding",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.CapReview.applies",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.ordinaryAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_exact_agreed_cap_and_its_four_exceptions_change_the_same_proved_amount",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_real_cap_and_each_independent_exception_are_distinct_from_proving_the_loss",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.unproved_absence_of_a_cap_cannot_be_turned_into_a_specific_agreement"
+          ],
+          "caseIds": [
+            "675z-GELTUNG-DER-HAFTUNGSGRENZE"
+          ],
+          "premises": [
+            "Wirksame belastungsspezifische Haftungsabrede, zugeordnete Verlustursache, Euro-Bewertung sowie die übrige Grundlage werden eigenständig beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.2.exception-to-consequential-damage-cap",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "dies gilt nicht für Vorsatz und grobe Fahrlässigkeit, den Zinsschaden und für Gefahren, die der Zahlungsdienstleister besonders übernommen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.CapExceptions.applies",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.CapReview.applies",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.ordinaryAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_exact_agreed_cap_and_its_four_exceptions_change_the_same_proved_amount",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_real_cap_and_each_independent_exception_are_distinct_from_proving_the_loss",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.unproved_absence_of_a_cap_cannot_be_turned_into_a_specific_agreement"
+          ],
+          "caseIds": [
+            "675z-GELTUNG-DER-HAFTUNGSGRENZE"
+          ],
+          "premises": [
+            "Vier getrennte, auf diesen Schuldner und Verlust bezogene rechtliche Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.3.intermediary-fault-attributed-as-own-fault",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "ein Verschulden, das einer zwischengeschalteten Stelle zur Last fällt, wie eigenes Verschulden zu vertreten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.bound",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.faultAttributed",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.amountViaAttribution"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_nominated_intermediary_excludes_attribution_while_mixed_territory_excludes_the_specific_rule",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.intermediary_nomination_requires_the_essential_cause_and_the_right_component",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_distinct_provider_must_actually_have_the_transaction_related_role"
+          ],
+          "caseIds": [
+            "675z-ZWISCHENBANK-UND-ZURECHNUNG"
+          ],
+          "premises": [
+            "Tatsächlich zwischengeschaltete Stelle, konkrete Teilnahme, individuell zugeordneter Verschuldensbefund und Geltungsbereich."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.3.exception-for-customer-nominated-intermediary",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "es sei denn, dass die wesentliche Ursache bei einer zwischengeschalteten Stelle liegt, die der Zahlungsdienstnutzer vorgegeben hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.nominationException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_nominated_intermediary_excludes_attribution_while_mixed_territory_excludes_the_specific_rule",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.intermediary_nomination_requires_the_essential_cause_and_the_right_component",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_distinct_provider_must_actually_have_the_transaction_related_role"
+          ],
+          "caseIds": [
+            "675z-ZWISCHENBANK-UND-ZURECHNUNG"
+          ],
+          "premises": [
+            "Die Vorgabe genau dieser Stelle durch den Nutzer und das Gewicht ihrer konkreten Ursache werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.4.customers-nominated-intermediary-liable-instead",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "haftet die von dem Zahlungsdienstnutzer vorgegebene zwischengeschaltete Stelle anstelle des Zahlungsdienstleisters des Zahlungsdienstnutzers.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.substituteAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_nominated_intermediary_excludes_attribution_while_mixed_territory_excludes_the_specific_rule",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.intermediary_nomination_requires_the_essential_cause_and_the_right_component",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_distinct_provider_must_actually_have_the_transaction_related_role"
+          ],
+          "caseIds": [
+            "675z-ZWISCHENBANK-UND-ZURECHNUNG"
+          ],
+          "premises": [
+            "Verbleibender Verlust und weitere Haftungsvoraussetzungen werden gesondert für die tatsächlich vorgegebene Stelle bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.5.wrong-identifier-defence-applies-to-this-loss",
+          "absatz": null,
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "§ 675y Absatz 5 Satz 1 ist auf die Haftung eines Zahlungsdienstleisters nach den Sätzen 2 bis 4 entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.LossIdentifierDefense.withRemaining",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.ordinaryAmount",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.substituteAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.only_the_exact_identifier_related_damage_part_is_removed_before_applying_the_cap",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_separate_loss_and_the_two_exhaustive_special_remedies_are_allocated_individually",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.intermediary_nomination_requires_the_essential_cause_and_the_right_component"
+          ],
+          "caseIds": [
+            "675z-TEILBETRAG-AUS-FEHLKENNUNG"
+          ],
+          "premises": [
+            "Konkrete Zuordnung selbst eingegebener Fehlkennung, tatsächlicher Ausführung und individuell bemessener Anteil am geprüften zusätzlichen Euro-Schaden."
+          ]
+        },
+        {
+          "id": "bgb.675z.0.6.no-statutory-attribution-for-mixed-eea-component",
+          "absatz": null,
+          "satz": 6,
+          "nummer": null,
+          "excerpt": "ist § 675z Satz 3 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.mixedInsideAttributionExcluded",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.attributionTerritoriallyExcluded",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.faultAttributed",
+            "GermanLegalLean.BGB.PaymentConsequentialDamages.Intermediary.nominationException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentConsequentialDamagesCases.the_nominated_intermediary_excludes_attribution_while_mixed_territory_excludes_the_specific_rule",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.intermediary_nomination_requires_the_essential_cause_and_the_right_component",
+            "GermanLegalLean.Verification.IndependentPaymentConsequentialDamages.a_distinct_provider_must_actually_have_the_transaction_related_role"
+          ],
+          "caseIds": [
+            "675z-ZWISCHENBANK-UND-ZURECHNUNG"
+          ],
+          "premises": [
+            "Ein tatsächlich am Enddienst beteiligter Betreiber liegt außerhalb und der genau untersuchte Teil innerhalb des EWR; für Außenabschnitte gesondert § 675e Abs. 2 Nr. 1."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675u",
+          "xmlDocumentId": "BJNR001950896BJNE267601123",
+          "sha256": "79b3c8f7edb1422a090dfc645e37fdb1212b5056da6a9868d8756bbb9dbe0d81",
+          "pinpoint": "S. 1–5",
+          "usedBy": [
+            "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions"
+          ]
+        },
+        {
+          "paragraph": "675y",
+          "xmlDocumentId": "BJNR001950896BJNE268001123",
+          "sha256": "00f7b56ae7c8a63900bdf2a407765f943a8bad9694153ef9e3c8b314760f24b9",
+          "pinpoint": "Abs. 1–6 und insbesondere Abs. 5 S. 1",
+          "usedBy": [
+            "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions",
+            "bgb.675z.0.2.agreed-cap-for-separate-execution-loss",
+            "bgb.675z.0.5.wrong-identifier-defence-applies-to-this-loss"
+          ]
+        },
+        {
+          "paragraph": "280",
+          "xmlDocumentId": "BJNR001950896BJNE027302377",
+          "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+          "pinpoint": "Abs. 1, eine mögliche weitere Anspruchsgrundlage",
+          "usedBy": [
+            "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions",
+            "bgb.675z.0.2.agreed-cap-for-separate-execution-loss",
+            "bgb.675z.0.4.customers-nominated-intermediary-liable-instead"
+          ]
+        },
+        {
+          "paragraph": "276",
+          "xmlDocumentId": "BJNR001950896BJNE026902377",
+          "sha256": "a1e0eed2d6980f1641b06638311ea24a4c3ec88839b1f3c9b639728f80c9fbbf",
+          "pinpoint": "Abs. 1–3, allgemeines Vertretenmüssen",
+          "usedBy": [
+            "bgb.675z.0.2.exception-to-consequential-damage-cap",
+            "bgb.675z.0.3.intermediary-fault-attributed-as-own-fault"
+          ]
+        },
+        {
+          "paragraph": "278",
+          "xmlDocumentId": "BJNR001950896BJNE027102377",
+          "sha256": "fb7099d7294dc2e02f7becd69220201e57b340b6c050256ecc3246417cb02019",
+          "pinpoint": "S. 1, ergänzend zur speziell geprüften Zurechnung",
+          "usedBy": [
+            "bgb.675z.0.3.intermediary-fault-attributed-as-own-fault"
+          ]
+        },
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 S. 1 Nr. 1 Buchst. b",
+          "usedBy": [
+            "bgb.675z.0.6.no-statutory-attribution-for-mixed-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 2 Nr. 1 und Abs. 4",
+          "usedBy": [
+            "bgb.675z.0.2.exception-to-consequential-damage-cap",
+            "bgb.675z.0.6.no-statutory-attribution-for-mixed-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675o",
+          "xmlDocumentId": "BJNR001950896BJNE267001123",
+          "sha256": "16b57d9bb7d6f6b2a404cc67ea92140f9764e769dcf4a9956a34af946235da2d",
+          "pinpoint": "Abs. 3, beschränkte Zugangsfiktion",
+          "usedBy": [
+            "bgb.675z.0.2.agreed-cap-for-separate-execution-loss",
+            "bgb.675z.0.3.intermediary-fault-attributed-as-own-fault",
+            "bgb.675z.0.4.customers-nominated-intermediary-liable-instead"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 1–4",
+          "usedBy": [
+            "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Materialien erläutern den über § 675y hinausgehenden Posten und die Geografie. Maßgeblich bleibt das gepinnte geltende BGB.",
+      "locations": [
+        {
+          "pages": "176–177",
+          "context": "Eigenständige Folgeschäden und Bereichsausschluss für Satz 3",
+          "usedBy": [
+            "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions",
+            "bgb.675z.0.6.no-statutory-attribution-for-mixed-eea-component"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-16-11643",
+      "path": "sources/originals/bt-drs-16-11643/1611643.pdf",
+      "url": "https://dserver.bundestag.de/btd/16/116/1611643.pdf",
+      "sha256": "d33a8723c074c131698b1fc2c649eaad4dbe007ab35b0bff131e80f675a44c4c",
+      "retrievedAt": "2026-12-10T10:58:03.923732Z",
+      "issuedAt": "2009-01-21",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie",
+      "versionDifference": "Frühere Begründung ist eine Auslegungshilfe. Der aktuelle Wortlaut umfasst auch verspätete Ausführung und die neu gegliederten Gebietsgrenzen.",
+      "locations": [
+        {
+          "pages": "118",
+          "context": "Haftungsgrenze und Auswechselung der konkret vom Nutzer vorgegebenen Zwischenstelle",
+          "usedBy": [
+            "bgb.675z.0.2.agreed-cap-for-separate-execution-loss",
+            "bgb.675z.0.4.customers-nominated-intermediary-liable-instead"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675z.0.1.special-payment-remedies-are-exhaustive-for-covered-positions",
+            "bgb.675z.0.2.agreed-cap-for-separate-execution-loss",
+            "bgb.675z.0.2.exception-to-consequential-damage-cap",
+            "bgb.675z.0.3.intermediary-fault-attributed-as-own-fault",
+            "bgb.675z.0.3.exception-for-customer-nominated-intermediary",
+            "bgb.675z.0.4.customers-nominated-intermediary-liable-instead",
+            "bgb.675z.0.5.wrong-identifier-defence-applies-to-this-loss",
+            "bgb.675z.0.6.no-statutory-attribution-for-mixed-eea-component"
+          ]
+        }
+      ]
+    }
+  ]
+}

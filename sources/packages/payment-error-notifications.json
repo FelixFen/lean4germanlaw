@@ -1,0 +1,477 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-error-notifications",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentErrorNotificationsCases",
+  "limits": [
+    "Die Quelle erfasst das dritte Unterkapitel Haftung (§§ 675u–676c) und knüpft die gesonderten Ausnahmen für andere Ansprüche in Abs. 3 und 5 an § 675z Satz 1. Unverzüglichkeit und Einordnung eines konkreten Fehlers sind gesonderte Sachverhaltsfeststellungen.",
+    "Übliche 13-Monats-Frist wird über §§ 186–188 berechnet. Ort, örtliche Feiertage und die Geltung der Verschiebung nach § 193 werden gesondert erfasst. Eine wirksame, für einen Nichtverbraucher einschlägige andere Frist kann nach § 675e Abs. 4 mit ihrem individuell beurteilten Ende ausgewertet werden.",
+    "Art. 248 § 7 und § 14 betreffen die Zahlerseite. § 10 kann auch rechtlich einschlägige Empfängerinformationen zu § 8 erfassen. Rechtlich richtige Inhalte, zulässige Form und tatsächliche Unterrichtung werden je Vorgang getrennt vorausgesetzt. Die Reichweite nur nach Art. 248 § 11 hinreichender Information ist eine eigene nicht automatisch entschiedene Beurteilung.",
+    "Der Fristbeginn ist entweder belegbar, für den Bewertungszeitpunkt ausdrücklich ausgeschlossen oder offen. Beim Ausschluss zählt in der Leitprüfung zu Abs. 5 die Anzeige beim Kontoführer auch für Ansprüche gegen den beteiligten Auslösedienst entsprechend der Gesetzesbegründung.",
+    "Erfasst werden Steuerungsfälle mit belegtem Auftrag und unabhängig davon auch konkret verbuchte, unautorisierte Belastungen ohne vom Nutzer erteilten Auftrag. Der Gegenstand muss über Zahlungs-ID, Dienstverhältnis und Buchung zuordenbar sein."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentErrorNotifications",
+    "GermanLegalLean.Verification.IndependentPaymentRecourseAndExclusions"
+  ],
+  "sections": [
+    {
+      "paragraph": "676b",
+      "xmlDocumentId": "BJNR001950896BJNE268401123",
+      "sha256": "81a455b04e436141e4a74a66548dafe52199ba0c897f938162bee12e1eaf5f5f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.676b.1.1.user-notifies-provider-promptly-after-discovering-payment-error",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer hat seinen Zahlungsdienstleister unverzüglich nach Feststellung eines nicht autorisierten oder fehlerhaft ausgeführten Zahlungsvorgangs zu unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Error.qualifies",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Case.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Discovery.dutyArises",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.UserNotice.entersFile",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.UserNotice.promptlyFulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.immediate_notice_and_outer_clock_are_different_legal_requirements",
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.an_actual_unrequested_debit_can_fix_the_clock_without_a_fictitious_order",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.actual_discovery_and_prompt_notice_are_separate_from_the_long_stop",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.an_unrelated_payment_component_does_not_poison_the_bound_receipt_time",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_known_unauthorized_debit_without_any_user_order_still_allows_valid_notice",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_monthly_recipient_route_is_tied_to_their_own_provider_and_actual_execution",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_later_valid_notice_is_not_the_unknown_first_valid_notice"
+          ],
+          "caseIds": [
+            "676b-FESTSTELLUNG-UND-ANZEIGE"
+          ],
+          "premises": [
+            "Konkrete Zahlung oder unautorisierte Kontobelastung, tatsächliche Feststellung, eigener für diese Position zuständiger Dienstleister, wirksamer Zugang und rechtliche Bewertung der Unverzüglichkeit."
+          ]
+        },
+        {
+          "id": "bgb.676b.2.1.claims-and-objections-barred-after-standard-thirteen-months",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ansprüche und Einwendungen des Zahlungsdienstnutzers gegen den Zahlungsdienstleister nach diesem Unterkapitel sind ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.NoticeFile.timely",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.NoticeFile.timeBarArises",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.primaryBar",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.liabilitySubchapter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.a_time_bar_needs_qualifying_provider_information_and_no_timely_notice_in_a_complete_file",
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.an_actual_unrequested_debit_can_fix_the_clock_without_a_fictitious_order",
+            "GermanLegalLean.Verification.IndependentPaymentNoticeCalendar.the_notice_period_is_thirteen_calendar_months_with_month_end_and_distinct_local_shift",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_notice_clock_uses_the_later_of_charge_and_qualifying_information",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_defence_under_the_liability_subchapter_has_the_ordinary_notice_cutoff"
+          ],
+          "caseIds": [
+            "676b-FESTSTELLUNG-UND-ANZEIGE",
+            "676b-REGULÄRE-UND-SPÄTERE-INFORMATION",
+            "676b-BELASTUNG-OHNE-NUTZERAUFTRAG"
+          ],
+          "premises": [
+            "Konkreter Anspruch oder Einwendung in diesem Haftungsunterkapitel. Kalendermonate, zuständiger Anbieter, Zeitbezug der Unterrichtung und nachgewiesene vollständige Anzeigenakte zum Fristablauf."
+          ]
+        },
+        {
+          "id": "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "anderenfalls ist für den Fristbeginn der Tag der Unterrichtung maßgeblich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Debit.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ProviderInformation.qualifies",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.InformationReview.withStart",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Clock.withFinalDay",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.NoticeFile.timely"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.immediate_notice_and_outer_clock_are_different_legal_requirements",
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.a_time_bar_needs_qualifying_provider_information_and_no_timely_notice_in_a_complete_file",
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.an_actual_unrequested_debit_can_fix_the_clock_without_a_fictitious_order",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_notice_clock_uses_the_later_of_charge_and_qualifying_information",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_later_valid_notice_is_not_the_unknown_first_valid_notice"
+          ],
+          "caseIds": [
+            "676b-REGULÄRE-UND-SPÄTERE-INFORMATION",
+            "676b-BELASTUNG-OHNE-NUTZERAUFTRAG"
+          ],
+          "premises": [
+            "Die Unterrichtung muss tatsächlich rechtlich erfolgt und genau diesem Anbieter, Nutzer und Vorgang zugeordnet sein. Unterstellte Information oder Mindestturnus allein reichen nicht."
+          ]
+        },
+        {
+          "id": "bgb.676b.3.1.other-claim-survives-nonculpable-prevention",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "dass der Zahlungsdienstnutzer diese Ansprüche auch nach Ablauf der Frist geltend machen kann, wenn er ohne Verschulden an der Einhaltung der Frist verhindert war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Prevention.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.PreventionReview.establishes",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.independentSurvivesPrevention",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.independentTimeBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.bank_notice_controls_third_party_preservation_and_only_other_claims_have_a_prevention_exception",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.actual_discovery_and_prompt_notice_are_separate_from_the_long_stop",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_defence_under_the_liability_subchapter_has_the_ordinary_notice_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_later_valid_notice_is_not_the_unknown_first_valid_notice"
+          ],
+          "caseIds": [
+            "676b-ANDERER-ANSPRUCH-BEI-VERHINDERUNG"
+          ],
+          "premises": [
+            "Gesondert geprüftes, fristkausales Hindernis ohne Verschulden des bezeichneten Nutzers und genau diesem Anspruch zugeordnet, der außerhalb § 675z Satz 1 liegt."
+          ]
+        },
+        {
+          "id": "bgb.676b.4.1.time-bar-and-notice-to-account-servicer-after-initiation",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind Ansprüche und Einwendungen des Zahlungsdienstnutzers gegen seinen kontoführenden Zahlungsdienstleister ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Case.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Case.barSource",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.NoticeFile.timeBarArises",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.primaryBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.bank_notice_controls_third_party_preservation_and_only_other_claims_have_a_prevention_exception",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.only_receipt_by_the_servicing_bank_locks_in_the_pisp_preservation_route",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_same_notification_identity_cannot_establish_inconsistent_bank_and_customer_dates"
+          ],
+          "caseIds": [
+            "676b-KONTOFÜHRER-UND-AUSLÖSER"
+          ],
+          "premises": [
+            "Beteiligter Auslösedienst, tatsächlich zuständiger Kontoführer, betroffene Kontobelastung und vollständige Anzeigenakte der Kontobank."
+          ]
+        },
+        {
+          "id": "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "anderenfalls ist für den Fristbeginn der Tag der Unterrichtung durch den kontoführenden Zahlungsdienstleister maßgeblich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Case.clockSource",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Debit.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ProviderInformation.qualifies",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.InformationReview.withStart",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Clock.withFinalDay"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.bank_notice_controls_third_party_preservation_and_only_other_claims_have_a_prevention_exception",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.only_receipt_by_the_servicing_bank_locks_in_the_pisp_preservation_route",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_same_notification_identity_cannot_establish_inconsistent_bank_and_customer_dates"
+          ],
+          "caseIds": [
+            "676b-KONTOFÜHRER-UND-AUSLÖSER"
+          ],
+          "premises": [
+            "Nur zuerst rechtlich vollständige, konkret zugeordnete Unterrichtung der für dieses Konto zuständigen Bank bestimmt bei späterer Nachholung den Beginn."
+          ]
+        },
+        {
+          "id": "bgb.676b.5.1.1.notice-to-account-servicer-also-preserves-other-claims-against-initiator",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Anzeige an den kontoführenden Zahlungsdienstleister auch zur Erhaltung von Ansprüchen und Einwendungen des Zahlungsdienstnutzers gegen den Zahlungsauslösedienstleister genügt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.independentInitiationPreserved",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.independentTimeBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.bank_notice_controls_third_party_preservation_and_only_other_claims_have_a_prevention_exception",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.only_receipt_by_the_servicing_bank_locks_in_the_pisp_preservation_route",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_same_notification_identity_cannot_establish_inconsistent_bank_and_customer_dates",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_later_valid_notice_is_not_the_unknown_first_valid_notice"
+          ],
+          "caseIds": [
+            "676b-KONTOFÜHRER-UND-AUSLÖSER"
+          ],
+          "premises": [
+            "Rechtzeitige Bankanzeige erhält nicht abschließend nach § 675z Satz 1 erfasste Rechtspositionen beim tatsächlich an dieser Zahlung beteiligten Auslösedienst."
+          ]
+        },
+        {
+          "id": "bgb.676b.5.1.2.other-claims-survive-nonculpable-prevention-for-both-providers",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "auch nach Ablauf der Frist geltend machen kann, wenn er ohne Verschulden an der Einhaltung der Frist verhindert war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentErrorNotifications.Prevention.bound",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.PreventionReview.establishes",
+            "GermanLegalLean.BGB.PaymentErrorNotifications.ClaimedPosition.independentSurvivesPrevention"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentErrorNotificationsCases.bank_notice_controls_third_party_preservation_and_only_other_claims_have_a_prevention_exception",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.only_receipt_by_the_servicing_bank_locks_in_the_pisp_preservation_route",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.the_same_notification_identity_cannot_establish_inconsistent_bank_and_customer_dates",
+            "GermanLegalLean.Verification.IndependentPaymentErrorNotifications.a_later_valid_notice_is_not_the_unknown_first_valid_notice"
+          ],
+          "caseIds": [
+            "676b-KONTOFÜHRER-UND-AUSLÖSER"
+          ],
+          "premises": [
+            "Schuldlose Verhinderung an der Einhaltung gerade des errechneten, rechtlich einschlägigen Anzeigeendes. Sonderregel für konkret getrennte weitere Ansprüche gegen Kontoführer oder Auslösedienst."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Anwendungsbereich der in §§ 187–193 geregelten Zählregeln",
+          "usedBy": [
+            "bgb.676b.2.1.claims-and-objections-barred-after-standard-thirteen-months",
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.1.time-bar-and-notice-to-account-servicer-after-initiation",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1, Ereignistag wird bei kalendarischer Rechnung nicht mitgerechnet",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2–3, Monatsfrist einschließlich Kalendertagsersatz",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Gesonderte Verschiebung des Fristendes unter ausdrücklich benannten lokalen Voraussetzungen",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 4, gesetzlich begrenzte Möglichkeit anderer Fristvereinbarungen für Nichtverbraucher",
+          "usedBy": [
+            "bgb.676b.2.1.claims-and-objections-barred-after-standard-thirteen-months",
+            "bgb.676b.4.1.time-bar-and-notice-to-account-servicer-after-initiation"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1, tatsächlicher Zugang des Zahlungsauftrags in den Art.-248-Varianten",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "paragraph": "675z",
+          "xmlDocumentId": "BJNR001950896BJNE268101123",
+          "sha256": "f9cf802559e884b96c18b62c8006cb99f627c42b1cdea4aafe01f440202b8289",
+          "pinpoint": "S. 1, Identität und Abgrenzung der abschließend geregelten anspruchsbezogenen Rechtsfolgen",
+          "usedBy": [
+            "bgb.676b.3.1.other-claim-survives-nonculpable-prevention",
+            "bgb.676b.5.1.1.notice-to-account-servicer-also-preserves-other-claims-against-initiator",
+            "bgb.676b.5.1.2.other-claims-survive-nonculpable-prevention-for-both-providers"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Gesetzesbegründung erläutert die gesonderten Rollen und die Wirkung im Verhältnis zum Auslösedienst. Der aktuelle Wortlaut bleibt Normgrundlage.",
+      "locations": [
+        {
+          "pages": "178–179",
+          "context": "Kenntnis, Rechtsverlust, maßgeblicher Bankzugang und Zeitpunkt der Bankunterrichtung, gesonderte schuldlose Verhinderung",
+          "usedBy": [
+            "bgb.676b.1.1.user-notifies-provider-promptly-after-discovering-payment-error",
+            "bgb.676b.2.1.claims-and-objections-barred-after-standard-thirteen-months",
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.3.1.other-claim-survives-nonculpable-prevention",
+            "bgb.676b.4.1.time-bar-and-notice-to-account-servicer-after-initiation",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation",
+            "bgb.676b.5.1.1.notice-to-account-servicer-also-preserves-other-claims-against-initiator",
+            "bgb.676b.5.1.2.other-claims-survive-nonculpable-prevention-for-both-providers"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.676b.1.1.user-notifies-provider-promptly-after-discovering-payment-error",
+            "bgb.676b.2.1.claims-and-objections-barred-after-standard-thirteen-months",
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.3.1.other-claim-survives-nonculpable-prevention",
+            "bgb.676b.4.1.time-bar-and-notice-to-account-servicer-after-initiation",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation",
+            "bgb.676b.5.1.1.notice-to-account-servicer-also-preserves-other-claims-against-initiator",
+            "bgb.676b.5.1.2.other-claims-survive-nonculpable-prevention-for-both-providers"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 7",
+          "citation": "Art. 248 § 7 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234901123",
+          "sha256": "817b72100adab91fbc46c272b4e864adfd59ebe176554cb56c88f8fd81c5f5a7",
+          "status": "external-premise",
+          "excerpt": "Nach Belastung des Kontos des Zahlers mit dem Zahlungsbetrag eines einzelnen Zahlungsvorgangs",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 8",
+          "citation": "Art. 248 § 8 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235001123",
+          "sha256": "bee3a9d3a0d718b66e2edf4cbb6d2a4a61fa0158a447cf86fb9e8ef65a711e65",
+          "status": "external-premise",
+          "excerpt": "Nach Ausführung eines einzelnen Zahlungsvorgangs teilt der Zahlungsdienstleister des Zahlungsempfängers diesem unverzüglich",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 10",
+          "citation": "Art. 248 § 10 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235200140",
+          "sha256": "7b038954c50be8843140a19578d813d513aec8ea5267964dfca743cd61b0f876",
+          "status": "external-premise",
+          "excerpt": "eine andere Häufigkeit und eine von § 3 abweichende Form oder ein abweichendes Verfahren vereinbaren",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 11",
+          "citation": "Art. 248 § 11 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235302123",
+          "sha256": "e200838c1caa048c77fff5f1a69eb862315ac922e3cf00975ce8cde95bdfbe22",
+          "status": "external-premise",
+          "excerpt": "können die Vertragsparteien abweichend von den §§ 7 und 8 vereinbaren",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 14",
+          "citation": "Art. 248 § 14 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235601123",
+          "sha256": "8a7533164a3c17f218ea766b5e7a3a8931e8aafd3ca0edf9db66dcf3deffd122",
+          "status": "external-premise",
+          "excerpt": "Nach Zugang des Zahlungsauftrags unterrichtet der Zahlungsdienstleister des Zahlers diesen hinsichtlich der von ihm zu erbringenden Zahlungsdienste",
+          "usedBy": [
+            "bgb.676b.2.2.thirteen-months-start-on-charge-or-later-qualifying-information",
+            "bgb.676b.4.2.only-account-servicer-information-starts-clock-after-initiation"
+          ]
+        }
+      ]
+    }
+  ]
+}

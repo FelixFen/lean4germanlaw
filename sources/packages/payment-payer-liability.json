@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-payer-liability",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentPayerLiabilityCases",
+  "limits": [
+    "Schadensumfang, Bemerkbarkeit, rechtliche Einordnung von Vorsatz, grober Fahrlässigkeit und Betrugsabsicht sowie die tatsächliche Verursachung bleiben jeweils festzustellende Fälle. Geprüft wird ein konkret belegter einzelner Zahlungsvorgang, zusammenhängende Haftungshöchstbeträge über mehrere Vorgänge brauchen eine gesonderte Prüfung.",
+    "Ob starke Kundenauthentifizierung aufsichtsrechtlich hätte verlangt werden müssen, ist eine eigenständige Frage. § 1 Abs. 24 ZAG liefert Kategorien, Unabhängigkeit und Schutz von Daten, die technisch und fachlich zuzuordnen sind. § 55 ZAG und seine Ausnahmen werden hier nicht vollständig formalisiert.",
+    "Beschränkte Bemessung, Vollschaden, gesetzliche Schutzausnahmen und ein eventuell verbliebener Regress sind getrennte Positionen. Ob weiterer Schadensersatz, Leistung oder Aufrechnung bereits einen konkreten Restschaden mindert, ist ausdrücklich zu beurteilen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentPayerLiability",
+    "GermanLegalLean.Statutes.BGB.PaymentInstrumentForTransaction",
+    "GermanLegalLean.Verification.IndependentPaymentValueRefundAndLiability"
+  ],
+  "sections": [
+    {
+      "paragraph": "675v",
+      "xmlDocumentId": "BJNR001950896BJNE267701123",
+      "sha256": "18a7028ae657c9e13cd0ce37165879933e701c0a364e768627b1fd125eb59374",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675v.1.1.payer-loss-liability-up-to-fifty-euros",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Beruhen nicht autorisierte Zahlungsvorgänge auf der Nutzung eines verloren gegangenen, gestohlenen oder sonst abhandengekommenen Zahlungsinstruments oder auf der sonstigen missbräuchlichen Verwendung eines Zahlungsinstruments, so kann der Zahlungsdienstleister des Zahlers von diesem den Ersatz des hierdurch entstandenen Schadens bis zu einem Betrag von 50 Euro verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Damage.linked",
+            "GermanLegalLean.BGB.PaymentPayerLiability.InstrumentUse.identified",
+            "GermanLegalLean.BGB.PaymentPayerLiability.InstrumentUse.qualifies",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.underlyingLimited",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withLimitedAmount",
+            "GermanLegalLean.BGB.PaymentInstrumentForTransaction.appliesByTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.capped_amount_at_fifty_and_two_independent_limited_exceptions",
+            "GermanLegalLean.Verification.IndependentPayerLiability.the_current_individual_payment_can_use_the_documented_continuing_instrument_agreement",
+            "GermanLegalLean.Verification.IndependentPayerLiability.limited_amount_and_both_exceptions_have_independent_supported_cases",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount",
+            "GermanLegalLean.Verification.IndependentPayerLiability.earlier_relevant_reporting_outage_displaces_only_the_limited_liability_path"
+          ],
+          "caseIds": [
+            "675v-HOECHSTBETRAG-UND-VERLUSTURSACHE"
+          ],
+          "premises": [
+            "Ausgeführte nicht autorisierte Zahlung, instrumentbezogene Ursache, nachgewiesener positiver Euro-Schaden und Abwesenheit anwendbarer Vorrangregeln."
+          ]
+        },
+        {
+          "id": "bgb.675v.2.1.1.no-limited-liability-if-loss-or-misuse-was-undetectable-before-payment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "es ihm nicht möglich gewesen ist, den Verlust, den Diebstahl, das Abhandenkommen oder eine sonstige missbräuchliche Verwendung des Zahlungsinstruments vor dem nicht autorisierten Zahlungsvorgang zu bemerken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Detectability.exception",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.limitedException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.capped_amount_at_fifty_and_two_independent_limited_exceptions",
+            "GermanLegalLean.Verification.IndependentPayerLiability.limited_amount_and_both_exceptions_have_independent_supported_cases"
+          ],
+          "caseIds": [
+            "675v-HOECHSTBETRAG-UND-VERLUSTURSACHE"
+          ],
+          "premises": [
+            "Fehlende Möglichkeit zur Wahrnehmung vor diesem konkreten Vorgang ist eigenständig belegt."
+          ]
+        },
+        {
+          "id": "bgb.675v.2.1.2.no-limited-liability-if-provider-side-caused-instrument-loss",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Verlust des Zahlungsinstruments durch einen Angestellten, einen Agenten, eine Zweigniederlassung eines Zahlungsdienstleisters oder eine sonstige Stelle, an die Tätigkeiten des Zahlungsdienstleisters ausgelagert wurden, verursacht worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.ProviderLossCause.exception",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.limitedException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.capped_amount_at_fifty_and_two_independent_limited_exceptions",
+            "GermanLegalLean.Verification.IndependentPayerLiability.limited_amount_and_both_exceptions_have_independent_supported_cases"
+          ],
+          "caseIds": [
+            "675v-HOECHSTBETRAG-UND-VERLUSTURSACHE"
+          ],
+          "premises": [
+            "Tatsächlich identifizierte Stelle in gesetzlicher Rolle und ursächliches Abhandenkommen des konkret benutzten Zahlungsinstruments."
+          ]
+        },
+        {
+          "id": "bgb.675v.3.1.full-liability-for-caused-damage-in-statutory-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von den Absätzen 1 und 2 ist der Zahler seinem Zahlungsdienstleister zum Ersatz des gesamten Schadens verpflichtet, der infolge eines nicht autorisierten Zahlungsvorgangs entstanden ist, wenn der Zahler",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.rawFull",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withFullAmount",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Damage.linked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.fraud_and_causally_relevant_gross_fault_can_entail_full_damages",
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.lack_of_authentication_removes_normally_full_payer_claim_but_not_fraud_and_has_own_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount",
+            "GermanLegalLean.Verification.IndependentPayerLiability.report_protection_follows_the_time_of_use_and_fraud_is_a_separate_exception"
+          ],
+          "caseIds": [
+            "675v-BETRUG-UND-PFLICHTVERSTOSS"
+          ],
+          "premises": [
+            "Konkreter Gesamtschaden des Zahlerdienstleisters, bestätigter gesetzlicher Vollhaftungsgrund sowie genauer Vorrang der Schutzvorschriften."
+          ]
+        },
+        {
+          "id": "bgb.675v.3.1.1.full-damage-for-payer-fraud",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in betrügerischer Absicht gehandelt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.FraudAssessment.fraud",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.rawFull",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withFullAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.fraud_and_causally_relevant_gross_fault_can_entail_full_damages",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount",
+            "GermanLegalLean.Verification.IndependentPayerLiability.report_protection_follows_the_time_of_use_and_fraud_is_a_separate_exception",
+            "GermanLegalLean.Verification.IndependentPayerLiability.an_apparently_pre_loss_report_is_open_for_conflicting_dates_of_the_same_incident"
+          ],
+          "caseIds": [
+            "675v-BETRUG-UND-PFLICHTVERSTOSS"
+          ],
+          "premises": [
+            "Nachweislich auf den konkreten Schaden und Vorgang bezogenes betrügerisches Handeln des Zahlers, das auch nach der Zahlung liegen kann."
+          ]
+        },
+        {
+          "id": "bgb.675v.3.1.2.intentional-or-grossly-negligent-causal-breach",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "den Schaden herbeigeführt hat durch vorsätzliche oder grob fahrlässige Verletzung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Breach.supportsFullLiability",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Breach.ruleApplies",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.rawFull"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.fraud_and_causally_relevant_gross_fault_can_entail_full_damages",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount"
+          ],
+          "caseIds": [
+            "675v-BETRUG-UND-PFLICHTVERSTOSS"
+          ],
+          "premises": [
+            "Positiv belegter kausaler Pflichtverstoß und tatsächlich festgestellter Vorsatz oder grobe Fahrlässigkeit."
+          ]
+        },
+        {
+          "id": "bgb.675v.3.1.2.a.breach-of-user-duty-under-section-675l-paragraph-one",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einer oder mehrerer Pflichten gemäß § 675l Absatz 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Breach.ruleApplies",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Breach.supportsFullLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.fraud_and_causally_relevant_gross_fault_can_entail_full_damages",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount"
+          ],
+          "caseIds": [
+            "675v-BETRUG-UND-PFLICHTVERSTOSS"
+          ],
+          "premises": [
+            "Sachlich und zeitlich konkret anwendbare Sicherungs- oder Meldepflicht desselben Zahlungsinstruments."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "bgb.675v.3.1.2.b.breach-of-valid-instrument-terms",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einer oder mehrerer vereinbarter Bedingungen für die Ausgabe und Nutzung des Zahlungsinstruments.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Breach.ruleApplies",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Breach.supportsFullLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.fraud_and_causally_relevant_gross_fault_can_entail_full_damages",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount"
+          ],
+          "caseIds": [
+            "675v-BETRUG-UND-PFLICHTVERSTOSS"
+          ],
+          "premises": [
+            "Wirksame für den konkreten Zahler und dasselbe Zahlungsinstrument geltende Ausgabe- oder Nutzungsbedingung."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "bgb.675v.4.1.1.payer-protected-if-payer-provider-did-not-require-strong-authentication",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Zahlungsdienstleister des Zahlers eine starke Kundenauthentifizierung im Sinne des § 1 Absatz 24 des Zahlungsdiensteaufsichtsgesetzes nicht verlangt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.DemandReview.exception",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.authenticationException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.lack_of_authentication_removes_normally_full_payer_claim_but_not_fraud_and_has_own_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.strong_authentication_separates_demand_acceptance_fraud_and_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.same_identity_with_different_times_cannot_confirm_authentication_recourse"
+          ],
+          "caseIds": [
+            "675v-AUTHENTIFIZIERUNG-UND-REGRESS"
+          ],
+          "premises": [
+            "Rechtlich konkret zuständiger Zahlungsdienstleister des Zahlers und bestätigtes tatsächliches Nichtverlangen im bezeichneten Zahlungsvorgang. Betrügerische Absicht ist gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.675v.4.1.2.payer-protected-if-payee-side-did-not-accept-strong-authentication",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Zahlungsempfänger oder sein Zahlungsdienstleister eine starke Kundenauthentifizierung im Sinne des § 1 Absatz 24 des Zahlungsdiensteaufsichtsgesetzes nicht akzeptiert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Method.strong",
+            "GermanLegalLean.BGB.PaymentPayerLiability.NoAcceptance.exception",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.authenticationException"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.lack_of_authentication_removes_normally_full_payer_claim_but_not_fraud_and_has_own_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.strong_authentication_separates_demand_acceptance_fraud_and_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.same_identity_with_different_times_cannot_confirm_authentication_recourse"
+          ],
+          "caseIds": [
+            "675v-AUTHENTIFIZIERUNG-UND-REGRESS"
+          ],
+          "premises": [
+            "Konkrete Nichtakzeptanz durch den genau bezeichneten Empfänger oder seinen Anbieter. Die Merkmale eines starken Verfahrens sind fallbezogen belegt."
+          ]
+        },
+        {
+          "id": "bgb.675v.4.2.fraud-removes-strong-authentication-protection",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn der Zahler in betrügerischer Absicht gehandelt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.FraudAssessment.fraud",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.authenticationException",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withFullAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.lack_of_authentication_removes_normally_full_payer_claim_but_not_fraud_and_has_own_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount",
+            "GermanLegalLean.Verification.IndependentPayerLiability.strong_authentication_separates_demand_acceptance_fraud_and_recourse"
+          ],
+          "caseIds": [
+            "675v-AUTHENTIFIZIERUNG-UND-REGRESS"
+          ],
+          "premises": [
+            "Für genau diese Zahlung und Schadensposition belegte betrügerische Absicht dieses Zahlers."
+          ]
+        },
+        {
+          "id": "bgb.675v.4.3.recourse-against-party-not-accepting-strong-authentication",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Im Fall von Satz 1 Nummer 2 ist derjenige, der eine starke Kundenauthentifizierung nicht akzeptiert, verpflichtet, dem Zahlungsdienstleister des Zahlers den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.Recourse.withAmount",
+            "GermanLegalLean.BGB.PaymentPayerLiability.NoAcceptance.exception",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Damage.linked"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.lack_of_authentication_removes_normally_full_payer_claim_but_not_fraud_and_has_own_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.strong_authentication_separates_demand_acceptance_fraud_and_recourse",
+            "GermanLegalLean.Verification.IndependentPayerLiability.same_identity_with_different_times_cannot_confirm_authentication_recourse"
+          ],
+          "caseIds": [
+            "675v-AUTHENTIFIZIERUNG-UND-REGRESS"
+          ],
+          "premises": [
+            "Regress gegenüber der tatsächlich nichtakzeptierenden Stelle für den gerade daraus verbliebenen Schaden des zuständigen Zahlerdienstleisters."
+          ]
+        },
+        {
+          "id": "bgb.675v.5.1.no-payer-liability-for-instrument-use-after-valid-loss-report",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von den Absätzen 1 und 3 ist der Zahler nicht zum Ersatz von Schäden verpflichtet, die aus der Nutzung eines nach der Anzeige gemäß § 675l Absatz 1 Satz 2 verwendeten Zahlungsinstruments entstanden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.ReportProtection.covers",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.protectionAfterReport",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withFullAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.use_after_notice_and_prior_unavailable_channels_preserve_different_protections",
+            "GermanLegalLean.Verification.IndependentPayerLiability.report_protection_follows_the_time_of_use_and_fraud_is_a_separate_exception",
+            "GermanLegalLean.Verification.IndependentPayerLiability.an_apparently_pre_loss_report_is_open_for_conflicting_dates_of_the_same_incident"
+          ],
+          "caseIds": [
+            "675v-ANZEIGE-UND-MELDEMITTEL"
+          ],
+          "premises": [
+            "Wirksame Anzeige für dasselbe Instrument und denselben Vorfall, nachgeordnet konkret ursächliche Instrumentennutzung und gesondert geprüfte Betrugsausnahme."
+          ]
+        },
+        {
+          "id": "bgb.675v.5.2.no-limited-liability-if-provider-did-not-ensure-reporting-means",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Zahler ist auch nicht zum Ersatz von Schäden im Sinne des Absatzes 1 verpflichtet, wenn der Zahlungsdienstleister seiner Pflicht gemäß § 675m Abs. 1 Nr. 3 nicht nachgekommen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.ProviderMeansReview.covers",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.protectionMissingMeans",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withLimitedAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.use_after_notice_and_prior_unavailable_channels_preserve_different_protections",
+            "GermanLegalLean.Verification.IndependentPayerLiability.earlier_relevant_reporting_outage_displaces_only_the_limited_liability_path"
+          ],
+          "caseIds": [
+            "675v-ANZEIGE-UND-MELDEMITTEL"
+          ],
+          "premises": [
+            "Für den konkret relevanten Zeitraum belegte Nichterfüllung der Pflicht zur Bereitstellung der gesetzlich geeigneten Mittel, Schutzposition nur für die beschränkte Haftung."
+          ]
+        },
+        {
+          "id": "bgb.675v.5.3.fraud-removes-reporting-protections",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Sätze 1 und 2 sind nicht anzuwenden, wenn der Zahler in betrügerischer Absicht gehandelt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentPayerLiability.FraudAssessment.fraud",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.protectionAfterReport",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.protectionMissingMeans",
+            "GermanLegalLean.BGB.PaymentPayerLiability.Assessment.withFullAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentPayerLiabilityCases.use_after_notice_and_prior_unavailable_channels_preserve_different_protections",
+            "GermanLegalLean.Verification.IndependentPayerLiability.gross_causal_breach_and_later_fraud_support_actual_full_damage_without_duplicating_the_limited_amount",
+            "GermanLegalLean.Verification.IndependentPayerLiability.report_protection_follows_the_time_of_use_and_fraud_is_a_separate_exception",
+            "GermanLegalLean.Verification.IndependentPayerLiability.an_apparently_pre_loss_report_is_open_for_conflicting_dates_of_the_same_incident"
+          ],
+          "caseIds": [
+            "675v-ANZEIGE-UND-MELDEMITTEL"
+          ],
+          "premises": [
+            "Die nachgewiesene betroffene betrügerische Absicht des Zahlers nimmt die beiden Schutzausnahmen für denselben Vorgang zurück."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "276",
+          "xmlDocumentId": "BJNR001950896BJNE026902377",
+          "sha256": "a1e0eed2d6980f1641b06638311ea24a4c3ec88839b1f3c9b639728f80c9fbbf",
+          "pinpoint": "Abs. 1 und 2 zum eigenständig rechtlich geprüften Verschuldensmaßstab",
+          "usedBy": [
+            "bgb.675v.2.1.1.no-limited-liability-if-loss-or-misuse-was-undetectable-before-payment",
+            "bgb.675v.3.1.2.intentional-or-grossly-negligent-causal-breach"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 4 für tatsächlich vereinbarte Abweichung mit Nichtverbrauchern, jeweils getrennte Anwendungsfrage",
+          "usedBy": [
+            "bgb.675v.1.1.payer-loss-liability-up-to-fifty-euros",
+            "bgb.675v.3.1.full-liability-for-caused-damage-in-statutory-cases"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 2–3 und Abs. 3 für konkret und separat geprüfte Kleinbetrags- und E-Geld-Regel",
+          "usedBy": [
+            "bgb.675v.1.1.payer-loss-liability-up-to-fifty-euros",
+            "bgb.675v.4.2.fraud-removes-strong-authentication-protection",
+            "bgb.675v.5.1.no-payer-liability-for-instrument-use-after-valid-loss-report",
+            "bgb.675v.5.2.no-limited-liability-if-provider-did-not-ensure-reporting-means"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 1 zur rechtlichen Autorisierung des konkreten Zahlungsauftrags",
+          "usedBy": [
+            "bgb.675v.1.1.payer-loss-liability-up-to-fifty-euros",
+            "bgb.675v.3.1.full-liability-for-caused-damage-in-statutory-cases"
+          ]
+        },
+        {
+          "paragraph": "675l",
+          "xmlDocumentId": "BJNR001950896BJNE266701123",
+          "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+          "pinpoint": "Abs. 1 Satz 1 und 2 zu Schutz- und Meldepflicht, Abs. 2 zur wirksamen konkreten Instrumentenbedingung",
+          "usedBy": [
+            "bgb.675v.3.1.2.a.breach-of-user-duty-under-section-675l-paragraph-one",
+            "bgb.675v.3.1.2.b.breach-of-valid-instrument-terms",
+            "bgb.675v.5.1.no-payer-liability-for-instrument-use-after-valid-loss-report"
+          ]
+        },
+        {
+          "paragraph": "675m",
+          "xmlDocumentId": "BJNR001950896BJNE266801123",
+          "sha256": "a535fb9fb03cc3ade9d874fcd82651bb7b3e949f615b660cf0821d5e90f168ba",
+          "pinpoint": "Abs. 1 Nr. 3 zur konkret erfassten Verfügbarkeit der gesetzlich vorgesehenen Mittel",
+          "usedBy": [
+            "bgb.675v.5.2.no-limited-liability-if-provider-did-not-ensure-reporting-means"
+          ]
+        },
+        {
+          "paragraph": "675w",
+          "xmlDocumentId": "BJNR001950896BJNE267801123",
+          "sha256": "f46438fb3969b071d0044f2404354d534db35b8c4f0cb547c0a184a01cfd41aa",
+          "pinpoint": "Unabhängige Beweisfrage bei streitiger Autorisierung und hoher subjektiver Vorwerfbarkeit",
+          "usedBy": [
+            "bgb.675v.3.1.1.full-damage-for-payer-fraud",
+            "bgb.675v.3.1.2.intentional-or-grossly-negligent-causal-breach"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 24 zu Kategorien und Qualität der starken Kundenauthentifizierung",
+          "usedBy": [
+            "bgb.675v.4.1.1.payer-protected-if-payer-provider-did-not-require-strong-authentication",
+            "bgb.675v.4.1.2.payer-protected-if-payee-side-did-not-accept-strong-authentication",
+            "bgb.675v.4.3.recourse-against-party-not-accepting-strong-authentication"
+          ]
+        },
+        {
+          "paragraph": "55",
+          "xmlDocumentId": "BJNR244610017BJNE005601000",
+          "sha256": "f641fa967ea245f7f7d6b103844e240e389378e1c210be68c7eb694885660ec5",
+          "pinpoint": "Abs. 1 ff. zu gesonderter aufsichtsrechtlicher Verpflichtung und ihrer Reichweite",
+          "usedBy": [
+            "bgb.675v.4.1.1.payer-protected-if-payer-provider-did-not-require-strong-authentication",
+            "bgb.675v.4.1.2.payer-protected-if-payee-side-did-not-accept-strong-authentication"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die fachliche Auslegung der Beispielfälle geht vom aktuellen Normtext aus.",
+      "locations": [
+        {
+          "pages": "Druck-S. 165–167",
+          "context": "Höchstbetrag, Verlustausnahmen, unabhängig spätere Kollusion, Aufwand der Authentifizierung sowie zwei verschiedene Schutz- und Regresswege.",
+          "usedBy": [
+            "bgb.675v.1.1.payer-loss-liability-up-to-fifty-euros",
+            "bgb.675v.2.1.1.no-limited-liability-if-loss-or-misuse-was-undetectable-before-payment",
+            "bgb.675v.2.1.2.no-limited-liability-if-provider-side-caused-instrument-loss",
+            "bgb.675v.3.1.1.full-damage-for-payer-fraud",
+            "bgb.675v.3.1.2.intentional-or-grossly-negligent-causal-breach",
+            "bgb.675v.4.1.1.payer-protected-if-payer-provider-did-not-require-strong-authentication",
+            "bgb.675v.4.1.2.payer-protected-if-payee-side-did-not-accept-strong-authentication",
+            "bgb.675v.4.3.recourse-against-party-not-accepting-strong-authentication",
+            "bgb.675v.5.1.no-payer-liability-for-instrument-use-after-valid-loss-report"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675v.1.1.payer-loss-liability-up-to-fifty-euros",
+            "bgb.675v.3.1.full-liability-for-caused-damage-in-statutory-cases",
+            "bgb.675v.5.1.no-payer-liability-for-instrument-use-after-valid-loss-report"
+          ]
+        }
+      ]
+    }
+  ]
+}

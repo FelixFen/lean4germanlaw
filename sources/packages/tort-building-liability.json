@@ -1,0 +1,310 @@
+{
+  "schemaVersion": 1,
+  "id": "tort-building-liability",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TortBuildingCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.TortBuildingLiability",
+    "GermanLegalLean.Verification.IndependentBuildingLiability"
+  ],
+  "limits": [
+    "Eigentum, rechtlich qualifizierter Eigenbesitz, tatsächlicher Besitz und Nutzung werden fallbezogen geprüft.",
+    "Rechtlich bestimmtes Fristende bleibt Eingabe. Für ein tatsächliches Schadensereignis wird keine pauschale Verlängerung nach § 193 abgeleitet.",
+    "Die Verlagerung nach § 837 gilt für die konkret betroffene Besitzposition. Die Ausdehnung der Nachhaftung nach § 836 Abs. 2 auf frühere besondere Rechtsbesitz- oder Unterhaltungspositionen benötigt eine ausdrücklich zugeordnete Einordnung."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter konsolidierter Wortlaut der Abhängigkeiten. Einzelne historische Geltungszeiträume noch nicht ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "872",
+          "xmlDocumentId": "BJNR001950896BJNE090102377",
+          "sha256": "6542ae419d1cd0bbf6596a969ac0e47f2d4619bd129442734ed0b0856c7a1aac",
+          "pinpoint": "Eigenbesitz als Besitz der Sache als eigenes Gut.",
+          "usedBy": [
+            "bgb.836.3.1.possession_is_possession_as_if_owner"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Anschluss für ein rechtlich bestimmtes Jahresende; Berechnung extern.",
+          "usedBy": [
+            "bgb.836.2.1.earlier_possessor_is_liable_for_one_year_after_possession_ends"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Anschluss für ein rechtlich bestimmtes Jahresende; Berechnung extern.",
+          "usedBy": [
+            "bgb.836.2.1.earlier_possessor_is_liable_for_one_year_after_possession_ends"
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "paragraph": "836",
+      "xmlDocumentId": "BJNR001950896BJNE086502377",
+      "sha256": "e7e4917ed2d632e876f496269f2b98ddecf86dd1eb2da05de3a9fbb7308edbf8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.836.1.1.land_possessor_answers_for_defective_collapse_or_detachment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird durch den Einsturz eines Gebäudes oder eines anderen mit einem Grundstück verbundenen Werkes oder durch die Ablösung von Teilen des Gebäudes oder des Werkes ein Mensch getötet, der Körper oder die Gesundheit eines Menschen verletzt oder eine Sache beschädigt, so ist der Besitzer des Grundstücks, sofern der Einsturz oder die Ablösung die Folge fehlerhafter Errichtung oder mangelhafter Unterhaltung ist, verpflichtet, dem Verletzten den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingDamage.established",
+            "GermanLegalLean.BGB.TortBuildingLiability.LandPossessor.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.land_liability_requires_scoped_ownership_like_possession_and_an_established_damage_cause",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.regular_current_and_prior_possession_apply_only_for_the_identified_defect_and_time",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.one_unsuccessful_candidate_without_a_complete_review_does_not_establish_landowner_liability",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.allocation_to_the_rightful_building_possessor_is_separate_from_the_prohibition_of_a_claim_against_oneself"
+          ],
+          "caseIds": [
+            "tort-building-land-possessor",
+            "tort-building-tenant",
+            "tort-building-separate-building-possession"
+          ],
+          "premises": [
+            "Konkreter Einsturz oder Ablösung, gesonderte Errichtungs- oder Unterhaltungsursache und dadurch verursachter Schaden."
+          ]
+        },
+        {
+          "id": "bgb.836.1.2.due_care_in_averting_the_danger_excludes_the_possessors_liability",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht tritt nicht ein, wenn der Besitzer zum Zwecke der Abwendung der Gefahr die im Verkehr erforderliche Sorgfalt beobachtet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.LandPossessor.compensation",
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingUnderRight.compensation",
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingMaintenance.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.land_liability_requires_scoped_ownership_like_possession_and_an_established_damage_cause",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.regular_current_and_prior_possession_apply_only_for_the_identified_defect_and_time"
+          ],
+          "caseIds": [
+            "tort-building-land-possessor",
+            "tort-building-caretaking-owner"
+          ],
+          "premises": [
+            "Gebotene Sorgfalt genau zur Abwendung dieser Gefahr."
+          ]
+        },
+        {
+          "id": "bgb.836.2.1.earlier_possessor_is_liable_for_one_year_after_possession_ends",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein früherer Besitzer des Grundstücks ist für den Schaden verantwortlich, wenn der Einsturz oder die Ablösung innerhalb eines Jahres nach der Beendigung seines Besitzes eintritt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.PreviousRole.applies",
+            "GermanLegalLean.BGB.TortBuildingLiability.FormerPossessor.withinYear",
+            "GermanLegalLean.BGB.TortBuildingLiability.FormerPossessor.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.previous_possession_and_intervening_possession_opportunity_are_separate",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.a_concrete_earlier_successor_opportunity_has_priority_over_an_unrelated_negative_review",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.regular_current_and_prior_possession_apply_only_for_the_identified_defect_and_time"
+          ],
+          "caseIds": [
+            "tort-building-last-day",
+            "tort-building-after-year"
+          ],
+          "premises": [
+            "Das rechtlich bestimmte Ende der Jahresfrist ist eine Eingabe. Gleichmarken erfordern einen Beleg für die Reihenfolge."
+          ]
+        },
+        {
+          "id": "bgb.836.2.1.earlier_possessor_is_excused_by_due_care_during_possession",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "er während seines Besitzes die im Verkehr erforderliche Sorgfalt beobachtet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.FormerPossessor.withinYear",
+            "GermanLegalLean.BGB.TortBuildingLiability.FormerPossessor.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.previous_possession_and_intervening_possession_opportunity_are_separate",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.a_concrete_earlier_successor_opportunity_has_priority_over_an_unrelated_negative_review",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.regular_current_and_prior_possession_apply_only_for_the_identified_defect_and_time"
+          ],
+          "caseIds": [
+            "tort-building-last-day",
+            "tort-building-care-before-transfer"
+          ],
+          "premises": [
+            "Sorgfalt in der Zeit der eigenen maßgeblichen Besitzposition."
+          ]
+        },
+        {
+          "id": "bgb.836.2.1.later_possessors_possible_avoidance_by_due_care_excuses_earlier_possessor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ein späterer Besitzer durch Beobachtung dieser Sorgfalt die Gefahr hätte abwenden können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.LaterPossessor.couldAvert",
+            "GermanLegalLean.BGB.TortBuildingLiability.FormerPossessor.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.previous_possession_and_intervening_possession_opportunity_are_separate",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.a_concrete_earlier_successor_opportunity_has_priority_over_an_unrelated_negative_review",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.regular_current_and_prior_possession_apply_only_for_the_identified_defect_and_time"
+          ],
+          "caseIds": [
+            "tort-building-last-day",
+            "tort-building-intervening-possessor"
+          ],
+          "premises": [
+            "Akte zu späteren Besitzpositionen mit tatsächlich verfügbarer Gefahrenabwehrgelegenheit und ggf. geprüfter Vollständigkeit."
+          ]
+        },
+        {
+          "id": "bgb.836.3.1.possession_is_possession_as_if_owner",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besitzer im Sinne dieser Vorschriften ist der Eigenbesitzer.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.LandPossessor.ownerLike"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.land_liability_requires_scoped_ownership_like_possession_and_an_established_damage_cause",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.regular_current_and_prior_possession_apply_only_for_the_identified_defect_and_time",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.allocation_to_the_rightful_building_possessor_is_separate_from_the_prohibition_of_a_claim_against_oneself",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.the_undertaking_needs_a_qualified_possessor_or_its_own_independent_basis"
+          ],
+          "caseIds": [
+            "tort-building-land-possessor",
+            "tort-building-tenant"
+          ],
+          "premises": [
+            "Eigenbesitz zum konkret bezeichneten Schadenszeitpunkt als rechtliche Feststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "837",
+      "xmlDocumentId": "BJNR001950896BJNE086602377",
+      "sha256": "7fd2cdc473fd91b256f08802274198359381d80487d81a3bf3881b9a2dff83ae",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.837.1.possessor_of_work_on_anothers_land_under_a_right_is_liable_instead",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Besitzt jemand auf einem fremden Grundstück in Ausübung eines Rechts ein Gebäude oder ein anderes Werk, so trifft ihn anstelle des Besitzers des Grundstücks die im § 836 bestimmte Verantwortlichkeit.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingUnderRight.substitutes",
+            "GermanLegalLean.BGB.TortBuildingLiability.SubstituteRecord.applies",
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingUnderRight.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.independently_supported_rightful_building_possession_replaces_the_land_position",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.conflicting_evidence_for_the_same_building_position_prevents_confirmed_substitution",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.one_unsuccessful_candidate_without_a_complete_review_does_not_establish_landowner_liability",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.allocation_to_the_rightful_building_possessor_is_separate_from_the_prohibition_of_a_claim_against_oneself"
+          ],
+          "caseIds": [
+            "tort-building-separate-building-possession",
+            "tort-building-mere-use"
+          ],
+          "premises": [
+            "Fremdes Grundstück und ausgeübtes Besitzrecht am konkret bewerteten Bauwerk."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "838",
+      "xmlDocumentId": "BJNR001950896BJNE086702377",
+      "sha256": "a0b8e764df96aefb03c8e729c5cf7b7c5dddd5f9688194ec5ebcb2fbc7451ea0",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.838.1.one_who_undertakes_maintenance_for_the_possessor_is_correspondingly_liable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer die Unterhaltung eines Gebäudes oder eines mit einem Grundstück verbundenen Werkes für den Besitzer übernimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.MaintenanceCustomer.possesses",
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingMaintenance.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.both_maintenance_titles_can_support_a_separate_responsibility",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.the_undertaking_needs_a_qualified_possessor_or_its_own_independent_basis"
+          ],
+          "caseIds": [
+            "tort-building-contractual-maintenance",
+            "tort-building-undertaking-for-other-work"
+          ],
+          "premises": [
+            "Die Übernahme ist dem konkret belegten Besitzer und dem Schadenszeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.838.1.one_who_must_maintain_under_a_use_right_is_correspondingly_liable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Gebäude oder das Werk vermöge eines ihm zustehenden Nutzungsrechts zu unterhalten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortBuildingLiability.BuildingMaintenance.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortBuildingCases.both_maintenance_titles_can_support_a_separate_responsibility",
+            "GermanLegalLean.Verification.IndependentBuildingLiability.the_undertaking_needs_a_qualified_possessor_or_its_own_independent_basis"
+          ],
+          "caseIds": [
+            "tort-building-use-right-maintenance",
+            "tort-building-maintained"
+          ],
+          "premises": [
+            "Tatsächlich einschlägiges Nutzungsrecht und zugehörige Pflicht zur Unterhaltung gerade des betroffenen Werks."
+          ]
+        }
+      ]
+    }
+  ]
+}

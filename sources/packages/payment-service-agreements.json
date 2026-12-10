@@ -1,0 +1,534 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-service-agreements",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentServiceAgreementsCases",
+  "limits": [
+    "Einzelvertrag, Rahmen, Konto und Auftrag werden am konkret bezeichneten Dienst und Zeitbezug geprüft. Die rechtliche Vertragsbildung, weitere Ausführungsvoraussetzungen und die Einordnung des Dienstes nach § 675c und ZAG bleiben eigenständige Nachweise.",
+    "Der Übergang für einen ab dem 13. Januar 2018 erstmals abgewickelten Zahlungsvorgang ändert die Rechtsbeurteilung des bisherigen Rahmenvertrags nicht. Art. 229 § 45 Abs. 4 EGBGB führt für § 675f Abs. 3 einen eigenen Rechtsstand ab Stichtag ein.",
+    "Rechtsgrund und Zahlungsfluss sind verschiedene Tatsachen. Bei der Online-Ausnahme bleibt eine fehlende Angabe offen. Die Beweislast ist als aus BT-Drs. 18/11495 Druck-S. 154 erläuterte Folge formal getrennt.",
+    "Zulassungsgebundene Nebenentgelte sind getrennt von Hauptleistung, möglicher § 675e-Abdingung und gesonderter Anspruchsfälligkeit. Für weitere Gebühren wird nur die genau bezeichnete, rechtlich positiv festgestellte gesetzliche Zulassung verwendet.",
+    "Der sachlich betroffene Zahlungsdienst ist vom technischen Vorgang und weiteren Vertragstypen abgegrenzt. Die Materialien nennen Art. 62 Abs. 3 sowie Art. 66 und 67 der Richtlinie (EU) 2015/2366. Die direkte offizielle EU-Datei war an den getesteten Endpunkten nicht abrufbar."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentServiceAgreements",
+    "GermanLegalLean.Verification.IndependentPaymentServiceAgreement"
+  ],
+  "sections": [
+    {
+      "paragraph": "675f",
+      "xmlDocumentId": "BJNR001950896BJNE266101123",
+      "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675f.1.1.single-payment-contract",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch einen Einzelzahlungsvertrag wird der Zahlungsdienstleister verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Context.mustExecuteSingle"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.single_and_framework_duties_distinguish_payment_once_and_account_holders",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.single_execution_multiple_payments_and_exact_account_are_independent_positions"
+          ],
+          "caseIds": [
+            "675f-EINZELZAHLUNG"
+          ],
+          "premises": [
+            "Einzelzahlungsvertrag betrifft exakt einen rechtlich und tatsächlich identifizierten Vorgang. Die Ausführungspflicht als Vertragsinhalt wird getrennt von etwaiger Ablehnungsbefugnis, Autorisierung und Fälligkeit geprüft."
+          ]
+        },
+        {
+          "id": "bgb.675f.1.1.payer-payee-or-both",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die einen Zahlungsdienst als Zahler, Zahlungsempfänger oder in beiden Eigenschaften in Anspruch nimmt (Zahlungsdienstnutzer)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.UserRole.qualifies",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Context.common"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.single_and_framework_duties_distinguish_payment_once_and_account_holders",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.single_execution_multiple_payments_and_exact_account_are_independent_positions"
+          ],
+          "caseIds": [
+            "675f-EINZELZAHLUNG"
+          ],
+          "premises": [
+            "Konkrete Rolle des Dienstnutzers im Vertragsbestandteil ist rechtlich belegt. Der Datentyp trägt beide Rollen nebeneinander."
+          ]
+        },
+        {
+          "id": "bgb.675f.2.1.framework-duty-to-execute-payments",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für den Zahlungsdienstnutzer einzelne und aufeinander folgende Zahlungsvorgänge auszuführen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Context.framework",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Context.mustExecuteFramework"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.single_and_framework_duties_distinguish_payment_once_and_account_holders",
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.only_special_rights_extend_to_the_confirmed_old_relationship_from_the_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.single_execution_multiple_payments_and_exact_account_are_independent_positions",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.an_already_issued_order_for_concrete_movement_does_not_prove_or_require_its_execution"
+          ],
+          "caseIds": [
+            "675f-RAHMEN-UND-GEMEINSAMES-KONTO",
+            "675f-ALTVERTRAG-ZUGANG-AB-2018"
+          ],
+          "premises": [
+            "Genau bezeichneter Rahmen deckt einzelne und aufeinander folgende Zahlungsvorgänge vertraglich. Kein einzelner Auftrag muss zur rechtlichen Bestimmung des Vertragsinhalts schon abgewickelt sein."
+          ]
+        },
+        {
+          "id": "bgb.675f.2.1.framework-duty-to-maintain-specified-payment-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "gegebenenfalls für den Zahlungsdienstnutzer ein auf dessen Namen oder die Namen mehrerer Zahlungsdienstnutzer lautendes Zahlungskonto zu führen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Account.belongs",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Context.mustMaintainAccount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.single_and_framework_duties_distinguish_payment_once_and_account_holders",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.single_execution_multiple_payments_and_exact_account_are_independent_positions"
+          ],
+          "caseIds": [
+            "675f-RAHMEN-UND-GEMEINSAMES-KONTO"
+          ],
+          "premises": [
+            "Der Rahmen ordnet ein bestimmtes Zahlungskonto mit dem Nutzer als einem der bestimmbaren Kontoinhaber zu. Fehlen einer Kontopflicht kann ausdrücklich festgestellt sein."
+          ]
+        },
+        {
+          "id": "bgb.675f.2.2.framework-contract-within-or-linked-to-other-contract",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein Zahlungsdiensterahmenvertrag kann auch Bestandteil eines sonstigen Vertrags sein oder mit einem anderen Vertrag zusammenhängen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Context.connectedFramework"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.single_and_framework_duties_distinguish_payment_once_and_account_holders"
+          ],
+          "caseIds": [
+            "675f-RAHMEN-UND-GEMEINSAMES-KONTO"
+          ],
+          "premises": [
+            "Bestandteil und Zusammenhang bleiben eigene, genau bestimmten Verträgen zugeordnete Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.675f.3.1.right-to-use-initiation-or-account-information",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer ist berechtigt, einen Zahlungsauslösedienst oder einen Kontoinformationsdienst zu nutzen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.ExternalService.qualifies",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Access.relevant",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Access.available"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.right_with_online_access_and_exception_for_an_offline_account_depend_on_the_same_scope",
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.only_special_rights_extend_to_the_confirmed_old_relationship_from_the_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.online_access_exception_proof_and_contract_condition_are_separate_in_legacy_context"
+          ],
+          "caseIds": [
+            "675f-KONTOZUGANG-DRITTDIENST",
+            "675f-ALTVERTRAG-ZUGANG-AB-2018"
+          ],
+          "premises": [
+            "Exakt diesem online zugänglichen Konto ist ein konkreter fremder qualifizierter Dienst zugeordnet. Der zeitliche Sonderfall des Art. 229 § 45 Abs. 4 EGBGB umfasst ältere Vertragsverhältnisse ab Stichtag."
+          ]
+        },
+        {
+          "id": "bgb.675f.3.1.exception-for-account-without-user-online-access",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "es sei denn, das Zahlungskonto des Zahlungsdienstnutzers ist für diesen nicht online zugänglich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Access.blockedByOfflineAccount",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Access.providerBearsOfflineExceptionProof"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.right_with_online_access_and_exception_for_an_offline_account_depend_on_the_same_scope",
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.only_special_rights_extend_to_the_confirmed_old_relationship_from_the_cutoff",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.online_access_exception_proof_and_contract_condition_are_separate_in_legacy_context"
+          ],
+          "caseIds": [
+            "675f-KONTOZUGANG-DRITTDIENST",
+            "675f-ALTVERTRAG-ZUGANG-AB-2018"
+          ],
+          "premises": [
+            "Eine technische Schnittstelle für Anbieter beweist noch keinen Onlinezugang des bezeichneten Nutzers. Eine offene tatsächliche Zugangslage wird getrennt von der in den Materialien begründeten Beweislast ausgegeben."
+          ]
+        },
+        {
+          "id": "bgb.675f.3.2.no-third-party-provider-contract-as-condition",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "darf die Nutzung dieser Dienste durch den Zahlungsdienstnutzer nicht davon abhängig machen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.ProviderCondition.prohibited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.right_with_online_access_and_exception_for_an_offline_account_depend_on_the_same_scope",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.online_access_exception_proof_and_contract_condition_are_separate_in_legacy_context"
+          ],
+          "caseIds": [
+            "675f-KONTOZUGANG-DRITTDIENST"
+          ],
+          "premises": [
+            "Gerade der Kontoführer und die konkrete Anforderung eines für diesen Nutzungszweck abzuschließenden Vertrags mit genau dem fremden Dienstleister sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.675f.4.1.payment-event-separate-from-underlying-relationship",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahlungsvorgang ist jede Bereitstellung, Übermittlung oder Abhebung eines Geldbetrags, unabhängig von der zugrunde liegenden Rechtsbeziehung zwischen Zahler und Zahlungsempfänger.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Transaction.identifiedMovement",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Transaction.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.mere_underlying_relation_is_irrelevant_to_payment_and_order_may_precede_acceptance",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_payment_and_its_instruction_do_not_follow_the_underlying_civil_relationship",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_known_zero_negates_the_payment_obligation_while_an_unknown_amount_only_prevents_quantification"
+          ],
+          "caseIds": [
+            "675f-ZAHLUNGSVORGANG-UND-AUFTRAG"
+          ],
+          "premises": [
+            "Der Vorgang und die Beteiligten sind konkret bezeichnet. Vorgang betrifft nachweislich einen Geldbetrag und ist tatsächlich bewirkt. Das zugrundeliegende Rechtsverhältnis ist für den gesetzlichen Begriff ohne Tatbestandswirkung."
+          ]
+        },
+        {
+          "id": "bgb.675f.4.2.payment-order-from-payer-to-provider",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zahlungsauftrag ist jeder Auftrag, den ein Zahler seinem Zahlungsdienstleister zur Ausführung eines Zahlungsvorgangs entweder unmittelbar oder mittelbar über einen Zahlungsauslösedienstleister oder den Zahlungsempfänger erteilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Order.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.mere_underlying_relation_is_irrelevant_to_payment_and_order_may_precede_acceptance",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_payment_and_its_instruction_do_not_follow_the_underlying_civil_relationship",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.an_already_issued_order_for_concrete_movement_does_not_prove_or_require_its_execution",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_known_zero_negates_the_payment_obligation_while_an_unknown_amount_only_prevents_quantification"
+          ],
+          "caseIds": [
+            "675f-ZAHLUNGSVORGANG-UND-AUFTRAG"
+          ],
+          "premises": [
+            "Anweisung des Zahlers an seinen Dienstleister wird als solche beobachtet. Die Weisung konkretisiert die beabsichtigte Bewegung eines Geldbetrags. Sie kann auch bei gescheiterter oder unbekannter tatsächlicher Ausführung erteilt sein. Tatsächliche Strecke ist unmittelbar, über Auslösedienst oder Zahlungsempfänger."
+          ]
+        },
+        {
+          "id": "bgb.675f.5.1.agreed-payment-service-fee",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer ist verpflichtet, dem Zahlungsdienstleister das für die Erbringung eines Zahlungsdienstes vereinbarte Entgelt zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Fee.mainDuty",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Fee.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.separately_agreed_fees_need_scope_and_ancillary_expense_review",
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.exact_prices_and_dates_can_refute_or_leave_open_a_payment_duty",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_combined_price_agreement_can_share_the_exact_calendar_time_of_framework_conclusion"
+          ],
+          "caseIds": [
+            "675f-ENTGELT-UND-NEBENKOSTEN",
+            "675f-ENTGELT-GRENZEN"
+          ],
+          "premises": [
+            "Wirksame, dem konkreten Dienst zugeordnete Entgeltvereinbarung. Nullgebühr trägt keine positive Hauptzahlungspflicht. Fehlende Höhe bleibt für die Bezifferung offen. Dieselbe Abrede kann Teil des Vertragsereignisses sein. Verschiedene Zeiten für eine identische Kennung bleiben streitig. Anspruchsfälligkeit bleibt eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "nur dann einen Anspruch auf ein Entgelt, sofern dies zugelassen und zwischen dem Zahlungsdienstnutzer und dem Zahlungsdienstleister vereinbart worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.AncillaryStatute.citation",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Fee.ancillaryDuty",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Fee.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.separately_agreed_fees_need_scope_and_ancillary_expense_review",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.the_actual_fee_authorizing_provisions_are_distinct_from_a_prohibition_or_a_generic_fee_rule",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_statutory_fee_trigger_cannot_reuse_the_contract_closure_identity_at_a_different_time"
+          ],
+          "caseIds": [
+            "675f-ENTGELT-UND-NEBENKOSTEN",
+            "675f-ENTGELT-GRENZEN"
+          ],
+          "premises": [
+            "Gesetzliche Befugnis für exakt die Nebenpflicht. Aus § 675d Abs. 4 wird auf dessen eigenen Prüfer verwiesen. Weitere eigenständige Zulassungen werden nach §§ 675l, 675o, 675p und 675y als jeweils genau zugeordnete Rechtsprämisse geprüft. § 675h Abs. 4 und § 675f Abs. 5 selbst können keine Zulassung begründen."
+          ]
+        },
+        {
+          "id": "bgb.675f.5.2.reasonable-fee-oriented-to-actual-costs",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "dieses Entgelt muss angemessen und an den tatsächlichen Kosten des Zahlungsdienstleisters ausgerichtet sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.Fee.ancillaryDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.separately_agreed_fees_need_scope_and_ancillary_expense_review",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.the_actual_fee_authorizing_provisions_are_distinct_from_a_prohibition_or_a_generic_fee_rule",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.a_statutory_fee_trigger_cannot_reuse_the_contract_closure_identity_at_a_different_time"
+          ],
+          "caseIds": [
+            "675f-ENTGELT-UND-NEBENKOSTEN",
+            "675f-ENTGELT-GRENZEN"
+          ],
+          "premises": [
+            "Kosten sind dem konkreten Vorgang zugeordnet. Angemessenheit und Ausrichtung werden aus eigenen Feststellungen geprüft. Beim gesetzlich besonders geregelten Instrumentenersatz begrenzen ausschließlich und unmittelbar verbundene Ersatzkosten die Gebühr."
+          ]
+        },
+        {
+          "id": "bgb.675f.6.1.cannot-exclude-payee-reductions-or-incentives",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "darf das Recht des Zahlungsempfängers, dem Zahler für die Nutzung eines bestimmten Zahlungsinstruments eine Ermäßigung oder einen anderweitigen Anreiz anzubieten, nicht ausgeschlossen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentServiceAgreements.UserRole.isPayee",
+            "GermanLegalLean.BGB.PaymentServiceAgreements.IncentiveExclusion.prohibited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentServiceAgreementsCases.reductions_and_other_incentives_apply_to_the_payee_and_selected_instrument",
+            "GermanLegalLean.Verification.IndependentPaymentServiceAgreement.the_payees_discount_exclusion_is_evaluated_for_this_instrument_under_its_own_framework"
+          ],
+          "caseIds": [
+            "675f-ANREIZ-DES-EMPFAENGERS"
+          ],
+          "premises": [
+            "Geprüft wird die konkret vereinbarte Klausel mit dem Dienstleister des Zahlungsempfängers. Ermäßigung und anderweitiger Anreiz, etwa Sachprämie, bleiben von der eigenständigen Zuschlagsfrage unterscheidbar."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675c",
+          "xmlDocumentId": "BJNR001950896BJNE265801123",
+          "sha256": "2ecc41bc064842346eb64cb83f9d34dcbc2574ba573337ef4c88cbfb61e44252",
+          "pinpoint": "Abs. 2–4 und die dort verwiesenen Begriffsbestimmungen für die sachliche Erfassung von Zahlungsdiensten",
+          "usedBy": [
+            "bgb.675f.1.1.single-payment-contract",
+            "bgb.675f.2.1.framework-duty-to-execute-payments",
+            "bgb.675f.3.1.right-to-use-initiation-or-account-information",
+            "bgb.675f.4.2.payment-order-from-payer-to-provider"
+          ]
+        },
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 4 als eigenständig formal ausführbare besondere Entgeltzulassung für zusätzliche Informationen",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee",
+            "bgb.675f.5.2.reasonable-fee-oriented-to-actual-costs"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 1 und 4 zur getrennten Prüfung einer wirksamen nachteiligen Abweichung und möglichen Abbedingung von § 675f Abs. 5 Satz 2",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee",
+            "bgb.675f.5.2.reasonable-fee-oriented-to-actual-costs",
+            "bgb.675f.3.1.right-to-use-initiation-or-account-information"
+          ]
+        },
+        {
+          "paragraph": "675h",
+          "xmlDocumentId": "BJNR001950896BJNE266301123",
+          "sha256": "a04937b5d2ad5e8e16a6db6dc854c77770667dc339da4fd5ff809c2ce5a64b65",
+          "pinpoint": "Abs. 4 als gesetzlicher Ausschluss einer Kündigungsgebühr",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee"
+          ]
+        },
+        {
+          "paragraph": "675l",
+          "xmlDocumentId": "BJNR001950896BJNE266701123",
+          "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+          "pinpoint": "Abs. 1 Satz 3, genau begrenzter Aufwendungsersatz für ein zu ersetzendes Instrument",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee",
+            "bgb.675f.5.2.reasonable-fee-oriented-to-actual-costs"
+          ]
+        },
+        {
+          "paragraph": "675p",
+          "xmlDocumentId": "BJNR001950896BJNE267101123",
+          "sha256": "87f81dbd4cb89f26db806a3bf1b939965d9018fb769df3ac6411c441c3a53e02",
+          "pinpoint": "Abs. 4 Satz 3 als Zulassung bei Bearbeitung des dort geregelten späten Widerrufs",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee"
+          ]
+        },
+        {
+          "paragraph": "675y",
+          "xmlDocumentId": "BJNR001950896BJNE268001123",
+          "sha256": "00f7b56ae7c8a63900bdf2a407765f943a8bad9694153ef9e3c8b314760f24b9",
+          "pinpoint": "Abs. 5 Satz 5 für besondere Tätigkeiten bei fehlerhafter Kundenkennung",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee"
+          ]
+        },
+        {
+          "paragraph": "675o",
+          "xmlDocumentId": "BJNR001950896BJNE267001123",
+          "sha256": "16b57d9bb7d6f6b2a404cc67ea92140f9764e769dcf4a9956a34af946235da2d",
+          "pinpoint": "Abs. 1 Satz 4 als im Autorfall extern rechtlich festgestellte Zulassung für berechtigte Ablehnung eines Zahlungsauftrags",
+          "usedBy": [
+            "bgb.675f.5.2.only-permitted-and-agreed-ancillary-fee"
+          ]
+        },
+        {
+          "paragraph": "270a",
+          "xmlDocumentId": "BJNR001950896BJNE278900123",
+          "sha256": "4c79b7459fe45bd25a412838aca0d7fe27a574338788b7b6601ddcf5081a42b6",
+          "pinpoint": "Eigenständiges Recht über Zuschläge, getrennt von Anreiz und Ermäßigung beim Rahmenvertrag",
+          "usedBy": [
+            "bgb.675f.6.1.cannot-exclude-payee-reductions-or-incentives"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 45 Abs. 5 EGBGB erfasst Schuldverhältnisse, die ab dem 13. Januar 2018 entstanden sind.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–4 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "auch auf Schuldverhältnisse im Sinne von Absatz 2 anzuwenden",
+          "usedBy": [
+            "bgb.675f.1.1.single-payment-contract",
+            "bgb.675f.2.1.framework-duty-to-execute-payments",
+            "bgb.675f.3.1.right-to-use-initiation-or-account-information",
+            "bgb.675f.3.1.exception-for-account-without-user-online-access"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die Gesetzesbegründung betrifft die Umsetzung der zweiten Zahlungsdiensterichtlinie. Aktueller Wortlaut, Übergangsrecht und einzelne gesetzgeberische Auslegungshinweise bleiben unterscheidbar.",
+      "locations": [
+        {
+          "pages": "Druck-S. 153–154",
+          "context": "Zugangsrecht der Nutzer, echte Onlineerreichbarkeit, Last zur Darlegung und zum Beweis fehlenden Nutzerzugangs und Verbot eines Anbieter-Vertragserfordernisses.",
+          "usedBy": [
+            "bgb.675f.3.1.right-to-use-initiation-or-account-information",
+            "bgb.675f.3.1.exception-for-account-without-user-online-access",
+            "bgb.675f.3.2.no-third-party-provider-contract-as-condition"
+          ]
+        },
+        {
+          "pages": "Druck-S. 180",
+          "context": "Nachträgliche Ausweitung des Schutzes auf die ausdrücklich erfassten alten Vertragsverhältnisse.",
+          "usedBy": [
+            "bgb.675f.3.1.right-to-use-initiation-or-account-information",
+            "bgb.675f.3.1.exception-for-account-without-user-online-access"
+          ]
+        },
+        {
+          "pages": "Druck-S. 154–155",
+          "context": "Verhältnis vom Zahler zum eigenen Zahlungsdienstleister, unmittelbare und mittelbare Aufträge sowie denkbare anderweitige Anreize.",
+          "usedBy": [
+            "bgb.675f.4.2.payment-order-from-payer-to-provider",
+            "bgb.675f.6.1.cannot-exclude-payee-reductions-or-incentives"
+          ]
+        }
+      ]
+    }
+  ]
+}

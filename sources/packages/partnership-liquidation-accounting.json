@@ -1,0 +1,631 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "partnership-liquidation-accounting",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipLiquidationAccountingCases",
+  "limits": [
+    "Konkrete Einzugs-, Verwertungs- und Weisungsfragen hängen an der ausschlaggebenden Liquidationszuordnung. Separate Anforderungen an Aufrechnung, dingliche Verwertung und rechtliche Einordnung von Sozialverbindlichkeiten sind vorgelagerte Prüfungen.",
+    "Rechnerische Beträge beruhen auf einer einzelnen vollständigen, zeitlich gebundenen Schlussrechnung. Geldmittel, noch benötigte Rückstellungen und bestehende Rückerstattungspositionen dürfen sich in den Eingaben nicht doppelt auswirken. Unbekannte weitere Positionen lassen die Gesamtberechnung offen.",
+    "Die Verteilungsrechnung ermittelt rechnerisch genaue Anteile in rationalen Cent. Beträge unterhalb eines auszahlbaren Cent bleiben für die praktische Rundung eine eigenständige Abwicklungsfrage. Die Umlage prüft jeweils einen konkret festgestellten Ausfall mit teilweiser oder fehlender Einbringlichkeit; eine Gesamtabrechnung mehrerer gleichzeitiger Ausfälle ist eine weitere Aufgabe.",
+    "Für die nicht rechtsfähige Gesellschaft verweist § 740b Abs. 2 auf bestimmte Auszüge. Gemeinsame arithmetische und konkrete Aufgabenkernfunktionen bleiben von der Herkunft und Inhaberschaft des der jeweiligen Abwicklung zugeordneten Vermögens getrennt."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipLiquidationAccounting",
+    "GermanLegalLean.Statutes.BGB.PartnershipLiquidationOperations",
+    "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting"
+  ],
+  "sections": [
+    {
+      "paragraph": "736d",
+      "xmlDocumentId": "BJNR001950896BJNE291500360",
+      "sha256": "b8718be1e2dd1d4ee599bb3e678d276bafbbee094a126b0b0301e83eacde302e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.736d.1.1.liquidators-follow-lawful-instructions-of-involved-parties",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben, auch wenn sie vom Gericht berufen sind, den Weisungen Folge zu leisten, welche die Beteiligten in Bezug auf die Geschäftsführung beschließen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Instruction.consensus",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Instruction.mustFollow",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Instruction.wasCommunicated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Konkret rechtmäßig bindende Weisung des zuständigen Beteiligtenkreises mit der tatsächlich zugeordneten Liquidatorenstellung. Rechtliche Bindung und tatsächliche Mitteilung sind eigene Sachverhalte."
+          ]
+        },
+        {
+          "id": "bgb.736d.1.2.majority-instructions-also-require-consent-of-protected-participants",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat nach dem Gesellschaftsvertrag die Mehrheit der Stimmen zu entscheiden, bedarf der Beschluss der Zustimmung der Beteiligten nach § 736a Absatz 2 Nummer 2 und 4.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.ApprovalPosition.isProtectedRole",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.ApprovalPosition.mayConsentWhenActing",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.ApprovalPosition.approves",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Instruction.consensus",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Instruction.mustFollow"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Rechtlich erfasste erforderliche Mehrheit und alle besonderen Beteiligten aus § 736a Abs. 2 Nr. 2 und 4. Der Insolvenzverwalter muss gerade beim konkret wirksam zugeordneten Zustimmungsakt befugt sein."
+          ]
+        },
+        {
+          "id": "bgb.736d.2.1.wind-up-ongoing-business",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Liquidatoren haben die laufenden Geschäfte zu beendigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.TaskKind.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.PendingTask.recognizedAt",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.PendingTask.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Die eindeutig dieser Abwicklung zugeordnete konkrete Geschäftstätigkeit läuft noch."
+          ]
+        },
+        {
+          "id": "bgb.736d.2.1.collect-the-companys-claims",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Forderungen der Gesellschaft einzuziehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.TaskKind.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.PendingTask.recognizedAt",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.PendingTask.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Rechtlich bestehende und einziehbare Forderung ist der konkreten Gesellschaft und Abwicklung zugeordnet. Andere Verwertung durch rechtmäßig zugeordnete Aufrechnung bleibt möglich, die Aufrechnungsvoraussetzungen sind eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.736d.2.1.convert-remaining-assets-into-money",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und das übrige Vermögen in Geld umzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.TaskKind.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.PendingTask.recognizedAt",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.PendingTask.owed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Konkret zugeordnetes, tatsächlich zu verwertendes übriges Gesellschaftsvermögen ist vorhanden."
+          ]
+        },
+        {
+          "id": "bgb.736d.2.2.new-transactions-allowed-to-wind-up-existing-business",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zur Beendigung der laufenden Geschäfte können die Liquidatoren auch neue Geschäfte eingehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.LinkedNewBusiness.qualifies",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.LinkedNewBusiness.allowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Das bezeichnete neue Geschäft dient erwiesenermaßen der Beendigung eines konkret festgestellten und eindeutig zugeordneten laufenden Geschäfts."
+          ]
+        },
+        {
+          "id": "bgb.736d.3.1.registered-partnerships-liquidators-use-a-liquidation-suffix",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Gesellschaft im Gesellschaftsregister eingetragen, haben die Liquidatoren bei Abgabe ihrer Unterschrift dem Namen der Gesellschaft einen Liquidationszusatz beizufügen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Signature.mustMark",
+            "GermanLegalLean.BGB.PartnershipLiquidationOperations.Signature.marksLiquidation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.distinct_liquidation_steps_need_their_actual_subject_and_approval",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-WEISUNG-AUFGABEN-UND-ZEICHNUNG"
+          ],
+          "premises": [
+            "Tatsächliche Zeichnung einer bezeichneten Person im Namen der genau bestimmten registrierten Gesellschaft in wirksam ausgeübter Liquidatorenstellung."
+          ]
+        },
+        {
+          "id": "bgb.736d.4.1.creditors-are-satisfied-first",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Aus dem Vermögen der Gesellschaft sind zunächst die Gläubiger der Gesellschaft zu befriedigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorTreatment.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.assigned",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.withRequired",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.hasPriorityTreatment",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.ordinaryPriority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Offene konkret der Gesellschaft zugeordnete Gläubigerforderung, deren Vorrang und tatsächlich zu befriedigender aktueller Betrag rechtlich bestimmt sind."
+          ]
+        },
+        {
+          "id": "bgb.736d.4.2.reserve-for-obligation-not-yet-due",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist eine Verbindlichkeit noch nicht fällig oder ist sie streitig, ist das zur Berichtigung der Verbindlichkeit Erforderliche zurückzubehalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorTreatment.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.assigned",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.withRequired",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.hasPriorityTreatment",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.ordinaryPriority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Noch nicht fällige Verbindlichkeit und genau der ihr zugeordnete erforderliche Betrag. Dieselbe Position kann auch streitig sein und wird rechnerisch einmal erfasst."
+          ]
+        },
+        {
+          "id": "bgb.736d.4.2.reserve-for-legally-disputed-obligation",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist eine Verbindlichkeit noch nicht fällig oder ist sie streitig, ist das zur Berichtigung der Verbindlichkeit Erforderliche zurückzubehalten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorTreatment.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.assigned",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.withRequired",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.hasPriorityTreatment",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.CreditorPosition.ordinaryPriority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Eine rechtlich streitige konkrete Verbindlichkeit und ihr zugeordneter erforderlicher Rückbehalt. Belegkonflikte werden getrennt von einem rechtlich streitigen Anspruch ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.736d.5.1.refund-performed-contributions-after-creditors",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Aus dem nach der Berichtigung der Verbindlichkeiten verbleibenden Gesellschaftsvermögen sind die geleisteten Beiträge zurückzuerstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.assigned",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.withBalance",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.withReimbursement",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.ordinaryReimbursement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Konkret tatsächlich geleisteter Beitrag, bekannte bisherige Rückerstattungen, abgewickelte Vorrangpositionen und hinreichender positiver Restbetrag im Gesellschaftsvermögen."
+          ]
+        },
+        {
+          "id": "bgb.736d.5.2.nonmoney-contribution-valued-at-contribution",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für Beiträge, die nicht in Geld bestanden haben, ist der Wert zu ersetzen, den sie zur Zeit der Einbringung gehabt haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionValue.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionValue.withOriginalValue",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.withBalance",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.ordinaryReimbursement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Zum historischen tatsächlichen Einbringungszeitpunkt zugeordneter Wert des konkreten Beitrags, gesondert von bereits gezahlten Rückerstattungen."
+          ]
+        },
+        {
+          "id": "bgb.736d.5.3.service-contributions-in-doubt-not-reimbursed",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für Beiträge, die in der Leistung von Diensten oder in der Überlassung der Benutzung eines Gegenstands bestanden haben, kann im Zweifel kein Ersatz verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionValue.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionValue.withOriginalValue",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.noRefundByDefault"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Tatsächlich erbrachter Dienstbeitrag und vollständig geprüfte einschlägige besondere Wertabrede beziehungsweise ihr Fehlen."
+          ]
+        },
+        {
+          "id": "bgb.736d.5.3.use-of-object-contributions-in-doubt-not-reimbursed",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für Beiträge, die in der Leistung von Diensten oder in der Überlassung der Benutzung eines Gegenstands bestanden haben, kann im Zweifel kein Ersatz verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionValue.source",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionValue.withOriginalValue",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ContributionPosition.noRefundByDefault"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.priority_in_kind_restitution_and_default_exclusions_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Tatsächlich zur Nutzung überlassener Gegenstand als konkret erfasster Beitrag und feststehendes Fehlen einer besonderen einschlägigen Wertabrede."
+          ]
+        },
+        {
+          "id": "bgb.736d.6.1.distribute-surplus-by-profit-and-loss-ratios",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das nach Berichtigung der Verbindlichkeiten und Rückerstattung der Beiträge verbleibende Vermögen der Gesellschaft ist unter den Gesellschaftern nach dem Verhältnis ihrer Anteile am Gewinn und Verlust zu verteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ClosingBalance.surplus",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.withBalance",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.withSurplus",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.DistributionReady.afterPriorSteps",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.AllocationWeights.assigned",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.AllocationWeights.withShare",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.ordinarySurplus"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.surplus_after_prior_performance_is_a_precise_ratio_and_needs_complete_balances",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.independent_creditor_classifications_and_the_original_value_of_the_performed_contribution_are_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.exact_surplus_keeps_reserves_single_and_distributes_only_after_the_separately_observed_prior_steps"
+          ],
+          "caseIds": [
+            "736D-VORRANG-RÜCKERSTATTUNG-UND-ÜBERSCHUSS"
+          ],
+          "premises": [
+            "Vollständig geprüfte und eindeutig einheitliche Schlussrechnung, zuvor tatsächlich berichtigte oder geschützte Verbindlichkeiten und durchgeführte Beitragsrückerstattung sowie zutreffendes Gewinn- und Verlustverhältnis aller Beteiligten."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "737",
+      "xmlDocumentId": "BJNR001950896BJNE076503360",
+      "sha256": "a34834f28b0dfd808d69cc5a5f5b79d55c0a32d4d5a259fc9d5192952dcb2914",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.737.0.1.members-cover-deficit-by-profit-and-loss-ratios",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Reicht das Gesellschaftsvermögen zur Berichtigung der Verbindlichkeiten und zur Rückerstattung der Beiträge nicht aus, haben die Gesellschafter der Gesellschaft für den Fehlbetrag nach dem Verhältnis ihrer Anteile am Gewinn und Verlust aufzukommen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.ClosingBalance.deficit",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.withBalance",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.withDeficit",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.AllocationWeights.assigned",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.AllocationWeights.withShare",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.ordinaryDeficit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.defaulted_share_falls_only_on_other_partners_and_counts_previous_payments",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.only_the_uncollected_remainder_is_allocated_using_exact_ratios_of_the_other_members",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.new_business_for_the_old_contract_and_actual_signature_require_the_specific_context",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.the_court_appointed_administrator_must_have_the_matching_authority_at_the_actual_separate_approval"
+          ],
+          "caseIds": [
+            "737-FEHLBETRAG-UND-TEILAUSFALL"
+          ],
+          "premises": [
+            "Vollständig geprüfte einheitliche Schlussrechnung mit nachweislichem Fehlbetrag und konkret zutreffenden Gewinn- und Verlustanteilen."
+          ]
+        },
+        {
+          "id": "bgb.737.0.2.others-cover-an-uncollectible-share-in-the-same-ratios",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kann von einem Gesellschafter der auf ihn entfallende Betrag nicht erlangt werden, haben die anderen Gesellschafter den Ausfall nach dem gleichen Verhältnis zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.UncollectibleShare.withUncollected",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.reallocateUncollectibleShare",
+            "GermanLegalLean.BGB.PartnershipLiquidationAccounting.Ledger.ordinaryDeficitReallocated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipLiquidationAccountingCases.defaulted_share_falls_only_on_other_partners_and_counts_previous_payments",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.only_the_uncollected_remainder_is_allocated_using_exact_ratios_of_the_other_members",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.new_business_for_the_old_contract_and_actual_signature_require_the_specific_context",
+            "GermanLegalLean.Verification.IndependentPartnershipLiquidationAccounting.the_court_appointed_administrator_must_have_the_matching_authority_at_the_actual_separate_approval"
+          ],
+          "caseIds": [
+            "737-FEHLBETRAG-UND-TEILAUSFALL"
+          ],
+          "premises": [
+            "Eindeutig zugeordneter bereits erlangter und tatsächlich uneinbringlicher Anteil der konkreten ursprünglichen Haftung. Die konkrete Umlage auf die anderen erfolgt im Verhältnis ihrer verbleibenden Anteile."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "714",
+          "xmlDocumentId": "BJNR001950896BJNE074203360",
+          "sha256": "d72127514634ec22c32a2b9745f63e67c0b82c61f3d63afa6dddde85f90d1699",
+          "pinpoint": "Ausgangspunkt für gemeinsame Beschlussfassung der rechtlich Beteiligten",
+          "usedBy": [
+            "bgb.736d.1.1.liquidators-follow-lawful-instructions-of-involved-parties",
+            "bgb.736d.1.2.majority-instructions-also-require-consent-of-protected-participants"
+          ]
+        },
+        {
+          "paragraph": "736a",
+          "xmlDocumentId": "BJNR001950896BJNE291200360",
+          "sha256": "063128ee9eefffdd613e282d4ef355171c1dc3569567ff53b328da57f1af1b9d",
+          "pinpoint": "Abs. 2 Nr. 2 und 4, geschützte besonders zustimmungsberechtigte Beteiligte",
+          "usedBy": [
+            "bgb.736d.1.2.majority-instructions-also-require-consent-of-protected-participants"
+          ]
+        },
+        {
+          "paragraph": "736b",
+          "xmlDocumentId": "BJNR001950896BJNE291300360",
+          "sha256": "1f79632424eef52d604121932d82ed381368ab0dd6449d8ef17cc08cfca97037",
+          "pinpoint": "Tatsächlich zugeordnete Zuständigkeit für die konkrete Liquidationshandlung",
+          "usedBy": [
+            "bgb.736d.1.1.liquidators-follow-lawful-instructions-of-involved-parties",
+            "bgb.736d.2.1.wind-up-ongoing-business",
+            "bgb.736d.2.1.collect-the-companys-claims",
+            "bgb.736d.2.1.convert-remaining-assets-into-money",
+            "bgb.736d.2.2.new-transactions-allowed-to-wind-up-existing-business",
+            "bgb.736d.3.1.registered-partnerships-liquidators-use-a-liquidation-suffix"
+          ]
+        },
+        {
+          "paragraph": "735",
+          "xmlDocumentId": "BJNR001950896BJNE076303360",
+          "sha256": "ce8b0cef42fd8df46ca9b30bba7be4a6031778726d6a094a5c0dc0cec41f4d2f",
+          "pinpoint": "Abs. 3, Reichweite der konkret maßgeblichen vertraglichen Liquidationsregel",
+          "usedBy": [
+            "bgb.736d.1.1.liquidators-follow-lawful-instructions-of-involved-parties",
+            "bgb.736d.2.1.wind-up-ongoing-business",
+            "bgb.736d.2.1.collect-the-companys-claims",
+            "bgb.736d.2.1.convert-remaining-assets-into-money",
+            "bgb.736d.2.2.new-transactions-allowed-to-wind-up-existing-business",
+            "bgb.736d.4.1.creditors-are-satisfied-first",
+            "bgb.736d.5.1.refund-performed-contributions-after-creditors",
+            "bgb.736d.6.1.distribute-surplus-by-profit-and-loss-ratios",
+            "bgb.737.0.1.members-cover-deficit-by-profit-and-loss-ratios"
+          ]
+        },
+        {
+          "paragraph": "709",
+          "xmlDocumentId": "BJNR001950896BJNE073703360",
+          "sha256": "6ef62948d768c4fd9e6724e3fd306029f8fbed325103941ba89cf6b2e9525c32",
+          "pinpoint": "Abs. 3, konkret ermitteltes Gewinn- und Verlustverhältnis",
+          "usedBy": [
+            "bgb.736d.6.1.distribute-surplus-by-profit-and-loss-ratios",
+            "bgb.737.0.1.members-cover-deficit-by-profit-and-loss-ratios",
+            "bgb.737.0.2.others-cover-an-uncollectible-share-in-the-same-ratios"
+          ]
+        },
+        {
+          "paragraph": "710",
+          "xmlDocumentId": "BJNR001950896BJNE073803360",
+          "sha256": "e74dd8f800526ca2ae80e867420c75cbb5b3fb5d27c087f73a763768ea175a50",
+          "pinpoint": "S. 2, eigenständige Haftung für den Fehlbetrag im Zuge der Liquidation",
+          "usedBy": [
+            "bgb.737.0.1.members-cover-deficit-by-profit-and-loss-ratios",
+            "bgb.737.0.2.others-cover-an-uncollectible-share-in-the-same-ratios"
+          ]
+        },
+        {
+          "paragraph": "372",
+          "xmlDocumentId": "BJNR001950896BJNE036502377",
+          "sha256": "872189e03fbcee8f645468220f1b1bf83148dd820d93aff858b88e623eb8e1a0",
+          "pinpoint": "Hinterlegung als eigenständige Frage neben der hier vorgeschriebenen Rückstellung",
+          "usedBy": [
+            "bgb.736d.4.2.reserve-for-obligation-not-yet-due",
+            "bgb.736d.4.2.reserve-for-legally-disputed-obligation"
+          ]
+        },
+        {
+          "paragraph": "740b",
+          "xmlDocumentId": "BJNR001950896BJNE291700360",
+          "sha256": "d7d2979292114da0e8d6acee1c5fd43af44b40f2b423b5a1ae7d1fdb6000e2db",
+          "pinpoint": "Abs. 2, begrenzte entsprechende Anwendung auf die Auseinandersetzung im Innenverhältnis",
+          "usedBy": [
+            "bgb.736d.2.1.wind-up-ongoing-business",
+            "bgb.736d.2.1.collect-the-companys-claims",
+            "bgb.736d.2.1.convert-remaining-assets-into-money",
+            "bgb.736d.2.2.new-transactions-allowed-to-wind-up-existing-business",
+            "bgb.736d.4.1.creditors-are-satisfied-first",
+            "bgb.736d.4.2.reserve-for-obligation-not-yet-due",
+            "bgb.736d.4.2.reserve-for-legally-disputed-obligation",
+            "bgb.736d.5.1.refund-performed-contributions-after-creditors",
+            "bgb.736d.5.2.nonmoney-contribution-valued-at-contribution",
+            "bgb.736d.5.3.service-contributions-in-doubt-not-reimbursed",
+            "bgb.736d.5.3.use-of-object-contributions-in-doubt-not-reimbursed",
+            "bgb.736d.6.1.distribute-surplus-by-profit-and-loss-ratios",
+            "bgb.737.0.1.members-cover-deficit-by-profit-and-loss-ratios",
+            "bgb.737.0.2.others-cover-an-uncollectible-share-in-the-same-ratios"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.736d.1.1.liquidators-follow-lawful-instructions-of-involved-parties",
+            "bgb.736d.1.2.majority-instructions-also-require-consent-of-protected-participants",
+            "bgb.736d.2.1.wind-up-ongoing-business",
+            "bgb.736d.2.1.collect-the-companys-claims",
+            "bgb.736d.2.1.convert-remaining-assets-into-money",
+            "bgb.736d.2.2.new-transactions-allowed-to-wind-up-existing-business",
+            "bgb.736d.3.1.registered-partnerships-liquidators-use-a-liquidation-suffix"
+          ],
+          "pages": "S. 186–187",
+          "context": "Weisung, gesonderte Zustimmung, Aufgaben, neue Abwicklungsgeschäfte und Liquidationszusatz."
+        },
+        {
+          "usedBy": [
+            "bgb.736d.4.1.creditors-are-satisfied-first",
+            "bgb.736d.4.2.reserve-for-obligation-not-yet-due",
+            "bgb.736d.4.2.reserve-for-legally-disputed-obligation",
+            "bgb.736d.5.1.refund-performed-contributions-after-creditors",
+            "bgb.736d.5.2.nonmoney-contribution-valued-at-contribution",
+            "bgb.736d.5.3.service-contributions-in-doubt-not-reimbursed",
+            "bgb.736d.5.3.use-of-object-contributions-in-doubt-not-reimbursed",
+            "bgb.736d.6.1.distribute-surplus-by-profit-and-loss-ratios",
+            "bgb.737.0.1.members-cover-deficit-by-profit-and-loss-ratios",
+            "bgb.737.0.2.others-cover-an-uncollectible-share-in-the-same-ratios"
+          ],
+          "pages": "S. 187–188",
+          "context": "Vorrang, streitige Verpflichtungen, Beitragsersatz und Überschuss. Fehlbetrag und die Rolle der Gesellschaft als Anspruchsinhaber."
+        }
+      ]
+    }
+  ]
+}

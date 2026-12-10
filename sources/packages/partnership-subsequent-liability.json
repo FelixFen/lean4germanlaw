@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-subsequent-liability",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipSubsequentLiabilityCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipSubsequentLiability",
+    "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest",
+    "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope",
+    "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge"
+  ],
+  "limits": [
+    "Nur die konkret vorher bestehende gesetzlich zugeordnete persönliche Haftung für dieselbe Schuld wird geprüft. Rechtsgrund, Haftungszeit, vorheriger Schadensverursachungsakt und Umfang der späteren Sicherung bleiben getrennt.",
+    "Die kalendarischen Zeitgrenzen, tatsächliche Kenntnis, Registerwirkung, Fälligkeit und gerichtliche oder amtliche Rechtsakte sind konkret erhobene Prüfgrundlagen. Der gespeicherte Prüfzeitpunkt und gegebenenfalls die vollständige Akte entscheiden, ob das Fehlen eines wirksamen Sicherungsvorgangs ausgeschlossen werden kann.",
+    "Monats- und Jahresgrenzen, § 197 Abs. 1 Nr. 3 bis 5 und etwaige rechtliche Wirkung nach §§ 204, 206, 210, 211, 212 Abs. 2 bis 3 sowie Schriftform werden fallbezogen rechtlich eingeordnet. Ein neues Fristregime nach § 212 Abs. 1 wird aus dem Wortlaut nicht automatisch abgeleitet.",
+    "Die entsprechende Anwendung nach § 707c Abs. 5 verwendet eine genau zugeordnete tatsächliche Stellung als Kommanditist und die persönliche Handelsregistereintragung. Sie setzt keine tatsächliche Beendigung dieser Mitgliedschaft voraus. § 712a Abs. 2 betrifft getrennt das wirkliche Ausscheiden des vorletzten Gesellschafters."
+  ],
+  "sections": [
+    {
+      "paragraph": "728b",
+      "xmlDocumentId": "BJNR001950896BJNE291100360",
+      "sha256": "d7af6829091004d0c72c922763425f72b5a015e8b8bd5964f75b2135a1848751",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.728b.1.1.continued-liability-for-existing-debt-due-within-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so haftet er für deren bis dahin begründete Verbindlichkeiten, wenn sie vor Ablauf von fünf Jahren nach seinem Ausscheiden fällig sind",
+          "status": "modeled",
+          "premises": [
+            "Konkreter tatsächlicher Ausscheidensvorgang, vorher begründete Gesellschaftsschuld und persönliche Haftung, Fälligkeit und wirksame Sicherung in der konkret beurteilten Frist. Beim gesetzlich angeordneten §-707c-Weg ersetzt der gebundene Rollenwechsel den Austritt und die persönliche Eintragung markiert die zeitliche Grenze alter Verbindlichkeiten."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Passage.withBoundary",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.withExistingDebt",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.DueDate.timely",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.continues",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.the_first_verified_publicity_controls_the_actual_five_year_boundary",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-FIRST-CREDITOR-KNOWLEDGE",
+            "GBREXIT-AFTER-LIABILITY-DUE-ON-FIRST-EXCLUDED-DAY",
+            "GBREXIT-AFTER-LIABILITY-COMPLETE-HISTORY-WITHOUT-ANY-PROTECTIVE-ACT",
+            "GBREXIT-AFTER-LIABILITY-PENULTIMATE-MEMBER",
+            "GBREXIT-AFTER-LIABILITY-STATUS-CHANGE-PARTIAL-ACKNOWLEDGMENT"
+          ]
+        },
+        {
+          "id": "bgb.728b.1.1.determination-under-section-197-1-3-to-5",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "daraus Ansprüche gegen ihn in einer in § 197 Absatz 1 Nummer 3 bis 5 bezeichneten Art festgestellt sind",
+          "status": "modeled",
+          "premises": [
+            "Tatsächlich qualifizierter Feststellungstitel nach § 197 Abs. 1 Nr. 3, 4 oder 5 BGB gegen genau dieselbe persönlich in Anspruch genommene Person und für denselben Anspruchsumfang."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.PreservationKind.source",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Preservation.qualifies",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.preserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.actual_enforcement_or_qualified_determination_are_distinct_preservation_paths",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-FIRST-CREDITOR-KNOWLEDGE",
+            "GBREXIT-AFTER-LIABILITY-PENULTIMATE-MEMBER"
+          ]
+        },
+        {
+          "id": "bgb.728b.1.1.requested-or-performed-judicial-or-official-enforcement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "eine gerichtliche oder behördliche Vollstreckungshandlung vorgenommen oder beantragt wird;",
+          "status": "modeled",
+          "premises": [
+            "Tatsächlich vorgenommene oder wirksam beantragte gerichtliche oder amtliche Vollstreckungsmaßnahme gerade gegen den ausgeschiedenen Gesellschafter im konkreten Anspruchsumfang."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Preservation.qualifies",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.preserved",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.actual_enforcement_or_qualified_determination_are_distinct_preservation_paths",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-ENFORCEMENT-REQUEST",
+            "GBREXIT-AFTER-LIABILITY-ENFORCEMENT-PERFORMED"
+          ]
+        },
+        {
+          "id": "bgb.728b.1.1.administrative-act-sufficient-for-public-law-debt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei öffentlich-rechtlichen Verbindlichkeiten genügt der Erlass eines Verwaltungsakts.",
+          "status": "modeled",
+          "premises": [
+            "Konkret zugeordneter erlassener Verwaltungsakt und rechtlich als öffentlich-rechtlich festgestellte Verbindlichkeit."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.DebtNature",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Preservation.qualifies",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.preserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.actual_enforcement_or_qualified_determination_are_distinct_preservation_paths",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-PUBLIC-ASSESSMENT",
+            "GBREXIT-AFTER-LIABILITY-PUBLIC-ACT-ON-PRIVATE-DEBT"
+          ]
+        },
+        {
+          "id": "bgb.728b.1.2.causative-duty-breach-before-departure",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn auch die zum Schadensersatz führende Verletzung vertraglicher oder gesetzlicher Pflichten vor dem Ausscheiden des Gesellschafters eingetreten ist.",
+          "status": "modeled",
+          "premises": [
+            "Bei Schadensersatz zusätzlich konkreter kausaler Verstoß gegen gesetzliche oder vertragliche Pflicht vor dem nachgewiesenen Austritt bzw. dem als entsprechend relevant beurteilten tatsächlichen Rollenwechsel."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.breachCondition",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.continues",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.actual_damage_and_the_penultimate_exit_remain_separate_routes",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-CAUSAL-BREACH-BEFORE-EXIT",
+            "GBREXIT-AFTER-LIABILITY-CAUSAL-BREACH-AFTER-EXIT"
+          ]
+        },
+        {
+          "id": "bgb.728b.1.3.knowledge-or-registration-starts-the-period",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Frist beginnt, sobald der Gläubiger von dem Ausscheiden des Gesellschafters Kenntnis erlangt hat oder das Ausscheiden des Gesellschafters im Gesellschaftsregister eingetragen worden ist.",
+          "status": "modeled",
+          "premises": [
+            "Erste zugeordnete tatsächliche Kenntnis oder erfolgte rechtlich wirksame Registereintragung, jeweils mit überprüfbarer Zeitfolge und für denselben Vorgang."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.KnowledgeRecord.confirmed",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.RegisteredDeparture.confirmed",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Passage.withStart",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.withPeriod"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.the_first_verified_publicity_controls_the_actual_five_year_boundary",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-FIRST-CREDITOR-KNOWLEDGE",
+            "GBREXIT-AFTER-LIABILITY-FIRST-REGISTER-PUBLICITY",
+            "GBREXIT-AFTER-LIABILITY-KNOWLEDGE-WITHOUT-ENTRY",
+            "GBREXIT-AFTER-LIABILITY-UNKNOWN-EARLIER-KNOWLEDGE",
+            "GBREXIT-AFTER-LIABILITY-KNOWLEDGE-WITH-SHORTER-REGISTER-HISTORY"
+          ]
+        },
+        {
+          "id": "bgb.728b.1.4.corresponding-application-of-specified-limitation-rules",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Die §§ 204, 206, 210, 211 und 212 Absatz 2 und 3 sind entsprechend anzuwenden.",
+          "status": "modeled",
+          "premises": [
+            "Vollständig rechtlich geprüfter Lauf der Frist mit ereignis- und anspruchsbezogenen Anpassungen gerade aus den ausdrücklich genannten Vorschriften. Der gewöhnliche und angepasste Endpunkt sind getrennt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.AdjustmentKind",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Clock.bound",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.withPeriod"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.the_first_verified_publicity_controls_the_actual_five_year_boundary",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-FIRST-CREDITOR-KNOWLEDGE",
+            "GBREXIT-AFTER-LIABILITY-FIRST-REGISTER-PUBLICITY"
+          ]
+        },
+        {
+          "id": "bgb.728b.2.1.written-acknowledgment-replaces-determination-in-that-extent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bedarf es nicht, soweit der Gesellschafter den Anspruch schriftlich anerkannt hat.",
+          "status": "modeled",
+          "premises": [
+            "Das rechtlich beurteilte Schriftanerkenntnis betrifft dieselbe Forderung gegen exakt diesen Gesellschafter. Eine bezifferte Teilposition ist an den tatsächlich noch offenen Anspruch und die konkret identifizierte Reichweite gebunden."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.LiabilityPortion.covers",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.identity",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Preservation.qualifies",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Assessment.continues",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiability.Preservation.hasConflictingEvidence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.written_acknowledgment_preserves_only_the_written_identified_extent",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.real_status_change_applies_the_same_extent_preserving_rule_with_its_own_stichtag",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.conflicting_evidence_defeats_only_the_individual_preservation_act",
+            "GermanLegalLean.BGB.PartnershipSubsequentLiabilityCases.a_positive_broader_scope_cannot_cover_an_explicitly_disputed_subscope",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.precisely_conflicting_acknowledgement_cannot_decide_entitlement_but_separate_act_can",
+            "GermanLegalLean.Verification.IndependentPartnershipExitTransitionsRetest.insufficient_negative_register_history_leaves_the_clock_open",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.positive_whole_scope_contradicts_denial_of_the_exact_constituent_claim",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.contradictory_occurrence_evidence_is_independent_of_the_amount_scope",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.denying_the_larger_amount_can_leave_a_smaller_acknowledgement_intact",
+            "GermanLegalLean.Verification.IndependentPartnershipAcknowledgementScope.separate_effective_judgment_can_preserve_a_claim_despite_a_disputed_acknowledgement",
+            "GermanLegalLean.Verification.IndependentPartnershipStatusLiabilityBridge.change_of_role_binds_the_personal_entry_the_debt_and_the_exact_creditor"
+          ],
+          "caseIds": [
+            "GBREXIT-AFTER-LIABILITY-WRITTEN-EXACT-FOUR-HUNDRED",
+            "GBREXIT-AFTER-LIABILITY-ACKNOWLEDGMENT-DOES-NOT-EXTEND-TO-OTHER-PART",
+            "GBREXIT-AFTER-LIABILITY-STATUS-CHANGE-PARTIAL-ACKNOWLEDGMENT",
+            "GBREXIT-AFTER-LIABILITY-CONTRADICTORY-ACKNOWLEDGMENT",
+            "GBREXIT-AFTER-LIABILITY-CONTRADICTORY-ACKNOWLEDGMENT-AND-GENUINE-TITLE",
+            "GBREXIT-AFTER-LIABILITY-POSITIVE-ENTIRETY-BUT-EXPRESS-DENIAL-OF-CHECKED-SCOPE",
+            "GBREXIT-AFTER-LIABILITY-NEGATIVE-WIDER-SCOPE-REMAINS-COMPATIBLE",
+            "GBREXIT-AFTER-LIABILITY-OCCURRENCE-DISPUTED-DESPITE-DIFFERENT-SCOPES"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.728b.1.1.continued-liability-for-existing-debt-due-within-five-years",
+            "bgb.728b.1.1.determination-under-section-197-1-3-to-5",
+            "bgb.728b.1.1.requested-or-performed-judicial-or-official-enforcement",
+            "bgb.728b.1.1.administrative-act-sufficient-for-public-law-debt",
+            "bgb.728b.1.2.causative-duty-breach-before-departure",
+            "bgb.728b.1.3.knowledge-or-registration-starts-the-period",
+            "bgb.728b.1.4.corresponding-application-of-specified-limitation-rules",
+            "bgb.728b.2.1.written-acknowledgment-replaces-determination-in-that-extent"
+          ],
+          "pages": "S. 177",
+          "context": "Zeitliche Ausschlussgrenze, wirkliche Kenntnis vor Registerpublizität, erforderlicher Sicherungsakt und gesetzliche Schriftform des Anerkenntnisses."
+        }
+      ]
+    }
+  ]
+}

@@ -73,8 +73,7 @@ inductive ClosingReview where
   | unknown | disputed
   deriving Repr
 
-def ClosingReview.afterEnd (r : ClosingReview) (p : PaymentClaim) (assessment : Tick) (source : String) : Guard :=
-  let c := p.management.community
+def ClosingReview.afterEndFor (r : ClosingReview) (c : Community) (assessment : Tick) (source : String) : Guard :=
   .all [.check "Der Bewertungszeitpunkt liegt innerhalb des beurteilten Zeitraums" (c.reviewedAt ≤ assessment && assessment ≤ c.agreement.contract.asOf),
     match r with
     | .stillInForce .yes => fact source "Der Bewertungszeitpunkt liegt nach der Beendigung" .no
@@ -97,6 +96,9 @@ def ClosingReview.afterEnd (r : ClosingReview) (p : PaymentClaim) (assessment : 
     | .stillInForce .disputed | .disputed => fact source "Fortbestand der konkret bezeichneten Gütergemeinschaft ist streitig" .disputed
     | _ => gap source "Fortbestand oder Beendigung der zugeordneten Gütergemeinschaft sind geklärt"]
 
+def ClosingReview.afterEnd (r : ClosingReview) (p : PaymentClaim) (assessment : Tick) (source : String) : Guard :=
+  r.afterEndFor p.management.community assessment source
+
 structure AvailableValue where
   cents : Nat
   establishedAvailable : Evidence := .unknown
@@ -111,11 +113,15 @@ structure PrivateLiquidity where
   qualifiedDistinctMeansForThisDebt : Evidence := .unknown
   deriving Repr
 
-def PrivateLiquidity.fits (v : PrivateLiquidity) (p : PaymentClaim) (time : Tick) : Guard :=
-  if v.owner == p.management.other && v.obligation == p.debt && v.atTime == time then
-    fact availableFundsSource "Die jeweils belegten Mittel sind eigenes Vorbehalts- oder Sondergut, überschneiden sich nicht und stehen für diese Tilgung zur Verfügung"
+def PrivateLiquidity.fitsFor (v : PrivateLiquidity) (owner obligation : String) (time : Tick) (source : String) : Guard :=
+  if v.owner == owner && v.obligation == obligation && v.atTime == time then
+    fact source "Die jeweils belegten Mittel sind eigenes Vorbehalts- oder Sondergut, überschneiden sich nicht und stehen für diese Tilgung zur Verfügung"
       v.qualifiedDistinctMeansForThisDebt
-  else gap availableFundsSource "Tilgungsmittel betreffen genau diesen Schuldner, Anspruch und Bewertungszeitpunkt"
+  else gap source "Tilgungsmittel betreffen genau diesen Schuldner, Anspruch und Bewertungszeitpunkt"
+
+
+def PrivateLiquidity.fits (v : PrivateLiquidity) (p : PaymentClaim) (time : Tick) : Guard :=
+  v.fitsFor p.management.other p.debt time availableFundsSource
 
 def PrivateLiquidity.knownAvailable (v : PrivateLiquidity) : Nat :=
   (if v.reserved.establishedAvailable == .yes then v.reserved.cents else 0) +
@@ -126,6 +132,18 @@ def PrivateLiquidity.quantified (v : PrivateLiquidity) (source : String) : Guard
     (if v.reserved.establishedAvailable == .no then .unknown else v.reserved.establishedAvailable),
   fact source s!"Verfügbares Sondergut ist vollständig mit {v.special.cents} Cent bestimmt"
     (if v.special.establishedAvailable == .no then .unknown else v.special.establishedAvailable)]
+
+def AvailableValue.positiveFor (value : AvailableValue) (source amountLabel positiveLabel : String) : Guard :=
+  match value.establishedAvailable with
+  | .yes => .all [fact source amountLabel .yes,.check positiveLabel (0 < value.cents)]
+  | .disputed => fact source amountLabel .disputed
+  | _ => gap source amountLabel
+
+def PrivateLiquidity.hasPositive (funds : PrivateLiquidity) (source : String) : Guard := .any [
+  funds.reserved.positiveFor source "Der bezifferte, für die Schuld einsetzbare Bestand an Vorbehaltsgut ist belegt"
+    "Aus diesem Vorbehaltsgut ist ein positiver Betrag verfügbar",
+  funds.special.positiveFor source "Der bezifferte, für die Schuld einsetzbare Bestand an Sondergut ist belegt"
+    "Aus diesem Sondergut ist ein positiver Betrag verfügbar"]
 
 structure MaturityReview where
   claim : PaymentClaim
@@ -156,13 +174,7 @@ def MaturityReview.earlyRequired (r : MaturityReview) : Guard := .all [
   r.claim.otherOwes,r.beforeEnd availableFundsSource,
   match r.available with
   | some funds => .all [funds.fits r.claim r.assessment,
-    .any [
-      .all [fact availableFundsSource "Der bezifferte, für die Schuld einsetzbare Bestand an Vorbehaltsgut ist belegt"
-          funds.reserved.establishedAvailable,
-        .check "Aus diesem Vorbehaltsgut ist ein positiver Betrag verfügbar" (0 < funds.reserved.cents)],
-      .all [fact availableFundsSource "Der bezifferte, für die Schuld einsetzbare Bestand an Sondergut ist belegt"
-          funds.special.establishedAvailable,
-        .check "Aus diesem Sondergut ist ein positiver Betrag verfügbar" (0 < funds.special.cents)]]]
+    funds.hasPositive availableFundsSource]
   | none => gap availableFundsSource "Vorhandenes Vorbehalts- oder Sondergut des Schuldners ist für diese Tilgung bewertet"]
 
 def MaturityReview.waitsForRemainder (r : MaturityReview) : Guard := .all [

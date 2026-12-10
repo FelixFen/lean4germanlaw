@@ -1,0 +1,384 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-authorization-proof",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentAuthorizationProofCases",
+  "limits": [
+    "Technisches Nachweisminimum, die gesetzliche begrenzte Aussagekraft der Aufzeichnung und die Würdigung der materiellen Tatsachen sind gesonderte Positionen. Unbekannte Beweise werden auch im elektronischen Zahlungsverkehr nicht als widerlegt behandelt.",
+    "§ 675w Satz 3 modelliert die fallbezogene Geltung von „nicht notwendigerweise“. Der materielle Würdigungsbefund bleibt als Prämisse sichtbar. Die tatsächliche Vorlage unterstützender Beweismittel nach Satz 4 wird unabhängig zum konkreten Vorwurf geprüft.",
+    "Ein beteiligter Auslösedienst liefert konkret ihm zugeordnete Technik. Dessen eigenständige Nachweislast im Dienstleisterstreit nach § 676a Abs. 2 und 3 gehört zu einer separaten Regel."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentAuthorizationProof",
+    "GermanLegalLean.Statutes.BGB.PaymentInstrumentForTransaction",
+    "GermanLegalLean.Verification.IndependentPaymentProofAndAuthorizedRefund"
+  ],
+  "sections": [
+    {
+      "paragraph": "675w",
+      "xmlDocumentId": "BJNR001950896BJNE267801123",
+      "sha256": "f46438fb3969b071d0044f2404354d534db35b8c4f0cb547c0a184a01cfd41aa",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675w.1.provider-proves-authentication-and-reliable-execution-records",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Autorisierung eines ausgeführten Zahlungsvorgangs streitig, hat der Zahlungsdienstleister nachzuweisen, dass eine Authentifizierung erfolgt ist und der Zahlungsvorgang ordnungsgemäß aufgezeichnet, verbucht sowie nicht durch eine Störung beeinträchtigt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.Dossier.bound",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.Dossier.dispute",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.Dossier.providerHasBurden",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.BurdenRule.applies",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.ContextReference.bound",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TechnicalRole.actor",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.ExecutionRecords.exactRecords",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TechnicalProof.events",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TechnicalProof.recordsFromInitiator",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TechnicalProof.provesFacts",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TechnicalProof.satisfiesMinimum"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.technical_burden_and_recorded_proof_are_separate_and_need_proper_roles",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.the_bank_proves_technical_facts_if_its_user_disputes_the_executed_payment",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.foreign_initiator_records_do_not_turn_a_direct_payment_into_a_dispute"
+          ],
+          "caseIds": [
+            "675w-TECHNISCHE-NACHWEISLAST"
+          ],
+          "premises": [
+            "Tatsächlich ausgeführter Zahlungsvorgang, Streit der zutreffenden Beteiligten und getrennte Nachweise für Authentifizierung, Aufzeichnung, Verbuchung und Störungsfreiheit. Der beteiligte Auslösungsdienst wird nur für den genau zugeordneten eigenen Bereich berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.675w.2.procedure-verifies-instrument-use-and-personalized-features",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine Authentifizierung ist erfolgt, wenn der Zahlungsdienstleister die Nutzung eines bestimmten Zahlungsinstruments, einschließlich seiner personalisierten Sicherheitsmerkmale, mit Hilfe eines Verfahrens überprüft hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.InstrumentCheck.authenticated",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.AuthenticationProof.proves",
+            "GermanLegalLean.BGB.PaymentInstrumentForTransaction.appliesByTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.authentication_and_technical_minimum_do_not_settle_four_material_assertions",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.ordinary_authentication_checks_this_instrument_and_its_personalized_features"
+          ],
+          "caseIds": [
+            "675w-TECHNISCHE-NACHWEISLAST"
+          ],
+          "premises": [
+            "Konkretes wirksam zugeordnetes Zahlungsinstrument und tatsächlich angewandtes Verfahren zur Überprüfung der Nutzung einschließlich der personalisierten Sicherheitsmerkmale."
+          ]
+        },
+        {
+          "id": "bgb.675w.3.instrument-recordings-alone-have-limited-proof-weight",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wurde der Zahlungsvorgang mittels eines Zahlungsinstruments ausgelöst, reicht die Aufzeichnung der Nutzung des Zahlungsinstruments einschließlich der Authentifizierung durch den Zahlungsdienstleister und gegebenenfalls einen Zahlungsauslösedienstleister allein nicht notwendigerweise aus",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.InstrumentRecord.recordAloneHasLimitedMeaning",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.matterEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.authentication_and_technical_minimum_do_not_settle_four_material_assertions",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.a_technical_file_and_the_individual_findings_are_distinct"
+          ],
+          "caseIds": [
+            "675w-VIER-MATERIELLE-FRAGEN"
+          ],
+          "premises": [
+            "Gesetzliche Begrenzung der automatischen Übernahme des technischen Belegs in eine materielle Schlussfolgerung. Individuelle Würdigung ist eigenständiger Eingabebefund."
+          ]
+        },
+        {
+          "id": "bgb.675w.3.1.record-alone-does-not-necessarily-prove-payer-authorization",
+          "absatz": null,
+          "satz": 3,
+          "nummer": 1,
+          "excerpt": "den Zahlungsvorgang autorisiert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.InstrumentRecord.recordAloneHasLimitedMeaning",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.matterEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.authentication_and_technical_minimum_do_not_settle_four_material_assertions",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.a_technical_file_and_the_individual_findings_are_distinct"
+          ],
+          "caseIds": [
+            "675w-VIER-MATERIELLE-FRAGEN"
+          ],
+          "premises": [
+            "Rechtliche Autorisierung des konkreten Auftrags bleibt trotz belegter Technik Gegenstand der materiellen Würdigung."
+          ]
+        },
+        {
+          "id": "bgb.675w.3.2.record-alone-does-not-necessarily-prove-fraud",
+          "absatz": null,
+          "satz": 3,
+          "nummer": 2,
+          "excerpt": "in betrügerischer Absicht gehandelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.InstrumentRecord.recordAloneHasLimitedMeaning",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.matterEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.authentication_and_technical_minimum_do_not_settle_four_material_assertions",
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.actual_supporting_evidence_is_required_for_fraud_or_culpability_even_with_working_system",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.a_technical_file_and_the_individual_findings_are_distinct"
+          ],
+          "caseIds": [
+            "675w-VIER-MATERIELLE-FRAGEN",
+            "675w-ZUSAETZLICHE-BELEGE"
+          ],
+          "premises": [
+            "Auf diesen konkreten Zahler und Fall bezogene Betrugsabsicht ist materiell nachzuweisen."
+          ]
+        },
+        {
+          "id": "bgb.675w.3.3.record-alone-does-not-necessarily-prove-statutory-duty-breach",
+          "absatz": null,
+          "satz": 3,
+          "nummer": 3,
+          "excerpt": "eine oder mehrere Pflichten gemäß § 675l Absatz 1 verletzt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.InstrumentRecord.recordAloneHasLimitedMeaning",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.matterEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.authentication_and_technical_minimum_do_not_settle_four_material_assertions",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.a_technical_file_and_the_individual_findings_are_distinct"
+          ],
+          "caseIds": [
+            "675w-VIER-MATERIELLE-FRAGEN"
+          ],
+          "premises": [
+            "Die behauptete Verletzung einer konkreten gesetzlichen Nutzerpflicht bleibt eine eigene materielle Beweisfrage."
+          ]
+        },
+        {
+          "id": "bgb.675w.3.4.record-alone-does-not-necessarily-prove-culpable-instrument-terms-breach",
+          "absatz": null,
+          "satz": 3,
+          "nummer": 4,
+          "excerpt": "vorsätzlich oder grob fahrlässig gegen eine oder mehrere Bedingungen für die Ausgabe und Nutzung des Zahlungsinstruments verstoßen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.InstrumentRecord.recordAloneHasLimitedMeaning",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.matterEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.authentication_and_technical_minimum_do_not_settle_four_material_assertions",
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.actual_supporting_evidence_is_required_for_fraud_or_culpability_even_with_working_system",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.a_technical_file_and_the_individual_findings_are_distinct"
+          ],
+          "caseIds": [
+            "675w-VIER-MATERIELLE-FRAGEN"
+          ],
+          "premises": [
+            "Konkrete wirksame Nutzungsbedingung, Verstoß und Grad des Verschuldens werden eigenständig gewürdigt."
+          ]
+        },
+        {
+          "id": "bgb.675w.4.provider-submits-supporting-evidence-for-fraud-intent-or-gross-negligence",
+          "absatz": null,
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister muss unterstützende Beweismittel vorlegen, um Betrug, Vorsatz oder grobe Fahrlässigkeit des Zahlungsdienstnutzers nachzuweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.Topic.supportingEvidenceRequired",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.SupportingItem.submittedFor",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.supportingRequired",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.supportingSubmitted",
+            "GermanLegalLean.BGB.PaymentAuthorizationProof.TopicReview.matterEstablished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationProofCases.actual_supporting_evidence_is_required_for_fraud_or_culpability_even_with_working_system",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.a_technical_file_and_the_individual_findings_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentAuthorizationProof.the_same_record_id_cannot_prove_fraud_at_two_incompatible_times"
+          ],
+          "caseIds": [
+            "675w-ZUSAETZLICHE-BELEGE"
+          ],
+          "premises": [
+            "Tatsächlich vorgelegte, fallbezogen zusätzliche Information zum nachzuweisenden materiellen Vorwurf und eigenständige Würdigung ihrer Eignung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 3 zur eng begrenzt abweichenden Kleinbetragsbehandlung dieser Beweisfrage",
+          "usedBy": [
+            "bgb.675w.1.provider-proves-authentication-and-reliable-execution-records",
+            "bgb.675w.4.provider-submits-supporting-evidence-for-fraud-intent-or-gross-negligence"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 1 und 2 zur eigenständigen materiellen Autorisierungsfrage",
+          "usedBy": [
+            "bgb.675w.1.provider-proves-authentication-and-reliable-execution-records",
+            "bgb.675w.3.1.record-alone-does-not-necessarily-prove-payer-authorization"
+          ]
+        },
+        {
+          "paragraph": "675l",
+          "xmlDocumentId": "BJNR001950896BJNE266701123",
+          "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+          "pinpoint": "Abs. 1 zur beweisbedürftigen Nutzerpflicht, Abs. 2 zur Wirksamkeit der Instrumentenbedingungen",
+          "usedBy": [
+            "bgb.675w.3.3.record-alone-does-not-necessarily-prove-statutory-duty-breach",
+            "bgb.675w.3.4.record-alone-does-not-necessarily-prove-culpable-instrument-terms-breach"
+          ]
+        },
+        {
+          "paragraph": "675v",
+          "xmlDocumentId": "BJNR001950896BJNE267701123",
+          "sha256": "18a7028ae657c9e13cd0ce37165879933e701c0a364e768627b1fd125eb59374",
+          "pinpoint": "Abs. 3 zur eigenständig beurteilten Betrugsabsicht oder zum nachgewiesenen erhöhten Verschulden",
+          "usedBy": [
+            "bgb.675w.3.2.record-alone-does-not-necessarily-prove-fraud",
+            "bgb.675w.3.4.record-alone-does-not-necessarily-prove-culpable-instrument-terms-breach",
+            "bgb.675w.4.provider-submits-supporting-evidence-for-fraud-intent-or-gross-negligence"
+          ]
+        },
+        {
+          "paragraph": "676a",
+          "xmlDocumentId": "BJNR001950896BJNE268301123",
+          "sha256": "cc96ac571c05bcbd2a88f4f67d9047a9fd6133d8ca0e46297e23ad9af095bfe0",
+          "pinpoint": "Abs. 2 und 3 zum eigenen Nachweis im Streit gegenüber dem gedachten Auslösedienst",
+          "usedBy": [
+            "bgb.675w.1.provider-proves-authentication-and-reliable-execution-records",
+            "bgb.675w.3.instrument-recordings-alone-have-limited-proof-weight"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 20 und 23 zum konkreten Zahlungsinstrument und rechtlich eingeordneten Authentifizierungsverfahren",
+          "usedBy": [
+            "bgb.675w.2.procedure-verifies-instrument-use-and-personalized-features",
+            "bgb.675w.3.instrument-recordings-alone-have-limited-proof-weight"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Verbindlich ist der gepinnte BGB-Wortlaut. Die Begründung ordnet technische Störungen, im eigenen Rollenbereich erzeugte Unterlagen und die Zusätzlichkeit der Beweise zu.",
+      "locations": [
+        {
+          "pages": "Druck-S. 167–168",
+          "context": "Reichweite der technischen Darlegungslast, zusätzlicher Auslösungsbeleg und ausbleibende Automatik beim materiellen Ergebnis.",
+          "usedBy": [
+            "bgb.675w.1.provider-proves-authentication-and-reliable-execution-records",
+            "bgb.675w.3.instrument-recordings-alone-have-limited-proof-weight",
+            "bgb.675w.4.provider-submits-supporting-evidence-for-fraud-intent-or-gross-negligence"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675w.1.provider-proves-authentication-and-reliable-execution-records",
+            "bgb.675w.4.provider-submits-supporting-evidence-for-fraud-intent-or-gross-negligence"
+          ]
+        }
+      ]
+    }
+  ]
+}

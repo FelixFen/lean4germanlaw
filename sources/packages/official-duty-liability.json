@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "official-duty-liability",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.OfficialDutyCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.OfficialDutyLiability",
+    "GermanLegalLean.Statutes.BGB.CaseEvidence",
+    "GermanLegalLean.Verification.IndependentOfficialDuty"
+  ],
+  "limits": [
+    "Amtspflicht, Drittbezogenheit, Rechtsbegriff des Urteils und Strafbarkeit der konkreten Handlung stammen aus gesonderten Fallfeststellungen.",
+    "Subsidiarität wird im unmittelbar modellierten Wortlaut je bezeichnetem Schadensanteil geprüft. Außerhalb davon bedarf es einer weiteren Einordnung der Anspruchsgrundlage und etwaiger bereichsspezifischer Ausnahmen.",
+    "Der Anspruchsgrund aus § 839 wird vor der Zuordnung des außen haftenden Rechtsträgers nach Art. 34 Satz 1 GG geprüft. Rückgriff, Ausnahmen von der verfassungsrechtlichen Grundzuordnung und Rechtsweg sind eigene Anschlussfragen."
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "gg-gii-xml-20260506-174650",
+      "originalDownloadSourceId": "gii-gg-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/gg/xml.zip",
+      "retrievedAt": "2026-12-09T19:44:42Z",
+      "xmlPath": "sources/originals/gg-gii-xml-20260506-174650/BJNR000010949.xml",
+      "xmlSha256": "68b3a55f7d63d0315d5f6e41a6236088c1129c356b32235ba63baeb3b10ad42c",
+      "providerBuildDate": "20260506174650",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 1 G v. 22.3.2025 I Nr. 94"
+      ],
+      "temporalApplicability": "In der gepinnten aktuellen Fassung geprüft. Historische zeitliche Einzelanwendbarkeit und Absatzkonkurrenzen sind an dieser Stelle nicht ermittelt.",
+      "provisions": [
+        {
+          "law": "GG",
+          "article": null,
+          "provision": "Art 34",
+          "citation": "Art. 34 Satz 1 GG",
+          "xmlDocumentId": "BJNR000010949BJNE005200314",
+          "sha256": "8c9f9b418c13c9ee3c056ff336b9ff4e30c15d73ec5cb88ec7373547aae6bf61",
+          "status": "external-premise",
+          "excerpt": "so trifft die Verantwortlichkeit grundsätzlich den Staat oder die Körperschaft, in deren Dienst er steht.",
+          "usedBy": [
+            "bgb.839.1.1.intentional_or_negligent_breach_of_official_duty_owed_to_the_third_party"
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "paragraph": "839",
+      "xmlDocumentId": "BJNR001950896BJNE086802377",
+      "sha256": "d83ad5bb9f064872b1293c2603c36aeca22f50e083a71e64b14e64700e7a8847",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.839.1.1.intentional_or_negligent_breach_of_official_duty_owed_to_the_third_party",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verletzt ein Beamter vorsätzlich oder fahrlässig die ihm einem Dritten gegenüber obliegende Amtspflicht, so hat er dem Dritten den daraus entstehenden Schaden zu ersetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OfficialDutyLiability.observedDamage",
+            "GermanLegalLean.BGB.OfficialDutyLiability.DutyAtOffice.applies",
+            "GermanLegalLean.BGB.OfficialDutyLiability.OfficialClaim.intentional",
+            "GermanLegalLean.BGB.OfficialDutyLiability.OfficialClaim.compensation",
+            "GermanLegalLean.BGB.OfficialDutyLiability.EntrustedPublicOffice.functionInScope",
+            "GermanLegalLean.BGB.OfficialDutyLiability.EntrustedPublicOffice.publicEntityLiability",
+            "GermanLegalLean.BGB.OfficialDutyLiability.EntrustedPublicOffice.directPersonalLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OfficialDutyCases.available_other_compensation_excludes_only_the_negligence_route",
+            "GermanLegalLean.BGB.OfficialDutyCases.exercise_of_the_public_office_has_a_distinct_external_debtor",
+            "GermanLegalLean.Verification.IndependentOfficialDuty.refusal_receives_no_judgment_privilege_but_negligence_and_other_recovery_remain_separate"
+          ],
+          "caseIds": [
+            "official-duty-negligence-without-other-recovery",
+            "official-duty-ordinary-judgment",
+            "official-duty-public-duty"
+          ],
+          "premises": [
+            "Die konkrete Amtspflicht gilt zum Handlungszeitpunkt gerade gegenüber dem Geschädigten. Amtspflichtverletzung, Verschulden und zugeordneter Schaden sind gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.839.1.2.negligence_only_requires_unavailability_of_other_compensation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Fällt dem Beamten nur Fahrlässigkeit zur Last, so kann er nur dann in Anspruch genommen werden, wenn der Verletzte nicht auf andere Weise Ersatz zu erlangen vermag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OfficialDutyLiability.OtherCompensation.available",
+            "GermanLegalLean.BGB.OfficialDutyLiability.OfficialClaim.negligenceWithoutOtherRecovery"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OfficialDutyCases.available_other_compensation_excludes_only_the_negligence_route",
+            "GermanLegalLean.Verification.IndependentOfficialDuty.refusal_receives_no_judgment_privilege_but_negligence_and_other_recovery_remain_separate"
+          ],
+          "caseIds": [
+            "official-duty-negligence-without-other-recovery",
+            "official-duty-available-other-recovery",
+            "official-duty-intent-despite-other-recovery"
+          ],
+          "premises": [
+            "Erreichbarkeit anderweitigen Ersatzes für genau den geprüften und abgegrenzten Schadensanteil am Stichtag."
+          ]
+        },
+        {
+          "id": "bgb.839.2.1.judgment_privilege_requires_criminal_official_breach_for_liability",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verletzt ein Beamter bei dem Urteil in einer Rechtssache seine Amtspflicht, so ist er für den daraus entstehenden Schaden nur dann verantwortlich, wenn die Pflichtverletzung in einer Straftat besteht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OfficialDutyLiability.JudicialContext.privileged",
+            "GermanLegalLean.BGB.OfficialDutyLiability.CriminalOfficialBreach.exception",
+            "GermanLegalLean.BGB.OfficialDutyLiability.OfficialClaim.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OfficialDutyCases.the_criminal_exception_is_scoped_to_the_duty_but_qualified_delay_has_no_judgment_privilege",
+            "GermanLegalLean.Verification.IndependentOfficialDuty.refusal_receives_no_judgment_privilege_but_negligence_and_other_recovery_remain_separate"
+          ],
+          "caseIds": [
+            "official-duty-ordinary-judgment",
+            "official-duty-criminal-duty-breach"
+          ],
+          "premises": [
+            "Rechtliche Einordnung der erfassten Entscheidung und Strafbarkeit gerade der geprüften Amtspflichtverletzung."
+          ]
+        },
+        {
+          "id": "bgb.839.2.2.unlawful_refusal_or_delay_does_not_benefit_from_judgment_privilege",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auf eine pflichtwidrige Verweigerung oder Verzögerung der Ausübung des Amts findet diese Vorschrift keine Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OfficialDutyLiability.JudicialContext.privileged",
+            "GermanLegalLean.BGB.OfficialDutyLiability.OfficialClaim.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OfficialDutyCases.the_criminal_exception_is_scoped_to_the_duty_but_qualified_delay_has_no_judgment_privilege",
+            "GermanLegalLean.Verification.IndependentOfficialDuty.refusal_receives_no_judgment_privilege_but_negligence_and_other_recovery_remain_separate"
+          ],
+          "caseIds": [
+            "official-duty-delay"
+          ],
+          "premises": [
+            "Die überprüfte Pflichtverletzung ist als pflichtwidrige Verweigerung oder Verzögerung der Amtsausübung festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.839.3.1.culpable_failure_to_use_a_remedy_that_would_avert_the_damage_excludes_compensation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht tritt nicht ein, wenn der Verletzte vorsätzlich oder fahrlässig unterlassen hat, den Schaden durch Gebrauch eines Rechtsmittels abzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.OfficialDutyLiability.LegalRemedy.precludes",
+            "GermanLegalLean.BGB.OfficialDutyLiability.RemedyFile.precludes",
+            "GermanLegalLean.BGB.OfficialDutyLiability.OfficialClaim.compensation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.OfficialDutyCases.conflicting_prevention_evidence_cannot_suppress_a_claim_without_an_independent_remedy",
+            "GermanLegalLean.Verification.IndependentOfficialDuty.opposite_avoidability_assessments_for_the_same_remedy_preserve_the_dispute"
+          ],
+          "caseIds": [
+            "official-duty-negligence-without-other-recovery",
+            "official-duty-missed-remedy",
+            "official-duty-disputed-remedy"
+          ],
+          "premises": [
+            "Verfügbarkeit, schuldhafte Nichtnutzung und kausale Vermeidbarkeit desselben Schadens sind je konkret geeignetem Rechtsmittel festgehalten."
+          ]
+        }
+      ]
+    }
+  ]
+}

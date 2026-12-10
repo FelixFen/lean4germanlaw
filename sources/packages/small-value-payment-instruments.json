@@ -1,0 +1,559 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "small-value-payment-instruments",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SmallValuePaymentInstrumentsCases",
+  "limits": [
+    "Zahlungsinstrument und begrenzte Zahlungs-, Ausgaben- oder Speichermöglichkeit sind verschiedene Prüfungsschritte. Grenzen 30, 150 und 200 Euro werden inklusive geprüft. Ausschließlich inländische Nutzbarkeit wird rechtlich und tatsächlich festgestellt.",
+    "Jede Abbedingung gilt nur für ihre konkrete Rechtsposition. Zahlungsdienstvertrag und vereinbarte Instrumentennutzung müssen bereits im maßgeblichen Zeitpunkt gelten. Eignung des Instruments allein beseitigt keine Schutzregel. Für § 675g Abs. 1 verbleibt bei der besonderen Verbindung beider Modelle die tatsächlich überprüfte Frist.",
+    "Die gesetzlichen Ausnahmen zur mangelnden Instrumentensperrbarkeit und zur E-Geld-Speicherung sind getrennt. Nicht ausgeführter Auftrag und ausdrücklich nachgewiesene Widerrufsgrenze bleiben eigenständige Tatsachen.",
+    "§ 675i Abs. 3 Satz 2 wird im Wortlautprofil als Zahlungskonto mit gespeichertem E-Geld oder Kleinbetragsinstrument bis einschließlich 200 Euro verstanden. Keine ausgewiesene Betragsobergrenze wird auf den Kontozweig übertragen. Zum Auslandswert nutzt die Demo bereits rechtlich bestimmte Eurocent.",
+    "Die EGBGB-Informationsbesonderheiten für Kleinbetragsinstrumente sind als eigener Verweis verknüpft. Art. 63 der Richtlinie (EU) 2015/2366 wird in der Begründung ausdrücklich genannt. Der direkte Originalabruf von EUR-Lex und vom Amt für Veröffentlichungen blieb beim HTTP-403-Status."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentInstrument",
+    "GermanLegalLean.Statutes.BGB.SmallValuePaymentInstruments",
+    "GermanLegalLean.Verification.IndependentSmallValueInstrument"
+  ],
+  "sections": [
+    {
+      "paragraph": "675i",
+      "xmlDocumentId": "BJNR001950896BJNE266401123",
+      "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675i.1.1.agree-provision-of-small-value-instrument",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Zahlungsdienstevertrag kann die Überlassung eines Kleinbetragsinstruments an den Zahlungsdienstnutzer vorsehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrument.InstrumentReference.valid",
+            "GermanLegalLean.BGB.PaymentInstrument.Instrument.agreedUnder",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.SmallInstrument.contractCanProvide"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.three_qualification_routes_respect_the_exact_domestic_and_per_payment_caps",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.exact_independent_caps_and_domestic_only_use_have_separate_conditions"
+          ],
+          "caseIds": [
+            "675i-GRENZEN"
+          ],
+          "premises": [
+            "Vertrag, Nutzer, Anbieter und ein bestimmtes rechtlich erfasstes Zahlungsinstrument sind identifiziert. Eine konkrete wirksame Abrede sieht dessen Überlassung vor."
+          ]
+        },
+        {
+          "id": "bgb.675i.1.2.1.maximum-thirty-euro-per-single-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "mit dem nur einzelne Zahlungsvorgänge bis höchstens 30 Euro ausgelöst werden können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Limits.singlePaymentEligible",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.SmallInstrument.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.three_qualification_routes_respect_the_exact_domestic_and_per_payment_caps",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.exact_independent_caps_and_domestic_only_use_have_separate_conditions"
+          ],
+          "caseIds": [
+            "675i-GRENZEN"
+          ],
+          "premises": [
+            "Geprüft wird die obere Grenze jedes auslösbaren einzelnen Zahlungsvorgangs in Cent. Bei reiner Inlandsverwendung bleibt die Einzelbetragsgrenze unverändert."
+          ]
+        },
+        {
+          "id": "bgb.675i.1.2.2.maximum-hundred-fifty-euro-spending-cap",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "das eine Ausgabenobergrenze von 150 Euro hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Limits.spendingEligible",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.SmallInstrument.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.three_qualification_routes_respect_the_exact_domestic_and_per_payment_caps",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.exact_independent_caps_and_domestic_only_use_have_separate_conditions"
+          ],
+          "caseIds": [
+            "675i-GRENZEN"
+          ],
+          "premises": [
+            "Beurteilt wird die rechtlich und tatsächlich festgestellte Ausgabenobergrenze des konkreten Instruments."
+          ]
+        },
+        {
+          "id": "bgb.675i.1.2.3.maximum-hundred-fifty-euro-stored-at-all-times",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "das Geldbeträge speichert, die zu keiner Zeit 150 Euro übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Limits.storageEligible",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.SmallInstrument.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.three_qualification_routes_respect_the_exact_domestic_and_per_payment_caps",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.exact_independent_caps_and_domestic_only_use_have_separate_conditions"
+          ],
+          "caseIds": [
+            "675i-GRENZEN"
+          ],
+          "premises": [
+            "Speichergrenze ist über sämtliche möglichen Zeitpunkte wirksam. Eine zufällig bei der Prüfung unterhalb der Grenze liegende Summe genügt für diesen Weg nicht."
+          ]
+        },
+        {
+          "id": "bgb.675i.1.3.two-hundred-euro-for-domestic-only-spending-or-storage",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In den Fällen der Nummern 2 und 3 erhöht sich die Betragsgrenze auf 200 Euro, wenn das Kleinbetragsinstrument nur für inländische Zahlungsvorgänge genutzt werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Limits.spendingEligible",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Limits.storageEligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.three_qualification_routes_respect_the_exact_domestic_and_per_payment_caps",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.exact_independent_caps_and_domestic_only_use_have_separate_conditions"
+          ],
+          "caseIds": [
+            "675i-GRENZEN"
+          ],
+          "premises": [
+            "Genau das konkrete Instrument ist ausschließlich im Inland nutzbar. Ohne diese Feststellung bleibt eine sonst nur an der höheren Schwelle qualifizierte Verwendung offen."
+          ]
+        },
+        {
+          "id": "bgb.675i.2.1.1.derogation-for-framework-amendment-form",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Zahlungsdienstleister Änderungen der Vertragsbedingungen nicht in der in § 675g Abs. 1 vorgesehenen Form anbieten muss",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.permitted",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.offerWithAlternativeForm"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.a_small_value_instrument_departs_from_form_but_not_the_actual_notice_cutoff",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exception_requires_the_right_agreement_and_only_affects_its_own_list",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.a_form_departure_keeps_the_cutoff_and_a_revocation_departure_uses_the_payers_time"
+          ],
+          "caseIds": [
+            "675i-ANGEBOT-FORM"
+          ],
+          "premises": [
+            "Wirksam vereinbarte Formerleichterung ist dem konkreten Kleinbetragsinstrument und Rahmenänderungsangebot zugeordnet. Die tatsächliche Unterbreitung und die rechtlich bestimmte Zweimonatsgrenze werden weiterhin geprüft."
+          ]
+        },
+        {
+          "id": "bgb.675i.2.1.2.exact-loss-rules-for-instrument-unblockable-or-further-use-unpreventable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "§ 675l Absatz 1 Satz 2, § 675m Absatz 1 Satz 1 Nummer 3 und 5 sowie Satz 2 und § 675v Absatz 5 nicht anzuwenden sind, wenn das Kleinbetragsinstrument nicht gesperrt oder eine weitere Nutzung nicht verhindert werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.TechnicalAbility.lossDerogation",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.loss_and_proof_derogations_cannot_remove_a_different_statutory_protection",
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.departure_is_bound_to_proven_agreements_already_in_force_and_the_actual_provision",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exception_requires_the_right_agreement_and_only_affects_its_own_list",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exact_enumerated_loss_or_attribution_position_is_individually_admitted",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.waiver_is_effective_only_once_the_framework_and_instrument_agreement_apply_to_the_occasion"
+          ],
+          "caseIds": [
+            "675i-SPERRE-UND-NACHWEIS"
+          ],
+          "premises": [
+            "Unmöglichkeit der Sperre oder Unverhinderbarkeit weiterer Instrumentennutzung ist als konkrete technische und rechtliche Tatsache festgestellt. Die vereinbarte Abweichung betrifft genau eine der bezeichneten Melde-, Sperr-, Beweis- und Nachmeldehaftungspositionen."
+          ]
+        },
+        {
+          "id": "bgb.675i.2.1.3.exact-rules-for-non-attributable-use-or-intrinsic-proof-limit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "die §§ 675u, 675v Absatz 1 bis 3 und 5, die §§ 675w und 676 nicht anzuwenden sind, wenn die Nutzung des Kleinbetragsinstruments keinem Zahlungsdienstnutzer zugeordnet werden kann oder der Zahlungsdienstleister aus anderen Gründen, die in dem Kleinbetragsinstrument selbst angelegt sind, nicht nachweisen kann, dass ein Zahlungsvorgang autorisiert war",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Basis.source",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.TechnicalAbility.attributionDerogation",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.loss_and_proof_derogations_cannot_remove_a_different_statutory_protection",
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.departure_is_bound_to_proven_agreements_already_in_force_and_the_actual_provision",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exception_requires_the_right_agreement_and_only_affects_its_own_list",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exact_enumerated_loss_or_attribution_position_is_individually_admitted",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.waiver_is_effective_only_once_the_framework_and_instrument_agreement_apply_to_the_occasion",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.a_proven_attribution_exception_uses_the_source_of_its_own_permission"
+          ],
+          "caseIds": [
+            "675i-SPERRE-UND-NACHWEIS"
+          ],
+          "premises": [
+            "Erforderlich ist fehlende Zuordenbarkeit oder eine instrumenteneigene Grenze des Beweises. Eine unvollständige Belegakte ersetzt diesen technischen Befund nicht. § 675v Abs. 4 ist von diesem Vereinbarungsweg nicht erfasst. Für die sowohl in Nr. 2 als auch Nr. 3 genannte Position wird der tatsächlich herangezogene Erlaubnisgrund ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.675i.2.1.4.no-refusal-notice-if-non-execution-apparent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "der Zahlungsdienstleister abweichend von § 675o Abs. 1 nicht verpflichtet ist, den Zahlungsdienstnutzer von einer Ablehnung des Zahlungsauftrags zu unterrichten, wenn die Nichtausführung aus dem Zusammenhang hervorgeht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.RefusalContext.apparent",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.refusal_revocation_and_schedule_require_anchor_and_scope",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exception_requires_the_right_agreement_and_only_affects_its_own_list",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.waiver_is_effective_only_once_the_framework_and_instrument_agreement_apply_to_the_occasion"
+          ],
+          "caseIds": [
+            "675i-KONKRETER-ZAHLUNGSAUFTRAG"
+          ],
+          "premises": [
+            "Dass der bestimmte Auftrag mit diesem Instrument abgelehnt und tatsächlich nicht ausgeführt wurde, ist belegt. Erkennbarkeit aus dem Zusammenhang wird für diesen konkreten Fall eigens beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.675i.2.1.5.no-revocation-after-transmission-or-payee-consent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "der Zahler abweichend von § 675p den Zahlungsauftrag nach dessen Übermittlung oder nachdem er dem Zahlungsempfänger seine Zustimmung zum Zahlungsauftrag erteilt hat, nicht widerrufen kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.RevocationAttempt.cutoffPassed",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.refusal_revocation_and_schedule_require_anchor_and_scope",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exception_requires_the_right_agreement_and_only_affects_its_own_list",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.a_form_departure_keeps_the_cutoff_and_a_revocation_departure_uses_the_payers_time"
+          ],
+          "caseIds": [
+            "675i-KONKRETER-ZAHLUNGSAUFTRAG"
+          ],
+          "premises": [
+            "Übereinstimmung von Auftrag, Instrument, Zahler und Widerruf. Entweder tatsächliche Übermittlung oder rechtlich zugeordnete Zustimmung zum konkreten Auftrag erreicht den Empfänger vor dem Widerruf. Reihenfolge bei gleicher Marke braucht einen eigenen Beleg."
+          ]
+        },
+        {
+          "id": "bgb.675i.2.1.6.different-execution-periods-by-agreement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 6,
+          "excerpt": "andere als die in § 675s bestimmten Ausführungsfristen gelten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.AlternativeSchedule.approved",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.Deviation.permitted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.refusal_revocation_and_schedule_require_anchor_and_scope",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.each_exception_requires_the_right_agreement_and_only_affects_its_own_list"
+          ],
+          "caseIds": [
+            "675i-KONKRETER-ZAHLUNGSAUFTRAG"
+          ],
+          "premises": [
+            "Wirksam vereinbarte und rechtlich abweichende Frist wird dem konkreten Auftrag und Instrument zugeordnet. Allgemeines Geschäftstags- und Kalenderrecht des § 675s bleibt getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 675u und 675v sind für E-Geld nicht anzuwenden, wenn der Zahlungsdienstleister des Zahlers nicht die Möglichkeit hat, das Zahlungskonto, auf dem das E-Geld gespeichert ist, oder das Kleinbetragsinstrument zu sperren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.ElectronicAssessment.qualifies",
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.ElectronicAssessment.excludesLiabilityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.still_blockable_money_and_out_of_scope_proof_are_not_part_of_the_liability_exception",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.the_limited_wallet_value_does_not_extend_to_accounts_or_to_other_statutory_rules",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.the_positive_stated_wallet_value_cannot_cross_its_own_confirmed_binding_storage_limit"
+          ],
+          "caseIds": [
+            "675i-EGELD-SPERRE-UND-WERT"
+          ],
+          "premises": [
+            "Bestimmter E-Geld-Wert ist nach ZAG qualifiziert und genau dem Zahler, seinem Dienstleister und der tatsächlich nachgewiesenen Speicherform zugeordnet. Fehlende Sperrmöglichkeit ist positiv begründet. Vertragsabrede ist für diesen gesetzlichen Ausschluss keine zusätzliche Voraussetzung."
+          ]
+        },
+        {
+          "id": "bgb.675i.3.2.payment-account-or-small-instrument-worth-at-most-two-hundred",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nur für Zahlungskonten, auf denen das E-Geld gespeichert ist, oder Kleinbetragsinstrumente mit einem Wert von höchstens 200 Euro.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstruments.ElectronicAssessment.excludesLiabilityRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SmallValuePaymentInstrumentsCases.still_blockable_money_and_out_of_scope_proof_are_not_part_of_the_liability_exception",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.the_limited_wallet_value_does_not_extend_to_accounts_or_to_other_statutory_rules",
+            "GermanLegalLean.Verification.IndependentSmallValueInstrument.the_positive_stated_wallet_value_cannot_cross_its_own_confirmed_binding_storage_limit"
+          ],
+          "caseIds": [
+            "675i-EGELD-SPERRE-UND-WERT"
+          ],
+          "premises": [
+            "Satz 2 wird im Wortlautprofil als zwei getrennte Alternativen abgebildet. Konkretes Zahlungskonto muss genau das E-Geld speichern. Beim Kleinbetragsinstrument ist zusätzlich der zugeordnete, rechtlich in Eurocent feststehende Wert des tatsächlich gespeicherten E-Gelds von höchstens 200 Euro nachgewiesen. Widerspricht er einer für dasselbe Instrument geltenden absoluten Speichergrenze, bleibt die Ableitung offen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675c",
+          "xmlDocumentId": "BJNR001950896BJNE265801123",
+          "sha256": "2ecc41bc064842346eb64cb83f9d34dcbc2574ba573337ef4c88cbfb61e44252",
+          "pinpoint": "Abs. 2 und 3 für E-Geld und die ZAG-Begriffsanbindung",
+          "usedBy": [
+            "bgb.675i.1.1.agree-provision-of-small-value-instrument",
+            "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking"
+          ]
+        },
+        {
+          "paragraph": "675g",
+          "xmlDocumentId": "BJNR001950896BJNE266200140",
+          "sha256": "764964898865395cd7a416c45f90dc76e1dbafc0afd639c050c199a3be9e94fc",
+          "pinpoint": "Abs. 1 für geprüfte Formabweichung und weiterhin anzuwendende Angebotsfrist",
+          "usedBy": [
+            "bgb.675i.2.1.1.derogation-for-framework-amendment-form"
+          ]
+        },
+        {
+          "paragraph": "675l",
+          "xmlDocumentId": "BJNR001950896BJNE266701123",
+          "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+          "pinpoint": "Abs. 1 Satz 2 für Anzeigepflicht im Verlustfall",
+          "usedBy": [
+            "bgb.675i.2.1.2.exact-loss-rules-for-instrument-unblockable-or-further-use-unpreventable"
+          ]
+        },
+        {
+          "paragraph": "675m",
+          "xmlDocumentId": "BJNR001950896BJNE266801123",
+          "sha256": "a535fb9fb03cc3ade9d874fcd82651bb7b3e949f615b660cf0821d5e90f168ba",
+          "pinpoint": "Abs. 1 Satz 1 Nr. 3 und 5 sowie Satz 2 für Melde-, Sperr- und Nachweispositionen",
+          "usedBy": [
+            "bgb.675i.2.1.2.exact-loss-rules-for-instrument-unblockable-or-further-use-unpreventable"
+          ]
+        },
+        {
+          "paragraph": "675o",
+          "xmlDocumentId": "BJNR001950896BJNE267001123",
+          "sha256": "16b57d9bb7d6f6b2a404cc67ea92140f9764e769dcf4a9956a34af946235da2d",
+          "pinpoint": "Abs. 1 für die konkrete Ablehnungsunterrichtung",
+          "usedBy": [
+            "bgb.675i.2.1.4.no-refusal-notice-if-non-execution-apparent"
+          ]
+        },
+        {
+          "paragraph": "675p",
+          "xmlDocumentId": "BJNR001950896BJNE267101123",
+          "sha256": "87f81dbd4cb89f26db806a3bf1b939965d9018fb769df3ac6411c441c3a53e02",
+          "pinpoint": "Widerrufbarkeit des konkret bezeichneten Zahlungsauftrags",
+          "usedBy": [
+            "bgb.675i.2.1.5.no-revocation-after-transmission-or-payee-consent"
+          ]
+        },
+        {
+          "paragraph": "675s",
+          "xmlDocumentId": "BJNR001950896BJNE267401123",
+          "sha256": "4a637681665b4513719cfcdc42729289946dce9afd258ea8a796b339c3dbc405",
+          "pinpoint": "Ausführungsfristen als ausdrücklich bezeichnete gesetzliche Vergleichsgrundlage",
+          "usedBy": [
+            "bgb.675i.2.1.6.different-execution-periods-by-agreement"
+          ]
+        },
+        {
+          "paragraph": "675u",
+          "xmlDocumentId": "BJNR001950896BJNE267601123",
+          "sha256": "79b3c8f7edb1422a090dfc645e37fdb1212b5056da6a9868d8756bbb9dbe0d81",
+          "pinpoint": "Aufwendungsersatz, Erstattung und Berichtigung bei nicht autorisierten Zahlungen",
+          "usedBy": [
+            "bgb.675i.2.1.3.exact-rules-for-non-attributable-use-or-intrinsic-proof-limit",
+            "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking"
+          ]
+        },
+        {
+          "paragraph": "675v",
+          "xmlDocumentId": "BJNR001950896BJNE267701123",
+          "sha256": "18a7028ae657c9e13cd0ce37165879933e701c0a364e768627b1fd125eb59374",
+          "pinpoint": "Abs. 5 für die Nachmeldehaftung. Abs. 1–3 und 5 für Zuordnungsausnahme, gesamter Paragraph beim E-Geld-Sperrausschluss",
+          "usedBy": [
+            "bgb.675i.2.1.2.exact-loss-rules-for-instrument-unblockable-or-further-use-unpreventable",
+            "bgb.675i.2.1.3.exact-rules-for-non-attributable-use-or-intrinsic-proof-limit",
+            "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking"
+          ]
+        },
+        {
+          "paragraph": "675w",
+          "xmlDocumentId": "BJNR001950896BJNE267801123",
+          "sha256": "f46438fb3969b071d0044f2404354d534db35b8c4f0cb547c0a184a01cfd41aa",
+          "pinpoint": "Autorisierungsnachweis und Beweisfragen bei streitiger Zahlung",
+          "usedBy": [
+            "bgb.675i.2.1.3.exact-rules-for-non-attributable-use-or-intrinsic-proof-limit"
+          ]
+        },
+        {
+          "paragraph": "676",
+          "xmlDocumentId": "BJNR001950896BJNE268200140",
+          "sha256": "822e57530f9df3dd587bc0cfc65368eca9ad08436333bec6a51c5fe1c62062f7",
+          "pinpoint": "Nachweis ordnungsgemäßer Ausführung des Zahlungsvorgangs",
+          "usedBy": [
+            "bgb.675i.2.1.3.exact-rules-for-non-attributable-use-or-intrinsic-proof-limit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 2 Satz 3 und 4 zur E-Geld-Definition, Abs. 20 zum genauen Begriff des vereinbarten Zahlungsinstruments",
+          "usedBy": [
+            "bgb.675i.1.1.agree-provision-of-small-value-instrument",
+            "bgb.675i.1.2.1.maximum-thirty-euro-per-single-payment",
+            "bgb.675i.1.2.2.maximum-hundred-fifty-euro-spending-cap",
+            "bgb.675i.1.2.3.maximum-hundred-fifty-euro-stored-at-all-times",
+            "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR244610017BJNE000305119",
+          "sha256": "2c350995f27d8cf6b6d7fad1733407bab83b80f18d3dcb706c02a7158ef420f4",
+          "pinpoint": "Abs. 1 Nr. 10 und 11 zum Ausschluss bestimmter monetärer Werte",
+          "usedBy": [
+            "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking",
+            "bgb.675i.3.2.payment-account-or-small-instrument-worth-at-most-two-hundred"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 45 Abs. 5 EGBGB erfasst Schuldverhältnisse, die ab dem 13. Januar 2018 entstanden sind.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 11",
+          "citation": "Art. 248 § 11 Abs. 1 und 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235302123",
+          "sha256": "e200838c1caa048c77fff5f1a69eb862315ac922e3cf00975ce8cde95bdfbe22",
+          "status": "external-premise",
+          "excerpt": "Bei Zahlungsdiensteverträgen über die Überlassung eines Kleinbetragsinstruments",
+          "usedBy": [
+            "bgb.675i.1.1.agree-provision-of-small-value-instrument",
+            "bgb.675i.1.2.1.maximum-thirty-euro-per-single-payment",
+            "bgb.675i.1.2.2.maximum-hundred-fifty-euro-spending-cap",
+            "bgb.675i.1.2.3.maximum-hundred-fifty-euro-stored-at-all-times"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die Begründung erläutert die Aktualisierung der Verweise in Absatz 2 und die Benennung des E-Geld-Speicherkontos. Geltender Wortlaut ist die fachliche Grundlage der konkreten Rechtsfolgen.",
+      "locations": [
+        {
+          "pages": "Druck-S. 155–156",
+          "context": "Die Zweite Zahlungsdiensterichtlinie führt zum aktualisierten Bezug auf die konkreten Absätze und E-Geld-Speicherkonten.",
+          "usedBy": [
+            "bgb.675i.2.1.2.exact-loss-rules-for-instrument-unblockable-or-further-use-unpreventable",
+            "bgb.675i.2.1.3.exact-rules-for-non-attributable-use-or-intrinsic-proof-limit",
+            "bgb.675i.3.1.e-money-no-sections-675u-or-675v-without-blocking",
+            "bgb.675i.3.2.payment-account-or-small-instrument-worth-at-most-two-hundred"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -15,6 +15,23 @@ abbrev incomeSource := "bgb.1442.1.exception-for-special-property-charges-usuall
 abbrev poolBusinessSource := "bgb.1442.2.exception-for-liability-from-business-run-for-the-pool"
 abbrev poolBusinessRightSource := "bgb.1442.2.exception-for-liability-from-right-or-possession-of-pool-business"
 
+structure AllocationContext where
+  community : Community
+  debt : String
+  debtor : String
+  deriving Repr
+
+def AllocationContext.originTime (c : AllocationContext) (arose : Event) (source : String) : Guard :=
+  arose.byCutoff source "Die Ursache der konkreten Verbindlichkeit ist zeitlich eingeordnet" c.community.reviewedAt
+
+def AllocationContext.during (c : AllocationContext) (arose : Event) (source : String) : Guard := .all [
+  c.originTime arose source,
+  match c.community.agreement.begins.time,arose.time with
+  | some began,some action => .check "Die zugeordnete Ursache liegt während genau dieser Gütergemeinschaft" (began ≤ action)
+  | _,_ => gap source "Beginn der Gütergemeinschaft und die Ursache der Verbindlichkeit sind zeitlich zugeordnet"]
+
+private def soleContext (d : Debt) : AllocationContext := ⟨d.management.community,d.debt,d.debtor⟩
+
 structure Tort where
   id : String
   actor : String
@@ -23,10 +40,10 @@ structure Tort where
   followedStartWithinSameTick : Evidence := .unknown
   deriving Repr
 
-def Tort.afterCommencement (t : Tort) (d : Debt) (source : String) : Guard := .all [
+def Tort.afterCommencementFor (t : Tort) (d : AllocationContext) (source : String) : Guard := .all [
   .check "Unerlaubte Handlung und konkret verantwortlicher Ehegatte sind bezeichnet" (!t.id.isEmpty && t.actor == d.debtor),
   d.originTime t.committed source,
-  (match d.management.community.agreement.begins.time,t.committed.time with
+  (match d.community.agreement.begins.time,t.committed.time with
   | some start,some committed =>
     if start == committed then
       fact source "Die unerlaubte Handlung wurde bei derselben Zeitmarke nach Eintritt der Gütergemeinschaft begangen"
@@ -34,6 +51,9 @@ def Tort.afterCommencement (t : Tort) (d : Debt) (source : String) : Guard := .a
     else .check "Die unerlaubte Handlung wurde nach Eintritt dieser Gütergemeinschaft begangen" (start < committed)
   | _,_ => gap source "Beginn der Gütergemeinschaft und unerlaubte Handlung sind zeitlich zugeordnet"),
   fact source "Die konkret bezeichnete Handlung erfüllt den Tatbestand einer unerlaubten Handlung" t.qualifiesAsTort]
+
+def Tort.afterCommencement (t : Tort) (d : Debt) (source : String) : Guard :=
+  t.afterCommencementFor (soleContext d) source
 
 structure CriminalProceeding where
   docket : String
@@ -44,17 +64,20 @@ structure CriminalProceeding where
   debtFromThisProceeding : Evidence := .unknown
   deriving Repr
 
-def CriminalProceeding.fits (p : CriminalProceeding) (d : Debt) : Guard := .all [
-  p.underlyingTort.afterCommencement d prosecutionSource,
+def CriminalProceeding.fitsFor (p : CriminalProceeding) (d : AllocationContext) (source : String) : Guard := .all [
+  p.underlyingTort.afterCommencementFor d source,
   .check "Strafverfahren und beschuldigter Ehegatte sind genau dieser Verbindlichkeit zugeordnet"
     (!p.docket.isEmpty && p.directedAgainst == d.debtor),
-  d.originTime p.initiated prosecutionSource,
+  d.originTime p.initiated source,
   (match p.underlyingTort.committed.time,p.initiated.time with
   | some act,some opened => .check "Das Strafverfahren wurde wegen einer zeitlich vorausliegenden Tat eingeleitet" (act ≤ opened)
-  | _,_ => gap prosecutionSource "Handlung und Einleitung des Strafverfahrens sind zeitlich zugeordnet"),
-  fact prosecutionSource "Das bezeichnete Strafverfahren richtet sich gerade wegen dieser unerlaubten Handlung gegen diesen Ehegatten"
+  | _,_ => gap source "Handlung und Einleitung des Strafverfahrens sind zeitlich zugeordnet"),
+  fact source "Das bezeichnete Strafverfahren richtet sich gerade wegen dieser unerlaubten Handlung gegen diesen Ehegatten"
     p.preciselyForThatAct,
-  fact prosecutionSource "Die Verbindlichkeit stammt aus dem konkret bezeichneten Strafverfahren" p.debtFromThisProceeding]
+  fact source "Die Verbindlichkeit stammt aus dem konkret bezeichneten Strafverfahren" p.debtFromThisProceeding]
+
+def CriminalProceeding.fits (p : CriminalProceeding) (d : Debt) : Guard :=
+  p.fitsFor (soleContext d) prosecutionSource
 
 structure PrivateRelationship where
   agreement : String
@@ -66,40 +89,49 @@ structure PrivateRelationship where
   classificationDateLegallyRelevant : Evidence := .unknown
   deriving Repr
 
-def PrivateRelationship.classificationSequence (p : PrivateRelationship) : Guard :=
+def PrivateRelationship.classificationSequenceFor (p : PrivateRelationship) (source : String) : Guard :=
   let f := p.classification
   match f.asset.originAt f.community,p.classifiedAsPrivateSince.time with
   | some acquired,some classified =>
     if acquired ≤ classified then .top
-    else fact propertySource "Der behauptete Beginn der privaten Zuordnung liegt vor dem Erwerb des Gegenstands" .disputed
-  | _,_ => gap propertySource "Erwerb des Gegenstands und Beginn der privaten Vermögenszuordnung sind zeitlich verbunden"
+    else fact source "Der behauptete Beginn der privaten Zuordnung liegt vor dem Erwerb des Gegenstands" .disputed
+  | _,_ => gap source "Erwerb des Gegenstands und Beginn der privaten Vermögenszuordnung sind zeitlich verbunden"
 
-def PrivateRelationship.fits (p : PrivateRelationship) (d : Debt) : Guard :=
-  let c := d.management.community
+def PrivateRelationship.fitsFor (p : PrivateRelationship) (d : AllocationContext) (source : String) : Guard :=
+  let c := d.community
   let item := p.classification.asset
   let subject := p.classification.community
-  .all [d.originTime p.debtIncurred propertySource,
-    fact propertySource "Die Verbindlichkeit ist aus einem Rechtsverhältnis zu gerade diesem Vermögensgegenstand entstanden"
+  .all [d.originTime p.debtIncurred source,
+    fact source "Die Verbindlichkeit ist aus einem Rechtsverhältnis zu gerade diesem Vermögensgegenstand entstanden"
       p.liabilityFromRelationToThisProperty,
     if p.agreement == c.agreement.contract.id && subject.agreement.contract.id == p.agreement &&
         subject.marriage == c.marriage && subject.reviewedAt ≤ c.reviewedAt &&
         p.property == item.id && item.spouse == d.debtor then
-      .all [p.classifiedAsPrivateSince.byCutoff propertySource "Der Beginn der rechtlich maßgeblichen Vermögenszuordnung ist festgestellt"
+      .all [p.classifiedAsPrivateSince.byCutoff source "Der Beginn der rechtlich maßgeblichen Vermögenszuordnung ist festgestellt"
           subject.reviewedAt,
-        p.classificationSequence,
-        fact propertySource "Der Zeitpunkt der Zuordnung des Vermögensgegenstands ist für diese Innenverteilung rechtlich erheblich"
+        p.classificationSequenceFor source,
+        fact source "Der Zeitpunkt der Zuordnung des Vermögensgegenstands ist für diese Innenverteilung rechtlich erheblich"
           p.classificationDateLegallyRelevant,
-        item.current subject propertySource,.any [p.classification.special,p.classification.reserved]]
-    else gap propertySource "Die Rechtsbeziehung ist dem konkret maßgeblichen Sonder- oder Vorbehaltsgut dieses Ehegatten zugeordnet"]
+        item.current subject source,.any [p.classification.special,p.classification.reserved]]
+    else gap source "Die Rechtsbeziehung ist dem konkret maßgeblichen Sonder- oder Vorbehaltsgut dieses Ehegatten zugeordnet"]
 
-def PrivateRelationship.beforeChange (p : PrivateRelationship) (d : Debt) : Guard :=
-  .all [p.fits d,
-    if !p.classificationSequence.established then p.classificationSequence else
-      match p.debtIncurred.time,d.management.community.agreement.begins.time,p.classifiedAsPrivateSince.time with
+def PrivateRelationship.beforeChangeFor (p : PrivateRelationship) (d : AllocationContext) (source earlier : String) : Guard :=
+  .all [p.fitsFor d source,
+    if !(p.classificationSequenceFor source).established then p.classificationSequenceFor source else
+      match p.debtIncurred.time,d.community.agreement.begins.time,p.classifiedAsPrivateSince.time with
       | some due,some began,some classified =>
         .check "Die Schuld entstand vor Eintritt der Gütergemeinschaft oder vor der rechtlich maßgeblichen privaten Vermögenszuordnung"
           (due < began || due < classified)
-      | _,_,_ => gap earlierPropertySource "Entstehung der Schuld, Eintritt der Gütergemeinschaft und private Vermögenszuordnung sind zeitlich belegt"]
+      | _,_,_ => gap earlier "Entstehung der Schuld, Eintritt der Gütergemeinschaft und private Vermögenszuordnung sind zeitlich belegt"]
+
+def PrivateRelationship.classificationSequence (p : PrivateRelationship) : Guard :=
+  p.classificationSequenceFor propertySource
+
+def PrivateRelationship.fits (p : PrivateRelationship) (d : Debt) : Guard :=
+  p.fitsFor (soleContext d) propertySource
+
+def PrivateRelationship.beforeChange (p : PrivateRelationship) (d : Debt) : Guard :=
+  p.beforeChangeFor (soleContext d) propertySource earlierPropertySource
 
 inductive DirectGround where
   | tort (conduct : Tort) (debtFromThisAct : Evidence)
@@ -170,17 +202,17 @@ structure SpecialCharges where
   usuallyPaidFromItsIncome : Evidence := .unknown
   deriving Repr
 
-def SpecialCharges.excepted (s : SpecialCharges) (d : Debt) : Guard :=
-  let c := d.management.community
+def SpecialCharges.exceptedFor (s : SpecialCharges) (d : AllocationContext) (source : String) : Guard :=
+  let c := d.community
   if s.debt != d.debt || s.asset != s.classification.asset.id ||
       s.classification.asset.spouse != d.debtor ||
       s.classification.community.marriage != c.marriage ||
       s.classification.community.agreement.contract.id != c.agreement.contract.id ||
       s.classification.community.reviewedAt != c.reviewedAt then
-    gap incomeSource "Lasten und Sondergutszuordnung betreffen dieselbe Verbindlichkeit dieses Ehegatten zum Prüfzeitpunkt"
-  else .all [s.classification.examinedAs incomeSource false,
-    fact incomeSource "Die Verbindlichkeit zählt zu den Lasten des konkret bezeichneten Sonderguts" s.concernsTheseSpecialPropertyCharges,
-    fact incomeSource "Solche Lasten werden üblicherweise aus den zugeordneten Einkünften beglichen" s.usuallyPaidFromItsIncome]
+    gap source "Lasten und Sondergutszuordnung betreffen dieselbe Verbindlichkeit dieses Ehegatten zum Prüfzeitpunkt"
+  else .all [s.classification.examinedAs source false,
+    fact source "Die Verbindlichkeit zählt zu den Lasten des konkret bezeichneten Sonderguts" s.concernsTheseSpecialPropertyCharges,
+    fact source "Solche Lasten werden üblicherweise aus den zugeordneten Einkünften beglichen" s.usuallyPaidFromItsIncome]
 
 inductive ChargeAssessment where
   | linked (charge : SpecialCharges)
@@ -188,12 +220,18 @@ inductive ChargeAssessment where
   | unknown | disputed
   deriving Repr
 
-def ChargeAssessment.applies (c : ChargeAssessment) (d : Debt) : Guard :=
+def ChargeAssessment.appliesFor (c : ChargeAssessment) (d : AllocationContext) (source : String) : Guard :=
   match c with
-  | .linked charge => charge.excepted d
+  | .linked charge => charge.exceptedFor d source
   | .ruledOut .yes => .bottom
-  | .ruledOut .disputed | .disputed => fact incomeSource "Finanzierung der Sondergutslast aus Einkünften ist streitig" .disputed
-  | _ => gap incomeSource "Eine üblicherweise aus Einkünften beglichene Last des Sonderguts ist geprüft"
+  | .ruledOut .disputed | .disputed => fact source "Finanzierung der Sondergutslast aus Einkünften ist streitig" .disputed
+  | _ => gap source "Eine üblicherweise aus Einkünften beglichene Last des Sonderguts ist geprüft"
+
+def SpecialCharges.excepted (s : SpecialCharges) (d : Debt) : Guard :=
+  s.exceptedFor (soleContext d) incomeSource
+
+def ChargeAssessment.applies (c : ChargeAssessment) (d : Debt) : Guard :=
+  c.appliesFor (soleContext d) incomeSource
 
 inductive PoolBusinessCause where
   | operation
@@ -215,15 +253,14 @@ structure PoolBusinessDebt where
   debtCausedByNamedRoute : Evidence := .unknown
   deriving Repr
 
-def PoolBusinessDebt.excepted (b : PoolBusinessDebt) (d : Debt) (trigger : Option Event) : Guard :=
-  let source := b.ground.source
-  let c := d.management.community
+def PoolBusinessDebt.exceptedFor (b : PoolBusinessDebt) (d : AllocationContext) (trigger : Option Event) (source : String) : Guard :=
+  let c := d.community
   if b.debt != d.debt || b.agreement != c.agreement.contract.id then
     gap source "Erwerbsgeschäft und Verbindlichkeit sind genau diesem Gesamtgut zugeordnet"
   else match trigger with
   | some arose =>
     if arose.time == some b.atTime then
-      .all [d.duringThisCommunity arose source,
+      .all [d.during arose source,
         .check "Erwerbsgeschäft und bei Recht oder Besitz sein konkreter Gegenstand sind bezeichnet"
           (!b.enterprise.isEmpty &&
             (match b.ground with | .operation => true | .right item | .possession item => !item.isEmpty)),
@@ -240,12 +277,20 @@ inductive BusinessAssessment where
   | unknown | disputed
   deriving Repr
 
-def BusinessAssessment.applies (b : BusinessAssessment) (d : Debt) (trigger : Option Event) : Guard :=
+def BusinessAssessment.appliesFor (b : BusinessAssessment) (d : AllocationContext) (trigger : Option Event) (operation rightOrPossession : String) : Guard :=
   match b with
-  | .linked business => business.excepted d trigger
+  | .linked business =>
+    let source := match business.ground with | .operation => operation | _ => rightOrPossession
+    business.exceptedFor d trigger source
   | .ruledOut .yes => .bottom
-  | .ruledOut .disputed | .disputed => fact poolBusinessSource "Entstehung aus dem Betrieb für Rechnung des Gesamtguts ist streitig" .disputed
-  | _ => gap poolBusinessSource "Entstehung aus dem Betrieb für Rechnung des Gesamtguts oder aus dessen Rechten oder Besitz ist geprüft"
+  | .ruledOut .disputed | .disputed => fact operation "Entstehung aus dem Betrieb für Rechnung des Gesamtguts ist streitig" .disputed
+  | _ => gap operation "Entstehung aus dem Betrieb für Rechnung des Gesamtguts oder aus dessen Rechten oder Besitz ist geprüft"
+
+def PoolBusinessDebt.excepted (b : PoolBusinessDebt) (d : Debt) (trigger : Option Event) : Guard :=
+  b.exceptedFor (soleContext d) trigger b.ground.source
+
+def BusinessAssessment.applies (b : BusinessAssessment) (d : Debt) (trigger : Option Event) : Guard :=
+  b.appliesFor (soleContext d) trigger poolBusinessSource poolBusinessRightSource
 
 structure InternalDebtReview where
   pool : PoolDebtReview
