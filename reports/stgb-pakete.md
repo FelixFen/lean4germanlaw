@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-141 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 445 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 95 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 95 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+143 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 458 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 95 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 95 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 273 Beweisterme und 553 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 550 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 281 Beweisterme und 573 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 569 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 355 der 445 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 361 der 458 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 64 | 342 |
+| 2 · Besonderer Teil | 406 | 66 | 340 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -526,6 +526,45 @@ Für 355 der 445 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-259-attempt` | Der Käufer wird festgenommen, bevor er die Ware übernimmt. | Versuchte Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
 | `stgb-259-relative` | Der Sohn kauft von seinem diebischen Bruder Waren, die dem gemeinsamen Vater gehören. | Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 0 | 0 |
 | `stgb-259-petty` | Der Täter kauft eine gestohlene Schachtel Zigaretten, die Staatsanwaltschaft sieht kein öffentliches Interesse. | Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 0 | 0 |
+
+## Nichtanzeige geplanter Straftaten und Straflosigkeit nach §§ 138, 139 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/failure-to-report.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/FailureToReport.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 138 | 5 | 2 | 0 | 0 | Teilinventar |
+| § 139 | 8 | 4 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 138 Abs. 1 Satz 1 (Nr. 5 und 7 mit eigenen Aussagen, die übrigen Nummern 2, 3, 4, 6 und 8 nur als Eingabe über die Zugehörigkeit zum Katalog), § 138 Abs. 2 Satz 1 und Abs. 3 sowie § 139 Abs. 1 bis 4; Nr. 1 ist weggefallen, § 138 Abs. 2 Satz 2 (§ 129b) und die Nummern 2 und 3 des § 139 Abs. 3 sind nur als Eingabe abgebildet.
+- Ob die geplante Tat die Merkmale der Katalogtat erfüllt, ist Eingabe; Vorhaben, glaubhaftes Erfahren, der noch mögliche Abwendungszeitpunkt und die Rechtzeitigkeit beziehungsweise Unverzüglichkeit der Anzeige sind Tatsachen, die der Anwender feststellt.
+- Abs. 1 und 2 verlangen Vorsatz, Abs. 3 Leichtfertigkeit ohne Vorsatz; Vorsatz und Leichtfertigkeit werden nicht aus Umständen hergeleitet. Die Strafrahmen werden angegeben, aber nicht verrechnet; die Ermessensentscheidung über das Absehen von Strafe (§ 139 Abs. 1) ist nicht modelliert, nur ihre Voraussetzung (keine versuchte Tat).
+- Angehörigeneigenschaft (§ 11 Abs. 1 Nr. 1) und Berufsgeheimnisträger sind Eingaben. § 139 Abs. 3 Satz 2 und 3 werden so modelliert, dass die Ausnahmen der Nummern 1 bis 3 gelten, ein ernsthaftes Bemühen aber nicht verlangt wird; die Ausnahmen gelten auch für die Gehilfen des Satzes 3.
+- Das Hinaufsetzen des Bemühens bei Abs. 4 Satz 2 und Abs. 3 Satz 1 verwendet dieselbe Eingabe des ernsthaften Bemühens; Teilnahme am Vorhaben, Konkurrenzen und die Beschränkung des Katalogs auf die in Bezug genommenen Absätze der Einzeltatbestände werden nicht geprüft.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-138-1-homicide` | Anton erfährt von einem geplanten Mord, solange er noch zu verhindern ist, und zeigt nichts an. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Mordes oder Totschlags · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 10 | 0 |
+| `stgb-138-1-robbery` | Anton erfährt von einem geplanten Raubüberfall und schweigt. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Raubes oder einer räuberischen Erpressung · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 10 | 0 |
+| `stgb-138-1-arson` | Anton erfährt von einer geplanten Brandstiftung an einem bewohnten Haus und schweigt. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 11 | 0 |
+| `stgb-138-1-too-late` | Anton erfährt vom Mord erst, als die Tat vollendet und nicht mehr abzuwenden ist. | — | 13 | 0 |
+| `stgb-138-1-reported` | Anton erstattet rechtzeitig Anzeige bei der Polizei. | — | 13 | 0 |
+| `stgb-138-1-unlisted` | Anton erfährt von einem geplanten Ladendiebstahl, der nicht im Katalog steht. | — | 13 | 0 |
+| `stgb-138-2-terror` | Anton erfährt vom Vorhaben einer terroristischen Vereinigung und zeigt es nicht unverzüglich an. | Nichtanzeige einer geplanten Tat nach § 89a oder § 129a: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 11 | 0 |
+| `stgb-138-3-reckless` | Anton ignoriert grob unachtsam alle Hinweise auf einen geplanten Raub und zeigt nichts an. | Leichtfertige Nichtanzeige: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 11 | 0 |
+| `stgb-139-1-not-attempted` | Der geplante Mord wird nicht einmal versucht; von Strafe kann abgesehen werden. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Mordes oder Totschlags · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 10 | 0 |
+| `stgb-139-1-attempted` | Der Mord wird versucht; Absehen von Strafe nach Abs. 1 scheidet aus. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Mordes oder Totschlags | 11 | 0 |
+| `stgb-139-2-clergy` | Dem Pfarrer wurde der Mordplan in der Seelsorge anvertraut. | Keine Anzeigepflicht des Geistlichen für Anvertrautes | 12 | 0 |
+| `stgb-139-3-relative-robbery` | Antons Bruder plant einen Raub; Anton redet ihm ernsthaft ins Gewissen und schweigt. | Straffrei: Angehöriger angezeigt hätte werden müssen, Bemühen ernsthaft, keine Ausnahme | 12 | 0 |
+| `stgb-139-3-relative-murder` | Antons Bruder plant einen Mord; die Ausnahme nach Abs. 3 Nr. 1 greift trotz Bemühens. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Mordes oder Totschlags · Absehen von Strafe nach § 139 Abs. 1 ist möglich · Straffreiheit entfällt: Ausnahmetat nach § 139 Abs. 3 Nr. 1 bis 3 | 9 | 0 |
+| `stgb-139-3-relative-no-effort` | Antons Bruder plant einen Raub; Anton unternimmt nichts. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Raubes oder einer räuberischen Erpressung · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 10 | 0 |
+| `stgb-139-3-lawyer` | Der Rechtsanwalt erfährt vom Raubplan seines Mandanten im Mandat. | Keine Anzeigepflicht des Berufsgeheimnisträgers für Anvertrautes | 12 | 0 |
+| `stgb-139-3-assistant` | Die Praxishelferin erfährt beruflich vom Raubplan eines Patienten. | Keine Mitteilungspflicht des berufsmäßigen Gehilfen | 12 | 0 |
+| `stgb-139-4-prevented` | Anton verhindert den Raub, indem er das Opfer warnt und das Tatwerkzeug versteckt. | Straffrei: Tat auf andere Weise als durch Anzeige abgewendet | 12 | 0 |
+| `stgb-139-4-no-help-effort` | Der Mord unterbleibt von selbst; Anton hatte sich ernsthaft um Abwendung bemüht. | Straffrei: Tat unterbleibt ohne Zutun, ernsthaftes Bemühen genügt | 12 | 0 |
+| `stgb-139-4-no-help-no-effort` | Der Mord unterbleibt von selbst; Anton hatte sich nicht bemüht. | Nichtanzeige einer geplanten Katalogtat: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Nichtanzeige eines geplanten Mordes oder Totschlags · Absehen von Strafe nach § 139 Abs. 1 ist möglich | 10 | 0 |
 
 ## Unterlassene Hilfeleistung und Behinderung von hilfeleistenden Personen nach § 323c StGB
 

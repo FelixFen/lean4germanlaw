@@ -39,6 +39,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 123, 303, 303c** Hausfriedensbruch (absolutes Antragsdelikt) und Sachbeschädigung mit Veränderung des Erscheinungsbildes und Strafantrag
 - **§§ 142, 315c, 316** Unerlaubtes Entfernen vom Unfallort mit tätiger Reue, Gefährdung des Straßenverkehrs, Trunkenheit im Verkehr (subsidiär)
 - **§§ 113, 114** Widerstand gegen und tätlicher Angriff auf Vollstreckungsbeamte mit Rechtmäßigkeit, Irrtum und Regelbeispielen
+- **§§ 138, 139** Nichtanzeige geplanter Straftaten mit Leichtfertigkeit, Absehen von Strafe und Ausnahmen für Geistliche, Angehörige und Berufsgeheimnisträger
 - **§ 145d** Vortäuschen einer Straftat, Täuschung über Beteiligte, Vortäuschen zur Erlangung einer Strafmilderung
 - **§§ 153, 154, 156, 161** Falsche uneidliche Aussage, Meineid, falsche Versicherung an Eides statt, Fahrlässigkeit mit Berichtigung
 - **§§ 185–187, 194** Beleidigung, üble Nachrede (Wahrheitsbeweis), Verleumdung (Wissen um die Unwahrheit), Strafantrag und Ausnahme bei Verfolgten
