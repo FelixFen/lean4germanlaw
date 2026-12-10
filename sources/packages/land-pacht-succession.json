@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-succession",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtSuccession",
+  "limits": [
+    "Grundstück, Pachtvertrag, Betriebsübergabe und Beteiligte werden zugeordnet. Vorweggenommene Erbfolge, unverzügliche Mitteilung und Gewähr ordnungsmäßiger Bewirtschaftung sind getrennte rechtliche Bewertungen.",
+    "Die Kündigungsbefugnis des Verpächters nach § 593a ist von Zugang, Schriftform und Frist nach §§ 594a und 594f zu unterscheiden.",
+    "§ 593b prüft die Verweisung für die dingliche Veräußerung oder Belastung. Jede einzelne entsprechende Rechtsfolge der §§ 566 bis 567b verlangt eine gesonderte, auf denselben Vorgang bezogene Beurteilung."
+  ],
+  "sections": [
+    {
+      "paragraph": "593a",
+      "xmlDocumentId": "BJNR001950896BJNE235303377",
+      "sha256": "fe8ead3078e534d119e40b5b56b8868dfbbbca7081db364ce6daa6a1be5f27de",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.593a.1.1.anticipated-inheritance-successor-enters-pacht",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so tritt der Übernehmer anstelle des Pächters in den Pachtvertrag ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtSuccession.FarmTransfer.enters",
+            "GermanLegalLean.BGB.LandPachtSuccession.transferFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtSuccession.Examples.entryDoesNotDependOnNotificationOrOnAssuranceOfGoodManagement"
+          ],
+          "caseIds": [
+            "LPS-VORWEGGENOMMENE-ERBFOLGE",
+            "LPS-MITTEILUNG-VERSPAETET",
+            "LPS-GRUNDSTUECK-NICHT-MIT-UEBERGEBEN"
+          ],
+          "premises": [
+            "Betriebsübergabe im Wege der vorweggenommenen Erbfolge und Mitübertragung genau des gepachteten landwirtschaftlich genutzten Grundstücks."
+          ]
+        },
+        {
+          "id": "bgb.593a.1.2.prompt-information-to-the-lessor",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Verpächter ist von der Betriebsübergabe jedoch unverzüglich zu benachrichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtSuccession.FarmTransfer.informationOwed",
+            "GermanLegalLean.BGB.LandPachtSuccession.FarmTransfer.informed",
+            "GermanLegalLean.BGB.LandPachtSuccession.transferFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtSuccession.Examples.entryDoesNotDependOnNotificationOrOnAssuranceOfGoodManagement"
+          ],
+          "caseIds": [
+            "LPS-VORWEGGENOMMENE-ERBFOLGE",
+            "LPS-MITTEILUNG-VERSPAETET"
+          ],
+          "premises": [
+            "Nachgewiesene Benachrichtigung an den betroffenen Verpächter und gesonderte Bewertung der Unverzüglichkeit."
+          ]
+        },
+        {
+          "id": "bgb.593a.1.3.extraordinary-notice-if-management-not-assured",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "so ist der Verpächter berechtigt, das Pachtverhältnis außerordentlich mit der gesetzlichen Frist zu kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtSuccession.FarmTransfer.lessorMayGiveNotice",
+            "GermanLegalLean.BGB.LandPachtSuccession.transferFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtSuccession.Examples.entryDoesNotDependOnNotificationOrOnAssuranceOfGoodManagement"
+          ],
+          "caseIds": [
+            "LPS-VORWEGGENOMMENE-ERBFOLGE",
+            "LPS-GEWAEHRLEISTETE-BEWIRTSCHAFTUNG"
+          ],
+          "premises": [
+            "Der eingetretene Übernehmer gewährleistet nach rechtlicher Beurteilung keine ordnungsmäßige Bewirtschaftung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "593b",
+      "xmlDocumentId": "BJNR001950896BJNE235403377",
+      "sha256": "480d5d2ee0467408ebd019b9ed5ff7876cc2bbf5573d5b95338720466cf5c8bc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das verpachtete Grundstück veräußert oder mit dem Recht eines Dritten belastet, so gelten die §§ 566 bis 567b entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtSuccession.PropertyAct.referral",
+            "GermanLegalLean.BGB.LandPachtSuccession.PropertyReview.effect",
+            "GermanLegalLean.BGB.LandPachtSuccession.propertyFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtSuccession.Examples.saleAndEncumbranceTriggerTheReferralWithoutDecidingEveryCorrespondingEffect"
+          ],
+          "caseIds": [
+            "LPS-VERAEUSSERUNG",
+            "LPS-BELASTUNG",
+            "LPS-KAUFVERTRAG-OHNE-EIGENTUMSWECHSEL",
+            "LPS-VERWEIS-KEINE-PFLICHTUEBERNAHME",
+            "LPS-VERWEIS-VORAUSSETZUNG-OFFEN",
+            "LPS-VERWEIS-FREMDER-ERWERBER"
+          ],
+          "premises": [
+            "Der dingliche Vorgang und die für die konkret geprüfte Verweisnorm erforderlichen Voraussetzungen sind für genau dieses Grundstück und dieselben Beteiligten rechtlich festzustellen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Der konsolidierte Wortlaut und seine zeitliche Anwendung auf den konkreten Sachverhalt werden jeweils ausdrücklich zugrunde gelegt.",
+      "promulgationEvidence": "Das amtliche konsolidierte Archiv belegt den Wortlaut. Die historische Geltung eines Übergangsfalls bedarf gesonderter Prüfung.",
+      "sections": [
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Anwendungsbereich der Landpacht.",
+          "usedBy": [
+            "bgb.593a.1.1.anticipated-inheritance-successor-enters-pacht"
+          ]
+        },
+        {
+          "paragraph": "594a",
+          "xmlDocumentId": "BJNR001950896BJNE235504125",
+          "sha256": "d0a670b70089ded138c1d6da8ab4b3e3ed8c13e3d8f490611172755b817db85a",
+          "pinpoint": "Absatz 2 zur gesetzlichen Frist der außerordentlichen Kündigung.",
+          "usedBy": [
+            "bgb.593a.1.3.extraordinary-notice-if-management-not-assured"
+          ]
+        },
+        {
+          "paragraph": "594f",
+          "xmlDocumentId": "BJNR001950896BJNE236002377",
+          "sha256": "7ba89946a0c1c3944f5f23a88a9c00231130d34b7bd9750a63d9907f95b538ba",
+          "pinpoint": "Schriftform der Kündigung.",
+          "usedBy": [
+            "bgb.593a.1.3.extraordinary-notice-if-management-not-assured"
+          ]
+        },
+        {
+          "paragraph": "566",
+          "xmlDocumentId": "BJNR001950896BJNE057702377",
+          "sha256": "b6662f884df2fffd080f73673d7a93d53077688a9e1199b0edd442df22714ca9",
+          "pinpoint": "Eintritt des Erwerbers und Haftung des bisherigen Verpächters.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "566a",
+          "xmlDocumentId": "BJNR001950896BJNE247401377",
+          "sha256": "60ecbfc6be4f3c5e96376368dbc998733f7e0f57df742f88a81a6c0097ca67e9",
+          "pinpoint": "Eintritt in die Sicherheit und fortbestehende Rückgewährpflicht.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "566b",
+          "xmlDocumentId": "BJNR001950896BJNE247501377",
+          "sha256": "04060f93ecc042d3ce01cb9c0334210b8f0666e333ff52d23d992598da28b112",
+          "pinpoint": "Zeitliche Wirkung einer Verfügung über die Pachtforderung gegenüber dem Erwerber.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "566c",
+          "xmlDocumentId": "BJNR001950896BJNE247601377",
+          "sha256": "6cb070e71e8d15e39d08a16d5cba912b859aa5261329ca4ead362c5035e20db6",
+          "pinpoint": "Zeitliche Wirkung eines Rechtsgeschäfts über die Pachtforderung und Kenntnis des Pächters.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "566d",
+          "xmlDocumentId": "BJNR001950896BJNE247701377",
+          "sha256": "1c1b6ee018383243e49f8c65fdf111aef98f72396c44bc7aa70c1b51453b10a5",
+          "pinpoint": "Aufrechnung gegenüber dem Erwerber und gesetzliche Ausschlussgründe.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "566e",
+          "xmlDocumentId": "BJNR001950896BJNE247801377",
+          "sha256": "c2476fa80bd9debfa9cc3fdce765ee6069adcee7cb7e9bb9e0f71afd71451d37",
+          "pinpoint": "Mitteilung eines Eigentumswechsels und Rücknahme nur mit Zustimmung.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "567",
+          "xmlDocumentId": "BJNR001950896BJNE057802377",
+          "sha256": "8d8b2da66178866ad571d892d2eb0cc476ec0ee65fdcedcd79897c01b2d3e733",
+          "pinpoint": "Entzug oder Beschränkung des vertragsgemäßen Gebrauchs durch das Recht eines Dritten.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "567a",
+          "xmlDocumentId": "BJNR001950896BJNE247901377",
+          "sha256": "fec693b6a0f6c136a5affa20999bd8998b256bf5cb3c79c7b0c48abd0a4333b0",
+          "pinpoint": "Vorgang vor Überlassung und Übernahme der Pflichten.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        },
+        {
+          "paragraph": "567b",
+          "xmlDocumentId": "BJNR001950896BJNE248001377",
+          "sha256": "e49c0c6c5eb3f28397d4015c44e94cee4c47cc6ba3b4a04b80bf9746b1b58db4",
+          "pinpoint": "Weiterveräußerung oder weitere Belastung.",
+          "usedBy": [
+            "bgb.593b.1.1.analogous-property-transfer-and-third-party-right-rules"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "id": "land-pacht-adjustment",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandPachtAdjustment",
+  "limits": [
+    "Der Änderungsgrund muss nach Vertragsschluss liegen und betrifft die für die Leistungen tatsächlich maßgeblichen Umstände. Nachhaltigkeit, grobes Missverhältnis und Ertragsursache sind ausdrücklich beurteilte Prämissen zu genau dem Verlangen.",
+    "Die gesetzliche Zweijahresgrenze wird als rechtlich bestimmter Kalendereingang übernommen. Pachtbeginn, letzte unmittelbar maßgebliche Leistungsänderung, konkrete Naturereignisse und das Pachtjahr des Verlangens sind verschiedene Nachweise.",
+    "Der geforderte Wirkungsumfang und die tatsächlich erklärte Weigerung sind Gegenstand der Prüfung. Die Befugnis zum gerichtlichen Antrag entscheidet nicht über eine tatsächlich ausgesprochene Änderung."
+  ],
+  "sections": [
+    {
+      "paragraph": "593",
+      "xmlDocumentId": "BJNR001950896BJNE060804377",
+      "sha256": "8a17cb099fd1ea8ecf0adc333900eb75b2278f92a7ef2b538ebfc9ee63c33a37",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.593.1.1.sustainable-gross-imbalance-adjustment-excluding-duration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann jeder Vertragsteil eine Änderung des Vertrags mit Ausnahme der Pachtdauer verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentTarget.adjustable",
+            "GermanLegalLean.BGB.LandPachtAdjustment.Circumstances.basis",
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.hasGround",
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.permittedInRequestedScope",
+            "GermanLegalLean.BGB.LandPachtAdjustment.demandFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.adjustmentRequiresGrossSustainableChangeMinusStatutoryExceptions"
+          ],
+          "caseIds": [
+            "LPA-AENDERUNGSVERLANGEN",
+            "LPA-PACHTDAUER-AUSGENOMMEN"
+          ],
+          "premises": [
+            "Zeitlich und ursächlich auf den Pachtvertrag bezogenes grobes Missverhältnis durch nachhaltige Änderung der maßgeblichen Verhältnisse. Keine Änderung der Pachtdauer."
+          ]
+        },
+        {
+          "id": "bgb.593.1.2.no-rent-adjustment-for-tenants-management-absent-other-agreement",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Verbessert oder verschlechtert sich infolge der Bewirtschaftung der Pachtsache durch den Pächter deren Ertrag",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Circumstances.managerException",
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.hasGround",
+            "GermanLegalLean.BGB.LandPachtAdjustment.demandFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.adjustmentRequiresGrossSustainableChangeMinusStatutoryExceptions"
+          ],
+          "caseIds": [
+            "LPA-EIGENE-BEWIRTSCHAFTUNG",
+            "LPA-ABWEICHENDE-VEREINBARUNG"
+          ],
+          "premises": [
+            "Der konkret geltend gemachte Ertragsgrund geht auf die Bewirtschaftung durch den Pächter zurück und beurteilt gerade eine Änderung der Pacht. Abweichende Vereinbarung zu genau diesem Grund wird getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.593.2.1.two-years-from-start-or-last-effective-change",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Änderung kann frühestens zwei Jahre nach Beginn des Pachtverhältnisses oder nach dem Wirksamwerden der letzten Änderung der Vertragsleistungen verlangt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.WaitingPeriod.elapsed",
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.hasGround",
+            "GermanLegalLean.BGB.LandPachtAdjustment.demandFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.lastModificationAndDisasterChangeTheWaitingRuleOnlyInScope"
+          ],
+          "caseIds": [
+            "LPA-AENDERUNGSVERLANGEN",
+            "LPA-LETZTE-AENDERUNG-WENIGER-ALS-ZWEI-JAHRE"
+          ],
+          "premises": [
+            "Maßgeblicher Start oder letzte wirksame Änderung und daraus rechtlich bestimmte erste Zeitmarke."
+          ]
+        },
+        {
+          "id": "bgb.593.2.2.exception-for-devastating-unusually-insured-events",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn verwüstende Naturereignisse, gegen die ein Versicherungsschutz nicht üblich ist, das Verhältnis der Vertragsleistungen grundlegend und nachhaltig verändert haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.DisasterFile.bypassesWaiting",
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.hasGround",
+            "GermanLegalLean.BGB.LandPachtAdjustment.demandFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.lastModificationAndDisasterChangeTheWaitingRuleOnlyInScope"
+          ],
+          "caseIds": [
+            "LPA-UNUEBLICH-VERSICHERTER-NATURSCHADEN",
+            "LPA-VERSICHERUNG-OFFEN"
+          ],
+          "premises": [
+            "Tatsächlich verwüstendes Ereignis, für das Versicherungsschutz unüblich ist, und grundlegend nachhaltige Änderung gerade des Verhältnisses dieser Leistungen."
+          ]
+        },
+        {
+          "id": "bgb.593.3.1.effect-from-pacht-year-of-demand-at-earliest",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Änderung kann nicht für eine frühere Zeit als für das Pachtjahr verlangt werden, in dem das Änderungsverlangen erklärt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.effectInRange",
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentDemand.permittedInRequestedScope",
+            "GermanLegalLean.BGB.LandPachtAdjustment.demandFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.requestedPachtYearAndRefusalConstrainThePossibleCourtRoute"
+          ],
+          "caseIds": [
+            "LPA-AENDERUNGSVERLANGEN",
+            "LPA-WIRKUNG-VOR-PACHTJAHR"
+          ],
+          "premises": [
+            "Rechtlich einschlägiges Pachtjahr enthält den Erklärungszeitpunkt. Verlangter Wirkungsbeginn fällt frühestens in dieses Pachtjahr."
+          ]
+        },
+        {
+          "id": "bgb.593.4.1.court-decision-after-other-party-refuses",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Weigert sich ein Vertragsteil, in eine Änderung des Vertrags einzuwilligen, so kann der andere Teil die Entscheidung des Landwirtschaftsgerichts beantragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.CourtApplication.permitted",
+            "GermanLegalLean.BGB.LandPachtAdjustment.demandFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.requestedPachtYearAndRefusalConstrainThePossibleCourtRoute"
+          ],
+          "caseIds": [
+            "LPA-AENDERUNGSVERLANGEN",
+            "LPA-KEINE-WEIGERUNG"
+          ],
+          "premises": [
+            "Tatsächliche, zugeordnete Verweigerung gegenüber dem rechtlich geprüften Änderungsverlangen und passender Antrag beim Landwirtschaftsgericht."
+          ]
+        },
+        {
+          "id": "bgb.593.5.1.nonwaivability-of-statutory-adjustment-right",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf das Recht, eine Änderung des Vertrags nach den Absätzen 1 bis 4 zu verlangen, kann nicht verzichtet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentClause.invalidFor",
+            "GermanLegalLean.BGB.LandPachtAdjustment.clauseFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.waiverAndSpecialTermsTrackTheActualStatutoryRight"
+          ],
+          "caseIds": [
+            "LPA-RECHTSVERZICHT",
+            "LPA-KLAUSEL-GEGENSTAND-OFFEN"
+          ],
+          "premises": [
+            "Der konkrete Verzicht betrifft die gesetzlichen Rechte aus § 593 Absätze 1 bis 4."
+          ]
+        },
+        {
+          "id": "bgb.593.5.2.invalid-special-incentive-or-penalty-tied-to-exercise",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung, dass einem Vertragsteil besondere Nachteile oder Vorteile erwachsen sollen, wenn er die Rechte nach den Absätzen 1 bis 4 ausübt oder nicht ausübt, ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.AdjustmentClause.invalidFor",
+            "GermanLegalLean.BGB.LandPachtAdjustment.clauseFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandPachtAdjustment.Examples.waiverAndSpecialTermsTrackTheActualStatutoryRight"
+          ],
+          "caseIds": [
+            "LPA-SONDERVORTEIL-FUER-NICHTAUSUEBUNG",
+            "LPA-KLAUSEL-GEGENSTAND-OFFEN"
+          ],
+          "premises": [
+            "Die Vereinbarung verknüpft einen besonderen Vor- oder Nachteil gerade mit der Ausübung oder Nichtausübung dieser gesetzlichen Rechte."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Sachliche Einordnung und zeitliche Anwendbarkeit der gepinnten konsolidierten Regel werden für den Fall ausdrücklich festgestellt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "585",
+          "xmlDocumentId": "BJNR001950896BJNE060004377",
+          "sha256": "ded6eac70bc2022def8a5a166ae89ed2a768ba0a48aeba399c0a49755e3243b5",
+          "pinpoint": "Sachlicher Anwendungsbereich der Landpacht.",
+          "usedBy": [
+            "bgb.593.1.1.sustainable-gross-imbalance-adjustment-excluding-duration"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Kalendarische Ausgangspunkte der gesetzlichen Pachtjahresprüfung.",
+          "usedBy": [
+            "bgb.593.3.1.effect-from-pacht-year-of-demand-at-earliest"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Pachtjahresgrenzen nach dem vorhandenen Monats- und Jahreskalender.",
+          "usedBy": [
+            "bgb.593.3.1.effect-from-pacht-year-of-demand-at-earliest"
+          ]
+        }
+      ]
+    }
+  ]
+}

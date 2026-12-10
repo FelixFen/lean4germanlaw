@@ -1,0 +1,800 @@
+{
+  "schemaVersion": 1,
+  "id": "comparative-rent-increase",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ComparativeRentIncrease",
+  "limits": [
+    "Zugang und Identität des Verlangens, rechtlich anzuwendende Zeitregeln, die Höhe der Ausgangsmiete und eine für die jeweilige Frist vollständige Mietgeschichte sind Fallbelege. Das Kalenderprofil setzt die maßgebliche Miethöhe mit Tagesbeginn an.",
+    "Marktauswertung, rechtliche Vergleichbarkeit und Ort der Wohnung bleiben fachliche Feststellungen. Art. 229 § 50 EGBGB kann eine ältere Fassung des § 558 Abs. 2 Satz 1 erhalten. Die Anwendbarkeit des Sechsjahresprofils erfordert einen gesonderten Befund.",
+    "Die Kappungsgrenzenverordnung nach § 558 Abs. 3 Satz 3 ist als Verordnung der zuständigen Landesregierung einschließlich Gebiet, Dauer, Rechtswirksamkeit und rechtlich maßgeblichem Bezugstag geprüft. Die im Paket ausgeführten Verordnungsbeispiele sind fiktiv. Davon unterschieden sind die in AFWoG und WoFG geregelten Ausgleichszahlungen.",
+    "Die Fortgeltung des AFWoG, die Anwendbarkeit von Landesvorschriften und gegebenenfalls des bundesrechtlichen Rahmens der §§ 34 bis 37 WoFG, die tatsächlich vom konkreten Mieter geschuldete Ausgleichszahlung und der ursächliche Bindungswegfall sind einzelne Fachbelege. Das Modell berechnet mit diesen Eingaben die Begrenzung der Ausnahme.",
+    "Rechtsnatur und Aufteilung der Drittmittel sind anhand von § 559a im konkreten Mietobjekt zu beurteilen. Bei einem Zuschuss in Eurocent bleibt der Abzug von acht Prozent bis zur Jahresrechnung exakt.",
+    "Aus dem materiellen Zustimmungsverlangen folgt im Paket noch keine erhöhte Zahlungspflicht. Form und Begründung nach § 558a, Zustimmung, Zahlungsbeginn sowie Durchsetzung nach § 558b haben eigene Voraussetzungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "558",
+      "xmlDocumentId": "BJNR001950896BJNE056206360",
+      "sha256": "83914f9abd1a6979ca28c6a7184b020ccd984689f37c61c11d379907b3f812f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.558.1.1.consent-up-to-local-comparable-rent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vermieter kann die Zustimmung zu einer Erhöhung der Miete bis zur ortsüblichen Vergleichsmiete verlangen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Demand.delivered",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Demand.permittedRoute",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Review.materialConsent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.distinct_calendar_gates_both_matter_for_a_consent_demand"
+          ],
+          "caseIds": [
+            "RCR-558-REGULAER",
+            "RCR-558-VERLANGEN-ZU-FRUEH",
+            "RCR-558-WIRKUNGSBEGINN-ZU-FRUEH"
+          ],
+          "premises": [
+            "Das konkrete Verlangen des Vermieters ist dem zugeordneten Mieter zugegangen. Mietbereich, zeitliche Anwendbarkeit und vertragliche Ausschlüsse sind geprüft.",
+            "Eine bezifferte Erhöhung derselben Miete hält beide Zeitgrenzen, den Vergleichsbetrag nach Drittmitteln und die anwendbare Kappungsgrenze ein."
+          ]
+        },
+        {
+          "id": "bgb.558.1.1.fifteen-months-unchanged-at-effective-date",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Miete in dem Zeitpunkt, zu dem die Erhöhung eintreten soll, seit 15 Monaten unverändert ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Demand.proposedDay",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.RentHistory.satisfies",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.firstAfterMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.distinct_calendar_gates_both_matter_for_a_consent_demand",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.history_uses_the_date_for_the_specific_clock"
+          ],
+          "caseIds": [
+            "RCR-558-REGULAER",
+            "RCR-558-WIRKUNGSBEGINN-ZU-FRUEH",
+            "RCR-558-ZWISCHEN-ZUGANG-UND-WIRKUNGSBEGINN",
+            "RCR-558-HISTORIE-OFFEN"
+          ],
+          "premises": [
+            "Die rechtliche Anfangsmiete, der vorgesehene Erhöhungstag und die für den Kalenderzeitraum maßgeblichen Änderungen sind festgestellt. Änderungen mit Wirkung nach diesem Tag fließen nicht ein."
+          ]
+        },
+        {
+          "id": "bgb.558.1.2.earliest-demand-one-year-after-increase",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Mieterhöhungsverlangen kann frühestens ein Jahr nach der letzten Mieterhöhung geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.RentHistory.satisfies",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.firstAfterMonths"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.distinct_calendar_gates_both_matter_for_a_consent_demand",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.history_uses_the_date_for_the_specific_clock"
+          ],
+          "caseIds": [
+            "RCR-558-REGULAER",
+            "RCR-558-VERLANGEN-ZU-FRUEH",
+            "RCR-558-ZWISCHEN-ZUGANG-UND-WIRKUNGSBEGINN"
+          ],
+          "premises": [
+            "Das Jahresprofil vergleicht den rechtlich erheblichen Zugang mit dem tagesbeginnbezogenen Wirksamkeitsdatum der zuletzt zählenden Erhöhung. Für ein Erstverlangen verwendet es die rechtlich belegte Anfangsmiete."
+          ]
+        },
+        {
+          "id": "bgb.558.1.3.increases-under-559-to-560-disregarded",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Erhöhungen nach den §§ 559 bis 560 werden nicht berücksichtigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ClockChange.withinException",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.RentHistory.satisfies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.operating_cost_increase_does_not_restart_the_clocks",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.history_uses_the_date_for_the_specific_clock"
+          ],
+          "caseIds": [
+            "RCR-558-BETRIEBSKOSTEN",
+            "RCR-558-NACH-ZUGANG-BEKANNTE-BETRIEBSKOSTEN"
+          ],
+          "premises": [
+            "Die Änderung ist rechtlich demselben Mietverhältnis und einem anwendbaren Erhöhungsweg nach §§ 559 bis 560 zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.558.2.1.local-comparable-rent-from-eligible-six-year-observations",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die ortsübliche Vergleichsmiete wird gebildet aus den üblichen Entgelten, die in der Gemeinde oder einer vergleichbaren Gemeinde für Wohnraum vergleichbarer Art, Größe, Ausstattung, Beschaffenheit und Lage einschließlich der energetischen Ausstattung und Beschaffenheit in den letzten sechs Jahren vereinbart oder, von Erhöhungen nach § 560 abgesehen, geändert worden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ComparisonFeatures.comparable",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ComparableRent.eligible",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.MarketAssessment.determined",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.MarketAssessment.fits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.market_filter_checks_six_years_price_regulation_and_quality",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.unreduced_comparison_is_necessary"
+          ],
+          "caseIds": [
+            "RCR-558-REGULAER",
+            "RCR-558-ALTE-VERGLEICHSMIETE",
+            "RCR-558-VERGLEICHSMIETE-NUR-DURCH-560",
+            "RCR-558-ENERGIEMERKMAL-OFFEN"
+          ],
+          "premises": [
+            "Die für den Fall einschlägige Sechsjahresregel, der rechtlich maßgebliche Stichtag, Vergleichsmerkmale, Vergleichsgemeinde und Höhe des ermittelten Vergleichsentgelts sind einzeln belegt.",
+            "Bei einem Mietspiegel kommt die gesetzlich taugliche Datengrundlage als Rechts- und Tatsachenbefund hinzu."
+          ]
+        },
+        {
+          "id": "bgb.558.2.2.legally-or-by-subsidy-fixed-rents-excluded",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ausgenommen ist Wohnraum, bei dem die Miethöhe durch Gesetz oder im Zusammenhang mit einer Förderzusage festgelegt worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ComparableRent.restricted",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ComparableRent.eligible",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ComparableRent.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.market_filter_checks_six_years_price_regulation_and_quality"
+          ],
+          "caseIds": [
+            "RCR-558-PREISGEBUNDENE-VERGLEICHSMIETE"
+          ],
+          "premises": [
+            "Die Preisbindung ist der konkret bezeichneten Vergleichsbeobachtung als gesetzliche Festlegung oder Festlegung im Zusammenhang mit einer Förderzusage zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.558.3.1.twenty-percent-cap-within-three-years",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Erhöhungen nach Absatz 1 darf sich die Miete innerhalb von drei Jahren, von Erhöhungen nach den §§ 559 bis 560 abgesehen, nicht um mehr als 20 vom Hundert erhöhen (Kappungsgrenze).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CapAccount.baseSnapshot",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CapAccount.fits",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.withinCap"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.withinCap_iff",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.valid_regulation_and_actual_date_change_the_cap",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.capped_request_requires_the_same_rental_record"
+          ],
+          "caseIds": [
+            "RCR-558-REGULAER",
+            "RCR-558-FUENFZEHN-PROZENT",
+            "RCR-558-KAPPUNG-SONDERERHOEHUNG"
+          ],
+          "premises": [
+            "Bisherige Miete, Ausgangsmiete am zugeordneten Dreijahresstichtag und gesetzlich ausgenommene Komponenten sind als vergleichbare Centbeträge für dasselbe Verlangen ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.558.3.2.fifteen-percent-in-properly-designated-endangered-area",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Prozentsatz nach Satz 1 beträgt 15 vom Hundert, wenn die ausreichende Versorgung der Bevölkerung mit Mietwohnungen zu angemessenen Bedingungen in einer Gemeinde oder einem Teil einer Gemeinde besonders gefährdet ist und diese Gebiete nach Satz 3 bestimmt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CapArea.reduced",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CapReference.atDate",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Designation.activeOn",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CapAccount.fits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.valid_regulation_and_actual_date_change_the_cap"
+          ],
+          "caseIds": [
+            "RCR-558-FUENFZEHN-PROZENT",
+            "RCR-558-FUENFZEHN-EINSCHLIESSLICH",
+            "RCR-558-FREMDER-ORTSTEIL",
+            "RCR-558-GEBIETSBELEG-OFFEN",
+            "RCR-558-VERORDNUNGSWIRKUNG-OFFEN"
+          ],
+          "premises": [
+            "Die konkrete gefährdete örtliche Versorgung, die Lage der Wohnung, die wirksame Kappungsgrenzenverordnung und der für dieses Verfahren rechtlich einschlägige Tag sind Fallbelege."
+          ]
+        },
+        {
+          "id": "bgb.558.3.3.state-government-designation-for-up-to-five-years",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Landesregierungen werden ermächtigt, diese Gebiete durch Rechtsverordnung für die Dauer von jeweils höchstens fünf Jahren zu bestimmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Designation.mandate",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Designation.durationAllowed",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Designation.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.valid_regulation_and_actual_date_change_the_cap"
+          ],
+          "caseIds": [
+            "RCR-558-FUENFZEHN-PROZENT",
+            "RCR-558-ZU-LANGE-VERORDNUNG"
+          ],
+          "premises": [
+            "Die handelnde Landesregierung, der Verordnungserlass, die rechtliche Grundlage und die nach Geltungsbeginn und erstem ausgeschlossenem Tag bestimmte Verordnungsdauer sind einzeln belegt."
+          ]
+        },
+        {
+          "id": "bgb.558.4.1.cap-exemption-after-binding-ends",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kappungsgrenze gilt nicht,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ReliefReview.exceptionFits",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CapAccount.requirement",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationRelease.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.compensation_release_is_causal_state_bound_and_amount_limited"
+          ],
+          "caseIds": [
+            "RCR-558-FEHLBELEGUNGSABGABE",
+            "RCR-558-WOFG-AUSGLEICH",
+            "RCR-558-AUSGLEICH-ZU-NIEDRIG",
+            "RCR-558-AUSGLEICH-TEIL-OFFEN"
+          ],
+          "premises": [
+            "Die Ausnahme hängt von dem kausalen Erlöschen und dem letztgeschuldeten Ausgleichsbetrag ab. Die materielle Vergleichsmietgrenze wird eigenständig geprüft."
+          ]
+        },
+        {
+          "id": "bgb.558.4.1.1.ausgleichspflicht-ended-due-to-end-of-public-binding",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn eine Verpflichtung des Mieters zur Ausgleichszahlung nach den Vorschriften über den Abbau der Fehlsubventionierung im Wohnungswesen wegen des Wegfalls der öffentlichen Bindung erloschen ist und",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationBasis.qualifies",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.StateCompensationLaw.qualifies",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationRelease.cessation",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationRelease.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.compensation_release_is_causal_state_bound_and_amount_limited"
+          ],
+          "caseIds": [
+            "RCR-558-FEHLBELEGUNGSABGABE",
+            "RCR-558-FALSCHER-GRUND-DER-BEFREIUNG",
+            "RCR-558-BINDUNGSWEGFALL-NACH-TAGESBEGINN"
+          ],
+          "premises": [
+            "Die Ausgleichspflicht des konkreten Mieters ist nach Bundes-AFWoG oder sachlich einschlägigem Fehlsubventionsrecht des Landes rechtlich festgestellt. Entscheidend ist das Erlöschen gerade wegen Wegfalls der zugeordneten öffentlichen Bindung."
+          ]
+        },
+        {
+          "id": "bgb.558.4.1.2.exemption-up-to-last-compensation",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "soweit die Erhöhung den Betrag der zuletzt zu entrichtenden Ausgleichszahlung nicht übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationRelease.amount",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.ReliefReview.exceptionFits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.compensation_release_is_causal_state_bound_and_amount_limited"
+          ],
+          "caseIds": [
+            "RCR-558-FEHLBELEGUNGSABGABE",
+            "RCR-558-AUSGLEICH-ZU-NIEDRIG",
+            "RCR-558-AUSGLEICH-TEIL-OFFEN"
+          ],
+          "premises": [
+            "Die zuletzt vom Mieter geschuldete Ausgleichszahlung ist in vergleichbare monatliche Eurocent eingeordnet. Der rechtlich zugeordnete Anteil eines gemischten Verlangens wird innerhalb der Obergrenze eingegeben."
+          ]
+        },
+        {
+          "id": "bgb.558.4.2.information-demand-earliest-four-months-with-one-month-response",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Vermieter kann vom Mieter frühestens vier Monate vor dem Wegfall der öffentlichen Bindung verlangen, ihm innerhalb eines Monats über die Verpflichtung zur Ausgleichszahlung und über deren Höhe Auskunft zu erteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.PublicBinding.scope",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.InformationDemand.permitted",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.InformationDemand.responseWindow",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.InformationResponse.timely"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.compensation_information_can_be_requested_at_four_month_boundary"
+          ],
+          "caseIds": [
+            "RCR-558-AUSKUNFT-RECHTZEITIG",
+            "RCR-558-AUSKUNFT-ZU-FRUEH",
+            "RCR-558-AUSKUNFT-ANTWORT-ZU-SPAET"
+          ],
+          "premises": [
+            "Maßgeblicher Bindungswegfall und Zugang des konkret auf Pflicht und Höhe bezogenen Auskunftsverlangens sind festgestellt. Der Antwortzugang wird mit der Einmonatsfrist und dem bezeichneten Kalenderprofil verglichen."
+          ]
+        },
+        {
+          "id": "bgb.558.4.3.corresponding-exemption-under-wofg-and-state-law",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt entsprechend, wenn die Verpflichtung des Mieters zur Leistung einer Ausgleichszahlung nach den §§ 34 bis 37 des Wohnraumförderungsgesetzes und den hierzu ergangenen landesrechtlichen Vorschriften wegen Wegfalls der Mietbindung erloschen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationBasis.qualifies",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.StateCompensationLaw.qualifies",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationRelease.cessation",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.CompensationRelease.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.compensation_release_is_causal_state_bound_and_amount_limited"
+          ],
+          "caseIds": [
+            "RCR-558-WOFG-AUSGLEICH",
+            "RCR-558-WOFG-LANDESRECHT-OFFEN"
+          ],
+          "premises": [
+            "Bundesrechtlicher Rahmen und konkret einschlägige Landesvorschrift samt Fassung für dieselbe Wohnung und Ausgleichspflicht sind getrennt festgestellt. Der Wegfall der Mietbindung muss Ursache ihres Erlöschens sein."
+          ]
+        },
+        {
+          "id": "bgb.558.5.1.annual-deduction-of-third-party-funds",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Von dem Jahresbetrag, der sich bei einer Erhöhung auf die ortsübliche Vergleichsmiete ergäbe, sind Drittmittel im Sinne des § 559a abzuziehen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.FundingReview.determined",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.FundingReview.deductionSubcents",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.withinMarket",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.MarketAssessment.fits"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.eight_percent_is_deducted_annually_and_other_annual_positions_are_added",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.unreduced_comparison_is_necessary"
+          ],
+          "caseIds": [
+            "RCR-558-DRITTMITTEL-GRENZE",
+            "RCR-558-DRITTMITTEL-UEBERSCHRITTEN",
+            "RCR-558-DRITTMITTEL-OFFEN"
+          ],
+          "premises": [
+            "Die Wohnung und die konkreten Drittmittelpositionen sind zugeordnet. Die Aufnahme, Bewertung, Aufteilung und Überlappungsfreiheit sind geprüft. Nicht nach der Achtprozentregel behandelte Jahresbeträge kommen beziffert als Rechtsbefund hinzu."
+          ]
+        },
+        {
+          "id": "bgb.558.5.1.eight-percent-for-paragraph-one-grant",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Falle des § 559a Absatz 1 mit 8 Prozent des Zuschusses.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.FundingPosition.applicable",
+            "GermanLegalLean.BGB.ComparativeRentIncrease.FundingPosition.annualDeductionSubcents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.eight_percent_is_deducted_annually_and_other_annual_positions_are_added"
+          ],
+          "caseIds": [
+            "RCR-558-DRITTMITTEL-GRENZE",
+            "RCR-558-DRITTMITTEL-UEBERSCHRITTEN"
+          ],
+          "premises": [
+            "Art und bezifferte Höhe des dem Objekt zugeteilten Zuschusses nach § 559a Abs. 1 stehen fest. Die acht Prozent werden ohne Zwischenrundung vom Jahresbetrag abgesetzt."
+          ]
+        },
+        {
+          "id": "bgb.558.6.1.adverse-agreement-ineffective",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.protectedFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentIncrease.Examples.protection_only_invalidates_the_proven_adverse_departure"
+          ],
+          "caseIds": [
+            "RCR-558-NACHTEILIGE-KLAUSEL",
+            "RCR-558-KLAUSEL-OHNE-NACHTEIL"
+          ],
+          "premises": [
+            "Die konkrete Vereinbarung und der sich aus ihrer Abweichung von § 558 für genau diesen Mieter ergebende Nachteil sind rechtlich festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter GiI-Direktabruf. Das Abruffenster ist über die ursprüngliche ZIP-Datei belegt.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Einzelfallfassung und Übergangsrecht werden für den jeweiligen Erhöhungsweg geprüft.",
+      "promulgationEvidence": "Nichtamtliche konsolidierte XML-Fassung. Verkündung, einschlägige Einzelfallfassung und landesrechtliches Fortgelten sind eigenständig zu prüfen.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Rechtlich erheblicher Zugang des Zustimmungs- oder Auskunftsverlangens als Fallprämisse.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent",
+            "bgb.558.1.2.earliest-demand-one-year-after-increase",
+            "bgb.558.4.2.information-demand-earliest-four-months-with-one-month-response"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Beginn der Frist. Bei Mieten ab Tagesbeginn gilt das Monatsprofil des § 187 Abs. 2. Für die Antwortfrist wird der Zugang als Ereignis nach Abs. 1 eingeordnet.",
+          "usedBy": [
+            "bgb.558.1.2.earliest-demand-one-year-after-increase",
+            "bgb.558.1.1.fifteen-months-unchanged-at-effective-date",
+            "bgb.558.4.2.information-demand-earliest-four-months-with-one-month-response",
+            "bgb.558.3.3.state-government-designation-for-up-to-five-years"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Kalenderfristen einschließlich des Monatsletzten bei fehlendem korrespondierendem Tag.",
+          "usedBy": [
+            "bgb.558.1.2.earliest-demand-one-year-after-increase",
+            "bgb.558.1.1.fifteen-months-unchanged-at-effective-date",
+            "bgb.558.4.2.information-demand-earliest-four-months-with-one-month-response",
+            "bgb.558.3.3.state-government-designation-for-up-to-five-years"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Ein Verschiebungsbefund des Einmonatsendes ist an das ausgewählte Kalenderprofil gebunden.",
+          "usedBy": [
+            "bgb.558.4.2.information-demand-earliest-four-months-with-one-month-response"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Anwendungsbereich für Wohnraum und Ausnahmen von den Mieterhöhungsvorschriften.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent",
+            "bgb.558.6.1.adverse-agreement-ineffective"
+          ]
+        },
+        {
+          "paragraph": "557",
+          "xmlDocumentId": "BJNR001950896BJNE056002377",
+          "sha256": "c5caeac3839d6fdbcb035bf4ff571441d00f35bf5c6ea2c5ee7cca9f318917b6",
+          "pinpoint": "Zulässiger Weg des einseitigen Erhöhungsverlangens und Prüfung vereinbarter oder aus Umständen folgender Ausschlüsse.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent"
+          ]
+        },
+        {
+          "paragraph": "557a",
+          "xmlDocumentId": "BJNR001950896BJNE056103360",
+          "sha256": "f80f57f31d4936936992d7e9bbb64dc1262304515ecc8916927da5dfbb343e04",
+          "pinpoint": "Abs. 2 betrifft den Ausschluss des Wegs § 558 während der Staffelmiete.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent"
+          ]
+        },
+        {
+          "paragraph": "557b",
+          "xmlDocumentId": "BJNR001950896BJNE246003360",
+          "sha256": "bbcfd46dacdb9fde773c5c299b73db42dd395d24cd445892929ba6110ae1f3ed",
+          "pinpoint": "Abs. 2 Satz 3 betrifft den Ausschluss des Wegs § 558 während der Indexmiete.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent"
+          ]
+        },
+        {
+          "paragraph": "558a",
+          "xmlDocumentId": "BJNR001950896BJNE246101377",
+          "sha256": "4bb9e86a5a4d677b29d261bec090b21c795d3ca3ada5f9ac15f3adc47b549cc8",
+          "pinpoint": "Eigenständige Form und Begründung des Zustimmungsverlangens. Eine bestehende Begründung ersetzt die materielle Vergleichsbewertung nicht.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent",
+            "bgb.558.2.1.local-comparable-rent-from-eligible-six-year-observations"
+          ]
+        },
+        {
+          "paragraph": "558b",
+          "xmlDocumentId": "BJNR001950896BJNE246201377",
+          "sha256": "575e44ba851b8304b26f9b953e6f6c889a0d7c28fc98a806f7e190b01b3d34d7",
+          "pinpoint": "Eigenständige Zustimmung, Beginn der erhöhten Zahlungspflicht, Überlegungs- und Klagefristen.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent",
+            "bgb.558.1.1.fifteen-months-unchanged-at-effective-date",
+            "bgb.558.1.2.earliest-demand-one-year-after-increase"
+          ]
+        },
+        {
+          "paragraph": "559",
+          "xmlDocumentId": "BJNR001950896BJNE056306360",
+          "sha256": "1e04e297f54529b9d877f5867ec3ef6b1ca7f57c8c02fa6da8492c009383b47a",
+          "pinpoint": "Modernisierungsbedingte Erhöhung als eigenständiger gesetzlicher Erhöhungsweg.",
+          "usedBy": [
+            "bgb.558.1.3.increases-under-559-to-560-disregarded",
+            "bgb.558.3.1.twenty-percent-cap-within-three-years"
+          ]
+        },
+        {
+          "paragraph": "559a",
+          "xmlDocumentId": "BJNR001950896BJNE246602377",
+          "sha256": "3c8870124f4fc0c5391f6f7156d3ce4d3a7acb5fba42075c979435f4472f80be",
+          "pinpoint": "Absätze 1 bis 4 zur Rechtsnatur, Berechnung und Zuordnung von Drittmitteln. Der Jahresabzug des § 558 Abs. 5 wird für anerkannte Fallpositionen angewendet.",
+          "usedBy": [
+            "bgb.558.5.1.annual-deduction-of-third-party-funds",
+            "bgb.558.5.1.eight-percent-for-paragraph-one-grant"
+          ]
+        },
+        {
+          "paragraph": "559c",
+          "xmlDocumentId": "BJNR001950896BJNE280301360",
+          "sha256": "196cb0e03011954277a23fc8df6b224a095b33d22cb8da0282f73da9a2c0ee23",
+          "pinpoint": "Form und Grund des vereinfachten Modernisierungswegs.",
+          "usedBy": [
+            "bgb.558.1.3.increases-under-559-to-560-disregarded",
+            "bgb.558.3.1.twenty-percent-cap-within-three-years"
+          ]
+        },
+        {
+          "paragraph": "559e",
+          "xmlDocumentId": "BJNR001950896BJNE292201311",
+          "sha256": "99b6f7b701cbee5d68a521cdee6f48caa93a79b92b605a41c9473ad70cfd6d2c",
+          "pinpoint": "Gesonderter erhöhungsrechtlicher Heizungsweg, dessen Anwendbarkeit in der konkreten Miete eigenständig geprüft wird.",
+          "usedBy": [
+            "bgb.558.1.3.increases-under-559-to-560-disregarded",
+            "bgb.558.3.1.twenty-percent-cap-within-three-years"
+          ]
+        },
+        {
+          "paragraph": "560",
+          "xmlDocumentId": "BJNR001950896BJNE056402377",
+          "sha256": "4d222c2daf0456ccebd26e315448fa0a64bc44f705b556e4f4004a2abc076248",
+          "pinpoint": "Betriebskosten. Erhöhungen dieser Art werden in Absatz 1 und Absatz 3 sowie für Änderungsvorgänge im Vergleichsbestand des Absatzes 2 gesetzlich ausgenommen.",
+          "usedBy": [
+            "bgb.558.1.3.increases-under-559-to-560-disregarded",
+            "bgb.558.2.1.local-comparable-rent-from-eligible-six-year-observations",
+            "bgb.558.3.1.twenty-percent-cap-within-three-years"
+          ]
+        },
+        {
+          "paragraph": "578",
+          "xmlDocumentId": "BJNR001950896BJNE059206125",
+          "sha256": "5975ad23b8968cd82c07b152874730cc10752ea3df84c463b4cdfd57f44c9e93",
+          "pinpoint": "Abs. 3 zum begrenzten Verweis bei Räumen, die ein qualifizierter Träger für Personen mit dringendem Wohnungsbedarf anmietet.",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent",
+            "bgb.558.1.3.increases-under-559-to-560-disregarded",
+            "bgb.558.6.1.adverse-agreement-ineffective"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "afwog-gii-xml-20260506-175345",
+      "statute": "AFWoG",
+      "path": "sources/originals/afwog-gii-xml-20260506-175345/afwog.zip",
+      "url": "https://www.gesetze-im-internet.de/afwog/xml.zip",
+      "retrievedAt": "2026-12-09T22:47:20Z",
+      "retrievalEvidence": "Archivierter GiI-Direktabruf. Das Abruffenster ist über die ursprüngliche ZIP-Datei belegt.",
+      "sha256": "c63cb4b243d0a8fd9bf05d708d7cca061479e769fb906b785a5bc7e9939bb0a8",
+      "xmlSha256": "ca02d016faa64007897a51a8d5a3d2d92b19183e4872d041a4e30ce1ce79b0e6",
+      "xmlMember": "BJNR115420981.xml",
+      "documentId": "BJNR115420981",
+      "providerBuildDate": "20260506175345",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 13.9.2001 I 2414;",
+        "zuletzt geändert durch Art. 8 G v. 5.9.2006 I 2098"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die rechtliche Fortgeltung des Bundesrechts und etwaiges ersetzendes oder durchführendes Landesrecht werden im jeweiligen Land und Zeitraum als eigene Fallprämisse beurteilt.",
+      "promulgationEvidence": "Nichtamtliche konsolidierte XML-Fassung. Verkündung, einschlägige Einzelfallfassung und landesrechtliches Fortgelten sind eigenständig zu prüfen.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR115420981BJNE000704320",
+          "sha256": "95493a53b94f57a8a3fc9409d4766fdc0ab9f00a3bab39b728db9150345881aa",
+          "pinpoint": "Abs. 1, 3 und 4 zu Kreis, Ausgleichsbetrag und Gebietsauswahl, wenn das bundesrechtliche AFWoG im Einzelfall gilt.",
+          "usedBy": [
+            "bgb.558.4.1.1.ausgleichspflicht-ended-due-to-end-of-public-binding",
+            "bgb.558.4.1.2.exemption-up-to-last-compensation"
+          ]
+        },
+        {
+          "paragraph": "4",
+          "xmlDocumentId": "BJNR115420981BJNE001004320",
+          "sha256": "239100b5d77ad8042518f1ad1dedcdad3af779818abd2312cf40ebb8c8117b1e",
+          "pinpoint": "Abs. 4 und 5 zum Leistungszeitraum und monatlichen Betrag, der trotz möglicher vierteljährlicher Entrichtung der Vergleichsrechnung zugrunde liegen kann.",
+          "usedBy": [
+            "bgb.558.4.1.2.exemption-up-to-last-compensation"
+          ]
+        },
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR115420981BJNE001204320",
+          "sha256": "e27d7a4c7901047b05cb767a7f8dd83dc97380af7c459ef5fb43b70dfb9f5619",
+          "pinpoint": "Abs. 2–3 zur gesonderten Begrenzung der Ausgleichszahlung. Landesverordnung über Höchstbeträge und Bundesverordnung über Betriebskostenpauschalen betreffen andere Gegenstände als die Kappungsgrenzenverordnung nach § 558 Abs. 3.",
+          "usedBy": [
+            "bgb.558.4.1.1.ausgleichspflicht-ended-due-to-end-of-public-binding",
+            "bgb.558.4.1.2.exemption-up-to-last-compensation"
+          ]
+        },
+        {
+          "paragraph": "7",
+          "xmlDocumentId": "BJNR115420981BJNE001303320",
+          "sha256": "b7fd08aec30fd1e76b9d9853f02c12fa2a2ab0522ab999cd7de53b7efa4cded1",
+          "pinpoint": "Abs. 1 Nr. 1 unterscheidet den Wegfall der öffentlichen Förderung von der in Nr. 2 genannten Aufgabe der Nutzung. Abs. 2 betrifft eine Herabsetzung.",
+          "usedBy": [
+            "bgb.558.4.1.1.ausgleichspflicht-ended-due-to-end-of-public-binding",
+            "bgb.558.4.1.cap-exemption-after-binding-ends"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wofg-gii-xml-20260630-215559",
+      "statute": "WoFG",
+      "path": "sources/originals/wofg-gii-xml-20260630-215559/wofg.zip",
+      "url": "https://www.gesetze-im-internet.de/wofg/xml.zip",
+      "retrievedAt": "2026-12-09T22:47:20Z",
+      "retrievalEvidence": "Archivierter GiI-Direktabruf. Das Abruffenster ist über die ursprüngliche ZIP-Datei belegt.",
+      "sha256": "0c7656193ace27f58fa3e58cb740440fce43a2414f5643f1687e0d3478a40c1d",
+      "xmlSha256": "bd3557b356f19b3b4066f03b6de8f4bd2abf7e4cb401997057404a39d6391cd2",
+      "xmlMember": "BJNR237610001.xml",
+      "documentId": "BJNR237610001",
+      "providerBuildDate": "20260630215559",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 11 Abs. 2 G v. 16.4.2026 I Nr. 107"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Bundesrechtlicher Rahmen, einschlägiges Landesrecht und maßgebliche Fassung sind für jede konkrete Ausgleichspflicht gesondert festzustellen.",
+      "promulgationEvidence": "Nichtamtliche konsolidierte XML-Fassung. Verkündung, einschlägige Einzelfallfassung und landesrechtliches Fortgelten sind eigenständig zu prüfen.",
+      "sections": [
+        {
+          "paragraph": "34",
+          "xmlDocumentId": "BJNR237610001BJNE003404310",
+          "sha256": "8f7dbf02cd3d977b18c56eff22d9aeff9570771ebf6da3fab8637e0b34e796a0",
+          "pinpoint": "Abs. 1–4 zum Bundesrahmen für landesrechtliche Regelungen über Ausgleichszahlungen, Geltungsbereich und Ausnahmen.",
+          "usedBy": [
+            "bgb.558.4.3.corresponding-exemption-under-wofg-and-state-law"
+          ]
+        },
+        {
+          "paragraph": "35",
+          "xmlDocumentId": "BJNR237610001BJNE003500000",
+          "sha256": "67a3c0daed91997487f28816034f6d063efee05f41dbbc1c886779a151f07823",
+          "pinpoint": "Einkommensermittlung und Einkommensnachweis für die nach einschlägigem Recht festgestellte Ausgleichspflicht.",
+          "usedBy": [
+            "bgb.558.4.3.corresponding-exemption-under-wofg-and-state-law"
+          ]
+        },
+        {
+          "paragraph": "36",
+          "xmlDocumentId": "BJNR237610001BJNE003600000",
+          "sha256": "8a49f48499a0a8142b270a44009e430aef9463740e8608dfa1f83c35cc7032e7",
+          "pinpoint": "Höhe, Leistungszeitraum und Begrenzung durch die ortsübliche Vergleichsmiete, einschließlich näherer landesrechtlicher Bestimmungen.",
+          "usedBy": [
+            "bgb.558.4.3.corresponding-exemption-under-wofg-and-state-law",
+            "bgb.558.4.1.2.exemption-up-to-last-compensation"
+          ]
+        },
+        {
+          "paragraph": "37",
+          "xmlDocumentId": "BJNR237610001BJNE003700000",
+          "sha256": "6029fab1218e97b90a763d3a4882e73377151cf37e98b7cce47c944796b1089b",
+          "pinpoint": "Abs. 1 unterscheidet entfallene Mietbindung von aufgegebener Nutzung. Abs. 2 betrifft Minderung der Ausgleichszahlung.",
+          "usedBy": [
+            "bgb.558.4.3.corresponding-exemption-under-wofg-and-state-law",
+            "bgb.558.4.1.cap-exemption-after-binding-ends"
+          ]
+        },
+        {
+          "paragraph": "46",
+          "xmlDocumentId": "BJNR237610001BJNE004600000",
+          "sha256": "946ac411b0642ef7bb03ef9bcd2ad5fba2121032afd198e20bbf55e59d59a1c5",
+          "pinpoint": "Zeitlicher Anwendungsbereich des WoFG nach Förderzusage und Übergangsfällen.",
+          "usedBy": [
+            "bgb.558.4.3.corresponding-exemption-under-wofg-and-state-law"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Die Fortgeltung der älteren Vergleichsgrundlage nach Art. 229 § 50 und der Beginn der institutionellen Verweisung nach Art. 229 § 49 Abs. 3 werden getrennt beurteilt.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 49",
+          "citation": "Art. 229 § 49 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE245100360",
+          "sha256": "9ce787d0a2e7f3824f5d8ef96e9b70843c4706062315e1a43e3495068510df4b",
+          "excerpt": "Auf ein bis einschließlich 31. Dezember 2018 entstandenes Mietverhältnis ist § 578 Absatz 3 des Bürgerlichen Gesetzbuchs nicht anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.558.1.1.consent-up-to-local-comparable-rent"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 50",
+          "citation": "Art. 229 § 50 Abs. 1 und 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE245200360",
+          "sha256": "7c5eed107318eff1152482d511836e293c3db283a042189109dc081c9eaa48c3",
+          "excerpt": "ist § 558 Absatz 2 Satz 1 des Bürgerlichen Gesetzbuchs in der bis zu diesem Tag geltenden Fassung anzuwenden, bis ein neuer Mietspiegel anwendbar ist, längstens jedoch zwei Jahre ab der Veröffentlichung des zuletzt erstellten Mietspiegels.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.558.2.1.local-comparable-rent-from-eligible-six-year-observations"
+          ]
+        }
+      ]
+    }
+  ]
+}

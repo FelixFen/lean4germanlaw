@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "id": "comparative-rent-consent",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ComparativeRentConsent",
+  "limits": [
+    "Zugang der bezeichneten Erhöhung, wirksame Zustimmung, bisherige und beantragte Monatsmiete, Zustimmung zum Teilbetrag und Erhöhungsbeginn werden für denselben Wohnraummietvertrag festgestellt. Entscheidende Wirkungshemmnisse wie § 561 bleiben eine zugeordnete Rechtsprämisse.",
+    "Der Zustimmungszeitraum und der Beginn der erhöhten Miete werden nach Kalendermonaten ab dem konkret belegten Zugang bestimmt. Für die Klagefrist wird die rechtlich geprüfte Bezugslage mit dem Ende des fünften Folgemonats und einer gegebenenfalls festgestellten Verschiebung nach § 193 ausgewertet. Eine unbekannte Fristgrundlage führt zu keinem positiven Befund.",
+    "Materielle Berechtigung und kalendarisch rechtzeitige Erhebung werden getrennt ausgewertet. Bei Verwendung des §-558-Prüfers werden Abgabe, Zugang, Vertrag, Mietkomponente, bisherige Miete, beantragter Betrag und Erhöhungsbeginn abgeglichen. Der nach dem Prozessrecht maßgebliche Zeitpunkt der Klageerhebung ist als eigenständiger rechtlicher Beleg eingegeben.",
+    "Nachholung und Mangelbehebung gelten für den rechtlich zugeordneten, noch anhängigen Rechtsstreit über das vorausgegangene mangelhafte Verlangen. Der neu belegte Zugang eröffnet die Zustimmungsfrist erneut. Die Wirkung einer nachgeholten Erklärung auf weitere gerichtliche und mietvertragliche Fragen bleibt gesondert zu bestimmen."
+  ],
+  "sections": [
+    {
+      "paragraph": "558b",
+      "xmlDocumentId": "BJNR001950896BJNE246201377",
+      "sha256": "575e44ba851b8304b26f9b953e6f6c889a0d7c28fc98a806f7e190b01b3d34d7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit der Mieter der Mieterhöhung zustimmt, schuldet er die erhöhte Miete mit Beginn des dritten Kalendermonats nach dem Zugang des Erhöhungsverlangens.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Approval.bound",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Approval.applies",
+            "GermanLegalLean.BGB.ComparativeRentConsent.firstIncreasedRentDay",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Approval.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.assent_binds_only_the_granted_amount_from_the_third_calendar_month"
+          ],
+          "caseIds": [
+            "RC-TEILZUSTIMMUNG",
+            "RC-WIRKUNG-GESPERRT"
+          ],
+          "premises": [
+            "Die wirksame Zustimmung gilt genau für den konkreten Zahlungsumfang und gesetzlich bestimmten Beginn. Keine für diesen Vertrag wirksame Sonderkündigung oder sonstige Sperre hindert den Eintritt."
+          ]
+        },
+        {
+          "id": "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit der Mieter der Mieterhöhung nicht bis zum Ablauf des zweiten Kalendermonats nach dem Zugang des Verlangens zustimmt, kann der Vermieter auf Erteilung der Zustimmung klagen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.ConsentCalendar.bound",
+            "GermanLegalLean.BGB.ComparativeRentConsent.ConsentCalendar.responseWindow",
+            "GermanLegalLean.BGB.ComparativeRentConsent.ConsentCalendar.allowsFiling",
+            "GermanLegalLean.BGB.ComparativeRentConsent.ApprovalStatus.unapproved",
+            "GermanLegalLean.BGB.ComparativeRentConsent.RemainingLegalBasis.rightFor",
+            "GermanLegalLean.BGB.ComparativeRentConsent.RemainingClaim.applies",
+            "GermanLegalLean.BGB.ComparativeRentConsent.RemainingClaim.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.only_the_unapproved_material_part_can_be_claimed_after_the_response_window",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.court_filing_has_its_own_time_and_respects_year_month_and_workday_boundaries"
+          ],
+          "caseIds": [
+            "RC-OFFENER-RESTANSPRUCH",
+            "RC-VOLLE-ZUSTIMMUNG",
+            "RC-MATERIELLER-STICHTAG-STREITIG",
+            "RC-SONNTAG-AM-FRISTENDE"
+          ],
+          "premises": [
+            "Bezogen auf dasselbe formgerechte Mieterhöhungsverlangen und den vollständigen Stand der wirksamen Zustimmung wird der noch unbewilligte Zeitraum und Betrag auf materiellen Anspruch geprüft."
+          ]
+        },
+        {
+          "id": "bgb.558b.2.2.action-within-three-further-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Klage muss innerhalb von drei weiteren Monaten erhoben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.ConsentCalendar.suitWindow",
+            "GermanLegalLean.BGB.ComparativeRentConsent.ConsentCalendar.allowsFiling",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Filing.bound",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Filing.within",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Filing.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.court_filing_has_its_own_time_and_respects_year_month_and_workday_boundaries"
+          ],
+          "caseIds": [
+            "RC-KLAGE-ZU-FRUEH",
+            "RC-KLAGE-AM-LETZTEN-TAG",
+            "RC-KLAGE-ZU-SPAET",
+            "RC-SONNTAG-AM-FRISTENDE"
+          ],
+          "premises": [
+            "Rechtlich maßgeblicher Klagezeitpunkt, bezeichneter erfasster Teilbetrag, Zugang und Verfahrensparteien sind zugeordnet. Fristende und rechtlich relevante Verschiebungen sind fallbezogen belegt."
+          ]
+        },
+        {
+          "id": "bgb.558b.3.1.complete-or-correct-deficient-demand-in-pending-action",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist der Klage ein Erhöhungsverlangen vorausgegangen, das den Anforderungen des § 558a nicht entspricht, so kann es der Vermieter im Rechtsstreit nachholen oder die Mängel des Erhöhungsverlangens beheben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Filing.bound",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Cure.amountsConcernProceeding",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Cure.belongs",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Cure.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.remediation_requires_the_same_pending_case_and_renews_the_tenants_window"
+          ],
+          "caseIds": [
+            "RC-HEILUNG-IM-VERFAHREN",
+            "RC-NACHHOLUNG-MIETBETRAG",
+            "RC-NACHHOLUNG-KEIN-ANHAENGIGES-VERFAHREN"
+          ],
+          "premises": [
+            "Vorangegangenes mangelhaftes Verlangen, rechtlich anhängiger Rechtsstreit und vollständige Nachholung oder Berichtigung desselben Begehrens sind nach Person, Umfang und Reihenfolge zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.558b.3.2.new-tenant-consent-period-after-cure",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dem Mieter steht auch in diesem Fall die Zustimmungsfrist nach Absatz 2 Satz 1 zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.ConsentCalendar.responseWindow",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Cure.renewedSubmissionPeriod",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Cure.withinRenewedResponseTime",
+            "GermanLegalLean.BGB.ComparativeRentConsent.Cure.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.remediation_requires_the_same_pending_case_and_renews_the_tenants_window"
+          ],
+          "caseIds": [
+            "RC-HEILUNG-IM-VERFAHREN",
+            "RC-NACHHOLUNG-MIETBETRAG",
+            "RC-NEUE-FRIST-ABGELAUFEN"
+          ],
+          "premises": [
+            "Der Zugang des nachgeholten oder berichtigten Verlangens bestimmt die erneut zustehende Monatsfrist. Die konkrete Beurteilung eines späteren Tages berücksichtigt die zugeordnete Fristverschiebung."
+          ]
+        },
+        {
+          "id": "bgb.558b.4.1.adverse-consent-and-litigation-agreement-ineffective",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.adverseClause"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ComparativeRentConsent.Examples.adverse_departure_requires_a_bound_agreement_and_a_legal_disadvantage"
+          ],
+          "caseIds": [
+            "RC-FRISTABKÜRZUNG"
+          ],
+          "premises": [
+            "Die Vereinbarung und ihre Abweichung vom gesetzlichen Schutz sind für den bezeichneten Vertrag und zum rechtlich festgestellten Nachteil der Mietpartei belegt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Absatz 1 zum rechtlich festgestellten Zugang des ursprünglichen sowie des nachgeholten Verlangens.",
+          "usedBy": [
+            "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+            "bgb.558b.2.2.action-within-three-further-months",
+            "bgb.558b.3.1.complete-or-correct-deficient-demand-in-pending-action",
+            "bgb.558b.3.2.new-tenant-consent-period-after-cure"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Anwendung der Regeln über gesetzliche Fristen und Termine.",
+          "usedBy": [
+            "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+            "bgb.558b.2.2.action-within-three-further-months",
+            "bgb.558b.3.2.new-tenant-consent-period-after-cure"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Absatz 2 zur kalendarischen Orientierung und rechtlich ermittelten Monatsfrist.",
+          "usedBy": [
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+            "bgb.558b.2.2.action-within-three-further-months",
+            "bgb.558b.3.2.new-tenant-consent-period-after-cure"
+          ]
+        },
+        {
+          "paragraph": "192",
+          "xmlDocumentId": "BJNR001950896BJNE018402377",
+          "sha256": "a136f66d241883c0048f2ac354aefc9d68b7614ec9ce986b42159ece6973d4c2",
+          "pinpoint": "Erster und letzter Tag des rechtlich bezeichneten Kalendermonats.",
+          "usedBy": [
+            "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+            "bgb.558b.2.2.action-within-three-further-months",
+            "bgb.558b.3.2.new-tenant-consent-period-after-cure"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Rechtlich einschlägige Verschiebung gesetzlicher Erklärungstermine und Fristenden am Wochenende oder Feiertag.",
+          "usedBy": [
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+            "bgb.558b.2.2.action-within-three-further-months",
+            "bgb.558b.3.2.new-tenant-consent-period-after-cure"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Anwendungsbereich der Vorschriften über die Mieterhöhung bei Wohnraum.",
+          "usedBy": [
+            "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+            "bgb.558b.4.1.adverse-consent-and-litigation-agreement-ineffective"
+          ]
+        },
+        {
+          "paragraph": "557",
+          "xmlDocumentId": "BJNR001950896BJNE056002377",
+          "sha256": "c5caeac3839d6fdbcb035bf4ff571441d00f35bf5c6ea2c5ee7cca9f318917b6",
+          "pinpoint": "Absatz 3 zu vereinbarten oder aus den Umständen folgenden Erhöhungshindernissen.",
+          "usedBy": [
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month"
+          ]
+        },
+        {
+          "paragraph": "558",
+          "xmlDocumentId": "BJNR001950896BJNE056206360",
+          "sha256": "83914f9abd1a6979ca28c6a7184b020ccd984689f37c61c11d379907b3f812f5",
+          "pinpoint": "Materielles Erhöhungsverlangen sowie auf Beginn, Umfang und Vormiete bezogene Anspruchsvoraussetzungen.",
+          "usedBy": [
+            "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month"
+          ]
+        },
+        {
+          "paragraph": "558a",
+          "xmlDocumentId": "BJNR001950896BJNE246101377",
+          "sha256": "4bb9e86a5a4d677b29d261bec090b21c795d3ca3ada5f9ac15f3adc47b549cc8",
+          "pinpoint": "Form- und Begründungsanforderungen an das Verlangen sowie dessen Nachholung oder Berichtigung.",
+          "usedBy": [
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month",
+            "bgb.558b.3.1.complete-or-correct-deficient-demand-in-pending-action",
+            "bgb.558b.3.2.new-tenant-consent-period-after-cure"
+          ]
+        },
+        {
+          "paragraph": "561",
+          "xmlDocumentId": "BJNR001950896BJNE056502377",
+          "sha256": "abc89b960095de91bc5185af0725bc5e0754df032af177cdd6937f3c08c49230",
+          "pinpoint": "Sonderkündigungsrecht und möglicher Ausschluss des Eintritts der Erhöhung.",
+          "usedBy": [
+            "bgb.558b.1.1.approved-rent-from-start-of-third-calendar-month",
+            "bgb.558b.2.1.suit-for-remaining-consent-after-second-calendar-month"
+          ]
+        }
+      ]
+    }
+  ]
+}
