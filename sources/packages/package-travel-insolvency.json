@@ -1,0 +1,762 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "package-travel-insolvency",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PackageTravelInsolvencyCases",
+  "limits": [
+    "Das Paket prüft § 651r für Pauschalreisen unter der heutigen Fonds-/Versicherungsregelung. Für Altverträge gilt Art. 229 § 56 EGBGB. Im durch § 23 Abs. 4 RSG begrenzten Umstellungsfenster bleibt der konkrete Rechtsstand ohne zugeordnete Feststellung offen.",
+    "Turnover prüft den strengen Grenzwert des rechtlich relevanten Nettoumsatzes im letzten abgeschlossenen Geschäftsjahr und den zugeordneten Bezugszeitpunkt. Die Ermittlung aus Geschäftsbüchern, Anbietererlaubnis und insolvenzrechtliche Einordnung sind externe Prämissen.",
+    "Geprüft werden getrennt Preisrisiko, konkrete Insolvenzerstattung, Rückbeförderungs- und Beherbergungsabsicherung, Schutzinstrument und Durchsetzung. Quoten sind exakte Bruchteile in Eurocent. Sachliche Anforderungen an die tatsächlichen Rückbeförderungs- und Beherbergungsmaßnahmen bleiben in eigenständigen Reiseregeln.",
+    "Art. 252 Abs. 1, 2 und 4 EGBGB bestimmen den Modellanschluss für Pauschalreisen. Meldepflicht des Absicherers gegenüber der Behörde nach Abs. 5, verbundene Reiseleistungen nach Abs. 3 und Anerkennung eines ausländischen Sicherungsmittels nach § 651s sind gesondert."
+  ],
+  "sections": [
+    {
+      "paragraph": "651r",
+      "xmlDocumentId": "BJNR001950896BJNE279401360",
+      "sha256": "9bff2438aa187b30ca2c4da0fbe9c714d2611f6d70792898cfc5c73f295c47a1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.651r.1.1.organiser-must-guarantee-refund-of-paid-travel-price",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Reiseveranstalter hat sicherzustellen, dass dem Reisenden der gezahlte Reisepreis erstattet wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Exposure.mustProtect",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.PaidPrice.eligible",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Refund.due",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Refund.amount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.separate_protection_for_refunds_and_contractually_included_return"
+          ],
+          "caseIds": [
+            "651r-LEISTUNG-FAELLT-AUS",
+            "651r-UNBEZAHLTER-HOTELIER",
+            "651r-BLOSSER-ANTRAG"
+          ],
+          "premises": [
+            "Zu sicherndes Preisrisiko und konkret durch Insolvenz ausgelöster Erstattungsfall sind unabhängig. Betrag ist auf den gedeckten gezahlten Teil begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.651r.1.1.1.travel-services-fall-through-in-insolvency",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Reiseleistungen ausfallen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.LostService.covered",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.RefundBasis.covered",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Refund.due"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.separate_protection_for_refunds_and_contractually_included_return",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.cancellation_before_insolvency_can_still_support_the_covered_loss"
+          ],
+          "caseIds": [
+            "651r-LEISTUNG-FAELLT-AUS",
+            "651r-ABSAGE-VOR-INSOLVENZ"
+          ],
+          "premises": [
+            "Der ausgefallene Anteil ist vom bezeichneten Insolvenzschutz erfasst. Ein Ausfall schon vor der Insolvenz kann ebenso erfasst sein, etwa nach einer wegen der Mindestteilnehmerzahl zulässigen Absage."
+          ]
+        },
+        {
+          "id": "bgb.651r.1.1.2.traveller-pays-unpaid-providers-for-rendered-services",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Reisende im Hinblick auf erbrachte Reiseleistungen Zahlungsaufforderungen von Leistungserbringern nachkommt, deren Entgeltforderungen der Reiseveranstalter nicht erfüllt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProviderPayment.covered",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.RefundBasis.covered",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.RefundBasis.withinRepeatedPayment",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Refund.due"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.separate_protection_for_refunds_and_contractually_included_return",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.a_small_duplicate_payment_cannot_support_the_entire_larger_price_portion"
+          ],
+          "caseIds": [
+            "651r-UNBEZAHLTER-HOTELIER",
+            "651r-NACHZAHLUNG-BETRAG-WIDERSPRUCH"
+          ],
+          "premises": [
+            "Leistung, nicht befriedigter Leistungserbringer, Aufforderung und Nachzahlung sind zugeordnet. Der unter dieser Nummer anzusetzende Erstattungsanteil ist sowohl durch den gezahlten Preisanteil als auch durch die tatsächliche Nachzahlung begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.651r.1.2.agreed-return-and-accommodation-until-return",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "hat der Reiseveranstalter zudem die vereinbarte Rückbeförderung und die Beherbergung des Reisenden bis zum Zeitpunkt der Rückbeförderung sicherzustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ReturnProtection.mustSecure"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.separate_protection_for_refunds_and_contractually_included_return"
+          ],
+          "caseIds": [
+            "651r-LEISTUNG-FAELLT-AUS",
+            "651r-KEINE-BEFOERDERUNG"
+          ],
+          "premises": [
+            "Der Reisevertrag umfasst die Beförderung dieser Person. Die Sicherung umfasst vereinbarte Rückbeförderung und Unterkunft bis dahin."
+          ]
+        },
+        {
+          "id": "bgb.651r.1.3.opened-insolvency-or-dismissal-for-insufficient-assets",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Zahlungsunfähigkeit des Reiseveranstalters stehen die Eröffnung des Insolvenzverfahrens über sein Vermögen und die Abweisung eines Eröffnungsantrags mangels Masse gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.InsolvencyKind.qualifies",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Insolvency.recognised"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.statutory_inability_opening_and_dismissal_are_separate_insolvency_triggers"
+          ],
+          "caseIds": [
+            "651r-UNBEZAHLTER-HOTELIER",
+            "651r-ABWEISUNG-MANGELS-MASSE",
+            "651r-BLOSSER-ANTRAG"
+          ],
+          "premises": [
+            "Zahlungsunfähigkeit, Eröffnung und Abweisung mangels Masse sind getrennte ausdrückliche Eingangstatbestände für diesen Veranstalter."
+          ]
+        },
+        {
+          "id": "bgb.651r.2.1.authorised-fund-from-november-2021",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ab dem 1. November 2021 nur durch einen Absicherungsvertrag mit einem nach dem Reisesicherungsfondsgesetz zum Geschäftsbetrieb befugten Reisesicherungsfonds erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Commencement.currentOn",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Context.current",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProviderKind.authorised",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProtectionAgreement.inForceAt",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProtectionAgreement.satisfiesDomesticAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.current_rule_is_not_applied_to_pre_transition_contract_and_date_in_scope_is_explicit",
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.authorised_fund_is_independent_of_turnover_while_both_private_alternatives_require_strict_threshold",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.distinct_dated_absicherungsvertrag_and_financial_year_meet_the_strict_thresholds",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.a_protection_agreement_known_not_yet_in_force_does_not_prove_present_responsibility"
+          ],
+          "caseIds": [
+            "651r-ERLAUBTER-FONDS",
+            "651r-ALTVERTRAG-AUSSERHALB"
+          ],
+          "premises": [
+            "Ein wirksamer Absicherungsvertrag deckt die bezeichneten Risiken. Erlaubnis des Fonds und zeitliche Übergangsgrenze sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.651r.2.2.alternatives-for-turnover-under-ten-million-euros",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "von weniger als 10 Millionen Euro erzielt haben, können im jeweils darauffolgenden Geschäftsjahr die Verpflichtungen nach Absatz 1 auch erfüllen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Turnover.below",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProtectionAgreement.satisfiesDomesticAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.authorised_fund_is_independent_of_turnover_while_both_private_alternatives_require_strict_threshold",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.distinct_dated_absicherungsvertrag_and_financial_year_meet_the_strict_thresholds"
+          ],
+          "caseIds": [
+            "651r-KLEINER-VERANSTALTER-VERSICHERUNG",
+            "651r-KLEINER-VERANSTALTER-BANK",
+            "651r-ZEHN-MILLIONEN-GRENZE",
+            "651r-GESCHAEFTSJAHR-OFFEN"
+          ],
+          "premises": [
+            "Nur der rechtlich bestimmte Nettoumsatz des letzten abgeschlossenen Geschäftsjahrs, ermittelt nach § 1 Nr. 2 Buchst. a RSG, wird auf strikte Unterschreitung im Folgegeschäftsjahr geprüft."
+          ]
+        },
+        {
+          "id": "bgb.651r.2.2.1.insurance-by-authorised-insurer",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "durch eine Versicherung bei einem im Geltungsbereich dieses Gesetzes zum Geschäftsbetrieb befugten Versicherungsunternehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProviderKind.authorised",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProtectionAgreement.satisfiesDomesticAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.authorised_fund_is_independent_of_turnover_while_both_private_alternatives_require_strict_threshold",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.distinct_dated_absicherungsvertrag_and_financial_year_meet_the_strict_thresholds"
+          ],
+          "caseIds": [
+            "651r-KLEINER-VERANSTALTER-VERSICHERUNG",
+            "651r-ZEHN-MILLIONEN-GRENZE"
+          ],
+          "premises": [
+            "Wirksame Versicherung bei einem im Geltungsbereich befugten Versicherer für diese konkreten gesetzlichen Risiken."
+          ]
+        },
+        {
+          "id": "bgb.651r.2.2.2.payment-promise-by-authorised-bank",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "durch ein Zahlungsversprechen eines im Geltungsbereich dieses Gesetzes zum Geschäftsbetrieb befugten Kreditinstituts.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProviderKind.authorised",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProtectionAgreement.satisfiesDomesticAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.authorised_fund_is_independent_of_turnover_while_both_private_alternatives_require_strict_threshold",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.distinct_dated_absicherungsvertrag_and_financial_year_meet_the_strict_thresholds"
+          ],
+          "caseIds": [
+            "651r-KLEINER-VERANSTALTER-BANK",
+            "651r-GESCHAEFTSJAHR-OFFEN"
+          ],
+          "premises": [
+            "Wirksames Zahlungsversprechen eines im Geltungsbereich befugten Kreditinstituts für diese konkreten gesetzlichen Risiken."
+          ]
+        },
+        {
+          "id": "bgb.651r.2.3.independent-of-residence-departure-and-contract-location",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Reiseveranstalter muss die Verpflichtungen nach Absatz 1 ohne Rücksicht auf den Wohnsitz des Reisenden, den Ort der Abreise und den Ort des Vertragsschlusses erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelInsolvency.placesDoNotChangeDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.separate_protection_for_refunds_and_contractually_included_return"
+          ],
+          "caseIds": [
+            "651r-ERLAUBTER-FONDS",
+            "651r-KLEINER-VERANSTALTER-BANK"
+          ],
+          "premises": [
+            "Auf die Anwendbarkeit des deutschen Sachrechts folgt kein zusätzlicher örtlicher Ausschluss aus diesen drei Merkmalen."
+          ]
+        },
+        {
+          "id": "bgb.651r.3.1.underwriter-may-offer-continuation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Reisesicherungsfonds, der Versicherer oder das Kreditinstitut (Absicherer) kann dem Reisenden die Fortsetzung der Pauschalreise anbieten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.RiskResponsibility.bound",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.RiskResponsibility.canOfferContinuation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.continuation_offer_is_separate_from_prompt_refund_to_the_correct_demand",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.a_protection_agreement_known_not_yet_in_force_does_not_prove_present_responsibility"
+          ],
+          "caseIds": [
+            "651r-FORTSETZUNG-ERSTATTUNG-QUOTE",
+            "651r-GESAMTFORDERUNGEN-OFFEN"
+          ],
+          "premises": [
+            "Der für den Reisenden im konkreten Insolvenzfall rechtlich einstandspflichtige Absicherer muss bis zur Bewertung wirksam geworden sein. Dann kann er die Fortsetzung anbieten. Einstandsschutz nach späterer Beendigung wird gesondert rechtlich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.651r.3.2.underwriter-refunds-promptly-on-demand",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Verlangt der Reisende eine Erstattung nach Absatz 1, hat der Absicherer diesen Anspruch unverzüglich zu erfüllen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.RefundDemand.promptlyOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.continuation_offer_is_separate_from_prompt_refund_to_the_correct_demand",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.a_protection_agreement_known_not_yet_in_force_does_not_prove_present_responsibility",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.an_early_request_cannot_support_immediate_reimbursement_before_the_loss_occurs"
+          ],
+          "caseIds": [
+            "651r-FORTSETZUNG-ERSTATTUNG-QUOTE",
+            "651r-GESAMTFORDERUNGEN-OFFEN",
+            "651r-FORDERUNG-VOR-LEISTUNGSAUSFALL"
+          ],
+          "premises": [
+            "Beim Zugang der Geltendmachung bestehen bereits Einstandsschutz und ein fälliger Erstattungsgrund für genau diesen Teil. Auswirkung eines vorherigen noch nicht auf den entstandenen Anspruch treffenden Verlangens bleibt getrennt."
+          ]
+        },
+        {
+          "id": "bgb.651r.3.3.private-cover-cap-per-insolvency-under-three-million-turnover",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "der im letzten abgeschlossenen Geschäftsjahr einen Umsatz im Sinne des § 1 Nummer 2 Buchstabe a des Reisesicherungsfondsgesetzes von weniger als 3 Millionen Euro erzielt hat, auf 1 Million Euro begrenzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.PrivateCap.available",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.Turnover.below",
+            "GermanLegalLean.BGB.PackageTravelInsolvency.ProtectionAgreement.satisfiesDomesticAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.sub_three_million_private_agreement_and_exact_common_insolvency_total_control_proration",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.distinct_dated_absicherungsvertrag_and_financial_year_meet_the_strict_thresholds",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_statutory_cap_and_pure_contract_objections_follow_distinct_branches"
+          ],
+          "caseIds": [
+            "651r-FORTSETZUNG-ERSTATTUNG-QUOTE",
+            "651r-DREI-MILLIONEN-GRENZE"
+          ],
+          "premises": [
+            "Der Versicherer oder das Kreditinstitut hat im konkreten privaten Absicherungsverhältnis bei unter drei Millionen Euro rechtlich relevanten Vorjahresumsatzes die Millionengrenze für diese Insolvenz wirksam vereinbart."
+          ]
+        },
+        {
+          "id": "bgb.651r.3.4.proportional-reduction-if-agreed-cap-exceeded",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Übersteigen in diesem Fall die zu erbringenden Leistungen den vereinbarten Höchstbetrag, so verringern sich die einzelnen Leistungsansprüche der Reisenden in dem Verhältnis, in dem ihr Gesamtbetrag zum Höchstbetrag steht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.Distribution.mustReduce",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.Distribution.reducedClaim"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.sub_three_million_private_agreement_and_exact_common_insolvency_total_control_proration",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.distinct_dated_absicherungsvertrag_and_financial_year_meet_the_strict_thresholds",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_statutory_cap_and_pure_contract_objections_follow_distinct_branches"
+          ],
+          "caseIds": [
+            "651r-FORTSETZUNG-ERSTATTUNG-QUOTE",
+            "651r-GESAMTFORDERUNGEN-OFFEN"
+          ],
+          "premises": [
+            "Die bestätigte Gesamtsumme der zu erbringenden Leistungen stammt aus derselben Insolvenz und überschreitet wirksam vereinbarte Millionengrenze. Einzelbetrag wird exakt mit Höchstgrenze geteilt durch Gesamtbetrag multipliziert."
+          ]
+        },
+        {
+          "id": "bgb.651r.4.1.organiser-provides-direct-claim-against-underwriter",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat der Reiseveranstalter dem Reisenden einen unmittelbaren Anspruch gegen den Absicherer zu verschaffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.ProtectionNeed.necessitatesDirectClaim",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.DirectClaim.established"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.insurance_certificate_proves_but_does_not_create_a_direct_right"
+          ],
+          "caseIds": [
+            "651r-SCHEIN-EINWENDUNG-UEBERGANG",
+            "651r-SCHEIN-OHNE-ZUORDNUNG"
+          ],
+          "premises": [
+            "Bestehen und Risikoumfang des unmittelbaren Anspruchs sind unabhängig von seiner Bestätigung durch einen Sicherungsschein erfasst."
+          ]
+        },
+        {
+          "id": "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch eine von diesem oder auf dessen Veranlassung gemäß Artikel 252 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche ausgestellte Bestätigung (Sicherungsschein) nachzuweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.Certificate.provesDirectClaim",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.CertificateTerm.covers",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.CertificateAttachment.allowed",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.DeliveryRole.permitted",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.Certificate.linkedSending"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.insurance_certificate_proves_but_does_not_create_a_direct_right"
+          ],
+          "caseIds": [
+            "651r-SCHEIN-EINWENDUNG-UEBERGANG",
+            "651r-SCHEIN-OHNE-ZUORDNUNG"
+          ],
+          "premises": [
+            "Konkreter Sicherungsschein wird für den Anspruch vom befugten Absicherer oder auf seine Veranlassung erstellt und gemäß Art. 252 EGBGB richtig übermittelt. Bei § 651c wird das gesonderte Unterrichtungsgeschehen als zeitliche Prämisse gebunden."
+          ]
+        },
+        {
+          "id": "bgb.651r.4.2.contractual-objections-unavailable-against-traveller",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "genannte Absicherer kann sich gegenüber dem Reisenden weder auf Einwendungen aus dem Absicherungsvertrag berufen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.NamedUnderwriter.identified",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.DefenceKind.barred",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.CapAssessment.coversObjection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.before_after_and_unproved_equal_time_end_keep_different_defence_results_and_assignment_is_partial",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_statutory_cap_and_pure_contract_objections_follow_distinct_branches"
+          ],
+          "caseIds": [
+            "651r-SCHEIN-EINWENDUNG-UEBERGANG",
+            "651r-SCHEIN-OHNE-ZUORDNUNG",
+            "651r-BERECHTIGTER-EINZELINSOLVENZDECKEL"
+          ],
+          "premises": [
+            "Benennung und Einwendung aus dem konkreten Absicherungsvertrag sind zugeordnet. Die aus demselben Vertrag stammende, in diesem Fall gesetzlich zulässige Einstandsbeschränkung nach Abs. 3 Satz 3 ist gesondert eingeordnet und bleibt gegenüber dem Reisenden maßgeblich."
+          ]
+        },
+        {
+          "id": "bgb.651r.4.2.no-reliance-on-ending-after-travel-contract-conclusion",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "noch auf dessen Beendigung, wenn die Beendigung nach Abschluss des Pauschalreisevertrags erfolgt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.DefenceKind.barred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.before_after_and_unproved_equal_time_end_keep_different_defence_results_and_assignment_is_partial"
+          ],
+          "caseIds": [
+            "651r-BEENDIGUNG-NACH-BUCHUNG",
+            "651r-BEENDIGUNG-VOR-BUCHUNG"
+          ],
+          "premises": [
+            "Beendigung desselben Absicherungsvertrags nach dem tatsächlichen Vertragsschluss. Bei nicht aufgelöster gleicher Zeitmarke bleibt die Reihenfolge offen."
+          ]
+        },
+        {
+          "id": "bgb.651r.4.3.assignment-to-underwriter-to-extent-of-satisfaction",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In den Fällen des Satzes 2 geht der Anspruch des Reisenden gegen den Reiseveranstalter auf den Absicherer über, soweit dieser den Reisenden befriedigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.Satisfaction.transfer",
+            "GermanLegalLean.BGB.PackageTravelSecurityEnforcement.Satisfaction.amountAssigned"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelInsolvencyCases.before_after_and_unproved_equal_time_end_keep_different_defence_results_and_assignment_is_partial"
+          ],
+          "caseIds": [
+            "651r-SCHEIN-EINWENDUNG-UEBERGANG",
+            "651r-BEENDIGUNG-NACH-BUCHUNG"
+          ],
+          "premises": [
+            "In einer Schutzkonstellation nach Satz 2 ist ein bestehender, konkret bezeichneter Anspruch gegen den Veranstalter durch den Absicherer nachweislich im ausgewiesenen Umfang befriedigt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "651a",
+          "xmlDocumentId": "BJNR001950896BJNE066807123",
+          "sha256": "f80ab40c8c5f7f55e3d5504d969447e5f5e21a3dc70c51cf3ec3ad5eed61e8df",
+          "pinpoint": "Pauschalreisevertrag und konkreter Vertragsinhalt",
+          "usedBy": [
+            "bgb.651r.1.1.organiser-must-guarantee-refund-of-paid-travel-price",
+            "bgb.651r.1.1.1.travel-services-fall-through-in-insolvency",
+            "bgb.651r.1.1.2.traveller-pays-unpaid-providers-for-rendered-services",
+            "bgb.651r.1.2.agreed-return-and-accommodation-until-return",
+            "bgb.651r.1.3.opened-insolvency-or-dismissal-for-insufficient-assets",
+            "bgb.651r.2.1.authorised-fund-from-november-2021",
+            "bgb.651r.2.2.alternatives-for-turnover-under-ten-million-euros",
+            "bgb.651r.2.2.1.insurance-by-authorised-insurer",
+            "bgb.651r.2.2.2.payment-promise-by-authorised-bank",
+            "bgb.651r.2.3.independent-of-residence-departure-and-contract-location",
+            "bgb.651r.3.1.underwriter-may-offer-continuation",
+            "bgb.651r.3.2.underwriter-refunds-promptly-on-demand",
+            "bgb.651r.3.3.private-cover-cap-per-insolvency-under-three-million-turnover",
+            "bgb.651r.3.4.proportional-reduction-if-agreed-cap-exceeded",
+            "bgb.651r.4.1.organiser-provides-direct-claim-against-underwriter",
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252",
+            "bgb.651r.4.2.contractual-objections-unavailable-against-traveller",
+            "bgb.651r.4.2.no-reliance-on-ending-after-travel-contract-conclusion",
+            "bgb.651r.4.3.assignment-to-underwriter-to-extent-of-satisfaction"
+          ]
+        },
+        {
+          "paragraph": "651c",
+          "xmlDocumentId": "BJNR001950896BJNE067003123",
+          "sha256": "988a157314fc1e298a99e70dc5992e8ba7b43f469f7281083e2e6c124dd06016",
+          "pinpoint": "Verbundene Onlinebuchung mit eigener Mitteilung vor Nachweis des Sicherungsscheins",
+          "usedBy": [
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252"
+          ]
+        },
+        {
+          "paragraph": "651s",
+          "xmlDocumentId": "BJNR001950896BJNE279500123",
+          "sha256": "d21b0e82ff61b32c87cede5ef39a2aeb8ad189af9c26bbd62fd8872004e5d753",
+          "pinpoint": "Alternativer Anerkennungszweig für EWR-Niederlassung",
+          "usedBy": [
+            "bgb.651r.2.1.authorised-fund-from-november-2021",
+            "bgb.651r.2.2.alternatives-for-turnover-under-ten-million-euros",
+            "bgb.651r.2.2.1.insurance-by-authorised-insurer",
+            "bgb.651r.2.2.2.payment-promise-by-authorised-bank",
+            "bgb.651r.2.3.independent-of-residence-departure-and-contract-location"
+          ]
+        },
+        {
+          "paragraph": "651t",
+          "xmlDocumentId": "BJNR001950896BJNE279601360",
+          "sha256": "511ae79699b047488180bbcd71f63e87d7765f998df86068ceec48f7eb220a17",
+          "pinpoint": "Gesonderte Verbote vor der Zahlung bzw. bei Vereinbarung der Rückbeförderung",
+          "usedBy": [
+            "bgb.651r.2.1.authorised-fund-from-november-2021",
+            "bgb.651r.2.2.alternatives-for-turnover-under-ten-million-euros",
+            "bgb.651r.2.2.1.insurance-by-authorised-insurer",
+            "bgb.651r.2.2.2.payment-promise-by-authorised-bank",
+            "bgb.651r.2.3.independent-of-residence-departure-and-contract-location",
+            "bgb.651r.4.1.organiser-provides-direct-claim-against-underwriter",
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252"
+          ]
+        },
+        {
+          "paragraph": "651w",
+          "xmlDocumentId": "BJNR001950896BJNE279901129",
+          "sha256": "c411f328d50e1fd5e89cc49acf6bfc92c54e9b1767f4424a0856cf50435b1ffa",
+          "pinpoint": "Abs. 3, entsprechende Anwendung der Absätze 2 bis 4 im eigenständigen Tatbestand für verbundene Leistungen",
+          "usedBy": [
+            "bgb.651r.2.1.authorised-fund-from-november-2021",
+            "bgb.651r.2.2.alternatives-for-turnover-under-ten-million-euros",
+            "bgb.651r.2.2.1.insurance-by-authorised-insurer",
+            "bgb.651r.2.2.2.payment-promise-by-authorised-bank",
+            "bgb.651r.2.3.independent-of-residence-departure-and-contract-location",
+            "bgb.651r.3.1.underwriter-may-offer-continuation",
+            "bgb.651r.3.2.underwriter-refunds-promptly-on-demand",
+            "bgb.651r.3.3.private-cover-cap-per-insolvency-under-three-million-turnover",
+            "bgb.651r.3.4.proportional-reduction-if-agreed-cap-exceeded",
+            "bgb.651r.4.1.organiser-provides-direct-claim-against-underwriter",
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252",
+            "bgb.651r.4.2.contractual-objections-unavailable-against-traveller",
+            "bgb.651r.4.2.no-reliance-on-ending-after-travel-contract-conclusion",
+            "bgb.651r.4.3.assignment-to-underwriter-to-extent-of-satisfaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rsg-gii-xml-20260506-175722",
+      "statute": "RSG",
+      "path": "sources/originals/rsg-gii-xml-20260506-175722/xml.zip",
+      "url": "https://www.gesetze-im-internet.de/rsg/xml.zip",
+      "retrievedAt": "2026-12-10T07:06:37Z",
+      "retrievalEvidence": "Direkter HTTPS-Abruf mit HTTP 200 und unverändert gespeichert. XML aus dem archivierten ZIP tatsächlich gelesen.",
+      "sha256": "e9ea404e2e4bad49351f22635f01e3df077e5931f0947f4d9982f14eae02260b",
+      "xmlSha256": "708432780daaeeb3db939f05b76ca6041a1014e3a67a6f0a79783647ccb68c9c",
+      "xmlMember": "BJNR211410021.xml",
+      "documentId": "BJNR211410021",
+      "providerBuildDate": "20260506175723",
+      "providerStand": [
+        "Geändert durch Art. 49 G v. 2.12.2024 I Nr. 387",
+        "§ 22 ist gem. Bek. v. 22.7.2021 I 3141 am 10.7.2021 in Kraft getreten"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Umsatzbegriff des § 1 Nr. 2 Buchst. a und Erlaubnis nach § 12 im aktuellen § 651r. Möglichkeit historischer Verschiebung nach § 23 Abs. 4 ist berücksichtigt. Sonstiger Einzelanwendungszeitraum noch nicht ermittelt.",
+      "promulgationEvidence": "GII-Kopf nennt Gesetz vom 25. Juni 2021 in BGBl. I 2021, 2114 und Art. 49 G vom 2. Dezember 2024 in BGBl. I Nr. 387. Der Original-BGBl-Beleg ist für dieses Paket noch nicht abgerufen.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR211410021BJNE000100000",
+          "sha256": "848c423bdbc6ba605a0ca8f4266ff7625ef6345d87aa0b28a232b3cb47829cd7",
+          "pinpoint": "Nr. 2 Buchst. a, Nettoumsatz aus einschlägigen Pauschalreisen",
+          "usedBy": [
+            "bgb.651r.2.2.alternatives-for-turnover-under-ten-million-euros",
+            "bgb.651r.2.2.1.insurance-by-authorised-insurer",
+            "bgb.651r.2.2.2.payment-promise-by-authorised-bank",
+            "bgb.651r.3.3.private-cover-cap-per-insolvency-under-three-million-turnover"
+          ]
+        },
+        {
+          "paragraph": "12",
+          "xmlDocumentId": "BJNR211410021BJNE001200000",
+          "sha256": "4fa2c39344b055bfa87df799b97400e6ab65936f16c51f9ae0064f362ddf70e6",
+          "pinpoint": "Abs. 1, Geschäftserlaubnis des Reisesicherungsfonds",
+          "usedBy": [
+            "bgb.651r.2.1.authorised-fund-from-november-2021"
+          ]
+        },
+        {
+          "paragraph": "23",
+          "xmlDocumentId": "BJNR211410021BJNE002300000",
+          "sha256": "758bdb7a6389cbb9778fad7709aa925247d3976a2083571863849134f7fc756f",
+          "pinpoint": "Abs. 4, höchstens dreimonatige Verordnungsermächtigung für die Umstellung zum 1. November 2021",
+          "usedBy": [
+            "bgb.651r.2.1.authorised-fund-from-november-2021"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Übergang zum aktuellen BGB- und EGBGB-Sicherungssystem und aktuelle Musteranforderungen für den Sicherungsschein bei Pauschalreisen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 56",
+          "citation": "Art. 229 § 56 Abs. 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE246700360",
+          "sha256": "49d7d45d751145d685d6dc2057dee52068647fad43e42c8262002ae27b274f04",
+          "excerpt": "die vor dem 1. November 2021 abgeschlossen wurden",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.651r.2.1.authorised-fund-from-november-2021"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 250",
+          "provision": "§ 6",
+          "citation": "Art. 250 § 6 Abs. 2 Nr. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE243001360",
+          "sha256": "6c2eea0042fe63ab6e71f84161e50e3dac6a979458ee5734e643d0192d75e768",
+          "excerpt": "den Namen des Absicherers sowie dessen Kontaktdaten",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.651r.4.2.contractual-objections-unavailable-against-traveller",
+            "bgb.651r.4.2.no-reliance-on-ending-after-travel-contract-conclusion",
+            "bgb.651r.4.3.assignment-to-underwriter-to-extent-of-satisfaction"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 252",
+          "provision": "Art 252",
+          "citation": "Art. 252 Abs. 1, 2 und 4 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNG055101360",
+          "sha256": "efd8e52228afd7b9a8ff9013b0a2d3bb1b5cbf3428ed9156b832f090ff18acf9",
+          "excerpt": "gemäß dem in Anlage 18 enthaltenen Muster",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "-",
+          "provision": "Anlage 18",
+          "citation": "Anlage 18 zu Art. 252 Abs. 1 Satz 1 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE244701360",
+          "sha256": "6a731f636b107aa5cbf47c3e84830b247335ec564a58f9a35007c29703cbfd12",
+          "excerpt": "Falls der Sicherungsschein befristet ist",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-10822",
+      "path": "sources/originals/bt-drs-18-10822/1810822.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/108/1810822.pdf",
+      "sha256": "ea8382d63cf155dd9dca171aa52c97720eaec33112c8634f322f678941f90187",
+      "retrievedAt": "2026-12-10T06:06:08Z",
+      "issuedAt": "2017-01-11",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/10822, Regierungsentwurf zur Änderung reiserechtlicher Vorschriften",
+      "locations": [
+        {
+          "pages": "Druck-S. 87–90",
+          "context": "Herleitung der gesonderten Sicherung für entstandene Zahlung, Fortsetzung und Nachweis. Ältere Betragsgrenzen aus dem Regierungsentwurf werden durch den aktuellen BGB-Wortlaut ersetzt.",
+          "usedBy": [
+            "bgb.651r.1.1.organiser-must-guarantee-refund-of-paid-travel-price",
+            "bgb.651r.1.1.1.travel-services-fall-through-in-insolvency",
+            "bgb.651r.1.1.2.traveller-pays-unpaid-providers-for-rendered-services",
+            "bgb.651r.1.2.agreed-return-and-accommodation-until-return",
+            "bgb.651r.1.3.opened-insolvency-or-dismissal-for-insufficient-assets",
+            "bgb.651r.3.1.underwriter-may-offer-continuation",
+            "bgb.651r.3.2.underwriter-refunds-promptly-on-demand",
+            "bgb.651r.4.1.organiser-provides-direct-claim-against-underwriter",
+            "bgb.651r.4.1.evidence-by-underwriter-certificate-under-article-252",
+            "bgb.651r.4.2.contractual-objections-unavailable-against-traveller",
+            "bgb.651r.4.2.no-reliance-on-ending-after-travel-contract-conclusion",
+            "bgb.651r.4.3.assignment-to-underwriter-to-extent-of-satisfaction"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-19-28172",
+      "path": "sources/originals/bt-drs-19-28172/1928172.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/281/1928172.pdf",
+      "sha256": "91142effa1c5dc2b32f127d3bf6d529a5b829ffee56058c077e05632b77a26cb",
+      "retrievedAt": "2026-12-10T07:31:02Z",
+      "issuedAt": "2021-03-31",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/28172, Regierungsentwurf zur Reisefondsreform",
+      "locations": [
+        {
+          "pages": "Druck-S. 42",
+          "context": "Die Rückbeförderung und Beherbergung werden bei vertraglicher Beförderung auch ohne Vorauszahlungen gesichert. Die endgültigen Betragsgrenzen ergeben sich aus dem später beschlossenen Gesetzestext.",
+          "usedBy": [
+            "bgb.651r.1.1.organiser-must-guarantee-refund-of-paid-travel-price",
+            "bgb.651r.1.2.agreed-return-and-accommodation-until-return"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity"
+  ]
+}

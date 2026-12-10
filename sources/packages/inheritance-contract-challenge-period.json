@@ -1,0 +1,334 @@
+{
+  "schemaVersion": 1,
+  "id": "inheritance-contract-challenge-period",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InheritanceContractChallengePeriod",
+  "sections": [
+    {
+      "paragraph": "2283",
+      "xmlDocumentId": "BJNR001950896BJNE222802377",
+      "sha256": "2abb6155e4e8fb7cf8dcafc3bd6d24d774a8d8868bedf3c4c25d853423d418f6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+          "excerpt": "Die Anfechtung durch den Erblasser kann nur binnen Jahresfrist erfolgen.",
+          "status": "modeled",
+          "premises": [
+            "Auslösendes Ereignis, Kalenderjahr, maßgeblicher Ort, Feiertage, rechtliche Verlängerungen und der konkrete Zugangs- oder Wirksamkeitszeitpunkt sind festgestellt. Die allgemeine Prüfung des Anfechtungsversuchs stützt sich auf das Modul zu §§ 2281 und 2282."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.start",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.lastDay",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.calendarBoundary",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.beforeEarliestEnd",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.withinApplicableTime",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.calendarTimely",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.timeWhenEffective",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.timelyAttempt",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.an_actual_calendar_year_ends_on_the_applicable_date_and_requires_timely_access",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.late_final_approval_needs_the_suspension_in_the_exact_pending_court_proceeding",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.an_affirmatively_linked_contradictory_file_also_blocks_the_early_approval_path",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.ordinary_timeliness_does_not_cure_a_positively_linked_disputed_approval_file",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.an_independently_confirmed_grant_within_the_calendar_year_needs_no_suspension_file",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.calendar_year_distinguishes_computed_end_and_three_trigger_routes",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.late_working_day_and_missing_leap_day_follow_calendar",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.safe_early_access_stands_even_while_the_exact_last_working_day_is_open"
+          ],
+          "caseIds": [
+            "ICAP-KNOWLEDGE-WITHIN-YEAR",
+            "ICAP-KNOWLEDGE-YEAR-EXPIRED",
+            "ICAP-EARLY-ACCESS-WITH-PLACE-OPEN",
+            "ICAP-LEAP-DAY",
+            "ICAP-COURT-APPROVAL-SUSPENDS-EXPIRY",
+            "ICAP-COURT-APPROVAL-SUSPENSION-OPEN",
+            "ICAP-COURT-APPROVAL-PROCEEDING-LINK-OPEN",
+            "ICAP-EARLY-APPROVAL-LINKED-TO-LATER-PROCEEDING",
+            "ICAP-EARLY-APPROVAL-WITHOUT-EXPIRY-SUSPENSION-RECORD"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2283.2.1.coercion-ceasing-starts-period-for-threat",
+          "excerpt": "Die Frist beginnt im Falle der Anfechtbarkeit wegen Drohung mit dem Zeitpunkt, in welchem die Zwangslage aufhört",
+          "status": "modeled",
+          "premises": [
+            "Der beurteilte Grund ist die konkret bezeichnete Drohung. Das tatsächliche Ende der für genau diese Verfügung maßgeblichen Zwangslage ist zeitlich zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.triggerMode",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Trigger.beforeAssessment",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.start",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.a_threat_uses_the_end_of_coercion_and_other_grounds_use_the_relevant_knowledge",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.calendar_year_distinguishes_computed_end_and_three_trigger_routes"
+          ],
+          "caseIds": [
+            "ICAP-THREAT-ENDED",
+            "ICAP-THREAT-KNOWLEDGE-MARKER"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2283.2.1.knowledge-of-ground-starts-period-in-other-cases",
+          "excerpt": "in den übrigen Fällen mit dem Zeitpunkt, in welchem der Erblasser von dem Anfechtungsgrund Kenntnis erlangt.",
+          "status": "modeled",
+          "premises": [
+            "Der gesetzliche Grund nach § 2078 oder § 2079 ist bestimmt. Die erste maßgebliche Kenntnis über genau diesen Grund ist einem rechtlich passenden Wissenssubjekt und dem richtigen Anfechtungsvorgang zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.triggerMode",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Trigger.beforeAssessment",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.start",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.a_threat_uses_the_end_of_coercion_and_other_grounds_use_the_relevant_knowledge",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.calendar_year_distinguishes_computed_end_and_three_trigger_routes"
+          ],
+          "caseIds": [
+            "ICAP-KNOWLEDGE-WITHIN-YEAR",
+            "ICAP-KNOWLEDGE-YEAR-EXPIRED",
+            "ICAP-NO-KNOWLEDGE-DATE"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210",
+          "excerpt": "Auf den Lauf der Frist finden die für die Verjährung geltenden Vorschriften der §§ 206, 210 entsprechende Anwendung.",
+          "status": "modeled",
+          "premises": [
+            "Höhere Gewalt wird im gesetzlich passenden Halbjahresfenster als Hemmung des Laufs geprüft. § 210 wirkt als eigene kalenderrechtlich bestimmte Untergrenze. Der Grenzfall der rechtskräftigen nachträglichen Genehmigung beim Nachlassgericht wird mit der dazugehörigen §-1858-Verfahrensakte geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.ForceEpisode.ongoingSuspension",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Protection.minimum",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.minimumLastDay",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.lastDay",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.approvalFileLink",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.approvalFileConsistent",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.courtExpirySuspension",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.timeWhenEffective",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.higher_force_days_and_minimum_period_are_evaluated_separately",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.late_final_approval_needs_the_suspension_in_the_exact_pending_court_proceeding",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.an_affirmatively_linked_contradictory_file_also_blocks_the_early_approval_path",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.ordinary_timeliness_does_not_cure_a_positively_linked_disputed_approval_file",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.an_independently_confirmed_grant_within_the_calendar_year_needs_no_suspension_file",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.higher_force_and_recovered_capacity_are_independent_extensions_with_own_conditions",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.an_application_started_during_the_original_period_can_carry_a_later_judicial_grant",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.a_grant_issued_before_the_linked_proceeding_is_disputed",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.final_grant_and_explicit_present_pendency_of_the_same_proceeding_are_disputed",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.one_event_id_cannot_bind_application_and_formal_finality",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.a_contradictory_halftime_beginning_cannot_support_extra_days_in_month_two"
+          ],
+          "caseIds": [
+            "ICAP-FORCE-SUSPENSION",
+            "ICAP-OVERLAPPING-FORCE",
+            "ICAP-IMPOSSIBLY-EARLY-LAST-HALF-YEAR",
+            "ICAP-PROTECTIVE-MINIMUM",
+            "ICAP-INCOMPLETE-SUSPENSION-HISTORY",
+            "ICAP-COURT-APPROVAL-SUSPENDS-EXPIRY",
+            "ICAP-COURT-APPROVAL-SUSPENSION-OPEN",
+            "ICAP-COURT-APPROVAL-PENDING-AND-FINAL",
+            "ICAP-EARLY-APPROVAL-LINKED-TO-LATER-PROCEEDING"
+          ]
+        },
+        {
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2283.3.1.testator-can-challenge-after-capacity-returns-as-if-unrepresented",
+          "excerpt": "Hat im Falle des § 2282 Abs. 2 der gesetzliche Vertreter den Erbvertrag nicht rechtzeitig angefochten, so kann nach dem Wegfall der Geschäftsunfähigkeit der Erblasser selbst den Erbvertrag in gleicher Weise anfechten, wie wenn er ohne gesetzlichen Vertreter gewesen wäre.",
+          "status": "modeled",
+          "premises": [
+            "Die im früheren Zeitraum zuständige gesetzliche Vertretung und ausgebliebene rechtzeitige Anfechtung sind festgestellt. Der Erblasser erlangt die Geschäftsfähigkeit wieder. Für den konkreten Grund werden Auslöser und Schutzfrist in der Lage ohne gesetzlichen Vertreter geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Recovery.authorizesPersonalEvaluation",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.recoveryBound",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.minimumLastDay",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.lastDay",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.timelyAttempt",
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Window.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractChallengePeriod.Examples.restoration_rechecks_the_no_representative_period_without_restarting_a_year",
+            "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod.higher_force_and_recovered_capacity_are_independent_extensions_with_own_conditions"
+          ],
+          "caseIds": [
+            "ICAP-RESTORED-TIMELY",
+            "ICAP-RESTORED-OUTSIDE-MINIMUM",
+            "ICAP-RESTORED-GUARDIAN-ACTION-OPEN"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Der Zeitpunkt der ersten maßgeblichen Kenntnis, das Ende der besonderen Zwangslage und die Zuordnung des rechtlich erheblichen Wissens bei betreuten Personen werden für genau diesen Grund belegt vorgegeben. Ein laufender Zeitraum kann im Modell anhand belegter Tagesgrenzen geprüft werden. Ein allein unerreichter oder unbekannter Auslöser bestimmt noch kein Kalenderdatum.",
+    "Die Ermittlung des konkreten letzten Kalendertags setzt eingeordnete Tagesgrenzen, vollständige Hemmungsbefunde und die nötigen Orts- und Feiertagsangaben voraus. Zugang vor dem Ende des ungekürzten Kalenderjahres steht mit eigenem Beleg unabhängig davon fest. Der Anfang des letzten Halbjahrs kann frühestens sechs Monate vor Ablauf des ungekürzten Kalenderjahres liegen. Bei eigener Schutzuntergrenze mit Hindernissen höherer Gewalt ist die Wechselwirkung mit dem maßgeblichen Sechsmonatsfenster eigens zu prüfen. Der Standardhorizont sind 900 Kalendertage und 7 Tage für die Werktagsverschiebung.",
+    "Die in Absatz 3 vorausgesetzte ausgebliebene rechtzeitige Erklärung des zuständigen Betreuers und die Zuordnung des hypothetischen Wissens werden als getrennte Fallbefunde geprüft. Die Schutzgrenze wird aus der gesetzlich gedachten Lage ohne Vertretung und dem konkreten Wiedererlangungsereignis berechnet.",
+    "Bei nachträglicher gerichtlicher Genehmigung wird die Zuordnung von konkreter Erklärung, Verfahrenskennung und Beschluss ausdrücklich belegt. Verfahrenseinleitung, Erlass, Erklärung, Rechtskraft und Anhängigkeit werden auf zeitliche Widersprüche sowie kollidierende Erfassungskennungen geprüft. Eine positiv verbundene streitige Verfahrensakte ist auch bei einer für sich früh datierten Rechtskraft zu berücksichtigen. Für eine für sich rechtzeitig belegte Genehmigung müssen die gesonderten Tatsachen der Ablaufhemmung nicht vorliegen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Gesetzliche Fristen",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.1.coercion-ceasing-starts-period-for-threat",
+            "bgb.2283.2.1.knowledge-of-ground-starts-period-in-other-cases",
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1 zum Ereignistag",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.1.coercion-ceasing-starts-period-for-threat",
+            "bgb.2283.2.1.knowledge-of-ground-starts-period-in-other-cases",
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 und 3 zu Jahresfrist und fehlendem Kalendertag",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.1.coercion-ceasing-starts-period-for-threat",
+            "bgb.2283.2.1.knowledge-of-ground-starts-period-in-other-cases",
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Werktagsverschiebung für Erklärungen",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.1.coercion-ceasing-starts-period-for-threat",
+            "bgb.2283.2.1.knowledge-of-ground-starts-period-in-other-cases",
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "206",
+          "xmlDocumentId": "BJNR001950896BJNE019802377",
+          "sha256": "918a2ed307ebc7903e84a44677f5918b7d2e30ec781fea6c4ecbb959dbb67f54",
+          "pinpoint": "Höhere Gewalt im letzten Halbjahr",
+          "usedBy": [
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "209",
+          "xmlDocumentId": "BJNR001950896BJNE020108377",
+          "sha256": "62022f0fc1039b0a61a5f16707b36b2c434c9571cf01ec6e5777ef0d493d6fd4",
+          "pinpoint": "Ausschluss der Hemmungszeit aus der Zählung",
+          "usedBy": [
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "210",
+          "xmlDocumentId": "BJNR001950896BJNE020202377",
+          "sha256": "a6dbecfa3485c7b346ebdc20e80e11bf1f8d52e0bb84d6a62868fdd9c26eab0b",
+          "pinpoint": "Abs. 1–2 zu Vertretungsmangel, Ablaufuntergrenze und Prozessfähigkeit",
+          "usedBy": [
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210",
+            "bgb.2283.3.1.testator-can-challenge-after-capacity-returns-as-if-unrepresented"
+          ]
+        },
+        {
+          "paragraph": "1851",
+          "xmlDocumentId": "BJNR001950896BJNE181905360",
+          "sha256": "96c381344e7e9449a4ee1e7afaf7a5e1ce37c38b1b0f43cc9e5fc8d96738679e",
+          "pinpoint": "Nr. 4 zum Genehmigungserfordernis",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "1858",
+          "xmlDocumentId": "BJNR001950896BJNE182802360",
+          "sha256": "8c35ef1a3269e105eeffe59ab6cf00aac0a2da6f77dd81050bf2adbafeed96e8",
+          "pinpoint": "Abs. 3 S. 1–5 zu gerichtlicher Genehmigung, Rechtskraft und Ablaufhemmung",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.2.corresponding-operation-of-sections-206-and-210"
+          ]
+        },
+        {
+          "paragraph": "2281",
+          "xmlDocumentId": "BJNR001950896BJNE222602377",
+          "sha256": "14312a8f9dc9dc3a7baa819698962dc5d14f690dc3d887c6bbc7e8f0d4e55eb8",
+          "pinpoint": "Anfechtungsgrund und Empfänger",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.2.1.coercion-ceasing-starts-period-for-threat",
+            "bgb.2283.2.1.knowledge-of-ground-starts-period-in-other-cases"
+          ]
+        },
+        {
+          "paragraph": "2282",
+          "xmlDocumentId": "BJNR001950896BJNE222705360",
+          "sha256": "b9d00fdb9867e2fdd24b5a65113d61d28945c18a099315020873f0ebb269c381",
+          "pinpoint": "Abs. 2 zur maßgeblichen Betreueranfechtung",
+          "usedBy": [
+            "bgb.2283.1.1.testator-challenge-within-one-calendar-year",
+            "bgb.2283.3.1.testator-can-challenge-after-capacity-returns-as-if-unrepresented"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentInheritanceChallengePeriod"
+  ]
+}

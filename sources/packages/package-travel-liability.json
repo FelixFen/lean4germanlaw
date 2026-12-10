@@ -1,0 +1,469 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "package-travel-liability",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PackageTravelLiabilityCases",
+  "limits": [
+    "Die Dreifachgrenze ist der vereinbarte gesetzliche Höchstbetrag für einen konkret bezeichneten Schaden nach § 651n. Allgemeine Klauselkontrolle ist eine vorgelagerte Rechtsfeststellung.",
+    "Konkrete Anwendbarkeit, Betrag und Inhalt eines internationalen oder unionsrechtlichen Anspruchs werden als typisierte externe Fallbefunde zugeordnet. Der Abruf der fünf EU-Verordnungen und der Richtlinie über EUR-Lex ergab am 10. Dezember 2026 für die angeforderten Originale HTTP 403. Es werden keine ungelesenen EU-Tatbestände als geprüft ausgewiesen.",
+    "Je Vergleich wird die Auswirkung des eigens für genau den Zielanspruch ohne Überschneidung zugeordneten Teils einer bereits empfangenen Zahlung ausgewertet. Ein unzugeordneter Teil bleibt offen. Aggregation mehrerer Vergleichsfälle und der Regress zwischen Schuldnern bleiben gesondert.",
+    "Der Anrechnungstatbestand rechtfertigt keine Nachforderung in negativer Höhe. Ein voller Verbrauch des geprüften Anspruchs und ein noch nicht bezifferter Rest werden getrennt dargestellt."
+  ],
+  "sections": [
+    {
+      "paragraph": "651p",
+      "xmlDocumentId": "BJNR001950896BJNE279201125",
+      "sha256": "79bdb47a61a31681f00af2b51204a1e7504bae3cc718822eb12263a961c81729",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Reiseveranstalter kann durch Vereinbarung mit dem Reisenden seine Haftung für solche Schäden auf den dreifachen Reisepreis beschränken",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.DamageDemand.owed",
+            "GermanLegalLean.BGB.PackageTravelLiability.CapAgreement.canLimit",
+            "GermanLegalLean.BGB.PackageTravelLiability.CapAgreement.withPrice",
+            "GermanLegalLean.BGB.PackageTravelLiability.CapAgreement.amountLimit",
+            "GermanLegalLean.BGB.PackageTravelLiability.CapAgreement.cappedAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.triple_cap_requires_agreement_non_bodily_and_non_culpably_caused_damage",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_threefold_cap_requires_both_eligibility_conditions_and_actual_agreement"
+          ],
+          "caseIds": [
+            "651p-HAFTUNGSBEGRENZUNG",
+            "651p-VERTRAGSABREDE-OFFEN"
+          ],
+          "premises": [
+            "Die wirksame Zweiparteienabrede erfasst gerade diesen Schadensposten. Maßgeblicher Gesamtpreis und ungekürzte Schadenshöhe sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.651p.1.1.1.no-bodily-injury",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "keine Körperschäden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.CapAgreement.canLimit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.triple_cap_requires_agreement_non_bodily_and_non_culpably_caused_damage",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_threefold_cap_requires_both_eligibility_conditions_and_actual_agreement"
+          ],
+          "caseIds": [
+            "651p-HAFTUNGSBEGRENZUNG",
+            "651p-KOERPERSCHADEN"
+          ],
+          "premises": [
+            "Für diesen Schaden ist ausdrücklich festgestellt, dass kein Körperschaden vorliegt."
+          ]
+        },
+        {
+          "id": "bgb.651p.1.1.2.no-culpable-causation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nicht schuldhaft herbeigeführt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.CapAgreement.canLimit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.triple_cap_requires_agreement_non_bodily_and_non_culpably_caused_damage",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_threefold_cap_requires_both_eligibility_conditions_and_actual_agreement"
+          ],
+          "caseIds": [
+            "651p-HAFTUNGSBEGRENZUNG",
+            "651p-VERSCHULDEN"
+          ],
+          "premises": [
+            "Schuldhafte Herbeiführung einschließlich einfacher Fahrlässigkeit ist für diesen Schaden ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.651p.2.1.reliance-on-international-provider-defences",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann sich auch der Reiseveranstalter gegenüber dem Reisenden hierauf berufen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.ProviderDefence.invocable",
+            "GermanLegalLean.BGB.PackageTravelLiability.InternationalBasis.identified",
+            "GermanLegalLean.BGB.PackageTravelLiability.ProviderRestriction.described"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.an_international_restriction_belongs_to_the_same_provider_service_and_causal_scope",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_threefold_cap_requires_both_eligibility_conditions_and_actual_agreement"
+          ],
+          "caseIds": [
+            "651p-HAFTUNGSBEGRENZUNG",
+            "651p-VERSCHULDEN",
+            "651p-VERTRAGSABREDE-OFFEN"
+          ],
+          "premises": [
+            "Einschlägigkeit von Übereinkommen oder darauf beruhender Vorschrift und rechtliche Beschränkung oder Ausschluss dieses Anspruchs durch das Regime des konkreten Leistungserbringers sind gesonderte Eingaben. Ein anderer Leistungserbringer oder anderer Haftungsteil überträgt die Beschränkung nicht."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so muss sich der Reisende den Betrag anrechnen lassen, den er aufgrund desselben Ereignisses als Entschädigung oder als Erstattung infolge einer Minderung nach Maßgabe internationaler Übereinkünfte oder von auf solchen beruhenden gesetzlichen Vorschriften erhalten hat oder nach Maßgabe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.PackageDemand.owed",
+            "GermanLegalLean.BGB.PackageTravelLiability.PackageDemand.amount",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.same",
+            "GermanLegalLean.BGB.PackageTravelLiability.ReceivedPayment.attributed",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.payment_for_the_same_event_is_credited_in_either_direction_using_actual_receipts",
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.listed_instruments_and_a_treaty_are_independent_routes_and_credit_cannot_exceed_the_target",
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.earlier_events_and_each_paid_share_need_separate_assignment_to_the_selected_target",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.two_directions_only_count_actual_payment_under_the_correct_basis_and_time",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.the_same_payment_slice_cannot_be_applied_without_matching_target_allocation",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.an_earlier_payment_cannot_use_a_precontract_event_without_an_established_legal_connection"
+          ],
+          "caseIds": [
+            "651p-FLUG-MINDERUNG-BEIDE-RICHTUNGEN",
+            "651p-BAHN-SCHADEN",
+            "651p-RECHT-ABER-ZAHLUNG-OFFEN",
+            "651p-ZWEI-VERSCHIEDENE-EREIGNISSE",
+            "651p-UEBEREINKOMMEN",
+            "651p-AUSZAHLUNG-VOR-VERTRAGSSCHLUSS",
+            "651p-ZAHLUNGSANTEIL-ANDERER-ZIELANSPRUCH"
+          ],
+          "premises": [
+            "Schadensersatz nach § 651n oder Erstattung nach § 651m, gemeinsames Haftungsereignis und tatsächlicher Empfang sind getrennt geprüft. Bei früherem Ereignis ist dessen Wirkung für den späteren Anspruch festzustellen. Angerechnet wird nur der ohne Doppelberücksichtigung für das Anspruchspaar belegte Teil."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.1.1.air-passengers-regulation-261-2004",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Verordnung (EG) Nr. 261/2004",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.PassengerRegulation.source",
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalBasis.qualifies",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.listed_instruments_and_a_treaty_are_independent_routes_and_credit_cannot_exceed_the_target"
+          ],
+          "caseIds": [
+            "651p-FLUG-MINDERUNG-BEIDE-RICHTUNGEN"
+          ],
+          "premises": [
+            "Konkretes Bestehen oder konkreter Erhalt der Leistung aufgrund gerade dieser Verordnung ist eine externe rechtliche Fallfeststellung. Der Originalabruf des betreffenden EU-Rechtsakts über EUR-Lex war technisch gesperrt."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.1.2.rail-passengers-regulation-2021-782",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Verordnung (EU) 2021/782",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.PassengerRegulation.source",
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalBasis.qualifies",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.listed_instruments_and_a_treaty_are_independent_routes_and_credit_cannot_exceed_the_target"
+          ],
+          "caseIds": [
+            "651p-BAHN-SCHADEN"
+          ],
+          "premises": [
+            "Konkretes Bestehen oder konkreter Erhalt der Leistung aufgrund gerade dieser Verordnung ist eine externe rechtliche Fallfeststellung. Der Originalabruf des betreffenden EU-Rechtsakts über EUR-Lex war technisch gesperrt."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.1.3.sea-carrier-liability-regulation-392-2009",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der Verordnung (EG) Nr. 392/2009",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.PassengerRegulation.source",
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalBasis.qualifies",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.listed_instruments_and_a_treaty_are_independent_routes_and_credit_cannot_exceed_the_target"
+          ],
+          "caseIds": [
+            "651p-SEE-UNFALL"
+          ],
+          "premises": [
+            "Konkretes Bestehen oder konkreter Erhalt der Leistung aufgrund gerade dieser Verordnung ist eine externe rechtliche Fallfeststellung. Der Originalabruf des betreffenden EU-Rechtsakts über EUR-Lex war technisch gesperrt."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.1.4.sea-waterway-passenger-regulation-1177-2010",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "der Verordnung (EU) Nr. 1177/2010",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.PassengerRegulation.source",
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalBasis.qualifies",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.listed_instruments_and_a_treaty_are_independent_routes_and_credit_cannot_exceed_the_target"
+          ],
+          "caseIds": [
+            "651p-SEE-FAHRGASTRECHTE"
+          ],
+          "premises": [
+            "Konkretes Bestehen oder konkreter Erhalt der Leistung aufgrund gerade dieser Verordnung ist eine externe rechtliche Fallfeststellung. Der Originalabruf des betreffenden EU-Rechtsakts über EUR-Lex war technisch gesperrt."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.1.5.bus-passengers-regulation-181-2011",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "der Verordnung (EU) Nr. 181/2011",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.PassengerRegulation.source",
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalBasis.qualifies",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.listed_instruments_and_a_treaty_are_independent_routes_and_credit_cannot_exceed_the_target"
+          ],
+          "caseIds": [
+            "651p-BUS-FAHRGASTRECHTE"
+          ],
+          "premises": [
+            "Konkretes Bestehen oder konkreter Erhalt der Leistung aufgrund gerade dieser Verordnung ist eine externe rechtliche Fallfeststellung. Der Originalabruf des betreffenden EU-Rechtsakts über EUR-Lex war technisch gesperrt."
+          ]
+        },
+        {
+          "id": "bgb.651p.3.2.organiser-receipt-offsets-external-claim",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so muss er sich den erhaltenen Betrag auf dasjenige anrechnen lassen, was ihm aufgrund desselben Ereignisses als Entschädigung oder als Erstattung infolge einer Minderung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalDemand.qualified",
+            "GermanLegalLean.BGB.PackageTravelLiability.ExternalDemand.owed",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.same",
+            "GermanLegalLean.BGB.PackageTravelLiability.ReceivedPayment.attributed",
+            "GermanLegalLean.BGB.PackageTravelLiability.ComparedEvents.creditToExternal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelLiabilityCases.payment_for_the_same_event_is_credited_in_either_direction_using_actual_receipts",
+            "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity.two_directions_only_count_actual_payment_under_the_correct_basis_and_time"
+          ],
+          "caseIds": [
+            "651p-FLUG-MINDERUNG-BEIDE-RICHTUNGEN",
+            "651p-ZWEI-VERSCHIEDENE-EREIGNISSE",
+            "651p-UEBEREINKOMMEN"
+          ],
+          "premises": [
+            "Der Veranstalter hat für den konkreten Paketanspruch geleistet. Ein weiterer Anspruch aufgrund desselben Ereignisses ist aus der bezeichneten anderen Grundlage rechtlich geschuldet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "651a",
+          "xmlDocumentId": "BJNR001950896BJNE066807123",
+          "sha256": "f80ab40c8c5f7f55e3d5504d969447e5f5e21a3dc70c51cf3ec3ad5eed61e8df",
+          "pinpoint": "Wirksamer Pauschalreisevertrag, Parteien und Reisepreis",
+          "usedBy": [
+            "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+            "bgb.651p.1.1.1.no-bodily-injury",
+            "bgb.651p.1.1.2.no-culpable-causation",
+            "bgb.651p.2.1.reliance-on-international-provider-defences",
+            "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+            "bgb.651p.3.1.1.air-passengers-regulation-261-2004",
+            "bgb.651p.3.1.2.rail-passengers-regulation-2021-782",
+            "bgb.651p.3.1.3.sea-carrier-liability-regulation-392-2009",
+            "bgb.651p.3.1.4.sea-waterway-passenger-regulation-1177-2010",
+            "bgb.651p.3.1.5.bus-passengers-regulation-181-2011",
+            "bgb.651p.3.2.organiser-receipt-offsets-external-claim"
+          ]
+        },
+        {
+          "paragraph": "651m",
+          "xmlDocumentId": "BJNR001950896BJNE067805123",
+          "sha256": "a9d1cfda9de411826bf4a26926ed96e8ae1dfba595e442e6364a769f1494fd70",
+          "pinpoint": "Abs. 2, Anspruch auf einen tatsächlich zu viel gezahlten Betrag",
+          "usedBy": [
+            "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+            "bgb.651p.3.1.1.air-passengers-regulation-261-2004",
+            "bgb.651p.3.1.2.rail-passengers-regulation-2021-782",
+            "bgb.651p.3.1.3.sea-carrier-liability-regulation-392-2009",
+            "bgb.651p.3.1.4.sea-waterway-passenger-regulation-1177-2010",
+            "bgb.651p.3.1.5.bus-passengers-regulation-181-2011",
+            "bgb.651p.3.2.organiser-receipt-offsets-external-claim"
+          ]
+        },
+        {
+          "paragraph": "651n",
+          "xmlDocumentId": "BJNR001950896BJNE279000123",
+          "sha256": "0e93a3da1472c18fb4712334b2658ba2884cda7c10237ae8e2d52447f9c6cadb",
+          "pinpoint": "Schadensersatz gegen den Veranstalter mit seinen Anspruchsvoraussetzungen",
+          "usedBy": [
+            "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+            "bgb.651p.1.1.1.no-bodily-injury",
+            "bgb.651p.1.1.2.no-culpable-causation",
+            "bgb.651p.2.1.reliance-on-international-provider-defences",
+            "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+            "bgb.651p.3.2.organiser-receipt-offsets-external-claim"
+          ]
+        },
+        {
+          "paragraph": "651o",
+          "xmlDocumentId": "BJNR001950896BJNE279100123",
+          "sha256": "96a7be6a05a815d9b0a6c523427588b780aeaecc45cd6360e256b00a80d2d731",
+          "pinpoint": "Ausschlüsse bleiben an den eigenen Anspruchsteil gebunden",
+          "usedBy": [
+            "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+            "bgb.651p.1.1.1.no-bodily-injury",
+            "bgb.651p.1.1.2.no-culpable-causation",
+            "bgb.651p.2.1.reliance-on-international-provider-defences",
+            "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+            "bgb.651p.3.2.organiser-receipt-offsets-external-claim"
+          ]
+        },
+        {
+          "paragraph": "651y",
+          "xmlDocumentId": "BJNR001950896BJNE280100123",
+          "sha256": "5e97d06a21c4838630a9155cf93d010c69f008788d1365748dfdd650be6801ae",
+          "pinpoint": "Zulässige Abweichungen und Umgehungsschutz außerhalb der begrenzten Klauselprüfung",
+          "usedBy": [
+            "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+            "bgb.651p.1.1.1.no-bodily-injury",
+            "bgb.651p.1.1.2.no-culpable-causation",
+            "bgb.651p.2.1.reliance-on-international-provider-defences"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Für vor dem 1. Juli 2018 geschlossene Reiseverträge sind die früheren reiserechtlichen Regeln gesondert zu prüfen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 42",
+          "citation": "Art. 229 § 42 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242400123",
+          "sha256": "a3784da3bafa45e9f45ca11b2fe60cccf640fcdc678ab3897ec34ad50a1da063",
+          "excerpt": "Auf einen vor dem 1. Juli 2018 abgeschlossenen Reisevertrag",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+            "bgb.651p.1.1.1.no-bodily-injury",
+            "bgb.651p.1.1.2.no-culpable-causation",
+            "bgb.651p.2.1.reliance-on-international-provider-defences",
+            "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+            "bgb.651p.3.1.1.air-passengers-regulation-261-2004",
+            "bgb.651p.3.1.2.rail-passengers-regulation-2021-782",
+            "bgb.651p.3.1.3.sea-carrier-liability-regulation-392-2009",
+            "bgb.651p.3.1.4.sea-waterway-passenger-regulation-1177-2010",
+            "bgb.651p.3.1.5.bus-passengers-regulation-181-2011",
+            "bgb.651p.3.2.organiser-receipt-offsets-external-claim"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-10822",
+      "path": "sources/originals/bt-drs-18-10822/1810822.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/108/1810822.pdf",
+      "sha256": "ea8382d63cf155dd9dca171aa52c97720eaec33112c8634f322f678941f90187",
+      "retrievedAt": "2026-12-10T06:06:08Z",
+      "issuedAt": "2017-01-11",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/10822, Regierungsentwurf zur Änderung reiserechtlicher Vorschriften",
+      "locations": [
+        {
+          "pages": "Druck-S. 85–86",
+          "context": "Dreifachgrenze, keine Begrenzung bei einfacher Fahrlässigkeit und hinsichtlich des konkreten Leistungserbringers geltende internationale Voraussetzungen.",
+          "usedBy": [
+            "bgb.651p.1.1.contracted-cap-of-three-times-travel-price",
+            "bgb.651p.1.1.1.no-bodily-injury",
+            "bgb.651p.1.1.2.no-culpable-causation",
+            "bgb.651p.2.1.reliance-on-international-provider-defences"
+          ]
+        },
+        {
+          "pages": "Druck-S. 86–87",
+          "context": "Die bereits erhaltene Leistung aus derselben Haftungsursache wird in beide Richtungen angerechnet. Die Entwurfsbegründung liefert die Methode, die aktuelle Liste ergibt sich aus dem gepinnten BGB.",
+          "usedBy": [
+            "bgb.651p.3.1.external-receipt-offsets-claim-against-organiser",
+            "bgb.651p.3.1.1.air-passengers-regulation-261-2004",
+            "bgb.651p.3.1.2.rail-passengers-regulation-2021-782",
+            "bgb.651p.3.1.3.sea-carrier-liability-regulation-392-2009",
+            "bgb.651p.3.1.4.sea-waterway-passenger-regulation-1177-2010",
+            "bgb.651p.3.1.5.bus-passengers-regulation-181-2011",
+            "bgb.651p.3.2.organiser-receipt-offsets-external-claim"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentTravelPaymentAllocationsAndSecurity"
+  ]
+}
