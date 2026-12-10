@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2097 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8657 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2082 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2066 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2114 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8734 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2099 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2083 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5847 Beweisterme und 16525 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17644 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5985 Beweisterme und 16753 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17806 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6158 der 8734 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 689 | 200 |
+| 2 · Recht der Schuldverhältnisse | 889 | 697 | 192 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 351 | 126 |
-| 5 · Erbrecht | 436 | 375 | 61 |
+| 4 · Familienrecht | 477 | 358 | 119 |
+| 5 · Erbrecht | 436 | 377 | 59 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -5414,6 +5414,54 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `GH-BEENDET-ABER-SCHULD-NICHT-INTERN-BEIM-ANDEREN` | Die Gütergemeinschaft ist beendet. Die Schuldenzuordnung im Innenverhältnis trifft den anderen Ehegatten für diese Verbindlichkeit ausdrücklich nicht. | Der verwaltende Ehegatte haftet dem Gläubiger nach § 1437 für die Gesamtgutsverbindlichkeit des anderen persönlich als Gesamtschuldner. | 1 | 0 |
 | `GH-BEENDET-INNENZUORDNUNG-OFFEN` | Die Beendigung ist bekannt. Die Innenzuordnung der Verbindlichkeit ist offen. | — | 0 | 2 |
 
+## Teilungsweg und Übernahme einzelner Gegenstände (§ 1477 BGB)
+
+[Quellenzuordnung](../sources/packages/community-division-method.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityDivisionMethodCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1477 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die §§ 752–754 werden für die in § 1477 bezeichnete Masse nach ihrer konkreten Rechtsfolge ausgewertet. Ein einzelner Gegenstand oder eine eindeutig bezeichnete Gruppe kann Prüfgegenstand sein.
+- Die §§ 741–751 und §§ 755–758 sowie die Einzelvorschriften des Pfandverkaufs und der Zwangsversteigerung bleiben für weitere eigenständige Rechtsfragen gesondert zu erschließen. Die wirksame Durchführung kann als Urkundentatsache der konkreten Handlung vorgegeben werden.
+- Übernahmebefugnis, wirksamer Vollzug und betragsmäßig festgestellter Wertersatz werden getrennt ausgegeben. Zuschlag, wirtschaftlicher Gutachterwert und Wirksamkeitsanforderungen des späteren Übernahmegeschäfts werden nicht automatisch bestimmt.
+- Konkurrenz mehrerer Übernahmeverlangen an derselben Sache wird durch die Eingabe jeweils einer konkreten bewerteten Rechtsfrage sichtbar gehalten. Eine gerichtliche Zuweisung oder automatische Priorität folgt hieraus nicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 752 (Sätze 1 und 2. Teilung in Natur und Los.), § 753 (Absätze 1 und 2. Andere Teilungswege, Wiederholung und konkrete Kosten.), § 754 (Sätze 1 und 2. Einziehung einer zum gemeinschaftlichen Vermögen gehörenden Forderung.), § 1474 (Reichweite der für den konkreten Teilungsweg wirksamen Regelung.), § 1476 (Absatz 1. Vom bestätigten Verbindlichkeitsstand getrennter Überschuss.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TEM-TEILUNG-IN-NATUR-UND-LOS` | Werkzeuge aus einem bestätigten Überschuss können in zwei gleichartige und gleichwertige Teile ohne Wertverlust geteilt werden. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkret bezeichnete Gegenstand wird in den festgestellten, ohne Wertminderung zerlegbaren Anteilen in Natur geteilt. · Gleiche Teile werden im konkret beschriebenen Teilungsverfahren verlost. | 6 | 1 |
+| `TEM-NATURALTEILBARKEIT-OFFEN` | Ob sich die Werkzeuge ohne Wertminderung in gleichartige Teile zerlegen lassen, steht noch nicht fest. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. | 4 | 5 |
+| `TEM-PFANDVERKAUFSWEG` | Der bewegliche Gegenstand kann nicht wertwahrend in Natur geteilt werden. Ein Verkauf an Dritte ist zulässig. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkrete Gegenstand wird nach dem für ihn einschlägigen Pfandverkaufsverfahren verwertet. Der Erlös wird anschließend geteilt. | 6 | 2 |
+| `TEM-GRUNDSTUECK-ZWANGSVERSTEIGERUNG` | Das Grundstück kann nicht in gleichartige, den Anteilen entsprechende Stücke geteilt werden. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Das Grundstück ist zur Teilung im Zwangsversteigerungsverfahren zu verwerten. Der Erlös wird anschließend geteilt. | 6 | 2 |
+| `TEM-VERSTEIGERUNG-NUR-INTERN` | Eine Veräußerung an Dritte ist für den konkreten Gegenstand unstatthaft. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Bei unstatthafter Veräußerung an einen Dritten ist innerhalb der beteiligten Personen zu versteigern. | 6 | 2 |
+| `TEM-EINZIEHBARE-FORDERUNG` | Die aus der Gesamtgutsmasse stammende Forderung ist bereits gemeinschaftlich einziehbar. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Die bereits einziehbare gemeinschaftliche Forderung darf zur Teilung nicht verkauft werden. · Der bezeichnete Beteiligte kann gemeinschaftliche Einziehung der einziehbaren Forderung verlangen. | 6 | 1 |
+| `TEM-NOCH-NICHT-EINZIEHBARE-FORDERUNG` | Die aus der Gesamtgutsmasse stammende Forderung ist bestätigt noch nicht einziehbar. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkrete Gegenstand wird nach dem für ihn einschlägigen Pfandverkaufsverfahren verwertet. Der Erlös wird anschließend geteilt. | 6 | 2 |
+| `TEM-EINZIEHBARKEIT-OFFEN` | Die Forderung steht fest. Die für Einziehung und Verkauf maßgebliche Einziehbarkeit ist noch nicht beurteilt. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. | 4 | 5 |
+| `TEM-ERNEUTER-VERKAUFSVERSUCH-FEHLGESCHLAGEN` | Der erste Verkaufsversuch scheiterte an Tag 515. Hanna beantragte die Wiederholung an Tag 550. Auch dieser Versuch blieb an Tag 590 erfolglos. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkrete Gegenstand wird nach dem für ihn einschlägigen Pfandverkaufsverfahren verwertet. Der Erlös wird anschließend geteilt. · Der bezeichnete Beteiligte kann die Wiederholung des ersten erfolglosen Verkaufsversuchs verlangen. · Mit dem Misslingen des wiederholten Versuchs fallen dessen Kosten dem Beteiligten zur Last, der die Wiederholung verlangt hatte. | 6 | 0 |
+| `TEM-ERNEUTER-VERKAUFSVERSUCH-ERFOLGREICH` | Der auf Hannas Verlangen zunächst zulässige zweite Versuch war erfolgreich. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkrete Gegenstand wird nach dem für ihn einschlägigen Pfandverkaufsverfahren verwertet. Der Erlös wird anschließend geteilt. · Der bezeichnete Beteiligte kann die Wiederholung des ersten erfolglosen Verkaufsversuchs verlangen. | 7 | 0 |
+| `TEM-HEUTE-EINZIEHBAR-FRUEHERE-WIEDERHOLUNGSKOSTEN` | Die Forderung war beim ersten und zweiten rechtmäßigen Verkaufsversuch noch nicht einziehbar. Beide Versuche scheiterten. Am heutigen Stichtag kann die Forderung eingezogen werden. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Die bereits einziehbare gemeinschaftliche Forderung darf zur Teilung nicht verkauft werden. · Der bezeichnete Beteiligte kann gemeinschaftliche Einziehung der einziehbaren Forderung verlangen. · Mit dem Misslingen des wiederholten Versuchs fallen dessen Kosten dem Beteiligten zur Last, der die Wiederholung verlangt hatte. | 6 | 0 |
+| `TEM-SPAETER-GETEILT-FRUEHERE-WIEDERHOLUNGSKOSTEN` | Die Teilung ist inzwischen abgeschlossen. Beide rechtmäßigen Verkaufsversuche gehörten noch zum damaligen ungeteilten Bestand. Die frühere Kostenentstehung bleibt mit Tag 590 feststellbar. | Mit dem Misslingen des wiederholten Versuchs fallen dessen Kosten dem Beteiligten zur Last, der die Wiederholung verlangt hatte. | 9 | 0 |
+| `TEM-ABWEICHENDE-VERTEILUNG-GESETZLICHER-TEILUNGSWEG` | Die wirksame Vereinbarung regelt abweichende Anteile, lässt den gesetzlichen Verwertungs- und Teilungsweg aber bestehen. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkret bezeichnete Gegenstand wird in den festgestellten, ohne Wertminderung zerlegbaren Anteilen in Natur geteilt. · Gleiche Teile werden im konkret beschriebenen Teilungsverfahren verlost. | 6 | 1 |
+| `TEM-TEILUNGSWEG-ABWEICHEND-VEREINBART` | Die wirksame Vereinbarung regelt gerade den konkreten Teilungsweg abweichend. | — | 9 | 1 |
+| `TEM-TEILABREDE-BEI-ANDEREM-GEGENSTAND` | Eine wirksame abweichende Vereinbarung nennt genau eine Werkzeugmaschine. Für die übrigen Werkzeuge gilt nach vollständig geprüfter Vereinbarung das Verfahren des § 1477. | Der bezeichnete Überschuss wird nach den für die Gemeinschaft geltenden Teilungsvorschriften verteilt. · Der konkret bezeichnete Gegenstand wird in den festgestellten, ohne Wertminderung zerlegbaren Anteilen in Natur geteilt. · Gleiche Teile werden im konkret beschriebenen Teilungsverfahren verlost. | 6 | 1 |
+| `TEM-ARBEITSGERAET-PERSOENLICH-UEBERNOMMEN` | Hanna benutzt dieses Arbeitsgerät ausschließlich persönlich. Die Übernahme an Tag 670 und der maßgebliche Wert von 105 Euro sind bestätigt. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. · Für die wirksam ausgeübte Übernahme sind 10500 Cent Wertersatz geschuldet. | 0 | 0 |
+| `TEM-PERSOENLICHE-UEBERNAHME-WERT-OFFEN` | Hannas ausschließlich persönlich benutztes Arbeitsgerät liegt im Überschuss. Sein für den Wertersatz maßgeblicher Wert steht noch nicht fest. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-FORDERUNG-KEINE-SACHE-ZUM-PERSOENLICHEN-GEBRAUCH` | Hanna bezeichnet eine Forderung als ausschließlich für sich bestimmt. | — | 2 | 0 |
+| `TEM-EIGENEN-TISCH-EINGEBRACHT` | Hanna hat den Tisch eingebracht. Sie kommt als Berechtigte für die Übernahme in Betracht. Ein Vollzug ist noch nicht belegt. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-ANDERER-EHEGATTE-HAT-GEGENSTAND-EINGEBRACHT` | Kai möchte den Tisch aufgrund Einbringung übernehmen. Die festgestellte Einbringung erfolgte durch Hanna. | — | 2 | 0 |
+| `TEM-UEBERNAHME-NACH-ERBFOLGE` | Hanna hat den noch vorhandenen Gegenstand während der Gütergemeinschaft im Erbgang erworben. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-UEBERNAHME-NACH-VERMAECHTNIS` | Hanna hat den Gegenstand während der Gütergemeinschaft aufgrund Vermächtnisses erworben. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-UEBERNAHME-MIT-RUECKSICHT-AUF-KUENFTIGES-ERBRECHT` | Hanna hat den noch vorhandenen Gegenstand im Vorgriff auf ihr künftiges Erbrecht erworben. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-UEBERNAHME-NACH-SCHENKUNG` | Die Schenkung an Hanna erfolgte während der Gütergemeinschaft. Der geschenkte Gegenstand ist noch Teil der zu teilenden Masse. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-UEBERNAHME-NACH-AUSSTATTUNG` | Die zugeordnete Ausstattung hat Hanna während der Gütergemeinschaft erhalten. | Der Ehegatte ist zur Übernahme des konkret bezeichneten Gegenstands gegen Ersatz seines Werts berechtigt. | 0 | 1 |
+| `TEM-SCHENKUNG-ERST-NACH-BEENDIGUNG` | Das Geschenk fiel Hanna an Tag 430 zu. Die Gütergemeinschaft war zu diesem Zeitpunkt bereits seit Tag 410 beendet. | — | 2 | 0 |
+
 ## Innenzuordnung von Gesamtgutsverbindlichkeiten und Prozesskosten (§§ 1441–1443 BGB)
 
 [Quellenzuordnung](../sources/packages/community-internal-costs.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityInternalCostsCases.lean)
@@ -5875,6 +5923,99 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `AU-FRUEHERE-KENNTNIS-DER-AUFHEBUNG-OFFEN` | Ein Kenntnisbeleg betrifft einen späteren Zeitpunkt. Die Kenntnis beim maßgeblichen Rechtsgeschäft ist offen. | — | 0 | 1 |
 | `AU-FORTWIRKENDER-ALTREGISTEREINTRAG-ZUR-AUFHEBUNG` | Im synthetischen Übergangsfall ist die rechtskräftige Aufhebung durch die belegte alte Eintragung erfasst. Das spätere Rechtsgeschäft und die Erhebung der Einwendung halten die Übergangsgrenzen ein. | Die rechtskräftig entschiedene Aufhebung hat für diesen Drittvorgang Wirkung nach den einschlägigen Maßgaben des § 1412. | 0 | 0 |
 
+## Unmittelbare Ersetzung und Vereinbarungen zur Auseinandersetzung (§§ 1473–1474 BGB)
+
+[Quellenzuordnung](../sources/packages/community-liquidation-assets.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityLiquidationAssetsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1473 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1474 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1473 wird für die konkret noch ungeteilte Masse nach Beendigung der ehelichen Gütergemeinschaft ausgewertet. Die rechtlich genaue Zuordnung eines Ursprungsgegenstands kann aus der vor Beendigung festgestellten Eigenschaft oder einem späteren, gesondert belegten Erwerb folgen.
+- Die entsprechende Anwendung auf eine der Vermögensmasse zugeordnete Forderung hat einen eigenen Datentyp. Die vergleichbaren Gläubigerrollen für §§ 406 bis 408, der tatsächliche Forderungserwerb und die zeitlich eingeordnete Kenntnis sind getrennt belegt.
+- § 1474 ordnet je Teil der Auseinandersetzung die vorrangige geprüfte Vereinbarung oder die konkret gesetzlich einschlägige Vorschrift zu. Die in §§ 1475 bis 1481 geregelten Durchführungsschritte gehören jeweils zur eigenen fachlichen Prüfung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 406 (Aufrechnung gegen den neuen Gläubiger und die beiden Kenntnis- beziehungsweise Fälligkeitsgrenzen.), § 407 (Absätze 1 und 2. Leistung, Rechtsgeschäft und rechtskräftiges Urteil.), § 408 (Absätze 1 und 2. Weitere Abtretung, gerichtliche Überweisung und Anerkenntnis des gesetzlichen Übergangs.), § 1471 (Beginn der Auseinandersetzung und Fortgeltung für die ungeteilte Masse.), § 1475 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.), § 1476 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.), § 1477 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.), § 1478 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.), § 1479 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.), § 1480 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.), § 1481 (Gesetzlicher Auseinandersetzungsweg für den konkret zugeordneten Teil.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 253 (Absatz 1. Klageerhebung durch Zustellung.), § 261 (Absatz 1. Rechtshängigkeit durch Erhebung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RAG-ERWERB-AUF-GRUNDEINES-GESAMTGUTSRECHTS` | Die Leistung wurde aufgrund eines bereits dem ungeteilten Gesamtgut zugeordneten Rechts erworben. | Die konkret erworbene Rechtsposition gehört seit ihrem Erwerb zum ungeteilten Gesamtgut. | 0 | 0 |
+| `RAG-ERSATZ-FUER-ZERSTOERTE-SACHE` | Die Maschine gehörte unmittelbar vor der Zerstörung zur ungeteilten Masse. Für den zugeordneten Schaden wurde Ersatz erworben. | Die konkret erworbene Rechtsposition gehört seit ihrem Erwerb zum ungeteilten Gesamtgut. | 0 | 0 |
+| `RAG-ERSATZ-FUER-BESCHAEDIGUNG` | Der konkrete Ersatz beruht auf der Beschädigung des damals zur Masse gehörenden Gegenstands. | Die konkret erworbene Rechtsposition gehört seit ihrem Erwerb zum ungeteilten Gesamtgut. | 0 | 0 |
+| `RAG-ERSATZ-FUER-ENTZIEHUNG` | Der konkrete Ersatz beruht auf der rechtlich zugeordneten Entziehung eines Gegenstands der Masse. | Die konkret erworbene Rechtsposition gehört seit ihrem Erwerb zum ungeteilten Gesamtgut. | 0 | 0 |
+| `RAG-FRUEHERER-ERWERB-DES-ERSATZES` | Der bezeichnete Ersatz ist bereits vor dem angeblich auslösenden Schaden erworben worden. | — | 1 | 0 |
+| `RAG-KONKRETE-ZUGEHOERIGKEIT-ALTEN-RECHTS-OFFEN` | Der wirtschaftliche Ausgangsvorgang ist bekannt. Ob das vorher erworbene Recht unmittelbar vor dem neuen Erwerb bereits Teil der ungeteilten Masse war, ist offen. | — | 0 | 1 |
+| `RAG-FORDERUNG-AUS-VERTRAG-UEBER-GESAMTGUT` | Der Vertrag betrifft die ungeteilte Masse. Die Kaufpreisforderung wurde dadurch rechtlich erworben. Der Schuldner kennt die Zuordnung bei der Bewertung. | Die konkret erworbene Rechtsposition gehört seit ihrem Erwerb zum ungeteilten Gesamtgut. · Nach der festgestellten Kenntnis muss der bezeichnete Schuldner die Zugehörigkeit der konkret erworbenen Forderung zur Masse gegen sich gelten lassen. | 0 | 0 |
+| `RAG-FORDERUNG-GEHOERT-ZUR-MASSE-BEI-UNWISSEN-DES-SCHULDNERS` | Die aufgrund eines zugeordneten Vertrags entstandene Forderung gehört der Masse. Dem Schuldner war diese Zugehörigkeit nachweislich unbekannt. | Die konkret erworbene Rechtsposition gehört seit ihrem Erwerb zum ungeteilten Gesamtgut. | 1 | 0 |
+| `RAG-KENNTNIS-VOR-ERWERB-DER-FORDERUNG` | Die früheste tatsächliche Kenntnis der bereits erfolgten Zuordnung wird vor dem belegten Erwerb der konkreten Forderung behauptet. | — | 0 | 1 |
+| `RAG-AUFRECHNUNG-ERFASST-DIE-MASSE` | Die Aufrechnungslage ist festgestellt. Der Schuldner erwarb die Gegenforderung vor Kenntnis. Sie wurde auch vor der Hauptforderung fällig. | Der Schuldner kann die konkret zugeordnete Gegenforderung in entsprechender Anwendung des § 406 zur Aufrechnung gegenüber der Masse verwenden. | 0 | 0 |
+| `RAG-SPAETERE-FAELLIGKEIT-SPERRT-AUFRECHNUNG` | Die Gegenforderung wurde sowohl nach Erlangung der Kenntnis als auch nach der Hauptforderung fällig. | — | 1 | 0 |
+| `RAG-ZAHLUNG-VOR-KENNTNIS-AN-SCHEINBAREN-GLAEUBIGER` | Der Schuldner leistete dem nach der Fallprüfung vergleichbar betroffenen Beteiligten nach Erwerb der Forderung und vor Kenntnis ihrer Massezugehörigkeit. | Die dem bezeichneten anderen Beteiligten bewirkte Leistung muss die Gesamtgutsseite entsprechend § 407 berücksichtigen. | 0 | 0 |
+| `RAG-RECHTSGESCHAEFT-VOR-KENNTNIS` | Die Beteiligten vereinbarten den konkret zugeordneten Erlass. Der Schuldner kannte die Zugehörigkeit der Forderung damals nicht. | Das konkret zugeordnete Rechtsgeschäft muss die Gesamtgutsseite entsprechend § 407 berücksichtigen. | 0 | 0 |
+| `RAG-ZAHLUNG-NACH-KENNTNIS` | Der Schuldner leistete erst nach nachgewiesener Kenntnis von der Zugehörigkeit der Forderung zur Masse. | — | 1 | 0 |
+| `RAG-KENNTNIS-UND-ZAHLUNG-GLEICHE-ZEITMARKE` | Der Kenntniserwerb und die Leistung liegen an derselben Zeitmarke. Ihre Reihenfolge innerhalb der Marke ist noch offen. | — | 0 | 1 |
+| `RAG-KENNTNISBELEGE-ZUR-KONKRETEN-ZUORDNUNG-STREITIG` | Die Beteiligten streiten darüber, ob der Schuldner bei seinem Vorgang die Zugehörigkeit gerade dieser Forderung zum Gesamtgut kannte. | — | 0 | 1 |
+| `RAG-RECHTSKRAEFTIGES-URTEIL-KENNTNIS-NACH-RECHTSHAENGIGKEIT` | Das Urteil ist rechtskräftig. Der Schuldner erlangte Kenntnis von der Massezugehörigkeit erst nach Eintritt der Rechtshängigkeit. | Die Gesamtgutsseite muss das konkret zugeordnete rechtskräftige Urteil entsprechend § 407 gelten lassen. | 0 | 0 |
+| `RAG-SPAETERE-ABTRETUNG-UND-LEISTUNG-AN-DRITTEN` | Die konkret veräußerte Forderung wurde nach ihrer Zuordnung zur ungeteilten Masse weiter abgetreten. Der Schuldner leistete dem Dritten vor Kenntnis der Massezuordnung. | Die Gesamtgutsseite muss den im konkret zugeordneten späteren Erwerb geschützten Schuldnervorgang entsprechend § 408 gelten lassen. | 0 | 0 |
+| `RAG-SPAETERE-GERICHTLICHE-UEBERWEISUNG` | Die nachfolgende gerichtliche Überweisung derselben Forderung und die konkrete Leistung an den Dritten sind rechtlich verbunden. | Die Gesamtgutsseite muss den im konkret zugeordneten späteren Erwerb geschützten Schuldnervorgang entsprechend § 408 gelten lassen. | 0 | 0 |
+| `RAG-SPAETERES-ANERKENNTNIS-UND-URTEIL` | Ein Anerkenntnis des weiteren gesetzlichen Übergangs betrifft genau diese bereits der Masse zugeordnete Forderung. Das Urteil im späteren Verfahren mit dem Dritten ist rechtskräftig. | Die Gesamtgutsseite muss den im konkret zugeordneten späteren Erwerb geschützten Schuldnervorgang entsprechend § 408 gelten lassen. | 0 | 0 |
+| `RAG-GESETZLICHER-WEG-OHNE-ABWEICHUNG` | Die beteiligten Ehegatten treffen keine abweichende Regelung zur Berichtigung der Gesamtgutsverbindlichkeiten. | Für den bezeichneten Teil der Auseinandersetzung ist § 1475 als gesetzlicher Weg anwendbar. | 1 | 0 |
+| `RAG-VEREINBARUNG-ZUR-SCHULDENBERICHTIGUNG` | Die wirksame abweichende Vereinbarung betrifft die Berichtigung der Gesamtgutsverbindlichkeiten. | Die konkret wirksame abweichende Vereinbarung bestimmt diesen Teil der Auseinandersetzung. | 1 | 0 |
+| `RAG-GESETZLICHER-WEG-NEBEN-TEILVEREINBARUNG` | Die Vereinbarung zur Berichtigung der Verbindlichkeiten ist vollständig geprüft. Für die Aufteilung des Überschusses enthält sie keine abweichende Regelung. | Für den bezeichneten Teil der Auseinandersetzung ist § 1476 als gesetzlicher Weg anwendbar. | 1 | 0 |
+| `RAG-UMFANG-DER-VEREINBARUNG-OFFEN` | Für die Teilvereinbarung fehlt eine vollständige Prüfung, ob sie auch die Aufteilung des Überschusses erfasst. | — | 0 | 2 |
+| `RAG-TEILABREDE-FUER-KONKRETEN-GLAEUBIGER` | Die wirksame Abrede nennt genau Schuld A12 und Gläubigerin N7. Für die gleich bezeichnete Schuld von Gläubiger N8 gilt nach vollständiger Prüfung der gesetzliche Weg. | Die konkret wirksame abweichende Vereinbarung bestimmt diesen Teil der Auseinandersetzung. · Für den bezeichneten Teil der Auseinandersetzung ist § 1475 als gesetzlicher Weg anwendbar. | 2 | 0 |
+| `RAG-TEILABREDE-VOLLSTAENDIGKEIT-OFFEN` | Für die Abrede zugunsten Gläubigerin N7 fehlt die Vollständigkeitsprüfung zur Schuld des Gläubigers N8. | — | 0 | 2 |
+
+## Berichtigung der Gesamtgutsverbindlichkeiten und Teilung des Überschusses (§§ 1475–1476 BGB)
+
+[Quellenzuordnung](../sources/packages/community-liquidation-balances.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityLiquidationBalancesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1475 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1476 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die gesetzliche Berichtigung und die gesetzliche Teilung werden je nach betroffenem Schritt mit dem Geltungsbereich nach § 1474 geprüft. Eine auf die konkrete Schuld begrenzte Abrede verdrängt nur deren gesetzliche Behandlung. Für den Überschuss kann eine passend zugeordnete bezifferte Position aus einer vollzogenen abweichenden Abrede berücksichtigt werden.
+- Eine bei der Auseinandersetzung streitige Forderung kann einen Sicherungsbedarf haben. Dafür wird die rechtliche Zuordnung zur Masse bedingt unter dem möglichen Bestand derselben Forderung geprüft. Ihre tatsächliche Existenz bleibt getrennt.
+- Geldbedarf und Überschuss werden für die vollständige und ohne Doppelzählung konkret bewertete Masse bestimmt. Der gesondert nachgewiesene Sicherungsbedarf und die tatsächliche höhere Zurückbehaltung können voneinander abweichen. Bei ungeklärtem Wert bleibt die entsprechende Betragsfolge offen.
+- Jeder Anteil und jede Anrechnung bleiben als ganzzahlige Anzahl halber Cent formal exakt. Die konkrete Umsetzung durch Geld oder Gegenstände und eine gegebenenfalls nötige praktische Rundung sind eigene Durchführungsschritte.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1437 (Gesamtgutshaftung bei damaliger alleiniger Verwaltung.), § 1441 (Interne Zuordnung im Kontext vorheriger Alleinverwaltung.), § 1459 (Absatz 1. Gesamtgutsverbindlichkeit bei damaliger gemeinschaftlicher Verwaltung.), § 1463 (Einzelzuordnung der Gesamtgutsverbindlichkeit unter den Ehegatten.), § 1464 (Ausnahmen von der bezeichneten Innenzuordnung.), § 1467 (Absatz 1. Eigenständiger Anspruch auf Wertersatz zum Gesamtgut.), § 1474 (Reichweite abweichender Vereinbarungen und gesetzliche Schritte.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TGM-FAELLIGE-UNSTREITIGE-GESAMTGUTSVERBINDLICHKEIT` | Für die fällige, unstreitige Gesamtgutsverbindlichkeit steht eine offene Forderung von 150 Euro fest. | Die noch offene Gesamtgutsverbindlichkeit ist vor der Verteilung des Überschusses im gesetzlichen Verfahren zu berücksichtigen. · Die offene fällige und unstreitige Gesamtgutsverbindlichkeit in Höhe von 15000 Cent ist zu berichtigen. | 1 | 1 |
+| `TGM-NOCH-NICHT-FAELLIGE-GESAMTGUTSVERBINDLICHKEIT` | Die offene Gesamtgutsverbindlichkeit ist noch nicht fällig. Ihr rechtlich erforderlicher Sicherungsbedarf beträgt 30 Euro. | Die noch offene Gesamtgutsverbindlichkeit ist vor der Verteilung des Überschusses im gesetzlichen Verfahren zu berücksichtigen. · Zur Berichtigung der konkret bezeichneten Verbindlichkeit sind 3000 Cent zurückzubehalten. | 1 | 1 |
+| `TGM-STREITIGE-GESAMTGUTSVERBINDLICHKEIT` | Die Forderung ist streitig und wäre bei nachgewiesenem Bestand eine Gesamtgutsverbindlichkeit. Der Sicherungsbedarf beträgt nach konkreter Prüfung 20 Euro. | Zur Berichtigung der konkret bezeichneten Verbindlichkeit sind 2000 Cent zurückzubehalten. | 1 | 2 |
+| `TGM-SICHERUNGSBETRAG-OFFEN` | Die Forderung ist streitig. Ihr möglicher Bezug zur Masse steht fest. Die erforderliche Höhe der Zurückbehaltung ist noch ungeklärt. | — | 1 | 3 |
+| `TGM-INTERN-ALLEIN-VERPFLICHTETER-EHEGATTE` | Der gegenüber der Gläubigerin persönlich verpflichtete Ehegatte trägt diese Schuld auch intern allein und verlangt ihre Berichtigung aus der Masse. | Die noch offene Gesamtgutsverbindlichkeit ist vor der Verteilung des Überschusses im gesetzlichen Verfahren zu berücksichtigen. · Die offene fällige und unstreitige Gesamtgutsverbindlichkeit in Höhe von 15000 Cent ist zu berichtigen. · Der bezeichnete Ehegatte kann die Berichtigung aus dem Gesamtgut wegen seiner nachgewiesenen alleinigen Innenlast nicht verlangen. | 1 | 0 |
+| `TGM-INNENZUORDNUNG-FUER-ANDEREN-GLAEUBIGER` | Die interne Zuordnung erfasst zwar einen ähnlich beschriebenen Schuldgrund, aber eine Forderung eines anderen Gläubigers. | Die noch offene Gesamtgutsverbindlichkeit ist vor der Verteilung des Überschusses im gesetzlichen Verfahren zu berücksichtigen. · Die offene fällige und unstreitige Gesamtgutsverbindlichkeit in Höhe von 15000 Cent ist zu berichtigen. | 1 | 1 |
+| `TGM-FEHLBETRAG-FUER-SCHULDENTILGUNG` | Für die 150 Euro notwendigen Zahlungen aus der Masse sind 80 Euro Geldmittel verfügbar. Der konkret geprüfte Rest erfordert eine Umsetzung von Vermögen. | Die geprüfte Berichtigung erfordert die Umsetzung von Gesamtgutsvermögen bis zur berechneten Deckungslücke von 7000 Cent. | 0 | 0 |
+| `TGM-GELDMITTEL-REICHEN-AUS` | Die konkret belegten Geldmittel übersteigen die aus der Masse erforderlichen Zahlungen. | — | 1 | 0 |
+| `TGM-VERBINDLICHKEITSVERZEICHNIS-UNVOLLSTAENDIG` | Die Zahlungsdaten der erfassten Forderungen sind gegeben. Der Bestand aller relevanten Gesamtgutsverbindlichkeiten ist noch nicht vollständig geklärt. | — | 0 | 1 |
+| `TGM-UEBERSCHUSS-NACH-BERICHTIGUNG-UND-RESERVE` | Die fälligen Forderungen sind berichtigt. Vom verbliebenen Vermögen von 320 Euro sind 55 Euro tatsächlich zurückbehalten. Der rechtlich erforderliche Sicherungsbedarf beträgt 50 Euro. 80 Euro Ersatz sind dem Gesamtgut noch geschuldet. | Jeder Ehegatte hat vor der Anrechnung einen Anteil von 35000 halben Cent (½ Cent je Einheit). | 0 | 0 |
+| `TGM-HALBER-CENT-OHNE-RUNDUNG` | Nach Berichtigung und Zurückbehaltung verbleiben 270 Euro und ein Cent. Beträge werden für die hälftige Teilung genau dargestellt. | Jeder Ehegatte hat vor der Anrechnung einen Anteil von 27001 halben Cent (½ Cent je Einheit). | 0 | 0 |
+| `TGM-UEBERSCHUSS-BEI-OFFENER-FAELLIGER-FORDERUNG-VORZEITIG` | Eine noch nicht berichtigte fällige Verbindlichkeit ist in der Bewertung enthalten. | — | 1 | 0 |
+| `TGM-UEBERSCHUSS-NACH-WIRKSAM-VEREINBARTER-BERICHTIGUNG` | Die Verbindlichkeiten sind wirksam nach einer abweichenden Vereinbarung berichtigt. Für die Verteilung des verbleibenden Überschusses gilt die gesetzliche Regelung. | Jeder Ehegatte hat vor der Anrechnung einen Anteil von 35000 halben Cent (½ Cent je Einheit). | 0 | 0 |
+| `TGM-ANRECHNUNG-DECKT-KLEINEREN-ERSATZ-VOLLSTAENDIG` | Die ausstehende Ersatzschuld von 80 Euro kann vollständig auf den hälftigen Anteil in der Auseinandersetzung angerechnet werden. | Auf den Anteil des ersatzpflichtigen Ehegatten sind 16000 halbe Cent anzurechnen. | 1 | 0 |
+| `TGM-ANRECHNUNG-BIS-ANTEIL-UND-RESTSCHULD` | Die Ersatzschuld beträgt 500 Euro. Bei vollzogener Teilung wurden 385 Euro angerechnet. Weitere Leistungen liegen nach der Fallprüfung noch nicht vor. | Auf den Anteil des ersatzpflichtigen Ehegatten sind 77000 halbe Cent anzurechnen. · Der ungedeckte Ersatzbetrag von 23000 halben Cent bleibt der konkret bezeichneten anderen Person geschuldet. | 0 | 0 |
+| `TGM-ANRECHNUNG-NOCH-NICHT-VOLLZOGEN` | Der ordnungsgemäß bestimmte Anteil steht fest. Ob die Teilung und konkrete Anrechnung wirksam erfolgt sind, ist noch offen. | Auf den Anteil des ersatzpflichtigen Ehegatten sind 77000 halbe Cent anzurechnen. | 0 | 1 |
+| `TGM-TEILABREDE-ANDERE-SCHULD-BLEIBT-GESETZLICH` | Die Abrede erfasst eine Forderung. Eine andere fällige Masseschuld von 40 Euro unterliegt § 1475. Dafür sind noch 25 Euro liquide einsetzbar. | Die noch offene Gesamtgutsverbindlichkeit ist vor der Verteilung des Überschusses im gesetzlichen Verfahren zu berücksichtigen. · Die offene fällige und unstreitige Gesamtgutsverbindlichkeit in Höhe von 4000 Cent ist zu berichtigen. · Die geprüfte Berichtigung erfordert die Umsetzung von Gesamtgutsvermögen bis zur berechneten Deckungslücke von 1500 Cent. | 5 | 1 |
+| `TGM-UEBERSCHUSS-NACH-TEILABREDE` | Die andere Schuld ist vollständig berichtigt. Die auf eine Forderung begrenzte wirksame Abrede ist vollzogen und nimmt konkret 18 Euro vom verfügbaren Rest aus. | Jeder Ehegatte hat vor der Anrechnung einen Anteil von 38200 halben Cent (½ Cent je Einheit). | 0 | 0 |
+| `TGM-UEBERSCHUSS-WIDERSPRUCH-BEENDIGUNGSZEITPUNKT` | Zwei Akten nennen für dieselbe Gütergemeinschaft die Beendigung an Tag 410 und an Tag 425, jeweils mit bestätigtem Beleg. | — | 0 | 1 |
+| `TGM-LIQUIDITAET-NUR-SCHEINBAR-AUSREICHEND` | Für die offene Schuld von 150 Euro stehen 149,99 Euro zur Verfügung. Ungeklärt ist die Zuordnung zur Zahlung aus der Masse. | — | 0 | 1 |
+| `TGM-UNBEKANNTER-ERSATZ-KEIN-BELEG-FUER-NULL` | Der körperliche Vermögensrest ist null. Ob und in welcher Höhe ein Ehegatte dem Gesamtgut noch Ersatz schuldet, steht offen. | — | 0 | 3 |
+
 ## Beginn der Auseinandersetzung und Verwaltung der ungeteilten Masse (§ 1471 Absatz 1 und § 1472 BGB)
 
 [Quellenzuordnung](../sources/packages/community-liquidation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityLiquidationCases.lean)
@@ -6165,6 +6306,56 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `AV-ERSATZ-BEI-ABWESENHEIT-UND-OFFENER-GEFAHR` | Der andere Ehegatte ist abwesend. Folgen des Aufschubs sind noch zu klären. | — | 0 | 1 |
 | `AV-ERSATZ-BEI-SCHENKUNG-ALLEIN` | Eine gewöhnliche Schenkung aus dem Gesamtgut erfordert Zustimmung. Ein gerichtlicher Ersetzungsantrag stützt sich allein auf diese Schenkungsregel. | — | 1 | 0 |
 
+## Werterstattung nach Scheidung und gerichtlicher Stichtag (§§ 1478–1479 BGB)
+
+[Quellenzuordnung](../sources/packages/community-special-division.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunitySpecialDivisionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1478 | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1479 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Erstattung beim noch ungeteilten Gesamtgut ist von einer späteren konkreten Vollstreckung oder einer bereits abgeschlossenen Auseinandersetzung zu unterscheiden.
+- Die in beiden Ehegatten individuell zugeordneten Einbringungswerte bestimmen eine mathematisch exakte Bruchrechnung in Cent. Konkrete Gutachterbewertung, verbleibende Quoten für spätere Schritte und tatsächliche Rundung sind eigenständige Fragen.
+- Beim fiktiven Stichtag wird der gerichtliche Aufhebungsausspruch als beurkundete und den tatsächlichen Verfahrensdaten zugeordnete Rechtsgrundlage vorausgesetzt. Die materiellen Aufhebungsgründe sind in den bezeichneten Familienpaketen gesondert prüfbar.
+- § 1479 liefert ausschließlich den fingierten Rechtshängigkeitszeitpunkt in der konkreten Auseinandersetzung. Erforderliche Einzelbewertungen zum dann einschlägigen Stichtag werden gesondert ermittelt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1447 (Aufhebung bei früherer Alleinverwaltung auf Antrag des nicht verwaltenden Ehegatten.), § 1448 (Aufhebung auf Verlangen des bisher allein verwaltenden Ehegatten.), § 1449 (Absatz 1. Wirksame Aufhebung und Rechtskraft.), § 1469 (Aufhebung bei früherer gemeinschaftlicher Verwaltung.), § 1470 (Absatz 1. Wirksame Aufhebung und Rechtskraft.), § 1471 (Absatz 1. Auseinandersetzung nach der Beendigung.), § 1474 (Abweichende Vereinbarung in der konkreten Auseinandersetzung.), § 1564 (Sätze 1 und 2. Gerichtliche Scheidung und maßgeblicher Eintritt der Rechtskraft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 113 (Absätze 1 und 5. Vorschriften und Bezeichnungen in Ehesachen und Familienstreitsachen.), § 116 (Absätze 1 bis 3. Entscheidungsform sowie Rechtskraft und Wirksamkeit.), § 261 (Absatz 1. Ansprüche aus dem ehelichen Güterrecht.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+- ZPO § 253 (Absatz 1. Erhebung durch Zustellung.), § 261 (Absatz 1. Wirkung der Erhebung für die Rechtshängigkeit.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TBS-NUR-EINER-VERLANGT-ERSTATTUNG-FUER-BEIDE` | Nur Hanna verlangt nach wirksamer Scheidung die gesetzliche Wertabrechnung. Die Auseinandersetzung ist noch nicht abgeschlossen. Hanna hat 900 Euro und Kai 300 Euro eingebracht, verfügbar sind 600 Euro. | Auf das zugeordnete Verlangen ist beiden Ehegatten in dieser noch nicht beendeten Auseinandersetzung der Wert ihres Eingebrachten nach den gesetzlichen Regeln zu erstatten. · Die gesetzliche Werterstattung für Hanna Fuchs beträgt exakt 5400000000/120000 Cent. · Der zu tragende Anteil am Fehlbetrag beträgt exakt 5400000000/120000 Cent. · Die gesetzliche Werterstattung für Kai Bender beträgt exakt 1800000000/120000 Cent. · Der zu tragende Anteil am Fehlbetrag beträgt exakt 1800000000/120000 Cent. · Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. · Der Wert des Beitrags zur Zeit der Einbringung beträgt 90000 Cent. · Der Wert des Beitrags zur Zeit der Einbringung beträgt 30000 Cent. | 2 | 0 |
+| `TBS-VOLLSTAENDIGE-DECKUNG-BEIDER-BEITRAEGE` | Nach Abzug vorrangiger Positionen stehen 1.800 Euro für 1.200 Euro Einbringungswerte beider Ehegatten zur Verfügung. | Auf das zugeordnete Verlangen ist beiden Ehegatten in dieser noch nicht beendeten Auseinandersetzung der Wert ihres Eingebrachten nach den gesetzlichen Regeln zu erstatten. · Die gesetzliche Werterstattung für Hanna Fuchs beträgt exakt 10800000000/120000 Cent. · Die gesetzliche Werterstattung für Kai Bender beträgt exakt 3600000000/120000 Cent. | 2 | 0 |
+| `TBS-OHNE-VERLANGEN` | Die Ehe ist bereits geschieden und die Auseinandersetzung läuft. Ein Verlangen nach der besonderen Wertabrechnung wurde nachweislich nicht gestellt. | — | 1 | 0 |
+| `TBS-SCHEIDUNG-ERST-NACH-BEWERTUNG` | Die Auseinandersetzung läuft. Der bestätigte Zeitpunkt der Rechtskraft der Scheidung liegt erst nach dem Bewertungszeitpunkt. | — | 1 | 0 |
+| `TBS-AUSEINANDERSETZUNG-BEREITS-BEENDET` | Die Masse ist zum Prüfzeitpunkt auseinandergesetzt. Geprüft ist ein zu diesem Zeitpunkt geltend gemachtes Verlangen. | — | 1 | 0 |
+| `TBS-SCHEIDUNG-UND-GUETERSTAND-WIDERSPRECHEN-SICH` | Die Informationen belegen eine frühere rechtswirksame Scheidung und führen den Güterstand derselben Ehe als erst später beendet. | — | 0 | 1 |
+| `TBS-BEI-EINTRITT-EIGENES-VERMOEGEN` | Der bezeichnete Anfangsbestand gehörte Hanna beim Eintritt. Der bei Eintritt festgestellte Wert beträgt 900 Euro. | Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. · Der Wert des Beitrags zur Zeit der Einbringung beträgt 90000 Cent. | 1 | 0 |
+| `TBS-ERWERB-VON-TODES-WEGEN` | Der konkrete Erwerb von Todes wegen ist rechtlich als begünstigter Erwerb eingeordnet. Die Einbringung und ihr Zeitpunkt sind festgestellt. | Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. · Der Wert des Beitrags zur Zeit der Einbringung beträgt 30000 Cent. | 1 | 0 |
+| `TBS-ERWERB-WEGEN-KUENFTIGEM-ERBRECHT` | Kai hat den konkret bezeichneten Gegenstand mit Rücksicht auf sein künftiges Erbrecht erworben. | Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. · Der Wert des Beitrags zur Zeit der Einbringung beträgt 30000 Cent. | 1 | 0 |
+| `TBS-SCHENKUNG-ERST-NACH-ENDE-DER-GUETERGEMEINSCHAFT` | Der konkret bezeichnete Geschenkgegenstand wurde erst nach dem rechtlich bestätigten Ende der Gütergemeinschaft erworben und angeblich eingebracht. | — | 3 | 0 |
+| `TBS-SCHENKUNG-AN-DERSELBEN-ZEITMARKE-WIE-ENDE` | Erwerb und Ende fallen in dieselbe Zeitmarke; die Reihenfolge innerhalb der Zeitmarke ist offen. | — | 1 | 2 |
+| `TBS-SCHENKUNG-IST-HIER-EINKUNFT` | Der nach seiner Art grundsätzlich erfasste Erwerb ist nach den konkret geprüften Umständen rechtlich als Einkunft einzuordnen. | Auf das zugeordnete Verlangen ist beiden Ehegatten in dieser noch nicht beendeten Auseinandersetzung der Wert ihres Eingebrachten nach den gesetzlichen Regeln zu erstatten. · Die gesetzliche Werterstattung für Hanna Fuchs beträgt exakt 5400000000/90000 Cent. · Der zu tragende Anteil am Fehlbetrag beträgt exakt 2700000000/90000 Cent. · Die gesetzliche Werterstattung für Kai Bender beträgt exakt 0/90000 Cent. · Der zu tragende Anteil am Fehlbetrag beträgt exakt 0/90000 Cent. · Der konkret als Einkünfte eingeordnete Erwerb fällt unter die Ausnahme und zählt hier nicht zum Eingebrachten. | 2 | 0 |
+| `TBS-EINKUENFTE-EINORDNUNG-OFFEN` | Herkunft und Wert sind belegt. Die Einordnung als Einkünfte und damit die Berücksichtigung beim Eingebrachten ist offen. | Auf das zugeordnete Verlangen ist beiden Ehegatten in dieser noch nicht beendeten Auseinandersetzung der Wert ihres Eingebrachten nach den gesetzlichen Regeln zu erstatten. | 0 | 7 |
+| `TBS-AUSSTATTUNG-REGULAER` | Die dem Ehegatten rechtlich zugeordnete Ausstattung wird für die Einbringungsrechnung geprüft. | Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. · Der Wert des Beitrags zur Zeit der Einbringung beträgt 30000 Cent. | 1 | 0 |
+| `TBS-RECHT-ERLISCHT-MIT-TOD` | Das bezeichnete Recht der Ehefrau würde mit ihrem Tod erlöschen. | Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. | 1 | 1 |
+| `TBS-ERWERB-DURCH-TOD-BEDINGT` | Der Erwerb des konkret bezeichneten Rechts ist durch den Tod des anderen Ehegatten bedingt. | Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. | 1 | 1 |
+| `TBS-WERTERMITTLUNG-AM-FALSCHEN-TAG` | Für das am Tag 330 rechtlich eingebrachte Geschenk liegt nur der Wert am früheren Erwerbstag 310 vor. | Auf das zugeordnete Verlangen ist beiden Ehegatten in dieser noch nicht beendeten Auseinandersetzung der Wert ihres Eingebrachten nach den gesetzlichen Regeln zu erstatten. · Der bezeichnete Gegenstand wird als Beitrag dieses Ehegatten in der gesetzlichen Wertabrechnung berücksichtigt. | 1 | 5 |
+| `TBS-FIKTION-DATUM-DES-ERFOLGREICHEN-AUFHEBUNGSANTRAGS` | Hannas einschlägiger Aufhebungsantrag wurde an Tag 260 gestellt. Die gerichtliche Aufhebung wurde an Tag 410 rechtskräftig. Hanna verlangt die Abrechnung am fiktiven Stichtag. | Die Auseinandersetzung wird auf Verlangen des erfolgreichen Ehegatten so berechnet, als wäre der Auseinandersetzungsanspruch bei Stellung dieses Aufhebungsantrags rechtshängig geworden. | 0 | 0 |
+| `TBS-FIKTION-AUS-AUFHEBUNG-NACH-1447` | Die verifizierte Aufhebungsentscheidung dieser Akte beruht auf § 1447. Die obsiegende Partei stellt das besondere Verlangen. | Die Auseinandersetzung wird auf Verlangen des erfolgreichen Ehegatten so berechnet, als wäre der Auseinandersetzungsanspruch bei Stellung dieses Aufhebungsantrags rechtshängig geworden. | 0 | 0 |
+| `TBS-FIKTION-AUS-AUFHEBUNG-NACH-1448` | Die verifizierte Aufhebungsentscheidung dieser Akte beruht auf § 1448. Die obsiegende Partei stellt das besondere Verlangen. | Die Auseinandersetzung wird auf Verlangen des erfolgreichen Ehegatten so berechnet, als wäre der Auseinandersetzungsanspruch bei Stellung dieses Aufhebungsantrags rechtshängig geworden. | 0 | 0 |
+| `TBS-FIKTION-ANTRAG-AUS-ANDERER-AKTE` | Das vorhandene Dokument bezeichnet einen anderen Aufhebungsantrag. Geprüft wird die Bindung an den konkret erfolgreichen Antrag. | — | 1 | 1 |
+| `TBS-FIKTION-VERLANGEN-DES-ANDEREN-EHEGATTEN` | Die gerichtliche Entscheidung erwirkte Hanna. Das besondere Verlangen wird nur von Kai gestellt. | — | 1 | 0 |
+| `TBS-FIKTION-EINZIGER-ANTRAG-ERST-NACH-ERLASS` | Der angeblich maßgebliche Antrag wurde erst nach Erlass des konkreten Aufhebungsbeschlusses gestellt. | — | 1 | 0 |
+| `TBS-FIKTION-RECHTSKRAFT-OFFEN` | Beschluss und Antrag sind bezeichnet. Die Rechtskraft der Aufhebung ist noch nicht festgestellt. | — | 0 | 1 |
+| `TBS-FIKTION-VERWEISUNG-BELEGT` | Die konkret zugeordnete gerichtliche Verweisung verbindet den Antrag im früheren Verfahren mit der erfolgreichen Entscheidung. | Die Auseinandersetzung wird auf Verlangen des erfolgreichen Ehegatten so berechnet, als wäre der Auseinandersetzungsanspruch bei Stellung dieses Aufhebungsantrags rechtshängig geworden. | 0 | 0 |
+
 ## Zustimmung, Klage und Nachholung bei Vergleichsmiete § 558b BGB
 
 [Quellenzuordnung](../sources/packages/comparative-rent-consent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ComparativeRentConsent.lean)
@@ -6363,6 +6554,39 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPB-NO-DEFICIT-EQUAL-SHARE` | Der hinterlassene Erbteil entspricht genau der Hälfte des gesetzlichen Erbteils. | — | 2 | 0 |
 | `CPB-VALUATION-BURDEN-TREATMENT-OPEN` | Der Anspruchsgrund wegen der kleinen Quote ist belegt. Die Behandlung der in § 2306 genannten Belastungen in der Bewertung ist offen. | Der hinterlassene Erbteil unterschreitet die Hälfte des gesetzlichen Erbteils. Der Anspruchsteller kann vom bezeichneten Miterben den fehlenden Wert als Zusatzpflichtteil verlangen. | 0 | 1 |
 
+## Entstehung, Vererblichkeit und Übertragbarkeit des Pflichtteilsanspruchs nach § 2317 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-claim-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareClaimSuccession.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2317 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der konkret nach dem Anspruchsgrund entstehende Zahlungsanspruch ist vom bloßen familienrechtlichen Status, vom wirklichen Fortbestand und von der Fälligkeit getrennt. Rechtsgeschäftliche Abtretung und erbrechtlicher Übergang belegen für sich keine Zahlung.
+- Die Abtretung der konkret bestehenden Forderung wird mit §§ 398–400 geprüft. Besondere Auswirkungen des § 852 ZPO auf die Abtretung bleiben ohne eigene rechtliche Beurteilung offen. Eine Vorausabtretung und die anwendbare Pfändung im Einzelnen werden in diesem Ausschnitt nicht entschieden.
+- Der zweite Erbgang setzt voraus, dass der bezeichnete Anspruch beim späteren Tod im festgestellten Umfang noch derselben Person zustand. Weitere Übertragungen, Rechtsnachfolgen und Einreden können durch eigene Belege ergänzt werden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1922 (Abs. 1 und 2. Erbrechtlicher Übergang der Rechtsposition des späteren Erblassers), § 1943 (Annahme der Erbschaft durch Erklärung oder mit Ablauf der Ausschlagungsfrist), § 398 (Abtretungsvertrag, übertragener Ausschnitt und unmittelbare Rechtsfolge), § 399 (Inhalt und gegebenenfalls entgegenstehende Abrede mit dem Schuldner), § 400 (Allgemeine Bedeutung der Pfändbarkeit für eine konkret geprüfte Abtretung), § 2303 (Entstehungsgrund des Pflichtteils bei Ausschluss von der Erbfolge), § 2305 (Zusatzpflichtteil bei unterhälftigem Erbteil), § 2306 (Pflichtteil im konkreten Beschwerungs- und Ausschlagungsfall), § 2307 (Pflichtteil bei Ausschlagung des rechtlich zugeordneten Vermächtnisses), § 2316 (Abs. 2. Ausgleichungsbezogener Mehranspruch gegen einen Miterben). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 852 (Abs. 1. Besondere Voraussetzungen der Pfändung des Pflichtteilsanspruchs). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPSC-CLAIM-ARISES-AT-FIRST-DEATH` | Der Vater ist bei t=160 verstorben. Anna ist seine pflichtteilsberechtigte durch Testament ausgeschlossene Tochter; Beate ist Erbin. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 2 |
+| `CPSC-BASIS-UNKNOWN` | Der erste Erbfall ist festgestellt. Die konkret erforderliche Anspruchsgrundlage bleibt in der Fallakte offen. | — | 0 | 5 |
+| `CPSC-DIFFERENT-LEGAL-ORIGIN` | Die als Pflichtteilsforderung bezeichnete Akte nennt einen anderen Rechtsgrund als die festgestellte ausschließende Verfügung. | — | 3 | 2 |
+| `CPSC-RIGHT-IN-SECOND-ESTATE` | Anna stirbt später bei t=310. Ihre rechtlich festgestellte Erbin erwirbt die zu diesem Zeitpunkt noch nachweislich Anna gehörende Forderung. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Im zweiten Erbfall ist der geprüfte Forderungsumfang auf Charlotte Alt übergegangen (ganze Forderung). · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 1 |
+| `CPSC-CONTRADICTORY-DEATH-IDENTITY` | Die beiden eigenständigen Todesfälle sollen trotz verschiedener festgestellter Zeitpunkte dieselbe konkrete Ereigniskennung tragen. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 2 |
+| `CPSC-PATRIMONY-AT-SECOND-DEATH-OPEN` | Der zweite Erbgang ist belegt. Ungeklärt ist, ob Anna beim zweiten Erbfall noch Inhaberin des konkreten Anspruchs war. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 2 |
+| `CPSC-ACTUAL-ASSIGNMENT` | Der beim ersten Erbfall entstandene Anspruch wird bei t=270 durch belegten Vertrag abgetreten. Befugnis, Inhalt, Ausschluss und Pfändbarkeit sind zugeordnet geprüft. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. · Der geprüfte Forderungsumfang ist durch Abtretung auf Emil Kauf übergegangen (ganze Forderung). | 0 | 1 |
+| `CPSC-ATTACHABILITY-OPEN` | Es ist noch nicht festgestellt, ob der konkret zur Abtretung bestimmte Forderungsumfang für diesen Vorgang pfändbar ist. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 2 |
+| `CPSC-SPECIAL-ENFORCEMENT-PROTECTION` | Die Beurteilung nach § 852 ZPO verneint die gegenwärtig durchsetzbare Pfändbarkeit. Ihre Wirkung auf die konkrete Abtretung ist rechtlich noch zu beurteilen. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 2 |
+| `CPSC-DEATH-AND-ASSIGNMENT-IDENTITY-CLASH` | Die jeweils konkret an dieselbe Forderung gebundenen Belege für Abtretung bei t=270 und späteren Tod bei t=310 tragen widersprüchlich dieselbe Kennung. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 0 | 2 |
+| `CPSC-NO-ASSIGNMENT-CONTRACT` | Eine Einigung über den konkret behaupteten Forderungsübergang ist ausdrücklich ausgeschlossen. | Der konkret bezeichnete Pflichtteilsanspruch ist nach dem festgestellten Anspruchsgrund beim Erbfall entstanden. · Der konkret entstandene Pflichtteilsanspruch ist vererblich. · Der konkret entstandene Pflichtteilsanspruch ist als solcher übertragbar. | 1 | 1 |
+
 ## Bedingte, ungewisse oder unsichere Nachlasspositionen für den Pflichtteil nach § 2313 BGB
 
 [Quellenzuordnung](../sources/packages/compulsory-share-conditional-valuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareConditionalValuation.lean)
@@ -6485,6 +6709,42 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPE-CONTRADICTORY-TIMELY-ACCEPTANCE` | Die für diese Zuwendung vollständige negative Antwortakte widerspricht der tatsächlich vor Ablauf belegten wirksamen Annahme. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. · Der beschwerte Erbe kann die Annahmeerklärung zum konkret bezeichneten Vermächtnis mit angemessener Frist verlangen. | 0 | 3 |
 | `CPE-LEGACY-RESPONSE-RECORD-OPEN` | Die Frist ist abgelaufen. Ob für das Vermächtnis rechtzeitig die Annahme erklärt wurde, ist noch offen. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. · Der beschwerte Erbe kann die Annahmeerklärung zum konkret bezeichneten Vermächtnis mit angemessener Frist verlangen. | 0 | 3 |
 | `CPE-REQUEST-FROM-NONHEIR` | Der bezeichnete Auffordernde hat zwar die Stellung eines Vermächtnisnehmers, ist jedoch kein Erbe. | Die Wertprüfung zieht die konkret erfassten Beschränkungen oder Beschwerungen der in § 2306 bezeichneten Art nicht ab. | 2 | 2 |
+
+## Ausgleichung und Pflichtteilsberechnung nach § 2316 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-equalization.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareEqualization.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2316 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die strukturierte hypothetische Teilungsgruppe wird von den wirklichen Erben für den Zahlungsanspruch getrennt. Die noch offenen familienrechtlichen Daten und die rechtliche Einordnung einer Zuwendung oder Leistung sind ausdrücklich typisierte Fallfeststellungen.
+- Bei gleichzeitig eingreifender Ausgleichung von Leistungen und Zuwendungen muss das gemeinsame rechtlich abgestimmte Rechenergebnis für genau denselben Ausschnitt belegt sein. Ein einzelner exakt bezeichneter Ausschlussposten kann in einer Zuwendungsrechnung unmittelbar berücksichtigt werden. Bei einem Ausschluss aus einem kombinierten Verteilungsbestand oder bei mehreren einander beeinflussenden Ausschlüssen bleibt die gemeinsame Neuberechnung gesondert offen.
+- Rechnet exakt in einer gemeinsamen Währung und mit vorgegebenen rechtlich geprüften Werten. Bewertung zu anderen Stichtagen, Währungsumrechnung, negative Nachlasswerte bei der gewählten Ausgleichungsrechnung und besondere Quotenanpassungen sind eigenständige Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2050 (Abs. 1. Ausstattungsart und Wirksamkeitsbereich einer Ausschlussbestimmung), § 2055 (Abs. 1 und 2. Bezifferte Ausgleichung der lebzeitigen Zuwendungen in der Teilungsgruppe), § 2056 (Verteilung bei vorempfangenen Mehrbeträgen und Ausscheiden einzelner Teilnehmer), § 2057a (Abs. 1 bis 4. Ausgleichung besonderer Leistungen, Bemessung und Verteilung), § 2303 (Abs. 1. Der Pflichtteil beträgt die Hälfte des Wertes des gesetzlichen Erbteils), § 2310 (Für den hypothetischen gesetzlichen Erbteil maßgebliche Personen), § 2311 (Abs. 1. Wertansatz und Erbfall als Bewertungsstichtag), § 2315 (Konkrete Anrechnung und historischer Zuwendungswert), § 2346 (Abs. 1 und 2. Umfang eines wirksamen Erbverzichts im Unterschied zum reinen Pflichtteilsverzicht). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPEQ-GIFT-DISTRIBUTION-AND-I2` | Nettonachlass 1300000 Cent. Zwei Abkömmlinge zu je einer Hälfte der gesetzlichen Erbschaft. Beate erhielt eine Ausstattung von 500000 Cent. Dora ist durch wirksamen Erbverzicht von der gesetzlichen Erbfolge ausgeschlossen. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 450000 kleinere Währungseinheiten (EUR). · Der aufgrund wirksamen gesetzlichen Erbverzichts ausgeschlossene Abkömmling wird in dieser Ausgleichungsberechnung nicht berücksichtigt. | 0 | 3 |
+| `CPEQ-SERVICES-FROM-2057A` | In derselben hypothetischen Teilungsgruppe wird Annas länger erbrachte unbezahlte Pflege mit konkret ermittelten 400000 Cent berücksichtigt. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 425000 kleinere Währungseinheiten (EUR). | 0 | 4 |
+| `CPEQ-WRONG-VALUATION-UNIT` | Zum Rechennachweis wird eine andere Währung als im Nachlassinventar behauptet. | — | 1 | 4 |
+| `CPEQ-OPEN-HYPOTHETICAL-COHORT` | Die zugrunde gelegte hypothetische Erbfolge für gerade diese Berechnung ist sachlich noch nicht abgeglichen. | — | 0 | 5 |
+| `CPEQ-KNOWN-DESCENDANT-MISSING-FROM-LEDGER` | Dora ist nachweislich dritter beteiligter Abkömmling ohne Erbverzicht. Die angeblich vollständige Rechnung enthält weiterhin nur Anna und Beate. | — | 0 | 5 |
+| `CPEQ-UNSUPPORTED-COMBINED-OVERDRAW` | Eine behauptete kombinierte Zuteilung von 3200000 Cent überschreitet den geprüften gesamten Gruppenpool von 1300000 Cent. | — | 0 | 5 |
+| `CPEQ-RETAINED-ABOVE-STATUTORY-HALF` | Anna ist tatsächlich Miterbin. Der hinterlassene Erbteil von 350000 Cent liegt oberhalb der gewöhnlichen Hälfte von 325000 Cent, aber unter dem ausgleichungsbezogenen Pflichtteil von 450000 Cent. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 450000 kleinere Währungseinheiten (EUR). · Der Pflichtteilsmehrbetrag gegenüber dem Miterben beträgt 100000 kleinere Währungseinheiten (EUR). | 0 | 3 |
+| `CPEQ-NO-DEFICIT` | Der tatsächlich hinterlassene Erbteil deckt den ausgleichungsbezogenen Pflichtteil vollständig. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 450000 kleinere Währungseinheiten (EUR). | 1 | 3 |
+| `CPEQ-ADVERSE-EXCLUSION-OF-ADVANCEMENT` | Eine der bei der Zuwendung getroffenen Bestimmungen will die Ausstattung an Beate von der Rechnung ausnehmen. Sie würde Annas Pflichtteil auf 325000 Cent verringern. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 450000 kleinere Währungseinheiten (EUR). · Die konkret zum Nachteil des Pflichtteilsberechtigten ausgeklammerte Ausstattung bleibt in dieser Berechnung zu berücksichtigen. | 0 | 3 |
+| `CPEQ-ADVERSE-EXCLUSION-QUALIFICATION-OPEN` | Die konkrete Bestimmung ist belegt; die rechtliche Einordnung des Vorteilsausschnitts als Ausstattung steht aus. | — | 0 | 5 |
+| `CPEQ-PERMITTED-EXCLUSION-AFFECTS-THE-PAYABLE-AMOUNT` | Der Erblasser hat Annas eigene Ausstattung von 500000 Cent wirksam von der Ausgleichung ausgeschlossen. Dadurch steigt Annas Pflichtteil von 200000 auf 325000 Cent. Maßgeblich ist der Wert ohne diese Ausstattung. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 325000 kleinere Währungseinheiten (EUR). | 2 | 2 |
+| `CPEQ-EXACT-DOUBLE-RELEVANCE-ONLY-HALF` | Annas bei t=115 bewirkte Zuwendung von 300000 Cent ist bereits eingerechnet und zugleich wirksam anzurechnen. Von 250000 Cent Pflichtteil werden 150000 Cent angerechnet. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 250000 kleinere Währungseinheiten (EUR). · Nach hälftiger Anrechnung derselben Zuwendung verbleiben 100000 kleinere Währungseinheiten (EUR). | 0 | 3 |
+| `CPEQ-CREDIT-ELIMINATES-THE-HYPOTHETICAL-SURPLUS` | Nach derselben Halbanrechnung bleiben 100000 Cent Pflichtteil. Annas hinterlassener Erbteil von 150000 Cent deckt diesen Betrag. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 250000 kleinere Währungseinheiten (EUR). · Nach hälftiger Anrechnung derselben Zuwendung verbleiben 100000 kleinere Währungseinheiten (EUR). | 1 | 2 |
+| `CPEQ-OTHER-CREDIT-DISPUTES-COMPLETE-CREDIT-FILE` | Der Pflichtteilsakte mit verneinter Anrechnung steht eine andere belegte Anrechnungszuwendung gegenüber. Sie ist im Ausgleichungspool bisher nicht enthalten. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 450000 kleinere Währungseinheiten (EUR). | 1 | 3 |
+| `CPEQ-SAME-TITLE-DIFFERENT-TRANSFER` | Die zweite unter gleicher Bezeichnung registrierte Zuwendung betrifft eine andere Bewirkung bei t=120. Sie ist in der Rechnung noch nicht als dieselbe konkrete Zuwendung wiedergefunden. | Der im geprüften Verteilungsbestand maßgebliche Pflichtteilswert beträgt 250000 kleinere Währungseinheiten (EUR). | 1 | 3 |
 
 ## Wert eines übernommenen Landguts für den Pflichtteil nach § 2312 BGB
 
@@ -11361,6 +11621,54 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `356-PAID-DIGITAL-DOCUMENTATION-TYPE-CONFLICT` | Leistungs- und Bestätigungsakte widersprechen sich für dieselbe Leistung zum verwendeten körperlichen Datenträger. | Der Unternehmer hat mit der Leistung für den bezeichneten digitalen Inhalt begonnen. · Der Verbraucher hat den vorzeitigen Beginn vorher ausdrücklich gestattet. · Der Verbraucher hat die konkrete Kenntnis vom Verlust bei Leistungsbeginn bestätigt. | 1 | 2 |
 | `356-PAID-DIGITAL-CONSENT-AND-KNOWLEDGE-CONFLICT` | Dasselbe Ereignis soll Zustimmung und Kenntnisbestätigung an zwei verschiedenen Tagen belegen. | Der Unternehmer hat mit der Leistung für den bezeichneten digitalen Inhalt begonnen. · Der Verbraucher hat den vorzeitigen Beginn vorher ausdrücklich gestattet. · Der Verbraucher hat die konkrete Kenntnis vom Verlust bei Leistungsbeginn bestätigt. · Unternehmer hat eine zugeordnete Bestätigung nach § 312f zur Verfügung gestellt. | 1 | 1 |
 | `356-PAID-DIGITAL-TIMELINE-CONFLICT` | Bestätigung und Beginn des Downloads tragen dieselbe Ereigniskennung mit zwei belegten Zeiten. | Der Unternehmer hat mit der Leistung für den bezeichneten digitalen Inhalt begonnen. · Der Verbraucher hat den vorzeitigen Beginn vorher ausdrücklich gestattet. · Der Verbraucher hat die konkrete Kenntnis vom Verlust bei Leistungsbeginn bestätigt. · Unternehmer hat eine zugeordnete Bestätigung nach § 312f zur Verfügung gestellt. | 1 | 1 |
+
+## Anweisung, Annahme und Erfüllung nach §§ 783–788 BGB
+
+[Quellenzuordnung](../sources/packages/documentary-directions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DocumentaryDirectionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 783 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 784 | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 785 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 787 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 788 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Anweisung nach § 783 wird für die Originalurkunde und drei rechtlich identifizierte Rollen geprüft. Die rechtliche Vertretbarkeit einer bestimmten Sache sowie eine wirksame Vertretung werden bei Bedarf als zugeordnete Feststellungen übernommen.
+- Bei §§ 784 und 785 bleibt die rechtliche Einordnung des Einwendungsgrundes und des angebotenen Zug-um-Zug getrennt von tatsächlicher Aushändigung, Vermerk, Zugang und wirksamer Annahme.
+- Für § 787 Abs. 1 muss der berücksichtigte Teil der Deckungsschuld rechtlich derselben Leistung in derselben Währung oder Maßeinheit zugeordnet werden. Andere eigenständige Tilgungsregeln werden nicht aus der Anweisung abgeleitet.
+- § 788 bestimmt den Leistungseintritt im jeweils bezeichneten Valutaverhältnis. Weitere Folgen, die einen bestimmten Betrag oder eine bestimmte Valutaforderung voraussetzen, benötigen eine separate Feststellung.
+- § 786 ist im gepinnten BGB weggefallen und bleibt als solcher im Inventar verzeichnet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 91 (Vertretbarkeit der tatsächlich angewiesenen Sachen als rechtliche Fallfeststellung.), § 126 (Schriftform des Annahmevermerks auf der Anweisung.), § 130 (Nach der Aushändigung schriftlich vermerkte Annahme und konkret belegter Zugang.), § 274 (Zug-um-Zug und Fortgeltung des Angebots werden in der konkreten Aushändigungsakte rechtlich beurteilt.), § 362 (Rechtlich bewirkte Leistung auf die genau bezeichnete Verpflichtung. Die Deckungsschuld des Angewiesenen bleibt vom Leistungszweck der Anweisenden getrennt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `documentary-direction-money-delivered` | Das Original einer eindeutigen Anweisung über eine Geldleistung ist dem bezeichneten Empfänger ausgehändigt. | Der bezeichnete Empfänger darf die Leistung im eigenen Namen erheben. · Der Angewiesene darf auf Rechnung des Anweisenden an den Empfänger leisten. | 0 | 0 |
+| `documentary-direction-wrong-beneficiary` | Der Beleg betrifft die Aushändigung einer Urkunde an eine andere Person. | — | 0 | 2 |
+| `documentary-direction-fungible-performance` | Die Urkunde weist die Lieferung vertretbarer Sachen bestimmter Gattung an. | Der bezeichnete Empfänger darf die Leistung im eigenen Namen erheben. · Der Angewiesene darf auf Rechnung des Anweisenden an den Empfänger leisten. | 0 | 0 |
+| `documentary-direction-unique-object` | Die Anweisung bezeichnet einen einzigen individuellen Gegenstand als Leistung. | — | 2 | 0 |
+| `documentary-direction-written-before-handing` | Der Angewiesene hat bei t=16 vermerkt. Das Original wurde erst bei t=26 ausgehändigt. | Der konkrete Annahmevermerk ist schriftlich auf der Anweisung angebracht. · Der frühere schriftliche Vermerk wird mit der Aushändigung gegenüber dem Empfänger wirksam. · Nach einer wirksamen Annahme besteht die bezeichnete Pflicht gegenüber dem Anweisungsempfänger. · Die Leistung ist gegen ordnungsgemäße Aushändigung der Originalurkunde geschuldet. | 0 | 0 |
+| `documentary-direction-handing-still-in-future` | Der schriftliche Vermerk liegt vor. Bei t=20 ist das Original noch nicht ausgehändigt. | Der konkrete Annahmevermerk ist schriftlich auf der Anweisung angebracht. | 3 | 0 |
+| `documentary-direction-accepted-after-handing` | Der spätere schriftliche Vermerk bei t=34 geht bei t=37 dem Empfänger nachweislich zu. | Der konkrete Annahmevermerk ist schriftlich auf der Anweisung angebracht. · Nach einer wirksamen Annahme besteht die bezeichnete Pflicht gegenüber dem Anweisungsempfänger. · Die Leistung ist gegen ordnungsgemäße Aushändigung der Originalurkunde geschuldet. | 1 | 0 |
+| `documentary-direction-surrender-missing` | Die Annahme ist wirksam. Angebot oder Aushändigung des Originals fehlt nach der vollständig geprüften Akte. | Der konkrete Annahmevermerk ist schriftlich auf der Anweisung angebracht. · Der frühere schriftliche Vermerk wird mit der Aushändigung gegenüber dem Empfänger wirksam. · Nach einer wirksamen Annahme besteht die bezeichnete Pflicht gegenüber dem Anweisungsempfänger. | 1 | 0 |
+| `documentary-direction-earlier-tender-without-continuation` | Vor Annahme gab es ein Rückgabeangebot. Ob es für die aktuelle Leistung fortbesteht, ist offen. | Der konkrete Annahmevermerk ist schriftlich auf der Anweisung angebracht. · Nach einer wirksamen Annahme besteht die bezeichnete Pflicht gegenüber dem Anweisungsempfänger. | 1 | 1 |
+| `documentary-direction-actual-surrender` | Nach Annahme wird das Original für die konkrete Leistung an den Angewiesenen ausgehändigt. | Der konkrete Annahmevermerk ist schriftlich auf der Anweisung angebracht. · Der frühere schriftliche Vermerk wird mit der Aushändigung gegenüber dem Empfänger wirksam. · Nach einer wirksamen Annahme besteht die bezeichnete Pflicht gegenüber dem Anweisungsempfänger. · Die Leistung ist gegen ordnungsgemäße Aushändigung der Originalurkunde geschuldet. | 0 | 0 |
+| `documentary-direction-direct-defence` | Der Angewiesene hat eine belegte Einwendung unmittelbar gegenüber dem Anweisungsempfänger. | Die bezeichnete Einwendung liegt in einer gegenüber diesem Empfänger zulässigen Kategorie. | 0 | 0 |
+| `documentary-direction-indirect-defence` | Der Einwendungsgrund betrifft ausschließlich das konkrete Verhältnis zur Anweisenden und ergibt sich aus keinem Urkundentext. | — | 1 | 0 |
+| `documentary-direction-acceptance-invalid` | Das Fehlen der Urkundenform betrifft den behaupteten Annahmevermerk selbst. | Die bezeichnete Einwendung liegt in einer gegenüber diesem Empfänger zulässigen Kategorie. | 0 | 0 |
+| `documentary-direction-instruction-text` | Die Einwendung ergibt sich aus dem Inhalt genau dieser Anweisung. | Die bezeichnete Einwendung liegt in einer gegenüber diesem Empfänger zulässigen Kategorie. | 0 | 0 |
+| `documentary-direction-acceptance-text` | Eine Umfangsgrenze in der wirksam gewordenen Annahme ist im konkreten Fall belegt. | Die bezeichnete Einwendung liegt in einer gegenüber diesem Empfänger zulässigen Kategorie. | 0 | 0 |
+| `documentary-direction-actual-payment` | Annahme ist für diese tatsächliche Leistung nicht vorausgesetzt. Der Angewiesene zahlt 280 Euro, die offene Deckungsschuld beträgt 160 Euro. | Die bezeichnete Deckungsschuld erlischt in Höhe von 16000 Cent. · Die Schuld gegenüber der Anweisenden begründet für sich keine Annahme- oder Leistungspflicht aus der Anweisung. · Die Leistung der Anweisenden wird durch tatsächliche Leistung des Angewiesenen bewirkt. | 0 | 0 |
+| `documentary-direction-partial-payment` | Der Angewiesene zahlt von der angewiesenen Leistung 90 Euro. Die offene Deckungsschuld liegt darüber. | Die bezeichnete Deckungsschuld erlischt in Höhe von 9000 Cent. · Die Schuld gegenüber der Anweisenden begründet für sich keine Annahme- oder Leistungspflicht aus der Anweisung. · Die Leistung der Anweisenden wird durch tatsächliche Leistung des Angewiesenen bewirkt. | 0 | 0 |
+| `documentary-direction-accepted-amount-unknown` | Die zugeordnete Leistung ist bei t=60 bewirkt. Ihr exakter Betrag ist unbekannt. | Die Schuld gegenüber der Anweisenden begründet für sich keine Annahme- oder Leistungspflicht aus der Anweisung. · Die Leistung der Anweisenden wird durch tatsächliche Leistung des Angewiesenen bewirkt. | 0 | 1 |
+| `documentary-direction-accepted-but-unpaid` | Die Annahme liegt vor. Die Zahlung wird erst bei t=60 erbracht und wird zum früheren Stichtag t=45 nicht als Erfüllung erfasst. | Die Schuld gegenüber der Anweisenden begründet für sich keine Annahme- oder Leistungspflicht aus der Anweisung. | 2 | 0 |
+| `documentary-direction-off-ledger-payee` | An eine andere Person gezahltes Geld lässt die Zuordnung der bezeichneten Leistung offen. | Die Schuld gegenüber der Anweisenden begründet für sich keine Annahme- oder Leistungspflicht aus der Anweisung. | 0 | 2 |
+| `documentary-direction-payment-file-open` | Die Frage der tatsächlichen Leistung bleibt offen, da kein vollständiger Zahlungsbeleg vorliegt. | Die Schuld gegenüber der Anweisenden begründet für sich keine Annahme- oder Leistungspflicht aus der Anweisung. | 0 | 2 |
 
 ## Vorzeitiger Zugewinnausgleich, Berechnungsstichtag und Gütertrennung (§§ 1385–1388 BGB)
 
@@ -24049,6 +24357,71 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `payment-allocation-alternative-component-order` | Der Schuldner bietet an, entgegen der gesetzlichen Reihenfolge zuerst auf die Hauptforderung zu zahlen. | Der Gläubiger ist bei nachgewiesener abweichender Tilgungsbestimmung berechtigt, die Annahme der Leistung abzulehnen. | 1 | 0 |
 | `payment-allocation-component-order-open` | Eine von der gesetzlichen Reihenfolge abweichende Bestimmung ist bei dieser Zahlung ungeklärt. | — | 0 | 2 |
 
+## Änderungen von Zahlungsdiensterahmenverträgen nach § 675g BGB
+
+[Quellenzuordnung](../sources/packages/payment-framework-amendment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentFrameworkChangeCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675g | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Anwendungsbereich, tatsächliches Änderungsangebot, rechtlich beurteilte Fristgrenze und das bei Art. 248 §§ 2 und 3 geforderte Medium werden getrennt ausgewertet. Der hier benutzte Fristbeleg für das Änderungsangebot liegt als Kalendereingabe vor.
+- Für eine Zustimmungsfiktion braucht es eine zugeordnete wirksame Abrede und vollständige Antwortakte. Die rechtliche Reichweite, AGB-Einbeziehung und Inhaltskontrolle nach §§ 305 ff. bleiben eigene Erkenntnisse. Die Anwendung von § 675g Abs. 2 allein heilt eine unwirksame Klausel nicht.
+- Kündigungsbefugnis, Ausübung, beide Hinweispflichten und konkrete Folge eines Hinweisverstoßes sind getrennt. Das Prüfergebnis der einschlägigen Rechtsgrundlage für die Fiktion entscheidet, ob der fehlende Hinweis deren Wirksamkeit berührt.
+- Eine Abweichung nach § 675e ist nur im konkreten gesetzlichen Typ und genau für die geprüfte Regel wirksam. Die bei § 675i erfasste, konkret geprüfte Vereinbarung zur Formänderung lässt die Zweimonatsfrist unberührt.
+- Die tatsächliche Höhe eines Referenzwertes und die Auswirkung einer konkreten Berechnungsmethode liegen als getrennt zugeordnete Tatsachen vor. Die Qualifikation als öffentlich, überprüfbar und vom Anbieter zugänglich ist eigenständig sichtbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675c (Sachlicher Anwendungsbereich des Zahlungsdiensteuntertitels), § 675f (Abs. 2, eigens formal geprüfter Rahmenvertrag), § 675e (Abs. 1, 2 und 4 bei erwiesener Teilabbedingung für die konkrete Anforderung), § 675h (Abs. 3 und 4 für tatsächliche Abrechnung nach besonderer Kündigung und Verbot eines Entgelts), § 675i (Abs. 1 und Abs. 2 Nr. 1 für gesondert beurteilte Formerleichterung), § 307 (Abs. 1 und 2 für eigenständige Inhaltskontrolle einer vorformulierten Änderungsklausel), § 308 (Nr. 5 für gesonderte Prüfung einer vorformulierten fingierten Erklärung), § 130 (Tatsächlicher rechtlich zugeordneter Zugang als eigener Nachweis). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 248 § 2 EGBGB, Art. 248 § 3 EGBGB, Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 152–153. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675g-ZWEI-MONATE-UND-FORM` | Ein Bankangebot ist am belegten Ende der Zweimonatsgrenze tatsächlich zugegangen. Papier und ein lediglich flüchtiges Anzeigefenster werden verglichen. | Angebot erfüllt Frist und Form · Das rechtzeitige Angebot besteht trotz besonderer Vereinbarung zum konkret qualifizierten Kleinbetragsinstrument | 2 | 0 |
+| `675g-SCHWEIGEN-UND-ABLEHNUNG` | Ein tatsächlich einschlägiger Änderungsmechanismus trifft auf abgeschlossene oder unvollständige Antwortakten. Die Inhaltskontrolle einer anderen, umfassenden AGB-Klausel fiel negativ aus. | Zustimmung gilt nach Fristablauf bei qualifizierter Abrede und geschlossener widerspruchsfreier Akte als erteilt · Zustimmungsfiktion wirkt als Änderung in dem am vorgesehenen Zeitpunkt noch bestehenden Rahmen | 3 | 2 |
+| `675g-HINWEIS-UND-FRISTLOSE-KUENDIGUNG` | Bei tatsächlich vereinbarter Zustimmungsfiktion sind beide Hinweise erforderlich. Kündigung geht vor dem Änderungstermin zu. | Mit dem Angebot genannte Folgen des Schweigens und Kündigungsrechte erfüllen die Hinweispflicht · Fehlender Hinweis auf die kostenfreie Kündigung lässt die Pflicht, darauf hinzuweisen, bestehen · Rechtzeitig zugegangene Kündigung beendet den Rahmenvertrag ohne Frist und ohne Kündigungsentgelt | 2 | 0 |
+| `675g-REFERENZZINS-UND-WECHSELKURS` | Zinssatz beruht auf öffentlicher prüfbarer Quelle und Kurs auf einer öffentlichen beziehungsweise vom Anbieter zugänglich gemachten Quelle. | Der beiderseits überprüfbare öffentliche Referenzzins ist vereinbart und rechtlich geeignet · Öffentlich zugänglicher, vertraglich bezeichneter Referenzwechselkurs ist geeignet · Der Dienstleister macht den vertraglich vereinbarten Wechselkurs zugänglich · Abrede und genau zugeordnete Referenzänderung wirken ohne vorherige Unterrichtung · Gesondert belegte Benachteiligung durch die vereinbarte Methode ist untersagt | 0 | 0 |
+
+## Kündigung und Entgeltanteile beim Zahlungsdiensterahmen nach § 675h BGB
+
+[Quellenzuordnung](../sources/packages/payment-framework-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentFrameworkExitCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675h | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ordentliche Kündigungen von Nutzer und Anbieter haben eigenständige Voraussetzungen. Verwendet wird der genau zugeordnete Zugang. Kündigungswirkung und zum Bewertungszeitpunkt tatsächlich eingetretenes Ende werden getrennt geprüft.
+- Monate werden nach §§ 187 Abs. 1 und 188 Abs. 2 und 3 nach Kalendertagen berechnet. Das Modell verwendet eine Mindestzeit ab Zugangsereignis. § 193 verschiebt in diesem Ansatz keine schon zugegangene Erklärung am Ende einer laufenden Mindestzeit.
+- Die einschlägige besondere fristlose Kündigung nach § 675g Abs. 2 kann unmittelbar an die anteilige Abrechnung angeschlossen werden. Andere Beendigungsgründe benötigen eine gesonderte, auf denselben Vertrag, Akt und Zeitpunkt bezogene Feststellung.
+- Entgeltaufteilung und Rückerstattung berücksichtigen den bezeichneten Abrechnungszeitraum und die tatsächlich zugeordneten Zahlungen. Ein nicht genau teilbarer Centbetrag bleibt offen, solange keine rechtlich anerkannte Rundung oder Aufteilung vorliegt. Eine Kontogebühr für tatsächlich andere Leistungen benötigt ihren eigenen Rechtsgrund.
+- Die Originaldatei der Richtlinie (EU) 2015/2366 war an den geprüften amtlichen Endpunkten nicht abrufbar. Die Unterschiede zum Richtlinienmodell unter Art. 55 sind über die amtliche Begründung aus BT-Drs. 18/11495 und die geltende BGB-Regel offengelegt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675e (Abs. 1, 2 und 4 für die beweisabhängige Wirksamkeit etwaiger Abweichungen), § 675f (Abs. 2 für den konkret qualifizierten Rahmenvertrag), § 675g (Abs. 2 für die formale Zuordnung einer dort wirksam ausgeübten fristlosen Kündigung), § 130 (Gesonderte Zugangsprüfung, Zustandekommen und Adressat der Kündigung), § 186 (Gesetzliche Frist- und Terminsbestimmungen), § 187 (Abs. 1, Tag des Zugangsereignisses wird nicht mitgerechnet), § 188 (Abs. 2 und 3 für korrespondierende Kalendertage und fehlenden Kalendertag), § 193 (Späteste Erklärung und Leistung bleiben von der hier berechneten Mindestzeit nach tatsächlichem Zugang zu unterscheiden). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 248 § 2 EGBGB, Art. 248 § 3 EGBGB, Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 155. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675h-NUTZERFRIST` | Der Vertragsrahmen ist festgestellt. Keine Frist, ein wirksam vereinbarter Monat und eine unwirksame längere Frist werden unterschieden. | Nutzerkündigung ohne vereinbarte Frist ist zu ihrem rechtlich bestimmten Termin wirksam · Vereinbarte zweimonatige Nutzerfrist ist unwirksam · Kündigung gilt bei unwirksamer langer Frist und fehlender anderweitiger wirksamer Frist | 1 | 0 |
+| `675h-ANBIETERFRIST-UND-FORM` | Der Anbieter kündigt einen unbefristeten Rahmen mit vereinbartem Kündigungsrecht. Zugang, Mindestfrist und dauerhafte Form sind konkret belegt. | Kündigung wahrt Befugnis, zweimonatige Frist und Form · Fehlender 31. im letzten Monat ist nach den Kalenderregeln berücksichtigt | 3 | 1 |
+| `675h-ANTEIL-UND-VORAUSZAHLUNG` | Der Vertrag endet genau zur Hälfte des Gebührenzeitraums. Vorauszahlung des ganzen Entgelts und rechtlich genau zugeordnete Teilvorauszahlung werden unterschieden. | Zeitlich bis zur Beendigung zugeordneter Teil der regelmäßigen Gebühr ist festgestellt · Belegter Vorauszahlungsbetrag für die Zeit nach Vertragsende ist zu erstatten · Der belegte Teilbetrag der konkreten Vorauszahlung ist zu erstatten | 1 | 2 |
+| `675h-FOLGE-NACH-AENDERUNGSKUENDIGUNG` | Der Nutzer übt § 675g Abs. 2 aus. Für den dann tatsächlich beendeten Rahmen wird die regelmäßige Gebühr zeitbezogen aufgeteilt. | Die genau zugeordnete Sonderkündigung trägt die anteilige Abrechnung | 0 | 0 |
+| `675h-KEIN-ENTGELT-FUER-KUENDIGUNG` | Ein Rahmenvertrag sieht eine Gebühr allein für die Bearbeitung der Kündigung in der Anfangszeit vor. | Eine Gebühr für die Kündigung als solche darf nicht vereinbart werden | 1 | 0 |
+
 ## Quittung, Kosten, Überbringermacht und Schuldschein (§§ 368–371 BGB)
 
 [Quellenzuordnung](../sources/packages/payment-receipts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentReceipts.lean)
@@ -24107,6 +24480,42 @@ Für 6109 der 8657 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `pr-creditor-unavailability-other-document` | Die bewiesene Behauptung über Rückgabeunfähigkeit bezieht sich auf ein anderes Dokument. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. | 2 | 0 |
 | `pr-admission-publicly-authenticated` | Die Schuld ist erloschen, Gero behauptet Rückgabeunfähigkeit und gibt ein öffentlich beglaubigtes Anerkenntnis für dieselbe Schuld ab. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. · Nach der zugeordneten Behauptung der Rückgabeunfähigkeit kann der Schuldner das öffentlich beglaubigte Anerkenntnis des Erlöschens verlangen. · Das öffentlich beglaubigte Anerkenntnis des Erlöschens dieser Forderung ist abgegeben. | 0 | 0 |
 | `pr-admission-premature` | Das ausgewählte öffentliche Anerkenntnis ist vor der belegten vollständigen Schuldtilgung datiert. | Der Schuldner kann wegen der vollständig erloschenen Forderung die Rückgabe des Schuldscheins neben der Quittung verlangen. · Nach der zugeordneten Behauptung der Rückgabeunfähigkeit kann der Schuldner das öffentlich beglaubigte Anerkenntnis des Erlöschens verlangen. | 1 | 0 |
+
+## Zahlungsdiensteverträge, Drittzugang und Entgelte nach § 675f BGB
+
+[Quellenzuordnung](../sources/packages/payment-service-agreements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentServiceAgreementsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675f | 14 | 10 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Einzelvertrag, Rahmen, Konto und Auftrag werden am konkret bezeichneten Dienst und Zeitbezug geprüft. Die rechtliche Vertragsbildung, weitere Ausführungsvoraussetzungen und die Einordnung des Dienstes nach § 675c und ZAG bleiben eigenständige Nachweise.
+- Der Übergang für einen ab dem 13. Januar 2018 erstmals abgewickelten Zahlungsvorgang ändert die Rechtsbeurteilung des bisherigen Rahmenvertrags nicht. Art. 229 § 45 Abs. 4 EGBGB führt für § 675f Abs. 3 einen eigenen Rechtsstand ab Stichtag ein.
+- Rechtsgrund und Zahlungsfluss sind verschiedene Tatsachen. Bei der Online-Ausnahme bleibt eine fehlende Angabe offen. Die Beweislast ist als aus BT-Drs. 18/11495 Druck-S. 154 erläuterte Folge formal getrennt.
+- Zulassungsgebundene Nebenentgelte sind getrennt von Hauptleistung, möglicher § 675e-Abdingung und gesonderter Anspruchsfälligkeit. Für weitere Gebühren wird nur die genau bezeichnete, rechtlich positiv festgestellte gesetzliche Zulassung verwendet.
+- Der sachlich betroffene Zahlungsdienst ist vom technischen Vorgang und weiteren Vertragstypen abgegrenzt. Die Materialien nennen Art. 62 Abs. 3 sowie Art. 66 und 67 der Richtlinie (EU) 2015/2366. Die direkte offizielle EU-Datei war an den getesteten Endpunkten nicht abrufbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675c (Abs. 2–4 und die dort verwiesenen Begriffsbestimmungen für die sachliche Erfassung von Zahlungsdiensten), § 675d (Abs. 4 als eigenständig formal ausführbare besondere Entgeltzulassung für zusätzliche Informationen), § 675e (Abs. 1 und 4 zur getrennten Prüfung einer wirksamen nachteiligen Abweichung und möglichen Abbedingung von § 675f Abs. 5 Satz 2), § 675h (Abs. 4 als gesetzlicher Ausschluss einer Kündigungsgebühr), § 675l (Abs. 1 Satz 3, genau begrenzter Aufwendungsersatz für ein zu ersetzendes Instrument), § 675p (Abs. 4 Satz 3 als Zulassung bei Bearbeitung des dort geregelten späten Widerrufs), § 675y (Abs. 5 Satz 5 für besondere Tätigkeiten bei fehlerhafter Kundenkennung), § 675o (Abs. 1 Satz 4 als im Autorfall extern rechtlich festgestellte Zulassung für berechtigte Ablehnung eines Zahlungsauftrags), § 270a (Eigenständiges Recht über Zuschläge, getrennt von Anreiz und Ermäßigung beim Rahmenvertrag). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–4 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 153–154, Druck-S. 180, Druck-S. 154–155. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675f-EINZELZAHLUNG` | Der Zahlungsdienstleister hat gegenüber dem Zahler nur die Überweisung U-102 übernommen. | Die Ausführung der vereinbarten Einzelüberweisung ist geschuldet | 1 | 0 |
+| `675f-RAHMEN-UND-GEMEINSAMES-KONTO` | Der Rahmen für wiederholte Überweisungen ist Bestandteil eines Girovertrags und umfasst das Konto zweier gemeinsamer Kontoinhaber. | Der Rahmen verpflichtet zur Ausführung einzelner und wiederholter Zahlungen · Führung des auf den Nutzer und eine weitere Person lautenden Zahlungsverkehrskontos ist geschuldet · Der Zahlungsrahmen kann als abgegrenzter Vertragsbestandteil bestehen | 1 | 0 |
+| `675f-KONTOZUGANG-DRITTDIENST` | Ein für den Nutzer online erreichbares Konto wird zur Kontoauskunft verwendet. Der Kontoführer verlangt einen Vertrag mit dem fremden Dienst. | Nutzung des Kontoauskunftsdienstes ist zulässig · Bedingung eines besonderen Vertrags zwischen Kontoführer und Auskunftsdienst ist verboten · Das nachweislich nicht online erreichbare Konto fällt unter die Ausnahme | 0 | 1 |
+| `675f-ALTVERTRAG-ZUGANG-AB-2018` | Auf einen älteren Vertrag wird die Sonderregel zum Onlinekontozugang ab dem 13. Januar 2018 angewandt. | Der konkret festgestellte Altvertrag trägt nach Stichtag das Zugangsrecht | 2 | 0 |
+| `675f-ZAHLUNGSVORGANG-UND-AUFTRAG` | Der Rechtsgrund der Geldübermittlung ist offen. Der Zahler erteilt eine Weisung über den Zahlungsempfänger. | Der Geldfluss erfüllt den Begriff des Zahlungsvorgangs trotz offenem Grundgeschäft · Die Weisung des Zahlers an seinen Zahlungsdienstleister ist ein Zahlungsauftrag · Die konkrete Weisung ist auch ohne tatsächliche Ausführung ein Zahlungsauftrag | 2 | 0 |
+| `675f-ENTGELT-UND-NEBENKOSTEN` | Zwei belegte Entgelte betreffen eine Hauptleistung und eine gesondert gesetzlich geprüfte, zulässige Nebenleistung. | Das wirksam vereinbarte Hauptleistungsentgelt ist geschuldet · Der ausdrücklich zugelassene und angemessen vereinbarte Nebenaufwand ist geschuldet | 1 | 1 |
+| `675f-ENTGELT-GRENZEN` | Die Akte setzt für denselben Vertragsschluss zwei Zeitmarken an. Als vermeintlicher Gebührenrechtsgrund werden ein Verbot, die allgemeine Zulassungsschwelle und eine begrenzte Ersatzbefugnis verglichen. | — | 4 | 2 |
+| `675f-ANREIZ-DES-EMPFAENGERS` | Ein Vertrag soll dem Zahlungsempfänger Rabatt oder eine Sachprämie für die Zahlung mit Instrument C-20 verbieten. | Der Ausschluss des Rabatts ist für diesen Rahmenvertrag untersagt · Auch der Ausschluss des anderen Anreizes ist untersagt | 1 | 0 |
 
 ## Zahlungsdienstinformation, Entgelte und Gebietsgrenzen nach § 675d BGB
 
