@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2254 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9333 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2239 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2223 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2294 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9441 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2279 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2263 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 6953 Beweisterme und 18563 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 18854 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 7077 Beweisterme und 18841 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19021 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6607 der 9441 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 763 | 126 |
+| 2 · Recht der Schuldverhältnisse | 889 | 788 | 101 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 389 | 88 |
-| 5 · Erbrecht | 436 | 420 | 16 |
+| 4 · Familienrecht | 477 | 393 | 84 |
+| 5 · Erbrecht | 436 | 431 | 5 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -10890,6 +10890,36 @@ Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGIA-EINREDE-IN-DERSELBEN-ZEITMARKE-WIE-TEILUNG` | Teilung und angebliche Ausübung werden auf dieselbe Zeitmarke datiert. Der Nachweis ihrer Reihenfolge wird variiert. | Über den vorhandenen zugewiesenen Wert hinaus kann der Schuldner im Innenverhältnis 1050 Cent verweigern. · Die konkrete Dürftigkeitseinrede wurde zu dem festgestellten historischen Zeitpunkt wirksam erhoben. · Für Verantwortung und Ersatz von Aufwendungen wird im konkreten Innenausgleich nach §§ 1978 und 1979 verfahren. | 0 | 2 |
 | `FGIA-WIDERSPRUCH-ZWISCHEN-GLEICHZEITIGER-DECKUNG-UND-EINREDE` | Am selben Stichtag stehen ein ausdrücklich ausgeschlossener Kostengrund und ausreichende Deckung einem behaupteten positiven Wirksamkeitsbeleg gegenüber. | Die konkrete Dürftigkeitseinrede wurde zu dem festgestellten historischen Zeitpunkt wirksam erhoben. | 2 | 3 |
 
+## Ausschließung eines gemeinschaftlichen Abkömmlings und Zahlung aus dem Gesamtgut (§ 1511 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-descendant-exclusion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityDescendantExclusionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1511 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die einschlägigen testamentarischen Klauseln sind konkretisiert. Einzelausschließung, Gesamtausschließung gemäß § 1509 und tatsächlicher Eintritt der Fortsetzung sind unterschiedliche Prüfgegenstände. Die bei Ausschluss aller potenziell Berechtigten oder nach weiteren wirksamen Ausschlüssen bestehende Rechtslage wird als gesondert zu beurteilende Folge für dieselbe Masse behandelt.
+- Der rechtlich ermittelte dem ursprünglichen Güterstand zugeordnete Nettoansatz ist eine fallgebundene Werteingabe. Der Betrag wird mit der hypothetischen gesetzlichen Erbquote unter Fortgeltung des früheren Güterstands und der entsprechenden Pflichtteilsquote errechnet. Spätere Einreden oder ergänzende Ansprüche bleiben entsprechend dem Einzelfall gesondert beurteilbar.
+- Die Anrechnungsrechnung bezieht sich auf einen konkret identifizierten Zahlvorgang. Der Eingabewert erfasst den rechtlich zugeordneten Teil einer Zahlung. Andere Zahlungen und vorher vorgenommene Anrechnungen sind bei der Wahl des Überschusses derselben Masse gesondert zuzuordnen. Ein rechnerischer negativer Saldo wird als Betrag ausgewiesen. Eine zusätzliche Haftung folgt daraus erst nach eigener rechtlicher Prüfung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1371 (Ein etwaiger Ansatz des Zugewinnausgleichs muss zum tatsächlichen Güterstand passen.), § 1482 (Der hypothetische gewöhnliche Erbfall bezieht allein den Anteil des Verstorbenen am früheren ehelichen Gesamtgut ein.), § 1483 (Tod und konkret gemeinsame Abkömmlinge bei feststehender Fortsetzungsabrede.), § 1484 (Gesonderte Voraussetzung einer rechtlich nicht abgelehnten Fortsetzung.), § 1501 (Absatz 1 als Modell für Einrechnung und Abzug. Absatz 2 liefert die gesondert rechtlich zu klärende Frage einer abweichenden Vereinbarung.), § 1509 (Vorgelagerte Prüfung eines möglicherweise wirksamen Ausschlusses der gesamten Fortsetzung.), § 1516 (Wirksamkeitsvoraussetzungen durch erforderliche Zustimmung oder passendes gemeinschaftliches Testament.), § 1931 (Gesetzliche Quote des Ehegatten, einschließlich der hier abgegrenzten Sonderregel für Gütertrennung.), § 1933 (Ehegattenerbrecht kann auch bei bestehender Ehe aus konkret festgestellten Antragsgründen ausgeschlossen sein.), § 2303 (Pflichtteil eines Abkömmlings als Wert der Hälfte des gesetzlichen Erbteils.), § 2309 (Persönlicher Pflichtteilsanspruch bei konkurrierenden nahen Angehörigen.), § 2310 (Ermittlung der Berechnungsquote.), § 2311 (Bewertungsstand und Wertansatz des zugeordneten Bestands.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGAK-KONKRETES-GEMEINSAMES-KIND-MIT-WIRKSAMER-KLAUSEL` | Nur das von dieser wirksamen Verfügung betroffene gemeinsame Kind wird von der konkreten Fortsetzung ausgeschlossen. Seine Rechtsstellung im Nachlass ist eine eigene Frage. | Die wirksame Klausel schließt den bezeichneten gemeinschaftlichen Abkömmling von der Teilnahme an genau dieser Fortsetzung aus. · Die besondere Anspruchsgrundlage für eine Zahlung aus dieser fortgesetzten Masse ist dem Grunde nach geprüft. · Der entsprechend ermittelte Pflichtteilsbetrag aus dem zugeordneten früheren Gesamtgut beträgt 3000 Cent. · Die Ausschließung erfasst die Teilnahme an dieser Fortsetzung. Die erbrechtliche Stellung im Nachlass des verstorbenen Ehegatten wird selbstständig nach den dafür geltenden Vorschriften beurteilt. | 0 | 0 |
+| `FGAK-FREMDES-KIND-ODER-FEHLENDE-ZUSTIMMUNG` | Der einseitige Abkömmling und die fehlende besondere Zustimmung werden als eigenständige Gegenfälle geprüft. | — | 8 | 0 |
+| `FGAK-FORTBESTAND-NACH-AUSSCHLIESSUNG-OFFEN` | Der Fortbestand mit den übrigen Abkömmlingen oder ein rechtlich möglicher vollständiger Ausschluss der Fortsetzung ist noch offen. | — | 0 | 8 |
+| `FGAK-QUOTENRECHNUNG-MIT-EHELICHEM-VORSACHVERHALT` | Der besondere Betrag wird aus 32.000 Cent aus dem früheren ehelichen Gesamtgut und einer gesetzlichen Quote von drei Sechzehnteln errechnet. Ein tatsächlich rechtlich begründeter Ausschluss des Ehegatten ändert die Quote. | Die wirksame Klausel schließt den bezeichneten gemeinschaftlichen Abkömmling von der Teilnahme an genau dieser Fortsetzung aus. · Die besondere Anspruchsgrundlage für eine Zahlung aus dieser fortgesetzten Masse ist dem Grunde nach geprüft. · Der entsprechend ermittelte Pflichtteilsbetrag aus dem zugeordneten früheren Gesamtgut beträgt 3000 Cent. · Die Ausschließung erfasst die Teilnahme an dieser Fortsetzung. Die erbrechtliche Stellung im Nachlass des verstorbenen Ehegatten wird selbstständig nach den dafür geltenden Vorschriften beurteilt. · Der entsprechend ermittelte Pflichtteilsbetrag aus dem zugeordneten früheren Gesamtgut beträgt 4000 Cent. | 0 | 0 |
+| `FGAK-WERT-ODER-GUETERSTAND-PASST-NICHT-ZUM-HYPOTHETISCHEN-ERBFALL` | Ungeklärte Bewertung und ein Betrag aus einer anderen Masse führen zu keiner Bezifferung. Fälschlich angesetzte Gütertrennung oder Zugewinn widersprechen der zum Erbfall festgestellten ehelichen Gütergemeinschaft. | Die wirksame Klausel schließt den bezeichneten gemeinschaftlichen Abkömmling von der Teilnahme an genau dieser Fortsetzung aus. · Die besondere Anspruchsgrundlage für eine Zahlung aus dieser fortgesetzten Masse ist dem Grunde nach geprüft. · Die Ausschließung erfasst die Teilnahme an dieser Fortsetzung. Die erbrechtliche Stellung im Nachlass des verstorbenen Ehegatten wird selbstständig nach den dafür geltenden Vorschriften beurteilt. | 1 | 3 |
+| `FGAK-ABSCHLAG-NUR-FUER-TATSAECHLICHE-ZAHLUNG` | Der ausgeschlossene Abkömmling erhält 1.500 Cent auf den Anspruch von 3.000 Cent. Die Rechnung verwendet die geflossene Zahlung. Bei lediglich geplanter oder zeitlich nicht eingeordneter Zahlung bleibt die Buchung aus. | Die tatsächlich auf den besonderen Anspruch geleistete Zahlung ist bei der Auseinandersetzung im gesetzlich erfassten Umfang in den Gesamtwert einzurechnen. · Die tatsächlich auf den besonderen Anspruch geleistete Zahlung ist bei der Auseinandersetzung im gesetzlich erfassten Umfang auf die Hälfte der Abkömmlinge anzurechnen. · Rechnerischer Bestand 21500 Cent. Rechnerische Abkömmlingshälfte vor Belastung 10750 Cent. Saldo danach 9250 Cent. | 3 | 6 |
+| `FGAK-GLEICHMARKE-ZUM-ERBFALL-UND-UEBERZAHLUNG` | Die tatsächliche Reihenfolge der Zahlung zur Entstehung der Fortsetzung ist bei Gleichmarke maßgeblich. Bei einer Zahlung von 5.000 Cent dürfen die geprüften 2.200 Cent auf den besonderen Anspruch übernommen werden, sobald genau dieser Teil rechtlich zugeordnet ist. | Die tatsächlich auf den besonderen Anspruch geleistete Zahlung ist bei der Auseinandersetzung im gesetzlich erfassten Umfang in den Gesamtwert einzurechnen. · Die tatsächlich auf den besonderen Anspruch geleistete Zahlung ist bei der Auseinandersetzung im gesetzlich erfassten Umfang auf die Hälfte der Abkömmlinge anzurechnen. · Rechnerischer Bestand 22200 Cent. Rechnerische Abkömmlingshälfte vor Belastung 11100 Cent. Saldo danach 8900 Cent. | 0 | 4 |
+| `FGAK-INNENLAST-NACH-BELEGTEM-VORTEIL` | Der tatsächlich begünstigte Abkömmling trägt die nachgewiesene interne Last. Ein Abkömmling ohne Vorteil trägt keine solche Last. Bei einem ungeklärten Vorteil bleibt die Innenzuordnung offen. | Im Verhältnis der Abkömmlinge zueinander trägt gerade der von dieser Ausschließung begünstigte Beteiligte die Zahlung im rechtlich zugeordneten Umfang. · Die interne Last des konkret bezeichneten Anteilsrechts beträgt 1500 Cent. | 2 | 2 |
+| `FGAK-ABWEICHUNG-NUR-FUER-DIE-BEZEICHNETE-BUCHUNG` | Die konkret als zulässig geprüfte abweichende Abrede zu einer Buchung lässt den anderen vom Gesetz vorgesehenen Rechnungsschritt weiter gelten. | Die tatsächlich auf den besonderen Anspruch geleistete Zahlung ist bei der Auseinandersetzung im gesetzlich erfassten Umfang auf die Hälfte der Abkömmlinge anzurechnen. · Die tatsächlich auf den besonderen Anspruch geleistete Zahlung ist bei der Auseinandersetzung im gesetzlich erfassten Umfang in den Gesamtwert einzurechnen. | 4 | 0 |
+
 ## Abrechnungs- und Haftungsregeln bei Auseinandersetzung der fortgesetzten Gütergemeinschaft (§ 1498 BGB)
 
 [Quellenzuordnung](../sources/packages/continued-community-distribution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityDistributionCases.lean)
@@ -11292,6 +11322,37 @@ Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGLI-SCHULDNER-UNKENNTNIS-UND-FREMDE-KENNTNISAKTE` | Die ausdrückliche Unkenntnis des konkreten Schuldners und ein auf einen anderen Schuldner bezogener Kenntnisbeleg werden getrennt ausgewertet. | — | 1 | 1 |
 | `FGLI-SCHULDNERSCHUTZ-ENTSPRECHEND-406-407-408` | Drei getrennte Belegkonstellationen prüfen die Aufrechnung, die Leistung an den bisherigen Gläubiger und die Leistung an die spätere Gläubigerin. | Die Aufrechnung ist gegenüber dieser nach § 1473 zugeordneten Masse unter den Voraussetzungen des § 406 geschützt. · Die Masse muss den konkret zugeordneten Schuldnervorgang gegenüber dem bisherigen Gläubiger entsprechend § 407 gelten lassen. · Die Masse muss den konkret zugeordneten Schuldnervorgang gegenüber einem weiteren Beteiligten entsprechend § 408 gelten lassen. | 0 | 0 |
 | `FGLI-KENNTNIS-BEI-LEISTUNG-SCHLIESST-SCHUTZ-AUS` | Der Schuldner wusste bei der Leistung an den bisherigen Gläubiger bereits von der konkret belegten Forderungszuordnung. | Der Schuldner muss die konkret zugeordnete Forderungszugehörigkeit ab der belegten Kenntnis gegen sich gelten lassen. | 1 | 0 |
+
+## Herabsetzung, Entziehung, Schutz und Zuwendung eines Anteils nach §§ 1512–1514 BGB
+
+[Quellenzuordnung](../sources/packages/continued-community-share-orders.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityShareOrdersCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1512 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1513 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1514 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Erster Todesfall, rechtliches Ende der Fortsetzung, Zuordnung des Anteils zur Abrechnung, verfügbarer Jahresreinertrag und der spätere Todesfall eines Abkömmlings unterscheiden sich.
+- Eine zu weit gehende Herabsetzung wird für die vorgelegte Verfügung zurückgewiesen. Eine anderweitig rechtlich mögliche teilweise Aufrechterhaltung oder andere Auslegung braucht eine gesonderte Zuordnung zum festgestellten Text und wird nicht automatisch aus der Zahl abgeleitet.
+- Tatsächliche Pflichtteilsentziehung und schützende Beschränkung eines Anteils sind verschieden. Die entsprechend geprüfte ursprüngliche Verfügung gilt für den bezeichneten Umfang; jährliche Rechnungsbeträge und mögliche spätere Nachfolger werden erst mit zugeordneten gesonderten Akten ausgewiesen.
+- Die Zuwendung an Dritte wird für eine ausdrücklich zugeordnete Ausschlussklausel und eine konkrete Verfügung bewertet. Mehrere Zuwendungen aus demselben entzogenen Betrag werden in einer vollständigen, zugeordneten Rechnung gemeinsam geprüft. Bei Überschreiten der Summe bleibt die Zuteilung bei fehlender rechtlich belegter Auflösung streitig.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1503 (Gesetzliche relative Beteiligung der fortgesetzt anteilsberechtigten Abkömmlinge.), § 1516 (Form und Beteiligung des anderen Ehegatten für die genau bezeichnete Verfügung.), § 2303 (Rechtliche Pflichtteilsstellung des zur konkreten Verfügung gehörenden Abkömmlings.), § 2333 (Tatbestände einer konkret belegten Pflichtteilsentziehung.), § 2336 (Absätze 2 und 3 zu konkreter Grundangabe, Errichtungszeitpunkt und Beweislast.), § 2337 (Rechtlich festgestellte Verzeihung als Einfluss auf das konkret herangezogene Pflichtteilsentziehungsrecht.), § 2338 (Absatz 1: Gefahr und Schutzwirkungen einschließlich Nachfolge und jährlichem Reinertrag. Absatz 2: rechtzeitige Grundangabe, Beweis und Wegfall der Gefährdungsursache am Erbfall.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGSA-HALBIERUNG-ODER-ZULAESSIGER-FESTBETRAG` | Der konkret vor der Verfügung gebührende Anteil beträgt 8.000 Cent. Die Hälfte oder ein verbleibender Betrag von 5.600 Cent genügen der Grenze. | Die für diesen Anteil gewählte Herabsetzung hält die gesetzliche Grenze ein. Die spätere Zuordnung zum Recht des beteiligten Abkömmlings wird eigenständig geprüft. · Die wirksame Herabsetzung des konkreten Anteils erhält dem davon betroffenen Abkömmling mindestens die gesetzlich genannte Hälfte. · Dem Abkömmling verbleiben 4000 Cent. Der entzogene Wert beträgt 4000 Cent. · Dem Abkömmling verbleiben 5600 Cent. Der entzogene Wert beträgt 2400 Cent. | 0 | 0 |
+| `FGSA-ZU-WEITGEHENDE-HERABSETZUNG-UND-OFFENER-WERT` | Ein verbleibender Betrag von 2.000 Cent aus 8.000 Cent unterschreitet die Grenze. Eine festgelegte hälftige Herabsetzung bleibt bei noch offenem Ausgangswert unbeziffert. | Die für diesen Anteil gewählte Herabsetzung hält die gesetzliche Grenze ein. Die spätere Zuordnung zum Recht des beteiligten Abkömmlings wird eigenständig geprüft. · Die wirksame Herabsetzung des konkreten Anteils erhält dem davon betroffenen Abkömmling mindestens die gesetzlich genannte Hälfte. | 8 | 1 |
+| `FGSA-ENTZIEHUNG-VERLANGT-GRUND-ANGABE-UND-NACHWEIS` | Der konkret bezeichnete und rechtlich festgestellte Entziehungsgrund trägt die Anordnung des Anteilsentzugs. Fehlende Grundangabe, fehlender Nachweis oder spätere Verzeihung ergeben Gegenfälle. | Die geprüfte Verfügung entzieht 8000 Cent aus genau diesem Anteilsrecht. | 3 | 6 |
+| `FGSA-FORTBESTEHENDE-GEFAEHRDUNG-REINERTRAG-UND-NACHFOLGE` | Erhebliche Überschuldung war bei Errichtung begründet und beim ersten Tod noch gegeben. Der jährliche Reinertrag beträgt 1.500 Cent. Der spätere Erbfall bestimmt zwei gesetzliche Nachfolger zu jeweils einer Hälfte. | Eine auf fortbestehender erheblicher Gefährdung beruhende Beschränkung des konkreten Anteils ist gesetzlich geprüft. · Die nach dem späteren Tod ermittelten Personen und Quoten sind [{ person := "Mina", stem := ["Mina"], quota := (1 : Rat)/2 }, { person := "Deniz", stem := ["Deniz"], quota := (1 : Rat)/2 }]. · Der ermittelte Jahresreinertrag für den Abkömmling beträgt 1500 in der belegten Währung. · Der konkrete Anteil unterliegt der angeordneten lebenszeitigen Verwaltung. Dem Abkömmling gebührt der jährliche Reinertrag. | 3 | 0 |
+| `FGSA-GEFAEHRDUNG-ENTFALLEN-ODER-FREMDES-VERMOEGEN` | Nachweislich weggefallene Überschuldung oder ungeklärte Fortdauer wirken sich auf die Schutzanordnung aus. Eine Verwalteranordnung für fremdes Vermögen erfasst den konkret geschützten Anteil nicht. | Eine auf fortbestehender erheblicher Gefährdung beruhende Beschränkung des konkreten Anteils ist gesetzlich geprüft. · Der Anteil geht bei belegter wirksamer Anordnung mit dem Tod des Abkömmlings im entsprechenden Umfang an seine gesetzlichen Erben. | 4 | 3 |
+| `FGSA-ZUWEISUNG-AN-DRITTE-NUR-BIS-ZUR-WIRKSAMEN-ENTZIEHUNG` | Bei einem wirksam entzogenen Betrag von 2.400 Cent reicht die Grundlage für eine Zuwendung von 1.000 Cent. 2.401 Cent überschreiten die Grundlage. Zusätzlich wird die zulässige Zuwendung aus einem vollständig entzogenen Anteil geprüft. | Die Zuwendung von 1000 Cent liegt einzeln innerhalb des tatsächlich entzogenen Betrags. Die gemeinsame Deckung mehrerer Zuwendungen wird anhand aller zugeordneten Klauseln geprüft. · Die Zuwendung von 8000 Cent liegt einzeln innerhalb des tatsächlich entzogenen Betrags. Die gemeinsame Deckung mehrerer Zuwendungen wird anhand aller zugeordneten Klauseln geprüft. | 1 | 1 |
+| `FGSA-KONKURRIERENDE-ZUWENDUNGEN-UND-DOPPELBUCHUNG` | Zwei Klauseln zu je 2.000 Cent passen einzeln in den Wert von 2.400 Cent. Gemeinsam überschreiten sie die Grenze, und die Priorität bleibt ungeklärt. Zwei verschiedene Klauseln, die zusammen 2.400 Cent ergeben, sind gedeckt. Eine identische Doppelerfassung wird nur einmal gezählt. | Die Zuwendung von 2000 Cent liegt einzeln innerhalb des tatsächlich entzogenen Betrags. Die gemeinsame Deckung mehrerer Zuwendungen wird anhand aller zugeordneten Klauseln geprüft. · Die Zuwendung hält die Grenze des entzogenen Betrags zusammen mit den weiteren daraus verfügten Zuwendungen ein. | 0 | 2 |
 
 ## Verteilung und Ausgleich innerhalb der Abkömmlingshälfte (§ 1503 BGB)
 
@@ -11896,6 +11957,38 @@ Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `cd-contradictory-acceptance` | Behauptete Annahme und zugleich belegte unterbliebene erforderliche Mitwirkung zur gleichen Leistungszeit. | Die erforderliche kalendermäßig bestimmte Mitwirkung blieb aus. Das Leistungsangebot ist entbehrlich. | 9 | 2 |
 | `cd-ended` | Der Verzugsbeginn und die spätere Beendigung bei t45 sind eigenständig belegt. | Der Schuldner hat die konkrete Leistung tatsächlich gehörig angeboten. · Der Gläubiger gerät zu diesem Zeitpunkt bezüglich der bezeichneten Leistung in Annahmeverzug. | 10 | 0 |
 
+## Vertrag, Verwahrungspflichten, Aufwendungen und Schadensersatz nach §§ 688–694 BGB
+
+[Quellenzuordnung](../sources/packages/custody-agreements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CustodyAgreementsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 688 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 689 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 690 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 691 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 692 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 693 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 694 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Wirksamkeit der Verwahrungsabrede, rechtswirksam zugeordnete tatsächliche Übergabe, erwartete Entgeltlichkeit und Fremdrollen können ausdrücklich fallbezogene Rechtsbeurteilungen sein.
+- Eigene Sorgfalt, grobes Verschulden, Gefahr, sachgerechte Aufwendung, rechtzeitige Warnung und kausale Schadensidentität sind unterschiedliche Beurteilungen. Aus der Haftungsbeschränkung bei gestatteter Drittverwahrung folgt keine generelle Freizeichnung für sonstige eigene Pflichtverletzungen.
+- Das Paket prüft den konkret erfassten Schadensgrund nach § 694 und die drei gesetzlichen Ausnahmen. Andere deliktische oder vertragliche Schadensfragen können einen eigenen Prüfgegenstand bilden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 90 (Bewegliche Sache als konkrete körperliche Sache, § 688), § 276 (Abs. 1 S. 1 und Abs. 2 zur Verantwortlichkeit), § 277 (Eigenübliche Sorgfalt befreit nicht von Haftung wegen grober Fahrlässigkeit), § 278 (S. 1–2, eigener §-278-Pfad für Gehilfen), § 130 (Abs. 1, Zugang bei der konkret bestimmten Mitteilung als gesonderter Rechtsbefund), § 257 (S. 1–2, konkrete Befreiung und Sicherheitsrecht bei noch nicht fälliger Verbindlichkeit). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `688-689-VERWAHRUNG-UND-VERGÜTUNG` | Die Hinterlegerin übergibt genau die vereinbarte Aktenkiste. Die Verwahrung ist unter den bestätigten konkreten Umständen nur entgeltlich zu erwarten. | Der Verwahrer muss die tatsächlich übergebene bewegliche Sache aufbewahren · Die Vergütung gilt als vereinbart | 0 | 1 |
+| `690-691-VERANTWORTUNG-UND-DRITTE` | Unentgeltliche Verwahrung und konkrete eigene Sorgfalt. In unabhängig geprüften Varianten übernimmt eine Dritte selbständig oder hilft nur bei der Aufbewahrung. | Für die unentgeltliche Verwahrung gilt der Maßstab der eigenüblichen Sorgfalt · Die Verantwortlichkeit für grob fahrlässiges Handeln bleibt trotz eigenüblicher Sorgfalt bestehen · Im festgestellten Zweifelsfall ist die Verwahrung durch eine selbständig tätige Dritte nicht gestattet · Bei konkret gestatteter Drittverwahrung haftet der Verwahrer für seinen belegten eigenen Fehler beim Übergang · Der Fehler der eingesetzten Hilfsperson ist dem Verwahrer nach § 278 zuzurechnen | 0 | 0 |
+| `692-ÄNDERUNG-DER-AUFBEWAHRUNG` | Eine andere Unterbringung wird aufgrund konkreter Umstände erwogen. Vorgang, Anzeige und Antwort der Hinterlegerin liegen in belegter Reihenfolge vor. | Der Verwahrer durfte unter den konkreten Umständen informierte Billigung annehmen · Die Anzeige ging vor der Änderung zu und die konkrete Entschließung wurde abgewartet · Bei belegter Gefahr darf ohne vorangehendes Abwarten gehandelt werden | 1 | 0 |
+| `693-AUFWAND-UND-FREISTELLUNG` | Der Verwahrer beschafft nach Vertragsschluss vor der Übergabe eine geeignete Box. Die separate Variante behandelt eine noch offene Lieferantenrechnung. | Der rechtlich erforderliche und tatsächlich bezahlte Aufwand ist mit 14,50 Euro zu ersetzen · Eine eigene noch offene, genau dafür eingegangene Verbindlichkeit trägt die Freistellung | 1 | 0 |
+| `694-SCHADEN-DURCH-BESCHAFFENHEIT` | Eine konkret gefährliche Eigenschaft der übergebenen Sache verursacht beim Verwahrer einen bezifferten Schaden. Kenntnis, Erkennbarkeit und Warnung werden in jeweils eigenen Fällen variiert. | Hinterleger haftet für den kausal verursachten Schaden von 41 Euro · Die konkret gefährliche Beschaffenheit war dem Hinterleger weder bekannt noch erkennbar · Rechtzeitig erfolgte einschlägige Warnung begründet die Ausnahme · Der Verwahrer kannte die gefährliche Beschaffenheit im maßgeblichen Zeitpunkt unabhängig von einer Anzeige | 0 | 1 |
+
 ## Umgang, Auskunft und einzelne Sorgebefugnisse nach §§ 1684–1693 BGB
 
 [Quellenzuordnung](../sources/packages/custody-contact-and-care.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CustodyContactAndCare.lean)
@@ -12172,6 +12265,36 @@ Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TRENN-STAY-NO-CONTACT-RIGHT` | Die volljährige Bezugsperson hat das bezeichnete Umgangsrecht ausdrücklich nicht. | — | 3 | 0 |
 | `TRENN-STAY-NO-RESIDENCE-SCOPE` | Der betreffende Elternteil erhielt über die gerichtliche Sorgeentziehung ausschließlich Vermögenssorge. | — | 3 | 0 |
 | `TRENN-STAY-WELFARE-CLEARED` | Nach einer ergangenen Anordnung gefährdet die Wegnahme das Kindeswohl inzwischen ausdrücklich nicht mehr. | — | 3 | 0 |
+
+## Rückgabe, Vergütung und unregelmäßige Verwahrung nach §§ 695–700 BGB
+
+[Quellenzuordnung](../sources/packages/custody-return-and-fees.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CustodyReturnCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 695 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 696 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 697 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 698 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 699 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 700 | 7 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Zur Verjährung wird nur der besondere gesetzliche Fristbeginn für das erste wirksame Verlangen am festgestellten Zugangszeitpunkt verglichen. Fristlänge, Hemmung, allgemeine sonstige Wirksamkeitsvoraussetzungen und Rechtswirkungen anderer Aufforderungen bleiben eigenständige Prüfungen.
+- Rechtlicher Rückgabeort, Fälligkeit, wirklicher Zugang, rechtlich wichtiger Grund, Gebührengrund, Bewertung eines Leistungsanteils und maßgebliche Endzeitpunkte sind ausdrücklich gebundene Beurteilungen. § 698 bestimmt Grund und Beginn. Zinssatz und Berechnung der geschuldeten Zinsbeträge werden hier nicht geprüft.
+- Die §-700-Ableitung unterscheidet Geld- und Sachverweisung als Rechtsfolgen und weist den genauen Beginn aus. Konkrete Höhe, Zins, Gleichartigkeit und übrige gesetzliche Pflichten des jeweils einschlägigen Darlehens sind im betreffenden Darlehenspfad zu beurteilen. Zeit und Ort der Rückgabe sind getrennte Fragen und folgen im begründeten Zweifelsfall der Verwahrungsregel.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1, Zuordnung des Zugangs einer Erklärung und Verlangens), § 688 (Vertrag und Übergabe der konkret hinterlegten Sache), § 689 (Stillschweigend vereinbarte Vergütung als einer der Gebührengründe), § 91 (Vertretbare bewegliche Sachen nach ihrer Eigenschaft im Verkehr), § 488 (Abs. 1–3, Rechtsfolgen Gelddarlehen und Unterscheidung der Rückgabefragen), § 607 (Abs. 1–2, Sachdarlehen über andere vertretbare Sachen und gleichartige Rückgewähr), § 695 (Rückforderung durch Hinterleger und besonderer Fristbeginn), § 696 (Rücknahmeverlangen durch Verwahrer und besondere zeitliche Grenzen), § 697 (Rechtlicher Ort der Rückgabe und keine gesetzliche Bringpflicht). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN` | Beide Personen verlangen die Rückabwicklung der tatsächlich hinterlegten Sache. Das erste wirksame Verlangen und die jeweilige Vertragsdauer werden getrennt ausgewertet. | Hinterleger kann die tatsächlich hinterlegte Sache auch vor Ende einer festgelegten Zeit zurückfordern · Die Verjährung der Rückgabe beginnt beim tatsächlichen wirksamen Zugang · Der Verwahrer darf bei unbestimmter Vertragszeit jederzeit Rücknahme verlangen · Wichtiger Grund trägt vorzeitiges Rücknahmeverlangen trotz bestimmter Vertragszeit · Die Verjährung der Rücknahme knüpft an das erste tatsächlich wirksame Verlangen an | 1 | 0 |
+| `697-698-AUFBEWAHRUNGSORT-UND-GELDVERWENDUNG` | Eine Sache soll am geschuldeten Aufbewahrungsort zurückgegeben werden. In der separaten Geldvariante verwendet der Verwahrer einen konkret bezeichneten Teilbetrag im eigenen Interesse. | Die wirkliche Rückgabe erfolgt am rechtlich geschuldeten Ort · Die gesetzliche Ausgangsregel erfordert kein Bringen zum Wohnort des Hinterlegers · Ab eigener Verwendung genau des hinterlegten Geldes beginnt die Verzinsung | 0 | 1 |
+| `699-FÄLLIGKEIT-UND-ANTEIL` | Die Vertragsvergütung bemisst sich in Rechtsvarianten nach Gesamtbetrag, Zeitabschnitten oder einer ausdrücklichen Abrede zu vorzeitiger Beendigung. | Mit tatsächlicher Beendigung nach Ablauf der regulären Zeit ist die Gesamtvergütung fällig · Der konkret vollständig abgelaufene Zeittarif von 6,50 Euro ist fällig · Vorzeitiges Ende lässt den konkret festgestellten Teil in Höhe von 22 Euro fällig werden · Wirksam vereinbarte abweichende Vergütung beträgt 35 Euro | 0 | 0 |
+| `700-VERWAHRUNG-UND-DARLEHENSREGIME` | Wechsel zum Darlehensrecht bei festgestellter Art des Bestands. Eigentumsübergang und spätere tatsächlich vollzogene Aneignung werden getrennt geprüft. | Eigentumsübertragung mit begründeter Rückgewährpflicht trägt ab Übergabe die Gelddarlehensregeln · Bei konkret übertragener fungibler Sachposition gelten die Sachdarlehensregeln · Nach tatsächlicher Aneignung des wirksam zum Verbrauch überlassenen Geldes gilt das Gelddarlehensrecht · Nach tatsächlicher Aneignung des wirksam zum Verbrauch überlassenen anderen Bestands gilt das Sachdarlehensrecht · Für die Rückgabezeit verbleibt es im rechtlich belegten Zweifelsfall bei den Vorschriften des Verwahrungsvertrags · Das gleiche gesetzliche Zweifelprinzip gilt eigenständig für den Rückgabeort | 1 | 0 |
 
 ## Geldersatz, entgangener Gewinn und Mitverursachung (§§ 250–254 BGB)
 
@@ -18517,6 +18640,154 @@ Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `E2027-third-party-acts-before-actual-heir-control` | B ist kein Erbschaftsbesitzer, nahm die Nachlasssache aber bei t=12 in Besitz. H hatte den erbrechtlichen Besitz schon beim Erbfall erworben, ergriff tatsächlichen Besitz jedoch erstmals bei t=20. | Die andere Person schuldet wegen der zeitlich früheren Inbesitznahme dieselbe Auskunft über Bestand und Verbleib. | 0 | 0 |
 | `E2027-third-party-acts-after-actual-heir-control` | B ist kein Erbschaftsbesitzer und nimmt die Sache bei t=12 in Besitz. H hatte sie bei t=8 schon tatsächlich in Besitz genommen. | — | 1 | 0 |
 | `E2027-heir-control-of-different-thing` | H hat bei t=8 eine andere Sache in Besitz genommen. Zur tatsächlichen Besitzergreifung des hier geprüften Wagens liegt kein Beleg vor. | — | 0 | 1 |
+
+## Erbschaftskauf, Vorteile und vom Kauf erfasste Teile
+
+[Quellenzuordnung](../sources/packages/inheritance-sale-agreement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleAgreement.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2371 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2372 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2373 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Form und Gegenstand des Verpflichtungsgeschäfts sind vom tatsächlichen Erwerb und von den Voraussetzungen einer späteren einzelnen Verfügung getrennt. Die tatsächliche Erbenstellung kann für vollständig belegte gesetzliche Erbfolge aus der Quotenberechnung folgen.
+- Auslegungszweifel und die rechtliche Einordnung der wichtigsten betroffenen Gegenstände sind typisierte Feststellungen. Ein ausdrücklich vereinbarter Gegenstand erhält seine Wirkung unabhängig von der qualifizierten gesetzlichen Zweifelsregel.
+- Die Übergänge der bestehenden schweigenden Prämissen aus § 2037 und zur Haftung des Verkäufers oder Käufers werden in den nachfolgenden Modulen gegenstandsspezifisch geprüft. Auseinandersetzung sowie Herausgabe oder Ersatz werden dadurch nicht vorweggenommen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 125 (Die erfasste gesetzliche Form wird getrennt vom rechtlichen Erwerb geprüft.), § 127a (Gerichtliches Protokoll im genau zugeordneten Vergleich als gesetzlicher Ersatz der Beurkundung.), § 128 (Getrennte notarielle Aufnahme von Antrag und späterer Annahme.), § 133 (Vertragsauslegung des genau bezeichneten Umfangs und verbleibender Zweifel.), § 157 (Einschlägige Vertragsauslegung selbständig beurteilt.), § 1922 (Zurechnung des konkreten bereits eingetretenen Erbfalls.), § 2033 (Erbteil als Anteil am Nachlass und nicht als beliebiger Anteil an einer einzelnen Sache.), § 2050 (Rechtlich konkret zugeordnete Ausgleichungspflicht des Miterben.), § 2055 (Berechnung im Rahmen der tatsächlich geprüften einschlägigen Auseinandersetzung.), § 2100 (Konkrete Nacherbfolge und Eintritt der späteren Erbposition.), § 2150 (Vorausvermächtnis als besondere eigenständige Zuwendung an den beurteilten Erben.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- BeurkG § 8 (Niederschrift bei der notariellen Beurkundung der konkreten Willenserklärungen.), § 9 (Erforderliche Beteiligten- und Erklärungsangaben in der Niederschrift.), § 13 (Vorlesen, Bestätigung und Unterschriften im bei der konkreten Beurkundung erforderlichen Umfang.). [Archiv](../sources/originals/beurkg-gii-xml-20260506-174940/beurkg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/beurkg/xml.zip)
+- ZPO § 160 (Gerichtliche Feststellung des Vergleichs und Protokoll des beurteilten formersetzenden Vergleichs.), § 162 (Rechtlich erforderliche Genehmigung und Prüfung des konkret zugeordneten Protokolls.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ISAL-NOTARIAL-PURCHASE-OF-VESTED-ESTATE` | Die tatsächliche testamentarische Erbin verkauft die nachweislich angefallene Erbschaft durch konkrete notarielle Vereinbarung. | Das auf die bereits angefallene Erbschaft gerichtete Verpflichtungsgeschäft erfordert die nach § 2371 vorgeschriebene notarielle Beurkundung. · Der konkret bezeichnete Erbschaftskauf ist im ausgewerteten Umfang unter Einhaltung der gesetzlich vorgeschriebenen Form geschlossen. · Das für die bezeichnete Person im geprüften Umfang tatsächlich bestehende Erbrecht ist gesondert festgestellt. | 0 | 0 |
+| `ISAL-SALE-OF-HALF-INTEREST-IN-WHOLE-ESTATE` | Die Verkäuferin veräußert einen Teil des bereits angefallenen Nachlasses als ganzen rechnerischen Erbanteil. | Das auf die bereits angefallene Erbschaft gerichtete Verpflichtungsgeschäft erfordert die nach § 2371 vorgeschriebene notarielle Beurkundung. · Der konkret bezeichnete Erbschaftskauf ist im ausgewerteten Umfang unter Einhaltung der gesetzlich vorgeschriebenen Form geschlossen. · Das für die bezeichnete Person im geprüften Umfang tatsächlich bestehende Erbrecht ist gesondert festgestellt. | 0 | 0 |
+| `ISAL-PRIVATE-CONTRACT-LACKS-THE-FORM` | Über die konkret angefallene Erbschaft gibt es lediglich eine privatschriftliche Abrede. | Das auf die bereits angefallene Erbschaft gerichtete Verpflichtungsgeschäft erfordert die nach § 2371 vorgeschriebene notarielle Beurkundung. · Das für die bezeichnete Person im geprüften Umfang tatsächlich bestehende Erbrecht ist gesondert festgestellt. | 1 | 0 |
+| `ISAL-IDENTIFIED-JUDICIAL-SUBSTITUTE` | Gerichtlicher Vergleich und formgerechtes Protokoll dokumentieren die genau zugeordnete Abrede. | Das auf die bereits angefallene Erbschaft gerichtete Verpflichtungsgeschäft erfordert die nach § 2371 vorgeschriebene notarielle Beurkundung. · Der konkret bezeichnete Erbschaftskauf ist im ausgewerteten Umfang unter Einhaltung der gesetzlich vorgeschriebenen Form geschlossen. · Das für die bezeichnete Person im geprüften Umfang tatsächlich bestehende Erbrecht ist gesondert festgestellt. | 0 | 0 |
+| `ISAL-NOTARIAL-RECORD-OTHER-SALE` | Die tatsächlich aufgenommene Urkunde betrifft einen anderen Vertrag. | Das auf die bereits angefallene Erbschaft gerichtete Verpflichtungsgeschäft erfordert die nach § 2371 vorgeschriebene notarielle Beurkundung. · Das für die bezeichnete Person im geprüften Umfang tatsächlich bestehende Erbrecht ist gesondert festgestellt. | 1 | 0 |
+| `ISAL-SINGLE-ASSET-PURCHASE` | Die Parteien erwerben einen einzelnen Schreibtisch aus dem Nachlass. Gegenstand der Abrede ist das einzelne Inventarstück. | — | 3 | 0 |
+| `ISAL-FUTURE-ESTATE` | Die Abrede wird vor dem tatsächlichen Erbfall über die erst erwartete Erbschaft getroffen. | — | 3 | 0 |
+| `ISAL-APPEARANCE-OF-TITLE-DOES-NOT-PROVE-ACTUAL-TITLE` | Die Form und der Inhalt der Verkaufsabrede sind geprüft. Das von der Verkäuferin vorgebrachte Erbrecht ist materiell ausdrücklich widerlegt. | Das auf die bereits angefallene Erbschaft gerichtete Verpflichtungsgeschäft erfordert die nach § 2371 vorgeschriebene notarielle Beurkundung. · Der konkret bezeichnete Erbschaftskauf ist im ausgewerteten Umfang unter Einhaltung der gesetzlich vorgeschriebenen Form geschlossen. | 1 | 0 |
+| `ISAL-ADVANTAGE-FROM-LEGACY-LAPSE` | Das bezeichnete Vermächtnis entfällt. Der konkret verbuchte Vorteil entlastet genau den verkauften Nachlass. | Der durch den ausgewerteten Wegfall oder die belegte Ausgleichung tatsächlich eingetretene Vorteil steht im bezeichneten Umfang dem Käufer zu. | 0 | 0 |
+| `ISAL-ADVANTAGE-FROM-CHARGE-LAPSE` | Die bezeichnete Auflage entfällt und entlastet den konkret verkauften Nachlass. | Der durch den ausgewerteten Wegfall oder die belegte Ausgleichung tatsächlich eingetretene Vorteil steht im bezeichneten Umfang dem Käufer zu. | 0 | 0 |
+| `ISAL-ADVANTAGE-FROM-COHEIRS-EQUALIZATION-DUTY` | Aus der konkret belegten Ausgleichungspflicht einer Miterbin ergibt sich im bezeichneten Verkauf des hälftigen Anteils ein Vorteil. | Der durch den ausgewerteten Wegfall oder die belegte Ausgleichung tatsächlich eingetretene Vorteil steht im bezeichneten Umfang dem Käufer zu. | 0 | 0 |
+| `ISAL-ADVANTAGE-BELONGS-TO-DIFFERENT-SALE` | Der tatsächlich belegte Vorteil ist auf einen anderen Käufer gebucht. | — | 1 | 0 |
+| `ISAL-ADDITIONAL-SHARE-AFTER-SUCCESSIVE-INHERITANCE` | Der Verkäuferin fällt nach dem Erwerbsvertrag ein weiterer Anteil aus einer bestimmten Nacherbfolge an. In der Auslegung besteht ein konkret belegter Zweifel. | Für den belegten Auslegungszweifel ist dieser besonders bezeichnete Teil nicht vom konkreten Erbschaftskauf erfasst. | 0 | 0 |
+| `ISAL-ADDITIONAL-SHARE-AFTER-COHEIR-LAPSES` | Nach dem Kauf des halben Erbteils erhöht sich der rechtlich festgestellte Anteil der Verkäuferin durch den konkreten Wegfall einer anderen Miterbin. | Für den belegten Auslegungszweifel ist dieser besonders bezeichnete Teil nicht vom konkreten Erbschaftskauf erfasst. | 0 | 0 |
+| `ISAL-DIFFERENT-SHARE-VESTED-BEFORE-SALE` | Der zusätzliche tatsächlich belegte Anteil war der Verkäuferin bereits vor dem Erbschaftskauf angefallen. | — | 1 | 0 |
+| `ISAL-SELLERS-ADVANCE-LEGACY` | Die Verkäuferin ist mit dem genau bezeichneten Vorausvermächtnis bedacht. Die Auslegung des Kaufvertrags lässt die Einbeziehung offen. | Für den belegten Auslegungszweifel ist dieser besonders bezeichnete Teil nicht vom konkreten Erbschaftskauf erfasst. | 0 | 0 |
+| `ISAL-FAMILY-PAPERS-AND-PICTURES` | Der im konkreten Vertrag verbleibende Zweifel erfasst rechtlich eingeordnete Familienbriefe und Familienaufnahmen. | Für den belegten Auslegungszweifel ist dieser besonders bezeichnete Teil nicht vom konkreten Erbschaftskauf erfasst. | 0 | 0 |
+| `ISAL-FAMILY-ITEM-EXPRESSLY-INCLUDED` | Die Parteien haben genau diese Familienunterlagen ausdrücklich in den Kauf einbezogen. | — | 1 | 0 |
+| `ISAL-INTERPRETATION-OF-FAMILY-ITEM-COVERAGE-UNASSESSED` | Die Gegenstände sind als Familienbilder eingeordnet. Die vertragliche Einbeziehung ist noch nicht ausgelegt. | — | 0 | 1 |
+
+## Herausgabe, vorvertraglicher Wertverlust und besondere Haftung beim Erbschaftskauf
+
+[Quellenzuordnung](../sources/packages/inheritance-sale-delivery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleDelivery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2374 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2375 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2376 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2377 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Erbschaftskauf und dingliche Herausgabe beziehungsweise Übertragung sind verschiedene Rechtsgeschäfte. Zeitliche Verfügbarkeit, § 2373-Auslegung und kausaler Erwerb genau des Gegenstands sind jeweils zugeordnete Feststellungen.
+- Der § 2375-Anspruchsgrund und ein tatsächlich auszuzahlender Wert werden getrennt ermittelt. Positive Ersatzbeträge setzen konsistente Währung und festgestellte Werte voraus. Weitere zeitliche Verlust- oder Schadensfolgen außerhalb dieses Ausschnitts brauchen eigene Voraussetzungen.
+- Rechtsmangel, Sachmängelausnahme und konkreter gegebenenfalls zu prüfender Schaden werden getrennt behandelt. Die § 2377-Fiktion erzeugt keine bereits bewiesene Wirkung gegenüber einem außerhalb des Vertrags stehenden Dritten.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1922 (Tatsächlich zugeordneter Erbfall als Rechtsgrund des Anfalls und der Vereinigung.), § 2041 (Nachlassrechtliche Surrogation ist als eigenständig zugeordneter Rechtsgrund für den betreffenden Bestand zu prüfen.), § 2371 (Erbschaftskauf als konkret zugeordnetes Verpflichtungsgeschäft.), § 2373 (Zusammensetzung des veräußerten Nachlasses bei konkreter abweichender Auslegung.), § 2380 (Nachvertraglicher Zufall, Nutzungen und Lasten werden eigens behandelt, sofern für diesen konkreten Vorgang einschlägig.), § 2385 (Besondere Voraussetzungen und Rückausnahmen bei Schenkungen einer Erbschaft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ISDE-ORIGINAL-ESTATE-ITEM-AT-SALE` | Das im veräußerten Nachlass enthaltene Boot ist beim Kauf tatsächlich vorhanden. | Der Verkäufer muss die genau bezeichnete Position dem Käufer zuordnen. Konkret geschuldet: Sache herausgeben. | 0 | 0 |
+| `ISDE-SURROGATE-THROUGH-EXERCISE-OF-ESTATE-RIGHT` | Eine konkret abgegrenzte Forderung wurde vor dem Verkauf aus dem bezeichneten Nachlassrecht erlangt. | Der Verkäufer muss die genau bezeichnete Position dem Käufer zuordnen. Konkret geschuldet: Forderung übertragen. | 0 | 0 |
+| `ISDE-INSURANCE-SUBSTITUTE-ACQUIRED-BEFORE-SALE` | Nach Zerstörung des Nachlassboots entsteht die Ersatzforderung vor dem Kauf. Eine möglicherweise spätere Auszahlung ist ein anderer Vorgang. | Der Verkäufer muss die genau bezeichnete Position dem Käufer zuordnen. Konkret geschuldet: Forderung übertragen. | 0 | 0 |
+| `ISDE-EARLIER-NON-SALE-TRANSACTION-ABOUT-THE-ESTATE` | In einem konkret auf die Erbschaft bezogenen früheren Geschäft hat die Verkäuferin vor dem Kauf ein Ersatzboot erlangt. | Der Verkäufer muss die genau bezeichnete Position dem Käufer zuordnen. Konkret geschuldet: Sache herausgeben. | 0 | 0 |
+| `ISDE-SUBSTITUTE-ONLY-ACQUIRED-AFTER-SALE` | Eine behauptete Ersatzposition für einen konkreten Verlust wird positiv erst nach dem Kauf erworben. | — | 1 | 0 |
+| `ISDE-PRE-OPENING-LOSS-CANNOT-BE-POST-OPENING-LOSS` | Das Boot ging vor dem Erbfall unter. Der eigene Erwerb eines etwaigen Nachlassrechts ist hiervon zu trennen. | — | 1 | 0 |
+| `ISDE-ALIAS-OF-LOSS-WITH-CLOSING` | Schadensfall und späterer Kaufabschluss benutzen widersprüchlich dieselbe Ereigniskennung. | — | 0 | 1 |
+| `ISDE-SURROGATE-PROVENANCE-OPEN` | Die Forderung ist konkret bestimmt, die Verbindung mit dem Nachlass wurde aber noch nicht bestätigt. | — | 0 | 1 |
+| `ISDE-FULL-VALUE-OF-CONSUMED-ITEM` | Die Verkäuferin hat den Nachlassgegenstand vor dem Kauf verbraucht. Der Käufer kannte den konkreten Vorgang beim Kauf nicht. | Der Verkäufer muss für den bezeichneten vor dem Verkauf verbrauchten oder unentgeltlich veräußerten Gegenstand den geschuldeten Wert ersetzen. · Der im exakt bezeichneten Umfang geschuldete Ersatz beträgt 200000 kleinste Währungseinheiten EUR. | 2 | 0 |
+| `ISDE-FULL-VALUE-OF-GRATUITOUSLY-GIVEN-ITEM` | Der Gegenstand wurde von der Verkäuferin vor Vertragsschluss unentgeltlich veräußert. Sein Wert ist belegt. | Der Verkäufer muss für den bezeichneten vor dem Verkauf verbrauchten oder unentgeltlich veräußerten Gegenstand den geschuldeten Wert ersetzen. · Der im exakt bezeichneten Umfang geschuldete Ersatz beträgt 200000 kleinste Währungseinheiten EUR. | 2 | 0 |
+| `ISDE-GRATUITOUS-ENCUMBRANCE-REDUCED-VALUE` | Die vor dem Kauf unentgeltliche Belastung senkt den Wert des konkreten Gegenstands nachweislich von 2.000 auf 1.300 Euro. | Der konkret beweisbare Aufwand folgt der durch die unentgeltliche Belastung eingetretenen Wertminderung. · Der im exakt bezeichneten Umfang geschuldete Ersatz beträgt 70000 kleinste Währungseinheiten EUR. | 2 | 0 |
+| `ISDE-BUYER-KNOWS-ABOUT-ENCUMBRANCE-AT-CLOSING` | Beim Abschluss kennt der Käufer die konkret bezeichnete Belastung. | Der konkret bekannte Verbrauch oder die unentgeltliche Verfügung schließt den Ersatzanspruch aus dieser Vorschrift aus. | 3 | 0 |
+| `ISDE-LATER-KNOWLEDGE-ONLY` | Für den Käufer ist erst nach dem Kauf eine Kenntnisakte vorhanden. Kenntnis am maßgeblichen Zeitpunkt ist offen. | — | 1 | 3 |
+| `ISDE-ENCUMBRANCE-DOES-NOT-REDUCE-ASSET-VALUE` | Die konkret belegte Belastung verursacht laut Bewertung keine Wertminderung. Aus diesem Befund ergibt sich keine Wertzahlung. | Der konkret beweisbare Aufwand folgt der durch die unentgeltliche Belastung eingetretenen Wertminderung. | 3 | 0 |
+| `ISDE-INCOMPATIBLE-CURRENCIES-FOR-LOSS-VALUATION` | Die Währung der beiden Bewertungsbeträge weicht voneinander ab. Der positive Grund bleibt für eine rechtlich passend ermittelte Wertdifferenz erhalten. | Der konkret beweisbare Aufwand folgt der durch die unentgeltliche Belastung eingetretenen Wertminderung. | 3 | 0 |
+| `ISDE-OTHER-PRE-SALE-LOSS` | Der Gegenstand geht vor dem Kauf auf andere als die in § 2375 Absatz 1 genannten Arten unter. | Für diese andere konkret eingeordnete Verschlechterung, den Untergang oder die Unmöglichkeit ist der Ersatz nach § 2375 Absatz 2 ausgeschlossen. | 3 | 0 |
+| `ISDE-LOSS-AFTER-CONCLUSION-REQUIRES-SEPARATE-RISK-ASSESSMENT` | Der Untergang tritt erst nach dem Kauf ein und benötigt eine rechtlich eigenständige Gerichts- oder Risikoprüfung. | — | 3 | 1 |
+| `ISDE-LEGAL-DEFECT-COMPULSORY-SHARE-BURDEN` | Eine genau zugeordnete Pflichtteilslast betrifft den bezeichneten verkauften Nachlass. | Der konkret beurteilte Rechtsmangel gehört zur gesetzlichen Rechtsmängelhaftung des Verkäufers des Nachlasses. Die weitere Anspruchsfolge braucht die ihr zugeordneten Feststellungen. | 0 | 0 |
+| `ISDE-MISSING-NOT-MERELY-UNPROVED-INHERITANCE-TITLE` | Der auf die zugeschriebene Erbschaft bezogene Vertrag ist wirksam. Das tatsächliche Erbrecht der Verkäuferin ist aber ausdrücklich widerlegt. | Der konkret beurteilte Rechtsmangel gehört zur gesetzlichen Rechtsmängelhaftung des Verkäufers des Nachlasses. Die weitere Anspruchsfolge braucht die ihr zugeordneten Feststellungen. | 0 | 0 |
+| `ISDE-OTHER-LEGAL-DEFECT-OUTSIDE-LIST` | Das belegte Rechtsverhältnis gehört nicht zu den enumerierten Rechtsmängeln dieses Erbschaftskaufs. | — | 1 | 0 |
+| `ISDE-QUALITY-DEFECT-NO-FRAUD-OR-GUARANTEE` | Der sichtbare Sachmangel der Sache ist belegt. Arglist und Garantie sind nach konkreter Prüfung verneint. | Die Sachmängelhaftung des Verkäufers ist bei diesem geprüften Gegenstand mangels Arglist und Garantie nach § 2376 ausgeschlossen. | 2 | 0 |
+| `ISDE-EXACT-QUALITY-DEFECT-FRAUDULENTLY-CONCEALED` | Die Verkäuferin verschweigt das konkrete Leck des Boots arglistig. | Für den konkret geprüften Sachmangel greift die Haftungsausnahme wegen arglistigen Verschweigens. | 2 | 0 |
+| `ISDE-SPECIFIC-QUALITY-GUARANTEE` | Die Garantie betrifft nachweislich das fehlende Leck am genau erfassten Boot. | Für den konkret geprüften Sachmangel greift die Haftungsausnahme wegen der dafür übernommenen Beschaffenheitsgarantie. | 2 | 0 |
+| `ISDE-GUARANTEE-SCOPED-TO-SOMETHING-ELSE` | Die positive Garantie betrifft eine andere Beschaffenheit desselben Boots. | — | 0 | 3 |
+| `ISDE-GUARANTEED-ITEM-EXCLUDED-FROM-SALE` | Die Garantie betrifft den Gegenstand, der nach dem feststehenden Vertragsumfang vom Kauf ausgenommen wurde. | — | 3 | 0 |
+| `ISDE-DEBT-MERGED-AT-DEATH` | Der beim Erbfall nachweislich erloschene Anspruch gilt zwischen Verkäufer und Käufer als fortbestehend. Die Wiederherstellung ist für dieses Rechtsverhältnis konkret erforderlich. | Das konkret durch Vereinigung beim Erbfall erloschene Rechtsverhältnis gilt im Verhältnis der beiden Vertragsparteien als fortbestehend. · Das genau bezeichnete Rechtsverhältnis ist im Verhältnis der Vertragsparteien nach dem konkret geprüften Erfordernis wiederherzustellen. | 0 | 0 |
+| `ISDE-RIGHT-AND-ENCUMBRANCE-MERGED-AT-DEATH` | Das konkrete Recht und die Belastung fallen beim Erbfall zusammen. | Das konkret durch Vereinigung beim Erbfall erloschene Rechtsverhältnis gilt im Verhältnis der beiden Vertragsparteien als fortbestehend. · Das genau bezeichnete Rechtsverhältnis ist im Verhältnis der Vertragsparteien nach dem konkret geprüften Erfordernis wiederherzustellen. | 0 | 0 |
+| `ISDE-DEBT-EXPIRED-FOR-A-DIFFERENT-REASON` | Die Forderung ist schon aufgrund einer vor dem Erbfall bewirkten Leistung erloschen. | — | 2 | 0 |
+| `ISDE-FALSE-TITLE-CANNOT-CAUSE-INHERITANCE-MERGER` | Ein Berufungsnachweis schließt die Erbenstellung der Verkäuferin ausdrücklich aus. Eine positive Vereinigung durch diesen Erbfall ist gleichzeitig noch in der Akte behauptet. | — | 0 | 2 |
+| `ISDE-RESTORATION-UNNECESSARY-FOR-THIS-RELATION` | Die Fiktion trägt, für die Parteien bedarf dieser konkret geprüfte Fall keiner Wiederherstellung. | Das konkret durch Vereinigung beim Erbfall erloschene Rechtsverhältnis gilt im Verhältnis der beiden Vertragsparteien als fortbestehend. | 1 | 0 |
+
+## Nachlassschulden, Nutzungen, Lasten, Gefahr und Aufwand beim Erbschaftskauf
+
+[Quellenzuordnung](../sources/packages/inheritance-sale-internal-accounts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleInternalAccounts.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2378 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2379 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2380 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2381 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das konkrete Nachlasskonto erhält genau eine Währung und eine abgegrenzte Forderung. Zahlungen werden anhand ihrer echten Leistungswirkung, ihres Identifikators, der tatsächlichen Beteiligten und des ausgewerteten Zeitpunkts zugeordnet. Eine vollständige Prüfung dokumentiert den maßgeblichen Zeitbezug.
+- Die ausgewiesene Lastverteilung nach § 2378 betrifft das Innenverhältnis. Ein identifizierter Gläubiger kann auf einer anderen, eigenständig behandelten Haftungsgrundlage geschützt sein.
+- Wirtschaftliche Zeiträume werden halboffen geführt. Entstehung, Zahlungsstatus und wirtschaftliche Zuordnung bleiben getrennt. Eingrenzung an derselben Zeitmarke und die rechtliche Zufälligkeit sind beim Gefahrübergang für den genau bezeichneten Gegenstand geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1967 (Ausgewiesene Nachlassverbindlichkeit und eigenständig typisierte Entstehungsgrundlage.), § 2371 (Nachlasskauf, maßgeblicher Gegenstand und geprüfter Abschlusszeitpunkt.), § 2376 (Verkäuferhaftung für gerade das Nichtbestehen der konkret zugeordneten Nachlassverbindlichkeit.), § 2375 (Besondere vorvertragliche Ersatzregeln und eigenständige Gefahrprüfung nach dem Kauf.), § 2382 (Außenhaftung in einem gesondert zu prüfenden Rechtsverhältnis zum Nachlassgläubiger.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ISIA-PRE-SALE-PART-PAYMENT-AND-SURVIVING-DEBT` | Die Verkäuferin hat vor dem Kauf exakt 300 Euro auf das belegte Darlehen über 1.000 Euro gezahlt. Es bleiben die Innenpflicht in Höhe von 700 Euro und der Erstattungsanspruch für die Zahlung getrennt. | Dem Verkäufer gegenüber hat der Käufer den offenen Nachlassbetrag von 70000 kleinste Währungseinheiten EUR zu erfüllen. · Der Verkäufer kann für die genau bezeichnete frühere Erfüllung 30000 kleinste Währungseinheiten EUR verlangen. | 0 | 0 |
+| `ISIA-INTERNALLY-ALLOCATED-TO-SELLER` | Eine im Rahmen dieses Kaufvertrags belegte Klausel weist die konkret bezeichnete Schuld im Innenverhältnis der Verkäuferin zu. | — | 2 | 0 |
+| `ISIA-SELLER-ANSWERS-FOR-NONEXISTENCE-OF-THIS-DEBT` | Der konkret bestätigte Rechtsmangel betrifft das Vermächtnis und seine im geprüften Kauf dieser Person zugeordnete Verkäuferhaftung. | — | 1 | 1 |
+| `ISIA-OUTSTANDING-DEBT-INTERNAL-ALLOCATION-OPEN` | Vollständiges Konto ermöglicht eine gesicherte Höhe der offenen Schuld. Die interne Lastzuweisung ist für sie noch ungeprüft. | — | 0 | 2 |
+| `ISIA-PRIOR-PAYMENT-RELATES-TO-ANOTHER-DEBT` | Die zur Erstattung vorgelegte Zahlung betrifft nach ihrem identifizierten Konto eine andere Nachlassverbindlichkeit. | Dem Verkäufer gegenüber hat der Käufer den offenen Nachlassbetrag von 70000 kleinste Währungseinheiten EUR zu erfüllen. | 1 | 0 |
+| `ISIA-POSSIBLE-DUPLICATE-PAYMENT-RECORD` | Derselbe tatsächliche Zahlungsvorgang wird im selben Konto doppelt eingestellt. | — | 0 | 2 |
+| `ISIA-AFTER-SALE-PAYMENT-DOES-NOT-QUALIFY-AS-PRIOR` | Die Verkäuferin leistet tatsächlich erst nach Abschluss des Erbschaftskaufs. | Dem Verkäufer gegenüber hat der Käufer den offenen Nachlassbetrag von 70000 kleinste Währungseinheiten EUR zu erfüllen. | 1 | 0 |
+| `ISIA-LATER-UNCERTAIN-TILGUNG-LEAVES-PRIOR-REFUND-ESTABLISHED` | Ein späterer Zahlungsvorgang besitzt eine offene Tilgungswirkung. Die davor tatsächlich bewirkte Teilzahlung bleibt im Erstattungsanspruch belegt. | Der Verkäufer kann für die genau bezeichnete frühere Erfüllung 30000 kleinste Währungseinheiten EUR verlangen. | 0 | 1 |
+| `ISIA-SELLERS-PRE-SALE-BENEFITS` | Die Mieterträge entfallen auf den vor Erbschaftskauf erfassten Zeitraum. | Die auf den ausgewerteten Zeitraum vor dem Kauf entfallende Nutzung verbleibt beim Verkäufer. | 4 | 0 |
+| `ISIA-SELLERS-PRE-SALE-INTEREST-BURDEN` | Zinsen betreffen genau die konkret zugeordnete Nachlassschuld und fallen im Zeitraum vor Verkauf an. | Die konkret erfasste gewöhnliche Last vor dem Kauf einschließlich der zugeordneten Zinsen trägt der Verkäufer. | 4 | 0 |
+| `ISIA-INTEREST-STATUS-BINDS-INTERNAL-ALLOCATION-OF-SAME-DEBT` | Die konkrete Zinsforderung gehört nach ihrem ausgewiesenen Zeitraum zur Last der Verkäuferin. Die § 2378-Rechnung behält diese Zuordnung für dieselbe Forderung bei. | — | 1 | 1 |
+| `ISIA-BUYERS-EXCEPTIONAL-PRE-SALE-LEVY` | Der konkrete für den Nachlass festgestellte Aufwand ist als Abgabe der Erbschaft eingeordnet. | Die als Abgabe der Erbschaft oder auf den Stammwert gelegte außerordentliche Last geprüfte Position trägt der Käufer. | 4 | 0 |
+| `ISIA-BUYERS-EXTRAORDINARY-CAPITAL-BURDEN` | Die vor dem Kauf entstehende außerordentliche Last betrifft rechtlich den Stammwert der Erbschaftsgegenstände. | Die als Abgabe der Erbschaft oder auf den Stammwert gelegte außerordentliche Last geprüfte Position trägt der Käufer. | 4 | 0 |
+| `ISIA-ONE-ESTATE-LEVY-SPANS-CONTRACT-CONCLUSION` | Die dem Nachlass zugeordnete einheitliche Abgabe reicht zeitlich über den Abschluss hinaus. Ihre qualitative Zuordnung zur Käuferperson bleibt eindeutig. | Die als Abgabe der Erbschaft oder auf den Stammwert gelegte außerordentliche Last geprüfte Position trägt der Käufer. | 3 | 1 |
+| `ISIA-BUYERS-BENEFITS-FROM-WHEN-SALE-IS-CONCLUDED` | Die beurteilte Miete entfällt auf den tatsächlich ab dem Kaufabschluss bestimmten Zeitraum. | Die konkrete ab Kaufabschluss entfallende Nutzung gebührt dem Käufer. | 4 | 0 |
+| `ISIA-BUYERS-ORDINARY-BURDENS-FROM-CONCLUSION` | Der wirtschaftliche Zeitraum dieser Last beginnt mit dem festgestellten Abschluss des Kaufs. | Der Käufer trägt diese auf den Zeitraum seit dem Abschluss entfallende Last. | 4 | 0 |
+| `ISIA-UNRESOLVED-PERIOD-STRADDLING-CONCLUSION` | Der Zeitabschnitt der Mieterträge reicht über den Abschluss hinaus und ist noch nicht in die maßgeblichen Zeiträume aufgeteilt. | — | 3 | 2 |
+| `ISIA-RANDOM-DAMAGE-AFTER-CONCLUSION` | Der konkret geprüfte Nachlassgegenstand verschlechtert sich nach dem wirksamen Kaufabschluss zufällig. | Der Käufer trägt für genau diesen konkret eingetretenen zufälligen Untergang oder diese zufällige Verschlechterung die Gefahr seit Abschluss des Kaufs. | 0 | 0 |
+| `ISIA-RANDOM-DESTRUCTION-BEFORE-CONCLUSION` | Der konkrete Untergang ist zufällig und schon vor dem Kaufabschluss eingetreten. | — | 1 | 0 |
+| `ISIA-DAMAGE-DUE-TO-RESPONSIBLE-ACTION` | Der Gegenstand verschlechtert sich nach Vertragsschluss. Die Zufälligkeit ist für die gerade beurteilte Ursache ausdrücklich verneint. | — | 1 | 0 |
+| `ISIA-DAMAGE-WITH-UNORDERED-SAME-TIME-MARK` | Der konkrete Vertragsschluss und der tatsächliche Schaden tragen eine gemeinsame Zeitmarke. Ihre konkrete Reihenfolge bleibt unerhoben. | — | 0 | 1 |
+| `ISIA-REIMBURSEMENT-FOR-NECESSARY-OUTLAY` | Die Verkäuferin hat vor dem Kauf für die Nachlasssache die erforderlich ermittelten 100 Euro tatsächlich aufgewandt. | Der Käufer hat für die genau erfasste Aufwendung 10000 kleinste Währungseinheiten EUR zu erstatten. | 0 | 0 |
+| `ISIA-REIMBURSEMENT-CAPPED-BY-INCREASED-ESTATE-VALUE` | Bei den anderen notwendigen Voraussetzungen sind 100 Euro Aufwand und zum Kaufabschluss nur 40 Euro tatsächlich hinzurechenbarer Mehrwert ermittelt. | Der Käufer hat für die genau erfasste Aufwendung 4000 kleinste Währungseinheiten EUR zu erstatten. | 0 | 0 |
+| `ISIA-INCREASED-VALUE-ONLY-AT-WRONG-DATE` | Die Wertsteigerungsakte bezieht sich auf einen vom Abschluss verschiedenen Zeitpunkt. | — | 1 | 0 |
+| `ISIA-REUSED-VALUATION-FOR-CHANGED-EXPENSE` | Eine nach Betrag veränderte Aufwendung wird mit derselben Kennung geführt. Die Wertsteigerungsakte bindet den ursprünglichen Betrag. | — | 1 | 0 |
+| `ISIA-NECESSARY-OUTLAY-PAID-BY-THIRD-PARTY` | Die als notwendig beurteilte Aufwendung stammt tatsächlich von einer anderen Person als der Verkäuferin. | — | 1 | 0 |
 
 ## Anfechtung wegen Erbunwürdigkeit nach §§ 2340–2343 BGB
 
@@ -35976,6 +36247,186 @@ Für 6541 der 9333 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `tpb-demand-after-rejection` | Der Dritte hat sein Recht zurückgewiesen. Die Leistung ist ihm nach der rechtlich geprüften Fallannahme weiterhin schuldrechtlich zugedacht. | Der Versprechensempfänger kann die geschuldete Leistung an den Dritten verlangen. | 1 | 0 |
 | `tpb-demand-to-self` | Der Versprechensempfänger verlangt die Leistung an sich selbst. | — | 2 | 0 |
 | `tpb-demand-other-will` | Besondere Bestimmung schließt die Befugnis des Versprechensempfängers aus. | — | 2 | 0 |
+
+## Deliktische Verantwortlichkeit und Billigkeitsersatz nach §§ 827–829 BGB
+
+[Quellenzuordnung](../sources/packages/tort-accountability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortAccountabilityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 827 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 828 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 829 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Persönliche Verantwortlichkeit ist von der anspruchsbegründenden Handlung und vom konkret entstandenen Schaden getrennt. Bewusstlosigkeit und krankhafte Störung werden zum Zeitpunkt dieser Handlung festgestellt.
+- Das Unfallprivileg berücksichtigt den rechtlich zugeordneten Unfall und die vorsätzliche Verletzung. Das vollendete Lebensalter und die erforderliche Einsicht werden als getrennte Fallprämissen erfasst.
+- Erlangbarer Dritt-Ersatz, Billigkeitsabwägung und angemessene Unterhaltsmittel sind eigene rechtlich geprüfte Eingaben. Bei vergleichbaren Geldbeträgen nimmt Lean den kleinstmöglichen einschlägigen Höchstbetrag.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Volljährigkeitsgrenze und rechtlich bereits ermitteltes Lebensalter als Eingabe.), § 249 (Schadensbemessung und vorausgehende Feststellung des erfassten Anspruchs.), § 832 (Rechtlich konkret geprüfte Aufsichtspflicht und daraus erlangbarer Ersatz werden gesondert festgestellt.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-accountability-unconscious` | Bei der schädigenden Handlung ist die Person nach den Feststellungen bewusstlos. Ein Zusammenhang mit berauschenden Mitteln ist ausgeschlossen. | Die festgestellte Bewusstlosigkeit stützt den Ausschluss der Verantwortlichkeit. | 3 | 0 |
+| `tort-accountability-pathological-condition` | Die festgestellte krankhafte Störung schließt bei der Handlung die freie Willensbestimmung aus. | Die den freien Willen ausschließende Störung stützt den Ausschluss der Verantwortlichkeit. | 3 | 0 |
+| `tort-accountability-retains-volition` | Trotz der Störung bleibt die freie Willensbestimmung nach der rechtlichen Beurteilung erhalten. | — | 4 | 0 |
+| `tort-accountability-culpable-intoxication` | Die Person versetzt sich selbst vorwerfbar in den vorübergehend ausschließenden Zustand. | Die den freien Willen ausschließende Störung stützt den Ausschluss der Verantwortlichkeit. · Der vorwerfbar herbeigeführte Zustand trägt eine Verantwortlichkeit wie bei Fahrlässigkeit. | 3 | 0 |
+| `tort-accountability-faultless-intoxication` | Die Person gerät ohne Verschulden in den vorübergehend ausschließenden Zustand. | Die den freien Willen ausschließende Störung stützt den Ausschluss der Verantwortlichkeit. · Der schuldlose Eintritt in den Zustand schließt die besondere Verantwortlichkeit aus. | 2 | 0 |
+| `tort-accountability-age-six` | Zum Zeitpunkt der Handlung sind sechs Lebensjahre vollendet. | Das Alter unter sieben Jahren schließt die Verantwortlichkeit aus. | 3 | 0 |
+| `tort-accountability-age-seven` | Sieben Lebensjahre sind vollendet. Die Handlung fällt rechtlich unter einen noch laufenden Schienenunfall. | Die Voraussetzungen des Unfallprivilegs sind erfüllt. | 3 | 0 |
+| `tort-accountability-age-nine` | Neun Lebensjahre sind vollendet. Die Verletzung im Schienenunfall war nicht beabsichtigt. | Die Voraussetzungen des Unfallprivilegs sind erfüllt. | 3 | 0 |
+| `tort-accountability-age-ten` | Zehn Lebensjahre sind vollendet. Die Verkehrsentscheidung bleibt im Übrigen gleich. | — | 4 | 0 |
+| `tort-accountability-intention-but-no-insight` | Die Neunjährige hat die Verletzung nachweislich vorsätzlich herbeigeführt. Die rechtlich erforderliche Einsicht fehlt. | Die absichtlich herbeigeführte Verletzung verdrängt den Ausschluss für den Verkehrsunfall. · Die fehlende Einsicht der minderjährigen Person schließt die Verantwortlichkeit im verbleibenden Anwendungsbereich aus. | 2 | 0 |
+| `tort-accountability-age-seventeen` | Die Person ist 17 Jahre alt. Die erforderliche Einsicht fehlt ausdrücklich. | Die fehlende Einsicht der minderjährigen Person schließt die Verantwortlichkeit im verbleibenden Anwendungsbereich aus. | 3 | 0 |
+| `tort-accountability-age-eighteen` | Bei der Handlung sind 18 Jahre vollendet. | — | 4 | 0 |
+| `tort-accountability-three-quantitative-limits` | Vom Schaden von 100 Euro sind beim Aufsichtspflichtigen 21 Euro erlangbar. Billigkeit ergibt höchstens 45 Euro. Nach Sicherung des Unterhalts sind 30 Euro frei. | Der bezeichnete Fall fällt wegen fehlender Verantwortlichkeit in die besondere Prüfung. · Ein aufsichtspflichtiger Dritter deckt den Schaden im fraglichen Umfang nicht. · Billigkeit und Verhältnisse der Beteiligten tragen einen positiven Betrag. · Es sind Mittel oberhalb des angemessenen Unterhalts und der gesetzlichen Verpflichtungen verfügbar. · Der errechnete Ausgleich nach § 829 beträgt 3000 Cent. | 0 | 0 |
+| `tort-accountability-full-supervisor-recovery-amount-open` | Vollständiger Ersatz beim Aufsichtspflichtigen ist rechtlich festgestellt. Die absolute Höhe ist offen. | Der bezeichnete Fall fällt wegen fehlender Verantwortlichkeit in die besondere Prüfung. · Es sind Mittel oberhalb des angemessenen Unterhalts und der gesetzlichen Verpflichtungen verfügbar. | 2 | 1 |
+| `tort-accountability-self-maintenance-reserves-assets` | Der eigene festgestellte Unterhalt bindet das gesamte verfügbare Vermögen. Weitere Pflichten sind offen. | Der bezeichnete Fall fällt wegen fehlender Verantwortlichkeit in die besondere Prüfung. · Ein aufsichtspflichtiger Dritter deckt den Schaden im fraglichen Umfang nicht. · Billigkeit und Verhältnisse der Beteiligten tragen einen positiven Betrag. | 2 | 0 |
+| `tort-accountability-statutory-maintenance-reserves-assets` | Die festgestellten gesetzlichen Unterhaltspflichten binden das gesamte Vermögen. Der eigene Unterhalt ist noch offen. | Der bezeichnete Fall fällt wegen fehlender Verantwortlichkeit in die besondere Prüfung. · Ein aufsichtspflichtiger Dritter deckt den Schaden im fraglichen Umfang nicht. · Billigkeit und Verhältnisse der Beteiligten tragen einen positiven Betrag. | 2 | 0 |
+| `tort-accountability-supervisory-amount-inconsistent` | Der behauptete vollständige Ersatz durch einen Aufsichtspflichtigen widerspricht den bezifferten Akten. | Der bezeichnete Fall fällt wegen fehlender Verantwortlichkeit in die besondere Prüfung. · Billigkeit und Verhältnisse der Beteiligten tragen einen positiven Betrag. · Es sind Mittel oberhalb des angemessenen Unterhalts und der gesetzlichen Verpflichtungen verfügbar. | 0 | 2 |
+
+## Haftung von Tierhalter und Tieraufseher nach §§ 833–834 BGB
+
+[Quellenzuordnung](../sources/packages/tort-animal-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortAnimalCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 833 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 834 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Haltereigenschaft, die Aufsicht aus Vertrag, die rechtlich erfasste Tiergefahr und Zwecke eines Haustieres sind getrennt zugeordnete Fallprämissen.
+- Die Halterin und die Aufsichtsperson haben eigenständig geprüfte Entlastungsgründe. Die Drittreichweite gegenüber der Aufsichtsperson wird ausdrücklich vorgegeben.
+- Die entsprechende Einordnung eines selbst geschädigten Tieres als Gegenstand des Sachschadens nach § 90a bleibt ein eigener rechtlicher Befund.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 90a (Eine entsprechende Anwendung der Sachvorschriften auf Tiere muss für den konkret geprüften Haftungsumfang festgestellt sein.), § 276 (Rechtlich erforderliche Sorgfalt für die konkrete Tieraufsicht.), § 840 (Bei mehreren Verantwortlichen sind Gesamt- und Innenhaftung gesondert zu prüfen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-animal-private-domestic` | Der privat gehaltene Hund verursacht einen konkreten Sachschaden. Die Halterin hat sorgfältig beaufsichtigt. | Die Tierhalterin haftet für den konkret verursachten Schaden. | 1 | 0 |
+| `tort-animal-business-and-care` | Der Hund dient nachweislich der Erwerbstätigkeit. Die Aufsicht entsprach der erforderlichen Sorgfalt. | Der besondere Zweck und ein konkret begründeter Entlastungsweg schließen die Halterhaftung aus. | 1 | 0 |
+| `tort-animal-business-without-care` | Beim Erwerbtier genügte die konkrete Beaufsichtigung nicht. Der Schaden wäre bei gebotener Sorgfalt vermeidbar gewesen. | Die Tierhalterin haftet für den konkret verursachten Schaden. | 1 | 0 |
+| `tort-animal-business-unavoidable` | Der Hund dient der Erwerbstätigkeit. Der konkrete Schaden wäre auch bei sorgfältiger Aufsicht eingetreten. | Der besondere Zweck und ein konkret begründeter Entlastungsweg schließen die Halterhaftung aus. | 1 | 0 |
+| `tort-animal-business-use-open` | Der Berufszweck ist widerlegt. Erwerbs- und Unterhaltszweck sind offen. Die Aufsicht war sorgfältig. | — | 0 | 2 |
+| `tort-animal-supervisor-unexcused` | Die vertragliche Aufseherin hat das Tier nicht mit der gebotenen Sorgfalt beaufsichtigt. | Der besondere Zweck und ein konkret begründeter Entlastungsweg schließen die Halterhaftung aus. · Die vertragliche Aufseherin haftet für den gesetzlichen Schadentyp. | 3 | 0 |
+| `tort-animal-supervisor-diligent` | Die vertragliche Aufseherin hat die für den konkreten Schaden maßgebliche Sorgfalt eingehalten. | Die gebotene Sorgfalt bei der konkreten Aufsicht ist festgestellt. | 2 | 0 |
+| `tort-animal-supervisor-unavoidable` | Der Schaden wäre trotz gehöriger Aufsicht auch bei der Aufseherin entstanden. | Der konkrete Schaden wäre auch bei der gebotenen Aufsicht eingetreten. | 2 | 0 |
+| `tort-animal-supervision-contract-too-late` | Der Vertrag zur Aufsicht wurde erst nach dem schadensursächlichen Tierverhalten abgeschlossen. | — | 3 | 0 |
+| `tort-animal-keeper-victim-open` | Die Halterin wurde selbst geschädigt. Ihre Einordnung im Verhältnis zur vertraglichen Aufseherin bleibt offen. | — | 0 | 1 |
+
+## Deliktische Anspruchsgrundlagen nach §§ 823–826 BGB
+
+[Quellenzuordnung](../sources/packages/tort-foundations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortFoundationsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 823 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 824 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 825 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 826 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Anspruchsgründe werden vor der persönlichen Verantwortlichkeit und der endgültigen Bemessung des Schadens getrennt ausgewiesen.
+- Rechtsgutsinhaberschaft, Schutzrichtung des Gesetzes, kausale Zurechnung, Sittenwidrigkeit und subjektive Merkmale sind konkret zugeordnete juristische Eingaben.
+- Die synthetische Vorschrift S4 dient allein der Gegenprobe für ein einen Verstoß ohne Verschulden zulassendes Schutzgesetz. § 229 StGB wird anhand des archivierten Originals als Beispiel eines ausdrücklich fahrlässigen Tatbestands verbunden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 249 (Herstellung und Höhe des erforderlichen Geldbetragsschadens sind eigenständig rechtlich zu bestimmen.), § 276 (Die im Verkehr erforderliche Sorgfalt ist ein eigener Rechtsmaßstab für die konkret erfasste Handlung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- StGB § 229 (Der konkret geprüfte Straftatbestand nennt Fahrlässigkeit als Voraussetzung. Die Schutzrichtung wird im Fall rechtlich festgestellt.). [Archiv](../sources/originals/stgb-gii-xml-20260928-220002/stgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/stgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-grounds-right-damaged` | Die Sache des Betroffenen wird fahrlässig durch eine konkret zugeordnete Handlung beschädigt. | Der Schaden stützt einen Ersatzanspruch aus der konkreten schuldhaften und widerrechtlichen Rechtsgutsverletzung. | 0 | 0 |
+| `tort-grounds-wrong-injury-cause` | Die Eigentumsverletzung geht auf eine andere Handlung zurück als den hierfür angeführten Vorgang. | — | 1 | 0 |
+| `tort-grounds-lawful-interference` | Die konkrete Rechtsgutsverletzung war nach rechtlicher Beurteilung erlaubt. | — | 1 | 0 |
+| `tort-grounds-norm-can-be-breached-without-fault` | Die synthetische Schutzvorschrift kann auch ohne Verschulden verletzt werden. Für diesen Verstoß ist Fahrlässigkeit belegt. | Der zurechenbare Schutzgesetzverstoß stützt den Schadensersatz. · Der auch ohne Verschulden mögliche Verstoß erfordert ein gesondert geprüftes Verschulden. · Das für den konkret geprüften Schutzgesetzverstoß erforderliche eigene Verschulden liegt vor. | 0 | 0 |
+| `tort-grounds-fault-absent` | Gleicher konkreter Verstoß gegen die synthetische Schutzvorschrift. Beide Verschuldensformen sind widerlegt. | Der auch ohne Verschulden mögliche Verstoß erfordert ein gesondert geprüftes Verschulden. | 2 | 0 |
+| `tort-grounds-actual-protective-law` | Die konkrete rechtliche Prüfung des Straftatbestands der fahrlässigen Körperverletzung belegt zugleich das Verschulden. | Der zurechenbare Schutzgesetzverstoß stützt den Schadensersatz. | 2 | 0 |
+| `tort-grounds-fault-disputed` | Ein zweiter rechtlicher Befund widerspricht dem im Straftatbestand belegten Verschulden. | — | 2 | 1 |
+| `tort-grounds-credit-negligence` | Eine unzutreffende Angabe zu einer Kreditschuld führt zu einem konkreten Schaden. Der Mitteilende musste die Unwahrheit kennen. | Die erwiesenermaßen unwahre und kreditgefährdende Mitteilung trägt einen Haftungsgrund. · Die Mitteilung war dem Mitteilenden als unwahr erkennbar. · Der Ersatzanspruch besteht nach Prüfung der Voraussetzungen und der Ausnahme. | 1 | 0 |
+| `tort-grounds-credit-truthful` | Die beurteilte Tatsachenbehauptung ist nach ausdrücklicher Feststellung wahr. | — | 4 | 0 |
+| `tort-grounds-credit-privilege` | Die Bank hat ein rechtlich festgestelltes berechtigtes Interesse. Der Mitteilende kennt die Unwahrheit tatsächlich nicht. | Die erwiesenermaßen unwahre und kreditgefährdende Mitteilung trägt einen Haftungsgrund. · Die Mitteilung war dem Mitteilenden als unwahr erkennbar. · Das berechtigte Interesse bei fehlender Kenntnis der Unwahrheit schließt die Ersatzpflicht aus. | 1 | 0 |
+| `tort-grounds-credit-knows` | Trotz berechtigten Interesses der Bank kennt der Mitteilende die Unwahrheit. | Die erwiesenermaßen unwahre und kreditgefährdende Mitteilung trägt einen Haftungsgrund. · Die Mitteilung war dem Mitteilenden als unwahr erkennbar. · Der Ersatzanspruch besteht nach Prüfung der Voraussetzungen und der Ausnahme. | 1 | 0 |
+| `tort-grounds-abuse-linked` | Die ausdrücklich eingeordnete Duldung und der konkrete Schaden folgen dem Missbrauch des Abhängigkeitsverhältnisses. | Der erfasste Einfluss auf die sexuelle Selbstbestimmung trägt einen Schadensersatzanspruch. | 0 | 0 |
+| `tort-grounds-threat-linked` | Die tatsächlich vorgenommene Handlung beruht nach den Feststellungen auf einer rechtlich eingeordneten Drohung. | Der erfasste Einfluss auf die sexuelle Selbstbestimmung trägt einen Schadensersatzanspruch. | 0 | 0 |
+| `tort-grounds-deceit-linked` | Die rechtlich eingeordnete Handlung wurde durch festgestellte Hinterlist herbeigeführt. | Der erfasste Einfluss auf die sexuelle Selbstbestimmung trägt einen Schadensersatzanspruch. | 0 | 0 |
+| `tort-grounds-damage-unrelated` | Der bezeichnete Schaden folgt aus einem davon unabhängigen Vorgang. | — | 1 | 0 |
+| `tort-grounds-intentional-immoral` | Die schädigende Person verursacht den konkreten Schaden vorsätzlich und in als sittenwidrig beurteilter Weise. | Die vorsätzliche sittenwidrige Schadenszufügung trägt einen Ersatzanspruch. | 0 | 0 |
+| `tort-grounds-only-negligent` | Der Schaden wurde in der erfassten Weise fahrlässig verursacht. Vorsatz hinsichtlich des Schadens ist widerlegt. | — | 1 | 0 |
+
+## Mehrere Beteiligte und alternative Verursachung nach § 830 BGB
+
+[Quellenzuordnung](../sources/packages/tort-joint-participation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortJointCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 830 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Teilnehmerkreis, die konkreten Beteiligungshandlungen und die fehlende Aufklärbarkeit der Einzelverursachung sind jeweils eigene Prämissen.
+- Die durch Teilnahme vermittelte Verantwortlichkeit betrifft den erfassten Schaden. Eine einzelne direkte Vollverursachung wird daraus nicht als Tatsache abgeleitet.
+- Eine gesondert zu prüfende gesamtschuldnerische Haftung und Verteilung im Innenverhältnis folgen aus § 840.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 840 (Absatz 1 bestimmt die Haftung mehrerer Verantwortlicher als Gesamtschuldner. Die hier geprüften Voraussetzungen betreffen die jeweils eigene Verantwortlichkeit.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-participation-joint` | Zwei konkret belegte Beiträge bilden eine gemeinsam begangene Tat. | Die genannte Person trägt Verantwortung aus der gemeinsam begangenen unerlaubten Handlung. | 0 | 0 |
+| `tort-participation-not-participant` | Die konkret als Dritter bezeichnete Person gehört nicht zur erfassten Teilnehmergruppe. | — | 1 | 0 |
+| `tort-participation-alternative` | Bei zwei tatsächlich beteiligten Personen bleibt nach der Beweiswürdigung nur die Einzelverursachung ungeklärt. | Die genannte Person haftet als Beteiligte bei der konkret nachgewiesenen nicht aufklärbaren Einzelverursachung. | 0 | 0 |
+| `tort-participation-individual-cause-known` | Die Einzelverursachung ist positiv festgestellt. | — | 1 | 0 |
+| `tort-participation-individual-cause-disputed` | Die Akte enthält zugleich positive Feststellungen für und gegen die Aufklärbarkeit der Einzelverursachung. | — | 0 | 1 |
+| `tort-participation-participant-ineligible` | Die Handlung der benannten zweiten Person konnte den konkreten Schaden erwiesenermaßen nicht verursachen. | — | 1 | 0 |
+| `tort-participation-assistance` | Die Hilfe zur konkret ausgeführten Haupttat ist nachgewiesen. Eine individuelle Direktverursachung durch den Beitrag bleibt offen. | Die rechtlich qualifizierte Teilnahme trägt die Haftungsfolge für diese Person. | 0 | 0 |
+| `tort-participation-assistance-disproved` | Die konkret behauptete Hilfe ist widerlegt. | — | 1 | 0 |
+| `tort-participation-instigation` | Die bestätigte Anstiftung geht der Haupttathandlung voraus. | Die rechtlich qualifizierte Teilnahme trägt die Haftungsfolge für diese Person. | 0 | 0 |
+| `tort-participation-late-instigation` | Die vermeintliche Anstiftung liegt nach der erfassten Haupttathandlung und vor dem daraus später eintretenden Schaden. | — | 1 | 0 |
+
+## Haftung aus Verrichtung und Aufsicht nach §§ 831–832 BGB
+
+[Quellenzuordnung](../sources/packages/tort-organizational-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortOrganizationalCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 831 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 832 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Bestellung, Ausführung der Verrichtung, Aufsicht und widerrechtliche Schadenszufügung sind getrennt. Die persönliche Deliktsfähigkeit der handelnden oder beaufsichtigten Person wird in der Prüfung der Ersatzpflicht der Aufsichtsperson vorausgesetzt oder unabhängig behandelt.
+- Aufgaben des Geschäftsherrn und selbständig übernommene vertragliche Aufgaben werden nach der Person und dem zeitlichen Anwendungsbereich verglichen.
+- § 829 wird im Zahlenbeispiel aus den tatsächlich ausgewerteten §-832-Akten für denselben Schaden gespeist. Die insgesamt tatsächlich erlangbare Deckung bleibt ein eigener Nachweis.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 276 (Rechtlich zu beurteilende im Verkehr erforderliche Sorgfalt für genau die zugewiesene Aufgabe.), § 829 (Berücksichtigung der erlangbaren Aufsichtsdeckung beim grundsätzlich gesonderten Billigkeitsersatz.), § 840 (Gesamtschuld und Innenbeziehungen der parallel verantwortlichen Beteiligten bleiben gesondert.), § 1631 (Absatz 1 nennt die Aufsicht als Teil der Personensorge. Bestand und Umfang sind fallbezogen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-organization-required-equipment-care-failed` | Die gebotene Beschaffungssorgfalt ist widerlegt, obwohl die Auswahl ordnungsgemäß war. | Für die widerrechtliche Schädigung in Ausführung der konkret übertragenen Verrichtung haftet der Geschäftsherr. | 2 | 0 |
+| `tort-organization-organizational-care` | Die konkrete Geschäftsherrin hat bei allen ihr obliegenden Aufgaben die Sorgfalt eingehalten. | Die tatsächlich gebotene Auswahl-, Beschaffungs- und Leitungssorgfalt ist festgestellt. | 2 | 0 |
+| `tort-organization-assignment-unavoidable` | Selbst bei gehöriger Auswahl und Beschaffung wäre derselbe Schaden eingetreten. | Der konkrete Schaden wäre auch bei der gebotenen Sorgfalt eingetreten. | 2 | 0 |
+| `tort-organization-contractor` | Eine andere Person übernimmt die maßgebliche Beschaffungsaufgabe durch Vertrag und wahrt die Sorgfalt nicht. | Die eigene vertraglich übernommene Sorgfaltsaufgabe trägt die entsprechende persönliche Haftung. | 0 | 0 |
+| `tort-organization-contractor-careful` | Die vertraglich übernommene Beschaffung wurde mit der gebotenen Sorgfalt wahrgenommen. | — | 1 | 0 |
+| `tort-organization-statutory-supervision` | Die konkrete gesetzliche Aufsichtspflicht besteht. Der Aufsicht wurde erwiesenermaßen nicht genügt. | Aus der konkret zugeordneten Aufsichtspflicht folgt der Schadensersatzanspruch. | 2 | 0 |
+| `tort-organization-supervisor-careful` | Die gesetzliche Aufsichtsperson genügte dem konkret geprüften Aufsichtsmaßstab. | Der Aufsichtspflicht ist in diesem Fall genügt worden. | 2 | 0 |
+| `tort-organization-supervisor-unavoidable` | Die ordnungsgemäße Aufsicht hätte denselben konkret bezeichneten Schaden nicht verhindert. | Derselbe Schaden wäre bei gehöriger Aufsicht eingetreten. | 2 | 0 |
+| `tort-organization-contractual-supervision` | Die Aufsicht beruht auf einem Vertrag und war im maßgeblichen Umfang wirksam übertragen. | Aus der konkret zugeordneten Aufsichtspflicht folgt der Schadensersatzanspruch. | 2 | 0 |
+| `tort-organization-contractual-supervision-foreign-proof` | Die Aufsicht ist vertraglich übernommen. Die vorgelegte Unvermeidbarkeitsakte betrifft eine andere Person. | — | 1 | 2 |
+| `tort-organization-partly-covered` | Von 100 Euro Schaden sind für denselben Vorgang 60 Euro aus der Aufsichtshaftung erlangbar. | Aus der konkret zugeordneten Aufsichtspflicht folgt der Schadensersatzanspruch. · Der Betrag nach Anwendung der tatsächlich erlangbaren Aufsichtsdeckung und der Billigkeitsgrenzen beträgt 4000 Cent. | 2 | 0 |
+| `tort-organization-other-supervisor-remains` | Eine Aufsichtsperson ist entlastet, eine weitere haftet für denselben Schaden. 60 Euro sind insgesamt erlangbar. | Aus der konkret zugeordneten Aufsichtspflicht folgt der Schadensersatzanspruch. · Der Betrag nach Anwendung der tatsächlich erlangbaren Aufsichtsdeckung und der Billigkeitsgrenzen beträgt 4000 Cent. | 2 | 0 |
+| `tort-organization-all-supervisors-excused` | Die einzige rechtlich einschlägige Aufsichtsperson hat die gebotene Aufsicht geführt. | Der Aufsichtspflicht ist in diesem Fall genügt worden. · Der Betrag nach Anwendung der tatsächlich erlangbaren Aufsichtsdeckung und der Billigkeitsgrenzen beträgt 8000 Cent. | 2 | 0 |
 
 ## Buchungsfehler und zwingender Schutz des Reisenden nach §§ 651x und 651y BGB
 

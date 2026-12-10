@@ -1,0 +1,635 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "custody-return-and-fees",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CustodyReturnCases",
+  "limits": [
+    "Zur Verjährung wird nur der besondere gesetzliche Fristbeginn für das erste wirksame Verlangen am festgestellten Zugangszeitpunkt verglichen. Fristlänge, Hemmung, allgemeine sonstige Wirksamkeitsvoraussetzungen und Rechtswirkungen anderer Aufforderungen bleiben eigenständige Prüfungen.",
+    "Rechtlicher Rückgabeort, Fälligkeit, wirklicher Zugang, rechtlich wichtiger Grund, Gebührengrund, Bewertung eines Leistungsanteils und maßgebliche Endzeitpunkte sind ausdrücklich gebundene Beurteilungen. § 698 bestimmt Grund und Beginn. Zinssatz und Berechnung der geschuldeten Zinsbeträge werden hier nicht geprüft.",
+    "Die §-700-Ableitung unterscheidet Geld- und Sachverweisung als Rechtsfolgen und weist den genauen Beginn aus. Konkrete Höhe, Zins, Gleichartigkeit und übrige gesetzliche Pflichten des jeweils einschlägigen Darlehens sind im betreffenden Darlehenspfad zu beurteilen. Zeit und Ort der Rückgabe sind getrennte Fragen und folgen im begründeten Zweifelsfall der Verwahrungsregel."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.CustodyReturn",
+    "GermanLegalLean.Statutes.BGB.CustodyRemuneration",
+    "GermanLegalLean.Statutes.BGB.IrregularCustody",
+    "GermanLegalLean.Verification.IndependentCustodyReturn"
+  ],
+  "sections": [
+    {
+      "paragraph": "695",
+      "xmlDocumentId": "BJNR001950896BJNE072202377",
+      "sha256": "027ed9d6382bb9eeb790683f7171c5abf61cbbd1b18c5c6dd43f7ffe19bc0328",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.695.0.1.depositor-may-demand-return-at-any-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Hinterleger kann die hinterlegte Sache jederzeit zurückfordern, auch wenn für die Aufbewahrung eine Zeit bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.Demand.bound",
+            "GermanLegalLean.BGB.CustodyReturn.Demand.returnOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.demands_and_limitation_attach_to_receipt_and_the_actual_first_serving_demand",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_depositor_has_a_return_claim_and_its_starting_event_is_effective_receipt",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.an_effective_repeated_demand_does_not_restart_the_statutory_clock"
+          ],
+          "caseIds": [
+            "695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN"
+          ],
+          "premises": [
+            "Tatsächlicher Zugang des konkreten Rückforderungsverlangens bei dem rechtlich zuständigen Verwahrer nach wirksamer Übergabe. Eine bestimmte Aufbewahrungszeit blockiert die Rückforderung des Hinterlegers nicht."
+          ]
+        },
+        {
+          "id": "bgb.695.0.2.return-limitation-starts-with-effective-demand",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Verjährung des Anspruchs auf Rückgabe der Sache beginnt mit der Rückforderung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.Demand.withReturnLimitationStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.demands_and_limitation_attach_to_receipt_and_the_actual_first_serving_demand",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_depositor_has_a_return_claim_and_its_starting_event_is_effective_receipt",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.an_effective_repeated_demand_does_not_restart_the_statutory_clock",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.a_fixed_term_and_demand_must_agree_on_the_timestamp_of_a_shared_proved_event"
+          ],
+          "caseIds": [
+            "695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN"
+          ],
+          "premises": [
+            "Erstes wirksames Rückgabeverlangen für die konkrete noch offene Rückgabepflicht. Ausgeführter Beginn ist der festgestellte Zugang der konkreten Aufforderung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "696",
+      "xmlDocumentId": "BJNR001950896BJNE072302377",
+      "sha256": "c277de9793c4580dbcdffec7aeaac15117e3397523ebc988069a5763322c6822",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.696.0.1.keeper-may-demand-retaking-at-any-time-without-fixed-period",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verwahrer kann, wenn eine Zeit für die Aufbewahrung nicht bestimmt ist, jederzeit die Rücknahme der hinterlegten Sache verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.Demand.retakingWithoutPeriod",
+            "GermanLegalLean.BGB.CustodyReturn.Demand.retakingOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.demands_and_limitation_attach_to_receipt_and_the_actual_first_serving_demand",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_keeper_only_needs_a_ground_for_a_proved_early_demand_in_a_fixed_period"
+          ],
+          "caseIds": [
+            "695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN"
+          ],
+          "premises": [
+            "Für die konkret hinterlegte Sache ist kein Ende der Aufbewahrung bestimmt. Wirksames Rücknahmeverlangen vom Verwahrer beim Hinterleger."
+          ]
+        },
+        {
+          "id": "bgb.696.0.2.important-reason-required-for-early-retaking",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist eine Zeit bestimmt, so kann er die vorzeitige Rücknahme nur verlangen, wenn ein wichtiger Grund vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.FixedPeriod.withEndAt",
+            "GermanLegalLean.BGB.CustodyReturn.ImportantReason.applies",
+            "GermanLegalLean.BGB.CustodyReturn.Demand.earlyRetaking",
+            "GermanLegalLean.BGB.CustodyReturn.Demand.retakingOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.demands_and_limitation_attach_to_receipt_and_the_actual_first_serving_demand",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_keeper_only_needs_a_ground_for_a_proved_early_demand_in_a_fixed_period",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.a_fixed_term_and_demand_must_agree_on_the_timestamp_of_a_shared_proved_event"
+          ],
+          "caseIds": [
+            "695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN"
+          ],
+          "premises": [
+            "Bestimmte Dauer des konkreten Vertrags und ein gerade für diesen wirksamen Zugang rechtlich einschlägiger wichtiger Grund."
+          ]
+        },
+        {
+          "id": "bgb.696.0.3.retake-limitation-starts-with-effective-demand",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Verjährung des Anspruchs beginnt mit dem Verlangen auf Rücknahme.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.Demand.withRetakeLimitationStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.demands_and_limitation_attach_to_receipt_and_the_actual_first_serving_demand",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_keeper_only_needs_a_ground_for_a_proved_early_demand_in_a_fixed_period",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.an_effective_repeated_demand_does_not_restart_the_statutory_clock",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.a_fixed_term_and_demand_must_agree_on_the_timestamp_of_a_shared_proved_event"
+          ],
+          "caseIds": [
+            "695-696-VERLANGEN-UND-VERJÄHRUNGSBEGINN"
+          ],
+          "premises": [
+            "Erstes wirksames konkretes Rücknahmeverlangen. Rechtlich nicht wirksames vorzeitiges Verlangen und Wiederholung derselben Aufforderung starten diese Frist nicht."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "697",
+      "xmlDocumentId": "BJNR001950896BJNE072402377",
+      "sha256": "86590ab954e64e8c1b9e14de684ecc7c1aee8b33d13dc2b6f29b32e033883451",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.697.0.1.return-at-the-place-where-property-was-to-be-kept",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Rückgabe der hinterlegten Sache hat an dem Ort zu erfolgen, an welchem die Sache aufzubewahren war",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.ReturnPlace.owedThere",
+            "GermanLegalLean.BGB.CustodyReturn.ReturnPerformance.atOwedPlace"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.physical_location_and_own_use_of_money_are_checked_for_the_precise_contract",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_legally_agreed_storage_place_governs_return_and_physical_release_is_separate"
+          ],
+          "caseIds": [
+            "697-698-AUFBEWAHRUNGSORT-UND-GELDVERWENDUNG"
+          ],
+          "premises": [
+            "Konkreter rechtlich geschuldeter Aufbewahrungsort. Wirklicher Rückgabeort und wirksame Sachübergabe werden als einzelne Leistung geprüft."
+          ]
+        },
+        {
+          "id": "bgb.697.0.1.keeper-need-not-bring-thing-to-depositor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Verwahrer ist nicht verpflichtet, die Sache dem Hinterleger zu bringen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.ReturnPlace.noStatutoryDeliveryDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.physical_location_and_own_use_of_money_are_checked_for_the_precise_contract",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.the_legally_agreed_storage_place_governs_return_and_physical_release_is_separate"
+          ],
+          "caseIds": [
+            "697-698-AUFBEWAHRUNGSORT-UND-GELDVERWENDUNG"
+          ],
+          "premises": [
+            "§ 697 bestimmt die gesetzliche Ausgangsposition für den konkreten Gegenstand. Eine andere eigenständig vereinbarte Leistungspflicht muss gesondert geprüft werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "698",
+      "xmlDocumentId": "BJNR001950896BJNE072502377",
+      "sha256": "6bacfb237a6435fefdebe0409d6216db8752161ab4a338f4212d7ea71b4eee4d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.698.0.1.custodian-pays-interest-from-own-use-of-deposited-money",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verwendet der Verwahrer hinterlegtes Geld für sich, so ist er verpflichtet, es von der Zeit der Verwendung an zu verzinsen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyReturn.MoneyUse.interestOwed",
+            "GermanLegalLean.BGB.CustodyReturn.MoneyUse.withInterestStart",
+            "GermanLegalLean.BGB.CustodyReturn.MoneyUse.withInterestBase",
+            "GermanLegalLean.BGB.IrregularCustody.ordinaryUseInterest"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.physical_location_and_own_use_of_money_are_checked_for_the_precise_contract",
+            "GermanLegalLean.Verification.IndependentCustodyReturn.interest_uses_the_actual_portion_and_the_actual_time_of_the_exact_deposited_cash",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.own_money_interest_separately_respects_the_proved_scope_of_an_existing_loan",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.a_foreign_transfer_does_not_resolve_whether_interest_on_the_deposited_money_is_owed",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_derived_interest_and_return_paths_reject_two_positive_dates_of_one_event"
+          ],
+          "caseIds": [
+            "697-698-AUFBEWAHRUNGSORT-UND-GELDVERWENDUNG"
+          ],
+          "premises": [
+            "Tatsächliche Verwendung gerade des hinterlegten Geldbestands für eigene Zwecke. Eigenständig belegter Zeitpunkt und Betrag, unter genauer Prüfung einer etwa einschlägigen Ablösung durch § 700."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "699",
+      "xmlDocumentId": "BJNR001950896BJNE072602377",
+      "sha256": "5d70755789638ea0e11af97496a7b95546ff0816f3b37db58726a96ab9893b5f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.699.1.1.agreed-fee-due-on-termination-of-storage",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Hinterleger hat die vereinbarte Vergütung bei der Beendigung der Aufbewahrung zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyRemuneration.Fee.boundAt",
+            "GermanLegalLean.BGB.CustodyRemuneration.Fee.events",
+            "GermanLegalLean.BGB.CustodyRemuneration.Ending.bound",
+            "GermanLegalLean.BGB.CustodyRemuneration.Ending.ordinaryFixedFeeDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.usual_periodic_and_early_fees_follow_their_own_legal_trigger",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.ordinary_and_periodic_fees_follow_separate_due_events_for_the_same_custody",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_source_of_the_due_fee_must_be_in_force_by_the_actual_end",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_fee_paths_detect_inconsistent_price_duration_and_actual_end_evidence",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.a_proved_last_period_can_be_due_at_the_same_point_as_the_end_of_custody"
+          ],
+          "caseIds": [
+            "699-FÄLLIGKEIT-UND-ANTEIL"
+          ],
+          "premises": [
+            "Tatsächlich beendete Aufbewahrung, identische Gebührenposition und wirksam vereinbarte Vergütung zur maßgeblichen Zeit."
+          ]
+        },
+        {
+          "id": "bgb.699.1.2.periodic-fee-due-after-each-period",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Vergütung nach Zeitabschnitten bemessen, so ist sie nach dem Ablauf der einzelnen Zeitabschnitte zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyRemuneration.ChargePeriod.due"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.usual_periodic_and_early_fees_follow_their_own_legal_trigger",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.ordinary_and_periodic_fees_follow_separate_due_events_for_the_same_custody",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_source_of_the_due_fee_must_be_in_force_by_the_actual_end",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_fee_paths_detect_inconsistent_price_duration_and_actual_end_evidence",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.a_proved_last_period_can_be_due_at_the_same_point_as_the_end_of_custody"
+          ],
+          "caseIds": [
+            "699-FÄLLIGKEIT-UND-ANTEIL"
+          ],
+          "premises": [
+            "Konkrete rechtlich einschlägige Vergütungsperiode ist vollständig abgelaufen und ihre Gebühr bestimmt. Gleichzeitiges Ende der ganzen Aufbewahrung schadet nicht."
+          ]
+        },
+        {
+          "id": "bgb.699.2.1.partial-fee-corresponding-to-performance-on-early-ending",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Verwahrer einen seinen bisherigen Leistungen entsprechenden Teil der Vergütung verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyRemuneration.PerformedShare.withAmount",
+            "GermanLegalLean.BGB.CustodyRemuneration.Ending.earlyFee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.usual_periodic_and_early_fees_follow_their_own_legal_trigger",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.early_fee_values_actual_services_excludes_overstatement_and_respects_a_valid_override",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_source_of_the_due_fee_must_be_in_force_by_the_actual_end",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_fee_paths_detect_inconsistent_price_duration_and_actual_end_evidence"
+          ],
+          "caseIds": [
+            "699-FÄLLIGKEIT-UND-ANTEIL"
+          ],
+          "premises": [
+            "Tatsächliche vorzeitige Beendigung und konkret belegte Bemessung nach den erbrachten Leistungen, bei derselben Dauer- und Vergütungsabrede."
+          ]
+        },
+        {
+          "id": "bgb.699.2.1.different-fee-agreement-can-replace-early-ending-rule",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern nicht aus der Vereinbarung über die Vergütung sich ein anderes ergibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.CustodyRemuneration.Ending.earlyFee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.usual_periodic_and_early_fees_follow_their_own_legal_trigger",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.early_fee_values_actual_services_excludes_overstatement_and_respects_a_valid_override",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_source_of_the_due_fee_must_be_in_force_by_the_actual_end",
+            "GermanLegalLean.Verification.IndependentCustodyRemuneration.the_fee_paths_detect_inconsistent_price_duration_and_actual_end_evidence"
+          ],
+          "caseIds": [
+            "699-FÄLLIGKEIT-UND-ANTEIL"
+          ],
+          "premises": [
+            "Rechtlich wirksame, nachgewiesene Vergütungsvereinbarung mit spezieller Zuordnung genau zum konkret eingetretenen vorzeitigen Ende."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "700",
+      "xmlDocumentId": "BJNR001950896BJNE072702377",
+      "sha256": "1f220da70a0cca8783a9ac4bfc49d5c1f12b546f733fb2d040b35517059e7909",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.700.1.1.money-loan-rules-on-deposit-transferring-ownership-of-money",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so finden bei Geld die Vorschriften über den Darlehensvertrag",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.Terms.binding",
+            "GermanLegalLean.BGB.IrregularCustody.TitleTransfer.activates",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.withRegimeAt",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.moneyLoanAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.ownership_transfer_and_actual_appropriation_set_different_phase_boundaries",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.actual_title_transfer_and_later_appropriation_trigger_distinct_moments_and_loan_regimes"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Tatsächlicher Eigentumsübergang am konkreten fungiblen Geldbestand und Verpflichtung zur Rückgewähr gleicher Art, Güte und Menge."
+          ]
+        },
+        {
+          "id": "bgb.700.1.1.commodity-loan-rules-on-deposit-transferring-ownership-of-fungible-goods",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei anderen Sachen die Vorschriften über den Sachdarlehensvertrag Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.Terms.binding",
+            "GermanLegalLean.BGB.IrregularCustody.TitleTransfer.activates",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.withRegimeAt",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.commodityLoanAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.ownership_transfer_and_actual_appropriation_set_different_phase_boundaries",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.actual_title_transfer_and_later_appropriation_trigger_distinct_moments_and_loan_regimes"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Rechtlich wirksame Eigentumsübertragung einer vertretbaren Sache außer Geld mit gleichartigen Rückgewährmerkmalen. Für hinterlegte Wertpapiere gilt zusätzlich die ausdrückliche Vereinbarung."
+          ]
+        },
+        {
+          "id": "bgb.700.1.2.money-loan-rules-after-authorized-appropriation-of-money",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gestattet der Hinterleger dem Verwahrer, hinterlegte vertretbare Sachen zu verbrauchen, so finden bei Geld die Vorschriften über den Darlehensvertrag",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.ConsumptionPermission.withAppropriation",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.withRegimeAt",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.moneyLoanAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.ownership_transfer_and_actual_appropriation_set_different_phase_boundaries",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.actual_title_transfer_and_later_appropriation_trigger_distinct_moments_and_loan_regimes",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.own_money_interest_separately_respects_the_proved_scope_of_an_existing_loan",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.a_foreign_transfer_does_not_resolve_whether_interest_on_the_deposited_money_is_owed",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_derived_interest_and_return_paths_reject_two_positive_dates_of_one_event"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Verbrauch genau des überlassenen Geldes rechtlich gestattet und derselbe Bestand dem Verwahrer tatsächlich ab bestimmtem Zeitpunkt angeeignet."
+          ]
+        },
+        {
+          "id": "bgb.700.1.2.commodity-loan-rules-after-authorized-appropriation-of-other-fungibles",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "bei anderen Sachen die Vorschriften über den Sachdarlehensvertrag von dem Zeitpunkt an Anwendung, in welchem der Verwahrer sich die Sachen aneignet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.ConsumptionPermission.withAppropriation",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.withRegimeAt",
+            "GermanLegalLean.BGB.IrregularCustody.Transition.commodityLoanAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.ownership_transfer_and_actual_appropriation_set_different_phase_boundaries",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.actual_title_transfer_and_later_appropriation_trigger_distinct_moments_and_loan_regimes",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.own_money_interest_separately_respects_the_proved_scope_of_an_existing_loan",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.a_foreign_transfer_does_not_resolve_whether_interest_on_the_deposited_money_is_owed",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_derived_interest_and_return_paths_reject_two_positive_dates_of_one_event"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Wirksam gestatteter Verbrauch gerade dieser anderen vertretbaren Sache und positiv feststehende Aneignung im bestimmten Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.700.1.3.time-of-return-follows-custody-rules-in-doubt",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In beiden Fällen bestimmen sich jedoch Zeit und Ort der Rückgabe im Zweifel nach den Vorschriften über den Verwahrungsvertrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.ReturnIssue.source",
+            "GermanLegalLean.BGB.IrregularCustody.ReturnArrangement.usesCustodyLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.time_and_place_retain_separate_custody_rules_in_legal_doubt",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_custody_return_exceptions_are_applied_to_time_and_place_separately",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_derived_interest_and_return_paths_reject_two_positive_dates_of_one_event"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Einschlägiger Eigentums- oder Aneignungstatbestand und gesondert für den Zeitpunkt geprüfter rechtlich verbleibender Zweifel an einer eigenen anderen Abrede."
+          ]
+        },
+        {
+          "id": "bgb.700.1.3.place-of-return-follows-custody-rules-in-doubt",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In beiden Fällen bestimmen sich jedoch Zeit und Ort der Rückgabe im Zweifel nach den Vorschriften über den Verwahrungsvertrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.ReturnIssue.source",
+            "GermanLegalLean.BGB.IrregularCustody.ReturnArrangement.usesCustodyLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.time_and_place_retain_separate_custody_rules_in_legal_doubt",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_custody_return_exceptions_are_applied_to_time_and_place_separately",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_derived_interest_and_return_paths_reject_two_positive_dates_of_one_event"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Einschlägiger Eigentums- oder Aneignungstatbestand und gesondert für den Rückgabeort geprüfter rechtlich verbleibender Zweifel an einer eigenen anderen Abrede."
+          ]
+        },
+        {
+          "id": "bgb.700.2.1.irregular-custody-of-securities-requires-express-agreement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Hinterlegung von Wertpapieren ist eine Vereinbarung der im Absatz 1 bezeichneten Art nur gültig, wenn sie ausdrücklich getroffen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.IrregularCustody.Terms.forSecurities",
+            "GermanLegalLean.BGB.IrregularCustody.Terms.securitiesExpressRequirement",
+            "GermanLegalLean.BGB.IrregularCustody.Terms.binding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CustodyReturnCases.ownership_transfer_and_actual_appropriation_set_different_phase_boundaries",
+            "GermanLegalLean.Verification.IndependentIrregularCustody.the_securities_form_requirement_applies_to_both_available_transition_paths"
+          ],
+          "caseIds": [
+            "700-VERWAHRUNG-UND-DARLEHENSREGIME"
+          ],
+          "premises": [
+            "Konkret als solche hinterlegte Wertpapiere. Beide rechtlichen Wege verlangen eine ausdrücklich getroffene einschlägige Abrede."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1, Zuordnung des Zugangs einer Erklärung und Verlangens",
+          "usedBy": [
+            "bgb.695.0.2.return-limitation-starts-with-effective-demand",
+            "bgb.696.0.3.retake-limitation-starts-with-effective-demand"
+          ]
+        },
+        {
+          "paragraph": "688",
+          "xmlDocumentId": "BJNR001950896BJNE071502377",
+          "sha256": "22355bcb9ee712105ea65a721df8d7ca75f2f609716867177dc92cce56b4895a",
+          "pinpoint": "Vertrag und Übergabe der konkret hinterlegten Sache",
+          "usedBy": [
+            "bgb.695.0.1.depositor-may-demand-return-at-any-time",
+            "bgb.696.0.1.keeper-may-demand-retaking-at-any-time-without-fixed-period"
+          ]
+        },
+        {
+          "paragraph": "689",
+          "xmlDocumentId": "BJNR001950896BJNE071602377",
+          "sha256": "69affb3c0d8fb07548ead20a107d415594efdebe1839f611321eb50ab5af1ee2",
+          "pinpoint": "Stillschweigend vereinbarte Vergütung als einer der Gebührengründe",
+          "usedBy": [
+            "bgb.699.1.1.agreed-fee-due-on-termination-of-storage",
+            "bgb.699.1.2.periodic-fee-due-after-each-period"
+          ]
+        },
+        {
+          "paragraph": "91",
+          "xmlDocumentId": "BJNR001950896BJNE008202377",
+          "sha256": "7cf38415ccbe445c31c23b5e9d965deb5226dd9529be585c4317fe89952df97f",
+          "pinpoint": "Vertretbare bewegliche Sachen nach ihrer Eigenschaft im Verkehr",
+          "usedBy": [
+            "bgb.700.1.1.money-loan-rules-on-deposit-transferring-ownership-of-money",
+            "bgb.700.1.1.commodity-loan-rules-on-deposit-transferring-ownership-of-fungible-goods",
+            "bgb.700.1.2.money-loan-rules-after-authorized-appropriation-of-money",
+            "bgb.700.1.2.commodity-loan-rules-after-authorized-appropriation-of-other-fungibles"
+          ]
+        },
+        {
+          "paragraph": "488",
+          "xmlDocumentId": "BJNR001950896BJNE048203140",
+          "sha256": "0b88f03d92334fd314552a351f0e94ee607d3db05a6dd2774e86452c05165b0d",
+          "pinpoint": "Abs. 1–3, Rechtsfolgen Gelddarlehen und Unterscheidung der Rückgabefragen",
+          "usedBy": [
+            "bgb.700.1.1.money-loan-rules-on-deposit-transferring-ownership-of-money",
+            "bgb.700.1.2.money-loan-rules-after-authorized-appropriation-of-money",
+            "bgb.700.1.3.time-of-return-follows-custody-rules-in-doubt"
+          ]
+        },
+        {
+          "paragraph": "607",
+          "xmlDocumentId": "BJNR001950896BJNE062202377",
+          "sha256": "297140c7e2eee8b4bae0ba9cd3f1d51ba737326692b37d5ed8d4b6284a92a010",
+          "pinpoint": "Abs. 1–2, Sachdarlehen über andere vertretbare Sachen und gleichartige Rückgewähr",
+          "usedBy": [
+            "bgb.700.1.1.commodity-loan-rules-on-deposit-transferring-ownership-of-fungible-goods",
+            "bgb.700.1.2.commodity-loan-rules-after-authorized-appropriation-of-other-fungibles"
+          ]
+        },
+        {
+          "paragraph": "695",
+          "xmlDocumentId": "BJNR001950896BJNE072202377",
+          "sha256": "027ed9d6382bb9eeb790683f7171c5abf61cbbd1b18c5c6dd43f7ffe19bc0328",
+          "pinpoint": "Rückforderung durch Hinterleger und besonderer Fristbeginn",
+          "usedBy": [
+            "bgb.700.1.3.time-of-return-follows-custody-rules-in-doubt"
+          ]
+        },
+        {
+          "paragraph": "696",
+          "xmlDocumentId": "BJNR001950896BJNE072302377",
+          "sha256": "c277de9793c4580dbcdffec7aeaac15117e3397523ebc988069a5763322c6822",
+          "pinpoint": "Rücknahmeverlangen durch Verwahrer und besondere zeitliche Grenzen",
+          "usedBy": [
+            "bgb.700.1.3.time-of-return-follows-custody-rules-in-doubt"
+          ]
+        },
+        {
+          "paragraph": "697",
+          "xmlDocumentId": "BJNR001950896BJNE072402377",
+          "sha256": "86590ab954e64e8c1b9e14de684ecc7c1aee8b33d13dc2b6f29b32e033883451",
+          "pinpoint": "Rechtlicher Ort der Rückgabe und keine gesetzliche Bringpflicht",
+          "usedBy": [
+            "bgb.700.1.3.place-of-return-follows-custody-rules-in-doubt"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": []
+}
