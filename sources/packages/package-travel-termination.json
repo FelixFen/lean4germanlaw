@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "package-travel-termination",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PackageTravelTerminationCases",
+  "limits": [
+    "Wirksame Kündigung oder entsprechender Anwendungsfall aus § 651k Abs. 3 Satz 4 sind getrennt geführte Wege zu den Abwicklungsfolgen. Erheblichkeit und Wirkung einer frühzeitig abgegebenen Erklärung bleiben rechtliche Fallbefunde.",
+    "Aufteilung des vereinbarten Preises und zugeordnete Teilzahlungen werden positionsbezogen festgestellt. Andere Ansprüche und die anschließende Durchsetzbarkeit sind gesonderte Prüfungen.",
+    "Die besondere Beherbergungspflicht aus § 651k Abs. 4 und 5 bleibt ein eigener Tatbestand. Ihre Voraussetzungen werden durch die allgemeinen Abschlussmaßnahmen des § 651l Abs. 3 nicht ersetzt."
+  ],
+  "sections": [
+    {
+      "paragraph": "651l",
+      "xmlDocumentId": "BJNR001950896BJNE249303123",
+      "sha256": "8bd93c012c8ddf89a94dfae3991e49d03d8aaaf2810cc8f3468aa21c3ee0882c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Pauschalreise durch den Reisemangel erheblich beeinträchtigt, kann der Reisende den Vertrag kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.Termination.withEffect",
+            "GermanLegalLean.BGB.PackageTravelTermination.Termination.operative"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.substantial_impairment_requires_an_expired_cure_period_or_a_proved_no_period_route",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.termination_and_the_follow_on_route_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "651l-ERHEBLICHER-MANGEL-FRIST-ABGELAUFEN",
+            "651l-ERHEBLICHE-BEEINTRAECHTIGUNG-OFFEN"
+          ],
+          "premises": [
+            "Der erhebliche Einfluss des Reisemangels auf die gesamte Pauschalreise und der Zugang der Kündigungserklärung werden geprüft."
+          ]
+        },
+        {
+          "id": "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigung ist erst zulässig, wenn der Reiseveranstalter eine ihm vom Reisenden bestimmte angemessene Frist hat verstreichen lassen, ohne Abhilfe zu leisten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.Termination.withEffect",
+            "GermanLegalLean.BGB.PackageTravelTermination.Termination.operative"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.substantial_impairment_requires_an_expired_cure_period_or_a_proved_no_period_route",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.termination_and_the_follow_on_route_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "651l-ERHEBLICHER-MANGEL-FRIST-ABGELAUFEN",
+            "651l-KUENDIGUNG-VOR-FRISTENDE",
+            "651l-ABGABE-VOR-FRIST-ZUGANG-DANACH"
+          ],
+          "premises": [
+            "Der Mangel ist bei der Prüfung der Kündigung nicht behoben. Die Frist zur Abhilfe ist rechtlich zugeordnet und abgelaufen. Bei Abgabe vor Fristablauf und erst späterem Zugang bedarf es eines eigenständigen Rechtsbefunds."
+          ]
+        },
+        {
+          "id": "bgb.651l.1.2.section-651k-two-second-sentence-applies",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 651k Absatz 2 Satz 2 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.Termination.withEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.substantial_impairment_requires_an_expired_cure_period_or_a_proved_no_period_route",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.termination_and_the_follow_on_route_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "651l-SOFORTIGE-ABHILFE-KEINE-FRIST",
+            "651l-KUENDIGUNG-VOR-FRISTENDE"
+          ],
+          "premises": [
+            "Die tatsächliche Verweigerung oder sofort notwendige Abhilfe kann als Ausnahme die Frist ersetzen. Das entspricht dem Satz 2 des § 651k Abs. 2. Weitere Voraussetzungen der Selbstabhilfe werden getrennt."
+          ]
+        },
+        {
+          "id": "bgb.651l.2.1.price-remains-for-rendered-and-required-final-services",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Vertrag gekündigt, so behält der Reiseveranstalter hinsichtlich der erbrachten und nach Absatz 3 zur Beendigung der Pauschalreise noch zu erbringenden Reiseleistungen den Anspruch auf den vereinbarten Reisepreis",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.Closeout.effective",
+            "GermanLegalLean.BGB.PackageTravelTermination.PricePortion.assigned",
+            "GermanLegalLean.BGB.PackageTravelTermination.PricePortion.remainsOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.price_is_retained_for_performed_and_necessary_completion_and_repaid_only_for_the_allocated_discontinued_part",
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.replacement_failure_uses_closeout_consequences_without_a_fabricated_termination",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.actually_rendered_and_necessary_to_finish_parts_are_distinct_from_discontinued_parts",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.both_remedies_identify_contradictory_shares_of_the_proven_total"
+          ],
+          "caseIds": [
+            "651l-ERBRACHTE-LEISTUNG-PREIS-BLEIBT",
+            "651l-ABSCHLUSSLEISTUNG-PREIS-BLEIBT",
+            "651l-ENTFALLENE-LEISTUNG-ANTEILIG-ERSTATTEN"
+          ],
+          "premises": [
+            "Die konkret zugeordnete Leistung ist bereits erbracht oder als notwendige Abschlussmaßnahme noch zu erbringen. Der vereinbarte Preisanteil bleibt für diese Position erhalten."
+          ]
+        },
+        {
+          "id": "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ansprüche des Reisenden nach § 651i Absatz 3 Nummer 6 und 7 bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.PricePortion.reductionAndDamageRightsPreserved"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.price_is_retained_for_performed_and_necessary_completion_and_repaid_only_for_the_allocated_discontinued_part",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.actually_rendered_and_necessary_to_finish_parts_are_distinct_from_discontinued_parts",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.both_remedies_identify_contradictory_shares_of_the_proven_total"
+          ],
+          "caseIds": [
+            "651l-ABSCHLUSSLEISTUNG-PREIS-BLEIBT",
+            "651l-ERBRACHTE-LEISTUNG-PREIS-BLEIBT"
+          ],
+          "premises": [
+            "Minderung, einschlägiger Schadensersatz und vergebliche Aufwendungen bleiben in dem bezeichneten Umfang nach ihren eigenen Voraussetzungen beurteilbar."
+          ]
+        },
+        {
+          "id": "bgb.651l.2.2.price-lost-for-services-no-longer-to-be-rendered",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hinsichtlich der nicht mehr zu erbringenden Reiseleistungen entfällt der Anspruch des Reiseveranstalters auf den vereinbarten Reisepreis",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.PricePortion.priceLost",
+            "GermanLegalLean.BGB.PackageTravelTermination.Closeout.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.price_is_retained_for_performed_and_necessary_completion_and_repaid_only_for_the_allocated_discontinued_part",
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.replacement_failure_uses_closeout_consequences_without_a_fabricated_termination",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.actually_rendered_and_necessary_to_finish_parts_are_distinct_from_discontinued_parts",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.both_remedies_identify_contradictory_shares_of_the_proven_total"
+          ],
+          "caseIds": [
+            "651l-ENTFALLENE-LEISTUNG-ANTEILIG-ERSTATTEN",
+            "651l-ABSCHLUSSLEISTUNG-PREIS-BLEIBT",
+            "651l-ERSATZ-UNMOEGLICH-OHNE-KUENDIGUNG"
+          ],
+          "premises": [
+            "Diese Preisposition ist einer wegen der Beendigung entfallenen Reiseleistung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.651l.2.2.refund-amounts-paid-for-discontinued-services",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "insoweit bereits geleistete Zahlungen sind dem Reisenden vom Reiseveranstalter zu erstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.PricePortion.refundOwed",
+            "GermanLegalLean.BGB.PackageTravelTermination.PricePortion.refundCents",
+            "GermanLegalLean.BGB.PackageTravelPriceEvidence.withinKnownTotal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.price_is_retained_for_performed_and_necessary_completion_and_repaid_only_for_the_allocated_discontinued_part",
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.replacement_failure_uses_closeout_consequences_without_a_fabricated_termination",
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.priced_discontinued_share_cannot_exceed_recorded_total_and_loss_can_exist_without_price_amount",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.actually_rendered_and_necessary_to_finish_parts_are_distinct_from_discontinued_parts",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.both_remedies_identify_contradictory_shares_of_the_proven_total"
+          ],
+          "caseIds": [
+            "651l-ENTFALLENE-LEISTUNG-ANTEILIG-ERSTATTEN",
+            "651l-ERSATZ-UNMOEGLICH-OHNE-KUENDIGUNG",
+            "651l-WIDERSPRUCH-PREISANTEIL-GESAMTPREIS"
+          ],
+          "premises": [
+            "Der Reisende hat auf den genau bezeichneten entfallenen Leistungsanteil gezahlt. Der bereits geleistete Betrag ist vollständig und überschneidungsfrei zugeordnet. Ein bekannter Preisanteil über dem bestätigten Gesamtpreis ist ein Eingabewiderspruch."
+          ]
+        },
+        {
+          "id": "bgb.651l.3.1.organiser-must-do-what-ending-the-trip-requires",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Reiseveranstalter ist verpflichtet, die infolge der Aufhebung des Vertrags notwendigen Maßnahmen zu treffen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.FinishingMeasure.owed",
+            "GermanLegalLean.BGB.PackageTravelTermination.Closeout.withEffect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.ending_the_trip_requires_separate_closeout_transport_timing_quality_and_additional_costs",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.necessary_lodging_and_transport_obligations_remain_separately_determined",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.equivalence_needs_the_identified_arrangement_independently_of_promptness"
+          ],
+          "caseIds": [
+            "651l-RUECKBEFOERDERUNG-UND-MEHRKOSTEN",
+            "651l-KEINE-VERTRAGLICHE-BEFOERDERUNG"
+          ],
+          "premises": [
+            "Die konkret bezeichnete Maßnahme ist gesetzlich notwendige Folge der vertraglichen Abwicklung. Ihr Grund besteht unabhängig von der besonderen Rückbeförderungspflicht."
+          ]
+        },
+        {
+          "id": "bgb.651l.3.1.organiser-arranges-prompt-return-after-included-transport",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "insbesondere, falls der Vertrag die Beförderung des Reisenden umfasste, unverzüglich für dessen Rückbeförderung zu sorgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.ReturnArrangements.owed",
+            "GermanLegalLean.BGB.PackageTravelTermination.ReturnArrangements.prompt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.ending_the_trip_requires_separate_closeout_transport_timing_quality_and_additional_costs",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.necessary_lodging_and_transport_obligations_remain_separately_determined",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.equivalence_needs_the_identified_arrangement_independently_of_promptness"
+          ],
+          "caseIds": [
+            "651l-RUECKBEFOERDERUNG-UND-MEHRKOSTEN",
+            "651l-RUECKBEFOERDERUNG-NICHT-UNVERZUEGLICH",
+            "651l-KEINE-VERTRAGLICHE-BEFOERDERUNG"
+          ],
+          "premises": [
+            "Geschuldete Beförderung ursprünglich im Vertrag und tatsächliches rechtlich unverzügliches Veranlassen der Rückbeförderung werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.651l.3.1.means-of-return-must-be-equivalent",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das hierfür eingesetzte Beförderungsmittel muss dem im Vertrag vereinbarten gleichwertig sein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.ReturnArrangements.implemented",
+            "GermanLegalLean.BGB.PackageTravelTermination.ReturnArrangements.equivalent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.ending_the_trip_requires_separate_closeout_transport_timing_quality_and_additional_costs",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.necessary_lodging_and_transport_obligations_remain_separately_determined",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.equivalence_needs_the_identified_arrangement_independently_of_promptness"
+          ],
+          "caseIds": [
+            "651l-RUECKBEFOERDERUNG-UND-MEHRKOSTEN",
+            "651l-KEINE-RUECKBEFOERDERUNG-BELEGT",
+            "651l-RUECKBEFOERDERUNG-NICHT-UNVERZUEGLICH"
+          ],
+          "premises": [
+            "Eine konkrete, zeitlich der Abwicklung zugeordnete Rückbeförderung und das dafür eingesetzte Mittel sind belegt. Gleichwertigkeit wird unabhängig von Unverzüglichkeit geprüft."
+          ]
+        },
+        {
+          "id": "bgb.651l.3.2.organiser-bears-additional-return-expense",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Mehrkosten für die Rückbeförderung fallen dem Reiseveranstalter zur Last.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelTermination.AdditionalReturnCost.organiserBears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelTerminationCases.ending_the_trip_requires_separate_closeout_transport_timing_quality_and_additional_costs",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.necessary_lodging_and_transport_obligations_remain_separately_determined",
+            "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction.equivalence_needs_the_identified_arrangement_independently_of_promptness"
+          ],
+          "caseIds": [
+            "651l-RUECKBEFOERDERUNG-UND-MEHRKOSTEN",
+            "651l-KEINE-VERTRAGLICHE-BEFOERDERUNG"
+          ],
+          "premises": [
+            "Die positiv bezifferte Kostenposition ist durch die konkrete erforderliche Rückbeförderung entstanden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "651a",
+          "xmlDocumentId": "BJNR001950896BJNE066807123",
+          "sha256": "f80ab40c8c5f7f55e3d5504d969447e5f5e21a3dc70c51cf3ec3ad5eed61e8df",
+          "pinpoint": "Gültiger Pauschalreisevertrag, Reisender, Reiseveranstalter und vereinbarte Leistung",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+            "bgb.651l.1.2.section-651k-two-second-sentence-applies",
+            "bgb.651l.2.1.price-remains-for-rendered-and-required-final-services",
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected",
+            "bgb.651l.2.2.price-lost-for-services-no-longer-to-be-rendered",
+            "bgb.651l.2.2.refund-amounts-paid-for-discontinued-services",
+            "bgb.651l.3.1.organiser-must-do-what-ending-the-trip-requires",
+            "bgb.651l.3.1.organiser-arranges-prompt-return-after-included-transport",
+            "bgb.651l.3.1.means-of-return-must-be-equivalent",
+            "bgb.651l.3.2.organiser-bears-additional-return-expense"
+          ]
+        },
+        {
+          "paragraph": "651i",
+          "xmlDocumentId": "BJNR001950896BJNE067603123",
+          "sha256": "15ddc2c827e73f753d5cf1177459505f21f99aea583d38d07c45b055509a995b",
+          "pinpoint": "Mangel und Rechte nach Abs. 3 Nr. 6 und 7",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected"
+          ]
+        },
+        {
+          "paragraph": "651k",
+          "xmlDocumentId": "BJNR001950896BJNE238507123",
+          "sha256": "6e8c6fd6806beda828a46c4667aa92274e881086c046ca04d7f326c614e5859d",
+          "pinpoint": "Abs. 2 Satz 2, Fristausnahmen; Abs. 3 Satz 4, Abwicklung ohne Kündigung; Abs. 4 und 5, eigener Beherbergungsanspruch",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+            "bgb.651l.1.2.section-651k-two-second-sentence-applies",
+            "bgb.651l.2.1.price-remains-for-rendered-and-required-final-services",
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected",
+            "bgb.651l.2.2.price-lost-for-services-no-longer-to-be-rendered",
+            "bgb.651l.2.2.refund-amounts-paid-for-discontinued-services",
+            "bgb.651l.3.1.organiser-must-do-what-ending-the-trip-requires",
+            "bgb.651l.3.1.organiser-arranges-prompt-return-after-included-transport",
+            "bgb.651l.3.1.means-of-return-must-be-equivalent",
+            "bgb.651l.3.2.organiser-bears-additional-return-expense"
+          ]
+        },
+        {
+          "paragraph": "651m",
+          "xmlDocumentId": "BJNR001950896BJNE067805123",
+          "sha256": "a9d1cfda9de411826bf4a26926ed96e8ae1dfba595e442e6364a769f1494fd70",
+          "pinpoint": "Minderung und Überzahlung bleiben eigenständige Fragen",
+          "usedBy": [
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected"
+          ]
+        },
+        {
+          "paragraph": "651n",
+          "xmlDocumentId": "BJNR001950896BJNE279000123",
+          "sha256": "0e93a3da1472c18fb4712334b2658ba2884cda7c10237ae8e2d52447f9c6cadb",
+          "pinpoint": "Schadensersatz und vergeblicher Aufwand bleiben gesondert",
+          "usedBy": [
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected"
+          ]
+        },
+        {
+          "paragraph": "284",
+          "xmlDocumentId": "BJNR001950896BJNE027703377",
+          "sha256": "64384e5c08c231e83fe3e213a41c2b02d8ce267021749ecf9121ad3111ef7d1e",
+          "pinpoint": "Anspruchsvoraussetzungen der vergeblichen Aufwendungen",
+          "usedBy": [
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang der Kündigungserklärung, Zuständigkeit und zeitliche Zuordnung",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+            "bgb.651l.1.2.section-651k-two-second-sentence-applies"
+          ]
+        },
+        {
+          "paragraph": "131",
+          "xmlDocumentId": "BJNR001950896BJNE012302377",
+          "sha256": "18ab45a89d1e72a778d775dc79c79abdb7d20b7c3690f74288093e15affd193b",
+          "pinpoint": "Zugang bei unterschiedlichen Empfängerrollen",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+            "bgb.651l.1.2.section-651k-two-second-sentence-applies"
+          ]
+        },
+        {
+          "paragraph": "651v",
+          "xmlDocumentId": "BJNR001950896BJNE279800123",
+          "sha256": "5c7d2f67659fb861f63a916d1b60f91f2365ba611f924092821e2f298c20884a",
+          "pinpoint": "Abs. 4, Befugnis des Empfangsvermittlers bei Erklärung über die Erbringung von Reiseleistungen",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+            "bgb.651l.1.2.section-651k-two-second-sentence-applies"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-10822",
+      "path": "sources/originals/bt-drs-18-10822/1810822.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/108/1810822.pdf",
+      "sha256": "ea8382d63cf155dd9dca171aa52c97720eaec33112c8634f322f678941f90187",
+      "retrievedAt": "2026-12-10T06:06:08Z",
+      "issuedAt": "2017-01-11",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/10822, Regierungsentwurf zur Änderung reiserechtlicher Vorschriften",
+      "locations": [
+        {
+          "pages": "Druck-S. 82–83",
+          "context": "Die Begründung erläutert die von Verschulden unabhängige erhebliche Beeinträchtigung, die Fristausnahme und die Positionen des Reisepreises.",
+          "usedBy": [
+            "bgb.651l.1.1.traveller-may-terminate-for-substantial-defect",
+            "bgb.651l.1.2.reasonable-period-expires-without-remedy",
+            "bgb.651l.1.2.section-651k-two-second-sentence-applies",
+            "bgb.651l.2.1.price-remains-for-rendered-and-required-final-services",
+            "bgb.651l.2.1.reduction-damages-and-wasted-expenses-unaffected",
+            "bgb.651l.2.2.price-lost-for-services-no-longer-to-be-rendered",
+            "bgb.651l.2.2.refund-amounts-paid-for-discontinued-services"
+          ]
+        },
+        {
+          "pages": "Druck-S. 82–83",
+          "context": "Nachwirkende Abschlussmaßnahmen, gleichwertige Rückbeförderung, besondere Beherbergungspflicht nach § 651k Abs. 4 und Mehrkosten sind getrennt.",
+          "usedBy": [
+            "bgb.651l.3.1.organiser-must-do-what-ending-the-trip-requires",
+            "bgb.651l.3.1.organiser-arranges-prompt-return-after-included-transport",
+            "bgb.651l.3.1.means-of-return-must-be-equivalent",
+            "bgb.651l.3.2.organiser-bears-additional-return-expense"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentPackageTravelTerminationAndReduction"
+  ]
+}
