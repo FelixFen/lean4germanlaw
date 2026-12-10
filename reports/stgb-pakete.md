@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-127 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 358 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 92 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 92 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+129 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 366 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 92 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 92 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 239 Beweisterme und 435 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 438 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 245 Beweisterme und 448 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 453 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 274 der 358 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 282 der 366 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 69 | 71 |
+| 1 · Allgemeiner Teil | 140 | 71 | 69 |
 | 2 · Besonderer Teil | 406 | 58 | 348 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
@@ -932,6 +932,40 @@ Für 274 der 358 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-57-3-remainder` | Zehn Jahre, 80 Monate verbüßt, Bewährungszeit drei Jahre unter dem Strafrest. | — | 3 | 0 |
 | `stgb-57a-fifteen-years` | Lebenslang, fünfzehn Jahre verbüßt. | Das Gericht setzt den Rest der lebenslangen Freiheitsstrafe zur Bewährung aus | 2 | 0 |
 | `stgb-57a-gravity` | Lebenslang, besondere Schwere der Schuld festgestellt. | — | 3 | 0 |
+
+## Auslandstaten gegen inländische und international geschützte Rechtsgüter nach §§ 5, 6 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/protected-interests-abroad.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/ProtectedInterestsAbroad.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 5 | 5 | 5 | 0 | 0 | Teilinventar |
+| § 6 | 3 | 3 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind der Einleitungssatz von § 5 und § 6 StGB (Auslandstat, unabhängig vom Recht des Tatorts) sowie § 5 Nr. 2, 8, 10 und 17 und § 6 Nr. 4 und 8 mit ihren Zusatzvoraussetzungen.
+- Die übrigen Nummern der §§ 5 und 6 (auch die Buchstabenfälle der Nummern 3, 5, 5a, 6, 9, 9a, 15 und 16) sind nur als Eingabe abgebildet: Die Zugehörigkeit zur Nummer und die Erfüllung ihrer besonderen Voraussetzung gelten als festgestellt.
+- Ob die Tat im Ausland begangen ist, richtet sich nach § 9 und ist Eingabe; Taten im Inland (§ 3) und nicht aufgeführte Auslandstaten (§ 7) sind nicht Gegenstand dieses Pakets.
+- Die Voraussetzungen der Straftatbestände selbst (Hochverrat, Sexualstraftaten, Aussagedelikte, Organhandel, Menschenhandel, Subventionsbetrug) werden nicht geprüft; Verfolgungsverzichte nach §§ 153c ff. StPO und das Verbot der Doppelbestrafung sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-5-2-foreigner` | Ein Ausländer begeht im Ausland Hochverrat; die Staatsangehörigkeit spielt keine Rolle. | Das deutsche Strafrecht gilt für den Hochverrat im Ausland | 7 | 0 |
+| `stgb-5-8-german` | Ein Deutscher begeht im Ausland eine Sexualstraftat nach Nummer 8. | Das deutsche Strafrecht gilt für die Sexualstraftat im Ausland durch Deutsche oder Täter mit inländischer Lebensgrundlage | 7 | 0 |
+| `stgb-5-8-livelihood` | Ein Ausländer mit Lebensgrundlage im Inland begeht die Tat. | Das deutsche Strafrecht gilt für die Sexualstraftat im Ausland durch Deutsche oder Täter mit inländischer Lebensgrundlage | 7 | 0 |
+| `stgb-5-8-foreigner-abroad` | Ein Ausländer ohne inländische Lebensgrundlage begeht die Tat; § 7 bleibt zu prüfen. | — | 8 | 0 |
+| `stgb-5-10-pending` | Falschaussage im Ausland in einem in Deutschland anhängigen Verfahren. | Das deutsche Strafrecht gilt für das Aussagedelikt im Ausland in einem deutschen Verfahren | 7 | 0 |
+| `stgb-5-10-foreign-proceeding` | Falschaussage in einem ausländischen Verfahren; § 5 Nr. 10 greift nicht. | — | 8 | 0 |
+| `stgb-5-17-german` | Ein Deutscher betreibt im Ausland Organhandel. | Das deutsche Strafrecht gilt für den Organhandel im Ausland durch einen Deutschen | 7 | 0 |
+| `stgb-5-17-livelihood-only` | Ein Ausländer mit inländischer Lebensgrundlage betreibt Organhandel; Nummer 17 verlangt einen Deutschen. | — | 8 | 0 |
+| `stgb-5-other` | Eine andere Nummer des § 5 mit erfüllter Zusatzvoraussetzung. | Das deutsche Strafrecht gilt für die Auslandstat nach einer anderen Nummer des § 5 | 7 | 0 |
+| `stgb-5-other-condition-missing` | Eine andere Nummer des § 5, aber die Zusatzvoraussetzung fehlt. | — | 8 | 0 |
+| `stgb-5-domestic` | Hochverrat im Inland; § 3 ist einschlägig. | — | 8 | 0 |
+| `stgb-6-4-trafficking` | Menschenhandel im Ausland durch einen Ausländer. | Das deutsche Strafrecht gilt für den Menschenhandel im Ausland | 7 | 0 |
+| `stgb-6-8-subsidy` | Subventionsbetrug im Ausland. | Das deutsche Strafrecht gilt für den Subventionsbetrug im Ausland | 7 | 0 |
+| `stgb-6-other` | Eine andere Nummer des § 6, etwa Geldfälschung. | Das deutsche Strafrecht gilt für die Auslandstat nach einer anderen Nummer des § 6 | 7 | 0 |
+| `stgb-6-unlisted` | Eine nicht aufgeführte Tat im Ausland; es bleibt bei § 7. | — | 8 | 0 |
 
 ## Widerstand gegen und tätlicher Angriff auf Vollstreckungsbeamte nach §§ 113, 114 StGB
 

@@ -28,6 +28,7 @@ import GermanLegalLean.Statutes.StGB.Participation
 import GermanLegalLean.Statutes.StGB.ObtainingServices
 import GermanLegalLean.Statutes.StGB.PerjuryOffences
 import GermanLegalLean.Statutes.StGB.Probation
+import GermanLegalLean.Statutes.StGB.ProtectedInterestsAbroad
 import GermanLegalLean.Statutes.StGB.ResistingOfficers
 import GermanLegalLean.Statutes.StGB.Robbery
 import GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity
@@ -41,6 +42,6 @@ namespace GermanLegalLean.StGB
 
 def pinnedNormSet : String := "stgb-gii-xml-20260928220002"
 
-def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, Insult.package, Forgery.package, TrafficOffences.package, Extortion.package, Embezzlement.package, Arson.package, DataOffences.package, CommitmentOrders.package, FailureToRescue.package, ObtainingServices.package, FalseReport.package, Breach.package, PerjuryOffences.package, ResistingOfficers.package, SelfDefenceAndNecessity.package]
+def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, Insult.package, Forgery.package, TrafficOffences.package, Extortion.package, Embezzlement.package, Arson.package, DataOffences.package, CommitmentOrders.package, FailureToRescue.package, ObtainingServices.package, FalseReport.package, Breach.package, PerjuryOffences.package, ResistingOfficers.package, ProtectedInterestsAbroad.package, SelfDefenceAndNecessity.package]
 
 end GermanLegalLean.StGB

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "id": "protected-interests-abroad",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.ProtectedInterestsAbroad",
+  "limits": [
+    "Modelliert sind der Einleitungssatz von § 5 und § 6 StGB (Auslandstat, unabhängig vom Recht des Tatorts) sowie § 5 Nr. 2, 8, 10 und 17 und § 6 Nr. 4 und 8 mit ihren Zusatzvoraussetzungen.",
+    "Die übrigen Nummern der §§ 5 und 6 (auch die Buchstabenfälle der Nummern 3, 5, 5a, 6, 9, 9a, 15 und 16) sind nur als Eingabe abgebildet: Die Zugehörigkeit zur Nummer und die Erfüllung ihrer besonderen Voraussetzung gelten als festgestellt.",
+    "Ob die Tat im Ausland begangen ist, richtet sich nach § 9 und ist Eingabe; Taten im Inland (§ 3) und nicht aufgeführte Auslandstaten (§ 7) sind nicht Gegenstand dieses Pakets.",
+    "Die Voraussetzungen der Straftatbestände selbst (Hochverrat, Sexualstraftaten, Aussagedelikte, Organhandel, Menschenhandel, Subventionsbetrug) werden nicht geprüft; Verfolgungsverzichte nach §§ 153c ff. StPO und das Verbot der Doppelbestrafung sind nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "5",
+      "xmlDocumentId": "BJNR001270871BJNE007223129",
+      "sha256": "85e18f86f24a3c63ffb335e473589050dcee3c2b5202ce5895e6ad5b271c3ba0",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.5.1.abroad-regardless-of-place-law",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt, unabhängig vom Recht des Tatorts, für folgende Taten, die im Ausland begangen werden:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.abroad",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.section5",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.otherNr5",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.catalogue_offence_applies_regardless_of_nationality_and_place_law",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.domestic_acts_and_unlisted_offences_are_not_governed_by_sections_5_and_6"
+          ],
+          "caseIds": [
+            "stgb-5-2-foreigner",
+            "stgb-5-8-german",
+            "stgb-5-8-livelihood",
+            "stgb-5-8-foreigner-abroad",
+            "stgb-5-10-pending",
+            "stgb-5-10-foreign-proceeding",
+            "stgb-5-17-german",
+            "stgb-5-17-livelihood-only",
+            "stgb-5-other",
+            "stgb-5-other-condition-missing",
+            "stgb-5-domestic"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.5.1.2.high-treason",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Hochverrat (§§ 81 bis 83)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.nr2",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.abroad",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.catalogue_offence_applies_regardless_of_nationality_and_place_law"
+          ],
+          "caseIds": [
+            "stgb-5-2-foreigner",
+            "stgb-5-domestic"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.5.1.8.sexual-offences-german-or-domestic-livelihood",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "wenn der Täter zur Zeit der Tat Deutscher ist oder seine Lebensgrundlage im Inland hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.nr8",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.germanOrDomestic",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.sexual_offence_needs_german_or_domestic_livelihood"
+          ],
+          "caseIds": [
+            "stgb-5-8-german",
+            "stgb-5-8-livelihood",
+            "stgb-5-8-foreigner-abroad"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.5.1.10.false-oaths-in-german-proceedings",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 10,
+          "excerpt": "in einem Verfahren, das im räumlichen Geltungsbereich dieses Gesetzes bei einem Gericht oder einer anderen deutschen Stelle anhängig ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.nr10",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.false_oath_needs_proceeding_pending_in_germany"
+          ],
+          "caseIds": [
+            "stgb-5-10-pending",
+            "stgb-5-10-foreign-proceeding"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.5.1.17.organ-and-tissue-trade-german-offender",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 17,
+          "excerpt": "wenn der Täter zur Zeit der Tat Deutscher ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.nr17",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.organ_trade_needs_german_offender_not_just_livelihood"
+          ],
+          "caseIds": [
+            "stgb-5-17-german",
+            "stgb-5-17-livelihood-only"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "6",
+      "xmlDocumentId": "BJNR001270871BJNE007317129",
+      "sha256": "7cc8f010dcbd834c6a8a897278ea44be0aab71187791c49e24987c027b382452",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.6.1.abroad-regardless-of-place-law",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt weiter, unabhängig vom Recht des Tatorts, für folgende Taten, die im Ausland begangen werden:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.abroad",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.section6",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.otherNr6",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.section_6_has_no_nationality_condition_and_is_separate_from_section_5",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.domestic_acts_and_unlisted_offences_are_not_governed_by_sections_5_and_6"
+          ],
+          "caseIds": [
+            "stgb-6-4-trafficking",
+            "stgb-6-8-subsidy",
+            "stgb-6-other",
+            "stgb-6-unlisted"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.6.1.4.human-trafficking",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Menschenhandel (§ 232)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.nr4of6",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.section_6_has_no_nationality_condition_and_is_separate_from_section_5"
+          ],
+          "caseIds": [
+            "stgb-6-4-trafficking",
+            "stgb-6-unlisted"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.6.1.8.subsidy-fraud",
+          "absatz": null,
+          "satz": 1,
+          "nummer": 8,
+          "excerpt": "Subventionsbetrug (§ 264)",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.nr8of6",
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.AbroadAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ProtectedInterestsAbroad.Examples.section_6_has_no_nationality_condition_and_is_separate_from_section_5"
+          ],
+          "caseIds": [
+            "stgb-6-8-subsidy",
+            "stgb-6-unlisted"
+          ],
+          "premises": [
+            "Tatort, Katalogtat, Staatsangehörigkeit, Lebensgrundlage und besondere Voraussetzungen sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
