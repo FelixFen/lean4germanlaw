@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-15 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 30 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 15 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 15 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+22 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 45 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 22 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 22 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 34 Beweisterme und 39 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 40 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 44 Beweisterme und 51 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 54 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 29 der 30 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 44 der 45 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 15 | 125 |
+| 1 · Allgemeiner Teil | 140 | 22 | 118 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -81,6 +81,43 @@ Für 29 der 30 modellierten Paketaussagen enthalten die ausdrücklich zugeordnet
 | `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
 | `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
 | `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
+
+## Täterschaft, Teilnahme und Versuch der Beteiligung nach §§ 25–31 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/participation.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Participation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 25 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 26 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 27 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 28 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 29 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 30 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 31 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Abgrenzung von Täterschaft und Teilnahme (gemeinsamer Tatplan, wesentlicher Tatbeitrag, Werkzeugstellung des Vordermanns), Bestimmen, Hilfeleisten, Vorsatz und Freiwilligkeit sind festgestellte Wertungen. Das Paket entscheidet nicht zwischen Tatherrschaftslehre und subjektiver Theorie.
+- Ob ein Merkmal besonderes persönliches Merkmal ist und ob es strafbegründend oder strafändernd wirkt, wird je Tatbestand festgestellt.
+- § 30 setzt ein Verbrechen nach § 12 voraus; die Einteilung stammt aus dem Paket zu §§ 12, 22–24. Kettenanstiftung, Exzess des Haupttäters und notwendige Teilnahme sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-25-gunman` | Der Täter bedroht die Kassiererin selbst mit einer Waffe. | Der Beteiligte wird als Täter bestraft · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 4 | 0 |
+| `stgb-25-2-lookout` | Die Mittäterin steht nach gemeinsamem Plan Schmiere und ist für das Gelingen wesentlich. | Der Beteiligte wird als Täter bestraft · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 4 | 0 |
+| `stgb-25-2-minor-role` | Die Beteiligte steht Schmiere, ihr Beitrag ist aber nicht wesentlich. | — | 6 | 0 |
+| `stgb-26-instigator` | Der Anstifter überredet einen anderen zum Raub. | Der Beteiligte wird als Anstifter gleich einem Täter bestraft · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 4 | 0 |
+| `stgb-26-no-intentional-principal` | Der Angestiftete handelt ohne Vorsatz. | — | 6 | 0 |
+| `stgb-29-guiltless-principal` | Der Angestiftete handelt vorsätzlich und rechtswidrig, aber ohne Schuld. | Der Beteiligte wird als Anstifter gleich einem Täter bestraft · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 4 | 0 |
+| `stgb-27-driver` | Der Fahrer bringt die Täter zum Tatort. | Der Beteiligte wird als Gehilfe bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 4 | 0 |
+| `stgb-28-1-embezzlement-aider` | Ein Außenstehender hilft einem Vermögensbetreuer bei der Untreue. | Der Beteiligte wird als Gehilfe bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Die Strafe des Teilnehmers ist wegen des fehlenden strafbegründenden Merkmals nach § 49 Abs. 1 zu mildern · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 3 | 0 |
+| `stgb-28-2-own-mark` | Nur beim Gehilfen liegt ein strafschärfendes persönliches Merkmal vor. | Der Beteiligte wird als Gehilfe bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Das strafändernde persönliche Merkmal gilt für diesen Beteiligten · Der Beteiligte wird ohne Rücksicht auf die Schuld des anderen nach seiner Schuld bestraft | 3 | 0 |
+| `stgb-30-hired-killer` | Die Täterin versucht, einen Auftragsmörder anzuwerben, und zieht den Auftrag rechtzeitig zurück. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
+| `stgb-30-gang-leaves` | Ein Mitglied verabredet einen Raub und erscheint dann einfach nicht. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern | 2 | 0 |
+| `stgb-31-gang-prevents` | Das Mitglied verhindert den verabredeten Raub durch eine Warnung. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
+| `stgb-31-readiness-abandoned` | Ein Beteiligter erklärt sich zu einem Raub bereit und gibt das Vorhaben freiwillig auf. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
+| `stgb-30-theft-agreement` | Die Beteiligten verabreden einen Diebstahl. | — | 3 | 0 |
 
 ## Notwehr und Notstand nach §§ 32–35 StGB
 
