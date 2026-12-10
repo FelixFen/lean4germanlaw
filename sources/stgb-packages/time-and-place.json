@@ -1,0 +1,393 @@
+{
+  "schemaVersion": 1,
+  "id": "time-and-place",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.TimeAndPlace",
+  "limits": [
+    "Die Fassungen einer Strafvorschrift werden mit Inkrafttreten und einem festgestellten Rang der Strafdrohung erfasst; welche Fassung milder ist, ist eine Wertung im Einzelfall und geht als Rang ein. Rang 0 bedeutet, dass die Tat nicht mehr mit Strafe bedroht ist.",
+    "§ 1 wird gegen die beim Beginn der Handlung geltende Fassung geprüft. Ob eine Vorschrift ein Zeitgesetz ist und ob ein Gesetz nach § 2 Abs. 4 Satz 2 etwas anderes bestimmt, ist festgestellt.",
+    "Die Örtlichkeit nach §§ 3, 4 und 9 beruht auf festgestellten Handlungs- und Erfolgsorten. Die Auslandstaten nach §§ 5–7 sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "1",
+      "xmlDocumentId": "BJNR001270871BJNE006802307",
+      "sha256": "ff71d3502b66f6f7db7d3ebc73d62e1a9786e36453c013679e764076fb70ad54",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.1.1.punishability-determined-before-the-act",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Tat kann nur bestraft werden, wenn die Strafbarkeit gesetzlich bestimmt war, bevor die Tat begangen wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.lawAt",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.punishableBeforeAct",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.punishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.no_punishment_without_prior_law",
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.milder_change_before_decision_applies"
+          ],
+          "caseIds": [
+            "stgb-1-retroactive",
+            "stgb-2-milder-later"
+          ],
+          "premises": [
+            "Die Inkrafttretensdaten sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR001270871BJNE006903123",
+      "sha256": "255a8474766eec79bb095f707717c8d353cb03dcd2b4f7f07986f847596609e5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.2.1.1.law-at-time-of-act",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Strafe und ihre Nebenfolgen bestimmen sich nach dem Gesetz, das zur Zeit der Tat gilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.lawAt",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.appliedLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.law_at_end_of_act_governs_without_later_change"
+          ],
+          "caseIds": [
+            "stgb-2-harsher-later",
+            "stgb-2-milder-later"
+          ],
+          "premises": [
+            "Die Fassungen sind vollständig erfasst."
+          ]
+        },
+        {
+          "id": "stgb.2.2.1.law-at-end-of-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird die Strafdrohung während der Begehung der Tat geändert, so ist das Gesetz anzuwenden, das bei Beendigung der Tat gilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.atEnd",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.appliedLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.change_during_the_act_applies_law_at_its_end"
+          ],
+          "caseIds": [
+            "stgb-2-2-continuing",
+            "stgb-2-milder-later"
+          ],
+          "premises": [
+            "Beginn und Beendigung der Tat sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.2.3.1.mildest-law-after-later-change",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird das Gesetz, das bei Beendigung der Tat gilt, vor der Entscheidung geändert, so ist das mildeste Gesetz anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.candidates",
+            "GermanLegalLean.StGB.TimeAndPlace.mildest",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.appliedLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.milder_change_before_decision_applies",
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.repeal_before_decision_ends_punishability",
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.law_at_end_of_act_governs_without_later_change"
+          ],
+          "caseIds": [
+            "stgb-2-milder-later",
+            "stgb-2-3-repealed",
+            "stgb-2-harsher-later"
+          ],
+          "premises": [
+            "Der Rang der Strafdrohung ist je Fassung festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.2.4.1.temporary-law-survives-expiry",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Gesetz, das nur für eine bestimmte Zeit gelten soll, ist auf Taten, die während seiner Geltung begangen sind, auch dann anzuwenden, wenn es außer Kraft getreten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.appliedLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.temporary_law_survives_its_expiry_unless_provided_otherwise"
+          ],
+          "caseIds": [
+            "stgb-2-4-temporary",
+            "stgb-2-4-exception"
+          ],
+          "premises": [
+            "Die Einordnung als Zeitgesetz ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.2.4.2.unless-otherwise-provided",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, soweit ein Gesetz etwas anderes bestimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.appliedLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.temporary_law_survives_its_expiry_unless_provided_otherwise"
+          ],
+          "caseIds": [
+            "stgb-2-4-exception",
+            "stgb-2-4-temporary"
+          ],
+          "premises": [
+            "Die abweichende Bestimmung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.2.5.1.confiscation-follows-paragraphs-1-to-4",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für Einziehung und Unbrauchbarmachung gelten die Absätze 1 bis 4 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.appliedLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.milder_change_before_decision_applies"
+          ],
+          "caseIds": [
+            "stgb-2-milder-later",
+            "stgb-2-3-repealed"
+          ],
+          "premises": [
+            "Einziehung folgt derselben Fassung wie die Strafe."
+          ]
+        },
+        {
+          "id": "stgb.2.6.1.measures-by-law-at-decision",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Über Maßregeln der Besserung und Sicherung ist, wenn gesetzlich nichts anderes bestimmt ist, nach dem Gesetz zu entscheiden, das zur Zeit der Entscheidung gilt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.measuresLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.measures_follow_the_law_at_decision"
+          ],
+          "caseIds": [
+            "stgb-2-harsher-later",
+            "stgb-1-retroactive"
+          ],
+          "premises": [
+            "Eine abweichende gesetzliche Bestimmung ist nicht festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "3",
+      "xmlDocumentId": "BJNR001270871BJNE007002307",
+      "sha256": "89c98b6f3d58ad18a0621fff6fd220c8c7300c9b00d557566aa799a133207312",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.3.1.domestic-acts",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt für Taten, die im Inland begangen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Place.domestic",
+            "GermanLegalLean.StGB.TimeAndPlace.Place.germanLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.result_or_intended_result_in_germany_suffices"
+          ],
+          "caseIds": [
+            "stgb-9-1-result-in-germany",
+            "stgb-3-foreign"
+          ],
+          "premises": [
+            "Handlungs- und Erfolgsort sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "4",
+      "xmlDocumentId": "BJNR001270871BJNE007104307",
+      "sha256": "13bb9cd8db59cc83218ef6f463cc0285ecfb7dbd7a8f858678f95e2e46252ba4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.4.1.german-ships-and-aircraft",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für Taten, die auf einem Schiff oder in einem Luftfahrzeug begangen werden, das berechtigt ist, die Bundesflagge oder das Staatszugehörigkeitszeichen der Bundesrepublik Deutschland zu führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Place.germanLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.result_or_intended_result_in_germany_suffices"
+          ],
+          "caseIds": [
+            "stgb-4-flag",
+            "stgb-3-foreign"
+          ],
+          "premises": [
+            "Die Flaggenberechtigung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "8",
+      "xmlDocumentId": "BJNR001270871BJNE007502307",
+      "sha256": "e0618ff56938f4f31f4f243b1aaacc524f35c5b72fc2992424c4a4fe6b34ad4d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.8.1.time-of-conduct",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Tat ist zu der Zeit begangen, zu welcher der Täter oder der Teilnehmer gehandelt hat oder im Falle des Unterlassens hätte handeln müssen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.atEnd",
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.punishableBeforeAct"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.change_during_the_act_applies_law_at_its_end",
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.no_punishment_without_prior_law"
+          ],
+          "caseIds": [
+            "stgb-2-2-continuing",
+            "stgb-1-retroactive"
+          ],
+          "premises": [
+            "Die Handlungszeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.8.2.time-of-result-irrelevant",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wann der Erfolg eintritt, ist nicht maßgebend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Prosecution.applicable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.time_of_result_does_not_change_the_applicable_law"
+          ],
+          "caseIds": [
+            "stgb-2-milder-later",
+            "stgb-1-retroactive"
+          ],
+          "premises": [
+            "Der Erfolgseintritt ist gesondert erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "9",
+      "xmlDocumentId": "BJNR001270871BJNE007602307",
+      "sha256": "60bf1dc73fd37c0cea7f0d917a58eefc7f3a06d960de73085f4b9e70257937d6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.9.1.1.place-of-conduct-or-result",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Tat ist an jedem Ort begangen, an dem der Täter gehandelt hat oder im Falle des Unterlassens hätte handeln müssen oder an dem der zum Tatbestand gehörende Erfolg eingetreten ist oder nach der Vorstellung des Täters eintreten sollte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Place.domestic"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.result_or_intended_result_in_germany_suffices"
+          ],
+          "caseIds": [
+            "stgb-9-1-result-in-germany",
+            "stgb-3-foreign"
+          ],
+          "premises": [
+            "Handlungs- und Erfolgsort sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.9.2.1.place-of-participation",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Teilnahme ist sowohl an dem Ort begangen, an dem die Tat begangen ist, als auch an jedem Ort, an dem der Teilnehmer gehandelt hat oder im Falle des Unterlassens hätte handeln müssen oder an dem nach seiner Vorstellung die Tat begangen werden sollte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Participation.domestic"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.domestic_participation_in_a_foreign_act_is_covered_even_if_not_punishable_there"
+          ],
+          "caseIds": [
+            "stgb-9-2-domestic-helper"
+          ],
+          "premises": [
+            "Der Handlungsort des Teilnehmers ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.9.2.2.domestic-participation-in-foreign-act",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Hat der Teilnehmer an einer Auslandstat im Inland gehandelt, so gilt für die Teilnahme das deutsche Strafrecht, auch wenn die Tat nach dem Recht des Tatorts nicht mit Strafe bedroht ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TimeAndPlace.Participation.germanLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TimeAndPlace.Examples.domestic_participation_in_a_foreign_act_is_covered_even_if_not_punishable_there"
+          ],
+          "caseIds": [
+            "stgb-9-2-domestic-helper"
+          ],
+          "premises": [
+            "Die Straflosigkeit am Tatort ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
