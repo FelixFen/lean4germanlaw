@@ -23,9 +23,12 @@ structure Assessment where
   pinnedVersionApplies : Evidence := .unknown
   deriving Repr
 
-def Assessment.scope (a : Assessment) (source : String) : Guard := .all [
+def Assessment.identityScope (a : Assessment) (source : String) : Guard := .all [
   .check "Unternehmen und Unternehmensträger sind bezeichnet" (!a.business.id.isEmpty && !a.business.operator.isEmpty),
-  .fact "Der ausgewiesene HGB-Stand gilt für den geprüften Zeitpunkt" a.pinnedVersionApplies [source],
+  .fact "Der ausgewiesene HGB-Stand gilt für den geprüften Zeitpunkt" a.pinnedVersionApplies [source]]
+
+def Assessment.scope (a : Assessment) (source : String) : Guard := .all [
+  a.identityScope source,
   .fact "Der Betrieb fällt in den Anwendungsbereich der allgemeinen Gewerberegeln"
     a.ordinaryTradeRulesApply [source]]
 
