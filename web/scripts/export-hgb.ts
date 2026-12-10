@@ -1,8 +1,8 @@
-import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { gunzipSync, gzipSync } from 'node:zlib';
-import { evidenceCase, type EvidenceCase } from '../lib/counterexample';
+import { fileURLToPath } from 'node:url';
+import type { EvidenceCase } from '../lib/counterexample';
 import type { CaseStudy, Evidence, Finding, Statement } from '../lib/model';
+import { readLawBundle, writeLawBundle } from './law-bundle';
 
 interface Inventory {
   normSet: string;
@@ -27,20 +27,8 @@ interface FullReport {
 const input = process.argv[2];
 if (!input) throw new Error('Usage: bun run export:hgb <git-revision-with-HGB-reports>');
 
-function git(args: string[]) {
-  return execFileSync('git', args, { maxBuffer: 8 * 1024 * 1024 });
-}
-
-const revision = git(['rev-parse', '--verify', '--end-of-options', `${input}^{commit}`]).toString().trim();
-const inventory: Inventory = JSON.parse(git(['show', `${revision}:reports/hgb-inventar.json`]).toString());
-const archive = git(['show', `${revision}:reports/hgb-pakete-faelle.json.gz`]);
-const report: FullReport = JSON.parse(gunzipSync(archive).toString());
-if (inventory.normSet !== report.normSet) throw new Error('HGB inventory and report use different norm sets');
-
-const summary = JSON.parse(git(['show', `${revision}:reports/hgb-pakete.json`]).toString());
-if (summary.normSet !== report.normSet || summary.sourceSha256 !== report.sourceSha256) {
-  throw new Error('HGB case archive and summary use different sources');
-}
+const source = readLawBundle<Inventory, FullReport>('hgb', input);
+const { revision, inventory, report } = source;
 
 const provision = inventory.chapters.flatMap(chapter => chapter.provisions).find(row => row.paragraph === '10');
 const bundle = report.packages.find(candidate => candidate.id === 'commercial-register-publication');
@@ -92,10 +80,5 @@ const study: CaseStudy = {
   })),
 };
 
-const corpus = gzipSync(JSON.stringify({ inventory, report: summary, revision }));
-writeFileSync(new URL('../data/hgb-corpus.json.gz', import.meta.url), corpus);
-const comparison = gzipSync(JSON.stringify({ normSet: report.normSet, sourceSha256: report.sourceSha256,
-  packages: report.packages.map(item => ({ id: item.id, cases: item.cases.map(evidenceCase) })),
-}));
-writeFileSync(new URL('../data/hgb-case-evidence.json.gz', import.meta.url), comparison);
+writeLawBundle('hgb', source, fileURLToPath(new URL('../data/', import.meta.url)));
 writeFileSync(new URL('../data/hgb-10.json', import.meta.url), `${JSON.stringify(study, null, 2)}\n`);

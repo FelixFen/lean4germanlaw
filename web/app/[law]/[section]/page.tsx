@@ -3,13 +3,12 @@ import type { Metadata } from 'next';
 import AmendmentImpact from '../../../components/amendment-impact';
 import CaseComparison from '../../../components/case-comparison';
 import CounterexampleComparison from '../../../components/counterexample-comparison';
-import { counterexamplesFor } from '../../../lib/counterexample-data';
 import LawAuditView from '../../../components/law-audit';
 import StatuteIndex from '../../../components/statute-index';
-import { amendmentFor } from '../../../lib/amendment-data';
-import { indexFor, provisionFor, statementLocator, supplementaryViews } from '../../../lib/index-data';
+import { indexFor, provisionFor, statementLocator } from '../../../lib/index-data';
+import { compileVisualContent } from '../../../lib/visual-content';
 import { indexPageSize } from '../../../lib/index-search';
-import { isLaw, laws, provisionUrl, sourceUrl, type Law } from '../../../lib/model';
+import { isLaw, laws, provisionUrl, type Law } from '../../../lib/model';
 
 type Params = Promise<{ law: string; section: string }>;
 
@@ -27,17 +26,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 }
 
 export default async function ProvisionPage({ params, searchParams }: { params: Params; searchParams: Promise<{ aussage?: string | string[] }> }) {
-  const item = await getProvision(params);
-  const { law, section } = item;
-  const title = `§ ${section} ${law.toUpperCase()}`;
-  const amendment = amendmentFor(item);
-  const examples = counterexamplesFor(item);
+  const { law, section } = await getProvision(params);
+  const content = compileVisualContent(law, section);
+  if (!content) notFound();
+  const { provision: item, panels, citation, paragraphs, officialUrl } = content;
+  const comparedStatements = panels.flatMap(panel => panel.kind === 'counterexample' ? panel.data.map(example => example.statement.id) : []);
   const query = await searchParams;
   const initialStatement = typeof query.aussage === 'string' ? query.aussage : undefined;
-  const { timeline, audit } = supplementaryViews(item);
   const index = indexFor(laws[0]);
   const counts = Object.fromEntries(laws.map(key => [key, indexFor(key).entries.length])) as Record<Law, number>;
-  const paragraphs = item.text.split(/\n+|(?<=\.)\s*(?=\(\d+[a-z]*\)\s+[A-ZÄÖÜ])/u).filter(text => text.trim());
 
   return (
     <>
@@ -47,10 +44,7 @@ export default async function ProvisionPage({ params, searchParams }: { params: 
           <a className="wordmark" href="/"><span aria-hidden="true">§</span>Normenexplorer</a>
           <nav aria-label="Seitenbereiche">
             <a href="#register">Register</a>
-            {amendment && <a href="#fassungsvergleich">Fassungen</a>}
-            {timeline && <a href="#fallvergleich">Fallvergleich</a>}
-            {examples.length > 0 && <a href="#gegenprobe">Gegenprobe</a>}
-            {audit && <a href="#pruefung">Prüfungen</a>}
+            {panels.map(panel => <a key={panel.kind} href={`#${panel.anchor}`}>{panel.label}</a>)}
           </nav>
           <a className="project-link" href="https://github.com/lukaskawerau/lean4germanlaw">German Legal Lean <span aria-hidden="true">↗</span></a>
         </div>
@@ -60,20 +54,30 @@ export default async function ProvisionPage({ params, searchParams }: { params: 
         <main className="content" id="norm">
           <div className="provision-header">
             <div className="provision-path"><span>{law.toUpperCase()}</span><span aria-hidden="true">/</span><span>{item.division || item.book}</span></div>
-            <h1>{title}</h1>
+            <h1>{citation}</h1>
             {item.title && <p className="provision-title">{item.title}</p>}
           </div>
-          <details className="statute-text" open={!timeline && !amendment}>
+          <details className="statute-text" open={!panels.some(panel => panel.kind === 'case-timeline' || panel.kind === 'amendment-impact')}>
             <summary>Gesetzestext zu § {section}</summary>
             <div className="statute-body">
               {paragraphs.map((text, i) => <p key={i}>{text}</p>)}
-              <a className="text-link" href={sourceUrl(law, section)}>Gesetze im Internet <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={officialUrl}>Gesetze im Internet <span aria-hidden="true">↗</span></a>
             </div>
           </details>
-          {amendment && <AmendmentImpact key={`${law}-${section}`} data={amendment} comparisonStatements={examples.map(example => example.statement.id)} />}
-          {examples.length > 0 && <CounterexampleComparison key={`${law}-${section}-${initialStatement ?? ''}`} examples={examples} citation={title} snapshot={item.snapshot} initialStatement={initialStatement} />}
-          {timeline && <CaseComparison key={`${law}-${section}`} study={timeline} />}
-          {audit && <LawAuditView key={`${law}-${section}`} audit={audit.report} initialSection={section} reproductionCommand={audit.reproduction} />}
+          {panels.map(panel => {
+            const key = `${law}-${section}-${panel.kind}`;
+            switch (panel.kind) {
+              case 'amendment-impact':
+                return <AmendmentImpact key={key} data={panel.data} comparisonStatements={comparedStatements} />;
+              case 'counterexample':
+                return <CounterexampleComparison key={`${key}-${initialStatement ?? ''}`} examples={panel.data} citation={citation}
+                  snapshot={item.snapshot} initialStatement={initialStatement} />;
+              case 'case-timeline':
+                return <CaseComparison key={key} study={panel.data} />;
+              case 'audit':
+                return <LawAuditView key={key} audit={panel.data.report} initialSection={section} reproductionCommand={panel.data.reproduction} />;
+            }
+          })}
           {item.models.length > 0 && <section className="provision-model" aria-labelledby="model-title">
             <h2 id="model-title">Modell und Nachweise</h2>
             {item.models.map(model => <details key={model.id} className="feature-disclosure">

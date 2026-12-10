@@ -24,6 +24,23 @@ Den HGB-Auszug kann man aus einer lokal verfügbaren Git-Revision mit HGB-Berich
 bun run export:hgb 2e2599324d1ee4d1d1717057751c75ff111f1642
 ```
 
+## Visualisierungsdaten erzeugen
+
+Die Normseite und der JSON-Export verwenden denselben Compiler. Er verbindet Wortlaut, Modell und vorhandene Berichtsdaten und wählt daraus die passenden Ansichten. Die Ausgabe enthält `schemaVersion`, `provision`, `paragraphs` und `panels`. So können auch andere Oberflächen dieselben Daten lesen.
+
+```sh
+bun run visualize hgb 10 > /tmp/hgb-10-visualisierung.json
+bun run visualize bgb 130 > /tmp/bgb-130-visualisierung.json
+```
+
+Für ein weiteres Gesetz genügt ein Eintrag in `data/laws.json`. Der allgemeine Export erstellt aus einer Git-Revision ein komprimiertes Normeninventar samt Paketbericht und einen separaten Fallauszug. Beide Dateien dokumentieren denselben geprüften Normenstand.
+
+```sh
+bun run export:law <gesetz> <git-revision> <zielverzeichnis>
+```
+
+Der Export liest `reports/<gesetz>-inventar.json`, `reports/<gesetz>-pakete.json` und `reports/<gesetz>-pakete-faelle.json.gz`. Das Ergebnis kann als `archive` und `caseArchive` eingetragen werden. Die Normseite benötigt für weitere §§ oder weitere Fälle keine eigene Ansicht.
+
 ## Fassungsvergleich
 
 `/bgb/130#fassungsvergleich` verbindet die Textänderungen mit aktuellen Modellregeln, Fallbezügen und weiteren §§ im selben Normpaket. Die markierten Verknüpfungen sind Prüfpunkte für den neuen Wortlaut. Die beiden Archive werden mit ihren Quellständen gezeigt. Das Datum des Inkrafttretens erscheint bei strukturiert belegten Verkündungsnachweisen separat.
@@ -42,12 +59,19 @@ Die Komponente zeigt automatisch alle Einträge des in `data/laws.json` hinterle
 
 Auf `/hgb/10#pruefung` zeigt der Pilot zu §§ 8a–10 HGB die belegten Gesetzesverweise, die Importpfade zwischen den Lean-Modulen und die Ergebnisse einer neu ausgeführten Fallprüfung. Im Prüfprotokoll bedeutet `Zu prüfen`, dass ein Prüfschritt offen blieb. Die Grenzfallmatrix zeigt die gestützten, widerlegten und offenen Feststellungen des Modells.
 
-Voraussetzungen sind Bun, Git, `tar` und Lake für die Lean-Version der gewählten Revision. `LEAN_AUDIT_LAKE` kann auf eine lokale Lake-Binärdatei zeigen, wenn `lake` nicht im Suchpfad liegt. Die eingetragene Git-Revision muss lokal verfügbar sein. Der Lauf baut die versionierten Lean-Dateien in einem temporären Verzeichnis.
+Voraussetzungen sind Bun, Git, `tar` und Lake für die Lean-Version der gewählten Revision. `LEAN_AUDIT_LAKE` kann auf eine lokale Lake-Binärdatei zeigen, wenn `lake` nicht im Suchpfad liegt. Der Lauf baut die versionierten Lean-Dateien in einem temporären Verzeichnis.
+
+Die HGB-Quellrevision `2e2599324d1ee4d1d1717057751c75ff111f1642` liegt auf dem separaten [Reproduktionszweig](https://github.com/KhademOHAli1/lean4germanlaw/tree/repro/hgb-register-audit-2e25993). Im Checkout des Normenexplorers die Revision abrufen und die drei Auszüge sowie das Prüfprotokoll neu erzeugen:
 
 ```sh
+git fetch --no-tags https://github.com/KhademOHAli1/lean4germanlaw.git refs/heads/repro/hgb-register-audit-2e25993
+git rev-parse FETCH_HEAD
 cd web
-bun test
+bun install --frozen-lockfile
+bun run export:hgb 2e2599324d1ee4d1d1717057751c75ff111f1642
+git diff --exit-code -- data/hgb-10.json data/hgb-corpus.json.gz data/hgb-case-evidence.json.gz
 bun run audit:law audits/hgb-register.json data/hgb-register-audit.json --check
+bun test
 ```
 
 Für ein anderes Gesetz dieselbe Befehlsform mit eigener JSON-Konfiguration verwenden. `law` wählt `reports/<law>-inventar.json` und `reports/<law>-pakete-faelle.json.gz`. Das Inventar muss eine der vorhandenen Strukturen (`rows` oder `chapters[].provisions`) verwenden. `leanRegistry` bezeichnet das Lean-Modul mit der Liste der Pakete und dem gepinnten Normenstand. Der Lauf prüft die Deklarationen und Fälle für den gesamten Prüfbereich in einem Lean-Prozess. `leanRegistry.packages` kann für gezielte Läufe auch eine Zuordnung von Paket-IDs zu Lean-Deklarationen sein. Ohne `sections` oder `sectionRange` werden alle §§ mit Normtext berücksichtigt. Neue Pakete werden aus den Berichten der gewählten Revision übernommen. Zum Aktualisieren des Exports die Revision in der Konfiguration setzen und den Befehl ohne `--check` ausführen.

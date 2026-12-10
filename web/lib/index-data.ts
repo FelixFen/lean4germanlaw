@@ -68,7 +68,7 @@ interface LawSource {
   promulgation?: string;
   caseArchive?: string;
   timelines?: Record<string, string>;
-  audits?: { report: string; config: string }[];
+  audits?: { report: string; config: string; source?: { repository: string; ref: string } }[];
 }
 
 export interface ProvisionData {
@@ -111,12 +111,15 @@ export function supplementaryViews(provision: ProvisionData) {
   const audits = (files.audits ?? []).flatMap(item => {
     const report = auditReports.get(item.report) ?? readLawFile<LawAudit>(item.report);
     auditReports.set(item.report, report);
-    return report.law === provision.law && report.snapshot === provision.snapshot &&
-      report.sections.some(row => row.section === provision.section) ? [{ report,
-        reproduction: `cd web\nbun run audit:law ${item.config} ${item.report.replace(/^web\//, '')} --check`,
+    return report.law === provision.law && report.snapshot === provision.snapshot && report.sourceSha256 === provision.sourceSha256 &&
+      (!provision.revision || report.revision === provision.revision) && report.sections.some(row => row.section === provision.section) ? [{ report,
+        reproduction: [item.source && `git fetch --no-tags ${item.source.repository} ${item.source.ref}`, 'cd web',
+          `bun run audit:law ${item.config} ${item.report.replace(/^web\//, '')} --check`].filter(Boolean).join('\n'),
       }] : [];
   });
-  return { timeline: timeline?.snapshot === provision.snapshot ? timeline : undefined, audit: audits[0] };
+  const matchingTimeline = timeline?.snapshot === provision.snapshot && timeline.sourceSha256 === provision.sourceSha256 &&
+    (!provision.revision || timeline.revision === provision.revision);
+  return { timeline: matchingTimeline ? timeline : undefined, audit: audits[0] };
 }
 
 function loadSource(law: Law): CorpusSource {
