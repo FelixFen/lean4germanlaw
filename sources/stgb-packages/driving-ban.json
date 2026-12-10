@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "id": "driving-ban",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.DrivingBan",
+  "limits": [
+    "Dauern werden in vollen Monaten erfasst; Fristende ist der Tag vor dem entsprechenden Kalendertag. Anstaltsverwahrung (§ 44 Abs. 3 Satz 3), mehrere Fahrverbote (§ 44 Abs. 4) und die Anrechnung nach § 69a Abs. 5 Satz 2 sind nicht modelliert.",
+    "Ungeeignetheit, Widerlegung der Regelvermutung und Gefahrprognose für die lebenslange Sperre sind Eingaben; ob ein Katalogvergehen nach § 69 Abs. 2 vorliegt, ebenso.",
+    "Ausnahmen für bestimmte Fahrzeugarten (§ 69a Abs. 2) und ausländische Führerscheine sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "44",
+      "xmlDocumentId": "BJNR001270871BJNE011106129",
+      "sha256": "1711c7eef381a11a366df1cf68b7f3f6d4bc55069cf0ec154b550f4a3011a3d4",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.44.1.1.driving-ban-one-to-six-months",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann ihm das Gericht für die Dauer von einem Monat bis zu sechs Monaten verbieten, im Straßenverkehr Kraftfahrzeuge jeder oder einer bestimmten Art zu führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Ban.valid",
+            "GermanLegalLean.StGB.DrivingBan.Ban.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.ban_limited_to_six_months"
+          ],
+          "caseIds": [
+            "stgb-44-deposit",
+            "stgb-44-too-long"
+          ],
+          "premises": [
+            "Die Verurteilung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.44.2.1.ban-effective-on-deposit-at-latest-one-month",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Fahrverbot wird wirksam, wenn der Führerschein nach Rechtskraft des Urteils in amtliche Verwahrung gelangt oder das Fahrverbot im Inland im Führerschein vermerkt ist, spätestens jedoch einen Monat nach Eintritt der Rechtskraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Ban.effective",
+            "GermanLegalLean.StGB.DrivingBan.Ban.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.ban_counts_from_deposit",
+            "GermanLegalLean.StGB.DrivingBan.Examples.ban_takes_effect_one_month_after_finality_at_the_latest"
+          ],
+          "caseIds": [
+            "stgb-44-deposit",
+            "stgb-44-late-deposit"
+          ],
+          "premises": [
+            "Rechtskraft und Verwahrung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.44.3.1.period-counts-from-deposit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird die Verbotsfrist erst von dem Tag an gerechnet, an dem dies geschieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Ban.periodStart",
+            "GermanLegalLean.StGB.DrivingBan.Ban.lastDay",
+            "GermanLegalLean.StGB.DrivingBan.Ban.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.ban_takes_effect_one_month_after_finality_at_the_latest",
+            "GermanLegalLean.StGB.DrivingBan.Examples.licence_already_in_custody_counts_from_finality"
+          ],
+          "caseIds": [
+            "stgb-44-late-deposit",
+            "stgb-44-already-in-custody"
+          ],
+          "premises": [
+            "Der Tag der Verwahrung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "69",
+      "xmlDocumentId": "BJNR001270871BJNE016304123",
+      "sha256": "500a84f97c6b356d899bc659cb8549cd22ceae552a6332124451c265d26b1d53",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.69.1.1.withdrawal-if-unsuitable",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so entzieht ihm das Gericht die Fahrerlaubnis, wenn sich aus der Tat ergibt, daß er zum Führen von Kraftfahrzeugen ungeeignet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.withdraws",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.unsuitableGuard",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.drunk_driving_regularly_leads_to_withdrawal"
+          ],
+          "caseIds": [
+            "stgb-69-drunk",
+            "stgb-69-2-rebutted"
+          ],
+          "premises": [
+            "Der Zusammenhang mit dem Führen eines Kraftfahrzeugs ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.69.2.regularly-unsuitable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ist der Täter in der Regel als ungeeignet zum Führen von Kraftfahrzeugen anzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.unsuitableGuard",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.drunk_driving_regularly_leads_to_withdrawal"
+          ],
+          "caseIds": [
+            "stgb-69-drunk",
+            "stgb-69-2-rebutted"
+          ],
+          "premises": [
+            "Das Katalogvergehen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "69a",
+      "xmlDocumentId": "BJNR001270871BJNE016403307",
+      "sha256": "54c12d3ed35382e0ec6794c36a8e81ed5c9d52ffd89c23c3561ffe0e8152efd9",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.69a.1.1.bar-six-months-to-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so bestimmt es zugleich, daß für die Dauer von sechs Monaten bis zu fünf Jahren keine neue Fahrerlaubnis erteilt werden darf (Sperre).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barValid",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three",
+            "GermanLegalLean.StGB.DrivingBan.Examples.bar_must_respect_the_minimum_and_five_years"
+          ],
+          "caseIds": [
+            "stgb-69-drunk",
+            "stgb-69a-too-long"
+          ],
+          "premises": [
+            "Die Entziehung ist angeordnet."
+          ]
+        },
+        {
+          "id": "stgb.69a.1.2.lifetime-bar",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Sperre kann für immer angeordnet werden, wenn zu erwarten ist, daß die gesetzliche Höchstfrist zur Abwehr der von dem Täter drohenden Gefahr nicht ausreicht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barValid",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.bar_must_respect_the_minimum_and_five_years"
+          ],
+          "caseIds": [
+            "stgb-69a-1-lifetime",
+            "stgb-69-drunk"
+          ],
+          "premises": [
+            "Die Gefahrprognose ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.69a.3.one-year-minimum-after-earlier-bar",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Mindestmaß der Sperre beträgt ein Jahr, wenn gegen den Täter in den letzten drei Jahren vor der Tat bereits einmal eine Sperre angeordnet worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barValid",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three",
+            "GermanLegalLean.StGB.DrivingBan.Examples.bar_must_respect_the_minimum_and_five_years"
+          ],
+          "caseIds": [
+            "stgb-69a-3-repeat",
+            "stgb-69-drunk"
+          ],
+          "premises": [
+            "Frühere Sperren sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.69a.4.1.provisional-withdrawal-shortens-minimum",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so verkürzt sich das Mindestmaß der Sperre um die Zeit, in der die vorläufige Entziehung wirksam war.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barValid",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three"
+          ],
+          "caseIds": [
+            "stgb-69a-4-provisional",
+            "stgb-69-drunk"
+          ],
+          "premises": [
+            "Die Dauer der vorläufigen Entziehung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.69a.4.2.at-least-three-months",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es darf jedoch drei Monate nicht unterschreiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.minimumMonths",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barValid",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three"
+          ],
+          "caseIds": [
+            "stgb-69a-4-provisional",
+            "stgb-69-drunk"
+          ],
+          "premises": [
+            "Die Dauer der vorläufigen Entziehung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.69a.5.1.bar-starts-with-finality",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Sperre beginnt mit der Rechtskraft des Urteils.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barText",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.bar_must_respect_the_minimum_and_five_years"
+          ],
+          "caseIds": [
+            "stgb-69-drunk",
+            "stgb-69a-too-long"
+          ],
+          "premises": [
+            "Der Tag der Rechtskraft ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.69a.7.2.early-lifting-after-three-months",
+          "absatz": "7",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Aufhebung ist frühestens zulässig, wenn die Sperre drei Monate, in den Fällen des Absatzes 3 ein Jahr gedauert hat;",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.earliestLifting",
+            "GermanLegalLean.StGB.DrivingBan.Withdrawal.barText"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DrivingBan.Examples.minimum_bar_six_or_twelve_months_shortened_but_not_below_three"
+          ],
+          "caseIds": [
+            "stgb-69-drunk",
+            "stgb-69a-too-long"
+          ],
+          "premises": [
+            "Der Antrag auf Aufhebung ist nicht Teil des Modells."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Limitation"
+  ]
+}

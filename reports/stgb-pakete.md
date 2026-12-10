@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-61 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 156 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 40 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 40 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+64 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 168 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 40 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 40 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 118 Beweisterme und 153 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 165 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 125 Beweisterme und 165 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 175 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 122 der 156 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 129 der 168 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 61 | 79 |
+| 1 · Allgemeiner Teil | 140 | 64 | 76 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -102,6 +102,35 @@ Für 122 der 156 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-77d-after-judgment` | Die Rücknahme wird erst nach rechtskräftigem Abschluss erklärt. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
 | `stgb-77-not-injured` | Ein Unbeteiligter stellt den Antrag. | — | 1 | 0 |
 | `stgb-77b-holiday-open` | Die Feiertagslage am Fristende ist nicht festgestellt. | — | 0 | 1 |
+
+## Fahrverbot, Entziehung der Fahrerlaubnis und Sperre nach §§ 44, 69, 69a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/driving-ban.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/DrivingBan.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 44 | 3 | 1 | 0 | 0 | Teilinventar |
+| § 69 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 69a | 7 | 4 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Dauern werden in vollen Monaten erfasst; Fristende ist der Tag vor dem entsprechenden Kalendertag. Anstaltsverwahrung (§ 44 Abs. 3 Satz 3), mehrere Fahrverbote (§ 44 Abs. 4) und die Anrechnung nach § 69a Abs. 5 Satz 2 sind nicht modelliert.
+- Ungeeignetheit, Widerlegung der Regelvermutung und Gefahrprognose für die lebenslange Sperre sind Eingaben; ob ein Katalogvergehen nach § 69 Abs. 2 vorliegt, ebenso.
+- Ausnahmen für bestimmte Fahrzeugarten (§ 69a Abs. 2) und ausländische Führerscheine sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-44-deposit` | Zwei Monate Fahrverbot, Führerschein neun Tage nach Rechtskraft abgegeben. | Das Fahrverbot wird am 2026-03-10 wirksam und endet mit Ablauf des 2026-05-09 | 0 | 0 |
+| `stgb-44-late-deposit` | Der Führerschein wird erst zwei Monate nach Rechtskraft abgegeben. | Das Fahrverbot wird am 2026-04-01 wirksam und endet mit Ablauf des 2026-06-30 | 0 | 0 |
+| `stgb-44-already-in-custody` | Der Führerschein war schon vor Rechtskraft verwahrt. | Das Fahrverbot wird am 2026-03-01 wirksam und endet mit Ablauf des 2026-04-30 | 0 | 0 |
+| `stgb-44-too-long` | Ein Fahrverbot von sieben Monaten. | — | 1 | 0 |
+| `stgb-69-drunk` | Trunkenheitsfahrt nach § 316, Sperre neun Monate. | Das Gericht entzieht die Fahrerlaubnis · Sperre bis zum Ablauf des 2026-11-30, vorzeitige Aufhebung frühestens nach 3 Monaten | 0 | 0 |
+| `stgb-69-2-rebutted` | Die Regelvermutung ist ausnahmsweise widerlegt. | — | 2 | 0 |
+| `stgb-69a-3-repeat` | Bereits eine Sperre in den letzten drei Jahren; neun Monate sind zu kurz. | Das Gericht entzieht die Fahrerlaubnis | 1 | 0 |
+| `stgb-69a-4-provisional` | Vier Monate vorläufige Entziehung; Sperre drei Monate. | Das Gericht entzieht die Fahrerlaubnis · Sperre bis zum Ablauf des 2026-05-31, vorzeitige Aufhebung frühestens nach 3 Monaten | 0 | 0 |
+| `stgb-69a-1-lifetime` | Sperre für immer, weil fünf Jahre nicht ausreichen. | Das Gericht entzieht die Fahrerlaubnis · Sperre für immer | 0 | 0 |
+| `stgb-69a-too-long` | Eine befristete Sperre von 61 Monaten. | Das Gericht entzieht die Fahrerlaubnis | 1 | 0 |
 
 ## Vollstreckungsverjährung nach §§ 79–79b StGB
 

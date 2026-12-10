@@ -1,6 +1,7 @@
 import GermanLegalLean.Statutes.StGB.AttemptAndWithdrawal
 import GermanLegalLean.Statutes.StGB.Concurrence
 import GermanLegalLean.Statutes.StGB.CriminalComplaint
+import GermanLegalLean.Statutes.StGB.DrivingBan
 import GermanLegalLean.Statutes.StGB.EnforcementLimitation
 import GermanLegalLean.Statutes.StGB.Fine
 import GermanLegalLean.Statutes.StGB.ForeignActs
@@ -18,6 +19,6 @@ namespace GermanLegalLean.StGB
 
 def pinnedNormSet : String := "stgb-gii-xml-20260928220002"
 
-def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, SelfDefenceAndNecessity.package]
+def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, SelfDefenceAndNecessity.package]
 
 end GermanLegalLean.StGB
