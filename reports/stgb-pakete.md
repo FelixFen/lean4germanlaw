@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-42 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 104 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+46 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 115 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 35 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 35 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 81 Beweisterme und 96 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 105 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 88 Beweisterme und 105 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 116 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 82 der 104 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 85 der 115 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 42 | 98 |
+| 1 · Allgemeiner Teil | 140 | 46 | 94 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -44,6 +44,37 @@ Für 82 der 104 modellierten Paketaussagen enthalten die ausdrücklich zugeordne
 | `stgb-24-voluntariness-open` | Warum der Täter aufgehört hat, ist nicht festgestellt. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 1 | 1 |
 | `stgb-24-2-accomplice-leaves` | Ein Mittäter beim Raub geht einfach nach Hause, die anderen machen weiter. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 2 | 0 |
 | `stgb-24-2-accomplice-prevents` | Der Mittäter warnt die Polizei, die den Raub verhindert. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
+
+## Tateinheit, Tatmehrheit und Gesamtstrafe nach §§ 52–55 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/concurrence.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Concurrence.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 52 | 3 | 0 | 0 | 0 | Teilinventar |
+| § 53 | 2 | 0 | 0 | 0 | Teilinventar |
+| § 54 | 5 | 2 | 0 | 0 | Teilinventar |
+| § 55 | 1 | 1 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Einzelstrafen und Gesamtstrafe werden in vollen Monaten oder Tagessätzen erfasst; ein Monat zählt bei gemischter Summe als 30 Tage. Die konkrete Höhe der Gesamtstrafe innerhalb des Rahmens (zusammenfassende Würdigung) ist nicht modelliert.
+- Die Schwere bei Tateinheit wird nach lebenslanger Strafe, Höchstmaß und Mindestmaß verglichen. Gesonderte Geldstrafe (§ 52 Abs. 3, § 53 Abs. 2 Satz 2), Nebenstrafen und Maßnahmen (§ 52 Abs. 4, § 55 Abs. 2) sind nicht modelliert.
+- Ob eine oder mehrere Handlungen vorliegen und ob Gesetzeskonkurrenz besteht, ist Eingabe.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-52-theft-coercion` | Eine Handlung verwirklicht Diebstahl und Nötigung. | Es wird nur auf eine Strafe erkannt: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
+| `stgb-52-minimum` | Eine Handlung verwirklicht gefährliche Körperverletzung und ein Gesetz mit drei Monaten Mindeststrafe. | Es wird nur auf eine Strafe erkannt: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 0 | 0 |
+| `stgb-52-murder` | Eine Handlung verwirklicht Raub und Mord. | Es wird nur auf eine Strafe erkannt: lebenslange Freiheitsstrafe | 0 | 0 |
+| `stgb-53-prison` | Zwei Einbrüche: zwei Jahre und ein Jahr. | Auf eine Gesamtstrafe ist zu erkennen: Gesamtfreiheitsstrafe von 2 Jahren und 1 Monat bis 2 Jahren und 11 Monaten | 0 | 0 |
+| `stgb-53-fines` | Zwei Geldstrafen: 90 und 60 Tagessätze. | Auf eine Gesamtstrafe ist zu erkennen: Gesamtgeldstrafe von 91 bis 149 Tagessätzen | 0 | 0 |
+| `stgb-54-cap` | Zwei hohe Freiheitsstrafen: zehn und acht Jahre. | Auf eine Gesamtstrafe ist zu erkennen: Gesamtfreiheitsstrafe von 10 Jahren und 1 Monat bis 15 Jahren | 0 | 0 |
+| `stgb-54-3-mixed` | Sechs Monate Freiheitsstrafe und 90 Tagessätze. | Auf eine Gesamtstrafe ist zu erkennen: Gesamtfreiheitsstrafe von 7 Monaten bis 8 Monaten | 0 | 0 |
+| `stgb-54-life` | Neben lebenslanger Freiheitsstrafe ist eine zeitige verwirkt. | Auf eine Gesamtstrafe ist zu erkennen: lebenslange Freiheitsstrafe | 0 | 0 |
+| `stgb-55-subsequent` | Nach rechtskräftiger, noch nicht vollstreckter Verurteilung wird eine frühere Tat abgeurteilt. | Auf eine Gesamtstrafe ist zu erkennen: Gesamtfreiheitsstrafe von 2 Jahren und 1 Monat bis 2 Jahren und 11 Monaten | 0 | 0 |
+| `stgb-55-served` | Die frühere Strafe ist bereits vollstreckt. | — | 1 | 0 |
+| `stgb-54-months-too-coarse` | Zwei Strafen von je einem Monat lassen sich in vollen Monaten nicht zusammenführen. | — | 1 | 0 |
 
 ## Strafantrag, Antragsfrist und Rücknahme nach §§ 77, 77b, 77d StGB
 
