@@ -160,6 +160,20 @@ def verify_gii_section_html(record, claims):
             raise ValueError(f"Abweichendes Zitat in {identity}, Absatz {number}.")
 
 
+_external_xml = {}
+
+
+def external_xml(path, member):
+    # Many packages cite the same GiI archives; parse each archived XML member once per run.
+    key = (path, member)
+    if key not in _external_xml:
+        with ZipFile(path) as archive:
+            data = archive.read(member)
+        root = ET.fromstring(data)
+        _external_xml[key] = sha256(data), root, stand(root), sections(root)
+    return _external_xml[key]
+
+
 def verify_external_sources(package):
     records = require_list(package.get("externalSources", []), f"Anschlussquellen für {package['id']}")
     identifiers([record["id"] for record in records], f"Anschlussquellen für {package['id']}", r"[a-z0-9][a-z0-9-]*")
@@ -172,20 +186,17 @@ def verify_external_sources(package):
             verify_gii_section_html(record, claims)
             continue
         path = archived_package_source(record, ".zip", r"https://www\.gesetze-im-internet\.de/[a-z_0-9]+/xml\.zip")
-        with ZipFile(path) as archive:
-            data = archive.read(record["xmlMember"])
-        if sha256(data) != record["xmlSha256"]:
+        xml_sha256, root, provider_stand, available = external_xml(path, record["xmlMember"])
+        if xml_sha256 != record["xmlSha256"]:
             raise ValueError(f"Abweichender XML-Hash für {identity}.")
-        root = ET.fromstring(data)
         if (root.tag != "dokumente" or root.get("doknr") != record["documentId"]
-                or root.get("builddate") != record["providerBuildDate"] or stand(root) != record["providerStand"]
+                or root.get("builddate") != record["providerBuildDate"] or provider_stand != record["providerStand"]
                 or record["status"] != "external-premise"
                 or not nonempty_string(record["temporalApplicability"])
                 or not nonempty_string(record["promulgationEvidence"])):
             raise ValueError(f"Abweichende Fassungsangaben oder fehlende Prüfgrenze für {identity}.")
         entries = require_list(record["sections"], f"Fundstellen für {identity}")
         identifiers([entry["paragraph"] for entry in entries], f"Fundstellen für {identity}", r"[0-9]+[a-z]?")
-        available = sections(root)
         for entry in entries:
             node = available.get(entry["paragraph"])
             linked = identifiers(entry["usedBy"], f"Aussagen für {identity} § {entry['paragraph']}")
