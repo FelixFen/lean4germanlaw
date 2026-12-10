@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-execution-proof",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentExecutionProofCases",
+  "limits": [
+    "Die Nachweise betreffen den bezeichneten Zahlungsdienst und den technischen Ablauf. Die rechtliche Qualität von Aufzeichnungen, Buchung und technischer Störung werden pro Vorgang beurteilt.",
+    "Die tatsächliche Autorisierung und interne Beweislast zwischen Kontoführer und Auslösedienstleister gehören zu den gesonderten Regeln der §§ 675w und 676a. Eine positive Entscheidung über die behauptete ordnungsgemäße Ausführung folgt aus der Nachweislast allein nicht."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentExecutionProof",
+    "GermanLegalLean.Verification.IndependentPaymentConsequentialDamagesAndProof"
+  ],
+  "sections": [
+    {
+      "paragraph": "676",
+      "xmlDocumentId": "BJNR001950896BJNE268200140",
+      "sha256": "822e57530f9df3dd587bc0cfc65368eca9ad08436333bec6a51c5fe1c62062f7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist zwischen dem Zahlungsdienstnutzer und seinem Zahlungsdienstleister streitig, ob der Zahlungsvorgang ordnungsgemäß ausgeführt wurde, muss der Zahlungsdienstleister nachweisen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionProof.ServiceRelationship.bound",
+            "GermanLegalLean.BGB.PaymentExecutionProof.Dispute.bound",
+            "GermanLegalLean.BGB.PaymentExecutionProof.BurdenRule.retains",
+            "GermanLegalLean.BGB.PaymentExecutionProof.Dispute.providerHasBurden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionProofCases.the_specific_provider_bears_the_proof_burden_without_proved_execution",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.disputed_proper_execution_has_three_technical_requirements_without_assuming_completion",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.precisely_that_stated_proof_burden_can_be_waived_by_a_nonconsumer",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.a_contradictory_date_for_the_same_contract_event_keeps_the_waiver_open"
+          ],
+          "caseIds": [
+            "676-STREIT-OHNE-AUSFÜHRUNG"
+          ],
+          "premises": [
+            "Tatsächlicher Streit über die ordnungsgemäße Ausführung, passend zugeordnetes Dienstverhältnis und gegebenenfalls konkret festgestellte Abweichung."
+          ]
+        },
+        {
+          "id": "bgb.676.0.1.proper-transaction-recording",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ordnungsgemäß aufgezeichnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.bound",
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.provesRecording",
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.satisfies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionProofCases.technical_record_booking_and_absence_of_disruption_are_separate_checks",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.disputed_proper_execution_has_three_technical_requirements_without_assuming_completion",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.precisely_that_stated_proof_burden_can_be_waived_by_a_nonconsumer",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.a_contradictory_date_for_the_same_contract_event_keeps_the_waiver_open"
+          ],
+          "caseIds": [
+            "676-BUCHUNG-UND-TECHNIK"
+          ],
+          "premises": [
+            "Der vorgelegte technische Verlauf betrifft diesen Auftrag und muss nachweislich sachgerecht protokolliert sein."
+          ]
+        },
+        {
+          "id": "bgb.676.0.1.proper-transaction-booking",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und verbucht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.provesBooking",
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.satisfies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionProofCases.technical_record_booking_and_absence_of_disruption_are_separate_checks",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.disputed_proper_execution_has_three_technical_requirements_without_assuming_completion",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.precisely_that_stated_proof_burden_can_be_waived_by_a_nonconsumer",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.a_contradictory_date_for_the_same_contract_event_keeps_the_waiver_open"
+          ],
+          "caseIds": [
+            "676-BUCHUNG-UND-TECHNIK"
+          ],
+          "premises": [
+            "Eigenständig nachgewiesene richtige Buchung. Der Nachweis der technischen Aufzeichnung ersetzt diesen Beleg nicht."
+          ]
+        },
+        {
+          "id": "bgb.676.0.1.no-technical-disruption-to-transaction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nicht durch eine Störung beeinträchtigt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.provesNoDisruption",
+            "GermanLegalLean.BGB.PaymentExecutionProof.TechnicalRecords.satisfies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionProofCases.technical_record_booking_and_absence_of_disruption_are_separate_checks",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.disputed_proper_execution_has_three_technical_requirements_without_assuming_completion",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.precisely_that_stated_proof_burden_can_be_waived_by_a_nonconsumer",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionProof.a_contradictory_date_for_the_same_contract_event_keeps_the_waiver_open"
+          ],
+          "caseIds": [
+            "676-BUCHUNG-UND-TECHNIK"
+          ],
+          "premises": [
+            "Technische Beeinträchtigung als konkrete, aufgeklärte Nachweisfrage im Verantwortungsbereich des verpflichteten Anbieters."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 4, Abbedingung bei Nichtverbrauchern",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 3, Abrede für genau das konkrete Kleinbetragsinstrument",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 1–4, Nutzer- und Vertragsrollen",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute"
+          ]
+        },
+        {
+          "paragraph": "675w",
+          "xmlDocumentId": "BJNR001950896BJNE267801123",
+          "sha256": "f46438fb3969b071d0044f2404354d534db35b8c4f0cb547c0a184a01cfd41aa",
+          "pinpoint": "S. 1–4, gesonderte Autorisierungsbeweisfrage",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute",
+            "bgb.676.0.1.proper-transaction-recording"
+          ]
+        },
+        {
+          "paragraph": "676a",
+          "xmlDocumentId": "BJNR001950896BJNE268301123",
+          "sha256": "cc96ac571c05bcbd2a88f4f67d9047a9fd6133d8ca0e46297e23ad9af095bfe0",
+          "pinpoint": "Abs. 2–3, gesonderter Innenstreit",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-16-11643",
+      "path": "sources/originals/bt-drs-16-11643/1611643.pdf",
+      "url": "https://dserver.bundestag.de/btd/16/116/1611643.pdf",
+      "sha256": "d33a8723c074c131698b1fc2c649eaad4dbe007ab35b0bff131e80f675a44c4c",
+      "retrievedAt": "2026-12-10T10:58:03.923732Z",
+      "issuedAt": "2009-01-21",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie",
+      "versionDifference": "Die frühere Begründung erläutert die technischen Mindestanforderungen. Der geltende Wortlaut bestimmt auch die fehlende Störung.",
+      "locations": [
+        {
+          "pages": "118",
+          "context": "Beweislast bei Streit über ordnungsgemäße Ausführung und Unterschied zur Autorisierungsfrage",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute",
+            "bgb.676.0.1.proper-transaction-recording",
+            "bgb.676.0.1.proper-transaction-booking",
+            "bgb.676.0.1.no-technical-disruption-to-transaction"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.676.0.1.provider-must-prove-reliable-execution-in-dispute",
+            "bgb.676.0.1.proper-transaction-recording",
+            "bgb.676.0.1.proper-transaction-booking",
+            "bgb.676.0.1.no-technical-disruption-to-transaction"
+          ]
+        }
+      ]
+    }
+  ]
+}

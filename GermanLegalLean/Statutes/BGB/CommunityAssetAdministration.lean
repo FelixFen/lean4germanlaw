@@ -82,13 +82,17 @@ structure UndividedPool where
 
 def UndividedPool.applies (u : UndividedPool) (g : Community) : Guard :=
   let source := continuedRestrictionSource
-  .all [u.prior.active source,
+  let endedByReview := u.ended.byCutoff source "Die frühere Gütergemeinschaft wurde bis zum Prüfzeitpunkt beendet" g.reviewedAt
+  if u.ended.occurred == .no && u.endedThisCommunity == .yes then
+    fact source "Das ausdrücklich ausgebliebene Ereignis ist zugleich als wirksame Beendigung bezeichnet" .disputed
+  else .all [u.prior.active source,
     .check "Die frühere und die ungeteilte Masse entstammen derselben Gütergemeinschaft"
       (u.prior.marriage == g.marriage && u.prior.agreement.contract.id == g.agreement.contract.id &&
         g.reviewedAt ≤ g.agreement.contract.asOf),
-    u.ended.byCutoff source "Die frühere Gütergemeinschaft wurde bis zum Prüfzeitpunkt beendet" g.reviewedAt,
+    endedByReview,
     fact source "Die konkret bezeichnete Gütergemeinschaft endete zu diesem Zeitpunkt" u.endedThisCommunity,
-    (if g.sameCommunityContinuesAtReview == .yes || g.sameCommunityContinuesAtReview == .disputed then
+    (if endedByReview.established && u.endedThisCommunity == .yes &&
+        (g.sameCommunityContinuesAtReview == .yes || g.sameCommunityContinuesAtReview == .disputed) then
       fact source "Beendigung und zugleich fortbestehende Gütergemeinschaft sind widersprüchlich belegt" .disputed
     else .top),
     (match u.ended.time with
