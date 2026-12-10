@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "id": "work-cost-estimate-overrun",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.WorkCostEstimateOverrun",
+  "limits": [
+    "Die Anzeigepflicht des Unternehmers wird im Anwendungszusammenhang eines unverbindlichen Kostenanschlags nach Absatz 1 geprüft. Andere Pflichten bei verbindlichen Preisabreden werden eigenständig beurteilt.",
+    "Die Fallakte gibt Wesentlichkeit und die Prognose beziehungsweise feststehende Unvermeidbarkeit vor. Die Regel verwendet keine feste Prozentgrenze.",
+    "§ 649 ändert im zugeordneten Fall die Vergütungsfolge derselben Kündigung. Rechte außerhalb dieses Kündigungswegs, Schadensersatz wegen verspäteter Anzeige und der Übergang zu Kaufrecht nach § 650 werden getrennt beurteilt.",
+    "Die Rechnung verwendet die bereits formalisierte Schnittstelle für bisherige Arbeit und separate Auslagen aus § 645 Abs. 1. Der alternative Vergütungskandidat nach § 648 bleibt als entsprechend gekennzeichnete Ableitung sichtbar."
+  ],
+  "sections": [
+    {
+      "paragraph": "649",
+      "xmlDocumentId": "BJNR001950896BJNE066603123",
+      "sha256": "b58e58d31bde14fac1fbb7a9d41db1d85c14a26b2812632e1c7603a3baff3406",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.649.1.1.limited-claim-on-cost-overrun-termination",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist dem Vertrag ein Kostenanschlag zugrunde gelegt worden, ohne dass der Unternehmer die Gewähr für die Richtigkeit des Anschlags übernommen hat, und ergibt sich, dass das Werk nicht ohne eine wesentliche Überschreitung des Anschlags ausführbar ist, so steht dem Unternehmer, wenn der Besteller den Vertrag aus diesem Grund kündigt, nur der im § 645 Abs. 1 bestimmte Anspruch zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.EstimateBasis.unwarranted",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Forecast.bound",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Forecast.definite",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.CostCancellation.restricts",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.CostCancellation.specialRestriction",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.CostCancellation.displaces",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.CostClaim.applicable",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.CostClaim.amount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Examples.cost_estimate_restriction_depends_on_the_estimate_and_the_actual_reason_for_termination",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Examples.cost_estimate_claim_reuses_section_645_and_displaces_general_cancellation_fee",
+            "GermanLegalLean.BGB.IndependentWork648649.overrun_duty_and_displacement_use_different_triggers",
+            "GermanLegalLean.BGB.IndependentWork648649.recorded_overrun_motive_remains_relevant_without_an_explanation_in_the_notice"
+          ],
+          "caseIds": [
+            "649-WESENTLICHE-UEBERSCHREITUNG",
+            "649-KUENDIGUNG-OHNE-MOTIVANGABE",
+            "649-TATSAECHLICHER-GRUND-OFFEN",
+            "649-GEWAEHR-UEBERNOMMEN",
+            "649-KUENDIGUNG-ANDERER-GRUND",
+            "649-NUR-ERWARTET",
+            "649-RECHNUNG-ZWEIMAL-ANGESETZT"
+          ],
+          "premises": [
+            "Der unverbindliche Anschlag ist rechtliche Vertragsgrundlage. Die wesentliche Überschreitung steht als erforderliche Kostenfolge fest und veranlasst nach dem zugeordneten Beweisstand dieselbe wirksame Kündigung. Eine ausdrückliche Angabe im Kündigungstext ist dafür entbehrlich. Die Rechnung nach § 645 Abs. 1 ordnet erbrachte Leistung und gesonderte Auslagen überschneidungsfrei zu."
+          ]
+        },
+        {
+          "id": "bgb.649.2.1.prompt-notice-of-expected-material-overrun",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine solche Überschreitung des Anschlags zu erwarten, so hat der Unternehmer dem Besteller unverzüglich Anzeige zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Forecast.bound",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Forecast.noticeObligation",
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Warning.timely"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.WorkCostEstimateOverrun.Examples.duty_to_warn_arises_on_expectation_and_timeliness_is_independently_evaluated",
+            "GermanLegalLean.BGB.IndependentWork648649.overrun_duty_and_displacement_use_different_triggers"
+          ],
+          "caseIds": [
+            "649-ANZEIGEPFLICHT-BEI-PROGNOSE",
+            "649-ANZEIGE-ZU-SPAET",
+            "649-ANZEIGE-OFFEN",
+            "649-KEINE-WESENTLICHE-UEBERSCHREITUNG"
+          ],
+          "premises": [
+            "Die wesentliche Überschreitung des maßgeblichen unverbindlichen Anschlags ist bei noch geschuldeter Werkleistung konkret zu erwarten. Empfänger, Zeit, Inhalt und Unverzüglichkeit der tatsächlichen Anzeige werden gesondert festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "632",
+          "xmlDocumentId": "BJNR001950896BJNE064802377",
+          "sha256": "f70828072b21bc524c141ba988a41cc663ed93796d4673e28b6a5a9d34ecd299",
+          "pinpoint": "Abs. 3 betrifft die Vergütung eines Kostenanschlags als eigenständige Rechtsfrage gegenüber § 649.",
+          "usedBy": [
+            "bgb.649.1.1.limited-claim-on-cost-overrun-termination"
+          ]
+        },
+        {
+          "paragraph": "645",
+          "xmlDocumentId": "BJNR001950896BJNE066102377",
+          "sha256": "3fe31482c4273cb25023a5a3c92a20bf15e12a5120afbc5f825ffb5a2b8e7152",
+          "pinpoint": "Abs. 1 für die anteilige Vergütung und die darin nicht inbegriffenen Auslagen.",
+          "usedBy": [
+            "bgb.649.1.1.limited-claim-on-cost-overrun-termination"
+          ]
+        },
+        {
+          "paragraph": "648",
+          "xmlDocumentId": "BJNR001950896BJNE066504123",
+          "sha256": "a02b9f793380db5e84a034422c693189f52f1b6a9634859569171eec3206f0c1",
+          "pinpoint": "Wirksame Kündigung durch den Besteller und allgemeiner Vergütungskandidat unter Berücksichtigung der Sonderfolge.",
+          "usedBy": [
+            "bgb.649.1.1.limited-claim-on-cost-overrun-termination"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Rechtlich bestätigter Kündigungszugang und nach dem Fallbefund zugeordnete Mitteilung an den Besteller.",
+          "usedBy": [
+            "bgb.649.1.1.limited-claim-on-cost-overrun-termination",
+            "bgb.649.2.1.prompt-notice-of-expected-material-overrun"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentWorkTermination"
+  ]
+}

@@ -566,6 +566,16 @@ Vierzehn axiomfreie unabhängige Gruppen zu §§ 668–674 BGB prüfen Geldverwe
 
 Sechs unabhängige Gruppen zu §§ 1879–1881 BGB prüfen Bedürftigkeit, Umfang der Befriedigung, Übergang und Rückgriffsgrenzen. Zwei Zahlungen auf dieselbe Ausgangsposition brauchen für die jeweiligen Teilbeträge eigene Fristbefunde. Für dieselbe Zeitmarke der Prüfung und des Todes melden unvereinbare Kalendertage in der Fallakte einen Widerspruch. Die Zahlen zum Nachlass verknüpfen bereits berechnete Einzelgrenzen in einem Lean-Beweis. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCareTreasuryRecovery.lean)
 
+Fünfzehn unabhängige Gruppen zu §§ 577–578 BGB prüfen Kauf, Belehrung, Vorkaufserklärung und die einzeln bezeichneten Verweisungen. Bei einer belegten unwirksamen Sonderfrist richtet sich der Fall nach der gesetzlichen Zweimonatsfrist. Gibt eine ungeklärte Sonderfrist einen anderen Ausgang, bleibt die Fristwirkung offen. Auch der qualifizierte Trägermietvertrag unterliegt im Vergleichsfall dem Schutz gegen die nachteilige Klausel. [Vorkauf](../GermanLegalLean/Verification/IndependentResidentialPreemption.lean) · [Andere Mietgegenstände](../GermanLegalLean/Verification/IndependentOtherPropertyLeases.lean)
+
+Sechs unabhängige Gruppen zu §§ 648–649 BGB prüfen den Zugang und den Wirkungstermin, die genaue Verrechnung mit Kündigungsersparnissen, die Fünfprozentvermutung, die entsprechende Prüfung nach § 314 und die Folgen einer Kündigung wegen Mehrkosten. Ein anderweitig für diesen Anschlag belegtes Mehrkostenmotiv trägt die besondere Vergütungsfolge auch bei einer Kündigungserklärung ohne Motivangabe. Der bezifferte Gegenfall ergibt 430 Euro für bisherige Arbeit und weitere Auslagen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkTermination.lean)
+
+Dreizehn axiomfreie unabhängige Gruppen zu §§ 1355–1355b BGB prüfen Bestandteile des Ehenamens, die besonderen Erklärungen und ihren Zeitpunkt sowie die gesetzliche Altfallregel. Eine behauptete Bestandskohorte für eine 2027 eingegangene Ehe löst im Gegenfall die Übergangsoption des Art. 229 § 67 EGBGB nicht aus. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriedNames.lean)
+
+Dreizehn unabhängige Gruppen zu § 1358 BGB prüfen unter anderem ärztliche Dokumentation, den Wechsel nach Kenntnis einer passenden Vollmacht und die begrenzten Zeiträume. Dieselbe fortbestehende Episode kann im Vergleichsfall den Beginn der Sechsmonatsfrist durch eine zweite Bescheinigung nicht verschieben. Die tatsächlich früher ausgehändigte Bescheinigung bleibt nach der späteren Scheidung historisch nachgewiesen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentSpousalHealth.lean)
+
+Elf axiomfreie unabhängige Gruppen zu §§ 2215–2216 BGB prüfen Aufnahme, Inhalt und Übermittlung des Nachlassverzeichnisses. Die frühere Anhörung bleibt bei passend belegter damaliger Stellung nach dem späteren Ende des Amts nachgewiesen. Ein nachweislich unwirksamer Beschluss zur Außerkraftsetzung lässt die Verfügung bei vollständiger Verfahrensakte fortgelten. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorInventory.lean)
+
 ## Wiederholung
 
 ```bash
