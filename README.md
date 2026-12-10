@@ -6,7 +6,9 @@ GermanLegalLean verbindet jeden der 2.484 Paragraphen mit Quellentext in der ges
 
 ![Rechtskartographie Deutschland](docs/rechtskartographie.svg)
 
-## HGB-Pilot
+## HGB
+
+Der integrierte HGB-Stand umfasst 219 von 663 Paragraphen mit Normtext. Die Inventur weist den Prüfstand für jeden Abschnitt aus. [HGB-Inventur](reports/hgb-inventar.md) · [Geprüfte Normpakete](reports/hgb-pakete.md)
 
 Abschnitt **Kaufleute** umfasst §§ 1–3 und §§ 5–7 HGB. § 4 ist im gepinnten Stand als weggefallen verzeichnet. Der Pilot erfasst Kaufmannseigenschaft, Eintragung, Land- und Forstwirtschaft, Berufung auf den Registereintrag, Handelsgesellschaften und öffentlich-rechtliche Beschränkungen. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md) · [Paketbericht](reports/hgb-pakete.md)
 
@@ -37,6 +39,19 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 lake exe stgb-demo --json
 python3 scripts/verify_stgb.py --clean
 python3 scripts/verify_stgb.py --inventory
+```
+
+## HGB-Pilot
+
+Abschnitt **Kaufleute** umfasst §§ 1–3 und §§ 5–7 HGB. § 4 ist im gepinnten Stand als weggefallen verzeichnet. Der Pilot erfasst Kaufmannseigenschaft, Eintragung, Land- und Forstwirtschaft, Berufung auf den Registereintrag, Handelsgesellschaften und öffentlich-rechtliche Beschränkungen. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md) · [Paketbericht](reports/hgb-pakete.md)
+
+Abschnitt **Handelsregister; Unternehmensregister** umfasst 23 Paragraphen mit Normtext in §§ 8–16 HGB. §§ 13b und 13c sind im gepinnten Stand als weggefallen verzeichnet. Der Abschnitt deckt Registerführung, Zugang und Publizität, Registerverkehr in der EU, Anmeldungen und Zweigniederlassungen, Sitzverlegung, Zwangsgeld, öffentliche Zustellung und die Wirkungen gerichtlicher Entscheidungen ab. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md)
+
+```bash
+lake exe hgb-demo --json
+python3 scripts/verify_hgb.py --section 010010
+python3 scripts/verify_hgb.py --section 010020
+python3 scripts/verify_hgb.py --inventory
 ```
 
 ## Ausführen

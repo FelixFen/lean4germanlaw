@@ -1,0 +1,361 @@
+{
+  "schemaVersion": 1,
+  "id": "silent-partnership-insolvency",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.SilentPartnershipInsolvencyCases",
+  "limits": [
+    "Die Prüfung setzt ein gerichtliches Eröffnungsereignis, das Vermögen des richtigen Inhabers und eine für dieses Verfahren maßgebliche Beteiligungsrechnung voraus. Ein bloßer Eröffnungsantrag genügt nicht.",
+    "Die Verlustzuweisung und die rechtlich anzurechnende geleistete Einlage werden aus der Beteiligungsrechnung übernommen. Die Prüfung umfasst keine Unternehmensbewertung oder Vertragsauslegung.",
+    "Die Eröffnung dient als Stichtag im Fall der insolvenzbedingten Beendigung. Für am Prüfzeitpunkt noch offene Raten prüft das Modell den engen Ansatz mit den bei Eröffnung fälligen Raten und den weiteren Ansatz mit den bis zur Prüfung fälligen Raten. Bei ergebnisrelevanter und ungeklärter Auslegung bleibt der entsprechende Befund offen.",
+    "Vertragliche Eigenkapitalpflichten, Rang, Forderungsanmeldung, Insolvenzquote und Insolvenzanfechtung werden gesondert geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "236",
+      "xmlDocumentId": "BJNR002190897BJNE022602307",
+      "sha256": "37cb9cb9b6f0e2e3da0dd337b7be2968e446ec3fb821fc77fae3b401ec95f683",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit sie den Betrag des auf ihn fallenden Anteils am Verlust übersteigt, seine Forderung als Insolvenzgläubiger geltend machen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Review.afterOpening",
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Review.mayAssertContributionClaim",
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Review.insolvencyClaimCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Examples.claim_requires_opening_over_the_proprietor_and_paid_contribution_above_loss"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-insolvency-positive-contribution-credit",
+            "hgb-silent-partnership-insolvency-loss-equals-paid",
+            "hgb-silent-partnership-insolvency-no-allocated-loss",
+            "hgb-silent-partnership-insolvency-uncovered-loss-caps-payment",
+            "hgb-silent-partnership-insolvency-smaller-arrears-cap-payment",
+            "hgb-silent-partnership-insolvency-fully-unpaid",
+            "hgb-silent-partnership-insolvency-no-arrears",
+            "hgb-silent-partnership-insolvency-mere-application",
+            "hgb-silent-partnership-insolvency-later-opening",
+            "hgb-silent-partnership-insolvency-opening-disputed",
+            "hgb-silent-partnership-insolvency-investor-estate",
+            "hgb-silent-partnership-insolvency-loss-open",
+            "hgb-silent-partnership-insolvency-paid-open",
+            "hgb-silent-partnership-insolvency-account-attribution-open",
+            "hgb-silent-partnership-insolvency-other-claim-basis",
+            "hgb-silent-partnership-insolvency-contractual-equity-open",
+            "hgb-silent-partnership-insolvency-different-contractual-duty",
+            "hgb-silent-partnership-insolvency-later-due-open",
+            "hgb-silent-partnership-insolvency-only-opening-arrears",
+            "hgb-silent-partnership-insolvency-later-due-covered",
+            "hgb-silent-partnership-insolvency-duty-known-amount-open",
+            "hgb-silent-partnership-insolvency-contribution-arrears-open",
+            "hgb-silent-partnership-insolvency-conflicting-arrears"
+          ],
+          "premises": [
+            "Das Insolvenzverfahren ist über das Vermögen des Inhabers dieses Handelsgeschäfts eröffnet.",
+            "Die für die Beteiligungsrechnung maßgebliche, wirksam geleistete Einlage übersteigt den rechtswirksam zugeordneten Verlustanteil."
+          ]
+        },
+        {
+          "id": "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "welcher zur Deckung seines Anteils am Verlust erforderlich ist, zur Insolvenzmasse einzuzahlen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Review.mustPayArrearsToEstate",
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Review.arrearsPaymentCents",
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Arrears.lossCoverageBounds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Examples.contribution_to_estate_is_limited_by_arrears_and_uncovered_allocated_loss",
+            "GermanLegalLean.HGB.SilentPartnershipInsolvency.Examples.unresolved_arrears_basis_leaves_material_difference_open"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-insolvency-positive-contribution-credit",
+            "hgb-silent-partnership-insolvency-loss-equals-paid",
+            "hgb-silent-partnership-insolvency-no-allocated-loss",
+            "hgb-silent-partnership-insolvency-uncovered-loss-caps-payment",
+            "hgb-silent-partnership-insolvency-smaller-arrears-cap-payment",
+            "hgb-silent-partnership-insolvency-fully-unpaid",
+            "hgb-silent-partnership-insolvency-no-arrears",
+            "hgb-silent-partnership-insolvency-mere-application",
+            "hgb-silent-partnership-insolvency-later-opening",
+            "hgb-silent-partnership-insolvency-opening-disputed",
+            "hgb-silent-partnership-insolvency-investor-estate",
+            "hgb-silent-partnership-insolvency-loss-open",
+            "hgb-silent-partnership-insolvency-paid-open",
+            "hgb-silent-partnership-insolvency-account-attribution-open",
+            "hgb-silent-partnership-insolvency-other-claim-basis",
+            "hgb-silent-partnership-insolvency-contractual-equity-open",
+            "hgb-silent-partnership-insolvency-different-contractual-duty",
+            "hgb-silent-partnership-insolvency-later-due-open",
+            "hgb-silent-partnership-insolvency-only-opening-arrears",
+            "hgb-silent-partnership-insolvency-later-due-covered",
+            "hgb-silent-partnership-insolvency-duty-known-amount-open",
+            "hgb-silent-partnership-insolvency-contribution-arrears-open",
+            "hgb-silent-partnership-insolvency-conflicting-arrears"
+          ],
+          "premises": [
+            "Ausstehende Einlage ist unter dem gesetzlichen Maßstab bis zur Höhe des durch die geleistete Einlage ungedeckten Verlustanteils in die Insolvenzmasse einzuzahlen.",
+            "Die rechtlich maßgebliche Fälligkeit kann bei erst nach Eröffnung fällig werdenden Einlageraten streitig sein. Ergibt sich aus den erfassten Auslegungen derselbe Betrag, ist der Befund insoweit bestimmt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die Verweise betreffen dieselbe Beteiligung und die für das konkrete Insolvenzverfahren maßgebliche Beteiligungsrechnung.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "230",
+          "xmlDocumentId": "BJNR002190897BJNE022001306",
+          "sha256": "11f692924106382b66b07ef23765894a00e3f9c4ae6f8ec014b8031973646997",
+          "pinpoint": "§ 230 Abs. 1 HGB, stiller Gesellschafter und Vermögenseinlage",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency",
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "hat die Einlage so zu leisten, daß sie in das Vermögen des Inhabers des Handelsgeschäfts übergeht"
+            }
+          ]
+        },
+        {
+          "paragraph": "231",
+          "xmlDocumentId": "BJNR002190897BJNE022101306",
+          "sha256": "5080d07960ceac768dc4112993b2794a95113c2e6a85af9a9f612fc5e2aa2bab",
+          "pinpoint": "§ 231 Abs. 2 HGB, Möglichkeit des vertraglichen Verlustausschlusses",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency",
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "daß der stille Gesellschafter nicht am Verluste beteiligt sein soll"
+            }
+          ]
+        },
+        {
+          "paragraph": "232",
+          "xmlDocumentId": "BJNR002190897BJNE022201306",
+          "sha256": "ad2700420b66d555c33b3258470dc8176f6023b86208271c275e4932eac02ab9",
+          "pinpoint": "§ 232 Abs. 2 HGB, gesetzliche Reichweite der Verlustbeteiligung",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency",
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "nur bis zum Betrage seiner eingezahlten oder rückständigen Einlage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inso-gii-xml-20261204-215518",
+      "statute": "InsO",
+      "path": "sources/originals/inso-gii-xml-20261204-215518/inso.zip",
+      "url": "https://www.gesetze-im-internet.de/inso/xml.zip",
+      "retrievedAt": "2026-12-09T09:56:03Z",
+      "retrievalEvidence": "Direktabruf des archivierten ZIP im Arbeitsverzeichnis. UTC-Dateizeit beim abgeschlossenen Download.",
+      "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+      "xmlSha256": "0d9d8900a42f7a597979a82f32652bf8ffb6f2c5c52ad03c0f3c75ac8582e9e7",
+      "xmlMember": "BJNR286600994.xml",
+      "documentId": "BJNR286600994",
+      "providerBuildDate": "20261204215518",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 6 G v. 15.7.2024 I Nr. 236",
+        "Mittelbare Änderung durch Art. 33 G v. 8.12.2025 I Nr. 319 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die insolvenzrechtliche Einordnung und das Verfahren werden nach dem für die Eröffnung anwendbaren Recht gesondert geprüft.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "38",
+          "xmlDocumentId": "BJNR286600994BJNE004100000",
+          "sha256": "96a5f56c028f9b6dd8ab9727a58232cd98530ed87d4c989d625323d54d6a92fa",
+          "pinpoint": "§ 38 InsO, Anspruch eines Insolvenzgläubigers",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "einen zur Zeit der Eröffnung des Insolvenzverfahrens begründeten Vermögensanspruch gegen den Schuldner"
+            }
+          ]
+        },
+        {
+          "paragraph": "39",
+          "xmlDocumentId": "BJNR286600994BJNE004203125",
+          "sha256": "55b900b9f68bb257c099900047af9d655ff8c9c6d64a80d2d0a72500cef5f974",
+          "pinpoint": "§ 39 Abs. 1 und 2 InsO, möglicher Nachrang",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Im Rang nach den übrigen Forderungen der Insolvenzgläubiger werden in folgender Rangfolge"
+            }
+          ]
+        },
+        {
+          "paragraph": "136",
+          "xmlDocumentId": "BJNR286600994BJNE014300000",
+          "sha256": "6b15417b8519ffd5d915cc749b1085a069c421a09512e863e4ea16c8cc390777",
+          "pinpoint": "§ 136 Abs. 1 InsO, mögliche Anfechtung einer Einlagenrückgewähr oder eines Verlusterlasses",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency",
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "die Einlage ganz oder teilweise zurückgewährt oder sein Anteil an dem entstandenen Verlust ganz oder teilweise erlassen wird"
+            }
+          ]
+        },
+        {
+          "paragraph": "174",
+          "xmlDocumentId": "BJNR286600994BJNE018506125",
+          "sha256": "1c19598437a30c53ac5dc7da063b296b822bdc69d118bc7b65f3424b182a1c8d",
+          "pinpoint": "§ 174 Abs. 1 InsO, Forderungsanmeldung",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Die Insolvenzgläubiger haben ihre Forderungen schriftlich beim Insolvenzverwalter anzumelden"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [
+    {
+      "id": "bgh-ix-zr-191-11",
+      "mediaType": "text/html",
+      "url": "https://kvasir.legal/dec/bund/KORE306092012",
+      "title": "BGH, Urteil vom 28. Juni 2012 – IX ZR 191/11",
+      "path": "sources/originals/bgh-ix-zr-191-11/entscheidung.html",
+      "citation": "IX ZR 191/11",
+      "retrievedAt": "2026-12-10T14:38:46.082166+00:00",
+      "sha256": "b94c1c256ec6aed7eb3453030547d9afa30d4e10cf5999227256dbfc00af5cb1",
+      "locations": [
+        {
+          "paragraph": 21,
+          "pinpoint": "Rn. 21, eine wirksam getilgte Einlage ist insoweit nicht rückständig",
+          "usedBy": [
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "excerpts": [
+            "auch nicht rückständig sein konnte"
+          ]
+        },
+        {
+          "paragraph": 24,
+          "pinpoint": "Rn. 24, Nachrang bei entsprechender atypischer Ausgestaltung",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency"
+          ],
+          "excerpts": [
+            "einem Gesellschafterdarlehen im Nachrang gleich stehen"
+          ]
+        },
+        {
+          "paragraph": 27,
+          "pinpoint": "Rn. 27, Forderungsbemessung durch Anrechnung des Verlustanteils",
+          "usedBy": [
+            "hgb.236.1.1.claim-for-surplus-contribution-in-insolvency"
+          ],
+          "excerpts": [
+            "unter Berücksichtigung des auf sie entfallenden Anteils am Verlust"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgh-ii-zr-284-15",
+      "mediaType": "text/html",
+      "url": "https://kvasir.legal/dec/bund/KORE313442017",
+      "title": "BGH, Urteil vom 16. Mai 2017 – II ZR 284/15",
+      "path": "sources/originals/bgh-ii-zr-284-15/entscheidung.html",
+      "citation": "II ZR 284/15",
+      "retrievedAt": "2026-12-10T14:38:46.131832+00:00",
+      "sha256": "660739535443545446c238b38d77648b51e5f70c7fe06cb3e1eea6cd525b81c3",
+      "locations": [
+        {
+          "paragraph": 10,
+          "pinpoint": "Rn. 10, grundsätzliche Verlustgrenze für die geschuldete rückständige Einlage",
+          "usedBy": [
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "excerpts": [
+            "nur bis zur Höhe seines Verlustanteils zu erbringen"
+          ]
+        },
+        {
+          "paragraph": 20,
+          "pinpoint": "Rn. 20, Streit über bei Auflösung noch nicht fällige Einlageraten",
+          "usedBy": [
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "excerpts": [
+            "im Beendigungszeitpunkt noch nicht fällige Einlageraten"
+          ]
+        },
+        {
+          "paragraph": 21,
+          "pinpoint": "Rn. 21, eigenständige vertragliche Einzahlungspflicht bei Eigenkapitalcharakter",
+          "usedBy": [
+            "hgb.236.2.1.arrears-to-estate-up-to-uncovered-loss"
+          ],
+          "excerpts": [
+            "als Haftungsmasse für Gläubiger des Geschäftsinhabers"
+          ]
+        }
+      ]
+    }
+  ]
+}

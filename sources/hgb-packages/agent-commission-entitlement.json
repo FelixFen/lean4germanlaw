@@ -1,0 +1,259 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-commission-entitlement",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.AgentCommissionEntitlementCases",
+  "limits": [
+    "Bewertet wird die gesetzliche Verteilung einer Provision für ein konkret bezeichnetes Geschäft. Die unter § 87 Abs. 3 dem Vorgänger zustehende Quote wird, nach etwaiger Billigkeitsteilung, als Fallbefund in Basispunkten eingegeben; das Modell setzt keine allgemeine Billigkeitsquote fest.",
+    "Der Endzeitpunkt ist der erste Zeitpunkt außerhalb der Vertragsbindung. Überwiegende Ursächlichkeit, Geschäfte gleicher Art, Bezirkszugehörigkeit, angemessene Nachfrist und Billigkeit sind Feststellungen des Einzelfalls.",
+    "Entstehung, Fälligkeit, Bemessung, Abrechnung und besondere Vertretergruppen werden nach den jeweiligen Anschlussnormen beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "87",
+      "xmlDocumentId": "BJNR002190897BJNE009901309",
+      "sha256": "6bb27e50e9c57f007056bebb7695f52f8cbd0d36cf4134aa05bf1b0828f4a996",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.87.1.1.causal-or-repeat-customer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die auf seine Tätigkeit zurückzuführen sind oder mit Dritten abgeschlossen werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.personalCommission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.personal_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-direct",
+            "hgb-agent-commission-entitlement-recruited",
+            "hgb-agent-commission-entitlement-partial-prior",
+            "hgb-agent-commission-entitlement-unrelated",
+            "hgb-agent-commission-entitlement-other-trade",
+            "hgb-agent-commission-entitlement-full-prior",
+            "hgb-agent-commission-entitlement-unclear-cause"
+          ],
+          "premises": [
+            "Provision für den während des Vertragsverhältnisses vermittelten Abschluss oder ein Folgegeschäft gleicher Art"
+          ]
+        },
+        {
+          "id": "hgb.87.1.2.prior-agent-personal-priority",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn und soweit die Provision nach Absatz 3 dem ausgeschiedenen Handelsvertreter zusteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.personalPriority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.personalPriority_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-partial-prior",
+            "hgb-agent-commission-entitlement-full-prior",
+            "hgb-agent-commission-entitlement-direct",
+            "hgb-agent-commission-entitlement-prior-open"
+          ],
+          "premises": [
+            "Ein eigener Provisionsgrund wird im Umfang der vorrangigen Provision des ausgeschiedenen Vertreters verdrängt"
+          ]
+        },
+        {
+          "id": "hgb.87.2.1.assigned-territory-or-customers",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auch für die Geschäfte, die ohne seine Mitwirkung mit Personen seines Bezirkes oder seines Kundenkreises",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.districtCommission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.district_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-zone",
+            "hgb-agent-commission-entitlement-group",
+            "hgb-agent-commission-entitlement-partial-prior",
+            "hgb-agent-commission-entitlement-unrelated",
+            "hgb-agent-commission-entitlement-full-prior",
+            "hgb-agent-commission-entitlement-zone-open"
+          ],
+          "premises": [
+            "Der zugewiesene Bezirk oder Kundenkreis begründet Provision auch ohne Mitwirkung"
+          ]
+        },
+        {
+          "id": "hgb.87.2.2.prior-agent-district-priority",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn und soweit die Provision nach Absatz 3 dem ausgeschiedenen Handelsvertreter zusteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.districtPriority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.districtPriority_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-partial-prior",
+            "hgb-agent-commission-entitlement-full-prior",
+            "hgb-agent-commission-entitlement-zone",
+            "hgb-agent-commission-entitlement-prior-open"
+          ],
+          "premises": [
+            "Die Bezirks- oder Kundenkreisprovision tritt im Umfang des vorrangigen Anteils zurück"
+          ]
+        },
+        {
+          "id": "hgb.87.3.1.1.post-contract-preparation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "er das Geschäft vermittelt hat oder es eingeleitet und so vorbereitet hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.postContractPreparation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.prepared_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-mediated",
+            "hgb-agent-commission-entitlement-prepared",
+            "hgb-agent-commission-entitlement-late",
+            "hgb-agent-commission-entitlement-direct",
+            "hgb-agent-commission-entitlement-interval-open"
+          ],
+          "premises": [
+            "Nachvertraglicher Anspruch aus Vermittlung oder überwiegend ursächlicher Vorbereitung innerhalb angemessener Frist"
+          ]
+        },
+        {
+          "id": "hgb.87.3.1.2.pre-termination-offer-received",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "vor Beendigung des Vertragsverhältnisses das Angebot des Dritten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.postContractOffer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.offer_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-timely-offer",
+            "hgb-agent-commission-entitlement-principal-offer",
+            "hgb-agent-commission-entitlement-boundary-offer",
+            "hgb-agent-commission-entitlement-wrong-addressee",
+            "hgb-agent-commission-entitlement-offer-open"
+          ],
+          "premises": [
+            "Das Angebot zu einem provisionsfähigen Geschäft ging dem Vertreter oder Unternehmer vor Vertragsende zu"
+          ]
+        },
+        {
+          "id": "hgb.87.3.2.equitable-successor-share",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn wegen besonderer Umstände eine Teilung der Provision der Billigkeit entspricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.successorParticipation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.equitable_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-split",
+            "hgb-agent-commission-entitlement-mediated",
+            "hgb-agent-commission-entitlement-direct",
+            "hgb-agent-commission-entitlement-fairness-open"
+          ],
+          "premises": [
+            "Ein Anteil der nachvertraglichen Provision steht dem Nachfolger bei besonderer Billigkeitsgrundlage zu"
+          ]
+        },
+        {
+          "id": "hgb.87.4.1.collection-commission",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anspruch auf Inkassoprovision für die von ihm auftragsgemäß eingezogenen Beträge",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Review.collectionCommission"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionEntitlement.Examples.collection_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-entitlement-collection",
+            "hgb-agent-commission-entitlement-zero",
+            "hgb-agent-commission-entitlement-direct",
+            "hgb-agent-commission-entitlement-collection-open"
+          ],
+          "premises": [
+            "Inkassoprovision für den durch den Vertreter auftragsgemäß eingezogenen positiven Betrag"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Maßgeblich ist die Geltung der genannten Vorschriften für das geprüfte Handelsvertreterverhältnis.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "84",
+          "xmlDocumentId": "BJNR002190897BJNE009401307",
+          "sha256": "44adf382c417222dea908c6c0da9a39570d966591812f84ad1c6cc7f22cc1e5a",
+          "pinpoint": "§ 84 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.87.1.1.causal-or-repeat-customer",
+            "hgb.87.1.2.prior-agent-personal-priority",
+            "hgb.87.2.1.assigned-territory-or-customers",
+            "hgb.87.2.2.prior-agent-district-priority",
+            "hgb.87.3.1.1.post-contract-preparation",
+            "hgb.87.3.1.2.pre-termination-offer-received",
+            "hgb.87.3.2.equitable-successor-share",
+            "hgb.87.4.1.collection-commission"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "ständig damit betraut ist, für einen anderen Unternehmer"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

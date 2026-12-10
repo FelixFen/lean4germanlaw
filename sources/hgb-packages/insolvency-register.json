@@ -1,0 +1,450 @@
+{
+  "schemaVersion": 1,
+  "id": "insolvency-register",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.InsolvencyRegisterCases",
+  "limits": [
+    "Das Paket setzt die gerichtliche Entscheidung und ihren Bezug zum Insolvenzverfahren des konkreten Kaufmanns als Beweistatsachen voraus.",
+    "Der Katalog prüft die Eintragung von Amts wegen nach § 32 HGB. Für die Abweisung mangels Masse und andere insolvenzrechtliche Registertatbestände kommen gesonderte Rechtsgrundlagen in Betracht.",
+    "Die Publizitätsprüfung des § 15 HGB übernimmt die Einordnung der in diesem Geschäft geprüften Registertatsache als Insolvenzregistertatsache des § 32. Insolvenzrechtliche Gutglaubens- und Leistungsvorschriften werden gesondert beurteilt.",
+    "Das Verfahren der gerichtlichen Mitteilung, die historische Rechtslage vor dem DiRUG und besondere weitere Insolvenzregister bleiben eigenständige Prüfgegenstände."
+  ],
+  "sections": [
+    {
+      "paragraph": "32",
+      "xmlDocumentId": "BJNR002190897BJNE003903360",
+      "sha256": "c4702ab087dbaf18f7df0da325280d46a7880065dce564a645013c6145051674",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.32.1.1.register-opening-ex-officio",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird über das Vermögen eines Kaufmanns das Insolvenzverfahren eröffnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.scope",
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.recordExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.official_entry_requires_an_effective_order_in_the_merchants_proceeding"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-opened",
+            "hgb-insolvency-register-other-debtor",
+            "hgb-insolvency-register-other-proceeding",
+            "hgb-insolvency-register-future-opening",
+            "hgb-insolvency-register-false-opening-entry",
+            "hgb-insolvency-register-not-a-merchant",
+            "hgb-insolvency-register-effect-unresolved",
+            "hgb-insolvency-register-lack-of-assets"
+          ],
+          "premises": [
+            "Die wirksame gerichtliche Eröffnung betrifft das Verfahren über das Vermögen gerade des bezeichneten Kaufmanns."
+          ]
+        },
+        {
+          "id": "hgb.32.1.2.1.register-reversal-of-opening",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "die Aufhebung des Eröffnungsbeschlusses",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.recordExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.official_entry_requires_an_effective_order_in_the_merchants_proceeding"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-opening-reversed",
+            "hgb-insolvency-register-opened",
+            "hgb-insolvency-register-other-debtor"
+          ],
+          "premises": [
+            "Die wirksame Aufhebung des zugeordneten Eröffnungsbeschlusses ist von Amts wegen einzutragen."
+          ]
+        },
+        {
+          "id": "hgb.32.1.2.2.register-qualified-preliminary-measure",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "die Bestellung eines vorläufigen Insolvenzverwalters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.DisposalRestriction.qualifies",
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.recordExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.preliminary_appointment_alone_does_not_trigger_entry"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-provisional-consent",
+            "hgb-insolvency-register-provisional-without-restriction",
+            "hgb-insolvency-register-provisional-restriction-open",
+            "hgb-insolvency-register-safeguard-lifted",
+            "hgb-insolvency-register-other-measure-lifted",
+            "hgb-insolvency-register-general-disposal-prohibition"
+          ],
+          "premises": [
+            "Erfasst sind die Bestellung mit allgemeinem Verfügungsverbot oder Zustimmungsvorbehalt und die Aufhebung einer derartigen Sicherungsmaßnahme."
+          ]
+        },
+        {
+          "id": "hgb.32.1.2.3.register-self-administration-orders",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "die Anordnung der Eigenverwaltung durch den Schuldner",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.recordExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.self_administration_termination_and_supervision_are_covered_by_the_catalogue"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-self-administration-ordered",
+            "hgb-insolvency-register-self-administration-lifted",
+            "hgb-insolvency-register-specified-transactions-consent",
+            "hgb-insolvency-register-application-only"
+          ],
+          "premises": [
+            "Anordnung und Aufhebung der Eigenverwaltung sowie die Anordnung der Zustimmungsbedürftigkeit bestimmter Geschäfte sind eigene Registertatsachen."
+          ]
+        },
+        {
+          "id": "hgb.32.1.2.4.register-discontinuance-and-closure",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 4,
+          "excerpt": "die Einstellung und die Aufhebung des Verfahrens",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.recordExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.self_administration_termination_and_supervision_are_covered_by_the_catalogue"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-discontinued",
+            "hgb-insolvency-register-closed",
+            "hgb-insolvency-register-opened"
+          ],
+          "premises": [
+            "Erfasst ist die wirksame gerichtliche Einstellung oder Aufhebung des konkreten Insolvenzverfahrens."
+          ]
+        },
+        {
+          "id": "hgb.32.1.2.5.register-plan-supervision",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 5,
+          "excerpt": "die Überwachung der Erfüllung eines Insolvenzplans und die Aufhebung der Überwachung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.recordExOfficio"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.self_administration_termination_and_supervision_are_covered_by_the_catalogue"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-supervision-ordered",
+            "hgb-insolvency-register-supervision-lifted",
+            "hgb-insolvency-register-opened"
+          ],
+          "premises": [
+            "Die Anordnung oder Aufhebung der qualifizierenden Planüberwachung ist festgestellt."
+          ]
+        },
+        {
+          "id": "hgb.32.2.1.exclude-section-fifteen",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Vorschriften des § 15 sind nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Event.covered",
+            "GermanLegalLean.HGB.InsolvencyRegister.DebtorReview.excludesPublicity"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.InsolvencyRegister.Examples.section_fifteen_is_excluded_for_insolvency_facts_even_if_unpublished_or_wrong"
+          ],
+          "caseIds": [
+            "hgb-insolvency-register-opened",
+            "hgb-insolvency-register-false-opening-entry",
+            "hgb-insolvency-register-provisional-without-restriction",
+            "hgb-insolvency-register-provisional-restriction-open",
+            "hgb-insolvency-register-not-a-merchant"
+          ],
+          "premises": [
+            "Der Ausschluss betrifft die in § 32 HGB bezeichnete Insolvenzregistertatsache unabhängig vom Nachweis einer wirksamen Eintragung oder Bekanntmachung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die Geltung des geprüften HGB-Standes und die Zuordnung der gesetzlichen Registertatsache werden am jeweiligen Prüfzeitpunkt bestimmt.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR002190897BJNE000401307",
+          "sha256": "9ed08d57e5313ad9939dca384a5b5fd160362d6ac7e35c19c5c35338486fc968",
+          "pinpoint": "§ 1 Abs. 1 HGB, Kaufmann kraft Betriebs eines Handelsgewerbes",
+          "usedBy": [
+            "hgb.32.1.1.register-opening-ex-officio"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "wer ein Handelsgewerbe betreibt"
+            }
+          ]
+        },
+        {
+          "paragraph": "15",
+          "xmlDocumentId": "BJNR002190897BJNE002203360",
+          "sha256": "9ae32dec71c757ac6bec03beb5b4d6492b6ab8c5ef8c002734487bf7f081c296",
+          "pinpoint": "§ 15 Abs. 1 HGB, Publizität der Registereintragung",
+          "usedBy": [
+            "hgb.32.2.1.exclude-section-fifteen"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Solange eine in das Handelsregister einzutragende Tatsache"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inso-gii-xml-20261204-215518",
+      "statute": "InsO",
+      "path": "sources/originals/inso-gii-xml-20261204-215518/inso.zip",
+      "url": "https://www.gesetze-im-internet.de/inso/xml.zip",
+      "retrievedAt": "2026-12-09T09:56:03Z",
+      "retrievalEvidence": "Direktabruf des archivierten ZIP im Arbeitsverzeichnis. UTC-Dateizeit beim abgeschlossenen Download.",
+      "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+      "xmlSha256": "0d9d8900a42f7a597979a82f32652bf8ffb6f2c5c52ad03c0f3c75ac8582e9e7",
+      "xmlMember": "BJNR286600994.xml",
+      "documentId": "BJNR286600994",
+      "providerBuildDate": "20261204215518",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 6 G v. 15.7.2024 I Nr. 236",
+        "Mittelbare Änderung durch Art. 33 G v. 8.12.2025 I Nr. 319 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Art, Zuordnung und Wirksamkeit der Insolvenzentscheidung richten sich nach dem jeweils einschlägigen Verfahrensrecht.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "21",
+          "xmlDocumentId": "BJNR286600994BJNE002309125",
+          "sha256": "9594c1b6a3a4adc9ce3b9251048e33cfb4d6fe179b96fe8ac52b53a2bfcffa91",
+          "pinpoint": "§ 21 Abs. 2 Nr. 2 InsO, Verfügungsverbot oder Zustimmungsvorbehalt",
+          "usedBy": [
+            "hgb.32.1.2.2.register-qualified-preliminary-measure"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": 2,
+              "excerpt": "dem Schuldner ein allgemeines Verfügungsverbot auferlegen"
+            }
+          ]
+        },
+        {
+          "paragraph": "25",
+          "xmlDocumentId": "BJNR286600994BJNE002700000",
+          "sha256": "ed593b32e68779b7cedc429f94c708a0149cf26e353eeefb77f26ec127c31aea",
+          "pinpoint": "§ 25 Abs. 1 InsO, Aufhebung der Sicherungsmaßnahmen",
+          "usedBy": [
+            "hgb.32.1.2.2.register-qualified-preliminary-measure"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Werden die Sicherungsmaßnahmen aufgehoben"
+            }
+          ]
+        },
+        {
+          "paragraph": "31",
+          "xmlDocumentId": "BJNR286600994BJNE003305126",
+          "sha256": "26b952e422e73f4e18f4cc3a777a99b7e563b7107db37178173f2e9b567e83f7",
+          "pinpoint": "§ 31 Nr. 1 InsO, Übermittlung des Eröffnungsbeschlusses",
+          "usedBy": [
+            "hgb.32.1.1.register-opening-ex-officio"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": 1,
+              "excerpt": "eine Ausfertigung des Eröffnungsbeschlusses"
+            }
+          ]
+        },
+        {
+          "paragraph": "34",
+          "xmlDocumentId": "BJNR286600994BJNE003601301",
+          "sha256": "0dfc4f038f41a16241b1b6cb2d9c6d323f17a094f3a9e397dee712dce6901632",
+          "pinpoint": "§ 34 Abs. 3 InsO, aufgehobener Eröffnungsbeschluss",
+          "usedBy": [
+            "hgb.32.1.2.1.register-reversal-of-opening"
+          ],
+          "passages": [
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "die den Eröffnungsbeschluß aufhebt"
+            }
+          ]
+        },
+        {
+          "paragraph": "200",
+          "xmlDocumentId": "BJNR286600994BJNE021201301",
+          "sha256": "1e793d4591d4c6aba814133e88db01d7df410bdda66cf1851f6dfc6321b9b4aa",
+          "pinpoint": "§ 200 Abs. 1 InsO, Aufhebung des Insolvenzverfahrens",
+          "usedBy": [
+            "hgb.32.1.2.4.register-discontinuance-and-closure"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "beschließt das Insolvenzgericht die Aufhebung des Insolvenzverfahrens"
+            }
+          ]
+        },
+        {
+          "paragraph": "215",
+          "xmlDocumentId": "BJNR286600994BJNE022801301",
+          "sha256": "2de00a98a3f6fa85ecfa994bd77e60f8d283f775e088c64da2070de8d041c789",
+          "pinpoint": "§ 215 Abs. 1 InsO, Beschluss über die Verfahrenseinstellung",
+          "usedBy": [
+            "hgb.32.1.2.4.register-discontinuance-and-closure"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "das Insolvenzverfahren nach § 207, 211, 212 oder 213 eingestellt wird"
+            }
+          ]
+        },
+        {
+          "paragraph": "270",
+          "xmlDocumentId": "BJNR286600994BJNE028603125",
+          "sha256": "0dd857edf9051829258f01b48c0ea9a73b02cbd7e30ce8aa7ab91adacf6d8648",
+          "pinpoint": "§ 270 Abs. 1 InsO, Anordnung der Eigenverwaltung",
+          "usedBy": [
+            "hgb.32.1.2.3.register-self-administration-orders"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "die Eigenverwaltung anordnet"
+            }
+          ]
+        },
+        {
+          "paragraph": "272",
+          "xmlDocumentId": "BJNR286600994BJNE028802125",
+          "sha256": "be62951909a1c47bc7f6ca69b33421fad8c7ecbbba8e2f0b418e860e7a25b375",
+          "pinpoint": "§ 272 Abs. 1 InsO, Aufhebung der Eigenverwaltung",
+          "usedBy": [
+            "hgb.32.1.2.3.register-self-administration-orders"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Das Insolvenzgericht hebt die Anordnung der Eigenverwaltung auf"
+            }
+          ]
+        },
+        {
+          "paragraph": "277",
+          "xmlDocumentId": "BJNR286600994BJNE029300000",
+          "sha256": "04d2e5af806937b5e8ab53ce04e10a23e9fe9c4c2fef25cc58efe651a555df02",
+          "pinpoint": "§ 277 Abs. 1 InsO, Zustimmung zu bestimmten Rechtsgeschäften",
+          "usedBy": [
+            "hgb.32.1.2.3.register-self-administration-orders"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "bestimmte Rechtsgeschäfte des Schuldners nur wirksam sind, wenn der Sachwalter ihnen zustimmt"
+            }
+          ]
+        },
+        {
+          "paragraph": "260",
+          "xmlDocumentId": "BJNR286600994BJNE027601125",
+          "sha256": "4117354e389011a9047e1d3c395544850d2f73f972b286c884a25a1311f12851",
+          "pinpoint": "§ 260 Abs. 1 InsO, Überwachung der Planerfüllung",
+          "usedBy": [
+            "hgb.32.1.2.5.register-plan-supervision"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "daß die Erfüllung des Plans überwacht wird"
+            }
+          ]
+        },
+        {
+          "paragraph": "268",
+          "xmlDocumentId": "BJNR286600994BJNE028400000",
+          "sha256": "589240363d9febe244e8fa08ee5d1708bc9e167a2f5e7432599ff769478f0990",
+          "pinpoint": "§ 268 Abs. 1 InsO, Aufhebung der Planüberwachung",
+          "usedBy": [
+            "hgb.32.1.2.5.register-plan-supervision"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Das Insolvenzgericht beschließt die Aufhebung der Überwachung"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

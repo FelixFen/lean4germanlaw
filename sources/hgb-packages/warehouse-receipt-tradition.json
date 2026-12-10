@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "id": "warehouse-receipt-tradition",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.WarehouseReceiptTraditionCases",
+  "limits": [
+    "Die Aussage betrifft die Gleichwirkung mit der Übergabe. Die übrigen Voraussetzungen des jeweiligen dinglichen Rechtserwerbs sind gesondert zu prüfen.",
+    "Die konkrete Übertragungsform und die Voraussetzungen eines Besitzmittlungsverhältnisses sind Tatsachenprämissen. Das Modell prüft Identität von Lagerhalter und Gut sowie den Zeitpunkt."
+  ],
+  "sections": [
+    {
+      "paragraph": "475g",
+      "xmlDocumentId": "BJNR002190897BJNE097001377",
+      "sha256": "0c87eacbdd2b9395e6ea42c31eca9bbcb79d3acc29bf01f4fa1727db399ebed6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.475g.1.1.first-issue-equivalent-to-delivery",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern der Lagerhalter das Gut im Besitz hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Possession.existsAt",
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Tradition.eventInstant",
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Tradition.possessionAtEvent",
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Tradition.firstEquivalent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Examples.first_issuance_with_possession_substitutes_for_physical_delivery"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-tradition-first-taker",
+            "hgb-warehouse-receipt-tradition-without-possession",
+            "hgb-warehouse-receipt-tradition-unrelated-goods",
+            "hgb-warehouse-receipt-tradition-different-first-taker",
+            "hgb-warehouse-receipt-tradition-indirect-possession",
+            "hgb-warehouse-receipt-tradition-historical-possession",
+            "hgb-warehouse-receipt-tradition-invalid-transfer",
+            "hgb-warehouse-receipt-tradition-custodian-mismatch",
+            "hgb-warehouse-receipt-tradition-possession-open"
+          ],
+          "premises": [
+            "Bei Begebung an den im Schein benannten Empfänger ersetzt der Lagerschein die Übergabe, wenn der Lagerhalter genau dieses Gut im maßgeblichen Augenblick besitzt."
+          ]
+        },
+        {
+          "id": "hgb.475g.1.2.later-transfer-equivalent-to-delivery",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt für die Übertragung des Lagerscheins an Dritte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Tradition.possessionAtEvent",
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Tradition.transferEquivalent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptTradition.Examples.later_transfer_requires_qualifying_possession_at_that_transfer"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-tradition-first-taker",
+            "hgb-warehouse-receipt-tradition-without-possession",
+            "hgb-warehouse-receipt-tradition-unrelated-goods",
+            "hgb-warehouse-receipt-tradition-different-first-taker",
+            "hgb-warehouse-receipt-tradition-indirect-possession",
+            "hgb-warehouse-receipt-tradition-historical-possession",
+            "hgb-warehouse-receipt-tradition-invalid-transfer",
+            "hgb-warehouse-receipt-tradition-custodian-mismatch",
+            "hgb-warehouse-receipt-tradition-possession-open"
+          ],
+          "premises": [
+            "Bei wirksamer späterer Übertragung an einen Dritten ist der unmittelbare oder mittelbare Besitz im Zeitpunkt dieser Übertragung festzustellen."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-17-10309",
+      "path": "sources/originals/bt-drs-17-10309/1710309.pdf",
+      "url": "https://dserver.bundestag.de/btd/17/103/1710309.pdf",
+      "retrievedAt": "2026-12-10T14:50:34.561855+00:00",
+      "sha256": "55dd5cdae6cac18929a37a7f2cff78489459ff82fbac54a08a85dfa1f02ab5a9",
+      "title": "Entwurf eines Gesetzes zur Reform des Seehandelsrechts, BT-Drs. 17/10309",
+      "issuedAt": "2012-07-12",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "textPath": "sources/extracts/bt-drs-17-10309.txt",
+      "textSha256": "8573f146fa93fe46b59e0eb62830b2d4e7360c6027429c1ab81630791918d294",
+      "extraction": "pdftotext -layout",
+      "locations": [
+        {
+          "pages": "62",
+          "context": "Nr. 38 erläutert die Traditionswirkung bei Begebung an den ersten Nehmer eines Namens- oder Orderpapiers und bei weiterer Übertragung.",
+          "usedBy": [
+            "hgb.475g.1.1.first-issue-equivalent-to-delivery",
+            "hgb.475g.1.2.later-transfer-equivalent-to-delivery"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Der Besitz und die rechtliche Funktion der Übergabe betreffen den Zeitpunkt des geprüften Rechtserwerbs.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "868",
+          "xmlDocumentId": "BJNR001950896BJNE089702377",
+          "sha256": "b9f35a4fa8f2e6d073a93f66d93b4a04b4f6c674cb1681b29f44c3137a141543",
+          "pinpoint": "§ 868 BGB, mittelbarer Besitz",
+          "usedBy": [
+            "hgb.475g.1.1.first-issue-equivalent-to-delivery",
+            "hgb.475g.1.2.later-transfer-equivalent-to-delivery"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "so ist auch der andere Besitzer"
+            }
+          ]
+        },
+        {
+          "paragraph": "929",
+          "xmlDocumentId": "BJNR001950896BJNE095902377",
+          "sha256": "c4abe19dafadf379e35d0b787d90604c887cfe119f15e2b8155fe86d3088d71d",
+          "pinpoint": "§ 929 Satz 1 BGB, Einigung und Übergabe",
+          "usedBy": [
+            "hgb.475g.1.1.first-issue-equivalent-to-delivery",
+            "hgb.475g.1.2.later-transfer-equivalent-to-delivery"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "die Sache dem Erwerber übergibt"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

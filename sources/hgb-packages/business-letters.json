@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "id": "business-letters",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.BusinessLettersCases",
+  "limits": [
+    "Das Paket prüft adressierte externe Geschäftstexte von Einzelkaufleuten und die entsprechende Anwendung auf juristische Personen im Sinne des § 33 HGB.",
+    "Die richtigen Registerdaten, die Anerkennung der konkreten Rechtsformbezeichnung und die verfahrensrechtlich verpflichtete Person sind festzustellende Beweistatsachen.",
+    "Besondere Geschäftsbriefpflichten anderer Rechtsformen und zusätzliche Pflichtangaben etwa auf Rechnungen richten sich nach den einschlägigen Spezialvorschriften."
+  ],
+  "sections": [
+    {
+      "paragraph": "37a",
+      "xmlDocumentId": "BJNR002190897BJNE097201377",
+      "sha256": "0a0f508715f3d855699dbf4996435555bb1901d44ab335938923f30d86705b3a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.37a.1.1.mandatory-details-on-addressed-business-letters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf allen Geschäftsbriefen des Kaufmanns gleichviel welcher Form",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.BusinessLetters.Sender.eligibleAt",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.addressedText",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.detailsRequired",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.detailsCorrect",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.compliant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.BusinessLetters.Examples.all_addressed_external_text_formats_require_the_same_five_details"
+          ],
+          "caseIds": [
+            "hgb-business-letters-email",
+            "hgb-business-letters-paper",
+            "hgb-business-letters-fax",
+            "hgb-business-letters-electronic-message",
+            "hgb-business-letters-oral",
+            "hgb-business-letters-internal",
+            "hgb-business-letters-untargeted",
+            "hgb-business-letters-sender-not-a-merchant",
+            "hgb-business-letters-legal-entity",
+            "hgb-business-letters-firm-missing",
+            "hgb-business-letters-designation-wrong",
+            "hgb-business-letters-designation-valid-alternative",
+            "hgb-business-letters-place-missing",
+            "hgb-business-letters-court-wrong",
+            "hgb-business-letters-number-wrong",
+            "hgb-business-letters-other-sender-record"
+          ],
+          "premises": [
+            "Der nachweislich versandte Text dient der externen Geschäftskommunikation und ist an bestimmte Empfänger gerichtet.",
+            "Firma, einschlägige Rechtsformbezeichnung, Ort der Handelsniederlassung, Registergericht und Registernummer gehören zum Absender des Briefs und werden einzeln abgeglichen."
+          ]
+        },
+        {
+          "id": "hgb.37a.2.1.exempt-routine-forms-in-existing-relationship",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mitteilungen oder Berichten, die im Rahmen einer bestehenden Geschäftsverbindung ergehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.BusinessLetters.Letter.routineFormConditions",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.formExemption"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.BusinessLetters.Examples.templated_reports_need_a_preexisting_relationship_and_only_specific_entries"
+          ],
+          "caseIds": [
+            "hgb-business-letters-routine-form",
+            "hgb-business-letters-new-relationship",
+            "hgb-business-letters-no-customary-form",
+            "hgb-business-letters-beyond-individual-fields",
+            "hgb-business-letters-relationship-unknown"
+          ],
+          "premises": [
+            "Eine Mitteilung oder ein Bericht dient einer bestehenden Geschäftsverbindung und verwendet einen hierfür üblichen Vordruck, der nur um die erforderlichen Einzelfallangaben ergänzt wird."
+          ]
+        },
+        {
+          "id": "hgb.37a.3.1.order-forms-are-business-letters",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bestellscheine gelten als Geschäftsbriefe im Sinne des Absatzes 1",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.BusinessLetters.Letter.orderForm",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.businessLetter"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.BusinessLetters.Examples.order_forms_are_business_letters_even_when_routine_conditions_are_met"
+          ],
+          "caseIds": [
+            "hgb-business-letters-routine-order-form",
+            "hgb-business-letters-complete-order-form",
+            "hgb-business-letters-routine-form"
+          ],
+          "premises": [
+            "Ein an einen bestimmten Empfänger gerichteter Bestellschein wird als Geschäftsbrief behandelt."
+          ]
+        },
+        {
+          "id": "hgb.37a.3.2.order-forms-never-get-the-form-exception",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Absatz 2 ist auf sie nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.BusinessLetters.Letter.orderFormOverridesExemption",
+            "GermanLegalLean.HGB.BusinessLetters.Letter.detailsRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.BusinessLetters.Examples.order_forms_are_business_letters_even_when_routine_conditions_are_met"
+          ],
+          "caseIds": [
+            "hgb-business-letters-routine-order-form",
+            "hgb-business-letters-complete-order-form",
+            "hgb-business-letters-routine-form"
+          ],
+          "premises": [
+            "Ein Bestellschein bleibt auch in bestehender Geschäftsbeziehung und bei Verwendung eines Vordrucks angabepflichtig."
+          ]
+        },
+        {
+          "id": "hgb.37a.4.1.register-court-enforces-letter-duty",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "von dem Registergericht durch Festsetzung von Zwangsgeld anzuhalten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.BusinessLetters.Letter.violatesDuty",
+            "GermanLegalLean.HGB.BusinessLetters.Enforcement.mayImpose"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.BusinessLetters.Examples.coercion_requires_an_outstanding_violation_due_process_and_a_lawful_amount"
+          ],
+          "caseIds": [
+            "hgb-business-letters-firm-missing",
+            "hgb-business-letters-email",
+            "hgb-business-letters-routine-form",
+            "hgb-business-letters-amount-too-high",
+            "hgb-business-letters-corrected",
+            "hgb-business-letters-pending-objection",
+            "hgb-business-letters-no-threat",
+            "hgb-business-letters-wrong-coercive-court",
+            "hgb-business-letters-coercion-premature"
+          ],
+          "premises": [
+            "Eine konkrete Pflichtverletzung besteht fort. Das Registergericht ordnet das Verfahren der verpflichteten Person und dem Geschäftsbrief zu und prüft Androhung, Fristablauf und Einspruch."
+          ]
+        },
+        {
+          "id": "hgb.37a.4.2.apply-individual-coercive-payment-cap",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 14 Satz 2 gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.BusinessLetters.Enforcement.mayImpose",
+            "GermanLegalLean.HGB.CommercialRegisterCoercion.amountAllowed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.BusinessLetters.Examples.coercion_requires_an_outstanding_violation_due_process_and_a_lawful_amount"
+          ],
+          "caseIds": [
+            "hgb-business-letters-firm-missing",
+            "hgb-business-letters-amount-too-high",
+            "hgb-business-letters-amount-zero"
+          ],
+          "premises": [
+            "Das einzelne Zwangsgeld darf den gesetzlichen Höchstbetrag von 5.000 Euro nicht überschreiten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die auf den Versand des Geschäftsbriefs anwendbaren Anforderungen und der Rechtsstand der Zwangsvollstreckungsmaßnahme sind festgestellt.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "14",
+          "xmlDocumentId": "BJNR002190897BJNE002102377",
+          "sha256": "cc6d1d8de6cce61a828eea9662ec866e3064140fa6184e8049a1692e10555d6c",
+          "pinpoint": "§ 14 Satz 2 HGB, Höchstbetrag des einzelnen Zwangsgelds",
+          "usedBy": [
+            "hgb.37a.4.2.apply-individual-coercive-payment-cap",
+            "hgb.37a.4.1.register-court-enforces-letter-duty"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "Das einzelne Zwangsgeld darf den Betrag von fünftausend Euro nicht übersteigen"
+            }
+          ]
+        },
+        {
+          "paragraph": "19",
+          "xmlDocumentId": "BJNR002190897BJNE002701307",
+          "sha256": "9b15f006b5d577edd05a7a8153e323fa9c1abe4fe0763fe21e0a30700fd69ef1",
+          "pinpoint": "§ 19 Abs. 1 Nr. 1 HGB, Rechtsformbezeichnung des Einzelkaufmanns",
+          "usedBy": [
+            "hgb.37a.1.1.mandatory-details-on-addressed-business-letters"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": 1,
+              "excerpt": "eine allgemein verständliche Abkürzung dieser Bezeichnung"
+            }
+          ]
+        },
+        {
+          "paragraph": "33",
+          "xmlDocumentId": "BJNR002190897BJNE004002377",
+          "sha256": "860d44b9eb6c2c15dc0189c1b5b7f2c9069ab96aa5dc6f788a0c1141426cf6ca",
+          "pinpoint": "§ 33 Abs. 4 HGB, entsprechende Anwendung auf juristische Personen",
+          "usedBy": [
+            "hgb.37a.1.1.mandatory-details-on-addressed-business-letters"
+          ],
+          "passages": [
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "gilt die Bestimmung des § 37a entsprechend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Für die Androhung und Festsetzung gegen die konkret verpflichtete Person gilt die maßgebliche Fassung der Vorschriften des FamFG.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "388",
+          "xmlDocumentId": "BJNR258700008BJNE039404125",
+          "sha256": "b3e930f6540f2820d0f80acfb070c8231e602fdbf7bdd40bbb46d5b71b4a08aa",
+          "pinpoint": "§ 388 Abs. 1 FamFG, Zwangsgeldandrohung mit Frist und Einspruch",
+          "usedBy": [
+            "hgb.37a.4.1.register-court-enforces-letter-duty"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "unter Androhung eines Zwangsgelds aufzugeben"
+            }
+          ]
+        },
+        {
+          "paragraph": "389",
+          "xmlDocumentId": "BJNR258700008BJNE039500000",
+          "sha256": "6b6b96e297ab715ad90573a894d6d0c338c0b9db05f0c0f53225a0fd5c076a20",
+          "pinpoint": "§ 389 Abs. 1 FamFG, Festsetzung nach Androhung ohne Einspruch",
+          "usedBy": [
+            "hgb.37a.4.1.register-court-enforces-letter-duty"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "ist das angedrohte Zwangsgeld durch Beschluss festzusetzen"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

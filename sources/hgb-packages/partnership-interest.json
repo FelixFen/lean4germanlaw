@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-interest",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.PartnershipInterestCases",
+  "limits": [
+    "Die Falllogik erfasst die gesetzlichen Zinsansprüche ohne eigenständige Prüfung von Verzugszinsen, Prozesszinsen oder abweichenden Vereinbarungen.",
+    "Für die Betragsermittlung wird ein exakter Jahresbruch für eine Periode mit gleichbleibendem offenem Hauptbetrag zugrunde gelegt. Teilzahlungen und wechselnde Kapitalstände sind periodengerecht aufzuteilen.",
+    "Fälligkeit, tatsächliche Verwendung und Zurechnung des vorenthaltenen Gesellschaftsgeldes sowie die nicht bereits ausgeglichene Schadenshöhe sind fallbezogene Belege."
+  ],
+  "sections": [
+    {
+      "paragraph": "119",
+      "xmlDocumentId": "BJNR002190897BJNE014801360",
+      "sha256": "8ec09059e950fe29432dc70afb0d87275f166f0935dd097bdcdb009d586a3d9b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.119.1.1.reimbursement-at-commercial-statutory-rate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "richtet sich deren Höhe nach § 352 Absatz 2",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipInterest.Reimbursement.commercialRateApplies",
+            "GermanLegalLean.HGB.PartnershipInterest.Reimbursement.interestStart",
+            "GermanLegalLean.HGB.PartnershipInterest.AccrualSlice.amountCents",
+            "GermanLegalLean.HGB.PartnershipInterest.statutoryBasisPoints"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipInterest.Examples.reimbursement_bears_five_percent_from_incurrence_when_eligible"
+          ],
+          "caseIds": [
+            "hgb-partnership-interest-reimbursable-expense",
+            "hgb-partnership-interest-reimbursable-loss",
+            "hgb-partnership-interest-private-expense",
+            "hgb-partnership-interest-not-reimbursable",
+            "hgb-partnership-interest-reimbursement-open",
+            "hgb-partnership-interest-different-company",
+            "hgb-partnership-interest-statutory-scope-open",
+            "hgb-partnership-interest-on-time-contribution",
+            "hgb-partnership-interest-unpaid-contribution",
+            "hgb-partnership-interest-no-contribution-agreement",
+            "hgb-partnership-interest-payment-open",
+            "hgb-partnership-interest-not-yet-due",
+            "hgb-partnership-interest-late-cash-delivery",
+            "hgb-partnership-interest-private-receipts",
+            "hgb-partnership-interest-receipts-on-time",
+            "hgb-partnership-interest-unauthorized-self-withdrawal",
+            "hgb-partnership-interest-permitted-withdrawal",
+            "hgb-partnership-interest-withdrawal-for-company",
+            "hgb-partnership-interest-no-extra-damage",
+            "hgb-partnership-interest-extra-damage-open",
+            "hgb-partnership-interest-non-liquid-asset"
+          ],
+          "premises": [
+            "Ersatzfähige Aufwendungen und Verluste nach § 716 Abs. 4 Satz 2 BGB werden durch die Gesellschaft mit dem gesetzlichen Jahreszins von fünf Prozent verzinst."
+          ]
+        },
+        {
+          "id": "hgb.119.2.1.withheld-due-contribution",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "seinen vereinbarten Beitrag nicht zur rechten Zeit einzahlt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipInterest.WithholdingCause.qualifies",
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.owesInterest",
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.interestStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipInterest.Examples.late_contribution_bears_interest_from_due_date_even_after_payment"
+          ],
+          "caseIds": [
+            "hgb-partnership-interest-reimbursable-expense",
+            "hgb-partnership-interest-reimbursable-loss",
+            "hgb-partnership-interest-private-expense",
+            "hgb-partnership-interest-not-reimbursable",
+            "hgb-partnership-interest-reimbursement-open",
+            "hgb-partnership-interest-different-company",
+            "hgb-partnership-interest-statutory-scope-open",
+            "hgb-partnership-interest-on-time-contribution",
+            "hgb-partnership-interest-unpaid-contribution",
+            "hgb-partnership-interest-no-contribution-agreement",
+            "hgb-partnership-interest-payment-open",
+            "hgb-partnership-interest-not-yet-due",
+            "hgb-partnership-interest-late-cash-delivery",
+            "hgb-partnership-interest-private-receipts",
+            "hgb-partnership-interest-receipts-on-time",
+            "hgb-partnership-interest-unauthorized-self-withdrawal",
+            "hgb-partnership-interest-permitted-withdrawal",
+            "hgb-partnership-interest-withdrawal-for-company",
+            "hgb-partnership-interest-no-extra-damage",
+            "hgb-partnership-interest-extra-damage-open",
+            "hgb-partnership-interest-non-liquid-asset"
+          ],
+          "premises": [
+            "Bei verspätetem vereinbarten Geldbeitrag fallen Zinsen ab dem Tag der geschuldeten Einzahlung an."
+          ]
+        },
+        {
+          "id": "hgb.119.2.1.withheld-company-receipts",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eingenommenes Geld der Gesellschaft nicht zur rechten Zeit an die Gesellschaftskasse abliefert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipInterest.WithholdingCause.qualifies",
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.owesInterest",
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.interestStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipInterest.Examples.only_company_receipts_and_unpermitted_self_withdrawals_qualify"
+          ],
+          "caseIds": [
+            "hgb-partnership-interest-reimbursable-expense",
+            "hgb-partnership-interest-reimbursable-loss",
+            "hgb-partnership-interest-private-expense",
+            "hgb-partnership-interest-not-reimbursable",
+            "hgb-partnership-interest-reimbursement-open",
+            "hgb-partnership-interest-different-company",
+            "hgb-partnership-interest-statutory-scope-open",
+            "hgb-partnership-interest-on-time-contribution",
+            "hgb-partnership-interest-unpaid-contribution",
+            "hgb-partnership-interest-no-contribution-agreement",
+            "hgb-partnership-interest-payment-open",
+            "hgb-partnership-interest-not-yet-due",
+            "hgb-partnership-interest-late-cash-delivery",
+            "hgb-partnership-interest-private-receipts",
+            "hgb-partnership-interest-receipts-on-time",
+            "hgb-partnership-interest-unauthorized-self-withdrawal",
+            "hgb-partnership-interest-permitted-withdrawal",
+            "hgb-partnership-interest-withdrawal-for-company",
+            "hgb-partnership-interest-no-extra-damage",
+            "hgb-partnership-interest-extra-damage-open",
+            "hgb-partnership-interest-non-liquid-asset"
+          ],
+          "premises": [
+            "Bei verspäteter Ablieferung von eingenommenem Gesellschaftsgeld wird ab dem Tag der geschuldeten Ablieferung verzinst."
+          ]
+        },
+        {
+          "id": "hgb.119.2.1.unauthorized-withdrawal-for-own-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unbefugt Geld aus der Gesellschaftskasse für sich entnimmt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipInterest.WithholdingCause.qualifies",
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.owesInterest",
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.interestStart"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipInterest.Examples.only_company_receipts_and_unpermitted_self_withdrawals_qualify"
+          ],
+          "caseIds": [
+            "hgb-partnership-interest-reimbursable-expense",
+            "hgb-partnership-interest-reimbursable-loss",
+            "hgb-partnership-interest-private-expense",
+            "hgb-partnership-interest-not-reimbursable",
+            "hgb-partnership-interest-reimbursement-open",
+            "hgb-partnership-interest-different-company",
+            "hgb-partnership-interest-statutory-scope-open",
+            "hgb-partnership-interest-on-time-contribution",
+            "hgb-partnership-interest-unpaid-contribution",
+            "hgb-partnership-interest-no-contribution-agreement",
+            "hgb-partnership-interest-payment-open",
+            "hgb-partnership-interest-not-yet-due",
+            "hgb-partnership-interest-late-cash-delivery",
+            "hgb-partnership-interest-private-receipts",
+            "hgb-partnership-interest-receipts-on-time",
+            "hgb-partnership-interest-unauthorized-self-withdrawal",
+            "hgb-partnership-interest-permitted-withdrawal",
+            "hgb-partnership-interest-withdrawal-for-company",
+            "hgb-partnership-interest-no-extra-damage",
+            "hgb-partnership-interest-extra-damage-open",
+            "hgb-partnership-interest-non-liquid-asset"
+          ],
+          "premises": [
+            "Die unbefugte Entnahme für eigene Zwecke begründet den Zinsanspruch ab dem Tag der Herausnahme."
+          ]
+        },
+        {
+          "id": "hgb.119.2.2.additional-loss-remains-recoverable",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Geltendmachung eines weiteren Schadens ist nicht ausgeschlossen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.PartnershipInterest.Withholding.furtherDamages"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.PartnershipInterest.Examples.additional_damages_require_distinct_proven_loss"
+          ],
+          "caseIds": [
+            "hgb-partnership-interest-reimbursable-expense",
+            "hgb-partnership-interest-reimbursable-loss",
+            "hgb-partnership-interest-private-expense",
+            "hgb-partnership-interest-not-reimbursable",
+            "hgb-partnership-interest-reimbursement-open",
+            "hgb-partnership-interest-different-company",
+            "hgb-partnership-interest-statutory-scope-open",
+            "hgb-partnership-interest-on-time-contribution",
+            "hgb-partnership-interest-unpaid-contribution",
+            "hgb-partnership-interest-no-contribution-agreement",
+            "hgb-partnership-interest-payment-open",
+            "hgb-partnership-interest-not-yet-due",
+            "hgb-partnership-interest-late-cash-delivery",
+            "hgb-partnership-interest-private-receipts",
+            "hgb-partnership-interest-receipts-on-time",
+            "hgb-partnership-interest-unauthorized-self-withdrawal",
+            "hgb-partnership-interest-permitted-withdrawal",
+            "hgb-partnership-interest-withdrawal-for-company",
+            "hgb-partnership-interest-no-extra-damage",
+            "hgb-partnership-interest-extra-damage-open",
+            "hgb-partnership-interest-non-liquid-asset"
+          ],
+          "premises": [
+            "Ein weiterer tatsächlich eingetretener und dem Vorenthalten zurechenbarer Schaden kann bei Vorliegen der weiteren Anspruchsvoraussetzungen zusätzlich geltend gemacht werden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die Anschlussnorm bestimmt den gesetzlichen Zinssatz für die hier erfassten gesetzlichen Zinsen.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "352",
+          "xmlDocumentId": "BJNR002190897BJNE023901305",
+          "sha256": "0974f2cbb6cd48799cd867b1fe3c7fdfcc5b259af790e7000e2714d0b8c4f73c",
+          "pinpoint": "§ 352 Abs. 2 HGB, gesetzlicher Jahreszins",
+          "usedBy": [
+            "hgb.119.1.1.reimbursement-at-commercial-statutory-rate",
+            "hgb.119.2.1.withheld-due-contribution",
+            "hgb.119.2.1.withheld-company-receipts",
+            "hgb.119.2.1.unauthorized-withdrawal-for-own-account"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "Zinsen zu fünf vom Hundert für das Jahr"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Die Anschlussnormen betreffen die Ersatzfähigkeit, gesetzliche Verzinsung und den weiteren Schadensersatz.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "716",
+          "xmlDocumentId": "BJNR001950896BJNE074403360",
+          "sha256": "99ed595ef3babe4817e62d8bca644e753e3ed2b9ba2ab3bde65f010c7e9c8b9e",
+          "pinpoint": "§ 716 Abs. 1 BGB, Ersatz von Aufwendungen und Verlusten",
+          "usedBy": [
+            "hgb.119.1.1.reimbursement-at-commercial-statutory-rate"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "oder erleidet er unmittelbar infolge der Geschäftsbesorgung Verluste"
+            },
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "für die Verzinsung des Anspruchs des Gesellschafters auf ersatzfähige Aufwendungen oder Verluste"
+            }
+          ]
+        },
+        {
+          "paragraph": "256",
+          "xmlDocumentId": "BJNR001950896BJNE024902377",
+          "sha256": "05291de355fe89cbca86aaee0fcbf3fc0e12d54d047dcc8f440f7006fd497b53",
+          "pinpoint": "§ 256 BGB, Verzinsung von Aufwendungen",
+          "usedBy": [
+            "hgb.119.1.1.reimbursement-at-commercial-statutory-rate"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "von der Zeit der Aufwendung an zu verzinsen"
+            }
+          ]
+        },
+        {
+          "paragraph": "280",
+          "xmlDocumentId": "BJNR001950896BJNE027302377",
+          "sha256": "749697dc33dedd48ab490628fbb715663449b07c32509cc7ce47588305ac76c3",
+          "pinpoint": "§ 280 Abs. 1 BGB, Ersatz des verursachten Schadens",
+          "usedBy": [
+            "hgb.119.2.2.additional-loss-remains-recoverable"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Ersatz des hierdurch entstehenden Schadens verlangen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "title": "BT-Drs. 19/27635, Entwurf des Gesetzes zur Modernisierung des Personengesellschaftsrechts",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "issuedAt": "2021-03-17",
+      "retrievedAt": "2026-12-10T14:11:37.003192+00:00",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "238",
+          "context": "Begründung zur Verzinsung der Aufwendungen und Verluste nach § 352 Abs. 2 HGB sowie zur Fortführung der Regel über vorenthaltene Gesellschaftsgelder.",
+          "usedBy": [
+            "hgb.119.1.1.reimbursement-at-commercial-statutory-rate",
+            "hgb.119.2.1.withheld-due-contribution",
+            "hgb.119.2.1.withheld-company-receipts",
+            "hgb.119.2.1.unauthorized-withdrawal-for-own-account",
+            "hgb.119.2.2.additional-loss-remains-recoverable"
+          ]
+        }
+      ]
+    }
+  ]
+}

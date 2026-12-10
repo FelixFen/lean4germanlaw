@@ -1,0 +1,496 @@
+{
+  "schemaVersion": 1,
+  "id": "commercial-retention-satisfaction",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.CommercialRetentionSatisfactionCases",
+  "limits": [
+    "Das Paket prüft Befriedigungsrecht, Vorrang, Wartefrist, besonderen Titel, daraus folgende Rechtmäßigkeit und einen der in § 371 Abs. 4 genannten örtlichen Gerichtsstände. Es entscheidet weder über andere Verfahrensvoraussetzungen noch über weitere Pflichten des Pfandverkaufs.",
+    "Identität, Vollstreckbarkeit und Reichweite des Titels, maßgebliches Eigentum samt der möglichen Wirkung des § 372 HGB, Voraussetzungen der Androhung und rechtlich einschlägiger Gerichtsstand sind Eingaben."
+  ],
+  "sections": [
+    {
+      "paragraph": "371",
+      "xmlDocumentId": "BJNR002190897BJNE025800300",
+      "sha256": "4d1efa90143746abb8a391592adf22683e955ceced50293f60e5fafff1a1ec73",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.371.1.1.satisfaction-from-retained-item",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Gläubiger ist kraft des Zurückbehaltungsrechts befugt, sich aus dem zurückbehaltenen Gegenstande für seine Forderung zu befriedigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.canSeekSatisfaction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.satisfaction_and_priority_depend_on_an_exercisable_right_and_binding_defences"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-retained-goods-sale",
+            "hgb-commercial-retention-satisfaction-retention-absent",
+            "hgb-commercial-retention-satisfaction-retention-open",
+            "hgb-commercial-retention-satisfaction-security-provided"
+          ],
+          "premises": [
+            "Die Befriedigung setzt ein ausübbares kaufmännisches Zurückbehaltungsrecht am konkreten Gegenstand für die bezeichnete Forderung voraus."
+          ]
+        },
+        {
+          "id": "hgb.371.1.2.priority-over-bound-third-party-right",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Steht einem Dritten ein Recht an dem Gegenstande zu, gegen welches das Zurückbehaltungsrecht nach § 369 Abs. 2 geltend gemacht werden kann, so hat der Gläubiger in Ansehung der Befriedigung aus dem Gegenstande den Vorrang.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.hasPriority"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.satisfaction_and_priority_depend_on_an_exercisable_right_and_binding_defences"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-third-right-bound",
+            "hgb-commercial-retention-satisfaction-third-right-unbound",
+            "hgb-commercial-retention-satisfaction-no-third-right",
+            "hgb-commercial-retention-satisfaction-third-right-open"
+          ],
+          "premises": [
+            "Der Vorrang gilt nur bei festgestelltem Recht des Dritten und Geltendmachbarkeit nach § 369 Abs. 2 HGB."
+          ]
+        },
+        {
+          "id": "hgb.371.2.1.pledge-law-governs-satisfaction",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Befriedigung erfolgt nach den für das Pfandrecht geltenden Vorschriften des Bürgerlichen Gesetzbuchs.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.pledgeLawApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.applicable_pledge_rules_and_waiting_period_depend_on_satisfaction_procedure"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-retained-goods-sale",
+            "hgb-commercial-retention-satisfaction-enforcement-route",
+            "hgb-commercial-retention-satisfaction-unrecognised-route",
+            "hgb-commercial-retention-satisfaction-sale-route-open"
+          ],
+          "premises": [
+            "Pfandverkauf und Zwangsvollstreckung werden als eigenständige Wege der Befriedigung behandelt."
+          ]
+        },
+        {
+          "id": "hgb.371.2.2.one-week-wait-for-pledge-sale",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "An die Stelle der in § 1234 des Bürgerlichen Gesetzbuchs bestimmten Frist von einem Monate tritt eine solche von einer Woche.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.weekApplies",
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.weekElapsed",
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.weekElapsedFrom"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.applicable_pledge_rules_and_waiting_period_depend_on_satisfaction_procedure"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-retained-goods-sale",
+            "hgb-commercial-retention-satisfaction-enforcement-route",
+            "hgb-commercial-retention-satisfaction-sale-route-open",
+            "hgb-commercial-retention-satisfaction-sale-on-last-day",
+            "hgb-commercial-retention-satisfaction-warning-date-open",
+            "hgb-commercial-retention-satisfaction-warning-impracticable"
+          ],
+          "premises": [
+            "Für den gewöhnlichen Lauf der Wartewoche ist der Zeitpunkt der wirksamen Androhung und bei ihrer Untunlichkeit der Eintritt der Verkaufsberechtigung maßgeblich."
+          ]
+        },
+        {
+          "id": "hgb.371.3.1.enforceable-title-before-out-of-court-satisfaction",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sofern die Befriedigung nicht im Wege der Zwangsvollstreckung stattfindet, ist sie erst zulässig, nachdem der Gläubiger einen vollstreckbaren Titel für sein Recht auf Befriedigung gegen den Eigentümer oder, wenn der Gegenstand ihm selbst gehört, gegen den Schuldner erlangt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.titleRequired",
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.hasTimelyTitle",
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.titleConditionMet"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.out_of_court_sale_requires_a_prior_title_covering_the_correct_party_and_claim"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-retained-goods-sale",
+            "hgb-commercial-retention-satisfaction-enforcement-route",
+            "hgb-commercial-retention-satisfaction-title-missing",
+            "hgb-commercial-retention-satisfaction-title-open",
+            "hgb-commercial-retention-satisfaction-different-claim-title",
+            "hgb-commercial-retention-satisfaction-title-later-than-sale",
+            "hgb-commercial-retention-satisfaction-wrong-owner-title",
+            "hgb-commercial-retention-satisfaction-title-against-new-owner",
+            "hgb-commercial-retention-satisfaction-creditor-owned-goods",
+            "hgb-commercial-retention-satisfaction-ownership-open"
+          ],
+          "premises": [
+            "Der Titel muss den Gläubiger, den für die Befriedigung maßgeblichen Gegner, den Gegenstand und die Forderung erfassen und vor der außergerichtlichen Befriedigung vollstreckbar erlangt worden sein.",
+            "Der Ausschluss dieses besonderen Titelerfordernisses im Vollstreckungsweg lässt die vollstreckungsrechtlichen Titelvoraussetzungen unberührt."
+          ]
+        },
+        {
+          "id": "hgb.371.3.1.debtor-substitutes-for-creditor-as-owner",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in dem letzteren Falle finden die den Eigentümer betreffenden Vorschriften des Bürgerlichen Gesetzbuchs über die Befriedigung auf den Schuldner entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.usesDebtorAsOwner",
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.titleTarget"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.out_of_court_sale_requires_a_prior_title_covering_the_correct_party_and_claim"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-retained-goods-sale",
+            "hgb-commercial-retention-satisfaction-creditor-owned-goods",
+            "hgb-commercial-retention-satisfaction-ownership-open"
+          ],
+          "premises": [
+            "Bei Eigentum des Gläubigers tritt der Schuldner hinsichtlich der für die Befriedigung geltenden pfandrechtlichen Regeln an die Stelle des Eigentümers."
+          ]
+        },
+        {
+          "id": "hgb.371.3.2.sale-unlawful-without-title",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In Ermangelung des vollstreckbaren Titels ist der Verkauf des Gegenstandes nicht rechtmäßig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.saleUnlawfulWithoutTitle"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.missing_or_late_title_makes_the_out_of_court_sale_unlawful"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-retained-goods-sale",
+            "hgb-commercial-retention-satisfaction-enforcement-route",
+            "hgb-commercial-retention-satisfaction-title-missing",
+            "hgb-commercial-retention-satisfaction-title-open",
+            "hgb-commercial-retention-satisfaction-title-later-than-sale",
+            "hgb-commercial-retention-satisfaction-sale-not-yet"
+          ],
+          "premises": [
+            "Das Fehlen eines rechtzeitig erlangten vollstreckbaren Titels schließt die Rechtmäßigkeit des konkret durchgeführten außergerichtlichen Verkaufs aus."
+          ]
+        },
+        {
+          "id": "hgb.371.4.1.creditors-general-or-branch-venue",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Klage auf Gestattung der Befriedigung kann bei dem Gericht, in dessen Bezirke der Gläubiger seinen allgemeinen Gerichtsstand oder den Gerichtsstand der Niederlassung hat, erhoben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Review.permittedVenue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.CommercialRetentionSatisfaction.Examples.the_action_for_permission_allows_either_creditor_venue"
+          ],
+          "caseIds": [
+            "hgb-commercial-retention-satisfaction-general-venue",
+            "hgb-commercial-retention-satisfaction-branch-venue",
+            "hgb-commercial-retention-satisfaction-wrong-venue",
+            "hgb-commercial-retention-satisfaction-unknown-venue",
+            "hgb-commercial-retention-satisfaction-wrong-action"
+          ],
+          "premises": [
+            "Geprüft wird der örtliche Gerichtsstand für die Klage auf Gestattung der Befriedigung. Allgemeiner Gerichtsstand und Niederlassungsgerichtsstand des Gläubigers sind Alternativen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die gepinnte HGB-Fassung gilt im geprüften Zeitraum.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "369",
+          "xmlDocumentId": "BJNR002190897BJNE025600300",
+          "sha256": "086fddd846941110e8373a54f4ecc51314fa72a489e5d899cbf4e1f5883e5980",
+          "pinpoint": "§ 369 Abs. 1, 2 und 4 HGB",
+          "usedBy": [
+            "hgb.371.1.1.satisfaction-from-retained-item",
+            "hgb.371.1.2.priority-over-bound-third-party-right"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "sofern er sie noch im Besitze hat"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "als dem Dritten die Einwendungen gegen den Anspruch des Schuldners auf Herausgabe des Gegenstandes entgegengesetzt werden können"
+            },
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "Der Schuldner kann die Ausübung des Zurückbehaltungsrechts durch Sicherheitsleistung abwenden."
+            }
+          ]
+        },
+        {
+          "paragraph": "372",
+          "xmlDocumentId": "BJNR002190897BJNE025900300",
+          "sha256": "891e5b3a9cb57882dc18a20dfc0b20b2c3e3fbfd979e83117a67309943b66a1a",
+          "pinpoint": "§ 372 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.371.3.1.enforceable-title-before-out-of-court-satisfaction"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "In Ansehung der Befriedigung aus dem zurückbehaltenen Gegenstande gilt zugunsten des Gläubigers der Schuldner"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Die gepinnte BGB-Fassung wird nur bei erwiesener Anwendbarkeit auf den bezeichneten Sachverhalt herangezogen.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "1228",
+          "xmlDocumentId": "BJNR001950896BJNE126702377",
+          "sha256": "62791b22c62da200c2841599ec836b03cfcd7e0f2bf4df6df15a4aff72fb4d98",
+          "pinpoint": "§ 1228 Abs. 1 und 2 BGB",
+          "usedBy": [
+            "hgb.371.2.1.pledge-law-governs-satisfaction",
+            "hgb.371.2.2.one-week-wait-for-pledge-sale"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Die Befriedigung des Pfandgläubigers aus dem Pfande erfolgt durch Verkauf."
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "Der Pfandgläubiger ist zum Verkauf berechtigt, sobald die Forderung ganz oder zum Teil fällig ist."
+            }
+          ]
+        },
+        {
+          "paragraph": "1233",
+          "xmlDocumentId": "BJNR001950896BJNE127202377",
+          "sha256": "2c00e2229c6f6791be6cb25ab286e8b7c38c5c99eadec247c63c5f4d97375108",
+          "pinpoint": "§ 1233 Abs. 1 und 2 BGB",
+          "usedBy": [
+            "hgb.371.2.1.pledge-law-governs-satisfaction",
+            "hgb.371.3.1.enforceable-title-before-out-of-court-satisfaction"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Der Verkauf des Pfandes ist nach den Vorschriften der §§ 1234 bis 1240 zu bewirken."
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "so kann er den Verkauf auch nach den für den Verkauf einer gepfändeten Sache geltenden Vorschriften bewirken lassen."
+            }
+          ]
+        },
+        {
+          "paragraph": "1234",
+          "xmlDocumentId": "BJNR001950896BJNE127302377",
+          "sha256": "9612b1086e593b5e5e8fa862714429bc5abe76c6715ca9ea399628b213047192",
+          "pinpoint": "§ 1234 Abs. 1 und 2 BGB",
+          "usedBy": [
+            "hgb.371.2.2.one-week-wait-for-pledge-sale",
+            "hgb.371.3.1.debtor-substitutes-for-creditor-as-owner"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Die Androhung kann erst nach dem Eintritt der Verkaufsberechtigung erfolgen; sie darf unterbleiben, wenn sie untunlich ist."
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "Ist die Androhung untunlich, so wird der Monat von dem Eintritt der Verkaufsberechtigung an berechnet."
+            }
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "§ 187 Abs. 1 BGB",
+          "usedBy": [
+            "hgb.371.2.2.one-week-wait-for-pledge-sale"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "so wird bei der Berechnung der Frist der Tag nicht mitgerechnet, in welchen das Ereignis oder der Zeitpunkt fällt."
+            }
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "§ 188 Abs. 2 BGB",
+          "usedBy": [
+            "hgb.371.2.2.one-week-wait-for-pledge-sale"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "im Falle des § 187 Abs. 1 mit dem Ablauf desjenigen Tages der letzten Woche oder des letzten Monats"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unverändertes öffentliches GiI-Direktarchiv der nichtamtlichen Konsolidierung.",
+      "xmlMember": "BJNR005330950.xml",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte ZPO-Fassung gilt für das konkret geprüfte Verfahren; weitere prozessuale Voraussetzungen werden gesondert beurteilt.",
+      "promulgationEvidence": "Gesetze im Internet nennt die Bekanntmachung vom 5. Dezember 2005, BGBl. I S. 3202. Einzelverkündung und Inkrafttreten der verknüpften Verfahrensaussagen wurden für dieses Paket nicht einzeln erschlossen.",
+      "sections": [
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR005330950BJNE147600301",
+          "sha256": "c900fb6cb03ef3bbe9d269b340f6352195b1c9fb24686b3f40265137f25c8846",
+          "pinpoint": "§ 13 ZPO",
+          "usedBy": [
+            "hgb.371.4.1.creditors-general-or-branch-venue"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "Der allgemeine Gerichtsstand einer Person wird durch den Wohnsitz bestimmt."
+            }
+          ]
+        },
+        {
+          "paragraph": "17",
+          "xmlDocumentId": "BJNR005330950BJNE147900301",
+          "sha256": "7b293d26cb80f279ca4923f89b719a034afc307a244b3355efc6bc22e5ae7959",
+          "pinpoint": "§ 17 Abs. 1 ZPO",
+          "usedBy": [
+            "hgb.371.4.1.creditors-general-or-branch-venue"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "die als solche verklagt werden können, wird durch ihren Sitz bestimmt."
+            }
+          ]
+        },
+        {
+          "paragraph": "21",
+          "xmlDocumentId": "BJNR005330950BJNE148300301",
+          "sha256": "ef9c9de1d0f87e8e5e8f6b534cf7b3df0a8e7a04a7622f008d47c045bfa60514",
+          "pinpoint": "§ 21 Abs. 1 ZPO",
+          "usedBy": [
+            "hgb.371.4.1.creditors-general-or-branch-venue"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "bei dem Gericht des Ortes erhoben werden, wo die Niederlassung sich befindet."
+            }
+          ]
+        },
+        {
+          "paragraph": "704",
+          "xmlDocumentId": "BJNR005330950BJNE089604160",
+          "sha256": "e012b1ea3956cabaa73e8162680a093639243dbf89ea783313dac74eb2f79d41",
+          "pinpoint": "§ 704 ZPO",
+          "usedBy": [
+            "hgb.371.3.1.enforceable-title-before-out-of-court-satisfaction",
+            "hgb.371.2.1.pledge-law-governs-satisfaction"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "Die Zwangsvollstreckung findet statt aus Endurteilen, die rechtskräftig oder für vorläufig vollstreckbar erklärt sind."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": []
+}

@@ -1,0 +1,359 @@
+{
+  "schemaVersion": 1,
+  "id": "warehouse-receipt-delivery",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.WarehouseReceiptDeliveryCases",
+  "limits": [
+    "Das Modell bildet die lagerscheinbezogenen Erfordernisse ab. Es setzt Auslieferungsreife und die noch geschuldete Menge als festgestellte Tatsachen voraus.",
+    "Die Haftungsprüfung erfasst das Unterlassen der Rückgabe oder des Abschreibungsvermerks. Andere Verstöße wie eine fehlende Unterschrift bei tatsächlich eingetragenem Vermerk erfordern eine gesonderte Prüfung, ebenso Schadenshöhe und konkurrierende Haftungsgründe."
+  ],
+  "sections": [
+    {
+      "paragraph": "475e",
+      "xmlDocumentId": "BJNR002190897BJNE096801377",
+      "sha256": "b5e32bbdb1caddafa80d767fd8908a3518c0b3afc2dedc15ba0f1439221d183b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.475e.1.1.legitimated-holder-demands-delivery",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der legitimierte Besitzer des Lagerscheins ist berechtigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Request.mayDemand",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Request.inRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.demand_requires_formal_legitimation_and_existing_quantity"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Das Auslieferungsverlangen setzt formelle Legitimation und eine im Umfang der offenen Schuld liegende Menge voraus."
+          ]
+        },
+        {
+          "id": "hgb.475e.2.1.return-receipt-with-certification",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nur gegen Rückgabe des Lagerscheins, auf dem die Auslieferung bescheinigt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Request.full",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Surrender.returnsCorrectReceipt",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Surrender.permitsFullDelivery"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.full_delivery_requires_return_and_certification_of_the_same_receipt"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Für vollständige Auslieferung sind Rückgabe und Auslieferungsbescheinigung auf genau diesem Lagerschein zu prüfen."
+          ]
+        },
+        {
+          "id": "hgb.475e.2.2.no-duty-to-authenticate-endorsements",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Lagerhalter ist nicht verpflichtet, die Echtheit der Indossamente zu prüfen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Request.noAuthenticityCheckObligation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.no_authentication_duty_but_known_or_grossly_negligent_nonentitlement_bars"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Die Regel betrifft die Echtheit vorhandener Indossamente. Die formelle Legitimation bleibt gesondert zu prüfen."
+          ]
+        },
+        {
+          "id": "hgb.475e.2.3.delivery-barred-on-knowledge-of-nonentitlement",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "wenn ihm bekannt oder infolge grober Fahrlässigkeit unbekannt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Request.deliveryBarred",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Surrender.permitsFullDelivery",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Deduction.permitsPartialDelivery"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.no_authentication_duty_but_known_or_grossly_negligent_nonentitlement_bars"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Die Auslieferung an einen formell legitimierten, materiell unberechtigten Empfänger ist bei Wissen oder grob fahrlässigem Nichtwissen ausgeschlossen."
+          ]
+        },
+        {
+          "id": "hgb.475e.3.1.partial-delivery-marked-on-receipt",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auslieferung eines Teils des Gutes erfolgt gegen Abschreibung auf dem Lagerschein",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Request.partial",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Deduction.recorded",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Deduction.permitsPartialDelivery"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.part_delivery_needs_a_correct_and_signed_entry"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Die Abschreibung muss dem ausgegebenen Teil des Guts und dem einschlägigen Lagerschein entsprechen."
+          ]
+        },
+        {
+          "id": "hgb.475e.3.2.keeper-signs-partial-delivery-entry",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Abschreibungsvermerk ist vom Lagerhalter zu unterschreiben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Deduction.keeperSigned"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.part_delivery_needs_a_correct_and_signed_entry"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Neben der Abschreibung ist deren Unterschrift durch den Lagerhalter erforderlich."
+          ]
+        },
+        {
+          "id": "hgb.475e.4.1.causal-damage-to-entitled-person",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "haftet dem aus dem Lagerschein Berechtigten für den Schaden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Loss.confirmedDamage",
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Loss.keeperLiable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.WarehouseReceiptDelivery.Examples.omitted_surrender_or_entry_must_have_caused_damage_to_entitled_party"
+          ],
+          "caseIds": [
+            "hgb-warehouse-receipt-delivery-full-surrender",
+            "hgb-warehouse-receipt-delivery-no-surrender",
+            "hgb-warehouse-receipt-delivery-not-certified",
+            "hgb-warehouse-receipt-delivery-different-surrendered-receipt",
+            "hgb-warehouse-receipt-delivery-excessive-request",
+            "hgb-warehouse-receipt-delivery-holder-lost-document",
+            "hgb-warehouse-receipt-delivery-known-nonentitlement",
+            "hgb-warehouse-receipt-delivery-grossly-negligent-unawareness",
+            "hgb-warehouse-receipt-delivery-knowledge-unresolved",
+            "hgb-warehouse-receipt-delivery-nonentitlement-undetectable",
+            "hgb-warehouse-receipt-delivery-partial-entry",
+            "hgb-warehouse-receipt-delivery-incorrect-partial-entry",
+            "hgb-warehouse-receipt-delivery-unsigned-partial-entry",
+            "hgb-warehouse-receipt-delivery-liability-without-surrender",
+            "hgb-warehouse-receipt-delivery-liability-without-deduction",
+            "hgb-warehouse-receipt-delivery-damage-unrelated",
+            "hgb-warehouse-receipt-delivery-damage-open"
+          ],
+          "premises": [
+            "Ein kausaler Schaden des materiell Berechtigten entsteht durch volle Auslieferung ohne Rückgabe oder durch Teilauslieferung ohne Abschreibung."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-17-10309",
+      "path": "sources/originals/bt-drs-17-10309/1710309.pdf",
+      "url": "https://dserver.bundestag.de/btd/17/103/1710309.pdf",
+      "retrievedAt": "2026-12-10T14:50:34.561855+00:00",
+      "sha256": "55dd5cdae6cac18929a37a7f2cff78489459ff82fbac54a08a85dfa1f02ab5a9",
+      "title": "Entwurf eines Gesetzes zur Reform des Seehandelsrechts, BT-Drs. 17/10309",
+      "issuedAt": "2012-07-12",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "textPath": "sources/extracts/bt-drs-17-10309.txt",
+      "textSha256": "8573f146fa93fe46b59e0eb62830b2d4e7360c6027429c1ab81630791918d294",
+      "extraction": "pdftotext -layout",
+      "locations": [
+        {
+          "pages": "62",
+          "context": "Nr. 37 erläutert die Auslieferung nach formeller Legitimation, die begrenzte Prüfung der Indossamente und die Haftung gegenüber dem Berechtigten.",
+          "usedBy": [
+            "hgb.475e.1.1.legitimated-holder-demands-delivery",
+            "hgb.475e.2.1.return-receipt-with-certification",
+            "hgb.475e.2.2.no-duty-to-authenticate-endorsements",
+            "hgb.475e.2.3.delivery-barred-on-knowledge-of-nonentitlement",
+            "hgb.475e.3.1.partial-delivery-marked-on-receipt",
+            "hgb.475e.3.2.keeper-signs-partial-delivery-entry",
+            "hgb.475e.4.1.causal-damage-to-entitled-person"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die formelle Legitimation ergibt sich aus der zu diesem Lagerschein passenden gesetzlichen Legitimationsform.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "475d",
+          "xmlDocumentId": "BJNR002190897BJNE096701377",
+          "sha256": "1f5b6b6eb754bc94825bb8ae06b5cbc2e6ae7f586ac174eec8b93fdd04c2aa5a",
+          "pinpoint": "§ 475d Abs. 3 HGB, verbriefte Ansprüche und Legitimation",
+          "usedBy": [
+            "hgb.475e.1.1.legitimated-holder-demands-delivery",
+            "hgb.475e.2.2.no-duty-to-authenticate-endorsements",
+            "hgb.475e.2.3.delivery-barred-on-knowledge-of-nonentitlement",
+            "hgb.475e.4.1.causal-damage-to-entitled-person"
+          ],
+          "passages": [
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "Legitimierter Besitzer des Lagerscheins ist, wer einen Lagerschein besitzt"
+            },
+            {
+              "absatz": "3",
+              "nummer": null,
+              "excerpt": "aus dem Lagerschein Berechtigten geltend gemacht werden"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

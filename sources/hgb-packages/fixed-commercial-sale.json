@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "id": "fixed-commercial-sale",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.FixedCommercialSaleCases",
+  "limits": [
+    "Das Paket behandelt den relativen Fixhandelskauf im gepinnten HGB-Stand. Bei objektiv unmöglicher verspäteter Leistung bleibt das absolute Fixgeschäft nach § 275 BGB außerhalb dieser Regeln.",
+    "Fixabrede, Wirksamkeit einer Klausel, Vertretenmüssen, Sofortigkeit, Preisvergleichbarkeit und Verfügbarkeit eines Rechts sind fallbezogene Belege. Ein anderes Gestaltungsrecht kann das jeweilige Recht ausschließen. Die Berechnung ermittelt nur eine nichtnegative Preisdifferenz in derselben Währung und summiert die alternative abstrakte und konkrete Berechnung nicht.",
+    "Für Ware ohne Börsen- oder Marktpreis wird kein Ergebnis nach § 376 Abs. 2 oder 3 HGB berechnet. Die Berechnung eines konkreten Schadens nach dem BGB oder weiterer Schadenspositionen bleibt außerhalb des Modells.",
+    "§ 373 Abs. 4 HGB wird auf den öffentlichen Deckungsverkauf angewendet. Aus § 373 Abs. 5 HGB werden weder eine Ausnahme wegen Untunlichkeit noch vorherige Mitteilungspflichten übernommen."
+  ],
+  "sections": [
+    {
+      "paragraph": "376",
+      "xmlDocumentId": "BJNR002190897BJNE026400300",
+      "sha256": "6617304929c1669b5c3e2f0e7ae3c8c1cc0b354e14f0fb9593f2e675c041eb40",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Leistung nicht zu der bestimmten Zeit oder nicht innerhalb der bestimmten Frist erfolgt, von dem Vertrage zurücktreten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Review.fixedSale",
+            "GermanLegalLean.HGB.FixedCommercialSale.Review.mayWithdraw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.relative_fix_and_missed_deadline_allow_withdrawal_without_debtor_default"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Ein wirksamer Handelskauf bindet das Geschäft wesentlich an eine festvereinbarte Leistungszeit oder Leistungsfrist.",
+            "Trotz Zeitablaufs ist die ausgebliebene Leistung nachholbar, und das Rücktrittsrecht ist im konkreten Fall verfügbar."
+          ]
+        },
+        {
+          "id": "hgb.376.1.1.damages-instead-of-performance-on-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "falls der Schuldner im Verzug ist, statt der Erfüllung Schadensersatz wegen Nichterfüllung verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Review.mayDemandDamages"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.damages_instead_of_performance_require_default"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Ein relativer Fixhandelskauf wurde nicht fristgemäß erfüllt.",
+            "Eine nach Fälligkeit wirksame Mahnung oder deren Entbehrlichkeit sowie das Vertretenmüssen belegen den Verzug. Die Schadensersatzwahl ist im Einzelfall verfügbar."
+          ]
+        },
+        {
+          "id": "hgb.376.1.2.immediate-notice-to-maintain-performance",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Erfüllung kann er nur beanspruchen, wenn er sofort nach dem Ablaufe der Zeit oder der Frist dem Gegner anzeigt, daß er auf Erfüllung bestehe",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Review.maintainsPerformance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.performance_requires_immediately_received_communication_to_debtor"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Das Erfüllungsverlangen für dasselbe Geschäft erreicht den Schuldner sofort nach Ablauf der Leistungszeit.",
+            "Es liegt kein Ausschluss des Erfüllungsanspruchs vor."
+          ]
+        },
+        {
+          "id": "hgb.376.2.1.abstract-market-price-difference",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Unterschied des Kaufpreises und des Börsen- oder Marktpreises zur Zeit und am Orte der geschuldeten Leistung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Review.abstractPriceBasis",
+            "GermanLegalLean.HGB.FixedCommercialSale.Review.abstractPriceDifference",
+            "GermanLegalLean.HGB.FixedCommercialSale.Side.priceDifference"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.abstract_valuation_uses_only_comparable_prices_at_term_and_place"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Der Gläubiger verlangt Schadensersatz wegen Nichterfüllung.",
+            "Die Notierung am Leistungsort zur geschuldeten Leistungszeit betrifft vergleichbare Ware, Menge und Qualität.",
+            "Die einheitliche Währung und die Gläubigerrolle bestimmen die ersatzfähige Preisdifferenz."
+          ]
+        },
+        {
+          "id": "hgb.376.3.1.immediate-cover-transaction",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Verkauf oder Kauf sofort nach dem Ablaufe der bedungenen Leistungszeit oder Leistungsfrist bewirkt ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.promptMarketCover"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.cover_for_market_price_requires_immediacy_and_qualified_procedure"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Die Ware hat einen Börsen- oder Marktpreis.",
+            "Der Gläubiger bewirkt für die ausgebliebene Leistung nach Fristablauf sofort einen passenden Deckungsverkauf oder Deckungskauf."
+          ]
+        },
+        {
+          "id": "hgb.376.3.2.public-auction-or-qualified-intermediation",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn er nicht in öffentlicher Versteigerung geschieht, durch einen zu solchen Verkäufen oder Käufen öffentlich ermächtigten Handelsmakler oder eine zur öffentlichen Versteigerung befugte Person zum laufenden Preise",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverMethod.proper",
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.marketCoverBasis",
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.marketCoverDifference"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.cover_for_market_price_requires_immediacy_and_qualified_procedure"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Das Deckungsgeschäft für Ware mit Börsen- oder Marktpreis ist sofort und durch öffentliche Versteigerung oder befugte Vermittlung bewirkt.",
+            "Bei Vermittlung gilt der laufende Preis und die Befugnis erfasst das konkrete Deckungsgeschäft.",
+            "Der Schadensersatz ist verlangt, und die Vergleichsbeträge lauten auf dieselbe Währung."
+          ]
+        },
+        {
+          "id": "hgb.376.4.1.auction-sale-bidding",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf den Verkauf mittels öffentlicher Versteigerung findet die Vorschrift des § 373 Abs. 4 Anwendung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.originalPartiesMayBid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.original_parties_may_bid_only_in_a_public_auction_sale"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Der Gläubiger verkauft zur Deckung mittels öffentlicher Versteigerung. In dieser Versteigerung können beide ursprünglichen Kaufparteien mitbieten."
+          ]
+        },
+        {
+          "id": "hgb.376.4.2.prompt-cover-notice-to-debtor",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Von dem Verkauf oder Kaufe hat der Gläubiger den Schuldner unverzüglich zu benachrichtigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.notificationDuty",
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.notified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.cover_notice_is_independent_of_method_and_omission_must_cause_loss"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Der Gläubiger vollzieht einen Deckungsverkauf oder Deckungskauf für die ausgebliebene Leistung.",
+            "Die Nachricht über dieses Geschäft erreicht den Schuldner unverzüglich nach dem Vollzug."
+          ]
+        },
+        {
+          "id": "hgb.376.4.2.damages-for-notice-omission",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "im Falle der Unterlassung ist er zum Schadensersatze verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.FixedCommercialSale.CoverTransaction.noticeDamages"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.FixedCommercialSale.Examples.cover_notice_is_independent_of_method_and_omission_must_cause_loss"
+          ],
+          "caseIds": [
+            "hgb-fixed-commercial-sale-fixed-instant",
+            "hgb-fixed-commercial-sale-fixed-period",
+            "hgb-fixed-commercial-sale-calendar-date-only",
+            "hgb-fixed-commercial-sale-fixity-unresolved",
+            "hgb-fixed-commercial-sale-absolute-fixed-term",
+            "hgb-fixed-commercial-sale-timely-performance",
+            "hgb-fixed-commercial-sale-term-not-elapsed",
+            "hgb-fixed-commercial-sale-one-commercial-party",
+            "hgb-fixed-commercial-sale-private-deal",
+            "hgb-fixed-commercial-sale-withdrawal-without-default",
+            "hgb-fixed-commercial-sale-default-open",
+            "hgb-fixed-commercial-sale-withdrawal-excluded",
+            "hgb-fixed-commercial-sale-notice-too-early",
+            "hgb-fixed-commercial-sale-notice-late",
+            "hgb-fixed-commercial-sale-notice-misaddressed",
+            "hgb-fixed-commercial-sale-performance-notice-open",
+            "hgb-fixed-commercial-sale-election-spent",
+            "hgb-fixed-commercial-sale-exchange-quote",
+            "hgb-fixed-commercial-sale-quote-other-place",
+            "hgb-fixed-commercial-sale-quote-other-time",
+            "hgb-fixed-commercial-sale-quote-other-currency",
+            "hgb-fixed-commercial-sale-quote-not-verified",
+            "hgb-fixed-commercial-sale-damages-not-demanded",
+            "hgb-fixed-commercial-sale-damages-demand-before-reminder",
+            "hgb-fixed-commercial-sale-late-cover",
+            "hgb-fixed-commercial-sale-premature-cover",
+            "hgb-fixed-commercial-sale-cover-promptness-open",
+            "hgb-fixed-commercial-sale-cover-no-market-price",
+            "hgb-fixed-commercial-sale-cover-no-intermediary-authority",
+            "hgb-fixed-commercial-sale-cover-broker-wrong-authority",
+            "hgb-fixed-commercial-sale-cover-unqualified-price",
+            "hgb-fixed-commercial-sale-cover-wrong-direction",
+            "hgb-fixed-commercial-sale-cover-auction-buyer",
+            "hgb-fixed-commercial-sale-cover-auction-seller",
+            "hgb-fixed-commercial-sale-cover-auction-open",
+            "hgb-fixed-commercial-sale-cover-notice-misaddressed",
+            "hgb-fixed-commercial-sale-cover-notice-omission-loss",
+            "hgb-fixed-commercial-sale-cover-notice-omission-no-loss",
+            "hgb-fixed-commercial-sale-cover-notice-unknown"
+          ],
+          "premises": [
+            "Der Gläubiger hat die geschuldete Benachrichtigung pflichtwidrig unterlassen.",
+            "Dadurch ist dem Schuldner ein Schaden entstanden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Handelskauf, sachliche Erstreckung und Mitbieten bei der öffentlichen Versteigerung im gepinnten HGB-Stand.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR002190897BJNE023001307",
+          "sha256": "00ec11c8342a00b8017db550d71cb861903e966598b68a1ebf64d7a9354d28b2",
+          "pinpoint": "§ 343 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.1.2.immediate-notice-to-maintain-performance",
+            "hgb.376.2.1.abstract-market-price-difference",
+            "hgb.376.3.1.immediate-cover-transaction",
+            "hgb.376.3.2.public-auction-or-qualified-intermediation",
+            "hgb.376.4.1.auction-sale-bidding",
+            "hgb.376.4.2.prompt-cover-notice-to-debtor",
+            "hgb.376.4.2.damages-for-notice-omission"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Geschäfte eines Kaufmanns, die zum Betriebe seines Handelsgewerbes gehören"
+            }
+          ]
+        },
+        {
+          "paragraph": "344",
+          "xmlDocumentId": "BJNR002190897BJNE023100300",
+          "sha256": "a26f01843d00af455cb648833483f72843e192beca68ea9ef0c7faf07368fad3",
+          "pinpoint": "§ 344 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.1.2.immediate-notice-to-maintain-performance",
+            "hgb.376.2.1.abstract-market-price-difference",
+            "hgb.376.3.1.immediate-cover-transaction",
+            "hgb.376.3.2.public-auction-or-qualified-intermediation",
+            "hgb.376.4.1.auction-sale-bidding",
+            "hgb.376.4.2.prompt-cover-notice-to-debtor",
+            "hgb.376.4.2.damages-for-notice-omission"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "gelten im Zweifel als zum Betriebe seines Handelsgewerbes gehörig"
+            }
+          ]
+        },
+        {
+          "paragraph": "345",
+          "xmlDocumentId": "BJNR002190897BJNE023200300",
+          "sha256": "f432c7650256d922175112537c9f8d37c445ad731225e152af309c9a735d73a2",
+          "pinpoint": "§ 345 HGB",
+          "usedBy": [
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.1.2.immediate-notice-to-maintain-performance",
+            "hgb.376.2.1.abstract-market-price-difference",
+            "hgb.376.3.1.immediate-cover-transaction",
+            "hgb.376.3.2.public-auction-or-qualified-intermediation",
+            "hgb.376.4.1.auction-sale-bidding",
+            "hgb.376.4.2.prompt-cover-notice-to-debtor",
+            "hgb.376.4.2.damages-for-notice-omission"
+          ],
+          "passages": [
+            {
+              "absatz": null,
+              "nummer": null,
+              "excerpt": "das für einen der beiden Teile ein Handelsgeschäft ist"
+            }
+          ]
+        },
+        {
+          "paragraph": "373",
+          "xmlDocumentId": "BJNR002190897BJNE026101125",
+          "sha256": "b963732c4fdd6d3cfcf01ade3836839cd496f4774f4d26bf93cd75e27d369eb8",
+          "pinpoint": "§ 373 Abs. 4 HGB",
+          "usedBy": [
+            "hgb.376.4.1.auction-sale-bidding"
+          ],
+          "passages": [
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "Der Verkäufer und der Käufer können bei der öffentlichen Versteigerung mitbieten"
+            }
+          ]
+        },
+        {
+          "paragraph": "381",
+          "xmlDocumentId": "BJNR002190897BJNE026901377",
+          "sha256": "515a664c9104d438fab610d33dad40072c9487f3617c0e129e325866698b8fdc",
+          "pinpoint": "§ 381 Abs. 1 und 2 HGB",
+          "usedBy": [
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+            "hgb.376.1.2.immediate-notice-to-maintain-performance",
+            "hgb.376.2.1.abstract-market-price-difference",
+            "hgb.376.3.1.immediate-cover-transaction",
+            "hgb.376.3.2.public-auction-or-qualified-intermediation",
+            "hgb.376.4.1.auction-sale-bidding",
+            "hgb.376.4.2.damages-for-notice-omission",
+            "hgb.376.4.2.prompt-cover-notice-to-debtor"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "gelten auch für den Kauf von Wertpapieren"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "die Lieferung herzustellender oder zu erzeugender beweglicher Sachen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bgb-gii-xml-20261202-215508",
+      "statute": "BGB",
+      "path": "sources/originals/bgb-gii-xml-20261202-215508/bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-10T10:46:32+00:00",
+      "retrievalEvidence": "UTC-Abrufende des direkten Downloads von Gesetze im Internet.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "temporalApplicability": "Zugang, Leistungsstörungen, Fristausnahme für den Rücktritt und Begriffsbestimmung der Unverzüglichkeit im gepinnten BGB-Stand.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "121",
+          "xmlDocumentId": "BJNR001950896BJNE011202377",
+          "sha256": "cdfeb0022e1e357f9cd6b82ccb582237f66983a4e58108e99f0c89b3b85796c0",
+          "pinpoint": "§ 121 Abs. 1 Satz 1 BGB",
+          "usedBy": [
+            "hgb.376.4.2.prompt-cover-notice-to-debtor",
+            "hgb.376.4.2.damages-for-notice-omission"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "ohne schuldhaftes Zögern (unverzüglich)"
+            }
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "§ 130 Abs. 1 Satz 1 BGB",
+          "usedBy": [
+            "hgb.376.1.2.immediate-notice-to-maintain-performance"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "in dem Zeitpunkt wirksam, in welchem sie ihm zugeht"
+            }
+          ]
+        },
+        {
+          "paragraph": "275",
+          "xmlDocumentId": "BJNR001950896BJNE026802377",
+          "sha256": "4b294572e2afcce6510d914e4f695277e5cce8951639cb79373dd6851d9393b4",
+          "pinpoint": "§ 275 Abs. 1 BGB",
+          "usedBy": [
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.1.2.immediate-notice-to-maintain-performance",
+            "hgb.376.2.1.abstract-market-price-difference",
+            "hgb.376.3.1.immediate-cover-transaction",
+            "hgb.376.3.2.public-auction-or-qualified-intermediation",
+            "hgb.376.4.1.auction-sale-bidding",
+            "hgb.376.4.2.prompt-cover-notice-to-debtor",
+            "hgb.376.4.2.damages-for-notice-omission"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Der Anspruch auf Leistung ist ausgeschlossen, soweit diese für den Schuldner oder für jedermann unmöglich ist"
+            }
+          ]
+        },
+        {
+          "paragraph": "286",
+          "xmlDocumentId": "BJNR001950896BJNE027903360",
+          "sha256": "7f24bfc003e5b694fafd8a89eea8d716958506363f71887217df8da64da195e6",
+          "pinpoint": "§ 286 Abs. 1, 2 und 4 BGB",
+          "usedBy": [
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.2.1.abstract-market-price-difference",
+            "hgb.376.3.2.public-auction-or-qualified-intermediation"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Leistet der Schuldner auf eine Mahnung des Gläubigers nicht, die nach dem Eintritt der Fälligkeit erfolgt"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "Der Mahnung bedarf es nicht"
+            },
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "Der Schuldner kommt nicht in Verzug, solange die Leistung infolge eines Umstands unterbleibt"
+            }
+          ]
+        },
+        {
+          "paragraph": "323",
+          "xmlDocumentId": "BJNR001950896BJNE031603360",
+          "sha256": "bfbe30e0e84c821b2adfa030d124315ac98e38d4bed0651bce0a8c236d8c4fae",
+          "pinpoint": "§ 323 Abs. 2 Nr. 2 sowie Abs. 6 BGB",
+          "usedBy": [
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term"
+          ],
+          "passages": [
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "bis zu einem im Vertrag bestimmten Termin oder innerhalb einer im Vertrag bestimmten Frist nicht bewirkt"
+            },
+            {
+              "absatz": "6",
+              "nummer": null,
+              "excerpt": "Der Rücktritt ist ausgeschlossen"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [
+    {
+      "id": "olg-bamberg-3-u-68-20",
+      "url": "https://www.gesetze-bayern.de/Content/Pdf/Y-300-Z-BECKRS-B-2021-N-3523?all=False",
+      "title": "OLG Bamberg, Urteil vom 5. März 2021 – 3 U 68/20",
+      "path": "sources/originals/olg-bamberg-3-u-68-20/beckrs-2021-3523.pdf",
+      "citation": "3 U 68/20",
+      "retrievedAt": "2026-12-10T14:38:55.972662+00:00",
+      "sha256": "376ab8341874c4271fe3041336c3cd43937f2a5ad23fe94de0bcdf1925667b1d",
+      "textPath": "sources/extracts/olg-bamberg-3-u-68-20.txt",
+      "textSha256": "c9e16c08ae541407ef497197817f7434f3780fe934be171741badadbb2cfdb97",
+      "extraction": "pdftotext -layout",
+      "locations": [
+        {
+          "pdfPage": 11,
+          "pinpoint": "Rn. 64, Vertretenmüssen bei Schadensersatz statt der Leistung",
+          "usedBy": [
+            "hgb.376.1.1.damages-instead-of-performance-on-default"
+          ],
+          "excerpts": [
+            "selbst bei einem Fixgeschäft Schadensersatz statt der Leistung nur verschuldensabhängig zu leisten ist"
+          ]
+        },
+        {
+          "pdfPage": 12,
+          "pinpoint": "Rn. 69, Abgrenzung des vereinbarten relativen Fixgeschäfts von einer Kalenderbestimmung",
+          "usedBy": [
+            "hgb.376.1.1.withdrawal-for-missed-fixed-term",
+            "hgb.376.1.1.damages-instead-of-performance-on-default",
+            "hgb.376.1.2.immediate-notice-to-maintain-performance"
+          ],
+          "excerpts": [
+            "dass die Lieferzeit für die Parteien darüber hinaus von entscheidender Bedeutung ist"
+          ]
+        }
+      ]
+    }
+  ]
+}

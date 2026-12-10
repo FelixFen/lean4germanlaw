@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "id": "silent-partnership-annual",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.SilentPartnershipAnnualCases",
+  "limits": [
+    "Geprüft sind die gesetzlichen Abrechnungsregeln. Vertragliche Verlustvortragskonten über die gesetzliche Einlagegrenze und andere besondere Abreden werden gesondert beurteilt.",
+    "Die Einlagenstände, Ergebnisquoten und das Geschäftsjahresergebnis sind festzustellen. Die Anteilsrechnung verwendet rationale Centbeträge. Eine Rundung oder buchhalterische Behandlung richtet sich nach den konkreten Vorgaben.",
+    "Die insolvenzrechtliche Rückforderung von Auszahlungen, insbesondere nach § 136 InsO, ist gesondert zu prüfen."
+  ],
+  "sections": [
+    {
+      "paragraph": "232",
+      "xmlDocumentId": "BJNR002190897BJNE022201306",
+      "sha256": "ad2700420b66d555c33b3258470dc8176f6023b86208271c275e4932eac02ab9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.232.1.1.annual-profit-and-loss-calculation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Am Schlusse jedes Geschäftsjahrs wird der Gewinn und Verlust berechnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.calculationRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Examples.closing_obligation_requires_an_ended_identified_business_year"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-annual-closed-year-profit",
+            "hgb-silent-partnership-annual-year-still-running",
+            "hgb-silent-partnership-annual-year-end-disputed",
+            "hgb-silent-partnership-annual-result-disputed",
+            "hgb-silent-partnership-annual-break-even",
+            "hgb-silent-partnership-annual-alternative-accounting",
+            "hgb-silent-partnership-annual-accounting-agreement-open",
+            "hgb-silent-partnership-annual-partial-restoration",
+            "hgb-silent-partnership-annual-full-profit-used-for-loss",
+            "hgb-silent-partnership-annual-contract-capitalisation",
+            "hgb-silent-partnership-annual-capitalisation-disputed",
+            "hgb-silent-partnership-annual-withdrawal-open",
+            "hgb-silent-partnership-annual-loss-over-cap",
+            "hgb-silent-partnership-annual-loss-within-cap",
+            "hgb-silent-partnership-annual-paid-contribution-only",
+            "hgb-silent-partnership-annual-contribution-exhausted",
+            "hgb-silent-partnership-annual-no-earlier-receipt",
+            "hgb-silent-partnership-annual-loss-excluded",
+            "hgb-silent-partnership-annual-loss-share-disputed",
+            "hgb-silent-partnership-annual-ledger-open",
+            "hgb-silent-partnership-annual-inconsistent-ledger"
+          ],
+          "premises": [
+            "Die Pflicht zur Jahresabrechnung knüpft an den Schluss des betreffenden Geschäftsjahrs an."
+          ]
+        },
+        {
+          "id": "hgb.232.1.1.distribute-allocated-profit",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der auf den stillen Gesellschafter fallende Gewinn ihm ausbezahlt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.payoutAvailable",
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.distributableProfitCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Examples.payout_applies_to_the_proven_profit_share_remaining_after_loss_coverage"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-annual-closed-year-profit",
+            "hgb-silent-partnership-annual-year-still-running",
+            "hgb-silent-partnership-annual-year-end-disputed",
+            "hgb-silent-partnership-annual-result-disputed",
+            "hgb-silent-partnership-annual-break-even",
+            "hgb-silent-partnership-annual-alternative-accounting",
+            "hgb-silent-partnership-annual-accounting-agreement-open",
+            "hgb-silent-partnership-annual-partial-restoration",
+            "hgb-silent-partnership-annual-full-profit-used-for-loss",
+            "hgb-silent-partnership-annual-contract-capitalisation",
+            "hgb-silent-partnership-annual-capitalisation-disputed",
+            "hgb-silent-partnership-annual-withdrawal-open",
+            "hgb-silent-partnership-annual-loss-over-cap",
+            "hgb-silent-partnership-annual-loss-within-cap",
+            "hgb-silent-partnership-annual-paid-contribution-only",
+            "hgb-silent-partnership-annual-contribution-exhausted",
+            "hgb-silent-partnership-annual-no-earlier-receipt",
+            "hgb-silent-partnership-annual-loss-excluded",
+            "hgb-silent-partnership-annual-loss-share-disputed",
+            "hgb-silent-partnership-annual-ledger-open",
+            "hgb-silent-partnership-annual-inconsistent-ledger"
+          ],
+          "premises": [
+            "Der auszahlbare Anteil setzt ein festgestelltes Ergebnis und die Verrechnung mit der noch offenen Einlageminderung voraus."
+          ]
+        },
+        {
+          "id": "hgb.232.2.1.loss-share-capped-at-contribution",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nur bis zum Betrage seiner eingezahlten oder rückständigen Einlage",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Ledger.contributionCents",
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.lossParticipatesSubjectToCap",
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.chargeableLossCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Examples.attributable_loss_is_capped_by_paid_and_outstanding_contribution_less_prior_loss"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-annual-closed-year-profit",
+            "hgb-silent-partnership-annual-year-still-running",
+            "hgb-silent-partnership-annual-year-end-disputed",
+            "hgb-silent-partnership-annual-result-disputed",
+            "hgb-silent-partnership-annual-break-even",
+            "hgb-silent-partnership-annual-alternative-accounting",
+            "hgb-silent-partnership-annual-accounting-agreement-open",
+            "hgb-silent-partnership-annual-partial-restoration",
+            "hgb-silent-partnership-annual-full-profit-used-for-loss",
+            "hgb-silent-partnership-annual-contract-capitalisation",
+            "hgb-silent-partnership-annual-capitalisation-disputed",
+            "hgb-silent-partnership-annual-withdrawal-open",
+            "hgb-silent-partnership-annual-loss-over-cap",
+            "hgb-silent-partnership-annual-loss-within-cap",
+            "hgb-silent-partnership-annual-paid-contribution-only",
+            "hgb-silent-partnership-annual-contribution-exhausted",
+            "hgb-silent-partnership-annual-no-earlier-receipt",
+            "hgb-silent-partnership-annual-loss-excluded",
+            "hgb-silent-partnership-annual-loss-share-disputed",
+            "hgb-silent-partnership-annual-ledger-open",
+            "hgb-silent-partnership-annual-inconsistent-ledger"
+          ],
+          "premises": [
+            "Der noch offene Deckungsbetrag ergibt sich aus der gezahlten und rückständigen Einlage abzüglich der bereits eingetretenen, noch ungedeckten Minderung."
+          ]
+        },
+        {
+          "id": "hgb.232.2.2.no-repayment-of-profit-for-later-loss",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "den bezogenen Gewinn wegen späterer Verluste zurückzuzahlen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.noRecoveryOfPreviouslyPaidProfit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Examples.a_subsequent_loss_does_not_require_repayment_of_received_profit"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-annual-closed-year-profit",
+            "hgb-silent-partnership-annual-year-still-running",
+            "hgb-silent-partnership-annual-year-end-disputed",
+            "hgb-silent-partnership-annual-result-disputed",
+            "hgb-silent-partnership-annual-break-even",
+            "hgb-silent-partnership-annual-alternative-accounting",
+            "hgb-silent-partnership-annual-accounting-agreement-open",
+            "hgb-silent-partnership-annual-partial-restoration",
+            "hgb-silent-partnership-annual-full-profit-used-for-loss",
+            "hgb-silent-partnership-annual-contract-capitalisation",
+            "hgb-silent-partnership-annual-capitalisation-disputed",
+            "hgb-silent-partnership-annual-withdrawal-open",
+            "hgb-silent-partnership-annual-loss-over-cap",
+            "hgb-silent-partnership-annual-loss-within-cap",
+            "hgb-silent-partnership-annual-paid-contribution-only",
+            "hgb-silent-partnership-annual-contribution-exhausted",
+            "hgb-silent-partnership-annual-no-earlier-receipt",
+            "hgb-silent-partnership-annual-loss-excluded",
+            "hgb-silent-partnership-annual-loss-share-disputed",
+            "hgb-silent-partnership-annual-ledger-open",
+            "hgb-silent-partnership-annual-inconsistent-ledger"
+          ],
+          "premises": [
+            "Allein der spätere Verlust begründet keine Pflicht zur Rückzahlung zuvor bezogenen Gewinns."
+          ]
+        },
+        {
+          "id": "hgb.232.2.2.profit-first-replenishes-loss-depleted-contribution",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "solange seine Einlage durch Verlust vermindert ist, der jährliche Gewinn zur Deckung des Verlustes verwendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.replenishesContribution",
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.replenishmentCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Examples.allocation_to_prior_loss_precedes_any_payout_and_is_limited_to_the_deficit"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-annual-closed-year-profit",
+            "hgb-silent-partnership-annual-year-still-running",
+            "hgb-silent-partnership-annual-year-end-disputed",
+            "hgb-silent-partnership-annual-result-disputed",
+            "hgb-silent-partnership-annual-break-even",
+            "hgb-silent-partnership-annual-alternative-accounting",
+            "hgb-silent-partnership-annual-accounting-agreement-open",
+            "hgb-silent-partnership-annual-partial-restoration",
+            "hgb-silent-partnership-annual-full-profit-used-for-loss",
+            "hgb-silent-partnership-annual-contract-capitalisation",
+            "hgb-silent-partnership-annual-capitalisation-disputed",
+            "hgb-silent-partnership-annual-withdrawal-open",
+            "hgb-silent-partnership-annual-loss-over-cap",
+            "hgb-silent-partnership-annual-loss-within-cap",
+            "hgb-silent-partnership-annual-paid-contribution-only",
+            "hgb-silent-partnership-annual-contribution-exhausted",
+            "hgb-silent-partnership-annual-no-earlier-receipt",
+            "hgb-silent-partnership-annual-loss-excluded",
+            "hgb-silent-partnership-annual-loss-share-disputed",
+            "hgb-silent-partnership-annual-ledger-open",
+            "hgb-silent-partnership-annual-inconsistent-ledger"
+          ],
+          "premises": [
+            "Der anteilige Gewinn deckt zunächst die noch offene Einlageminderung. Übersteigender Gewinn ist auszahlbar."
+          ]
+        },
+        {
+          "id": "hgb.232.3.1.unwithdrawn-profit-does-not-increase-contribution-unless-agreed",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "vermehrt dessen Einlage nicht, sofern nicht ein anderes vereinbart ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.unwithdrawnProfitCents",
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.retentionWithoutIncrease",
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Review.retentionIncreasesByAgreement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.SilentPartnershipAnnual.Examples.unwithdrawn_profit_changes_contribution_only_under_an_effective_agreement"
+          ],
+          "caseIds": [
+            "hgb-silent-partnership-annual-closed-year-profit",
+            "hgb-silent-partnership-annual-year-still-running",
+            "hgb-silent-partnership-annual-year-end-disputed",
+            "hgb-silent-partnership-annual-result-disputed",
+            "hgb-silent-partnership-annual-break-even",
+            "hgb-silent-partnership-annual-alternative-accounting",
+            "hgb-silent-partnership-annual-accounting-agreement-open",
+            "hgb-silent-partnership-annual-partial-restoration",
+            "hgb-silent-partnership-annual-full-profit-used-for-loss",
+            "hgb-silent-partnership-annual-contract-capitalisation",
+            "hgb-silent-partnership-annual-capitalisation-disputed",
+            "hgb-silent-partnership-annual-withdrawal-open",
+            "hgb-silent-partnership-annual-loss-over-cap",
+            "hgb-silent-partnership-annual-loss-within-cap",
+            "hgb-silent-partnership-annual-paid-contribution-only",
+            "hgb-silent-partnership-annual-contribution-exhausted",
+            "hgb-silent-partnership-annual-no-earlier-receipt",
+            "hgb-silent-partnership-annual-loss-excluded",
+            "hgb-silent-partnership-annual-loss-share-disputed",
+            "hgb-silent-partnership-annual-ledger-open",
+            "hgb-silent-partnership-annual-inconsistent-ledger"
+          ],
+          "premises": [
+            "Ein verbleibender nicht erhobener Gewinn erhöht die Einlage nur nach wirksamer vertraglicher Vereinbarung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Die Ergebnisquote wird für das geprüfte Geschäftsjahr aus § 231 HGB und der konkret geltenden Vereinbarung bestimmt.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "231",
+          "xmlDocumentId": "BJNR002190897BJNE022101306",
+          "sha256": "5080d07960ceac768dc4112993b2794a95113c2e6a85af9a9f612fc5e2aa2bab",
+          "pinpoint": "§ 231 Abs. 1 und 2 HGB, Ergebnisanteil und Vertrag",
+          "usedBy": [
+            "hgb.232.1.1.distribute-allocated-profit",
+            "hgb.232.2.1.loss-share-capped-at-contribution",
+            "hgb.232.2.2.profit-first-replenishes-loss-depleted-contribution"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "so gilt ein den Umständen nach angemessener Anteil als bedungen"
+            },
+            {
+              "absatz": "2",
+              "nummer": null,
+              "excerpt": "daß der stille Gesellschafter nicht am Verluste beteiligt sein soll"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "caseLawSources": [
+    {
+      "id": "bfh-i-r-62-08",
+      "url": "https://www.bundesfinanzhof.de/de/entscheidung/entscheidungen-online/detail/pdf/STRE201210113?type=1646225765",
+      "title": "BFH, Urteil vom 27. März 2012 – I R 62/08",
+      "path": "sources/originals/bfh-i-r-62-08/entscheidung.pdf",
+      "citation": "I R 62/08",
+      "retrievedAt": "2026-12-10T14:36:43.556348+00:00",
+      "sha256": "1096820243b619b168206c1bd641d1aa7daad2dc2db49ac26833c8b9aab82176",
+      "textPath": "sources/extracts/bfh-i-r-62-08.txt",
+      "textSha256": "63c708216a38c53b7680ec6fbac6e6ae36d6a51a05e812ada034f0fcffee0d56",
+      "extraction": "pdftotext -layout",
+      "locations": [
+        {
+          "pdfPage": 3,
+          "pinpoint": "Rn. 14, Geschäftsjahresende als Berechnungszeitpunkt",
+          "usedBy": [
+            "hgb.232.1.1.annual-profit-and-loss-calculation"
+          ],
+          "excerpts": [
+            "für das der Gewinnanteil nach § 232 Abs. 1 HGB berechnet werden muss"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-commission-accounts",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.AgentCommissionAccountsCases",
+  "limits": [
+    "Der Turnus betrifft reguläre volle Abrechnungsperioden. Für die kalendarische Höchstfrist ist das festgestellte Periodenende maßgeblich. Schuldhaftes Zögern wird gesondert beurteilt.",
+    "Die Auszugsprüfung erfolgt für jedes Geschäft des betroffenen Zeitraums. Eine bereits feststehende Provisionshöhe und Zweifel an der Abrechnung sind hierfür entbehrlich. Im Fall einer verweigerten geschuldeten Abrechnung kann der Auszug mit dieser beansprucht werden (BGH, Urteil vom 3. August 2017, VII ZR 32/17).",
+    "Wesentlichkeit, begründete Zweifel und Erforderlichkeit beziehen sich auf den konkreten Umstand oder Beleg. Für die Sachverständigenvariante wählt der Unternehmer den Einsichtsweg und der Vertreter benennt den Prüfer (OLG Frankfurt am Main, Urteil vom 25. September 2014, 16 U 124/13). Hilfspersonen bei persönlicher Einsicht, prozessuale Durchsetzung und Verjährung erfordern eigene Prüfungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "87c",
+      "xmlDocumentId": "BJNR002190897BJNE010200300",
+      "sha256": "5437b849ef61894a92b62414375b2ba13879fb7a74706518c26ac65515dcb935",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.87c.1.1.monthly-account",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer hat über die Provision, auf die der Handelsvertreter Anspruch hat, monatlich abzurechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.monthlyDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.monthly_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-monthly",
+            "hgb-agent-commission-accounts-quarter",
+            "hgb-agent-commission-accounts-unagreed-extension",
+            "hgb-agent-commission-accounts-interval-open"
+          ],
+          "premises": [
+            "Es ist im monatlichen Regelturnus über die zustehende Provision abzurechnen"
+          ]
+        },
+        {
+          "id": "hgb.87c.1.1.quarterly-maximum",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "der Abrechnungszeitraum kann auf höchstens drei Monate erstreckt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.permittedExtension"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.extension_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-quarter",
+            "hgb-agent-commission-accounts-two-months",
+            "hgb-agent-commission-accounts-four-months",
+            "hgb-agent-commission-accounts-unagreed-extension",
+            "hgb-agent-commission-accounts-interval-open"
+          ],
+          "premises": [
+            "Der vereinbarte längere Turnus bleibt innerhalb der gesetzlichen Höchstgrenze"
+          ]
+        },
+        {
+          "id": "hgb.87c.1.2.prompt-and-outer-limit",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Abrechnung hat unverzüglich, spätestens bis zum Ende des nächsten Monats, zu erfolgen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.timelyStatement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.deadline_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-monthly",
+            "hgb-agent-commission-accounts-leap-deadline",
+            "hgb-agent-commission-accounts-outside-deadline",
+            "hgb-agent-commission-accounts-culpably-delayed",
+            "hgb-agent-commission-accounts-refused-statement",
+            "hgb-agent-commission-accounts-unknown-end"
+          ],
+          "premises": [
+            "Die Abrechnung erfolgte unverzüglich und innerhalb der kalendarischen Höchstfrist"
+          ]
+        },
+        {
+          "id": "hgb.87c.2.1.book-extract",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei der Abrechnung einen Buchauszug über alle Geschäfte verlangen, für die ihm nach § 87 Provision gebührt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.extractMustInclude"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.extract_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-monthly",
+            "hgb-agent-commission-accounts-refused-statement",
+            "hgb-agent-commission-accounts-unrelated-transaction",
+            "hgb-agent-commission-accounts-before-accounting",
+            "hgb-agent-commission-accounts-relevance-open"
+          ],
+          "premises": [
+            "Der Vertreter kann die Aufnahme des betreffenden Geschäfts in den Buchauszug verlangen"
+          ]
+        },
+        {
+          "id": "hgb.87c.3.1.material-information",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mitteilung über alle Umstände verlangen, die für den Provisionsanspruch, seine Fälligkeit und seine Berechnung wesentlich sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.informationRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.disclosure_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-monthly",
+            "hgb-agent-commission-accounts-maturity-only",
+            "hgb-agent-commission-accounts-calculation-only",
+            "hgb-agent-commission-accounts-irrelevant",
+            "hgb-agent-commission-accounts-materiality-open"
+          ],
+          "premises": [
+            "Der Vertreter kann Mitteilung über den betreffenden wesentlichen Umstand verlangen"
+          ]
+        },
+        {
+          "id": "hgb.87c.4.1.inspection-grounds",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Buchauszug verweigert oder bestehen begründete Zweifel an der Richtigkeit oder Vollständigkeit der Abrechnung oder des Buchauszuges",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.inspectionRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.exam_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-refusal",
+            "hgb-agent-commission-accounts-accounts-incorrect",
+            "hgb-agent-commission-accounts-accounts-incomplete",
+            "hgb-agent-commission-accounts-extract-incorrect",
+            "hgb-agent-commission-accounts-extract-incomplete",
+            "hgb-agent-commission-accounts-monthly",
+            "hgb-agent-commission-accounts-grounds-open"
+          ],
+          "premises": [
+            "Verweigerung oder begründete Zweifel tragen das Einsichtsverlangen"
+          ]
+        },
+        {
+          "id": "hgb.87c.4.1.inspection-choice",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nach Wahl des Unternehmers entweder ihm oder einem von ihm zu bestimmenden Wirtschaftsprüfer oder vereidigten Buchsachverständigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.permittedInspector"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.choice_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-refusal",
+            "hgb-agent-commission-accounts-auditor",
+            "hgb-agent-commission-accounts-book-expert",
+            "hgb-agent-commission-accounts-principal-designee",
+            "hgb-agent-commission-accounts-unqualified",
+            "hgb-agent-commission-accounts-choice-open"
+          ],
+          "premises": [
+            "Einsichtsweg und benannte Person entsprechen dem Wahlrecht und der gesetzlichen Prüferqualifikation"
+          ]
+        },
+        {
+          "id": "hgb.87c.4.1.necessary-records",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Einsicht in die Geschäftsbücher oder die sonstigen Urkunden so weit gewährt wird, wie dies zur Feststellung der Richtigkeit oder Vollständigkeit",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.recordWithinInspection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.records_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-refusal",
+            "hgb-agent-commission-accounts-receipt",
+            "hgb-agent-commission-accounts-unnecessary-document",
+            "hgb-agent-commission-accounts-other-object",
+            "hgb-agent-commission-accounts-necessity-open"
+          ],
+          "premises": [
+            "Einsicht ist in die konkrete zur Überprüfung erforderliche Unterlage zu gewähren"
+          ]
+        },
+        {
+          "id": "hgb.87c.5.1.mandatory-rights",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Diese Rechte des Handelsvertreters können nicht ausgeschlossen oder beschränkt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Review.ineffectiveRestriction"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAccounts.Examples.protection_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-accounts-excluded",
+            "hgb-agent-commission-accounts-restricted",
+            "hgb-agent-commission-accounts-monthly",
+            "hgb-agent-commission-accounts-other-term",
+            "hgb-agent-commission-accounts-term-open"
+          ],
+          "premises": [
+            "Die Klausel greift unwirksam in ein gesetzliches Kontrollrecht ein"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Maßgeblich ist die Geltung der genannten Vorschriften für das geprüfte Handelsvertreterverhältnis.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "87",
+          "xmlDocumentId": "BJNR002190897BJNE009901309",
+          "sha256": "6bb27e50e9c57f007056bebb7695f52f8cbd0d36cf4134aa05bf1b0828f4a996",
+          "pinpoint": "§ 87 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.87c.1.1.monthly-account",
+            "hgb.87c.2.1.book-extract"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Der Handelsvertreter hat Anspruch auf Provision"
+            }
+          ]
+        },
+        {
+          "paragraph": "87a",
+          "xmlDocumentId": "BJNR002190897BJNE010001309",
+          "sha256": "dc53477c0c8c34a4a63f0657ec65027b4b3849719aa735bdd31e048ca76f9ad5",
+          "pinpoint": "§ 87a Abs. 4 HGB",
+          "usedBy": [
+            "hgb.87c.1.2.prompt-and-outer-limit",
+            "hgb.87c.3.1.material-information"
+          ],
+          "passages": [
+            {
+              "absatz": "4",
+              "nummer": null,
+              "excerpt": "Der Anspruch auf Provision wird am letzten Tag des Monats fällig"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

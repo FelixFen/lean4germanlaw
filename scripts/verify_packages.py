@@ -184,14 +184,19 @@ def verify_external_sources(package):
                 or not nonempty_string(record["promulgationEvidence"])):
             raise ValueError(f"Abweichende Fassungsangaben oder fehlende Prüfgrenze für {identity}.")
         entries = require_list(record["sections"], f"Fundstellen für {identity}")
-        identifiers([entry["paragraph"] for entry in entries], f"Fundstellen für {identity}", r"[0-9]+[a-z]?")
-        available = sections(root)
+        identifiers([entry.get("provision", "§ " + entry.get("paragraph", "")) for entry in entries],
+                    f"Fundstellen für {identity}", r"(?:§ |Art )[0-9]+[a-z]?")
+        available = {node.findtext("metadaten/enbez"): node for node in root.findall("norm")}
         for entry in entries:
-            node = available.get(entry["paragraph"])
-            linked = identifiers(entry["usedBy"], f"Aussagen für {identity} § {entry['paragraph']}")
+            label = entry.get("provision", "§ " + entry.get("paragraph", ""))
+            node = available.get(label)
+            linked = identifiers(entry["usedBy"], f"Aussagen für {identity} {label}")
             if (node is None or node.get("doknr") != entry["xmlDocumentId"] or section_digest(node) != entry["sha256"]
                     or not nonempty_string(entry["pinpoint"]) or not linked or not linked <= claims):
-                raise ValueError(f"Quellenanker für {identity} § {entry['paragraph']} weicht ab.")
+                raise ValueError(f"Quellenanker für {identity} {label} weicht ab.")
+            for passage in require_list(entry.get("passages", []), f"Wortlautanker für {identity} {label}"):
+                if not matches_excerpt(node, passage):
+                    raise ValueError(f"Wortlautanker für {identity} {label} weicht ab.")
         if not entries:
             raise ValueError(f"Für {identity} fehlen zugeordnete Fundstellen.")
 
@@ -539,7 +544,7 @@ def check_witnesses(values, known, context):
     return cited
 
 
-def verify_runtime(packages, source, legacy, path):
+def verify_runtime(packages, source, legacy, path, *, external_locations=None):
     runtime = read_json(path)
     if type(runtime["schemaVersion"]) is not int or runtime["schemaVersion"] != 1 or runtime["normSet"] != source["id"]:
         raise ValueError("Normenstand oder Schema im Paketlauf weicht von der Quelle ab.")
@@ -550,10 +555,12 @@ def verify_runtime(packages, source, legacy, path):
     runs = {run["id"]: run for run in run_list}
     if len(runs) != len(run_list) or runs.keys() != {package["id"] for package in packages}:
         raise ValueError("Paketkennungen im Laufbericht weichen von den Quellenpaketen ab.")
-    known = set(legacy) | {claim["id"] for package in packages for claim in claims_of(package)}
+    local_sources = set(legacy) | {claim["id"] for package in packages for claim in claims_of(package)}
+    external_locations = external_locations or {}
     for package in packages:
         package_id = package["id"]
         run = runs[package_id]
+        known = local_sources.union(external_locations.get(package_id, {}))
         if not nonempty_string(run["title"]):
             raise ValueError(f"Titel im Laufbericht für {package_id} fehlt.")
         case_links, annotated = {}, []
@@ -620,7 +627,7 @@ def claim_case_evidence(claim, cases):
     return evidence
 
 
-def make_report(source, rows, bound, packages, audit, runs):
+def make_report(source, rows, bound, packages, audit, runs, *, external_locations=None):
     legacy_rules = {number for number, (_, item) in bound.items()
                     if any(claim["formalizationLinks"]["rules"] for claim in item["statements"])}
     package_sections = [section for package in packages for section in package["sections"]]
@@ -663,6 +670,7 @@ def make_report(source, rows, bound, packages, audit, runs):
         })
     status_counts = Counter(claim["status"] for package in packages for claim in claims_of(package))
     locations = locations_for(source, [*(entry for _, entry in bound.values()), *package_sections])
+    external_locations = external_locations or {}
     case_evidence_counts = Counter()
     reported_packages = []
     for package in packages:
@@ -682,7 +690,8 @@ def make_report(source, rows, bound, packages, audit, runs):
                 for case_id in claim["caseIds"]:
                     case_theorems[case_id].update(claim["leanTheorems"])
             sections.append(dict(section, statements=claims))
-        cases = [dict(case, sourceLocations=[locations[identity] for identity in case["sourceIds"]],
+        package_locations = locations | external_locations.get(package["id"], {})
+        cases = [dict(case, sourceLocations=[package_locations[identity] for identity in case["sourceIds"]],
                       relatedAuditedTheorems=sorted(case_theorems[case["id"]])) for case in run["cases"]]
         reported_packages.append(dict(package, title=run["title"], profile=run["profile"], sections=sections, cases=cases))
     return {
@@ -816,11 +825,19 @@ def markdown(report, json_path, case_archive=None, *, statute="BGB",
         if package.get("externalSources") or package.get("crossReferences"):
             lines += ["", "### Gelesene Quellen für externe Prämissen", ""]
             for entry in package.get("externalSources", []):
-                locators = ", ".join(f"§ {item['paragraph']} ({item['pinpoint']})" for item in entry["sections"])
+                locators = ", ".join(
+                    f"{item['provision'] if 'provision' in item else '§ ' + item['paragraph']} ({item['pinpoint']})"
+                    for item in entry["sections"])
                 lines.append(f"- {entry['statute']} {locators}. [Archiv](../{entry['path']}) · [Gesetze im Internet]({entry['url']})")
             for entry in package.get("crossReferences", []):
                 locators = ", ".join(item["citation"] for item in entry["provisions"])
                 lines.append(f"- {locators}. [Archiv](../{entry['xmlPath']}) · [Gesetze im Internet]({entry['url']})")
+        if package.get("euSources"):
+            lines += ["", "### Quellen des Europäischen Unionsrechts", ""]
+            for entry in package["euSources"]:
+                locators = ", ".join(dict.fromkeys(item["pinpoint"] for item in entry["locations"]))
+                lines.append(f"- {entry['title']}, {entry['citation']}, {locators}. {entry['temporalApplicability']} "
+                             f"[Archiv](../{entry['path']}) · [Amt für Veröffentlichungen]({entry['url']})")
         if package.get("interpretiveSources"):
             lines += ["", "### Gesetzgebungsmaterial zur Auslegung", ""]
             for entry in package["interpretiveSources"]:
@@ -832,6 +849,12 @@ def markdown(report, json_path, case_archive=None, *, statute="BGB",
                 locators = ", ".join(dict.fromkeys(item["pinpoint"] for item in entry["locations"]))
                 lines.append(f"- {entry['citation']}, {locators}. {entry['temporalApplicability']} "
                              f"[Archiv](../{entry['path']}) · [Bundesgesetzblatt]({entry['url']})")
+        if package.get("caseLawSources"):
+            lines += ["", "### Veröffentlichte Rechtsprechung", ""]
+            for entry in package["caseLawSources"]:
+                locators = ", ".join(dict.fromkeys(item["pinpoint"] for item in entry["locations"]))
+                lines.append(f"- {entry['title']}, {entry['citation']}, {locators}. "
+                             f"[Archiv](../{entry['path']}) · [Gericht]({entry['url']})")
         if package.get("decisionReferences"):
             lines += ["", "### Amtlich veröffentlichte gerichtliche Entscheidungsformeln", ""]
             for entry in package["decisionReferences"]:

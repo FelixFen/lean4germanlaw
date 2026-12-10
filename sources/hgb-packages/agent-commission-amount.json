@@ -1,0 +1,252 @@
+{
+  "schemaVersion": 1,
+  "id": "agent-commission-amount",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.AgentCommissionAmountCases",
+  "limits": [
+    "Die Preisbestandteile werden trennscharf in Cent erfasst. Ausgangswert ist das Hauptentgelt nach tatsächlich gewährtem Barzahlungsnachlass ohne die eigens aufgeführten Nebenkosten. Der rechnerische Provisionsbetrag bleibt ein exakter Centbruch.",
+    "Die vertragliche oder orts- und branchenübliche Quote, der rechtliche Charakter der Preisbestandteile sowie die frühesten Kündigungstermine des Dritten werden anhand der Vertrags- und Rechnungsdaten festgestellt.",
+    "Jede Rate wird genau einem Kündigungsabschnitt zugeordnet. Periodenübergreifende Entgeltbestandteile müssen vor der Berechnung auf die zugehörigen Abschnitte verteilt sein. Anspruchsgrund und Fälligkeit bleiben gesonderte Rechtsfragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "87b",
+      "xmlDocumentId": "BJNR002190897BJNE010100300",
+      "sha256": "64c5938e38fffa3ece286d2c15c33448c2999d2bdb8c7e1f290cad1bb52a7c31",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.87b.1.1.customary-rate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Höhe der Provision nicht bestimmt, so ist der übliche Satz als vereinbart anzusehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.customaryRate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.rate_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-invoice",
+            "hgb-agent-commission-amount-agreed-rate",
+            "hgb-agent-commission-amount-wrong-rate",
+            "hgb-agent-commission-amount-rate-open"
+          ],
+          "premises": [
+            "Mangels festgelegter Höhe entspricht der maßgebliche Satz der üblichen Provision"
+          ]
+        },
+        {
+          "id": "hgb.87b.2.1.payable-consideration",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "von dem Entgelt zu berechnen, das der Dritte oder der Unternehmer zu leisten hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.proposedBasisCorrect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.basis_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-invoice",
+            "hgb-agent-commission-amount-fixed-term",
+            "hgb-agent-commission-amount-first-window",
+            "hgb-agent-commission-amount-other-payer",
+            "hgb-agent-commission-amount-net-after-discount",
+            "hgb-agent-commission-amount-payer-open"
+          ],
+          "premises": [
+            "Die vorgeschlagene Grundlage entspricht der geschuldeten Gegenleistung"
+          ]
+        },
+        {
+          "id": "hgb.87b.2.2.cash-discount",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nachlässe bei Barzahlung sind nicht abzuziehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.correctCashTreatment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.cash_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-invoice",
+            "hgb-agent-commission-amount-net-after-discount",
+            "hgb-agent-commission-amount-costs-open"
+          ],
+          "premises": [
+            "Der tatsächlich gewährte Barzahlungsnachlass ist in der Bemessungsgrundlage enthalten"
+          ]
+        },
+        {
+          "id": "hgb.87b.2.2.incidental-charges",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "es sei denn, daß die Nebenkosten dem Dritten besonders in Rechnung gestellt sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.correctCostTreatment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.charges_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-invoice",
+            "hgb-agent-commission-amount-deduct-freight",
+            "hgb-agent-commission-amount-add-extra-charge",
+            "hgb-agent-commission-amount-costs-open"
+          ],
+          "premises": [
+            "Enthaltene Nebenkosten zählen mit, dem Dritten gesondert berechnete Nebenkosten bleiben außen vor"
+          ]
+        },
+        {
+          "id": "hgb.87b.2.3.statutory-vat-disclosure",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Umsatzsteuer, die lediglich auf Grund der steuerrechtlichen Vorschriften in der Rechnung gesondert ausgewiesen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.correctVatTreatment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.vat_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-invoice",
+            "hgb-agent-commission-amount-deduct-vat",
+            "hgb-agent-commission-amount-costs-open"
+          ],
+          "premises": [
+            "Der bloß steuerrechtliche Ausweis der Umsatzsteuer lässt diese in der Bemessungsgrundlage"
+          ]
+        },
+        {
+          "id": "hgb.87b.3.1.fixed-duration",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "vom Entgelt für die Vertragsdauer zu berechnen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.fixedPeriod"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.duration_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-fixed-term",
+            "hgb-agent-commission-amount-one-rate",
+            "hgb-agent-commission-amount-first-window",
+            "hgb-agent-commission-amount-rent-open"
+          ],
+          "premises": [
+            "Das gesamte Entgelt der festen Gebrauchsüberlassungs- oder Nutzungsdauer ist anzusetzen"
+          ]
+        },
+        {
+          "id": "hgb.87b.3.2.first-termination-period",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "bis zu dem Zeitpunkt zu berechnen, zu dem erstmals von dem Dritten gekündigt werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.initialIndefinitePeriod"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.initial_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-first-window",
+            "hgb-agent-commission-amount-overlong-window",
+            "hgb-agent-commission-amount-fixed-term",
+            "hgb-agent-commission-amount-contract-open"
+          ],
+          "premises": [
+            "Der erste Berechnungsabschnitt endet beim frühestmöglichen Kündigungstermin des Dritten"
+          ]
+        },
+        {
+          "id": "hgb.87b.3.2.renewed-period",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Anspruch auf weitere entsprechend berechnete Provisionen, wenn der Vertrag fortbesteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Review.continuedPeriod"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.AgentCommissionAmount.Examples.renewal_cases"
+          ],
+          "caseIds": [
+            "hgb-agent-commission-amount-extension",
+            "hgb-agent-commission-amount-terminated",
+            "hgb-agent-commission-amount-first-window",
+            "hgb-agent-commission-amount-continuation-open"
+          ],
+          "premises": [
+            "Weiteres Entgelt ist für einen tatsächlich fortgesetzten Kündigungsabschnitt provisionsfähig"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "temporalApplicability": "Maßgeblich ist die Geltung der genannten Vorschriften für das geprüfte Handelsvertreterverhältnis.",
+      "promulgationEvidence": "Archivierte nichtamtliche Konsolidierung; aussagenbezogene Fassung und Fundstelle sind verzeichnet.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "87",
+          "xmlDocumentId": "BJNR002190897BJNE009901309",
+          "sha256": "6bb27e50e9c57f007056bebb7695f52f8cbd0d36cf4134aa05bf1b0828f4a996",
+          "pinpoint": "§ 87 Abs. 1 HGB",
+          "usedBy": [
+            "hgb.87b.1.1.customary-rate",
+            "hgb.87b.2.1.payable-consideration",
+            "hgb.87b.2.2.cash-discount",
+            "hgb.87b.2.2.incidental-charges",
+            "hgb.87b.2.3.statutory-vat-disclosure",
+            "hgb.87b.3.1.fixed-duration",
+            "hgb.87b.3.2.first-termination-period",
+            "hgb.87b.3.2.renewed-period"
+          ],
+          "passages": [
+            {
+              "absatz": "1",
+              "nummer": null,
+              "excerpt": "Der Handelsvertreter hat Anspruch auf Provision"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
