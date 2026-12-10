@@ -1,0 +1,357 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-authorization",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentAuthorizationCases",
+  "limits": [
+    "Zahlungsvorgang, technisch zugeordneter Auftrag, tatsächliche Ausführung und rechtliche Zustimmung sind getrennt. Einsatz eines Instruments und Authentifizierung allein tragen keine positive Autorisierung.",
+    "Vorherige Einwilligung und spätere Genehmigung haben unterschiedliche Ereigniszeiten. Gesonderte Abrede erlaubt die Genehmigung für den bezeichneten Fall. Die zwei Modelle zur zeitlichen Reichweite von 'zuvor' sind demonstrative Auslegungsannahmen. Sie behaupten keinen fachwissenschaftlich erhobenen Meinungsstreit.",
+    "Widerruflichkeit des Auftrags nach § 675p und rechtlicher Zugang bleiben eingegrenzte Eingaben. Die geltende § 675i Abs. 2 Nr. 5-Ausnahme wird als gesonderte tatsächliche Prämisse übernommen und ausgewertet. Eine noch offene Beleglage wird von konkreter Ablehnung getrennt.",
+    "Rückwirkungsfragen außerhalb der von § 675j bezeichneten Autorisierung, Sicherheiten und Erstattung des Zahlungsbetrags sind Gegenstand eigener Vorschriften und hier gesondert zu beurteilen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentAuthorization",
+    "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking"
+  ],
+  "sections": [
+    {
+      "paragraph": "675j",
+      "xmlDocumentId": "BJNR001950896BJNE266501123",
+      "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675j.1.1.payment-effective-for-payer-only-with-authorization",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Zahlungsvorgang ist gegenüber dem Zahler nur wirksam, wenn er diesem zugestimmt hat (Autorisierung).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.Subject.identified",
+            "GermanLegalLean.BGB.PaymentAuthorization.Subject.execution",
+            "GermanLegalLean.BGB.PaymentAuthorization.Grant.base",
+            "GermanLegalLean.BGB.PaymentAuthorization.Grant.authorizesAtExecution",
+            "GermanLegalLean.BGB.PaymentAuthorization.File.paymentAuthorized"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.executed_payment_needs_exact_legal_consent_even_when_the_instrument_was_used",
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.series_withdrawal_does_not_remove_earlier_or_unrelated_consent",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.actual_consent_and_agreed_method_have_distinct_positive_negative_and_unresolved_cases",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.authorization_checks_a_positive_order_time_and_that_the_card_was_already_agreed"
+          ],
+          "caseIds": [
+            "675j-KEIN-SCHLUSS-AUS-INSTRUMENT",
+            "675j-WIDERRUF-SERIE"
+          ],
+          "premises": [
+            "Prüfung betrifft eine tatsächlich ausgeführte und genau zugeordnete Zahlung im Verhältnis zum Zahler. Eine technisch erfasste Auftragskennung belegt noch keine tatsächliche Zustimmung. Fehlende, bestrittene oder ausdrücklich ausgeschlossene Zustimmung bleiben verschieden."
+          ]
+        },
+        {
+          "id": "bgb.675j.1.2.prior-consent",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Zustimmung kann entweder als Einwilligung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.Grant.authorizesAtExecution"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.executed_payment_needs_exact_legal_consent_even_when_the_instrument_was_used",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.actual_consent_and_agreed_method_have_distinct_positive_negative_and_unresolved_cases",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.authorization_checks_a_positive_order_time_and_that_the_card_was_already_agreed"
+          ],
+          "caseIds": [
+            "675j-KEIN-SCHLUSS-AUS-INSTRUMENT"
+          ],
+          "premises": [
+            "Zurechenbare und rechtlich wirksame konkrete Einwilligung liegt vor tatsächlicher Ausführung. Rechtliche Reihenfolge bei identischen Zeitmarken ist eine eigene Feststellung."
+          ]
+        },
+        {
+          "id": "bgb.675j.1.2.subsequent-approval-if-prearranged",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "sofern zwischen dem Zahler und seinem Zahlungsdienstleister zuvor vereinbart, als Genehmigung erteilt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.Grant.authorizesAtExecution"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.later_authorization_uses_its_own_date_and_lawful_prearrangement",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.an_approval_acquires_a_later_time_and_is_scoped_to_the_actual_prior_agreement"
+          ],
+          "caseIds": [
+            "675j-SPAETERE-GENEHMIGUNG"
+          ],
+          "premises": [
+            "Nachträgliche Genehmigung erfolgt tatsächlich nach Ausführung. Die genau zugeordnete frühere Abrede ist gesondert belegt. Modellannahmen unterscheiden 'vor Genehmigung' und 'vor Ausführung'. Bei entscheidungserheblichem Unterschied bleibt das Standardprofil ausdrücklich offen."
+          ]
+        },
+        {
+          "id": "bgb.675j.1.3.agreement-on-means-and-manner-of-consent",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Art und Weise der Zustimmung sind zwischen dem Zahler und seinem Zahlungsdienstleister zu vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.MethodAgreement.procedureAdmitted",
+            "GermanLegalLean.BGB.PaymentAuthorization.Grant.methodSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.executed_payment_needs_exact_legal_consent_even_when_the_instrument_was_used",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.actual_consent_and_agreed_method_have_distinct_positive_negative_and_unresolved_cases",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.authorization_checks_a_positive_order_time_and_that_the_card_was_already_agreed",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.one_identified_agreement_cannot_have_different_dates_when_proving_this_method_and_instrument"
+          ],
+          "caseIds": [
+            "675j-KEIN-SCHLUSS-AUS-INSTRUMENT"
+          ],
+          "premises": [
+            "Genau dieser Zahler und sein Anbieter haben die bestimmte Methode vereinbart. Die konkret verwendete Methode und deren rechtliche Geltung bei Abgabe werden separat geprüft."
+          ]
+        },
+        {
+          "id": "bgb.675j.1.4.agreement-on-identified-payment-instrument",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Insbesondere kann vereinbart werden, dass die Zustimmung mittels eines bestimmten Zahlungsinstruments erteilt werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.MethodAgreement.instrumentAdmitted",
+            "GermanLegalLean.BGB.PaymentAuthorization.Grant.methodSatisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.executed_payment_needs_exact_legal_consent_even_when_the_instrument_was_used",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.authorization_checks_a_positive_order_time_and_that_the_card_was_already_agreed",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.one_identified_agreement_cannot_have_different_dates_when_proving_this_method_and_instrument"
+          ],
+          "caseIds": [
+            "675j-KEIN-SCHLUSS-AUS-INSTRUMENT"
+          ],
+          "premises": [
+            "Das exakt zugeordnete Zahlungsinstrument ist als Methode vereinbart. Bloße technische Nutzung wird von tatsächlich belegter zurechenbarer Zustimmung unterschieden."
+          ]
+        },
+        {
+          "id": "bgb.675j.2.1.payer-revokes-notice-to-provider-while-order-revocable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Zustimmung kann vom Zahler durch Erklärung gegenüber dem Zahlungsdienstleister so lange widerrufen werden, wie der Zahlungsauftrag widerruflich ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.Withdrawal.bound",
+            "GermanLegalLean.BGB.PaymentAuthorization.Withdrawal.revokesIndividual",
+            "GermanLegalLean.BGB.PaymentAuthorization.File.paymentAuthorized"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.individual_revocation_and_the_instrument_exception_refer_to_one_payment_order",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.revocation_depends_on_the_payer_the_recipient_and_the_appropriate_order_or_series"
+          ],
+          "caseIds": [
+            "675j-WIDERRUF-EINZELAUFTRAG"
+          ],
+          "premises": [
+            "Erklärung des Zahlers gegenüber dem eigenen Zahlungsdienstleister und wirksamer Zugang sind belegt. Widerruflichkeit des genau zugeordneten Auftrags nach § 675p ist eine eigene Prämisse. Die konkret angewandte Kleinbetragsausnahme aus § 675i wird sofort ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.675j.2.2.revoking-series-consent-removes-authorization-for-later-payments",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Auch die Zustimmung zur Ausführung mehrerer Zahlungsvorgänge kann mit der Folge widerrufen werden, dass jeder nachfolgende Zahlungsvorgang nicht mehr autorisiert ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorization.Extent.includes",
+            "GermanLegalLean.BGB.PaymentAuthorization.Withdrawal.seriesRemovesAuthorization",
+            "GermanLegalLean.BGB.PaymentAuthorization.File.paymentAuthorized"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizationCases.series_withdrawal_does_not_remove_earlier_or_unrelated_consent",
+            "GermanLegalLean.Verification.IndependentAuthorizationAndBlocking.revocation_depends_on_the_payer_the_recipient_and_the_appropriate_order_or_series"
+          ],
+          "caseIds": [
+            "675j-WIDERRUF-SERIE"
+          ],
+          "premises": [
+            "Erfasste Serie und konkrete Zahlung sind zugeordnet. Der Widerruf erfasst nur Nachfolger in genau dieser Serie und lässt rechtlich eigenständige Zahlungszustimmungen getrennt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 4, Geldvorgang und konkret zugeordneter Auftrag",
+          "usedBy": [
+            "bgb.675j.1.1.payment-effective-for-payer-only-with-authorization",
+            "bgb.675j.1.2.prior-consent",
+            "bgb.675j.1.2.subsequent-approval-if-prearranged"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 5, genaue Ausnahme von Widerruflichkeit bei einem Kleinbetragsinstrument und konkreten Vorgang",
+          "usedBy": [
+            "bgb.675j.2.1.payer-revokes-notice-to-provider-while-order-revocable"
+          ]
+        },
+        {
+          "paragraph": "675p",
+          "xmlDocumentId": "BJNR001950896BJNE267101123",
+          "sha256": "87f81dbd4cb89f26db806a3bf1b939965d9018fb769df3ac6411c441c3a53e02",
+          "pinpoint": "Widerrufbarkeit des konkreten Zahlungsauftrags bei Zugang der Erklärung",
+          "usedBy": [
+            "bgb.675j.2.1.payer-revokes-notice-to-provider-while-order-revocable"
+          ]
+        },
+        {
+          "paragraph": "675w",
+          "xmlDocumentId": "BJNR001950896BJNE267801123",
+          "sha256": "f46438fb3969b071d0044f2404354d534db35b8c4f0cb547c0a184a01cfd41aa",
+          "pinpoint": "Eigenständiger Authentifizierungs- und Autorisierungsnachweis bei streitiger Zahlung",
+          "usedBy": [
+            "bgb.675j.1.1.payment-effective-for-payer-only-with-authorization",
+            "bgb.675j.1.4.agreement-on-identified-payment-instrument"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 4, im Nichtverbraucherverhältnis gesonderte Abdingbarkeit von § 675j Abs. 2",
+          "usedBy": [
+            "bgb.675j.2.1.payer-revokes-notice-to-provider-while-order-revocable",
+            "bgb.675j.2.2.revoking-series-consent-removes-authorization-for-later-payments"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zeitpunkt und rechtlicher Empfänger des Zugangs einer Willenserklärung",
+          "usedBy": [
+            "bgb.675j.2.1.payer-revokes-notice-to-provider-while-order-revocable",
+            "bgb.675j.2.2.revoking-series-consent-removes-authorization-for-later-payments"
+          ]
+        },
+        {
+          "paragraph": "182",
+          "xmlDocumentId": "BJNR001950896BJNE017402377",
+          "sha256": "54665d4b2edf17f0c9f263573dd0075cff334974020ace51329e1c32572361d8",
+          "pinpoint": "Allgemeine Zustimmungsvorschrift und speziell vereinbarte Anforderungen für Zahlungsdienste",
+          "usedBy": [
+            "bgb.675j.1.3.agreement-on-means-and-manner-of-consent",
+            "bgb.675j.1.4.agreement-on-identified-payment-instrument"
+          ]
+        },
+        {
+          "paragraph": "183",
+          "xmlDocumentId": "BJNR001950896BJNE017502377",
+          "sha256": "a279bbaa240ff29375ef68b136e5db2c7385d9930fa9facd495c420b6b8e437f",
+          "pinpoint": "Allgemeiner Einwilligungsbegriff und besondere Widerrufsvoraussetzungen im Zahlungsdiensteuntertitel",
+          "usedBy": [
+            "bgb.675j.1.2.prior-consent",
+            "bgb.675j.2.1.payer-revokes-notice-to-provider-while-order-revocable"
+          ]
+        },
+        {
+          "paragraph": "184",
+          "xmlDocumentId": "BJNR001950896BJNE017603377",
+          "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+          "pinpoint": "Spätere Genehmigung und gesonderte zivilrechtliche Rückwirkungsfrage",
+          "usedBy": [
+            "bgb.675j.1.2.subsequent-approval-if-prearranged"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 20 zum konkret vereinbarten Zahlungsinstrument",
+          "usedBy": [
+            "bgb.675j.1.3.agreement-on-means-and-manner-of-consent",
+            "bgb.675j.1.4.agreement-on-identified-payment-instrument"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Gesetzesbegründung erläutert die Anpassung der verwendeten Begriffe und die Anschlussregel des ZAG. Die aktuelle Vorschrift wird eigenständig wortlautgebunden geprüft.",
+      "locations": [
+        {
+          "pages": "Druck-S. 156",
+          "context": "Redaktionelle Anpassung des Begriffs Zahlungsinstrument in § 675j nach der Zweiten Zahlungsdiensterichtlinie.",
+          "usedBy": [
+            "bgb.675j.1.4.agreement-on-identified-payment-instrument"
+          ]
+        }
+      ]
+    }
+  ]
+}

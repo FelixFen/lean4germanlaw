@@ -439,6 +439,17 @@ def acquisitions (basic : Basic) : Path → List (Branch Acquisition)
   | .constitutum facts => byConstitutum basic facts
   | .assignment facts => byAssignment basic facts
 
+/-- A referring provision can prescribe a particular time for testing good faith while
+the underlying route keeps its agreement, possession and loss requirements. -/
+def withGoodFaithAt (basic : Basic) (candidate : Branch Acquisition)
+    (faithAt : Observation) : Branch Acquisition :=
+  match candidate.outcome.goodFaithPrerequisites with
+  | none => candidate
+  | some requirements =>
+    let lossExceptions := if candidate.outcome.route == .ship then basic.shipLossExceptions else basic.exceptions935
+    {candidate with guard := .all [requirements, .deny (titleBadFaith basic.context faithAt),
+      clear935 basic.context candidate.outcome.event lossExceptions]}
+
 structure ThirdPartyRight where
   id : String
   holder : String
@@ -524,14 +535,15 @@ private def rightBranch (right : ThirdPartyRight) (id : String) (sources : List 
     (event : Observation) (guard : Guard) : Branch RightEffect :=
   ⟨id, sources.eraseDups, right.id, ⟨right.id, status, event⟩, guard, event.when?.bind Moment.tick?⟩
 
-def thirdPartyEffects (c : Context) (right : ThirdPartyRight) (title : Branch Acquisition) :
+def thirdPartyEffectsAt (c : Context) (right : ThirdPartyRight) (title : Branch Acquisition)
+    (faithAt : Option Observation) :
     List (Branch RightEffect) :=
   let base := rightBase c right title
   let acquisition := title.outcome
   let retainedByHolder := thirdHolder right acquisition
   let effects := (rightTriggers c right acquisition).flatMap fun trigger =>
     let sources := title.sources ++ [extinctSource, extinctFaithSource] ++ trigger.sources
-    let faith := rightBadFaith c right trigger.time
+    let faith := rightBadFaith c right (faithAt.getD trigger.time)
     let premise := .all [base, trigger.guard]
     [rightBranch right (title.id ++ "-" ++ trigger.id ++ "-extinct") (thirdHolderSource :: sources)
         .extinct trigger.time (.all [premise, .deny faith, .deny retainedByHolder]),
@@ -555,6 +567,10 @@ def thirdPartyEffects (c : Context) (right : ThirdPartyRight) (title : Branch Ac
           .deny (relevantPossession936 c acquisition action)])]
     | _ => []
   effects ++ holder ++ origin ++ waiting
+
+def thirdPartyEffects (c : Context) (right : ThirdPartyRight) (title : Branch Acquisition) :
+    List (Branch RightEffect) :=
+  thirdPartyEffectsAt c right title none
 
 private def acquisitionText (c : Context) (result : Acquisition) : String :=
   let basis := match result.mode with

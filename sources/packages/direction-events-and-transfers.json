@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "id": "direction-events-and-transfers",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.DirectionEventCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.DirectionEvents",
+    "GermanLegalLean.Statutes.BGB.DirectionTransfers",
+    "GermanLegalLean.Verification.IndependentDirectionEvents"
+  ],
+  "limits": [
+    "§ 789 prüft vier Anzeigegründe und die zugeordnete Anzeige, insbesondere die tatsächliche Reihenfolge von Anlass, Abgabe und Zugang. Haftungsfolgen verspäteter Anzeigen bleiben eigenständig.",
+    "§ 790 behandelt tatsächlich zugegangene Widerrufe und deren operative Wirkung auf dieselbe Anweisung. Ohne nachgewiesenen Umfang einer bereits bewirkten Teilleistung oder ohne ausreichend belegte Reihenfolge bleibt die Widerrufswirkung offen.",
+    "§ 791 unterscheidet Abgabe und Aushändigung, wenn beide rechtlich und zeitlich einzeln belegt sind. Erbfolge, Vertretungsänderung, sonstiges Erlöschen und ursprünglich fehlende Geschäftsfähigkeit bleiben eigene Fragen.",
+    "§ 792 wird für den konkret identifizierten Erwerb vom ursprünglichen Anweisungsempfänger geprüft. Mehrgliedrige Erwerbsketten und Erwerb kraft anderer Rechtsscheinregeln benötigen eigenständige Nachweise.",
+    "Die Vergleichsdaten für §§ 404 und 409 begründen vor Annahme keine eigene Forderung auf Zahlung. Andere Abtretungsvorschriften, insbesondere §§ 406–408 und § 410, brauchen eine eindeutig zugeordnete Anwendungsfrage und bleiben als Folgepfade sichtbar offen."
+  ],
+  "sections": [
+    {
+      "paragraph": "789",
+      "xmlDocumentId": "BJNR001950896BJNE081702377",
+      "sha256": "92ac1b5df7e7d6e342c45dc0aa7fa42d859522df4b7e3859c149f6c45fd74493",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.789.1.notice-of-refusal-to-accept-before-performance-time",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verweigert der Angewiesene vor dem Eintritt der Leistungszeit die Annahme der Anweisung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.ReportCause.noticeObligation",
+            "GermanLegalLean.BGB.DirectionEvents.Notice.dischargesDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.notice_duty_follows_each_of_the_four_separately_timed_triggers",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_is_required_on_each_separate_reason_with_only_acceptance_refusal_measured_against_due_time",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_must_be_given_to_the_issuer_about_the_particular_trigger_and_promptly",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_arriving_after_an_event_is_not_enough_if_it_was_sent_before_the_event"
+          ],
+          "caseIds": [
+            "direction-events-refused-acceptance-early",
+            "direction-events-refused-acceptance-too-late"
+          ],
+          "premises": [
+            "Rechtlich bestimmte Leistungszeit, konkret erklärte Annahmeverweigerung vor dieser Zeit und tatsächliche Anzeige werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.789.1.notice-of-refusal-to-perform",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder verweigert er die Leistung, so hat der Anweisungsempfänger dem Anweisenden unverzüglich Anzeige zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.ReportCause.noticeObligation",
+            "GermanLegalLean.BGB.DirectionEvents.Communication.arrival",
+            "GermanLegalLean.BGB.DirectionEvents.Notice.dischargesDuty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.notice_duty_follows_each_of_the_four_separately_timed_triggers",
+            "GermanLegalLean.BGB.DirectionEventCases.a_notice_must_actually_reach_the_issuer_and_relate_to_a_trigger_already_occurred",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_is_required_on_each_separate_reason_with_only_acceptance_refusal_measured_against_due_time",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_must_be_given_to_the_issuer_about_the_particular_trigger_and_promptly",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_arriving_after_an_event_is_not_enough_if_it_was_sent_before_the_event"
+          ],
+          "caseIds": [
+            "direction-events-refused-performance",
+            "direction-events-notice-before-event"
+          ],
+          "premises": [
+            "Verweigerte Leistung und Zugang der Anzeige beim Anweisenden sind jeweils festgestellt. Unverzüglichkeit ist eine dem Vorgang zugeordnete rechtliche Beurteilung."
+          ]
+        },
+        {
+          "id": "bgb.789.2.notice-if-the-recipient-cannot-assert-the-direction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn der Anweisungsempfänger die Anweisung nicht geltend machen kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.Trigger.bound",
+            "GermanLegalLean.BGB.DirectionEvents.ReportCause.noticeObligation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.notice_duty_follows_each_of_the_four_separately_timed_triggers",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_is_required_on_each_separate_reason_with_only_acceptance_refusal_measured_against_due_time"
+          ],
+          "caseIds": [
+            "direction-events-recipient-cannot"
+          ],
+          "premises": [
+            "Konkret belegte Hinderung des Anweisungsempfängers, dieselbe Anweisung geltend zu machen."
+          ]
+        },
+        {
+          "id": "bgb.789.2.notice-if-the-recipient-will-not-assert-the-direction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder will.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.Trigger.bound",
+            "GermanLegalLean.BGB.DirectionEvents.ReportCause.noticeObligation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.notice_duty_follows_each_of_the_four_separately_timed_triggers",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.notice_is_required_on_each_separate_reason_with_only_acceptance_refusal_measured_against_due_time"
+          ],
+          "caseIds": [
+            "direction-events-recipient-will-not"
+          ],
+          "premises": [
+            "Nachgewiesene Weigerung desselben Anweisungsempfängers, gerade die konkret bezeichnete Anweisung geltend zu machen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "790",
+      "xmlDocumentId": "BJNR001950896BJNE081802377",
+      "sha256": "1e794369bfa355cdd24b2bbc9a92c5265ebd7ae0d620f91d6f65cb1fc02dc75a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.790.1.revocation-to-drawee-before-effective-acceptance-or-performance",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "solange nicht der Angewiesene sie dem Anweisungsempfänger gegenüber angenommen oder die Leistung bewirkt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.Communication.revokes",
+            "GermanLegalLean.BGB.DirectionEvents.BindingHistory.priorAcceptance",
+            "GermanLegalLean.BGB.DirectionEvents.BindingHistory.priorPerformance",
+            "GermanLegalLean.BGB.DirectionEvents.RevocationCase.appliesBy",
+            "GermanLegalLean.BGB.DirectionEvents.notRevokedBy",
+            "GermanLegalLean.BGB.DirectionEvents.operativeAuthority",
+            "GermanLegalLean.BGB.DirectionEvents.operativeAcceptance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.receipt_of_revocation_precedes_effective_acceptance_and_displaces_future_effects",
+            "GermanLegalLean.BGB.DirectionEventCases.uncertainty_about_the_extent_of_a_past_performance_keeps_revocation_open",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.revocation_is_received_by_the_drawee_and_requires_consistent_previous_acceptance_and_performance",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.a_valid_revocation_precludes_the_subsequent_authority_and_acceptance_in_operational_review"
+          ],
+          "caseIds": [
+            "direction-events-early-revocation",
+            "direction-events-late-revocation",
+            "direction-events-prior-payment-extent-open"
+          ],
+          "premises": [
+            "Wirksamer Zugang desselben Widerrufs, frühere Annahme oder Leistung im genau geprüften Umfang und Zeitreihenfolge sind getrennt erfasst. Wirkungen bereits behandelter Zeitpunkte bleiben rekonstruierbar."
+          ]
+        },
+        {
+          "id": "bgb.790.2.revocation-remains-possible-despite-duty-to-recipient",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch dann, wenn der Anweisende durch den Widerruf einer ihm gegen den Anweisungsempfänger obliegenden Verpflichtung zuwiderhandelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.RecipientDuty.revocationDespiteBreach",
+            "GermanLegalLean.BGB.DirectionEvents.Communication.revokes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.receipt_of_revocation_precedes_effective_acceptance_and_displaces_future_effects",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.revocation_is_received_by_the_drawee_and_requires_consistent_previous_acceptance_and_performance"
+          ],
+          "caseIds": [
+            "direction-events-early-revocation",
+            "direction-events-late-revocation"
+          ],
+          "premises": [
+            "Die belegte Pflichtverletzung gegenüber demselben Empfänger ist eine eigenständige Folgeebene. Ihre weiteren Rechtsfolgen werden hier nicht entschieden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "791",
+      "xmlDocumentId": "BJNR001950896BJNE081902377",
+      "sha256": "e9956378d84e40321044ec55b921fb57cbcba907ae68575655986a1b7779baf5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.791.1.death-of-participant-does-not-extinguish-direction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anweisung erlischt nicht durch den Tod",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.ParticipantRole.party",
+            "GermanLegalLean.BGB.DirectionEvents.Dispatch.precedesChange",
+            "GermanLegalLean.BGB.DirectionEvents.ParticipantEvent.noExtinctionOnThisGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.death_or_new_incapacity_is_distinct_from_mere_preparation_and_other_ways_of_extinguishment",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.the_specific_later_life_event_does_not_by_itself_extinguish_the_direction"
+          ],
+          "caseIds": [
+            "direction-events-death-after-delivery",
+            "direction-events-death-after-dispatch",
+            "direction-events-death-dispatch-unknown"
+          ],
+          "premises": [
+            "Tod ist der konkreten Beteiligtenrolle und der bereits ausgehändigten oder nachweislich abgegebenen Anweisung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.791.1.subsequent-incapacity-of-participant-does-not-extinguish-direction",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder den Eintritt der Geschäftsunfähigkeit eines der Beteiligten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionEvents.ParticipantRole.party",
+            "GermanLegalLean.BGB.DirectionEvents.Dispatch.precedesChange",
+            "GermanLegalLean.BGB.DirectionEvents.ParticipantEvent.noExtinctionOnThisGround"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.death_or_new_incapacity_is_distinct_from_mere_preparation_and_other_ways_of_extinguishment",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.the_specific_later_life_event_does_not_by_itself_extinguish_the_direction"
+          ],
+          "caseIds": [
+            "direction-events-new-incapacity"
+          ],
+          "premises": [
+            "Der belegte spätere Eintritt der Geschäftsunfähigkeit bleibt von einer schon zuvor bestehenden Geschäftsunfähigkeit und anderen Beendigungsgründen getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "792",
+      "xmlDocumentId": "BJNR001950896BJNE082002377",
+      "sha256": "80056d55f18a674bda98c746954332addcd96e13676dc893bfb85e5423d85c0a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.792.1.1.contract-transfers-direction-even-before-acceptance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anweisungsempfänger kann die Anweisung durch Vertrag mit einem Dritten auf diesen übertragen, auch wenn sie noch nicht angenommen worden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.TransferKey.identified",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.contract",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.effective",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.evenBeforeAcceptance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.a_written_transfer_with_original_handover_can_precede_acceptance",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.a_rightful_written_transfer_requires_the_original_and_can_precede_the_acceptance"
+          ],
+          "caseIds": [
+            "direction-events-transfer-without-acceptance",
+            "direction-events-missing-original",
+            "direction-events-transfer-after-revocation"
+          ],
+          "premises": [
+            "Der konkrete Erwerbsvertrag und die im Vollzugszeitpunkt bestehende Berechtigung werden geprüft. Vorherige Annahme ist keine abstrakte Voraussetzung des Rechtserwerbs."
+          ]
+        },
+        {
+          "id": "bgb.792.1.2.transfer-declaration-must-be-in-writing",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Übertragungserklärung bedarf der schriftlichen Form.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.written",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.a_written_transfer_with_original_handover_can_precede_acceptance",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.a_rightful_written_transfer_requires_the_original_and_can_precede_the_acceptance"
+          ],
+          "caseIds": [
+            "direction-events-transfer-without-acceptance",
+            "direction-events-missing-original"
+          ],
+          "premises": [
+            "Die gesetzliche Schriftform mit belegten möglichen Äquivalenten betrifft die genau zugeordnete Verfügungserklärung."
+          ]
+        },
+        {
+          "id": "bgb.792.1.3.transfer-requires-surrender-of-direction-to-acquirer",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Zur Übertragung ist die Aushändigung der Anweisung an den Dritten erforderlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.TransferHandover.gave",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.handed",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.a_written_transfer_with_original_handover_can_precede_acceptance",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.a_rightful_written_transfer_requires_the_original_and_can_precede_the_acceptance"
+          ],
+          "caseIds": [
+            "direction-events-transfer-without-acceptance",
+            "direction-events-missing-original"
+          ],
+          "premises": [
+            "Die Originalurkunde muss tatsächlich zur Durchführung dieses Erwerbs an genau den Dritten ausgehändigt sein."
+          ]
+        },
+        {
+          "id": "bgb.792.2.1.issuer-may-exclude-transfer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anweisende kann die Übertragung ausschließen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.Exclusion.issued",
+            "GermanLegalLean.BGB.DirectionTransfers.Exclusion.applicableAtTransfer",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.barred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.the_two_paths_for_effectiveness_of_an_exclusion_against_the_drawee_are_distinct",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.operative_exclusion_and_the_two_ways_to_notify_the_drawee_have_separate_conditions"
+          ],
+          "caseIds": [
+            "direction-events-visible-exclusion",
+            "direction-events-communicated-exclusion",
+            "direction-events-transfer-without-acceptance"
+          ],
+          "premises": [
+            "Tatsächlich erklärter und zeitlich für den einzelnen Erwerb geltender Ausschluss ist getrennt von seiner Wirkung gegenüber dem Angewiesenen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.792.2.2.exclusion-effective-against-drawee-if-apparent-from-instruction",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Ausschließung ist dem Angewiesenen gegenüber nur wirksam, wenn sie aus der Anweisung zu entnehmen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.Exclusion.visibleToDrawee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.the_two_paths_for_effectiveness_of_an_exclusion_against_the_drawee_are_distinct",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.operative_exclusion_and_the_two_ways_to_notify_the_drawee_have_separate_conditions"
+          ],
+          "caseIds": [
+            "direction-events-visible-exclusion",
+            "direction-events-communicated-exclusion",
+            "direction-events-transfer-without-acceptance"
+          ],
+          "premises": [
+            "Die konkrete Ausschließung muss rechtlich aus der Anweisungsurkunde selbst entnehmbar sein."
+          ]
+        },
+        {
+          "id": "bgb.792.2.2.exclusion-effective-if-communicated-before-acceptance-or-performance",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder wenn sie von dem Anweisenden dem Angewiesenen mitgeteilt wird, bevor dieser die Anweisung annimmt oder die Leistung bewirkt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.Exclusion.communicatedToDrawee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.the_two_paths_for_effectiveness_of_an_exclusion_against_the_drawee_are_distinct",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.operative_exclusion_and_the_two_ways_to_notify_the_drawee_have_separate_conditions"
+          ],
+          "caseIds": [
+            "direction-events-communicated-exclusion",
+            "direction-events-late-communication"
+          ],
+          "premises": [
+            "Der rechtlich zugeordnete Zugang der Mitteilung wird vor wirksamer Annahme oder Leistung im geprüften Umfang festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.792.3.1.acceptance-to-acquirer-precludes-defences-from-former-recipients-relationship",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann er aus einem zwischen ihm und dem Anweisungsempfänger bestehenden Rechtsverhältnis Einwendungen nicht herleiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.AcquirerAcceptance.effective",
+            "GermanLegalLean.BGB.DirectionTransfers.FormerDefence.priorRelation",
+            "GermanLegalLean.BGB.DirectionTransfers.FormerDefence.excludedAfterAcceptance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.actual_acceptance_to_the_acquirer_displaces_the_specific_transferred_defence_only",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.acceptance_only_to_the_acquirer_displaces_the_already_founded_old_relationship_defence"
+          ],
+          "caseIds": [
+            "direction-events-transfer-without-acceptance",
+            "direction-events-acceptance-to-acquirer"
+          ],
+          "premises": [
+            "Der Angewiesene muss gerade gegenüber dem konkreten Erwerber wirksam annehmen. Die betroffene Einwendung entstammt dem Verhältnis des Angewiesenen zum früheren Empfänger."
+          ]
+        },
+        {
+          "id": "bgb.792.3.2.other-assignment-provisions-apply-correspondingly",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Übrigen finden auf die Übertragung der Anweisung die für die Abtretung einer Forderung geltenden Vorschriften entsprechende Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.assignmentForComparison",
+            "GermanLegalLean.BGB.DirectionTransfers.FormerDefence.mayBePreserved",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.noticeMatter",
+            "GermanLegalLean.BGB.DirectionTransfers.Transfer.noticeOpposable",
+            "GermanLegalLean.BGB.DirectionTransfers.CorrespondenceAspect.corresponds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.DirectionEventCases.actual_acceptance_to_the_acquirer_displaces_the_specific_transferred_defence_only",
+            "GermanLegalLean.BGB.DirectionEventCases.the_corresponding_notice_can_bind_the_former_recipient_even_without_an_effective_transfer",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.acceptance_only_to_the_acquirer_displaces_the_already_founded_old_relationship_defence",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.an_analogous_notice_can_be_opposable_even_though_the_transfer_itself_has_failed",
+            "GermanLegalLean.Verification.IndependentDirectionEvents.prior_revocation_of_the_underlying_direction_blocks_an_otherwise_effective_notice"
+          ],
+          "caseIds": [
+            "direction-events-transfer-without-acceptance",
+            "direction-events-acceptance-to-acquirer",
+            "direction-events-announced-ineffective-transfer"
+          ],
+          "premises": [
+            "§ 404 ist über die konkret historisch begründete Einwendung und die Sonderregel des Satzes 1 verknüpft. § 409 wird über den konkreten Anzeigevorgang einer fortwirkenden Ausgangsanweisung geprüft. Die Zuordnung anderer Vorschriften erfolgt nur für ausdrücklich bezeichnete verbleibende Teilfragen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierter Wortlaut der Anschlussstellen über Zugang, Schriftform, Anweisung und Abtretung. Die Anwendbarkeit älterer Fassungen ist nicht ermittelt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "121",
+          "xmlDocumentId": "BJNR001950896BJNE011202377",
+          "sha256": "cdfeb0022e1e357f9cd6b82ccb582237f66983a4e58108e99f0c89b3b85796c0",
+          "pinpoint": "Rechtlich zu bestimmende Unverzüglichkeit der späteren Anzeige, mit konkretem Auslöser und Zeitpunkt.",
+          "usedBy": [
+            "bgb.789.1.notice-of-refusal-to-accept-before-performance-time",
+            "bgb.789.1.notice-of-refusal-to-perform",
+            "bgb.789.2.notice-if-the-recipient-cannot-assert-the-direction",
+            "bgb.789.2.notice-if-the-recipient-will-not-assert-the-direction"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang von Anzeigen und Widerruf, gesondert davon Tod oder Geschäftsunfähigkeit nach rechtlicher Abgabe.",
+          "usedBy": [
+            "bgb.789.1.notice-of-refusal-to-perform",
+            "bgb.790.1.revocation-to-drawee-before-effective-acceptance-or-performance",
+            "bgb.791.1.death-of-participant-does-not-extinguish-direction",
+            "bgb.791.1.subsequent-incapacity-of-participant-does-not-extinguish-direction"
+          ]
+        },
+        {
+          "paragraph": "104",
+          "xmlDocumentId": "BJNR001950896BJNE009503377",
+          "sha256": "9e22cbee5ffbe3a1925e20e02502cf131fe9caa9e0a2c8ada94d3ba153c2eb00",
+          "pinpoint": "Feststellung des Eintritts der Geschäftsunfähigkeit der konkret beteiligten Person.",
+          "usedBy": [
+            "bgb.791.1.subsequent-incapacity-of-participant-does-not-extinguish-direction"
+          ]
+        },
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Gesetzlich vorgeschriebene Schriftform der zugeordneten Übertragungserklärung und gesetzliche Äquivalente.",
+          "usedBy": [
+            "bgb.792.1.2.transfer-declaration-must-be-in-writing"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "Eigene Voraussetzungen eines zugelassenen elektronischen Schriftformersatzes für die Übertragungserklärung.",
+          "usedBy": [
+            "bgb.792.1.2.transfer-declaration-must-be-in-writing"
+          ]
+        },
+        {
+          "paragraph": "783",
+          "xmlDocumentId": "BJNR001950896BJNE081102377",
+          "sha256": "252195cf31362b6649bf4e41cd2ded29c1be0d93f36803968d3f2ef8613fa3f2",
+          "pinpoint": "Bestimmte Anweisung und ursprüngliche Aushändigung. Diese ersetzt die spätere Aushändigung an einen Erwerber nicht.",
+          "usedBy": [
+            "bgb.792.1.1.contract-transfers-direction-even-before-acceptance",
+            "bgb.792.1.3.transfer-requires-surrender-of-direction-to-acquirer"
+          ]
+        },
+        {
+          "paragraph": "784",
+          "xmlDocumentId": "BJNR001950896BJNE081202377",
+          "sha256": "49df1b9f01a79b76277cf3219965b655e61d0d3ce3f0d75f5b8ae00a69a6b121",
+          "pinpoint": "Wirksame Annahme im Verhältnis zum ursprünglichen oder konkret neuen Empfänger, einschließlich früherem Vermerk.",
+          "usedBy": [
+            "bgb.790.1.revocation-to-drawee-before-effective-acceptance-or-performance",
+            "bgb.792.3.1.acceptance-to-acquirer-precludes-defences-from-former-recipients-relationship"
+          ]
+        },
+        {
+          "paragraph": "398",
+          "xmlDocumentId": "BJNR001950896BJNE039102377",
+          "sha256": "9d1d8b738238a712e6dd7c7e5d2384377ee4e3808f0137171247bfcdda2e8c7e",
+          "pinpoint": "Vertrag als Ausgangspunkt der Übertragung. Die Sondervoraussetzungen werden direkt durch § 792 geprüft.",
+          "usedBy": [
+            "bgb.792.1.1.contract-transfers-direction-even-before-acceptance",
+            "bgb.792.1.2.transfer-declaration-must-be-in-writing",
+            "bgb.792.1.3.transfer-requires-surrender-of-direction-to-acquirer",
+            "bgb.792.3.2.other-assignment-provisions-apply-correspondingly"
+          ]
+        },
+        {
+          "paragraph": "399",
+          "xmlDocumentId": "BJNR001950896BJNE039202377",
+          "sha256": "9cab4b4d85ba026e288ae68615a11963c6c237517aaa35b12d5567592f67d48e",
+          "pinpoint": "Übertragungsbeschränkung als eigenständige Frage, mit ausdrücklicher Sonderregel für die Anweisung.",
+          "usedBy": [
+            "bgb.792.3.2.other-assignment-provisions-apply-correspondingly"
+          ]
+        },
+        {
+          "paragraph": "404",
+          "xmlDocumentId": "BJNR001950896BJNE039702377",
+          "sha256": "ea9c56353e957a51edde6396d028f9cf4ead272133f932856ff83e41402d80d8",
+          "pinpoint": "Im Vollzugszeitpunkt begründete konkrete Einwendung, im Zusammenspiel mit der Annahme gegenüber dem Erwerber.",
+          "usedBy": [
+            "bgb.792.3.1.acceptance-to-acquirer-precludes-defences-from-former-recipients-relationship",
+            "bgb.792.3.2.other-assignment-provisions-apply-correspondingly"
+          ]
+        },
+        {
+          "paragraph": "409",
+          "xmlDocumentId": "BJNR001950896BJNE040202377",
+          "sha256": "154f65edb0f7d9694a4fb303a1a0521a6086df5f1f0f3bb1fdc84dba1c7f5ca6",
+          "pinpoint": "Wirkung der tatsächlich zugegangenen Anzeige des früheren Empfängers im geprüften Gegenverhältnis. Eigenständiger Tatbestand auch bei unwirksamer Übertragung.",
+          "usedBy": [
+            "bgb.792.3.2.other-assignment-provisions-apply-correspondingly"
+          ]
+        },
+        {
+          "paragraph": "410",
+          "xmlDocumentId": "BJNR001950896BJNE040302377",
+          "sha256": "f498b58ea696dbc56325680740571fa5d7afd6567feca08d632d327365d7e120",
+          "pinpoint": "Urkundenvorlage für weitere Teilfragen ist getrennt von der Originalaushändigung nach § 792 zu beurteilen.",
+          "usedBy": [
+            "bgb.792.1.3.transfer-requires-surrender-of-direction-to-acquirer",
+            "bgb.792.3.2.other-assignment-provisions-apply-correspondingly"
+          ]
+        }
+      ]
+    }
+  ]
+}
