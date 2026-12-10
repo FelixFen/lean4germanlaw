@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2009 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8309 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 1992 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1976 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2010 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8310 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 1993 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1977 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5393 Beweisterme und 15579 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 16972 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5397 Beweisterme und 15583 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 16980 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5853 der 8309 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5854 der 8310 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -14,7 +14,7 @@ Für 5853 der 8309 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | 2 · Recht der Schuldverhältnisse | 889 | 643 | 246 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 335 | 142 |
-| 5 · Erbrecht | 436 | 349 | 87 |
+| 5 · Erbrecht | 436 | 350 | 86 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -30022,6 +30022,30 @@ Für 5853 der 8309 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TES-SUB-LEGACY` | Der Vermächtnisnehmer ist ausdrücklich mit dem Untervermächtnis beschwert. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. · Die bezeichnete Aufgabe fällt in den besonderen Amtsauftrag zur Ausführung der Beschwer dieses Vermächtnisnehmers. | 0 | 0 |
 | `TES-HEIR-BURDEN` | Der Beschwerte ist im Prüfzeitpunkt nur als Erbe belegt. | — | 2 | 0 |
 | `TES-UNLINKED-TASK` | Die Tätigkeit ist zugewiesen, betrifft aber die Beschwer einer anderen Person. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. | 1 | 0 |
+
+## Unbeschränkbare Testierfreiheit nach § 2302 BGB
+
+[Quellenzuordnung](../sources/packages/testamentary-freedom.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryFreedom.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2302 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Prüfung betrifft die vertragliche Verpflichtung zur Errichtung, Nichterrichtung, Aufhebung oder Nichtaufhebung einer konkret bezeichneten Verfügung von Todes wegen.
+- Die rechtliche Einordnung als Verpflichtung, unmittelbare Verfügung oder unverbindliche Erklärung ist ein ausdrücklich bezeichneter Fallbefund. Die Wirksamkeit einer Verfügung oder weiterer Bestimmungen einer Vereinbarung wird gesondert beurteilt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `testamentary-freedom-make` | Die Vertragspartei verpflichtet sich, ein bestimmtes Testament zu errichten. | Nichtigkeit der Vereinbarung über die Errichtung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-refrain-making` | Die Vertragspartei verpflichtet sich, die bezeichnete Verfügung nicht zu errichten. | Nichtigkeit der Vereinbarung über die Unterlassen der Errichtung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-revoke` | Die Vertragspartei verpflichtet sich, ihr Testament aufzuheben. | Nichtigkeit der Vereinbarung über die Aufhebung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-refrain-revoking` | Die Vertragspartei verpflichtet sich, ihr Testament nicht aufzuheben. | Nichtigkeit der Vereinbarung über die Unterlassen der Aufhebung der bezeichneten Verfügung (Testament über die Erbeinsetzung) | 0 | 0 |
+| `testamentary-freedom-direct-disposition` | Die Erklärung ist die unmittelbare Verfügung selbst. | — | 1 | 0 |
+| `testamentary-freedom-wish` | Die Parteien haben nur einen unverbindlichen Wunsch festgehalten. | — | 1 | 0 |
+| `testamentary-freedom-unknown` | Die rechtliche Einordnung des Wortlauts als Verpflichtung ist offen. | — | 0 | 1 |
+| `testamentary-freedom-future-agreement` | Die konkrete Vereinbarung wird erst nach dem Prüfungsstichtag geschlossen. | — | 1 | 0 |
 
 ## BGB §§ 2087–2094 – Erbeinsetzung, Erbteile und Anwachsung
 
