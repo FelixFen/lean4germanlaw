@@ -19,6 +19,7 @@ python3 scripts/verify_hgb.py --inventory
 Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§§ 13–37) ist vollständig erfasst. Wertungen wie Erforderlichkeit, Vermeidbarkeit oder Freiwilligkeit bleiben festgestellte Fallprämissen; berechenbare Merkmale wie das Alter nach § 19 oder die Einteilung nach § 12 werden ausgerechnet. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/)
 
 - **§§ 1–4, 8, 9** Gesetzlichkeit, Fassung zur Zeit der Tat, mildestes Gesetz und Zeitgesetze aus synthetischen Fassungsdaten berechnet; Inlandstat, Flaggenprinzip, Tatort und Teilnahmeort
+- **§ 7** Auslandstaten gegen Deutsche und durch Deutsche oder im Inland betroffene, nicht ausgelieferte Ausländer
 - **§§ 12, 22–24** Verbrechen und Vergehen aus dem Regelstrafrahmen, Versuch, grober Unverstand, Rücktritt allein und bei mehreren Beteiligten
 - **§§ 13, 14, 36, 37** Begehen durch Unterlassen, Handeln für einen anderen, parlamentarische Indemnität und Berichte
 - **§§ 15–21** Vorsatz und Fahrlässigkeit, Tatumstands- und Verbotsirrtum, Erfolgsqualifikation, Schuldunfähigkeit (Alter aus Geburts- und Tattag nach § 187 Abs. 2 BGB) und verminderte Schuldfähigkeit

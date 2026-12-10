@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-60 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 152 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 39 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 39 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+61 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 156 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 40 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 40 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 114 Beweisterme und 147 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 157 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 118 Beweisterme und 153 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 165 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 119 der 152 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 122 der 156 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 60 | 80 |
+| 1 · Allgemeiner Teil | 140 | 61 | 79 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -160,6 +160,31 @@ Für 119 der 152 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-43-paid` | Die Geldstrafe ist vollständig bezahlt. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro | 2 | 1 |
 | `stgb-43-one-day` | Ein einziger Tagessatz ist offen und uneinbringlich. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro · Ersatzfreiheitsstrafe von 1 Tag für 1 offenen Tagessatz | 1 | 1 |
 | `stgb-42-relief` | Sofortige Zahlung ist nicht zuzumuten. | Geldstrafe von 60 Tagessätzen zu je 40 Euro, insgesamt 2400 Euro · Das Gericht bewilligt eine Zahlungsfrist oder Teilzahlungen | 1 | 1 |
+
+## Geltung für Auslandstaten in anderen Fällen nach § 7 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/foreign-acts.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/ForeignActs.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 7 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ob die Tat im Ausland begangen ist, richtet sich nach § 9 (Paket „Zeit und Ort der Tat“) und ist hier Eingabe.
+- Strafbarkeit am Tatort, fehlende Strafgewalt, Staatsangehörigkeit und Auslieferungslage sind Eingaben; das Auslieferungsrecht selbst ist nicht modelliert.
+- Die Kataloge der §§ 5 und 6 sowie Verfolgungsverzichte nach §§ 153c ff. StPO sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-7-1-tourist` | Diebstahl zum Nachteil eines deutschen Touristen in Spanien. | Das deutsche Strafrecht gilt für die Auslandstat gegen einen Deutschen | 1 | 0 |
+| `stgb-7-1-not-punishable` | Die Tat ist am Tatort nicht strafbar. | — | 2 | 0 |
+| `stgb-7-1-high-seas` | Die Tat geschieht auf hoher See ohne Strafgewalt. | Das deutsche Strafrecht gilt für die Auslandstat gegen einen Deutschen | 1 | 0 |
+| `stgb-7-2-1-german` | Ein Deutscher begeht in Frankreich einen Betrug. | Das deutsche Strafrecht gilt für die Auslandstat wegen der Person des Täters | 1 | 0 |
+| `stgb-7-2-1-naturalised` | Der Täter wird nach der Tat eingebürgert. | Das deutsche Strafrecht gilt für die Auslandstat wegen der Person des Täters | 1 | 0 |
+| `stgb-7-2-2-foreigner` | Ein Ausländer wird in Deutschland betroffen; ein Auslieferungsersuchen bleibt aus. | Das deutsche Strafrecht gilt für die Auslandstat wegen der Person des Täters | 1 | 0 |
+| `stgb-7-2-2-extradited` | Der Ausländer wird ausgeliefert. | — | 2 | 0 |
+| `stgb-7-domestic` | Die Tat wurde im Inland begangen; § 3 ist einschlägig. | — | 2 | 0 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 

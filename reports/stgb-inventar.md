@@ -5,7 +5,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 
 | Teil und Abschnitt | Titel | Normtext | Modelliert | Teilweise | Ausstehend |
 |---|---|---:|---:|---:|---:|
-| `010010` | Das Strafgesetz | 12 | 7 | 0 | 5 |
+| `010010` | Das Strafgesetz | 12 | 8 | 0 | 4 |
 | `010020` | Die Tat | 25 | 25 | 0 | 0 |
 | `010030` | Rechtsfolgen der Tat | 90 | 6 | 12 | 72 |
 | `010040` | Strafantrag, Ermächtigung, Strafverlangen | 6 | 0 | 3 | 3 |
