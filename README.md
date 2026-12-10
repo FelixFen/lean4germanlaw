@@ -40,6 +40,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 239–241** Freiheitsberaubung mit Qualifikationen, Nötigung mit Verwerflichkeitsklausel und Regelbeispielen, Bedrohung und Vortäuschen eines Verbrechens
 - **§§ 242–244, 248a** Diebstahl als erstes Paket des Besonderen Teils: Grundtatbestand, Regelbeispiele mit Geringwertigkeitsklausel, Qualifikationen mit Strafrahmen, Antragserfordernis
 - **§§ 249–252** Raub, schwerer Raub nach Abs. 1 und 2 mit minder schweren Fällen, Raub mit Todesfolge, räuberischer Diebstahl
+- **§§ 253, 255, 259** Erpressung mit Verwerflichkeitsklausel und Regelbeispielen, räuberische Erpressung, Hehlerei mit Antragserfordernis
 - **§ 263** Betrug: Grundtatbestand und Versuch, besonders schwerer Fall mit Geringwertigkeitsklausel, gewerbsmäßiger Bandenbetrug, Antragserfordernis
 - **§§ 267, 268** Urkundenfälschung und Fälschung technischer Aufzeichnungen mit Versuch, Regelbeispielen und gewerbsmäßiger Bandenbegehung
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme

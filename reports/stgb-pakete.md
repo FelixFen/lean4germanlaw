@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-100 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 282 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 67 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 67 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+103 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 291 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 70 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 70 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 188 Beweisterme und 326 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 304 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 194 Beweisterme und 337 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 321 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 206 der 282 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 213 der 291 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 34 | 372 |
+| 2 · Besonderer Teil | 406 | 37 | 369 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -192,6 +192,42 @@ Für 206 der 282 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-79-3-1-long-prison` | Zwölf Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2040-01-14 | 2 | 0 |
 | `stgb-79-3-2-prison` | Acht Jahre Freiheitsstrafe. | Die Vollstreckungsverjährung endet mit Ablauf des 2035-01-14 | 2 | 0 |
 | `stgb-79-3-4-fine` | Geldstrafe von 90 Tagessätzen. | Die Vollstreckungsverjährung endet mit Ablauf des 2025-05-03 | 2 | 0 |
+
+## Erpressung, räuberische Erpressung und Hehlerei nach §§ 253, 255, 259 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/extortion.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Extortion.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 253 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 255 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 259 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Gewalt, Drohung, empfindliches Übel, Vermögensnachteil, Bereicherungsabsicht, Verwerflichkeit, Gewerbsmäßigkeit und Bandenmitgliedschaft sind Eingaben; die Verwerflichkeit nach § 253 Abs. 2 wird nicht anhand von Fallgruppen geprüft.
+- § 255 verweist auf den Strafrahmen des Räubers: modelliert sind § 249 Abs. 1 und bei minder schwerem Fall Abs. 2 (Robbery.basicRange, Robbery.lessSevereRange); Qualifikationen nach §§ 250, 251 und die Strafzumessung im Einzelnen sind nicht Teil des Pakets. Ein besonders schwerer Fall nach § 253 Abs. 4 ist nur für § 253 geführt.
+- Bei § 259 sind die Vortat, ihr Vermögensbezug, die Tathandlungen und die Bereicherungsabsicht Eingaben; die Antragserfordernisse der §§ 247 und 248a sind als Antragsdelikt mit der Ausnahme des besonderen öffentlichen Interesses bei Geringwertigkeit geführt, Verwandtschaftsverhältnisse nicht weiter geprüft. Die Strafbarkeit des Versuchs ist über das Entfallen von Tatvollendung und Taterfolg abgebildet.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-253-threat` | Der Täter droht, intime Fotos zu veröffentlichen, wenn das Opfer nicht 5.000 Euro zahlt. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-253-not-reprehensible` | Der Mieter droht mit Strafanzeige, um die Rückzahlung einer zu Unrecht einbehaltenen Kaution zu erreichen; die Drohung ist nicht verwerflich. | — | 3 | 0 |
+| `stgb-253-no-enrichment` | Der Täter erzwingt eine Zahlung, die ihm zusteht; eine Bereicherung zu Unrecht fehlt. | — | 3 | 0 |
+| `stgb-253-attempt` | Das Opfer lässt sich vom Drohbrief nicht beeindrucken und zahlt nicht. | Versuchte Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-253-4-commercial` | Der Täter erpresst fortlaufend mehrere Ladenbesitzer, um sich eine dauerhafte Einnahmequelle zu verschaffen. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall der Erpressung: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 1 | 0 |
+| `stgb-253-4-rebutted` | Ein Gewerbetreibender erpresst einmal einen Bekannten; die Umstände entkräften die Regelwirkung. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-255-violence` | Der Täter prügelt auf das Opfer ein, bis es die Geheimzahl der Karte herausgibt und er Geld abhebt. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Räuberische Erpressung, gleich einem Räuber zu bestrafen: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 1 | 0 |
+| `stgb-255-threat-to-life` | Der Täter droht, das Opfer zu erschießen, wenn es nicht zahlt. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Räuberische Erpressung, gleich einem Räuber zu bestrafen: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 1 | 0 |
+| `stgb-255-only-253` | Der Täter droht nur mit der Veröffentlichung von Fotos; Gefahr für Leib oder Leben besteht nicht. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-255-less-severe` | Ein Jugendlicher schlägt einen Mitschüler leicht und erpresst so zehn Euro, minder schwerer Fall. | Erpressung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Räuberische Erpressung, gleich einem Räuber zu bestrafen: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 1 | 0 |
+| `stgb-259-buys` | Der Händler kauft ein Autoradio, das er als gestohlen erkennt. | Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
+| `stgb-259-sells` | Der Täter verkauft für den Dieb gestohlene Fahrräder weiter. | Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
+| `stgb-259-no-enrichment` | Der Täter nimmt gestohlenes Gut an, um es dem Eigentümer zurückzugeben. | — | 2 | 0 |
+| `stgb-259-not-property-offence` | Der Täter kauft eine Waffe, die der Verkäufer unerlaubt besaß; eine Tat gegen fremdes Vermögen liegt nicht vor. | — | 2 | 0 |
+| `stgb-259-attempt` | Der Käufer wird festgenommen, bevor er die Ware übernimmt. | Versuchte Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
+| `stgb-259-relative` | Der Sohn kauft von seinem diebischen Bruder Waren, die dem gemeinsamen Vater gehören. | Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 0 | 0 |
+| `stgb-259-petty` | Der Täter kauft eine gestohlene Schachtel Zigaretten, die Staatsanwaltschaft sieht kein öffentliches Interesse. | Hehlerei: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 0 | 0 |
 
 ## Geldstrafe, Zahlungserleichterungen, Ersatzfreiheitsstrafe und Anrechnung nach §§ 40, 42, 43, 51 StGB
 
