@@ -53,6 +53,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§ 261** Geldwäsche mit Tathandlungen, Leichtfertigkeit, Selbstgeldwäsche, Verpflichteten, besonders schweren Fällen, tätiger Reue und Auslandsvortat
 - **§ 263** Betrug: Grundtatbestand und Versuch, besonders schwerer Fall mit Geringwertigkeitsklausel, gewerbsmäßiger Bandenbetrug, Antragserfordernis
 - **§ 266** Untreue (Missbrauchs- und Treubruchstatbestand), besonders schwere Fälle und Antrag nach §§ 247, 248a
+- **§§ 331–335** Vorteilsannahme, Bestechlichkeit, Vorteilsgewährung, Bestechung mit Genehmigung und besonders schweren Fällen
 - **§ 265a** Erschleichen von Leistungen mit Subsidiarität, Versuch und Antrag nach §§ 247, 248a
 - **§§ 267, 268** Urkundenfälschung und Fälschung technischer Aufzeichnungen mit Versuch, Regelbeispielen und gewerbsmäßiger Bandenbegehung
 - **§§ 306–306d** Brandstiftung, schwere und besonders schwere Brandstiftung, Brandstiftung mit Todesfolge, fahrlässige Brandstiftung

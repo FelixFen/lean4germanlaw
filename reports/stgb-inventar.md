@@ -39,4 +39,4 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020270` | Sachbeschädigung | 7 | 2 | 1 | 4 |
 | `020280` | Gemeingefährliche Straftaten | 37 | 7 | 1 | 29 |
 | `020290` | Straftaten gegen die Umwelt | 13 | 0 | 0 | 13 |
-| `020300` | Straftaten im Amt | 25 | 0 | 0 | 25 |
+| `020300` | Straftaten im Amt | 25 | 0 | 5 | 20 |

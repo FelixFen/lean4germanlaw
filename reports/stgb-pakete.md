@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-136 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 417 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 95 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 95 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+141 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 445 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 95 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 95 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 267 Beweisterme und 511 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 519 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 273 Beweisterme und 553 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 550 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 329 der 417 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 355 der 445 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 77 | 63 |
-| 2 · Besonderer Teil | 406 | 59 | 347 |
+| 2 · Besonderer Teil | 406 | 64 | 342 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -142,6 +142,61 @@ Für 329 der 417 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-266-relative` | Ines Vogt schädigt das Vermögen ihrer Mutter, die sie als Betreuerin vertritt. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
 | `stgb-266-petty-complaint` | Geringwertiger Nachteil; die Staatsanwaltschaft verneint das öffentliche Interesse. | Untreue (Treubruchstatbestand): Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 2 | 0 |
 | `stgb-266-no-authority` | Dirk Maurer handelt ohne Vertretungsmacht; die Befugnis fehlt, und eine Pflichtverletzung ist nicht festgestellt. | — | 4 | 0 |
+
+## Vorteilsannahme, Bestechlichkeit, Vorteilsgewährung und Bestechung nach §§ 331 bis 335 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/bribery.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Bribery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 331 | 3 | 2 | 0 | 0 | Teilinventar |
+| § 332 | 7 | 7 | 0 | 0 | Teilinventar |
+| § 333 | 3 | 2 | 0 | 0 | Teilinventar |
+| § 334 | 8 | 8 | 0 | 0 | Teilinventar |
+| § 335 | 7 | 7 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 331 Abs. 1 bis 3, § 332 Abs. 1 bis 3, § 333 Abs. 1 bis 3, § 334 Abs. 1 bis 3 und § 335 mit den Regelbeispielen; die Sätze zum strafbaren Versuch (§ 331 Abs. 2 Satz 2, § 332 Abs. 1 Satz 3, § 334 Abs. 2 Satz 2) sind nicht abgebildet.
+- Amtsträger, Europäischer Amtsträger, besonders Verpflichteter, Soldat, Richter und Schiedsrichter sind Eingaben und werden nicht aus § 11 hergeleitet; ebenso Vorteil, Unrechtsvereinbarung (Gegenleistung), Diensthandlung, richterliche Handlung und Pflichtverletzung.
+- Dienstausübung (§§ 331 Abs. 1, 333 Abs. 1) und Unrechtsvereinbarung für eine bestimmte Handlung (§§ 332, 334) sind getrennte Eingaben; die Konkurrenz mehrerer Tatbestände und die Abgrenzung zu §§ 299, 108e, 120 wird nicht berechnet.
+- Genehmigung nach § 331 Abs. 3 und § 333 Abs. 3 wird nur als Tatsache (vorherige Genehmigung oder Anzeige mit Genehmigung) abgebildet; die Zuständigkeit der Behörde und die Befugnisse sind Eingaben. § 331 Abs. 3 gilt nur für nicht geforderte Vorteile, § 333 Abs. 3 kennt diese Einschränkung nicht.
+- Besonders schwere Fälle (§ 335) sind nur über die vier Regelbeispiele mit widerlegbarer Regelwirkung abgebildet; sonstige besonders schwere Fälle und minder schwere Fälle sind Eingaben, die Strafrahmen werden nicht verrechnet.
+- § 332 Abs. 3 und § 334 Abs. 3 ersetzen bei künftigen Handlungen die tatsächliche Pflichtverletzung durch gezeigte Bereitschaft beziehungsweise den Versuch, den anderen zu bestimmen; die Nr. 2 verlangt zusätzlich, dass die Handlung im Ermessen steht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-331-1-service` | Der Amtsträger Berger lässt sich zu Weihnachten vom Bauunternehmer 500 Euro für seine allgemeine Amtsführung schenken. | Vorteilsannahme: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-331-1-lawful-act` | Der Amtsträger Berger nimmt 500 Euro für eine pflichtgemäße Baugenehmigung an; der Vorteil gilt der Handlung, aber nicht einer Pflichtverletzung. | Vorteilsannahme: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-331-1-private` | Der Angestellte eines Privatunternehmens nimmt 500 Euro an; er ist weder Amtsträger noch besonders Verpflichteter. | — | 16 | 0 |
+| `stgb-331-3-approved-before` | Der Amtsträger Berger nimmt ein von der Behörde zuvor genehmigtes Geschenk an. | Keine Strafbarkeit nach § 331 Abs. 1: Annahme genehmigt | 15 | 0 |
+| `stgb-331-3-reported-approved` | Der Amtsträger Berger meldet das Geschenk sofort, und die Behörde genehmigt es. | Keine Strafbarkeit nach § 331 Abs. 1: Annahme genehmigt | 15 | 0 |
+| `stgb-331-3-reported-refused` | Der Amtsträger Berger meldet das Geschenk sofort, die Behörde lehnt die Genehmigung aber ab. | Vorteilsannahme: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-331-3-demanded` | Der Amtsträger Berger fordert das Geschenk; eine Genehmigung hilft nach § 331 Abs. 3 nicht, weil der Vorteil gefordert war. | Vorteilsannahme: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-331-2-judge` | Richter Keller nimmt nach einem Urteil Geld von einer Partei an, ohne dass eine Pflichtverletzung feststeht. | Vorteilsannahme durch Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-332-1-breach` | Der Amtsträger Berger nimmt 5.000 Euro dafür an, einen Bauantrag unter Verletzung seiner Dienstpflichten zu genehmigen. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 15 | 0 |
+| `stgb-332-1-minor` | Der Amtsträger Berger lässt sich für eine kleine pflichtwidrige Gebührenermäßigung 50 Euro geben. | Bestechlichkeit, minder schwerer Fall: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-332-2-judge` | Richter Keller nimmt 20.000 Euro dafür an, ein Verfahren pflichtwidrig einzustellen. | Vorteilsannahme durch Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Bestechlichkeit eines Richters: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 14 | 0 |
+| `stgb-332-2-judge-minor` | Richter Keller nimmt 200 Euro dafür an, eine Terminierung geringfügig pflichtwidrig zu beschleunigen. | Vorteilsannahme durch Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Bestechlichkeit eines Richters, minder schwerer Fall: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 14 | 0 |
+| `stgb-332-3-discretion` | Der Amtsträger Berger lässt sich Geld für eine künftige Ermessensentscheidung versprechen und zeigt, dass er sich davon leiten lässt. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 15 | 0 |
+| `stgb-332-3-discretion-unmoved` | Der Amtsträger Berger lässt sich Geld für eine künftige Ermessensentscheidung versprechen, lässt aber erkennen, dass er unbeeinflusst entscheidet. | — | 16 | 0 |
+| `stgb-332-3-readiness` | Der Amtsträger Berger sagt eine künftige gebundene Entscheidung gegen Geld pflichtwidrig zu. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 15 | 0 |
+| `stgb-333-1-service` | Der Bauunternehmer Lorenz schenkt dem Amtsträger zu Weihnachten 500 Euro für die gute Zusammenarbeit. | Vorteilsgewährung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-333-1-soldier` | Der Bauunternehmer Lorenz bietet einem Soldaten der Bundeswehr einen Gutschein für dessen Dienstausübung an. | Vorteilsgewährung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-333-3-approved` | Der Bauunternehmer Lorenz gewährt ein Geschenk, dessen Annahme die Behörde vorher genehmigt hat. | Keine Strafbarkeit nach § 333 Abs. 1: Annahme genehmigt | 15 | 0 |
+| `stgb-333-2-judge` | Der Unternehmer Lorenz gibt dem Richter Geld für ein günstiges Urteil, das schon ergangen ist. | Vorteilsgewährung an Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-334-1-breach` | Der Bauunternehmer Lorenz zahlt dem Amtsträger 5.000 Euro für eine pflichtwidrige Genehmigung. | Bestechung: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 15 | 0 |
+| `stgb-334-1-minor` | Der Bauunternehmer Lorenz gibt dem Amtsträger 50 Euro für eine kleine pflichtwidrige Gebührenermäßigung. | Bestechung, minder schwerer Fall: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 15 | 0 |
+| `stgb-334-2-judge-past` | Der Unternehmer Lorenz zahlt Richter Keller nach einem pflichtwidrig eingestellten Verfahren 20.000 Euro. | Vorteilsgewährung an Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Bestechung eines Richters für eine vorgenommene Handlung: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 14 | 0 |
+| `stgb-334-2-judge-future` | Der Unternehmer Lorenz bietet Richter Keller Geld an, damit er ein künftiges Verfahren pflichtwidrig einstellt. | Vorteilsgewährung an Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Bestechung eines Richters für eine künftige Handlung: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 14 | 0 |
+| `stgb-334-3-attempt-to-induce` | Der Bauunternehmer Lorenz bietet für eine künftige Entscheidung Geld an und versucht, den Amtsträger zur Pflichtverletzung zu bestimmen. | Bestechung: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 15 | 0 |
+| `stgb-334-3-no-attempt` | Der Bauunternehmer Lorenz bietet für eine künftige Entscheidung Geld an, ohne irgendeine Einflussnahme zu versuchen. | — | 16 | 0 |
+| `stgb-335-1-large-scale` | Der Amtsträger Berger nimmt für pflichtwidrige Vergaben 400.000 Euro an. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Besonders schwerer Fall nach § 335 Abs. 1 Nr. 1: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 14 | 0 |
+| `stgb-335-1-rebutted` | Der Amtsträger Berger nimmt einen hohen Betrag an, doch die Tat wird durch besondere mildernde Umstände trotz Regelbeispiel als Normalfall gewertet. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 15 | 0 |
+| `stgb-335-1-continued` | Der Amtsträger Berger lässt sich über Monate Raten für eine künftige pflichtwidrige Diensthandlung zahlen, die er gefordert hat. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Besonders schwerer Fall nach § 335 Abs. 1 Nr. 1: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 14 | 0 |
+| `stgb-335-1-band` | Der Amtsträger Berger handelt als Mitglied einer Bande, die sich zur Bestechlichkeit verbunden hat. | Bestechlichkeit: Freiheitsstrafe von 6 Monaten bis 5 Jahren · Besonders schwerer Fall nach § 335 Abs. 1 Nr. 1: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 14 | 0 |
+| `stgb-335-1-commercial-giver` | Der Bauunternehmer Lorenz besticht gewerbsmäßig mehrere Amtsträger. | Bestechung: Freiheitsstrafe von 3 Monaten bis 5 Jahren · Besonders schwerer Fall nach § 335 Abs. 1 Nr. 1: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 14 | 0 |
+| `stgb-335-1-judge` | Richter Keller nimmt 300.000 Euro für eine pflichtwidrige Entscheidung an. | Vorteilsannahme durch Richter: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Bestechlichkeit eines Richters: Freiheitsstrafe von 1 Jahr bis 10 Jahren · Besonders schwerer Fall nach § 335 Abs. 1 Nr. 2: Freiheitsstrafe von 2 Jahren bis 15 Jahren | 13 | 0 |
 
 ## Anordnung der Unterbringung nach §§ 62, 63, 64 StGB
 
