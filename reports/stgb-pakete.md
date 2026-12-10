@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-70 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 187 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 42 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 42 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+75 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 196 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 46 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 46 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 135 Beweisterme und 185 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 196 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 140 Beweisterme und 200 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 206 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 144 der 196 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 4 | 402 |
+| 2 · Besonderer Teil | 406 | 9 | 397 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -44,6 +44,37 @@ Für 138 der 187 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-24-voluntariness-open` | Warum der Täter aufgehört hat, ist nicht festgestellt. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 1 | 1 |
 | `stgb-24-2-accomplice-leaves` | Ein Mittäter beim Raub geht einfach nach Hause, die anderen machen weiter. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat | 2 | 0 |
 | `stgb-24-2-accomplice-prevents` | Der Mittäter warnt die Polizei, die den Raub verhindert. | Der Versuch ist strafbar · Der Versuch kann nach § 49 Abs. 1 milder bestraft werden als die vollendete Tat · Der Zurücktretende wird wegen Versuchs nicht bestraft | 1 | 0 |
+
+## Körperverletzung, gefährliche und schwere Körperverletzung, fahrlässige Körperverletzung und Strafantrag nach §§ 223, 224, 226, 229, 230 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/bodily-harm.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/BodilyHarm.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 223 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 224 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 226 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 229 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 230 | 2 | 2 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Vorsatz, Fahrlässigkeit, Begehungsweisen des § 224 und Folgen des § 226 sind Eingaben; die Folgen werden nur nach Nummern unterschieden.
+- Die Fahrlässigkeit hinsichtlich der schweren Folge (§ 18) ist Eingabe; Körperverletzung mit Todesfolge (§ 227), Einwilligung (§ 228) und Misshandlung von Schutzbefohlenen (§ 225) sind nicht modelliert.
+- Der Übergang des Antragsrechts beim Tod (§ 230 Abs. 1 Satz 2) und kirchliche Amtsträger (§ 230 Abs. 2 Satz 2) sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-223-slap` | Ohrfeige mit Rötung. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-230-public-interest` | Ohrfeige, die Staatsanwaltschaft bejaht das öffentliche Interesse. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
+| `stgb-230-2-police` | Ohrfeige gegen einen Polizeibeamten im Dienst. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt · Auch der Dienstvorgesetzte kann den Antrag stellen | 3 | 0 |
+| `stgb-223-attempt` | Der Schlag verfehlt das Opfer. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-224-knife` | Stich mit einem Messer in den Arm. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 4 | 0 |
+| `stgb-224-less-severe` | Schlag mit einem Stock, minder schwerer Fall. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 4 | 0 |
+| `stgb-226-eye` | Messerstich, das Opfer verliert das Sehvermögen auf einem Auge. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Schwere Körperverletzung: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-226-2-intended` | Der Täter sticht gezielt ins Auge, um es zu zerstören. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Schwere Körperverletzung: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-226-unforeseeable` | Die Erblindung war für den Täter nicht vorhersehbar. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 4 | 0 |
+| `stgb-229-cyclist` | Ein Radfahrer übersieht einen Fußgänger und verletzt ihn. | Fahrlässige Körperverletzung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
 
 ## Tateinheit, Tatmehrheit und Gesamtstrafe nach §§ 52–55 StGB
 
