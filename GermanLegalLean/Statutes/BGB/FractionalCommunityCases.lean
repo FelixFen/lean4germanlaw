@@ -148,6 +148,11 @@ theorem land_registry_obligation_matches_the_kind_of_the_specific_term :
     openIssue (testLand {landCase with estateConnection := .coownedLand {landTerms with registry := {}}}
       .againstSuccessor) := by decide +kernel
 
+theorem the_same_registered_share_must_have_transferred_even_for_a_favourable_effect :
+    (testLand landCase .forSuccessor).established ∧
+    (testLand {landCase with retainedShare := "Anteil N3-B", estateConnection := .unknown} .forSuccessor).established false ∧
+    (testLand {landCase with retainedShare := "Anteil N3-B"} .againstSuccessor).established false := by decide +kernel
+
 theorem a_whole_disposition_requires_each_member_but_a_fractional_disposition_does_not :
     (part.authority club (regime .disposal)).established ∧
     ({part with belongsToProposer := .no}.authority club (regime .disposal)).established false ∧
@@ -260,7 +265,9 @@ def cases : List PackageCase := [
     branch "grundbuch-offen" "Die Wirkung gegen Mina ist bei ungeklärter Eintragung festgestellt." [bindingSource,landSource]
       (testLand {landCase with estateConnection := .coownedLand {landTerms with registry := {}}} .againstSuccessor),
     branch "andere-klausel" "Die Eintragung eines Aufhebungsausschlusses reicht für die Wirkung der separaten Benutzungsregel aus." [bindingSource,landSource]
-      (testLand {landCase with estateConnection := .coownedLand {landTerms with kind := .exclusionPermanently}} .againstSuccessor)],
+      (testLand {landCase with estateConnection := .coownedLand {landTerms with kind := .exclusionPermanently}} .againstSuccessor),
+    branch "fremder-anteil-bei-guenstiger-wirkung" "Auch bei Angabe von Kais Anteil wirkt die Regelung im geprüften Übergang zugunsten von Mina." [bindingSource,landSource]
+      (testLand {landCase with retainedShare := "Anteil N3-B", estateConnection := .unknown} .forSuccessor)],
   case "747-ANTEIL-UND-GESAMTGEGENSTAND" "Ida verfügt erst über ihren Anteil. Im zweiten Fall verfügen alle über das ganze Recht. Für Varianten fehlt Kais Mitwirkung ausdrücklich oder Livs Mitwirkung ist unbekannt." 30 [
     branch "eigener-anteil" "Ida ist für die Verfügung über ihren eigenen Anteil befugt." [individualSource]
       (part.authority club (regime .disposal)),

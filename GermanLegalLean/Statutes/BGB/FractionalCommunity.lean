@@ -1,6 +1,7 @@
 import GermanLegalLean.Statutes.BGB.OwnershipProtectionAndCoownership
 import GermanLegalLean.Statutes.BGB.PaidBusinessManagement
 import GermanLegalLean.Statutes.BGB.SuretyAgreement
+import GermanLegalLean.Statutes.BGB.CaseEvidence
 
 namespace GermanLegalLean.BGB.FractionalCommunity
 
@@ -39,6 +40,22 @@ def Community.membership (community : Community) (member source : String) : Guar
      else if community.members.contains member then .yes
      else match community.rosterComplete with
      | .yes => .no | .disputed => .disputed | _ => .unknown)
+
+def Community.identifiedShare (community : Community) (member share source : String) : Guard :=
+  match community.title with
+  | .jointlyHeldRight _ => .top
+  | .coownership ownership =>
+    let records := ownership.owners.filter (·.id == share)
+    let otherHolders := records.any fun record => record.person != member && record.known
+    let thisHolder := records.foldl (fun evidence record =>
+      if record.person == member then CaseEvidence.merge evidence record.legallyHeldAtSnapshot else evidence) .unknown
+    if thisHolder == .disputed || (thisHolder == .yes && otherHolders) then
+      fact source "Inhaberschaft des konkret bezeichneten Anteils ist widersprüchlich belegt" .disputed
+    else if otherHolders then
+      .deny (fact source "Der bezeichnete Anteil steht im geprüften Zeitpunkt einem anderen Inhaber zu" .yes)
+    else if thisHolder == .no then
+      fact source "Der bezeichnete Anteil steht dieser Person am Stichtag zu" .no
+    else ownership.shareGuard member share source
 
 def Community.formed (community : Community) (source : String) : Guard :=
   .all [

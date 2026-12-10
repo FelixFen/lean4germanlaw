@@ -49,6 +49,8 @@ def ManagementSuccession.core (file : ManagementSuccession) (prior next : Statut
         !file.retainedShare.isEmpty && file.predecessor != file.successor),
     file.previous.membership file.predecessor bindingSource,
     file.following.membership file.successor bindingSource,
+    file.previous.identifiedShare file.predecessor file.retainedShare bindingSource,
+    file.following.identifiedShare file.successor file.retainedShare bindingSource,
     .check "Die bestimmten Erklärungen und der Anteilsübergang sind zeitlich geordnet"
       (!file.transfer.name.isEmpty && !file.arrangement.name.isEmpty && file.transfer.name != file.arrangement.name &&
         file.previous.asOf < file.transfer.atTime && file.arrangement.atTime ≤ file.transfer.atTime),
@@ -112,7 +114,7 @@ def ShareDisposition.authority (file : ShareDisposition) (community : Community)
     match community.title with
     | .jointlyHeldRight _ => fact individualSource "Der betroffene Anteil am gemeinschaftlichen Recht steht dem Handelnden zu"
         file.belongsToProposer
-    | .coownership ownership => ownership.shareGuard file.proposedBy file.affectedShare individualSource]
+    | .coownership _ => community.identifiedShare file.proposedBy file.affectedShare individualSource]
 
 structure DispositionParticipation where
   key : CommunityKey

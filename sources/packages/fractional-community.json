@@ -9,7 +9,8 @@
     "GermanLegalLean.Statutes.BGB.FractionalCommunityTransactions",
     "GermanLegalLean.Verification.IndependentFractionalShares",
     "GermanLegalLean.Verification.IndependentFractionalManagement",
-    "GermanLegalLean.Verification.IndependentFractionalTransactions"
+    "GermanLegalLean.Verification.IndependentFractionalTransactions",
+    "GermanLegalLean.Verification.IndependentFractionalShareIdentity"
   ],
   "limits": [
     "Die einzelnen Fallakten geben das gemeinschaftliche Recht und die betroffenen Quoten an. Andere Gesellschaftsformen, die Wirksamkeit des Erwerbstitels, endgültige Zahlbeträge bei mehreren Verbindlichkeiten und die Aufhebung der Gemeinschaft werden gesondert geprüft.",
@@ -339,19 +340,23 @@
           "leanRules": [
             "GermanLegalLean.BGB.FractionalCommunityTransactions.ManagementSuccession.core",
             "GermanLegalLean.BGB.FractionalCommunityTransactions.ManagementSuccession.effect",
-            "GermanLegalLean.BGB.FractionalCommunityTransactions.ManagementSuccession.adverseLandGuard"
+            "GermanLegalLean.BGB.FractionalCommunityTransactions.ManagementSuccession.adverseLandGuard",
+            "GermanLegalLean.BGB.FractionalCommunity.Community.identifiedShare"
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.FractionalCommunityCases.fixed_management_terms_follow_only_the_relevant_particular_succession",
             "GermanLegalLean.BGB.FractionalCommunityCases.land_registry_obligation_matches_the_kind_of_the_specific_term",
-            "GermanLegalLean.Verification.IndependentFractionalTransactions.parcel_management_clauses_bind_the_actual_successor_only_with_the_right_adverse_entry"
+            "GermanLegalLean.Verification.IndependentFractionalTransactions.parcel_management_clauses_bind_the_actual_successor_only_with_the_right_adverse_entry",
+            "GermanLegalLean.BGB.FractionalCommunityCases.the_same_registered_share_must_have_transferred_even_for_a_favourable_effect",
+            "GermanLegalLean.Verification.IndependentFractionalShareIdentity.concrete_share_identity_is_required_even_for_favourable_effect_and_conflicting_inputs_stay_open"
           ],
           "caseIds": [
             "746-SONDERNACHFOLGE",
             "746-GRUNDBUCHBINDUNG"
           ],
           "premises": [
-            "Maßgeblich sind die noch wirksame einzelne Nutzungs- oder Verwaltungsbestimmung und der vollzogene identische Anteilsübergang. § 1010 Abs. 1 ergänzt den nachteiligen Weg bei Grundstücksmiteigentum."
+            "Maßgeblich sind die noch wirksame einzelne Nutzungs- oder Verwaltungsbestimmung und der vollzogene identische Anteilsübergang. § 1010 Abs. 1 ergänzt den nachteiligen Weg bei Grundstücksmiteigentum.",
+            "Die vorhandenen Belege zum konkreten Miteigentumsanteil werden für beide Wirkungsrichtungen mit dem jeweiligen Inhaber abgeglichen."
           ]
         }
       ]
@@ -370,11 +375,13 @@
           "excerpt": "Jeder Teilhaber kann über seinen Anteil verfügen.",
           "status": "modeled",
           "leanRules": [
-            "GermanLegalLean.BGB.FractionalCommunityTransactions.ShareDisposition.authority"
+            "GermanLegalLean.BGB.FractionalCommunityTransactions.ShareDisposition.authority",
+            "GermanLegalLean.BGB.FractionalCommunity.Community.identifiedShare"
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.FractionalCommunityCases.a_whole_disposition_requires_each_member_but_a_fractional_disposition_does_not",
-            "GermanLegalLean.Verification.IndependentFractionalTransactions.disposing_of_one_share_and_cost_shares_do_not_confer_disposition_over_the_whole"
+            "GermanLegalLean.Verification.IndependentFractionalTransactions.disposing_of_one_share_and_cost_shares_do_not_confer_disposition_over_the_whole",
+            "GermanLegalLean.Verification.IndependentFractionalShareIdentity.concrete_share_identity_is_required_even_for_favourable_effect_and_conflicting_inputs_stay_open"
           ],
           "caseIds": [
             "747-ANTEIL-UND-GESAMTGEGENSTAND"
@@ -395,7 +402,8 @@
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.FractionalCommunityCases.a_whole_disposition_requires_each_member_but_a_fractional_disposition_does_not",
-            "GermanLegalLean.Verification.IndependentFractionalTransactions.disposing_of_one_share_and_cost_shares_do_not_confer_disposition_over_the_whole"
+            "GermanLegalLean.Verification.IndependentFractionalTransactions.disposing_of_one_share_and_cost_shares_do_not_confer_disposition_over_the_whole",
+            "GermanLegalLean.Verification.IndependentFractionalShareIdentity.concrete_share_identity_is_required_even_for_favourable_effect_and_conflicting_inputs_stay_open"
           ],
           "caseIds": [
             "747-ANTEIL-UND-GESAMTGEGENSTAND"
