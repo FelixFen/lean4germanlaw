@@ -1,0 +1,353 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-progress-security",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerProgressSecurityCases",
+  "limits": [
+    "Nur Rechtsfolgen für Abschlagszahlungen und Sicherheiten des qualifizierten Verbraucherbauvertrags. Die Vertragsrolle und zeitliche Anwendbarkeit werden am konkreten Vorgang geprüft.",
+    "Die Voraussetzungen eines Abschlags nach § 632a, der Vergütung eines Nachtrags, etwaiger Rückforderungen, die Ausgestaltung oder Bonität eines Sicherungsinstruments und die AGB-Kontrolle nach § 309 Nr. 15 werden getrennt beurteilt. Der Eingang unterscheidet tatsächliches Verlangen, vereinbarte Zahlungen und die fällige Zahlungsgelegenheit.",
+    "Beträge sind in Cent eingegeben. Multiplikation und Vergleich erfolgen mit exakten Hundertsteln eines Cents. Kein Rundungsverfahren und keine Auszahlung aus einer Garantie werden abgeleitet."
+  ],
+  "sections": [
+    {
+      "paragraph": "650m",
+      "xmlDocumentId": "BJNR001950896BJNE277600123",
+      "sha256": "09c20d57ab47a5ef679c8edba11991c8b33709331508ce461f33fcf92b7469b8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verlangt der Unternehmer Abschlagszahlungen nach § 632a, darf der Gesamtbetrag der Abschlagszahlungen 90 Prozent der vereinbarten Gesamtvergütung einschließlich der Vergütung für Nachtragsleistungen nach § 650c nicht übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Demand.statutory",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AggregateDemand.applies",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AggregateDemand.agreedPriceBasis",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AggregateDemand.ceilingNumerator",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AggregateDemand.exceedsCeiling"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.aggregate_ceiling_includes_additions_and_respects_developer_exception",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.cumulative_cap_is_exact_and_needs_the_statutory_path_and_project"
+          ],
+          "caseIds": [
+            "650m-UEBER-NEUNZIG-PROZENT",
+            "650m-NEUNZIG-PROZENT",
+            "650m-NACHTRAG-OFFEN",
+            "650m-BAUTRAEGER-AUSNAHME"
+          ],
+          "premises": [
+            "Verlangte Abschläge sind diesem Vertrag und § 632a zugeordnet. Der eigenständige Wertanspruch aus § 632a bleibt getrennt.",
+            "Vollständige Summen vor der Prüfung einschließlich eindeutig abgegrenzter Vergütung nach § 650c. § 650u Abs. 2 schließt diesen Absatz beim Bauträgervertrag aus."
+          ]
+        },
+        {
+          "id": "bgb.650m.2.1.first-installment-security-five-percent",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Dem Verbraucher ist bei der ersten Abschlagszahlung eine Sicherheit für die rechtzeitige Herstellung des Werks ohne wesentliche Mängel in Höhe von 5 Prozent der vereinbarten Gesamtvergütung zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Instalment.atPayment",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Compensation.basis",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.FirstSecurity.owed",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.FirstSecurity.numerator"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.initial_and_additional_security_distinguish_percentages_causes_and_payment_order",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.first_security_and_additional_security_for_full_increase_have_distinct_dates"
+          ],
+          "caseIds": [
+            "650m-ERSTER-ABSCHLAG",
+            "650m-NICHT-ERSTER-ABSCHLAG"
+          ],
+          "premises": [
+            "Erste Zahlung oder rechtlich bestimmter Anlass zu ihrer gleichzeitigen Abwicklung. Für den Zeitpunkt maßgebliche Vergütungsabrede und Betrag sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Erhöht sich der Vergütungsanspruch infolge einer Anordnung des Verbrauchers nach den §§ 650b und 650c oder infolge sonstiger Änderungen oder Ergänzungen des Vertrags um mehr als 10 Prozent, ist dem Verbraucher bei der nächsten Abschlagszahlung eine weitere Sicherheit in Höhe von 5 Prozent des zusätzlichen Vergütungsanspruchs zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.IncreaseKind.qualifies",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AdditionalSecurity.passesThreshold",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AdditionalSecurity.owed",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AdditionalSecurity.numerator"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.initial_and_additional_security_distinguish_percentages_causes_and_payment_order",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.first_security_and_additional_security_for_full_increase_have_distinct_dates",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.developer_scope_excludes_only_the_statutory_order_path_of_additional_security",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.repeated_increase_or_retention_event_ids_at_other_times_are_disputed"
+          ],
+          "caseIds": [
+            "650m-NACHTRAG-DREIZEHN-PROZENT",
+            "650m-NACHTRAG-GENAU-ZEHN-PROZENT",
+            "650m-NACHTRAG-NAECHSTE-ZAHLUNG",
+            "650m-BAUTRAEGER-ANORDNUNG-AUSGESCHLOSSEN",
+            "650m-BAUTRAEGER-SONSTIGE-ERGAENZUNG",
+            "650m-ERHOEHUNG-ZAHLUNG-KENNUNG-WIDERSPRUCH"
+          ],
+          "premises": [
+            "Rechtliche Preisgrundlage, konkreter Zuwachs, verursachende Anordnung oder vereinbarte Änderung oder Ergänzung. Anlässe mit mehreren Preisänderungen setzen die fallbezogen beurteilte und überschneidungsfreie Zuordnung voraus.",
+            "Die nächste maßgebliche Zahlung und ihre Reihenfolge sind belegt. Genau zehn Prozent lösen diese weitere Sicherheit nicht aus. § 650u Abs. 2 sperrt beim Bauträgervertrag den Anordnungsweg nach §§ 650b und 650c, während eine sonstige Vertragsänderung erfasst sein kann."
+          ]
+        },
+        {
+          "id": "bgb.650m.2.3.security-by-retaining-installments-at-contractors-request",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Auf Verlangen des Unternehmers ist die Sicherheitsleistung durch Einbehalt dergestalt zu erbringen, dass der Verbraucher die Abschlagszahlungen bis zu dem Gesamtbetrag der geschuldeten Sicherheit zurückhält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Retention.requested",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Retention.accountBasis",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Retention.outstanding",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Retention.byWithholding",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Retention.numeratorForThisInstalment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.requested_retention_covers_only_outstanding_security_and_only_from_this_instalment",
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.retention_cannot_exceed_the_current_instalment",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.withholding_is_limited_by_remainder_and_does_not_double_count",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.repeated_increase_or_retention_event_ids_at_other_times_are_disputed"
+          ],
+          "caseIds": [
+            "650m-EINBEHALT",
+            "650m-EINBEHALT-VERLANGEN-OFFEN",
+            "650m-EINBEHALT-ZAHLUNG-KENNUNG-WIDERSPRUCH"
+          ],
+          "premises": [
+            "Tatsächliches Verlangen des Unternehmers bis zum zugeordneten Abschlag. Vollständig geführter Bestand bereits gestellter und derzeit geschuldeter Sicherheiten für denselben Vertrag."
+          ]
+        },
+        {
+          "id": "bgb.650m.3.1.guarantee-or-payment-promise-of-qualified-institution",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sicherheiten nach Absatz 2 können auch durch eine Garantie oder ein sonstiges Zahlungsversprechen eines im Geltungsbereich dieses Gesetzes zum Geschäftsbetrieb befugten Kreditinstituts oder Kreditversicherers geleistet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Entitlement.owed",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.Instrument.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.guarantee_and_credit_insurer_promise_must_be_authorized_and_serve_the_consumer",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.withholding_is_limited_by_remainder_and_does_not_double_count"
+          ],
+          "caseIds": [
+            "650m-KREDITVERSICHERER",
+            "650m-AUSSTELLER-NICHT-BEFUGT"
+          ],
+          "premises": [
+            "Die Garantie oder das sonstige Zahlungsversprechen ist tatsächlich gestellt, einer Sicherheit aus Absatz 2 zugeordnet und im jeweiligen Umfang wirksam. Befugnis und rechtliche Eignung werden als Sachverhaltsbeurteilungen übernommen."
+          ]
+        },
+        {
+          "id": "bgb.650m.4.1.invalid-consumer-security-above-statutory-limits",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verlangt der Unternehmer Abschlagszahlungen nach § 632a, ist eine Vereinbarung unwirksam, die den Verbraucher zu einer Sicherheitsleistung für die vereinbarte Vergütung verpflichtet, die die nächste Abschlagszahlung oder 20 Prozent der vereinbarten Vergütung übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.ConsumerSecurityAgreement.applies",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.ConsumerSecurityAgreement.exceedsNextInstalment",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.ConsumerSecurityAgreement.exceedsTwentyPercent",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.ConsumerSecurityAgreement.invalid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.reverse_security_profiles_distinguish_separate_limits_and_independent_triggers",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.statutory_and_agreed_consumer_security_and_the_two_readings_are_distinct"
+          ],
+          "caseIds": [
+            "650m-UEBER-BEIDEN-GRENZEN",
+            "650m-NAECHSTER-ABSCHLAG-ALS-GRENZE",
+            "650m-PAUSCHAL-IN-GRENZE",
+            "650m-NAECHSTER-BETRAG-OFFEN"
+          ],
+          "premises": [
+            "Gemeint ist eine vertragliche Sicherung zugunsten des Unternehmers für dieselbe Vergütung.",
+            "Das Wortlautprofil prüft, ob mindestens eine Grenze überschritten ist. Das Materialienprofil folgt der in BT-Drs. 18/8486 S. 65 beschriebenen Alternative aus nächster Zahlung und pauschaler Quote. Das Grundprofil zeigt bei unterschiedlichen oder ungesicherten Ergebnissen offen an. Beide Betragsvergleiche erscheinen einzeln."
+          ]
+        },
+        {
+          "id": "bgb.650m.4.2.corresponding-rule-for-agreed-installments",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Gleiches gilt, wenn die Parteien Abschlagszahlungen vereinbart haben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.AgreedInstalments.applies",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.ConsumerSecurityAgreement.applies",
+            "GermanLegalLean.BGB.ConsumerProgressSecurity.ConsumerSecurityAgreement.invalid"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerProgressSecurityCases.reverse_security_profiles_distinguish_separate_limits_and_independent_triggers",
+            "GermanLegalLean.BGB.SupplementalConstructionRevision.Payment.statutory_and_agreed_consumer_security_and_the_two_readings_are_distinct"
+          ],
+          "caseIds": [
+            "650m-UEBER-BEIDEN-GRENZEN",
+            "650m-ABSCHLAEGE-AUSGESCHLOSSEN"
+          ],
+          "premises": [
+            "Eine wirksame Abrede über Abschläge ist ein eigener Anknüpfungspunkt. Ein zusätzliches Verlangen nach § 632a ist hierfür entbehrlich."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "650i",
+          "pinpoint": "Verbraucherbauvertrag und ergänzende Anwendbarkeit des Kapitels",
+          "usedBy": [
+            "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+            "bgb.650m.2.1.first-installment-security-five-percent",
+            "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent",
+            "bgb.650m.2.3.security-by-retaining-installments-at-contractors-request",
+            "bgb.650m.3.1.guarantee-or-payment-promise-of-qualified-institution",
+            "bgb.650m.4.1.invalid-consumer-security-above-statutory-limits",
+            "bgb.650m.4.2.corresponding-rule-for-agreed-installments"
+          ],
+          "xmlDocumentId": "BJNR001950896BJNE277200123",
+          "sha256": "3edfc3face90af45316fc5e55ea3e39f197a75d27fec3ec9974909b2bb67208c"
+        },
+        {
+          "paragraph": "632a",
+          "pinpoint": "Gesetzlich verlangter Abschlag und gesonderte Bemessung nach erbrachter Werkleistung",
+          "usedBy": [
+            "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+            "bgb.650m.4.1.invalid-consumer-security-above-statutory-limits",
+            "bgb.650m.4.2.corresponding-rule-for-agreed-installments"
+          ],
+          "xmlDocumentId": "BJNR001950896BJNE244304123",
+          "sha256": "309269a438395c286399b0312b3bd6b94dc991f5ad9a5bb46e7220538e12c160"
+        },
+        {
+          "paragraph": "650b",
+          "pinpoint": "Einordnung einer Anordnung, die den Vergütungsanspruch erhöht",
+          "usedBy": [
+            "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent"
+          ],
+          "xmlDocumentId": "BJNR001950896BJNE276500123",
+          "sha256": "47bc669015165f2fc860e241e628ec91821e1aba332dc144142d7ae0ab8d8a0a"
+        },
+        {
+          "paragraph": "650c",
+          "pinpoint": "Einbezogene Nachtragsvergütung und preisliche Rechtsfolge der Anordnung",
+          "usedBy": [
+            "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+            "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent"
+          ],
+          "xmlDocumentId": "BJNR001950896BJNE276600123",
+          "sha256": "1581615cb225a1eeec899f1154bba89106341eb214cb1cfd263be72c4ca5ea78"
+        },
+        {
+          "paragraph": "650u",
+          "pinpoint": "Absatz 2 schließt § 650m Abs. 1 und die Anordnungsroute der §§ 650b und 650c beim Bauträgervertrag aus",
+          "usedBy": [
+            "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+            "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent"
+          ],
+          "xmlDocumentId": "BJNR001950896BJNE278400123",
+          "sha256": "c12cff0e530f4815fd6c4ca069fde9d91874cfaaa381d980ef840b365ab3d4e6"
+        },
+        {
+          "paragraph": "309",
+          "pinpoint": "Nr. 15 unterwirft vorformulierte Abschlags- und Sicherungsklauseln einer eigenen Inhaltskontrolle",
+          "usedBy": [
+            "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+            "bgb.650m.2.1.first-installment-security-five-percent",
+            "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent"
+          ],
+          "xmlDocumentId": "BJNR001950896BJNE260310360",
+          "sha256": "6e1c3e55f75fe42a36b3a35e9208a6c47d54f8c369e99416836b3fa12f809065"
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-8486",
+      "path": "sources/originals/bt-drs-18-8486/1808486.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/084/1808486.pdf",
+      "sha256": "0a5ba1d2ca3f3e8c1941c555f7f1f5b30614b856babf0cf0327453a6d0d51e5f",
+      "retrievedAt": "2026-12-10T03:25:16Z",
+      "issuedAt": "2016-05-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts",
+      "locations": [
+        {
+          "pages": "S. 64–65",
+          "context": "Begründung zu § 650l des Entwurfs, heute § 650m. Absätze 1 und 2 gelten nebeneinander. Zu Absatz 4 nennt S. 65 als Alternative zur Höhe des nächsten Abschlags eine pauschale Sicherheit von 20 Prozent der Auftragssumme.",
+          "usedBy": [
+            "bgb.650m.1.1.total-statutory-installments-limited-to-ninety-percent",
+            "bgb.650m.2.1.first-installment-security-five-percent",
+            "bgb.650m.2.2.additional-security-for-an-increase-exceeding-ten-percent",
+            "bgb.650m.2.3.security-by-retaining-installments-at-contractors-request",
+            "bgb.650m.3.1.guarantee-or-payment-promise-of-qualified-institution",
+            "bgb.650m.4.1.invalid-consumer-security-above-statutory-limits",
+            "bgb.650m.4.2.corresponding-rule-for-agreed-installments"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-18-11437",
+      "path": "sources/originals/bt-drs-18-11437/1811437.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811437.pdf",
+      "sha256": "d349ce691fdfa56b7f0a0e0776ff658544ebb4702b6aa788b672919c4386d79a",
+      "retrievedAt": "2026-12-10T03:25:16Z",
+      "issuedAt": "2017-03-08",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform",
+      "locations": [
+        {
+          "pages": "S. 22–23, 43–44",
+          "context": "Der Ausschuss entfernte die Bezugnahme auf die Bauhandwerkersicherung. Er erläutert die Begrenzung vertraglicher Sicherheiten in § 650m Abs. 4.",
+          "usedBy": [
+            "bgb.650m.4.1.invalid-consumer-security-above-statutory-limits",
+            "bgb.650m.4.2.corresponding-rule-for-agreed-installments"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentSupplementalConstruction"
+  ]
+}

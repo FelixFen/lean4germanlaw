@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1842 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7492 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1826 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1811 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1848 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7512 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1832 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1817 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 4182 Beweisterme und 13695 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15266 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 4236 Beweisterme und 13774 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15342 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5254 der 7492 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5272 der 7512 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 589 | 300 |
+| 2 · Recht der Schuldverhältnisse | 889 | 592 | 297 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 270 | 207 |
-| 5 · Erbrecht | 436 | 301 | 135 |
+| 5 · Erbrecht | 436 | 304 | 132 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -5279,6 +5279,85 @@ Für 5254 der 7492 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `650h-FORMNACHWEIS-OFFEN` | Die Kündigung ist bezeichnet. Die Formakte ist noch unvollständig. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. | 0 | 2 |
 | `650h-ARCHITEKT-ENTSPRECHEND` | Die Schriftformregel gilt im festgestellten Architektenvertrag entsprechend. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. · Die Kündigung erfüllt die gesetzliche Schriftform oder einen zugelassenen Ersatz. | 1 | 0 |
 
+## Erstellung und Herausgabe von Unterlagen nach § 650n BGB
+
+[Quellenzuordnung](../sources/packages/consumer-construction-documents.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerConstructionDocumentCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650n | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ein Prüfgegenstand bezeichnet genau einen ganz oder abgegrenzt benötigten Dokumentteil zu einer Arbeit und genau einem Nachweiszweck. Mehrere Anteile und unabhängige Nachweiszwecke werden separat erfasst.
+- Baurechtliche Vorschriften, Finanzierungsbedingungen, rechtzeitiger Vorlauf und berechtigte Erwartung werden fallbezogen belegt. Das System prüft daraus Pflichten und qualifizierte Erfüllung; es entscheidet nicht über tatsächliche öffentlich-rechtliche Konformität, Abnahmewirkungen oder Ansprüche wegen Pflichtverletzung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 650i (Qualifikation und zeitliche Einordnung des Verbraucherbauvertrags). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 65–66. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 23–24. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650n-PLAN-NACHWEIS-VOR-BEGINN` | Der Verbraucher benötigt den betreffenden Inhalt für die Bauaufsicht. Die rechtzeitig erstellte Planung wird übergeben. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. · Erstellung und Herausgabe für diesen Inhalt sind zum Prüfzeitpunkt rechtzeitig erfolgt. | 1 | 0 |
+| `650n-PLAN-NUR-TEILWEISE-VORGEGEBEN` | Nur der Treppenschacht ist durch wesentliche Planungsvorgaben des Verbraucherplaners abgedeckt. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Die gesetzliche Ausnahme betrifft den zugeordneten Teil der Planungsunterlagen. | 2 | 0 |
+| `650n-ANDERER-PLANUNGSANTEIL-OFFEN` | Die Akte belegt einen Verbraucherplan für den Treppenschacht. Die Zuordnung zum Dachanschluss bleibt offen. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. | 0 | 3 |
+| `650n-VORHERIGE-UEBERGABE-VERSPAETET` | Die vorherige Planung wird noch vor Baubeginn übergeben. Die rechtlich beurteilte Frist ist gleichwohl überschritten. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. | 2 | 0 |
+| `650n-SPAETE-PLANUNG-KEINE-RUECKWIRKUNG` | Die Verbrauchervorgabe kommt vor Baustart, aber erst nach Ablauf des rechtzeitigen Vorlaufs. Der Unternehmer hatte bereits pünktlich erstellt und herausgegeben. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. · Erstellung und Herausgabe für diesen Inhalt sind zum Prüfzeitpunkt rechtzeitig erfolgt. | 1 | 0 |
+| `650n-UEBERGABE-KENNUNG-WIDERSPRUCH` | Dieselbe Kennung bezeichnet Erstellung und Übergabe zu verschiedenen Zeiten. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. | 1 | 1 |
+| `650n-FERTIGSTELLUNG-NACHWEIS` | Der Nachweis der tatsächlichen Ausführung wird mit Fertigstellung herausgegeben. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. · Erstellung und Herausgabe für diesen Inhalt sind zum Prüfzeitpunkt rechtzeitig erfolgt. | 1 | 0 |
+| `650n-ENDNACHWEIS-VERSPAETET` | Der Ausführungsnachweis wird erst nach Fertigstellung herausgegeben. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. | 2 | 0 |
+| `650n-DRITTER-FORDERT-VORABNACHWEIS` | Der Kreditgeber verlangt einen Nachweis. Der Unternehmer hat dieselbe Erwartung berechtigt geweckt. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. · Erstellung und Herausgabe für diesen Inhalt sind zum Prüfzeitpunkt rechtzeitig erfolgt. | 1 | 0 |
+| `650n-DRITTER-FORDERT-ENDBELEG` | Für den Kreditgeber wird ein Beleg über die tatsächliche Ausführung benötigt. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Der Unternehmer muss den bezeichneten Inhalt erstellen und dem Verbraucher herausgeben. · Erstellung und Herausgabe für diesen Inhalt sind zum Prüfzeitpunkt rechtzeitig erfolgt. | 1 | 0 |
+| `650n-DRITTER-ERWARTUNG-FEHLT` | Der Kreditgeber verlangt Nachweise. Der Unternehmer hat keine berechtigte Erwartung zu seiner Bedingung geweckt. | — | 4 | 0 |
+| `650n-DRITTER-KENNUNG-WIDERSPRUCH` | Das spätere Drittverlangen und die frühere Werbung tragen dieselbe Ereigniskennung. | — | 1 | 3 |
+| `650n-DRITTPLAN-GLEICHE-AUSNAHME` | Der Nachweis des Dritten betrifft den vom Verbraucherplaner abgedeckten Anteil. | Der bezeichnete Inhalt wird für den einschlägigen Nachweis benötigt. · Die gesetzliche Ausnahme betrifft den zugeordneten Teil der Planungsunterlagen. | 2 | 0 |
+
+## Unabdingbarer Verbraucherschutz und Umgehung nach § 650o BGB
+
+[Quellenzuordnung](../sources/packages/consumer-construction-mandatory.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerConstructionMandatoryCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650o | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Schutz folgt für die konkret aufgeführten Vorschriften samt ihren Anwendungsgrenzen. § 650m und § 640 Abs. 2 Satz 1 stehen außerhalb dieser Verweisliste. Ihre eigenen gesetzlichen Wirkungen werden gesondert geprüft.
+- Verglichen werden nur die konkret bezeichnete gesetzliche und vertragliche Rechtsposition desselben Verbrauchers. Eine gesetzlich ausdrücklich zugelassene Vereinbarung kann in ihrer eigenen Regel bleiben. Die Wirkung auf den übrigen Vertrag und eine allgemeine AGB-Kontrolle sind gesonderte Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 640 (Absatz 2 Satz 2 mit Inhalt, Gleichzeitigkeit und Textform des Verbraucherhinweises), § 650i (Tatbestand, Textform und Ergänzungsregeln des Verbraucherbauvertrags), § 650j (Verweisung auf die Baubeschreibung nach Art. 249 EGBGB und Planungsausnahme), § 650k (Inkorporation mit gesetzlich zugelassener Abrede, Auslegung und Fertigstellungs- oder Ausführungsdauerangaben), § 650l (Widerruf und Belehrung nach Maßgabe des Art. 249 § 3 EGBGB), § 650n (Erstellung und Herausgabe von Planungs- und Ausführungsnachweisen), § 650u (Ausnahme vom § 650k Abs. 1 und § 650l bei zugeordnetem Bauträgervertrag). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 66. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 24. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650o-WERKVERTRAG-ABNAHMEHINWEIS` | Auch beim Verbrauchervertrag über eine Instrumentenrestaurierung soll der Abnahmehinweis entfallen. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. · Die bezeichnete Abrede kann die gesetzliche Wirkung für den Verbraucher nicht nachteilig ändern. | 0 | 0 |
+| `650o-TEXTFORM-ZUM-NACHTEIL` | Die Abrede soll die gesetzliche Textform zum Nachteil der Verbraucherin ausschließen. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. · Die bezeichnete Abrede kann die gesetzliche Wirkung für den Verbraucher nicht nachteilig ändern. | 0 | 0 |
+| `650o-BAUBESCHREIBUNG-NACHTEIL` | Die verbraucherschützende Information aus § 650j soll vollständig entfallen. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. · Die bezeichnete Abrede kann die gesetzliche Wirkung für den Verbraucher nicht nachteilig ändern. | 0 | 0 |
+| `650o-BAUBESCHREIBUNG-PLANUNGSAUSNAHME` | Die wesentlichen Planungsvorgaben der Verbraucherin lassen die Informationspflicht im konkreten Fall entfallen. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. | 2 | 0 |
+| `650o-BAUBESCHREIBUNG-ANDERS-VEREINBART` | Für die Leistung wird ausdrücklich eine andere Ausführung vereinbart. Die gesetzliche Regel selbst bleibt anwendbar. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. | 1 | 0 |
+| `650o-FERTIGSTELLUNG-VERBESSERT` | Die abweichende Fertigstellungszusage verbessert die gesetzliche Rechtsposition. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. | 1 | 0 |
+| `650o-WIDERRUF-AUSGESCHLOSSEN` | Die Abrede soll das im Prüffall sonst bestehende Widerrufsrecht ausschließen. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. · Die bezeichnete Abrede kann die gesetzliche Wirkung für den Verbraucher nicht nachteilig ändern. | 0 | 0 |
+| `650o-WIDERRUF-NOTARIELLER-ABSCHLUSS` | Der abgeschlossene Vertrag ist notariell beurkundet. Die Klausel betrifft nur das gesetzliche Widerrufsrecht nach § 650l. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. | 2 | 0 |
+| `650o-WIDERRUFSBELEHRUNG-WIRKSAME-PFLICHT` | Zur maßgeblichen Verbrauchererklärung ist keine notarielle Abwicklung vorgesehen. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. · Die bezeichnete Abrede kann die gesetzliche Wirkung für den Verbraucher nicht nachteilig ändern. | 0 | 0 |
+| `650o-WIDERRUFSBELEHRUNG-NOTARIELLER-KURS` | Für die bezeichnete Verbrauchererklärung ist der notarielle Vertragsschluss belegt. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. | 2 | 0 |
+| `650o-WIDERRUF-BAUTRAEGER` | Die für das Bauträgergeschäft festgestellte Ausnahme betrifft die in Bezug genommene Widerrufsnorm. | — | 3 | 0 |
+| `650o-ABSCHLAGSREGEL-NICHT-VERWIESEN` | Die bezeichnete Regel des § 650m steht außerhalb des Verweisungskatalogs von § 650o. | — | 3 | 0 |
+| `650o-NACHTEIL-OFFEN` | Ob die Abrede die Stellung der Verbraucherin gesetzlich verschlechtert, ist nicht festgestellt. | Die bezeichnete Materie gehört zur Schutzreichweite des § 650o. · Die konkret betroffene Schutzposition trägt im bezeichneten Fall. | 0 | 1 |
+| `650o-UMGEHUNG-DURCH-AUFSPALTUNG` | Zwei formal getrennte Akten bilden materiell denselben Verbrauchervertrag und unterlaufen seinen Unterlagenschutz. | Die bezeichnete Schutzvorschrift gilt auch bei der festgestellten anderweitigen Gestaltung. | 0 | 0 |
+| `650o-WIRKSAMER-SCHUTZ-TROTZ-AUFSPALTUNG` | Die unterschiedlichen Akten lassen den Schutz vor Ausführungsbeginn im Ergebnis voll bestehen. | — | 1 | 0 |
+| `650o-MATERIELLE-EINHEIT-STREITIG` | Ob die getrennten Akten materiell das einheitliche geschützte Geschäft bilden, ist streitig. | — | 0 | 1 |
+
 ## Widerruf und Widerrufsbelehrung beim Verbraucherbauvertrag nach § 650l BGB
 
 [Quellenzuordnung](../sources/packages/consumer-construction-withdrawal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerConstructionWithdrawalCases.lean)
@@ -6983,6 +7062,54 @@ Für 5254 der 7492 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `over-earlier-borrower-repayment` | Der Darlehensnehmer entscheidet vor Einleitung der Zwangsvollstreckung nachweislich, den gekündigten Teil früher zurückzuzahlen. | Der Darlehensgeber muss nach Kündigung in der vereinbarten Weise mit mindestens dreißig Tagen Vorlauf über die Kürzung der Überziehungsmöglichkeit auf die angegebene Grenze 600 informieren. · Die zugeordnete Kündigungsmitteilung ging in der vereinbarten Weise mit dem erforderlichen Vorlauf zu. · Die konkret erforderliche Ratenzahlung ist dem Darlehensnehmer in der bezeugten zeitlichen Lage tatsächlich angeboten. · Der Darlehensnehmer entschied sich im maßgeblichen Zeitraum selbst für frühere Rückzahlung. | 1 | 0 |
 | `over-choice-after-enforcement` | Die eigene frühere Rückzahlungsentscheidung liegt erst nach der bezeugten Einleitung der Zwangsvollstreckung. Sie ändert die historische Angebotspflicht nicht. | Der Darlehensgeber muss nach Kündigung in der vereinbarten Weise mit mindestens dreißig Tagen Vorlauf über die Kürzung der Überziehungsmöglichkeit auf die angegebene Grenze 600 informieren. · Die zugeordnete Kündigungsmitteilung ging in der vereinbarten Weise mit dem erforderlichen Vorlauf zu. · Für den konkreten genutzten und gekündigten Teil ist vor Einleitung der Zwangsvollstreckung die Rückzahlung in zwölf gleichen Monatsraten ohne Zusatzkosten zum geltenden Sollzinssatz anzubieten. · Die konkret erforderliche Ratenzahlung ist dem Darlehensnehmer in der bezeugten zeitlichen Lage tatsächlich angeboten. | 1 | 0 |
 | `over-corresponding-section-505` | Für die geduldete Überziehung ist die entsprechende Anwendung des § 504 Abs. 2 auf die konkret bezeichnete Kürzung rechtlich bezeugt. | Der Darlehensgeber muss nach Kündigung in der vereinbarten Weise mit mindestens dreißig Tagen Vorlauf über die Kürzung der Überziehungsmöglichkeit auf die angegebene Grenze 600 informieren. · Die zugeordnete Kündigungsmitteilung ging in der vereinbarten Weise mit dem erforderlichen Vorlauf zu. · Für den konkreten genutzten und gekündigten Teil ist vor Einleitung der Zwangsvollstreckung die Rückzahlung in zwölf gleichen Monatsraten ohne Zusatzkosten zum geltenden Sollzinssatz anzubieten. · Die konkret erforderliche Ratenzahlung ist dem Darlehensnehmer in der bezeugten zeitlichen Lage tatsächlich angeboten. | 1 | 0 |
+
+## Abschlagszahlungen und Sicherheiten im Verbraucherbauvertrag nach § 650m BGB
+
+[Quellenzuordnung](../sources/packages/consumer-progress-security.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerProgressSecurityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650m | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Nur Rechtsfolgen für Abschlagszahlungen und Sicherheiten des qualifizierten Verbraucherbauvertrags. Die Vertragsrolle und zeitliche Anwendbarkeit werden am konkreten Vorgang geprüft.
+- Die Voraussetzungen eines Abschlags nach § 632a, der Vergütung eines Nachtrags, etwaiger Rückforderungen, die Ausgestaltung oder Bonität eines Sicherungsinstruments und die AGB-Kontrolle nach § 309 Nr. 15 werden getrennt beurteilt. Der Eingang unterscheidet tatsächliches Verlangen, vereinbarte Zahlungen und die fällige Zahlungsgelegenheit.
+- Beträge sind in Cent eingegeben. Multiplikation und Vergleich erfolgen mit exakten Hundertsteln eines Cents. Kein Rundungsverfahren und keine Auszahlung aus einer Garantie werden abgeleitet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 650i (Verbraucherbauvertrag und ergänzende Anwendbarkeit des Kapitels), § 632a (Gesetzlich verlangter Abschlag und gesonderte Bemessung nach erbrachter Werkleistung), § 650b (Einordnung einer Anordnung, die den Vergütungsanspruch erhöht), § 650c (Einbezogene Nachtragsvergütung und preisliche Rechtsfolge der Anordnung), § 650u (Absatz 2 schließt § 650m Abs. 1 und die Anordnungsroute der §§ 650b und 650c beim Bauträgervertrag aus), § 309 (Nr. 15 unterwirft vorformulierte Abschlags- und Sicherungsklauseln einer eigenen Inhaltskontrolle). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 64–65. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 22–23, 43–44. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650m-NEUNZIG-PROZENT` | Mit Nachtragsvergütung ist die 90-Prozent-Grenze genau erreicht. | Die gesetzliche Gesamtgrenze gilt für diese Abschlagsforderungen. | 1 | 0 |
+| `650m-UEBER-NEUNZIG-PROZENT` | Die Summe der geforderten Abschläge überschreitet die Grenze um einen Cent. | Die gesetzliche Gesamtgrenze gilt für diese Abschlagsforderungen. · Die Abschlagsforderungen überschreiten die Gesamtgrenze von 990000000/100 Cent. | 0 | 0 |
+| `650m-NACHTRAG-OFFEN` | Die vollständig einzubeziehende Nachtragsvergütung ist noch offen. | Die gesetzliche Gesamtgrenze gilt für diese Abschlagsforderungen. | 0 | 1 |
+| `650m-BAUTRAEGER-AUSNAHME` | Beim Bauträgervertrag ist die sonst einschlägige 90-Prozent-Grenze ausgenommen. | — | 2 | 0 |
+| `650m-ERSTER-ABSCHLAG` | Zur Abwicklung des ersten Abschlags ist Sicherheit für den Verbraucher zu leisten. | Bei der ersten Zahlung ist Sicherheit von 50000000/100 Cent zu leisten. | 0 | 0 |
+| `650m-NICHT-ERSTER-ABSCHLAG` | Bei dieser Zahlung ist die Prämisse des ersten Abschlags widerlegt. | — | 1 | 0 |
+| `650m-NACHTRAG-DREIZEHN-PROZENT` | Die wirksame Anordnung erhöht die Vergütung um 13 Prozent. | Die bezeichnete Erhöhung des Vergütungsanspruchs übersteigt die Zehnprozentschwelle. · Bei der nächsten Zahlung ist zusätzliche Sicherheit von 6500000/100 Cent zu leisten. | 0 | 0 |
+| `650m-NACHTRAG-GENAU-ZEHN-PROZENT` | Die Erhöhung um genau 10 Prozent genügt für die weitere Sicherheit nicht. | — | 2 | 0 |
+| `650m-NACHTRAG-NAECHSTE-ZAHLUNG` | Die Schwelle ist überschritten. Der nächste Abschlag steht noch aus. | Die bezeichnete Erhöhung des Vergütungsanspruchs übersteigt die Zehnprozentschwelle. | 1 | 0 |
+| `650m-BAUTRAEGER-ANORDNUNG-AUSGESCHLOSSEN` | § 650u Abs. 2 schließt die behauptete Anordnung nach §§ 650b und 650c aus. | — | 2 | 0 |
+| `650m-BAUTRAEGER-SONSTIGE-ERGAENZUNG` | Die zusätzliche Sicherheit beruht auf einer wirksamen Ergänzung des Bauträgervertrags. | Die bezeichnete Erhöhung des Vergütungsanspruchs übersteigt die Zehnprozentschwelle. · Bei der nächsten Zahlung ist zusätzliche Sicherheit von 6500000/100 Cent zu leisten. | 0 | 0 |
+| `650m-ERHOEHUNG-ZAHLUNG-KENNUNG-WIDERSPRUCH` | Akten nennen dieselbe Ereigniskennung für die Erhöhung und einen späteren Abschlag. | Die bezeichnete Erhöhung des Vergütungsanspruchs übersteigt die Zehnprozentschwelle. | 0 | 1 |
+| `650m-EINBEHALT` | Der Unternehmer verlangt den Einbehalt. Ein Teil der Sicherheit besteht bereits. | Aus diesem Abschlag wird Sicherheit in Höhe von 26500000/100 Cent einbehalten. | 0 | 0 |
+| `650m-EINBEHALT-VERLANGEN-OFFEN` | Das Verlangen nach Einbehalt ist nicht festgestellt. | — | 0 | 1 |
+| `650m-EINBEHALT-ZAHLUNG-KENNUNG-WIDERSPRUCH` | Das Verlangen hat dieselbe Kennung wie ein zeitlich späterer Abschlag. | — | 0 | 1 |
+| `650m-KREDITVERSICHERER` | Der zugelassene Kreditversicherer hat ein zugeordnetes sonstiges Zahlungsversprechen abgegeben. | Das bezeichnete Zahlungsinstrument ist für die Sicherheit des Verbrauchers nach Absatz 2 geeignet. | 0 | 0 |
+| `650m-AUSSTELLER-NICHT-BEFUGT` | Die Befugnis des Ausstellers im Geltungsbereich des BGB fehlt. | — | 1 | 0 |
+| `650m-UEBER-BEIDEN-GRENZEN` | Die Abschläge sind vereinbart. Die Sicherheit liegt über der nächsten Zahlung und über 20 Prozent der Vergütung. | Die bezeichnete Verbrauchersicherheit unterliegt wegen der Abschlagszahlungen den Schwellen des Absatzes 4. · Die vereinbarte Verbrauchersicherheit übersteigt die nächste Abschlagszahlung. · Die vereinbarte Verbrauchersicherheit übersteigt 20 Prozent der Vergütung. · Beide Lesarten tragen denselben Befund zur Unwirksamkeit der bezeichneten Verbrauchersicherheit. · Im Wortlautprofil genügt eine überschrittene Grenze für die Unwirksamkeit. · Im Materialienprofil führt erst die Überschreitung beider alternativen Grenzen zur Unwirksamkeit. | 0 | 0 |
+| `650m-NAECHSTER-ABSCHLAG-ALS-GRENZE` | Der gesetzliche Abschlag wurde verlangt. Die Sicherheit fällt in Höhe der nächsten Rate an. | Die bezeichnete Verbrauchersicherheit unterliegt wegen der Abschlagszahlungen den Schwellen des Absatzes 4. · Die vereinbarte Verbrauchersicherheit übersteigt 20 Prozent der Vergütung. · Im Wortlautprofil genügt eine überschrittene Grenze für die Unwirksamkeit. | 2 | 1 |
+| `650m-PAUSCHAL-IN-GRENZE` | Die Sicherheit übersteigt den nächsten Abschlag und erreicht genau 20 Prozent der Vergütung. | Die bezeichnete Verbrauchersicherheit unterliegt wegen der Abschlagszahlungen den Schwellen des Absatzes 4. · Die vereinbarte Verbrauchersicherheit übersteigt die nächste Abschlagszahlung. · Im Wortlautprofil genügt eine überschrittene Grenze für die Unwirksamkeit. | 2 | 1 |
+| `650m-NAECHSTER-BETRAG-OFFEN` | Der Betrag des nächsten Abschlags ist offen. Die Sicherheit übersteigt die 20-Prozent-Grenze. | Die bezeichnete Verbrauchersicherheit unterliegt wegen der Abschlagszahlungen den Schwellen des Absatzes 4. · Die vereinbarte Verbrauchersicherheit übersteigt 20 Prozent der Vergütung. · Im Wortlautprofil genügt eine überschrittene Grenze für die Unwirksamkeit. | 0 | 3 |
+| `650m-ABSCHLAEGE-AUSGESCHLOSSEN` | Abschläge sind weder nach § 632a verlangt noch vertraglich vereinbart. | Die vereinbarte Verbrauchersicherheit übersteigt die nächste Abschlagszahlung. · Die vereinbarte Verbrauchersicherheit übersteigt 20 Prozent der Vergütung. | 4 | 0 |
 
 ## Besondere Verjährungsgrenzen für Mängelansprüche im Verbrauchsgüterkauf (§ 475e BGB)
 
@@ -13196,6 +13323,41 @@ Für 5254 der 7492 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `HK-1177-UNKNOWN-PAYMENT-PLACE` | Die Umwandlung ist festgestellt. Nur der für die Forderung bestimmte Zahlungsort ist offen. | Bei der Umwandlung bleiben die für die Forderung getroffenen Bestimmungen über Verzinslichkeit, Zinssatz, Zahlungszeit, Kündigung und Zahlungsort maßgebend. | 0 | 1 |
 | `HK-1177-TERMS-FOR-OTHER-LOAN` | Die tatsächlichen Bedingungen gehören zu einer fremden Darlehensforderung. Der gesetzliche Fortgeltungssatz bleibt auswertbar. | Bei der Umwandlung bleiben die für die Forderung getroffenen Bestimmungen über Verzinslichkeit, Zinssatz, Zahlungszeit, Kündigung und Zahlungsort maßgebend. | 5 | 0 |
 | `HK-1177-TWO-COMPETING-RATES` | Zwei abweichende Sätze sind für dieselbe Forderungsbestimmung angegeben. Die konkreten Wirkungen bleiben mangels gesicherter Feststellung offen. | Bei der Umwandlung bleiben die für die Forderung getroffenen Bestimmungen über Verzinslichkeit, Zinssatz, Zahlungszeit, Kündigung und Zahlungsort maßgebend. | 0 | 2 |
+
+## Führung des gemeinsamen Amts nach § 2224 BGB
+
+[Quellenzuordnung](../sources/packages/joint-testamentary-executors.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/JointTestamentaryExecutors.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2224 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Amtsstellungen werden demselben Erbfall und der konkret gleichen gemeinschaftlichen Aufgabe zugeordnet. Mehrere völlig getrennt eingesetzte Vollstrecker erfüllen diese Voraussetzung für ihre getrennten Gegenstände für sich allein nicht.
+- Zuständigkeit bei einer Meinungsverschiedenheit und Wirkung der tatsächlichen gerichtlichen Entscheidung werden getrennt geprüft. Die Prüfungen berücksichtigen die vor der Meinungsverschiedenheit belegten Amtsannahmen der zum Bewertungsstichtag weiterhin amtierenden Beteiligten sowie eigenständig bezeichnete Streit- und Entscheidungsereignisse.
+- Die Fortführung nach einem bestimmten Wegfall setzt einen für die Frage vollständig geprüften Kreis aktueller Amtsinhaber voraus. Ein später hinzutretender Amtsträger aufgrund einer anderen Ernennung ist kein bisher amtierender Fortführer gerade aus diesem Wegfall. Mehrfach geführte Personen oder zugeordnete widersprüchliche Amtsbefunde werden ausgewiesen.
+- Die rechtliche Geltung einer abweichenden Anordnung wird für die einzelne Frage belegt. Ein beliebiger gemeinschaftlich verwalteter Gegenstand trägt keine Erhaltungsbefugnis für einen anderen Gegenstand. Notwendigkeit und Zugehörigkeit bleiben Beurteilungsprämissen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2224 (Abs. 1 und 2), § 2197 (Abs. 1 und 2), § 2199 (Abs. 1–3), § 2205 (S. 1 und 2). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `JTE-JOINT` | Zwei bezeichnete Testamentsvollstrecker sind für den gemeinsamen Auftrag im Amt. | Die betreffenden Testamentsvollstrecker führen dieses Amt gemeinschaftlich. | 1 | 0 |
+| `JTE-ALTERNATE` | Eine wirksame andere Anordnung des Erblassers legt für diese Aufgabe eine Einzelzuständigkeit fest. | Für die bezeichnete Frage gilt eine wirksame abweichende Anordnung des Erblassers. | 1 | 0 |
+| `JTE-DISPUTE` | Zwei gemeinsam in der Werkstattverwaltung tätige Testamentsvollstrecker sind sich über die Lagerung uneinig. | Über die bezeichnete Meinungsverschiedenheit der Testamentsvollstrecker entscheidet das Nachlassgericht. | 0 | 1 |
+| `JTE-DECISION` | Das zuständige Nachlassgericht hat die konkrete Meinungsverschiedenheit durch wirksame Entscheidung geregelt. | Über die bezeichnete Meinungsverschiedenheit der Testamentsvollstrecker entscheidet das Nachlassgericht. · Das Nachlassgericht hat die genau bezeichnete Meinungsverschiedenheit rechtswirksam entschieden. | 0 | 0 |
+| `JTE-FOREIGN-DECISION` | Eine Entscheidung liegt vor, stammt aber von einem anderen Gericht. | Über die bezeichnete Meinungsverschiedenheit der Testamentsvollstrecker entscheidet das Nachlassgericht. | 1 | 0 |
+| `JTE-DISPUTE-BEFORE-ASSUMPTION` | Die Meinungsverschiedenheit liegt vor der wirksamen Annahme des Amts durch den zweiten Vollstrecker. | — | 1 | 1 |
+| `JTE-SAME-EVENT-ID` | Für den Streit und die gerichtliche Entscheidung ist dieselbe Ereigniskennung angegeben. | Über die bezeichnete Meinungsverschiedenheit der Testamentsvollstrecker entscheidet das Nachlassgericht. | 0 | 1 |
+| `JTE-REMAINING` | Für den gemeinsamen Auftrag ist ein Amtsinhaber weggefallen. Der verbleibende Testamentsvollstrecker führt ihn fort. | Die beim Wegfall bereits amtierenden Personen Nora Reede führen diese Aufgabe am Stichtag fort. | 0 | 0 |
+| `JTE-UNRESOLVED-REMAINING` | Ein Mitglied ist ausgeschieden. Die Vollständigkeit der verbleibenden Amtsinhaber ist offen. | — | 0 | 1 |
+| `JTE-VACANCY-BEFORE-ACCEPTANCE-CLAIMED` | Für dieselbe Ernennung sind ein früheres Wegfallen und eine später wirksame Amtsannahme belegt. | — | 0 | 1 |
+| `JTE-AFTER-REPLACEMENT` | Zum späteren Stichtag ist auch ein gesondert ernannter Ersatzvollstrecker im Amt. Der ursprüngliche verbleibende Vollstrecker führt seine Aufgabe nach dem Wegfall fort. | Die beim Wegfall bereits amtierenden Personen Nora Reede führen diese Aufgabe am Stichtag fort. | 0 | 0 |
+| `JTE-PRESERVE` | Zum Erhalt der gemeinschaftlich verwalteten Druckmaschine ist eine konkrete notwendige Maßregel belegt. | Der bezeichnete Testamentsvollstrecker darf die notwendige Erhaltungsmaßregel ohne Zustimmung der anderen treffen. | 0 | 0 |
+| `JTE-ORDINARY-ACT` | Die Maßnahme betrifft die Druckmaschine, ist für ihre Erhaltung aber nicht notwendig. | — | 1 | 0 |
 
 ## Schikaneverbot, Rechtfertigung und Selbsthilfe (§§ 226–231 BGB)
 
@@ -26111,6 +26273,40 @@ Für 5254 der 7492 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TER-CONDITIONAL-LEGACY` | Die erbrachte Sicherheit erfasst das bedingte Vermächtnis. | Der Testamentsvollstrecker schuldet dem Erben die Überlassung dieses Gegenstands zur freien Verfügung. · Wegen der so gesicherten bezeichneten Verbindlichkeit oder Anordnung darf der Testamentsvollstrecker die Überlassung dieses Gegenstands nicht verweigern. | 1 | 0 |
 | `TER-DEFERRED-BURDEN` | Die Auflage ist betagt und die dafür ausreichende Sicherheit geleistet. Der weitere Bedarf ist offen. | Wegen der so gesicherten bezeichneten Verbindlichkeit oder Anordnung darf der Testamentsvollstrecker die Überlassung dieses Gegenstands nicht verweigern. | 1 | 1 |
 | `TER-UNCOVERED-LEGACY` | Die konkrete Sicherungsregel trägt keinen Ausschluss der Verweigerung wegen des unbedingten und sofort fälligen Vermächtnisses. | — | 3 | 0 |
+
+## Besondere Amtsaufgaben nach §§ 2222–2223 BGB
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-special-assignments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorSpecialAssignments.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2222 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2223 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Fallakten umfassen direkte, konkret zugeordnete Ernennungen. Einzelne Rechte des Nacherben, einzelne Pflichten und die konkret zu vollziehende Beschwer sind typisierte Rechtsbefunde. Die besondere Amtsführung begründet keine pauschale Stellung als allgemeiner Vertreter des Nacherben oder des Vermächtnisnehmers.
+- Zeitpunkt und Anwendbarkeit des Nacherbfalls gehen aus dem vorhandenen Modell des Nacherbfalls hervor. Die konkreten Fälle verwenden ein testamentarisch bezeichnetes Ereignis. Ein tatsächlich eingetretener Auslöser beendet die besondere Befugnis erst bei belegter rechtlicher Wirkung. Fehlende oder zeitlich nicht unterscheidbare Reihenfolge bleibt offen.
+- § 2223 bindet die Auflage und das Untervermächtnis an die Stellung des konkret beschwerten Vermächtnisnehmers im geprüften Zeitpunkt. Daraus wird keine eigene Stellung als Gläubiger eines beliebigen Vermächtnisses abgeleitet.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2222 (S. 1), § 2223 (S. 1), § 2197 (Abs. 1), § 2202 (Abs. 1), § 2100 (S. 1), § 2106 (Abs. 1 und 2), § 2121 (Abs. 1–4), § 2139 (S. 1), § 2147 (S. 1), § 2192 (S. 1), § 2194 (S. 1–2). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TES-RIGHT-BEFORE` | Vor dem festgestellten Nacherbfall verlangt der für die Nacherbenstellung ernannte Testamentsvollstrecker das bezeichnete Verzeichnis. | Die testamentarische Ernennung erfasst die bezeichnete besondere Aufgabe für den Nacherben. · Vor dem Nacherbfall kann der Testamentsvollstrecker dieses zugeordnete Recht des Nacherben ausüben. | 1 | 0 |
+| `TES-DUTY-BEFORE` | Die gesondert belegte Pflicht gehört zu dieser Nacherbenstellung und dieser Ernennung. | Die testamentarische Ernennung erfasst die bezeichnete besondere Aufgabe für den Nacherben. · Vor dem Nacherbfall obliegt dem Testamentsvollstrecker die Erfüllung dieser zugeordneten Nacherbenpflicht. | 1 | 0 |
+| `TES-BEFORE-APPOINTMENT` | Der Stichtag liegt vor der Errichtung des ernennenden Testaments. | — | 3 | 0 |
+| `TES-CONTESTED-APPOINTMENT-DATE` | Zwei unterschiedliche Errichtungszeitpunkte derselben testamentarischen Urkunde sind belegt. | — | 1 | 2 |
+| `TES-AFTER` | Der Nacherbfall ist vor dem geprüften Verlangen eingetreten. | Die testamentarische Ernennung erfasst die bezeichnete besondere Aufgabe für den Nacherben. | 2 | 0 |
+| `TES-SAME-TIME` | Verlangen und Nacherbfall fallen auf dieselbe Zeitmarke. Ihre Reihenfolge ist ungeklärt. | Die testamentarische Ernennung erfasst die bezeichnete besondere Aufgabe für den Nacherben. | 1 | 1 |
+| `TES-PENDING-UNKNOWN` | Die Ereignisakte gibt keine Auskunft, ob die bezeichnete Nacherbfolge bereits eingetreten ist. | Die testamentarische Ernennung erfasst die bezeichnete besondere Aufgabe für den Nacherben. | 1 | 1 |
+| `TES-RAW-TRIGGER` | Ein belegtes Ereignis hat den Nacherbfall ausdrücklich nicht herbeigeführt. Ob die Ereignisakte für den aktuellen Stand vollständig ist, bleibt offen. | Die testamentarische Ernennung erfasst die bezeichnete besondere Aufgabe für den Nacherben. | 1 | 1 |
+| `TES-CHARGE` | Die testamentarisch auferlegte Beschwer dieses Vermächtnisnehmers ist dem besonderen Amt zur Vollziehung zugewiesen. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. · Die bezeichnete Aufgabe fällt in den besonderen Amtsauftrag zur Ausführung der Beschwer dieses Vermächtnisnehmers. | 0 | 0 |
+| `TES-SUB-LEGACY` | Der Vermächtnisnehmer ist ausdrücklich mit dem Untervermächtnis beschwert. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. · Die bezeichnete Aufgabe fällt in den besonderen Amtsauftrag zur Ausführung der Beschwer dieses Vermächtnisnehmers. | 0 | 0 |
+| `TES-HEIR-BURDEN` | Der Beschwerte ist im Prüfzeitpunkt nur als Erbe belegt. | — | 2 | 0 |
+| `TES-UNLINKED-TASK` | Die Tätigkeit ist zugewiesen, betrifft aber die Beschwer einer anderen Person. | Die Ernennung erfasst die Durchsetzung der genau bezeichneten Beschwer des Vermächtnisnehmers. | 1 | 0 |
 
 ## BGB §§ 2087–2094 – Erbeinsetzung, Erbteile und Anwachsung
 

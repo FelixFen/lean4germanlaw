@@ -1,0 +1,235 @@
+{
+  "schemaVersion": 1,
+  "id": "joint-testamentary-executors",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.JointTestamentaryExecutors",
+  "sections": [
+    {
+      "paragraph": "2224",
+      "xmlDocumentId": "BJNR001950896BJNE217802377",
+      "sha256": "88d063b653c06955b0d5cfa316c2efef1d6b4908c3d943658d1f11fa9388c6b3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2224.1.1.joint-management-by-multiple-executors",
+          "excerpt": "Mehrere Testamentsvollstrecker führen das Amt gemeinschaftlich",
+          "status": "modeled",
+          "premises": [
+            "Mindestens zwei verschiedene rechtlich amtierende Vollstrecker üben dieselbe gemeinsame Funktion im bezeichneten Nachlass aus. Der Befund über die Anordnungen des Erblassers ist für diese Frage zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.scope",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Member.named",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Member.active",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.activeMembers",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.complete",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.several",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.jointAdministration",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.administrationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.joint_administration_needs_two_executors_for_the_same_function_and_allows_a_valid_alternative",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.joint_administration_requires_distinct_current_people_in_the_identical_assignment"
+          ],
+          "caseIds": [
+            "JTE-JOINT",
+            "JTE-ALTERNATE"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2224.1.1.probate-court-resolves-disagreement",
+          "excerpt": "bei einer Meinungsverschiedenheit entscheidet das Nachlassgericht.",
+          "status": "modeled",
+          "premises": [
+            "Zwei Testamentsvollstrecker sind sich in derselben gemeinsamen Frage uneinig. Für die tatsächliche Entscheidung ist ihr Wirksamwerden am zuständigen Nachlassgericht separat zu belegen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Member.acceptedBefore",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.memberAcceptedBefore",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Disagreement.mayDecide",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.ProbateDecision.resolves",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Disagreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.the_court_resolves_the_identified_dispute_only_after_a_proven_effective_order",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.probate_resolution_requires_an_actual_dispute_and_an_effective_matching_judicial_order",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.a_disagreement_before_the_interested_people_took_office_does_not_support_the_courts_power",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.a_dispute_and_an_order_cannot_use_the_same_event_identity_at_different_times"
+          ],
+          "caseIds": [
+            "JTE-DISPUTE",
+            "JTE-DECISION",
+            "JTE-FOREIGN-DECISION",
+            "JTE-DISPUTE-BEFORE-ASSUMPTION",
+            "JTE-SAME-EVENT-ID"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2224.1.2.remaining-executors-continue-on-vacancy",
+          "excerpt": "Fällt einer von ihnen weg, so führen die übrigen das Amt allein.",
+          "status": "modeled",
+          "premises": [
+            "Genau ein Mitglied des gemeinsamen Auftrags ist beweiskräftig weggefallen. Zu den fortführenden Personen zählen nur am Stichtag aktive Vollstrecker, die beim Wegfall bereits in diesem Amt waren."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.complete",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Vacancy.established",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Vacancy.currentCandidates",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Vacancy.remainingMembers",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Vacancy.remainingContinue",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Vacancy.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.the_survivors_continue_when_the_identified_member_actually_leaves",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.a_person_with_a_later_appointment_is_not_an_incumbent_continuing_after_the_vacancy",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.continuation_after_vacancy_requires_a_complete_group_and_a_proven_termination",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.a_confirmed_later_acceptance_cannot_coexist_with_the_earlier_termination",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.only_previous_active_members_acquire_the_continuation_effect_of_the_old_vacancy",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.a_later_expressly_ineffective_attempt_does_not_block_a_proven_earlier_vacancy"
+          ],
+          "caseIds": [
+            "JTE-REMAINING",
+            "JTE-UNRESOLVED-REMAINING",
+            "JTE-VACANCY-BEFORE-ACCEPTANCE-CLAIMED",
+            "JTE-AFTER-REPLACEMENT"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "id": "bgb.2224.1.3.testator-may-make-different-orders",
+          "excerpt": "Der Erblasser kann abweichende Anordnungen treffen.",
+          "status": "modeled",
+          "premises": [
+            "Die wirksame, abweichende Anordnung ist der konkreten gemeinschaftlichen Führung, Meinungsverschiedenheit oder Amtsfortführung nach einem Wegfall zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.DirectionReview.bound",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Arrangement.usesDefault",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Arrangement.otherApplies",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.administrationFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.joint_administration_needs_two_executors_for_the_same_function_and_allows_a_valid_alternative",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.the_survivors_continue_when_the_identified_member_actually_leaves",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.joint_administration_requires_distinct_current_people_in_the_identical_assignment",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.continuation_after_vacancy_requires_a_complete_group_and_a_proven_termination"
+          ],
+          "caseIds": [
+            "JTE-ALTERNATE",
+            "JTE-JOINT"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2224.2.1.independent-necessary-preservation-of-jointly-managed-asset",
+          "excerpt": "Jeder Testamentsvollstrecker ist berechtigt, ohne Zustimmung der anderen Testamentsvollstrecker diejenigen Maßregeln zu treffen, welche zur Erhaltung eines der gemeinschaftlichen Verwaltung unterliegenden Nachlassgegenstands notwendig sind.",
+          "status": "modeled",
+          "premises": [
+            "Der Handelnde ist im relevanten Gemeinschaftsamt. Die Maßnahme ist zur Erhaltung des genau bezeichneten gemeinschaftlich verwalteten Gegenstands notwendig."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Group.activeMember",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Preservation.mayActAlone",
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Preservation.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.JointTestamentaryExecutors.Examples.necessary_preservation_by_one_does_not_require_the_other_members_consent",
+            "GermanLegalLean.BGB.IndependentExecutor2222to2224.necessary_preservation_requires_the_particular_object_and_an_active_executor"
+          ],
+          "caseIds": [
+            "JTE-PRESERVE",
+            "JTE-ORDINARY-ACT"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die Amtsstellungen werden demselben Erbfall und der konkret gleichen gemeinschaftlichen Aufgabe zugeordnet. Mehrere völlig getrennt eingesetzte Vollstrecker erfüllen diese Voraussetzung für ihre getrennten Gegenstände für sich allein nicht.",
+    "Zuständigkeit bei einer Meinungsverschiedenheit und Wirkung der tatsächlichen gerichtlichen Entscheidung werden getrennt geprüft. Die Prüfungen berücksichtigen die vor der Meinungsverschiedenheit belegten Amtsannahmen der zum Bewertungsstichtag weiterhin amtierenden Beteiligten sowie eigenständig bezeichnete Streit- und Entscheidungsereignisse.",
+    "Die Fortführung nach einem bestimmten Wegfall setzt einen für die Frage vollständig geprüften Kreis aktueller Amtsinhaber voraus. Ein später hinzutretender Amtsträger aufgrund einer anderen Ernennung ist kein bisher amtierender Fortführer gerade aus diesem Wegfall. Mehrfach geführte Personen oder zugeordnete widersprüchliche Amtsbefunde werden ausgewiesen.",
+    "Die rechtliche Geltung einer abweichenden Anordnung wird für die einzelne Frage belegt. Ein beliebiger gemeinschaftlich verwalteter Gegenstand trägt keine Erhaltungsbefugnis für einen anderen Gegenstand. Notwendigkeit und Zugehörigkeit bleiben Beurteilungsprämissen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Frühere Einzelfassungen und Übergangsrecht wurden nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "2224",
+          "xmlDocumentId": "BJNR001950896BJNE217802377",
+          "sha256": "88d063b653c06955b0d5cfa316c2efef1d6b4908c3d943658d1f11fa9388c6b3",
+          "pinpoint": "Abs. 1 und 2",
+          "usedBy": [
+            "bgb.2224.1.1.joint-management-by-multiple-executors",
+            "bgb.2224.1.1.probate-court-resolves-disagreement",
+            "bgb.2224.1.2.remaining-executors-continue-on-vacancy",
+            "bgb.2224.1.3.testator-may-make-different-orders",
+            "bgb.2224.2.1.independent-necessary-preservation-of-jointly-managed-asset"
+          ]
+        },
+        {
+          "paragraph": "2197",
+          "xmlDocumentId": "BJNR001950896BJNE215102377",
+          "sha256": "dc825c2f2979ff24527fc54fcdc9c178fc54b356ae77e6a303708e55afd9b497",
+          "pinpoint": "Abs. 1 und 2",
+          "usedBy": [
+            "bgb.2224.1.1.joint-management-by-multiple-executors",
+            "bgb.2224.1.2.remaining-executors-continue-on-vacancy"
+          ]
+        },
+        {
+          "paragraph": "2199",
+          "xmlDocumentId": "BJNR001950896BJNE215302377",
+          "sha256": "488c6ac9b75c8ecf821b9f3e4ecfea02e46faa7e8047a149b9ed23dbd1e36b17",
+          "pinpoint": "Abs. 1–3",
+          "usedBy": [
+            "bgb.2224.1.1.joint-management-by-multiple-executors",
+            "bgb.2224.1.2.remaining-executors-continue-on-vacancy"
+          ]
+        },
+        {
+          "paragraph": "2205",
+          "xmlDocumentId": "BJNR001950896BJNE215902377",
+          "sha256": "6135b2d3a0446965279ac8abc8ebc2a7031966a4387b69e8f9967e110979fa04",
+          "pinpoint": "S. 1 und 2",
+          "usedBy": [
+            "bgb.2224.2.1.independent-necessary-preservation-of-jointly-managed-asset"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentExecutorSpecialAssignments"
+  ]
+}
