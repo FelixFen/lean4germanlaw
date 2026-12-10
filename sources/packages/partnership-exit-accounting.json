@@ -1,0 +1,203 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-exit-accounting",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipExitAccountingCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipExitAccounting",
+    "GermanLegalLean.Verification.IndependentPartnershipExitAccounting"
+  ],
+  "limits": [
+    "Ein tatsächlich beendetes Mitgliedschaftsverhältnis und seine persönliche, vertragliche sowie zeitliche Zuordnung sind Voraussetzungen. Die Folgeverpflichtung der Gesellschaft und der eigenständig geprüfte Eintritt eines verbleibenden Gesellschafters nach § 712a Abs. 2 werden unterschieden.",
+    "Freistellung und Sicherheitsleistung sind Ansprüche im Verhältnis zwischen dem Ausgeschiedenen und dem beurteilten Rechtsträger. Dadurch wird weder die Einwilligung eines Gläubigers nach §§ 414, 415 noch die Tilgung oder die Höhe der Außenhaftung vorausgesetzt oder abgeleitet.",
+    "Rechtliche Fälligkeit und rechtlich ausreichende Sicherheit sind anhand der konkreten Verbindlichkeit zu prüfen. Annahme einer bestimmten Sicherheitsform wird fallbezogen rechtlich begründet.",
+    "Wertermittlungs- und Angemessenheitsmethoden sind offene Fachfragen. Bewertungsobjekt, Stichtag, etwaige Schätzung und Angemessenheit sind getrennt; die Auswertung erzwingt keine bestimmte Bewertungsmethode.",
+    "Für § 728a wird der dokumentierte Fehlbetrag des konsistent abgegrenzten und vollständigen Vermögensbestands mit der konkret maßgeblichen Verlustquote errechnet. Eine allfällige Abfindung als Passivposition muss in der fachlich zugeordneten Akte enthalten sein."
+  ],
+  "sections": [
+    {
+      "paragraph": "728",
+      "xmlDocumentId": "BJNR001950896BJNE075604360",
+      "sha256": "91e572a6d50d9802a5ce9ee30318dfe02f4e4f01450d32a7fea41adfe332add8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.728.1.1.default-duty-to-release-the-former-member-from-company-liability",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sofern im Gesellschaftsvertrag nichts anderes vereinbart ist, ist die Gesellschaft verpflichtet, den ausgeschiedenen Gesellschafter von der Haftung für die Verbindlichkeiten der Gesellschaft zu befreien",
+          "status": "modeled",
+          "premises": [
+            "Tatsächliches Ausscheiden und persönlich belegte vorherige sowie für die Freistellung maßgeblich fortwirkende Verbindlichkeit. Gesonderte Vertragsprüfung. Gesellschaft oder genau gebundener verbleibender Rechtsnachfolger."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipExitAccounting.SettlementParty.assigned",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.Terms.usesStatute",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.LiabilityAtExit.bound",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.ReleaseReview.duty",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.ReleaseReview.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipExitAccountingCases.release_depends_on_exact_prior_personal_liability_and_the_contract",
+            "GermanLegalLean.Verification.IndependentPartnershipExitAccounting.personal_release_security_and_the_needed_valuation_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "GBREXIT-ACCOUNT-RELEASE-EXACT-COMPANY-DEBT",
+            "GBREXIT-ACCOUNT-RELEASE-DISTINCT-AGREEMENT",
+            "GBREXIT-ACCOUNT-RELEASE-PARTY-UNCLEAR",
+            "GBREXIT-ACCOUNT-SECURITY-OPTION-AND-ACTUAL-DEPOSIT"
+          ]
+        },
+        {
+          "id": "bgb.728.1.1.default-duty-to-pay-an-appropriate-compensation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ihm eine dem Wert seines Anteils angemessene Abfindung zu zahlen.",
+          "status": "modeled",
+          "premises": [
+            "Belegte Austrittswirkung und rechtlich geprüfte Abfindungsregel. Konkret bemessener angemessener Wert ist vom gesetzlichen Abfindungsgrund zu trennen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipExitAccounting.CompensationReview.statutoryBasis",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.CompensationReview.payable",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.CompensationReview.amount",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.CompensationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipExitAccountingCases.compensation_follows_the_dated_value_and_its_legal_appropriateness",
+            "GermanLegalLean.Verification.IndependentPartnershipExitAccounting.personal_release_security_and_the_needed_valuation_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "GBREXIT-ACCOUNT-APPROPRIATE-ESTIMATE",
+            "GBREXIT-ACCOUNT-VALUATION-OF-ANOTHER-DATE",
+            "GBREXIT-ACCOUNT-ESTIMATE-IS-STILL-OPEN",
+            "GBREXIT-ACCOUNT-SINGLE-SUCCESSOR"
+          ]
+        },
+        {
+          "id": "bgb.728.1.2.security-instead-of-release-for-undue-company-debt",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sind Verbindlichkeiten der Gesellschaft noch nicht fällig, kann die Gesellschaft dem Ausgeschiedenen Sicherheit leisten, statt ihn von der Haftung nach § 721 zu befreien.",
+          "status": "modeled",
+          "premises": [
+            "Gesonderte Fälligkeit derselben persönlichen Haftung. Die Befugnis zur Sicherheit und ihre tatsächlich rechtlich ausreichende Leistung anstelle der Freistellung werden getrennt beurteilt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipExitAccounting.MaturityAtReview.unmatured",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.ReleaseReview.mayProvideSecurity",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.GivenSecurity.provided",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.GivenSecurity.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipExitAccountingCases.an_unmatured_debt_allows_security_and_actual_sufficient_security_is_distinct",
+            "GermanLegalLean.Verification.IndependentPartnershipExitAccounting.personal_release_security_and_the_needed_valuation_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "GBREXIT-ACCOUNT-SECURITY-OPTION-AND-ACTUAL-DEPOSIT",
+            "GBREXIT-ACCOUNT-SECURITY-MATURE-DEBT",
+            "GBREXIT-ACCOUNT-SECURITY-NOT-SUFFICIENT"
+          ]
+        },
+        {
+          "id": "bgb.728.2.1.estimate-the-value-of-the-interest-if-required",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Wert des Gesellschaftsanteils ist, soweit erforderlich, im Wege der Schätzung zu ermitteln.",
+          "status": "modeled",
+          "premises": [
+            "Genau der ausscheidende Anteil und der rechtlich zugeordnete Stichtag, belegte Schätzbedürftigkeit und Eignung der im konkreten Fall gewählten Methode."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipExitAccounting.Valuation.bound",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.Valuation.estimateUsed",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.Valuation.withValue",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.CompensationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipExitAccountingCases.compensation_follows_the_dated_value_and_its_legal_appropriateness",
+            "GermanLegalLean.Verification.IndependentPartnershipExitAccounting.personal_release_security_and_the_needed_valuation_have_distinct_requirements"
+          ],
+          "caseIds": [
+            "GBREXIT-ACCOUNT-APPROPRIATE-ESTIMATE",
+            "GBREXIT-ACCOUNT-VALUATION-OF-ANOTHER-DATE",
+            "GBREXIT-ACCOUNT-ESTIMATE-IS-STILL-OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "728a",
+      "xmlDocumentId": "BJNR001950896BJNE291000360",
+      "sha256": "9379868b94a57376b1925c5258228cf1c2ef3f233932a21698a93916ec2a8a8f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.728a.0.1.former-member-bears-asset-deficit-by-profit-and-loss-share",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat der ausgeschiedene Gesellschafter der Gesellschaft für den Fehlbetrag nach dem Verhältnis seines Anteils am Gewinn und Verlust aufzukommen.",
+          "status": "modeled",
+          "premises": [
+            "Abschließend zugeordnete Aktiva und Verbindlichkeiten zum rechtlich beurteilten Austritt in derselben Währung, einschlägige Verlustquote und rechtlich gebundener Empfänger."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipExitAccounting.BalanceEntry.confirmed",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.ExitBalance.qualified",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.ExitBalance.deficit",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.DeficitReview.withQuota",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.DeficitReview.withDebt",
+            "GermanLegalLean.BGB.PartnershipExitAccounting.DeficitReview.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipExitAccountingCases.verified_deficit_multiplied_by_the_loss_share_yields_one_hundred",
+            "GermanLegalLean.Verification.IndependentPartnershipExitAccounting.deficit_share_uses_the_actual_balance_and_distinguishes_a_foreign_position_and_a_duplicate"
+          ],
+          "caseIds": [
+            "GBREXIT-ACCOUNT-DEFICIT-ONE-HUNDRED",
+            "GBREXIT-ACCOUNT-SUFFICIENT-VALUE-TO-COVER-DEBT",
+            "GBREXIT-ACCOUNT-UNKNOWN-LIABILITY-VALUE",
+            "GBREXIT-ACCOUNT-DUPLICATE-POSITION-DISPUTED"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.728.1.1.default-duty-to-release-the-former-member-from-company-liability",
+            "bgb.728.1.1.default-duty-to-pay-an-appropriate-compensation",
+            "bgb.728.1.2.security-instead-of-release-for-undue-company-debt",
+            "bgb.728.2.1.estimate-the-value-of-the-interest-if-required"
+          ],
+          "pages": "S. 175–176",
+          "context": "Abfindungsrecht beim Ausscheiden, Freistellung und Sicherheitsleistung, Methodenoffenheit bei der angemessenen Bewertung."
+        },
+        {
+          "usedBy": [
+            "bgb.728a.0.1.former-member-bears-asset-deficit-by-profit-and-loss-share"
+          ],
+          "pages": "S. 176",
+          "context": "Fehlbetragsrechnung und Verlustanteilsquote; rechtlich relevante Abfindung kann als Verbindlichkeit in den Ledger eingehen."
+        }
+      ]
+    }
+  ]
+}

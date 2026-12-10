@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-dissolution-register",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipDissolutionRegisterCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipDissolutionRegister",
+    "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister"
+  ],
+  "sections": [
+    {
+      "paragraph": "733",
+      "xmlDocumentId": "BJNR001950896BJNE076103360",
+      "sha256": "a0c5c55a942fbee559a85ca0afcc1c9b8f2997abbc135705e89eb397832514bb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.733.1.1.all-partners-file-the-dissolution-of-a-registered-company",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Gesellschaft im Gesellschaftsregister eingetragen, ist ihre Auflösung von sämtlichen Gesellschaftern zur Eintragung in das Gesellschaftsregister anzumelden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.Basis.evaluate",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.Dissolution.effect",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.isRegistered",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.partnersOweFiling",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.FilingRoster.bound",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.FilingRecord.counts",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.partnersFiled",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.FilingRecord.conflictingParticipation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegisterCases.ordinary_application_requires_assigned_register_and_all_required_partners",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegisterCases.identical_act_cannot_be_used_when_its_legal_allocation_is_disputed",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.only_the_company_insolvency_route_assigns_the_court_to_record_the_reason_and_dissolution",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.a_filing_under_the_general_route_needs_all_members_and_respects_proven_legal_absence",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.same_filing_action_disputed_but_a_distinct_proven_participation_for_that_person_still_counts",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.special_obstacles_dispense_only_with_the_identified_heirs_for_the_correct_dissolution_filing"
+          ],
+          "caseIds": [
+            "V733-eingetragene-gbr-alle-melden",
+            "V733-ein-gesellschafter-fehlt",
+            "V733-gbr-nicht-eingetragen",
+            "V733-mitwirkung-derselben-person-streitig"
+          ],
+          "premises": [
+            "Regelfall: wirksame Auflösung, konkret verknüpfter gültiger Registerbestand und sämtliche für die Anmeldung rechtlich erforderlichen Mitglieder. Wirksamer Eingang und persönlich oder wirksam vertreten handelnde Anmeldende sind getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.733.1.2.member-application-excluded-on-insolvency-route",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht in den Fällen der Eröffnung oder der Ablehnung der Eröffnung des Insolvenzverfahrens über das Vermögen der Gesellschaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.Ground.registerMode",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.membersExcusedInInsolvencyRoute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegisterCases.insolvency_requires_ex_officio_registration_of_both_dissolution_and_its_exact_cause",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.only_the_company_insolvency_route_assigns_the_court_to_record_the_reason_and_dissolution",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.a_filing_under_the_general_route_needs_all_members_and_respects_proven_legal_absence",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.same_filing_action_disputed_but_a_distinct_proven_participation_for_that_person_still_counts",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.special_obstacles_dispense_only_with_the_identified_heirs_for_the_correct_dissolution_filing"
+          ],
+          "caseIds": [
+            "V733-gesellschaftsinsolvenz-amtlicher-vollzug",
+            "V733-abweisung-mangels-masse-rechtskraeftig",
+            "V733-eingetragene-gbr-alle-melden"
+          ],
+          "premises": [
+            "Die tatsächlich wirksame Gesellschaftsinsolvenz oder rechtskräftige Ablehnung mangels Masse trägt als konkret zugeordneter Auflösungsgrund die gesetzliche Ausnahme von der gewöhnlichen Anmeldung."
+          ]
+        },
+        {
+          "id": "bgb.733.1.2.court-records-dissolution-and-ground-ex-officio",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "dann hat das Gericht die Auflösung und ihren Grund von Amts wegen einzutragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.courtMustEnter",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.withRegistry",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.OfficeEntry.performed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegisterCases.insolvency_requires_ex_officio_registration_of_both_dissolution_and_its_exact_cause",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.only_the_company_insolvency_route_assigns_the_court_to_record_the_reason_and_dissolution",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.a_filing_under_the_general_route_needs_all_members_and_respects_proven_legal_absence",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.same_filing_action_disputed_but_a_distinct_proven_participation_for_that_person_still_counts",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.special_obstacles_dispense_only_with_the_identified_heirs_for_the_correct_dissolution_filing"
+          ],
+          "caseIds": [
+            "V733-gesellschaftsinsolvenz-amtlicher-vollzug",
+            "V733-amtlicher-eintrag-ohne-aufloesungsgrund",
+            "V733-abweisung-mangels-masse-rechtskraeftig"
+          ],
+          "premises": [
+            "Diese gesetzliche Amtsaufgabe umfasst die Auflösung und den konkret identifizierten Grund. Der Vollzug bei genau dem zuständigen Gesellschaftsregister ist durch den zugeordneten Eintrag eigenständig belegt."
+          ]
+        },
+        {
+          "id": "bgb.733.1.3.no-separate-dissolution-record-on-deletion-for-lack-of-assets",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Im Fall der Löschung der Gesellschaft (§ 729 Absatz 3 Satz 1 Nummer 2) entfällt die Eintragung der Auflösung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.entryDispensedWith",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.Ground.registerMode"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegisterCases.completed_deletion_needs_no_distinct_dissolution_entry",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.only_the_company_insolvency_route_assigns_the_court_to_record_the_reason_and_dissolution",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.a_filing_under_the_general_route_needs_all_members_and_respects_proven_legal_absence",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.same_filing_action_disputed_but_a_distinct_proven_participation_for_that_person_still_counts",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.special_obstacles_dispense_only_with_the_identified_heirs_for_the_correct_dissolution_filing"
+          ],
+          "caseIds": [
+            "V733-loeschung-statt-eigenem-aufloesungseintrag",
+            "V733-eingetragene-gbr-alle-melden"
+          ],
+          "premises": [
+            "Konkreter Vollzug der auflösenden Löschung wegen Vermögenslosigkeit nach § 729 Abs. 3 S. 1 Nr. 2 BGB, gesondert vom bloß geprüften materiellen Löschungsgrund."
+          ]
+        },
+        {
+          "id": "bgb.733.2.1.application-without-heirs-if-special-obstacles",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist aufgrund einer Vereinbarung im Gesellschaftsvertrag die Gesellschaft durch den Tod eines Gesellschafters aufgelöst, kann die Anmeldung der Auflösung der Gesellschaft ohne Mitwirkung der Erben erfolgen, sofern einer solchen Mitwirkung besondere Hindernisse entgegenstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.Basis.memberDeath",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.HeirObstacle.mayOmit",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.RegisterMatter.filedWithoutHeirs",
+            "GermanLegalLean.BGB.PartnershipDissolutionRegister.FilingRecord.counts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipDissolutionRegisterCases.omitting_heirs_needs_this_death_and_the_particular_obstacle",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.only_the_company_insolvency_route_assigns_the_court_to_record_the_reason_and_dissolution",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.a_filing_under_the_general_route_needs_all_members_and_respects_proven_legal_absence",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.same_filing_action_disputed_but_a_distinct_proven_participation_for_that_person_still_counts",
+            "GermanLegalLean.Verification.IndependentPartnershipDissolutionRegister.special_obstacles_dispense_only_with_the_identified_heirs_for_the_correct_dissolution_filing"
+          ],
+          "caseIds": [
+            "V733-tod-besonderes-hindernis",
+            "V733-tod-kein-besonderes-hindernis",
+            "V733-tod-hindernis-fremder-erbe"
+          ],
+          "premises": [
+            "Tod, vertragliche Auflösung, betroffene Erben und das besondere Hindernis ihrer Mitwirkung sind individuell zugeordnet. Die Ausnahmemöglichkeit ersetzt nicht die tatsächliche Anmeldung und rechtlich erforderliche Mitwirkung der übrigen Beteiligten."
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die dargestellte Anmeldung ist die auf genau den nach § 729 BGB geprüften Auflösungsvorgang bezogene Erklärung an das Gesellschaftsregister. Der tatsächlich auflösende Grund ist ausdrücklich bestimmt. Gleichzeitige Gründe mit ungeklärter Zuordnung halten die Auswahl des Registerwegs offen.",
+    "Durch Anmeldung und Registereintrag wird die zuvor rechtlich eingetretene Auflösung offengelegt. Normativ zugewiesene Amtsaufgabe und tatsächlich wirksame Eintragung haben verschiedene Befunde.",
+    "Bei dokumentierten Hindernissen für genau diese Erben wird der Anmeldeweg ohne ihre Mitwirkung geprüft. Die verbleibenden Beteiligten, Vertretung, Teilnahme durch zuständige Vertreter und Registerform bleiben individuell rechtlich geprüfte Eingangsangaben."
+  ],
+  "externalSources": [
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit erneut geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die registerbezogene Anwendbarkeit und formgerechte Erstellung der konkreten Anmeldeakte sind Fallprämissen. Historische HGB-Anwendbarkeit hier nicht gesondert ermittelt.",
+      "promulgationEvidence": "Der archivierte HGB-Gesamtstand ist konsolidiert und nichtamtlich. Die gesonderte Verkündungsdokumentation der herangezogenen Einzelregeln ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "12",
+          "xmlDocumentId": "BJNR002190897BJNE001604360",
+          "sha256": "9e79e522ea2b622219709458c6277a434ec42ae4197c7e71efe80e15233b7d4b",
+          "pinpoint": "Anmeldungsform und konkrete formwirksame Registerkommunikation bleiben als zugeordnete Rechtsprämissen sichtbar.",
+          "usedBy": [
+            "bgb.733.1.1.all-partners-file-the-dissolution-of-a-registered-company",
+            "bgb.733.2.1.application-without-heirs-if-special-obstacles"
+          ],
+          "excerpts": [
+            "(1) Anmeldungen zur Eintragung in das Handelsregister sind elektronisch in öffentlich beglaubigter Form einzureichen. Die öffentliche Beglaubigung mittels Videokommunikation gemäß § 40a des Beurkundungsgesetzes ist zulässig. Die gleiche Form ist für eine Vollmacht zur Anmeldung erforderlich. Anstelle der Vollmacht kann die Bescheinigung eines Notars nach § 21 Absatz 3 der Bundesnotarordnung eingereicht werden. Rechtsnachfolger eines Beteiligten haben die Rechtsnachfolge soweit tunlich durch öffentliche Urkunden nachzuweisen.(2) Dokumente sind elektronisch in einem maschinenlesbaren und durchsuchbaren Datenformat einzureichen. Ist eine Urschrift oder eine einfache Abschrift einzureichen oder ist für das Dokument die Schriftform bestimmt, genügt die Übermittlung einer elektronischen Aufzeichnung; ist ein notariell beurkundetes Dokument oder eine öffentlich beglaubigte Abschrift einzureichen, so ist ein mit einem einfachen elektronischen Zeugnis (§ 39a des Beurkundungsgesetzes) versehenes Dokument zu übermitteln."
+          ]
+        },
+        {
+          "paragraph": "32",
+          "xmlDocumentId": "BJNR002190897BJNE003903360",
+          "sha256": "c4702ab087dbaf18f7df0da325280d46a7880065dce564a645013c6145051674",
+          "pinpoint": "Nach § 707b Nr. 2 BGB anwendbare eigenständige Eintragung insolvenzbezogener Tatsachen. Der von § 733 Abs. 1 S. 2 vorgeschriebene konkrete Inhalt von Auflösung und Auflösungsgrund wird gesondert geprüft.",
+          "usedBy": [
+            "bgb.733.1.2.court-records-dissolution-and-ground-ex-officio"
+          ],
+          "excerpts": [
+            "(1) Wird über das Vermögen eines Kaufmanns das Insolvenzverfahren eröffnet, so ist dies von Amts wegen in das Handelsregister einzutragen. Das gleiche gilt für 1.die Aufhebung des Eröffnungsbeschlusses,2.die Bestellung eines vorläufigen Insolvenzverwalters, wenn zusätzlich dem Schuldner ein allgemeines Verfügungsverbot auferlegt oder angeordnet wird, daß Verfügungen des Schuldners nur mit Zustimmung des vorläufigen Insolvenzverwalters wirksam sind, und die Aufhebung einer derartigen Sicherungsmaßnahme,3.die Anordnung der Eigenverwaltung durch den Schuldner und deren Aufhebung sowie die Anordnung der Zustimmungsbedürftigkeit bestimmter Rechtsgeschäfte des Schuldners,4.die Einstellung und die Aufhebung des Verfahrens und5.die Überwachung der Erfüllung eines Insolvenzplans und die Aufhebung der Überwachung.(2) Die Vorschriften des § 15 sind nicht anzuwenden."
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "issuedAt": "2021-03-17",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Modernisierung des Personengesellschaftsrechts, BT-Drs. 19/27635",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "pages": "180",
+          "context": "Regelpflicht, insolvenzbezogene Ausnahme, getrennte Amtsregistereintragung und Ausnahme bei Erbenmitwirkung.",
+          "usedBy": [
+            "bgb.733.1.1.all-partners-file-the-dissolution-of-a-registered-company",
+            "bgb.733.1.2.member-application-excluded-on-insolvency-route",
+            "bgb.733.1.2.court-records-dissolution-and-ground-ex-officio",
+            "bgb.733.1.3.no-separate-dissolution-record-on-deletion-for-lack-of-assets",
+            "bgb.733.2.1.application-without-heirs-if-special-obstacles"
+          ]
+        }
+      ]
+    }
+  ]
+}
