@@ -4,7 +4,7 @@ Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` un
 
 2484 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10375 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 12. Für 2472 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2459 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 8227 Beweisterme und 21003 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 20203 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 8228 Beweisterme und 21003 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 20203 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 Für 7160 der 10375 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 

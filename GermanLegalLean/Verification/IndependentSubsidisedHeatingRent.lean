@@ -207,4 +207,16 @@ theorem the_ordinary_fallback_also_validates_the_funding_shown_by_its_own_exact_
 
 #print axioms the_ordinary_fallback_also_validates_the_funding_shown_by_its_own_exact_cost_allocation
 
+theorem mixed_heat_pump_and_section_43_costs_must_fit_the_same_gross_amount :
+    let distinct : PumpBasis := .considered pumpReview noPumpProof ⟨[],.yes⟩ pumpCosts .yes
+    let unresolved : PumpBasis := .considered pumpReview noPumpProof ⟨[],.yes⟩ pumpCosts .unknown
+    let exact := distinct.adjustedGross heat scope 1000000 200000
+    let overlapping := distinct.adjustedGross heat scope 1000000 200001
+    let unverified := unresolved.adjustedGross heat scope 1000000 200000
+    exact.1.established ∧ exact.2 = some (cents 600000) ∧
+    overlapping.1.established false ∧ overlapping.2 = none ∧
+    openGuard unverified.1 ∧ unverified.2 = none := by decide
+
+#print axioms mixed_heat_pump_and_section_43_costs_must_fit_the_same_gross_amount
+
 end GermanLegalLean.BGB.IndependentSubsidisedHeatingRent
