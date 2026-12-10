@@ -164,6 +164,39 @@ def UseDirection.source : UseDirection → String
   | .poolForOwnPrivate => usePrivateSource
   | .ownPrivateForPool => usePoolSource
 
+structure AssetUseRecord where
+  useId : String
+  privateAsset : Classification
+  direction : UseDirection
+  occurred : Event
+  valueCents : Nat
+  sourceAndTargetLegallyVerified : Evidence := .unknown
+  actualApplicationOfAssets : Evidence := .unknown
+  valueVerifiedAtLegallyRelevantTime : Evidence := .unknown
+  privateClassificationRelevantForThisUse : Evidence := .unknown
+  deriving Repr
+
+def AssetUseRecord.applies (r : AssetUseRecord) (c : Community) (actor source ownership : String)
+    (authority : Guard) : Guard :=
+  let f := r.privateAsset
+  .all [authority,
+    .check ownership
+      (!r.useId.isEmpty && f.asset.spouse == actor && f.community.marriage == c.marriage &&
+        f.community.agreement.contract.id == c.agreement.contract.id && f.community.reviewedAt ≤ c.reviewedAt),
+    f.asset.current f.community source,.any [f.special,f.reserved],
+    r.occurred.byCutoff source "Die beurteilte Verwendung ist tatsächlich erfolgt" c.reviewedAt,
+    (match r.occurred.time with
+    | some used => .check "Verwendung ist dem beurteilten Verwaltungsvorgang zeitlich zugeordnet" (used == c.reviewedAt)
+    | none => gap source "Zeitpunkt der Verwendung ist ermittelt"),
+    fact source "Herkunftsvermögen und Zielvermögen der bezeichneten Verwendung sind rechtlich bestimmt"
+      r.sourceAndTargetLegallyVerified,
+    fact source "Die bezeichnete Verwendung erfolgte tatsächlich in dieser Richtung" r.actualApplicationOfAssets,
+    fact source "Der Wert des konkret Verwendeten ist zum rechtlich maßgeblichen Zeitpunkt festgestellt"
+      r.valueVerifiedAtLegallyRelevantTime,
+    fact source "Die zum Ereignis nachgewiesene private Zuordnung erfasst bei Herkunft aus Privatgut dessen Stand vor der Verwendung"
+      r.privateClassificationRelevantForThisUse,
+    .check "Die Verwendung hat einen positiven bezifferten Wert" (0 < r.valueCents)]
+
 structure AssetUse where
   management : SoleManagement
   useId : String
@@ -179,25 +212,11 @@ structure AssetUse where
 
 def AssetUse.applies (r : AssetUse) : Guard :=
   let source := r.direction.source
-  let c := r.management.community
-  let f := r.privateAsset
-  .all [r.management.authority source,
-    .check "Vorgang und Privatgut des Verwalters sind dieser Gütergemeinschaft zugeordnet"
-      (!r.useId.isEmpty && f.asset.spouse == r.management.manager && f.community.marriage == c.marriage &&
-        f.community.agreement.contract.id == c.agreement.contract.id && f.community.reviewedAt ≤ c.reviewedAt),
-    f.asset.current f.community source,.any [f.special,f.reserved],
-    r.occurred.byCutoff source "Die beurteilte Verwendung ist tatsächlich erfolgt" c.reviewedAt,
-    (match r.occurred.time with
-    | some used => .check "Verwendung ist dem beurteilten Verwaltungsvorgang zeitlich zugeordnet" (used == c.reviewedAt)
-    | none => gap source "Zeitpunkt der Verwendung ist ermittelt"),
-    fact source "Herkunftsvermögen und Zielvermögen der bezeichneten Verwendung sind rechtlich bestimmt"
-      r.sourceAndTargetLegallyVerified,
-    fact source "Die bezeichnete Verwendung erfolgte tatsächlich in dieser Richtung" r.actualApplicationOfAssets,
-    fact source "Der Wert des konkret Verwendeten ist zum rechtlich maßgeblichen Zeitpunkt festgestellt"
-      r.valueVerifiedAtLegallyRelevantTime,
-    fact source "Die zum Ereignis nachgewiesene private Zuordnung erfasst bei Herkunft aus Privatgut dessen Stand vor der Verwendung"
-      r.privateClassificationRelevantForThisUse,
-    .check "Die Verwendung hat einen positiven bezifferten Wert" (0 < r.valueCents)]
+  let use : AssetUseRecord := ⟨r.useId,r.privateAsset,r.direction,r.occurred,r.valueCents,
+    r.sourceAndTargetLegallyVerified,r.actualApplicationOfAssets,r.valueVerifiedAtLegallyRelevantTime,
+    r.privateClassificationRelevantForThisUse⟩
+  use.applies r.management.community r.management.manager source
+    "Vorgang und Privatgut des Verwalters sind dieser Gütergemeinschaft zugeordnet" (r.management.authority source)
 
 def AssetUse.rule (r : AssetUse) : Branch String :=
   let subject := r.useId ++ " / " ++ r.privateAsset.asset.id ++ " / " ++ r.management.manager

@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 1,
+  "id": "bearer-paper-procedure",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.BearerPaperProcedureCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.BearerPaperReplacement",
+    "GermanLegalLean.Statutes.BGB.BearerPaperCancellation",
+    "GermanLegalLean.Verification.IndependentBearerPaperReplacement"
+  ],
+  "limits": [
+    "Das Paket untersucht die tatsächlich bezeichnete Inhaberschuldverschreibung. Die nachweisbare Begebung, Inhaberrolle, Schadenfolge und Urkundenerkennbarkeit werden jeweils zum einschlägigen Zeitpunkt festgestellt.",
+    "Verfahrenseröffnung, Antrag, ergangener Beschluss, rechtliche Wirkung und spätere Auffindung sind getrennte Ereignisse. Zuständigkeit und endgültige operative Wirkungen eines Gerichtsaktes sind typisierte Eingaben. Die ganze Aufgebots- und Beschwerdeordnung wird nicht ausgerechnet.",
+    "Bei der Zahlungssperre werden der eigene Antrag und ein tatsächlich wirksamer gerichtlich belegter Beschluss geprüft. Aufhebung, Erlöschen bei Voranordnung und die Berechnung der sechs Monate nach § 482 FamFG bedürfen eines gesonderten Nachweises.",
+    "Die Kostenpflicht wird für das konkret einschlägige Zeugnis oder die ausdrücklich verlangte Ersatzurkunde angesetzt. Zahlung und Ersatzurkundenübergabe brauchen als Erfüllung eigenständige Belege."
+  ],
+  "sections": [
+    {
+      "paragraph": "798",
+      "xmlDocumentId": "BJNR001950896BJNE082602377",
+      "sha256": "d47db93bdf4684ccd26bb082dbbd8244925ea89b66af428c91fe597f364f95af",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.798.1.damaged-or-disfigured-instrument-can-be-replaced-against-surrender",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern ihr wesentlicher Inhalt und ihre Unterscheidungsmerkmale noch mit Sicherheit erkennbar sind, von dem Aussteller die Erteilung einer neuen Schuldverschreibung auf den Inhaber gegen Aushändigung der beschädigten oder verunstalteten verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperReplacement.Damage.qualifies",
+            "GermanLegalLean.BGB.BearerPaperReplacement.Demand.entitled",
+            "GermanLegalLean.BGB.BearerPaperReplacement.Demand.surrenderedOrOffered",
+            "GermanLegalLean.BGB.BearerPaperReplacement.Demand.dueAgainstSurrender"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.damaged_paper_needs_both_content_and_identification_and_the_right_document_for_surrender",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_replacement_right_needs_proven_deterioration_identifiable_paper_and_concurrent_surrender",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.signed_before_damage_is_decisive_even_for_later_entry_into_circulation_and_costs_are_separate"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-damage-recognizable",
+            "bearer-paper-procedure-disfigured-recognizable",
+            "bearer-paper-procedure-damage-before-circulation",
+            "bearer-paper-procedure-identifier-missing",
+            "bearer-paper-procedure-no-surrender-yet"
+          ],
+          "premises": [
+            "Beschädigung oder Verunstaltung, kausal fehlende Umlaufeignung, erkennbare Merkmale, tatsächlich zugeordnete Inhaberstellung und Austausch der Originalurkunde werden einzeln festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.798.2.holder-bears-and-advances-replacement-costs",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kosten hat er zu tragen und vorzuschießen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperReplacement.Demand.costBurden",
+            "GermanLegalLean.BGB.BearerPaperReplacement.ReplacementEstimate.advance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.replacement_cost_can_be_quantified_separately_and_previous_damage_can_remain_relevant_after_issuance",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.signed_before_damage_is_decisive_even_for_later_entry_into_circulation_and_costs_are_separate"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-damage-recognizable",
+            "bearer-paper-procedure-identifier-missing",
+            "bearer-paper-procedure-no-surrender-yet"
+          ],
+          "premises": [
+            "Kostenlast aus dem konkret ausgeübten Ersatzverlangen und tatsächlich bezifferbare Vorschusskosten werden getrennt geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "799",
+      "xmlDocumentId": "BJNR001950896BJNE082702377",
+      "sha256": "47d4965dc99ed6b4b44ea256c4298c806b5d3b7e0b7457570219fce1b5a482f9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine abhanden gekommene oder vernichtete Schuldverschreibung auf den Inhaber kann, wenn nicht in der Urkunde das Gegenteil bestimmt ist, im Wege des Aufgebotsverfahrens für kraftlos erklärt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.DepartingTerm.excludes",
+            "GermanLegalLean.BGB.BearerPaperCancellation.CancellationTerms.proceduralBar",
+            "GermanLegalLean.BGB.BearerPaperCancellation.Loss.verified",
+            "GermanLegalLean.BGB.BearerPaperCancellation.Loss.continues",
+            "GermanLegalLean.BGB.BearerPaperCancellation.maySeekAnnulment",
+            "GermanLegalLean.BGB.BearerPaperCancellation.Application.regular",
+            "GermanLegalLean.BGB.BearerPaperCancellation.Annulment.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.the_procedure_exceptions_distinguish_the_three_coupons_and_the_combined_sight_condition",
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.the_application_and_the_annulment_order_have_separate_substantive_and_procedural_evidence",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_procedure_requires_the_right_paper_type_and_no_effective_departing_term",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_enacted_order_and_an_application_are_distinct_procedural_events",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.recovery_ends_the_current_eligibility_without_displacing_the_historic_application"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-lost-before-order",
+            "bearer-paper-procedure-destroyed-and-annulled",
+            "bearer-paper-procedure-original-rediscovered",
+            "bearer-paper-procedure-procedure-excluded-in-text",
+            "bearer-paper-procedure-missing-oath-offer"
+          ],
+          "premises": [
+            "Tatsächlicher Verlust oder Vernichtung, spätere Lage, abweichende Urkundenbestimmung, Aufgebotsantrag und operativer gerichtlicher Beschluss sind gesondert erfasst."
+          ]
+        },
+        {
+          "id": "bgb.799.1.2.coupons-and-interest-free-sight-papers-are-excluded",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ausgenommen sind Zins-, Renten- und Gewinnanteilscheine sowie die auf Sicht zahlbaren unverzinslichen Schuldverschreibungen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.PaperKind.excluded",
+            "GermanLegalLean.BGB.BearerPaperCancellation.CancellationTerms.proceduralBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.the_procedure_exceptions_distinguish_the_three_coupons_and_the_combined_sight_condition",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_procedure_requires_the_right_paper_type_and_no_effective_departing_term"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-interest-coupon",
+            "bearer-paper-procedure-annuity-coupon",
+            "bearer-paper-procedure-profit-coupon",
+            "bearer-paper-procedure-interest-free-sight-paper",
+            "bearer-paper-procedure-interest-bearing-sight-paper",
+            "bearer-paper-procedure-interest-free-term-paper"
+          ],
+          "premises": [
+            "Scheinarten und die zwei kumulativen Eigenschaften auf Sicht zahlbar und unverzinslich werden getrennt geprüft."
+          ]
+        },
+        {
+          "id": "bgb.799.2.1.issuer-owes-former-holder-information-for-notice-or-payment-ban",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Aussteller ist verpflichtet, dem bisherigen Inhaber auf Verlangen die zur Erwirkung des Aufgebots oder der Zahlungssperre erforderliche Auskunft zu erteilen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.AssistanceRequest.owed",
+            "GermanLegalLean.BGB.BearerPaperCancellation.PaymentBan.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.only_the_certificate_carries_its_cost_and_actual_court_prohibition_needs_its_own_request",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.a_legally_admitted_early_payment_ban_needs_its_separate_attested_application_and_order",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.information_and_certificate_are_separate_and_only_certificate_costs_are_advanced_here"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-information-no-certificate-cost",
+            "bearer-paper-procedure-preliminary-payment-ban"
+          ],
+          "premises": [
+            "Erforderliche Auskunft an den nachgewiesenen früheren Inhaber aufgrund seines Verlangens. Die vom Gericht erlassene Zahlungssperre hat einen eigenen Antrag und eine selbständige Zeitwirkung."
+          ]
+        },
+        {
+          "id": "bgb.799.2.1.issuer-owes-former-holder-necessary-certificates",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und die erforderlichen Zeugnisse auszustellen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.AssistanceRequest.owed",
+            "GermanLegalLean.BGB.BearerPaperCancellation.AssistanceKind.source",
+            "GermanLegalLean.BGB.BearerPaperCancellation.PaymentBan.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.only_the_certificate_carries_its_cost_and_actual_court_prohibition_needs_its_own_request",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.a_legally_admitted_early_payment_ban_needs_its_separate_attested_application_and_order",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.information_and_certificate_are_separate_and_only_certificate_costs_are_advanced_here"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-certificate-before-payment-ban",
+            "bearer-paper-procedure-certificate-and-subsequent-ban"
+          ],
+          "premises": [
+            "Die für Aufgebot oder Zahlungssperre rechtlich erforderlichen Zeugnisse müssen konkret verlangt sein. Die Zeugnisfrage entscheidet nicht über den Erlass des gerichtlichen Verbots."
+          ]
+        },
+        {
+          "id": "bgb.799.2.2.former-holder-bears-and-advances-cost-of-certificates",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kosten der Zeugnisse hat der bisherige Inhaber zu tragen und vorzuschießen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.AssistanceRequest.certificateCosts"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.only_the_certificate_carries_its_cost_and_actual_court_prohibition_needs_its_own_request",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.information_and_certificate_are_separate_and_only_certificate_costs_are_advanced_here"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-information-no-certificate-cost",
+            "bearer-paper-procedure-certificate-before-payment-ban",
+            "bearer-paper-procedure-certificate-and-subsequent-ban"
+          ],
+          "premises": [
+            "Die Kostenregel wird für das konkret erforderliche Zeugnis und den hierfür bezeichneten bisherigen Inhaber geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "800",
+      "xmlDocumentId": "BJNR001950896BJNE082803140",
+      "sha256": "5e3ba58b69e4b612bad8a8977a34fe9a06935fe2c278031c217d4d2b75424393",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.800.1.successful-applicant-may-demand-replacement-for-annulled-paper",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Erteilung einer neuen Schuldverschreibung auf den Inhaber anstelle der für kraftlos erklärten verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.Annulment.effective",
+            "GermanLegalLean.BGB.BearerPaperCancellation.SubstitutionRequest.replacement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.the_identified_applicant_can_seek_a_replacement_and_keep_the_independent_claim_from_the_paper",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_enacted_order_and_an_application_are_distinct_procedural_events"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-substitution-after-order",
+            "bearer-paper-procedure-substitution-before-order",
+            "bearer-paper-procedure-wrong-applicant"
+          ],
+          "premises": [
+            "Der erfolgreiche Antragsteller im konkreten Ausschließungsbeschluss und sein danach erhobenes Ersatzverlangen werden geprüft."
+          ]
+        },
+        {
+          "id": "bgb.800.1.claim-from-paper-remains-separately-assertable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unbeschadet der Befugnis, den Anspruch aus der Urkunde geltend zu machen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.Annulment.retainsClaimForSuccessfulApplicant",
+            "GermanLegalLean.BGB.BearerPaperCancellation.Annulment.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.the_identified_applicant_can_seek_a_replacement_and_keep_the_independent_claim_from_the_paper",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_enacted_order_and_an_application_are_distinct_procedural_events"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-substitution-after-order",
+            "bearer-paper-procedure-substitution-before-order"
+          ],
+          "premises": [
+            "Der Ausschließungsbeschluss berechtigt die Person, die ihn erwirkt hat, zur gesonderten Geltendmachung der Rechte aus der Urkunde. Fälligkeit und Erfüllung bleiben eigene Fragen."
+          ]
+        },
+        {
+          "id": "bgb.800.2.applicant-bears-and-advances-replacement-costs",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kosten hat er zu tragen und vorzuschießen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BearerPaperCancellation.SubstitutionRequest.costs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BearerPaperProcedureCases.the_identified_applicant_can_seek_a_replacement_and_keep_the_independent_claim_from_the_paper",
+            "GermanLegalLean.Verification.IndependentBearerPaperReplacement.the_enacted_order_and_an_application_are_distinct_procedural_events"
+          ],
+          "caseIds": [
+            "bearer-paper-procedure-substitution-after-order",
+            "bearer-paper-procedure-substitution-before-order",
+            "bearer-paper-procedure-wrong-applicant"
+          ],
+          "premises": [
+            "Kostentragung und Vorschuss werden dem erfolgreichen Antragsteller beim wirksamen Verlangen dieser Ersatzurkunde zugeordnet."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierter Wortlaut der Regeln über Inhaberpapier und Aushändigung. Historische Fassungen sind nur über einen gesonderten Fallnachweis anwendbar und hier noch nicht näher ermittelt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "793",
+          "xmlDocumentId": "BJNR001950896BJNE082102377",
+          "sha256": "b323f1d06805b4253448a307cf23927ca9d2c24f603c83752a55543d12c6f07b",
+          "pinpoint": "Wirksame Inhaberschuldverschreibung, vorherige Ausstellung und nachgewiesene Inhaberrolle.",
+          "usedBy": [
+            "bgb.798.1.damaged-or-disfigured-instrument-can-be-replaced-against-surrender",
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice",
+            "bgb.800.1.successful-applicant-may-demand-replacement-for-annulled-paper"
+          ]
+        },
+        {
+          "paragraph": "797",
+          "xmlDocumentId": "BJNR001950896BJNE082502377",
+          "sha256": "0ab6f5badaa6e2dd30cf11f503286a11958d29a861b989fd1cbe53796f627f45",
+          "pinpoint": "Aushändigung im Einlösungsfall und andersartige Aushändigung für Ersatz der beschädigten Urkunde.",
+          "usedBy": [
+            "bgb.798.1.damaged-or-disfigured-instrument-can-be-replaced-against-surrender"
+          ]
+        },
+        {
+          "paragraph": "808",
+          "xmlDocumentId": "BJNR001950896BJNE083602377",
+          "sha256": "587339a38e7c8ba75202b2e277bcda8cc7d55561093301efa1ddf1d5acc20c2e",
+          "pinpoint": "Besonderer Urkundentyp, der im vorliegenden Inhaberpapierpaket gesondert abzugrenzen ist.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Konsolidierter Wortlaut der bezeichneten Verfahrensregeln. Zuständigkeit, tatsächliche Verfahrensereignisse und operative gerichtliche Wirkung sind im Fall nachzuweisen. Historische Anwendung noch nicht ermittelt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "466",
+          "xmlDocumentId": "BJNR258700008BJNE047200000",
+          "sha256": "1fe3e78858a9abd5e0bca8bca7658590da509fe119167c5661f363b52700f6cf",
+          "pinpoint": "Örtliche Gerichtszuständigkeit und gegebenenfalls besondere Bekanntmachung bleiben für das konkrete Aufgebot rechtlich nachzuweisen.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice"
+          ]
+        },
+        {
+          "paragraph": "467",
+          "xmlDocumentId": "BJNR258700008BJNE047300000",
+          "sha256": "9923c2a895c861759be8ad300d1f0feb90210387172dba0a828ccaa53b923923",
+          "pinpoint": "Bisheriger Inhaber als Antragsteller im konkret zugeordneten öffentlichen Verfahren.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice",
+            "bgb.799.2.1.issuer-owes-former-holder-information-for-notice-or-payment-ban",
+            "bgb.799.2.1.issuer-owes-former-holder-necessary-certificates"
+          ]
+        },
+        {
+          "paragraph": "468",
+          "xmlDocumentId": "BJNR258700008BJNE047400000",
+          "sha256": "3b500e75f69fdd30a47a4108dd4d9f285e75faa2c153a2ae3f68891f2ac0c16a",
+          "pinpoint": "Abschrift oder zur Erkennbarkeit erforderliche Angaben, Glaubhaftmachung und Angebot der eidesstattlichen Versicherung.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice"
+          ]
+        },
+        {
+          "paragraph": "478",
+          "xmlDocumentId": "BJNR258700008BJNE048401140",
+          "sha256": "6a039f87b5d1940a0d19c8f7d8865ae9685a149cb818ee68e854b4844c825469",
+          "pinpoint": "Tatsächlich ergangener Ausschließungsbeschluss über die Urkunde.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice",
+            "bgb.800.1.successful-applicant-may-demand-replacement-for-annulled-paper",
+            "bgb.800.1.claim-from-paper-remains-separately-assertable"
+          ]
+        },
+        {
+          "paragraph": "479",
+          "xmlDocumentId": "BJNR258700008BJNE048500000",
+          "sha256": "31151d2702fe3de4e4d4c6b828dd70e857d13727126b245fc8fdb6a1296255e0",
+          "pinpoint": "Geltendmachung der Rechte durch denjenigen, der den Ausschließungsbeschluss erwirkt hat. Beschwerdewirkungen bleiben gesondert.",
+          "usedBy": [
+            "bgb.800.1.claim-from-paper-remains-separately-assertable"
+          ]
+        },
+        {
+          "paragraph": "480",
+          "xmlDocumentId": "BJNR258700008BJNE048600000",
+          "sha256": "1886ade41d4b76c524fbb4792127f22996e62aa2eba2a0c22913b8398adb5ce4",
+          "pinpoint": "Konkreter Antrag und gerichtliche Anordnung der Zahlungssperre sind selbständige Ereignisse. Wirkung und Umfang der Sperre werden als gerichtlicher Beleg übernommen.",
+          "usedBy": [
+            "bgb.799.2.1.issuer-owes-former-holder-information-for-notice-or-payment-ban",
+            "bgb.799.2.1.issuer-owes-former-holder-necessary-certificates"
+          ]
+        },
+        {
+          "paragraph": "482",
+          "xmlDocumentId": "BJNR258700008BJNE048801140",
+          "sha256": "7ed199a49a685d604b0f07ab7c449f1158ad84cb50d7d9df9fe0a26366fa3a2f",
+          "pinpoint": "Wiederauffinden und Aufhebung der Sperre sind weiterhin getrennt. Eine rechtlich zulässige Voranordnung vor Einleitung des Aufgebotsverfahrens ist als gesonderte Zeitfolge erfasst.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice",
+            "bgb.799.2.1.issuer-owes-former-holder-information-for-notice-or-payment-ban",
+            "bgb.799.2.1.issuer-owes-former-holder-necessary-certificates"
+          ]
+        },
+        {
+          "paragraph": "483",
+          "xmlDocumentId": "BJNR258700008BJNE048900000",
+          "sha256": "4483eaa0c2a4e65a6df284a34b656ac230806356946b9927a8fd19bd008724a6",
+          "pinpoint": "Regelt entsprechend bezeichnete Urkunden nach § 808 BGB einschließlich Landesrechtsvorbehalt. Die Ausnahme wird dem geprüften §-799-Papier nicht pauschal zugerechnet.",
+          "usedBy": [
+            "bgb.799.1.1.missing-or-destroyed-bearer-paper-may-be-annulled-by-public-notice"
+          ]
+        }
+      ]
+    }
+  ]
+}

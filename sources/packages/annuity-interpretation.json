@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "annuity-interpretation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AnnuityInterpretationCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.AnnuityInterpretation",
+    "GermanLegalLean.Verification.IndependentLifeAnnuities"
+  ],
+  "limits": [
+    "Die Zweifelsregeln entscheiden nur einen rechtlich festgestellten verbleibenden Zweifel in der exakten Rentenklausel nach §§ 133 und 157. Sie erzeugen keine Rentenpflicht aus unzureichenden Vertragsdaten.",
+    "Die unmittelbar bei Vertragsschluss begründete Pflicht kann aus dem verbundenen §-761-Modul und weiteren festgestellten Voraussetzungen folgen. Später wirkende oder andere Begründungen sind als genauer separater Rechtsgrund prüfbar. Eine abweichende Dauer knüpft an die rechtlich vereinbarte Maßstabsperson an.",
+    "Das bestehende §-760-Modul wird für Abschnitt, Vorausleistung und die volle Abschnittsleistung verwendet. Die für einen abweichenden Laufzeitmaßstab maßgebliche Person und der Rentengläubiger können verschieden sein. Erbfolge, mehrere zugleich maßgebliche Leben und komplexe Klauseln bleiben offen.",
+    "Die Viertelrechnung verwendet eine gleichmäßig geschuldete Jahresrente, eine rechtlich bestätigte Dreimonatsperiode und dieselbe Rechnungseinheit. Bei Centbruchteilen bleibt die Zuordnung offen. Ein mit der Teilung rechnerisch unvereinbarer Periodenbeleg ist streitig. Ein unabhängig maßgeblicher Abschnittsbetrag setzt einen getrennten Beleg voraus."
+  ],
+  "sections": [
+    {
+      "paragraph": "759",
+      "xmlDocumentId": "BJNR001950896BJNE078702377",
+      "sha256": "df7273e2248bd222566abdc58294dbb3b841985d7c5070c1cfd94ee25935b43c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.759.1.1.life-of-the-creditor-in-case-of-doubt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat die Rente im Zweifel für die Lebensdauer des Gläubigers zu entrichten.",
+          "status": "modeled",
+          "premises": [
+            "Die bereits konkret geschuldete Leibrente und ein rechtlich verbleibender Zweifel über die maßgebliche Lebensdauer sind getrennt festgestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.AnnuityInterpretation.ObligationBasis.established",
+            "GermanLegalLean.BGB.AnnuityInterpretation.ClauseReview.bound",
+            "GermanLegalLean.BGB.AnnuityInterpretation.Review.defaultCreditorLife",
+            "GermanLegalLean.BGB.AnnuityInterpretation.Review.withMeasuringLife",
+            "GermanLegalLean.BGB.AnnuityInterpretation.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AnnuityInterpretationCases.the_presumptions_require_a_proved_obligation_and_actual_doubt_after_interpretation",
+            "GermanLegalLean.BGB.AnnuityInterpretationCases.a_specified_third_person_changes_only_the_measuring_life",
+            "GermanLegalLean.Verification.IndependentLifeAnnuities.remaining_interpretive_doubt_uses_the_creditors_life_and_the_stated_annual_amount",
+            "GermanLegalLean.Verification.IndependentLifeAnnuities.quarter_arithmetic_and_the_independently_measured_life_are_bound_to_this_payment_period",
+            "GermanLegalLean.Verification.IndependentLifeAnnuities.the_uniform_quarter_reconciles_its_amount_and_independent_period_amounts_still_remain_available"
+          ],
+          "caseIds": [
+            "annuity-interpretation-actual-doubt-and-full-quarter",
+            "annuity-interpretation-different-identified-measuring-life",
+            "annuity-interpretation-wrong-subject-survival",
+            "annuity-interpretation-unresolved-interpretation",
+            "annuity-interpretation-unestablished-annuity-obligation"
+          ]
+        },
+        {
+          "id": "bgb.759.2.1.specified-amount-is-annual-in-case-of-doubt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der für die Rente bestimmte Betrag ist im Zweifel der Jahresbetrag der Rente.",
+          "status": "modeled",
+          "premises": [
+            "Der konkret bestimmte Rentenbetrag und der nach rechtlicher Auslegung verbleibende Zweifel über seinen Zeitbezug sind für diese bereits geschuldete Leibrente festgestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.AnnuityInterpretation.AmountTerm.bound",
+            "GermanLegalLean.BGB.AnnuityInterpretation.Review.defaultAnnualAmount",
+            "GermanLegalLean.BGB.AnnuityInterpretation.Review.annualAmount",
+            "GermanLegalLean.BGB.AnnuityInterpretation.QuarterAllocation.applies",
+            "GermanLegalLean.BGB.AnnuityInterpretation.PeriodReview.outstandingAtStart",
+            "GermanLegalLean.BGB.AnnuityInterpretation.PeriodReview.allocatedMoney",
+            "GermanLegalLean.BGB.AnnuityInterpretation.PeriodReview.fullAmount",
+            "GermanLegalLean.BGB.AnnuityInterpretation.PeriodReview.moneyDue",
+            "GermanLegalLean.BGB.AnnuityInterpretation.PeriodReview.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AnnuityInterpretationCases.a_quarter_of_the_proved_uniform_yearly_sum_passes_through_the_existing_payment_rules",
+            "GermanLegalLean.BGB.AnnuityInterpretationCases.an_unresolved_fractional_quarter_keeps_rounding_open_and_rejects_a_contradictory_amount",
+            "GermanLegalLean.Verification.IndependentLifeAnnuities.remaining_interpretive_doubt_uses_the_creditors_life_and_the_stated_annual_amount",
+            "GermanLegalLean.Verification.IndependentLifeAnnuities.quarter_arithmetic_and_the_independently_measured_life_are_bound_to_this_payment_period",
+            "GermanLegalLean.Verification.IndependentLifeAnnuities.the_uniform_quarter_reconciles_its_amount_and_independent_period_amounts_still_remain_available"
+          ],
+          "caseIds": [
+            "annuity-interpretation-actual-doubt-and-full-quarter",
+            "annuity-interpretation-explicit-monthly-amount",
+            "annuity-interpretation-conflicting-period-value",
+            "annuity-interpretation-in-kind-period",
+            "annuity-interpretation-fractional-quarter-without-rounding-assessment",
+            "annuity-interpretation-fractional-quarter-conflicting-amount"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "schemaVersion": 1,
+  "id": "inheritance-certificates",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InheritanceCertificates",
+  "sections": [
+    {
+      "paragraph": "2353",
+      "xmlDocumentId": "BJNR001950896BJNE230102377",
+      "sha256": "d169d3a3462dd6d4c3216ccb75e8b14c7fcc3046501bfe2f4718c348afbe0d1d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+          "excerpt": "Das Nachlassgericht hat dem Erben auf Antrag ein Zeugnis über sein Erbrecht und, wenn er nur zu einem Teil der Erbschaft berufen ist, über die Größe des Erbteils zu erteilen (Erbschein).",
+          "status": "modeled",
+          "premises": [
+            "Gericht, zulässiger konkret erfasster Antrag, wirkliche Erbenstellung und genaue Zuständigkeit sind belegt. Anspruch, Beschluss nach FamFG, seine prozessuale Wirksamkeit und tatsächliche Ausgabe derselben Fassung werden getrennt festgestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Estate.competent",
+            "GermanLegalLean.BGB.InheritanceCertificates.TrueHeir.establishedIn",
+            "GermanLegalLean.BGB.InheritanceCertificates.RequestedDocument.fits",
+            "GermanLegalLean.BGB.InheritanceCertificates.RequestedDocument.agreesWithCompleteIntestacy",
+            "GermanLegalLean.BGB.InheritanceCertificates.Application.eligible",
+            "GermanLegalLean.BGB.InheritanceCertificates.IssuanceDecision.ready",
+            "GermanLegalLean.BGB.InheritanceCertificates.ApplicationReview.rightToCertificate",
+            "GermanLegalLean.BGB.InheritanceCertificates.ApplicationReview.readyToIssue",
+            "GermanLegalLean.BGB.InheritanceCertificates.IssuedForApplication.fits",
+            "GermanLegalLean.BGB.InheritanceCertificates.ApplicationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.application_entitlement_decision_and_actual_issue_are_independent",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.authority_and_execution_are_distinct",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.confirmed_death_later_than_the_application_prevents_proper_issuance",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.known_wrong_coheir_is_disputed_for_a_joint_application"
+          ],
+          "caseIds": [
+            "ICES-HEIR-REQUEST-CORRECT-FRACTION",
+            "ICES-UNRESOLVED-FINALITY-FOR-OPPOSED-ORDER",
+            "ICES-FINALITY-FOR-ACTUALLY-OPPOSED-ORDER",
+            "ICES-ABSENT-APPLICATION",
+            "ICES-CERTIFICATE-ONLY-FOR-INLAND-ASSETS"
+          ]
+        },
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2353.1.certificate-specifies-fractional-inheritance-share",
+          "excerpt": "Das Nachlassgericht hat dem Erben auf Antrag ein Zeugnis über sein Erbrecht und, wenn er nur zu einem Teil der Erbschaft berufen ist, über die Größe des Erbteils zu erteilen (Erbschein).",
+          "status": "modeled",
+          "premises": [
+            "Die Quote wird im genau beantragten Teil-Erbschein genannt. Eine nach einschlägiger Verfahrensprüfung auch bei § 352a FamFG quotenlose gemeinschaftliche Ausfertigung bleibt eine gesonderte Variante."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Share.statedFraction",
+            "GermanLegalLean.BGB.InheritanceCertificates.RequestedDocument.fits",
+            "GermanLegalLean.BGB.InheritanceCertificates.RequestedDocument.agreesWithCompleteIntestacy",
+            "GermanLegalLean.BGB.InheritanceCertificates.ApplicationReview.fractionRecorded",
+            "GermanLegalLean.BGB.InheritanceCertificates.ApplicationReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.issued_share_and_joint_certificate_content_are_bound_to_the_controlling_request",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.known_wrong_coheir_is_disputed_for_a_joint_application"
+          ],
+          "caseIds": [
+            "ICES-HEIR-REQUEST-CORRECT-FRACTION",
+            "ICES-WRONG-QUOTA-IN-APPLICATION",
+            "ICES-JOINT-CERTIFICATE-EXPLICITLY-WITHOUT-QUOTAS"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2361",
+      "xmlDocumentId": "BJNR001950896BJNE230903360",
+      "sha256": "03f2591edc0feac32937f6e55ecf86e462b1c9a9e8b796896b105f809fef8352",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2361.1.probate-court-must-withdraw-an-incorrect-certificate",
+          "excerpt": "Ergibt sich, dass der erteilte Erbschein unrichtig ist, so hat ihn das Nachlassgericht einzuziehen.",
+          "status": "modeled",
+          "premises": [
+            "Die tatsächliche Ausgabe des Erbscheins und eine genau dieser Fassung zugeordnete materielle Unrichtigkeit sind festgestellt. Der alternative Weg bei nicht sofort möglicher Erlangung wird aus § 353 FamFG abgeleitet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Certificate.existedBy",
+            "GermanLegalLean.BGB.InheritanceCertificates.Certificate.decoded",
+            "GermanLegalLean.BGB.InheritanceCertificates.ErrorReview.incorrect",
+            "GermanLegalLean.BGB.InheritanceCertificates.ErrorReview.canRecall",
+            "GermanLegalLean.BGB.InheritanceCertificates.PowerlessDeclaration.effective",
+            "GermanLegalLean.BGB.InheritanceCertificates.RecallReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.judicial_recall_collection_and_published_declaration_have_distinct_requirements",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.authority_and_execution_are_distinct",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.same_certificate_separate_loss_dates"
+          ],
+          "caseIds": [
+            "ICES-ESTABLISHED-UNTRUTH-COLLECTED-ORIGINAL",
+            "ICES-ESTABLISHED-UNTRUTH-COLLECTION-STILL-OPEN",
+            "ICES-PUBLIC-DECLARATION-AND-EXPIRATION"
+          ]
+        },
+        {
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2361.2.effective-withdrawal-invalidates-the-certificate",
+          "excerpt": "Mit der Einziehung wird der Erbschein kraftlos.",
+          "status": "modeled",
+          "premises": [
+            "Tatsächlich wirksam vollzogene Einziehung gehört genau zu dieser ausgegebenen Fassung. Gerichtliche Kraftloserklärung ohne sofortige Erlangung richtet sich nach dem getrennten § 353 FamFG-Verfahren mit dessen rechtlichem Wirkungsdatum."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Collection.effective",
+            "GermanLegalLean.BGB.InheritanceCertificates.PowerlessDeclaration.effective",
+            "GermanLegalLean.BGB.InheritanceCertificates.LifeOfCertificate.available",
+            "GermanLegalLean.BGB.InheritanceCertificates.LifeOfCertificate.invalidated",
+            "GermanLegalLean.BGB.InheritanceCertificates.RecallReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.judicial_recall_collection_and_published_declaration_have_distinct_requirements",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.same_certificate_separate_loss_dates"
+          ],
+          "caseIds": [
+            "ICES-ESTABLISHED-UNTRUTH-COLLECTED-ORIGINAL",
+            "ICES-ESTABLISHED-UNTRUTH-COLLECTION-STILL-OPEN",
+            "ICES-PUBLIC-DECLARATION-AND-EXPIRATION",
+            "ICES-DECLARATION-FOR-A-DIFFERENT-VERSION"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2362",
+      "xmlDocumentId": "BJNR001950896BJNE231002377",
+      "sha256": "8413a9cf7fb9da520591fb1833556a0c46389d6075979268f62790251a9b4ae3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2362.1.1.true-heir-can-demand-return-to-probate-court-from-the-current-possessor",
+          "excerpt": "Der wirkliche Erbe kann von dem Besitzer eines unrichtigen Erbscheins die Herausgabe an das Nachlassgericht verlangen.",
+          "status": "modeled",
+          "premises": [
+            "Der wirkliche Erbe und aktuelle Besitzer des bestimmten unrichtigen Erbscheins sind unabhängig voneinander nachgewiesen. Adressat der geschuldeten Herausgabe ist das Nachlassgericht."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Possession.returnSubject",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.returnBasis",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.returnFor",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.trueHeirReturn",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.heirFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.the_actual_holder_assignee_and_further_right_holders_follow_separate_paths",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.subsequent_heir_can_require_return_from_a_different_possessor",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.return_to_court_and_information_have_different_parties"
+          ],
+          "caseIds": [
+            "ICES-DISTINCT-HOLDER-AND-ORIGINAL-RECIPIENT",
+            "ICES-NO-IDENTIFIED-CURRENT-HOLDER",
+            "ICES-NO-INACCURACY-DETERMINED"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2362.2.1.recipient-must-give-estate-and-location-information-to-the-true-heir",
+          "excerpt": "Derjenige, welchem ein unrichtiger Erbschein erteilt worden ist, hat dem wirklichen Erben über den Bestand der Erbschaft und über den Verbleib der Erbschaftsgegenstände Auskunft zu erteilen.",
+          "status": "modeled",
+          "premises": [
+            "Erteilungsempfänger des konkret unrichtigen Erbscheins und der wirkliche Erbe sind nachgewiesen. Die gegenwärtige Besitzlage ist für diesen Anspruch eine getrennte Frage."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.infoBasis",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.infoFor",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.trueHeirInformation",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.heirFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.the_actual_holder_assignee_and_further_right_holders_follow_separate_paths",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.return_to_court_and_information_have_different_parties"
+          ],
+          "caseIds": [
+            "ICES-DISTINCT-HOLDER-AND-ORIGINAL-RECIPIENT",
+            "ICES-NO-IDENTIFIED-CURRENT-HOLDER",
+            "ICES-NO-INACCURACY-DETERMINED"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2363",
+      "xmlDocumentId": "BJNR001950896BJNE231103360",
+      "sha256": "2cfbc38974c925401f8231ae818ba900db5037ad13b079c7ab6a22af8d99d09c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2363.1.successor-heir-and-executor-have-the-return-claim-under-section2362-first-paragraph",
+          "excerpt": "Dem Nacherben sowie dem Testamentsvollstrecker steht das in § 2362 Absatz 1 bestimmte Recht zu.",
+          "status": "modeled",
+          "premises": [
+            "Rechtlich bestimmte Nacherbenstellung oder bestehendes Testamentsvollstreckeramt gehört zum genau geprüften Nachlass und Erblasser. Der § 2362 Absatz 1 betreffende Besitz und die Ausfertigung sind gesondert bestimmt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceCertificates.FurtherClaimant.standing",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.returnFor",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.furtherReturn",
+            "GermanLegalLean.BGB.InheritanceCertificates.HolderReview.furtherFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceCertificates.Examples.the_actual_holder_assignee_and_further_right_holders_follow_separate_paths",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.subsequent_heir_can_require_return_from_a_different_possessor",
+            "GermanLegalLean.Verification.IndependentInheritanceCertificate.return_to_court_and_information_have_different_parties"
+          ],
+          "caseIds": [
+            "ICES-SUCCESSOR-AND-EXECUTOR-REQUEST-RETURN",
+            "ICES-FOREIGN-ESTATE-AND-APPOINTMENT"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Zeitraum und Gegenstand der gerichtlichen Entscheidung kommen aus konkret abgegrenzten Nachlass- und Urkundenakten. Amtsermittlung, Antragstellerangaben, Wirksamkeit und mögliche Rechtskraft sind rechtlich eingeordnete Belege. Die Berechnung der Monatsfrist für § 353 FamFG ist als fallbezogene Grenze ausgewiesen.",
+    "Der Erbschein trägt als Urkunde eine eigene Fassung und begründet die materielle Erbenstellung nicht. Wirkliche gesetzliche Erbenstellung kann aus der bestehenden Berechnung folgen. Andere Berufungsgründe werden mit genau bezeichneten Quellen und Tatsachen belegt.",
+    "Veröffentlichung im Bundesanzeiger, Monatsablauf, tatsächlicher Vollzug und mögliche Herausgabe durch den tatsächlichen Besitzer sind voneinander unterscheidbar. Die heutigen Verfahrensregeln stammen aus dem FamFG. Weggefallene BGB-Stellen werden im Inventar geführt."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "Absatz 1. Erbfall und Übergang des tatsächlich geprüften Vermögens.",
+          "usedBy": [
+            "bgb.2353.1.certificate-specifies-fractional-inheritance-share",
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2362.1.1.true-heir-can-demand-return-to-probate-court-from-the-current-possessor",
+            "bgb.2362.2.1.recipient-must-give-estate-and-location-information-to-the-true-heir"
+          ]
+        },
+        {
+          "paragraph": "1924",
+          "xmlDocumentId": "BJNR001950896BJNE187102377",
+          "sha256": "3fe9e840e00e450e4fdfbad07a254f9011c67c3b29321eeb1cf15340bbd218b4",
+          "pinpoint": "Die vollständige gesetzliche Erbfolge kann im bezeichneten Antragsfall unmittelbar wiederverwendet werden.",
+          "usedBy": [
+            "bgb.2353.1.certificate-specifies-fractional-inheritance-share",
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application"
+          ]
+        },
+        {
+          "paragraph": "2100",
+          "xmlDocumentId": "BJNR001950896BJNE205302377",
+          "sha256": "723d98e4357004873772bc01a1b491031a3ffdeb72e491ca48a8d4bc9ef931b3",
+          "pinpoint": "Konkrete Nacherbenstellung, gesondert vom tatsächlichen Eintritt des Nacherbfalls.",
+          "usedBy": [
+            "bgb.2363.1.successor-heir-and-executor-have-the-return-claim-under-section2362-first-paragraph"
+          ]
+        },
+        {
+          "paragraph": "2197",
+          "xmlDocumentId": "BJNR001950896BJNE215102377",
+          "sha256": "dc825c2f2979ff24527fc54fcdc9c178fc54b356ae77e6a303708e55afd9b497",
+          "pinpoint": "Zuordnung der Ernennung zum konkret bezeichneten Nachlass.",
+          "usedBy": [
+            "bgb.2363.1.successor-heir-and-executor-have-the-return-claim-under-section2362-first-paragraph"
+          ]
+        },
+        {
+          "paragraph": "2202",
+          "xmlDocumentId": "BJNR001950896BJNE215602377",
+          "sha256": "722a6748de1f8697c76fa9db28d3e19aa2efb4c96cd94f362a7519e3bc28ef2b",
+          "pinpoint": "Das berechtigte Vollstreckeramt im bereits implementierten Annahmepfad.",
+          "usedBy": [
+            "bgb.2363.1.successor-heir-and-executor-have-the-return-claim-under-section2362-first-paragraph"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "famfg-gii-xml-20261207-215506",
+      "statute": "FamFG",
+      "path": "sources/originals/famfg-gii-xml-20261207-215506/famfg.zip",
+      "url": "https://www.gesetze-im-internet.de/famfg/xml.zip",
+      "retrievedAt": "2026-12-09T08:04:27.868+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten Downloads. Die Abrufserie endete am 9. Dezember 2026 um 08:04:28 UTC.",
+      "sha256": "307e330a18a5fb34c25271719ed13b37c69175a6c8ad61b89ace90a68b0f0781",
+      "xmlSha256": "8a2a16710fb9b6344017f3c522dc2177fee6ab81c762812dbd72342ace9136ac",
+      "xmlMember": "BJNR258700008.xml",
+      "documentId": "BJNR258700008",
+      "providerBuildDate": "20261207215506",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 10 G v. 22.10.2026 I Nr. 321",
+        "Mittelbare Änderung durch Art. 15 Nr. 7 G v. 22.10.2026 I Nr. 321 ist berücksichtigt",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "temporalApplicability": "Zuständigkeit, Vollständigkeit der Antragsakte und prozessualer Stichtag werden für das konkret bezeichnete Nachlassverfahren bestimmt.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Verkündung der Einzelvorschriften noch nicht gesondert abgeglichen.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "342",
+          "xmlDocumentId": "BJNR258700008BJNE034800000",
+          "sha256": "912f0cf87b2e57f1349955af52689cd0969beb4571f069c9c29d8d807035da1e",
+          "pinpoint": "Absatz 1 Nummer 6. Zuordnung des Erbscheins zur Nachlasssache.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2361.1.probate-court-must-withdraw-an-incorrect-certificate",
+            "bgb.2361.2.effective-withdrawal-invalidates-the-certificate"
+          ]
+        },
+        {
+          "paragraph": "343",
+          "xmlDocumentId": "BJNR258700008BJNE034901311",
+          "sha256": "79007636e0980402700b41a4d5b65120e1eedfafdf88004aef20793330c6645b",
+          "pinpoint": "Örtliche Zuständigkeit des Gerichts nach gewöhnlichem Aufenthalt, besonderem Auffangtatbestand oder Verweisung. Als konkret zugeordnete Zuständigkeit geprüft.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2361.1.probate-court-must-withdraw-an-incorrect-certificate"
+          ]
+        },
+        {
+          "paragraph": "352",
+          "xmlDocumentId": "BJNR258700008BJNE035801311",
+          "sha256": "df6131ba5a80737177963c7ad9c75c5027ca594d215fbf6ba161036fcee66451",
+          "pinpoint": "Rechtlich geprüfte Antragsangaben und Nachweise für gesetzlichen oder letztwillig berufenen Erben.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2353.1.certificate-specifies-fractional-inheritance-share"
+          ]
+        },
+        {
+          "paragraph": "352a",
+          "xmlDocumentId": "BJNR258700008BJNE050600311",
+          "sha256": "647252d4d109b717ff58fec0f4fbca7a02a4fa33dc5e49a059a75756f3d2fd9a",
+          "pinpoint": "Gemeinschaftlicher Erbschein und Angabe beziehungsweise ausdrücklicher Verzicht aller Antragsteller auf Aufnahme der Erbteile.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2353.1.certificate-specifies-fractional-inheritance-share"
+          ]
+        },
+        {
+          "paragraph": "352b",
+          "xmlDocumentId": "BJNR258700008BJNE050700311",
+          "sha256": "1bdf6afc543721cde12836a321aa4342aec4b2039da2781b2aff666519dca70d",
+          "pinpoint": "Angabe über die Nacherbfolge und Testamentsvollstreckung bei genau der bezeichneten Ausfertigung.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2361.1.probate-court-must-withdraw-an-incorrect-certificate"
+          ]
+        },
+        {
+          "paragraph": "352c",
+          "xmlDocumentId": "BJNR258700008BJNE050800311",
+          "sha256": "543039610f7dc9e7f4df619d9c358d36fae185a7def5a2082c91cf70d8f27d31",
+          "pinpoint": "Gegenständlich beschränkter Erbschein und rechtsanwendungsbezogene Belegenheit.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2353.1.certificate-specifies-fractional-inheritance-share"
+          ]
+        },
+        {
+          "paragraph": "352d",
+          "xmlDocumentId": "BJNR258700008BJNE050900311",
+          "sha256": "1b794fdf3d507ddb958e707397797cb7c9d1f06a70706f933c4bfcac723dc77b",
+          "pinpoint": "Fakultative öffentliche Aufforderung. Sie berührt die tatsächliche Feststellung im konkreten Beschluss und wird nicht ohne anerkannten Anwendungsbereich vorausgesetzt.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application"
+          ]
+        },
+        {
+          "paragraph": "352e",
+          "xmlDocumentId": "BJNR258700008BJNE051000311",
+          "sha256": "a270d6dd00193a3b72a4d56acc744ed14070915d422a3bc65331b11459f56272",
+          "pinpoint": "Beschluss, seine Wirksamkeit und besondere Zurückstellung der Erteilung bei Widerspruch.",
+          "usedBy": [
+            "bgb.2353.1.probate-court-must-issue-certificate-to-an-heir-after-application",
+            "bgb.2353.1.certificate-specifies-fractional-inheritance-share"
+          ]
+        },
+        {
+          "paragraph": "353",
+          "xmlDocumentId": "BJNR258700008BJNE035901311",
+          "sha256": "5f8d3cb5e69ceb5480c53a35b61afa99e2cdfd2b856f74b4b060ccc04a13d0cc",
+          "pinpoint": "Insbesondere Absatz 1. Gerichtliche Kraftloserklärung nach erfolglosem Einziehungsweg und rechtlich festgestelltem Monatsablauf nach Veröffentlichung.",
+          "usedBy": [
+            "bgb.2361.1.probate-court-must-withdraw-an-incorrect-certificate",
+            "bgb.2361.2.effective-withdrawal-invalidates-the-certificate"
+          ]
+        },
+        {
+          "paragraph": "357",
+          "xmlDocumentId": "BJNR258700008BJNE036300000",
+          "sha256": "bb206e573774a355aea0cbf42c70dd1b7389ec919d166d9ee03c8b39e4b21d85",
+          "pinpoint": "Einsicht nach verfahrensrechtlich erheblichem Interesse ist eine gesonderte Frage. Die Ansprüche im Modell stammen aus §§ 2362 und 2363 BGB.",
+          "usedBy": [
+            "bgb.2362.1.1.true-heir-can-demand-return-to-probate-court-from-the-current-possessor",
+            "bgb.2362.2.1.recipient-must-give-estate-and-location-information-to-the-true-heir",
+            "bgb.2363.1.successor-heir-and-executor-have-the-return-claim-under-section2362-first-paragraph"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentInheritanceCertificate"
+  ]
+}

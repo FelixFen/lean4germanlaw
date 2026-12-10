@@ -1,0 +1,394 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-instrument-issuer-duties",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentInstrumentIssuerDutiesCases",
+  "limits": [
+    "Tatsächliche Ausgabe, Versendung, zugegangene Meldung und Verarbeitung beim ausgebenden Zahlungsdienstleister sind unterschiedlich. Pflicht des Nutzers zur Anzeige und Pflicht des Anbieters nach konkreter Anzeige haben getrennte Voraussetzungen.",
+    "Einzelne vertragliche Abweichungen bei Kleinbetragsinstrumenten folgen aus § 675i Abs. 2 Nr. 2 nur für die konkret bezeichneten Positionen. Die Kostenfreiheit der Verlustanzeige bleibt davon unberührt.",
+    "Die gesetzliche 18-Monats-Mindestzeit wird ab tatsächlicher Meldung nach §§ 187 Abs. 1, 188 Abs. 2 und 3 berechnet. Ein Ergebnis nach Ablauf dieses Mindestzeitraums schließt eine weitergehende Zugänglichkeit aufgrund anderer Vereinbarungen oder Vorschriften nicht aus.",
+    "Die Auskunft nach Absatz 3 gibt das konkrete Ersuchen eines kartenausgebenden Drittdienstleisters und die tatsächlich erteilte Ja- oder Nein-Antwort wieder. Gewährung eines Kontozugangs, aufsichtsrechtliche Pflichten aus § 45 ZAG und Kontostand sind getrennte rechtliche Fragen. Die Fassung des EU-Originals zu Art. 65 und 70 konnte an den geprüften Endpunkten nicht direkt abgerufen werden. Die zugehörigen Erwägungen stehen in BT-Drs. 18/11495."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentInstrumentIssuerDuties",
+    "GermanLegalLean.Statutes.BGB.PaymentCardAvailabilityInformation",
+    "GermanLegalLean.Verification.IndependentUserAndIssuerDuties"
+  ],
+  "sections": [
+    {
+      "paragraph": "675m",
+      "xmlDocumentId": "BJNR001950896BJNE266801123",
+      "sha256": "a535fb9fb03cc3ade9d874fcd82651bb7b3e949f615b660cf0821d5e90f168ba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675m.1.1.1.personalised-security-features-accessible-only-to-authorized-user",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "unbeschadet der Pflichten des Zahlungsdienstnutzers gemäß § 675l Absatz 1 sicherzustellen, dass die personalisierten Sicherheitsmerkmale des Zahlungsinstruments nur der zur Nutzung berechtigten Person zugänglich sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Issuance.bound",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.SecurityAccess.duty",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.SecurityAccess.satisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.issuer_restricts_features_and_sends_unsolicited_replacements_only_after_prior_issue",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.receipt_and_user_safeguards_are_independent_from_the_issuers_security_obligation"
+          ],
+          "caseIds": [
+            "675m-SICHERHEIT-UND-VERSAND"
+          ],
+          "premises": [
+            "Geprüft wird die Pflicht des tatsächlich zugeordneten Ausgebers im konkreten Zahlungskontext. Tatsächlicher Merkmalsschutz und ausschließlicher Zugang berechtigter Personen sind von der eigenen Pflicht des Nutzers getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675m.1.1.2.no-unsolicited-sending-unless-replacement-of-existing-instrument",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die unaufgeforderte Zusendung von Zahlungsinstrumenten an den Zahlungsdienstnutzer zu unterlassen, es sei denn, ein bereits an den Zahlungsdienstnutzer ausgegebenes Zahlungsinstrument muss ersetzt werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Dispatch.sentToUser",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Dispatch.replacementException",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Dispatch.unsolicitedProhibited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.issuer_restricts_features_and_sends_unsolicited_replacements_only_after_prior_issue",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.dispatch_risk_for_either_item_is_distinct_from_permission_to_send_unsolicited"
+          ],
+          "caseIds": [
+            "675m-SICHERHEIT-UND-VERSAND"
+          ],
+          "premises": [
+            "Zulässiger Ersatz braucht genau zugeordnete vorausgehende Ausgabe und die rechtlich festgestellte Notwendigkeit des Ersatzes. Der tatsächliche Versand ist vom Empfang getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675m.1.1.3.always-provide-means-for-reporting-and-requesting-unblocking",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "sicherzustellen, dass der Zahlungsdienstnutzer durch geeignete Mittel jederzeit die Möglichkeit hat, eine Anzeige gemäß § 675l Absatz 1 Satz 2 vorzunehmen oder die Aufhebung der Sperrung gemäß § 675k Absatz 2 Satz 5 zu verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.RuleReview.applies",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Channels.owed",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Channels.reportingOffered",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Channels.releaseRequestOffered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.distinct_messaging_channels_and_free_notice_are_independent_requirements",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.availability_and_no_fee_are_different_positions_even_under_an_exact_small_instrument_waiver"
+          ],
+          "caseIds": [
+            "675m-KANAELE-UND-KOSTEN"
+          ],
+          "premises": [
+            "Die beiden Zwecke der geeigneten, jederzeit verfügbaren Mittel können unabhängig erfüllt sein. Genau für diese Pflicht und denselben Vorgang belegte Kleinbetragsausnahme wird mit dem eigenen § 675i-Modell geprüft."
+          ]
+        },
+        {
+          "id": "bgb.675m.1.1.4.loss-notification-must-be-free",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "dem Zahlungsdienstnutzer eine Anzeige gemäß § 675l Absatz 1 Satz 2 kostenfrei zu ermöglichen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.CostOfReporting.freeNoticeOwed",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.CostOfReporting.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.distinct_messaging_channels_and_free_notice_are_independent_requirements",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.availability_and_no_fee_are_different_positions_even_under_an_exact_small_instrument_waiver"
+          ],
+          "caseIds": [
+            "675m-KANAELE-UND-KOSTEN"
+          ],
+          "premises": [
+            "Tatsächliche und vertraglich vorgesehene finanzielle Belastung des Nutzers wird geprüft. Eigene Erstattung gesetzlich zulässiger Ersatzkosten ist hiervon getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675m.1.1.5.prevent-all-use-as-soon-as-notice-made",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "jede Nutzung des Zahlungsinstruments zu verhindern, sobald eine Anzeige gemäß § 675l Absatz 1 Satz 2 erfolgt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.UsagePrevention.owed",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.UsagePrevention.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.actual_notice_triggers_prevention_with_scope_and_exact_timing",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.the_users_notice_needs_knowledge_but_the_issuers_actual_notice_protection_does_not",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.the_notice_requires_prevention_even_when_delayed_and_proof_has_its_own_calendar_deadline"
+          ],
+          "caseIds": [
+            "675m-SPERRE-NACH-ANZEIGE"
+          ],
+          "premises": [
+            "Verhinderung ist exakt auf den tatsächlichen Eingang der Anzeige und den rechtlich einschlägigen Zeitraum bezogen. Ungewisse Ereignisreihenfolgen werden offengehalten."
+          ]
+        },
+        {
+          "id": "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "stellt sein Zahlungsdienstleister ihm auf Anfrage bis mindestens 18 Monate nach dieser Anzeige die Mittel zur Verfügung, mit denen der Zahlungsdienstnutzer beweisen kann, dass eine Anzeige erfolgt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.ProofRequest.withinMinimumEighteenMonths",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.ProofRequest.owed",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.ProofProvision.delivered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.request_on_last_minimum_day_gets_the_right_and_dispatch_always_assigns_appropriate_risk",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.the_notice_requires_prevention_even_when_delayed_and_proof_has_its_own_calendar_deadline"
+          ],
+          "caseIds": [
+            "675m-ACHTZEHN-MONATE"
+          ],
+          "premises": [
+            "Tatsächlich zugegangene Anzeige und daran anknüpfende Anfrage sind genau dem Nutzer, dem Instrument und dem Anbieter zugeordnet. Die gesetzliche Mindestzeit wird in Kalendermonaten und getrennt von möglicher längerer vertraglicher Verfügbarkeit bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.675m.2.1.provider-bears-dispatch-risk-for-instruments-and-security-features",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gefahr der Versendung eines Zahlungsinstruments und der Versendung personalisierter Sicherheitsmerkmale des Zahlungsinstruments an den Zahlungsdienstnutzer trägt der Zahlungsdienstleister.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Dispatch.sentToUser",
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDuties.Dispatch.allocatedRisk"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.request_on_last_minimum_day_gets_the_right_and_dispatch_always_assigns_appropriate_risk",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.dispatch_risk_for_either_item_is_distinct_from_permission_to_send_unsolicited"
+          ],
+          "caseIds": [
+            "675m-SICHERHEIT-UND-VERSAND"
+          ],
+          "premises": [
+            "Tatsächlich an den Nutzer veranlasster Versand des genau bezeichneten Instruments oder seiner Sicherheitsmerkmale. Die Risikoordnung ist keine Entscheidung über eine konkrete Schadensersatzforderung."
+          ]
+        },
+        {
+          "id": "bgb.675m.3.1.payer-may-demand-identity-of-card-issuer-and-answer",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Zahler von seinem kontoführenden Zahlungsdienstleister verlangen, ihm die Identifizierungsdaten dieses Zahlungsdienstleisters und die erteilte Antwort mitzuteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentCardAvailabilityInformation.IssuerInquiry.actual",
+            "GermanLegalLean.BGB.PaymentCardAvailabilityInformation.PayerDemand.issuerIdentityOwed",
+            "GermanLegalLean.BGB.PaymentCardAvailabilityInformation.PayerDemand.givenResponseOwed",
+            "GermanLegalLean.BGB.PaymentCardAvailabilityInformation.Disclosure.suppliedIdentity",
+            "GermanLegalLean.BGB.PaymentCardAvailabilityInformation.Disclosure.suppliedAnswer"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentInstrumentIssuerDutiesCases.exact_card_inquiry_gives_identity_separately_from_the_actual_yes_or_no_answer",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.identity_and_the_given_yes_or_no_are_tied_to_the_exact_payer_account_issuer_and_request",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.the_duty_to_disclose_a_proven_answer_persists_even_when_its_actual_content_is_open",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.only_an_actual_external_issuer_request_opens_the_third_party_identification_duty"
+          ],
+          "caseIds": [
+            "675m-KARTENAUSGEBER-UND-ANTWORT"
+          ],
+          "premises": [
+            "Ein tatsächlich bekanntes, konkret zugeordnetes Ersuchen des kartenausgebenden Drittdienstleisters betrifft Betragsverfügbarkeit für eine Kartenzahlung. Zahler verlangt bei seinem Kontoführer Identifizierungsdaten und die tatsächlich erteilte Antwort. Die Pflicht, eine tatsächlich erteilte Antwort mitzuteilen, kann vor der Aufklärung ihres genauen Inhalts belegt sein. Der positive Erfüllungsnachweis braucht die übereinstimmend bekannten Ja- oder Nein-Antworten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 2 mit den genau benannten abdingbaren Positionen",
+          "usedBy": [
+            "bgb.675m.1.1.3.always-provide-means-for-reporting-and-requesting-unblocking",
+            "bgb.675m.1.1.5.prevent-all-use-as-soon-as-notice-made",
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months"
+          ]
+        },
+        {
+          "paragraph": "675k",
+          "xmlDocumentId": "BJNR001950896BJNE266601123",
+          "sha256": "984fc28cca7fbf8e3a6f8cfe9aaa402c702639791e761073c546c9369a5b685b",
+          "pinpoint": "Abs. 2 Satz 5 für jederzeitige Möglichkeit eines Aufhebungsverlangens",
+          "usedBy": [
+            "bgb.675m.1.1.3.always-provide-means-for-reporting-and-requesting-unblocking"
+          ]
+        },
+        {
+          "paragraph": "675l",
+          "xmlDocumentId": "BJNR001950896BJNE266701123",
+          "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+          "pinpoint": "Abs. 1 Satz 1 und 2 für eigenen Nutzerschutz und tatsächliche Anzeige",
+          "usedBy": [
+            "bgb.675m.1.1.1.personalised-security-features-accessible-only-to-authorized-user",
+            "bgb.675m.1.1.3.always-provide-means-for-reporting-and-requesting-unblocking",
+            "bgb.675m.1.1.4.loss-notification-must-be-free",
+            "bgb.675m.1.1.5.prevent-all-use-as-soon-as-notice-made",
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months"
+          ]
+        },
+        {
+          "paragraph": "675v",
+          "xmlDocumentId": "BJNR001950896BJNE267701123",
+          "sha256": "18a7028ae657c9e13cd0ce37165879933e701c0a364e768627b1fd125eb59374",
+          "pinpoint": "Abs. 5, getrennte Haftungsfolge und mögliche Bedeutung des Anzeigebefunds",
+          "usedBy": [
+            "bgb.675m.1.1.5.prevent-all-use-as-soon-as-notice-made",
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zeitliche und rechtliche Zuordnung des tatsächlich empfangenen Verlangens und der Meldung",
+          "usedBy": [
+            "bgb.675m.1.1.5.prevent-all-use-as-soon-as-notice-made",
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months",
+            "bgb.675m.3.1.payer-may-demand-identity-of-card-issuer-and-answer"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Gesetzliche Frist- und Terminsbestimmungen",
+          "usedBy": [
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1, Tag des tatsächlichen Anzeigeeingangs wird bei der Ereignisfrist nicht mitgerechnet",
+          "usedBy": [
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 und 3 für das Ende des Mindestzeitraums von 18 Monaten",
+          "usedBy": [
+            "bgb.675m.1.2.means-to-prove-notice-on-request-for-at-least-eighteen-months"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 20 Begriff des Zahlungsinstruments",
+          "usedBy": [
+            "bgb.675m.1.1.1.personalised-security-features-accessible-only-to-authorized-user",
+            "bgb.675m.1.1.2.no-unsolicited-sending-unless-replacement-of-existing-instrument",
+            "bgb.675m.2.1.provider-bears-dispatch-risk-for-instruments-and-security-features",
+            "bgb.675m.3.1.payer-may-demand-identity-of-card-issuer-and-answer"
+          ]
+        },
+        {
+          "paragraph": "45",
+          "xmlDocumentId": "BJNR244610017BJNE004601000",
+          "sha256": "aeb24da4396aa7dec57b8ec25877401826d631a0571b1052ef1f64f1718bde70",
+          "pinpoint": "Abs. 1 Ersuchen des kartenausgebenden Dienstleisters, Abs. 2 Ja- oder Nein-Antwort ohne Kontostand und Abs. 3 keine Kontosperre",
+          "usedBy": [
+            "bgb.675m.3.1.payer-may-demand-identity-of-card-issuer-and-answer"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Der aktuelle Wortlaut der BGB-Regel ist gesondert im gepinnten Quellentext verankert. Die Materialien erklären die Richtlinienumsetzung und genaue Abgrenzung.",
+      "locations": [
+        {
+          "pages": "Druck-S. 157",
+          "context": "§ 675m Abs. 1 Satz 1 Nr. 4 verhindert tatsächliche oder vertragliche Kosten der Anzeige. § 675m Abs. 2 bezieht den Versand von Instrument und Merkmalen an den Zahlungsdienstnutzer ein.",
+          "usedBy": [
+            "bgb.675m.1.1.4.loss-notification-must-be-free",
+            "bgb.675m.1.1.5.prevent-all-use-as-soon-as-notice-made",
+            "bgb.675m.2.1.provider-bears-dispatch-risk-for-instruments-and-security-features"
+          ]
+        },
+        {
+          "pages": "Druck-S. 157–158",
+          "context": "Der kontoführende Anbieter schuldet dem Zahler die Identifizierungsdaten des ersuchenden Drittemittenten und die erteilte Antwort. Ein Kontozugang wird dem Kartenausgeber hierdurch nicht eröffnet.",
+          "usedBy": [
+            "bgb.675m.3.1.payer-may-demand-identity-of-card-issuer-and-answer"
+          ]
+        }
+      ]
+    }
+  ]
+}

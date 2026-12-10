@@ -1,0 +1,519 @@
+{
+  "schemaVersion": 1,
+  "id": "surety-release-and-term",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SuretyReleaseCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.SuretyRelease",
+    "GermanLegalLean.Statutes.BGB.TimedSuretyship",
+    "GermanLegalLean.Verification.IndependentSuretyExpiry"
+  ],
+  "limits": [
+    "§ 775 bestimmt den Befreiungsanspruch an der bestehenden Bürgschaft. Einschlägige Rechte nach §§ 677 ff., materielle Wesentlichkeit, Vollstreckbarkeit und das rechtlich fortbestehende Haftungsrisiko sind typisierte Fallfeststellungen. Der Verzug wird über § 286 geprüft.",
+    "§ 776 nimmt einen bezifferten, für die konkrete Sicherheit rechtlich bestimmbaren Verlust an Ersatz nach § 774 entgegen. Dessen eigenständige kontrafaktische Bewertung und Fälle nicht bezifferbarer Sicherheiten bleiben offen.",
+    "§ 777 verwendet einen rechtlich bestimmten Befristungsablauf, einschlägige konkret belegte Verfahren, nachgewiesenen Zugang und die offene oder abgeschlossene Möglichkeit rechtzeitigen Handelns. Offene Gleichzeitigkeit, Verfahrensbewertung und Unverzüglichkeit bleiben gesonderte Beurteilungen.",
+    "§ 778 prüft die gesetzliche Haftung aufgrund eines erfüllten Kreditauftrags für die daraus konkret entstandene Verbindlichkeit. Andere Wirksamkeitsfragen des Kreditverhältnisses und seines rechtlichen Zustandekommens bleiben eigene Feststellungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "775",
+      "xmlDocumentId": "BJNR001950896BJNE080302377",
+      "sha256": "7172db07d1a6fbf9ca917220cab11b76fc15dff9a9ee82e715c682bdb2aa161c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.775.1.1.release-claim-from-mandate-or-business-management-without-mandate",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann er von diesem Befreiung von der Bürgschaft verlangen:",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.UndertakingReason.qualifies",
+            "GermanLegalLean.BGB.SuretyRelease.mayDemandRelease"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.the_four_separate_release_grounds_are_tied_to_this_authorized_suretyship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.the_principals_mandate_or_agency_and_an_independent_reason_support_release"
+          ],
+          "caseIds": [
+            "surety-release-financial-deterioration",
+            "surety-release-location",
+            "surety-release-debtor-delay",
+            "surety-release-judgment",
+            "surety-release-nonmatching-mandate"
+          ],
+          "premises": [
+            "Der Anspruch betrifft die konkrete Bürgschaft und richtet sich gegen deren Hauptschuldner. Vollständige Voraussetzungen der Geschäftsführung ohne Auftrag und fortdauernde Haftungsbetroffenheit bleiben typisierte Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.775.1.1.1.substantially-worsened-financial-position",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn sich die Vermögensverhältnisse des Hauptschuldners wesentlich verschlechtert haben",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.AssetDeterioration.qualifies",
+            "GermanLegalLean.BGB.SuretyRelease.ReleaseTrigger.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.the_four_separate_release_grounds_are_tied_to_this_authorized_suretyship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.the_principals_mandate_or_agency_and_an_independent_reason_support_release"
+          ],
+          "caseIds": [
+            "surety-release-financial-deterioration"
+          ],
+          "premises": [
+            "Vergleichszeitpunkt, konkretes Geschehen nach Übernahme und Wesentlichkeit werden getrennt belegt."
+          ]
+        },
+        {
+          "id": "bgb.775.1.1.2.substantially-harder-collection-after-a-later-move",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nach der Übernahme der Bürgschaft eingetretenen Änderung des Wohnsitzes, der gewerblichen Niederlassung oder des Aufenthaltsorts des Hauptschuldners wesentlich erschwert ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.ReleaseTrigger.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.the_four_separate_release_grounds_are_tied_to_this_authorized_suretyship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.the_principals_mandate_or_agency_and_an_independent_reason_support_release"
+          ],
+          "caseIds": [
+            "surety-release-location"
+          ],
+          "premises": [
+            "Änderung und kausal wesentlich erschwerte Rechtsverfolgung werden mit dem konkret zugeordneten Ortswechsel geprüft."
+          ]
+        },
+        {
+          "id": "bgb.775.1.1.3.principal-debtor-is-in-default",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn der Hauptschuldner mit der Erfüllung seiner Verbindlichkeit im Verzug ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.ReleaseTrigger.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.the_four_separate_release_grounds_are_tied_to_this_authorized_suretyship"
+          ],
+          "caseIds": [
+            "surety-release-debtor-delay"
+          ],
+          "premises": [
+            "Die Verzugstatbestände werden für denselben Gläubiger, Hauptschuldner, die Hauptverbindlichkeit und denselben Prüfzeitpunkt nach § 286 ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.775.1.1.4.creditor-holds-executable-judgment-against-the-surety",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "wenn der Gläubiger gegen den Bürgen ein vollstreckbares Urteil auf Erfüllung erwirkt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.ExecutableJudgment.qualifies",
+            "GermanLegalLean.BGB.SuretyRelease.ReleaseTrigger.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.the_four_separate_release_grounds_are_tied_to_this_authorized_suretyship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.the_principals_mandate_or_agency_and_an_independent_reason_support_release"
+          ],
+          "caseIds": [
+            "surety-release-judgment",
+            "surety-release-nonmatching-mandate"
+          ],
+          "premises": [
+            "Das konkrete Urteil ordnet Erfüllung gegen den Bürgen an. Seine Vollstreckbarkeit wird bei der Prüfung vorgegeben."
+          ]
+        },
+        {
+          "id": "bgb.775.2.1.security-may-replace-release-before-principal-debt-falls-due",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Hauptverbindlichkeit noch nicht fällig, so kann der Hauptschuldner dem Bürgen, statt ihn zu befreien, Sicherheit leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.mayProvideSecurity",
+            "GermanLegalLean.BGB.SuretyRelease.AlternativeSecurity.canSubstitute"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.appropriate_security_can_substitute_only_while_this_principal_debt_is_not_due",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.actual_security_replaces_release_only_in_the_proved_not_due_case"
+          ],
+          "caseIds": [
+            "surety-release-financial-deterioration",
+            "surety-release-security-after-maturity"
+          ],
+          "premises": [
+            "Tatsächliche Sicherheitsleistung, Anwendbarkeit auf den Befreiungsanspruch und Fälligkeit der Hauptschuld im Zeitpunkt der Sicherheitsleistung werden getrennt erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "776",
+      "xmlDocumentId": "BJNR001950896BJNE080402377",
+      "sha256": "4729a199030ee14f601a51ef4eea8cfb6e858741d64fc02aa0af77a9162e74c8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.776.1.release-to-extent-of-lost-recourse-after-creditor-surrenders-security",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird der Bürge insoweit frei, als er aus dem aufgegebenen Recht nach § 774 hätte Ersatz erlangen können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.LostRightKind.qualifies",
+            "GermanLegalLean.BGB.SuretyRelease.SurrenderedRight.releasedAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.a_later_security_has_its_own_counterfactual_recovery_and_requires_actual_surrender",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.waived_recourse_releases_the_surety_even_without_an_actual_payment",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.abandonment_before_acceptance_does_not_release_a_later_surety"
+          ],
+          "caseIds": [
+            "surety-release-later-mortgage",
+            "surety-release-loss-capped",
+            "surety-release-not-relinquished",
+            "surety-release-prior-security-loss"
+          ],
+          "premises": [
+            "Vorzugsrecht, Grundstücks- oder Schiffshypothek, Pfandrecht und Recht gegen einen Mitbürgen sind eigene Typfälle. Der rechtlich zugeordnete hypothetische Ersatzbetrag nach § 774 wird vorgegeben und auf den geprüften Haftungsumfang begrenzt."
+          ]
+        },
+        {
+          "id": "bgb.776.2.security-may-have-arisen-after-the-suretyship",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch dann, wenn das aufgegebene Recht erst nach der Übernahme der Bürgschaft entstanden ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.SurrenderedRight.aroseAfterUndertaking",
+            "GermanLegalLean.BGB.SuretyRelease.SurrenderedRight.releasedAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.a_later_security_has_its_own_counterfactual_recovery_and_requires_actual_surrender",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.waived_recourse_releases_the_surety_even_without_an_actual_payment"
+          ],
+          "caseIds": [
+            "surety-release-later-mortgage",
+            "surety-release-loss-capped",
+            "surety-release-not-relinquished",
+            "surety-release-prior-security-loss"
+          ],
+          "premises": [
+            "Nachträgliche Entstehung wird beim gleichen Sicherungsrecht geprüft und lässt den Befreiungsgrund bestehen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "777",
+      "xmlDocumentId": "BJNR001950896BJNE080502377",
+      "sha256": "a0cbe053fcfef6f360c82a718cff405130ae5aa3ede58703eda6e4f12d7082a4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.777.1.1.expiry-releases-unless-prompt-collection-continuation-and-notice",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn nicht der Gläubiger die Einziehung der Forderung unverzüglich nach Maßgabe des § 772 betreibt, das Verfahren ohne wesentliche Verzögerung fortsetzt und unverzüglich nach der Beendigung des Verfahrens dem Bürgen anzeigt, dass er ihn in Anspruch nehme.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TimedSuretyship.FixedTerm.ended",
+            "GermanLegalLean.BGB.TimedSuretyship.AtExpiry.hasBenefit",
+            "GermanLegalLean.BGB.TimedSuretyship.CollectionPath.proved",
+            "GermanLegalLean.BGB.TimedSuretyship.Notice.proved",
+            "GermanLegalLean.BGB.TimedSuretyship.Course.preservedWithCollection",
+            "GermanLegalLean.BGB.TimedSuretyship.ExpiryReview.collectionReleased"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.prompt_collection_and_direct_notice_use_different_bases_and_different_amount_dates",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.statutory_collection_uses_debt_at_completion_and_requires_continuity",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.unrelated_notice_or_collection_needs_an_independently_complete_file",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.expiry_and_prior_defence_need_the_same_underlying_existing_and_ordered_relationship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.partial_defence_cannot_select_the_collection_route_for_an_unsegmented_amount",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.conflicting_commercial_positions_about_one_undertaking_leave_the_route_open"
+          ],
+          "caseIds": [
+            "surety-release-proved-collection",
+            "surety-release-missing-collection",
+            "surety-release-direct-notice"
+          ],
+          "premises": [
+            "Die bei Übernahme bestehende Verbindlichkeit, rechtlich bestimmte Zeit, konkrete Einredeprüfung, Einziehung, Verfahrensfortgang und Anzeige werden zugeordnet. Unverzüglichkeit, Vollständigkeit der Rechtsverfolgungsakte und einheitliche Deckung des geprüften Betrags und §-772-Konformität der konkreten Einziehung bleiben ausgewiesene Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.777.1.2.expiry-without-advance-execution-defence-requires-prompt-notice",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Steht dem Bürgen die Einrede der Vorausklage nicht zu, so wird er nach dem Ablauf der bestimmten Zeit frei, wenn nicht der Gläubiger ihm unverzüglich diese Anzeige macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TimedSuretyship.AtExpiry.hasBenefit",
+            "GermanLegalLean.BGB.TimedSuretyship.Course.preservedWithNotice",
+            "GermanLegalLean.BGB.TimedSuretyship.ExpiryReview.directReleased"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.prompt_collection_and_direct_notice_use_different_bases_and_different_amount_dates",
+            "GermanLegalLean.BGB.SuretyReleaseCases.a_late_notice_requires_a_complete_alternative_record_for_release",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.expiry_without_prior_execution_defence_uses_only_the_debt_at_expiry",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.unrelated_notice_or_collection_needs_an_independently_complete_file",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.expiry_and_prior_defence_need_the_same_underlying_existing_and_ordered_relationship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.partial_defence_cannot_select_the_collection_route_for_an_unsegmented_amount",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.conflicting_commercial_positions_about_one_undertaking_leave_the_route_open"
+          ],
+          "caseIds": [
+            "surety-release-direct-notice",
+            "surety-release-missing-direct-notice",
+            "surety-release-notice-open",
+            "surety-release-late-notice-incomplete-file",
+            "surety-release-late-notice-complete-file",
+            "surety-release-expiry-before-undertaking"
+          ],
+          "premises": [
+            "Die geprüfte Vorausklageeinrede zum festgestellten Ablauf und der Zugang einer genau dazu gehörigen Anzeige trennen diesen Zweig von der Einziehung."
+          ]
+        },
+        {
+          "id": "bgb.777.2.1.notice-limits-liability-to-debt-at-end-of-execution",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Falle des Absatzes 1 Satz 1 auf den Umfang, den die Hauptverbindlichkeit zur Zeit der Beendigung des Verfahrens hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TimedSuretyship.ExpiryReview.maximumCollecting"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.prompt_collection_and_direct_notice_use_different_bases_and_different_amount_dates",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.statutory_collection_uses_debt_at_completion_and_requires_continuity",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.partial_defence_cannot_select_the_collection_route_for_an_unsegmented_amount"
+          ],
+          "caseIds": [
+            "surety-release-proved-collection",
+            "surety-release-missing-collection"
+          ],
+          "premises": [
+            "Die Forderungsbestandteile werden auf den rechtlich maßgeblichen Endzeitpunkt des rechtzeitig betriebenen Verfahrens bezogen."
+          ]
+        },
+        {
+          "id": "bgb.777.2.1.notice-limits-liability-to-debt-at-expiry",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Falle des Absatzes 1 Satz 2 auf den Umfang, den die Hauptverbindlichkeit bei dem Ablauf der bestimmten Zeit hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TimedSuretyship.ExpiryReview.maximumDirect"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.prompt_collection_and_direct_notice_use_different_bases_and_different_amount_dates",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.expiry_without_prior_execution_defence_uses_only_the_debt_at_expiry",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.expiry_and_prior_defence_need_the_same_underlying_existing_and_ordered_relationship"
+          ],
+          "caseIds": [
+            "surety-release-direct-notice",
+            "surety-release-missing-direct-notice",
+            "surety-release-notice-open"
+          ],
+          "premises": [
+            "Im Zweig ohne Einrede wird der bei Ablauf bestehende Umfang derselben Hauptverbindlichkeit aus dem davon getrennten Forderungskonto bestimmt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "778",
+      "xmlDocumentId": "BJNR001950896BJNE080602377",
+      "sha256": "ba3cfb552a0bd2d49e3f42a78038fa83ef68253b6044f26aefd2dd6989c37fde",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.778.1.liability-as-surety-from-order-to-grant-credit-in-own-name-and-account",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im eigenen Namen und auf eigene Rechnung einem Dritten ein Darlehen oder eine Finanzierungshilfe zu gewähren, haftet dem Beauftragten für die aus dem Darlehen oder der Finanzierungshilfe entstehende Verbindlichkeit des Dritten als Bürge.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRelease.CreditKind.eligible",
+            "GermanLegalLean.BGB.SuretyRelease.CreditOrder.statutorySuretyship"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyReleaseCases.a_real_credit_grant_in_own_name_and_for_own_account_entails_the_statutory_suretyship",
+            "GermanLegalLean.Verification.IndependentSuretyExpiry.credit_mandate_requires_real_own_name_account_and_actual_grant_for_the_third_partys_debt"
+          ],
+          "caseIds": [
+            "surety-release-loan-order",
+            "surety-release-not-own-account",
+            "surety-release-aid-and-not-loan"
+          ],
+          "premises": [
+            "Kreditauftrag, eigenes Handeln des Beauftragten und auftragsgemäße Gewährung einer konkreten Finanzierung werden getrennt geprüft. Die Hauptverbindlichkeit muss aus der Finanzierung entstanden sein."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierter Wortlaut der zugeordneten Anschlussnormen für Verzug, Sicherheitsleistung, Geschäftsführung ohne Auftrag, Zugang und Finanzierung im geprüften Bürgschaftsverhältnis. Die darüber hinausgehende historische zeitliche Anwendbarkeit dieser Verweisstellen ist noch nicht ermittelt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "286",
+          "xmlDocumentId": "BJNR001950896BJNE027903360",
+          "sha256": "7f24bfc003e5b694fafd8a89eea8d716958506363f71887217df8da64da195e6",
+          "pinpoint": "Verzugsprüfung der bezeichneten Hauptforderung.",
+          "usedBy": [
+            "bgb.775.1.1.3.principal-debtor-is-in-default"
+          ]
+        },
+        {
+          "paragraph": "677",
+          "xmlDocumentId": "BJNR001950896BJNE070402377",
+          "sha256": "e59559530247d1f434f4fd89d5733d6ed74f803c54702d8a159a356ca22f8461",
+          "pinpoint": "Führung eines fremden Geschäfts als Anschluss für die Rechte des Beauftragten.",
+          "usedBy": [
+            "bgb.775.1.1.release-claim-from-mandate-or-business-management-without-mandate"
+          ]
+        },
+        {
+          "paragraph": "683",
+          "xmlDocumentId": "BJNR001950896BJNE071002377",
+          "sha256": "198fc1eed9b0b67362cfccd2260a2674f834cd0198dfd91a28c19a9a92983ba9",
+          "pinpoint": "Ansprüche des Geschäftsführers bei berechtigter Geschäftsführung.",
+          "usedBy": [
+            "bgb.775.1.1.release-claim-from-mandate-or-business-management-without-mandate"
+          ]
+        },
+        {
+          "paragraph": "670",
+          "xmlDocumentId": "BJNR001950896BJNE069702377",
+          "sha256": "f5a140b9ce9e7b7f5dc8ce2a0b4b13a7aa2f2a96d44284bc3829199d3a795e0f",
+          "pinpoint": "Konkrete Rechtsstellung des Beauftragten bei Aufwendungen.",
+          "usedBy": [
+            "bgb.775.1.1.release-claim-from-mandate-or-business-management-without-mandate"
+          ]
+        },
+        {
+          "paragraph": "271",
+          "xmlDocumentId": "BJNR001950896BJNE026402377",
+          "sha256": "418e1a8eccf48f8e0a6b75fad40be90ab29165a7df4f4113e2b1f2dbfd361104",
+          "pinpoint": "Fälligkeit des Hauptanspruchs bei der tatsächlichen Sicherheitsleistung.",
+          "usedBy": [
+            "bgb.775.2.1.security-may-replace-release-before-principal-debt-falls-due"
+          ]
+        },
+        {
+          "paragraph": "232",
+          "xmlDocumentId": "BJNR001950896BJNE022503377",
+          "sha256": "557b57537d7db0a2fb9b9b7526c50c8ee0c13a0316cf6ca97ca5be47765e5f87",
+          "pinpoint": "Wirksame Sicherheitsleistung und Art der Sicherheit bleiben ein zugeordneter Beleg.",
+          "usedBy": [
+            "bgb.775.2.1.security-may-replace-release-before-principal-debt-falls-due"
+          ]
+        },
+        {
+          "paragraph": "774",
+          "xmlDocumentId": "BJNR001950896BJNE080202377",
+          "sha256": "38cbf74135f8e0999e3b9d9890e533f090cd1d938e2f772f76ffddc62fe6f51b",
+          "pinpoint": "Hypothetische Ersatzmöglichkeit aus der aufgegebenen Sicherheit im Unterschied zum tatsächlichen gesetzlichen Forderungsübergang.",
+          "usedBy": [
+            "bgb.776.1.release-to-extent-of-lost-recourse-after-creditor-surrenders-security",
+            "bgb.776.2.security-may-have-arisen-after-the-suretyship"
+          ]
+        },
+        {
+          "paragraph": "771",
+          "xmlDocumentId": "BJNR001950896BJNE079902377",
+          "sha256": "49bd48c1f29ec769b996f9b446674a1fff7a6832262b59a41c93c82825717261",
+          "pinpoint": "Einrede der Vorausklage für den einschlägigen Teil der Bürgschaft.",
+          "usedBy": [
+            "bgb.777.1.1.expiry-releases-unless-prompt-collection-continuation-and-notice",
+            "bgb.777.1.2.expiry-without-advance-execution-defence-requires-prompt-notice"
+          ]
+        },
+        {
+          "paragraph": "772",
+          "xmlDocumentId": "BJNR001950896BJNE080002377",
+          "sha256": "8fe6619b08b294823b2b03f4fb27f17d98d75ece201cb988ed17109a5fa22854",
+          "pinpoint": "Relevante Verfahrensanforderungen für die rechtzeitige Einziehung.",
+          "usedBy": [
+            "bgb.777.1.1.expiry-releases-unless-prompt-collection-continuation-and-notice",
+            "bgb.777.2.1.notice-limits-liability-to-debt-at-end-of-execution"
+          ]
+        },
+        {
+          "paragraph": "773",
+          "xmlDocumentId": "BJNR001950896BJNE080103377",
+          "sha256": "fcaf404db93f37f7eb67091556308ff6481a22277d1192eea52921fc96d89b3d",
+          "pinpoint": "Ausschlüsse und Rückausnahmen für die konkret einschlägige Einrede.",
+          "usedBy": [
+            "bgb.777.1.1.expiry-releases-unless-prompt-collection-continuation-and-notice",
+            "bgb.777.1.2.expiry-without-advance-execution-defence-requires-prompt-notice"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Erklärungszugang bei der konkret belegten Anzeige.",
+          "usedBy": [
+            "bgb.777.1.1.expiry-releases-unless-prompt-collection-continuation-and-notice",
+            "bgb.777.1.2.expiry-without-advance-execution-defence-requires-prompt-notice"
+          ]
+        },
+        {
+          "paragraph": "488",
+          "xmlDocumentId": "BJNR001950896BJNE048203140",
+          "sha256": "0b88f03d92334fd314552a351f0e94ee607d3db05a6dd2774e86452c05165b0d",
+          "pinpoint": "Darlehensrechtliche Einordnung des Finanzierungsverhältnisses und der entstandenen Verbindlichkeit.",
+          "usedBy": [
+            "bgb.778.1.liability-as-surety-from-order-to-grant-credit-in-own-name-and-account"
+          ]
+        },
+        {
+          "paragraph": "506",
+          "xmlDocumentId": "BJNR001950896BJNE049309360",
+          "sha256": "bbfdfed589cff51cff0fa4f426b803f050320df026012bb21b8498d0a9175b93",
+          "pinpoint": "Rechtliche Einordnung von Finanzierungshilfen bleibt eine gesonderte Feststellung.",
+          "usedBy": [
+            "bgb.778.1.liability-as-surety-from-order-to-grant-credit-in-own-name-and-account"
+          ]
+        }
+      ]
+    }
+  ]
+}

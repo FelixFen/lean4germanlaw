@@ -1,0 +1,295 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "prize-contests-and-notices",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PrizeContestCases",
+  "limits": [
+    "Die Auslobung enthält eine rechtlich bestimmte Bewerbungsfrist. Genaue Fristberechnung und die Zulässigkeit eines nachgewiesenen Widerrufs bleiben eigenständige Fragen. Der tatsächliche Eingang und die jeweils einschlägige Zulassung werden geprüft.",
+    "Bei derselben Person mit mehreren gleich bewerteten Bewerbungen bleibt die Aufteilung offen. Gleichwertigkeit, tatsächliches Vorzugsurteil und Beurteilung der einzelnen Einreichung stammen aus der konkret zugeordneten Auswahlakte.",
+    "Die nach § 661 Abs. 4 zugeordnete Forderung zur Eigentumsübertragung und die tatsächlich vorgenommene Übereignung betreffen verschiedene Rechtsfragen.",
+    "Bei § 661a bleiben objektiver Eindruck, Vergleichbarkeit der Mitteilung und ihre konkrete Reichweite rechtlich zu bestimmen. Die Unternehmer- und Verbrauchereigenschaft werden aus §§ 13, 14 oder einem ausdrücklich zugeordneten Rollenbeleg übernommen. Der Preis muss konkret bezeichnet sein."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PrizeContest",
+    "GermanLegalLean.Statutes.BGB.PrizeNotices",
+    "GermanLegalLean.Verification.IndependentRewardsAndNotices"
+  ],
+  "sections": [
+    {
+      "paragraph": "661",
+      "xmlDocumentId": "BJNR001950896BJNE068802377",
+      "sha256": "a3dd595525ed0a95e20512cacd9386fb65b4a4ee629fdbba39dd66821397b161",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.661.1.1.submission-period-in-public-announcement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Auslobung, die eine Preisbewerbung zum Gegenstand hat, ist nur gültig, wenn in der Bekanntmachung eine Frist für die Bewerbung bestimmt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeContest.Contest.valid",
+            "GermanLegalLean.BGB.PrizeContest.Submission.timely",
+            "GermanLegalLean.BGB.PrizeContest.Submission.eligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.competitive_announcement_requires_a_real_deadline_and_relevant_entry",
+            "GermanLegalLean.Verification.IndependentRewardsAndNotices.selection_respects_last_valid_time_and_named_assessor"
+          ],
+          "caseIds": [
+            "661-BEWERBUNGSFRIST",
+            "661-FRIST-FEHLT-ODER-OFFEN",
+            "661-ZUGANG-TROTZ-WIDERRUF"
+          ],
+          "premises": [
+            "Genau in der öffentlichen Bekanntmachung ist die rechtlich maßgebliche Bewerbungsfrist bestimmt. Wirksamkeit eines behaupteten Widerrufs wird getrennt ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.661.2.1.assessment-by-named-person-or-issuer",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Entscheidung darüber, ob eine innerhalb der Frist erfolgte Bewerbung der Auslobung entspricht oder welche von mehreren Bewerbungen den Vorzug verdient, ist durch die in der Auslobung bezeichnete Person, in Ermangelung einer solchen durch den Auslobenden zu treffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeContest.Contest.judge",
+            "GermanLegalLean.BGB.PrizeContest.Admission.admitted",
+            "GermanLegalLean.BGB.PrizeContest.Admission.rejected",
+            "GermanLegalLean.BGB.PrizeContest.Selection.binding",
+            "GermanLegalLean.BGB.PrizeContest.Selection.fullPrize"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.the_designee_or_the_default_issuer_makes_a_binding_conformity_decision",
+            "GermanLegalLean.BGB.PrizeContestCases.a_binding_comparison_awards_a_single_prize_shares_or_the_lot",
+            "GermanLegalLean.Verification.IndependentRewardsAndNotices.selection_respects_last_valid_time_and_named_assessor"
+          ],
+          "caseIds": [
+            "661-ENTSCHEIDER",
+            "661-AUSWAHL-UND-GLEICHER-RANG"
+          ],
+          "premises": [
+            "Zuständige oder ersatzweise auslobende Person sowie eine konkrete tatsächliche Entscheidung über die betreffende Bewerbung oder Auswahl sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.661.2.2.decision-binds-participants",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Entscheidung ist für die Beteiligten verbindlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeContest.Admission.effective",
+            "GermanLegalLean.BGB.PrizeContest.Selection.binding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.the_designee_or_the_default_issuer_makes_a_binding_conformity_decision",
+            "GermanLegalLean.BGB.PrizeContestCases.a_binding_comparison_awards_a_single_prize_shares_or_the_lot",
+            "GermanLegalLean.Verification.IndependentRewardsAndNotices.selection_respects_last_valid_time_and_named_assessor"
+          ],
+          "caseIds": [
+            "661-ENTSCHEIDER",
+            "661-AUSWAHL-UND-GLEICHER-RANG"
+          ],
+          "premises": [
+            "Die rechtlich einschlägige Entscheidung betrifft den tatsächlichen Wettbewerb und die ausreichend bezeichneten eingebundenen Bewerbungen."
+          ]
+        },
+        {
+          "id": "bgb.661.3.1.equal-merit-refers-to-section-659-2",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Bewerbungen von gleicher Würdigkeit findet auf die Zuerteilung des Preises die Vorschrift des § 659 Abs. 2 Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeContest.Selection.group",
+            "GermanLegalLean.BGB.PrizeContest.Selection.equalShare",
+            "GermanLegalLean.BGB.PrizeContest.Selection.lotWinner",
+            "GermanLegalLean.BGB.RewardAllocation.CandidateGroup.equalShare",
+            "GermanLegalLean.BGB.RewardAllocation.LotDraw.drawnWinner"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.a_binding_comparison_awards_a_single_prize_shares_or_the_lot"
+          ],
+          "caseIds": [
+            "661-AUSWAHL-UND-GLEICHER-RANG"
+          ],
+          "premises": [
+            "Die zuständige Person hat gleich würdige Bewerbungen ausdrücklich festgestellt. Der Kreis der Bewerbungen ist von einer Verschiedenheit der Personen begleitet oder bleibt in der Aufteilungsfrage offen."
+          ]
+        },
+        {
+          "id": "bgb.661.4.1.ownership-transfer-only-if-required-in-announcement",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Übertragung des Eigentums an dem Werk kann der Auslobende nur verlangen, wenn er in der Auslobung bestimmt hat, dass die Übertragung erfolgen soll.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeContest.OwnershipDemand.mayDemand"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.demand_for_a_work_depends_on_public_terms_and_the_same_object"
+          ],
+          "caseIds": [
+            "661-EIGENTUM-VERLANGEN"
+          ],
+          "premises": [
+            "Genau dieses Werk und die im Voraus tatsächlich getroffene Übereignungsbedingung sind zugeordnet. Ob diese nach ihrem Inhalt bereits die konkrete Bewerbung erfasst, ist eine Rechtsprämisse."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "661a",
+      "xmlDocumentId": "BJNR001950896BJNE245101377",
+      "sha256": "29d391b2436c8252c7a5b80ea2ddd6ff429da87699bd67492c1ee345c0a30975",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.661a.1.trader-sends-prize-promise-or-comparable-notice-to-consumer",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Unternehmer, der Gewinnzusagen oder vergleichbare Mitteilungen an Verbraucher sendet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeNotices.NoticeKind.covered",
+            "GermanLegalLean.BGB.PrizeNotices.CommunicationPath.matches",
+            "GermanLegalLean.BGB.PrizeNotices.Notice.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.objective_prize_notice_and_the_parties_do_not_require_an_actual_win",
+            "GermanLegalLean.Verification.IndependentRewardsAndNotices.design_of_the_specific_notice_requires_a_consumer_and_effective_specified_impression"
+          ],
+          "caseIds": [
+            "661a-GEWINNZUSAGE",
+            "661a-VERGLEICHBARE-MITTEILUNG",
+            "661a-CHANCE-UND-EMPFAENGER"
+          ],
+          "premises": [
+            "Rollen und rechtlich zugeordnete tatsächliche Absendung sind bestimmt. Ist der Empfang offen, bleibt eine eigene Prüfung der Wirkung einer anderweitig belegten Zusendung möglich."
+          ]
+        },
+        {
+          "id": "bgb.661a.1.design-creates-impression-of-prize-already-won",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und durch die Gestaltung dieser Zusendungen den Eindruck erweckt, dass der Verbraucher einen Preis gewonnen hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeNotices.Notice.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.objective_prize_notice_and_the_parties_do_not_require_an_actual_win",
+            "GermanLegalLean.Verification.IndependentRewardsAndNotices.design_of_the_specific_notice_requires_a_consumer_and_effective_specified_impression"
+          ],
+          "caseIds": [
+            "661a-GEWINNZUSAGE",
+            "661a-CHANCE-UND-EMPFAENGER"
+          ],
+          "premises": [
+            "Beurteilt wird der objektiv vermittelte Eindruck eines bereits gewonnenen konkret benannten Preises. Tatsächlicher Gewinn und eine bloße Aussicht werden gesondert modelliert."
+          ]
+        },
+        {
+          "id": "bgb.661a.1.trader-owes-the-prize-identified-by-notice",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "hat dem Verbraucher diesen Preis zu leisten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PrizeNotices.Notice.prizeOwed",
+            "GermanLegalLean.BGB.PrizeNotices.Notice.moneyOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PrizeContestCases.objective_prize_notice_and_the_parties_do_not_require_an_actual_win",
+            "GermanLegalLean.Verification.IndependentRewardsAndNotices.design_of_the_specific_notice_requires_a_consumer_and_effective_specified_impression"
+          ],
+          "caseIds": [
+            "661a-GEWINNZUSAGE",
+            "661a-VERGLEICHBARE-MITTEILUNG",
+            "661a-CHANCE-UND-EMPFAENGER"
+          ],
+          "premises": [
+            "Rechtlich zugeordneter Preis und Leistungsumfang müssen in der konkreten Zusendung hinreichend bestimmt sein."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "657",
+          "xmlDocumentId": "BJNR001950896BJNE068402377",
+          "sha256": "9dea5a7d403fb6430cc9d28f6c25ec6b6176c1d88b0e26aa5294a086f0bfcfae",
+          "pinpoint": "Allgemeine öffentliche Auslobung bei der Preisbewerbung",
+          "usedBy": [
+            "bgb.661.1.1.submission-period-in-public-announcement"
+          ]
+        },
+        {
+          "paragraph": "658",
+          "xmlDocumentId": "BJNR001950896BJNE068502377",
+          "sha256": "f9731dbdc205af3c820f6361d661fae0e164f2407db3a4350df7b5beda1f7370",
+          "pinpoint": "Widerruf und gesetzliche Frist-Zweifelsregel",
+          "usedBy": [
+            "bgb.661.1.1.submission-period-in-public-announcement"
+          ]
+        },
+        {
+          "paragraph": "659",
+          "xmlDocumentId": "BJNR001950896BJNE068602377",
+          "sha256": "d2cb1c49a8e5e5acd0973e5a92633bc9ed4f24845923b0b9f8b73f7dd3f7b5ff",
+          "pinpoint": "Abs. 2 für die Anteils- und Losregeln bei gleicher Würdigkeit",
+          "usedBy": [
+            "bgb.661.3.1.equal-merit-refers-to-section-659-2"
+          ]
+        },
+        {
+          "paragraph": "13",
+          "xmlDocumentId": "BJNR001950896BJNE244602360",
+          "sha256": "37afe311d4eb7197120454f4f73600e85533e5ecf13123082ca734dc2fde30bc",
+          "pinpoint": "An die Zusendung zugeordnete Verbrauchereigenschaft",
+          "usedBy": [
+            "bgb.661a.1.trader-sends-prize-promise-or-comparable-notice-to-consumer"
+          ]
+        },
+        {
+          "paragraph": "14",
+          "xmlDocumentId": "BJNR001950896BJNE244701377",
+          "sha256": "c72b4bb33a75aafd2fda05e1940907d917efa3bf28dbdf7427745f0e52b85b3a",
+          "pinpoint": "An die Zusendung zugeordnete Unternehmereigenschaft",
+          "usedBy": [
+            "bgb.661a.1.trader-sends-prize-promise-or-comparable-notice-to-consumer"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "id": "compulsory-share-assessment",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CompulsoryShareAssessment",
+  "sections": [
+    {
+      "paragraph": "2310",
+      "xmlDocumentId": "BJNR001950896BJNE225602377",
+      "sha256": "1974135cc93657fe7de354f3868e27e4a6a1cec36d852eae18e77ecdf61df184",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation",
+          "excerpt": "Bei der Feststellung des für die Berechnung des Pflichtteils maßgebenden Erbteils werden diejenigen mitgezählt, welche durch letztwillige Verfügung von der Erbfolge ausgeschlossen sind oder die Erbschaft ausgeschlagen haben oder für erbunwürdig erklärt sind.",
+          "status": "modeled",
+          "premises": [
+            "Hypothetische Stellung in der gesetzlichen Erbfolge und der konkrete sonst maßgebliche Ausschlussgrund sind jeder Berechnungsperson und dem Tod desselben Erblassers zugeordnet. Der für die tatsächliche Quotenberechnung verwendete Personenbestand wird mit der vollständig begutachteten Liste abgeglichen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.bound",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.statusCounts",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.counted",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.CalculationInventory.participants",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.CalculationInventory.certified",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.CalculationInventory.quotaBasis",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.the_three_persons_are_counted_the_waiver_is_excluded_and_the_cross_checked_denominator_is_three",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.a_legally_proved_additional_stem_contributes_to_the_share_when_the_childs_own_stem_is_proved",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.statutory_population_retains_the_three_distinct_reasons_and_respects_the_exact_waiver",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.a_stem_consisting_only_of_a_grandchild_is_disputed_for_an_explicitly_established_child"
+          ],
+          "caseIds": [
+            "CSA-COUNTED-WITH-EXCLUSION-AND-WAIVER",
+            "CSA-WAIVER-STATUS-OPEN"
+          ]
+        },
+        {
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2310.2.a-person-excluded-by-contractual-inheritance-waiver-is-not-counted",
+          "excerpt": "Wer durch Erbverzicht von der gesetzlichen Erbfolge ausgeschlossen ist, wird nicht mitgezählt.",
+          "status": "modeled",
+          "premises": [
+            "Erbverzichtsvertrag, sein zeitliches Verhältnis zum Erbfall und die rechtliche Ausschlusswirkung für die gesetzliche Erbfolge sind für die genau bezeichnete Person geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.waiverApplies",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.counted",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.CalculationInventory.certified",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Candidate.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.the_three_persons_are_counted_the_waiver_is_excluded_and_the_cross_checked_denominator_is_three",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.statutory_population_retains_the_three_distinct_reasons_and_respects_the_exact_waiver"
+          ],
+          "caseIds": [
+            "CSA-COUNTED-WITH-EXCLUSION-AND-WAIVER",
+            "CSA-WAIVER-STATUS-OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2311",
+      "xmlDocumentId": "BJNR001950896BJNE225702377",
+      "sha256": "1a341b2061fb24cc985767450bb05b860ff9ceebda8be036a492bd3d195b9090",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2311.1.1.estate-inventory-and-value-at-death-determine-the-compulsory-portion",
+          "excerpt": "Der Berechnung des Pflichtteils wird der Bestand und der Wert des Nachlasses zur Zeit des Erbfalls zugrunde gelegt.",
+          "status": "modeled",
+          "premises": [
+            "Alle relevanten Vermögenspositionen und Abzüge sind vollständig und gegenstandsbezogen für den rechtlich ermittelten Stichtag des Erbfalls bewertet. Das Modell verrechnet belegte Ansätze in derselben Währung und übergibt die nichtnegative Pflichtteilsbemessungsgröße an § 2303."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.ValuedPosition.bound",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Asset.assessed",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.complete",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.netAtDeath",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.forClaim",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.inventory_is_attached_to_death_and_the_confirmed_advance_is_omitted_only_for_the_covered_claimant",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.an_estimate_is_required_where_needed_and_an_imposed_value_is_insufficient",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.genuine_advance_is_omitted_for_the_child_and_otherwise_included_on_the_verified_inventory",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.contradictory_ownership_evidence_prevents_valuation_for_the_child_and_spouse",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.valuation_uses_the_actual_valuation_basis_and_is_open_when_only_the_decedents_stipulation_exists"
+          ],
+          "caseIds": [
+            "CSA-NET-ESTATE-AND-ADVANCE",
+            "CSA-NO-ADVANCE-WITHOUT-NEED",
+            "CSA-DECEDENTS-ESTIMATE-ONLY"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2311.1.2.spousal-advance-omitted-for-descendants-and-parents",
+          "excerpt": "Bei der Berechnung des Pflichtteils eines Abkömmlings und der Eltern des Erblassers bleibt der dem überlebenden Ehegatten gebührende Voraus außer Ansatz.",
+          "status": "modeled",
+          "premises": [
+            "Die Stellung der konkret bewerteten Person als Abkömmling oder Elternteil und die nach § 1932 berechnete oder gesondert belegte Stellung genau dieser Vermögensposition als Ehegattenvoraus werden verbunden."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Advance.satisfies",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Asset.excludesAdvanceFor",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Asset.assessed",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.netAtDeath",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.inventory_is_attached_to_death_and_the_confirmed_advance_is_omitted_only_for_the_covered_claimant",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.genuine_advance_is_omitted_for_the_child_and_otherwise_included_on_the_verified_inventory"
+          ],
+          "caseIds": [
+            "CSA-NET-ESTATE-AND-ADVANCE",
+            "CSA-NO-ADVANCE-WITHOUT-NEED",
+            "CSA-ESTATE-VALUATION-FOR-THE-SPOUSE"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2311.2.1.value-is-estimated-where-necessary",
+          "excerpt": "Der Wert ist, soweit erforderlich, durch Schätzung zu ermitteln.",
+          "status": "modeled",
+          "premises": [
+            "Erforderlichkeit der konkreten Schätzung und Verwendbarkeit des fachlich ermittelten Wertes zum Erbfall sind für dieselbe einzelne Gegenstands- oder Abzugsposition zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.ValuedPosition.methodAccepted",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.complete",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.an_estimate_is_required_where_needed_and_an_imposed_value_is_insufficient",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.valuation_uses_the_actual_valuation_basis_and_is_open_when_only_the_decedents_stipulation_exists"
+          ],
+          "caseIds": [
+            "CSA-NET-ESTATE-AND-ADVANCE",
+            "CSA-REQUIRED-ESTIMATE-OPEN"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2311.2.2.decedents-own-valuation-is-not-binding",
+          "excerpt": "Eine vom Erblasser getroffene Wertbestimmung ist nicht maßgebend.",
+          "status": "modeled",
+          "premises": [
+            "Der vorhandene Betrag ist rechtlich ausschließlich als Wertbestimmung des Erblassers eingeordnet. Ein eigenständiger tragfähiger Wertansatz der zugeordneten Position bleibt in diesem Fall offen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.ValuedPosition.methodAccepted",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.complete",
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.EstateInventory.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareAssessment.Examples.an_estimate_is_required_where_needed_and_an_imposed_value_is_insufficient",
+            "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment.valuation_uses_the_actual_valuation_basis_and_is_open_when_only_the_decedents_stipulation_exists"
+          ],
+          "caseIds": [
+            "CSA-DECEDENTS-ESTIMATE-ONLY"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Das Paket ersetzt die pauschale Prämisse zum Personenbestand und zur Nachlassbewertung aus §§ 2303–2305 durch ausführbare Ranglisten- und Bestandsprüfungen. Die gesetzliche Hypothese wird mit dem nach § 2310 gewonnenen Bestand abgeglichen, ohne den tatsächlichen Erbfall zu überschreiben.",
+    "Vorfragen über Wirksamkeit des Erbverzichts, seine Ausdehnung auf weitere Personen und die in der Berechnung berufenen gesetzlichen Stämme bleiben eigens beurteilt. Ausgewertet wird die endliche vollständig bezeichnete Fallliste.",
+    "Grundlagen für Vermögensbewertung, fachliche Schätzung und Anerkennung einzelner Abzüge sind Eingaben. Der rechnerische Nettoansatz kann negativ sein. Die an eine Pflichtteilswertberechnung übergebene Bemessungsgrundlage ist für diesen Modellumfang bei Null begrenzt."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "1924",
+          "xmlDocumentId": "BJNR001950896BJNE187102377",
+          "sha256": "3fe9e840e00e450e4fdfbad07a254f9011c67c3b29321eeb1cf15340bbd218b4",
+          "pinpoint": "Gesetzliche Rangfolge der Abkömmlinge",
+          "usedBy": [
+            "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation"
+          ]
+        },
+        {
+          "paragraph": "1925",
+          "xmlDocumentId": "BJNR001950896BJNE187202377",
+          "sha256": "a757608f710f8ed839dd27ba4efaee4a353c465613fd681beffa18f140a903e9",
+          "pinpoint": "Gesetzliche Rangfolge der Eltern",
+          "usedBy": [
+            "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation"
+          ]
+        },
+        {
+          "paragraph": "1931",
+          "xmlDocumentId": "BJNR001950896BJNE187802377",
+          "sha256": "60817a301712cd45c8f3e291d200afe77c5018b4c24c614bf3b5aea868918ae3",
+          "pinpoint": "Gesetzliche Quote des Ehegatten",
+          "usedBy": [
+            "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation"
+          ]
+        },
+        {
+          "paragraph": "1942",
+          "xmlDocumentId": "BJNR001950896BJNE189402377",
+          "sha256": "7d05a4917ab0cbad0c8d24b9f4bff668866240bc87ec027adef4152e9abf3905",
+          "pinpoint": "Übergang und Ausschlagungsrecht",
+          "usedBy": [
+            "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation"
+          ]
+        },
+        {
+          "paragraph": "1953",
+          "xmlDocumentId": "BJNR001950896BJNE190502377",
+          "sha256": "8a55aa9a8f54625b370bb55714fcca6d1c79eb581586b708050ace339eaa7e60",
+          "pinpoint": "Rechtsfolge der Ausschlagung",
+          "usedBy": [
+            "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation"
+          ]
+        },
+        {
+          "paragraph": "2339",
+          "xmlDocumentId": "BJNR001950896BJNE228702377",
+          "sha256": "fe8f7a8c2dfec5adb835c1f0c0a05fa33cae6daa7bc76bc3af67f6e1481889f2",
+          "pinpoint": "Tatbestände der Erbunwürdigkeit",
+          "usedBy": [
+            "bgb.2310.1.excluded-disclaiming-and-unworthy-heirs-remain-in-the-compulsory-calculation"
+          ]
+        },
+        {
+          "paragraph": "2346",
+          "xmlDocumentId": "BJNR001950896BJNE229402377",
+          "sha256": "162b013be2d2bfa5e33aded546335033ee5a32826d9ac16c1cd92ebd1ff961ce",
+          "pinpoint": "Wirksamer Erbverzicht",
+          "usedBy": [
+            "bgb.2310.2.a-person-excluded-by-contractual-inheritance-waiver-is-not-counted"
+          ]
+        },
+        {
+          "paragraph": "2349",
+          "xmlDocumentId": "BJNR001950896BJNE229702377",
+          "sha256": "17544cd5a3804d6f0292673da4ae40af080d257bafd81bb872bff4d20b4e5ad9",
+          "pinpoint": "Mögliche Wirkung auf Abkömmlinge",
+          "usedBy": [
+            "bgb.2310.2.a-person-excluded-by-contractual-inheritance-waiver-is-not-counted"
+          ]
+        },
+        {
+          "paragraph": "1932",
+          "xmlDocumentId": "BJNR001950896BJNE187902377",
+          "sha256": "ba78bdd036b3d3abae2b78612895e53c664a5be6fe9cc08fd7df86333dcb3cf8",
+          "pinpoint": "Ausführbare Prüfung des gebührenden Voraus",
+          "usedBy": [
+            "bgb.2311.1.2.spousal-advance-omitted-for-descendants-and-parents"
+          ]
+        },
+        {
+          "paragraph": "2303",
+          "xmlDocumentId": "BJNR001950896BJNE224902377",
+          "sha256": "5a0d54689e62c974487e994776bde8d7e6d0c06b35c758cf5ebf70972fc41a5a",
+          "pinpoint": "Anwendung der Bewertungsgrundlage auf den konkreten Pflichtteil",
+          "usedBy": [
+            "bgb.2311.1.1.estate-inventory-and-value-at-death-determine-the-compulsory-portion",
+            "bgb.2311.1.2.spousal-advance-omitted-for-descendants-and-parents"
+          ]
+        },
+        {
+          "paragraph": "2305",
+          "xmlDocumentId": "BJNR001950896BJNE225103140",
+          "sha256": "c9cfbc582a49af2665211f4deb161413ee601210276e272f30adaf9aa37cd755",
+          "pinpoint": "Anwendung auf die Berechnung des Zusatzpflichtteils",
+          "usedBy": [
+            "bgb.2311.1.1.estate-inventory-and-value-at-death-determine-the-compulsory-portion",
+            "bgb.2311.1.2.spousal-advance-omitted-for-descendants-and-parents"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentCompulsoryShareAssessment"
+  ]
+}
