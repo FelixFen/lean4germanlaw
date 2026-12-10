@@ -6,7 +6,7 @@ GermanLegalLean prüft das vollständige Inventar der gespeicherten BGB-Fassung 
 
 ## HGB-Pilot
 
-Der Pilot prüft Handelsgewerbe und Kaufmannseigenschaft nach § 1 HGB im archivierten HGB-Stand. Die fachliche Einschätzung, ob der Betrieb eine kaufmännische Einrichtung erfordert, bleibt eine Fallprämisse. [Quellenmanifest](sources/hgb-manifest.json) · [Paketquellen](sources/hgb-packages/)
+Der Pilot prüft Handelsgewerbe und Kaufmannseigenschaft nach §§ 1–2 HGB im archivierten HGB-Stand. § 2 erfasst die freiwillige Eintragung und die Löschung auf Antrag. Die fachliche Einschätzung, ob der Betrieb eine kaufmännische Einrichtung erfordert, bleibt eine Fallprämisse. [Quellenmanifest](sources/hgb-manifest.json) · [Paketquellen](sources/hgb-packages/)
 
 ```bash
 lake exe hgb-demo --json
