@@ -2,12 +2,59 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-if [[ "${1:-}" == "--clean" ]]; then
-  lake clean
-elif [[ "$#" != 0 ]]; then
-  printf '%s\n' 'Verwendung: bash scripts/verify.sh [--clean]' >&2
-  exit 2
+clean=0
+check_reports=0
+statute=bgb
+while [[ "$#" -gt 0 ]]; do
+  case "$1" in
+    --clean) clean=1 ;;
+    --check-reports) check_reports=1 ;;
+    --statute)
+      shift
+      statute="${1:-}"
+      if [[ "$statute" != bgb && "$statute" != hgb ]]; then
+        printf '%s\n' 'Erwartetes Gesetz: bgb oder hgb.' >&2
+        exit 2
+      fi
+      ;;
+    *)
+      printf '%s\n' 'Verwendung: bash scripts/verify.sh [--clean] [--check-reports] [--statute bgb|hgb]' >&2
+      exit 2
+      ;;
+  esac
+  shift
+done
+
+sync_visualizations() {
+  if ((check_reports)); then
+    python3 scripts/check_generated_reports.py "$statute"
+    if ! command -v bun >/dev/null; then
+      printf '%s\n' 'Bun wird für die Prüfung des Visualisierungsindexes benötigt.' >&2
+      return 1
+    fi
+    (cd web && bun run reports:sync --check)
+  elif command -v bun >/dev/null; then
+    (cd web && bun run reports:sync)
+  else
+    printf '%s\n' 'Lean-Berichte erstellt. Visualisierungsindex mit cd web && bun run reports:sync aktualisieren.'
+  fi
+}
+
+if [[ "$statute" == hgb ]]; then
+  if [[ ! -f scripts/verify_hgb.py ]]; then
+    printf '%s\n' 'Der HGB-Prüfer ist in diesem Checkout nicht vorhanden.' >&2
+    exit 2
+  fi
+  if ((clean)); then
+    python3 scripts/verify_hgb.py --clean
+  else
+    python3 scripts/verify_hgb.py
+  fi
+  sync_visualizations
+  exit
 fi
+
+if ((clean)); then lake clean; fi
 
 audit_jobs="${GLL_AUDIT_JOBS:-2}"
 if [[ ! "$audit_jobs" =~ ^[1-9][0-9]?$ ]]; then
@@ -92,3 +139,5 @@ mv "$scratch_dir/axioms.txt" "$scratch_dir/demo.json" "$scratch_dir/demo.md" \
   "$scratch_dir/steuerrecht-inventar.json" "$scratch_dir/steuerrecht.md" \
   "$scratch_dir/fassungsvergleich.json" "$scratch_dir/bgb-pakete-axiome.txt" \
   "$scratch_dir/bgb-pakete.json" "$scratch_dir/bgb-pakete.md" "$scratch_dir/bgb-pakete-faelle.json.gz" reports/
+
+sync_visualizations

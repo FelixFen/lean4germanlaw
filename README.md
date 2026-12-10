@@ -73,7 +73,7 @@ bash scripts/verify.sh --clean
 
 Für einen einzelnen Fall steht `lake exe legal-demo --case FALL-ID --json` zur Verfügung. Ein weiterer synthetischer Fall lässt sich als `LegalCase` in [Cases.lean](GermanLegalLean/Examples/Cases.lean) hinzufügen und über `allCases` in der Demo aufrufen. `LegalCase.assess` ist der Lean-Einstiegspunkt für andere Programme.
 
-Beide Prüfbefehle (`bash scripts/check_bgb.sh` und `bash scripts/verify.sh --clean`) schreiben versionierte Ausgaben in `reports/`. `--clean` führt vor dem Build `lake clean` aus. Nach einem Prüflauf zeigt `git status --short -- reports/`, welche Berichtsdateien sich geändert haben.
+Beide Prüfbefehle (`bash scripts/check_bgb.sh` und `bash scripts/verify.sh --clean`) schreiben versionierte Ausgaben in `reports/`. `--clean` führt vor dem Build `lake clean` aus. Nach einem Prüflauf zeigt `git status --short -- reports/`, welche Berichtsdateien sich geändert haben. Mit installiertem Bun aktualisiert der Prüflauf auch den [Visualisierungsindex](web/README.md#berichte-und-visualisierungsindex-aktualisieren).
 
 ## Steuerrecht ausführen
 
