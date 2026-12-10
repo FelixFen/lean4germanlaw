@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 1,
+  "id": "adult-care-treasury-recovery",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AdultCareTreasuryRecoveryCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.AdultCareTreasuryRecovery",
+    "GermanLegalLean.Verification.IndependentCareTreasuryRecovery"
+  ],
+  "limits": [
+    "BGBl. I 2021 Nr. 21 S. 882, 907, Art. 1 Nr. 21, enthält §§ 1879 bis 1881 wortgleich mit dem geprüften Stand (Archiv bgbl-2021-i-21-s882, PDF-Seite 26). Art. 16 Absatz 1 auf PDF-Seite 56 sieht den 1. Januar 2023 als Inkrafttreten vor.",
+    "Der Ausschnitt betrifft Aufwandspositionen ehrenamtlicher Betreuung nach §§ 1875, 1877 und 1878. Das Paket übernimmt rechtlich bestimmte offene Forderungsbeträge als typisierte, zeitlich zugeordnete Sachverhaltsprämissen. § 292 FamFG und das entsprechend anwendbare Verfahren sowie die Fälle des VBVG oder der Vormundschaft sind eigenständige Anschlussprüfungen.",
+    "Für § 1880 zählen verwertbares, rechtlich einzusetzendes Vermögen und die rechtlich aufbringbaren Beträge zur Fälligkeit. Höhe und Herkunft eines Einkommens werden nicht separat geprüft. Vermögen, gesetzliche Schonpositionen, Härten und künftige Ratenfähigkeit sollen getrennt belegt werden.",
+    "Der Forderungsübergang wird für eine Zahlung und eine konkret zugeordnete Position verfolgt. Zusammenspiel mehrerer Kassen, Serienzahlungen, Rückzahlungen, gesetzliche Gesamtschuld und Prüfungen mehrerer Erben erfordern zusätzliche Modellierung. Die tatsächliche Befriedigung kann vor oder nach dem Todesfall erfolgen.",
+    "Die Haftungsgrenzen sind Obergrenzen der so identifizierten Forderung in ihrem jeweiligen Prüfungsumfang. Das Modell vergleicht Beträge anhand des maßgeblichen Nachlasswerts beim Erbfall. Erbenstellung, Nachlassbewertung, Prüfung der häuslichen Pflege und konkrete Härtewürdigung sind eingehende Sachverhaltsprämissen. Eigene Vermögenswerte der Erben fließen in die Obergrenzen nicht ein.",
+    "Der letzte Tag der regelmäßigen Dreijahresfrist wird aus dem Todestag berechnet. Für Korrekturen, Hemmung, Ablaufhemmung, Neubeginn und sonstige Wirkungen gemäß § 102 Absatz 4 und § 103 Absatz 3 Sätze 2 und 3 SGB XII setzt der Lauf eine fallbezogene rechtliche Fristprüfung voraus. Die Fälle prüfen weder eine eigenständige Kassenbefugnis zum Erlass eines Leistungsbescheids noch ein vollständiges Feiertagsrecht.",
+    "Die Fälle sind synthetisch und werden gegen die genannten gepinnten Textstände ausgewertet. Für einen realen historischen Fall müssen die zeitliche Anwendbarkeit und die einschlägigen Rechtsstände gesondert festgestellt werden."
+  ],
+  "sections": [
+    {
+      "paragraph": "1879",
+      "xmlDocumentId": "BJNR001950896BJNE283300360",
+      "sha256": "794df39f8963f21696ae1884f0109a8d36ef3ff270c94da79bbe82ec43861f9c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1879.1.volunteer-expense-claim-against-treasury",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Gilt der Betreute als mittellos im Sinne von § 1880, so kann der Betreuer den Vorschuss, den Aufwendungsersatz nach § 1877 oder die Aufwandspauschale nach § 1878 aus der Staatskasse verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ExpenseKind.label",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ExpenseClaim.existsAt",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.TreasuryOffice.matches",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.TreasuryDemand.owed",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.TreasuryDemand.amountCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.all_three_expense_positions_can_be_claimed_but_establishment_is_required",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.partial_and_installment_routes_each_allow_the_claim_and_full_funding_rules_it_out",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.uncertainty_about_later_funding_is_distinct_from_unreviewed_or_conflicting_asset_records",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_finance_modes_are_alternatives_to_proven_full_funding"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-ADVANCE",
+            "BETREUUNGSREGRESS-EXPENSE",
+            "BETREUUNGSREGRESS-ALLOWANCE",
+            "BETREUUNGSREGRESS-PARTIAL",
+            "BETREUUNGSREGRESS-INSTALLMENTS",
+            "BETREUUNGSREGRESS-SUFFICIENT",
+            "BETREUUNGSREGRESS-SOCIAL-ASSET-REVIEW-OPEN",
+            "BETREUUNGSREGRESS-NO-OUTSTANDING-CLAIM",
+            "BETREUUNGSREGRESS-PROFESSIONAL-APPOINTMENT"
+          ],
+          "premises": [
+            "Gesondert geprüft sind die Anspruchsart, das konkret zugeordnete Amt, der fällige offene Betrag gegen die betreute Person und die Zuständigkeit der Staatskasse. Der Anspruch gegen die Staatskasse bezieht sich im implementierten Verständnis auf die gesamte noch offene Position. Anspruch, Auszahlung und späterer Übergang haben getrennte Tatbestände."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1880",
+      "xmlDocumentId": "BJNR001950896BJNE283400360",
+      "sha256": "30482e235f9375129ed86b666756fc8df7e9eb08eacb163a3afceb3d6ac611d9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1880.1.1.deemed-indigence-for-this-claim",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreute gilt als mittellos, wenn er den Vorschuss, den Aufwendungsersatz oder die Aufwandspauschale aus seinem einzusetzenden Vermögen nicht, nur zum Teil oder nur in Raten aufbringen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.requirement",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.reviewed",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.shortfall"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.partial_and_installment_routes_each_allow_the_claim_and_full_funding_rules_it_out",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.uncertainty_about_later_funding_is_distinct_from_unreviewed_or_conflicting_asset_records",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_finance_modes_are_alternatives_to_proven_full_funding"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-ADVANCE",
+            "BETREUUNGSREGRESS-EXPENSE",
+            "BETREUUNGSREGRESS-PARTIAL",
+            "BETREUUNGSREGRESS-INSTALLMENTS",
+            "BETREUUNGSREGRESS-SUFFICIENT",
+            "BETREUUNGSREGRESS-LATER-FUNDING-OPEN",
+            "BETREUUNGSREGRESS-ASSET-AMOUNTS-CONTRADICT"
+          ],
+          "premises": [
+            "Der Befund zur einmaligen Aufbringbarkeit gilt für denselben Anspruch, denselben Stichtag und die Rechtslage zur Fälligkeit. Er setzt eine Prüfung nach § 90 SGB XII voraus. Der genaue später mögliche Vermögenseinsatz darf separat offenbleiben, sofern ein voller Einmalbetrag ausgeschlossen ist."
+          ]
+        },
+        {
+          "id": "bgb.1880.1.1.no-deployable-assets-for-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aus seinem einzusetzenden Vermögen nicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.FurtherFunding.total",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.shortfall",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.noneAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.partial_and_installment_routes_each_allow_the_claim_and_full_funding_rules_it_out",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.uncertainty_about_later_funding_is_distinct_from_unreviewed_or_conflicting_asset_records",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_finance_modes_are_alternatives_to_proven_full_funding"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-EXPENSE",
+            "BETREUUNGSREGRESS-PARTIAL",
+            "BETREUUNGSREGRESS-LATER-FUNDING-OPEN"
+          ],
+          "premises": [
+            "Die Variante fehlenden Vermögenseinsatzes beruht auf einem bezifferten Nullbetrag auch im Blick auf mögliche weitere rechtliche Aufbringbarkeit."
+          ]
+        },
+        {
+          "id": "bgb.1880.1.1.partial-payment-from-assets",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nur zum Teil",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.FurtherFunding.total",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.shortfall",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.partAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.partial_and_installment_routes_each_allow_the_claim_and_full_funding_rules_it_out",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.uncertainty_about_later_funding_is_distinct_from_unreviewed_or_conflicting_asset_records",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_finance_modes_are_alternatives_to_proven_full_funding"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-PARTIAL",
+            "BETREUUNGSREGRESS-SUFFICIENT",
+            "BETREUUNGSREGRESS-LATER-FUNDING-OPEN",
+            "BETREUUNGSREGRESS-ASSET-AMOUNTS-CONTRADICT"
+          ],
+          "premises": [
+            "Eine Teilzahlung setzt einen positiven und bezogen auf die Forderung unzureichenden insgesamt aufbringbaren Betrag voraus. Echte Unsicherheit über späteren Vermögenseinsatz bleibt im Bericht sichtbar."
+          ]
+        },
+        {
+          "id": "bgb.1880.1.1.payment-from-assets-only-by-installments",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder nur in Raten aufbringen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.FurtherFunding.total",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.shortfall",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.onlyByInstallments"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.partial_and_installment_routes_each_allow_the_claim_and_full_funding_rules_it_out",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.uncertainty_about_later_funding_is_distinct_from_unreviewed_or_conflicting_asset_records",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_finance_modes_are_alternatives_to_proven_full_funding"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-INSTALLMENTS",
+            "BETREUUNGSREGRESS-SUFFICIENT",
+            "BETREUUNGSREGRESS-LATER-FUNDING-OPEN"
+          ],
+          "premises": [
+            "Die rechtliche Aufbringbarkeit in Raten wird eigens festgestellt. Der über dem Einmalbetrag liegende zugängliche Anteil wird gegen die bezifferte Einmalzahlung geprüft."
+          ]
+        },
+        {
+          "id": "bgb.1880.2.1.asset-use-under-social-law",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betreute hat sein Vermögen nach Maßgabe des § 90 des Zwölften Buches Sozialgesetzbuch einzusetzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.requirement",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.reviewed",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ResidentAssets.shortfall"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.uncertainty_about_later_funding_is_distinct_from_unreviewed_or_conflicting_asset_records",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_finance_modes_are_alternatives_to_proven_full_funding"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-EXPENSE",
+            "BETREUUNGSREGRESS-SOCIAL-ASSET-REVIEW-OPEN",
+            "BETREUUNGSREGRESS-WRONG-ASSET-POSITION",
+            "BETREUUNGSREGRESS-ASSET-AMOUNTS-CONTRADICT"
+          ],
+          "premises": [
+            "Der §-90-Maßstab steht unabhängig von seiner konkreten Anwendung fest. Realisierbare Werte und § 90 Absatz 2 einschließlich sämtlicher Schonvermögenstatbestände sowie Absatz 3 sind als rechtlich überprüfte Eingangsdaten gebunden. Eine vollständige SGB-XII-Klassifikationsfunktion gehört nicht zu diesem BGB-Paket."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1881",
+      "xmlDocumentId": "BJNR001950896BJNE283500360",
+      "sha256": "e1fdf1ade67fdebbfac1689f89c1a0f77ff4e2373365151ad8b5517c0994e2b4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1881.1.subrogation-only-to-extent-satisfied",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit die Staatskasse den Betreuer befriedigt, gehen Ansprüche des Betreuers gegen den Betreuten auf die Staatskasse über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ExpenseClaim.existsAt",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.TreasuryOffice.matches",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Payout.transfer",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Payout.transferredCents",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Payout.remainingWithOriginalCreditor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.subrogation_is_partial_and_requires_demonstrated_matching_payment_and_prior_debt",
+            "GermanLegalLean.BGB.IndependentCare18791881.existing_debt_payment_and_disjoint_legal_remainder",
+            "GermanLegalLean.BGB.IndependentCare18791881.exact_satisfaction_partition_and_last_civil_day_control_extinction"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-PARTLY-SATISFIED",
+            "BETREUUNGSREGRESS-PAYMENT-OCCURRENCE-OPEN",
+            "BETREUUNGSREGRESS-WRONG-PAYEE",
+            "BETREUUNGSREGRESS-STALE-BALANCE",
+            "BETREUUNGSREGRESS-CREDIT-EXCEEDS-PAYMENT",
+            "BETREUUNGSREGRESS-CREDIT-EXCEEDS-CLAIM"
+          ],
+          "premises": [
+            "Befriedigung ist ein tatsächliches, rechtlich zugeordnetes Zahlungsereignis zwischen Staatskasse und dem Anspruchsinhaber. Der übergegangene Betrag ist der befriedigte Teil der beim Ereignis unmittelbar zuvor bestehenden Ausgangsforderung. Die Summe darf weder Zahlung noch offenen Anspruch übersteigen."
+          ]
+        },
+        {
+          "id": "bgb.1881.2.heir-liability-capped-at-estate-at-death",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach dem Tode des Betreuten haftet sein Erbe nur mit dem Wert des im Zeitpunkt des Erbfalls vorhandenen Nachlasses",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.recourseAgainstHeir",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.start",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateValuation.measured",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateValuation.capCents"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.heir_cap_does_not_require_resident_asset_review_or_an_order_between_payment_and_death",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.measured_ceiling_is_bounded_by_estate_and_transferred_debt",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.event_identity_and_calendar_dates_must_be_consistent",
+            "GermanLegalLean.BGB.IndependentCare18791881.legal_protection_and_estate_cap_are_assessed_for_the_transferred_claim",
+            "GermanLegalLean.BGB.IndependentCare18791881.the_same_event_identifier_cannot_stand_for_both_payment_and_death"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-FIRST-DAY-BEFORE-EXPIRY",
+            "BETREUUNGSREGRESS-PAYMENT-AFTER-DEATH",
+            "BETREUUNGSREGRESS-HEIRSHIP-OPEN",
+            "BETREUUNGSREGRESS-ESTATE-BELOW-BASE",
+            "BETREUUNGSREGRESS-DEATH-SHARES-PAYMENT-ID"
+          ],
+          "premises": [
+            "Todesfall und Erbe werden dem Rechtsverhältnis zugeordnet. Todesfall und Zahlung benötigen verschiedene Ereigniskennungen. Haftungsgrenze und konkrete Berechnung sind unabhängig. Die Bewertung betrifft den Wert beim Erbfall. Für den Übergang darf die tatsächliche Befriedigung erst nach dem Todesfall eingetreten sein, sofern die Ausgangsforderung beim Zahlungsvorgang fortbestand."
+          ]
+        },
+        {
+          "id": "bgb.1881.2.corresponding-basic-estate-protection",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 102 Absatz 3 und 4 des Zwölften Buches Sozialgesetzbuch gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.baseReady",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.ordinaryCap",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.standardAllowance",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.combinedCap"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.statutory_protections_combine_without_double_counting",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.disputed_hardship_and_open_care_do_not_eliminate_independent_protection",
+            "GermanLegalLean.BGB.IndependentCare18791881.legal_protection_and_estate_cap_are_assessed_for_the_transferred_claim"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-FIRST-DAY-BEFORE-EXPIRY",
+            "BETREUUNGSREGRESS-CAREGIVER-ALLOWANCE",
+            "BETREUUNGSREGRESS-CARE-UNTIL-DEATH-OPEN",
+            "BETREUUNGSREGRESS-ESTATE-BELOW-BASE"
+          ],
+          "premises": [
+            "§ 102 Absatz 3 Nummer 1 SGB XII schützt den Nachlass bis zum dreifachen rechtlich ermittelten Grundbetrag. Der Eingabewert ist § 85 Absatz 1 Nummer 1 SGB XII zugeordnet. Sein örtlich und zeitlich maßgeblicher Satz aus der Anlage zu § 28 ist eine eigene rechtliche Feststellung."
+          ]
+        },
+        {
+          "id": "bgb.1881.2.corresponding-carer-estate-protection",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 102 Absatz 3 und 4 des Zwölften Buches Sozialgesetzbuch gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Relationship.qualifies",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.carerCondition",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.carerReady",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.protectedCarerCents",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.carerCap",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.standardAllowance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.statutory_protections_combine_without_double_counting",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.disputed_hardship_and_open_care_do_not_eliminate_independent_protection",
+            "GermanLegalLean.BGB.IndependentCare18791881.legal_protection_and_estate_cap_are_assessed_for_the_transferred_claim"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-CAREGIVER-ALLOWANCE",
+            "BETREUUNGSREGRESS-NO-HOME-REQUIREMENT",
+            "BETREUUNGSREGRESS-CARE-UNTIL-DEATH-OPEN"
+          ],
+          "premises": [
+            "§ 102 Absatz 3 Nummer 2 SGB XII schützt bei qualifizierter häuslicher Pflege bis zu 15.340 Euro des Nachlasswerts. Geprüft werden die rechtlich festgestellte Familienbeziehung, nicht nur vorübergehende häusliche Gemeinschaft und Pflege bis zum Tod. Die beiden wertbezogenen Nachlassgrenzen schützen denselben Anfangsbereich des Nachlasswerts."
+          ]
+        },
+        {
+          "id": "bgb.1881.2.corresponding-estate-hardship-protection",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 102 Absatz 3 und 4 des Zwölften Buches Sozialgesetzbuch gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.hardshipReady",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.EstateProtection.combinedCap"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.statutory_protections_combine_without_double_counting",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.disputed_hardship_and_open_care_do_not_eliminate_independent_protection",
+            "GermanLegalLean.BGB.IndependentCare18791881.legal_protection_and_estate_cap_are_assessed_for_the_transferred_claim"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-ADDITIONAL-HARDSHIP",
+            "BETREUUNGSREGRESS-HARDSHIP-DOUBLE-COUNTING",
+            "BETREUUNGSREGRESS-ESTATE-BELOW-BASE"
+          ],
+          "premises": [
+            "§ 102 Absatz 3 Nummer 3 SGB XII setzt eine eigenständige Härtewürdigung voraus. Geprüft werden ein rechtlich bezifferter zusätzlicher Umfang, sein Bezug auf denselben Erben und die Abgrenzung von bereits geschütztem Nachlass."
+          ]
+        },
+        {
+          "id": "bgb.1881.2.corresponding-extinction-period",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 102 Absatz 3 und 4 des Zwölften Buches Sozialgesetzbuch gilt entsprechend",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.recourseKey",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.ordinaryEnd",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ExpiryReview.lastDay",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.ExpiryReview.elapsed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.the_period_is_measured_from_death_and_adjustments_are_separate",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.an_expiry_review_for_another_payment_or_amount_cannot_resolve_this_recourse",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.event_identity_and_calendar_dates_must_be_consistent",
+            "GermanLegalLean.BGB.IndependentCare18791881.exact_satisfaction_partition_and_last_civil_day_control_extinction",
+            "GermanLegalLean.BGB.IndependentCare18791881.different_civil_days_for_a_single_tick_remain_a_disputed_input"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-FIRST-DAY-BEFORE-EXPIRY",
+            "BETREUUNGSREGRESS-AFTER-ORDINARY-END",
+            "BETREUUNGSREGRESS-ADJUSTMENT-UNKNOWN",
+            "BETREUUNGSREGRESS-ADJUSTED-END",
+            "BETREUUNGSREGRESS-AFTER-ADJUSTED-END",
+            "BETREUUNGSREGRESS-ADJUSTMENT-BACKWARDS",
+            "BETREUUNGSREGRESS-DEADLINE-FOR-ANOTHER-PAYMENT",
+            "BETREUUNGSREGRESS-DEADLINE-FOR-ANOTHER-AMOUNT",
+            "BETREUUNGSREGRESS-CLOCK-AND-CALENDAR-CONTRADICT"
+          ],
+          "premises": [
+            "Für § 102 Absatz 4 SGB XII läuft die ordentliche Dreijahresfrist vom bestätigten Tod der betreuten Person. §§ 187 Absatz 1 und 188 Absatz 2 und 3 BGB werden kalendarisch verwendet. Bei gleichem belegtem Zeitwert müssen Tod und Prüfung denselben Kalendertag angeben. Die Rechtsanwendung zu § 103 Absatz 3 Sätze 2 und 3 einschließlich der einschlägigen Fristbeeinflussungen und Verfahrenswirkungen sowie ein im Einzelfall wirksamer Feiertagsausgleich sind ausdrückliche, auf den durch die bezeichnete Zahlung übergegangenen Teilbetrag gegen diesen Erben bezogene Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.1881.2.resident-asset-use-rule-excluded-for-heir",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 1880 Absatz 2 ist auf den Erben nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.recourseAgainstHeir",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.heirAssetsExcluded",
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Succession.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AdultCareTreasuryRecovery.Examples.heir_cap_does_not_require_resident_asset_review_or_an_order_between_payment_and_death",
+            "GermanLegalLean.BGB.IndependentCare18791881.legal_protection_and_estate_cap_are_assessed_for_the_transferred_claim"
+          ],
+          "caseIds": [
+            "BETREUUNGSREGRESS-FIRST-DAY-BEFORE-EXPIRY",
+            "BETREUUNGSREGRESS-PAYMENT-AFTER-DEATH",
+            "BETREUUNGSREGRESS-HEIRSHIP-OPEN"
+          ],
+          "premises": [
+            "Der Verweis zur Vermögensverwertung der betreuten Person wird nicht in diese Erbenhaftung importiert. Maßgeblich sind eigenständige Nachlassgrenze und Schutzvorschriften."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "sgb12-gii-xml-20260731-215517",
+      "statute": "SGB XII",
+      "path": "sources/originals/sgb12-gii-xml-20260731-215517/sgb12.zip",
+      "url": "https://www.gesetze-im-internet.de/sgb_12/xml.zip",
+      "retrievedAt": "2026-12-09T16:30:05.734+00:00",
+      "retrievalEvidence": "UTC-Abrufende aus lokaler Dateizeit des direkten GiI-ZIP-Downloads mit HTTP 200.",
+      "sha256": "2af1dd7703c7566537d4de0f6c3e5b55e8cadf0de8ecd40fb833afb1e56d893b",
+      "xmlSha256": "cd3c12a228370b1d5934ccbe6471c61932269ed0accd0e02a134d155169519ed",
+      "xmlMember": "BJNR302300003.xml",
+      "documentId": "BJNR302300003",
+      "providerBuildDate": "20260731215517",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 2d G v. 24.7.2026 I Nr. 228"
+      ],
+      "temporalApplicability": "Zeitlicher Anwendungsbereich der einzelnen SGB-XII-Vorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Die Ausgabe von Gesetze im Internet ist konsolidiert und nichtamtlich. Die verwendeten §§ 85, 90, 102 und 103 wurden im Originalarchiv gelesen. Die Verkündung und der zeitliche Anwendungsbereich der einzelnen SGB-XII-Fundstellen sind noch nicht gesondert ermittelt.",
+      "status": "external-premise",
+      "sections": [
+        {
+          "paragraph": "85",
+          "xmlDocumentId": "BJNR302300003BJNE008602301",
+          "sha256": "d7b33bb0d0ae6ec8d2eab46661bde701e73f4b2423b19b3e5f66f074e9153ce8",
+          "pinpoint": "Absatz 1 Nummer 1 zum Grundbetrag und Absatz 3 zur örtlichen Bezugsregel; Anlage zu § 28 als weitere Verweisung.",
+          "usedBy": [
+            "bgb.1881.2.corresponding-basic-estate-protection"
+          ]
+        },
+        {
+          "paragraph": "90",
+          "xmlDocumentId": "BJNR302300003BJNE009105126",
+          "sha256": "eb6a2f26b63d92007ac4c8280c81fd3e249fdeaba4a1f2ca06c11667519eb5bc",
+          "pinpoint": "Absätze 1 bis 3 zur Verwertbarkeit, den zehn Schonvermögenstatbeständen und zum Härteausschluss.",
+          "usedBy": [
+            "bgb.1879.1.volunteer-expense-claim-against-treasury",
+            "bgb.1880.1.1.deemed-indigence-for-this-claim",
+            "bgb.1880.1.1.no-deployable-assets-for-payment",
+            "bgb.1880.1.1.partial-payment-from-assets",
+            "bgb.1880.1.1.payment-from-assets-only-by-installments",
+            "bgb.1880.2.1.asset-use-under-social-law",
+            "bgb.1881.2.resident-asset-use-rule-excluded-for-heir"
+          ]
+        },
+        {
+          "paragraph": "102",
+          "xmlDocumentId": "BJNR302300003BJNE010302308",
+          "sha256": "6c88e808a07e60c1c2e2a045aee18928b8202cd03c061f126dc85cb03fb72857",
+          "pinpoint": "Absatz 3 Nummer 1 bis 3 zum Freibetrag, zur häuslichen Pflege und zur besonderen Härte. Absatz 4 zum Erlöschen und Weiterverweis.",
+          "usedBy": [
+            "bgb.1881.2.corresponding-basic-estate-protection",
+            "bgb.1881.2.corresponding-carer-estate-protection",
+            "bgb.1881.2.corresponding-estate-hardship-protection",
+            "bgb.1881.2.corresponding-extinction-period"
+          ]
+        },
+        {
+          "paragraph": "103",
+          "xmlDocumentId": "BJNR302300003BJNE010400000",
+          "sha256": "17ce012f48394aafd95dd9bb2eee3d1b7774b33b7873dd1a50be9469bf632c2e",
+          "pinpoint": "Absatz 3 Sätze 2 und 3 zur Wirkung der Verjährung, Hemmung, Ablaufhemmung, Neubeginn und Gleichstellung von Klage und Leistungsbescheid.",
+          "usedBy": [
+            "bgb.1881.2.corresponding-extinction-period"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-24445",
+      "path": "sources/originals/bt-drs-19-24445/1924445.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/244/1924445.pdf",
+      "sha256": "d7bf11aaa5a4f30b46ec856d7eb11103c7c22d0020a7da19116226d615b809f5",
+      "retrievedAt": "2026-12-09T12:59:46Z",
+      "issuedAt": "2020-11-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts",
+      "locations": [
+        {
+          "pages": "314",
+          "context": "Zu § 1879. Übergang auf die Fiktion der Mittellosigkeit.",
+          "usedBy": [
+            "bgb.1879.1.volunteer-expense-claim-against-treasury"
+          ]
+        },
+        {
+          "pages": "314",
+          "context": "Zu § 1880. Vermögenseinsatz nach § 90 SGB XII, Wegfall des Einkommensbezugs und gesonderte Verweisungen des VBVG.",
+          "usedBy": [
+            "bgb.1880.1.1.deemed-indigence-for-this-claim",
+            "bgb.1880.1.1.no-deployable-assets-for-payment",
+            "bgb.1880.1.1.partial-payment-from-assets",
+            "bgb.1880.1.1.payment-from-assets-only-by-installments",
+            "bgb.1880.2.1.asset-use-under-social-law"
+          ]
+        },
+        {
+          "pages": "314",
+          "context": "Zu § 1881. Fortführung des gesetzlichen Forderungsübergangs aus dem bisherigen § 1836e Absatz 1.",
+          "usedBy": [
+            "bgb.1881.1.subrogation-only-to-extent-satisfied",
+            "bgb.1881.2.heir-liability-capped-at-estate-at-death",
+            "bgb.1881.2.corresponding-basic-estate-protection",
+            "bgb.1881.2.corresponding-carer-estate-protection",
+            "bgb.1881.2.corresponding-estate-hardship-protection",
+            "bgb.1881.2.corresponding-extinction-period",
+            "bgb.1881.2.resident-asset-use-rule-excluded-for-heir"
+          ]
+        }
+      ]
+    }
+  ]
+}

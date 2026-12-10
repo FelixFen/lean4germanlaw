@@ -82,6 +82,10 @@ structure LeaseChange where
 
 def LeaseChange.triggers (c : LeaseChange) (l : LeaseContext) (t : Tick) : Guard :=
   if c.lease != l.key then gap indefiniteSource "Änderungsvereinbarung für dieses Mietverhältnis"
+  else if c.agreed.established == .yes && l.formation.established == .yes &&
+      c.agreed.atTime ≤ t && l.formation.atTime ≤ t &&
+      !c.agreed.name.isEmpty && c.agreed.name == l.formation.name then
+    fact indefiniteSource "Vertragsschluss und spätere Änderung sind unter derselben Ereigniskennung erfasst" .disputed
   else .all [observed c.agreed t indefiniteSource "Konkret vereinbarte Änderung dieses Vertrags",
     fact indefiniteSource "Die Parteien trafen rechtlich eine maßgebliche Änderung desselben Mietverhältnisses"
       c.legallyAChangeOfThisLease,
@@ -311,6 +315,7 @@ private def openGuard (g : Guard) : Bool := !g.established && !g.established fal
 private def afterReview : LeaseOriginReview := ⟨ref,(atDate "Spätere rechtliche Entstehung" 2026 1 3).event,.yes⟩
 private def foreignLease : LeaseRef := {ref with contract := "Fremder Vertrag"}
 private def foreignChanges : ChangeDossier := ⟨ref,lastTransition,[{change with lease := foreignLease}],.yes⟩
+private def collidingChanges : ChangeDossier := ⟨ref,lastTransition,[{change with agreed.name := home.formation.name}],.yes⟩
 private def openDelivery : MinimumEndReview := {early with handover :=
   {early.handover with event := ⟨"Zeitmarke ohne Handlung",midnight 2026 6 1,.unknown⟩}}
 private def foreignEnd : MinimumEndReview :=
@@ -335,6 +340,7 @@ theorem uncertainOriginAndForeignChangeDoNotSwitchTheRequiredForm :
     openGuard (({oldOffice lastTransition with origin := some unknownOrigin} : FormRegimeReview).requiredText) = true ∧
     openGuard (({oldOffice lastTransition with origin := some afterReview} : FormRegimeReview).requiredText) = true ∧
     openGuard (({changedOffice lastTransition with changes := some foreignChanges} : FormRegimeReview).requiredText) = true ∧
+    openGuard (({changedOffice lastTransition with changes := some collidingChanges} : FormRegimeReview).requiredText) = true ∧
     openGuard (({withForm homeRegime with file := .unresolved} : LeaseFormReview).deemedIndefinite) = true := by decide
 
 theorem terminationDelayStartsAtActualDeliveryAndBindsTheSpecifiedEnd :

@@ -560,6 +560,12 @@ Vierzehn axiomfreie unabhängige Gruppen zu §§ 662–667 BGB prüfen unentgelt
 
 Neun axiomfreie unabhängige Gruppen zu §§ 2212–2214 BGB prüfen, wer für das konkret verwaltete Recht klagen kann, wer als Beklagter in Betracht kommt und welche Teile des Nachlasses für die geprüfte Vollstreckung gesperrt sind. Ein Befund zu einem früheren Verwaltungsamt lässt die Befugnisse des aktuellen Testamentsvollstreckers offen. Die Stellung des Erben bleibt ein eigener Prüfweg. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorLitigation.lean)
 
+Zwölf unabhängige Gruppen zu § 650 BGB prüfen die besondere Rolle eines gelieferten Stoffs, die früheste qualifizierte Übergabe, den Verbraucherstatus und die Zuordnung digitaler Vertragsbestandteile. Im Gegenfall mit einer zuvor vom Unternehmer benannten Spedition liegt der belegte Gefahrübergang beim Verbrauchsgüterkauf erst in der späteren Übergabe. Eine widersprechende Einstufung als Geschäft zwischen Unternehmern hält den maßgeblichen Zeitpunkt offen. Die Bereitstellung wird für die tatsächlich zugängliche einzelne Einheit geprüft. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentManufacturedDeliveries.lean) · [BT-Drs. 19/27653, S. 87–88](../sources/originals/bt-drs-19-27653/1927653.pdf#page=87)
+
+Vierzehn axiomfreie unabhängige Gruppen zu §§ 668–674 BGB prüfen Geldverwendung, Vorschuss, vorherige Zahlungen, Kündigung und Fortsetzung. Eine nachgewiesene vollständige Zahlung für die konkrete Position sperrt im Vergleichsfall den Vorschuss für dieselbe Position. Eine Teilzahlung kann einen Vorschussbedarf für den durch die Akte belegten Rest lassen. Die Notbesorgung und die Fiktion des Fortbestands werden zeitlich für genau die bezeichnete Handlung ausgewertet. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMandateEnding.lean)
+
+Sechs unabhängige Gruppen zu §§ 1879–1881 BGB prüfen Bedürftigkeit, Umfang der Befriedigung, Übergang und Rückgriffsgrenzen. Zwei Zahlungen auf dieselbe Ausgangsposition brauchen für die jeweiligen Teilbeträge eigene Fristbefunde. Für dieselbe Zeitmarke der Prüfung und des Todes melden unvereinbare Kalendertage in der Fallakte einen Widerspruch. Die Zahlen zum Nachlass verknüpfen bereits berechnete Einzelgrenzen in einem Lean-Beweis. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCareTreasuryRecovery.lean)
+
 ## Wiederholung
 
 ```bash

@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 1,
+  "id": "manufactured-deliveries",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ManufacturedDeliveryCases",
+  "limits": [
+    "Die Auswertung ordnet dem bezeichneten Vertrag einen geschuldeten Herstellungserfolg oder eine geschuldete Lieferung zu. Gegenstand, Verkehrsauffassung zur Vertretbarkeit und etwaige andere Wirksamkeitsvoraussetzungen sind ausdrücklich bestimmte Fallprämissen.",
+    "§§ 446 und 447 verwenden die vollständige zugeordnete Kaufakte im beschriebenen Ausschnitt. Die Einordnung nach § 474 wird mit Rollen, etwaigen gerichtlichen Verkaufsumständen und Versteigerungsbefund geprüft. Daraus folgt, ob die Sonderregeln des § 475 für denselben Gegenstand greifen.",
+    "Das Ergebnis bezeichnet die Anwendbarkeit der einzelnen verwiesenen Vorschriften und einen maßgeblichen Zeitpunkt. Vergütung, Gefahr und Ansprüche nach diesen Vorschriften haben weitere Voraussetzungen. Der Stoffbefund des § 442 Abs. 1 Satz 1 wird dem konkret beschriebenen Mangel und abgegrenzten Bestandteil zugeordnet.",
+    "Die Absätze 2 bis 4 binden Verdrängungsregeln an die erfasste Vertragsart und an den bezeichneten digitalen Anteil oder den ausschließlich als Datenträger dienenden Gegenstand. Die gesonderte Bereitstellung nach § 327b Abs. 3 bis 5 ist für die zeitliche Maßgabe verwendbar. Die Anspruchsvoraussetzungen der ersetzenden Vorschriften werden jeweils separat geprüft.",
+    "§ 650 Abs. 4 Satz 1 bezeichnet die entsprechende Anwendung des Ausschlusses nach Absatz 2 auf den digitalen Anteil. Die Gesetzesbegründung erläutert diese sachliche Beschränkung. Ob die zeitliche Maßgabe aus Absatz 2 Satz 3 in der neu ausgewiesenen Mischkonstellation ebenfalls angewendet wird, bleibt ohne Auslegungsprämisse offen. Die beiden ausdrücklich gesetzten Lesarten werden am gleichen Teilfall erprobt."
+  ],
+  "sections": [
+    {
+      "paragraph": "650",
+      "xmlDocumentId": "BJNR001950896BJNE066706360",
+      "sha256": "dbde3df1ff751ad3b828a5760adf9e491ab1e8dd640e70eb32e9a49c81d5d0a3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.650.1.1.purchase-law-applies-to-delivery-of-produced-movables",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Auf einen Vertrag, der die Lieferung herzustellender oder zu erzeugender beweglicher Sachen zum Gegenstand hat, finden die Vorschriften über den Kauf Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.base",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.sales",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Thing.movable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.sales_and_supplementary_work_rules_have_different_object_requirements",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.production_delivery_and_market_fungibility_remain_separate"
+          ],
+          "caseIds": [
+            "manufactured-delivery-unique-produced-item",
+            "manufactured-delivery-fungible-series",
+            "manufactured-delivery-market-custom-open",
+            "manufactured-delivery-production-without-delivery"
+          ],
+          "premises": [
+            "Gegenstand des Vertrags ist die Lieferung genau der herzustellenden oder zu erzeugenden beweglichen Sache."
+          ]
+        },
+        {
+          "id": "bgb.650.1.2.known-defect-rule-also-applies-to-material-supplied-by-customer",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "§ 442 Abs. 1 Satz 1 findet bei diesen Verträgen auch Anwendung, wenn der Mangel auf den vom Besteller gelieferten Stoff zurückzuführen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.materialKnowledgeBar",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.matchesSale"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.known_defect_from_customer_material_uses_actual_knowledge_and_the_correct_defect",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.defect_knowledge_uses_actual_knowledge_and_consumer_purchase_exception",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.known_defect_bar_is_refuted_for_nonexistent_contract_portions",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.inconsistent_consumer_goods_records_leave_the_knowledge_bar_open"
+          ],
+          "caseIds": [
+            "manufactured-delivery-known-material-defect",
+            "manufactured-delivery-unknown-causation",
+            "manufactured-delivery-wrong-time-for-knowledge"
+          ],
+          "premises": [
+            "Der Stoff, der konkrete Mangel und die Kenntnis des Bestellers beim Vertragsschluss gehören zu demselben Fall. Die Ausnahme nach § 475 Abs. 3 Satz 2 wird bei der verknüpften Kaufprüfung berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Soweit es sich bei den herzustellenden oder zu erzeugenden beweglichen Sachen um nicht vertretbare Sachen handelt, sind auch die §§ 642, 643, 645, 648 und 649 mit der Maßgabe anzuwenden, dass an die Stelle der Abnahme der nach den §§ 446 und 447 maßgebliche Zeitpunkt tritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.nonFungibleSale",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Thing.nonFungible",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Supplement.section",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.riskTime",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.riskTrigger",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.beforeRiskTrigger"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.sales_and_supplementary_work_rules_have_different_object_requirements",
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.supplementary_timing_uses_the_earliest_qualified_purchase_event",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.production_delivery_and_market_fungibility_remain_separate",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.earliest_event_can_be_an_independent_acceptance_default",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.cargo_kind_destination_chronology_and_same_contract_are_required",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.consumer_dispatch_is_qualified_only_if_appointed_and_not_previously_named",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.inconsistent_risk_classification_does_not_advance_risk"
+          ],
+          "caseIds": [
+            "manufactured-delivery-unique-produced-item",
+            "manufactured-delivery-fungible-series",
+            "manufactured-delivery-market-custom-open",
+            "manufactured-delivery-physical-handover",
+            "manufactured-delivery-shipping-evidence-open"
+          ],
+          "premises": [
+            "Vertretbarkeit folgt aus der festgestellten üblichen Bestimmung im Verkehr. Die Kaufakte liefert die einschlägigen Übergabe-, Annahmeverzugs- und Versanddaten."
+          ]
+        },
+        {
+          "id": "bgb.650.2.1.digital-production-displaces-work-defect-and-acceptance-rules",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sind die §§ 633 bis 639 über die Rechte bei Mängeln sowie § 640 über die Abnahme nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.workExclusion",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.digitalRegime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.provision_is_unit_specific_and_direct_or_via_designated_facility",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.actual_digital_provision_of_exclusive_carrier_differs_from_mere_handover"
+          ],
+          "caseIds": [
+            "manufactured-delivery-content-download",
+            "manufactured-delivery-accessible-service",
+            "manufactured-delivery-carrier-produced",
+            "manufactured-delivery-outside-consumer-contract"
+          ],
+          "premises": [
+            "Verbrauchervertrag und eine der drei bezeichneten Herstellungs- oder Erfolgsverpflichtungen sind für den Fall festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.650.2.1.1.production-of-digital-content",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "digitale Inhalte herzustellen,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.routeShape",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.digitalRegime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.digital_provision_requires_the_designated_unit_recipient_and_kind",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.provision_is_unit_specific_and_direct_or_via_designated_facility",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.actual_digital_provision_of_exclusive_carrier_differs_from_mere_handover"
+          ],
+          "caseIds": [
+            "manufactured-delivery-content-download",
+            "manufactured-delivery-outside-consumer-contract"
+          ],
+          "premises": [
+            "Pflicht zur Herstellung des konkret bezeichneten digitalen Inhalts."
+          ]
+        },
+        {
+          "id": "bgb.650.2.1.2.result-through-a-digital-service",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "einen Erfolg durch eine digitale Dienstleistung herbeizuführen oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.routeShape",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.digitalRegime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.digital_provision_requires_the_designated_unit_recipient_and_kind",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.provision_is_unit_specific_and_direct_or_via_designated_facility",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.actual_digital_provision_of_exclusive_carrier_differs_from_mere_handover"
+          ],
+          "caseIds": [
+            "manufactured-delivery-accessible-service"
+          ],
+          "premises": [
+            "Die geschuldete Leistung ist ein bestimmter Erfolg durch die bezeichnete digitale Dienstleistung."
+          ]
+        },
+        {
+          "id": "bgb.650.2.1.3.production-of-an-exclusive-physical-carrier",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "einen körperlichen Datenträger herzustellen, der ausschließlich als Träger digitaler Inhalte dient,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.routeShape",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.DigitalLink.exclusiveFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.provision_is_unit_specific_and_direct_or_via_designated_facility",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.actual_digital_provision_of_exclusive_carrier_differs_from_mere_handover"
+          ],
+          "caseIds": [
+            "manufactured-delivery-carrier-produced"
+          ],
+          "premises": [
+            "Der herzustellende körperliche Datenträger dient ausschließlich dem konkret bezeichneten digitalen Inhalt."
+          ]
+        },
+        {
+          "id": "bgb.650.2.2.digital-product-rules-replace-the-displaced-work-rules",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "An die Stelle der nach Satz 1 nicht anzuwendenden Vorschriften treten die Vorschriften des Abschnitts 3 Titel 2a.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.workExclusion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes"
+          ],
+          "caseIds": [
+            "manufactured-delivery-content-download",
+            "manufactured-delivery-accessible-service",
+            "manufactured-delivery-carrier-produced",
+            "manufactured-delivery-outside-consumer-contract"
+          ],
+          "premises": [
+            "Der verdrängte Bereich für das bezeichnete Werk und der Anschluss an das Recht der digitalen Produkte sind bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.650.2.3.provision-replaces-acceptance-in-designated-provisions",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die §§ 641, 644 und 645 sind mit der Maßgabe anzuwenden, dass an die Stelle der Abnahme die Bereitstellung des digitalen Produkts (§ 327b Absatz 3 bis 5) tritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.ProvisionFile.bound",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.provisionSubstitutes",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.provisionTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.digital_provision_requires_the_designated_unit_recipient_and_kind",
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.mixed_work_exclusion_holds_with_open_provision_interpretation",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.provision_is_unit_specific_and_direct_or_via_designated_facility",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.actual_digital_provision_of_exclusive_carrier_differs_from_mere_handover"
+          ],
+          "caseIds": [
+            "manufactured-delivery-content-download",
+            "manufactured-delivery-accessible-service",
+            "manufactured-delivery-carrier-produced",
+            "manufactured-delivery-different-instance",
+            "manufactured-delivery-wrong-recipient",
+            "manufactured-delivery-digital-component-of-work",
+            "manufactured-delivery-mixed-corresponding-profile",
+            "manufactured-delivery-mixed-direct-profile"
+          ],
+          "premises": [
+            "Die Prüfung bindet den Bereitstellungsvorgang an Vertrag, Empfänger, Produkt, Leistungsumfang und gegebenenfalls einzelne Einheit der Reihe."
+          ]
+        },
+        {
+          "id": "bgb.650.3.1.exclusive-carrier-delivery-displaces-listed-sales-defect-rules",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Abweichend von Absatz 1 Satz 1 und 2 sind auf einen Verbrauchervertrag, bei dem der Unternehmer sich verpflichtet, einen herzustellenden körperlichen Datenträger zu liefern, der ausschließlich als Träger digitaler Inhalte dient, § 433 Absatz 1 Satz 2, die §§ 434 bis 442, 475 Absatz 3 Satz 1 und Absatz 5 bis 7 sowie die §§ 476 und 477 über die Rechte bei Mängeln nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.salesExclusion",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.digitalRegime",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.DigitalLink.exclusiveFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes"
+          ],
+          "caseIds": [
+            "manufactured-delivery-carrier-delivered",
+            "manufactured-delivery-carrier-body",
+            "manufactured-delivery-carrier-not-exclusive"
+          ],
+          "premises": [
+            "Gegenstand ist die Lieferung des herzustellenden ausschließlich als Träger dienenden Gegenstands. Die bezeichneten Verdrängungen erfassen auch den Körper dieses Datenträgers."
+          ]
+        },
+        {
+          "id": "bgb.650.3.2.digital-product-rules-replace-the-displaced-sales-rules",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "An die Stelle der nach Satz 1 nicht anzuwendenden Vorschriften treten die Vorschriften des Abschnitts 3 Titel 2a.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.salesExclusion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.carrier_production_and_carrier_delivery_preserve_the_correct_regimes"
+          ],
+          "caseIds": [
+            "manufactured-delivery-carrier-delivered",
+            "manufactured-delivery-carrier-body",
+            "manufactured-delivery-carrier-not-exclusive"
+          ],
+          "premises": [
+            "Der Anschluss an die Vorschriften über digitale Produkte betrifft genau die verdrängten Teile des Kaufrechts."
+          ]
+        },
+        {
+          "id": "bgb.650.4.1.digital-work-component-is-subject-to-corresponding-exclusion",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für einen Verbrauchervertrag, bei dem der Unternehmer sich verpflichtet, eine Sache herzustellen, die ein digitales Produkt enthält oder mit digitalen Produkten verbunden ist, gilt der Anwendungsausschluss nach Absatz 2 entsprechend für diejenigen Bestandteile des Vertrags, welche die digitalen Produkte betreffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.workExclusion",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.DigitalLink.connectedFor",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.MixedProvisionReading.allows"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.mixed_work_exclusion_holds_with_open_provision_interpretation",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.correlated_scope_keeps_both_connected_routes_out_of_the_physical_component"
+          ],
+          "caseIds": [
+            "manufactured-delivery-digital-component-of-work",
+            "manufactured-delivery-physical-component-of-work",
+            "manufactured-delivery-mixed-corresponding-profile",
+            "manufactured-delivery-mixed-direct-profile"
+          ],
+          "premises": [
+            "Entsprechender Anwendungsausschluss je zugeordnetem digitalen Bestandteil. Reichweite der Bereitstellungsmaßgabe nach Absatz 2 Satz 3 ist im gemischten Vertrag gesondert beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.650.4.2.digital-sales-component-is-subject-to-corresponding-exclusion",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für einen Verbrauchervertrag, bei dem der Unternehmer sich verpflichtet, eine herzustellende Sache zu liefern, die ein digitales Produkt enthält oder mit digitalen Produkten verbunden ist, gilt der Anwendungsausschluss nach Absatz 3 entsprechend für diejenigen Bestandteile des Vertrags, welche die digitalen Produkte betreffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ManufacturedDeliveries.Agreement.salesExclusion",
+            "GermanLegalLean.BGB.ManufacturedDeliveries.DigitalLink.connectedFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ManufacturedDeliveryCases.work_and_sales_referrals_distinguish_exclusive_carriers_from_the_digital_portion",
+            "GermanLegalLean.Independent.ManufacturedDeliveries.correlated_scope_keeps_both_connected_routes_out_of_the_physical_component"
+          ],
+          "caseIds": [
+            "manufactured-delivery-digital-component-of-delivery",
+            "manufactured-delivery-physical-component-of-delivery"
+          ],
+          "premises": [
+            "Herstellung und Lieferung sind gerade für die Sache geschuldet, der das konkret bezeichnete Digitalprodukt zugeordnet ist."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "91",
+          "xmlDocumentId": "BJNR001950896BJNE008202377",
+          "sha256": "7cf38415ccbe445c31c23b5e9d965deb5226dd9529be585c4317fe89952df97f",
+          "pinpoint": "Verkehrsübliche Bestimmung nach Zahl, Maß oder Gewicht.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "327",
+          "xmlDocumentId": "BJNR001950896BJNE032003360",
+          "sha256": "d8d6cce2a5923ef15dda3d5ba06bd275da29d1916c130bda72ef1309313d3f04",
+          "pinpoint": "Abs. 4 und 5. Spezifikationen des Verbrauchers und Sonderfall reiner körperlicher Datenträger.",
+          "usedBy": [
+            "bgb.650.2.1.1.production-of-digital-content",
+            "bgb.650.2.1.2.result-through-a-digital-service",
+            "bgb.650.2.1.3.production-of-an-exclusive-physical-carrier",
+            "bgb.650.3.1.exclusive-carrier-delivery-displaces-listed-sales-defect-rules"
+          ]
+        },
+        {
+          "paragraph": "327a",
+          "xmlDocumentId": "BJNR001950896BJNE283600360",
+          "sha256": "1d2e33b6839bcd6fd447665dc6a5c72562c8ff7a4c63e8d9d4d20daa84a66b53",
+          "pinpoint": "Abs. 2. Mit einer Sache verbundene und darin enthaltene digitale Produkte.",
+          "usedBy": [
+            "bgb.650.4.1.digital-work-component-is-subject-to-corresponding-exclusion",
+            "bgb.650.4.2.digital-sales-component-is-subject-to-corresponding-exclusion"
+          ]
+        },
+        {
+          "paragraph": "327b",
+          "xmlDocumentId": "BJNR001950896BJNE283700360",
+          "sha256": "f77ce1200d7bcdad9fbb4bf5f7c01d8b372981feb11d27f6fddd97e5750b0c21",
+          "pinpoint": "Abs. 3–5. Bereitstellung an den Verbraucher und Prüfung der jeweiligen Leistungseinheit.",
+          "usedBy": [
+            "bgb.650.2.3.provision-replaces-acceptance-in-designated-provisions"
+          ]
+        },
+        {
+          "paragraph": "442",
+          "xmlDocumentId": "BJNR001950896BJNE043502377",
+          "sha256": "9164e34afabe6e4c3a1b5a5065d0e40783ae39d76458e52037fd7fb7fe690b4b",
+          "pinpoint": "Abs. 1 Satz 1. Kenntnis des konkreten Mangels bei Vertragsschluss.",
+          "usedBy": [
+            "bgb.650.1.2.known-defect-rule-also-applies-to-material-supplied-by-customer"
+          ]
+        },
+        {
+          "paragraph": "446",
+          "xmlDocumentId": "BJNR001950896BJNE043902377",
+          "sha256": "9d0351781fb4873b06151d13c52940f84dfee32c8ac2430cad5521a6b0532d85",
+          "pinpoint": "Sätze 1 und 3. Übergabe und Annahmeverzug.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "447",
+          "xmlDocumentId": "BJNR001950896BJNE044002377",
+          "sha256": "15350c07e4e9e7ff11e100e8c900f6d7e75780f9615ccd987ea2aab6073ae2f2",
+          "pinpoint": "Abs. 1. Versand auf Verlangen und Auslieferung an die Beförderungsperson.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "474",
+          "xmlDocumentId": "BJNR001950896BJNE046706360",
+          "sha256": "4783787665eafb53e1e5bbe90ee861b91b499fc21dd51f1aa9eaa09ca75447c9",
+          "pinpoint": "Begriff des Verbrauchsgüterkaufs und Anwendungsbereich ergänzender Vorschriften.",
+          "usedBy": [
+            "bgb.650.1.2.known-defect-rule-also-applies-to-material-supplied-by-customer",
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "475",
+          "xmlDocumentId": "BJNR001950896BJNE276102360",
+          "sha256": "e3ddccb54b1190c811f415fac478333f13730a5b9b1c342fc17ab32e3e5907f2",
+          "pinpoint": "Abs. 2 und 3. Begrenzter Gefahrübergang bei Versendung und Ausschluss des § 442.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods",
+            "bgb.650.1.2.known-defect-rule-also-applies-to-material-supplied-by-customer",
+            "bgb.650.3.1.exclusive-carrier-delivery-displaces-listed-sales-defect-rules"
+          ]
+        },
+        {
+          "paragraph": "642",
+          "xmlDocumentId": "BJNR001950896BJNE065802377",
+          "sha256": "d59748cfeec98b454cee01f329857f42cffbd02ea1075981d136f99cf55d18d7",
+          "pinpoint": "Nach § 650 Abs. 1 Satz 3 ergänzend anwendbare Vorschrift.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "643",
+          "xmlDocumentId": "BJNR001950896BJNE065902377",
+          "sha256": "2a3dbaa9b7cb7fb2c217652d9a4b17055b3119ad2004a05424a81a35f104298c",
+          "pinpoint": "Nach § 650 Abs. 1 Satz 3 ergänzend anwendbare Vorschrift.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "645",
+          "xmlDocumentId": "BJNR001950896BJNE066102377",
+          "sha256": "3fe31482c4273cb25023a5a3c92a20bf15e12a5120afbc5f825ffb5a2b8e7152",
+          "pinpoint": "Nach § 650 Abs. 1 Satz 3 ergänzend anwendbare Vorschrift.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "648",
+          "xmlDocumentId": "BJNR001950896BJNE066504123",
+          "sha256": "a02b9f793380db5e84a034422c693189f52f1b6a9634859569171eec3206f0c1",
+          "pinpoint": "Nach § 650 Abs. 1 Satz 3 ergänzend anwendbare Vorschrift.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        },
+        {
+          "paragraph": "649",
+          "xmlDocumentId": "BJNR001950896BJNE066603123",
+          "sha256": "b58e58d31bde14fac1fbb7a9d41db1d85c14a26b2812632e1c7603a3baff3406",
+          "pinpoint": "Nach § 650 Abs. 1 Satz 3 ergänzend anwendbare Vorschrift.",
+          "usedBy": [
+            "bgb.650.1.3.work-contract-provisions-supplement-non-fungible-goods"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27653",
+      "path": "sources/originals/bt-drs-19-27653/1927653.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927653.pdf",
+      "sha256": "8737d0a282647ab52a07cb4ebe563d2531d784f2261cb16728dd819898c33238",
+      "retrievedAt": "2026-12-09T12:24:28Z",
+      "issuedAt": "2021-03-17",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 19/27653, Entwurf zur Umsetzung der Richtlinie über digitale Inhalte und Dienstleistungen",
+      "locations": [
+        {
+          "pages": "S. 87",
+          "context": "Drei Herstellungsarten und Bereitstellung als Zeitpunkt im unmittelbaren Anwendungsbereich des Absatzes 2.",
+          "usedBy": [
+            "bgb.650.2.1.digital-production-displaces-work-defect-and-acceptance-rules",
+            "bgb.650.2.1.1.production-of-digital-content",
+            "bgb.650.2.1.2.result-through-a-digital-service",
+            "bgb.650.2.1.3.production-of-an-exclusive-physical-carrier",
+            "bgb.650.2.2.digital-product-rules-replace-the-displaced-work-rules",
+            "bgb.650.2.3.provision-replaces-acceptance-in-designated-provisions"
+          ]
+        },
+        {
+          "pages": "S. 87–88",
+          "context": "Erfasster Herstellungs- oder Liefervertrag und Beschränkung des entsprechenden Ausschlusses auf den digitalen Anteil.",
+          "usedBy": [
+            "bgb.650.3.1.exclusive-carrier-delivery-displaces-listed-sales-defect-rules",
+            "bgb.650.3.2.digital-product-rules-replace-the-displaced-sales-rules",
+            "bgb.650.4.1.digital-work-component-is-subject-to-corresponding-exclusion",
+            "bgb.650.4.2.digital-sales-component-is-subject-to-corresponding-exclusion"
+          ]
+        }
+      ],
+      "versionDifference": "Historischer Entwurf. Die Regeln und gesetzlichen Fundstellen sind am neueren BGB-Pin validiert. Der Entwurf erläutert die damalige IWG-Verweisung, keine gegenwärtige rechtliche Ersetzung durch das DNG."
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentManufacturedDeliveries"
+  ]
+}
