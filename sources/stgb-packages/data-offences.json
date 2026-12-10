@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "id": "data-offences",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.DataOffences",
+  "limits": [
+    "Zugangssicherung, Überwindung, Befugnis, Datenbegriff, die vier Begehungsweisen des § 263a Abs. 1, Beeinflussung des Ergebnisses, Schaden, Bereicherungsabsicht und Rechtswidrigkeit nach § 303a sind Eingaben; ob eine Sicherung 'besonders' ist und ob eine Verwendung 'unbefugt' ist (subjektive oder betrugsnahe Auslegung), wird nicht geprüft.",
+    "§ 263a Abs. 2 verweist auf § 263 Abs. 2 bis 6: modelliert sind Versuch, besonders schwerer Fall (Regelbeispiele, Geringwertigkeit nach § 243 Abs. 2, Widerlegung der Regelwirkung) und gewerbsmäßiger Bandencomputerbetrug mit den Strafrahmen aus dem Paket Fraud; Antragserfordernis bei Geringwertigkeit (§ 263 Abs. 4 mit § 248a) und Führungsaufsicht (§ 263 Abs. 6) sind nicht geführt.",
+    "Die tätige Reue nach § 263a Abs. 4 mit § 149 Abs. 2 und 3 ist als eine Eingabe geführt (Aufgabe der Vorbereitung und Beseitigung der Gefahr); ihre Einzelvoraussetzungen sind nicht aufgeschlüsselt. Bei § 303a Abs. 3 ist nur die Verweisung auf die Vorbereitung nach § 202c als Eingabe geführt; der Tatbestand des § 202c selbst gehört nicht zum Paket. Das Strafantragserfordernis nach §§ 205, 303c ist nicht modelliert."
+  ],
+  "sections": [
+    {
+      "paragraph": "202a",
+      "xmlDocumentId": "BJNR001270871BJNE056103377",
+      "sha256": "c636e351d135c1a0d830ad00ce725ebbfbe1af47cb6869b4b40143c3b238fe5a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.202a.1.1.access-to-secured-data",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer unbefugt sich oder einem anderen Zugang zu Daten, die nicht für ihn bestimmt und die gegen unberechtigten Zugang besonders gesichert sind, unter Überwindung der Zugangssicherung verschafft, wird mit Freiheitsstrafe bis zu drei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.spyingRange",
+            "GermanLegalLean.StGB.DataOffences.Incident.spying",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.spying_needs_secured_unauthorised_electronic_data"
+          ],
+          "caseIds": [
+            "stgb-202a-hack",
+            "stgb-202a-unsecured",
+            "stgb-202a-authorised",
+            "stgb-202a-paper"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.202a.2.1.notion-of-data",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Daten im Sinne des Absatzes 1 sind nur solche, die elektronisch, magnetisch oder sonst nicht unmittelbar wahrnehmbar gespeichert sind oder übermittelt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.dataNotion",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.spying_needs_secured_unauthorised_electronic_data",
+            "GermanLegalLean.StGB.DataOffences.Examples.alteration_needs_unlawfulness_and_completion"
+          ],
+          "caseIds": [
+            "stgb-202a-hack",
+            "stgb-202a-paper"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "263a",
+      "xmlDocumentId": "BJNR001270871BJNE056206360",
+      "sha256": "f157dfa5dad25d55002eab540f8accb6115d9a6fec35a596710a35edefa780da",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.263a.1.1.computer-fraud",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in der Absicht, sich oder einem Dritten einen rechtswidrigen Vermögensvorteil zu verschaffen, das Vermögen eines anderen dadurch beschädigt, daß er das Ergebnis eines Datenverarbeitungsvorgangs durch unrichtige Gestaltung des Programms, durch Verwendung unrichtiger oder unvollständiger Daten, durch unbefugte Verwendung von Daten oder sonst durch unbefugte Einwirkung auf den Ablauf beeinflußt, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.computerFraudRange",
+            "GermanLegalLean.StGB.DataOffences.Incident.manipulation",
+            "GermanLegalLean.StGB.DataOffences.Incident.fraud",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.authorised_use_of_data_is_no_computer_fraud"
+          ],
+          "caseIds": [
+            "stgb-263a-stolen-card",
+            "stgb-263a-holder",
+            "stgb-263a-program",
+            "stgb-263a-attempt"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263a.2.1.fraud-rules-apply",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 263 Abs. 2 bis 6 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.attempt",
+            "GermanLegalLean.StGB.DataOffences.Incident.seriousCase",
+            "GermanLegalLean.StGB.DataOffences.Incident.gangFraud",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.manipulation_without_result_is_attempt_and_serious_case_needs_example"
+          ],
+          "caseIds": [
+            "stgb-263a-attempt",
+            "stgb-263a-program",
+            "stgb-263a-gang"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263a.3.1.preparation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Straftat nach Absatz 1 vorbereitet, indem er",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.preparationRange",
+            "GermanLegalLean.StGB.DataOffences.Incident.prepares",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.preparation_is_punishable_unless_the_actor_repents"
+          ],
+          "caseIds": [
+            "stgb-263a-3-skimmer",
+            "stgb-263a-3-codes",
+            "stgb-263a-4-repentance"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263a.3.1.1.programs",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Computerprogramme, deren Zweck die Begehung einer solchen Tat ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.preparesWithProgram",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.preparation_is_punishable_unless_the_actor_repents"
+          ],
+          "caseIds": [
+            "stgb-263a-3-skimmer",
+            "stgb-263a-4-repentance"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263a.3.1.2.access-codes",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Passwörter oder sonstige Sicherungscodes, die zur Begehung einer solchen Tat geeignet sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.preparesWithCodes",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.preparation_is_punishable_unless_the_actor_repents"
+          ],
+          "caseIds": [
+            "stgb-263a-3-codes"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.263a.4.1.active-repentance",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 3 gilt § 149 Abs. 2 und 3 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.activeRepentance",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.preparation_is_punishable_unless_the_actor_repents"
+          ],
+          "caseIds": [
+            "stgb-263a-4-repentance",
+            "stgb-263a-3-skimmer"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "303a",
+      "xmlDocumentId": "BJNR001270871BJNE056603377",
+      "sha256": "0199d56cfd803f5459b7d000332b2b10251f7b0c14fc28ce3bd80f6a4a2b6960",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.303a.1.1.data-alteration",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer rechtswidrig Daten (§ 202a Abs. 2) löscht, unterdrückt, unbrauchbar macht oder verändert, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.alterationRange",
+            "GermanLegalLean.StGB.DataOffences.Incident.acts",
+            "GermanLegalLean.StGB.DataOffences.Incident.alteration",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.alteration_needs_unlawfulness_and_completion"
+          ],
+          "caseIds": [
+            "stgb-303a-delete",
+            "stgb-303a-own-data",
+            "stgb-303a-attempt"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303a.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.alterationAttempt",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.alteration_needs_unlawfulness_and_completion"
+          ],
+          "caseIds": [
+            "stgb-303a-attempt",
+            "stgb-303a-delete"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303a.3.1.preparation-as-202c",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Vorbereitung einer Straftat nach Absatz 1 gilt § 202c entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.DataOffences.Incident.alterationPrep",
+            "GermanLegalLean.StGB.DataOffences.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.DataOffences.Examples.alteration_needs_unlawfulness_and_completion"
+          ],
+          "caseIds": [
+            "stgb-303a-3-preparation"
+          ],
+          "premises": [
+            "Zugangssicherung, Datenbegriff, Befugnis, Bereicherungsabsicht, Beeinflussung des Ergebnisses, Schaden und tätige Reue sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

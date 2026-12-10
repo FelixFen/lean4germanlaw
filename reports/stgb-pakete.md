@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-111 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 309 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 78 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 78 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+114 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 320 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 79 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 79 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 206 Beweisterme und 370 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 351 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 211 Beweisterme und 390 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 367 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 228 der 309 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 237 der 320 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 45 | 361 |
+| 2 · Besonderer Teil | 406 | 48 | 358 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -173,6 +173,41 @@ Für 228 der 309 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-77d-after-judgment` | Die Rücknahme wird erst nach rechtskräftigem Abschluss erklärt. | Die nur auf Antrag verfolgbare Tat kann verfolgt werden | 0 | 0 |
 | `stgb-77-not-injured` | Ein Unbeteiligter stellt den Antrag. | — | 1 | 0 |
 | `stgb-77b-holiday-open` | Die Feiertagslage am Fristende ist nicht festgestellt. | — | 0 | 1 |
+
+## Ausspähen von Daten, Computerbetrug und Datenveränderung nach §§ 202a, 263a, 303a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/data-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/DataOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 202a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 263a | 6 | 5 | 0 | 0 | Teilinventar |
+| § 303a | 3 | 2 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Zugangssicherung, Überwindung, Befugnis, Datenbegriff, die vier Begehungsweisen des § 263a Abs. 1, Beeinflussung des Ergebnisses, Schaden, Bereicherungsabsicht und Rechtswidrigkeit nach § 303a sind Eingaben; ob eine Sicherung 'besonders' ist und ob eine Verwendung 'unbefugt' ist (subjektive oder betrugsnahe Auslegung), wird nicht geprüft.
+- § 263a Abs. 2 verweist auf § 263 Abs. 2 bis 6: modelliert sind Versuch, besonders schwerer Fall (Regelbeispiele, Geringwertigkeit nach § 243 Abs. 2, Widerlegung der Regelwirkung) und gewerbsmäßiger Bandencomputerbetrug mit den Strafrahmen aus dem Paket Fraud; Antragserfordernis bei Geringwertigkeit (§ 263 Abs. 4 mit § 248a) und Führungsaufsicht (§ 263 Abs. 6) sind nicht geführt.
+- Die tätige Reue nach § 263a Abs. 4 mit § 149 Abs. 2 und 3 ist als eine Eingabe geführt (Aufgabe der Vorbereitung und Beseitigung der Gefahr); ihre Einzelvoraussetzungen sind nicht aufgeschlüsselt. Bei § 303a Abs. 3 ist nur die Verweisung auf die Vorbereitung nach § 202c als Eingabe geführt; der Tatbestand des § 202c selbst gehört nicht zum Paket. Das Strafantragserfordernis nach §§ 205, 303c ist nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-202a-hack` | Ida Koch knackt das Passwort eines Firmenservers und liest fremde Kundendaten. | Daten im Sinne des § 202a Abs. 2 · Ausspähen von Daten: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
+| `stgb-202a-unsecured` | Die Daten liegen frei zugänglich auf einem offenen Server. | Daten im Sinne des § 202a Abs. 2 | 11 | 0 |
+| `stgb-202a-authorised` | Ida Koch greift mit Erlaubnis des Inhabers auf den Server zu. | Daten im Sinne des § 202a Abs. 2 | 11 | 0 |
+| `stgb-202a-paper` | Ida Koch liest Akten aus Papier, die nicht elektronisch gespeichert sind. | — | 12 | 0 |
+| `stgb-263a-stolen-card` | Bert Sahl hebt mit einer gestohlenen Karte und fremder PIN Geld am Automaten ab. | Daten im Sinne des § 202a Abs. 2 · Computerbetrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
+| `stgb-263a-holder` | Der Karteninhaber hebt im Rahmen der Vereinbarung mit seiner Bank Geld ab. | Daten im Sinne des § 202a Abs. 2 | 11 | 0 |
+| `stgb-263a-program` | Kim Roth lässt ein Buchungsprogramm gewerbsmäßig falsch rechnen und leitet Gutschriften um. | Daten im Sinne des § 202a Abs. 2 · Computerbetrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Computerbetrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 9 | 0 |
+| `stgb-263a-attempt` | Die Manipulation des Zahlungsprogramms wird entdeckt, bevor etwas gebucht wird. | Daten im Sinne des § 202a Abs. 2 · Der Versuch des Computerbetrugs ist strafbar · Der Versuch der Datenveränderung ist strafbar | 9 | 0 |
+| `stgb-263a-gang` | Eine Bande setzt gewerbsmäßig gestohlene Kartendaten für Abbuchungen ein. | Daten im Sinne des § 202a Abs. 2 · Computerbetrug: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Computerbetrugs: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Gewerbsmäßiger Bandencomputerbetrug: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 8 | 0 |
+| `stgb-263a-3-skimmer` | Ole Brandt stellt Software her, mit der Kartendaten für Betrug ausgelesen werden. | Daten im Sinne des § 202a Abs. 2 · Vorbereitung eines Computerbetrugs mit Programmen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
+| `stgb-263a-3-codes` | Ole Brandt verkauft gestohlene Zugangscodes für Online-Banking. | Daten im Sinne des § 202a Abs. 2 · Vorbereitung eines Computerbetrugs mit Passwörtern oder Sicherungscodes: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
+| `stgb-263a-4-repentance` | Ole Brandt gibt die Vorbereitung auf und vernichtet die Software freiwillig. | Daten im Sinne des § 202a Abs. 2 · Tätige Reue: Straflosigkeit der Vorbereitung nach § 149 Abs. 2 und 3 | 10 | 0 |
+| `stgb-303a-delete` | Jan Voss löscht rechtswidrig die Datenbank seines früheren Arbeitgebers. | Daten im Sinne des § 202a Abs. 2 · Datenveränderung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 10 | 0 |
+| `stgb-303a-own-data` | Jan Voss löscht seine eigenen Daten auf dem eigenen Rechner. | Daten im Sinne des § 202a Abs. 2 | 11 | 0 |
+| `stgb-303a-attempt` | Die Löschung scheitert an einer Sperre. | Daten im Sinne des § 202a Abs. 2 · Der Versuch der Datenveränderung ist strafbar | 10 | 0 |
+| `stgb-303a-3-preparation` | Jan Voss beschafft ein Programm zur Datenveränderung. | Daten im Sinne des § 202a Abs. 2 · Vorbereitung nach § 202c (Strafrahmen dort geregelt) | 10 | 0 |
 
 ## Fahrverbot, Entziehung der Fahrerlaubnis und Sperre nach §§ 44, 69, 69a StGB
 
