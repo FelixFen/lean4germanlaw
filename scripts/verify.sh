@@ -17,10 +17,13 @@ fi
 
 lean --version
 lake --version
-lake build
 mkdir -p reports
 scratch_dir="$(mktemp -d reports/.verify.XXXXXX)"
 trap 'rm -rf -- "$scratch_dir"' EXIT
+snapshot="$scratch_dir/input-sha256.json"
+python3 scripts/check_verify_inputs.py capture "$snapshot"
+lake build
+python3 scripts/check_verify_inputs.py check "$snapshot"
 lake env lean GermanLegalLean/Verification/Trust.lean > "$scratch_dir/axioms.txt"
 lake env lean GermanLegalLean/Verification/PackageCounterexamples.lean >> "$scratch_dir/axioms.txt"
 python3 - "$scratch_dir/axioms.txt" <<'PY'
@@ -84,6 +87,7 @@ python3 scripts/verify_packages.py verify "$scratch_dir/bgb-pakete-axiome.txt" \
 bash scripts/check_bgb.sh
 python3 scripts/verify_tax.py --inventory > "$scratch_dir/steuerrecht-inventar.json"
 python3 scripts/verify_tax.py --report "$scratch_dir/steuerrecht.md"
+python3 scripts/check_verify_inputs.py check "$snapshot"
 mv "$scratch_dir/axioms.txt" "$scratch_dir/demo.json" "$scratch_dir/demo.md" \
   "$scratch_dir/steuerrecht-inventar.json" "$scratch_dir/steuerrecht.md" \
   "$scratch_dir/fassungsvergleich.json" "$scratch_dir/bgb-pakete-axiome.txt" \

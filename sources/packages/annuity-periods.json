@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 1,
+  "id": "annuity-periods",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AnnuityPeriodCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.AnnuityPeriods",
+    "GermanLegalLean.Verification.IndependentAnnuityPeriod"
+  ],
+  "limits": [
+    "Der Rechtsgrund der Leibrente wird separat geprüft oder ausdrücklich als Fallprämisse vorgelegt. Die tatsächlich geschuldete Leistung und ihre Art stehen fest.",
+    "Die kalenderrechtliche Bestimmung der Zahlungsabschnitte ist eine Eingabe. Bestimmung des Jahresbetrags und eigene vertragliche Formvorschriften sind gesonderte Fragen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter konsolidierter Wortlaut der Abhängigkeiten. Einzelne historische Geltungszeiträume noch nicht ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "759",
+          "xmlDocumentId": "BJNR001950896BJNE078702377",
+          "sha256": "df7273e2248bd222566abdc58294dbb3b841985d7c5070c1cfd94ee25935b43c",
+          "pinpoint": "Beleg zu Leistung und Dauer der zugrunde liegenden Leibrente.",
+          "usedBy": [
+            "bgb.760.1.1.annuity_is_due_in_advance"
+          ]
+        },
+        {
+          "paragraph": "761",
+          "xmlDocumentId": "BJNR001950896BJNE078903377",
+          "sha256": "45fbbf5c3f8fd0d698150de2b9f4967ce049633e768f782f512ec3e79caebe72",
+          "pinpoint": "Form des Leibrentenversprechens wird gesondert geprüft.",
+          "usedBy": [
+            "bgb.760.1.1.annuity_is_due_in_advance"
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "paragraph": "760",
+      "xmlDocumentId": "BJNR001950896BJNE078802377",
+      "sha256": "938d015a08f20bc3e871bc9f75440b71c7c338c6ff15bd6b1db478b1eaeba3c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.760.1.1.annuity_is_due_in_advance",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Leibrente ist im Voraus zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.advance",
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.advanceBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AnnuityPeriodCases.cash_and_in_kind_annuities_have_two_independent_advance_period_standards",
+            "GermanLegalLean.Verification.IndependentAnnuityPeriod.advance_for_property_and_money_annuities_uses_distinct_criteria"
+          ],
+          "caseIds": [
+            "annuity-periods-money-three-months",
+            "annuity-periods-wood-supply",
+            "annuity-periods-no-underlying-claim"
+          ],
+          "premises": [
+            "Eine konkrete Leibrente ist aus eigenständig belegtem Rechtsgrund geschuldet."
+          ]
+        },
+        {
+          "id": "bgb.760.2.1.cash_annuity_is_paid_three_months_in_advance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Geldrente ist für drei Monate vorauszuzahlen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.determined",
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.advanceBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AnnuityPeriodCases.cash_and_in_kind_annuities_have_two_independent_advance_period_standards",
+            "GermanLegalLean.Verification.IndependentAnnuityPeriod.advance_for_property_and_money_annuities_uses_distinct_criteria"
+          ],
+          "caseIds": [
+            "annuity-periods-money-three-months",
+            "annuity-periods-money-too-short"
+          ],
+          "premises": [
+            "Drei rechtlich bestimmte Kalendermonate sind als gesonderte Prämisse zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.760.2.1.nature_and_purpose_determine_the_other_advance_period",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei einer anderen Rente bestimmt sich der Zeitabschnitt, für den sie im Voraus zu entrichten ist, nach der Beschaffenheit und dem Zwecke der Rente.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.determined",
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.advanceBy"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AnnuityPeriodCases.cash_and_in_kind_annuities_have_two_independent_advance_period_standards",
+            "GermanLegalLean.Verification.IndependentAnnuityPeriod.advance_for_property_and_money_annuities_uses_distinct_criteria"
+          ],
+          "caseIds": [
+            "annuity-periods-wood-supply",
+            "annuity-periods-wood-wrong-period"
+          ],
+          "premises": [
+            "Zeitspanne, nichtmonetäre Rente und rechtliche Beurteilung nach Zweck und Beschaffenheit."
+          ]
+        },
+        {
+          "id": "bgb.760.3.1.full_period_is_due_if_the_creditor_survives_to_its_start",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Gläubiger den Beginn des Zeitabschnitts erlebt, für den die Rente im Voraus zu entrichten ist, so gebührt ihm der volle auf den Zeitabschnitt entfallende Betrag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AnnuityPeriods.LifeEvidence.survivedStart",
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.fullAmount",
+            "GermanLegalLean.BGB.AnnuityPeriods.Period.moneyForWholePeriod"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AnnuityPeriodCases.the_creditor_can_die_later_without_losing_the_amount_for_the_full_period",
+            "GermanLegalLean.Verification.IndependentAnnuityPeriod.advance_for_property_and_money_annuities_uses_distinct_criteria"
+          ],
+          "caseIds": [
+            "annuity-periods-money-three-months",
+            "annuity-periods-death-before-start",
+            "annuity-periods-equal-mark-open"
+          ],
+          "premises": [
+            "Der Gläubiger hat den Beginn dieses Abschnitts erlebt. Gemeinsame Zeitmarken brauchen einen Reihenfolgebeleg."
+          ]
+        }
+      ]
+    }
+  ]
+}
