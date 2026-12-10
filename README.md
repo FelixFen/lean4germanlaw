@@ -36,6 +36,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 52–55** Tateinheit (schwerstes Gesetz, Sperrwirkung des Mindestmaßes) und Gesamtstrafenrahmen (lebenslang, über der höchsten Einzelstrafe, unter der Summe, Obergrenzen, Tagessatz gleich Tag, nachträgliche Gesamtstrafe)
 - **§§ 56, 56a, 57, 57a** Strafaussetzung bis ein und zwei Jahre, Bewährungszeit, Reststrafe nach zwei Dritteln, zur Halbstrafe und nach fünfzehn Jahren bei lebenslanger Strafe
 - **§§ 67d, 68c** Höchstfrist der Entziehungsanstalt mit Verlängerung, Erledigung nach zehn Jahren Sicherungsverwahrung und sechs oder zehn Jahren psychiatrischer Unterbringung, Dauer der Führungsaufsicht
+- **§§ 242–244, 248a** Diebstahl als erstes Paket des Besonderen Teils: Grundtatbestand, Regelbeispiele mit Geringwertigkeitsklausel, Qualifikationen mit Strafrahmen, Antragserfordernis
 - **§§ 77, 77b, 77d** Strafantrag: Antragsfrist von drei Monaten mit Verschiebung über Wochenende und Feiertage, gesonderte Fristen, Rücknahme
 - **§§ 79–79b** Vollstreckungsverjährung: Fristen nach Strafart und -höhe, lebenslang unverjährbar, zugleich verhängte Strafen, Ruhen und Verlängerung um die Hälfte
 - **§§ 78–78c** Verfolgungsverjährung: Frist aus dem Höchstmaß, Beginn mit Beendigung oder späterem Erfolg, Unterbrechung je Beschuldigtem, absolute Grenze und Urteil vor Fristablauf, mit taggenau berechnetem Fristende

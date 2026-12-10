@@ -1,0 +1,253 @@
+{
+  "schemaVersion": 1,
+  "id": "theft",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Theft",
+  "limits": [
+    "Tatbestandsmerkmale, Geringwertigkeit, verwirklichte Regelbeispiele und Qualifikationsmerkmale sind Eingaben; die Wertgrenze der Geringwertigkeit ist gesetzlich nicht bestimmt.",
+    "Ob ein unbenannter besonders schwerer Fall vorliegt, ist nicht modelliert; die Regelwirkung kann als widerlegt eingegeben werden.",
+    "Unterschlagung (§ 246), Haus- und Familiendiebstahl (§ 247) und die Einzelheiten der Regelbeispiele und Qualifikationen sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "242",
+      "xmlDocumentId": "BJNR001270871BJNE042903307",
+      "sha256": "b5abcc3a03e5d61bd86846d85155aa83c0764178db298554090636782674a5d1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.242.1.1.theft",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine fremde bewegliche Sache einem anderen in der Absicht wegnimmt, die Sache sich oder einem Dritten rechtswidrig zuzueignen, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.basicRange",
+            "GermanLegalLean.StGB.Theft.Theft.elements",
+            "GermanLegalLean.StGB.Theft.Theft.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.missing_intent_to_appropriate_is_no_theft"
+          ],
+          "caseIds": [
+            "stgb-242-shoplifting",
+            "stgb-242-borrowing"
+          ],
+          "premises": [
+            "Die Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.242.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.Theft.elements",
+            "GermanLegalLean.StGB.Theft.Theft.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.missing_intent_to_appropriate_is_no_theft"
+          ],
+          "caseIds": [
+            "stgb-242-attempt",
+            "stgb-242-borrowing"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "243",
+      "xmlDocumentId": "BJNR001270871BJNE043004307",
+      "sha256": "eb3702ae8ed675f3d6534742f9387a625689abdbb5d007047fe39f4b3f1f1ed6",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.243.1.1.especially-serious-case-range",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen wird der Diebstahl mit Freiheitsstrafe von drei Monaten bis zu zehn Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.seriousRange",
+            "GermanLegalLean.StGB.Theft.Theft.seriousCase",
+            "GermanLegalLean.StGB.Theft.Theft.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things"
+          ],
+          "caseIds": [
+            "stgb-243-break-in",
+            "stgb-243-2-petty"
+          ],
+          "premises": [
+            "Ein besonders schwerer Fall ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.243.1.2.regular-examples",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ein besonders schwerer Fall liegt in der Regel vor, wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.Theft.exampleApplies",
+            "GermanLegalLean.StGB.Theft.Theft.seriousCase",
+            "GermanLegalLean.StGB.Theft.Theft.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things"
+          ],
+          "caseIds": [
+            "stgb-243-break-in",
+            "stgb-243-7-weapon"
+          ],
+          "premises": [
+            "Das Regelbeispiel ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.243.2.1.petty-value-excludes-examples-one-to-six",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen des Absatzes 1 Satz 2 Nr. 1 bis 6 ist ein besonders schwerer Fall ausgeschlossen, wenn sich die Tat auf eine geringwertige Sache bezieht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.Theft.exampleApplies",
+            "GermanLegalLean.StGB.Theft.Theft.seriousCase"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.breaking_in_is_a_regular_example_but_not_for_petty_things"
+          ],
+          "caseIds": [
+            "stgb-243-2-petty",
+            "stgb-243-7-weapon"
+          ],
+          "premises": [
+            "Die Geringwertigkeit ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "244",
+      "xmlDocumentId": "BJNR001270871BJNE043107123",
+      "sha256": "2c4b6ffd11f7ae1f28202755f0db986caac1bb4f7c3b6da4cba7353a8f838f07",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.244.1.1.aggravated-theft",
+          "absatz": "1",
+          "satz": null,
+          "nummer": null,
+          "excerpt": "Mit Freiheitsstrafe von sechs Monaten bis zu zehn Jahren wird bestraft, wer",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.aggravatedRange",
+            "GermanLegalLean.StGB.Theft.Theft.qualification",
+            "GermanLegalLean.StGB.Theft.Theft.qualifiedRange",
+            "GermanLegalLean.StGB.Theft.Theft.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges",
+            "GermanLegalLean.StGB.Theft.Examples.qualified_theft_never_needs_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-244-weapon",
+            "stgb-244-4-flat"
+          ],
+          "premises": [
+            "Das Qualifikationsmerkmal ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.244.3.1.less-serious-cases",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In minder schweren Fällen des Absatzes 1 Nummer 1 bis 3 ist die Strafe Freiheitsstrafe von drei Monaten bis zu fünf Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.lessSevereRange",
+            "GermanLegalLean.StGB.Theft.Theft.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges"
+          ],
+          "caseIds": [
+            "stgb-244-3-less-severe",
+            "stgb-244-weapon"
+          ],
+          "premises": [
+            "Der minder schwere Fall ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.244.4.1.permanently-used-private-dwelling",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Betrifft der Wohnungseinbruchdiebstahl nach Absatz 1 Nummer 3 eine dauerhaft genutzte Privatwohnung, so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.privateDwellingRange",
+            "GermanLegalLean.StGB.Theft.Theft.qualifiedRange"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.home_burglary_ranges"
+          ],
+          "caseIds": [
+            "stgb-244-4-flat",
+            "stgb-244-3-less-severe"
+          ],
+          "premises": [
+            "Die dauerhafte private Nutzung ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "248a",
+      "xmlDocumentId": "BJNR001270871BJNE043602307",
+      "sha256": "be5048f67fe556500f085cb71f005cf15b7ed4e763fddf153544b069b55e300b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.248a.1.petty-theft-needs-complaint",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Diebstahl und die Unterschlagung geringwertiger Sachen werden in den Fällen der §§ 242 und 246 nur auf Antrag verfolgt, es sei denn, daß die Strafverfolgungsbehörde wegen des besonderen öffentlichen Interesses an der Strafverfolgung ein Einschreiten von Amts wegen für geboten hält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Theft.Theft.complaintRequired",
+            "GermanLegalLean.StGB.Theft.Theft.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Theft.Examples.petty_shoplifting_needs_a_complaint_unless_public_interest",
+            "GermanLegalLean.StGB.Theft.Examples.qualified_theft_never_needs_a_complaint"
+          ],
+          "caseIds": [
+            "stgb-242-shoplifting",
+            "stgb-248a-public-interest"
+          ],
+          "premises": [
+            "Die Geringwertigkeit ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
