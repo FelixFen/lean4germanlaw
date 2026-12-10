@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-97 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 258 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 65 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 65 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+100 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 282 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 67 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 67 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 178 Beweisterme und 299 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 288 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 188 Beweisterme und 326 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 304 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 194 der 258 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 206 der 282 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 31 | 375 |
+| 2 · Besonderer Teil | 406 | 34 | 372 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -789,6 +789,43 @@ Für 194 der 258 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-4-flag` | Die Tat geschieht im Ausland an Bord eines Schiffs unter deutscher Flagge. | Das deutsche Strafrecht gilt für die Tat | 0 | 0 |
 | `stgb-3-foreign` | Handlung und Erfolg liegen vollständig im Ausland. | — | 1 | 0 |
 | `stgb-9-2-domestic-helper` | Ein Gehilfe unterstützt von Köln aus eine Auslandstat, die am Tatort straflos ist. | Das deutsche Strafrecht gilt für die Teilnahme | 0 | 0 |
+
+## Unerlaubtes Entfernen vom Unfallort, Gefährdung des Straßenverkehrs und Trunkenheit im Verkehr nach §§ 142, 315c, 316 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/traffic-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/TrafficOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 142 | 12 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 315c | 8 | 4 | 0 | 0 | Teilinventar |
+| § 316 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Unfall, Unfallbeteiligung, Feststellungsinteresse, angemessene Wartezeit, Bereitschaft Dritter und Unverzüglichkeit sind Eingaben; die angemessene Wartezeit wird nicht berechnet.
+- Die tätige Reue nach § 142 Abs. 4 wird als Pflichtmilderung nach § 49 Abs. 1 ausgewiesen; das Absehen von Strafe liegt im Ermessen des Gerichts und wird nur genannt.
+- Fahruntüchtigkeit ist Eingabe; Blutalkoholgrenzwerte stehen nicht im Gesetz und sind nicht modelliert. Die konkrete Gefahr für Leib oder Leben oder fremde Sachen von bedeutendem Wert ist Eingabe.
+- Die Verstöße des § 315c Abs. 1 Nr. 2 Buchst. a bis g werden nur als Nummern 1 bis 7 unterschieden; der Versuch nach § 315c Abs. 2 ist nicht modelliert.
+- § 316 tritt zurück, wenn § 315c Abs. 1 oder 3 verwirklicht ist oder die Tat nach § 315a (Eingabe) strafbar ist; § 315a selbst ist nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-142-leaving` | Die Fahrerin streift ein parkendes Auto und fährt weiter, ohne zu warten. | Unerlaubtes Entfernen vom Unfallort: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Unfallbeteiligter im Sinne des § 142 | 3 | 0 |
+| `stgb-142-waited` | Die Fahrerin wartet eine Stunde, niemand erscheint, dann fährt sie ohne Nachricht weg. | Unerlaubtes Entfernen durch unterlassene nachträgliche Feststellung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Unfallbeteiligter im Sinne des § 142 | 3 | 0 |
+| `stgb-142-justified` | Die verletzte Fahrerin lässt sich ins Krankenhaus fahren und meldet sich nicht. | Unerlaubtes Entfernen durch unterlassene nachträgliche Feststellung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Unfallbeteiligter im Sinne des § 142 | 3 | 0 |
+| `stgb-142-enabled-later` | Die verletzte Fahrerin meldet sich aus dem Krankenhaus sofort bei der Polizei. | Die Pflicht zur nachträglichen Ermöglichung der Feststellungen ist erfüllt · Unfallbeteiligter im Sinne des § 142 | 3 | 0 |
+| `stgb-142-no-interest` | Die Fahrerin rollt gegen einen Poller, der unbeschädigt bleibt, und fährt weiter. | Unfallbeteiligter im Sinne des § 142 | 4 | 0 |
+| `stgb-142-relief` | Die Fahrerin streift nachts ein parkendes Auto und meldet sich am Morgen bei der Polizei. | Unerlaubtes Entfernen vom Unfallort: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Pflicht zur nachträglichen Ermöglichung der Feststellungen ist erfüllt · Pflichtmilderung nach § 49 Abs. 1 (Freiheitsstrafe von 1 Monat bis 2 Jahren und 3 Monaten oder Geldstrafe von 5 bis 270 Tagessätzen) oder Absehen von Strafe · Unfallbeteiligter im Sinne des § 142 | 1 | 0 |
+| `stgb-142-frustrated` | Die Fahrerin meldet sich bei der Polizei, trinkt aber vorher Alkohol nach, um die Feststellung zu vereiteln. | Unerlaubtes Entfernen vom Unfallort: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Unfallbeteiligter im Sinne des § 142 | 3 | 0 |
+| `stgb-142-not-participant` | Ein Fußgänger entfernt sich, dessen Verhalten den Unfall nicht verursacht haben kann. | — | 5 | 0 |
+| `stgb-316-no-danger` | Der Fahrer ist alkoholbedingt fahruntüchtig und wird bei einer Kontrolle angehalten. | Trunkenheit im Verkehr: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-316-private-ground` | Der Betrunkene fährt auf seinem eigenen Grundstück. | — | 7 | 0 |
+| `stgb-316-2-negligent` | Der Fahrer glaubt nach dem Abend, wieder fahrtüchtig zu sein. | Fahrlässige Trunkenheit im Verkehr: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-315c-1-drunk-danger` | Der betrunkene Fahrer schneidet einen Radfahrer, der gerade noch ausweicht. | Gefährdung des Straßenverkehrs durch Fahruntüchtigkeit: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · § 316 tritt hinter § 315a oder § 315c zurück | 5 | 0 |
+| `stgb-315c-1-overtaking` | Ein nüchterner Fahrer überholt vor einer Kuppe, ein Gegenverkehrsfahrer muss ausweichen. | Gefährdung des Straßenverkehrs durch grob verkehrswidriges Verhalten: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-315c-no-danger` | Ein nüchterner Fahrer überholt verbotswidrig, aber es kommt niemand in Gefahr. | — | 7 | 0 |
+| `stgb-315c-3-1-negligent-danger` | Der Fahrer fährt vorsätzlich betrunken und gefährdet fahrlässig einen Fußgänger. | Vorsätzliche Handlung, fahrlässig verursachte Gefahr: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · § 316 tritt hinter § 315a oder § 315c zurück | 5 | 0 |
+| `stgb-315c-3-2-negligent-both` | Der Fahrer hält sich fahrlässig für fahrtüchtig und gefährdet fahrlässig einen Radfahrer. | Fahrlässige Handlung und fahrlässig verursachte Gefahr: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · § 316 tritt hinter § 315a oder § 315c zurück | 5 | 0 |
 
 ## Hausfriedensbruch und Sachbeschädigung mit Strafantrag nach §§ 123, 303, 303c StGB
 

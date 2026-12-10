@@ -16,7 +16,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020040` | Straftaten gegen Verfassungsorgane sowie bei Wahlen und Abstimmungen | 15 | 0 | 0 | 15 |
 | `020050` | Straftaten gegen die Landesverteidigung | 9 | 0 | 0 | 9 |
 | `020060` | Widerstand gegen die Staatsgewalt | 9 | 0 | 0 | 9 |
-| `020070` | Straftaten gegen die öffentliche Ordnung | 33 | 1 | 0 | 32 |
+| `020070` | Straftaten gegen die öffentliche Ordnung | 33 | 2 | 0 | 31 |
 | `020080` | Geld- und Wertzeichenfälschung | 10 | 0 | 0 | 10 |
 | `020090` | Falsche uneidliche Aussage und Meineid | 11 | 0 | 0 | 11 |
 | `020100` | Falsche Verdächtigung | 2 | 0 | 0 | 2 |
@@ -37,6 +37,6 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020250` | Strafbarer Eigennutz | 14 | 0 | 0 | 14 |
 | `020260` | Straftaten gegen den Wettbewerb | 6 | 0 | 0 | 6 |
 | `020270` | Sachbeschädigung | 7 | 2 | 0 | 5 |
-| `020280` | Gemeingefährliche Straftaten | 37 | 0 | 0 | 37 |
+| `020280` | Gemeingefährliche Straftaten | 37 | 1 | 1 | 35 |
 | `020290` | Straftaten gegen die Umwelt | 13 | 0 | 0 | 13 |
 | `020300` | Straftaten im Amt | 25 | 0 | 0 | 25 |
