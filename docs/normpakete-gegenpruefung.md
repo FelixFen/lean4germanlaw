@@ -552,6 +552,14 @@ Elf unabhängige Gruppen zu §§ 1318–1320 BGB prüfen die Gründe und Folgen 
 
 Sieben axiomfreie unabhängige Gruppen zu §§ 1353, 1356 und 1357 BGB prüfen einzelne eheliche Pflichten, Haushaltsführung, Erwerbstätigkeit und Rechtswirkungen von Geschäften für den Familienbedarf. Gleichzeitige positive Belege zu Kenntnis und grob fahrlässiger Unkenntnis desselben Dritten halten die Wirkung der Beschränkung gegenüber diesem Dritten offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriageConduct.lean)
 
+Acht unabhängige Gruppen zu §§ 636–639 BGB prüfen Fristausnahmen, rechtmäßige Verweigerung der Nacherfüllung, Vorschuss, Minderung und Beschaffenheitsgarantie. Die Ausführung derselben konkreten Maßnahme schließt den Vorschuss für diesen Aufwand im Gegenfall aus. Ist die Schätzung erforderlich, bleibt der Betrag bis zur tatsächlich vorgenommenen Schätzung offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkDefectRemedies.lean)
+
+Vier unabhängige Gruppen zu § 650a BGB prüfen die vier Bauleistungen, die Bedeutung einer Instandhaltung und den Bezug zum Hauptbauwerk. Ein Wesentlichkeitsbefund für den äußerlich gleich bezeichneten Teil eines anderen Bauwerks trägt die Einordnung im Gegenfall nicht. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentConstructionScope.lean)
+
+Vierzehn axiomfreie unabhängige Gruppen zu §§ 662–667 BGB prüfen unentgeltliche Auftragsannahme, Ablehnung, Weitergabe, Weisungen, Auskunft und die Herausgabe des bezeichneten Gegenstands. Eine später zugegangene Ablehnung verändert eine vorherige auf den richtigen Stichtag bezogene Erwartungsprüfung nicht. Erwerb und spätere Herausgabe benötigen für zwei verschiedene Ereignisse unterscheidbare Belege. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMandatePerformance.lean)
+
+Neun axiomfreie unabhängige Gruppen zu §§ 2212–2214 BGB prüfen, wer für das konkret verwaltete Recht klagen kann, wer als Beklagter in Betracht kommt und welche Teile des Nachlasses für die geprüfte Vollstreckung gesperrt sind. Ein Befund zu einem früheren Verwaltungsamt lässt die Befugnisse des aktuellen Testamentsvollstreckers offen. Die Stellung des Erben bleibt ein eigener Prüfweg. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorLitigation.lean)
+
 ## Wiederholung
 
 ```bash

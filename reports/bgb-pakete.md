@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1766 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7062 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1750 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1735 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1780 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7107 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1764 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1749 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3589 Beweisterme und 12736 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14413 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3653 Beweisterme und 12841 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14516 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 4963 der 7107 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 549 | 340 |
+| 2 · Recht der Schuldverhältnisse | 889 | 560 | 329 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 244 | 233 |
-| 5 · Erbrecht | 436 | 291 | 145 |
+| 5 · Erbrecht | 436 | 294 | 142 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -4733,6 +4733,37 @@ Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `D-einwirkung-zu-spaet` | Die Akte setzt die behauptete Ursache bei t=7 an. Das angeblich verursachte Ereignis liegt schon bei t=6. | — | 6 | 0 |
 | `D-anfangstermin` | Das Geschäft bestimmt seinen Anfangstermin bei t=6. Ein geschütztes Recht wird während der Zwischenzeit schuldhaft beeinträchtigt. | Die aufgeschobene Rechtswirkung tritt ein. · Haftungsgrund nach § 160 wegen schuldhafter Beeinträchtigung während der Schwebezeit. · Zwischenverfügung unwirksam im beeinträchtigenden Umfang bezeichneter Teil der Wirkung. | 4 | 0 |
 | `D-endtermin` | Bei Vornahme ist ein Endtermin bei t=6 für die ausgewählte Rechtswirkung festgelegt. | Die Rechtswirkung endet und der frühere Rechtszustand tritt wieder ein. | 3 | 0 |
+
+## Begriff und Anwendungsbereich des Bauvertrags nach § 650a BGB
+
+[Quellenzuordnung](../sources/packages/construction-contract-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConstructionContractScopeCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Prüfung bezieht sich auf das konkret bezeichnete Vertragsvorhaben. Bei umfangreicheren Verträgen wird das zugeordnete Werk angegeben.
+- Wesentlichkeit für Konstruktion, Bestand oder bestimmungsgemäßen Gebrauch ist jeweils ein Fallbefund. § 650a liefert keine starren Schwellenwerte.
+- Die Einordnung eröffnet die ergänzende Prüfung nach §§ 650b–650h. Ihre eigenständigen Rechtsfolgen und Anwendungsbedingungen benötigen die einzelnen Normpakete.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 631 (Abs. 1 und 2. Werk und geschuldeter Erfolg.), § 650b (Ergänzende Vorschrift im Bauvertragskapitel.), § 650c (Ergänzende Vorschrift im Bauvertragskapitel.), § 650d (Ergänzende Vorschrift im Bauvertragskapitel.), § 650e (Ergänzende Vorschrift im Bauvertragskapitel.), § 650f (Ergänzende Vorschrift im Bauvertragskapitel.), § 650g (Ergänzende Vorschrift im Bauvertragskapitel.), § 650h (Ergänzende Vorschrift im Bauvertragskapitel.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `construction-contract-conversion-of-part` | Der Werkvertrag betrifft den nachweislich zugeordneten Umbau eines Teils des Bauwerks. | Die zugesagte Bauleistung ist ein Bauvertrag nach § 650a Abs. 1 Satz 1. · Die ergänzenden Bauvertragsvorschriften der §§ 650b–650h sind für diese Vertragsart eröffnet. | 1 | 0 |
+| `construction-contract-outdoor-creation` | Die Herstellung der konkret bestimmten Außenanlage ist geschuldet. | Die zugesagte Bauleistung ist ein Bauvertrag nach § 650a Abs. 1 Satz 1. · Die ergänzenden Bauvertragsvorschriften der §§ 650b–650h sind für diese Vertragsart eröffnet. | 1 | 0 |
+| `construction-contract-outdoor-removal` | Die Beseitigung gerade dieser Außenanlage ist geschuldet. | Die zugesagte Bauleistung ist ein Bauvertrag nach § 650a Abs. 1 Satz 1. · Die ergänzenden Bauvertragsvorschriften der §§ 650b–650h sind für diese Vertragsart eröffnet. | 1 | 0 |
+| `construction-contract-material-use` | Die Instandhaltung ist für den bestimmungsgemäßen Gebrauch des Bauwerks wesentlich. | Wesentliche Instandhaltung des konkreten Bauwerks begründet einen Bauvertrag. · Die ergänzenden Bauvertragsvorschriften der §§ 650b–650h sind für diese Vertragsart eröffnet. | 1 | 0 |
+| `construction-contract-material-structure` | Nur die Bedeutung für die Konstruktion des Bauwerks ist positiv belegt. | Wesentliche Instandhaltung des konkreten Bauwerks begründet einen Bauvertrag. · Die ergänzenden Bauvertragsvorschriften der §§ 650b–650h sind für diese Vertragsart eröffnet. | 1 | 0 |
+| `construction-contract-not-material` | Die Instandhaltung ist in keinem der drei gesetzlich bezeichneten Bezüge wesentlich. | — | 3 | 0 |
+| `construction-contract-maintaining-outdoor-facility` | Die Instandhaltung betrifft eine nachweislich als Außenanlage eingeordnete Anlage. | — | 3 | 0 |
+| `construction-contract-importance-for-another-main-structure` | Der Bedeutungstest aus Bauwerk H2 wurde für denselben Teilnamen im Bauwerk K9 beigefügt. | — | 3 | 0 |
+| `construction-contract-importance-open` | Die Bedeutung für den Bestand ist ungeklärt. | — | 1 | 2 |
+| `construction-contract-different-main-structure` | Die behauptete Zuordnung des umgebauten Teils zu dem bezeichneten Bauwerk ist widerlegt. | — | 3 | 0 |
 
 ## §§ 312d–312g BGB – Information, Vertragsdokumente und Widerruf
 
@@ -15117,6 +15148,71 @@ Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
 
+## Annahme, persönliche Ausführung, Weisung, Information und Herausgabe (§§ 662–667 BGB)
+
+[Quellenzuordnung](../sources/packages/mandate-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MandatePerformanceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 662 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 663 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 664 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 665 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 666 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 667 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft wird die konkret angenommene unentgeltliche Geschäftsbesorgung. Zugang, wirksame Annahme, Rechtsnachfolge und zeitliche Anwendbarkeit werden je Vorgang rechtlich festgestellt.
+- Schweigen belegt weder Annahme noch definitive Nichtannahme. Der genaue Zeitpunkt einer rechtlich festgestellten Nichtannahme und die Bewertung der Unverzüglichkeit sind Fallbefunde.
+- Zweifelsfälle der Ausführung oder Übertragbarkeit des Anspruchs setzen abgeschlossene Auslegung der einzelfallbezogenen Abrede voraus. Eine ungeprüfte Abrede bleibt offen.
+- Die Rechtsfolgen einer Abweichung sind auf den bezeichneten Auftrag, die maßgebliche Weisung und den festgestellten Entscheidungshorizont begrenzt. Gefahr beim Warten, erwartete Billigung und eine zugeordnete, rechtlich maßgebliche Entscheidung werden getrennt beurteilt. Überholt oder mehreren Parteien bekanntgegebene Mitteilungen müssen vorab rechtlich geordnet werden.
+- Inhalt und wirksame Erfüllung der Rechenschaft werden anhand der konkreten Mitteilung geprüft. Herausgabe bezieht sich auf einzeln bezeichnete Positionen. Bei vor Auftragsschluss erlangten Gegenständen ist deren Einbeziehung ausdrücklich zu beurteilen. Wertmäßige Surrogation wird gesondert geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Abs. 1. Rechtlich festgestellter Zugang der konkreten Erklärung bei ihrem Empfänger.), § 145 (Bindung an den konkret bezeichneten Antrag.), § 150 (Abs. 1 und 2. Verspätete oder abändernde Annahme als rechtlich gesondert beurteilte Erklärung.), § 151 (Sätze 1 und 2. Nachgewiesene Annahmehandlung bei fehlender Erwartung nach Verkehrssitte oder Verzicht. Festgestelltes Angebotsende nach dem Willen des Antragenden.), § 259 (Abs. 1. Inhaltliche Vollständigkeit der Rechenschaft und die dazugehörigen Belege.), § 278 (Satz 1. Zurechnung von Verschulden der zur Erfüllung eingesetzten Person im Umfang eigener Verantwortlichkeit.), § 399 (Nichtabtretbarkeit bei Inhaltsänderung oder vereinbartem Ausschluss als gesonderte Beurteilung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `mandate-accepted` | Der Auftrag ist unentgeltlich und der Beauftragte nimmt genau dieses Angebot an. | Die wirksame Annahme begründet die Pflicht zur unentgeltlichen Besorgung dieses Geschäfts. | 0 | 0 |
+| `mandate-paid` | Der geprüfte Vertrag sieht Vergütung für die Geschäftsbesorgung vor. | — | 1 | 0 |
+| `mandate-acceptance-open` | Eine Antwort liegt vor, ihre Wirkung für das bezeichnete Angebot bleibt offen. | — | 0 | 1 |
+| `mandate-acceptance-without-recipient` | Der Antragende verzichtet auf eine ihm gegenüber erklärte Annahme. Der Beauftragte nimmt den Auftrag rechtzeitig durch eine belegte Handlung an. | Die wirksame Annahme begründet die Pflicht zur unentgeltlichen Besorgung dieses Geschäfts. | 0 | 0 |
+| `mandate-acceptance-event-duplicate` | Angebot und Annahme sind als getrennte Vorgänge beschrieben, tragen jedoch dieselbe Ereigniskennung. | — | 0 | 1 |
+| `mandate-public-appointment` | Der öffentlich für diese Geschäfte Bestellte nimmt nicht an und zeigt die Ablehnung an. | Nach Nichtannahme ist die Ablehnung wegen öffentlicher Bestellung oder öffentlichen Erbietens unverzüglich anzuzeigen. · Die unverzügliche Anzeige dieser konkreten Nichtannahme ist belegt. | 1 | 0 |
+| `mandate-public-offer` | Der Beauftragte hatte sich öffentlich angeboten. Die Nichtannahme ist belegt, die Anzeige erfolgte verspätet. | Nach Nichtannahme ist die Ablehnung wegen öffentlicher Bestellung oder öffentlichen Erbietens unverzüglich anzuzeigen. | 2 | 0 |
+| `mandate-personal-offer` | Die Adressatin des konkreten früheren Erbietens hat dem Beauftragten diesen Auftrag angeboten. Seine Nichtannahme steht fest. | Nach Nichtannahme ist die Ablehnung wegen des Erbietens gegenüber diesem Auftraggeber unverzüglich anzuzeigen. · Die unverzügliche Anzeige dieser konkreten Nichtannahme ist belegt. | 1 | 0 |
+| `mandate-offer-silent` | Auf ein Angebot ging keine Antwort ein. Die definitive Nichtannahme ist ungeklärt. | — | 1 | 2 |
+| `mandate-no-relevant-offering` | Die bestellte Tätigkeit deckt dieses Geschäft ausdrücklich nicht ab. | — | 3 | 0 |
+| `mandate-delegate-doubt` | Nach Prüfung der Abrede bleibt die Übertragung der Ausführung zweifelhaft. | Im festgestellten Zweifelsfall darf die Auftragsausführung nicht übertragen werden. · Im festgestellten Zweifelsfall ist der Anspruch auf Auftragsausführung nicht übertragbar. | 3 | 0 |
+| `mandate-authorization-open` | Die maßgebliche Abrede ist noch nicht ausgelegt. | Im festgestellten Zweifelsfall ist der Anspruch auf Auftragsausführung nicht übertragbar. | 3 | 1 |
+| `mandate-delegate-allowed` | Eine konkrete Übertragung war gestattet und der Beauftragte trifft bei ihr eigenes Verschulden. | Bei dieser gestatteten Übertragung ist die Verantwortung aus diesem Übertragungsweg auf eigenes Verschulden bei der Übertragung begrenzt. · Eigener Übertragungsfehler im bezeichneten gestatteten Vorgang ist festgestellt. · Im festgestellten Zweifelsfall ist der Anspruch auf Auftragsausführung nicht übertragbar. | 2 | 0 |
+| `mandate-delegate-without-own-fault` | Bei gestatteter Übertragung ist eigenes Übertragungsverschulden ausgeschlossen. | Bei dieser gestatteten Übertragung ist die Verantwortung aus diesem Übertragungsweg auf eigenes Verschulden bei der Übertragung begrenzt. | 4 | 0 |
+| `mandate-assistant` | Die dritte Person ist bei der Auftragsausführung Gehilfe und ihr konkretes Verschulden ist zuzurechnen. | Das Verschulden des Gehilfen bei dieser Auftragsausführung ist nach § 278 zuzurechnen. · Im festgestellten Zweifelsfall ist der Anspruch auf Auftragsausführung nicht übertragbar. | 3 | 0 |
+| `mandate-assistant-no-fault` | Die Person wirkt als Gehilfe mit, zurechenbares Verschulden ist für diesen Vorgang verneint. | Im festgestellten Zweifelsfall ist der Anspruch auf Auftragsausführung nicht übertragbar. | 4 | 0 |
+| `mandate-deviation` | Der Beauftragte darf die Billigung erwarten. Auf die Anzeige erhält er eine Entscheidung vor der Abweichung. | Die zu erwartende Billigung des informierten Auftraggebers trägt diese Abweichung. · Vor der Abweichung ist Anzeige und Abwarten geboten. · Die konkrete Anzeige und das Abwarten der Entscheidung sind belegt. | 0 | 0 |
+| `mandate-danger` | Warten wäre gefährlich. Billigung durch den informierten Auftraggeber durfte erwartet werden. | Die zu erwartende Billigung des informierten Auftraggebers trägt diese Abweichung. | 2 | 0 |
+| `mandate-danger-no-approval` | Trotz Gefahr beim Warten durfte der Beauftragte die Billigung für diese Abweichung nicht erwarten. | — | 3 | 0 |
+| `mandate-deviation-no-recipient-decision` | Die vorhandene Entscheidung betrifft eine andere Anzeige. | Die zu erwartende Billigung des informierten Auftraggebers trägt diese Abweichung. · Vor der Abweichung ist Anzeige und Abwarten geboten. | 1 | 0 |
+| `mandate-deviation-prior-refusal` | Nach einer anfänglichen positiven Prognose lehnt die informierte Auftraggeberin die Abweichung vor deren Vornahme ab. | Vor der Abweichung ist Anzeige und Abwarten geboten. · Die konkrete Anzeige und das Abwarten der Entscheidung sind belegt. | 1 | 0 |
+| `mandate-deviation-refusal-simultaneous` | Ablehnung und Abweichung sind mit gleicher Zeitmarke angegeben. Die Reihenfolge bleibt ungeklärt. | Vor der Abweichung ist Anzeige und Abwarten geboten. | 0 | 2 |
+| `mandate-deviation-event-duplicate` | Die Voranzeige und die behauptete Antwort verwenden dieselbe Ereigniskennung. | Die zu erwartende Billigung des informierten Auftraggebers trägt diese Abweichung. · Vor der Abweichung ist Anzeige und Abwarten geboten. | 0 | 1 |
+| `mandate-necessary-news` | Die Nachricht ist erforderlich. Die festgestellte Akte weist keine Erfüllung aus. | Die bezeichnete Nachricht, Auskunft oder Rechenschaft wird geschuldet. | 1 | 0 |
+| `mandate-news-not-required` | Der Hinweis ist für die Geschäftsbesorgung ausdrücklich nicht erforderlich. | — | 2 | 0 |
+| `mandate-requested-status` | Der Auftraggeber verlangt Auskunft und erhält sie anschließend. | Die bezeichnete Nachricht, Auskunft oder Rechenschaft wird geschuldet. · Die ordnungsgemäße Erfüllung gerade dieser Informationspflicht ist belegt. | 0 | 0 |
+| `mandate-status-event-duplicate` | Verlangen und behauptete Auskunft haben dieselbe Ereigniskennung. | Die bezeichnete Nachricht, Auskunft oder Rechenschaft wird geschuldet. | 0 | 1 |
+| `mandate-unrelated-status-request` | Ein vorgelegtes Verlangen betrifft eine andere Auskunft. | — | 2 | 0 |
+| `mandate-account-after-execution` | Die Ausführung ist beendet. Die geschuldete Rechenschaft steht aus. | Die bezeichnete Nachricht, Auskunft oder Rechenschaft wird geschuldet. | 1 | 0 |
+| `mandate-account-before-execution` | Die tatsächliche Ausführung liegt erst nach dem Bewertungszeitpunkt. | — | 2 | 0 |
+| `mandate-received-for-business` | Der Beauftragte erhielt die Planunterlagen zur Ausführung und gab sie danach zurück. | Die Herausgabepflicht erfasst den zur Auftragsausführung empfangenen Gegenstand. · Tatsächliche Herausgabe dieses Gegenstands ist belegt. | 1 | 0 |
+| `mandate-obtained-from-business` | Das Originalangebot ist bei der Geschäftsbesorgung erlangt. | Die Herausgabepflicht erfasst den aus der Geschäftsbesorgung erlangten Gegenstand. | 2 | 0 |
+| `mandate-asset-earlier-receipt` | Die vor Annahme erhaltenen Unterlagen sind nach Annahme dem konkreten Auftrag zugeordnet. | Die Herausgabepflicht erfasst den zur Auftragsausführung empfangenen Gegenstand. | 2 | 0 |
+| `mandate-asset-earlier-receipt-open` | Ob der früher erlangte Gegenstand nach Annahme in diesen Auftrag einbezogen wurde, ist offen. | — | 2 | 1 |
+| `mandate-return-event-duplicate` | Erwerb und behauptete Herausgabe tragen dieselbe Ereigniskennung. | Die Herausgabepflicht erfasst den zur Auftragsausführung empfangenen Gegenstand. | 1 | 1 |
+| `mandate-unrelated-proceeds` | Das Originalangebot wurde bei einem anderen Geschäft erlangt. | — | 3 | 0 |
+| `mandate-origin-disputed` | Die Zuordnung des tatsächlich erlangten Originals zum Auftrag ist streitig. | — | 1 | 2 |
+
 ## Folgen der Eheaufhebung und neue Ehe nach Todeserklärung (§§ 1318–1320 BGB)
 
 [Quellenzuordnung](../sources/packages/marriage-annulment-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageAfterDeclarationOfDeath.lean)
@@ -24487,6 +24583,41 @@ Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TV2205-unentgeltlich-aus-anstand` | Die unentgeltliche Übereignung entspricht im geprüften Umfang einer auf den Anstand zu nehmenden Rücksicht. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. · Der Testamentsvollstrecker ist zur bezeichneten Verfügung über den Nachlassgegenstand befugt. | 0 | 0 |
 | `TV2205-unentgeltlich-ohne-ausnahmegrund` | Die unentgeltliche Übereignung erfüllt nach geprüfter Sachlage keinen der gesetzlichen Ausnahmegründe. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. | 1 | 0 |
 
+## Testamentsvollstreckung im Prozess (§§ 2212–2214 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-litigation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorLitigation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2212 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2213 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 2214 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Entscheidungsbereich betrifft die gesetzliche Prozessführungsbefugnis und Parteienbindung aus dem BGB. Eine über diese Vorschriften hinaus geltend gemachte eigenständige Prozessführungsbefugnis wird gesondert beurteilt.
+- Anspruchsbestand, weitere Verfahrensvoraussetzungen, Entstehen eines Vollstreckungstitels und konkrete Zwangsvollstreckung bleiben eigenständige Prüfungen. Ein prozessual erst später geheilter Mangel der Erbschaftsannahme wird im Duldungsbeispiel nicht beurteilt.
+- Erbenstellung, erstmalig wirksame Annahme, Haftungsart, fortbestehender Verwaltungsumfang und deren genaue zeitliche Zuordnung sind benannte Eingaben. Gleichzeitigkeit ohne geklärte Reihenfolge bleibt offen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1923 (Absatz 1. Der beim Erbfall bereits verstorbene Erblasser ist als vermeintlicher eigener Erbe ausgeschlossen.), § 1958 (Satz 1. Die Schranke für Ansprüche gegen den Erben vor der Annahme bestimmt den Gegenzweig zur Ausnahme für den Amtsinhaber.), § 1967 (Absätze 1 und 2. Erbenhaftung und Zuordnung der Verbindlichkeiten, einschließlich Pflichtteil.), § 2202 (Absätze 1 und 2. Amtsbeginn durch wirksame Annahme gegenüber dem Nachlassgericht.), § 2205 (Sätze 1 und 2. Verwaltung, konkreter Nachlassgegenstand und Umfang des Amts.), § 2208 (Absatz 1. Zuweisung oder Beschränkung auf einzelne Gegenstände im Einzelfall.), § 2210 (Dauer der Nachlassverwaltung als rechtlich zugeordneter Befund für die konkrete Prozessfrage.), § 2303 (Absätze 1 und 2. Pflichtteilsanspruch gegen den Erben als spezifische Zuordnung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TEL-RIGHT` | Die gerichtlich verfolgte Kaufpreisforderung ist dem verwaltenden Testamentsvollstrecker zugeordnet. | Für das konkret verwaltete Recht ist die gesetzliche Prozessführung dem Testamentsvollstrecker vorbehalten. · Gerade die bezeichnete Partei darf das Recht in ihrer Stellung als Testamentsvollstrecker gerichtlich geltend machen. | 0 | 0 |
+| `TEL-HEIR` | Der Erbe verfolgt im eigenen Namen dasselbe verwaltete Recht. | Für das konkret verwaltete Recht ist die gesetzliche Prozessführung dem Testamentsvollstrecker vorbehalten. | 1 | 0 |
+| `TEL-RIGHT-SCOPE-OPEN` | Für das konkrete Recht ist der aktuelle Verwaltungsumfang offen. | — | 0 | 2 |
+| `TEL-BOTH` | Nach Annahme der Erbschaft sind beim verwalteten Werklohnanspruch beide Wege eröffnet. | Für die bezeichnete Nachlassforderung ist die gerichtliche Geltendmachung gegen Melina Wolke als Erben eröffnet. Die Erbschaft ist bereits angenommen. · Für die bezeichnete Nachlassforderung eröffnet die Verwaltung den Weg gegen Nora Reede als Testamentsvollstrecker. · Die fehlende Erbschaftsannahme bildet auf dem eröffneten Weg gegen den Testamentsvollstrecker keine Schranke nach § 1958. | 2 | 0 |
+| `TEL-BEFORE-ACCEPTANCE` | Der Werklohn betrifft den verwalteten Nachlass. Die Erbschaft ist noch nicht angenommen. | Für die bezeichnete Nachlassforderung eröffnet die Verwaltung den Weg gegen Nora Reede als Testamentsvollstrecker. · Die fehlende Erbschaftsannahme bildet auf dem eröffneten Weg gegen den Testamentsvollstrecker keine Schranke nach § 1958. | 3 | 0 |
+| `TEL-NO-MANAGEMENT` | Der Testamentsvollstrecker hat im geprüften Umfang nachweislich keine Verwaltungsbefugnis. | Für die bezeichnete Nachlassforderung ist die gerichtliche Geltendmachung gegen Melina Wolke als Erben eröffnet. Die Erbschaft ist bereits angenommen. · Für die bezeichnete Nachlassforderung bleibt der Erbe der allein nach dieser Vorschrift benannte Gegner. § 1958 ist gesondert zu prüfen. | 3 | 0 |
+| `TEL-CONFLICTING-MANAGEMENT` | Zwei Befunde widersprechen sich zur Verwaltungsbefugnis für den Werklohn. | Für die bezeichnete Nachlassforderung ist die gerichtliche Geltendmachung gegen Melina Wolke als Erben eröffnet. Die Erbschaft ist bereits angenommen. | 1 | 3 |
+| `TEL-PORTION` | Der Pflichtteilsanspruch selbst ist gegen den Erben zu richten. | Für die bezeichnete Nachlassforderung ist die gerichtliche Geltendmachung gegen Melina Wolke als Erben eröffnet. Die Erbschaft ist bereits angenommen. · Der Pflichtteilsanspruch selbst kann allein gegen den Erben geltend gemacht werden. § 1958 ist gesondert zu prüfen. | 3 | 0 |
+| `TEL-TOLERANCE` | Nach gerichtlicher Geltendmachung gegen den Erben kann Duldung hinsichtlich des verwalteten Gemäldes verlangt werden. | Der Nachlassgläubiger kann im bezeichneten Umfang vom Testamentsvollstrecker die Duldung der Vollstreckung in Gemälde G77 begehren. | 0 | 0 |
+| `TEL-TOLERANCE-WRONG-ASSET` | Das Duldungsbegehren bezeichnet einen anderen Gegenstand. | — | 1 | 0 |
+| `TEL-PERSONAL-CREDITOR` | Eine persönliche Forderung des Gläubigers führt für das verwaltete Gemälde zur Zugriffssperre. | Der persönliche Gläubiger des Erben kann den bezeichneten verwalteten Nachlassgegenstand für diese Forderung nicht in Anspruch nehmen. | 0 | 0 |
+| `TEL-ESTATE-CREDITOR` | Der Werklohn ist eine Nachlassforderung. § 2214 liefert auf dieser Grundlage keine Zugriffssperre für das verwaltete Gemälde. | — | 1 | 0 |
+
 ## BGB §§ 2087–2094 – Erbeinsetzung, Erbteile und Anwachsung
 
 [Quellenzuordnung](../sources/packages/testamentary-heir-shares.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryHeirShares.lean)
@@ -26351,6 +26482,49 @@ Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `WL-VERWEIGERUNG-VOR-EINREDE` | Zahlungsverweigerung lag vor der Einrede und ihre rechtliche Zuordnung ist offen | Die betreffende Erklärung ist wegen der Verjährungseinrede unwirksam · Besteller kann die Werkvergütung im hypothetischen Umfang verweigern | 0 | 1 |
 | `WL-MINDERUNG` | Verjährungseinrede und Zahlungsverweigerung im konkreten Minderungsumfang | Die betreffende Erklärung ist wegen der Verjährungseinrede unwirksam · Besteller kann die Werkvergütung im hypothetischen Umfang verweigern | 1 | 0 |
 
+## Fristausnahmen, Selbstvornahme und Vorschuss beim Werkvertrag (§§ 636–637 BGB)
+
+[Quellenzuordnung](../sources/packages/work-defect-self-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkDefectSelfRemedies.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 636 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 637 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Regelbestand prüft die Fristfrage für bezeichnete Rechte nach § 634 und die Befugnis zur Selbstvornahme samt Kostenfolgen im geklärten Gewährleistungsstadium.
+- Fristende und Angemessenheit, Fehlschlag, Unzumutbarkeit, die berechtigte Verweigerung und die Erforderlichkeit des einzelnen Aufwandspostens sind zugeordnete Fallfeststellungen.
+- Für § 636 unterscheidet das Modell Fristausnahmen bei Minderung oder Rücktritt von denen für Schadensersatz statt der Leistung. Weitere Voraussetzungen dieser Rechte sind eigenständig zu prüfen.
+- Aufwendungen werden je Posten und Ausübungszeitpunkt geprüft. Durchsetzbarkeit wegen Verjährung und die Abrechnung eines bereits gezahlten Vorschusses erfordern eigene Prüfungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 281 (Abs. 2 für die Entbehrlichkeit bei Schadensersatz statt der Leistung.), § 323 (Abs. 1 zur Fristsetzung und Abs. 2 Nr. 1 bis 3 zu eigenständigen Ausnahmen.), § 634 (Nummern 1 bis 4 zum eröffneten Gewährleistungsrecht für den konkret bezeichneten Mangel.), § 635 (Abs. 3 für unverhältnismäßige Nacherfüllungskosten und eigenständige Weigerungsgründe.), § 275 (Abs. 2 und 3 für rechtlich zugeordnete weitere Verweigerungsrechte.), § 639 (Sperre der Berufung auf dem Selbstvornahmevorhaben entgegenstehende Vereinbarungen.), § 130 (Zugang zugeordneter Fristsetzungs- und Verweigerungserklärungen als Fallbefund.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `636-AUSGEUEBTE-WEIGERUNG` | Der Unternehmer verweigert die Nacherfüllung tatsächlich wegen unverhältnismäßiger Kosten. | Ausgeübte Verweigerung nach § 635 Abs. 3 | 3 | 0 |
+| `636-NUR-KOSTENBEFUND` | Hohe Kosten sind belegt, eine ausgeübte Weigerung ist widerlegt. | — | 4 | 0 |
+| `636-FREMDE-NACHERFUELLUNG` | Die Weigerung betrifft eine andere Nacherfüllungspflicht zum selben Werkmangel. | — | 4 | 0 |
+| `636-FEHLGESCHLAGEN` | Der bezeichnete Reparaturversuch zum selben Mangel ist rechtlich fehlgeschlagen. | Fehlgeschlagene Nacherfüllung | 3 | 0 |
+| `636-FREMDER-FEHLSCHLAG` | Das vorgelegte Protokoll betrifft eine andere Pflicht. | — | 4 | 0 |
+| `636-UNZUMUTBAR` | Fortsetzung der Nacherfüllung ist dem Besteller hier nach der konkreten Lage unzumutbar. | Nacherfüllung ist dem Besteller unzumutbar | 3 | 0 |
+| `636-ALLGEMEINER-WEG` | Die endgültige Leistungsverweigerung ist für § 323 Abs. 2 geprüft. | Entbehrlichkeit nach dem einschlägigen § 281 Abs. 2 oder § 323 Abs. 2 | 3 | 0 |
+| `636-281-EIGENER-WEG` | Der Befund für § 281 Abs. 2 ist der Nacherfüllungspflicht aus diesem Vertrag zugeordnet. | Entbehrlichkeit nach dem einschlägigen § 281 Abs. 2 oder § 323 Abs. 2 | 3 | 0 |
+| `637-CURE-FRIST-ABGELAUFEN` | Die Nacherfüllungsfrist ist angemessen gesetzt und erfolglos verstrichen. | Der Besteller darf den bezeichneten Mangel selbst beseitigen. | 4 | 0 |
+| `637-CURE-FRIST-LAEUFT` | Die rechtlich bestimmte Frist läuft noch und es ist keine Ausnahme belegt. | — | 5 | 0 |
+| `637-CURE-VERWEIGERUNG-BERECHTIGT` | Die konkret ausgeübte Weigerung ist rechtlich begründet. | Eine berechtigte Verweigerung sperrt die Selbstvornahme. | 4 | 0 |
+| `637-CURE-VERWEIGERUNG-OFFEN` | Ob die Nacherfüllung zu Recht verweigert wurde, lässt die Akte offen. | — | 3 | 2 |
+| `637-323-ENTSPRECHEND` | § 323 Abs. 2 greift entsprechend ein. Ein rechtmäßiges Verweigerungsrecht ist ausdrücklich nicht ausgeübt. | Der Besteller darf den bezeichneten Mangel selbst beseitigen. · Ein Tatbestand des § 323 Abs. 2 erfüllt die entsprechende Fristausnahme. | 3 | 0 |
+| `637-REPARATUR-FEHLGESCHLAGEN` | Der konkret ausgewertete Fehlschlag macht die Frist entbehrlich. | Der Besteller darf den bezeichneten Mangel selbst beseitigen. · Ein festgestellter Fehlschlag macht die Frist entbehrlich. | 3 | 0 |
+| `637-REPARATUR-UNZUMUTBAR` | Rechtlich festgestellte Unzumutbarkeit ist dem bezeichneten Mangel zugeordnet. | Der Besteller darf den bezeichneten Mangel selbst beseitigen. · Festgestellte Unzumutbarkeit macht die Frist entbehrlich. | 3 | 0 |
+| `637-KOSTEN-TATSAECHLICH` | Die berechtigte Selbstvornahme wurde durchgeführt und die erforderliche Rechnung beziffert. | Erstattung von 42500 Cent | 0 | 0 |
+| `637-KOSTEN-ZU-FRUEH` | Die Rechnung betrifft eine Selbstvornahme während noch laufender Nacherfüllungsfrist. | — | 1 | 0 |
+| `637-VORSCHUSS-KOSTEN` | Die voraussichtlichen Kosten der noch bevorstehenden Selbstvornahme sind erforderlich und beziffert. | Vorschuss von 51000 Cent | 0 | 0 |
+| `637-VORSCHUSS-BEREITS-DURCHGEFUEHRT` | Die Maßnahme, für die noch Vorschuss verlangt wird, wurde bereits durchgeführt. | — | 1 | 0 |
+| `637-VORSCHUSS-NICHT-ERFORDERLICH` | Der bezeichnete Zusatzaufwand ist ausdrücklich nicht erforderlich. | — | 1 | 0 |
+
 ## Werkmängel, Rechtsbehelfe und Nacherfüllung nach §§ 633–635 BGB
 
 [Quellenzuordnung](../sources/packages/work-defects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkDefects.lean)
@@ -26382,6 +26556,54 @@ Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `WD-GRUNDLAGE-OFFEN` | Die Voraussetzungen der in Bezug genommenen Schadensersatzregel bleiben offen | — | 0 | 1 |
 | `WD-NACHERFUELLUNG` | Unternehmer wählt Nacherfüllung, bezifferter Aufwand und Rückgewähr sind geprüft | Unternehmer hat die Nacherfüllungsart wirksam gewählt · Unternehmer trägt den erforderlichen Nacherfüllungsaufwand · Nacherfüllung kann wegen unverhältnismäßiger Kosten verweigert werden · Unternehmer kann Rückgewähr des mangelhaften Werks verlangen | 1 | 0 |
 | `WD-KOSTEN-NICHT-ERFORDERLICH` | Der konkrete Aufwand entstand außerhalb der erforderlichen Nacherfüllung | Unternehmer hat die Nacherfüllungsart wirksam gewählt | 4 | 0 |
+
+## Minderung und Grenzen einer Beschränkung der Mängelrechte (§§ 638–639 BGB)
+
+[Quellenzuordnung](../sources/packages/work-price-reduction-and-warranty.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkPriceReductionAndWarranty.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 638 | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 639 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Beurteilung erfolgt je Werklohn und festgestelltem Mangel bei eröffnetem Gewährleistungsrecht. Erklärungszugang, gegenseitige Zurechnung und anwendbare Normfassung sind zugeordnet.
+- Die Minderung verwendet nachgewiesene allgemeine Fristwege, § 636 und geklärte Befreiung von der Nacherfüllung. Teilumfang, Annahmeverzug, Verjährung und etwaige vertragliche Sperren bleiben eigene Prüfungen.
+- Die ausgerechneten Beträge sind Cent-Brüche. Ein mangelfreier Referenzwert von null, Rundung, anteilige Verteilung auf mehrere Mängel und die genaue Höhe von Nutzungswertersatz erfordern weitere Feststellungen.
+- Zahlungen auf wirksam begründeten Werklohn werden vollständig für den geprüften Zeitraum erfasst. Für komplizierte Mehrpersonenfälle bleibt die Rechtszuordnung der Rückgewährpflicht und der Verjährung eine gesonderte Prämisse.
+- § 639 betrifft die Berufung auf die konkrete Vereinbarung im vom Verhalten erfassten Umfang. Selbständige Garantieansprüche, allgemeine Klauselwirksamkeit und der Gesamtstreit bleiben getrennte Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Zugang und Zurechnung der Minderungserklärung als zeitlich bestimmter Fallbefund.), § 218 (Unwirksamkeit der konkreten Minderung über § 634a Abs. 5 bei rechtlich einschlägiger Einrede.), § 275 (Befreiung von gerade der erfassten Nacherfüllung als bestätigter Anschlussbefund.), § 277 (Zur Grenze des Sorgfaltsmaßstabs in eigenen Angelegenheiten bei grober Fahrlässigkeit.), § 323 (Abs. 1 bis 3 sowie Abs. 5 Satz 1 und Abs. 6 unter Berücksichtigung des Ausschlusses von Abs. 5 Satz 2.), § 326 (Abs. 5 zur Entbehrlichkeit der Frist bei Befreiung von der Nacherfüllung.), § 346 (Abs. 1 für die entsprechende Rückgewähr und Herausgabe gezogener Nutzungen.), § 347 (Abs. 1 für mögliche, aber pflichtwidrig nicht gezogene Nutzungen und den besonderen Sorgfaltsmaßstab.), § 634 (Nr. 3 weist Minderung und Rücktritt als getrennte Rechtsbehelfe aus.), § 634a (Abs. 5 zur Anwendung des § 218 für die im Umfang zugeordnete Minderung.), § 636 (Zusätzliche werkvertragliche Fristausnahmen als eigenständige Wege.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `638-UNERHEBLICHER-MANGEL` | Nach Fristablauf wird die Vergütung wegen eines unerheblichen Werkmangels gemindert. | Die Werkvergütung wird im geprüften Umfang durch die erklärte Minderung herabgesetzt. · Die festgestellte Unerheblichkeit sperrt diese Minderung nicht. | 1 | 0 |
+| `638-NOCH-KEINE-FRISTREIFE` | Die Erklärung ging vor Fristende ohne belegte Ausnahme zu. | — | 3 | 0 |
+| `638-UMFANG-TEILLEISTUNG` | Geschütztes Interesse an der Teilleistung steht dem konkret ausgeübten Umfang entgegen. | — | 3 | 0 |
+| `638-BESTELLER-VERANTWORTLICH` | Der Besteller hat den maßgeblichen Umstand weit überwiegend zu vertreten. | — | 3 | 0 |
+| `638-ERKLAERUNG-ALLE` | Zwei Besteller und zwei Unternehmer sind bei vollständiger Ausübung einbezogen. | Die Werkvergütung wird im geprüften Umfang durch die erklärte Minderung herabgesetzt. · Die festgestellte Unerheblichkeit sperrt diese Minderung nicht. · Alle Beteiligten auf Besteller- und Unternehmerseite sind in den Minderungsvorgang einbezogen. | 0 | 0 |
+| `638-EIN-UNTERNEHMER-FEHLT` | Für ein erforderliches Paar fehlt nach geschlossenem Aktenstand der Zugang. | — | 3 | 0 |
+| `638-ZUGANG-AKTE-OFFEN` | Fehlender Zugangsbeleg bei unvollständiger Akte lässt vollständige Ausübung offen. | — | 0 | 3 |
+| `638-GEAUSSERTE-VERJAEHRUNG` | Der Unternehmer beruft sich im geprüften Umfang nach Zugang auf die bereits durchgreifende Verjährung. | — | 3 | 0 |
+| `638-VERJAEHRUNG-OFFEN` | Im konkreten Fall bleibt die Sperre nach § 634a Abs. 5 und § 218 offen. | — | 1 | 2 |
+| `638-WERTE-BEI-VERTRAGSSCHLUSS` | Das Verhältnis der Vergleichswerte bei Vertragsschluss ergibt exakt 80.000 Cent. | Geminderte Vergütung 80000 Cent | 2 | 0 |
+| `638-FALSCHER-WERTSTICHTAG` | Die Werte beziehen sich auf den Zeitpunkt der Minderung. | — | 3 | 0 |
+| `638-ERFORDERLICHE-SCHAETZUNG` | Die erforderliche Schätzung ermittelt beide Vergleichswerte zum richtigen Stichtag. | Geminderte Vergütung 80000 Cent · Die Vergleichswerte zum Zeitpunkt des Vertragsschlusses sind durch Schätzung zu ermitteln. · Die Vergleichswerte richten sich nach der erforderlichen Schätzung. | 0 | 0 |
+| `638-SCHAETZUNG-NOCH-AUSSTEHEND` | Eine Schätzung ist rechtlich erforderlich. Schätzwerte liegen noch nicht vor. | Die Vergleichswerte zum Zeitpunkt des Vertragsschlusses sind durch Schätzung zu ermitteln. | 0 | 2 |
+| `638-SCHAETZUNGSBEDARF-OFFEN` | Die Erforderlichkeit der gewählten Schätzung bleibt offen. | — | 0 | 3 |
+| `638-MEHRBETRAG-UND-NUTZUNG` | Der Besteller zahlte 110.000 Cent auf die geminderte Vergütung von 80.000 Cent. | Der Unternehmer schuldet die Rückzahlung des Überzahlungsbetrags, 30000 Cent · Der Unternehmer schuldet die Herausgabe der konkret gezogenen Nutzungen des Überzahlungsbetrags. | 2 | 0 |
+| `638-KEIN-MEHRBETRAG` | Die tatsächliche Zahlung von 72.000 Cent liegt unter der geminderten Vergütung. | — | 4 | 0 |
+| `638-ENTGANGENE-NUTZUNG` | Der Unternehmer unterlässt eine mögliche und rechtlich gebotene Nutzung des gezahlten Mehrbetrags. | Der Unternehmer schuldet die Rückzahlung des Überzahlungsbetrags, 30000 Cent · Für die rechtlich gebotene und mögliche, aber unterbliebene Nutzung ist Wertersatz geschuldet. | 2 | 0 |
+| `638-NUTZUNG-VOR-ZAHLUNG` | Der Nutzungsvorgang wird auf einen Zeitpunkt vor der Zahlung datiert. | Der Unternehmer schuldet die Rückzahlung des Überzahlungsbetrags, 30000 Cent | 3 | 0 |
+| `638-NUTZUNG-EIGENE-SORGFALT` | Ein in der entsprechenden Anwendung bestätigter Privilegierungsmaßstab ist eingehalten. | Der Unternehmer schuldet die Rückzahlung des Überzahlungsbetrags, 30000 Cent · Der entsprechend einschlägige Maßstab eigener Sorgfalt schließt den Wertersatz im geprüften Umfang aus. | 2 | 0 |
+| `639-ARGLIST-GLEICHER-MANGEL` | Ein vorvertraglich arglistig verschwiegener Befund betrifft gerade die erfasste Werkfunktion. | Der Unternehmer kann sich hier wegen arglistigen Verschweigens des bezeichneten Mangels nicht auf die Beschränkung berufen. | 1 | 0 |
+| `639-GARANTIE-GLEICHER-MANGEL` | Der Unternehmer garantiert die konkret betroffene Werkbeschaffenheit. | Der Unternehmer kann sich im Umfang der bezeichneten Beschaffenheitsgarantie nicht auf die Beschränkung berufen. | 1 | 0 |
+| `639-GARANTIE-ANDERE-EIGENSCHAFT` | Die Garantie deckt eine andere Beschaffenheit des Werks. | — | 2 | 0 |
+| `639-VERHALTEN-OFFEN` | Arglistiges Verschweigen bleibt bei offenem Befund ungeklärt. | — | 1 | 1 |
+| `639-MINDERUNG-TROTZ-KLAUSEL` | § 639 verdrängt die einzige im Fall beurteilte Beschränkung der Minderung. | Die Werkvergütung wird im geprüften Umfang durch die erklärte Minderung herabgesetzt. · Die festgestellte Unerheblichkeit sperrt diese Minderung nicht. | 1 | 0 |
 
 ## Abschlagszahlungen nach § 632a BGB
 
