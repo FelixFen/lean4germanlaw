@@ -22,14 +22,18 @@ def passages(node):
     """
     chunks = []
     buffer = []
+    item_stack = []
+    next_item = 0
 
     def flush(path, sentence):
         text = normalize("".join(buffer))
         buffer.clear()
         if text:
-            chunks.append({"path": list(path), "sentenceMarker": sentence, "text": text})
+            chunks.append({"path": list(path), "itemIds": item_stack.copy(),
+                           "sentenceMarker": sentence, "text": text})
 
     def walk(element, path, sentence):
+        nonlocal next_item
         buffer.append(element.text or "")
         for child in element:
             tag = child.tag
@@ -45,8 +49,11 @@ def passages(node):
                     if label.tag != "DT" or item.tag != "DD":
                         raise ValueError("Unbekannte Listenstruktur im Gesetzes-XML")
                     item_path = (*path, normalize("".join(label.itertext())))
+                    next_item += 1
+                    item_stack.append(next_item)
                     item_sentence = walk(item, item_path, None)
                     flush(item_path, item_sentence)
+                    item_stack.pop()
                     buffer.append(item.tail or "")
             elif tag == "table":
                 flush(path, sentence)

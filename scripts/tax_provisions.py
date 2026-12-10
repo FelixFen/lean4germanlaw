@@ -76,6 +76,8 @@ def passage_counts(root, sections):
                 verify_text(node, chunks)
                 if unit["status"] != ACTIVE:
                     continue
+                nonempty_items = set()
+                linked_items = set()
                 for p in chunks:
                     # A subsection label on its own and layout punctuation do not
                     # assert anything. Numeric table cells do carry legal content.
@@ -83,9 +85,16 @@ def passage_counts(root, sections):
                         continue
                     totals["passages"] += 1
                     totals["direct"] += bool(p["directRules"])
+                    if not re.fullmatch(r"(?:bis \w+[.)]\s+)?\(?(?:weggefallen|aufgehoben|gegenstandslos)\)?[.,;]?|(?:und|oder)[.,;]?",
+                                        p["text"], flags=re.I):
+                        nonempty_items.update(p["itemIds"])
+                    if p["directRules"]:
+                        linked_items.update(p["itemIds"])
                     if EXCEPTION_WORDING.search(p["text"]):
                         totals["exceptionWording"] += 1
                         totals["exceptionsDirect"] += bool(p["directRules"])
+                totals["listItems"] += len(nonempty_items)
+                totals["listItemsLinked"] += len(nonempty_items & linked_items)
     return totals
 
 

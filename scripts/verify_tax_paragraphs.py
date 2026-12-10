@@ -139,7 +139,14 @@ def test_inputs(law, sections, hand_cases):
     return cases
 
 
-def verify_paragraphs(catalog, builds, lake):
+TAX_DEMO = ROOT / ".lake" / "build" / "bin" / ("tax-demo.exe" if os.name == "nt" else "tax-demo")
+
+
+def tax_demo(*args):
+    return subprocess.check_output([TAX_DEMO, *args], cwd=ROOT, encoding="utf-8")
+
+
+def verify_paragraphs(catalog, builds):
     hand_cases = read_json(SOURCE_DIR / "paragraph-cases.json")
     for path in sorted((SOURCE_DIR / "detail-cases").glob("*.json")):
         extra = read_json(path)
@@ -152,7 +159,7 @@ def verify_paragraphs(catalog, builds, lake):
     with TemporaryDirectory() as temp:
         path = Path(temp) / "cases.json"
         for law, sections in catalog.items():
-            listed = json.loads(lake("exe", "tax-demo", "--paragraphs", law))
+            listed = json.loads(tax_demo("--paragraphs", law))
             if listed["sourceBuild"] != builds[law] or listed["law"] != law:
                 raise ValueError(f"{law}: falscher Quellenstand in der Lean-Ausgabe")
             entries = listed["result"]
@@ -170,7 +177,7 @@ def verify_paragraphs(catalog, builds, lake):
                 inputs = [{"paragraph": n, "facts": f, **({"rule": i} if i is not None else {})}
                           for n, i, f, _ in batch]
                 path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8")
-                results = json.loads(lake("exe", "tax-demo", "--cases", law, path))["result"]
+                results = json.loads(tax_demo("--cases", law, path))["result"]
                 if len(results) != len(batch):
                     raise ValueError(f"{law}: unvollständiger Prüflauf")
                 for (name, selected, facts, expected), result in zip(batch, results):
@@ -193,7 +200,7 @@ def verify_paragraphs(catalog, builds, lake):
 
 def verify_cli_inputs(cwd, source_build):
     """Run the compiled CLI from outside the checkout, using its stdin interface."""
-    binary = ROOT / ".lake" / "build" / "bin" / ("tax-demo.exe" if os.name == "nt" else "tax-demo")
+    binary = TAX_DEMO
     cases = ["--cases", "estg", "-"]
     facts = ["--paragraph", "estg", "105", "--facts", "-"]
     amount = "Berechnete Mobilitätsprämie in Cent"

@@ -17,7 +17,7 @@ from tax_sources import load_inventory, read_snapshot, SOURCE_DIR
 from tax_table_rules import render_tables
 from tax_annex_rules import render_annexes
 from tax_provisions import passage_counts
-from verify_tax_paragraphs import verify_paragraphs
+from verify_tax_paragraphs import tax_demo, verify_paragraphs
 from verify_packages import (FINDING_STATUS, LEAN_NAME, check_witnesses, known_sources,
                              read_json, unique_object, verify_audit_names, write_audit)
 
@@ -132,14 +132,15 @@ def markdown(inventory, packages, proofs, catalog, counts, wording):
               "`python3 scripts/tax_provisions.py ustg 19 --absatz 3` zeigt den Wortlaut mit Gliederung "
               "und den zugeordneten Bedingungen und Rechtsfolgen.", "",
               "### Fundstellen innerhalb der Absätze", "",
-              "| Gesetz | Textpassagen | Mit eindeutigem Direktzitat | Passagen mit ausdrücklicher Ausnahmesprache | Davon mit Direktzitat |",
-              "| --- | ---: | ---: | ---: | ---: |"]
+              "| Gesetz | Textpassagen | Mit eindeutigem Direktzitat | Aktive Listenelemente | Davon mit Regelbeleg | Passagen mit ausdrücklicher Ausnahmesprache | Davon mit Direktzitat |",
+              "| --- | ---: | ---: | ---: | ---: | ---: | ---: |"]
     for book in inventory:
         w = wording[book["law"]]
-        lines.append(f"| {book['law']} | {w['passages']} | {w['direct']} | {w['exceptionWording']} | {w['exceptionsDirect']} |")
+        lines.append(f"| {book['law']} | {w['passages']} | {w['direct']} | {w['listItems']} | {w['listItemsLinked']} | {w['exceptionWording']} | {w['exceptionsDirect']} |")
     lines += ["", "Eine Passage ist ein Textstück des XML mit derselben Satzmarke und Gliederung, "
               "beispielsweise ein Buchstabe oder eine Tabellenzelle. Ein Direktzitat verknüpft einen Ausschnitt "
               "eindeutig mit einer ausführbaren Regel. Eine Regel kann mehrere Voraussetzungen zusammen behandeln. "
+              "Ein aktives Listenelement zählt einzeln, auch bei wiederholter Nummerierung. Sein Regelbeleg kann in einem untergeordneten Buchstaben stehen. "
               "Der Suchfilter für Ausnahmesprache erfasst unter anderem „es sei denn“ und „gilt nicht“. "
               "Sonderfälle können auch ohne solche Wörter formuliert sein. Aus diesen Zahlen lässt sich "
               "keine vollständige semantische Abdeckung ableiten.", ""]
@@ -184,9 +185,10 @@ def main():
         sys.stdout.buffer.write(payload.encode("utf-8"))
         return
     proofs = check_proofs(inventory)
-    run = json.loads(lake("exe", "tax-demo", "--json"), object_pairs_hook=unique_object)
+    lake("build", "tax-demo")
+    run = json.loads(tax_demo("--json"), object_pairs_hook=unique_object)
     check_cases(inventory, run)
-    counts = verify_paragraphs(catalog, run["sourceBuilds"], lake)
+    counts = verify_paragraphs(catalog, run["sourceBuilds"])
     if args.report:
         with args.report.open("w", encoding="utf-8", newline="\n") as out:
             out.write(markdown(inventory, run["packages"], proofs, catalog, counts, wording))

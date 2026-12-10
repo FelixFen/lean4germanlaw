@@ -22,7 +22,24 @@ def support_funds(annex):
 
 def agricultural_limits(annex):
     # A square metre is also sufficient for the smallest threshold (0,015 ha).
-    _, limits = map(table_rows, annex.iter("table"))
+    rates, limits = map(table_rows, annex.iter("table"))
+    (land, land_rate), (first, zero_rate), (additional, animal_rate) = rates
+    assert "Hektar" in land and "ersten 25 Vieheinheiten" in first and "weiteren Vieheinheiten" in additional
+    land_anchor = "Abs. 4 | Als Grundbetrag je Hektar der landwirtschaftlichen Nutzung"
+    animal_anchor = "Abs. 4 | Als Zuschlag für Tierzucht und Tierhaltung"
+    yield ("§ 13a", land_anchor, "Grundbetrag nach § 13a Absatz 4 ist zu ermitteln",
+           f"Pro selbst bewirtschaftetem Hektar sind {land_rate} anzusetzen. Angefangene Hektar zählen anteilig.")
+    for test, rate, scope in [("<= 2500", zero_rate, "Für den gesamten Tierbestand"),
+                              ("> 2500", animal_rate, "Für den Anteil oberhalb von 25 Vieheinheiten")]:
+        yield ("§ 13a", animal_anchor,
+               "Gewinnermittlung nach § 13a ist anwendbar && Tierbestand in Hundertsteln einer Vieheinheit " + test,
+               f"{scope} beträgt der Zuschlag {rate}. Bruchteile werden anteilig angesetzt.")
+    expenses = next(p["text"] for node in annex.findall("textdaten/text/Content/P") for p in passages(node)
+                    if p["path"] == ["3."] and "die Betriebsausgaben" in p["text"])
+    percent = re.search(r"die Betriebsausgaben (\d+) Prozent der Betriebseinnahmen", expenses)[1]
+    yield ("§ 13a", "Abs. 7 / 3. | abzüglich der pauschalen Betriebsausgaben nach Anlage 1a Nummer 3",
+           "Durchschnittssatzgewinnermittlung erfasst gewerbliche Tätigkeiten, die der Land- und Forstwirtschaft zuzurechnen sind",
+           f"Vom Betriebseinnahmenbetrag aus diesen Tätigkeiten sind {percent} Prozent als pauschale Betriebsausgaben abzuziehen.")
     assert limits[1] == ["1", "2", "3"]
     for name, eligibility, profit in limits[2:]:
         if name.startswith("Nutzungsteil Gemüsebau"):
