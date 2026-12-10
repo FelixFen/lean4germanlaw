@@ -103,25 +103,28 @@ def PoolGain.basis (r : PoolGain) : Guard :=
       r.gainedPreciselyThisThroughTransaction,
     fact source "Die Bereicherung trat in genau diesem Gesamtgut ein" r.receivedForSamePool]
 
-def PoolGain.restoration (r : PoolGain) : Guard :=
-  let source := enrichmentSource
-  .all [r.basis,
-    match r.restitution with
-    | .returnAsset asset assessed =>
-      if asset == r.asset then fact source "Die rechtlich zugeordnete Herausgabe in Natur ist nach den §§ 812 ff. geschuldet" assessed
-      else gap source "Die bereicherungsrechtliche Prüfung betrifft den hier erlangten Gegenstand"
-    | .compensateValue cents assessed => .all [.check "Ein positiver Bereicherungswertersatz ist beziffert" (0 < cents),
-      fact source "Der bezifferte Wertersatz ist nach den §§ 812 ff. für diesen Vorgang geschuldet" assessed]
-    | .noRestitution .yes => .bottom
-    | .noRestitution .disputed | .disputed => fact source "Rechtsgrund oder Umfang der bereicherungsrechtlichen Rückgabe ist streitig" .disputed
-    | _ => gap source "Ob und in welchem Umfang nach den §§ 812 ff. Herausgabe oder Wertersatz geschuldet ist, wurde geprüft"]
+def EnrichmentReview.assessed (review : EnrichmentReview) (subject source : String) : Guard :=
+  match review with
+  | .returnAsset asset assessed =>
+    if asset == subject then fact source "Die rechtlich zugeordnete Herausgabe in Natur ist nach den §§ 812 ff. geschuldet" assessed
+    else gap source "Die bereicherungsrechtliche Prüfung betrifft den hier erlangten Gegenstand"
+  | .compensateValue cents assessed => .all [.check "Ein positiver Bereicherungswertersatz ist beziffert" (0 < cents),
+    fact source "Der bezifferte Wertersatz ist nach den §§ 812 ff. für diesen Vorgang geschuldet" assessed]
+  | .noRestitution .yes => .bottom
+  | .noRestitution .disputed | .disputed => fact source "Rechtsgrund oder Umfang der bereicherungsrechtlichen Rückgabe ist streitig" .disputed
+  | _ => gap source "Ob und in welchem Umfang nach den §§ 812 ff. Herausgabe oder Wertersatz geschuldet ist, wurde geprüft"
+
+def EnrichmentReview.outcome (review : EnrichmentReview) : String :=
+  match review with
+  | .returnAsset asset _ => "Der nach Bereicherungsrecht herauszugebende Gegenstand „" ++ asset ++ "“ ist aus dem Gesamtgut herauszugeben."
+  | .compensateValue cents _ => s!"Der nach Bereicherungsrecht geschuldete Wertersatz von {cents} Cent ist aus dem Gesamtgut zu leisten."
+  | _ => "Eine geschuldete Herausgabe nach den Regeln der ungerechtfertigten Bereicherung erfolgt aus diesem Gesamtgut."
+
+def PoolGain.restoration (r : PoolGain) : Guard := .all [r.basis,r.restitution.assessed r.asset enrichmentSource]
 
 def PoolGain.rules (r : PoolGain) : List (Branch String) :=
   let label := r.transaction.id ++ " / " ++ r.asset ++ " / " ++ r.recipient
-  let outcome := match r.restitution with
-    | .returnAsset asset _ => "Der nach Bereicherungsrecht herauszugebende Gegenstand „" ++ asset ++ "“ ist aus dem Gesamtgut herauszugeben."
-    | .compensateValue cents _ => s!"Der nach Bereicherungsrecht geschuldete Wertersatz von {cents} Cent ist aus dem Gesamtgut zu leisten."
-    | _ => "Eine geschuldete Herausgabe nach den Regeln der ungerechtfertigten Bereicherung erfolgt aus diesem Gesamtgut."
+  let outcome := r.restitution.outcome
   [emit "zustimmungsbeduerftiges-geschaeft-bereichert-gesamtgut" label
     "Die auf dieses Geschäft zurückgehende Gesamtgutsbereicherung ist am Maßstab der ungerechtfertigten Bereicherung zu prüfen."
     [enrichmentSource] r.basis r.received.time,

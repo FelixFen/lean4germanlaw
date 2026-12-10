@@ -1,0 +1,432 @@
+{
+  "schemaVersion": 1,
+  "id": "broker-fees",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.BrokerFeesCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.BrokerFees",
+    "GermanLegalLean.Verification.IndependentBrokerFees"
+  ],
+  "limits": [
+    "Prüfgegenstand sind einzelne rechtlich zusammengehörige Makler-, Zielvertrags- und Gebührenakten. Die zeitliche Anwendbarkeit des gepinnten Normenstands und die allgemeine Wirksamkeit des Auftrags bleiben zu belegende Eingaben.",
+    "Die Dienstvertragsvermittlung prüft geltend gemachte gerichtliche Herabsetzung im Abschnitt des § 655. Sonderfragen des § 655a ff., der Wohnungsvermittlung, der Textform, Betriebserlaubnis und des Verbraucherschutzes bedürfen eigener Zuordnungen.",
+    "Ursächlichkeit, Identität des wirtschaftlichen Geschäfts, Unverhältnismäßigkeit, Üblichkeit und Vertragswidrigkeit werden einzeln festgestellt. Zahlung und rechtliche Tilgung des genau bezeichneten Lohns bleiben getrennt.",
+    "Der gewöhnliche zeitliche Weg setzt die belegte Ursächlichkeit der Tätigkeit für den Hauptvertrag voraus. Eine Tätigkeit vor Beginn des Maklerauftrags kann erfasst werden, wenn die spätere wirksame Vergütungsabrede sie ausdrücklich rechtlich trägt. Allgemeine Wirksamkeit aufschiebender Bedingungen und etwaige Fiktionen bleiben im benannten Bedingungsbeleg erkennbar."
+  ],
+  "sections": [
+    {
+      "paragraph": "652",
+      "xmlDocumentId": "BJNR001950896BJNE067903360",
+      "sha256": "f5e1c3b7ca8d70a5d0e3146a1762bdc8ae197c25e8cee5fda98b381ba2673433",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.652.1.1.successful-brokerage-required-for-the-promised-fee",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist zur Entrichtung des Lohnes nur verpflichtet, wenn der Vertrag infolge des Nachweises oder infolge der Vermittlung des Maklers zustande kommt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.Mandate.applies",
+            "GermanLegalLean.BGB.BrokerFees.Promise.agreed",
+            "GermanLegalLean.BGB.BrokerFees.Deal.success",
+            "GermanLegalLean.BGB.BrokerFees.feeDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.noncausal_conclusion_and_a_broker_act_for_a_different_engagement_do_not_earn_this_fee",
+            "GermanLegalLean.BGB.IndependentBrokerFees.attributed_work_must_cause_the_exact_contract",
+            "GermanLegalLean.BGB.IndependentBrokerFees.failed_gratuitous_agreement_does_not_establish_a_price",
+            "GermanLegalLean.BGB.IndependentBrokerFees.forfeiture_is_scoped_to_the_actual_contracting_party"
+          ],
+          "caseIds": [
+            "broker-fees-causal-conclusion",
+            "broker-fees-no-causal-conclusion",
+            "broker-fees-causal-link-open",
+            "broker-fees-prior-work-covered",
+            "broker-fees-prior-work-open",
+            "broker-fees-forbidden-other-side"
+          ],
+          "premises": [
+            "Wirksamkeit des Maklerauftrags und des bezeichneten Hauptvertrags, rechtliche Ergebnisgleichheit und Ursächlichkeit der konkret zugeordneten Tätigkeit sind einzeln geprüft oder als offen ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.652.1.2.condition-must-be-fulfilled-before-demanding-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird der Vertrag unter einer aufschiebenden Bedingung geschlossen, so kann der Maklerlohn erst verlangt werden, wenn die Bedingung eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.Deal.canDemandAt",
+            "GermanLegalLean.BGB.BrokerFees.feeDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.exact_condition_occurrence_is_independent_of_a_valid_causal_conclusion",
+            "GermanLegalLean.BGB.IndependentBrokerFees.actual_trigger_changes_demand_without_changing_conclusion",
+            "GermanLegalLean.BGB.IndependentBrokerFees.foreign_trigger_leaves_actual_clause_open_without_absence_finding"
+          ],
+          "caseIds": [
+            "broker-fees-condition-entered",
+            "broker-fees-no-condition-event",
+            "broker-fees-condition-not-yet",
+            "broker-fees-other-condition",
+            "broker-fees-condition-contested"
+          ],
+          "premises": [
+            "Aufschiebende Wirkung und tatsächlicher Eintritt sind für exakt die identifizierte Klausel im konkreten Hauptvertrag beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.652.2.1.reimbursement-requires-an-agreement",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Aufwendungen sind dem Makler nur zu ersetzen, wenn es vereinbart ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.Expenses.reimbursement",
+            "GermanLegalLean.BGB.BrokerFees.expensesDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.agreed_expense_does_not_depend_on_the_conclusion_of_the_main_contract",
+            "GermanLegalLean.BGB.IndependentBrokerFees.expense_agreement_is_independent_of_price_and_main_deal",
+            "GermanLegalLean.BGB.IndependentBrokerFees.unknown_counterparty_does_not_block_an_agreed_expense_and_implied_price"
+          ],
+          "caseIds": [
+            "broker-fees-causal-conclusion",
+            "broker-fees-no-cost-agreement",
+            "broker-fees-forbidden-other-side"
+          ],
+          "premises": [
+            "Der bezifferte Aufwand ist innerhalb der bezeichneten Vereinbarung tatsächlich für diesen Auftrag entstanden."
+          ]
+        },
+        {
+          "id": "bgb.652.2.2.agreed-expenses-independent-of-conclusion",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt auch dann, wenn ein Vertrag nicht zustande kommt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.expensesDespiteNoDeal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.agreed_expense_does_not_depend_on_the_conclusion_of_the_main_contract",
+            "GermanLegalLean.BGB.IndependentBrokerFees.expense_agreement_is_independent_of_price_and_main_deal",
+            "GermanLegalLean.BGB.IndependentBrokerFees.unknown_counterparty_does_not_block_an_agreed_expense_and_implied_price",
+            "GermanLegalLean.BGB.IndependentBrokerFees.the_no_deal_expense_branch_uses_the_correct_mandate",
+            "GermanLegalLean.BGB.IndependentBrokerFees.a_failed_prospect_is_not_an_exhaustive_no_deal_finding"
+          ],
+          "caseIds": [
+            "broker-fees-costs-without-contract",
+            "broker-fees-expenses-no-identified-counterparty",
+            "broker-fees-negative-only-one-proposal",
+            "broker-fees-other-contract-did-not-close"
+          ],
+          "premises": [
+            "Die Akte bestätigt das Ausbleiben des konkret erwarteten Hauptvertrags und die erforderliche Aufwendungsabrede."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "653",
+      "xmlDocumentId": "BJNR001950896BJNE068003360",
+      "sha256": "f40bfeff628d0cfa5a143e01b35c3e51bce9a54f3825d8981ea2f7aa4166915d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.653.1.1.fee-deemed-agreed-in-expected-paid-engagement",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die dem Makler übertragene Leistung den Umständen nach nur gegen eine Vergütung zu erwarten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.Promise.tacit",
+            "GermanLegalLean.BGB.BrokerFees.Promise.agreed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.the_tacit_agreement_and_the_tariff_and_local_custom_do_different_work",
+            "GermanLegalLean.BGB.IndependentBrokerFees.unknown_counterparty_does_not_block_an_agreed_expense_and_implied_price",
+            "GermanLegalLean.BGB.IndependentBrokerFees.failed_gratuitous_agreement_does_not_establish_a_price"
+          ],
+          "caseIds": [
+            "broker-fees-expected-fee",
+            "broker-fees-expectation-disproved"
+          ],
+          "premises": [
+            "Übertragung und Vergütungserwartung sind für dieselbe konkrete Tätigkeit beurteilt. Eine entgegenstehende wirksame Abrede fehlt nach der Akte."
+          ]
+        },
+        {
+          "id": "bgb.653.2.1.applicable-tariff-sets-unspecified-fee",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei dem Bestehen einer Taxe der taxmäßige Lohn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.FeeRate.undetermined",
+            "GermanLegalLean.BGB.BrokerFees.FeeRate.tariffAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.the_tacit_agreement_and_the_tariff_and_local_custom_do_different_work",
+            "GermanLegalLean.BGB.IndependentBrokerFees.an_applicable_tax_precedes_custom_but_unknown_tax_does_not"
+          ],
+          "caseIds": [
+            "broker-fees-causal-conclusion",
+            "broker-fees-fixed-fee",
+            "broker-fees-tariff-unknown"
+          ],
+          "premises": [
+            "Anwendbarkeit und Höhe der ausdrücklich ausgewiesenen Taxe sind rechtliche Fallprämissen."
+          ]
+        },
+        {
+          "id": "bgb.653.2.1.customary-fee-if-no-tariff-applies",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "in Ermangelung einer Taxe der übliche Lohn als vereinbart anzusehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.FeeRate.customaryAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.the_tacit_agreement_and_the_tariff_and_local_custom_do_different_work",
+            "GermanLegalLean.BGB.IndependentBrokerFees.an_applicable_tax_precedes_custom_but_unknown_tax_does_not"
+          ],
+          "caseIds": [
+            "broker-fees-customary-without-tariff",
+            "broker-fees-causal-conclusion",
+            "broker-fees-tariff-unknown"
+          ],
+          "premises": [
+            "Das Fehlen einer einschlägigen Taxe und die hinreichend konkret ermittelte übliche Vergütung sind getrennt belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "654",
+      "xmlDocumentId": "BJNR001950896BJNE068103360",
+      "sha256": "cf602845f88c46802010116de61b5d3715943763cba6fdfc9075a62dcbe344af",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.654.1.fee-and-expenses-barred-for-contractually-prohibited-dual-work",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf den Maklerlohn und den Ersatz von Aufwendungen ist ausgeschlossen, wenn der Makler dem Inhalt des Vertrags zuwider auch für den anderen Teil tätig gewesen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.DualService.forfeits",
+            "GermanLegalLean.BGB.BrokerFees.feeDue",
+            "GermanLegalLean.BGB.BrokerFees.expensesDue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.exact_prohibited_dual_work_blocks_both_possible_claims_independently",
+            "GermanLegalLean.BGB.IndependentBrokerFees.dual_service_is_transactional_and_disproves_expenses_too",
+            "GermanLegalLean.BGB.IndependentBrokerFees.forfeiture_is_scoped_to_the_actual_contracting_party"
+          ],
+          "caseIds": [
+            "broker-fees-forbidden-other-side",
+            "broker-fees-allowed-other-side",
+            "broker-fees-wrong-dual-file"
+          ],
+          "premises": [
+            "Identifikation der anderen Seite und tatsächliche Tätigkeit sind von der rechtlichen Vertragswidrigkeit getrennt. Aus einer unvollständigen Akte folgt keine Entlastung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "655",
+      "xmlDocumentId": "BJNR001950896BJNE068203360",
+      "sha256": "88de324f901a4ccf989dd364446f283394d32daccd09e833003d7f41b807010d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.655.1.judgment-on-debtors-application-can-reduce-disproportionate-fee",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann er auf Antrag des Schuldners durch Urteil auf den angemessenen Betrag herabgesetzt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.ReductionReview.eligible",
+            "GermanLegalLean.BGB.BrokerFees.ReductionJudgment.reducedTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.the_judgment_reduces_to_the_proved_amount_only_on_the_debtors_own_applicable_application",
+            "GermanLegalLean.BGB.IndependentBrokerFees.an_amount_requires_the_later_related_judgment_before_full_payment",
+            "GermanLegalLean.BGB.IndependentBrokerFees.petition_and_judgment_require_separate_identity_and_order"
+          ],
+          "caseIds": [
+            "broker-fees-excess-judgment",
+            "broker-fees-different-request",
+            "broker-fees-different-contract-kind"
+          ],
+          "premises": [
+            "Unverhältnismäßigkeit, Angemessenheit, Antrag, Rechtswirkung des Urteils und Zuordnung zum bezeichneten Dienstvertrag bleiben einzeln bezeichnet. Es gilt keine erfundene Preisschwelle."
+          ]
+        },
+        {
+          "id": "bgb.655.2.payment-bars-reduction",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nach der Entrichtung des Lohnes ist die Herabsetzung ausgeschlossen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.PaidFee.before",
+            "GermanLegalLean.BGB.BrokerFees.ReductionReview.eligible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.the_judgment_reduces_to_the_proved_amount_only_on_the_debtors_own_applicable_application",
+            "GermanLegalLean.BGB.IndependentBrokerFees.an_amount_requires_the_later_related_judgment_before_full_payment"
+          ],
+          "caseIds": [
+            "broker-fees-entire-fee-already-paid",
+            "broker-fees-excess-judgment"
+          ],
+          "premises": [
+            "Vollständige Zahlung auf den konkreten Lohn und rechtlich maßgeblicher Zeitpunkt sind getrennt festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "656",
+      "xmlDocumentId": "BJNR001950896BJNE068303360",
+      "sha256": "fe62a91ee9abfd7fb7d52bea5ab58010d2ac383d6aca2529dcee2197f828d0fe",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.656.1.1.marriage-brokerage-promise-creates-no-obligation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für die Vermittlung des Zustandekommens einer Ehe wird eine Verbindlichkeit nicht begründet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.MarriagePromise.noBindingDebt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.marriage_remuneration_and_related_acknowledgment_have_no_debt_and_only_the_stated_refund_ground_is_barred",
+            "GermanLegalLean.BGB.IndependentBrokerFees.no_candidate_identity_still_allows_marriage_brokerage_protection"
+          ],
+          "caseIds": [
+            "broker-fees-marriage-no-debt",
+            "broker-fees-marriage-acknowledgment"
+          ],
+          "premises": [
+            "Der konkret bezeichnete Lohn ist nach der Akte für die Ehevermittlung oder den Nachweis einer Heiratsgelegenheit versprochen."
+          ]
+        },
+        {
+          "id": "bgb.656.1.2.performance-not-recoverable-solely-for-absence-of-obligation",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das auf Grund des Versprechens Geleistete kann nicht deshalb zurückgefordert werden, weil eine Verbindlichkeit nicht bestanden hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.MarriagePayment.recoveryBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.marriage_remuneration_and_related_acknowledgment_have_no_debt_and_only_the_stated_refund_ground_is_barred",
+            "GermanLegalLean.BGB.IndependentBrokerFees.marriage_refund_exclusion_is_limited_to_the_concrete_payment_and_reason"
+          ],
+          "caseIds": [
+            "broker-fees-marriage-no-debt",
+            "broker-fees-marriage-other-refund-ground",
+            "broker-fees-marriage-acknowledgment"
+          ],
+          "premises": [
+            "Die Rückforderungsprüfung betrifft ausschließlich das Fehlen einer Verbindlichkeit. Andere mögliche Anspruchsgrundlagen bleiben eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.656.2.1.same-rules-for-an-obligation-undertaken-to-fulfil-the-promise",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "zum Zwecke der Erfüllung des Versprechens dem Makler gegenüber eine Verbindlichkeit eingeht, insbesondere für ein Schuldanerkenntnis.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.BrokerFees.MarriageUndertaking.noBindingDebt",
+            "GermanLegalLean.BGB.BrokerFees.MarriagePayment.recoveryBarred"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.BrokerFeesCases.marriage_remuneration_and_related_acknowledgment_have_no_debt_and_only_the_stated_refund_ground_is_barred",
+            "GermanLegalLean.BGB.IndependentBrokerFees.marriage_refund_exclusion_is_limited_to_the_concrete_payment_and_reason"
+          ],
+          "caseIds": [
+            "broker-fees-marriage-acknowledgment",
+            "broker-fees-marriage-wrong-obligation"
+          ],
+          "premises": [
+            "Erfüllungszweck, exaktes ursprüngliches Lohnversprechen und Zuordnung der weiteren Vereinbarung sind rechtlich belegt oder offen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Geprüfter Widerrufspfad zum konsolidierten Pin ab dem maßgeblich attestierten Vertragskalendertag nach Art. 229 § 32 Absatz 1. Das anwendbare Online-Regime, andere aktuelle oder historische Änderungen und Normen des internationalen Privatrechts sind fallbezogen zu belegen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "158",
+          "xmlDocumentId": "BJNR001950896BJNE015002377",
+          "sha256": "89a91261e22f7bb6559db21164ed3c45faf128ec09bee50240f22e5ed4aad874",
+          "pinpoint": "Aufschiebende Wirkung als rechtliche Einordnung des Hauptvertrags.",
+          "usedBy": [
+            "bgb.652.1.2.condition-must-be-fulfilled-before-demanding-payment"
+          ]
+        },
+        {
+          "paragraph": "162",
+          "xmlDocumentId": "BJNR001950896BJNE015402377",
+          "sha256": "6de61ed804c79773725bc2c25e7c54a916a81bf8be0a381394d2d7eed3663fa6",
+          "pinpoint": "Eine wirksame Fiktion des Bedingungseintritts kann in den konkret geprüften Bedingungsbeleg eingehen.",
+          "usedBy": [
+            "bgb.652.1.2.condition-must-be-fulfilled-before-demanding-payment"
+          ]
+        },
+        {
+          "paragraph": "812",
+          "xmlDocumentId": "BJNR001950896BJNE084102377",
+          "sha256": "d322aad39b53132cc5ee0c291461c0e69ec854881042a0e10fa7abbd624f0583",
+          "pinpoint": "Andere bereicherungsrechtliche Voraussetzungen werden gesondert geprüft.",
+          "usedBy": [
+            "bgb.656.1.1.marriage-brokerage-promise-creates-no-obligation"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -232,8 +232,8 @@ structure ExternalOpposition where
 def ExternalOpposition.matches (o : ExternalOpposition) (r : RestrictiveAct) (b : BusinessAction) : Bool :=
   o.restriction == r.id && o.actor == b.third && o.action == b.id && o.externalSubject.id == b.id
 
-def ExternalOpposition.publicity (o : ExternalOpposition) (e : Enterprise) (b : BusinessAction) : Guard :=
-  let source := oppositionSource
+def ExternalOpposition.publicityFor (o : ExternalOpposition) (agreement : OperativeAgreement)
+    (b : BusinessAction) (source : String) : Guard :=
   let knowledge := match o.knowledge with
     | .checked checked known gross =>
       if o.externalSubject.start.time != some checked then gap source "Der Kenntnisbefund betrifft den gesetzlichen Zeitpunkt nach § 1412"
@@ -248,18 +248,20 @@ def ExternalOpposition.publicity (o : ExternalOpposition) (e : Enterprise) (b : 
     | .entry entry defense =>
       if defense.target.id == o.externalSubject.id && defense.target.start.time == o.externalSubject.start.time &&
           defense.target.source == o.externalSubject.source && defense.third == b.third && defense.spouse == b.operator then
-        entry.supports defense e.management.community.agreement
+        entry.supports defense agreement
       else gap source "Eintragsbeleg und Einwendung betreffen denselben Rechtsstreit oder dasselbe Rechtsgeschäft sowie diesen Dritten"
     | .excluded .yes => Guard.bottom
     | .excluded .disputed | .disputed => fact source "Anwendbarkeit einer fortwirkenden Eintragung ist streitig" .disputed
     | _ => gap source "Eine gegebenenfalls fortwirkende Eintragung ist für diesen Vorgang geprüft"
   .any [knowledge,entry]
 
-def ExternalOpposition.againstThird (o : ExternalOpposition) (r : RestrictiveAct)
-    (e : Enterprise) (b : BusinessAction) : Guard :=
-  let source := oppositionSource
-  let atTime := e.management.community.reviewedAt
-  .all [b.relevant e source,r.internal e,
+def ExternalOpposition.publicity (o : ExternalOpposition) (e : Enterprise) (b : BusinessAction) : Guard :=
+  o.publicityFor e.management.community.agreement b oppositionSource
+
+def ExternalOpposition.againstThirdFor (o : ExternalOpposition) (r : RestrictiveAct)
+    (agreement : OperativeAgreement) (atTime asOf : Tick) (b : BusinessAction) (source : String)
+    (relevantAction internalEffect : Guard) : Guard :=
+  .all [relevantAction,internalEffect,
     if !o.matches r b then
       gap source "Kenntnis oder Registerfortwirkung betreffen denselben Einspruch, Vorgang und Dritten"
     else if !b.matter.matchesSituation o.externalSubject then
@@ -267,13 +269,19 @@ def ExternalOpposition.againstThird (o : ExternalOpposition) (r : RestrictiveAct
     else if o.externalSubject.start.time != some atTime then
       gap source "Der Beleg gehört zur Vornahme des Geschäfts oder zur Rechtshängigkeit des konkret geprüften Rechtsstreits"
     else .all [
-      o.externalSubject.bound e.management.community.agreement.contract.asOf,
+      o.externalSubject.bound asOf,
       (match r.operative.time with
       | some started => .check "Die Beschränkung galt bereits am gesetzlich maßgeblichen Zeitpunkt" (started ≤ atTime)
       | none => gap source "Die Wirksamkeitszeit der Beschränkung ist zugeordnet"),
       fact source "Für dieses Geschäft oder Urteil ist der Kenntnis- oder Bekanntmachungsgegenstand bei Anwendung von § 1412 rechtlich zugeordnet"
         o.correspondenceTo1412Confirmed,
-      o.publicity e b]]
+      o.publicityFor {agreement with contract.asOf := asOf} b source]]
+
+def ExternalOpposition.againstThird (o : ExternalOpposition) (r : RestrictiveAct)
+    (e : Enterprise) (b : BusinessAction) : Guard :=
+  o.againstThirdFor r e.management.community.agreement e.management.community.reviewedAt
+    e.management.community.agreement.contract.asOf b oppositionSource
+    (b.relevant e oppositionSource) (r.internal e)
 
 structure BusinessReview where
   enterprise : Enterprise
