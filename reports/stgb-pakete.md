@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-119 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 330 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 84 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 84 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+120 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 334 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 85 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 85 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 222 Beweisterme und 402 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 393 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 225 Beweisterme und 407 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 401 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 246 der 330 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 250 der 334 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 69 | 71 |
-| 2 · Besonderer Teil | 406 | 50 | 356 |
+| 2 · Besonderer Teil | 406 | 51 | 355 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -388,6 +388,31 @@ Für 246 der 330 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-323c-help-already-given` | Mehrere Rettungskräfte versorgen den Verletzten bereits; weitere Hilfe ist nicht erforderlich. | — | 2 | 0 |
 | `stgb-323c-2-gawker` | Lea Kurz filmt den Unfall und versperrt den Sanitätern den Weg. | Behinderung von hilfeleistenden Personen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 1 | 0 |
 | `stgb-323c-2-no-obstruction` | Lea Kurz steht abseits und lässt die Sanitäter durch. | — | 2 | 0 |
+
+## Vortäuschen einer Straftat nach § 145d StGB
+
+[Quellenzuordnung](../sources/stgb-packages/false-report.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/FalseReport.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 145d | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 145d Abs. 1 bis 4 mit Subsidiarität zu §§ 164, 258, 258a.
+- Die Kataloge des § 126 Abs. 1 und des § 46b Abs. 1 Satz 1 Nr. 2 sowie der Nebengesetze werden nicht aufgeschlüsselt; die Zugehörigkeit ist eine Eingabe.
+- Wissen, Täuschungsinhalt und Milderungsabsicht werden festgestellt, nicht ausgelegt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-145d-fake-theft` | Mia Brandt zeigt einen Diebstahl ihres Fahrrads an, das sie selbst verkauft hat. | Vortäuschen einer Straftat: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-145d-honest-mistake` | Mia Brandt hält das Fahrrad irrtümlich für gestohlen. | — | 3 | 0 |
+| `stgb-145d-bomb-threat` | Ein Anrufer meldet der Polizei wahrheitswidrig einen bevorstehenden Anschlag. | Vortäuschen einer Straftat: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-145d-false-accusation` | Mia Brandt bezichtigt einen bestimmten Nachbarn des Diebstahls; § 164 geht vor. | — | 3 | 0 |
+| `stgb-145d-2-participant` | Ole Wirth beschreibt der Polizei einen erfundenen Täter für einen Einbruch, den ein Unbekannter beging. | Täuschung über Beteiligte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-145d-3-leniency` | Ein Angeklagter erfindet einen Mittäter, um als Kronzeuge eine Strafmilderung zu erhalten. | Täuschung über Beteiligte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Vortäuschen, um eine Strafmilderung zu erlangen: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 1 | 0 |
+| `stgb-145d-3-catalogue` | Ein Beschuldigter meldet wahrheitswidrig ein bevorstehendes Drogengeschäft, um nach § 31 BtMG milder bestraft zu werden. | Vortäuschen, um eine Strafmilderung zu erlangen: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 2 | 0 |
+| `stgb-145d-4-less-severe` | Wie zuvor, aber die Falschangabe wird sofort richtiggestellt; minder schwerer Fall. | Vortäuschen, um eine Strafmilderung zu erlangen: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
 
 ## Geldstrafe, Zahlungserleichterungen, Ersatzfreiheitsstrafe und Anrechnung nach §§ 40, 42, 43, 51 StGB
 

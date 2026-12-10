@@ -12,6 +12,7 @@ import GermanLegalLean.Statutes.StGB.Fine
 import GermanLegalLean.Statutes.StGB.ForeignActs
 import GermanLegalLean.Statutes.StGB.Extortion
 import GermanLegalLean.Statutes.StGB.FailureToRescue
+import GermanLegalLean.Statutes.StGB.FalseReport
 import GermanLegalLean.Statutes.StGB.Forgery
 import GermanLegalLean.Statutes.StGB.Fraud
 import GermanLegalLean.Statutes.StGB.Homicide
@@ -37,6 +38,6 @@ namespace GermanLegalLean.StGB
 
 def pinnedNormSet : String := "stgb-gii-xml-20260928220002"
 
-def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, Insult.package, Forgery.package, TrafficOffences.package, Extortion.package, Embezzlement.package, Arson.package, DataOffences.package, CommitmentOrders.package, FailureToRescue.package, ObtainingServices.package, SelfDefenceAndNecessity.package]
+def packages : List BGB.Package := [TimeAndPlace.package, IntentMistakeAndCulpability.package, AttemptAndWithdrawal.package, Participation.package, OmissionAgencyAndParliament.package, Limitation.package, Mitigation.package, CriminalComplaint.package, Concurrence.package, EnforcementLimitation.package, Probation.package, Fine.package, SentencingThresholds.package, ForeignActs.package, DrivingBan.package, MeasureDuration.package, Theft.package, BodilyHarm.package, Homicide.package, Fraud.package, TrespassAndDamage.package, Robbery.package, LibertyOffences.package, Insult.package, Forgery.package, TrafficOffences.package, Extortion.package, Embezzlement.package, Arson.package, DataOffences.package, CommitmentOrders.package, FailureToRescue.package, ObtainingServices.package, FalseReport.package, SelfDefenceAndNecessity.package]
 
 end GermanLegalLean.StGB
