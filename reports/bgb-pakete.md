@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2416 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10009 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2401 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2383 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2448 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10122 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2433 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2415 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 7796 Beweisterme und 20285 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19669 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 7952 Beweisterme und 20540 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19821 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 7000 der 10122 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 872 | 17 |
+| 2 · Recht der Schuldverhältnisse | 889 | 889 | 0 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 426 | 51 |
+| 4 · Familienrecht | 477 | 441 | 36 |
 | 5 · Erbrecht | 436 | 436 | 0 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -3369,6 +3369,36 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `alternative-performance-nonchooser-caused-loss` | Die nicht wahlberechtigte Partei hat den die Unmöglichkeit auslösenden Umstand zu vertreten. | Die gesetzliche Beschränkung auf die übrigen Leistungen tritt bei zugerechneter Unmöglichkeit auf Seiten der nicht wahlberechtigten Partei nicht ein. | 1 | 0 |
 | `alternative-performance-wrong-party-finding` | Die Verantwortlichkeitsakte betrifft die wahlberechtigte Partei. Der Ausnahmetatbestand bleibt offen. | — | 0 | 2 |
 
+## Auslegung von Dauer und Betrag einer bestehenden Leibrente und Anschluss an § 760
+
+[Quellenzuordnung](../sources/packages/annuity-interpretation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AnnuityInterpretationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 759 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Zweifelsregeln entscheiden nur einen rechtlich festgestellten verbleibenden Zweifel in der exakten Rentenklausel nach §§ 133 und 157. Sie erzeugen keine Rentenpflicht aus unzureichenden Vertragsdaten.
+- Die unmittelbar bei Vertragsschluss begründete Pflicht kann aus dem verbundenen §-761-Modul und weiteren festgestellten Voraussetzungen folgen. Später wirkende oder andere Begründungen sind als genauer separater Rechtsgrund prüfbar. Eine abweichende Dauer knüpft an die rechtlich vereinbarte Maßstabsperson an.
+- Das bestehende §-760-Modul wird für Abschnitt, Vorausleistung und die volle Abschnittsleistung verwendet. Die für einen abweichenden Laufzeitmaßstab maßgebliche Person und der Rentengläubiger können verschieden sein. Erbfolge, mehrere zugleich maßgebliche Leben und komplexe Klauseln bleiben offen.
+- Die Viertelrechnung verwendet eine gleichmäßig geschuldete Jahresrente, eine rechtlich bestätigte Dreimonatsperiode und dieselbe Rechnungseinheit. Bei Centbruchteilen bleibt die Zuordnung offen. Ein mit der Teilung rechnerisch unvereinbarer Periodenbeleg ist streitig. Ein unabhängig maßgeblicher Abschnittsbetrag setzt einen getrennten Beleg voraus.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `annuity-interpretation-actual-doubt-and-full-quarter` | Für die wirksame Leibrente sind nach Auslegung Lebensdauer und Zeitbezug des geschuldeten Betrags zweifelhaft. Die feststehende gleichmäßige Jahresleistung von 1.200 Euro ergibt 300 Euro je geprüftem Dreimonatsabschnitt. Nila lebt bei dessen Beginn. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. · Für den konkreten vollen Abschnitt Rechtlich geprüfter Dreimonatsabschnitt Frühjahr sind 30000 EUR-Cent geschuldet. | 0 | 0 |
+| `annuity-interpretation-different-identified-measuring-life` | Die konkrete Vereinbarung stellt auf das Leben der dritten Person Liv ab. Ein eigener Lebensbeleg betrifft Liv am Beginn genau dieses Abschnitts. | Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. · Für den konkreten vollen Abschnitt Rechtlich geprüfter Dreimonatsabschnitt Frühjahr sind 30000 EUR-Cent geschuldet. | 1 | 0 |
+| `annuity-interpretation-wrong-subject-survival` | Die Laufzeit hängt von einem dritten Menschen ab. Für den Beginn des konkret geprüften Abschnitts ist allein das Leben der Gläubigerin nachgewiesen. | Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. | 1 | 1 |
+| `annuity-interpretation-explicit-monthly-amount` | Der Prüfstoff weist den Betrag ausdrücklich einem Monat zu. Ein ggf. daraus abgeleiteter Dreimonatsbetrag wird in diesem Rechenweg nicht ermittelt. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Die volle Abschnittsleistung folgt bei belegtem Erleben des Beginns. Ein konkreter Geldbetrag ist hier noch eigens zu bestimmen. | 1 | 0 |
+| `annuity-interpretation-unresolved-interpretation` | Ein konkretes Auslegungsergebnis oder ein rechtlich verbleibender Zweifel über die Lebensdauer ist noch nicht festgestellt. | Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. | 0 | 2 |
+| `annuity-interpretation-unestablished-annuity-obligation` | Der als Grundlage bezeichneten familienrechtlichen Rentenerklärung fehlt nach vollständiger Prüfung die gesetzlich erforderliche Form. | — | 3 | 0 |
+| `annuity-interpretation-died-before-start` | Die nach der Zweifelsregel maßgebliche Gläubigerin starb bereits vor Beginn des betrachteten ersten Abschnitts. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. | 1 | 0 |
+| `annuity-interpretation-next-section-after-death` | Die Gläubigerin hatte den vorigen Abschnitt begonnen. Der jetzt geprüfte spätere Abschnitt setzt erst nach ihrem feststehenden Tod ein. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. | 1 | 0 |
+| `annuity-interpretation-conflicting-period-value` | Gleichmäßige Verteilung des feststehenden Jahresbetrags ergibt 300 Euro. Dieselbe Akte erfasst zusätzlich 300,01 Euro für exakt denselben Zeitabschnitt. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120000 EUR-Cent. | 0 | 1 |
+| `annuity-interpretation-fractional-quarter-without-rounding-assessment` | Der gleichmäßig zu verteilende Jahresbetrag ist nicht als vier gleich hohe Centbeträge darstellbar. Eine rechtliche Zuordnung der Reste fehlt. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120001 EUR-Cent. · Die volle Abschnittsleistung folgt bei belegtem Erleben des Beginns. Ein konkreter Geldbetrag ist hier noch eigens zu bestimmen. | 0 | 0 |
+| `annuity-interpretation-fractional-quarter-conflicting-amount` | Die behaupteten 9.000 Euro für ein Viertel widersprechen schon der bestätigten gleichmäßigen Jahresverteilung von 1.200,01 Euro; die Rundungsfrage bleibt separat. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Als Jahresbetrag gelten nach der geprüften Zweifelsregel 120001 EUR-Cent. | 0 | 1 |
+| `annuity-interpretation-in-kind-period` | Für die konkret geschuldete saisonbezogene Sachrente ist der Vorausleistungsabschnitt nach Zweck und Beschaffenheit bestimmt. | Nach der Zweifelsregel richtet sich die Dauer der konkret geschuldeten Rente nach dem Leben von Nila Ott. · Für den konkreten Abschnitt ist die volle Sachleistung geschuldet: Ermittelte Vorratsleistung für die Liefersaison. | 0 | 1 |
+
 ## Vorauszahlung einer Leibrente nach § 760 BGB
 
 [Quellenzuordnung](../sources/packages/annuity-periods.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AnnuityPeriodCases.lean)
@@ -3395,6 +3425,43 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `annuity-periods-death-before-start` | Nila starb vor dem Beginn des nächsten Zahlungsabschnitts. | Die Leibrente ist im Voraus zu leisten. · Der rechtlich bestimmte Zeitraum für die geschuldete Vorausleistung ist begründet. | 1 | 0 |
 | `annuity-periods-equal-mark-open` | Tod und Abschnittsbeginn haben im Fall dieselbe Zeitmarke. Die genauere Reihenfolge ist offen. | Die Leibrente ist im Voraus zu leisten. · Der rechtlich bestimmte Zeitraum für die geschuldete Vorausleistung ist begründet. | 0 | 1 |
 | `annuity-periods-no-underlying-claim` | Ein Rechtsgrund für die Leibrente ist ausdrücklich ausgeschlossen. | — | 3 | 0 |
+
+## Schriftform, andere Formvorschriften und familienrechtlicher Unterhalt beim Leibrentenversprechen
+
+[Quellenzuordnung](../sources/packages/annuity-promise-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AnnuityPromiseFormCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 761 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Prüfung betrifft grundsätzlich die Erklärung des Rentenversprechenden. Der konkret erfasste Vertragsabschluss im Übrigen wird eigenständig festgestellt. Die gesetzlichen Formen nach §§ 125, 126, 126a, 127a und 129 sind wiederverwendet.
+- Die tatsächlich vorgeschriebene andere Form über §§ 311b, 518 oder 1585c setzt jeweils eine genaue fachliche Zuordnung voraus. Weitere besondere Formvorschriften werden mit konkret beurteiltem Standard einzeln eingespeist.
+- Das Verbot elektronischer Form betrifft den konkret familienrechtlichen Unterhaltsanteil. Ein Fall mit eigener öffentlicher elektronischer Beglaubigung braucht den gesonderten Beleg für die rechtliche Zulässigkeit dieses Schriftformwegs.
+- Die Nichtigkeit aus einem gesetzlich beurteilten Formmangel ist auf den maßgeblichen Vertragsschluss und den geprüften Gegenstand bezogen. Eine spätere Heilung durch Gesetz bleibt gesondert zu beurteilen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1585c (Sätze 2 und 3, notarielle Form einer Vereinbarung über nachehelichen Unterhalt vor Rechtskraft der Scheidung und gerichtliche Protokollierung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `annuity-form-signed-promisor-alone` | Sven unterzeichnet das konkrete Papier mit seinem Namen. Die passende anderweitig gebildete Annahme ist eigens festgestellt. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 3 | 0 |
+| `annuity-form-oral-and-closed-form-file` | Die vollständig beurteilte Rentenerklärung wurde ausschließlich mündlich erteilt. Eine andere Formvorschrift ist nicht einschlägig. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Der Vertrag ist im geprüften Ausschnitt wegen des festgestellten Formmangels bei Vertragsschluss nichtig. Eine mögliche spätere Heilung ist eigenständig zu prüfen. | 3 | 0 |
+| `annuity-form-wrong-document` | Die Urkunde betrifft eine andere Erklärung. Die Formlage des konkreten Leibrentenversprechens bleibt ungeklärt. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. | 2 | 2 |
+| `annuity-form-ordinary-qes` | Eine eigene qualifizierte elektronische Signatur ist bestätigt. Dieser Rententeil dient konkret keinem familienrechtlichen Unterhalt. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 3 | 0 |
+| `annuity-form-maintenance-qes-excluded` | Das qualifiziert elektronische Versprechen betrifft gerade familienrechtlichen Unterhalt. Es gibt nach vollständig überprüfter Akte keinen anderen Formbeleg. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Für den konkret dem familienrechtlichen Unterhalt dienenden Rententeil ist die Erteilung in elektronischer Form ausgeschlossen. · Der Vertrag ist im geprüften Ausschnitt wegen des festgestellten Formmangels bei Vertragsschluss nichtig. Eine mögliche spätere Heilung ist eigenständig zu prüfen. | 2 | 0 |
+| `annuity-form-family-purpose-unknown` | Die persönliche qualifizierte elektronische Signatur ist belegt. Die rechtliche Zweckbestimmung des einzelnen Rententeils ist ungeklärt. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. | 1 | 3 |
+| `annuity-form-maintenance-paper` | Der familienrechtliche Unterhalt wird in der konkret unterschriebenen Papierurkunde versprochen. Eine besondere gesetzliche Form ist für diesen Fall geprüft ausgeschlossen. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Für den konkret dem familienrechtlichen Unterhalt dienenden Rententeil ist die Erteilung in elektronischer Form ausgeschlossen. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 2 | 0 |
+| `annuity-form-certified-equivalent` | Die konkret zugeordnete qualifizierte elektronische Signatur ist zusätzlich öffentlich beglaubigt. Die rechtliche Verfügbarkeit des hier einschlägigen Schriftformäquivalents ist belegt. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 3 | 0 |
+| `annuity-form-post-divorce-support-agreement-before-finality` | Die Vereinbarung zum Unterhalt nach Scheidung wurde vor Rechtskraft geschlossen. Die einzelne Papierunterschrift ersetzt die in diesem Fall vorgeschriebene notarielle Form des Vertrags nicht. | Für diesen genau geprüften Vertrag gilt notarielle Form der bezeichneten Vereinbarung nach § 1585c. · Für den konkret dem familienrechtlichen Unterhalt dienenden Rententeil ist die Erteilung in elektronischer Form ausgeschlossen. · Der Vertrag ist im geprüften Ausschnitt wegen des festgestellten Formmangels bei Vertragsschluss nichtig. Eine mögliche spätere Heilung ist eigenständig zu prüfen. | 2 | 0 |
+| `annuity-form-actual-notary-of-that-family-agreement` | Der gesamte vor Rechtskraft geschlossene Unterhaltsvertrag wurde nachweisbar beurkundet. | Für diesen genau geprüften Vertrag gilt notarielle Form der bezeichneten Vereinbarung nach § 1585c. · Für den konkret dem familienrechtlichen Unterhalt dienenden Rententeil ist die Erteilung in elektronischer Form ausgeschlossen. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 2 | 0 |
+| `annuity-form-court-settlement-of-that-family-agreement` | Der konkret formersetzende gerichtliche Vergleich über die Unterhaltsvereinbarung wurde mit beiden Erklärungen protokolliert. | Für diesen genau geprüften Vertrag gilt notarielle Form der bezeichneten Vereinbarung nach § 1585c. · Für den konkret dem familienrechtlichen Unterhalt dienenden Rententeil ist die Erteilung in elektronischer Form ausgeschlossen. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 2 | 0 |
+| `annuity-form-land-contract-governs-and-both-declarations-are-recorded` | Das genaue Rentenversprechen gehört zum beurkundungsbedürftigen Grundstücksvertrag. Die gesamte Vereinbarung wurde notariell beurkundet. | Für diesen genau geprüften Vertrag gilt notarielle Beurkundung des konkreten Grundstücksvertrags nach § 311b Abs. 1. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 3 | 0 |
+| `annuity-form-gift-rent-promise-notarized-by-promisor` | Die Leibrente ist schenkweise versprochen. Für genau die Leistung und Erklärung ist die notarielle Beurkundung des Versprechenden belegt. | Für diesen genau geprüften Vertrag gilt notarielle Beurkundung des schenkweisen Versprechens nach § 518. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 3 | 0 |
+| `annuity-form-separate-notarial-records-after-conclusion` | Die getrennten Beurkundungen von Antrag und Annahme fanden erst nach dem Zeitpunkt des geprüften Vertragsschlusses statt. | Die Erteilung des bezeichneten Rentenversprechens unterliegt der gesetzlichen Schriftform. · Der Vertrag ist im geprüften Ausschnitt wegen des festgestellten Formmangels bei Vertragsschluss nichtig. Eine mögliche spätere Heilung ist eigenständig zu prüfen. | 3 | 0 |
+| `annuity-form-timely-separated-records-for-higher-form` | Die einzeln dokumentierte Annahme liegt beim Vertragsschluss vor und folgt dem schon beurkundeten Antrag. Beide gehören zu dieser Unterhaltsvereinbarung. | Für diesen genau geprüften Vertrag gilt notarielle Form der bezeichneten Vereinbarung nach § 1585c. · Für den konkret dem familienrechtlichen Unterhalt dienenden Rententeil ist die Erteilung in elektronischer Form ausgeschlossen. · Die konkrete Erklärung beziehungsweise der von der besonderen Vorschrift erfasste Vertrag hält die bei Vertragsschluss geltende Form ein. | 2 | 0 |
 
 ## §§ 958–964 BGB: Aneignung, Eigentumsaufgabe und besondere Eigentumsfolgen bei Tieren
 
@@ -13693,6 +13760,34 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `EHH-ALLEINEIGENTUM-ODER-UNGEKLAERTE-AKTE` | Die Behandlung als gemeinsames Eigentum ist auf die Verteilungsfrage beschränkt. Feststehendes Alleineigentum eines Ehegatten, ein nachweislich ausschließlich berechtigter Dritter und ungeklärtes Eigentum führen zu unterschiedlichen Befunden. | Das feststehende Alleineigentum eines Ehegatten schließt bei der Verteilung die Behandlung als gemeinsames Eigentum aus. | 12 | 7 |
 | `EHH-UEBEREIGNUNG-UND-VERGUETUNG` | Nutzung ab Marke 535 und Eigentumsübertragung ab 540 sind getrennt. Erst die wirksame Übertragung im Zuge der Verteilung trägt den Anspruch auf angemessenen Geldausgleich. Die identisch zugeordnete Höhe liegt einmal bei 19600 Cent und bleibt ohne passenden Wertbeleg offen. | Die Nutzung an dem konkret zugewiesenen Haushaltsgegenstand ist tatsächlich überlassen. · Die konkrete Eigentumsposition an diesem Haushaltsgegenstand ist wirksam übertragen. · Aydin Krämer kann wegen der tatsächlichen Eigentumsübertragung einen angemessenen Geldausgleich verlangen. · Der rechtlich beurteilte Ausgleich für die bezeichnete Eigentumsübertragung beträgt 19600 Cent. | 3 | 2 |
 
+## Versorgungsausgleich und kirchliche Ehepflichten nach §§ 1587–1588 BGB
+
+[Quellenzuordnung](../sources/packages/divorce-pensions-and-church.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DivorcePensionsAndChurchCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1587 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1588 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Versorgungsausgleich wird für ein individuell zugeordnetes Anrecht geprüft, einschließlich gesetzlicher Mindestmerkmale, Ehezeit, Antragsbedarf und hälftiger Wertbestimmung im Regelzweig.
+- Die Bezugsgröße und ihr maßgeblicher Stichtag sind konkrete Eingaben. Einzelne Übertragungsarten, Ausgleich nach Scheidung, Abredeninhalte und maßgebliche Geringfügigkeitswerte bleiben gesonderte Rechtsbeurteilungen.
+- Die Verpflichtung im kirchlichen Bereich ist eine zugeordnete externe Prämisse. Unterhalts-, Wohnungs-, Scheidungs- und Versorgungsfolgen des zivilen Abschnitts bleiben in ihren eigenen Bereichen prüfbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1564 (Der in allen Ausschnitten vorausgesetzte konkrete Scheidungsabschnitt nach BGB. Bei § 1587 Rechtskraft der jeweiligen Scheidung.), § 1408 (Absatz 2 verweist bei Vereinbarungen über den Versorgungsausgleich im Ehevertrag gesondert auf §§ 6 und 8 VersAusglG.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- VersAusglG § 1 (Halbteilung des konkret bezogenen Ehezeitanteils und Rechtszuordnung an den jeweils anderen Ehegatten.), § 2 (Absätze 1 bis 3: benannte Anrechte, Arbeit oder Vermögen, Alter oder Invalidität, Leistungsform und mögliche Anwartschaft trotz Wartezeit.), § 3 (Monat der Eheschließung, Zustellung des Scheidungsantrags, Ehezeiterwerb und Antrag bei höchstens drei Jahren.), § 5 (Für jedes System geltende Bewertungsbezugsgröße und für die rechtliche Bewertung maßgeblicher Stichtag.), § 6 (Sachlicher Umfang einer wirksamen konkret zugeordneten Vereinbarung über den Versorgungsausgleich.), § 7 (Formvoraussetzungen der für genau dieses Anrecht wirksamen Vereinbarung sind als Prämissen zu prüfen.), § 8 (Inhalts- und Ausübungskontrolle und gegebenenfalls maßgebliche Zustimmung des Versorgungsträgers als getrennte Vereinbarungsprüfung.), § 9 (Regelwertausgleich, Ausnahmen aus Vertrag beziehungsweise fehlender Reife und gesonderte Behandlung der Geringfügigkeit.), § 18 (Für den Fall rechtlich überprüfte Ausnahme wegen geringfügiger Ausgleichsdifferenz oder geringem Einzelanrecht.), § 19 (Fehlende Ausgleichsreife, insbesondere Absatz 2 Nummer 4. Andere Gründe sind konkret zugeordnete Beurteilungsprämissen.), § 20 (Schuldrechtlicher Ausgleich nach der Scheidung ist eine gesonderte Anschlussfrage. Absatz 3 Satz 1 verweist insbesondere auf § 1585 Absatz 1 Satz 2 und 3 sowie § 1585b Absatz 2 und 3 BGB.). [Archiv](../sources/originals/versausglg-gii-xml-20260506-175213/versausglg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/versausglg/xml.zip)
+- ZPO § 253 (Die tatsächliche Zustellung bildet einen getrennten Zeitpunkt von der Einreichung. Wirksame Erhebung wird als verfahrensbezogener Beleg erfasst.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SCHEIDUNGSFOLGEN-VERSORGUNGSARTEN-VERSORGUNGSZWECK-UND-WARTEZEIT` | Gesetzliche Rentenversicherung, Beamtenversorgung, berufsständische Versorgung, betriebliche Altersvorsorge und zertifizierte private Altersvorsorge werden geprüft. Eine bestätigte Anwartschaft kann bei offener Wartezeit schon bestehen. Eine sonstige reine Kapitalposition erfüllt die Prüfung nicht. | Für dieses konkrete im In- oder Ausland bestehende Versorgungsanrecht richtet sich der Ausgleich nach dem Versorgungsausgleichsgesetz. · Das begründete Anrecht ist im geprüften gewöhnlichen Wertausgleich bei der Scheidung zu berücksichtigen. · Die Hälfte des bewerteten Ehezeitanteils beträgt 335/4 Entgeltpunkte. | 10 | 3 |
+| `SCHEIDUNGSFOLGEN-EHEZEIT-DREI-JAHRE-ANTRAG` | Eheschließung und Zustellung bestimmen die rechtliche Ehezeit. Bei rechtlich höchstens drei Jahren kommt es auf einen tauglichen Antrag eines Ehegatten an. Fehlende oder nicht vollständig geprüfte Antragsakten führen zu getrennten Befunden. | Für dieses konkrete im In- oder Ausland bestehende Versorgungsanrecht richtet sich der Ausgleich nach dem Versorgungsausgleichsgesetz. · Das begründete Anrecht ist im geprüften gewöhnlichen Wertausgleich bei der Scheidung zu berücksichtigen. · Die Hälfte des bewerteten Ehezeitanteils beträgt 335/4 Entgeltpunkte. | 10 | 10 |
+| `SCHEIDUNGSFOLGEN-AUSLAND-REIFE-HAELFTE-UND-ABWEICHUNGEN` | Eine zugeordnete ausländische Anwartschaft fällt in den Anwendungsbereich, ist aber beim Scheidungswertausgleich noch nicht ausgleichsreif. Für das taugliche inländische Anrecht berechnet Lean 83,75 Entgeltpunkte als Hälfte des Ehezeitanteils. Wirksame Abrede, Geringfügigkeitsentscheidung und offene Reife bleiben gesonderte Eingaben. | Für dieses konkrete im In- oder Ausland bestehende Versorgungsanrecht richtet sich der Ausgleich nach dem Versorgungsausgleichsgesetz. · Das begründete Anrecht ist im geprüften gewöhnlichen Wertausgleich bei der Scheidung zu berücksichtigen. · Die Hälfte des bewerteten Ehezeitanteils beträgt 335/4 Entgeltpunkte. · Für dieses Anrecht fehlt die Ausgleichsreife beim Wertausgleich der Scheidung. Ein späterer Ausgleich bedarf eigener Voraussetzungen. | 10 | 4 |
+| `SCHEIDUNGSFOLGEN-KIRCHLICHE-EHEPFLICHT-UND-ZIVILER-ABSCHNITT` | Eine vorausgesetzte kirchliche Verpflichtung in Ansehung der Ehe wird durch den geprüften zivilen Scheidungsabschnitt nicht berührt. Eine andere zivile Regel, fehlendes kirchliches Merkmal und offener Bestand haben gesonderte Befunde. | Die bezeichnete Vorschrift des zivilrechtlichen Scheidungsabschnitts berührt diese kirchliche Verpflichtung in Ansehung der Ehe nicht. | 2 | 1 |
+
 ## Scheidungsentscheidung, Trennung und Härtefälle nach §§ 1564–1568 BGB
 
 [Quellenzuordnung](../sources/packages/divorce-requirements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DivorceRequirementsCases.lean)
@@ -16513,6 +16608,59 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `751-PFAENDUNG-DURCH-GLAEUBIGERIN` | Die Gläubigerin pfändet Idas bestimmten Anteil gestützt auf den konkret zugeordneten Titel. Vollstreckbarkeit und Fortbestand dieser Pfändung werden getrennt beurteilt. | Die beweisbar pfändende Gläubigerin kann die Aufhebung verlangen. | 2 | 1 |
 | `751-PFAENDUNG-VOR-ANTEILSUEBERGANG` | Bei Zeitmarke 28 wurde ein Anteil von Ida gepfändet. Bei 41 gehört dieser Anteil einer anderen Person. Die fortbestehende Pfändung ist belegt. Die Vergleichsakte vertauscht den angegebenen Anteil mit demjenigen von Kai. | Die festgestellte Pfändung des Anteils, den Ida bei Zeitmarke 28 hielt, wirkt beim Verlangen fort. | 1 | 0 |
 
+## Naturalteilung, Verwertung und Verjährung
+
+[Quellenzuordnung](../sources/packages/fractional-partition-distribution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FractionalPartitionDistributionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 752 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 753 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 754 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 758 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Naturalteilung wird für einen ausdrücklich aufgestellten Plan mit vollständiger Zuteilung, bestätigter Gleichartigkeit, einem rechtlich vergleichbaren normierten Maß und vergleichbaren Wertfeststellungen ausgewertet.
+- Eine widerlegte konkrete Aufteilung lässt andere Aufteilungen offen. Die rechtlich ausreichend vollständige Prüfung der Unmöglichkeit bleibt sachlich und zeitlich gebundene Eingabe.
+- Der Verweis auf Pfandverkauf und Zwangsversteigerung bestimmt den Verwertungsweg. Formelle Einzelakte des Zwangsversteigerungsverfahrens bleiben eine gesonderte Prüfung.
+- Teilhaberquoten beziehen sich auf den für Verteilung beziehungsweise Kosten jeweils rechtlich maßgeblichen Zeitpunkt. Tilgung vorrangiger Schuldpositionen, Wert und tatsächlicher Zahlungseingang des Nettoerlöses werden gesondert beurteilt.
+- Eine fachkundige juristische Abnahme der Modellübersetzung ist nicht dokumentiert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `752-NATURALTEILUNG-UND-LOS` | Die quotengemäßen Pakete haben Maß und Wert im Verhältnis 6 zu 2 zu 2. Ein zweiter Plan verteilt den Wert trotz gleichen Gesamtwerts auf Kai und Liv ungleich. Das Modell prüft die quotentreue Teilung und das Los für gleiche Teile. | Die konkret geprüfte wertgleiche und quotengemäße Teilung in Natur ist möglich. · Die beiden nach Maß und Wert gleichen Teile für Kai und Liv werden per Los verteilt. | 3 | 0 |
+| `753-VERKAUFSWEGE-UND-ERLOES` | Die Naturalteilung wurde auf einem Teil der Belege vollständig ausgeschlossen. Bei einem anderen Beleg ist erst ein einzelner Plan gescheitert. Die Fälle unterscheiden bewegliche Sache, Grundstück und rechtlich unzulässigen Drittverkauf. | Der Verkauf dieses Gegenstands richtet sich bei ausgeschlossener Naturalteilung nach dem Pfandverkaufsweg. · Das nicht teilbare Grundstück wird bei rechtlich zulässiger Drittveräußerung zwangsversteigert. · Das nachgewiesene Drittverkaufsverbot führt zur Versteigerung unter den Teilhabern. · Von 200 Euro festgestelltem Verteilungserlös fallen bei drei Fünfteln 120 Euro Ida zu. | 3 | 1 |
+| `753-WIEDERHOLUNG-UND-KOSTEN` | Der erste Verkaufsversuch misslingt. Ida verlangt eine neue Veräußerung und diese scheitert ebenfalls. Für den zweiten Versuch sind 54 Euro Kosten belegt. | Ida kann den erneuten gesetzlich zulässigen Verkauf verlangen. · Die gescheiterte Wiederholung begründet bei Ida die Pflicht, die 54 Euro Kosten zu tragen. | 2 | 0 |
+| `754-FORDERUNG-EINZIEHEN-ODER-VERKAUFEN` | Dieselbe gemeinschaftliche Forderung ist erst noch nicht einziehbar. Im Vergleich kann sie inzwischen eingezogen werden. Ein weiterer Fall lässt die Einziehbarkeit offen. | Die noch nicht einziehbare Forderung ist nach den belegten weiteren Voraussetzungen als Verkaufsgegenstand zulässig. · Ida kann die gemeinschaftliche Einziehung der nun einziehbaren Forderung verlangen. | 2 | 1 |
+| `758-KEINE-VERJAEHRUNG-DER-AUFHEBUNG` | Ida ist im ersten und zum deutlich späteren Prüfzeitpunkt Teilhaberin. Eine andere Person hält keinen Anteil. Beide Personen berufen sich auf den Aufhebungsanspruch. | Der Aufhebungsanspruch einer Teilhaberin unterliegt auch bei dem späteren Prüfzeitpunkt keiner Verjährung. | 1 | 0 |
+
+## Schuldberichtigung und Gewährleistung bei Teilung
+
+[Quellenzuordnung](../sources/packages/fractional-partition-settlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FractionalPartitionSettlementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 755 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 756 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 757 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die historische Gesamtschuld der ursprünglichen Teilhaber wird von der Wirkung bei einem konkret belegten Anteilsübergang getrennt. Eine persönliche Schuldübernahme des Erwerbers folgt aus diesem Paket nicht.
+- Bei der Schuldberichtigung liefert § 753 den Verwertungsweg für eine nach § 755 Abs. 3 oder § 756 Satz 2 tatsächlich erforderliche Veräußerung. Die Möglichkeit einer späteren Naturalteilung ist für diese vorgelagerte Schuldberichtigung ein anderer Befund.
+- Der konkrete Restbetrag der Schuld und der ohne Verkauf verfügbare Bestand sind abgegrenzte Eingaben zum selben Zeitpunkt. Zahlungsereignisse, Fälligkeit einzelner Ansprüche und weitere zu berichtigende Verbindlichkeiten gehören zu eigenen Fallakten.
+- § 757 prüft Zuteilung, Sach- oder Rechtsmangel und die einzelne anteilige Gewährleistung wie beim Verkäufer. Voraussetzungen und zeitliche Grenzen einzelner kaufrechtlicher Rechtsbehelfe werden über diese Analogie gesondert geprüft.
+- Eine fachkundige juristische Abnahme der Modellübersetzung ist nicht dokumentiert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `755-GEMEINSAME-SCHULD` | Die drei damaligen Teilhaber haften gemeinsam für einen gemeinschaftlichen Aufwand. Ein Vergleich betrifft das eigens zur Erfüllung des Aufwands aufgenommene Darlehen. Restschuld sind 90 Euro. | Die Teilhaber können die Zahlung der gemeinschaftsbezogenen Gesamtschuld aus dem gemeinsamen Vermögen verlangen. · Die Schuld aus dem konkret zur Erfüllung der Last aufgenommenen Darlehen kann berichtigt werden. | 2 | 0 |
+| `755-UMFANG-DES-VERKAUFS` | Von 90 Euro Restschuld sind 30 Euro aus vorhandenen gemeinsamen Mitteln gedeckt. Für einen verbliebenen Teil der Sachen ist eine Naturalteilung möglich. Der Verkauf des notwendigen Teils richtet sich nach dem rechtlich geprüften Verfahren. | Der Verkauf dient der Deckung der verbleibenden 60 Euro. · Eine mögliche Teilung in Natur ändert in diesem Fall den Verwertungsbedarf von 60 Euro zur vorherigen Berichtigung nicht. | 2 | 0 |
+| `755-756-SONDERNACHFOLGE` | Kai macht den Anspruch bei der Aufhebung geltend. Mina ist in denselben Anteil nachgefolgt. Geprüft werden die ursprüngliche Gesamtschuld und eine davon getrennte Forderung gegen die ursprüngliche Teilhaberin Ida. | Die Voraussetzungen für die Berichtigung der ursprünglichen Gesamtschuld können im geprüften Fall anlässlich der Sondernachfolge geltend gemacht werden. · Auch die Berichtigung der konkreten Teilhaberschuld kann im geprüften Fall gegen die Sondernachfolgerin geltend gemacht werden. · Die Berichtigung der Teilhaberschuld kann beim Grundstücksmiteigentum nach der konkret zugeordneten Eintragung gegen die Sondernachfolgerin geltend gemacht werden. | 2 | 0 |
+| `756-GRENZE-DES-SCHULDNERTEILS` | Aus genau dieser Gemeinschaft schuldet Kai Ida 240 Euro. Kais zur Berichtigung verfügbarer Anteil hat einen Wert von 170 Euro. Für die Berichtigung stehen darin 30 Euro liquide Mittel zur Verfügung. | Ida kann die Berichtigung ihrer Forderung aus Kais Anteil verlangen. · Im konkreten Fall werden bis zu 170 Euro aus Kais Anteil berichtigt. · Nach Abzug der 30 Euro folgt aus dem zu berichtigenden Teil ein Verkaufsbedarf im Umfang von 140 Euro. | 3 | 0 |
+| `757-ZUTEILUNG-UND-EINZELQUOTE` | Ida bekommt bei der Aufhebung ein bestimmtes Bauteil. Der Sachmangel, ein gesondert modellierter Rechtsmangel und eine offene Mangelakte werden verglichen. Kai hält ein Fünftel. | Für den Sachmangel eröffnet die Zuteilung die Gewährleistung entsprechend der des Verkäufers zu Kais Quote von einem Fünftel. · Der konkret zugeordnete Rechtsmangel eröffnet auch die Gewährleistung des anderen Teilhabers. | 1 | 1 |
+
 ## Fruchtbezug, Gewinnungskosten und Lasten (§§ 101–103 BGB)
 
 [Quellenzuordnung](../sources/packages/fruit-and-burden-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FruitAndBurdenAllocation.lean)
@@ -16554,6 +16702,45 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `fba-burden-last-day` | Einmalige Last wird vor dem rechtlich abgegrenzten Ende der Verpflichtung zu entrichten. | Die bezeichnete Person trägt die andere Last wegen der Zahlungspflicht im Bezugszeitraum. | 1 | 0 |
 | `fba-burden-after` | Einmalige Last ist erstmals an der exklusiven Endmarke zu entrichten. | — | 2 | 0 |
 | `fba-burden-special` | Eine einschlägige abweichende Regelung ist belegt. | — | 2 | 0 |
+
+## Spiel und Wette sowie genehmigte Lotterie und Ausspielung
+
+[Quellenzuordnung](../sources/packages/game-and-lottery-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GameAndLotteryContractCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 762 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 763 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der rechtliche Typ der konkreten Sache, tatsächlicher Vertragsschluss, Zahlung oder andere Leistung sowie die individuelle Erfüllungsvereinbarung sind jeweils eigene Fallfeststellungen.
+- Der Ausschluss nach § 762 Abs. 1 Satz 2 erfasst nur die im Modell konkret geltend gemachte Nichtschuld. Eigenständige Verbots- und Bereicherungsgründe nach §§ 134, 812, 817 sowie steuer- oder aufsichtsrechtliche Folgen bleiben gesondert zu beurteilen.
+- § 762 Abs. 2 betrifft eine konkrete Verpflichtung oder Anerkennung des Verlierers gegenüber dem Gewinner gerade zur Erfüllung derselben Spiel- oder Wettschuld. Die eigenständige Formprüfung nach §§ 780, 781 bleibt gesondert zugeordnet.
+- Zuständigkeit, Reichweite und Wirksamkeit eines konkreten staatlichen Bescheids für § 763 sind typisiert und müssen in der Fallakte rechtlich festgestellt sein. Der ausdrücklich geprüfte Negativbefund unterscheidet sich von einer fehlenden Urkunde. Die aufgeführten Genehmigungsfälle sind fiktiv.
+- Amtliche Auskünfte zum Glücksspielstaatsvertrag konnten in diesem Arbeitsstand wegen HTTP 403 nicht archiviert werden. Die materiellen landesrechtlichen Genehmigungsvoraussetzungen bleiben offen. Das StGB-Original ist als gesonderter strafrechtlicher Quellenbezug erfasst.
+
+### Gelesene Quellen für externe Prämissen
+
+- StGB § 284 (Abs. 1 öffentliche Veranstaltung ohne behördliche Erlaubnis, gesonderte strafrechtliche Beurteilung.), § 287 (Abs. 1 öffentliche Lotterien und Ausspielungen ohne behördliche Erlaubnis, getrenntes Regelungsziel.). [Archiv](../sources/originals/stgb-gii-xml-20260928-220002/stgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/stgb/xml.zip)
+- BGB § 780 (Eigene Voraussetzungen und Form des selbständigen Schuldversprechens.), § 781 (Getrennte Formanforderung für das vertragliche Schuldanerkenntnis.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `game-contract-game-no-obligation` | Die zwei Personen schlossen die juristisch als Spiel eingeordnete Vereinbarung. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. | 0 | 0 |
+| `game-contract-wager-payment-no-recovery-merely-for-absence` | Zwischen den Beteiligten liegt eine Wette vor. Nach der tatsächlichen Zahlung fordert der Verlierer sie allein wegen der fehlenden Wettschuld zurück. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. · Die konkret erbrachte Leistung kann wegen des bloßen Fehlens der Spiel- oder Wettschuld nicht zurückgefordert werden. | 0 | 0 |
+| `game-contract-delivered-item-is-also-the-relevant-performance` | Der konkrete Sachgegenstand wurde zur Erfüllung der Spielschuld übergeben. Behauptet wird eine Rückforderung allein wegen der ursprünglichen Nichtschuld. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. · Die konkret erbrachte Leistung kann wegen des bloßen Fehlens der Spiel- oder Wettschuld nicht zurückgefordert werden. | 0 | 0 |
+| `game-contract-another-restitution-ground-remains-separate` | Die Leistung wurde tatsächlich erbracht. Eine Rückforderung wird wegen eines eigenständig behaupteten gesetzlichen Verbots geltend gemacht. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. | 1 | 1 |
+| `game-contract-the-loser-acknowledges-the-identified-wager` | Der Verlierer gibt gegenüber dem konkreten Gewinner genau für die frühere Wette ein Schuldanerkenntnis ab. Später leistet er tatsächlich für diese Abrede. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. · Aus dem konkret zur Erfüllung abgeschlossenen Anerkenntnis wird nach § 762 Abs. 2 keine Verbindlichkeit begründet. · Die konkret erbrachte Leistung kann wegen des bloßen Fehlens der Spiel- oder Wettschuld nicht zurückgefordert werden. | 0 | 0 |
+| `game-contract-the-loser-concludes-another-obligation-to-settle-the-wager` | Der Verlierer schließt mit dem konkreten Gewinner für dieselbe Wettschuld eine gesonderte Verpflichtungsvereinbarung. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. · Die gesondert eingegangene Verpflichtung zur Erfüllung dieser Spielschuld begründet die geprüfte Verbindlichkeit nicht. | 0 | 0 |
+| `game-contract-independent-transaction-outside-wager-settlement` | Die neue Verpflichtungsvereinbarung wird ausdrücklich nicht zur Erfüllung der Wettschuld geschlossen. | Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. | 1 | 0 |
+| `game-contract-synthetic-approved-lottery` | Ein für diese fiktive Lotterie tatsächlich wirksam erteilter staatlicher Genehmigungsbescheid ist als Fallprämisse mit Verfahren, Veranstalter, Gebiet und Laufzeit belegt. | Die staatliche Genehmigung erfasst diese Lotterie oder Ausspielung. Der bezeichnete Vertrag ist nach Maßgabe des § 763 Satz 1 verbindlich. | 2 | 0 |
+| `game-contract-synthetic-approved-raffle` | Eine gesonderte fiktive Ausspielung ist im konkret ausgewerteten Staat, Gebiet und Zeitpunkt genehmigt. | Die staatliche Genehmigung erfasst diese Lotterie oder Ausspielung. Der bezeichnete Vertrag ist nach Maßgabe des § 763 Satz 1 verbindlich. | 2 | 0 |
+| `game-contract-synthetic-proved-unapproved-lottery` | Die vollständig geprüfte Genehmigungsakte garantiert die ausdrückliche Feststellung, dass für diese fiktive Lotterie keine einschlägige staatliche Genehmigung wirkte. | Das Fehlen einer einschlägigen staatlichen Genehmigung ist für diesen Vertrag nachgewiesen. § 762 findet Anwendung. · Die konkret ausgewertete Spiel- oder Wettvereinbarung begründet die geprüfte Verbindlichkeit nicht. · Die konkret erbrachte Leistung kann wegen des bloßen Fehlens der Spiel- oder Wettschuld nicht zurückgefordert werden. | 1 | 0 |
+| `game-contract-approval-unknown` | Für die konkret qualifizierte Lotterie fehlt die für diesen Vorgang maßgebliche vollständige Genehmigungsprüfung. | — | 0 | 3 |
+| `game-contract-permit-belongs-to-another-draw` | Eine staatliche Genehmigung liegt für eine andere Ziehung vor. Der Rechtsstatus dieser Veranstaltung bleibt offen. | — | 0 | 3 |
+| `game-contract-later-approval-with-unknown-earlier-coverage` | Der Bescheid wurde tatsächlich erst nach dem Vertrag erteilt. Die rechtliche Erstreckung auf den früheren Vertrag ist ungeklärt. | — | 0 | 3 |
+| `game-contract-contradictory-approval-records` | Für genau denselben Zeitraum und Vertrag liegen eine wirksam erteilte Genehmigung und die positive Aussage ihres rechtlich vollständigen Ausschlusses vor. | — | 0 | 3 |
 
 ## Schenkung, Annahme und Form nach §§ 516–518 BGB
 
@@ -19686,6 +19873,69 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `instalment-withdrawal-necessary-inspection` | Die untersuchte Behandlung war zur üblichen Prüfung nötig. | Auf die Rückgewähr empfangener Leistungen sind § 357 Abs. 1 bis 4 und 6 entsprechend anzuwenden. · Der Verbraucher trägt die unmittelbaren Rücksendekosten der bezeichneten Sache. | 3 | 0 |
 | `instalment-withdrawal-unproven-instruction` | Eine der Sache zurechenbare Beschädigung ist belegt. Die einschlägige rechtzeitige Belehrung ist noch offen. | Auf die Rückgewähr empfangener Leistungen sind § 357 Abs. 1 bis 4 und 6 entsprechend anzuwenden. · Der Verbraucher trägt die unmittelbaren Rücksendekosten der bezeichneten Sache. | 2 | 1 |
 | `instalment-withdrawal-no-withdrawal` | Die Akte widerlegt die behauptete wirksame Ausübung des Widerrufs für diesen Ratenlieferungsvertrag. | — | 5 | 0 |
+
+## Beendigung, private Abrechnung und Ausscheiden in der Innengesellschaft
+
+[Quellenzuordnung](../sources/packages/internal-partnership-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipInternalEndingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 740a | 13 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 740b | 6 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 740c | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Innenform und die zeitliche Anwendbarkeit werden für die konkrete Gesellschaft geprüft. Vertragsauslegung, rechtliche Kündigungsgründe und die volle Kenntnis der maßgeblichen privaten Rechtspositionen bleiben belegbedürftig.
+- Bei der entsprechenden Anwendung von § 726 wird die Pfändung des individuell bestimmten privaten Auseinandersetzungsanspruchs geprüft. Die rechtlich zuständigen Erklärungsempfänger und die maßgeblichen Kalenderdaten sind ausdrücklich zugeordnet.
+- § 730 wird auf die konkrete Innenbefugnis angewendet. Für die Insolvenzroute gilt die in BT-Drs. 19/27635 erläuterte Begrenzung auf den vorbestehenden Umfang. Für einen Insolvenzverwalter wird daraus keine eigene vorläufige Befugnis abgeleitet; Außenvertretung bleibt eine eigenständige rechtliche Frage.
+- § 740b und § 740c verwenden konkret den Gesellschaftern zugeordnete Privatpositionen. Arithmetische Anteilsbeträge bleiben exakt rational. Ein Zahlungsweg bei Rundung, ein gebündelter Ausfall mehrerer Schuldner oder eine besondere abgeleitete Rechtsinhaberschaft kann weitere tatsächliche und rechtliche Prüfung erfordern.
+- Der Ausschließungsbeschluss, seine Mitteilung und das rechtlich wirksame Ende sind getrennt. Die entsprechende Anwendung von § 727 erzeugt keine unbedingte Beschlusswirkung. Ein abweichender Rechtsgrund bleibt nur bei konkreter fallbezogener Feststellung prüfbar.
+- Der geltende § 740c Abs. 1 erfasst § 740a Abs. 1 Nr. 3 bis 6. Der Entwurfstext nennt dieselben Nummern; die Begründung auf S. 193 nennt abweichend Nr. 4 bis 7, beschreibt aber die vier inhaltlich zutreffenden persönlichen Gründe.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 705 (Abs. 2, für den konkreten Zeitpunkt ermittelte Innenform ohne eigene Rechtsfähigkeit), § 130 (S. 1 der allgemeinen Zugangsregel für konkret erfasste empfangsbedürftige Erklärungen), § 723 (Abs. 3, Auslegungshilfe zur getrennten Beurteilung der Wirksamkeit der auf Ausschluss gerichteten Entscheidung), § 725 (Kündigung durch ein Mitglied einschließlich bestimmter Fristen, wirksamer Sonderregeln und wichtiger Gründe), § 726 (Frist, Titel, erfolgloser Vollstreckungsversuch und wirkungsrelevante Kündigung eines Privatgläubigers), § 730 (Tod, vorübergehende Weiterführung bis anderweitige Fürsorge möglich ist und entsprechende Wirkungen bei Insolvenz), § 732 (Drei-Viertel-Schwelle für die abgegebenen Stimmen bei Mehrheitsklausel), § 734 (Abs. 1 und 2, rechtlicher Fortsetzungsweg und Mehrheit), § 736d (Abs. 2, 4, 5 und 6, begrenzte Stufen der anschließenden Auseinandersetzung), § 737 (Verlustanteil und Umlage einer tatsächlich uneinbringlichen Haftungsposition), § 727 (Andere Gesellschafter, wichtiger Grund und ein als Folge verbleibendes Mitglied), § 728 (Freistellung, Abfindung, Sicherheit bei noch nicht fälliger Schuld und nötige Schätzung), § 728a (Defizit und Gewinn- und Verlustanteil beim persönlich zugeordneten Ausscheiden), § 709 (Abs. 3, rechtlich zugewiesene Stimm- und Gewinn- und Verlustanteile), § 740 (Abs. 1 und 2, fehlendes Gesellschaftsvermögen und konkret individuelle Rechtsverhältnisse). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 857 (Abs. 1, Vollstreckung in individuell bestimmte andere Vermögensrechte, hier den Auseinandersetzungsanspruch). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 179, S. 191–192, S. 192–193, S. 30, 193. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `740A-BEFRISTUNG-BESCHLUSS-ZWECK` | Die Mitglieder einer nicht rechtsfähigen GbR prüfen Befristung, einen Auflösungsbeschluss und den vereinbarten Zweck. Die Varianten setzen je eigene Wirkungsereignisse an. | Die Befristung dieses Gesellschaftsvertrags endet tatsächlich · Drei von vier abgegebenen Stimmen führen wirksam zum Auflösungsbeschluss · Der rechtlich geltende gemeinsame Zweck ist tatsächlich vollständig erreicht · Die Erreichung des rechtlich geltenden gemeinsamen Zwecks ist unmöglich geworden · Nach wirksamer Beseitigung aller Gründe beschließen die Mitglieder bei laufender Auseinandersetzung die Fortsetzung | 1 | 1 |
+| `740A-KUENDIGUNG-UND-PRIVATGLAEUBIGER` | Die Beteiligten grenzen die Kündigung eines Mitglieds von der Kündigung seines Privatgläubigers ab. Der Vollstreckungsversuch, der gepfändete private Anspruch und der tatsächliche Zugang sind bezeichnet. | Der rechtlich zugeordnete Zugang der Eigenkündigung wahrt die geprüfte Frist und beendet das Innenverhältnis · Der Privatgläubiger kann nach erfolgreicher Pfändung des privaten Abrechnungsanspruchs wirksam kündigen | 1 | 1 |
+| `740A-TOD-INSOLVENZ-UND-SICHERUNG` | Ein Mitglied stirbt oder über sein Vermögen wird ein Insolvenzverfahren eröffnet. In den Varianten hängen vorläufige Befugnisse vom Anlass und vom konkreten früheren Amt ab. | Der tatsächliche Tod eines Mitglieds beendet die Innen-GbR in der Variante ohne Fortsetzungsklausel · Ein wirksamer Eröffnungsbeschluss über das Vermögen eines Mitglieds beendet das Innenverhältnis · Der Erbe hat einem konkret zuständigen anderen Gesellschafter den Todesfall unverzüglich angezeigt · Die konkrete frühere Befugnis der Verstorbenen zur vorläufigen Sicherung gilt für den Erben fort · Nach dem Todesfall dürfen die anderen Gesellschafter in der dringenden Übergangsphase tatsächlich schützen · Béa darf nach der Insolvenzeröffnung im konkret bestätigten vorherigen Befugnisumfang tätig werden | 0 | 1 |
+| `740B-ABRECHNUNG-UNTER-MITGLIEDERN` | Nach Vertragsende rechnen die Mitglieder feststehende private Rechte und Pflichten ab. Der Grund der Auseinandersetzung und jede Stufe des Abrechnungswegs stehen gesondert. | Die Auseinandersetzung findet zwischen den persönlich beteiligten bisherigen Gesellschaftern statt · Das tatsächlich erfasste laufende private Geschäft ist abzuwickeln · Das tatsächlich verbundene neue Geschäft darf zur Beendigung des laufenden Geschäfts eingehen · Die konkret erfasste private Schuld von 300 EUR ist vorrangig zu erfüllen · Der erfasste private Beitrag von Béa über 450 EUR ist nach der Gläubigerstufe zu erstatten · Alma stehen vom verbleibenden Überschuss bei einem Verhältnis von drei zu zwei 900 EUR zu · Béa trägt vom ausgewiesenen Fehlbetrag bei demselben Verhältnis 260 EUR | 0 | 1 |
+| `740C-FORTSETZUNG-AUSSCHLUSS-UND-AUSGLEICH` | Eine wirksame Klausel lässt ein Mitglied im Todesfall ausscheiden. Ein getrennter Fall prüft einen tatsächlich wirksamen Ausschluss wegen vorsätzlicher Vertragspflichtverletzung und die Folgen unter den persönlich Beteiligten. | Bei wirksamer Fortsetzungsklausel scheidet die betroffene Gesellschafterin statt Beendigung des Vertragsverhältnisses aus · Die Zustimmung der übrigen Mitglieder und der festgestellte wichtige Grund tragen den Ausschluss · Béa schuldet der ausgeschiedenen Alma Freistellung von der konkret zugeordneten persönlichen Werkstattschuld · Weil die konkrete Schuld des ausgeschiedenen Mitglieds noch nicht fällig ist, darf Béa Sicherheit leisten · Der für Almas Anteil geschätzte angemessene Abfindungsbetrag gegen Béa beträgt 945 EUR · Alma muss vom bestätigten Fehlbetrag von 900 EUR bei einem Drittel Verlustquote 300 EUR tragen | 1 | 1 |
+
+## Privates Vermögen und binnenrechtliche Verweisungen nach § 740 BGB
+
+[Quellenzuordnung](../sources/packages/internal-partnership-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipInternalScopeCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 740 | 13 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Prüfung unterscheidet gemeinsame oder treuhänderisch zugeordnete private Vermögenspositionen von der ausgeschlossenen eigenen Vermögensträgerschaft der nicht rechtsfähigen Gesellschaft.
+- Die Vorschriften aus § 740 Abs. 2 gelten im konkret bestimmten Rechtsverhältnis der Gesellschafter untereinander. Die Liste führt § 717 nur mit Absatz 1 und enthält weder § 712a noch § 713 noch § 715b.
+- Der Verweisungsbefund bestimmt die entsprechende Anwendbarkeit. Einzelne Normenfolgen der jeweils in Bezug genommenen Vorschrift werden am sachlich passenden eigenen Regelweg geprüft, einschließlich der unabhängig belegten jeweiligen privaten Gegenpartei.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 705 (Abs. 2, rechtlich geprüfte nicht rechtsfähige Innenform), § 707 (Registrierung über rechtlich gesondert nachgewiesenen Registerweg), § 713 (Eigene Vermögenszuordnung der rechtsfähigen Gesellschaft als gesonderte Rechtsfrage), § 708 (vertragsrechtliche Gestaltung), § 709 (Beiträge, Stimmkraft und Gewinn- und Verlustanteile), § 710 (Mehrbelastungsverbot), § 711 (rechtliche Sonderfragen zum Gesellschaftsanteil), § 711a (begrenzte Übertragbarkeit einzelner gesellschaftsrechtlicher Rechte), § 712 (Eintritt und Ausscheiden), § 714 (Beschlussfassung), § 715 (Geschäftsführungsbefugnis), § 715a (Notgeschäftsführung), § 716 (Aufwendungen, Verluste, Vorschuss, Herausgabe und Zinsen), § 717 (Abs. 1, eigenes Informationsrecht), § 718 (Rechnungsabschluss und Gewinnverteilung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 190–191. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `740-VERMÖGEN-UND-TRÄGERSCHAFT` | Alma und Béa haben eine wirksame rein interne GbR. In den Varianten dienen ein anteilig privat gehaltener und ein tatsächlich treuhänderisch gehaltener Gegenstand demselben Vorhaben. | Die festgestellte nicht rechtsfähige Gesellschaft hat kein eigenes Vermögen · Das bestätigte private Bruchteilsrecht steht Alma als eigener privater Vermögensposition zu · Der bestätigte Rechtstitel am konkret bezeichneten Gegenstand liegt bei der privaten Treuhänderin Martha | 1 | 1 |
+| `740-ENTSPRECHENDE-VORSCHRIFTEN` | Alma und Béa stehen sich als Gesellschafter in derselben konkret bestimmten Binnenfrage gegenüber. Die abschließende gesetzliche Liste erfasst nur die jeweils bezeichneten Verweisungen. | § 708 wird für diese Innenbeziehung entsprechend geprüft · § 709 wird für diese Innenbeziehung entsprechend geprüft · § 710 wird für diese Innenbeziehung entsprechend geprüft · § 711 wird für diese Innenbeziehung entsprechend geprüft · § 711a wird für diese Innenbeziehung entsprechend geprüft · § 712 wird für diese Innenbeziehung entsprechend geprüft · § 714 wird für diese Innenbeziehung entsprechend geprüft · § 715 wird für diese Innenbeziehung entsprechend geprüft · § 715a wird für diese Innenbeziehung entsprechend geprüft · § 716 wird für diese Innenbeziehung entsprechend geprüft · § 717 Abs. 1 wird für diese Innenbeziehung entsprechend geprüft · § 718 wird für diese Innenbeziehung entsprechend geprüft | 1 | 0 |
 
 ## Gesetzliche Erbfolge, Erbfähigkeit und Ehegattenerbrecht
 
@@ -26000,6 +26250,146 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `OTF-UNAUTHORIZED-NOTARY` | Die Niederschrift ist vorhanden. Für diese konkrete Beurkundung fehlt der Notarin die rechtliche Befugnis. | — | 9 | 2 |
 | `OTF-ELECTRONIC-OPEN` | Die Niederschrift ist elektronisch aufgenommen. Die hierfür einschlägige Wirksamkeitsbeurteilung ist offen. | — | 7 | 4 |
 
+## Anordnungsgründe sonstiger Pflegschaften
+
+[Quellenzuordnung](../sources/packages/other-curatorship-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OtherCuratorshipGroundsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1882 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1883 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1884 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Bewertet werden einzelne rechtlich abgegrenzte Angelegenheiten zum angegebenen Stichtag. Bestellung, personelle Amtsführung, Aufhebung und automatische Beendigung werden an anderer Stelle geprüft.
+- Die aktuellen BGB-Vorschriften werden unter ausdrücklich vorgegebener zeitlicher Anwendbarkeit ausgeführt. Historische Fassungen, Auslandsbezug sowie tatsächliche Altersberechnung bleiben externe Beurteilungen.
+- Der Umfang einer Fürsorge, der Widerrufsanlass und die rechtliche Bestimmung der konkreten Zukunfts- oder Vermögenslage benötigen die benannten Einzelfallbelege.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V1882-unbekannt` | Die konkrete Beteiligtenstellung ist nach geprüfter Akte unbekannt. Die genau beschriebene Angelegenheit benötigt Fürsorge. | Ein Pfleger kann im individuell abgegrenzten Gegenstand bestellt werden. | 0 | 0 |
+| `V1882-ungewiss` | Zwei rechtlich in Betracht kommende Beteiligtenrollen sind noch nicht eindeutig bestimmt. | Ein Pfleger kann im individuell abgegrenzten Gegenstand bestellt werden. | 0 | 0 |
+| `V1882-beteiligter-bestimmt` | Der zuvor gesuchte Beteiligte ist für diese konkrete Angelegenheit bereits eindeutig bestimmt. | — | 1 | 0 |
+| `V1882-akte-offen` | Für die konkrete Beteiligtenstellung ist die Akte nicht vollständig. Unbekanntheit steht noch nicht rechtlich fest. | — | 0 | 1 |
+| `V1882-fuersorge-ausgeschlossen` | Die unbekannte Rolle ist nachgewiesen. Die konkrete Angelegenheit erfordert ausdrücklich keine Fürsorge. | — | 1 | 0 |
+| `V1882-nacherbe-nicht-gezeugt` | Der zugeordnete Nacherbe ist noch nicht gezeugt. Nacherbfolge und Bedarf sind in der betroffenen Angelegenheit getrennt belegt. | Für genau diese Nacherbenposition kann bis zum Eintritt der Nacherbfolge ein Pfleger bestellt werden. | 0 | 0 |
+| `V1882-nacherbe-kuenftiges-ereignis` | Die Person soll durch das konkret bestimmte künftige Ereignis feststehen. Die Nacherbfolge ist noch nicht eingetreten. | Für genau diese Nacherbenposition kann bis zum Eintritt der Nacherbfolge ein Pfleger bestellt werden. | 0 | 0 |
+| `V1882-nacherbfolge-schon-eingetreten` | Die Akte bestätigt den bereits erfolgten Eintritt der konkret beurteilten Nacherbfolge. | — | 1 | 0 |
+| `V1883-oeffentliches-einmalprojekt` | Die öffentliche Einmalsammlung ist erfolgt. Beide belegten Zuständigkeitspositionen sind weggefallen und keine rechtlich fortbestehende Nachbesetzung existiert. | Ein Pfleger kann im individuell abgegrenzten Gegenstand bestellt werden. | 0 | 0 |
+| `V1883-private-sammlung` | Die Mittel stammen ausschließlich aus einer konkret festgestellten privaten Sammlung. | — | 1 | 0 |
+| `V1883-dauerzweck` | Der Zweck der öffentlichen Sammlung ist ausdrücklich auf Dauer angelegt. | — | 1 | 0 |
+| `V1883-jemand-weiter-berufen` | Eine konkret für die Verwendung berufene Stelle ist weiterhin zuständig. | — | 1 | 0 |
+| `V1883-zustaendigkeit-offen` | Ob die Verantwortung der zweiten konkret berufenen Stelle weggefallen ist, bleibt offen. | — | 0 | 1 |
+| `V1884-unbekannter-aufenthalt-volljaehrig` | Bei der belegt abwesenden 18-jährigen Person ist der Aufenthalt nach geprüfter Akte unbekannt. Es besteht eine zugeordnete Vermögensangelegenheit. | In der konkret fürsorgebedürftigen Vermögensangelegenheit ist ein Abwesenheitspfleger zu bestellen. | 0 | 0 |
+| `V1884-siebzehn` | Die konkret abwesende Person ist 17 Jahre alt. Diese Abwesenheitspflegschaft setzt Volljährigkeit voraus. | — | 1 | 0 |
+| `V1884-aufenthaltsakte-offen` | Die Unterlagen bestimmen nicht, ob der Aufenthalt bekannt oder unbekannt ist. | — | 0 | 1 |
+| `V1884-keine-fuersorge-erforderlich` | Die abwesende volljährige Person hat einen unbekannten Aufenthaltsort. Für diese Vermögensangelegenheit besteht kein Fürsorgebedarf. | — | 1 | 0 |
+| `V1884-bekannt-beide-hindernisse` | Der konkrete Aufenthaltsort ist bekannt. Die Rückkehr sowie die Besorgung der genauen Vermögensangelegenheit sind verhindert. | In der konkret fürsorgebedürftigen Vermögensangelegenheit ist ein Abwesenheitspfleger zu bestellen. | 0 | 0 |
+| `V1884-bekannt-nur-rueckkehr-verhindert` | Rückkehr ist verhindert. Die Person kann ihre Vermögensangelegenheit aber nachweislich selbst besorgen. | — | 1 | 0 |
+| `V1884-bekannt-rueckkehr-offen` | Der benannte Aufenthaltsort und die Verhinderung der Vermögensbesorgung stehen fest. Unklar bleibt, ob die Rückkehr verhindert ist. | — | 0 | 1 |
+| `V1884-auftrag-mit-widerrufsanlass` | Der frühere Auftrag und nachträgliche zum Widerruf Anlass gebende Umstände sind belegt. Eine tatsächliche Widerrufserklärung wird nicht vorausgesetzt. | In der konkret fürsorgebedürftigen Vermögensangelegenheit ist ein Abwesenheitspfleger zu bestellen. | 0 | 0 |
+| `V1884-vollmacht-mit-widerrufsanlass` | Bei bekannter Abwesenheit mit beiden Hindernissen besteht eine konkret erteilte Vollmacht und ein nachträglicher Widerrufsanlass. | In der konkret fürsorgebedürftigen Vermögensangelegenheit ist ein Abwesenheitspfleger zu bestellen. | 0 | 0 |
+| `V1884-kein-widerrufsanlass` | Der Auftrag ist belegt. Die vorgelegte Veränderung gibt nach der konkret eingegebenen Rechtsbeurteilung keinen Anlass zum Widerruf. | — | 1 | 0 |
+
+## Bestellung, Aufhebung und Ende sonstiger Pflegschaften
+
+[Quellenzuordnung](../sources/packages/other-curatorship-office.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OtherCuratorshipOfficeCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1885 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1886 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1887 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Materieller Anordnungsgrund, behördlicher Akt und Beendigung sind getrennt belegt. §§ 1882–1884 ergänzen die gewöhnlichen Fälle, §§ 1960–1961 werden mit dem vorhandenen Lean-Modul am konkreten Nachlass angeschlossen.
+- Rechtskraft, gerichtliche Eignungsbeurteilung, örtliche Verfahrenszuständigkeit und vollständige Erledigung sind ausdrücklich geprüfte Einzelfallprämissen. Die gesetzliche Beendigung wird am belegten Vorgang ausgewiesen. Die einzig oder zuerst wirksame Beendigungsursache bei einer unvollständigen Ereignishistorie bleibt offen.
+- Kein automatischer über das gerichtliche Ende hinaus fortbestehender Amtszustand. Zur Prüfung des späteren Vorgangs gehört ausdrücklich der konkrete unmittelbar vorherige Amtsstatus.
+
+### Gelesene Quellen für externe Prämissen
+
+- FamFG § 40 (Abs. 1 zur Wirksamkeit mit Bekanntgabe. Für die konkrete Bestellung ist die anwendbare Wirksamkeitsregel belegt.), § 45 (Rechtskraft und Wirkung von Beschwerdefrist oder eingelegtem Rechtsmittel im anwendbaren Verfahren.), § 46 (Rechtskraftzeugnis als möglicher Nachweis für genau denselben Beschluss.), § 272 (Abs. 1 zu örtlicher Zuständigkeit in der durch § 341 zugeordneten Sache.), § 340 (Nr. 1 zur betreuungsgerichtlichen Zuweisung und den dort genannten Ausnahmefällen.), § 341 (Zuweisung zu § 272 Abs. 1 für die örtliche Zuständigkeit in sonstigen Angelegenheiten.), § 342 (Abs. 1 Nr. 2 zur Nachlasspflegschaft als Nachlasssache.), § 343 (Abs. 1 bis 3 zu örtlicher Zuständigkeit in Nachlasssachen.), § 344 (Abs. 4 zur zusätzlichen örtlichen Zuständigkeit für Sicherungsmaßnahmen.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+- Verschollenheitsgesetz § 9 (Abs. 1 bis 4 zur vermuteten Todeszeit.), § 23 (Gerichtliche Beurteilung des Antrags auf Todeserklärung.), § 24 (Bekanntmachung und Zustellung des Beschlusses zur Todeserklärung.), § 26 (Möglichkeit und Frist der sofortigen Beschwerde gegen den Beschluss.), § 39 (Voraussetzungen eines Antrags auf Feststellung von Tod und Todeszeit.), § 44 (Verweis zur Feststellung der Todeszeit und die damit verbundene Vermutung.). [Archiv](../sources/originals/verschg-gii-xml-20260506-174914/verschg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/verschg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V1885-betreuungsgericht-wirksam` | Zuständiges Betreuungsgericht ordnet die gebotene Pflegschaft an und bestellt Brehm nach Erklärung ihrer Bereitschaft. | Das Gericht ist für diese Art der Pflegschaft und diesen Fall zuständig. · Das Gericht hat dieses konkrete Amt wirksam bestellt. · Anordnungsgrund, gerichtliche Eignungsauswahl und zeitlich vorherige Bereitschaft für diese Bestellung sind belegt. | 0 | 0 |
+| `V1885-nachlassgericht-1960` | Nachlassgericht bestellt zur geprüften Nachlasssicherung und verfügt konkret die vorläufige Sicherung. | Das Gericht ist für diese Art der Pflegschaft und diesen Fall zuständig. · Das Gericht hat dieses konkrete Amt wirksam bestellt. · Anordnungsgrund, gerichtliche Eignungsauswahl und zeitlich vorherige Bereitschaft für diese Bestellung sind belegt. | 0 | 0 |
+| `V1885-nachlassgericht-falsche-rolle` | Als Betreuungsgericht bezeichnete Verfahrensrolle entspricht der bestätigten Nachlasspflegschaft nicht. | Das Gericht hat dieses konkrete Amt wirksam bestellt. | 2 | 0 |
+| `V1885-bereitschaftsakte-fehlt` | Wirksame Bestellung ist durch den bereits ausgefertigten Rechtstitel belegt. Originalakte zur Bereitschaft liegt noch nicht vor. | Das Gericht ist für diese Art der Pflegschaft und diesen Fall zuständig. · Das Gericht hat dieses konkrete Amt wirksam bestellt. | 0 | 1 |
+| `V1885-bereitschaft-zu-spaet` | Benannte Erklärung zur Amtsübernahme kam nach der konkret geprüften Bestellung. | Das Gericht ist für diese Art der Pflegschaft und diesen Fall zuständig. · Das Gericht hat dieses konkrete Amt wirksam bestellt. | 1 | 0 |
+| `V1885-eignung-verneint` | Für diese Tätigkeit ist die Eignung des konkret ausgewählten Pflegers in den vorgelegten Unterlagen verneint. | Das Gericht ist für diese Art der Pflegschaft und diesen Fall zuständig. · Das Gericht hat dieses konkrete Amt wirksam bestellt. | 1 | 0 |
+| `V1885-zeitgleich-aber-reihenfolge-offen` | Zwei verschiedene Handlungen haben dieselbe Zeitmarke. Ein Nachweis ihrer rechtlichen Reihenfolge fehlt. | Das Gericht ist für diese Art der Pflegschaft und diesen Fall zuständig. · Das Gericht hat dieses konkrete Amt wirksam bestellt. | 0 | 1 |
+| `V1886-selbstbesorgung-wieder-moeglich` | Die Abwesende kann dieselbe Vermögenssache wieder besorgen. Die Akte weist anschließend einen wirksamen Aufhebungsbeschluss aus. | Die bestehende Pflegschaft ist gerichtlich aufzuheben. · Der dokumentierte wirksame Aufhebungsbeschluss hat das Amt beendet. | 0 | 0 |
+| `V1886-selbstbesorgung-offen` | Ein Empfang wurde dokumentiert. Die Fähigkeit zur eigenständigen Besorgung derselben Vermögenssache ist noch offen. | — | 0 | 1 |
+| `V1886-wirklicher-tod` | Der tatsächliche Tod der konkret Abwesenden ist vor der Bewertung belegt. Die gerichtliche Aufhebung ist geboten. | Die bestehende Pflegschaft ist gerichtlich aufzuheben. | 0 | 0 |
+| `V1886-tod-andere-person` | Der dokumentierte Todesfall betrifft eine andere Person. | — | 1 | 0 |
+| `V1886-identischer-anordnungsgrund-entfallen` | Die Sicherungsvoraussetzung der Nachlasspflegschaft ist endgültig weggefallen. Eine andere Grundlage derselben Anordnung wurde ausgeschlossen. | Die bestehende Pflegschaft ist gerichtlich aufzuheben. | 0 | 0 |
+| `V1886-anderer-grund-entfallen` | Die benannte entfallene Grundlage ist eine andere als die der geprüften Maßnahme. | — | 1 | 0 |
+| `V1887-todeserklaerung-rechtskraeftig` | Todeserklärung ist nach Erlass am bezeichneten Tag rechtskräftig. Die frühere vermutete Todeszeit bleibt ein anderer Zeitpunkt. | Die Abwesenheitspflegschaft endet kraft Gesetzes mit der Rechtskraft des Beschlusses zur Todeserklärung. | 0 | 0 |
+| `V1887-todeszeit-rechtskraeftig` | Rechtskraft einer Entscheidung zur gerichtlichen Feststellung der Todeszeit beendet die Abwesenheitspflegschaft. | Die Abwesenheitspflegschaft endet kraft Gesetzes mit der Rechtskraft des Beschlusses zur Feststellung der Todeszeit. | 0 | 0 |
+| `V1887-entscheidung-noch-nicht-rechtskraeftig` | Erlass liegt vor. Rechtskraft war zum untersuchten Stichtag noch nicht eingetreten. | — | 1 | 0 |
+| `V1887-einzelangelegenheit-erledigt` | Die genaue, einzige Aufgabe der konkreten Pflegschaft ist vollständig erledigt. | Die Pflegschaft zur Besorgung dieser einzelnen Angelegenheit endet kraft Gesetzes durch vollständige Erledigung. | 0 | 0 |
+| `V1887-nur-teilhandlung-erledigt` | Die Pflegschaft gilt für mehrere Rechtsangelegenheiten. Der isolierte Teilschritt ist abgeschlossen. | — | 1 | 0 |
+| `V1887-vollstaendiger-abschluss-offen` | Die Angelegenheit ist eindeutig bestimmt. Vollständige rechtliche Erledigung ist noch offen. | — | 0 | 1 |
+| `V1887-zahl-allein-beweist-keine-erledigung` | Die Behauptung mehrerer Aufgaben ist widerlegt. Die Unterlagen belegen keine Erledigung der einzigen der Pflegschaft zugeordneten Angelegenheit. | — | 0 | 1 |
+| `V1887-frueheres-ende-und-spaetere-amtsbehauptung` | Für dasselbe Amt stehen sichere Rechtskraft und ein angeblicher späterer Fortbestand bis zur behaupteten Einzelerledigung nebeneinander. | Die Abwesenheitspflegschaft endet kraft Gesetzes mit der Rechtskraft des Beschlusses zur Todeserklärung. | 0 | 1 |
+
+## Entsprechende Anwendung, Vergütung und Aufwendungen der Pflegschaft
+
+[Quellenzuordnung](../sources/packages/other-curatorship-remuneration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OtherCuratorshipRemunerationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1888 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ausführung für einzeln identifizierte Ansprüche. Geldberechnung verwendet präzise Cent-Bruchteile aus Minuten und Stundensatz. Begriffe wie Notwendigkeit, tatsächlich einzusetzendes Vermögen, nutzbare Fachkenntnisse, Umfang und Schwierigkeit bleiben zugeordnete Fachbeurteilungen.
+- Umsatzsteueransatz, einschließlich des Verweises auf § 19 Abs. 1 UStG, Prüfung einer wirksamen Sonderfrist und ihrer Belehrung und etwaige frühere Rechtsfassung bleiben Eingabebeweise. Abschläge für bereits belegte notwendige Arbeitszeit sind ausführbar. Tragweite für vorweg zukünftig erwartete Arbeitszeit, Abrechnung mehrerer Teilforderungen, Rückzahlung, Zahlungsvollzug und genaue Zahlungsabgrenzung aus früheren Bewilligungen bleiben offen.
+- Satz 2 bestimmt einen individuellen Maßstab. Außergewöhnlich hoher Satz bei mittellosem Pflegling ist durch das Gesetz ausgeschlossen. Bei nicht mittellosem Pflegling werden die konkret benötigten Faktoren des besonderen Satzes geprüft. Eine allgemeine Formel für die erforderliche fachliche Einordnung wird nicht angenommen.
+- Liegt eine andere denkbare entsprechend anwendbare Betreuungsvorschrift vor, bleibt ihre materielle Wirkung unerschlossen, bis ein eigener zugeordneter Rechtszweig bereitsteht. Die Herausgabe des bezeichneten Gegenstands nach § 1872 Abs. 1 und dem belegten Ende derselben Pflegschaft wird bereits geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- Vormünder- und Betreuervergütungsgesetz § 1 (Abs. 1 gerichtliche Feststellung und Regelindikatoren, Abs. 2 gesetzliche Berufsmäßigkeit der bezeichneten Institutionen, Abs. 3 Anspruch und eigenständige gerichtliche Bewilligung.), § 2 (Abs. 1 Staatskassenzahlung und Abs. 2 Ausschlussfrist mit Verweisung auf § 1877 Abs. 4 S. 2 und 3 sowie Abs. 5 BGB.), § 3 (Abs. 1 Grundtarif, Ausbildung und Umsatzsteuer, Abs. 2 Vermutung, Abs. 3 höhere Bewilligung und Ausschluss bei Mittellosigkeit, Abs. 4 Abschlagszahlung.), § 4 (Abs. 1 notwendige Aufwendungen, Abs. 2 eigenständiger Weg für Leistungen aus Beruf oder Gewerbe anstelle der Vergütung.), § 5 (Abs. 1 Ansprüche des Vereins, vorläufiger Verein und Ausschlüsse, Abs. 2 Ausschluss des eigenen Vergütungs- und Ersatzanspruchs eines Vereinspflegers.), § 6 (Abs. 1 keine Vergütung des Jugendamts, Abs. 2 keine Vorschüsse und nur begrenzter Aufwendungsersatz.), § 19 (Fortgeltende Fassung für Leistungen vor dem 1. Januar 2026 bis zum Ende des angefangenen Abrechnungsmonats.). [Archiv](../sources/originals/vbvg-gii-xml-20251231-215559/vbvg_2023.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/vbvg_2023/xml.zip)
+- SGB XII § 90 (Abs. 1 verwertbares Vermögen, Abs. 2 Ausnahmen und Abs. 3 Härtefall. Die fallbezogene Mittellosigkeit nach § 1880 BGB wird unter diesen Voraussetzungen beurteilt.). [Archiv](../sources/originals/sgb12-gii-xml-20260731-215517/sgb12.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/sgb_12/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V1888-herausgabe-nach-einzelerledigung` | Die einzelne Aufgabe ist erledigt. Die nach der Bestellung erlangte Urkunde ist der rechtlich Berechtigten herauszugeben. | Entsprechende Anwendung für die konkrete Frage · Das verwahrte Original muss an die nun festgestellte Erbin · Die Urkunde ist an die hierfür Berechtigte herauszugeben · Die rechtlich bestätigte Erbin N. Bauer | 0 | 0 |
+| `V1888-aufgabe-noch-offen` | Die analoge Vorschrift ist einschlägig. Rechtliche Erledigung und daraus abhängige augenblickliche Herausgabe sind noch ungeklärt. | Entsprechende Anwendung für die konkrete Frage · Das verwahrte Original muss an die nun festgestellte Erbin | 0 | 1 |
+| `V1888-spezialregel-tod-verdraengt` | Für die Abwesenheitspflegschaft greift der besondere Aufhebungsweg bei tatsächlichem Tod. | — | 1 | 0 |
+| `V1888-vergutung-nach-vbvg-eins-bis-sechs` | Die betrachtete Betreuungsvergütungsregel wird durch den besonderen Vergütungsanknüpfungspunkt der Pflegschaft verdrängt. | — | 1 | 0 |
+| `V1888-andere-reichweite-offen` | Die benannte mögliche Anschlussregel benötigt eine eigene rechtliche Analogiebewertung. | — | 0 | 1 |
+| `V1888-fremde-formnorm-behauptet` | Die Akte nennt § 125 BGB. Eine entsprechende betreuungsrechtliche Herleitung ist anhand dieser Angabe offen. | — | 0 | 1 |
+| `V1888-mittellos-grundsatz-26` | Mittellosigkeit ist festgestellt. Kein nachgewiesener höherer Satz, die 90 notwendigen Minuten sind belegt. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 3900 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 3900 Cent | 0 | 0 |
+| `V1888-mittellos-ausbildung-33` | Der abgeschlossene relevante Lehrgang und die konkreten Voraussetzungen der Nutzbarkeitsvermutung tragen 33 Euro je Stunde. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 4950 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 4950 Cent | 0 | 0 |
+| `V1888-mittellos-hochschule-44` | Tatsächlich nutzbare Hochschulkenntnisse tragen im Grundtarif 44 Euro je Stunde. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 6600 Cent | 0 | 0 |
+| `V1888-umsatzsteuer-gesondert` | Rechtlich zugeordneter zusätzlicher Umsatzsteuerbetrag wird zum ermittelten Honorar addiert. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 7854 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 7854 Cent | 0 | 0 |
+| `V1888-nicht-mittellos-individuell-50` | Vermögen und alle drei Kriterien sind geprüft. 50 Euro je Stunde sind im Einzelfall bestimmt. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 7500 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 7500 Cent · Individueller Stundensatz · 5000 Cent | 0 | 0 |
+| `V1888-nicht-mittellos-schwierigkeit-offen` | Die Kenntnisse und der Umfang stehen fest. Die Schwierigkeit und ihre individuelle Auswirkung sind noch nicht belegt. | — | 0 | 3 |
+| `V1888-nicht-mittellos-tabelle-ausgeschlossen` | Bei einem nicht mittellosen Pflegling wird der Tabellenstundensatz vorgelegt. | Die belegte Nichtmittellosigkeit verlangt den individuellen Stundensatz. | 2 | 0 |
+| `V1888-bewilligung-separat` | Der Anspruch kraft gesetzlicher Voraussetzungen und die tatsächlich konkret erteilte richterliche Zahlungsbewilligung sind belegt. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 6600 Cent · Tatsächlich ergangene Zahlungsbewilligung · 6600 Cent | 0 | 0 |
+| `V1888-falscher-vbvg-rechtsstand` | Die Übergangsprüfung nach § 19 ergibt, dass der aktuelle Tarif für die frühere Tätigkeit nicht gilt. | — | 2 | 0 |
+| `V1888-fehlende-rechtliche-mittellosigkeitspruefung` | Eine Benennung der Mittellosigkeit liegt vor. Ihre Zuverlässigkeit für die konkret geltend gemachte Forderung ist ausdrücklich nicht bestätigt. | — | 0 | 2 |
+| `V1888-fremde-fristakte` | Die eingereichte Fristenakte datiert eine andere Forderung. Die rechtliche Behandlung der aktuellen Forderung bleibt offen. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent | 0 | 1 |
+| `V1888-letzter-tag-gericht` | Die gerichtliche Geltendmachung beim zuständigen Pflegschaftsgericht erreicht den gerichtlichen Empfänger am letzten Tag. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 6600 Cent | 0 | 0 |
+| `V1888-ablauf-ohne-eingang` | Die 15 Monate sind abgelaufen. Die vollständige Akte enthält nach Prüfung keine Geltendmachung. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent | 1 | 0 |
+| `V1888-behauptete-vollforderung-nur-teilbetrag` | Die Akte beziffert 32 Euro, behauptet aber zugleich die Geltendmachung aller 66 Euro. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent | 0 | 1 |
+| `V1888-gesetzliche-frist-verneint-ersatzfrist-offen` | Die gesetzliche Frist ist ausdrücklich verdrängt. Die konkrete Ersatzfrist und ihr Ablauf sind noch offen. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent | 0 | 1 |
+| `V1888-gerichtliche-verlaengerung-voll-beziffert` | Die wirksam verlängerte, belegt belehrte Frist hat einen fristgerechten und vollständig bezifferten Eingang. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent · Materieller Anspruch, Zahlungsschuldner und zeitlicher Bestand · 6600 Cent | 0 | 0 |
+| `V1888-gerichtliche-verlaengerung-nur-teilbetrag` | Die verlängerte richterliche Frist steht fest. Die tatsächlich als voll bezeichnete Geltendmachung ist nur zum Teil beziffert. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent | 0 | 1 |
+| `V1888-fristgericht-und-eingang-dieselbe-kennung` | Zwei positiv zugeordnete Vorgänge tragen dieselbe Ereigniskennung zu verschiedenen Zeiten. Nach Fristablauf bleibt der Bestand der eingeklagten Forderung streitig. | Zugeordnete Vergütung für die nachgewiesene Tätigkeit · 6600 Cent | 0 | 1 |
+| `V1888-verein-selbst-anspruch` | Der Verein verlangt die notwendigen Kosten einer konkreten amtlichen Kopie. | Konkreter Aufwendungstatbestand · Konkrete Registerkopie · Anspruch und zeitlicher Bestand · 460 Cent | 0 | 0 |
+| `V1888-verein-verwaltungskosten-ausgeschlossen` | Die beanspruchten Kosten betreffen allgemeine Verwaltungsarbeit des Vereins. | — | 2 | 0 |
+| `V1888-behoerde-aufwand-nicht-mittellos` | Jugendamt verlangt unter den geprüften Voraussetzungen den Ersatz notwendiger tatsächlicher Ausgaben. | Konkreter Aufwendungstatbestand · Konkrete Registerkopie · Anspruch und zeitlicher Bestand · 460 Cent | 0 | 0 |
+| `V1888-behoerde-kein-vorschuss` | Die Behörde macht im konkreten Amt lediglich einen Vorschuss auf noch nicht aufgewendete Mittel geltend. | — | 2 | 0 |
+| `V1888-selbstaendiger-vorschuss` | Der selbstständige Profi braucht den nachgewiesen erforderlichen Vorschuss für künftig anfallende notwendige Ausgaben. | Konkreter Aufwendungstatbestand · Konkrete Registerkopie · Anspruch und zeitlicher Bestand · 460 Cent | 0 | 0 |
+| `V1888-einzelner-berufsdienst-statt-zeitverguetung` | Tatsächlich erbrachter notwendiger Berufsdienst wird anstelle einer Zeitvergütung aufwendungsbezogen geltend gemacht. | Konkreter Aufwendungstatbestand · Konkrete Registerkopie · Anspruch und zeitlicher Bestand · 460 Cent | 0 | 0 |
+
 ## Zahlungszeit, Todesfallkündigung und Fristen anderer Mietverhältnisse (§§ 579–580a BGB)
 
 [Quellenzuordnung](../sources/packages/other-lease-times.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OtherLeaseTimes.lean)
@@ -27824,6 +28214,37 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `719-TEILNAHME-EINTRAGUNG-UND-ABREDE` | Die tatsächliche Teilnahme um Marke 20 mit Zustimmung aller kann der Eintragung bei Marke 25 vorausgehen. Der erste Zeitpunkt bleibt in einer Variante offen, obwohl die Gesellschaft spätestens durch den Registereintrag nach außen entstanden ist. | Die gesellschaftsbezogene tatsächliche Teilnahme mit Zustimmung sämtlicher Gesellschafter trägt die Außenentstehung bei Marke 20 · Die bestätigte einstimmige Teilnahme trägt denselben Außenbeginn ohne separat dokumentierten gemeinsamen Willen · Bei vollständig ausgeschlossener früherer Teilnahme entsteht die Gesellschaft aufgrund des wirklichen Eintrags bei Marke 25 · Die wirksame Eintragung trägt bei gleicher Chronologie die Außenentstehung auch ohne gesonderten Beleg des gemeinsamen Teilnahmewillens · Der nachgewiesene historische Außenbeginn folgt bei Marke 25 auch ohne Feststellung des heutigen Registerstands · Ein vertraglich anders angesetzter späterer Beginn wirkt gegenüber der im Zwischenzeitpunkt handelnden Dritten nicht | 1 | 2 |
 | `720-ORGANVERTRETUNG-UND-ERMÄCHTIGUNG` | Alle geschäftlich handelnden Gesellschafter sind der Vertretungsordnung und dem Drittgeschäft genau zugeordnet. Gesonderte Varianten enthalten eine ausdrückliche vertragliche Einzelvertretung oder eine nur für bestimmte Einkäufe erteilte Ermächtigung. | Die nach der gesetzlichen Ausgangsregel gemeinsam handelnden Gesellschafter führen die Vertretung beim tatsächlich bezeichneten Geschäft · Die wirksame vertragliche Einzelvertretung trägt Almas gleiches Geschäft trotz nur eigenen Handelns · Die wirksame besondere Ermächtigung deckt die tatsächlich ausgeübte Alleinvertretung für den bestimmten Materialeinkauf · Die behauptete räumliche Beschränkung der tatsächlich anderweitig belegten Organvertretungsmacht kann der Dritten nicht entgegengehalten werden · Die konkrete Vertretungsbefugnis endet im Umfang des rechtlich passenden und wirksamen Entzugs | 1 | 0 |
 | `720-ABGABE-BEI-EINEM-VERTRETENDEN` | Die aktive Vertretung erfolgt normalerweise gemeinsam. Eine dritte Person gibt eine konkret bezeichnete Erklärung tatsächlich nur der vertretungsbefugten Alma gegenüber ab. | Die Abgabe gegenüber der einzigen tatsächlich angesprochenen Vertreterin genügt für den bezeichneten Empfängerweg | 1 | 1 |
+
+## Erlöschen der GbR und Verjährung persönlicher Haftung nach §§ 738–739 BGB
+
+[Quellenzuordnung](../sources/packages/partnership-extinction-and-liability-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipLiabilityLimitationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 738 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 739 | 9 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der geltende Wortlaut des § 738 und der eigentliche Entwurf nennen sämtliche Liquidatoren. Die einleitende Begründung auf S. 188 nennt dagegen die Gesellschafter. Die Fallprüfung richtet sich nach dem geltenden Wortlaut und enthält eine berufene Nichtgesellschafterin.
+- Auflösung, tatsächliches Erlöschen, positive Kenntnis und Registereintragung sind je eigene Ereignisse. Ein bekannter Auslöser kann einen Beginn bis zum Bewertungsdatum tragen, während der exakte erste Auslöser wegen offener Vorgeschichte ungeklärt bleibt.
+- Die rechnerische Fünfjahresgrenze wird anhand §§ 186–188 BGB für das rechtlich zugeordnete Kalenderdatum ermittelt. Vergleich mit der kürzeren Gesellschaftsverjährung verlangt den rechtlich ermittelten Fristablauf und etwaige zusätzliche Korrekturen, die als exakte fallgebundene Eingaben vorliegen müssen.
+- Ein persönlicher Titel vor Beginn der Sonderverjährung wird in Anlehnung an die Gesetzesbegründung abgegrenzt. Die Wirkungen eines späteren Titels und die Neuberechnung der genauen Fristdauer infolge verschiedener einwirkender Ereignisse bleiben eigenständige Fragen. Die gesetzliche Erstreckung auf den erfassten Gesellschafter ist ausführbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 736 (Amtsstellung der tatsächlich zuständigen Personen als selbständig geprüfte Grundlage), § 736c (Tatsächliche Gesellschaftsregisterakte über Liquidatoren und Vertretungsbefugnis), § 712a (Abs. 1, tatsächliches Erlöschen ohne Liquidation bei nur einem verbleibenden Gesellschafter), § 721 (Tatsächlich festgestellte persönliche Haftung für die erforderliche Gesellschaftsschuld), § 721b (Abs. 1, eigenständige aus der Gesellschaftsverbindlichkeit folgende Einwendungen), § 186 (Zeitrechnung für gesetzlich angeordnete Fristen), § 187 (Abs. 1, vom rechtlich maßgeblichen Ereignis ausgelöste Zeitrechnung), § 188 (Abs. 2 und 3, Kalendergrenze einer in Jahren bestimmten Zeitspanne), § 193 (Zusätzliche rechtlich zu prüfende Verschiebung des Endes der konkreten Frist), § 195 (Regelmäßige dreijährige Frist gegenüber der Gesellschaft kann eine kürzere Grenze tragen), § 197 (Abs. 1 Nr. 3, gesonderte Stellung des bereits persönlich titulierten Rechts), § 199 (Abs. 1, ausdrücklich abweichende Beginnsregel für die Sonderverjährung), § 203 (Eigenständige rechtliche Feststellung der Hemmung durch Verhandlungen), § 204 (Eigenständige rechtliche Feststellung der Hemmung durch Rechtsverfolgung), § 205 (Eigenständige rechtliche Feststellung der Hemmung bei vereinbartem Leistungsverweigerungsrecht), § 206 (Eigenständige rechtliche Feststellung der Hemmung bei höherer Gewalt), § 212 (Eigenständige rechtliche Feststellung des Neubeginns für die Gesellschaftsforderung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 382 (Registereintragung wird mit dem tatsächlichen Vollzug wirksam). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 29, S. 188, S. 188–190. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `738-LIQUIDATOREN-MELDEN-ERLÖSCHEN` | Die Liquidation endet bei Marke 42. Das zuständige Registergericht erhält die Anmeldung bei Marke 44. Luise war zur Liquidatorin berufen, ohne selbst Gesellschafterin zu sein. | Nach tatsächlichem Ende trifft die Anmeldepflicht die tatsächlich amtierenden Liquidatoren der eingetragenen Gesellschaft · Die tatsächlich zugegangene Anmeldung ist allen amtierenden Liquidatoren einschließlich der Nichtgesellschafterin Luise zugeordnet · Die bei Abschluss amtierende neue Liquidatorin Greta hat die Anmeldung als dann allein zuständige Person wirksam vorgenommen · Luises eigenständig bestätigte zweite Anmeldungshandlung trägt ihre Mitwirkung trotz eines streitigen ersten Vorgangs | 1 | 0 |
+| `739-KENNTNIS-EINTRAGUNG-UND-KALENDER` | Die GbR ist erloschen. Die Gläubigerin erfährt dies im Grundfall am 20. April 2026, während das Erlöschen am 15. Mai eingetragen wird. Varianten unterscheiden fehlenden Nachweis der früheren Kenntnis, eine kürzere Frist der Gesellschaft und ein tatsächlich individuell bereits tituliertes Recht. | Der erste Verjährungsauslöser ist die nachgewiesene positive Kenntnis vom tatsächlich erfolgten Erlöschen am 20. April 2026 · Ohne vorherige Kenntnis ist die rechtswirksame Registereintragung am 15. Mai 2026 der tatsächliche erste Verjährungsauslöser · Die besondere Fünfjahresfrist aus dem maßgeblichen konkreten Ereignis hat die rechnerische Endgrenze 20. April 2031 · Der begehrte Anspruch ist hier durch die tatsächlich kürzere Frist der Gesellschaft bis zum 31. Dezember 2029 begrenzt | 1 | 2 |
+| `739-HEMMUNG-UND-NEUBEGINN` | Alma gehörte beim Erlöschen zum Gesellschafterkreis. In verschiedenen Varianten ist gegenüber genau derselben Gesellschaftsverbindlichkeit ein konkret belegter Neubeginn oder eine der ausdrücklich genannten Hemmungen wirksam. | Der tatsächlich für die Gesellschaftsverbindlichkeit festgestellte Neubeginn wirkt auch für Alma · Die konkret nachgewiesene Hemmung nach § 203 wirkt auch für Alma · Die konkret nachgewiesene Hemmung nach § 204 wirkt für dieselbe Verbindlichkeit auch für Alma · Die tatsächlich nach § 205 für die Gesellschaftsverbindlichkeit tragende Hemmung wirkt auch für Alma · Die in dieser Variante belegte Hemmung nach § 206 wirkt für dieselbe Verbindlichkeit auch für Alma | 0 | 0 |
 
 ## Errichtung, Rechtsfähigkeit und Sitz nach §§ 705 und 706 BGB
 
@@ -31333,6 +31754,56 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `ERW-ANSCHLUSS-AN-WEGGEFALLENEN-UNTERHALT` | Ausbildungsunterhalt war konkret geschuldet und seine Voraussetzungen sind weggefallen. Fehlende Arbeit oder eine Einkommensdifferenz können Anschlussunterhalt tragen. Der Wegfall eines anderen Anspruchs ersetzt diesen Nachweis nicht. | Die Eheperson kann im bezeichneten offenen Unterhaltsteil wegen der seit der Scheidung nicht erreichbaren angemessenen Erwerbstätigkeit Unterhalt verlangen. · Nach Wegfall des konkreten früheren Unterhaltstatbestands ist Unterhalt wegen Nichterreichens einer angemessenen Erwerbstätigkeit zu prüfen. · Das Einkommen aus angemessener Arbeit trägt den vollen Unterhalt im konkret geprüften Umfang nicht. Der verbleibende Teil begründet Aufstockungsunterhalt. · Der konkret belegte Unterschied zwischen anrechenbaren Einkünften und vollem Unterhalt beträgt 88000 Cent. · Nach Wegfall des konkreten früheren Unterhaltstatbestands trägt die festgestellte Erwerbseinkommensdifferenz den ergänzenden Unterhaltsgrund. | 4 | 9 |
 | `ERW-VERLUST-VORHERIGER-EINKUENFTE-UND-TEILDECKUNG` | Angemessenes Einkommen geht trotz nachgewiesener Bemühung verloren. Ein belegter bislang nicht nachhaltig gedeckter Bedarf und eine nur teilweise nachhaltige Deckung werden unterschieden. 80.000 Cent nachhaltige Deckung ergeben bei 160.000 Cent vollem Bedarf einen Unterschied von 80.000 Cent. | Wegen des konkret belegten Einkommensverlusts nach gescheiterter nachhaltiger Sicherung kommt Unterhalt für den geprüften Teil in Betracht. · Bei lediglich teilweiser nachhaltiger Sicherung kann die Eheperson den ungedeckten Unterschied verlangen. · Der konkret bezifferte Unterschied zwischen nachhaltig gesichertem und vollem Unterhalt beträgt 80000 Cent. | 9 | 4 |
 
+## Erlöschen und fortbestehende Unterhaltsteile nach § 1586 BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceEndingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1586 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Aussagen betreffen genau einen bestehenden nachehelichen Unterhaltsanspruch, einen rechtlich zugeordneten Beendigungstatbestand und die abgefragten früheren Positionen.
+- In Fällen mehrerer späterer Ereignisse wird der Bestand unmittelbar vor dem bezeichneten Ereignis als konkrete zeitgebundene Feststellung geprüft. Offene Reihenfolge innerhalb einer Zeitmarke bleibt offen.
+- Der frühere Erfüllungs- oder Ersatzanspruch und der bereits fällige Monatsbetrag bleiben eigenständige Befunde, auch wenn der Fortbestand des laufenden Anspruchs unmittelbar beim Ereignis offen ist. Historische Positionen enthalten Rechtsfrage und Entstehungszeit.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1564 (Rechtskräftige Scheidung als Ausgangsbezug des konkret geprüften Anspruchs.), § 1585 (Absatz 1 Sätze 1 bis 3: Rente und monatliche Vorausfälligkeit sowie voller Monatsbetrag bei Wiederheirat oder Tod.), § 1585b (Tatsächlich ausführbare Zeitprüfung für früheren Erfüllungs- oder Ersatzanspruch.), § 1586b (Die erbrechtlichen Folgen des Todes des Verpflichteten sind ein eigener Anschluss.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Lebenspartnerschaftsgesetz (LPartG) § 1 (Verbliebener sachlicher und zeitlicher Anwendungsbereich bestehender und im Ausland begründeter Partnerschaften.). [Archiv](../sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/lpartg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ENDE-UNTERHALT-DREI-WIRKSAME-EREIGNISSE-DER-BERECHTIGTEN-PERSON` | Eine wirksame spätere Ehe, eine rechtlich zulässige registrierte Lebenspartnerschaft und der Tod der berechtigten Person beenden das zuvor bestehende Stammrecht. Gleichmarken, Tod des Verpflichteten und unwirksame Partnerschaft haben eigene Befunde. | Der laufende Unterhaltsanspruch erlischt durch wirksame Wiederheirat der berechtigten Person. · Der laufende Unterhaltsanspruch erlischt durch Begründung der wirksamen Lebenspartnerschaft der berechtigten Person. · Der laufende Unterhaltsanspruch erlischt durch Tod der berechtigten Person. | 2 | 2 |
+| `ENDE-UNTERHALT-FRUEHERE-ERFUELLUNG-UND-SCHADENSERSATZ` | Ein tatsächlich nach § 1585b geprüfter Anspruch für einen früheren Abschnitt besteht ebenso fort wie ein begründeter historischer Schadensersatz. Ein späterer Sachverhalt oder unaufgeklärte damalige Anspruchsgrundlage reicht dafür allein nicht. | Der laufende Unterhaltsanspruch erlischt durch wirksame Wiederheirat der berechtigten Person. · Der belegte frühere Erfüllungsanspruch bleibt bei diesem Ereignis bestehen. · Der belegte frühere Schadensersatzanspruch wegen Nichterfüllung bleibt bei diesem Ereignis bestehen. · Der laufende Unterhaltsanspruch erlischt durch Tod der berechtigten Person. | 1 | 2 |
+| `ENDE-UNTERHALT-FAELLIGER-MONAT-AUCH-BEI-LEBENSPARTNERSCHAFT` | Die vor allen drei Ereignissen bereits fällige Monatsrente in Höhe von 39.800 Cent bleibt erhalten. Bei einer nur geschuldeten, noch unbewerteten Monatsrente bleibt die genaue Höhe offen. Innerhalb einer gemeinsamen Zeitmarke braucht die Fälligkeit einen Zeitbeleg. | Der laufende Unterhaltsanspruch erlischt durch wirksame Wiederheirat der berechtigten Person. · Der zu diesem Zeitpunkt fällige Monatsbetrag von 39800 Cent bleibt geschuldet. · Der laufende Unterhaltsanspruch erlischt durch Begründung der wirksamen Lebenspartnerschaft der berechtigten Person. · Der laufende Unterhaltsanspruch erlischt durch Tod der berechtigten Person. · Der bereits fällige Monatsbetrag bleibt geschuldet. | 1 | 2 |
+
+## Unterhaltsschuld und Haftungsgrenze des Erben nach § 1586b BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-estate.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceEstateCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1586b | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der reale Erbe wird für den tatsächlichen Nachlass geprüft. Der fiktive Pflichtteil bildet ausschließlich eine Haftungsgrenze und eine auf diese Berechnung beschränkte höchstpersönliche Hypothese.
+- Der gesetzliche Grundanteil aus dem erbrechtlichen Modell und der tatsächlich festgestellte relevante hypothetische Nettonachlass sind getrennte Angaben. Ausschlussgründe in der ungeschiedenen Gegenannahme sind als solche konkret festgestellt.
+- Restforderung, bereits rechtlich auf die Haftungsgrenze angerechnete Unterhaltszahlungen und rechnerisch verbliebener Haftungsumfang sind getrennt. Eine Überbuchung derselben Grenze wird als Streit ausgewiesen.
+- Spezifische Nachlasshaftungsbeschränkungen, Erbteilung und die Wirkung einer möglichen Vereinigung von Anspruch und Schuld bleiben eigene Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1371 (Güterrechtlich bedingte Erhöhung oder andere Besonderheit wird in der Berechnung nach § 1586b Absatz 2 ausgeklammert.), § 1564 (Rechtskraft der konkret zugeordneten Scheidung, getrennt vom Tod der früheren Eheperson.), § 1581 (Die frühere personenbezogene Begrenzung und der damals konkret bezifferte Zahlbetrag werden getrennt erfasst.), § 1922 (Mit dem Tod tritt der erbrechtliche Übergang ein. Tatsächlicher Erbe oder Erbenstellung sind aktenbezogen festgestellt.), § 1931 (Der gesetzliche Grundanteil für den hypothetischen Pflichtteil wird nach den familienbezogenen Regeln berechnet. Die Sonderregel des Absatzes 4 bleibt außer Ansatz.), § 1933 (Ein in der Gegenannahme rechtlich einschlägiger Ausschluss ist als gesonderte hypothetische Folge zu prüfen.), § 1967 (Die tatsächliche Haftung für Nachlassverbindlichkeiten ist von der fiktiven Begrenzung getrennt.), § 2303 (Pflichtteil ist die Hälfte des Wertes des gesetzlichen Erbteils. Die hypothetische Bestimmung führt keine reale Pflichtteilsforderung herbei.), § 2310 (Rechtlich tauglicher Familienbestand für die Berechnung der Quote.), § 2311 (Die rechtsbezogene Bewertung von Bestand und Wert bei Eintritt desselben Erbfalls ist nachzuweisen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `NACHLASS-UNTERHALT-TOD-DES-VERPFLICHTETEN-UND-ERBE` | Der bis zum Tod geschuldete nacheheliche Unterhalt wird eine Verbindlichkeit des konkret zugeordneten Nachlasses. Die früheren persönlichen Leistungsgrenzen nach § 1581 fallen weg. Eine fremde oder ungeklärte Erbenakte trägt den Übergang nicht. | Die festgestellte Unterhaltspflicht geht als Nachlassverbindlichkeit auf Erbe Kurt Groß über. · Auf die übergegangene Unterhaltspflicht wirken die persönlichen Leistungsfähigkeitsbeschränkungen aus § 1581 nicht weiter. · Für die Höhe des fiktiven Pflichtteils bleiben Besonderheiten des früheren Güterstands außer Betracht. · Vor diesem Erbfall ergab die zugeordnete persönliche Begrenzung einen damaligen Zahlbetrag von 0 Cent. | 4 | 9 |
+| `NACHLASS-UNTERHALT-FIKTIVER-PFLICHTTEIL-GUETERSTANDSNEUTRAL` | Bei einem hypothetisch fortbestehenden Eheverhältnis mit zwei Kindern und 120.000 Euro relevantem Nettonachlass ergibt der gesetzliche Grundanteil von 1/4 einen fiktiven Pflichtteil von 15.000 Euro. Sonderanteile aus Gütertrennung oder Zugewinn verändern diesen Betrag nicht. | Die festgestellte Unterhaltspflicht geht als Nachlassverbindlichkeit auf Erbe Kurt Groß über. · Auf die übergegangene Unterhaltspflicht wirken die persönlichen Leistungsfähigkeitsbeschränkungen aus § 1581 nicht weiter. · Der aus dieser Vorschrift folgende Höchstbetrag beträgt 1500000 Cent. · Für die Höhe des fiktiven Pflichtteils bleiben Besonderheiten des früheren Güterstands außer Betracht. · Der aus dieser Vorschrift folgende Höchstbetrag beträgt 0 Cent. · Der aus dieser Vorschrift folgende Höchstbetrag beträgt 700000 Cent. | 0 | 2 |
+| `NACHLASS-UNTERHALT-RESTBETRAG-UND-BEREITS-AUSGESCHOEPFTE-HAFTUNG` | Auf die Höchstgrenze von 15.000 Euro sind bereits 2.500 Euro angerechnet. Ein großer Restanspruch kann deshalb bis 12.500 Euro berücksichtigt werden. Ein kleiner Rest bleibt kleiner. Voll ausgeschöpfte Haftung und fehlender Betragsbeleg liefern getrennte Befunde. | Die festgestellte Unterhaltspflicht geht als Nachlassverbindlichkeit auf Erbe Kurt Groß über. · Auf die übergegangene Unterhaltspflicht wirken die persönlichen Leistungsfähigkeitsbeschränkungen aus § 1581 nicht weiter. · Der aus dieser Vorschrift folgende Höchstbetrag beträgt 1500000 Cent. · Für die Höhe des fiktiven Pflichtteils bleiben Besonderheiten des früheren Güterstands außer Betracht. · Im bezeichneten Teil sind nach dieser Haftungsgrenze noch bis zu 1250000 Cent berücksichtigungsfähig. · Im bezeichneten Teil sind nach dieser Haftungsgrenze noch bis zu 500000 Cent berücksichtigungsfähig. · Im bezeichneten Teil sind nach dieser Haftungsgrenze noch bis zu 0 Cent berücksichtigungsfähig. | 0 | 2 |
+
 ## Grobe Unbilligkeit und konkret begründete Unterhaltsbeschränkungen nach § 1579 BGB
 
 [Quellenzuordnung](../sources/packages/post-divorce-gross-hardship.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceGrossHardshipCases.lean)
@@ -31486,6 +31957,31 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `RANG-RANG-AELTERER-KINDER-UND-GESETZLICHE-GRENZE` | Minderjähriges Kind und privilegiertes volljähriges Kind stehen im ersten Rang. Mit Vollendung des 21. Lebensjahres oder fehlender allgemeiner Schulausbildung greift der erste Rang im geprüften Volljährigenfall nicht. Ungeklärtes Alter führt zu einem offenen Vergleich. | Sarah Lind hat in dieser Unterhaltsrangfolge Rang 2. · Minderjähriges Kind M7 hat in dieser Unterhaltsrangfolge Rang 1. · Volljähriges Kind G8 hat in dieser Unterhaltsrangfolge Rang 1. · Volljähriges Kind J4 hat in dieser Unterhaltsrangfolge Rang 4. · Volljähriges Kind E12 hat in dieser Unterhaltsrangfolge Rang 4. · Der Anspruch von Minderjähriges Kind M7 steht im Vergleich vor dem Anspruch der geschiedenen Eheperson. · Der Anspruch von Volljähriges Kind G8 steht im Vergleich vor dem Anspruch der geschiedenen Eheperson. · Der Anspruch der geschiedenen Eheperson steht im Vergleich vor dem Anspruch von Volljähriges Kind J4. · Der Anspruch der geschiedenen Eheperson steht im Vergleich vor dem Anspruch von Volljähriges Kind E12. | 8 | 4 |
 | `RANG-BETREUUNG-LANGE-EHE-UND-GLEICHER-RANG` | Ein Elternteil mit einschlägigem Betreuungsanspruch und ein früherer Ehegatte nach langer Ehe können denselben zweiten Rang haben. Bei kurzer Ehe greift ein unabhängiger Betreuungsgrund. Eine unaufgeklärte Dauerprüfung oder Betreuungslage gibt keinen dritten Rang vor. | Sarah Lind hat in dieser Unterhaltsrangfolge Rang 3. · Betreuendes Elternteil C20 hat in dieser Unterhaltsrangfolge Rang 2. · Enkelkind F6 hat in dieser Unterhaltsrangfolge Rang 5. · Elternteil D1 hat in dieser Unterhaltsrangfolge Rang 6. · Großelternteil A34 hat in dieser Unterhaltsrangfolge Rang 7. · Urgroßelternteil Q37 hat in dieser Unterhaltsrangfolge Rang 7. · Der Anspruch von Betreuendes Elternteil C20 steht im Vergleich vor dem Anspruch der geschiedenen Eheperson. · Der Anspruch der geschiedenen Eheperson steht im Vergleich vor dem Anspruch von Enkelkind F6. · Der Anspruch der geschiedenen Eheperson steht im Vergleich vor dem Anspruch von Elternteil D1. · Der Anspruch der geschiedenen Eheperson steht im Vergleich vor dem Anspruch von Großelternteil A34. · Der Anspruch der geschiedenen Eheperson steht im Vergleich vor dem Anspruch von Urgroßelternteil Q37. · Sarah Lind hat in dieser Unterhaltsrangfolge Rang 2. · Der Anspruch der geschiedenen Eheperson und der Anspruch von Betreuendes Elternteil C20 haben im Vergleich denselben gesetzlichen Rang. | 22 | 8 |
 | `RANG-MANGELFALL-BERECHTIGUNG-UND-WIDERSTREIT` | Die Konkurrenzregel setzt gemeinsam ungedeckte Ansprüche mehrerer Personen gegenüber genau demselben Verpflichteten voraus. Gegenläufige Belege zu einer Person können eine andere positiv bestätigte Rangfolge unberührt lassen. | Sarah Lind hat in dieser Unterhaltsrangfolge Rang 2. · Volljähriges Kind G8 hat in dieser Unterhaltsrangfolge Rang 1. · Der Anspruch von Volljähriges Kind G8 steht im Vergleich vor dem Anspruch der geschiedenen Eheperson. | 24 | 18 |
+
+## Wiederaufleben und Vorrang nach § 1586a BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-reopening.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceReopeningCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1586a | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Prüfung von genau zwei wirksam beendeten Rechtsbeziehungen derselben unterhaltsberechtigten Person und einem ausdrücklich zugeordneten Unterhaltsteil.
+- Für die frühere Ehe wird der konkrete § 1570-Fall ausgeführt. Für eine gerichtlich aufgehobene frühere Lebenspartnerschaft werden tatsächliche Betreuung, betreuungsbedingte Bedürftigkeit, Zugehörigkeit des Kindes, Grundzeit und spezifische Verlängerung als eigene Teilvoraussetzungen geprüft.
+- Die Voraussetzungen und Höhe der späteren Unterhaltspflicht bleiben eigenständig. Eine Rangfolge gegenüber einem Rechtsnachfolger der später verstorbenen Person benötigt eine eigene Nachlassprüfung. Die Betreuungsfrage gegenüber der früheren Person bleibt in diesem Fall prüfbar.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1564 (Rechtskräftige Scheidung als Ausgangsbezug der tatsächlich früheren Ehe.), § 1570 (Betreuungsunterhalt für das konkret der früheren Verbindung zugeordnete Kind, Mindestzeit und Verlängerung.), § 1586 (Erlöschen bei wirksamer Wiederheirat oder Begründung, neue Prüfung nach späterer Auflösung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Lebenspartnerschaftsgesetz (LPartG) § 1 (Anwendungsbereich der rechtlich wirksamen Lebenspartnerschaft, insbesondere Fall einer im Ausland begründeten Partnerschaft.), § 15 (Rechtliche Aufhebung einer konkret erfassten Lebenspartnerschaft.), § 16 (Nachpartnerschaftlicher Unterhalt entsprechend §§ 1570 bis 1586b und § 1609 BGB.). [Archiv](../sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/lpartg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `WIEDERAUFLEBEN-WIRKSAME-AUFLOESUNG-UND-KONKRETE-BETREUUNG` | Die frühere Ehe ist rechtskräftig geschieden. Eine spätere Ehe oder Lebenspartnerschaft wird rechtlich aufgelöst. Tatsächliche Pflege eines Kindes aus der früheren Ehe trägt den §-1570-Weg, solange die konkrete Betreuung den ungedeckten Teil begründet. | Nach Auflösung der neuen Ehe oder Lebenspartnerschaft kann die berechtigte Person wegen der Pflege oder Erziehung des Kindes aus der früheren Verbindung Betreuungsunterhalt verlangen. | 3 | 3 |
+| `WIEDERAUFLEBEN-FRUEHERE-LEBENSPARTNERSCHAFT-GRUNDZEIT-UND-VERLAENGERUNG` | Ein rechtlich aus der früheren Lebenspartnerschaft stammendes Kind kann einen entsprechenden Betreuungsunterhalt begründen. Gegenfälle sind die fremde Unterhaltsakte und eine ungeklärte betreuungsbedingte Deckungslücke. | Nach Auflösung der neuen Ehe oder Lebenspartnerschaft kann die berechtigte Person wegen der Pflege oder Erziehung des Kindes aus der früheren Verbindung Betreuungsunterhalt verlangen. | 1 | 2 |
+| `WIEDERAUFLEBEN-HAFTUNGSVORRANG-SPAETER-AUFGELOESTE-VERBINDUNG` | Ein derselben berechtigten Person im selben Umfang geschuldeter Unterhalt aus der später aufgelösten Ehe oder Lebenspartnerschaft geht der früheren Pflicht vor. Fehlender oder ungeklärter späterer Unterhalt und fremde Schuldner werden eigens geprüft. | Nach Auflösung der neuen Ehe oder Lebenspartnerschaft kann die berechtigte Person wegen der Pflege oder Erziehung des Kindes aus der früheren Verbindung Betreuungsunterhalt verlangen. · Vanessa Rudi haftet für den konkret vergleichbaren Unterhalt vor Markus Wert. | 3 | 2 |
 
 ## Wiederheirat, Gesamtgut und Haftung Dritter nach §§ 1583–1584 BGB
 
@@ -32747,6 +33243,33 @@ Für 6934 der 10009 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `rr-permission-wrong-997-time` | Die übergebene § 997-Akte betrifft einen späteren Zeitpunkt. Für den gewählten Bewertungszeitpunkt trägt sie kein Wegnahmerecht. | — | 4 | 0 |
 | `rr-restore-after-taking` | Alma hat die vom damaligen Wegnahmerecht erfasste Trennwand tatsächlich weggenommen. Das Recht besteht am Bewertungszeitpunkt nicht mehr fort. | Nach der tatsächlichen Wegnahme muss der Wegnehmende die Hauptsache auf eigene Kosten in ihren vorigen Stand setzen. | 3 | 0 |
 | `rr-wrong-installation-taken` | Herausgenommen wurde eine andere Einrichtung. Für die bezeichnete Trennwand zieht das keinen § 258-Herstellungsanspruch nach sich. | Der Herausgabeempfänger muss nach belegter Besitzerlangung die noch ausstehende berechtigte Wegnahme grundsätzlich gestatten. · Der Besitzer darf die Gestattung bis zur ausreichenden Sicherheitsleistung für den mit der konkreten Wegnahme verbundenen Schaden verweigern. | 2 | 0 |
+
+## Unterhaltsgrund, Bedürftigkeit und Leistungsfähigkeit nach §§ 1601–1603 BGB
+
+[Quellenzuordnung](../sources/packages/relative-support.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RelativeSupportCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1601 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1602 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1603 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Für jeden Unterhaltsteil werden Personen, einzelne Größen, Leistungszeitpunkt und Bewertungshorizont separat zugeordnet. Die laufende Qualifikation der familiären Beziehung und die tatsächliche Leistung bleiben getrennt.
+- Lebensalter, bedarfsrechtlich etwa geschützte Mittel, angemessener Eigenbedarf und rechtlich konkurrierende Verpflichtungen werden gegebenenfalls als beurteilte Eingaben übernommen.
+- Die gesteigerte Verwendungspflicht wird als Rechtsgrund und gegebenenfalls bezifferter verfügbarer Gesamtbetrag ausgegeben. Konkrete quotale Verteilung auf Geschwister, andere Berechtigte und eigene Bedürfnisse wird gesondert festzustellen sein.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2 (Volljährigkeit mit Vollendung des 18. Lebensjahrs. Die kalenderrechtlich vollendeten Lebensjahre sind Eingabe.), § 1589 (Gerade Linie und rechtlich tragfähiger Verwandtschaftsgrad durch die ausgeführte Abstammungskette.), § 1610 (Angemessener Bedarf ist eine eigene Leistungsgrundlage und kann als rechtlich bezifferte Eingabe übernommen werden.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `VERWANDTENUNTERHALT-GERADE-LINIE-UND-FRAGLICHE-ZUORDNUNG` | Ein rechtlich nachgewiesener geradliniger Abstammungsweg trägt die Unterhaltsbeziehung in beide Richtungen. Geschwister sind Seitenverwandte. Ein unbekannter oder gleichzeitig positiv und negativ festgestellter geradliniger Weg bleibt eigenständig sichtbar. | Zwischen den konkret bestimmten Verwandten in gerader Linie besteht die gesetzliche Unterhaltsbeziehung. · Der Berechtigte hat im berücksichtigungsfähigen Umfang einen nicht selbst gedeckten Unterhaltsbedarf. · Der Bedarf des Minderjährigen ist im Verhältnis zu seinen Eltern aus Arbeitserträgen und Vermögenseinkünften nicht ausreichend gedeckt. · Der konkret geprüfte Unterhalt kann im gewöhnlichen Rahmen ohne Gefährdung des angemessenen Eigenunterhalts nicht vollständig geleistet werden. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 40000 Cent tragbar. · Der Elternteil hat die konkret verfügbaren 155000 Cent gleichmäßig für sich und die Kinder einzusetzen. | 27 | 13 |
+| `VERWANDTENUNTERHALT-MINDERJAEHRIGER-BEDARF-OHNE-VERBRAUCH-DES-STAMMS` | Der Bedarf von 100.000 Cent wird aus Arbeit und Vermögenserträgen nur zu 30.000 Cent gedeckt. Ein Kind behält im Verhältnis zu seinen Eltern den sonst verwertbaren Vermögensstamm bei dieser Bedürftigkeitsprüfung. Die gesteigerte Haftung der Eltern kann durch ausreichenden Vermögensstamm trotzdem ausgeschlossen sein. | Zwischen den konkret bestimmten Verwandten in gerader Linie besteht die gesetzliche Unterhaltsbeziehung. · Der Berechtigte hat im berücksichtigungsfähigen Umfang einen nicht selbst gedeckten Unterhaltsbedarf. · Der Bedarf des Minderjährigen ist im Verhältnis zu seinen Eltern aus Arbeitserträgen und Vermögenseinkünften nicht ausreichend gedeckt. · Der konkret geprüfte Unterhalt kann im gewöhnlichen Rahmen ohne Gefährdung des angemessenen Eigenunterhalts nicht vollständig geleistet werden. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 40000 Cent tragbar. · Die gesteigerte Pflicht tritt hier wegen hinreichenden verwertbaren Vermögensstamms des Kindes nicht ein. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 0 Cent tragbar. · Das volljährige unverheiratete Kind ist bei weniger als 21 vollendeten Lebensjahren, elterlichem Haushalt und allgemeiner Schulausbildung gleichgestellt. | 28 | 13 |
+| `VERWANDTENUNTERHALT-ZAHLBETRAG-AUS-EIGENBEDARF-UND-VERPFLICHTUNGEN` | 160.000 Cent verfügbare Mittel abzüglich 100.000 Cent angemessenen eigenen Unterhalts und 20.000 Cent sonstiger Verpflichtungen lassen 40.000 Cent gewöhnliche Leistungsfähigkeit. Volle Leistungsfähigkeit, Nullbetrag und widersprechende Beurteilung werden getrennt behandelt. | Zwischen den konkret bestimmten Verwandten in gerader Linie besteht die gesetzliche Unterhaltsbeziehung. · Der Berechtigte hat im berücksichtigungsfähigen Umfang einen nicht selbst gedeckten Unterhaltsbedarf. · Der Bedarf des Minderjährigen ist im Verhältnis zu seinen Eltern aus Arbeitserträgen und Vermögenseinkünften nicht ausreichend gedeckt. · Der konkret geprüfte Unterhalt kann im gewöhnlichen Rahmen ohne Gefährdung des angemessenen Eigenunterhalts nicht vollständig geleistet werden. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 40000 Cent tragbar. · Der Elternteil hat die konkret verfügbaren 155000 Cent gleichmäßig für sich und die Kinder einzusetzen. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 70000 Cent tragbar. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 0 Cent tragbar. | 14 | 3 |
+| `VERWANDTENUNTERHALT-GESTEIGERTE-PFLICHT-POSITIVE-UND-NEGATIVE-AUSNAHMEN` | Minderjähriges Kind und geeignetes 19-jähriges unverheiratetes Schulkind können die gesteigerte Pflicht auslösen. Bei 21 Jahren, fehlender allgemeiner Schulausbildung, anderem Pflichtigen, genügend eigenem Vermögensstamm oder offener anderweitiger Unterhaltspflicht ergeben sich eigenständige Befunde. | Zwischen den konkret bestimmten Verwandten in gerader Linie besteht die gesetzliche Unterhaltsbeziehung. · Der Berechtigte hat im berücksichtigungsfähigen Umfang einen nicht selbst gedeckten Unterhaltsbedarf. · Der konkret geprüfte Unterhalt kann im gewöhnlichen Rahmen ohne Gefährdung des angemessenen Eigenunterhalts nicht vollständig geleistet werden. · Nach den gewöhnlichen Leistungsfähigkeitsregeln sind 40000 Cent tragbar. · Das volljährige unverheiratete Kind ist bei weniger als 21 vollendeten Lebensjahren, elterlichem Haushalt und allgemeiner Schulausbildung gleichgestellt. · Der Elternteil hat die konkret verfügbaren 155000 Cent gleichmäßig für sich und die Kinder einzusetzen. · Der Bedarf des Minderjährigen ist im Verhältnis zu seinen Eltern aus Arbeitserträgen und Vermögenseinkünften nicht ausreichend gedeckt. · Die gesteigerte Pflicht tritt hier wegen eines anderen unterhaltspflichtigen Verwandten nicht ein. · Die gesteigerte Pflicht tritt hier wegen hinreichenden verwertbaren Vermögensstamms des Kindes nicht ein. | 24 | 2 |
 
 ## Anfangsmiete und Verordnungsermächtigung (§ 556d BGB)
 
