@@ -576,6 +576,10 @@ Dreizehn unabhängige Gruppen zu § 1358 BGB prüfen unter anderem ärztliche Do
 
 Elf axiomfreie unabhängige Gruppen zu §§ 2215–2216 BGB prüfen Aufnahme, Inhalt und Übermittlung des Nachlassverzeichnisses. Die frühere Anhörung bleibt bei passend belegter damaliger Stellung nach dem späteren Ende des Amts nachgewiesen. Ein nachweislich unwirksamer Beschluss zur Außerkraftsetzung lässt die Verfügung bei vollständiger Verfahrensakte fortgelten. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorInventory.lean)
 
+Fünfzehn unabhängige Gruppen zu §§ 578a–580a BGB prüfen unter anderem Verfügung und Zahlung bei einem übertragenen Schiff, die Sonderregel für ausschließlich als Träger dienende körperliche Gegenstände sowie Zahlungs- und Kündigungstermine. Bei der Todesfallkündigung sind die tatsächlichen Kenntniszeitpunkte des Erben und des Vermieters getrennt maßgeblich. Im Altvertragsfall hält die Rechnung den Zeitpunkt der digitalen Vertragsbeendigung vor dem 1. Januar 2022 von der späteren Bewertung getrennt. [Schiffsmiete](../GermanLegalLean/Verification/IndependentRegisteredShipLeases.lean) · [Digitale Miete](../GermanLegalLean/Verification/IndependentDigitalProductLeases.lean) · [Zahlungs- und Kündigungstermine](../GermanLegalLean/Verification/IndependentOtherLeaseTimes.lean)
+
+Acht unabhängige Gruppen zu § 1877 BGB prüfen Auslagen, dann geltend gemachte Teilbeträge und die Zeitfolge von Antrag und gerichtlicher Friständerung. Bei 20 Euro für eine einzelne Position von 46 Euro meldet der Bericht die Wirkung für den bezeichneten Teil. Einträge zu einem verspäteten Teilantrag können die Empfängerwirkung bei weiterhin widerlegter Fristwahrung zeigen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCareExpenses.lean)
+
 ## Wiederholung
 
 ```bash
