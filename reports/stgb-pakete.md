@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-125 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 345 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 90 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 90 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+127 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 358 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 92 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 92 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 234 Beweisterme und 422 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 423 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 239 Beweisterme und 435 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 438 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 261 der 345 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 274 der 358 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 69 | 71 |
-| 2 · Besonderer Teil | 406 | 56 | 350 |
+| 2 · Besonderer Teil | 406 | 58 | 348 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -932,6 +932,40 @@ Für 261 der 345 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-57-3-remainder` | Zehn Jahre, 80 Monate verbüßt, Bewährungszeit drei Jahre unter dem Strafrest. | — | 3 | 0 |
 | `stgb-57a-fifteen-years` | Lebenslang, fünfzehn Jahre verbüßt. | Das Gericht setzt den Rest der lebenslangen Freiheitsstrafe zur Bewährung aus | 2 | 0 |
 | `stgb-57a-gravity` | Lebenslang, besondere Schwere der Schuld festgestellt. | — | 3 | 0 |
+
+## Widerstand gegen und tätlicher Angriff auf Vollstreckungsbeamte nach §§ 113, 114 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/resisting-officers.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/ResistingOfficers.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 113 | 10 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 114 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 113 Abs. 1 bis 4 und § 114 Abs. 1 bis 3 StGB.
+- Amtsträgereigenschaft, Berufung zur Vollstreckung, Diensthandlung, Vollstreckungshandlung, Gewalt, tätlicher Angriff, Rechtmäßigkeit der Diensthandlung, Vermeidbarkeit und Zumutbarkeit von Rechtsbehelfen sind Eingaben; die Rechtmäßigkeit wird nicht anhand des Vollstreckungsrechts geprüft.
+- Besonders schwere Fälle sind nur über die Regelbeispiele des § 113 Abs. 2 Satz 2 mit widerlegbarer Regelwirkung abgebildet; die Milderung nach § 113 Abs. 4 (§ 49 Abs. 2, Absehen von Strafe bei geringer Schuld) wird als Möglichkeit ausgewiesen, nicht als Strafzumessung.
+- Bei § 114 gilt die Rechtmäßigkeitsregel nur, wenn die Diensthandlung eine Vollstreckungshandlung ist (Abs. 3); sonst bleibt die Rechtmäßigkeit unerheblich. Konkurrenzen zu §§ 223 ff. sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-113-1-seizure` | Jan Roth stößt den Gerichtsvollzieher bei der Pfändung zur Seite und hindert ihn so an der Vollstreckung. | Widerstand gegen Vollstreckungsbeamte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-113-3-unlawful-act` | Die Vollstreckungshandlung ist rechtswidrig, weil ein Durchsuchungsbeschluss fehlt; Jan Roth wehrt sich mit Gewalt. | — | 5 | 0 |
+| `stgb-113-3-mistaken-lawful` | Wie zuvor, Jan Roth hält die Maßnahme zudem irrig für rechtmäßig; auch dann bleibt § 113 ausgeschlossen. | — | 5 | 0 |
+| `stgb-113-1-passive` | Jan Roth setzt sich vor der Tür auf den Boden und lässt sich wegtragen, ohne Gewalt oder Drohung. | — | 5 | 0 |
+| `stgb-113-4-avoidable` | Jan Roth hält die rechtmäßige Maßnahme für rechtswidrig, hätte sich aber leicht beim Amtsgericht erkundigen können. | Widerstand gegen Vollstreckungsbeamte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Milderung oder Absehen bei Irrtum über die Rechtswidrigkeit: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-113-4-excused` | Jan Roth hält die rechtmäßige Maßnahme unvermeidbar für rechtswidrig; ein Rechtsbehelf wäre ihm nicht zumutbar gewesen. | — | 5 | 0 |
+| `stgb-113-4-remedy-reasonable` | Wie zuvor, aber Jan Roth hätte den Rechtsweg ohne Nachteil beschreiten können. | Widerstand gegen Vollstreckungsbeamte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Milderung oder Absehen bei Irrtum über die Rechtswidrigkeit: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-113-2-weapon` | Jan Roth bedroht den Beamten bei der Vollstreckung mit einem Messer. | Widerstand gegen Vollstreckungsbeamte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Widerstands: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
+| `stgb-113-2-rebutted` | Jan Roth führt ein Taschenmesser bei sich, das er nicht zeigt und nie einsetzt; die Regelwirkung entfällt. | Widerstand gegen Vollstreckungsbeamte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 4 | 0 |
+| `stgb-113-2-joint` | Zwei Täter blockieren gemeinsam gewaltsam die Zwangsräumung. | Widerstand gegen Vollstreckungsbeamte: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Besonders schwerer Fall des Widerstands: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
+| `stgb-114-1-punch` | Ida Fuchs schlägt einem Polizisten bei der Festnahme ins Gesicht. | Tätlicher Angriff auf Vollstreckungsbeamte: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 4 | 0 |
+| `stgb-114-1-unlawful-enforcement` | Ida Fuchs schlägt einen Polizisten bei einer rechtswidrigen Festnahme. | — | 5 | 0 |
+| `stgb-114-1-patrol` | Ida Fuchs schlägt einen Polizisten bei einer Streifenfahrt, die keine Vollstreckungshandlung ist; Rechtmäßigkeit bleibt unerheblich. | Tätlicher Angriff auf Vollstreckungsbeamte: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 4 | 0 |
+| `stgb-114-1-off-duty` | Ida Fuchs schlägt einen Polizisten im Urlaub bei einem privaten Streit. | — | 5 | 0 |
+| `stgb-114-2-danger` | Ida Fuchs verletzt den Beamten bei der Festnahme lebensgefährlich. | Tätlicher Angriff auf Vollstreckungsbeamte: Freiheitsstrafe von 3 Monaten bis 5 Jahren · Besonders schwerer Fall des tätlichen Angriffs: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
 
 ## Raub, schwerer Raub, Raub mit Todesfolge und räuberischer Diebstahl nach §§ 249–252 StGB
 
