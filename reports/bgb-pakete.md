@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2470 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10218 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2455 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2437 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2484 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 10343 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2469 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2451 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 8044 Beweisterme und 20753 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19881 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 8138 Beweisterme und 20900 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 20072 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 7049 der 10218 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 7135 der 10343 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
 | 2 · Recht der Schuldverhältnisse | 889 | 889 | 0 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 463 | 14 |
+| 4 · Familienrecht | 477 | 477 | 0 |
 | 5 · Erbrecht | 436 | 436 | 0 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -1107,6 +1107,66 @@ Für 7049 der 10218 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `VOLLJAEHRIGENANNAHME-DISSOLUTION-FRAUD-FINANCIAL-EXCLUSION` | Die einzig beanstandete Täuschung betrifft Vermögensverhältnisse des Angenommenen. | Die Prüfung des fehlenden oder unwirksamen Erklärungsbeitrags richtet sich für den Angenommenen nach seinem eigenen zugeordneten Antrag. | 5 | 0 |
 | `VOLLJAEHRIGENANNAHME-DISSOLUTION-ADAPTED-TIMING-OPEN` | Der materielle Aufhebungsgrund ist festgestellt. Die entsprechend anwendbare Antrags- oder Fristvoraussetzung bleibt offen. | Die Prüfung des fehlenden oder unwirksamen Erklärungsbeitrags richtet sich für den Angenommenen nach seinem eigenen zugeordneten Antrag. | 3 | 2 |
 | `VOLLJAEHRIGENANNAHME-DISSOLUTION-COURT-BEFORE-FINALITY` | Die gerichtliche Aufhebung wurde ausgesprochen. Rechtskraft tritt erst bei t=44 ein. | Die gewöhnliche Erwachsenenannahme kann auf gemeinsamen Antrag aus wichtigem Grund aufgehoben werden. · Die Prüfung des fehlenden oder unwirksamen Erklärungsbeitrags richtet sich für den Angenommenen nach seinem eigenen zugeordneten Antrag. | 4 | 0 |
+
+## Neubestimmung des Geburtsnamens durch Volljährige
+
+[Quellenzuordnung](../sources/packages/adult-birth-name-redetermination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultBirthNameCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1617i | 14 | 12 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das vollendete Lebensalter am Erklärungsakt, der historische Namenserwerb und die Anwendung deutschen Namensrechts sind tatbezogene Belege.
+- Bei zusammenhängenden Namensakten werden das historische Bezugsereignis, die wirksame spätere Erklärung und der tatsächliche Ehegattenanschluss über ihre Personen und Vorgänge geprüft.
+- Die Zugehörigkeit, friesische Ableitung, dänische Angehörigenstellung und Zuordnung zu Elternlinien erfordern bestätigte Befunde.
+- Die Prüfung der Schreibweise verwendet die rechtlich erfassten Komponenten des Doppelnamens und den spezifischen Traditionsfall.
+
+### Gelesene Quellen für externe Prämissen
+
+- Art. 10 Abs. 1 EGBGB, Art. 10 Abs. 4 EGBGB, Art. 229 § 67 Abs. 8 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Änderung des Ehenamens- und Geburtsnamensrechts und des Internationalen Namensrechts, S. 64–65. [Archiv](../sources/originals/bt-drs-20-9041/2009041.pdf) · [Bundestag](https://dserver.bundestag.de/btd/20/090/2009041.pdf)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 185, Art. 1 Nr. 6, § 1617i BGB, Art. 6, Inkrafttreten. Die Novelle trat am 1. Mai 2025 in Kraft. Der konkrete zeitliche, kollisions- und gegebenenfalls überleitungsrechtliche Anwendungsbereich wird gesondert beurteilt. [Archiv](../sources/originals/bgbl-2024-i-185/bgbl-2024-185.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/185/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `adult-birth-name-redetermination-retain-one-component` | Sina wählt erstmals als Erwachsene nur Abel aus ihrem mehrteiligen Geburtsnamen | Sina führt als Geburtsnamen Abel | 0 | 0 |
+| `adult-birth-name-redetermination-retain-two-of-three` | Aus Winter Abel Stein bleiben Winter und Abel | Sina führt als Geburtsnamen Winter Abel | 0 | 0 |
+| `adult-birth-name-redetermination-minor-when-declared` | Bei Abgabe war Sina erst siebzehn Jahre alt | — | 1 | 0 |
+| `adult-birth-name-redetermination-later-age-record` | Der Altersnachweis betrifft erst einen späteren Tag | — | 0 | 1 |
+| `adult-birth-name-redetermination-current-name-acquired-as-adult` | Der zur Wahl gestellte Geburtsname wurde erst als Erwachsene erworben | — | 1 | 0 |
+| `adult-birth-name-redetermination-already-exercised` | Dasselbe Recht wurde bereits wirksam ausgeübt | — | 1 | 0 |
+| `adult-birth-name-redetermination-uncertain-prior-exercise` | Ob bereits eine wirksame Neubestimmung vorliegt, ist offen | — | 0 | 1 |
+| `adult-birth-name-redetermination-other-parent-at-birth` | Zur Geburt trug der andere Elternteil Meyer Bach | Sina führt als Geburtsnamen Meyer Bach | 0 | 0 |
+| `adult-birth-name-redetermination-one-component-of-other-parent` | Aus Meyer Bach wird nur Bach gewählt | Sina führt als Geburtsnamen Bach | 0 | 0 |
+| `adult-birth-name-redetermination-other-parent-at-adoption` | Maßgeblich ist die konkret belegte Annahme als Kind | Sina führt als Geburtsnamen Jensen | 0 | 0 |
+| `adult-birth-name-redetermination-wrong-historical-date` | Der behauptete Stichtag war rechtlich weder die maßgebliche Geburt noch die Annahme | — | 1 | 0 |
+| `adult-birth-name-redetermination-same-birth-event-with-inconsistent-dates` | Dasselbe Geburtsereignis ist zu zwei widersprüchlichen Zeitmarken belegt | — | 0 | 1 |
+| `adult-birth-name-redetermination-later-independent-parent-name` | Der andere Elternname wurde außerhalb einer Eheschließung wirksam zu Lund | Sina führt als Geburtsnamen Lund | 0 | 0 |
+| `adult-birth-name-redetermination-later-parent-name-from-marriage` | Der spätere Elternname wurde durch Eheschließung erworben | — | 1 | 0 |
+| `adult-birth-name-redetermination-no-effective-parent-consent` | Zustimmung fehlt oder stammt vom anderen als dem namensgebenden Elternteil | — | 2 | 0 |
+| `adult-birth-name-redetermination-death-and-parent-consent` | Der Tod des betreffenden Elternteils vor der Wahl macht seine Einwilligung entbehrlich | Sina führt als Geburtsnamen Meyer Bach | 1 | 0 |
+| `adult-birth-name-redetermination-combine-with-default-hyphen` | Meyer und Abel werden durch einen Bindestrich verbunden | Sina führt als Geburtsnamen Meyer-Abel | 0 | 0 |
+| `adult-birth-name-redetermination-reordered-combination-without-hyphen` | Sina wählt die Reihenfolge Abel Meyer ausdrücklich ohne Bindestrich | Sina führt als Geburtsnamen Abel Meyer | 0 | 0 |
+| `adult-birth-name-redetermination-combination-component-and-separator` | Mehrere Teile eines Elternnamens sind unzulässig. Die beantragte Trennung kann offen sein | — | 1 | 1 |
+| `adult-birth-name-redetermination-existing-traditional-name` | Ein nach friesischer oder dänischer Tradition erworbener Doppelname wird entsprechend verkürzt | Sina führt als Geburtsnamen Abel | 0 | 0 |
+| `adult-birth-name-redetermination-new-frisian-choice` | Erstmalige Wahl eines friesischen Namens oder Doppelnamens aus belegten Namen | Sina führt als Geburtsnamen Jorissen · Sina führt als Geburtsnamen Abel Jorissen | 1 | 0 |
+| `adult-birth-name-redetermination-new-danish-choice` | Bei der erstmaligen dänischen Wahl steht der Name der nahen Angehörigen zuerst | Sina führt als Geburtsnamen Nielsen Abel | 1 | 0 |
+| `adult-birth-name-redetermination-switch-frisian-patronymic` | Die frühere friesische Ableitung wird durch die Ableitung aus der anderen Elternlinie ersetzt | Sina führt als Geburtsnamen Nelesen | 1 | 0 |
+| `adult-birth-name-redetermination-switch-two-traditional-components` | Beide Teile werden bei belegtem Wechsel zur anderen Elternlinie ersetzt | Sina führt als Geburtsnamen Nielsen Abel | 0 | 1 |
+| `adult-birth-name-redetermination-later-parental-effect` | Eine spätere Änderung des Elternnamens wird entsprechend ihrem Rechtsgrund geprüft | Die spätere Änderung des Elternnamens erstreckt sich auf Sinas Geburtsnamen | 1 | 0 |
+| `adult-birth-name-redetermination-married-name-and-actual-effect` | Der Ehegattenanschluss gehört zur tatsächlich wirksamen Neubestimmung | Der gewählte Geburtsname erstreckt sich auf den gemeinsamen Ehenamen | 1 | 1 |
+| `adult-birth-name-redetermination-marital-extension-has-different-former-birth-name` | Die Ehewirkung setzt an einem anderen als dem bisher geführten Geburtsnamen an | — | 1 | 1 |
+| `adult-birth-name-redetermination-personal-hyphen-changes` | Ein Bindestrich wird aus dem persönlichen Doppelnamen entfernt oder in ihn eingefügt | Die neue Schreibweise des Doppelnamens lautet Winter Abel · Die neue Schreibweise des Doppelnamens lautet Winter-Abel | 2 | 0 |
+| `adult-birth-name-redetermination-common-married-name-requires-both` | Beide Ehegatten ändern die Schreibweise gemeinsam. Eine Erklärung nur von Sina genügt nicht | Die neue Schreibweise des Doppelnamens lautet Winter-Abel | 1 | 0 |
+| `adult-birth-name-redetermination-registry-and-public-form` | Die Beglaubigung und der wirksame Zugang beim zuständigen Standesamt werden gesondert geprüft | — | 1 | 2 |
 
 ## Rechnungslegung und Rechnungsprüfung nach §§ 1865–1866 BGB
 
@@ -5331,6 +5391,72 @@ Für 7049 der 10218 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `VERM-ACQUISITION-MOVABLE-RIGHT` | Erwerb eines Rechts an einer der bezeichneten beweglichen Sachen mit Kindesmitteln. | Das bezeichnete sonstige Recht geht nach der entsprechenden Erwerbsregel auf das Kind über | 3 | 0 |
 | `VERM-ACQUISITION-ASSIGNABLE` | Ein anderes Recht wird erworben. Zur Übertragung des Rechts genügt nach Prüfung ein Abtretungsvertrag. | Das bezeichnete sonstige Recht geht nach der entsprechenden Erwerbsregel auf das Kind über | 3 | 0 |
 
+## Geburtsname bei Alleinsorge, späterer Sorge und weiteren Namensereignissen
+
+[Quellenzuordnung](../sources/packages/changed-child-birth-names.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildNameChangeCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1617a | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1617b | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1617c | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die rechtliche Elternschaft, Zuständigkeit der gesetzlichen Vertretung, geltendes Sachrecht und Wirksamkeit der gerichtlichen und standesamtlichen Vorgänge werden jeweils am zugehörigen Zeitpunkt als ausdrücklich bezeichnete Belege übernommen.
+- Sorgewechsel, Rechtskraft, Zustimmung, Vertretungsmitwirkung und Eintragung sind getrennte Ereignisse. Bei mehreren Vorgängen an genau derselben Zeitmarke wird eine vom Modell verlangte Reihenfolge nur mit entsprechendem Beleg benutzt.
+- Die maßgeblichen vollendeten Lebensjahre und Geschäfts- beziehungsweise Vertretungsfähigkeit bleiben überprüfte Eingaben. Das Alter fünf betrifft das gesetzlich auslösende Namensereignis. Das Alter vierzehn und die beschränkte Geschäftsfähigkeit werden bei der tatsächlichen Kindeserklärung geprüft. Die Rechtswahlfolgen aus Art. 10 Abs. 5 Satz 2 EGBGB und selbständige Übergangsrechte folgen einem eigenen Verfahren.
+- Bei länger wirksamen Verfahrensschritten zeigen bestätigte Fallereignisse den im Bericht bezeichneten Stand. Eine gesonderte Rückwirkungsfrage bleibt offen, sofern der Wortlaut und die typisierten Zeitnachweise sie im Paket nicht klären.
+
+### Gelesene Quellen für externe Prämissen
+
+- Art. 10 Abs. 1 EGBGB, Art. 229 § 67 Abs. 8 EGBGB, Art. 10 Abs. 3 EGBGB, Art. 229 § 67 Abs. 2 EGBGB, Art. 10 Abs. 5 Satz 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 185, Art. 1 Nr. 3, § 1617a BGB, Art. 1 Nr. 4, § 1617b BGB, Art. 1 Nr. 5, § 1617c BGB, Art. 6, Inkrafttreten. Die Novelle trat am 1. Mai 2025 in Kraft. Der konkrete zeitliche, kollisions- und gegebenenfalls überleitungsrechtliche Anwendungsbereich wird gesondert beurteilt. [Archiv](../sources/originals/bgbl-2024-i-185/bgbl-2024-185.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/185/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `changed-child-birth-names-sole-name-at-birth` | Nele hat bei Sinas Geburt allein die Sorge. Es besteht kein Ehename. Nele führt damals den Namen Winter Abel. | Winter Abel | 0 | 0 |
+| `changed-child-birth-names-joint-custody-at-birth` | Bei der Geburt ist die elterliche Sorge beider Eltern nachgewiesen. | — | 1 | 0 |
+| `changed-child-birth-names-shorten-before-record` | Nele reduziert vor der Geburtsbeurkundung den inzwischen geführten Namen Winter Abel auf Abel. | Abel | 0 | 0 |
+| `changed-child-birth-names-shorten-authenticated-after-record` | Nach der Geburtsbeurkundung wählt die Alleinsorgeberechtigte den Bestandteil Abel öffentlich beglaubigt. Sina ist vier Jahre alt. | Abel | 0 | 0 |
+| `changed-child-birth-names-shorten-form-still-open` | Die Verkürzung nach der Geburtsbeurkundung hat in der vorliegenden Akte keinen Beglaubigungsbeleg. | — | 0 | 1 |
+| `changed-child-birth-names-not-a-component` | Aus dem vorhandenen Namen Winter Abel wird ein fremder Bestandteil ausgewählt. | — | 1 | 0 |
+| `changed-child-birth-names-grant-the-other-parents-name` | Die Alleinsorgeberechtigte erteilt nach der wirksamen frühen Verkürzung den Namen Meyer Bach des zustimmenden anderen Elternteils. | Meyer Bach | 0 | 0 |
+| `changed-child-birth-names-grant-double-without-hyphen` | Beide nachgewiesenen Elternnamen liefern je einen Bestandteil. Die Alleinsorgeberechtigte erklärt Meyer Winter ausdrücklich ohne Bindestrich. | Meyer Winter | 0 | 0 |
+| `changed-child-birth-names-prior-death` | Joris ist vor der Namensbestimmung gestorben. Seine Einwilligung wäre andernfalls wegen des eingebrachten Namens erforderlich. | Meyer Bach | 0 | 0 |
+| `changed-child-birth-names-later-death` | Der einzige belegte Todeszeitpunkt des anderen Elternteils liegt nach der Erklärung der Alleinsorgeberechtigten. | — | 1 | 0 |
+| `changed-child-birth-names-missing-other-consent` | Nach vollständiger Prüfung fehlt die notwendige Einwilligung des lebenden Joris. | — | 1 | 0 |
+| `changed-child-birth-names-five-with-child-assent` | Das bereits fünfjährige Kind wirkt durch nachgewiesene zulässige Vertretung an derselben Bestimmung mit. | Meyer Bach | 0 | 0 |
+| `changed-child-birth-names-five-missing-child-assent` | Das bereits fünfjährige Kind hat der Bestimmung nach vollständig geprüfter Akte nicht zugestimmt. | — | 1 | 0 |
+| `changed-child-birth-names-later-joint-custody` | Sina führt bereits Abel. Erst danach entsteht gemeinsame Sorge. Beide Eltern wählen Bach und das sechsjährige Kind schließt sich der Wahl an. | Bach | 0 | 0 |
+| `changed-child-birth-names-custody-established-after-the-choice` | Die spätere gemeinsame Sorge wird erst nach der erklärten Neubestimmung begründet. | — | 1 | 0 |
+| `changed-child-birth-names-child-refused-later-joint-choice` | Das sechsjährige Kind hat die nach späterer gemeinsamer Sorge erklärte Neubestimmung ausdrücklich abgelehnt. | — | 1 | 0 |
+| `changed-child-birth-names-fathers-application-before-five` | Die Nichtvaterschaft von Joris wurde rechtskräftig festgestellt. Sina trägt seinen damaligen Namen. Er stellt den öffentlich beglaubigten Antrag, bevor Sina fünf ist. | Winter Abel | 0 | 0 |
+| `changed-child-birth-names-fathers-application-at-five` | Der Mann erklärt denselben Antrag erst nach Vollendung des fünften Lebensjahrs des Kindes. | — | 1 | 0 |
+| `changed-child-birth-names-childs-personal-application` | Das vierzehnjährige beschränkt geschäftsfähige Kind erklärt mit Zustimmung der gesetzlichen Vertretung persönlich und öffentlich beglaubigt den Antrag. | Winter Abel | 0 | 0 |
+| `changed-child-birth-names-application-without-representative-approval` | Das vierzehnjährige beschränkt geschäftsfähige Kind beantragt die Namensänderung ohne die erforderliche Zustimmung. | — | 1 | 0 |
+| `changed-child-birth-names-decision-not-final-until-after-application` | Beim Antrag ist die Entscheidung über Joris noch nicht rechtskräftig. Die Rechtskraft tritt erst später ein. | — | 1 | 0 |
+| `changed-child-birth-names-certificate-for-the-application-open` | Die Beglaubigung des Antrags ist noch nicht nachgewiesen. | — | 0 | 1 |
+| `changed-child-birth-names-shorten-mothers-birth-time-name` | Nach der wirksamen Bestimmung des mehrteiligen Namens Winter Abel der Mutter bei der Geburt wird daraus formgültig Abel gewählt. | Abel | 0 | 0 |
+| `changed-child-birth-names-foreign-maternal-part` | Nach dem erfolgreichen Antrag wird ein Bestandteil gewählt, der nicht zum belegten Geburtszeitnamen der Mutter gehört. | — | 1 | 0 |
+| `changed-child-birth-names-later-married-name-for-four-year-old` | Beide Eltern erhalten nachträglich den gemeinsamen Ehenamen Wiese. Sina ist beim Namensereignis erst vier. | Wiese | 0 | 0 |
+| `changed-child-birth-names-five-without-joinder` | Bei einem fünfjährigen Kind fehlt der Anschluss an den später bestimmten Ehenamen nachweislich. | — | 1 | 0 |
+| `changed-child-birth-names-turning-fourteen-during-the-process` | Sina ist bei der Namensgebung dreizehn und erklärt den Anschluss später persönlich mit vierzehn sowie mit Zustimmung ihrer gesetzlichen Vertretung. | Wiese | 0 | 0 |
+| `changed-child-birth-names-representative-cannot-replace-fourteen-year-old` | Das zunächst dreizehnjährige Kind ist bei der späteren Erklärung vierzehn. Allein die Mutter gibt den Anschluss ab. | — | 1 | 0 |
+| `changed-child-birth-names-contradictory-child-ages` | Laut einer Akte war das Kind beim Elternvorgang bereits vierzehn Jahre alt. Eine andere Akte ordnet der erst späteren Erklärung ein vollendetes Lebensalter von dreizehn zu. | — | 0 | 1 |
+| `changed-child-birth-names-own-child-expressly-refuses` | Die inzwischen vierzehnjährige Person lehnt den Anschluss an den vorgeschlagenen Ehenamen ausdrücklich ab. | — | 1 | 0 |
+| `changed-child-birth-names-child-acknowledgment-without-authentication` | Die eigene Erklärung des beschränkt geschäftsfähigen Kindes wurde noch nicht durch öffentliche Beglaubigung nachgewiesen. | — | 0 | 1 |
+| `changed-child-birth-names-actual-previous-married-name` | Der nun geänderte Ehename war nachweislich zuvor zum Geburtsnamen des Kindes geworden. | Wiese | 0 | 0 |
+| `changed-child-birth-names-changed-married-name-was-not-the-birth-name` | Der bisherige gemeinsame Ehename der Eltern war nie der Geburtsname des Kindes. | — | 1 | 0 |
+| `changed-child-birth-names-changed-parent-name-without-marriage` | Sina hatte zunächst den elterlichen Namen nach §§ 1617 bis 1617b. Die Elternperson ändert ihn aus einem anderen Grund als Eheschließung. | Wiese | 0 | 0 |
+| `changed-child-birth-names-wrong-nonmarital-branch` | Die als andere Namensänderung bezeichnete Änderung ist tatsächlich durch Eheschließung eingetreten. | — | 1 | 0 |
+| `changed-child-birth-names-joined-spouse` | Der vereinigte Ehename beruhte auf Sinas altem Geburtsnamen. Ihr Ehegatte Piet erklärt im konkreten Eheverhältnis öffentlich beglaubigt den Anschluss. | Wiese | 0 | 0 |
+| `changed-child-birth-names-spouse-affirmatively-did-not-join` | Sinas eigener Geburtsname ist wirksam geändert. Piet ist der Änderung nach bestätigter Prüfung nicht beigetreten. | — | 1 | 0 |
+| `changed-child-birth-names-spouse-joinder-form-open` | Piet erklärt den Anschluss. Der erforderliche Beglaubigungsbeleg ist offen. | — | 0 | 1 |
+
 ## Ausstattung aus Eltern- und Kindesvermögen, Umfang der Schenkung und Gewährleistung
 
 [Quellenzuordnung](../sources/packages/child-advancement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildAdvancementCases.lean)
@@ -5369,6 +5495,265 @@ Für 7049 der 10218 modellierten Paketaussagen enthalten die ausdrücklich zugeo
 | `child-advancement-damages-instead-of-generic-replacement` | Beim Gattungsweg ist der Fehler außerdem arglistig verschwiegen. Ein kausal entstandener Schaden ist belegt. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Das Kind kann wegen Schwere Störung der Druckwalze bei Wahl dieses Wegs Schadensersatz wegen Nichterfüllung statt Ersatzlieferung verlangen. | 0 | 0 |
 | `child-advancement-legal-defect-corresponding-purchase-rule` | Die genau bestimmte Rechtsmängelvorschrift des Kaufrechts ist für den konkreten Anschluss geprüft. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Die bezeichnete Kaufvorschrift § 435 kann im hier überprüften Gewährleistungsumfang entsprechend herangezogen werden. | 0 | 0 |
 | `child-advancement-physical-defect-corresponding-purchase-rule` | Die Kaufgewährleistungsregel ist entsprechend auf den konkret belegten Sachmangelanspruch des Kindes geprüft. | Die Gewährleistung für diese Ausstattung richtet sich nach den Schenkungsvorschriften, gegebenenfalls auch für den Teil innerhalb des angemessenen Maßes. · Die bezeichnete Kaufvorschrift § 438 kann auf den konkret festgestellten Sachmangelanspruch entsprechend angewandt werden. | 0 | 0 |
+
+## Geburtsname aus dem Ehenamen oder der Bestimmung bei gemeinsamer Sorge
+
+[Quellenzuordnung](../sources/packages/child-birth-names.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildBirthNameCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1616 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1617 | 14 | 14 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Rechtswahl, der gewöhnliche Aufenthalt, die Anwendbarkeit deutschen Namensrechts und die Rechtswirkungen von Übergangsrecht sind rechtlich nachgewiesene Fallprämissen. Die eigenständige Doppelnamenoption nach Art. 229 § 67 Abs. 5 EGBGB wird in diesem Paket nicht abgeleitet.
+- Die gesetzliche Monatsgrenze und eine etwaige gesonderte gerichtliche Ausübungsfrist sind rechtlich bestimmte, inklusive letzte Zeitmarken. Ein vor Ablauf erklärter Widerspruch wird in dem hier geprüften Verfahrenspfad erst bei einem nach der automatischen Namensbestimmung liegenden rechtlich maßgeblichen Zugang berücksichtigt.
+- Namensbestandteile und Kollation sind aus einem konkreten Registerbefund und der für diesen Fall festgestellten Alphabetreihenfolge übernommen. Der Algorithmus wählt daraus je einen Bestandteil und bildet den Doppelnamen. Andere oder zweifelhafte Schreibweisen erfordern einen gesonderten Beleg.
+- Abweichende Kollisions- und Übergangsfälle, bereits zuvor bindend bestimmte Geburtsnamen und die Zuständigkeit der gerichtlichen oder standesamtlichen Verfahrensstellen werden im jeweiligen Anwendungszweig durch ausdrückliche Belege erfasst.
+
+### Gelesene Quellen für externe Prämissen
+
+- Art. 10 Abs. 1 EGBGB, Art. 229 § 67 Abs. 8 EGBGB, Art. 10 Abs. 3 EGBGB, Art. 229 § 67 Abs. 2 EGBGB, Art. 229 § 67 Abs. 5 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 185, Art. 1 Nr. 2, § 1617 BGB, Art. 6, Inkrafttreten. Die Novelle trat am 1. Mai 2025 in Kraft. Der konkrete zeitliche, kollisions- und gegebenenfalls überleitungsrechtliche Anwendungsbereich wird gesondert beurteilt. [Archiv](../sources/originals/bgbl-2024-i-185/bgbl-2024-185.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/185/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `child-birth-names-actual-common-name` | Beide Eltern führen am Tag der Geburt nach den beiden geprüften Registerbelegen den Ehenamen Albers. | Albers | 0 | 0 |
+| `child-birth-names-no-common-name` | Bei der Geburt steht nach Auswertung beider Namensbelege das Fehlen eines gemeinsamen Ehenamens fest. | — | 1 | 0 |
+| `child-birth-names-opposed-register-names` | Die Akte nennt denselben Ehenamen, obwohl zwei wirkliche Namensbelege Albers und Beck ausweisen. | — | 0 | 1 |
+| `child-birth-names-early-entire-name` | Die Eltern bestimmen rechtzeitig vor der Beurkundung der Geburt den ganzen mehrteiligen Namen Winter Abel. | Winter Abel | 0 | 0 |
+| `child-birth-names-late-valid-subset` | Nach der Geburtsbeurkundung bestimmen beide sorgeberechtigten Eltern mit öffentlicher Beglaubigung den belegten Bestandteil Abel. | Abel | 0 | 0 |
+| `child-birth-names-late-foreign-subset` | Die gewählte Komponente Bach gehört zum anderen Elternnamen, der gewählte Ausgangsname lautet Winter Abel. | — | 1 | 0 |
+| `child-birth-names-combined-by-default` | Je ein Bestandteil beider Eltern ergibt mangels erklärten Verzichts Winter-Meyer. | Winter-Meyer | 0 | 0 |
+| `child-birth-names-combined-expressly-without-hyphen` | Die formgültige gemeinsame Erklärung wählt Winter und Meyer und bestimmt ausdrücklich die Schreibweise ohne Bindestrich. | Winter Meyer | 0 | 0 |
+| `child-birth-names-too-many-components` | Als erste Hälfte des Doppelnamens wird der ungeteilte zweigliedrige Elternname Winter Abel angegeben. | — | 1 | 0 |
+| `child-birth-names-late-no-certificate` | Die Wahl des Namens Meyer Bach wurde nach Eintragung der Geburt erklärt. Ein Beglaubigungsbeleg fehlt. | — | 0 | 1 |
+| `child-birth-names-late-first-choice` | Eine formal gültige erste Wahl erreicht das Standesamt erst nach dem rechtlich feststehenden letzten Tag der gesetzlichen Monatsfrist. | — | 1 | 0 |
+| `child-birth-names-negative-name-review-for-other-day` | Der Negativbefund zum Ehenamen betrifft einen früheren Tag. Für den Erklärungstag fehlt der Nachweis. | — | 0 | 1 |
+| `child-birth-names-established-shared-married-name` | Nach zwei zugeordneten Registerbelegen führen beide Eltern zum Zeitpunkt der angeblich freien gemeinsamen Wahl denselben Ehenamen. | — | 1 | 0 |
+| `child-birth-names-expired-unexercised-month` | Tatsächlich abgelaufener Monatszeitraum und feststehende Nichtausübung ergeben aus Winter Abel und Meyer Bach den Namen Abel-Bach. | Abel-Bach | 0 | 0 |
+| `child-birth-names-month-still-running` | Bewertet wird am noch zustehenden letzten Tag der ersten Monatsfrist. | — | 1 | 0 |
+| `child-birth-names-missing-calendar-input` | Der für dieses Kind rechtlich maßgebliche Monatsschluss wurde noch nicht ermittelt. | — | 0 | 1 |
+| `child-birth-names-conflicting-timely-selection` | Ein wirksamer Registrarvorgang bestätigt die gemeinsame rechtzeitige Wahl, während ein anderer Beleg jede Wahl verneint. | — | 0 | 1 |
+| `child-birth-names-contradictory-month-boundaries` | In derselben Akte finden sich zwei unterschiedliche letzte Tage der Monatsfrist für dieselbe Geburt. Die Wahl liegt zwischen beiden Zeitmarken. | — | 0 | 1 |
+| `child-birth-names-effective-court-choice` | Die Ablehnung von Abel-Bach geht nach dem Monatsablauf ein. Das Gericht weist Joris die Wahl zu. Vor der gerichtlichen Frist wählt er öffentlich beglaubigt Meyer. | Das Familiengericht muss das Bestimmungsrecht übertragen · Das Gericht kann diesem Elternteil eine Frist setzen · Meyer | 0 | 0 |
+| `child-birth-names-wrong-rejected-name` | Der einzige Elternteil, der sich äußert, lehnt einen anderen Namen als Abel-Bach ab. | — | 3 | 0 |
+| `child-birth-names-choice-outside-deadline` | Die Wahl erreicht das Standesamt erst nach der tatsächlich gesetzten gerichtlichen Frist. | Das Familiengericht muss das Bestimmungsrecht übertragen · Das Gericht kann diesem Elternteil eine Frist setzen | 1 | 0 |
+| `child-birth-names-choice-without-judicial-deadline` | Begründete Ablehnung und Übertragungsbeschluss stehen fest. Das Gericht hat nach dokumentierter Prüfung keine Ausübungsfrist gesetzt. | Das Familiengericht muss das Bestimmungsrecht übertragen · Das Gericht kann diesem Elternteil eine Frist setzen · Meyer | 0 | 0 |
+| `child-birth-names-unexercised-court-deadline` | Die gesonderte gerichtliche Frist verstrich ohne wirksame Bestimmung. Abel-Bach bleibt der alphabetisch ermittelte Geburtsname. | Abel-Bach | 0 | 0 |
+| `child-birth-names-court-without-deadline` | Aus der wirksamen gerichtlichen Übertragung ohne gesetzte Frist wird kein Fristablauf abgeleitet. | — | 1 | 0 |
+| `child-birth-names-conflicting-exercise-of-assignment` | Eine tatsächlich vorgenommene Wahl von Meyer widerspricht der behaupteten Nichtausübung des übertragenen Rechts. | — | 0 | 1 |
+| `child-birth-names-same-later-joint-parents` | Sina erhielt durch zugewiesene Namenswahl Meyer. Das später geborene Kind Tamo hat dieselben rechtlichen Eltern. | Meyer | 0 | 0 |
+| `child-birth-names-different-legal-parent` | Der später Geborene teilt nur einen rechtlichen Elternteil mit Sina. | — | 1 | 0 |
+
+## Geschlechtsangepasste Formen eines Geburtsnamens
+
+[Quellenzuordnung](../sources/packages/child-gendered-surnames.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildGenderedSurnamesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1617f | 15 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Anwendung der gepinnten deutschen Vorschrift ist eine Fallprämisse. Die andere Rechtsordnung kann als materielles Merkmal einschlägig sein. Dadurch wird die internationalprivatrechtliche Hauptanknüpfung für das Namensrecht nicht selbst berechnet.
+- Namensform, sorbische Tradition und Zugehörigkeit, persönliche Herkunft, Sprachraum und genaue ausländische Regelung sind benannte fallbezogene Belege. Die synthetischen Fälle machen keine Aussage über das tatsächliche Bestehen einer behaupteten ausländischen Gesetzesfassung.
+- Die wiederverwendete Verfahrensprüfung erlaubt der Anschlussvorschrift § 1617g Abs. 5 einen eigenen materiellen Herkunftsbeleg. Er wirkt nicht als fremdrechtliches oder sorbisches Tatbestandsmerkmal innerhalb von § 1617f.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V1617f-sorbische-form` | Zugehörigkeit zum sorbischen Volk und entsprechende Namensform wurden für diese Person einzeln festgestellt. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-fremde-form-historische-herkunft` | Rechtlich vorgegebene fremde Namensform und die persönliche Herkunft passen nach der synthetischen Fallfeststellung zusammen. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-fremde-form-sprachraum` | Die synthetisch beurteilte fremde Rechtsordnung erlaubt die Form und der Geburtsname stammt traditionell aus dem zugehörigen Sprachraum. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-keine-sorbische-zugehoerigkeit` | Die beschriebene Traditionsform reicht bei ausdrücklich verneinter Zugehörigkeit für diesen Rechtsweg nicht aus. | — | 1 | 0 |
+| `V1617f-gerichtlicher-ersatz` | Mitwirksame Einwilligung des anderen Elternteils wird durch gerichtlich bestätigten Ersatz im Kindeswohl getätigt. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-vierzehn-eigene-erklaerung` | Mit 14 erklärt das beschränkt geschäftsfähige Kind persönlich und mit Zustimmung der gesetzlichen Vertretung. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-kind-und-elternteil-alias-zweier-zeiten` | Zwei zugeordnete Einwilligungsvorgänge werden unter derselben Kennung zu verschiedenen Zeitpunkten bestätigt. | — | 0 | 1 |
+| `V1617f-fuenf-ohne-kindeserklaerung` | Die notwendige Einwilligung des fünfjährigen Kindes ist ausdrücklich nicht erklärt. | — | 1 | 0 |
+| `V1617f-vor-geburtseintrag-ohne-beglaubigung` | Die Anpassung ist vor der tatsächlich späteren Beurkundung der Geburt abgegeben. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-nach-geburtseintrag-ohne-formbeleg` | Die Erklärung wurde nach der Beurkundung abgegeben. Zur öffentlichen Beglaubigung fehlen die Unterlagen. | — | 0 | 1 |
+| `V1617f-volljaehrige-erklaerung` | Die Person erklärt mit vollendetem 18. Lebensjahr selbst die einschlägige Anpassung. | Angepasste Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-unverheiratete-sorbin-besondere-form` | Eine volljährige unverheiratete Sorbin wählt die rechtlich bestätigte Form für verheiratete Frauen. | Geburtsnamensform · Kralowa | 0 | 0 |
+| `V1617f-unverheiratete-voraussetzung-verneint` | Der Tatbestand unverheirateter Person ist ausdrücklich verneint. | — | 1 | 0 |
+| `V1617f-zulaessiger-fremdrechtlicher-weiterwechsel` | Die nachgeführte fremdrechtliche Akte lässt den weiteren Formenwechsel desselben Geburtsnamens zu. | Gewechselte Namensform · Králová | 0 | 0 |
+| `V1617f-ausgetauschte-ausgangsform` | Der belegte frühere Weg beruhte auf sorbischer Tradition. Der fremdrechtliche Folgeweg passt dazu nicht. | — | 1 | 0 |
+| `V1617f-minderjaehrig-widerruf` | Bei fortbestehender Minderjährigkeit erfolgt der formgültige Widerruf durch eine berechtigte Person mit den zugeordneten Beteiligungen. | Wieder geführter ursprünglicher Geburtsname · Kral | 0 | 0 |
+| `V1617f-erwachsen-widerruf-selbst` | Das inzwischen volljährige Kind widerruft selbst die frühere Anpassung. | Wieder geführter ursprünglicher Geburtsname · Kral | 0 | 0 |
+| `V1617f-anpassung-und-widerruf-alias` | Der bestätigte frühere Anpassungsakt und der spätere Widerruf tragen dieselbe Ereigniskennung. | — | 0 | 1 |
+| `V1617f-nach-volljaehrigkeit-kein-elternwiderruf` | Beim volljährig gewordenen Kind ist die entsprechende frühere Elternvertretung für den Widerruf nicht mehr tragfähig. | — | 1 | 0 |
+| `V1617f-neue-anpassung-nach-wirksamem-widerruf` | Ein belegt wirksamer Widerruf ist vor der erneuten Erklärung eingetreten. | Der vorherige wirksame Widerruf sperrt eine erneute Anpassung nach Absatz 1. | 1 | 0 |
+| `V1617f-behaupteter-widerruf-vor-geburt` | Die Akte behauptet einen Widerruf vor der bestätigten Geburt derselben Person. | — | 0 | 2 |
+
+## Geburtsname nach dem wieder angenommenen Elternnamen
+
+[Quellenzuordnung](../sources/packages/child-reacquired-surnames.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildReacquiredSurnamesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1617d | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der gewählte aktuelle BGB-Wortlaut und rechtlich bestimmte vollendete Lebensalter sind Fallprämissen. Außerhalb des unmittelbaren § 1617d behandelt Art. 229 § 67 Abs. 1 EGBGB den Anschluss bei bestimmten Übergangsfällen der früheren Ehenamenwahl. Diese eigene EGBGB-Grundlage wird im BGB-Paket nicht mit einer Wiederannahme nach Scheidung oder Tod gleichgesetzt.
+- Geburtsname, aktuell geführter Familienname und eigener Ehename sind unterschiedliche Rollen. Die ausdrücklich vorgenommene Namenswahl, die gesetzlichen Zustimmungsalternativen, tatsächlich zuständiges Standesamt und separate Zeitlagen sind sichtbar.
+- Gerichtliche Ersetzung, Sorge, Wirksamkeit des konkreten Verfahrens und gegebenenfalls weitere rechtlich tragfähige Bestandteile eines von einer volljährigen Person erklärten Doppelnamens bleiben eng zugeordnete fachliche Eingaben.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V1617d-elternname-nach-scheidung` | Der nach Scheidung wieder angenommene Name wird mit Zustimmung des mitsorgeberechtigten anderen Elternteils erteilt. | Erteilter Geburtsname · Feld | 0 | 0 |
+| `V1617d-doppelname-mit-bindestrich` | Der Elternteil bestimmt je einen Namensbestandteil seines wieder angenommenen und des gegenwärtigen Geburtsnamens. | Erteilter Geburtsname · Feld-Gruber | 0 | 0 |
+| `V1617d-doppelname-ohne-bindestrich` | Die ausdrücklich gewählte andere Reihenfolge und der Verzicht auf den Bindestrich bestimmen die Namensform. | Erteilter Geburtsname · Gruber Feld | 0 | 0 |
+| `V1617d-fremder-doppelanteil` | Der erste ausgewählte Bestandteil stammt aus keinem der gesetzlich zugeordneten Namen. | — | 1 | 0 |
+| `V1617d-haushalt-nicht-aufgenommen` | Die konkrete Aufnahme in den Haushalt des wiederannehmenden Elternteils ist nicht bestätigt. | — | 0 | 1 |
+| `V1617d-aufnahme-vor-geburt` | Der belegte Geburtstermin liegt nach der behaupteten Aufnahme desselben Kindes in den Haushalt. | — | 0 | 1 |
+| `V1617d-verwitwet-alleinsorge` | Der andere Elternteil ist in der ehemaligen Ehe verstorben. Für das Kind sorgt die wiederannehmende Person allein. | Erteilter Geburtsname · Feld | 0 | 0 |
+| `V1617d-verwitwet-keine-alleinsorge` | Die vorgelegte Akte bestätigt für die zugeordnete Person keine alleinige Sorge. | — | 1 | 0 |
+| `V1617d-eigener-name-war-ehename` | Der Name des erklärenden Elternteils war in genau dieser Ehe Ehename geworden. | — | 1 | 0 |
+| `V1617d-fuenf-ohne-kindeseinwilligung` | Das Kind ist genau fünf Jahre alt. Die erforderliche Einwilligung liegt nach Prüfung nicht vor. | — | 1 | 0 |
+| `V1617d-vierzehn-persoenliche-erklaerung` | Das beschränkt geschäftsfähige Kind erklärt persönlich mit Zustimmung seiner Vertretung. | Erteilter Geburtsname · Feld | 0 | 0 |
+| `V1617d-vierzehn-zustimmung-fehlt` | Wirksame Zustimmung der gesetzlichen Vertretung zur persönlichen Erklärung liegt ausdrücklich nicht vor. | — | 1 | 0 |
+| `V1617d-mitsorge-andere-einwilligung-fehlt` | Nach Scheidung und bei gemeinsamer Sorge ist die Einwilligung des anderen Elternteils eindeutig nicht erteilt. | — | 1 | 0 |
+| `V1617d-familiengericht-ersetzt` | Das zuständige Familiengericht ersetzt die konkret erforderliche Einwilligung vor dem Wirkungszeitpunkt im Kindeswohl. | Erteilter Geburtsname · Feld | 0 | 0 |
+| `V1617d-gerichtlicher-ersatz-kindeswohl-offen` | Ein behaupteter Ersatzbeschluss braucht einen expliziten auf genau diese Entscheidung bezogenen Kindeswohlbefund. | — | 0 | 1 |
+| `V1617d-volljaehrig-anschluss-mit-elternzustimmung` | Das volljährige Kind erklärt den Beitritt zum wieder angenommenen Namen. Der Elternteil stimmt zu. | Eigener geänderter Geburtsname · Feld | 0 | 0 |
+| `V1617d-volljaehrig-eigener-doppelname` | Im einschlägigen Fall werden frühere und wieder angenommene Namen zu einem individuell zulässigen Doppelnamen verbunden. | Eigener geänderter Geburtsname · Gruber-Feld | 0 | 0 |
+| `V1617d-abweichende-wiedergabe-der-namensglieder` | Die belegten Namensglieder passen zur Wahl. Die angegebene Schreibweise enthält keines dieser Glieder. | — | 0 | 1 |
+| `V1617d-volljaehrig-zustimmung-fehlt` | Der wiederannehmende Elternteil erteilt die notwendige Einwilligung ausdrücklich nicht. | — | 1 | 0 |
+| `V1617d-eigener-ehename-anschluss` | Die gesonderte öffentlich beglaubigte Erklärung des eigenen Ehegatten ist nachgewiesen. | Eigener geänderter Geburtsname · Feld · Der eigene Ehename erfasst auch den neuen Geburtsnamen. | 0 | 0 |
+| `V1617d-eigener-ehename-kein-anschluss` | Der Geburtsname ändert sich, während der Ehegatte den Anschluss an diese bestimmte Änderung nicht erklärt hat. | Eigener geänderter Geburtsname · Feld | 1 | 0 |
+| `V1617d-oeffentliche-beglaubigung-offen` | Die konkrete Erklärung und Elternzustimmung liegen vor. Der Beleg der öffentlichen Beglaubigung fehlt. | — | 0 | 1 |
+
+## Einbenennung und Rückbenennung in der Stieffamilie
+
+[Quellenzuordnung](../sources/packages/child-stepfamily-surnames.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildStepfamilySurnamesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1617e | 12 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die gesetzlich wirksame aktuelle Ehe, Ehenamensbestimmung, Sorge, Haushaltsaufnahme, maßgebliche Einwilligungen und tatsächliche Wirksamkeitszeitpunkte setzen eine zugeordnete Fallakte voraus.
+- Eine Rückbenennung verknüpft die frühere Einbenennung, dieselbe Stiefehe beziehungsweise den anfänglichen oder späteren gemeinsamen Haushalt genau derselben Ehe, den gegenwärtig geführten Namen und die dazugehörige Erklärung. Historische Einbenennungen im Sinn des EGBGB setzen eine konkrete bestätigte Altakte voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- EGBGB § 67 (Art. 229 § 67 Abs. 3 EGBGB, beide gesetzliche Altgruppen der Einbenennung mit jeweils eigenem Stichtag.). [Archiv](../sources/originals/gii-egbgb-direkt-20261209/gii-egbgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `V1617e-gemeinsamer-ehename` | Elternteil und rechtlich nicht verwandter Ehegatte geben den gemeinsamen Ehenamen nach Aufnahme des Kindes. | Geburtsname durch Einbenennung · Bosch | 0 | 0 |
+| `V1617e-doppelname` | Ein Bestandteil des Ehenamens und der bisherige Geburtsname werden nach ausdrücklicher Wahl ohne Bindestrich verbunden. | Geburtsname durch Einbenennung · Gruber Bosch | 0 | 0 |
+| `V1617e-haushalt-nicht-aufgenommen` | Die konkrete Aufnahme in den gemeinsamen Haushalt fehlt nach positivem Gegenbeleg. | — | 1 | 0 |
+| `V1617e-ehegatte-elternteil` | Die Akte bestätigt die spezielle Nichtelternstellung des Ehegatten ausdrücklich nicht. | — | 1 | 0 |
+| `V1617e-andere-einwilligung-fehlt` | Der andere Elternteil ist mitsorgeberechtigt, führt den bisherigen Namensbestandteil und hat nicht eingewilligt. | — | 1 | 0 |
+| `V1617e-gerichtlicher-ersatz` | Das Gericht hat für genau diese Einbenennung im Kindeswohl die Einwilligung ersetzt. | Geburtsname durch Einbenennung · Bosch | 0 | 0 |
+| `V1617e-fuenf-ohne-kindeseinwilligung` | Die nach vollendetem fünften Lebensjahr erforderliche Einwilligung des Kindes fehlt. | — | 1 | 0 |
+| `V1617e-vierzehn-persoenlich` | Das beschränkt geschäftsfähige Kind erklärt persönlich mit zulässiger Zustimmung zur konkreten Erklärung. | Geburtsname durch Einbenennung · Bosch | 0 | 0 |
+| `V1617e-volljaehrig-ausserhalb-haushalt` | Die volljährige Person lebt außerhalb des Familienhaushalts und erklärt mit beider Einwilligung. | Eigene Einbenennung · Bosch | 0 | 0 |
+| `V1617e-volljaehrig-stiefelternzustimmung-offen` | Für die eigene Einbenennung des Erwachsenen ist die Einwilligung des Ehegatten noch nicht belegt. | — | 0 | 1 |
+| `V1617e-public-form-offen` | Eine der ausdrücklich erforderlichen öffentlichen Beglaubigungen wird noch ermittelt. | — | 0 | 1 |
+| `V1617e-volljaehrige-rueckbenennung-eheaufloesung` | Nach Auflösung genau der Ehe erklärt die volljährige Person die Rückbenennung. | Wiederhergestellter Geburtsname · Gruber | 0 | 0 |
+| `V1617e-volljaehrige-rueckbenennung-spaeterer-haushalt` | Bei der wirksamen Einbenennung lebte die erwachsene Person außerhalb dieses Haushalts. Später trat sie nachweislich in den gemeinsamen Haushalt derselben Ehe ein und schied daraus aus. | Wiederhergestellter Geburtsname · Gruber | 0 | 0 |
+| `V1617e-volljaehrige-rueckbenennung-fremde-ehe` | Die nachgewiesene Auflösung betrifft eine andere Ehe. | — | 1 | 0 |
+| `V1617e-rueckbenennung-nach-auszug` | Nach Auszug aus dem konkreten Haushalt erklärt ein sorgeberechtigter Elternteil. | Wiederhergestellter Geburtsname · Gruber | 0 | 0 |
+| `V1617e-rueckbenennung-mit-fuenf` | Bei der Rückbenennung für das nun fünfjährige Kind ist die erforderliche Einwilligung nicht gegeben. | — | 1 | 0 |
+| `V1617e-fruehere-einbenennung-229-67` | Die frühere rechtswirksame Einbenennung nach der bezeichneten Altvorschrift und ihr wirklicher Ausgangsname sind eingegeben. | Wiederhergestellter Geburtsname · Gruber | 0 | 0 |
+| `V1617e-fruehere-einbenennung-vor-geburt` | Die bejahte Einbenennung liegt nach demselben Beleg vor der tatsächlichen Geburt der Person. | — | 0 | 1 |
+| `V1617e-eigener-ehename-mit-anschluss` | Die wirksame Einbenennung des Erwachsenen und der spätere Anschlusssachverhalt des Ehegatten betreffen dieselbe konkrete Namensänderung. | Der eigene Ehename erstreckt sich auf den neuen Geburtsnamen. | 0 | 0 |
+
+## Friesische und dänische Geburtsnamen und zugehörige Wirkungen
+
+[Quellenzuordnung](../sources/packages/child-traditional-birth-names.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildTraditionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1617g | 10 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 1617h | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tradition, Zugehörigkeit, Namensbestandteile, Elternschaft und Nähe sind fallbezogen beurteilt. Beurteilungen hypothetischer Namensformen sind Fallprämissen.
+- Sorge und bestehender Ehename bilden getrennte Wege. Monatsfrist und Art. 229 § 67 Abs. 4 EGBGB gehören zu getrennten Verfahren.
+- § 1617g Abs. 5 verwendet die zugeordneten Voraussetzungen, Widerrufshistorie und friesische Sachprämisse.
+
+### Gelesene Quellen für externe Prämissen
+
+- Art. 10 Abs. 1 EGBGB, Art. 229 § 67 Abs. 8 EGBGB, Art. 10 Abs. 3 EGBGB, Art. 229 § 67 Abs. 4 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Änderung des Ehenamens- und Geburtsnamensrechts und des Internationalen Namensrechts, S. 61–62, 63. [Archiv](../sources/originals/bt-drs-20-9041/2009041.pdf) · [Bundestag](https://dserver.bundestag.de/btd/20/090/2009041.pdf)
+
+### Amtliche Verkündung und zeitliche Zuordnung
+
+- BGBl. 2024 I Nr. 185, Art. 1 Nr. 6, § 1617g BGB, Art. 1 Nr. 6, § 1617h BGB, Art. 6, Inkrafttreten. Die Novelle trat am 1. Mai 2025 in Kraft. Der konkrete zeitliche, kollisions- und gegebenenfalls überleitungsrechtliche Anwendungsbereich wird gesondert beurteilt. [Archiv](../sources/originals/bgbl-2024-i-185/bgbl-2024-185.pdf) · [Bundesgesetzblatt](https://www.recht.bund.de/bgbl/1/2024/185/regelungstext.pdf?__blob=publicationFile&v=1)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `child-traditional-birth-names-frisian-given-name` | Die für Sina fallbezogen festgestellte friesische Zugehörigkeit und die hier angenommene rechtlich bestätigte traditionelle Ableitung Jorissen aus dem belegten Vornamen Joris liegen vor. | Jorissen | 0 | 0 |
+| `child-traditional-birth-names-frisian-double-no-hyphen` | Zum fallbezogen als friesisch abgeleitet geprüften Namen Jorissen tritt genau der Bestandteil Abel des anderen Elternnamens ohne Bindestrich. | Abel Jorissen | 0 | 0 |
+| `child-traditional-birth-names-frisian-not-a-legal-parent` | Die Person mit dem fraglichen Vornamen ist nach ausdrücklich geprüftem Elternstatus kein rechtlicher Elternteil. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-too-many-parts` | Bei dem beantragten Doppelnamen soll der mehrteilige Name Winter Abel ohne gesetzliche Auswahl eines Bestandteils hinzugefügt werden. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-already-adult` | Die als anfängliche Wahl im Kindesverfahren bezeichnete Erklärung betrifft bereits eine Volljährige. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-membership-open` | Die eigene Zugehörigkeit des Kindes ist im Gegensatz zur übrigen Namensakte noch offen. | — | 0 | 1 |
+| `child-traditional-birth-names-frisian-after-married-name` | Zuvor erhielt Sina den Ehenamen Albers. Die alleinsorgeberechtigte Mutter bestimmt einen friesischen Namen öffentlich beglaubigt. Joris und das fünfjährige Kind stimmen wirksam zu. | Jorissen | 0 | 0 |
+| `child-traditional-birth-names-frisian-other-parent-explicitly-refuses` | Für dieselbe öffentlich beglaubigte Neubestimmung des aus dem Ehenamen benannten Kindes verweigert der andere Elternteil die Einwilligung. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-child-refuses` | Nach der Neubestimmung durch die Mutter hat das fünfjährige Kind diese nachweislich nicht mitgetragen. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-child-signature-open` | Der Vorgang nennt einen Anschluss des Kindes. Dessen konkrete erforderliche Erklärung und Beglaubigung sind offen. | — | 0 | 1 |
+| `child-traditional-birth-names-frisian-other-parents-given-name` | Im Alleinsorgeweg stammt der abgeleitete Name vom Vornamen genau der Person, die die notwendige Einwilligung erteilt hat. | Jorissen | 0 | 0 |
+| `child-traditional-birth-names-frisian-other-parents-given-name-no-consent` | Bei der Ableitung aus dem Vornamen des anderen Elternteils fehlt dessen erforderliche Einwilligung ausdrücklich. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-correction-after-paternity` | Jorissen wurde historisch aus dem früher zugeordneten Elternteil abgeleitet. Nach Feststellung der Nichtvaterschaft und formgerechtem Antrag wird Winter Abel geprüft. | Winter Abel | 0 | 0 |
+| `child-traditional-birth-names-frisian-correction-for-another-man` | Der frühere friesische Name stammt aus Joris' Vornamen. Der vermeintliche berichtigte Elternstatus betrifft einen anderen Mann. | — | 1 | 0 |
+| `child-traditional-birth-names-frisian-parent-changes-the-given-name` | Der bisherige namensgebende Elternteil Joris ändert wirksam den Vornamen. Die konkret neue Ableitung und die nötige Kindesmitwirkung sind nachgewiesen. | Joresen | 0 | 0 |
+| `child-traditional-birth-names-frisian-other-parent-changes-the-given-name` | Die neu angegebene Namensableitung bezieht sich auf einen anderen Elternteil als die belegte ältere Ableitung. | — | 1 | 0 |
+| `child-traditional-birth-names-gender-appropriate-frisian-ending` | Für Sina und genau den bereits rechtlich gebildeten friesischen Namen Jorissen ist die neue Endung Jorissena fallbezogen als friesisch beurteilt. Die dafür relevanten Verfahrensschritte sind belegt. | Jorissena | 0 | 0 |
+| `child-traditional-birth-names-ending-of-an-inherited-name` | Sina hat Carstensen als Ehenamen der Eltern erworben. Friesische Namensherkunft und Zulässigkeit der gewählten Endung werden als eigene Fallprämissen geprüft. | Carstens | 0 | 0 |
+| `child-traditional-birth-names-ending-lacks-the-confirmed-tradition` | Die konkret beantragte Form der Endung entspricht nach der fallbezogenen Prüfung keiner einschlägigen friesischen Form. | — | 1 | 0 |
+| `child-traditional-birth-names-ending-after-actual-revocation` | Die frühere geschlechtsbezogene Anpassung wurde tatsächlich widerrufen. Eine neue gleichartige Anpassung derselben Person wird geprüft. | — | 1 | 0 |
+| `child-traditional-birth-names-actual-revocation-of-ending` | Der berechtigte Elternteil widerruft die zuvor wirksam angepasste und weiterhin geführte friesische Form nach bestätigter Einwilligung und Beglaubigung. | Rückkehr zum vorherigen Namen Jorissen | 0 | 0 |
+| `child-traditional-birth-names-relative-first-before-parent` | Aus genau einem belegten Bestandteil Nielsen des nahen Angehörigen und einem belegten Bestandteil Abel des Elternteils entsteht Nielsen Abel. | Nielsen Abel | 0 | 0 |
+| `child-traditional-birth-names-wrong-danish-order-of-components` | Der beantragte Doppelname setzt zunächst den Elternnamen und dann den Namen des nahen Angehörigen ein. | — | 1 | 0 |
+| `child-traditional-birth-names-append-to-the-birth-name-by-marriage-rule` | Beim ursprünglichen Geburtsnamen Albers werden der belegte Angehörigenname Lund und alle einschlägigen Einwilligungen für die Voranstellung nachgewiesen. | Lund Albers | 0 | 0 |
+| `child-traditional-birth-names-different-base-birth-name-for-the-prepend-rule` | Bei der dänischen Voranstellung soll ein nicht aus dem Ehenamen der Eltern erhaltener Ausgangsname benutzt werden. | — | 1 | 0 |
+| `child-traditional-birth-names-missing-danish-parent-consent` | Die nahe Angehörige erteilt ihre Einwilligung. Der andere Elternteil verweigert die für die besondere Voranstellung ebenfalls erforderliche Einwilligung. | — | 1 | 0 |
+| `child-traditional-birth-names-consent-wrong-near-relative` | Lund soll aus Astas Namen entnommen werden. Nur Oda hat eine Einwilligung abgegeben. | — | 1 | 0 |
+| `child-traditional-birth-names-near-relative-died-before-selection` | Die konkret belegte nahestehende Person Asta ist vor der dänischen Bestimmung bereits verstorben. | Nielsen Abel | 0 | 0 |
+| `child-traditional-birth-names-relative-consent-authentication-open` | Asta selbst erklärt die Einwilligung beim bezeichneten Standesamt. Für die Einwilligung liegt kein Beglaubigungsbeleg vor. | — | 0 | 1 |
+
+## Geburtsunterhalt, Bestattungskosten und besondere Geburtsausgänge
+
+[Quellenzuordnung](../sources/packages/childbirth-maintenance-and-special-claims.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChildbirthMaintenanceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1615l | 15 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1615m | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1615n | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Für Ansprüche nach §§ 1615l bis 1615n werden Geburt, Geburtsprognose, Totgeburt und Fehlgeburt sowie die beteiligten Rollen jeweils gebunden geprüft. Medizinische Einstufung und rechtliche Zuordnung bleiben beweisbedürftige Fallangaben.
+- Die Gesetzesverweise zu Bedarf, Mitteln, Leistungsfähigkeit, Konkurrenz, zeitlicher Rückwirkung und Fortbestehen sind am konkreten Geburtsunterhalt ausführbar. Die konkrete Erbfolge und ein Anspruch gegen einen bestimmten Erben bedürfen eigener Akten.
+- Zwei Zeitlesarten für den Betreuungsanspruch des Vaters während des Achtwochenzeitraums markieren ausdrücklich eine Auslegungsfrage. Die beurteilte Lesart kann an tatsächliche Betreuung oder an den Ablauf der Grunddauer der Mutter anknüpfen. Ohne Festlegung ist der frühe Grenzfall offen.
+- Umfang und Dauer einer Verlängerung nach Billigkeit, medizinische Ursächlichkeit und eine gegebenenfalls schon vor der dokumentierten Geburtsmarke wirksame Entbindungsphase werden in sachlich gebundenen getrennten Eingaben geprüft.
+- Die besondere gesetzliche Fortgeltung bei Tod oder besonderem Geburtsausgang bleibt mit dem jeweils konkret gegebenen Anspruchsgrund verknüpft. Bei Fehlgeburt ist die sinngemäße Anwendung mit genau ihrem rechtlich ermittelten zeitlichen und sachlichen Bezugspunkt zu bestimmen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1592 (Nr. 1, ehebezogener Vaterschaftsbefund als Teil der Prüfung des anwendbaren Untertitels), § 1593 (Sonderzuordnung ehebezogener Vaterschaft nach Tod eines Ehegatten), § 1602 (Bedürftigkeit und eigene Mittel als gesondert geprüftes Merkmal des entsprechend angewandten Unterhaltsrechts), § 1603 (Konkret zur Verfügung stehende Leistungsfähigkeit des Verpflichteten), § 1606 (Rechtlich zugeordnete Pflichten von Verwandten vor der besonderen Vorrangprüfung), § 1613 (Abs. 2, Rückwirkung wegen konkret zugeordneten Sonderbedarfs oder begründeter Verhinderung), § 1615 (Abs. 1, allgemeine Erlöschensregel neben besonderer Fortgeltung des Geburtsunterhalts), § 1615a (Konkret gebundener Anwendungsbereich und Verhältnis zur gesetzlichen Sonderregel), § 187 (Abs. 1, Einordnung des Geburtsereignisses und kalendarischer Beginn für die Dreijahreszeit), § 188 (Abs. 2 und 3, Kalenderzeitpunkte und fehlende Tage bei Monats- und Jahresgrenzen), § 1922 (Vorgelagerte rechtliche Zuordnung des konkreten Erben neben der Anspruchskontinuität), § 1968 (Vorrangig zu prüfende Kostentragung des Erben der verstorbenen Mutter). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `1615L-GEBURT-KOSTEN-UND-GESUNDHEIT` | Die Geburt am 15. Juni ist tatsächlich belegt oder wird in vorgeburtlichen Varianten zu diesem Datum erwartet. Schwangerschaftsbedingte Arbeitsunfähigkeit und eigenständige Entbindungskosten werden gesondert ermittelt. | Der 4. Mai liegt an der frühesten Grenze von sechs Wochen vor dem belegten erwarteten Geburtstermin · Die eigenständig belegten ursächlichen Entbindungskosten von 180 EUR liegen außerhalb der Grundzeit · Die konkret festgestellte schwangerschaftsbedingte Erkrankung trägt Unterhalt außerhalb der Grundzeit · In der konkret geprüften Schwangerschaft liegt der 15. Februar gerade an der Viermonatsgrenze | 2 | 0 |
+| `1615L-BETREUUNG-UND-BILLIGKEIT` | Die tatsächlich ermittelte Betreuung kann eine Erwerbstätigkeit weiterhin unzumutbar machen. Für denselben Anspruch muss nach Ende der gesetzlichen Grunddauer die konkrete Billigkeitsverlängerung belegt sein. | Die Mutter betreut dieses Kind und kann deshalb im rechtlich geprüften Zeitraum keiner Erwerbstätigkeit nachgehen · Der Anspruch im konkret geprüften Betreuungsfall reicht ohne Billigkeitsprüfung bis zur zugeordneten Grenze von drei Jahren · Die konkrete Billigkeitsabwägung trägt den Unterhalt für den beurteilten späteren Betreuungstag | 0 | 1 |
+| `1615L-ELTERNROLLEN-UND-ANALOGIE` | Nach Bestimmung von Bedarf und Leistungsfähigkeit werden der Vorrang anderer Elternteile, die Rückwirkung und ein späterer Todesfall geprüft. Für den früh betreuenden Vater werden zwei benannte zeitliche Lesarten verglichen. | Die entsprechend geprüften Bedarfs- und Leistungsfähigkeitskriterien ergeben 630 EUR für den konkret ausgewiesenen Geburtsunterhaltsanspruch · Die konkret gebundene Verpflichtung des Vaters geht dem belegten Verwandtenunterhalt seiner Anspruchsgegnerin vor · Das konkret beurteilte rechtliche Hindernis eröffnet den Geburtsunterhalt für die Vergangenheit nach der entsprechenden Verweisung · Der zuvor bestehende konkret bezeichnete Anspruch der Mutter erlischt mit dem Tod des Vaters nicht · Bei der Lesart ab tatsächlicher Betreuung trägt § 1615l Abs. 4 Unterhalt des Vaters im konkret frühen Zeitfenster · Bei entsprechender Anwendung des Absatzes 3 erlischt der im Betreuungssachverhalt bereits bestehende väterliche Anspruch mit dem Tod der verpflichteten Mutter nicht | 1 | 1 |
+| `1615M-BEERDIGUNG-KONKRETER-AUSFALL` | Der Tod der Mutter beruht nach der rechtlichen Prüfung auf der konkret beurteilten Entbindung. Freya kann die Kosten geltend machen, von denen nur ein Teil beim Erben erlangt werden kann. | Die tatsächliche Entbindung verursachte den rechtlich zugeordneten Tod der Mutter · Von den konkret zugeordneten 1.298 EUR trägt der Vater 698 EUR, nachdem 600 EUR vom Erben erlangt werden können | 1 | 0 |
+| `1615N-BESONDERE-GEBURTSAUSGAENGE` | Die betroffene Familie prüft Tod des Vaters vor der Geburt, Totgeburt und konkret rechtlich zugeordnete Fehlgeburt. In jeder Variante bleiben die sonstigen Voraussetzungen der gewählten Leistung einschlägig. | Der vor der Geburt tatsächliche Tod des Vaters hindert die hier konkret bestätigte Geburtsunterhaltspflicht nicht · Trotz der konkret belegten Totgeburt bleibt der konkret geprüfte Geburtsunterhalt nach diesem Weg möglich · Auch nach belegter Totgeburt bleibt der konkret belegte Anspruch wegen der Bestattungskosten der Mutter möglich · Der Geburtsunterhalt ist für diese konkret rechtlich zugeordnete Fehlgeburt sinngemäß eröffnet | 0 | 1 |
 
 ## Kirchliche Stiftungen, öffentliche Organhaftung und Insolvenz (§§ 88–89 BGB)
 
