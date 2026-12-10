@@ -1,4 +1,5 @@
 import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { EvidenceCase } from '../lib/counterexample';
 import type { CaseStudy, Evidence, Finding, Statement } from '../lib/model';
@@ -24,8 +25,8 @@ interface FullReport {
   }[];
 }
 
-const input = process.argv[2];
-if (!input) throw new Error('Usage: bun run export:hgb <git-revision-with-HGB-reports>');
+const [input, output = fileURLToPath(new URL('../data/', import.meta.url)), ...rest] = process.argv.slice(2);
+if (!input || rest.length) throw new Error('Usage: bun run export:hgb <git-revision-with-HGB-reports> [output-directory]');
 
 const source = readLawBundle<Inventory, FullReport>('hgb', input);
 const { revision, inventory, report } = source;
@@ -80,5 +81,5 @@ const study: CaseStudy = {
   })),
 };
 
-writeLawBundle('hgb', source, fileURLToPath(new URL('../data/', import.meta.url)));
-writeFileSync(new URL('../data/hgb-10.json', import.meta.url), `${JSON.stringify(study, null, 2)}\n`);
+writeLawBundle('hgb', source, output);
+writeFileSync(join(output, 'hgb-10.json'), `${JSON.stringify(study, null, 2)}\n`);

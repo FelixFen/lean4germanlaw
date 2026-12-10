@@ -50,7 +50,7 @@ bash scripts/verify.sh --statute hgb   # im Checkout mit HGB-Prüfer
 
 Nach erfolgreicher Lean-Prüfung kompiliert derselbe Lauf mit Bun alle Normseiten und schreibt `web/data/visualization-index.json`. Der Index enthält pro § die tatsächlich verfügbaren Ansichten und Prüfsummen der Eingabedateien. Er wird zusammen mit den Berichten eingecheckt. Die Normseite verwendet für das HGB den lokalen Berichtsstand, sobald Inventar, Paketbericht und Fallarchiv zusammen vorliegen. Mitgelieferte Pilotnachweise aus einem gepinnten HGB-Export erscheinen im dazugehörigen Archivstand.
 
-Nach separater Berichtserzeugung genügt `bun run reports:sync` in `web/`. Mit `--check` prüft der Befehl den eingecheckten Index, ohne ihn zu ersetzen. Die CI prüft diesen Index für alle §§, reproduziert den gepinnten HGB-Audit und erzeugt bei Änderungen an Lean-Quellen oder Berichten die betroffenen Lean-Berichte neu. `bash scripts/verify.sh --check-reports` führt den BGB-Berichtsvergleich auch lokal aus. Beim Vergleich von gzip-Archiven zählt der entpackte Inhalt.
+Nach separater Berichtserzeugung genügt `bun run reports:sync` in `web/`. Mit `--check` prüft der Befehl den eingecheckten Index, ohne ihn zu ersetzen. Die CI prüft diesen Index für alle §§, reproduziert den gepinnten HGB-Audit und erzeugt bei Änderungen an Lean-Quellen oder Berichten die betroffenen Lean-Berichte neu. `bash scripts/verify.sh --check-reports` führt den BGB-Berichtsvergleich auch lokal aus. Beim Vergleich von gzip-Archiven zählt der entpackte Inhalt. So ändern Unterschiede in der Kompression zwischen macOS und Linux das Prüfergebnis nicht.
 
 ## Fassungsvergleich
 
@@ -79,8 +79,9 @@ git fetch --no-tags https://github.com/KhademOHAli1/lean4germanlaw.git refs/head
 git rev-parse FETCH_HEAD
 cd web
 bun install --frozen-lockfile
-bun run export:hgb 2e2599324d1ee4d1d1717057751c75ff111f1642
-git diff --exit-code -- data/hgb-10.json data/hgb-corpus.json.gz data/hgb-case-evidence.json.gz
+export_directory=$(mktemp -d)
+bun run export:hgb 2e2599324d1ee4d1d1717057751c75ff111f1642 "$export_directory"
+python3 ../scripts/check_generated_reports.py hgb-visual --generated-dir "$export_directory"
 bun run audit:law audits/hgb-register.json data/hgb-register-audit.json --check
 bun test
 ```

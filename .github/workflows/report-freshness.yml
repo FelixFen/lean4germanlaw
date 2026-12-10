@@ -46,9 +46,11 @@ jobs:
           git fetch --no-tags --depth=1 https://github.com/KhademOHAli1/lean4germanlaw.git refs/heads/repro/hgb-register-audit-2e25993
           revision=$(git rev-parse FETCH_HEAD)
           test "$revision" = 2e2599324d1ee4d1d1717057751c75ff111f1642
+          export_directory=$(mktemp -d)
+          trap 'rm -rf -- "$export_directory"' EXIT
           cd web
-          bun run export:hgb "$revision"
-          git diff --exit-code -- data/hgb-10.json data/hgb-corpus.json.gz data/hgb-case-evidence.json.gz
+          bun run export:hgb "$revision" "$export_directory"
+          python3 ../scripts/check_generated_reports.py hgb-visual --generated-dir "$export_directory"
           bun run audit:law audits/hgb-register.json data/hgb-register-audit.json --check
 
   lean-reports:
