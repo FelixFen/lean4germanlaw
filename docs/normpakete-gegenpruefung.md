@@ -886,3 +886,7 @@ lake env lean GermanLegalLean/Verification/PackageCounterexamples.lean
 ```
 
 Beide Kommandos liefen mit Lean 4.19.0 für die ersten zehn Sätze in einer separaten Projektkopie erfolgreich. Der aktuelle Gesamtlauf führt diese Sätze und vierzehn weitere unabhängig geschriebene Gegenproben zur Leihe, zu gerichtlichen Genehmigungen und zur Mietanpassung aus. Sieben der neuen Sätze sind axiomfrei. Die übrigen neuen Sätze verwenden die Standardaxiome `propext` und `Quot.sound`. [Paketbericht](../reports/bgb-pakete.md) · [Verifizierte Gegenproben](../GermanLegalLean/Verification/PackageCounterexamples.lean) · [Axiomprotokoll](../reports/axioms.txt)
+
+### Herkunftsvermutung nach § 1625 BGB
+
+PR #8 wirft die Frage auf, ob die Herkunftsvermutung bei nachgewiesen unzureichendem Kindesvermögen ausscheidet. Der Beitrag führt dazu Prütting/Wegen/Weinreich, § 1625 Rn. 1, an. Die genaue Ausgabe und die Tragweite der Kommentierung sind noch zu prüfen. Das ausführbare Normpaket beurteilt den verbleibenden Zweifel über die konkrete Herkunft nach seinen ausgewiesenen Prämissen. [PR #8](https://github.com/lukaskawerau/lean4germanlaw/pull/8) · [Quellenakte](../sources/packages/child-advancement.json)
