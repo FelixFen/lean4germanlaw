@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-32 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 74 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 32 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 32 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+36 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 88 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 33 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 33 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 60 Beweisterme und 70 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 78 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 68 Beweisterme und 80 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 90 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 64 der 74 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 67 der 88 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 32 | 108 |
+| 1 · Allgemeiner Teil | 140 | 36 | 104 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -81,6 +81,38 @@ Für 64 der 74 modellierten Paketaussagen enthalten die ausdrücklich zugeordnet
 | `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
 | `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
 | `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
+
+## Verfolgungsverjährung nach §§ 78–78c StGB
+
+[Quellenzuordnung](../sources/stgb-packages/limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Limitation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 78 | 8 | 2 | 0 | 0 | Teilinventar |
+| § 78a | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 78b | 1 | 1 | 0 | 0 | Teilinventar |
+| § 78c | 3 | 0 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Die Frist beginnt am Tag der Beendigung oder des späteren Erfolgs und endet mit Ablauf des Vortags des entsprechenden Jahrestags; nach einer Unterbrechung beginnt sie am Tag der Unterbrechungshandlung neu. Die Unterbrechungshandlungen nach § 78c Abs. 1 und ihr Zeitpunkt nach Abs. 2 sind festgestellt.
+- Das Ruhen nach § 78b Abs. 1, 2 und 4–6, § 78 Abs. 1 Satz 2, § 78c Abs. 5 und die Vollstreckungsverjährung (§§ 79 ff.) sind nicht modelliert; die Paragraphen sind deshalb nur teilweise inventarisiert.
+- Die Frist richtet sich nach dem Höchstmaß des Regelstrafrahmens; Sonderstrafrahmen bleiben nach § 78 Abs. 4 außer Betracht (Lean-Satz).
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-78-theft-barred` | Ein Diebstahl vom 10. März 2020 wird am 10. März 2025 erstmals verfolgt. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2025-03-09 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
+| `stgb-78-theft-last-day` | Die Verfolgung beginnt am 9. März 2025. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2025-03-09 | 1 | 0 |
+| `stgb-78c-interrupted` | Die erste Vernehmung im Januar 2024 unterbricht die Verjährung; geprüft wird im März 2029. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2029-01-14 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
+| `stgb-78c-absolute` | Eine Anklage 2028 würde die Frist bis 2033 verlängern, die absolute Grenze endet aber im März 2030. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2030-03-09 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
+| `stgb-78c-4-other-accused` | Nur die Mitbeschuldigte wurde vernommen. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2025-03-09 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
+| `stgb-78a-later-result` | Der zum Tatbestand gehörende Erfolg tritt erst über ein Jahr nach der Handlung ein. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2021-08-01 und endet mit Ablauf des 2026-07-31 | 1 | 0 |
+| `stgb-78-3-1-robbery-death` | Raub mit Todesfolge ist mit lebenslanger Freiheitsstrafe bedroht. | Die Verjährungsfrist beträgt 30 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2050-03-09 | 1 | 0 |
+| `stgb-78-3-2-manslaughter` | Totschlag ist im Höchstmaß mit fünfzehn Jahren bedroht. | Die Verjährungsfrist beträgt 20 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2040-03-09 | 1 | 0 |
+| `stgb-78-3-3-dangerous-assault` | Gefährliche Körperverletzung ist im Höchstmaß mit zehn Jahren bedroht. | Die Verjährungsfrist beträgt 10 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2030-03-09 | 1 | 0 |
+| `stgb-78-3-5-trespass` | Hausfriedensbruch ist im Höchstmaß mit einem Jahr bedroht. | Die Verjährungsfrist beträgt 3 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2023-03-09 · Die Verjährung schließt die Ahndung der Tat und die Anordnung von Maßnahmen aus | 0 | 0 |
+| `stgb-78-2-murder` | Ein Mord wird nach fünfzig Jahren verfolgt. | — | 3 | 0 |
+| `stgb-78b-3-judgment` | Vor Fristablauf ist ein erstinstanzliches Urteil ergangen. | Die Verjährungsfrist beträgt 5 Jahre · Die Verfolgungsverjährung beginnt am 2020-03-10 und endet mit Ablauf des 2025-03-09 | 1 | 0 |
 
 ## Unterlassen, Handeln für einen anderen und parlamentarische Äußerungen nach §§ 13, 14, 36, 37 StGB
 
