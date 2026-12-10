@@ -494,6 +494,12 @@ Zehn weitere dauerhaft auditierte Gruppen betreffen §§ 621–623. Sie prüfen 
 
 Elf unabhängige Kernelproben zu §§ 1303–1308 betreffen insbesondere den maßgeblichen Zeitpunkt der Altersprüfung, den Nachweis einer erneuten Eheschließung im Inland für dieselben Beteiligten nach § 1305, Unterhalt und eine beendete frühere Ehe. Eine später erkannte, rechtlich belegte Beendigung wird mit ihrem ursprünglichen Zeitpunkt ausgewertet. Bei unklarer Reihenfolge einer späteren Eheschließung und einer Dritttrauung bleibt die Wirkung für diesen Zeitpunkt offen. Die normative Regel und die Übergangsbedingungen stammen aus dem gepinnten BGB- und EGBGB-Text. Das PDF der amtlichen Erstverkündung des § 1305 blieb beim Abruf mit HTTP 503 aus. [Ehevoraussetzungen](../sources/packages/marriage-impediments.json) · [Quellen und Zeitgrenzen des § 1305](../sources/packages/foreign-minor-marriages.json)
 
+Sieben unabhängige Kernelgruppen prüfen §§ 1869–1870. Die verspätete Dokumentation eines früheren Todesfalls kann offenlassen, ob eine bereits belegte gerichtliche Aufhebung das früheste Beendigungsereignis ist. Nach Eingang des rechtlich zugeordneten Todesnachweises wird der tatsächliche Todeszeitpunkt berücksichtigt. Ein widerlegtes bisheriges Amt trägt im geprüften Fall keine Bestellung eines Nachfolgers für dieses Amt. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentAdultCareEnd.lean)
+
+Sieben axiomfreie Gruppen zu §§ 2201–2202 prüfen die Eignung beim Amtsantritt, die Wirksamkeit der Erklärung bei Abgabe, den Zugang und die Ablehnungsfiktion. Eine außerhalb der belegten vollständigen Erklärungsakte behauptete Annahme führt im Vergleichsfall zu keinem Amtsbeginn. Die bewiesene erste wirksame Annahme geht einer späteren anderen Erklärung vor. Die Fristsetzung erfordert einen Antrag einer beteiligten Person. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorAssumption.lean)
+
+Zehn axiomfreie Gruppen zu §§ 2203–2205 betreffen die Annahme nach dem Erbfall, Aufgaben, Anhörungen und Befugnisse. Ein belegter, aber nicht identifizierter weiterer Miterbe lässt die vollständige Anhörung offen. Eine vor Amtsantritt durchgeführte Anhörung wird bei gesondert belegter rechtlicher Zurechnung berücksichtigt. Die Wirkung eines konkreten testamentarischen Verfügungsverbots wird im Vergleichsfall bis § 2208 verfolgt. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorDuties.lean)
+
 ## Wiederholung
 
 ```bash

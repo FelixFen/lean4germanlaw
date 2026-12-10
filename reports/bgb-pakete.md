@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1667 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6621 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1651 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1636 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1674 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6641 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1658 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1643 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3084 Beweisterme und 11776 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13708 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3124 Beweisterme und 11840 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13759 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
 | 2 · Recht der Schuldverhältnisse | 889 | 493 | 396 |
 | 3 · Sachenrecht | 434 | 425 | 9 |
-| 4 · Familienrecht | 477 | 221 | 256 |
-| 5 · Erbrecht | 436 | 280 | 156 |
+| 4 · Familienrecht | 477 | 223 | 254 |
+| 5 · Erbrecht | 436 | 285 | 151 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -2451,6 +2451,52 @@ Lean prüfte 3084 Beweisterme und 11776 Regelbezeichner. Der Bericht bestätigt 
 | `BESONDERE-EINWILLIGUNG-PRECEDENCE-FEATURE-PRESENT` | Die ausgewertete Option erfüllt das rechtlich eingeordnete Merkmal der gesetzlichen Vorrangentscheidung. | Die gesetzliche Vorgabe verlangt Vorrang für die Option, die Refertilisierung zulässt. · Die beurteilte Option weist das gesetzliche Vorrangmerkmal auf. | 1 | 0 |
 | `BESONDERE-EINWILLIGUNG-PREFERRED-AVAILABLE-OPTION-OVERLOOKED` | Das gesetzliche Vorrangmerkmal ist bei der gewählten Option verneint. Es ist bei einer verfügbaren Alternative belegt. | Die gesetzliche Vorgabe verlangt Vorrang für die Option, die Refertilisierung zulässt. · Die belegte Wahl lässt eine verfügbare, vom Gesetz bevorzugte Option unberücksichtigt. | 1 | 0 |
 | `BESONDERE-EINWILLIGUNG-PREFERRED-OPTION-AVAILABILITY-OPEN` | Das Vorrangmerkmal dieser Option ist verneint. Die Verfügbarkeit einer einschlägigen anderen Option ist offen. | Die gesetzliche Vorgabe verlangt Vorrang für die Option, die Refertilisierung zulässt. | 1 | 1 |
+
+## Betreuernachfolge und Ende der Betreuung nach §§ 1869–1870 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareTermination.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 1869 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1870 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 905, Art. 1 Nr. 21 (PDF-Seite 24) enthält §§ 1869–1870 im geprüften Wortlaut. Art. 16 Absatz 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttreten.
+- Betrachtet wird derselbe Betreuungsvorgang mit nachgewiesener Ausgangsbestellung. Welcher Aufgabenkreis beim Ausscheiden fortbesteht und nachbesetzt werden muss, wird fallbezogen geprüft. Die eigenständigen Auswahlvoraussetzungen des neuen Betreuers und § 296 FamFG bleiben verfahrensrechtliche Anschlüsse.
+- Die Zeitmarken bilden die festgestellte Reihenfolge ab. Wirksamwerden eines Beschlusses, Eintritt eines Todesfalls, Vorlage des Nachweises und fortbestehende Betreuung sind unterschiedliche Befunde. Unbestimmte Reihenfolge an derselben Zeitmarke lässt den maßgeblichen Auslöser offen. Ein erst später vorliegender Nachweis lässt die Todesfrage zum früheren Aktenstichtag offen. Die später bestätigte Todeszeit wirkt als eigener Zeitpunkt des Betreuungsendes.
+- Die formale Prüfung der Wirksamkeit bezieht sich auf die konkret bezeichnete Bekanntgabe oder Übergabe und die vorgegebene rechtliche Wirksamkeit des Beschlusses. Zulässigkeit der zugrunde liegenden Entlassung, Anhörung, Rechtsmittel, Todeserklärung und Überleitung bei mehreren Betreuern benötigen eine eigene fachliche Prüfung.
+
+### Gelesene Quellen für externe Prämissen
+
+- FamFG § 287 (Absätze 1 und 2 zum Wirksamwerden von Beschlüssen über Umfang, Inhalt und Bestand der Betreuung durch Bekanntgabe oder bei Anordnung sofortiger Wirkung.), § 296 (Absätze 1 und 2 zur persönlichen Anhörung vor Entlassung und vor Bestellung eines neuen Betreuers und den verfahrensrechtlichen Ausnahmen.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 307. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `BETREUUNGSENDE-DISMISSED-CARETAKER` | Die Entlassung wird mit Bekanntgabe wirksam. Der bisherige Aufgabenkreis bleibt in der Betreuung erforderlich. | Mit der nachgewiesenen Entlassung ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. | 2 | 0 |
+| `BETREUUNGSENDE-DISMISSAL-STILL-PENDING` | Der Beschluss zur Entlassung wird erst nach der im Fall geprüften Zeitmarke wirksam bekannt gegeben. | — | 3 | 0 |
+| `BETREUUNGSENDE-CARETAKER-DIES` | Die bestellte Person stirbt und ihr Aufgabenkreis besteht fort. | Nach dem belegten Tod des bisherigen Betreuers ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. | 5 | 0 |
+| `BETREUUNGSENDE-SUCCESSOR-EFFECTIVE-ON-DISMISSAL` | Die neue Bestellung wird wirksam, als der bisherige Betreuer wirksam entlassen wird. | Mit der nachgewiesenen Entlassung ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. · Die Nachfolge ist im geprüften fortbestehenden Aufgabenbereich durch eine wirksame neue Bestellung belegt. | 1 | 0 |
+| `BETREUUNGSENDE-SUCCESSOR-ORDER-INEFFECTIVE` | Die Nachfolgeperson wurde benannt. Ein wirksamer Bestellungsbeschluss liegt nach vollständiger Prüfung nicht vor. | Mit der nachgewiesenen Entlassung ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. | 2 | 0 |
+| `BETREUUNGSENDE-SUCCESSOR-EFFECTIVE-AFTER-CARETAKER-DEATH` | Die neue Bestellung wird einige Zeit nach dem Tod des Betreuers wirksam. | Nach dem belegten Tod des bisherigen Betreuers ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. · Die Nachfolge ist im geprüften fortbestehenden Aufgabenbereich durch eine wirksame neue Bestellung belegt. | 1 | 0 |
+| `BETREUUNGSENDE-PREVIOUS-CARETAKER-NEVER-APPOINTED` | Die verstorbene Person war als Betreuer vorgesehen. Ihre wirksame Bestellung ist ausgeschlossen. | — | 3 | 0 |
+| `BETREUUNGSENDE-SUCCESSOR-AND-DEATH-SAME-TICK` | Der zeitliche Ablauf von Tod des Betreuers und neuer Bestellung ist an derselben Zeitmarke ungeklärt. | Nach dem belegten Tod des bisherigen Betreuers ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. | 1 | 1 |
+| `BETREUUNGSENDE-RESIDENT-DIES-AFTER-CARETAKER` | Der Tod des Betreuers löst die Nachfolgeregel aus. Erst später endet die Betreuung durch den Tod des Betreuten. | Nach dem belegten Tod des bisherigen Betreuers ist für den fortbestehenden Aufgabenbereich ein neuer Betreuer zu bestellen. · Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Der Tod der betreuten Person hat die Betreuung beendet. | 3 | 0 |
+| `BETREUUNGSENDE-RESIDENT-DIES-BEFORE-CARETAKER` | Die Betreuung endet durch den Tod des Betreuten vor dem späteren Tod des früheren Betreuers. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Der Tod der betreuten Person hat die Betreuung beendet. | 4 | 0 |
+| `BETREUUNGSENDE-WHOLE-CARE-REVOKED` | Das Gericht hebt die gesamte Betreuung auf. Der Beschluss wird mit ordnungsgemäßer Bekanntgabe wirksam. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Die vollständige Aufhebung durch das Betreuungsgericht hat die Betreuung beendet. | 1 | 0 |
+| `BETREUUNGSENDE-PARTIAL-CHANGE-ONLY` | Der Gerichtsbeschluss schränkt nur einen Teil des Aufgabenkreises ein. | — | 3 | 0 |
+| `BETREUUNGSENDE-WRONG-NOTICE-RECIPIENT` | Der Aufhebungsbeschluss wird der falschen Person bekannt gegeben. Der einschlägige Bekanntgabeweg ist nach vollständiger Prüfung ausgeschlossen. | — | 3 | 0 |
+| `BETREUUNGSENDE-IMMEDIATE-EFFECT-NOTICE` | Die gerichtliche vollständige Aufhebung wird mit angeordneter Sofortwirkung dem Betroffenen wirksam bekannt gegeben. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Die vollständige Aufhebung durch das Betreuungsgericht hat die Betreuung beendet. | 1 | 0 |
+| `BETREUUNGSENDE-DEATH-RECORD-LATER-THAN-DEATH` | Die Urkunde wird später aktenkundig. Die Betreuung endet am belegten Todestag. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Der Tod der betreuten Person hat die Betreuung beendet. | 1 | 0 |
+| `BETREUUNGSENDE-DEATH-PREVAILS-BEFORE-COURT-NOTICE` | Die betreute Person stirbt nach Erlass des Aufhebungsbeschlusses, bevor dieser durch Bekanntgabe wirksam würde. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Der Tod der betreuten Person hat die Betreuung beendet. | 1 | 0 |
+| `BETREUUNGSENDE-DEATH-CERTIFICATE-AVAILABLE-ONLY-LATER` | Das Ende der Betreuung steht beim Bewertungsstand fest. Die Urkunde zum möglicherweise früheren Tod wird erst danach aktenkundig. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. | 0 | 2 |
+| `BETREUUNGSENDE-COURT-REVOCATION-PRECEDES-LATER-DEATH` | Der Aufhebungsbeschluss ist bereits wirksam, als die ehemals betreute Person später stirbt. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. · Die vollständige Aufhebung durch das Betreuungsgericht hat die Betreuung beendet. | 1 | 0 |
+| `BETREUUNGSENDE-END-PROVED-EARLIEST-DATE-OPEN` | Die vollständige gerichtliche Aufhebung ist bewiesen. Ob die Betreuung schon zuvor durch Tod endete, bleibt offen. | Die Betreuung ist bis zum Bewertungszeitpunkt beendet. | 0 | 2 |
 
 ## Verfügungen, Verpflichtungen und Leistungsannahme nach § 1849 BGB
 
@@ -23177,6 +23223,79 @@ Lean prüfte 3084 Beweisterme und 11776 Regelbezeichner. Der Bericht bestätigt 
 | `TV2200-anhoerung-erst-nach-ernennung` | Ein Beteiligter ist erst nach Erlass des Ernennungsbeschlusses angehört worden. | Das Nachlassgericht kann auf das testamentarische Ersuchen hin einen Testamentsvollstrecker ernennen. · Das Nachlassgericht hat ernannt: Karl. · Die Beteiligten sollen vor der Ernennung angehört werden. | 2 | 0 |
 | `TV2200-zwei-eindeutige-anhoerungen-einer-beteiligten-person` | Dieselbe Person ist vor dem gerichtlichen Beschluss in zwei getrennt dokumentierten Terminen angehört worden. | Das Nachlassgericht kann auf das testamentarische Ersuchen hin einen Testamentsvollstrecker ernennen. · Das Nachlassgericht hat ernannt: Karl. · Die Beteiligten sollen vor der Ernennung angehört werden. · Die konkret zu berücksichtigenden Beteiligten wurden vor der Ernennung in dieser Sache angehört. | 1 | 0 |
 | `TV2200-widerspruch-in-derselben-anhoerungsakte` | Zwei Einträge zur selben Anhörung widersprechen einander in der Zuordnung zur Ernennung. | Das Nachlassgericht kann auf das testamentarische Ersuchen hin einen Testamentsvollstrecker ernennen. · Das Nachlassgericht hat ernannt: Karl. · Die Beteiligten sollen vor der Ernennung angehört werden. | 1 | 1 |
+
+## Persönliche Eignung und Aufnahme der Testamentsvollstreckung (§§ 2201–2202 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-assumption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorAssumption.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2201 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2202 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Ernennung ist nach §§ 2197 bis 2200 oder einer weiteren einschlägigen Grundlage vorgeprüft. Für die Geschäftsfähigkeit beim maßgeblichen Amtsantritt nutzt das Paket §§ 104 und 106.
+- Die Geschäftsfähigkeit und die Umstände des § 105 werden bei der Abgabe geprüft. Für die Amtseignung beim jeweiligen Amtsbeginn gilt § 2201. Eine Betreuung nach § 1814 wird mit ihrem rechtlich qualifizierten Aufgabenbereich belegt.
+- Gerichtlicher Zugang, wirksame Bekanntgabe und rechtlich berechnete erste ausgeschlossene Zeit sind Verfahrensbefunde. Die Folgen der wirksamen Wahl und der Fristablauf werden anhand der zugeordneten Erklärungsakte derselben Ernennung geprüft.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TV2201-geschaeftsunfaehigkeit-bei-amtsantritt` | Der ernannte Testamentsvollstrecker ist bei dem vorgesehenen Amtsantritt geschäftsunfähig. | Die Ernennung ist wegen Geschäftsunfähigkeit im maßgeblichen Zeitpunkt unwirksam. · Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. | 4 | 0 |
+| `TV2201-beschraenkte-geschaeftsfaehigkeit-bei-amtsantritt` | Der ernannte Testamentsvollstrecker ist bei dem vorgesehenen Amtsantritt sechzehn und beschränkt geschäftsfähig. | Die Ernennung ist wegen beschränkter Geschäftsfähigkeit im maßgeblichen Zeitpunkt unwirksam. · Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. | 4 | 0 |
+| `TV2201-betreuung-fuer-vermoegen-bei-amtsantritt` | Für die Vermögensangelegenheiten der Ernannten besteht zum maßgeblichen Zeitpunkt eine Betreuung nach § 1814. | Die Ernennung ist wegen der Betreuung für Vermögensangelegenheiten im maßgeblichen Zeitpunkt unwirksam. · Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. | 4 | 0 |
+| `TV2201-frueherer-eignungsbefund` | Eine Betreuung für Vermögensangelegenheiten ist allein für einen früheren Zeitpunkt belegt. | Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. | 1 | 4 |
+| `TV2202-wirksame-annahme-beim-nachlassgericht` | Nach dem Erbfall geht dem zuständigen Nachlassgericht die wirksame Annahme der Ernannten zu. | Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. · Mit dem Zugang der wirksamen Annahme beginnt das Amt. | 4 | 0 |
+| `TV2202-erklaerte-ablehnung-beim-nachlassgericht` | Die Ernannte erklärt beim zuständigen Nachlassgericht ausdrücklich die Ablehnung. | Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. · Die ernannte Person hat das Amt wirksam abgelehnt. | 4 | 0 |
+| `TV2202-abgabe-vor-erbfall` | Eine Annahme wird bereits vor dem Erbfall abgegeben. Der zugeordnete Gerichtseingang liegt nach dem Erbfall. | — | 6 | 0 |
+| `TV2202-annahme-mit-bedingung` | Die Ernannte erklärt die Annahme gegenüber dem Nachlassgericht unter einer Bedingung. | — | 6 | 0 |
+| `TV2202-ablehnung-mit-zeitbestimmung` | Die Ernannte erklärt die Ablehnung gegenüber dem Nachlassgericht unter einer Zeitbestimmung. | — | 6 | 0 |
+| `TV2202-voruebergehende-stoerung-bei-abgabe` | Bei Abgabe der Annahme ist eine vorübergehende Störung der Geistestätigkeit festgestellt. Die persönliche Eignung nach § 2201 wird gesondert geprüft. | — | 6 | 0 |
+| `TV2202-geschaeftsunfaehigkeit-zwischen-abgabe-und-zugang` | Bei Abgabe ist die Ernannte geschäftsfähig. Beim rechtlich maßgeblichen Gerichtszugang besteht inzwischen Geschäftsunfähigkeit. | Die Ernennung ist wegen Geschäftsunfähigkeit im maßgeblichen Zeitpunkt unwirksam. · Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. | 4 | 0 |
+| `TV2202-zwei-annahmen-mit-zeitlich-getrennter-eignung` | Zwei Annahmeerklärungen sind zu getrennten Zeitpunkten beim Nachlassgericht eingegangen. Die Eignung ist zu beiden Zeitpunkten festgestellt. | Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. · Mit dem Zugang der wirksamen Annahme beginnt das Amt. | 8 | 0 |
+| `TV2202-annahme-vor-ablauf-der-gerichtlichen-frist` | Bei der Prüfung ist die gerichtliche Frist abgelaufen. Die wirksame Annahme ging zuvor zu. | Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. · Mit dem Zugang der wirksamen Annahme beginnt das Amt. · Das Nachlassgericht hat auf Antrag eines Beteiligten eine wirksame Annahmefrist bestimmt. | 4 | 0 |
+| `TV2202-fristablauf-ohne-rechtzeitige-annahme` | Die Ernannte gibt die Annahme vor Fristablauf ab. Sie geht zu der ersten ausgeschlossenen Zeit zu. | Die konkrete Erklärung erfüllt die gesetzlichen Anforderungen an Abgabe, Zugang und Inhalt. · Das Nachlassgericht hat auf Antrag eines Beteiligten eine wirksame Annahmefrist bestimmt. · Das Amt gilt mit dem Ablauf der wirksamen Annahmefrist als abgelehnt. | 4 | 0 |
+| `TV2202-fristablauf-mit-vollstaendiger-leerer-akte` | Die vollständige Erklärungsakte enthält nach Ablauf der wirksamen Frist keine Annahmeerklärung. | Das Nachlassgericht hat auf Antrag eines Beteiligten eine wirksame Annahmefrist bestimmt. · Das Amt gilt mit dem Ablauf der wirksamen Annahmefrist als abgelehnt. | 0 | 0 |
+| `TV2202-fristablauf-bei-unvollstaendiger-akte` | Die gerichtliche Frist ist verstrichen. Im bisher geprüften Teil der Akte findet sich keine Annahme. | Das Nachlassgericht hat auf Antrag eines Beteiligten eine wirksame Annahmefrist bestimmt. | 3 | 1 |
+
+## Ausführung, Auseinandersetzung und Verwaltung durch den Testamentsvollstrecker (§§ 2203–2205 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorDuties.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2203 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2204 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2205 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Wirksame Amtsannahme, fortbestehender Amtsstand und Übertragung der konkreten Aufgabe sind zum betrachteten Zeitpunkt belegt. Testamentarische Einschränkungen nach § 2208 werden beim rechtlichen Amtsumfang erfasst.
+- Der geprüfte Teilungsplan ist einer bestehenden Erbengemeinschaft und dem konkreten vorgelagerten Vollzugszeitpunkt zugeordnet. Für die Teilungsreife werden die vorhandenen Regeln zu §§ 2043 bis 2045 verwendet. Dazu kommt die fachliche Prüfung des Plans anhand der einschlägigen Verteilungs-, Berichtigungs- und Ausgleichungsregeln bis § 2057a.
+- Besitz und Verfügung werden an einem konkret bezeichneten Nachlassgegenstand geprüft. Eine testamentarische Begrenzung gerade der Verfügung nach § 2208 Abs. 1 wird als eigener Befund ausgewertet. Weitere Wirksamkeitsvoraussetzungen für die konkrete Verfügung werden gesondert beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2202 (Amtsannahme als Bezugspunkt für die Ausübung der Rechte und die Durchführung der notwendigen Anhörungen.), § 2208 (Eigenständige Beschränkung der Verfügungsbefugnis nach dem Willen des Erblassers.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TV2203-vermaechtnis-im-testamentsvollstreckeramt` | Zum übernommenen Amt gehört die Ausführung des wirksamen Vermächtnisses des Familienarchivs. | Der Testamentsvollstrecker hat die zugeordnete letztwillige Verfügung auszuführen. | 0 | 0 |
+| `TV2203-verfuegung-ausserhalb-des-amts` | Das Testament weist die konkrete Verfügung nachweislich außerhalb dieses Testamentsvollstreckeramts zu. | — | 1 | 0 |
+| `TV2203-angebliche-amtsannahme-durch-den-erblasser` | Die nach dem Erbfall dokumentierte angebliche Amtsannahme nennt den bereits verstorbenen Erblasser selbst. | — | 1 | 0 |
+| `TV2204-auseinandersetzung-nach-anhoerung` | Für die Auseinandersetzung der Erbengemeinschaft sind alle Miterben zur vorgesehenen Planfassung gehört. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. · Für alle Erben ist die vorherige Anhörung zu der für die Ausführung vorgesehenen Planfassung belegt. · Für die vorgesehene Ausführung sind Anhörung, Teilungsreife und Übereinstimmung mit den gesetzlichen Teilungsregeln festgestellt. | 0 | 0 |
+| `TV2204-unbestimmte-erbteile-hindern-vollzug` | Vor der Ausführung des Plans sind Erbteile wegen der erwarteten Geburt eines möglichen Miterben unbestimmt. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. · Für alle Erben ist die vorherige Anhörung zu der für die Ausführung vorgesehenen Planfassung belegt. | 1 | 0 |
+| `TV2204-anhoerung-nur-zur-alten-planfassung` | Die geprüften Anhörungen betrafen eine frühere Fassung des nun vorgesehenen Plans. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. | 2 | 0 |
+| `TV2204-anhoerung-erst-nach-vorgesehenem-vollzug` | Die einzige erfasste Anhörung eines Miterben liegt nach dem für die Ausführung geprüften Zeitpunkt. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. | 2 | 0 |
+| `TV2204-anhoerung-vor-amtsannahme` | Die Anhörungen werden dem Testamentsvollstrecker zugeschrieben. Beide fanden vor seiner Amtsannahme statt. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. | 2 | 0 |
+| `TV2204-fruehere-anhoerung-rechtlich-zurechenbar` | Die Anhörungen durch eine andere Person sind bereits vor der Amtsannahme für genau diese Planfassung rechtlich zurechenbar. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. · Für alle Erben ist die vorherige Anhörung zu der für die Ausführung vorgesehenen Planfassung belegt. · Für die vorgesehene Ausführung sind Anhörung, Teilungsreife und Übereinstimmung mit den gesetzlichen Teilungsregeln festgestellt. | 0 | 0 |
+| `TV2204-weiterer-miterbe-noch-unbenannt` | Für einen weiteren festgestellten Miterben fehlt die persönliche Bezeichnung. Die zwei bereits identifizierten Miterben sind gehört. | Der Testamentsvollstrecker hat die zugeordnete Auseinandersetzung zwischen den Miterben nach den gesetzlichen Teilungsregeln zu bewirken. · Vor der Ausführung des konkret bezeichneten Auseinandersetzungsplans sind die Erben zu hören. | 0 | 2 |
+| `TV2205-verwaltung-besitz-und-entgeltliche-verfuegung` | Das Amt erfasst die Verwaltung des Nachlasses. Der Werkzeugschrank kann in Besitz genommen und entgeltlich übereignet werden. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. · Der Testamentsvollstrecker ist zur bezeichneten Verfügung über den Nachlassgegenstand befugt. | 0 | 0 |
+| `TV2205-gegenstand-ausserhalb-der-verwaltung` | Die Verwaltungsanordnung erfasst das benannte Bücherregal. Geprüft ist eine Handlung am Werkzeugschrank. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. | 2 | 0 |
+| `TV2205-verwaltung-bei-ausgeschlossener-verfuegungsbefugnis` | Verwaltung und Besitz des Werkzeugschranks sind übertragen. Die konkret geprüfte Übereignung ist nach dem Erblasserwillen ausgeschlossen. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. | 1 | 0 |
+| `TV2205-unentgeltlich-aus-sittlicher-pflicht` | Die unentgeltliche Übereignung entspricht im geprüften Umfang einer sittlichen Pflicht. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. · Der Testamentsvollstrecker ist zur bezeichneten Verfügung über den Nachlassgegenstand befugt. | 0 | 0 |
+| `TV2205-unentgeltlich-aus-anstand` | Die unentgeltliche Übereignung entspricht im geprüften Umfang einer auf den Anstand zu nehmenden Rücksicht. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. · Der Testamentsvollstrecker ist zur bezeichneten Verfügung über den Nachlassgegenstand befugt. | 0 | 0 |
+| `TV2205-unentgeltlich-ohne-ausnahmegrund` | Die unentgeltliche Übereignung erfüllt nach geprüfter Sachlage keinen der gesetzlichen Ausnahmegründe. | Der Testamentsvollstrecker hat den Nachlass im geprüften Umfang zu verwalten. · Der Testamentsvollstrecker darf den bezeichneten Nachlassgegenstand in Besitz nehmen. | 1 | 0 |
 
 ## BGB §§ 2087–2094 – Erbeinsetzung, Erbteile und Anwachsung
 
