@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "id": "foreign-acts",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.ForeignActs",
+  "limits": [
+    "Ob die Tat im Ausland begangen ist, richtet sich nach § 9 (Paket „Zeit und Ort der Tat“) und ist hier Eingabe.",
+    "Strafbarkeit am Tatort, fehlende Strafgewalt, Staatsangehörigkeit und Auslieferungslage sind Eingaben; das Auslieferungsrecht selbst ist nicht modelliert.",
+    "Die Kataloge der §§ 5 und 6 sowie Verfolgungsverzichte nach §§ 153c ff. StPO sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "7",
+      "xmlDocumentId": "BJNR001270871BJNE007403377",
+      "sha256": "53a1220c3a0156f53ab35cf87b4ef9e2cfdaa83e567be017d7fe467a29579529",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.7.1.acts-abroad-against-germans",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das deutsche Strafrecht gilt für Taten, die im Ausland gegen einen Deutschen begangen werden, wenn die Tat am Tatort mit Strafe bedroht ist oder der Tatort keiner Strafgewalt unterliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.againstGerman",
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.locusCondition",
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ForeignActs.Examples.act_against_a_german_abroad_needs_punishability_at_the_place",
+            "GermanLegalLean.StGB.ForeignActs.Examples.domestic_acts_are_not_governed_by_section_7"
+          ],
+          "caseIds": [
+            "stgb-7-1-tourist",
+            "stgb-7-1-not-punishable",
+            "stgb-7-1-high-seas"
+          ],
+          "premises": [
+            "Tatort und Staatsangehörigkeit des Opfers sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.7.2.1.other-acts-abroad",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für andere Taten, die im Ausland begangen werden, gilt das deutsche Strafrecht, wenn die Tat am Tatort mit Strafe bedroht ist oder der Tatort keiner Strafgewalt unterliegt und wenn der Täter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.otherActs",
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.locusCondition",
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ForeignActs.Examples.german_offender_or_later_naturalised",
+            "GermanLegalLean.StGB.ForeignActs.Examples.domestic_acts_are_not_governed_by_section_7"
+          ],
+          "caseIds": [
+            "stgb-7-2-1-german",
+            "stgb-7-domestic"
+          ],
+          "premises": [
+            "Der Tatort ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.7.2.1.1.offender-german-at-or-after-the-act",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "zur Zeit der Tat Deutscher war oder es nach der Tat geworden ist oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.germanOffender",
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.otherActs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ForeignActs.Examples.german_offender_or_later_naturalised"
+          ],
+          "caseIds": [
+            "stgb-7-2-1-german",
+            "stgb-7-2-1-naturalised"
+          ],
+          "premises": [
+            "Die Staatsangehörigkeit des Täters ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.7.2.1.2.foreigner-found-and-not-extradited",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "zur Zeit der Tat Ausländer war, im Inland betroffen und, obwohl das Auslieferungsgesetz seine Auslieferung nach der Art der Tat zuließe, nicht ausgeliefert wird,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.foreignOffender",
+            "GermanLegalLean.StGB.ForeignActs.ForeignAct.otherActs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.ForeignActs.Examples.foreigner_needs_presence_and_failed_extradition"
+          ],
+          "caseIds": [
+            "stgb-7-2-2-foreigner",
+            "stgb-7-2-2-extradited"
+          ],
+          "premises": [
+            "Die Auslieferungslage ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
