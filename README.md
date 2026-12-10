@@ -135,7 +135,9 @@ Der gemeinsame Prüfer bescheinigt Konfliktzeugen und begrenzte Konfliktfreiheit
 
 Neue Pakete verwenden die Fall- und Regeltypen in `Package.lean`, registrieren ihre Fälle in `Packages.lean` und ergänzen eine Quellenakte in `sources/packages/`. `bash scripts/verify.sh` führt Paketfälle, Quellenabgleich und Axiomprüfung zusammen mit den bisherigen Regressionen aus. [Pakettypen](GermanLegalLean/Statutes/BGB/Package.lean) · [Paketregister](GermanLegalLean/Statutes/BGB/Packages.lean)
 
-Der Paketaudit kompiliert standardmäßig zwei unabhängige Prüfdateien gleichzeitig. `GLL_AUDIT_JOBS=1 bash scripts/verify.sh` führt ihn seriell aus. Das Axiomprotokoll folgt der Reihenfolge der Prüfdateien.
+Der Paketaudit verteilt die Prüfdateien standardmäßig auf zwei gleichzeitige Lean-Prozesse. Ein Prozess belegt dabei bis zu etwa 0,7 GB Arbeitsspeicher. `GLL_AUDIT_JOBS=2 bash scripts/verify.sh` begrenzt die Parallelität, `GLL_AUDIT_JOBS=1` führt den Audit seriell aus. Das Axiomprotokoll folgt in jedem Fall der Reihenfolge der Prüfdateien.
+
+Für die Arbeit an einzelnen Paketen prüft `bash scripts/verify.sh --package PAKET-ID` (wiederholbar) nur die ausgewählten Pakete: ihre Quellenakten, den Lean-Audit ihrer Regeln, Nachweise und Axiome sowie ihre Fälle aus `lake exe legal-demo --packages --json`. Gebaut werden nur `legal-demo` und die in der Quellenakte genannten Lean-Module. Fallbezüge, doppelte Aussagekennungen und paketübergreifende Inventurbezüge werden gegen alle Quellenakten geprüft. Die Teilprüfung lässt `reports/` unverändert und ersetzt nicht den vollständigen Lauf von `bash scripts/verify.sh` vor dem Push. Einzelne Module baut `lake build GermanLegalLean.Statutes.BGB.MODUL`, die Demo allein `lake build legal-demo`. `lake build` ohne Ziel baut zusätzlich die übrigen Bibliotheksmodule.
 
 Das Paketaudit kompiliert mehrere begrenzte Lean-Prüfdateien. Der abschließende Abgleich verlangt sämtliche vorgesehenen Regelprüfungen, Prop-Nachweise und transitiven Axiomabfragen genau einmal in ihrer jeweiligen Prüfkategorie. [Paketprüfung](scripts/verify_packages.py) · [Paketaudit](reports/bgb-pakete-axiome.txt)
 

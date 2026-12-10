@@ -2,9 +2,11 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
+usage='Verwendung: bash scripts/verify.sh [--clean] [--check-reports] [--statute bgb|hgb] [--package PAKET-ID]...'
 clean=0
 check_reports=0
 statute=bgb
+selected=()
 while [[ "$#" -gt 0 ]]; do
   case "$1" in
     --clean) clean=1 ;;
@@ -17,13 +19,26 @@ while [[ "$#" -gt 0 ]]; do
         exit 2
       fi
       ;;
+    --package)
+      if (($# < 2)) || [[ ! "$2" =~ ^[a-z0-9][a-z0-9-]*$ ]]; then
+        printf '%s\n' "$usage" >&2
+        exit 2
+      fi
+      selected+=("$2")
+      shift
+      ;;
     *)
-      printf '%s\n' 'Verwendung: bash scripts/verify.sh [--clean] [--check-reports] [--statute bgb|hgb]' >&2
+      printf '%s\n' "$usage" >&2
       exit 2
       ;;
   esac
   shift
 done
+
+if ((${#selected[@]})) && { ((check_reports)) || [[ "$statute" != bgb ]]; }; then
+  printf '%s\n' '--package prüft BGB-Pakete ohne Abgleich der gespeicherten Berichte.' >&2
+  exit 2
+fi
 
 sync_visualizations() {
   if ((check_reports)); then
@@ -62,6 +77,12 @@ if [[ ! "$audit_jobs" =~ ^[1-9][0-9]?$ ]]; then
   exit 2
 fi
 
+report_audit_failure() {
+  printf 'Lean-Paketaudit fehlgeschlagen in %s\n' "${1##*/}" >&2
+  sed -n '/error:\|Stack overflow\|Aborted/p' "${1%.lean}.log" >&2
+  tail -30 "${1%.lean}.log" >&2
+}
+
 lean --version
 lake --version
 mkdir -p reports
@@ -69,6 +90,37 @@ scratch_dir="$(mktemp -d reports/.verify.XXXXXX)"
 trap 'rm -rf -- "$scratch_dir"' EXIT
 snapshot="$scratch_dir/input-sha256.json"
 python3 scripts/check_verify_inputs.py capture "$snapshot"
+
+if ((${#selected[@]})); then
+  # Partial check for package iterations: builds only the demo and the audited modules,
+  # audits and checks only the selected packages and leaves reports/ untouched.
+  package_args=()
+  for id in "${selected[@]}"; do
+    package_args+=(--package "$id")
+  done
+  audit="$scratch_dir/PackageAudit.lean"
+  python3 scripts/verify_packages.py prepare-audit "$audit" "${package_args[@]}"
+  audit_modules=()
+  while IFS= read -r module; do
+    audit_modules+=("$module")
+  done < <(sed -n 's/^import //p' "$audit")
+  lake build legal-demo "${audit_modules[@]}"
+  if ! lake env lean "$audit" > "${audit%.lean}.log" 2>&1; then
+    report_audit_failure "$audit"
+    exit 1
+  fi
+  lake exe legal-demo --packages --json > "$scratch_dir/packagerun.json"
+  python3 scripts/verify_packages.py verify-selected "${audit%.lean}.log" "$scratch_dir/packagerun.json" \
+    "${package_args[@]}"
+  python3 scripts/check_verify_inputs.py check "$snapshot"
+  printf '%s\n' "Teilprüfung bestanden für: ${selected[*]}" \
+    'Das ist keine vollständige Prüfung. Übersprungen wurden die Axiomprüfung von Trust und' \
+    'PackageCounterexamples, die Demo, Quellen- und Fassungsprüfung, Audit und Abgleich' \
+    'der übrigen Pakete und die BGB-Inventur.' \
+    'reports/ ist unverändert. Vor dem Push: bash scripts/verify.sh'
+  exit 0
+fi
+
 lake build
 python3 scripts/check_verify_inputs.py check "$snapshot"
 lake env lean GermanLegalLean/Verification/Trust.lean > "$scratch_dir/axioms.txt"
@@ -102,26 +154,28 @@ python3 scripts/verify_packages.py prepare-audit-shards "$scratch_dir/package-au
 shopt -s nullglob
 audit_parts=("$scratch_dir/package-audit"/Part*.lean)
 shopt -u nullglob
+# Work queue: a free slot takes the next audit file. After a failure no further file is started.
+audit_stop="$scratch_dir/package-audit/stop"
+audit_status=0
+printf '%s\0' "${audit_parts[@]}" | xargs -0 -n 1 -P "$audit_jobs" bash -c '
+  [[ -e "$1" ]] && exit 0
+  lake env lean "$2" > "${2%.lean}.log" 2>&1 && exit 0
+  : > "${2%.lean}.failed"
+  : > "$1"
+  exit 1' gll-audit "$audit_stop" || audit_status=$?
 audit_failed=0
-for ((start = 0; start < ${#audit_parts[@]}; start += audit_jobs)); do
-  batch_pids=()
-  for part in "${audit_parts[@]:start:audit_jobs}"; do
-    lake env lean "$part" > "${part%.lean}.log" 2>&1 &
-    batch_pids+=("$!")
-  done
-  for ((index = 0; index < ${#batch_pids[@]}; index++)); do
-    if ! wait "${batch_pids[index]}"; then
-      part="${audit_parts[start + index]}"
-      printf 'Lean-Paketaudit fehlgeschlagen in %s\n' "${part##*/}" >&2
-      sed -n '/error:\|Stack overflow\|Aborted/p' "${part%.lean}.log" >&2
-      tail -30 "${part%.lean}.log" >&2
-      audit_failed=1
-    fi
-  done
-  if ((audit_failed)); then
-    exit 1
+for part in "${audit_parts[@]}"; do
+  if [[ -e "${part%.lean}.failed" ]]; then
+    report_audit_failure "$part"
+    audit_failed=1
   fi
 done
+if ((audit_failed)); then
+  exit 1
+elif ((audit_status)); then
+  printf 'Lean-Paketaudit abgebrochen (xargs-Status %s).\n' "$audit_status" >&2
+  exit 1
+fi
 : > "$scratch_dir/bgb-pakete-axiome.txt"
 for part in "${audit_parts[@]}"; do
   cat "${part%.lean}.log" >> "$scratch_dir/bgb-pakete-axiome.txt"
