@@ -7,3 +7,4 @@ import GermanLegalLean.Verification.EngagementCases
 import GermanLegalLean.Verification.EmploymentTransferCases
 import GermanLegalLean.Verification.ServiceRemunerationCases
 import GermanLegalLean.Verification.ServiceProtectionCases
+import GermanLegalLean.Verification.TestamentaryExecutorCases

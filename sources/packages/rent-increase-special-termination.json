@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "id": "rent-increase-special-termination",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.RentIncreaseSpecialTermination",
+  "limits": [
+    "Das Sonderkündigungsrecht wird durch Geltendmachung und Zugang der konkret bezeichneten Erhöhung nach § 558 oder § 559 eröffnet. Die materielle Erhöhungsvoraussetzung wird eigenständig geprüft.",
+    "Abgabezeit und Zugang werden für beide zugeordneten Erklärungen separat bestätigt. Schriftform, Absendung durch den Mieter, Frist und Fortbestand bis zum Kündigungstermin werden eigenständig geprüft. Die Prüfung des § 193 und des gesetzlichen Endtags bei Sonderkonstellationen erfordert das zugeordnete Kalenderprofil.",
+    "Die unbeeinflusste Überlegungsfrist läuft bis zum Ende des zweiten Kalendermonats nach Zugang des Erhöhungsverlangens. Der gesetzliche Beendigungstermin liegt in diesem Kalenderprofil zwei Monate nach Ablauf der Überlegungsfrist. Derselbe rechtzeitige Kündigungszugang sperrt die konkret bezeichnete Erhöhung."
+  ],
+  "sections": [
+    {
+      "paragraph": "561",
+      "xmlDocumentId": "BJNR001950896BJNE056502377",
+      "sha256": "abc89b960095de91bc5185af0725bc5e0754df032af177cdd6937f3c08c49230",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Macht der Vermieter eine Mieterhöhung nach § 558 oder § 559 geltend,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.IncreaseNotice.rightOpened",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.IncreaseNotice.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.concrete_claim_opens_right_despite_material_defect_but_requires_access",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.both_access_files_bind_their_own_issue_times_before_date_calculation"
+          ],
+          "caseIds": [
+            "RSE-561-MATERIELL-FEHLERHAFTE-FORDERUNG",
+            "RSE-561-KEINE-BETRIEBSKOSTENKUENDIGUNG"
+          ],
+          "premises": [
+            "Konkret geltend gemachte Erhöhung des Vermieters nach § 558 oder § 559 und rechtlich bestätigter Zugang beim Mieter. Die Wirksamkeit der verlangten Erhöhung wird eigenständig beurteilt.",
+            "Abgabezeit und Zugang des zugeordneten Erhöhungsverlangens werden anhand desselben Zugangsbelegs getrennt abgeglichen."
+          ]
+        },
+        {
+          "id": "bgb.561.1.1.exercise-by-close-of-second-following-month",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so kann der Mieter bis zum Ablauf des zweiten Monats nach dem Zugang der Erklärung des Vermieters",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.exercisePeriod",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.ExerciseDates.bound",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.IncreaseNotice.windowStillOpen",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Exit.effective"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.time_to_exercise_and_termination_date_use_the_notice_at_every_boundary",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.both_access_files_bind_their_own_issue_times_before_date_calculation"
+          ],
+          "caseIds": [
+            "RSE-561-FRUEHE-KUENDIGUNG-FESTER-TERMIN",
+            "RSE-561-ZUGANG-ENDE-JANUAR",
+            "RSE-561-ZUGANG-ZU-SPAET",
+            "RSE-561-WIDERSPRUECHLICHE-ABGABE"
+          ],
+          "premises": [
+            "Zugang des konkreten Erhöhungsverlangens ist Fristbeginn für die Überlegungsfrist bis zum zweiten folgenden Monatsablauf. Zugang der fristgebundenen schriftlichen Kündigung wird für die identischen Parteien und diesen Erhöhungsweg geprüft.",
+            "Der Zugangsbeleg muss zur Abgabezeit derselben Kündigung passen. Erst anhand der geklärten Zeitfolge werden die gesetzlichen Grenzen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.561.1.1.extraordinary-termination-at-close-of-second-month-after-exercise-period",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das Mietverhältnis außerordentlich zum Ablauf des übernächsten Monats kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.nominalTerminationEnd",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.TerminationCalendar.legalEnd",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Exit.effective",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Exit.findings",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.leaseReachesEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.time_to_exercise_and_termination_date_use_the_notice_at_every_boundary",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.tenancy_must_reach_the_statutory_end_and_can_end_at_the_same_boundary"
+          ],
+          "caseIds": [
+            "RSE-561-FRUEHE-KUENDIGUNG-FESTER-TERMIN",
+            "RSE-561-ZUGANG-ENDE-JANUAR",
+            "RSE-561-ANDERWEITIG-FRUEHER-BEENDET",
+            "RSE-561-GLEICHZEITIGES-ENDE"
+          ],
+          "premises": [
+            "Die Kündigung wird zum gesetzlichen Ablauftermin erklärt. Der Ablauf des übernächsten Monats geht gemäß der dokumentierten Gesetzesbegründung vom Ende der Überlegungsfrist aus. Bei der gesetzlichen Fristverschiebung kann der abweichend rechtlich zugeordnete Monatstermin als Eingabe bestimmt werden.",
+            "Das Mietverhältnis besteht unmittelbar vor dem gesetzlichen Ablauf. Ein bewiesenes früheres Ende sperrt die Beendigung zu diesem Termin. Dieselbe exklusive Endzeitmarke erfüllt den zeitlichen Fortbestand."
+          ]
+        },
+        {
+          "id": "bgb.561.1.2.effective-termination-prevents-the-increase",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Kündigt der Mieter, so tritt die Mieterhöhung nicht ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Exit.effective",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Exit.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.terminating_the_lease_and_blocking_the_increase_require_the_written_exit",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.both_access_files_bind_their_own_issue_times_before_date_calculation",
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.tenancy_must_reach_the_statutory_end_and_can_end_at_the_same_boundary"
+          ],
+          "caseIds": [
+            "RSE-561-ZUGANG-ENDE-JANUAR",
+            "RSE-561-ZUGANG-ZU-SPAET",
+            "RSE-561-WIDERSPRUECHLICHE-ABGABE",
+            "RSE-561-ANDERWEITIG-FRUEHER-BEENDET",
+            "RSE-561-GLEICHZEITIGES-ENDE"
+          ],
+          "premises": [
+            "Die wirksame, fristgerecht zugegangene Sonderkündigung hindert gerade die bezeichnete Mieterhöhung. Der geprüfte Kündigungstermin und der für die Sperre maßgebliche Zugang haben getrennte Zeitpunkte."
+          ]
+        },
+        {
+          "id": "bgb.561.2.1.adverse-agreement-ineffective",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.protection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.RentIncreaseSpecialTermination.Examples.terminating_the_lease_and_blocking_the_increase_require_the_written_exit"
+          ],
+          "caseIds": [
+            "RSE-561-VERTRAGLICHER-VERZICHT"
+          ],
+          "premises": [
+            "Die Vereinbarung ist rechtlich für diese Mietparteien festgestellt. Die konkret abweichende Regelung wirkt sich zum Nachteil des Mieters aus."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Geprüfter GiI-Direktabruf. Das ZIP/XML stimmt bytegleich mit dem konsolidierten BGB-Pin überein.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Für die jeweiligen Vertrags- und Erklärungsdaten ist die einschlägige Rechtsfassung eigenständig geprüft.",
+      "promulgationEvidence": "Nichtamtliche konsolidierte Fassung. Die Daten der einzelnen Verkündungen werden im Quellenarchiv separat nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Schriftform und gesetzliche Ersatzwege der konkret erklärten Kündigung.",
+          "usedBy": [
+            "bgb.561.1.1.exercise-by-close-of-second-following-month",
+            "bgb.561.1.1.extraordinary-termination-at-close-of-second-month-after-exercise-period"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "Anforderungen der elektronischen Form, sofern als Schriftformersatz im Sachverhalt einschlägig.",
+          "usedBy": [
+            "bgb.561.1.1.exercise-by-close-of-second-following-month",
+            "bgb.561.1.1.extraordinary-termination-at-close-of-second-month-after-exercise-period"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Rechtlich bestätigter Zugang von Erhöhungsverlangen und Kündigung bei den jeweiligen Empfängern.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+            "bgb.561.1.1.exercise-by-close-of-second-following-month",
+            "bgb.561.1.2.effective-termination-prevents-the-increase"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Verschiebungsbeurteilung für die fristgebundene Kündigung.",
+          "usedBy": [
+            "bgb.561.1.1.exercise-by-close-of-second-following-month",
+            "bgb.561.1.1.extraordinary-termination-at-close-of-second-month-after-exercise-period"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Wohnraummietrechtlicher Anwendungsbereich und Ausschlüsse.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+            "bgb.561.2.1.adverse-agreement-ineffective"
+          ]
+        },
+        {
+          "paragraph": "558",
+          "xmlDocumentId": "BJNR001950896BJNE056206360",
+          "sha256": "83914f9abd1a6979ca28c6a7184b020ccd984689f37c61c11d379907b3f812f5",
+          "pinpoint": "Materieller Vergleichsmietenweg und Zustimmungsverlangen, das im bezeichneten Fall das Kündigungsrecht auslöst.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+            "bgb.561.1.2.effective-termination-prevents-the-increase"
+          ]
+        },
+        {
+          "paragraph": "559",
+          "xmlDocumentId": "BJNR001950896BJNE056306360",
+          "sha256": "1e04e297f54529b9d877f5867ec3ef6b1ca7f57c8c02fa6da8492c009383b47a",
+          "pinpoint": "Erhöhung nach Modernisierungsmaßnahmen als weiterer im Gesetz bezeichneter Weg.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+            "bgb.561.1.2.effective-termination-prevents-the-increase"
+          ]
+        },
+        {
+          "paragraph": "559c",
+          "xmlDocumentId": "BJNR001950896BJNE280301360",
+          "sha256": "196cb0e03011954277a23fc8df6b224a095b33d22cb8da0282f73da9a2c0ee23",
+          "pinpoint": "Vereinfachte Berechnung der Modernisierungserhöhung, deren Bezug zum im Einzelfall geltend gemachten § 559 gesondert belegt wird.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right"
+          ]
+        },
+        {
+          "paragraph": "568",
+          "xmlDocumentId": "BJNR001950896BJNE057902377",
+          "sha256": "4c6e76dbbbb5b39d826370cd2a8e1f3a1b1a701fafaee2a2cffeeedcc2aadffb",
+          "pinpoint": "Abs. 1 zur Schriftform der Kündigung.",
+          "usedBy": [
+            "bgb.561.1.1.exercise-by-close-of-second-following-month",
+            "bgb.561.1.1.extraordinary-termination-at-close-of-second-month-after-exercise-period"
+          ]
+        },
+        {
+          "paragraph": "578",
+          "xmlDocumentId": "BJNR001950896BJNE059206125",
+          "sha256": "5975ad23b8968cd82c07b152874730cc10752ea3df84c463b4cdfd57f44c9e93",
+          "pinpoint": "Abs. 3 erfasst § 561 und § 568 Abs. 1 bei der dort geregelten institutionellen Anmietung.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+            "bgb.561.1.1.exercise-by-close-of-second-following-month",
+            "bgb.561.2.1.adverse-agreement-ineffective"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-14-4553",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz)",
+      "issuedAt": "2000-11-09",
+      "normativeTemporalApplicability": null,
+      "url": "https://dserver.bundestag.de/btd/14/045/1404553.pdf",
+      "path": "sources/originals/bt-drs-14-4553/1404553.pdf",
+      "retrievedAt": "2026-12-10T00:00:06Z",
+      "sha256": "a8993ab5e86cf259242fea8dffe9d0228ec6e0a6c0d388a051f323e7b266ee5c",
+      "locations": [
+        {
+          "pages": "Gedruckte S. 59, PDF-S. 59",
+          "context": "Begründung zu § 561 Abs. 1 Entwurf Nr. 1. Geltendmachung löst das Kündigungsrecht unabhängig von der Wirksamkeit des Erhöhungsverlangens aus. Buchstabe a erläutert die Überlegungsfrist.",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right",
+            "bgb.561.1.1.exercise-by-close-of-second-following-month"
+          ]
+        },
+        {
+          "pages": "Gedruckte S. 59–60, PDF-S. 59–60",
+          "context": "Begründung zu § 561 Abs. 1 Entwurf Nr. 1 lit. b und c. Die Zweimonatsfrist für die Beendigung wird vom Ende der gesamten Überlegungsfrist berechnet. Darauf baut die im Modell berechnete Monatsgrenze auf.",
+          "usedBy": [
+            "bgb.561.1.1.extraordinary-termination-at-close-of-second-month-after-exercise-period",
+            "bgb.561.1.2.effective-termination-prevents-the-increase"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Die entsprechende Anwendung auf institutionelle Anmietungen ist nach Entstehungstag und gesetzlichen Verweisungsvoraussetzungen einzuordnen.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 49",
+          "citation": "Art. 229 § 49 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE245100360",
+          "sha256": "9ce787d0a2e7f3824f5d8ef96e9b70843c4706062315e1a43e3495068510df4b",
+          "excerpt": "Auf ein bis einschließlich 31. Dezember 2018 entstandenes Mietverhältnis ist § 578 Absatz 3 des Bürgerlichen Gesetzbuchs nicht anzuwenden.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.561.1.1.claim-under-558-or-559-opens-tenants-right"
+          ]
+        }
+      ]
+    }
+  ]
+}

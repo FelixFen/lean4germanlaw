@@ -1,0 +1,388 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-executor-appointment",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryExecutorAppointment",
+  "limits": [
+    "Die Regeln prüfen Ernennungen und Ernennungsbefugnisse für die konkret bezeichnete testamentarische Verfügung. Eignung, Annahme des Amts und sonstiger Amtsbeginn werden für diejenigen Anwendungen als rechtlich und zeitlich geprüfte Belege herangezogen, die eine tatsächliche Amtsstellung voraussetzen.",
+    "Zuständigkeit, rechtlich wirksame Bekanntgabe und Fristberechnung kommen als konkret zugeordnete Verfahrensbefunde in die Auswertung. Im Formweg wird die öffentliche Beglaubigung nach den geltenden Formregeln ausgewertet.",
+    "Bei einer gerichtlichen Ernennung sind Ersuchen, Ernennung und Anhörung eigenständige Befunde. Weitere prozessuale Wirkungen etwaiger Anhörungsmängel sind gesondert zu beurteilen."
+  ],
+  "sections": [
+    {
+      "paragraph": "2197",
+      "xmlDocumentId": "BJNR001950896BJNE215102377",
+      "sha256": "dc825c2f2979ff24527fc54fcdc9c178fc54b356ae77e6a303708e55afd9b497",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2197.1.1.testator-appoints-one-or-more-executors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann durch Testament einen oder mehrere Testamentsvollstrecker ernennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Context.bound",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.DirectAppointment.appoints",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.DirectAppointment.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.the_testator_can_appoint_several_executors_and_replace_before_or_after_acceptance",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.direct_joint_appointment_and_replacement_after_acceptance"
+          ],
+          "caseIds": [
+            "TV2197-mehrere-testamentsvollstrecker"
+          ],
+          "premises": [
+            "Die konkrete wirksame Testamentsanordnung und die eindeutig bezeichneten Ernannten sind demselben Erbfall zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.2197.2.1.testator-appoints-replacement-on-executors-vacancy",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann für den Fall, dass der ernannte Testamentsvollstrecker vor oder nach der Annahme des Amts wegfällt, einen anderen Testamentsvollstrecker ernennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorVacancy.qualifies",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Acceptance.established",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ReplacementAppointment.appoints",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ReplacementAppointment.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.the_testator_can_appoint_several_executors_and_replace_before_or_after_acceptance",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.direct_joint_appointment_and_replacement_after_acceptance"
+          ],
+          "caseIds": [
+            "TV2197-ausfall-vor-amtsannahme",
+            "TV2197-ausfall-nach-amtsannahme"
+          ],
+          "premises": [
+            "Der tatsächliche Wegfall vor oder nach Annahme betrifft die konkrete ursprüngliche Ernennung. Das Testament erfasst gerade diesen Wegfall mit der Ersatzernennung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2198",
+      "xmlDocumentId": "BJNR001950896BJNE215202377",
+      "sha256": "33bb3203080597d75b490163d1f78ff129f421cf370fada04f3459cc6590aa14",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2198.1.1.testator-delegates-appointment-to-third-party",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann die Bestimmung der Person des Testamentsvollstreckers einem Dritten überlassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Context.bound",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdAuthority.authorized",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.usableWhenAuthorityBegins",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.earliestEffect",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.a_thirds_declaration_requires_the_right_court_and_public_authentication",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.predeath_declaration_needs_a_legal_basis_to_take_effect_from_the_opening",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.valid_receipt_before_but_not_at_an_exclusive_deadline",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.predeath_actual_receipt_differs_from_an_operative_appointment",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.future_or_invalid_order_does_not_bar_valid_earlier_selection"
+          ],
+          "caseIds": [
+            "TV2198-bestimmung-des-dritten-beim-nachlassgericht",
+            "TV2198-zugang-vor-erbfall",
+            "TV2198-vorherige-erklaerung-rechtlich-verwendbar"
+          ],
+          "premises": [
+            "Die Bestimmung ist einer vom Erblasser verschiedenen bezeichneten Person überlassen. Die konkrete Auswahl ist der testamentarisch umrissenen Befugnis zugeordnet.",
+            "Die testamentarische Bestimmungsbefugnis kann mit dem Erbfall wirksam werden (§ 1922 Abs. 1). Bei früherer Abgabe bleibt die rechtliche Verwendbarkeit der konkreten Erklärung bis zu einem eigenen Befund offen."
+          ]
+        },
+        {
+          "id": "bgb.2198.1.2.declaration-to-probate-court",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Bestimmung erfolgt durch Erklärung gegenüber dem Nachlassgericht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Context.courtIdentified",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Declaration.addressedToCourt",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.earliestEffect",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.a_thirds_declaration_requires_the_right_court_and_public_authentication",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.predeath_declaration_needs_a_legal_basis_to_take_effect_from_the_opening",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.valid_receipt_before_but_not_at_an_exclusive_deadline",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.predeath_actual_receipt_differs_from_an_operative_appointment",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.future_or_invalid_order_does_not_bar_valid_earlier_selection"
+          ],
+          "caseIds": [
+            "TV2198-bestimmung-des-dritten-beim-nachlassgericht",
+            "TV2198-falsches-nachlassgericht",
+            "TV2198-zugang-vor-erbfall",
+            "TV2198-vorherige-erklaerung-rechtlich-verwendbar"
+          ],
+          "premises": [
+            "Erklärungsabgabe, rechtlicher Zugang und Zuständigkeit des bezeichneten Nachlassgerichts sind für genau diese Erklärung belegt.",
+            "Der Zeitpunkt des tatsächlichen Zugangs und der früheste mögliche Wirkungszeitpunkt ab dem Erbfall werden gesondert ausgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.2198.1.2.publicly-authenticated-declaration",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "die Erklärung ist in öffentlich beglaubigter Form abzugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Declaration.authenticated",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.a_thirds_declaration_requires_the_right_court_and_public_authentication",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.valid_receipt_before_but_not_at_an_exclusive_deadline",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.predeath_actual_receipt_differs_from_an_operative_appointment",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.future_or_invalid_order_does_not_bar_valid_earlier_selection"
+          ],
+          "caseIds": [
+            "TV2198-bestimmung-des-dritten-beim-nachlassgericht",
+            "TV2198-unbeglaubigte-unterschrift"
+          ],
+          "premises": [
+            "Die Beglaubigung oder gesetzlich gleichstehende Form nach § 129 gilt für dieselbe einseitige Erklärung und dasselbe Dokument."
+          ]
+        },
+        {
+          "id": "bgb.2198.2.1.third-partys-right-expires-on-probate-court-deadline",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Bestimmungsrecht des Dritten erlischt mit dem Ablauf einer ihm auf Antrag eines der Beteiligten von dem Nachlassgericht bestimmten Frist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ProbateDeadline.applies",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ProbateDeadline.barsAt",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.DeadlineReview.liveAt",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.DeadlineReview.expired",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ThirdDetermination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.probate_deadline_cuts_off_later_receipt_but_preserves_earlier_declaration",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.only_an_operative_deadline_can_bar_the_selection_when_it_takes_effect",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.valid_receipt_before_but_not_at_an_exclusive_deadline",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.predeath_actual_receipt_differs_from_an_operative_appointment",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.future_or_invalid_order_does_not_bar_valid_earlier_selection"
+          ],
+          "caseIds": [
+            "TV2198-fristgerechter-zugang",
+            "TV2198-zugang-erst-nach-fristablauf",
+            "TV2198-fristsetzung-auf-antrag-einer-unbeteiligten-person",
+            "TV2198-fristbeschluss-nach-bewertungsstichtag"
+          ],
+          "premises": [
+            "Antrag eines Beteiligten, wirksame Bekanntgabe und rechtlich bestimmte erste ausgeschlossene Zeit sind der konkreten Frist zugeordnet. Für die Erklärung wird der früheste mögliche Wirkungszeitpunkt aus Gerichtszugang und Erbfall mit dem Fristablauf verglichen.",
+            "Nur der Ablauf einer für dieses Bestimmungsrecht wirksamen Frist hindert die konkrete Auswahl. Bei unvollständiger Prüfung weiterer Fristbeschlüsse bleibt der Fortbestand der Befugnis diesbezüglich offen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2199",
+      "xmlDocumentId": "BJNR001950896BJNE215302377",
+      "sha256": "488c6ac9b75c8ecf821b9f3e4ecfea02e46faa7e8047a149b9ed23dbd1e36b17",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2199.1.1.authorize-executor-to-appoint-coexecutors",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann den Testamentsvollstrecker ermächtigen, einen oder mehrere Mitvollstrecker zu ernennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.authorized",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Acceptance.established",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.officeAtDeclaration",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.officeEndDoesNotBar",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.the_executor_can_appoint_multiple_coexecutors_or_one_successor_in_the_same_form",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.office_end_facts_are_relevant_only_to_authority_when_the_declaration_is_made",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.award_after_issue_and_posthumous_delivery_are_distinct",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.known_ineffective_or_future_end_leaves_past_authority_intact"
+          ],
+          "caseIds": [
+            "TV2199-zwei-mitvollstrecker"
+          ],
+          "premises": [
+            "Die Aufgabenzuweisung und die wirksame Amtsstellung des Ernennenden sind für die konkrete Ernennung eines oder mehrerer Mitvollstrecker belegt."
+          ]
+        },
+        {
+          "id": "bgb.2199.2.1.authorize-executor-to-appoint-successor",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Erblasser kann den Testamentsvollstrecker ermächtigen, einen Nachfolger zu ernennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.authorized",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Acceptance.established",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.officeAtDeclaration",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.officeEndDoesNotBar",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.the_executor_can_appoint_multiple_coexecutors_or_one_successor_in_the_same_form",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.office_end_facts_are_relevant_only_to_authority_when_the_declaration_is_made",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.award_after_issue_and_posthumous_delivery_are_distinct",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.known_ineffective_or_future_end_leaves_past_authority_intact"
+          ],
+          "caseIds": [
+            "TV2199-beglaubigte-nachfolgerernennung",
+            "TV2199-nachfolgerernennung-nach-amtsverlust",
+            "TV2199-zugang-nach-tod-der-vollstreckerin",
+            "TV2199-kein-amtsende-durch-vorgang",
+            "TV2199-amtsende-nach-bewertungsstichtag"
+          ],
+          "premises": [
+            "Die Ermächtigung gilt für die Ernennung eines einzelnen Nachfolgers. Amtsstellung und Umfang der Ermächtigung sind bei Abgabe der konkreten Erklärung geprüft.",
+            "Ein belegtes Amtsende hindert die Befugnis zur Erklärung bei einem vor der Abgabe eingetretenen Ende. Vorgänge ohne amtsbeendende Wirkung und Ereignisse nach Abgabe lassen die damals bestehende Befugnis bestehen. Bei einem Tod nach Abgabe kann die Erklärung nach § 130 Abs. 3 und 4 noch dem Nachlassgericht zugehen."
+          ]
+        },
+        {
+          "id": "bgb.2199.3.1.appointment-in-the-form-of-section-2198",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ernennung erfolgt nach § 2198 Abs. 1 Satz 2.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Declaration.addressedToCourt",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Declaration.authenticated",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.effective",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.ExecutorNomination.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.the_executor_can_appoint_multiple_coexecutors_or_one_successor_in_the_same_form",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.award_after_issue_and_posthumous_delivery_are_distinct",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.known_ineffective_or_future_end_leaves_past_authority_intact"
+          ],
+          "caseIds": [
+            "TV2199-zwei-mitvollstrecker",
+            "TV2199-beglaubigte-nachfolgerernennung"
+          ],
+          "premises": [
+            "Die Ernennungserklärung des Vollstreckers erfolgt in öffentlich beglaubigter oder gleichstehender Form gegenüber dem zuständigen Nachlassgericht. Abgabe als Ermächtigter und wirksamer Zugang werden für dieselbe Erklärung gesondert belegt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2200",
+      "xmlDocumentId": "BJNR001950896BJNE215402377",
+      "sha256": "cd34314c587e779a26457f4d85eb28feb62f02d3072016f6793d6bf5a9cd2c3c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.2200.1.1.probate-court-may-appoint-on-testamentary-request",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Erblasser in dem Testament das Nachlassgericht ersucht, einen Testamentsvollstrecker zu ernennen, so kann das Nachlassgericht die Ernennung vornehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.CourtAppointment.mayAppoint",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.CourtAppointment.appointed",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.CourtAppointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.probate_court_discretion_and_hearing_duties_are_separate",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.actual_predecision_hearing_is_distinct_from_the_rule_to_hear",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.separate_timely_hearings_support_the_branch_and_conflicting_files_remain_open"
+          ],
+          "caseIds": [
+            "TV2200-gericht-ernennt-nach-anhoerung",
+            "TV2200-gericht-noch-ohne-ernennung"
+          ],
+          "premises": [
+            "Ein dem konkreten Nachlass zugeordnetes testamentarisches Ersuchen eröffnet die gerichtliche Ernennung. Ob das Gericht tatsächlich ernannt hat, wird gesondert anhand des Beschlusses beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.2200.2.1.hear-interested-persons-before-court-appointment",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Nachlassgericht soll vor der Ernennung die Beteiligten hören",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.HearingReview.bound",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.HearingReview.shouldHear",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Hearing.conflictsWith",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Hearing.qualifiesBefore",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.HearingReview.heardAllBefore",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.CourtAppointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.probate_court_discretion_and_hearing_duties_are_separate",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.a_person_can_be_heard_more_than_once_before_the_same_court_decision",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.actual_predecision_hearing_is_distinct_from_the_rule_to_hear",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.separate_timely_hearings_support_the_branch_and_conflicting_files_remain_open"
+          ],
+          "caseIds": [
+            "TV2200-gericht-ernennt-nach-anhoerung",
+            "TV2200-anhoerung-erst-nach-ernennung",
+            "TV2200-zwei-eindeutige-anhoerungen-einer-beteiligten-person",
+            "TV2200-widerspruch-in-derselben-anhoerungsakte"
+          ],
+          "premises": [
+            "Die Beteiligten am konkreten Ernennungsverfahren und deren vor dem Beschluss dokumentierte Anhörung sind vollständig auf die Ernennung bezogen.",
+            "Für jede berücksichtigte Person kann mindestens eine passende Anhörung vor Erlass belegt sein. Widersprüchliche Einträge zur selben möglichen Anhörung werden als streitig behandelt."
+          ]
+        },
+        {
+          "id": "bgb.2200.2.1.delay-or-disproportionate-cost-affects-hearing",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn es ohne erhebliche Verzögerung und ohne unverhältnismäßige Kosten geschehen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.HearingReview.excused",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.HearingReview.shouldHear",
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.CourtAppointment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryExecutorAppointment.Examples.probate_court_discretion_and_hearing_duties_are_separate",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.actual_predecision_hearing_is_distinct_from_the_rule_to_hear",
+            "GermanLegalLean.Verification.TestamentaryExecutorCases.separate_timely_hearings_support_the_branch_and_conflicting_files_remain_open"
+          ],
+          "caseIds": [
+            "TV2200-gericht-ernennt-nach-anhoerung",
+            "TV2200-unverhaeltnismaessige-anhoerungskosten"
+          ],
+          "premises": [
+            "Erhebliche Verzögerung und unverhältnismäßige Kosten sind als Auswirkungen der Anhörung gesondert geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.TestamentaryExecutorCases"
+  ]
+}
