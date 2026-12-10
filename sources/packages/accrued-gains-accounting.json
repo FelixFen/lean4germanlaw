@@ -1,0 +1,708 @@
+{
+  "schemaVersion": 1,
+  "id": "accrued-gains-accounting",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.AccruedGainsAccountingCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.AccruedGainsValuation",
+    "GermanLegalLean.Statutes.BGB.AccruedGainsAccounting",
+    "GermanLegalLean.Verification.IndependentAccruedGainsAccounting"
+  ],
+  "sections": [
+    {
+      "paragraph": "1373",
+      "xmlDocumentId": "BJNR001950896BJNE135502377",
+      "sha256": "2db3164575a68d45729949b605e8f82f486e8b40d47a484ad14657f1048cb194",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1373.1.gain-is-positive-excess-of-ending-over-opening-assets",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zugewinn ist der Betrag, um den das Endvermögen eines Ehegatten das Anfangsvermögen übersteigt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.gainFrom",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.gain",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.losses_are_added_once_by_cause_and_use_the_amount_at_the_moment_of_the_loss",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.gain_zero_iff_closing_does_not_exceed_opening",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.independently_computed_negative_balances_add_net_acquisition_and_single_loss",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.closing_empty_with_explicit_completeness_differs_from_missing_file"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-KEIN-ZUGEWINN-BEI-VERSCHLECHTERUNG",
+            "ZG-NETTOERBSCHAFT-UND-EINKUENFTE"
+          ],
+          "premises": [
+            "Beide Stichtagsrechnungen über denselben Ehegatten sind vollständig. Der positive Überschuss wird aus den signierten Beträgen gerechnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1374",
+      "xmlDocumentId": "BJNR001950896BJNE135603160",
+      "sha256": "43773225ee8c84e141267f1c32f88e90e0c3e3a0911c6281f76317011acca8c8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1374.1.1.net-assets-at-entry",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anfangsvermögen ist das Vermögen, das einem Ehegatten nach Abzug der Verbindlichkeiten beim Eintritt des Güterstands gehört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Ledger.total",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.signedValue",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.openingBalance",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.independently_computed_negative_balances_add_net_acquisition_and_single_loss",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.ordinary_opening_inventory_remains_available_independently_of_unknown_end"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-NETTOERBSCHAFT-UND-EINKUENFTE"
+          ],
+          "premises": [
+            "Bestand, Zuordnung und Werte liegen für die gleiche Person am rechtlichen Beginn des Güterstands vor."
+          ]
+        },
+        {
+          "id": "bgb.1374.2.1.privileged-net-acquisitions-added",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vermögen, das ein Ehegatte nach Eintritt des Güterstands von Todes wegen oder mit Rücksicht auf ein künftiges Erbrecht, durch Schenkung oder als Ausstattung erwirbt, wird nach Abzug der Verbindlichkeiten dem Anfangsvermögen hinzugerechnet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.AcquisitionGround.established",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.withinAccountingPeriod",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.qualifies",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.review",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.contribution",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.rules",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.openingContributions"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.an_unresolved_income_part_wrong_valuation_date_or_duplicate_is_distinguished",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.a_later_acquisition_is_bounded_by_actual_termination_and_a_proven_calculation_cutoff",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.each_privilege_is_net_and_only_in_scope",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.proven_actual_end_bounds_later_acquisition_even_without_an_indicated_legal_cutoff",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.earlier_alleged_cutoff_needs_statutory_applicability",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.acquisition_before_a_specific_earlier_candidate_does_not_depend_on_its_applicability",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.acquisition_between_an_unidentified_cutoff_candidate_and_actual_end_remains_open"
+          ],
+          "caseIds": [
+            "ZG-NETTOERBSCHAFT-UND-EINKUENFTE",
+            "ZG-AUSSTATTUNG-ZUR-SELBSTAENDIGEN-LEBENSSTELLUNG",
+            "ZG-ZUORDNUNG-ZU-EINKUENFTEN-OFFEN",
+            "ZG-ZUERWERB-NACH-FESTSTEHENDEM-ENDE",
+            "ZG-ZUERWERB-NACH-VORGETRAGENEM-FRUEHSTICHTAG",
+            "ZG-ZUERWERB-BEI-UNBEKANNTEM-BERECHNUNGSSTICHTAG"
+          ],
+          "premises": [
+            "Erwerbsgrund und Erwerb während dieses Güterstands sind zugeordnet. Aktivposten und zugehörige Verbindlichkeiten werden zusammen berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.1374.2.1.portions-regarded-as-income-are-excluded",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "soweit es nicht den Umständen nach zu den Einkünften zu rechnen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.AcquisitionPosition.outsideIncome",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.AcquisitionPosition.value",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.an_unresolved_income_part_wrong_valuation_date_or_duplicate_is_distinguished",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.each_privilege_is_net_and_only_in_scope",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.proven_actual_end_bounds_later_acquisition_even_without_an_indicated_legal_cutoff",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.earlier_alleged_cutoff_needs_statutory_applicability",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.acquisition_before_a_specific_earlier_candidate_does_not_depend_on_its_applicability",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.acquisition_between_an_unidentified_cutoff_candidate_and_actual_end_remains_open"
+          ],
+          "caseIds": [
+            "ZG-NETTOERBSCHAFT-UND-EINKUENFTE",
+            "ZG-ZUORDNUNG-ZU-EINKUENFTEN-OFFEN"
+          ],
+          "premises": [
+            "Soweit ein Erwerb rechtlich den Einkünften zuzuordnen oder aufzuteilen ist, sind die betroffenen Teilpositionen einzeln bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.1374.3.1.opening-debts-deducted-beyond-assets",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verbindlichkeiten sind über die Höhe des Vermögens hinaus abzuziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.signedValue",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Ledger.total",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.openingBalance",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.independently_computed_negative_balances_add_net_acquisition_and_single_loss"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN"
+          ],
+          "premises": [
+            "Die am Stichtag zugeordneten Werte der Verbindlichkeiten werden in voller Höhe abgezogen. Das Anfangsvermögen kann negativ sein."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1375",
+      "xmlDocumentId": "BJNR001950896BJNE135703160",
+      "sha256": "620e793a83959f381813a782042ba834ed1f1b3a1e750aed5c8afb3e17c998cb",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1375.1.1.net-assets-at-closing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Endvermögen ist das Vermögen, das einem Ehegatten nach Abzug der Verbindlichkeiten bei der Beendigung des Güterstands gehört.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Ledger.total",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.closingBalance",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.rules",
+            "GermanLegalLean.BGB.AccruedGainsValuation.Schedule.finish"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.divorce_valuation_cutoff_requires_the_distinct_and_proven_litigation_date",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.losses_are_added_once_by_cause_and_use_the_amount_at_the_moment_of_the_loss",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.independently_computed_negative_balances_add_net_acquisition_and_single_loss",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.closing_empty_with_explicit_completeness_differs_from_missing_file",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.possession_at_earlier_legal_cutoff_and_actual_regime_end_are_separate"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-BEWERTUNGSSTICHTAG-RECHTSHAENGIGKEIT"
+          ],
+          "premises": [
+            "Das tatsächliche Nettovermögen wird auf der Grundlage des rechtlich zugeordneten Endstichtags bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.1375.1.2.closing-debts-deducted-beyond-assets",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Verbindlichkeiten sind über die Höhe des Vermögens hinaus abzuziehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.signedValue",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Ledger.total",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.closingBalance",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.independently_computed_negative_balances_add_net_acquisition_and_single_loss",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.closing_empty_with_explicit_completeness_differs_from_missing_file",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.possession_at_earlier_legal_cutoff_and_actual_regime_end_are_separate"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-KEIN-ZUGEWINN-BEI-VERSCHLECHTERUNG"
+          ],
+          "premises": [
+            "Das tatsächliche Netto-Endvermögen kann negativ sein."
+          ]
+        },
+        {
+          "id": "bgb.1375.2.1.1.add-nonobligatory-gratuitous-transfer-loss",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "unentgeltliche Zuwendungen gemacht hat, durch die er nicht einer sittlichen Pflicht oder einer auf den Anstand zu nehmenden Rücksicht entsprochen hat,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossConduct.gift",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.added",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.contribution",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.losses_are_added_once_by_cause_and_use_the_amount_at_the_moment_of_the_loss",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.ten_year_boundary_moral_or_social_obligation_and_consent_have_distinct_effects",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.loss_date_controls_valuation_and_the_cutoff_but_the_action_must_follow_regime_entry",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.consent_and_decency_remove_specific_gift_ground_not_independent_intent"
+          ],
+          "caseIds": [
+            "ZG-VERMOEGENSMINDERUNGEN-AUS-DREI-URSACHEN",
+            "ZG-SITTLICHE-PFLICHT",
+            "ZG-ZUWENDUNG-MIT-EINVERSTAENDNIS",
+            "ZG-HANDLUNG-UND-SPAETERE-MINDERUNG"
+          ],
+          "premises": [
+            "Der Ehegatte hat die unentgeltliche Zuwendung nach Eintritt in den Güterstand vorgenommen. Ausmaß und kausale Zuordnung der Minderung sowie die sittliche oder soziale Einordnung sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.1375.2.1.2.add-wasted-assets",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Vermögen verschwendet hat oder",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossConduct.waste",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.added",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.contribution",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.losses_are_added_once_by_cause_and_use_the_amount_at_the_moment_of_the_loss",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.ten_year_boundary_moral_or_social_obligation_and_consent_have_distinct_effects",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.consent_and_decency_remove_specific_gift_ground_not_independent_intent"
+          ],
+          "caseIds": [
+            "ZG-VERMOEGENSMINDERUNGEN-AUS-DREI-URSACHEN"
+          ],
+          "premises": [
+            "Verschwendung ist anhand der konkreten Handlung gesondert rechtlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1375.2.1.3.add-loss-intended-to-disadvantage-other-spouse",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Handlungen in der Absicht vorgenommen hat, den anderen Ehegatten zu benachteiligen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossConduct.intent",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.added",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.contribution",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.losses_are_added_once_by_cause_and_use_the_amount_at_the_moment_of_the_loss",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.consent_and_decency_remove_specific_gift_ground_not_independent_intent"
+          ],
+          "caseIds": [
+            "ZG-VERMOEGENSMINDERUNGEN-AUS-DREI-URSACHEN"
+          ],
+          "premises": [
+            "Absicht und kausal verbundene Vermögensminderung sind eigenständige Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.1375.2.2.spouse-explains-and-proves-basis-for-fall-from-separation-disclosure",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist das Endvermögen eines Ehegatten geringer als das Vermögen, das er in der Auskunft zum Trennungszeitpunkt angegeben hat, so hat dieser Ehegatte darzulegen und zu beweisen, dass die Vermögensminderung nicht auf Handlungen im Sinne des Satzes 1 Nummer 1 bis 3 zurückzuführen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.SeparationDisclosure.burden",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.SeparationDisclosure.rule",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.separation_comparison_causes_a_burden_independently_of_unclear_additions",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.separation_disclosure_changes_burden_without_creating_a_specific_loss"
+          ],
+          "caseIds": [
+            "ZG-AUSKUNFT-ZUR-TRENNUNG-UND-BEWEISLAST",
+            "ZG-AUSKUNFT-ZUR-TRENNUNG-GLEICHER-BETRAG"
+          ],
+          "premises": [
+            "Der tatsächlich zum Endstichtag ermittelte Bestand ist mit der zugeordneten, auf den Trennungsstichtag bezogenen Auskunft vergleichbar. Die Rechtsfolge ist die Darlegungs- und Beweislast für die Ursache der Minderung."
+          ]
+        },
+        {
+          "id": "bgb.1375.3.1.loss-at-least-ten-years-old-is-not-added",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Betrag der Vermögensminderung wird dem Endvermögen nicht hinzugerechnet, wenn sie mindestens zehn Jahre vor Beendigung des Güterstands eingetreten ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.TenYearsReview.excludes",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.excludedByAge",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.added",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.ten_year_boundary_moral_or_social_obligation_and_consent_have_distinct_effects",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.loss_date_controls_valuation_and_the_cutoff_but_the_action_must_follow_regime_entry",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.consent_and_decency_remove_specific_gift_ground_not_independent_intent"
+          ],
+          "caseIds": [
+            "ZG-ZEHN-JAHRE-GRENZE",
+            "ZG-ZEHN-JAHRE-GRENZE-OFFEN",
+            "ZG-HANDLUNG-UND-SPAETERE-MINDERUNG"
+          ],
+          "premises": [
+            "Die kalendarische Zehnjahresgrenze ist für den bezeichneten Stichtag einschließlich der Grenze selbst rechtlich ermittelt."
+          ]
+        },
+        {
+          "id": "bgb.1375.3.1.consented-gift-or-waste-is-not-added",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder wenn der andere Ehegatte mit der unentgeltlichen Zuwendung oder der Verschwendung einverstanden gewesen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossConduct.giftConsent",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossConduct.wasteConsent",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.added",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.ten_year_boundary_moral_or_social_obligation_and_consent_have_distinct_effects",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.consent_and_decency_remove_specific_gift_ground_not_independent_intent"
+          ],
+          "caseIds": [
+            "ZG-ZUWENDUNG-MIT-EINVERSTAENDNIS",
+            "ZG-VERMOEGENSMINDERUNGEN-AUS-DREI-URSACHEN"
+          ],
+          "premises": [
+            "Ein etwaiges Einverständnis betrifft gerade die bezeichnete Zuwendung oder Verschwendung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "1376",
+      "xmlDocumentId": "BJNR001950896BJNE135803377",
+      "sha256": "a8c5e4203b1cfd70c4836db96aa8daa83be5175b305d0abbba00e85c78a9b39b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.1376.1.1.value-at-entry-into-regime",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Berechnung des Anfangsvermögens wird der Wert zugrunde gelegt, den das beim Eintritt des Güterstands vorhandene Vermögen in diesem Zeitpunkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.mark",
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.guard",
+            "GermanLegalLean.BGB.AccruedGainsValuation.Amount.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.an_unresolved_income_part_wrong_valuation_date_or_duplicate_is_distinguished",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.each_privilege_is_net_and_only_in_scope",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.possession_at_earlier_legal_cutoff_and_actual_regime_end_are_separate"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-BEWERTUNGSSTICHTAG-RECHTSHAENGIGKEIT"
+          ],
+          "premises": [
+            "Wert und Einheit der bestehenden Position sind dem Eintritt in den Güterstand zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1376.1.1.value-at-privileged-acquisition",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das dem Anfangsvermögen hinzuzurechnende Vermögen im Zeitpunkt des Erwerbs hatte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.mark",
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.guard",
+            "GermanLegalLean.BGB.AccruedGainsValuation.Amount.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.PrivilegedAcquisition.review"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.an_unresolved_income_part_wrong_valuation_date_or_duplicate_is_distinguished",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.each_privilege_is_net_and_only_in_scope",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.possession_at_earlier_legal_cutoff_and_actual_regime_end_are_separate"
+          ],
+          "caseIds": [
+            "ZG-NETTOERBSCHAFT-UND-EINKUENFTE",
+            "ZG-AUSSTATTUNG-ZUR-SELBSTAENDIGEN-LEBENSSTELLUNG"
+          ],
+          "premises": [
+            "Der als zugehörig und außerhalb der Einkünfte festgestellte Erwerb wird zum entsprechenden Erwerbszeitpunkt bewertet."
+          ]
+        },
+        {
+          "id": "bgb.1376.2.1.value-at-ending-cutoff",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Berechnung des Endvermögens wird der Wert zugrunde gelegt, den das bei Beendigung des Güterstands vorhandene Vermögen in diesem Zeitpunkt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.Schedule.finish",
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.mark",
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.guard",
+            "GermanLegalLean.BGB.AccruedGainsValuation.Amount.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.divorce_valuation_cutoff_requires_the_distinct_and_proven_litigation_date",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.possession_at_earlier_legal_cutoff_and_actual_regime_end_are_separate"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-BEWERTUNGSSTICHTAG-RECHTSHAENGIGKEIT",
+            "ZG-BEWERTUNGSSTICHTAG-FALSCHES-DATUM"
+          ],
+          "premises": [
+            "Der rechtlich maßgebliche Endstichtag einschließlich einer gegebenenfalls einschlägigen Rechtshängigkeit ist konkret belegt."
+          ]
+        },
+        {
+          "id": "bgb.1376.2.1.value-at-moment-of-loss",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "eine dem Endvermögen hinzuzurechnende Vermögensminderung in dem Zeitpunkt hatte, in dem sie eingetreten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.mark",
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.guard",
+            "GermanLegalLean.BGB.AccruedGainsValuation.Amount.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.measured",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.LossReview.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.losses_are_added_once_by_cause_and_use_the_amount_at_the_moment_of_the_loss",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.loss_date_controls_valuation_and_the_cutoff_but_the_action_must_follow_regime_entry",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.actual_loss_timestamp_controls_ten_year_mark_and_value",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.possession_at_earlier_legal_cutoff_and_actual_regime_end_are_separate"
+          ],
+          "caseIds": [
+            "ZG-VERMOEGENSMINDERUNGEN-AUS-DREI-URSACHEN",
+            "ZG-HANDLUNG-UND-SPAETERE-MINDERUNG"
+          ],
+          "premises": [
+            "Die Bemessung einer Vermögensminderung ist dem Zeitpunkt ihres tatsächlichen Eintritts zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.1376.3.1.corresponding-valuation-of-debts",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die vorstehenden Vorschriften gelten entsprechend für die Bewertung von Verbindlichkeiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.ReferencePoint.guard",
+            "GermanLegalLean.BGB.AccruedGainsValuation.Amount.bound",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.signedValue",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.Position.rules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.initial_and_final_debts_can_exceed_assets_without_clipping_either_balance",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.privileged_acquisition_types_use_net_non_income_components",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.divorce_valuation_cutoff_requires_the_distinct_and_proven_litigation_date",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.independently_computed_negative_balances_add_net_acquisition_and_single_loss"
+          ],
+          "caseIds": [
+            "ZG-SCHULDEN-UEBERSTEIGEN-VERMOEGEN",
+            "ZG-NETTOERBSCHAFT-UND-EINKUENFTE"
+          ],
+          "premises": [
+            "Verbindlichkeiten müssen dem maßgeblichen Stichtag der Gruppe zugeordnet sein, in der sie abgezogen werden."
+          ]
+        },
+        {
+          "id": "bgb.1376.4.1.farm-valued-on-sustainable-yield-when-conditions-met",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein land- oder forstwirtschaftlicher Betrieb, der bei der Berechnung des Anfangsvermögens und des Endvermögens zu berücksichtigen ist, ist mit dem Ertragswert anzusetzen, wenn der Eigentümer nach § 1378 Abs. 1 in Anspruch genommen wird und eine Weiterführung oder Wiederaufnahme des Betriebs durch den Eigentümer oder einen Abkömmling erwartet werden kann",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.ExpectedOperation.supports",
+            "GermanLegalLean.BGB.AccruedGainsValuation.FarmReview.qualifies",
+            "GermanLegalLean.BGB.AccruedGainsValuation.AssetValue.guard",
+            "GermanLegalLean.BGB.AccruedGainsValuation.AssetValue.value",
+            "GermanLegalLean.BGB.AccruedGainsValuation.AssetValue.farmRules",
+            "GermanLegalLean.BGB.AccruedGainsAccounting.GainFile.checkedPosition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.a_farm_is_valued_on_yield_only_under_the_applicable_qualified_method",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.complete_accounts_can_dispute_a_reported_farm_attribution",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.the_same_enterprise_in_both_accounts_requires_yield_for_both_cutoffs",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.a_liability_is_not_a_farm_asset_and_contradictory_qualification_remains_disputed",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.qualifying_held_farm_uses_yield_at_each_date",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.no_farm_ordinary_when_yield_evidence_missing_after_qualification",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.absent_closing_farm_allows_market_for_opening_asset",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.same_asset_requires_yield_even_if_only_the_market_value_is_entered_at_one_checkpoint",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.an_ending_debt_is_not_ending_possession_of_that_farm",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.contradictory_debtor_status_for_the_same_claim_holds_both_balances_open",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.one_missing_yield_leaves_the_other_yield_intact_in_the_reverse_case",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.a_value_document_for_another_farm_does_not_fill_the_missing_yield",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.two_unreconciled_claim_identifiers_are_not_interchangeable"
+          ],
+          "caseIds": [
+            "ZG-HOF-ERTRAGSWERT",
+            "ZG-HOF-ORDENTLICHER-WERT",
+            "ZG-HOF-UNEINHEITLICHE-ZUORDNUNG",
+            "ZG-HOF-OHNE-ERTRAGSWERT-AM-ENDSTICHTAG",
+            "ZG-HOF-ID-IN-SCHULDENPOSITION",
+            "ZG-HOF-INANSPRUCHNAHME-WIDERSPRUECHLICH"
+          ],
+          "premises": [
+            "Genau derselbe Betrieb ist beiden Vermögensrechnungen zugeordnet, der Eigentümer wird konkret nach § 1378 Absatz 1 in Anspruch genommen und die Fortführung oder Wiederaufnahme ist gesetzlich hinreichend festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.1376.4.1.apply-2049-2-to-farm-yield",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorschrift des § 2049 Abs. 2 ist anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.AccruedGainsValuation.YieldReview.established",
+            "GermanLegalLean.BGB.AccruedGainsValuation.AssetValue.value",
+            "GermanLegalLean.BGB.AccruedGainsValuation.AssetValue.farmRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.a_farm_is_valued_on_yield_only_under_the_applicable_qualified_method",
+            "GermanLegalLean.BGB.AccruedGainsAccountingCases.the_same_enterprise_in_both_accounts_requires_yield_for_both_cutoffs",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.qualifying_held_farm_uses_yield_at_each_date",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.no_farm_ordinary_when_yield_evidence_missing_after_qualification",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.absent_closing_farm_allows_market_for_opening_asset",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.same_asset_requires_yield_even_if_only_the_market_value_is_entered_at_one_checkpoint",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.an_ending_debt_is_not_ending_possession_of_that_farm",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.contradictory_debtor_status_for_the_same_claim_holds_both_balances_open",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.one_missing_yield_leaves_the_other_yield_intact_in_the_reverse_case",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.a_value_document_for_another_farm_does_not_fill_the_missing_yield",
+            "GermanLegalLean.Independent.AccruedGainsAccounting.two_unreconciled_claim_identifiers_are_not_interchangeable"
+          ],
+          "caseIds": [
+            "ZG-HOF-ERTRAGSWERT",
+            "ZG-HOF-ORDENTLICHER-WERT",
+            "ZG-HOF-OHNE-ERTRAGSWERT-AM-ENDSTICHTAG"
+          ],
+          "premises": [
+            "Der Ertragswert wird auf Grundlage des nachhaltig bei ordnungsmäßiger Bewirtschaftung erzielbaren Reinertrags nach der bisherigen wirtschaftlichen Zweckbestimmung fachlich ermittelt."
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Stichtage sind rechtlich zugeordnet. Die Werte müssen auf derselben angegebenen Vergleichsgrundlage vorliegen. Ebenfalls belegte Stichtags-, Zugehörigkeits- oder Betragsfehler können die einzelne Position beziehungsweise das berechnete Ergebnis offenlassen.",
+    "Die fachliche Vermögensbewertung, die Vergleichbarkeit der Kaufkraft, die Behandlung anderer Währungen und ein gegebenenfalls nötiger Bewertungsindex sind eigenständige Ermittlungen. Die Demo rechnet mit den konkret belegten Vergleichsbeträgen und ihren Vorzeichen.",
+    "Eine feststehende tatsächliche Beendigung schließt spätere Zuerwerbe auch bei offenem Berechnungsstichtag aus. Eine frühere Rechtshängigkeit verändert die Berechnung in Fällen mit nachgewiesener Anwendbarkeit. Ein möglicherweise früherer oder gänzlich unbestimmter Berechnungsstichtag lässt abhängige Erwerbsbeiträge offen. Der Bestand beim Eintritt bleibt unabhängig davon prüfbar.",
+    "Für die Erfassung werden Eintritt, konkreter Erwerb, Handlung, Vermögensverlust, Auskunft sowie rechtlicher Endstichtag getrennt angegeben. Die Zehnjahresgrenze wird als kalenderrechtlich bestimmter Zeitpunkt übergeben. Bei Scheidung ist die rechtliche Anwendbarkeit der Rechtshängigkeit nach § 1384 für die Rechnung vorausgesetzt.",
+    "Vermögensminderungen werden je zugeordnetem Ereignis einmal angesetzt. Ein Einverständnis wirkt in den gesetzlich bezeichneten Zweigen für Zuwendung und Verschwendung. Die Behandlung der Benachteiligungsabsicht ist gesondert verknüpft. Aus einem bloßen Vermögensrückgang folgt die Darlegungs- und Beweislast bei den Voraussetzungen des § 1375 Absatz 2 Satz 2.",
+    "Die rechtliche Qualifikation desselben Betriebs wird über beide Vermögensrechnungen zusammengeführt. Maßgeblich sind zugeordnete Aktivposten. Bei anzusetzendem Ertragswert weist ein gewöhnlicher Bewertungsbeleg am jeweils anderen Stichtag gezielt den fehlenden Ertragswert aus. Widersprüchliche Falldaten über die Inanspruchnahme des Eigentümers machen diesen Berechnungsweg offen.",
+    "Beim Ertragswert sind die Inanspruchnahme nach § 1378 Absatz 1, erwartete Fortführung oder Wiederaufnahme und die fachliche Bestimmung des nachhaltig erzielbaren Reinertrags eigenständige Eingaben. Der Quellhinweis zu BVerfG 16.10.1984, 1 BvL 17/80, ist im Originaltext sichtbar. Die Prüfung des historischen verfassungsrechtlichen Kontexts bleibt einem separaten Vorgang vorbehalten."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die für den Güterstand und die rechtlich zugehörigen Bewertungsvorgänge anwendbare Fassung wird für den Fall vorgegeben.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "1363",
+          "xmlDocumentId": "BJNR001950896BJNE134503360",
+          "sha256": "b65e59c2928ab33398ccec56c25ae76e3d978f10a67786cb6272aa180342067d",
+          "pinpoint": "Gesetzlicher Güterstand und Ausgleich als Ausgangspunkt.",
+          "usedBy": [
+            "bgb.1373.1.gain-is-positive-excess-of-ending-over-opening-assets",
+            "bgb.1374.1.1.net-assets-at-entry",
+            "bgb.1375.1.1.net-assets-at-closing"
+          ]
+        },
+        {
+          "paragraph": "1378",
+          "xmlDocumentId": "BJNR001950896BJNE136004140",
+          "sha256": "ff6e93eba220fa8ce02f7f84420624341cab189ad487a69f880bb25e8ca70f2a",
+          "pinpoint": "Absatz 1. Inanspruchnahme aus der Zugewinnausgleichsforderung.",
+          "usedBy": [
+            "bgb.1376.4.1.farm-valued-on-sustainable-yield-when-conditions-met"
+          ]
+        },
+        {
+          "paragraph": "1384",
+          "xmlDocumentId": "BJNR001950896BJNE136603160",
+          "sha256": "75e66a17e75b08e31fa6f969137655ba97176e923562860b0f8e48d30d207eb3",
+          "pinpoint": "Rechtshängigkeit des Scheidungsantrags als Stichtag für Berechnung und Höhe.",
+          "usedBy": [
+            "bgb.1374.2.1.privileged-net-acquisitions-added",
+            "bgb.1375.1.1.net-assets-at-closing",
+            "bgb.1376.2.1.value-at-ending-cutoff",
+            "bgb.1375.3.1.loss-at-least-ten-years-old-is-not-added"
+          ]
+        },
+        {
+          "paragraph": "1624",
+          "xmlDocumentId": "BJNR001950896BJNE160103308",
+          "sha256": "dd08853538c28b90d3859a6859c0fdbaf96001dcefda8e8d6ca016087ef4883b",
+          "pinpoint": "Absatz 1. Ausstattung als besondere Zuwendung.",
+          "usedBy": [
+            "bgb.1374.2.1.privileged-net-acquisitions-added"
+          ]
+        },
+        {
+          "paragraph": "2049",
+          "xmlDocumentId": "BJNR001950896BJNE200102377",
+          "sha256": "aa2b6f8bf298033f580b7dc8f91bfc1df17cdce9650d7a92de36666a5a260a52",
+          "pinpoint": "Absatz 2. Nachhaltiger Reinertrag bei ordnungsmäßiger Bewirtschaftung nach der bisherigen wirtschaftlichen Bestimmung.",
+          "usedBy": [
+            "bgb.1376.4.1.apply-2049-2-to-farm-yield"
+          ]
+        }
+      ]
+    }
+  ]
+}
