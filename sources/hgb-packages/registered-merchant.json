@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "id": "registered-merchant",
+  "normSet": "hgb-gii-xml-20261204-215503",
+  "leanModule": "GermanLegalLean.Statutes.HGB.RegisteredMerchant",
+  "limits": [
+    "Geprüft ist der allgemeine Gewerbebetrieb, der nach Art oder Umfang keine kaufmännische Organisation erfordert. Die zeitliche Anwendbarkeit und Sonderregime wie § 3 bleiben eigene Fallfragen.",
+    "Eintragung, Fortbestand und Löschungsantrag werden der konkreten Firma und dem Unternehmensträger zugeordnet. Die formelle Prüfung durch das Registergericht und eine tatsächliche Löschung bleiben eigenständige Feststellungen."
+  ],
+  "sections": [
+    {
+      "paragraph": "2",
+      "xmlDocumentId": "BJNR002190897BJNE000501307",
+      "sha256": "2cef4c4be74a1670384ed72a59a27b472c2c2c2e9db0730859e7fde511de2d86",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "hgb.2.1.optional-entry-constitutes-commercial-business",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn die Firma des Unternehmens in das Handelsregister eingetragen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.RegisteredMerchant.Entry.active",
+            "GermanLegalLean.HGB.RegisteredMerchant.RegisterFile.active",
+            "GermanLegalLean.HGB.RegisteredMerchant.Assessment.commercialBusiness",
+            "GermanLegalLean.HGB.RegisteredMerchant.Assessment.merchant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.RegisteredMerchant.Examples.only_the_active_entry_of_the_identified_firm_supports_section_two"
+          ],
+          "caseIds": [
+            "hgb-register-active-entry", "hgb-register-no-entry", "hgb-register-future-entry", "hgb-register-foreign-firm",
+            "hgb-register-grown-business", "hgb-register-deleted-entry", "hgb-register-unknown-register"
+          ],
+          "premises": ["Eintragungswirkung und Geschäftsinhaberschaft sind derselben Firma zugeordnet."]
+        },
+        {
+          "id": "hgb.2.2.registration-is-a-right-without-duty",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Unternehmer ist berechtigt, aber nicht verpflichtet, die Eintragung",
+          "status": "modeled",
+          "leanRules": ["GermanLegalLean.HGB.RegisteredMerchant.Assessment.optionalRegistration"],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.RegisteredMerchant.Examples.optional_registration_does_not_depend_on_an_existing_entry"
+          ],
+          "caseIds": ["hgb-register-no-entry", "hgb-register-unknown-register", "hgb-register-grown-business"],
+          "premises": ["Der Verweis auf die Verfahrensvorschriften wird bei der Registerprüfung gesondert beurteilt."]
+        },
+        {
+          "id": "hgb.2.3.deletion-available-on-application-while-section-1-condition-absent",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "eine Löschung der Firma auch auf Antrag des Unternehmers statt, sofern nicht die Voraussetzung des § 1 Abs. 2 eingetreten ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.RegisteredMerchant.DeletionApplication.qualifies",
+            "GermanLegalLean.HGB.RegisteredMerchant.Assessment.deletionAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.RegisteredMerchant.Examples.deletion_requires_the_matching_application_and_continued_small_trade"
+          ],
+          "caseIds": [
+            "hgb-register-active-entry", "hgb-register-grown-business", "hgb-register-deleted-entry",
+            "hgb-register-wrong-application", "hgb-register-no-application-file"
+          ],
+          "premises": ["Antragstellung und Zurechnung zum Unternehmer werden gesondert festgestellt."]
+        }
+      ]
+    }
+  ]
+}

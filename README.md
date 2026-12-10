@@ -4,6 +4,16 @@ GermanLegalLean verbindet jeden der 2.484 Paragraphen mit Quellentext in der ges
 
 **[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)**
 
+## HGB-Pilot
+
+Abschnitt **Kaufleute** umfasst §§ 1–3 und §§ 5–7 HGB. § 4 ist im gepinnten Stand als weggefallen verzeichnet. Der Pilot erfasst Kaufmannseigenschaft, Eintragung, Land- und Forstwirtschaft, Berufung auf den Registereintrag, Handelsgesellschaften und öffentlich-rechtliche Beschränkungen. [Quellen und Prüfung](docs/hgb-verifikation.md) · [Inventur und Abschnittsstand](reports/hgb-inventar.md) · [Paketbericht](reports/hgb-pakete.md)
+
+```bash
+lake exe hgb-demo --json
+python3 scripts/verify_hgb.py --section 010010
+python3 scripts/verify_hgb.py --inventory
+```
+
 ## Ausführen
 
 Vorausgesetzt sind Lean und Lake aus der stabilen Toolchain **Lean 4.19.0**, beispielsweise über Elan mit der Datei `lean-toolchain`. Der formale Kern verwendet Init und Std. Für Quellenprüfung und Markdown-Ausgabe kommt die Python-3-Standardbibliothek hinzu. Nach Einrichtung der Toolchain läuft der Build mit den gespeicherten Quellen offline.

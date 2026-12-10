@@ -752,20 +752,22 @@ def write_case_archive(path, report):
         write_member("]}\n")
 
 
-def markdown(report, json_path, case_archive=None):
+def markdown(report, json_path, case_archive=None, *, statute="BGB",
+             manifest="manifest.json", package_directory="packages"):
     summary, audit = report["summary"], report["audit"]
     counts = summary["packageStatementsByStatus"]
-    links = f"[Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht]({json_path.name})"
+    links = f"[Quellenmanifest](../sources/{manifest}) · [Maschinenlesbarer Bericht]({json_path.name})"
     if case_archive:
         links += f" · [Vollständige Fallbelege als JSON-Archiv]({case_archive.name})"
     lines = [
-        "# Modellierungsstand der BGB-Normpakete", "",
+        f"# Modellierungsstand der {statute}-Normpakete", "",
         f"Die Quellenprüfung bindet jede Paketaussage an `{report['normSet']}` und an ihren "
         "Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die "
         "fachlich zugeordneten Sätze des Wortlauts. " + links, "",
         f"{summary['paragraphsWithAnyLinkedRules']} der {summary['paragraphsWithSourceText']} "
         "Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. "
-        f"{summary['legacyParagraphsWithDirectRules']} sind im bisherigen MVP nachgewiesen. Die Normpakete "
+        + (f"{summary['legacyParagraphsWithDirectRules']} sind im bisherigen MVP nachgewiesen. " if statute == "BGB" else "")
+        + "Die Normpakete "
         f"enthalten {counts['modeled']} modellierte Aussagen. Der Prämissenstatus ist {counts['premise']} "
         f"Aussagen zugeordnet. Offen sind {counts['open']}. Für {summary['paragraphsWithDeclaredCompleteInventories']} "
         "Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei "
@@ -798,7 +800,7 @@ def markdown(report, json_path, case_archive=None):
     for package in report["packages"]:
         module_path = package["leanModule"].replace(".", "/") + ".lean"
         lines += [f"## {package['title']}", "",
-                  f"[Quellenzuordnung](../sources/packages/{package['id']}.json) · [Lean-Modul](../{module_path})", "",
+                  f"[Quellenzuordnung](../sources/{package_directory}/{package['id']}.json) · [Lean-Modul](../{module_path})", "",
                   "| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |",
                   "|---|---:|---:|---:|---:|---|"]
         for section in package["sections"]:
@@ -850,9 +852,9 @@ def markdown(report, json_path, case_archive=None):
     return "\n".join(lines)
 
 
-def compare_candidate(source, packages, candidate):
+def compare_candidate(source, packages, candidate, *, read_candidate=read_bgb):
     data = candidate.read_bytes()
-    root = read_bgb(data)
+    root = read_candidate(data)
     labels = [node.findtext("metadaten/enbez", "") for node in root.findall("norm")]
     if any(count > 1 for label, count in Counter(labels).items() if label.startswith("§ ")):
         raise ValueError("Das Kandidaten-XML enthält einer Nummer mehrfach zugeordnete Paragraphen.")
