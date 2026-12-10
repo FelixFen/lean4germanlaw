@@ -5,6 +5,15 @@ defaultTargets = ["GermanLegalLean", "legal-demo", "tax-demo"]
 [[lean_lib]]
 name = "GermanLegalLean"
 
+[[input_dir]]
+name = "taxRuleSources"
+path = "sources/tax/rules"
+text = true
+
+[[lean_lib]]
+name = "TaxCatalog"
+needs = ["taxRuleSources"]
+
 [[lean_exe]]
 name = "legal-demo"
 root = "Main"

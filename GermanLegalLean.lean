@@ -3,8 +3,10 @@ import GermanLegalLean.Statutes.BGB.Inventory
 import GermanLegalLean.Statutes.BGB.InventoryRanges
 import GermanLegalLean.Statutes.BGB.Packages
 import GermanLegalLean.Statutes.EStG.Package
+import GermanLegalLean.Statutes.EStG.Tariff
 import GermanLegalLean.Statutes.AO.Package
 import GermanLegalLean.Statutes.UStG.Package
+import TaxCatalog
 import GermanLegalLean.Analysis.Report
 import GermanLegalLean.Verification.EngagementCases
 import GermanLegalLean.Verification.EmploymentTransferCases

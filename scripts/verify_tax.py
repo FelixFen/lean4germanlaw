@@ -12,7 +12,9 @@ from tempfile import TemporaryDirectory
 from zipfile import BadZipFile
 
 from fetch_sources import ROOT
+from tax_paragraph_sources import load_paragraphs, RULE_FILES
 from tax_sources import load_inventory
+from verify_tax_paragraphs import verify_paragraphs
 from verify_packages import (FINDING_STATUS, LEAN_NAME, check_witnesses, known_sources,
                              read_json, unique_object, verify_audit_names, write_audit)
 
@@ -28,13 +30,14 @@ def lake(*args):
 def check_proofs(inventory):
     modules = []
     proofs = set()
-    for book in inventory:
-        module = "GermanLegalLean.Verification.Tax." + book["law"]
+    claims_by_module = {book["law"]: {c["theorem"] for c in book["claims"]} for book in inventory}
+    for name in [*claims_by_module, "Tariff", "Paragraphs"]:
+        module = "GermanLegalLean.Verification.Tax." + name
         modules.append(module)
         source = ROOT.joinpath(*module.split(".")).with_suffix(".lean").read_text(encoding="utf-8")
         requested = re.findall(rf"^#print axioms ({LEAN_NAME})$", source, re.M)
-        missing = {claim["theorem"] for claim in book["claims"]} - set(requested)
-        if missing or len(requested) != len(set(requested)):
+        missing = claims_by_module.get(name, set()) - set(requested)
+        if not requested or missing or len(requested) != len(set(requested)):
             raise ValueError(f"{module}: fehlende oder doppelte Axiomabfragen: {sorted(missing)}")
         proofs.update(requested)
 
@@ -88,22 +91,31 @@ def check_cases(inventory, run):
             raise ValueError(f"Quellen ohne Befund im eigenen Paket: {sorted(missing)}")
 
 
-def markdown(inventory, packages, proofs):
+def markdown(inventory, packages, proofs, catalog, counts):
     lines = ["# Steuerrecht in Lean", "",
-             "| Gesetz | XML-Build | XML-Einträge | Modellierte Vorschriften (jeweils auszugsweise) | Fälle |",
-             "| --- | --- | ---: | --- | ---: |"]
-    for book, package in zip(inventory, packages):
-        paragraphs = ", ".join(dict.fromkeys(c["paragraph"] for c in book["claims"]))
-        lines.append(f"| {book['law']} | {book['builddate']} | {len(book['records'])} | "
-                     f"{paragraphs} | {len(package['cases'])} |")
+             "| Gesetz | Paragraphennummern | Mit Regeltext | Statusvermerke | Ausführbare Zweige | Getestete Eingaben |",
+             "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for book in inventory:
+        law = book["law"].lower()
+        sections = catalog[law]
+        active = sum(bool(s["rules"]) for s in sections.values())
+        branches = sum(len(s["rules"]) for s in sections.values())
+        lines.append(f"| {book['law']} | {len(sections)} | {active} | {len(sections)-active} | "
+                     f"{branches} | {counts[law]} |")
     lines += ["", f"Lean hat {len(proofs)} benannte Beweise auf ihren Typ und ihre transitiven "
-              "Axiomabhängigkeiten geprüft. Das Inventar zählt auch Gliederungen, Sammelmarkierungen und Anlagen.",
+              "Axiomabhängigkeiten geprüft. Die Zählung löst Sammelvermerke in einzelne Nummern auf.",
+              "", "Jeder Zweig gibt an, welche Tatsachen eine bestimmte Rechtsfolge stützen. "
+              "Ein widerlegter Zweig lässt andere Rechtsgrundlagen und Alternativen offen. "
+              "Die Eingabetests prüfen die Fälle aus dem Erwartungskatalog und Kombinationen von "
+              "wahren, falschen und fehlenden Tatsachen sowie Werte an den numerischen Grenzen.",
               "", "[Quellenmanifest](../sources/tax/manifest.json) · "
               "[Vollständiges Inventar](steuerrecht-inventar.json) · "
-              "[Erwartete Befunde je Fall](../sources/tax/case-expectations.json)", ""]
+              "[Fachliche Gegenproben](../sources/tax/paragraph-cases.json)", ""]
     for book, package in zip(inventory, packages):
+        links = " · ".join(f"[{file}](../sources/tax/rules/{file})" for file in RULE_FILES[package["id"]])
         lines += [f"## {book['law']}", "",
-                  f"[Geprüfte Wortlautausschnitte und Beweise](../sources/tax/{package['id']}.json)", "",
+                  links, "", "Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. "
+                  f"[Quellenakte](../sources/tax/{package['id']}.json)", "",
                   "| Fall | Sachverhalt | Gestützt | Widerlegt | Offen |", "| --- | --- | ---: | ---: | ---: |"]
         for case in package["cases"]:
             count = Counter(f["status"] for f in case["findings"])
@@ -120,18 +132,26 @@ def main():
     mode.add_argument("--report", type=Path, help="Bericht nach erfolgreicher Prüfung schreiben")
     args = parser.parse_args()
     inventory = load_inventory()
+    catalog = load_paragraphs()
     if args.inventory:
+        for book in inventory:
+            records = {r["doknr"]: r for r in book["records"]}
+            for name, section in catalog[book["law"].lower()].items():
+                records[section["doknr"]].setdefault("paragraphCoverage", []).append({
+                    "paragraph": name, "sourceStatus": section["status"], "ruleCount": len(section["rules"])})
         payload = json.dumps(inventory, ensure_ascii=False, indent=2) + "\n"
         sys.stdout.buffer.write(payload.encode("utf-8"))
         return
     proofs = check_proofs(inventory)
     run = json.loads(lake("exe", "tax-demo", "--json"), object_pairs_hook=unique_object)
     check_cases(inventory, run)
+    counts = verify_paragraphs(catalog, run["sourceBuilds"], lake)
     if args.report:
         with args.report.open("w", encoding="utf-8", newline="\n") as out:
-            out.write(markdown(inventory, run["packages"], proofs))
+            out.write(markdown(inventory, run["packages"], proofs, catalog, counts))
     print(f"{len(inventory)} Steuergesetze, {sum(len(b['records']) for b in inventory)} XML-Einträge, "
-          f"{sum(len(p['cases']) for p in run['packages'])} Fälle, {len(proofs)} geprüfte Beweise.")
+          f"{sum(map(len, catalog.values()))} Paragraphennummern, {sum(counts.values())} geprüfte Eingaben, "
+          f"{sum(len(p['cases']) for p in run['packages'])} vertiefte Fälle, {len(proofs)} geprüfte Beweise.")
 
 
 if __name__ == "__main__":

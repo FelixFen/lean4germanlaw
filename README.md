@@ -25,24 +25,29 @@ Der letzte Befehl erzeugt die Berichte zur BGB-Inventur und zur Fallauswertung, 
 
 ## Steuerrecht ausführen
 
-| Paket | Formalisierter Ausschnitt | Beispiel |
-| --- | --- | --- |
-| EStG | § 1 Abs. 1 Satz 1 und § 2 Abs. 1 und 2 auszugsweise | Persönliche Steuerpflicht am Stichtag mit Wohnsitz oder gewöhnlichem Aufenthalt nach der AO. Für die sieben Einkunftsarten wird die gesetzliche Ermittlungsart ausgewiesen. |
-| AO | §§ 8 und 9 | Ein dienstlicher Aufenthalt von genau sechs Monaten und einer von sechs Monaten und einem Tag führen bei § 9 Satz 2 zu unterschiedlichen Ergebnissen. Die Privatausnahme des Satzes 3 lässt die Würdigung nach Satz 1 unberührt. |
-| UStG | § 1 Abs. 1 Nr. 1, § 2 Abs. 1 sowie § 3 Abs. 1 und Abs. 9 Satz 1 auszugsweise | Ein Einzelhändler verkauft einen betrieblichen Gegenstand oder sein privates Fahrrad. Die Zuordnung zum Unternehmen entscheidet im Grundfall über die Steuerbarkeit. |
+Der Katalog umfasst alle **840 Paragraphennummern** der archivierten Fassungen von EStG, AO und UStG. Zu jedem der **798 Paragraphen mit Regeltext** enthält er mindestens einen ausführbaren Entscheidungszweig mit Tatsachen, Rechtsfolge und einem überprüften Wortlautausschnitt. Die weiteren 42 Nummern haben einen Statusvermerk. Darunter sind die in der Quelle zusammengefassten weggefallenen Paragraphen sowie die beiden Schlussvermerke der AO.
+
+| Gesetz | Nummern | Mit ausführbaren Zweigen | Beispiele |
+| --- | ---: | ---: | --- |
+| EStG | 248 | 221 | Persönliche Steuerpflicht mit AO-Wohnsitz, Einkunftsarten und Einkommensteuertarif 2026 |
+| AO | 504 | 494 | Bekanntgabefiktion, Festsetzungsfristen, Vollstreckung und Einspruch |
+| UStG | 88 | 83 | Steuerbarkeit, Grundstücksvermietung, Steuersätze, Vorsteuerabzug und Kleinunternehmer |
+
+Die kompilierte Datei `tax-demo` enthält den geprüften Katalog. Sie kann alle Regeln eines Gesetzes auflisten oder einzelne Paragraphen mit eigenen Tatsachen auswerten. Ein Aufruf ohne Tatsachen zeigt die benötigten Eingabefelder. Fehlende Angaben bleiben auch bei verneinten Voraussetzungen offen. Für jede gestützte oder widerlegte Regel zeigt die Ausgabe die maßgeblichen Feststellungen samt Wahrheitswert. Die Statuswerte `supported`, `refuted` und `open` beziehen sich jeweils auf den angegebenen Zweig. Weitere Sätze, Ausnahmen und andere Anspruchsgrundlagen eines Paragraphen können eine eigene Prüfung erfordern. Die Eingaben gelten für den betrachteten Sachverhalt und den genannten Gesetzesstand.
 
 ```bash
-lake exe tax-demo
-lake exe tax-demo --package estg
-lake exe tax-demo --package ao
-lake exe tax-demo --package ustg
-lake exe tax-demo --json
+lake exe tax-demo --paragraphs estg
+lake exe tax-demo --paragraph ao 329
+printf '%s\n' '{"Einzelnes Zwangsgeld in Cent":2500001}' | lake exe tax-demo --paragraph ao 329 --facts -
+lake exe tax-demo --paragraph ustg 19 --facts fall.json
+lake exe tax-demo --cases ao faelle.json
+lake exe tax-demo --tarif-2026 grund 5000000
 python3 scripts/verify_tax.py
 ```
 
-Jeder Befund enthält die Voraussetzungen und die Quellenkennungen für sein Ergebnis. Steuerbeträge, Steuerbefreiungen und die zeitliche Anwendbarkeit von Gesetzesänderungen auf historische Fälle liegen außerhalb dieses Ausschnitts. Bei der AO werden die kalendarische Dauer und die Einordnung kurzfristiger Unterbrechungen aus dem Sachverhalt übernommen.
+Bei § 329 AO überschreiten 25.000,01 Euro die Höchstgrenze für ein einzelnes Zwangsgeld. Eine Fall-Datei enthält ein JSON-Objekt mit den vom Paragraphen ausgegebenen Feldnamen und Wahrheitswerten oder nichtnegativen ganzen Zahlen in der genannten Einheit. Für `--cases` ist die Eingabe eine Liste von Objekten mit `paragraph` und `facts`. Der Grundtarif nach § 32a EStG ergibt für 50.000 Euro zu versteuerndes Einkommen im Veranlagungszeitraum 2026 eine tarifliche Einkommensteuer von 10.548 Euro. Der Modus `splitting` nimmt das gemeinsame zu versteuernde Einkommen in Cent entgegen. Sondertarife und Progressionsvorbehalt erfordern eine gesonderte Berechnung.
 
-Die drei XML-Archive enthalten die vollständigen nichtamtlichen Konsolidierungen von Gesetze im Internet vom Abruf am 10. Dezember 2026. Die Offline-Prüfung gleicht Archiv- und XML-Prüfsummen, Fundstellen, Paketläufe und Lean-Beweise ab. `python3 scripts/verify_tax.py --inventory` gibt jeden XML-Datensatz mit den jeweils modellierten Aussagen als JSON aus. [Fallbericht](reports/steuerrecht.md) · [Inventar](reports/steuerrecht-inventar.json) · [Quellen und Fassungsstände](sources/tax/manifest.json)
+Die Steuerpakete mit vertieften Fällen und Begründungen sind weiter über `lake exe tax-demo --package estg`, `--package ao` und `--package ustg` erreichbar. Der Offline-Prüfer vergleicht den Lauf mit den archivierten XML-Fassungen vom Abruf am 10. Dezember 2026, dem Erwartungskatalog und den Lean-Beweisen. `python3 scripts/verify_tax.py --inventory` gibt die XML-Datensätze mit den aufgelösten Paragraphennummern, ihrem Status und der Zahl ihrer Entscheidungszweige aus. [Prüfbericht](reports/steuerrecht.md) · [Inventar](reports/steuerrecht-inventar.json) · [Quellen und Fassungsstände](sources/tax/manifest.json)
 
 ## Gesamtes BGB durchlaufen
 

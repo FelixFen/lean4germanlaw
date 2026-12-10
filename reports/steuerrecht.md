@@ -1,18 +1,22 @@
 # Steuerrecht in Lean
 
-| Gesetz | XML-Build | XML-Einträge | Modellierte Vorschriften (jeweils auszugsweise) | Fälle |
-| --- | --- | ---: | --- | ---: |
-| EStG | 20261209215506 | 293 | § 1, § 2 | 15 |
-| AO | 20261123220005 | 599 | § 8, § 9 | 11 |
-| UStG | 20261123220014 | 102 | § 1, § 2, § 3 | 8 |
+| Gesetz | Paragraphennummern | Mit Regeltext | Statusvermerke | Ausführbare Zweige | Getestete Eingaben |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EStG | 248 | 221 | 27 | 235 | 3153 |
+| AO | 504 | 494 | 10 | 533 | 6144 |
+| UStG | 88 | 83 | 5 | 106 | 3643 |
 
-Lean hat 34 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigkeiten geprüft. Das Inventar zählt auch Gliederungen, Sammelmarkierungen und Anlagen.
+Lean hat 46 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigkeiten geprüft. Die Zählung löst Sammelvermerke in einzelne Nummern auf.
 
-[Quellenmanifest](../sources/tax/manifest.json) · [Vollständiges Inventar](steuerrecht-inventar.json) · [Erwartete Befunde je Fall](../sources/tax/case-expectations.json)
+Jeder Zweig gibt an, welche Tatsachen eine bestimmte Rechtsfolge stützen. Ein widerlegter Zweig lässt andere Rechtsgrundlagen und Alternativen offen. Die Eingabetests prüfen die Fälle aus dem Erwartungskatalog und Kombinationen von wahren, falschen und fehlenden Tatsachen sowie Werte an den numerischen Grenzen.
+
+[Quellenmanifest](../sources/tax/manifest.json) · [Vollständiges Inventar](steuerrecht-inventar.json) · [Fachliche Gegenproben](../sources/tax/paragraph-cases.json)
 
 ## EStG
 
-[Geprüfte Wortlautausschnitte und Beweise](../sources/tax/estg.json)
+[estg.tsv](../sources/tax/rules/estg.tsv)
+
+Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/estg.json)
 
 | Fall | Sachverhalt | Gestützt | Widerlegt | Offen |
 | --- | --- | ---: | ---: | ---: |
@@ -34,7 +38,9 @@ Lean hat 34 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigke
 
 ## AO
 
-[Geprüfte Wortlautausschnitte und Beweise](../sources/tax/ao.json)
+[ao-001-180.tsv](../sources/tax/rules/ao-001-180.tsv) · [ao-181-260.tsv](../sources/tax/rules/ao-181-260.tsv) · [ao-261-415.tsv](../sources/tax/rules/ao-261-415.tsv)
+
+Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/ao.json)
 
 | Fall | Sachverhalt | Gestützt | Widerlegt | Offen |
 | --- | --- | ---: | ---: | ---: |
@@ -52,7 +58,9 @@ Lean hat 34 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigke
 
 ## UStG
 
-[Geprüfte Wortlautausschnitte und Beweise](../sources/tax/ustg.json)
+[ustg.tsv](../sources/tax/rules/ustg.tsv)
+
+Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/ustg.json)
 
 | Fall | Sachverhalt | Gestützt | Widerlegt | Offen |
 | --- | --- | ---: | ---: | ---: |
