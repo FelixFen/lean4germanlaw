@@ -10,6 +10,8 @@ Rechtsprechung und Rechtsfortbildung erfordern eine eigene quellengebundene Eben
 
 Historische Einzelrecherche folgt dem Bedarf eines konkreten Fall- oder Änderungsvergleichs. Die archivierten Fassungen und Verkündungsnachweise bleiben dafür verfügbar. [Fassungsvergleich](fassungsvergleich.md)
 
+Die [Übersicht nach Rechtsgebieten](rechtsgebiete.md) verlinkt die Arbeitsissues und zeigt mögliche Einstiegspunkte für ergänzende Normpakete.
+
 ## Pilotprüfung für Rechtsverordnungen der Länder
 
 Der Pilot verbindet eine Rechtsverordnung eines Landes mit der konkreten gesetzlichen Ermächtigung. Er hält fest, wer die Verordnung erlassen durfte, welchen Inhalt, Zweck und Umfang die Ermächtigung vorgibt und welche Fassungen für den geprüften Sachverhalt gelten. Bei einer Ermächtigung durch Bundesgesetz gelten die Anforderungen des Art. 80 GG. Dazu gehören die Angabe der Rechtsgrundlage in der Verordnung und bei vorgesehener Weiterübertragung der Befugnis der dafür erforderliche Verordnungsakt. Art. 80 Abs. 4 erlaubt den Ländern in diesem Rahmen auch eine Regelung durch Landesgesetz. Beruht die Befugnis auf Landesrecht, bestimmen die einschlägige Landesverfassung und das Landesgesetz den Prüfmaßstab. [Art. 80 GG](https://www.gesetze-im-internet.de/gg/art_80.html)
