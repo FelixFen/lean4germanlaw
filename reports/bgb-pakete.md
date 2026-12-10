@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2021 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8369 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2004 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1988 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2046 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8449 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2029 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2013 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 5493 Beweisterme und 15751 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17149 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 5580 Beweisterme und 15955 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 17289 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5961 der 8449 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 652 | 237 |
+| 2 · Recht der Schuldverhältnisse | 889 | 662 | 227 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 338 | 139 |
-| 5 · Erbrecht | 436 | 349 | 87 |
+| 4 · Familienrecht | 477 | 342 | 135 |
+| 5 · Erbrecht | 436 | 360 | 76 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -5597,6 +5597,56 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `EV-WIDERSPRUCHSRECHT-OFFEN` | Die Vollstreckung betrifft das Gesamtgut. Das konkret gerichtliche Widerspruchsrecht ist noch ungeklärt. | — | 0 | 1 |
 | `EV-DRINGLICHE-ERHALTUNGSMASSNAHME` | Die bezeichnete Maßnahme ist zur Erhaltung des Gesamtguts notwendig und kann wegen Gefahr nicht aufgeschoben werden. | Der Ehegatte kann den bezeichneten Vorgang ohne Mitwirkung des anderen Ehegatten vornehmen. Der Befund betrifft „erforderliche und dringliche Sicherung zur Erhaltung des Gesamtguts“. | 0 | 0 |
 | `EV-ERHALTUNGSMASSNAHME-OHNE-AUFSCHUBGEFAHR` | Die Maßnahme ist zum Erhalt erforderlich. Ein Aufschub verursacht nach der Fallprüfung keine Gefahr. | — | 1 | 0 |
+
+## Gesamtgutsverbindlichkeiten und persönliche Haftung bei gemeinschaftlicher Verwaltung (§§ 1459–1462 BGB)
+
+[Quellenzuordnung](../sources/packages/community-joint-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommunityJointLiabilityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1459 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1460 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1461 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1462 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft wird die konkrete Verbindlichkeit bei gemeinschaftlicher Verwaltung der bezeichneten Masse. Anspruchsgrundlagen für ihre Entstehung und der Vollstreckungstitel bleiben gesondert geprüft.
+- Die beschriebene Entstehungszeit und die damalige Verwaltungsform werden für die einschlägigen Haftungswege unterschieden. Bei einem Verwaltungswechsel ist die rechtliche Fortgeltung für den konkreten Entstehungsgrund eine eigene Beurteilungsprämisse.
+- Sind mehrere Entstehungsgründe derselben Schuld zugeordnet, benötigt der zusammenfassende Haftungsbefund deren rechtliches Zusammenwirken. Die Einzelergebnisse bleiben unabhängig davon sichtbar.
+- Bestehen der Masseverbindlichkeit und persönliche Gesamtschuld werden unabhängig von der späteren Auseinandersetzung beurteilt. Die Wirkung der Beendigung gegenüber dem bezeichneten Gläubiger und die genaue Innenlast bei Beendigung sind für das Erlöschen getrennt geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1412 (Drittwirkung von güterrechtlichen Einwendungen bei Geschäft oder rechtskräftigem Urteil.), § 1417 (Sondergut und Zuordnung nicht übertragbarer Rechte.), § 1418 (Vorbehaltsgut und seine maßgeblichen Erwerbs- und Zuordnungsgründe.), § 1450 (Gemeinschaftliche Verwaltungsbefugnis.), § 1453 (Abgrenzung wirksamer Zustimmung für die Verfügung über das Gesamtgut.), § 1456 (Einwilligung zum selbständigen Betrieb und Wirkung von Einspruch oder Widerruf.), § 1463 (Innenzuordnung einer konkret bezeichneten Gesamtgutsverbindlichkeit.), § 1470 (Beendigung der Gütergemeinschaft durch rechtskräftige Entscheidung und Drittwirkung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `JGHD-RECHTSGESCHAEFT-MIT-ZUSTIMMUNG` | Der konkret zugeordnete Werkvertrag ist von einem Ehegatten begründet. Der andere Ehegatte hat ihm wirksam zugestimmt. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Für das konkrete Rechtsgeschäft ist die Zustimmung des anderen Ehegatten belegt. · Für das während der Gütergemeinschaft vorgenommene Rechtsgeschäft ist eine der Haftungsvoraussetzungen nach § 1460 Absatz 1 erfüllt. | 2 | 0 |
+| `JGHD-RECHTSGESCHAEFT-OHNE-ZUSTIMMUNG` | Für diesen Werkvertrag fehlen sowohl die Zustimmung des anderen Ehegatten als auch eine unabhängig davon bestehende Wirksamkeit für das Gesamtgut. | — | 5 | 0 |
+| `JGHD-RECHTSGESCHAEFT-UNABHAENGIG-WIRKSAM` | Der Werkvertrag wirkt nach dem separat belegten Rechtsgrund für das bezeichnete Gesamtgut auch ohne Zustimmung. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Das konkrete Rechtsgeschäft wirkt auch ohne Zustimmung des anderen Ehegatten für das Gesamtgut. · Für das während der Gütergemeinschaft vorgenommene Rechtsgeschäft ist eine der Haftungsvoraussetzungen nach § 1460 Absatz 1 erfüllt. | 2 | 0 |
+| `JGHD-VERTRAG-VOR-DER-GUETERGEMEINSCHAFT` | Der Vertrag des Ehegatten wurde vor Beginn der konkret bezeichneten Gütergemeinschaft abgeschlossen. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Die vor der Gütergemeinschaft begründete Verbindlichkeit wird nach § 1459 Absatz 1 berücksichtigt. | 3 | 0 |
+| `JGHD-ZUSTIMMUNG-ZUM-WERKVERTRAG-OFFEN` | Für den bestehenden Werkvertrag ist offen, ob der andere Ehegatte zugestimmt hat. | — | 2 | 3 |
+| `JGHD-VERWALTUNGSWECHSEL-BEI-WERKVERTRAG` | Das Rechtsgeschäft wurde während belegt alleiniger Verwaltung vorgenommen. Die Haftung nach dem Wechsel zur gemeinschaftlichen Verwaltung bedarf einer eigenen Einordnung. | — | 2 | 3 |
+| `JGHD-KOSTEN-TROTZ-NICHTBINDENDEN-URTEILS` | Die festgestellten Kosten stammen genau aus dem bezeichneten Rechtsstreit. Das Urteil entfaltet gegenüber dem Gesamtgut keine Wirkung. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Die fehlende Wirkung des Urteils gegenüber dem Gesamtgut hindert den Haftungsweg für die konkreten Prozesskosten nach § 1460 Absatz 2 nicht. | 0 | 0 |
+| `JGHD-ERBSCHAFT-ALS-VORBEHALTSGUT` | Der Ehegatte erwarb die konkret bestimmte Erbschaft in der laufenden Gütergemeinschaft als Vorbehaltsgut. Die Verbindlichkeit stammt aus genau diesem Erwerb. | Das Gesamtgut haftet für die konkret durch Erwerb als Vorbehalts- oder Sondergut entstandene Verbindlichkeit nicht. | 1 | 0 |
+| `JGHD-VERMAECHTNIS-ALS-VORBEHALTSGUT` | Das konkrete Vermächtnis und die aus seinem Erwerb stammende Verbindlichkeit sind zugeordnet. Bei Erwerb war es Vorbehaltsgut. | Das Gesamtgut haftet für die konkret durch Erwerb als Vorbehalts- oder Sondergut entstandene Verbindlichkeit nicht. | 1 | 0 |
+| `JGHD-ERBSCHAFT-MIT-EINBEZIEHUNG-IN-GESAMTGUT` | Die rechtsgeschäftlich übertragbare Erbschaft gelangte nach der Prüfung in das Gesamtgut. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. | 1 | 0 |
+| `JGHD-RECHT-DES-SONDERGUTS` | Die Verbindlichkeit ist auf das nicht übertragbare Recht im Sondergut des Schuldners zurückzuführen. Beide Ausnahmegründe sind geprüft und ausgeschlossen. | Die bezeichnete Verbindlichkeit infolge eines Rechts oder Besitzes aus Vorbehalts- oder Sondergut trifft das Gesamtgut nicht. | 3 | 0 |
+| `JGHD-BESITZ-DER-ZUM-VORBEHALTSGUT-GEHOERENDEN-SACHE` | Die Verbindlichkeit beruht auf dem Besitz der einzelnen Vorbehaltsgutsache durch den Ehegatten. | Die bezeichnete Verbindlichkeit infolge eines Rechts oder Besitzes aus Vorbehalts- oder Sondergut trifft das Gesamtgut nicht. | 3 | 0 |
+| `JGHD-UEBLICHE-LASTEN-AUS-SONDERGUTSEINKUNFT` | Die konkrete Schuld ist eine Last des Sonderguts, die gewöhnlich aus seinen Einkünften beglichen wird. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Die gesetzliche Ausnahme für üblicherweise aus den Einkünften beglichene Lasten des Sonderguts erfasst diese Schuld. | 2 | 0 |
+| `JGHD-RECHT-GEHOERT-ZUM-BERECHTIGTEN-ERWERBSGESCHAEFT` | Das Recht gehört zum mit Einwilligung des anderen Ehegatten selbständig betriebenen Warenlager. Der zugeordnete Gläubigervorgang ist geprüft. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Die gesetzliche Ausnahme für das mit Einwilligung selbständig betriebene Erwerbsgeschäft erfasst die konkrete Verbindlichkeit. | 2 | 0 |
+| `JGHD-RECHT-GEHOERT-ZUM-BETRIEB-DES-ANDEREN-EHEGATTEN` | Das Recht im Sondergut der Schuldnerin gehört nach der rechtlichen Fallprüfung zum Betrieb des anderen Ehegatten. Die Schuldnerin hat dem selbständigen Betrieb wirksam zugestimmt. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Die gesetzliche Ausnahme für das mit Einwilligung selbständig betriebene Erwerbsgeschäft erfasst die konkrete Verbindlichkeit. | 2 | 0 |
+| `JGHD-EINWILLIGUNG-GEGENUEBER-GLAEUBIGER-WIDERRUFEN` | Die Zustimmung zum selbständigen Betrieb wurde zuvor widerrufen. Die Gläubigerin hatte von dem Widerruf beim Geschäft Kenntnis. | Die bezeichnete Verbindlichkeit infolge eines Rechts oder Besitzes aus Vorbehalts- oder Sondergut trifft das Gesamtgut nicht. | 3 | 0 |
+| `JGHD-WIDERRUF-DEM-GLAEUBIGER-NICHT-ENTGEGENHALTBAR` | Die Gläubigerin kannte den Widerruf zum maßgeblichen Zeitpunkt ohne grobe Fahrlässigkeit nicht. Ein einschlägiger alter Registereintrag ist ausgeschlossen. | Im geprüften Umfang kann der Gläubiger die für diese Verbindlichkeit geschuldete Befriedigung aus dem Gesamtgut verlangen. · Die gesetzliche Ausnahme für das mit Einwilligung selbständig betriebene Erwerbsgeschäft erfasst die konkrete Verbindlichkeit. | 2 | 0 |
+| `JGHD-DRITTWIRKUNG-DES-WIDERRUFS-OFFEN` | Der Widerruf ist belegt. Ob er dem Gläubiger für dieses Geschäft entgegengehalten werden kann, ist ungeklärt. | — | 1 | 3 |
+| `JGHD-ZWEI-ENTSTEHUNGSGRUENDE-OHNE-VORRANGBEFUND` | Dieselbe Schuld ist einem zugestimmten Rechtsgeschäft und einem zum Sondergut gehörenden Recht zugeordnet. Die gemeinsame Haftungsbeurteilung ist offen. | Für das konkrete Rechtsgeschäft ist die Zustimmung des anderen Ehegatten belegt. · Für das während der Gütergemeinschaft vorgenommene Rechtsgeschäft ist eine der Haftungsvoraussetzungen nach § 1460 Absatz 1 erfüllt. · Die bezeichnete Verbindlichkeit infolge eines Rechts oder Besitzes aus Vorbehalts- oder Sondergut trifft das Gesamtgut nicht. | 4 | 1 |
+| `JGHD-PROZESSKOSTEN-MIT-ZUSATZFRAGE-ZUR-HAFTUNG` | Die Forderung betrifft zugeordnete Prozesskosten und ist mit einem Sondergutsrecht verbunden. Das Verhältnis der Wege wird gesondert geprüft. | Die fehlende Wirkung des Urteils gegenüber dem Gesamtgut hindert den Haftungsweg für die konkreten Prozesskosten nach § 1460 Absatz 2 nicht. · Die bezeichnete Verbindlichkeit infolge eines Rechts oder Besitzes aus Vorbehalts- oder Sondergut trifft das Gesamtgut nicht. | 2 | 1 |
+| `JGHD-ZWEITER-EHEGATTE-HAFTET-PERSOENLICH` | Für die laufende Gütergemeinschaft steht die Gesamtgutsverbindlichkeit fest. Der andere Ehegatte wird als Gesamtschuldner persönlich in Anspruch genommen. | Für die konkret bezeichnete Gesamtgutsverbindlichkeit haftet der Ehegatte zunächst auch persönlich als Gesamtschuldner. · Die persönliche Haftung besteht im geprüften Umfang auch zur ausgewählten Bewertung fort. | 1 | 0 |
+| `JGHD-PERSOENLICHE-HAFTUNG-ERLOSCHEN` | Die Gütergemeinschaft endete zum festgestellten Zeitpunkt und die Beendigung ist der Gläubigerin entgegenhaltbar. Die Schuld fällt intern allein dem anderen Ehegatten zur Last. | Für die konkret bezeichnete Gesamtgutsverbindlichkeit haftet der Ehegatte zunächst auch persönlich als Gesamtschuldner. · Mit der Beendigung ist diese persönliche Verbindlichkeit erloschen. Die konkret bezeichnete Schuld fällt intern allein dem anderen Ehegatten zur Last. | 1 | 0 |
+| `JGHD-EIGENE-INNENLAST-NACH-BEENDIGUNG` | Der in Anspruch genommene Ehegatte trägt die Verbindlichkeit auch im Innenverhältnis selbst. | Für die konkret bezeichnete Gesamtgutsverbindlichkeit haftet der Ehegatte zunächst auch persönlich als Gesamtschuldner. · Die persönliche Haftung besteht im geprüften Umfang auch zur ausgewählten Bewertung fort. | 1 | 0 |
+| `JGHD-INNENLAST-NUR-FUER-FRUEHEREN-ZEITPUNKT` | Die interne Zuordnung ist für einen früheren Termin belegt. Eine Feststellung zum Ende der Gütergemeinschaft steht aus. | Für die konkret bezeichnete Gesamtgutsverbindlichkeit haftet der Ehegatte zunächst auch persönlich als Gesamtschuldner. | 0 | 2 |
+| `JGHD-BEENDIGUNG-GEGENUEBER-GLAEUBIGERIN-OFFEN` | Die Gütergemeinschaft ist beendet. Ob dies der konkreten Gläubigerin entgegengehalten werden kann, wurde noch nicht festgestellt. | Für die konkret bezeichnete Gesamtgutsverbindlichkeit haftet der Ehegatte zunächst auch persönlich als Gesamtschuldner. | 0 | 2 |
 
 ## Gemeinschaftliche Verwaltung, Mitwirkung und Ersetzung der Zustimmung (§§ 1450–1452 BGB)
 
@@ -14717,6 +14767,58 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `holiday-withdrawal-periods-mediation` | Beim eigenständigen Vermittlungsvertrag sind der Abschluss und die Empfangsakte bestimmt. | Für den einzeln betrachteten Vertrag steht der Ausgangspunkt nach Absatz 2 Satz 1 fest · Die später empfangene Abschrift ergibt den Grundanker für den einzeln betrachteten Vertrag nach Absatz 2 | 11 | 1 |
 | `holiday-withdrawal-periods-long-term-holiday` | Für das langfristige Urlaubsprodukt liegt die Abschrift vor. Die früheste vollständige Widerrufsbelehrung ist unbekannt. | Für den einzeln betrachteten Vertrag steht der Ausgangspunkt nach Absatz 2 Satz 1 fest · Die später empfangene Abschrift ergibt den Grundanker für den einzeln betrachteten Vertrag nach Absatz 2 | 8 | 4 |
 
+## Textform und Verteilung des Maklerlohns für Wohnimmobilien nach §§ 656a–656d BGB
+
+[Quellenzuordnung](../sources/packages/home-broker-agreements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/HomeBrokerAgreementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 656a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 656b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 656c | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 656d | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind kaufbezogene Aufträge für Wohnung oder Einfamilienhaus und die konkreten Kostenverteilungsfälle unter dem gepinnten Stand. Rechtsverhältnisse im Altzeitraum werden anhand von Art. 229 § 53 EGBGB erkannt. Rechtsfolgen der historischen Fassung bleiben eigenständig.
+- Fällt der relevante Vertragsschluss mit rechtlichem Zugang der Annahme zusammen, kann der demonstrierte Textformanschluss dessen Form und Zugang direkt belegen. Zeitlich abweichende Rechtsgeschäfte, Vertretung oder bedingte Geltung verlangen eine gesonderte Prüfung.
+- Beurteilung der Voraussetzungen für die Eigenlast, Vergleichbarkeit zweier ursprünglicher Gebührenversprechen und rechtlich wirksamer Erlass bleiben ausdrücklich typisierte Belege. Der Vergleich rechnet in zugeordneten Centbeträgen. Bereits erfüllte Forderungen und gesonderte Rückzahlungsansprüche werden nicht aus einem Erlassbetrag abgeleitet.
+- Zahlung und Nachweis können an derselben Zeitmarke eingehen, wenn die Reihenfolge belegt ist. Die Bewertung berücksichtigt den Erlass mit eigener Akte und hält davon abhängige widersprüchliche Beträge offen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 13 (Verbrauchereigenschaft des Käufers ist über die tatsächliche Kaufakte entsprechend dem überwiegenden Zweck eingeordnet.), § 125 (Satz 1. Folge eines für diesen Maklervertrag gesichert festgestellten Formmangels.), § 126b (Textform beider für den Vertrag erforderlichen Erklärungen und dauerhafter Datenträger.), § 130 (Tatsächlicher Zugang genau der relevanten Erklärung nach dem dafür verwendeten Zugangsbeleg.), § 362 (Erfüllung der zugeordneten ursprünglichen Zahlungspflicht.), § 397 (Rechtlich wirksamer Erlass exakt der an diesem Tag geprüften Forderung.), § 654 (Eigenständiger Anspruchsausschluss bei konkret vertragswidrigem Handeln für die andere Partei.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 53 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `home-broker-form-consumer` | Der Verbraucherkauf und beide formgerecht belegten Erklärungen stehen fest. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Beide konkreten Vertragserklärungen erfüllen die erforderliche Textform. · Für den konkret beobachteten Kauf gelten die Regeln der §§ 656c und 656d über die Maklerkosten. | 1 | 0 |
+| `home-broker-business-buyer-needs-form` | Der überwiegend berufliche Zweck des konkreten Käufers ändert nichts an der benötigten Textform. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Beide konkreten Vertragserklärungen erfüllen die erforderliche Textform. | 2 | 0 |
+| `home-broker-business-buyer-oral-invalid` | Für den betrieblichen Käufer steht eine ausschließlich mündliche Vereinbarung fest. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Die bezeichnete Maklervereinbarung ist wegen belegten Verstoßes gegen die Textform unwirksam. | 2 | 0 |
+| `home-broker-seller-before-purchase` | Der Verkäufer erteilt den formgerechten Auftrag für die vermarktete Wohnung. Ein Käufer und Kaufvertrag sind noch nicht bestimmt. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Beide konkreten Vertragserklärungen erfüllen die erforderliche Textform. | 2 | 0 |
+| `home-broker-wrong-recipient` | Die zugängliche Erklärung ist an eine andere Person gerichtet. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Für den konkret beobachteten Kauf gelten die Regeln der §§ 656c und 656d über die Maklerkosten. | 0 | 2 |
+| `home-broker-no-durable-copy` | Die korrekt zugeordnete zweite Erklärung kann nach der Fallfeststellung nicht unverändert wiedergegeben werden. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Die bezeichnete Maklervereinbarung ist wegen belegten Verstoßes gegen die Textform unwirksam. · Für den konkret beobachteten Kauf gelten die Regeln der §§ 656c und 656d über die Maklerkosten. | 1 | 0 |
+| `home-broker-old-brokerage` | Das relevante Maklerverhältnis entstand vor dem 23. Dezember 2020. Der Kauf liegt danach. | Für den konkret beobachteten Kauf gelten die Regeln der §§ 656c und 656d über die Maklerkosten. | 3 | 0 |
+| `home-broker-not-a-home` | Der Kauf betrifft rechtlich weder Wohnung noch Einfamilienhaus. | — | 4 | 0 |
+| `home-broker-mixed-purpose-open` | Über den überwiegenden Zweck des Käufers am Kaufzeitpunkt fehlen Angaben. | Der Maklervertrag fällt unter das gesetzliche Textformgebot. · Beide konkreten Vertragserklärungen erfüllen die erforderliche Textform. | 1 | 1 |
+| `home-broker-equal-and-released` | Käufer und Verkäufer versprechen jeweils 4.000 Euro. Der belegte Teilerlass in Höhe von 1.000 Euro betrifft die Forderung gegen den Verkäufer. | Beide ursprünglichen im Verbraucherkauf versprochenen Maklervergütungen sind gleich hoch. · Nach dem Erlass bleibt die andere konkret geprüfte Vergütung in Höhe von 300000 Cent offen. · Die Klausel darf die gesetzliche Wirkung des Erlasses für die andere Seite nicht ausschließen. | 3 | 0 |
+| `home-broker-unequal` | Für dieselbe Wohnung werden 4.000 Euro und 5.100 Euro versprochen. | Gerade die geprüfte Vereinbarung weicht von der gesetzlichen Kostenverteilung ab und ist unwirksam. · Die Klausel darf die gesetzliche Wirkung des Erlasses für die andere Seite nicht ausschließen. | 3 | 1 |
+| `home-broker-paid-despite-free` | Für die Käuferin ist wirksam Unentgeltlichkeit vereinbart. Die andere Seite verspricht einen Maklerlohn. | Der anderen Seite ist ein Lohnversprechen wegen der für eine Seite vereinbarten Unentgeltlichkeit verwehrt. · Gerade die geprüfte Vereinbarung weicht von der gesetzlichen Kostenverteilung ab und ist unwirksam. · Die Klausel darf die gesetzliche Wirkung des Erlasses für die andere Seite nicht ausschließen. | 2 | 1 |
+| `home-broker-unknown-second-fee` | Die zweite Vergütung ist unbekannt. Eine unentgeltliche Vereinbarung steht für keine Seite fest. | Die Klausel darf die gesetzliche Wirkung des Erlasses für die andere Seite nicht ausschließen. | 1 | 4 |
+| `home-broker-different-remitted-claim` | Der Erlass bezieht sich auf eine andere Forderung. | Beide ursprünglichen im Verbraucherkauf versprochenen Maklervergütungen sind gleich hoch. · Die Klausel darf die gesetzliche Wirkung des Erlasses für die andere Seite nicht ausschließen. | 4 | 0 |
+| `home-broker-dual-service-forbidden` | Ungeachtet gleicher Ausgangsvergütungen verstößt eine bestimmte Tätigkeit für die Gegenseite gegen den konkreten Maklervertrag. | Beide ursprünglichen im Verbraucherkauf versprochenen Maklervergütungen sind gleich hoch. · Die Klausel darf die gesetzliche Wirkung des Erlasses für die andere Seite nicht ausschließen. · Ein tatsächlich zugeordneter §-654-Verstoß kann trotz betragsgleicher Lohnvereinbarungen den Anspruch sperren. | 2 | 1 |
+| `home-broker-both-contracts-no-consumer` | Die Maklerkosten sind gleich hoch. Der konkrete Käufer handelt überwiegend beruflich. | — | 5 | 1 |
+| `home-broker-transferred-and-proved` | Nur der Verkäufer hat den Makler beauftragt. Bei 4.000 Euro Eigenanteil und 4.000 Euro Erstattung sind die ursprüngliche Zahlung und ihr Nachweis zeitlich gesondert belegt. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die zugeordnete Forderung ist nach Zahlung des Auftraggebers und ordnungsgemäßem Nachweis fällig. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 1 |
+| `home-broker-transfer-too-large` | Die übernehmende Seite soll 5.000 Euro tragen. Beim ursprünglichen Auftraggeber verbleiben 3.000 Euro. | Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 2 | 1 |
+| `home-broker-free-contract-with-asserted-share` | Der alleinige Auftrag ist unentgeltlich. Eine andere Akte behauptet gleichzeitig eine positive Pflicht des Auftraggebers. | Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 3 |
+| `home-broker-payment-before-success` | Die Zahlung und ihr Nachweis sind vor dem feststehenden späteren Kauf erfasst. Eine besondere Vorauszahlungsgrundlage ist nicht belegt. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 2 |
+| `home-broker-only-payment` | Die vollständige Zahlung liegt vor. Ein dafür erbrachter Nachweis ist noch offen. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 2 |
+| `home-broker-partial-payment` | Auf die unverminderte ursprüngliche Maklerforderung von 8.000 Euro sind erst 4.000 Euro gezahlt. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 1 | 1 |
+| `home-broker-wrong-payment-proof` | Die vorgelegte Bescheinigung stammt zu einer anderen Zahlung. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 2 |
+| `home-broker-same-time-order-open` | Erfüllung und Nachweis liegen an derselben Zeitmarke. Ihre Reihenfolge steht noch nicht fest. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 2 |
+| `home-broker-remitted-and-proved` | Der Makler erlässt nach der Übernahmeabrede 2.000 Euro. Die verbleibende Ursprungszahlung und ihr gesonderter Nachweis sind belegt. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die zugeordnete Forderung ist nach Zahlung des Auftraggebers und ordnungsgemäßem Nachweis fällig. · Die andere Seite schuldet im Erlassfall noch 200000 Cent. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 0 |
+| `home-broker-remission-ledgers-disagree` | Die bezahlte Betragsakte ordnet 8.000 Euro als offene Schuld ein, obwohl für genau diese Forderung ein Erlass von 2.000 Euro belegt ist. | Die andere Seite kann nach dieser Zuordnung zur Zahlung verpflichtet sein. · Die andere Seite schuldet im Erlassfall noch 200000 Cent. · Die konkrete Abrede darf gesetzliche Wirkung des Erlasses nicht ausschließen. | 0 | 1 |
+
 ## Indexmiete, Erklärung und gesetzliche Erhöhungswege (§ 557b BGB)
 
 [Quellenzuordnung](../sources/packages/indexed-residential-rent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/IndexedResidentialRent.lean)
@@ -14929,6 +15031,45 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ICE-HEIR-CAN-REPLACE` | Ersatz für die Zuwendung ist im bezeichneten Umfang vom Erben erlangbar. | Die Veräußerung begründet dem Grunde nach eine Verschaffungspflicht des Erben für den Bedachten. | 2 | 3 |
 | `ICE-HEIR-REPLACEMENT-OPEN` | Die Erlangbarkeit des Ersatzes vom Erben steht noch nicht fest. | Die Veräußerung begründet dem Grunde nach eine Verschaffungspflicht des Erben für den Bedachten. | 1 | 4 |
 
+## Aufhebung des Erbvertrags oder einzelner Vertragsverfügungen nach §§ 2290–2292 BGB
+
+[Quellenzuordnung](../sources/packages/inheritance-contract-cancellation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceContractCancellation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2290 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2291 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2292 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Vertragsaufhebung wird für zwei eindeutig identifizierte ursprüngliche Vertragsparteien geprüft. Die rechtliche Vertretungsmacht einer nur anderen Vertragsseite muss für genau dieses Geschäft einschließlich etwaiger gerichtlich erforderlicher Genehmigung festgestellt sein.
+- Der testamentarische Weg trennt Errichtung, notarielle Zustimmung und späteren Widerrufsversuch. Rechtliche Einordnung eines Zugangs, einer besonders früh erteilten Zustimmung, der Wirksamkeit des konkreten Testaments und des zeitlichen Wirkungsbeginns nach allgemeinen Regeln werden soweit einschlägig als konkrete Beurteilung festgehalten.
+- Bei der Aufhebung durch gemeinschaftliches Testament werden Paarbezug im alten Vertrag, spätere Rechtsbeziehung, persönliche Errichtung und ihre Form gesondert geprüft. Weitere Folgen eines späteren Widerrufs dieser gemeinschaftlichen Verfügung werden gesondert beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 127a (Gerichtlicher Vergleich als Formersatz in der allgemeinen Formsemantik), § 128 (Notarielle Beurkundung), § 130 (Zugang als gesonderter Wirksamkeitsbefund), § 182 (Zustimmung), § 183 (Einwilligung und besondere Unwiderruflichkeit), § 184 (Wirkung der Genehmigung), § 1851 (Nr. 5 und Nr. 7 zu betreuungsgerichtlichen Genehmigungen), § 2229 (Testierfähigkeit), § 2265 (Gemeinschaftliche Errichtung), § 2266 (Gemeinschaftliche Errichtung in Notformen), § 2267 (Gemeinschaftliches eigenhändiges Testament), § 2276 (Form des Erbvertrags), § 2278 (Vertragsmäßige Verfügungsarten). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Lebenspartnerschaftsgesetz (LPartG) § 10 (Abs. 4 zur gemeinschaftlichen Errichtung durch Lebenspartner). [Archiv](../sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/lpartg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ICX-WHOLE-CONTRACT` | Genau die beiden noch lebenden ursprünglichen Parteien schließen persönlich einen notariellen Vertrag über die Aufhebung des gesamten Erbvertrags. | Die ursprünglichen Vertragsparteien heben den konkret bezeichneten Umfang durch einen wirksamen Vertrag auf. · Jeder beteiligte Erblasser hat den konkreten Aufhebungsvertrag selbst geschlossen. · Die konkrete Aufhebungsurkunde erfüllt den zugeordneten Formweg des § 2276. | 1 | 0 |
+| `ICX-ONLY-NAMED-CLAUSE` | Die Aufhebungsvereinbarung erfasst ausschließlich das benannte Vertragsvermächtnis. | Die ursprünglichen Vertragsparteien heben den konkret bezeichneten Umfang durch einen wirksamen Vertrag auf. · Jeder beteiligte Erblasser hat den konkreten Aufhebungsvertrag selbst geschlossen. · Die konkrete Aufhebungsurkunde erfüllt den zugeordneten Formweg des § 2276. | 1 | 0 |
+| `ICX-OTHER-SIDE-AUTHORIZED-PROXY` | Die Erblasserin handelt persönlich. Nur die andere Vertragsseite wird bei wirksamer Vertretungsmacht vertreten. | Die ursprünglichen Vertragsparteien heben den konkret bezeichneten Umfang durch einen wirksamen Vertrag auf. · Jeder beteiligte Erblasser hat den konkreten Aufhebungsvertrag selbst geschlossen. · Die konkrete Aufhebungsurkunde erfüllt den zugeordneten Formweg des § 2276. | 1 | 0 |
+| `ICX-TESTATOR-PROXY` | Die Erblasserin lässt die Vertragsaufhebung durch eine Vertreterin erklären. | Die konkrete Aufhebungsurkunde erfüllt den zugeordneten Formweg des § 2276. | 3 | 0 |
+| `ICX-AFTER-DEATH` | Die ehemalige Vertreterin versucht die gleiche Vertragsaufhebung nach dem festgestellten Tod der vormals vertretenen Vertragspartei. | Der für die Aufhebung erforderliche Vertrag zwischen den ursprünglichen lebenden Parteien ist nach dem Tod einer Partei ausgeschlossen. · Jeder beteiligte Erblasser hat den konkreten Aufhebungsvertrag selbst geschlossen. · Die konkrete Aufhebungsurkunde erfüllt den zugeordneten Formweg des § 2276. | 1 | 0 |
+| `ICX-RESCISSION-NOT-NOTARIZED` | Beide leben und wollen die konkrete Aufhebung. Kein einschlägiger gesetzlicher Formweg ist erfüllt. | Jeder beteiligte Erblasser hat den konkreten Aufhebungsvertrag selbst geschlossen. | 3 | 0 |
+| `ICX-NOTARIAL-CONSENT-AND-LATER-WITHDRAWAL` | Die andere Vertragspartei stimmt der konkret bezeichneten Aufhebung notariell zu und versucht danach, diese Zustimmung zu widerrufen. | Die Testamentserklärung bezeichnet ein vertragsmäßiges Vermächtnis, eine Auflage oder eine Rechtswahl als Aufhebungsgegenstand. · Die konkrete Zustimmung der anderen Vertragspartei erfüllt die erforderliche notarielle Form. · Das Testament hebt die bezeichnete vertragsmäßige Verfügung mit wirksamer Zustimmung der anderen Vertragspartei auf. · Die konkret zugeordnete wirksame Zustimmung ist unwiderruflich. · Der festgestellte Widerrufsversuch kann die bereits wirksam erklärte Zustimmung nicht entziehen. | 0 | 0 |
+| `ICX-LEGACY-CONSENT-OPEN` | Das spätere Testament benennt das Vertragsvermächtnis. Die Zustimmung der anderen Vertragspartei ist offen. | Die Testamentserklärung bezeichnet ein vertragsmäßiges Vermächtnis, eine Auflage oder eine Rechtswahl als Aufhebungsgegenstand. | 0 | 4 |
+| `ICX-CHOICE-OF-LAW-CONSENT` | Mit wirksamer Zustimmung hebt die Erblasserin durch Testament die bezeichnete vertragsmäßige Rechtswahl auf. | Die Testamentserklärung bezeichnet ein vertragsmäßiges Vermächtnis, eine Auflage oder eine Rechtswahl als Aufhebungsgegenstand. · Die konkrete Zustimmung der anderen Vertragspartei erfüllt die erforderliche notarielle Form. · Das Testament hebt die bezeichnete vertragsmäßige Verfügung mit wirksamer Zustimmung der anderen Vertragspartei auf. · Die konkret zugeordnete wirksame Zustimmung ist unwiderruflich. | 0 | 1 |
+| `ICX-HEIR-APPOINTMENT-OUTSIDE-2291` | Das spätere Testament versucht die Aufhebung der vertragsmäßigen Erbeinsetzung im Weg des § 2291. | — | 5 | 0 |
+| `ICX-CONSENT-FORM-DEFECT` | Die Zustimmung zur Aufhebung des konkret bezeichneten Vermächtnisses wurde ohne gesetzlich erforderliche Beurkundung erklärt. | Die Testamentserklärung bezeichnet ein vertragsmäßiges Vermächtnis, eine Auflage oder eine Rechtswahl als Aufhebungsgegenstand. | 3 | 1 |
+| `ICX-JOINT-WILL-SAME-SPOUSES` | Dieselben Ehegattinnen heben ihren Erbvertrag in einem späteren wirksamen gemeinschaftlichen Testament auf. | Die beiden ursprünglichen Parteien haben ihren konkret bezeichneten Erbvertrag durch ihr gemeinschaftliches Testament aufgehoben. | 0 | 0 |
+| `ICX-JOINT-WILL-PARTNERS` | Dieselben beiden eingetragenen Lebenspartner haben den Erbvertrag später gemeinsam testamentarisch aufgehoben. | Die beiden ursprünglichen Parteien haben ihren konkret bezeichneten Erbvertrag durch ihr gemeinschaftliches Testament aufgehoben. | 0 | 0 |
+| `ICX-FORM-OF-JOINT-WILL-OPEN` | Beide Ehegattinnen erklären persönlich zu diesem Erbvertrag. Form und Testierfähigkeit sind noch nicht geklärt. | — | 0 | 1 |
+| `ICX-JOINT-WILL-ORIGINAL-RELATION-ABSENT` | Das gemeinsame Testament ist wirksam, aber beim Abschluss des alten Vertrages lag weder Ehe noch Lebenspartnerschaft der Vertragsparteien vor. | — | 1 | 0 |
+
 ## Jahresfrist und Wiedererlangung der Geschäftsfähigkeit nach § 2283 BGB
 
 [Quellenzuordnung](../sources/packages/inheritance-contract-challenge-period.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceContractChallengePeriod.lean)
@@ -15026,6 +15167,43 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ICA-SELF-CONFIRMATION` | Die Erblasserin bestätigt persönlich die bis dahin anfechtbare Verfügung. | Der Erblasser hat die bezeichnete anfechtbare Vertragsverfügung selbst bestätigt. Das geprüfte Anfechtungsrecht ist damit gemäß § 144 ausgeschlossen. | 0 | 0 |
 | `ICA-SUBSTITUTE-CONFIRMATION` | Ein für andere Geschäfte zuständiger Betreuer versucht, den anfechtbaren Vertrag anstelle der Erblasserin zu bestätigen. | — | 1 | 0 |
 | `ICA-CONFIRMATION-MEANING-OPEN` | Die erklärte Billigung lässt offen, ob die Erblasserin die konkret anfechtbare Verfügung bestätigen wollte. | — | 0 | 1 |
+
+## Ablieferung, Eröffnung und gemeinsame Rücknahme von Erbverträgen nach § 2300 BGB
+
+[Quellenzuordnung](../sources/packages/inheritance-contract-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceContractCustody.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2300 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Einzelne Originale, zwei Vertragsparteien, konkret begutachtete Rollen und genau zugeordnete Aufnahme-, Todes- und Rückgabeereignisse. Für eine möglicherweise wirksame Rücknahme wird die Errichtung fachlich beurteilt. Bei Ablieferung oder Eröffnung einer konkret identifizierten Erbvertragsurkunde bleibt ihre materielle Wirksamkeit getrennt.
+- Bei nur scheinbar gemeinsamem, zeitlich nicht geordnetem oder bestrittenem Vorgang wird die Widerrufsfiktion nicht positiv festgestellt. Ablauf der Verwahrung und persönliches Handeln werden als getrennte Tatsachen ausgegeben.
+- Die notarielle Verwahrung nach § 34 BeurkG ist eine ausdrücklich festgestellte Verwahrungsart. Das Verfahren zur Bestimmung der zuständigen Stelle sowie der vollständige Inhalt der Urkunde bleiben rechtlich zugeordnete Eingaben. Die Registerpflicht wird bei qualifizierter notarieller Rückgabe aus § 34a Absatz 2 BeurkG ausgewiesen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2259 (Abs. 1 und 2. Ablieferung des Originals und gerichtliche Veranlassung), § 2263 (Anordnung gegen die alsbaldige Eröffnung), § 2290 (Abs. 1 Satz 2 und Abs. 2. Leben der Parteien und persönlich handelnder Erblasser), § 2256 (Abs. 1 Sätze 1 und 2. Widerrufsfiktion, Belehrung und Dokumentation). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- BeurkG § 34 (Abs. 2–3. Besondere amtliche Verwahrung und weiterer Verbleib bei der Notarstelle), § 34a (Abs. 2 und Abs. 3 Satz 1. Mitteilung der Rückgabe und Ablieferung durch den Notar). [Archiv](../sources/originals/beurkg-gii-xml-20260506-174940/beurkg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/beurkg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ICCUS-PRIVATE-POSSESSOR` | Der private Besitzer der bezeichneten Erbvertragsurschrift erfährt vom festgestellten Tod des Erblassers. | Der bezeichnete Besitzer muss die Urschrift nach Kenntnis dieses Todesfalls unverzüglich beim zuständigen Nachlassgericht abliefern. | 0 | 4 |
+| `ICCUS-OFFICIAL-CUSTODIAN` | Das zuständige Nachlassgericht erfährt nach dem Erbfall von der bei einer anderen Behörde amtlich verwahrten Urschrift. | Die bezeichnete Behörde muss den amtlich verwahrten Erbvertrag nach dem belegten Erbfall dem Nachlassgericht abliefern. · Das zuständige Nachlassgericht muss nach seiner belegten Kenntnis die Ablieferung der bezeichneten Urschrift bei der Behörde veranlassen. | 0 | 3 |
+| `ICCUS-NOTARIAL-CUSTODIAN` | Nach dem festgestellten Erbfall liegt der Erbvertrag bei der in der Akte bezeichneten Verwahrnotarin. | Der verwahrende Notar muss die Urschrift nach Eintritt des Erbfalls gemäß § 34a Absatz 3 Satz 1 BeurkG beim Nachlassgericht abliefern; sie verbleibt danach dort. | 0 | 4 |
+| `ICCUS-OPENING-PROHIBITION` | Eine genau bezeichnete Anordnung verbietet die alsbaldige Eröffnung der Erbvertragsurkunde nach dem Tod. | Die konkret bezeichnete Anordnung gegen die alsbaldige Eröffnung der Erbvertragsurkunde nach dem Tod ist nichtig. | 0 | 4 |
+| `ICCUS-OTHER-ORIGINAL` | Die Ablieferungsakte enthält eine andere Urschrift als die bezeichnete Erbvertragsurkunde. | — | 1 | 4 |
+| `ICCUS-AVAILABLE-BEFORE-RETURN` | Die Voraussetzungen einer gemeinsamen Rücknahme sind belegt, eine tatsächliche Aushändigung steht erst an. | Die bezeichnete Erbvertragsurkunde kommt zum geprüften Zeitpunkt für die Rücknahme aus der amtlichen oder notariellen Verwahrung in Betracht. | 0 | 0 |
+| `ICCUS-OFFICIAL-JOINT-RETURN` | Beide lebenden ursprünglichen Vertragsparteien nehmen dieselbe amtlich verwahrte Urschrift gemeinsam zurück. | Die bezeichnete Erbvertragsurkunde kommt zum geprüften Zeitpunkt für die Rücknahme aus der amtlichen oder notariellen Verwahrung in Betracht. · Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. · Beide ursprünglichen Vertragsparteien leben und nehmen an der gemeinsamen Übergabe in der rechtlich nötigen Weise teil. · Die verifizierten Voraussetzungen der tatsächlich gemeinsamen Rücknahme führen zur Widerrufsfiktion für die zurückgenommene Erbvertragsurkunde. · Die zurückgebende Stelle soll über die Widerrufsfolge belehren, dies auf der Urschrift vermerken und beide Schritte aktenkundig machen. | 1 | 1 |
+| `ICCUS-NOTARIAL-JOINT-RETURN` | Die Notarstelle vollzieht die gemeinsame Rückgabe der nur letztwillige Anordnungen enthaltenden Urschrift. | Die bezeichnete Erbvertragsurkunde kommt zum geprüften Zeitpunkt für die Rücknahme aus der amtlichen oder notariellen Verwahrung in Betracht. · Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. · Beide ursprünglichen Vertragsparteien leben und nehmen an der gemeinsamen Übergabe in der rechtlich nötigen Weise teil. · Die verifizierten Voraussetzungen der tatsächlich gemeinsamen Rücknahme führen zur Widerrufsfiktion für die zurückgenommene Erbvertragsurkunde. · Die zurückgebende Stelle soll über die Widerrufsfolge belehren, dies auf der Urschrift vermerken und beide Schritte aktenkundig machen. · Belehrung, Vermerk auf der Urschrift und Aktenkundigkeit sind für denselben Rückgabevorgang belegt. · Die zurückgebende Notarstelle muss die Rückgabe nach § 34a Absatz 2 BeurkG der Registerbehörde mitteilen. | 0 | 0 |
+| `ICCUS-MIXED-DEED` | Dieselbe physisch zurückgegebene Erbvertragsurkunde enthält zugleich einen lebzeitigen Übertragungsvertrag. | Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. · Beide ursprünglichen Vertragsparteien leben und nehmen an der gemeinsamen Übergabe in der rechtlich nötigen Weise teil. | 5 | 0 |
+| `ICCUS-AFTER-ORIGINAL-PARTY-DIED` | Eine ursprüngliche Partei ist nachweislich vor dem Rücknahmezeitpunkt gestorben. | Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. | 6 | 0 |
+| `ICCUS-TESTATOR-REPRESENTED` | Die Erblasserseite bleibt der gemeinsamen Aushändigung fern und wird durch eine bevollmächtigte andere Person vertreten. | Die bezeichnete Erbvertragsurkunde kommt zum geprüften Zeitpunkt für die Rücknahme aus der amtlichen oder notariellen Verwahrung in Betracht. · Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. | 5 | 0 |
+| `ICCUS-SEPARATE-RELEASE` | Die zweite ursprüngliche Partei ist nur mit einer anderen Übergabe als dem behaupteten gemeinsamen Vorgang verbunden. | Die bezeichnete Erbvertragsurkunde kommt zum geprüften Zeitpunkt für die Rücknahme aus der amtlichen oder notariellen Verwahrung in Betracht. | 6 | 0 |
+| `ICCUS-UNKNOWN-INVENTORY` | Die tatsächliche Aushändigung ist festgestellt, der genaue rechtsgeschäftliche Gesamtinhalt der Urkunde ist offen. | Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. · Beide ursprünglichen Vertragsparteien leben und nehmen an der gemeinsamen Übergabe in der rechtlich nötigen Weise teil. | 1 | 4 |
+| `ICCUS-INCONSISTENT-LIFE-EVIDENCE` | Für dieselbe ursprüngliche Partei sind eine frühere Todesbescheinigung und zugleich das Fortleben bei der angeblichen Rückgabe positiv angegeben. | Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. | 1 | 5 |
+| `ICCUS-NOTICE-MISSING` | Die notarielle Rückgabe ist qualifiziert, aber die Belehrung über ihre Wirkung ist ausdrücklich ausgeblieben. | Die bezeichnete Erbvertragsurkunde kommt zum geprüften Zeitpunkt für die Rücknahme aus der amtlichen oder notariellen Verwahrung in Betracht. · Die bezeichnete Urschrift wurde in einer einzigen gemeinsamen Aushändigung an beide ursprünglichen Vertragsseiten übergeben. · Beide ursprünglichen Vertragsparteien leben und nehmen an der gemeinsamen Übergabe in der rechtlich nötigen Weise teil. · Die verifizierten Voraussetzungen der tatsächlich gemeinsamen Rücknahme führen zur Widerrufsfiktion für die zurückgenommene Erbvertragsurkunde. · Die zurückgebende Stelle soll über die Widerrufsfolge belehren, dies auf der Urschrift vermerken und beide Schritte aktenkundig machen. · Die zurückgebende Notarstelle muss die Rückgabe nach § 34a Absatz 2 BeurkG der Registerbehörde mitteilen. | 1 | 0 |
 
 ## Vertragsmäßige Verfügungen und entsprechende Anwendung anderer Vorschriften nach §§ 2278–2279 BGB
 
@@ -15211,6 +15389,43 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ICR-LIFETIME-OWN-ASSET` | Nach dem Erbvertrag überträgt die Erblasserin zu Lebzeiten ihre eigene Uhr an einen Dritten. | Der Erbvertrag beschränkt das Recht des Erblassers zu dieser Verfügung unter Lebenden nicht. Weitere Wirksamkeitsvoraussetzungen und spätere Beeinträchtigungsansprüche sind gesondert zu prüfen. | 0 | 0 |
 | `ICR-TESTAMENTARY-CLAUSE` | Die bezeichnete Erklärung ist eine Verfügung von Todes wegen. | — | 1 | 0 |
 | `ICR-OWNERSHIP-OPEN` | Die Vermögenszuordnung der übertragenen Uhr zur Erblasserin ist offen. | — | 0 | 1 |
+
+## Rücktritt und testamentarische Aufhebung nach §§ 2293–2297 BGB
+
+[Quellenzuordnung](../sources/packages/inheritance-contract-withdrawal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceContractWithdrawal.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2293 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2294 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2295 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2296 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2297 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rücktrittsbefugnis, persönliche Erklärung, notarielle Form und Zugang werden getrennt geprüft. Für besondere Rechtsbeziehungen, etwa bei beiderseits bindenden Erbverträgen, bleibt das Fortbestehen des Rücktrittsrechts im konkreten Fall ausdrücklich festzustellen. § 2298 bleibt ein eigener Prüfungspunkt.
+- Die rechtliche Einordnung einer Verfehlung nach § 2333 sowie ihr konkret erforderlicher Nachweis sind fachlich belegte Eingaben. Dabei werden die gesetzlich verschiedenen Positionen tatsächlicher Pflichtteilsberechtigung und hypothetischer Anwendung bei einem Abkömmling unterschieden.
+- Für die lebzeitige Erklärung kommen die umgesetzte Zugangsprüfung oder eine für den konkreten Vorgang fachlich geprüfte Prämisse in Betracht. Bei späterer testamentarischer Aufhebung bleiben Form und Testierfähigkeit des konkreten Testaments sowie der Beweis des gegebenenfalls geltend gemachten Grundes gesondert ausgewiesen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 104 (Geschäftsunfähigkeit), § 105 (Abs. 1 bis 2 zur Fähigkeit für die konkrete Erklärung), § 127a (Gerichtlicher Vergleich als allgemeiner Formersatz), § 128 (Notarielle Beurkundung), § 130 (Rechtlicher Zugang), § 131 (Zugang bei eingeschränkter Geschäftsfähigkeit), § 2229 (Testierfähigkeit), § 2231 (Form des Testaments), § 2278 (Vertragsmäßige Verfügungen), § 2289 (Abs. 1 Satz 2 als Anschluss des § 2297), § 2298 (Abs. 2 und 3 zu besonderen Rücktrittsfolgen und Erlöschen), § 2303 (Pflichtteilsberechtigung), § 2333 (Statutarische Gründe für die Pflichtteilsentziehung), § 2336 (Abs. 2 und 3 zu Grund, Form und Beweislast). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ICW-NOTARIAL-RESERVED-WITHDRAWAL` | Der Erblasser hat das Rücktrittsrecht im Vertrag vorbehalten und erklärt seinen Rücktritt persönlich notariell gegenüber der anderen Vertragspartei. | Der Erblasser besitzt in diesem Umfang ein wirksam im Erbvertrag vorbehaltenes Rücktrittsrecht. · Der Erblasser hat die konkrete Rücktrittserklärung persönlich abgegeben. · Die konkret bezeichnete Rücktrittserklärung ist rechtlich dem anderen Vertragsschließenden gegenüber erfolgt. · Gerade diese Rücktrittserklärung erfüllt die vorgeschriebene notarielle Form. · Das konkret bezeichnete Rücktrittsrecht ist im geprüften Umfang wirksam ausgeübt. | 0 | 0 |
+| `ICW-RESERVATION-EXCLUDED` | Der Erbvertrag enthält für diese Verfügung ausdrücklich keinen Rücktrittsvorbehalt. | Der Erblasser hat die konkrete Rücktrittserklärung persönlich abgegeben. · Die konkret bezeichnete Rücktrittserklärung ist rechtlich dem anderen Vertragsschließenden gegenüber erfolgt. · Gerade diese Rücktrittserklärung erfüllt die vorgeschriebene notarielle Form. | 2 | 0 |
+| `ICW-LEGAL-MISCONDUCT` | Eine Verfehlung des nicht pflichtteilsberechtigten Bedachten erfüllt im hypothetischen Vergleich die gesetzlichen Voraussetzungen der Pflichtteilsentziehung. | Die Verfehlung des Bedachten eröffnet den Rücktritt gerade von der bezeichneten vertragsmäßigen Verfügung. | 0 | 0 |
+| `ICW-LIFELONG-OBLIGATION-ABOLISHED` | Der Bedachte war zum lebenslangen wiederkehrenden Unterhalt verpflichtet. Die maßgebliche Verpflichtung ist zu Lebzeiten der Erblasserin wirksam aufgehoben. | Die bei Errichtung vorausgesetzte lebenslange wiederkehrende Leistungspflicht ist zu Lebzeiten des Erblassers aufgehoben. Der Rücktritt von dieser Verfügung ist eröffnet. | 0 | 0 |
+| `ICW-OBLIGATION-NOT-LIFELONG` | Die aufgehobene Zusage betrifft keine rechtsgeschäftliche Verpflichtung zu wiederkehrender Leistung für die Lebenszeit. | — | 1 | 0 |
+| `ICW-REPRESENTATIVE-WITHDRAWAL` | Eine Vertreterin hat den Rücktritt erklärt. Die Erblasserin hat ihn nicht selbst abgegeben. | Der Erblasser besitzt in diesem Umfang ein wirksam im Erbvertrag vorbehaltenes Rücktrittsrecht. · Die konkret bezeichnete Rücktrittserklärung ist rechtlich dem anderen Vertragsschließenden gegenüber erfolgt. · Gerade diese Rücktrittserklärung erfüllt die vorgeschriebene notarielle Form. | 2 | 0 |
+| `ICW-NO-RECEIPT-PROOF` | Persönliche Abgabe und Beurkundung sind belegt. Der Zugang bei der konkret anderen Vertragspartei bleibt offen. | Der Erblasser besitzt in diesem Umfang ein wirksam im Erbvertrag vorbehaltenes Rücktrittsrecht. · Der Erblasser hat die konkrete Rücktrittserklärung persönlich abgegeben. · Gerade diese Rücktrittserklärung erfüllt die vorgeschriebene notarielle Form. | 0 | 2 |
+| `ICW-INCONSISTENT-RECORDING` | Die notarielle Urkunde ist belegt. Die andere Akte verneint die Beurkundung derselben Erklärung. | Der Erblasser besitzt in diesem Umfang ein wirksam im Erbvertrag vorbehaltenes Rücktrittsrecht. · Der Erblasser hat die konkrete Rücktrittserklärung persönlich abgegeben. · Die konkret bezeichnete Rücktrittserklärung ist rechtlich dem anderen Vertragsschließenden gegenüber erfolgt. | 0 | 2 |
+| `ICW-POST-DEATH-WILL` | Die verfügende Vertragspartei war noch rücktrittsberechtigt und hebt nach dem Tod der anderen Partei durch Testament auf. | Der Erblasser besitzt in diesem Umfang ein wirksam im Erbvertrag vorbehaltenes Rücktrittsrecht. · Der Erblasser hat die bezeichnete Vertragsverfügung nach dem Tod der anderen Vertragspartei wirksam durch Testament aufgehoben. · Die spätere Verfügung würde im bezeichneten Umfang das Recht des Vertragsbedachten beeinträchtigen. · Das §§ 2289 und 2297 unterfallende Aufhebungstestament verdrängt die sonst einschlägige Unwirksamkeitsfolge. | 3 | 0 |
+| `ICW-WILL-BEFORE-OTHER-PARTY-DEATH` | Die Aufhebungsverfügung liegt zeitlich vor dem Tod der anderen Vertragspartei. | Der Erblasser besitzt in diesem Umfang ein wirksam im Erbvertrag vorbehaltenes Rücktrittsrecht. | 1 | 0 |
+| `ICW-MISCONDUCT-REASON-AND-PROOF` | Bei Aufhebung wegen Verfehlung sind Grundangabe, Beweis und die besonderen Tatsachen zum strafbezogenen Grund vorhanden. | Die Verfehlung des Bedachten eröffnet den Rücktritt gerade von der bezeichneten vertragsmäßigen Verfügung. · Der Erblasser hat die bezeichnete Vertragsverfügung nach dem Tod der anderen Vertragspartei wirksam durch Testament aufgehoben. · Für den konkreten Verfehlungsgrund sind Grundangabe und Beweis nach der entsprechenden Anwendung des § 2336 erfüllt. | 0 | 0 |
+| `ICW-MISCONDUCT-REASON-OPEN` | Die Verfehlung ist eingeordnet. Grundangabe und Beweis im konkreten Aufhebungsweg sind noch nicht abschließend belegt. | Die Verfehlung des Bedachten eröffnet den Rücktritt gerade von der bezeichneten vertragsmäßigen Verfügung. | 0 | 2 |
 
 ## BGB §§ 2028–2031 – Ergänzende Auskunfts-, Haftungs- und Herausgaberegeln
 
@@ -24978,6 +25193,38 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `VM-VERAEUSSERUNGSVERBOT-PRIVAT` | Die Parteien trafen nur eine schuldrechtliche Verpflichtung zur Nichtveräußerung. | — | 1 | 0 |
 | `VM-VERAEUSSERUNGSVERBOT-WIRKUNG-OFFEN` | Das einschlägige Veräußerungsverbot ist festgestellt. Die relative Wirkung gegenüber B im geprüften Teil bleibt offen. | — | 0 | 1 |
 
+## Preiswettbewerbe und Gewinnzusagen nach §§ 661 und 661a BGB
+
+[Quellenzuordnung](../sources/packages/prize-contests-and-notices.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PrizeContestCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 661 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 661a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Auslobung enthält eine rechtlich bestimmte Bewerbungsfrist. Genaue Fristberechnung und die Zulässigkeit eines nachgewiesenen Widerrufs bleiben eigenständige Fragen. Der tatsächliche Eingang und die jeweils einschlägige Zulassung werden geprüft.
+- Bei derselben Person mit mehreren gleich bewerteten Bewerbungen bleibt die Aufteilung offen. Gleichwertigkeit, tatsächliches Vorzugsurteil und Beurteilung der einzelnen Einreichung stammen aus der konkret zugeordneten Auswahlakte.
+- Die nach § 661 Abs. 4 zugeordnete Forderung zur Eigentumsübertragung und die tatsächlich vorgenommene Übereignung betreffen verschiedene Rechtsfragen.
+- Bei § 661a bleiben objektiver Eindruck, Vergleichbarkeit der Mitteilung und ihre konkrete Reichweite rechtlich zu bestimmen. Die Unternehmer- und Verbrauchereigenschaft werden aus §§ 13, 14 oder einem ausdrücklich zugeordneten Rollenbeleg übernommen. Der Preis muss konkret bezeichnet sein.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 657 (Allgemeine öffentliche Auslobung bei der Preisbewerbung), § 658 (Widerruf und gesetzliche Frist-Zweifelsregel), § 659 (Abs. 2 für die Anteils- und Losregeln bei gleicher Würdigkeit), § 13 (An die Zusendung zugeordnete Verbrauchereigenschaft), § 14 (An die Zusendung zugeordnete Unternehmereigenschaft). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `661-BEWERBUNGSFRIST` | Die Frist steht in der Veröffentlichung. Eine Bewerbung geht genau zum festgestellten Ende ein, eine weitere danach. | Preiswettbewerb mit Frist ist gültig · Farid hat sich fristgerecht beworben | 1 | 0 |
+| `661-FRIST-FEHLT-ODER-OFFEN` | Die Bekanntmachung nennt ausdrücklich keine Frist oder das Vorliegen einer Frist ist ungeklärt. | — | 1 | 1 |
+| `661-ZUGANG-TROTZ-WIDERRUF` | Ein Widerruf ist vor der Bewerbung bekannt gemacht. Bei verbindlicher Frist wird der rechtlich zuvor geklärte Verzicht bzw. Vorbehalt verglichen. | Die Bewerbung bleibt beachtlich | 1 | 0 |
+| `661-ENTSCHEIDER` | Musin ist als Entscheider benannt. Im Vergleichsfall fehlt die Benennung. | Die benannte Person lässt Iris verbindlich zu · Ohne Benennung ist die Stiftung als Auslobende zuständig · Die benannte Person weist die Bewerbung verbindlich zurück | 1 | 0 |
+| `661-AUSWAHL-UND-GLEICHER-RANG` | Die bindende Auswahl sieht einen alleinigen Vorrang oder zwei gleichwertige Bewerbungen vor. | Iris erhält den Preis als einzige Siegerin · Iris erhält die Hälfte der Geldbelohnung · Farid erhält den unteilbaren Pokal nach dem Los | 0 | 0 |
+| `661-EIGENTUM-VERLANGEN` | Die Stiftung verlangt Übereignung genau des eingereichten Werks. Entscheidend ist die im Voraus veröffentlichte Bedingung. | Das konkret bezeichnete Werk darf zur Übereignung verlangt werden | 2 | 0 |
+| `661a-GEWINNZUSAGE` | Ein Unternehmer sendet Noor eine persönlich gestaltete Gewinnzusage. Noor hat tatsächlich kein Los gewonnen. | Der Brief vermittelt der Verbraucherin den Eindruck eines bereits gewonnenen Preises · Der Unternehmer schuldet den für Noor bezeichneten Geldpreis, 1549,99 Euro | 0 | 0 |
+| `661a-VERGLEICHBARE-MITTEILUNG` | Eine vergleichbare Mitteilung vermittelt nach geprüftem Inhalt denselben Eindruck. | Der konkret bezeichnete Preis ist geschuldet | 0 | 0 |
+| `661a-CHANCE-UND-EMPFAENGER` | Eine Mitteilung enthält nur eine Gewinnchance. Ein Vergleich betrifft ein Unternehmen statt einer Verbraucherin. | — | 2 | 1 |
+
 ## Gesetzliche und rechtsgeschäftliche Verbote sowie Sittenwidrigkeit nach §§ 134–138 BGB
 
 [Quellenzuordnung](../sources/packages/prohibitions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Prohibitions.lean)
@@ -25031,6 +25278,51 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `V-USURY-NO-EXCHANGE` | Der Vorteil wurde ausdrücklich nicht für die bezeichnete Leistung erlangt. | — | 1 | 1 |
 | `V-USURY-PROPORTION` | Der festgestellte Vermögensvorteil steht ausdrücklich in keinem auffälligen Missverhältnis zur Leistung. | — | 1 | 1 |
 | `V-USURY-RATIO-OPEN` | Der Umfang eines konkreten Missverhältnisses zwischen Vorteil und Leistung ist offen. | — | 0 | 2 |
+
+## Auslobung, Widerruf und Verteilung nach §§ 657–660 BGB
+
+[Quellenzuordnung](../sources/packages/public-reward-and-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PublicRewardCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 657 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 658 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 659 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 660 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 657 prüft genau die bezeichnete Vornahme. Für mehrere berechtigte Vornahmen oder Beiträge folgt der tatsächliche Anteil aus einer gesonderten Prüfung nach § 659 oder § 660. Die Wirkungen auf andere Ansprüche bleiben offen.
+- Öffentliche Bekanntmachung, Gleichartigkeit des Widerrufs, Vorbehalt und Fristende sind konkret zugeordnete Rechtsprämissen. Der Zeitpunkt einer besonderen Mitteilung kann aus dem bestehenden §§ 130–131-Modell stammen. Der Zeitbezug bei vor der Bekanntmachung abgeschlossener Handlung erfordert eine eigene Rechtsbeurteilung.
+- Bei einer gemeinsamen Zeitmarke ohne rechtlich feststehende Reihenfolge bleibt der individuelle Vorrang offen. Exakte rationale Anteile geben keine Rundungsregel für tatsächliche Centzahlungen vor.
+- Die Billigkeit einer Verteilung und ihr gerichtlicher Ersatz werden im Sachverhalt geprüft. Ein belegter persönlicher Widerruf widerspricht der gleichzeitig behaupteten Berechtigung des gesamten Beteiligtenkreises. Ansprüche für einen rechtlich gesondert zugewiesenen neuen Kreis bleiben offen. Die Hinterlegungsbefugnis gilt im geprüften offenen Verteilungsstreit; der Vollzug ist nicht Gegenstand des Pakets.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Rechtlich geprüfter Zugang der besonderen Mitteilung beim bezeichneten Empfänger), § 131 (Besondere rechtliche Feststellungen zur Wirksamkeit des Zugangs), § 659 (Abs. 2 Satz 2 als ausdrücklich in § 660 Abs. 3 bezeichnete Verteilungsvorschrift). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `657-OHNE-KENNTNIS` | Mara gibt das bestimmte Gerät zurück und kennt die öffentlich versprochene Belohnung nicht. | Ausgelobter Erfolg ist für Mara erfüllt | 0 | 0 |
+| `657-FREMDER-GEGENSTAND` | Zurückgegeben wird ein ähnliches, anderes Gerät. | — | 1 | 0 |
+| `658-OEFFENTLICH-ERFOLGREICH` | Der Auslobende veröffentlicht den Widerruf in derselben Weise noch vor Rückgabe. | Für die Vornahme wirksamer Widerruf | 1 | 0 |
+| `658-SPAETER-WIDERRUF` | Die Rückgabe ist vor dem nachweislich gleichartigen Widerruf erfolgt. | Erfüllung der Auslobung durch Mara | 1 | 0 |
+| `658-FALSCHE-VEROEFFENTLICHUNG` | Der Widerruf benutzt nach rechtlicher Prüfung eine andere Bekanntmachungsweise. | Erfüllung der Auslobung durch Mara | 1 | 0 |
+| `658-BESONDERE-MITTEILUNG` | Mara bekommt den Widerruf als besondere Mitteilung vor Rückgabe rechtlich wirksam. | Für die Vornahme wirksamer Widerruf | 1 | 0 |
+| `658-BESONDERE-MITTEILUNG-SPAET` | Die Mitteilung wird frühzeitig abgegeben. Ihr maßgeblicher Zugang liegt nach der Rückgabe. | Erfüllung der Auslobung durch Mara | 1 | 0 |
+| `658-AKTE-OFFEN` | Nach dem belegten Erfolg ist die Akte möglicher Widerrufe vor diesem Zeitpunkt nicht vollständig. | — | 0 | 1 |
+| `658-FRIST-ZWEIFELSREGEL` | Eine verbindliche Leistungsfrist ist bestimmt. Die Auslegung lässt die Widerruflichkeit zweifelhaft. | Verzicht nach der gesetzlichen Zweifelsregel | 1 | 0 |
+| `658-VERZICHT-AUSDRUECKLICH` | Die öffentliche Auslobung enthält einen rechtswirksamen ausdrücklichen Verzicht. | Die Auslobung ist unwiderruflich | 0 | 0 |
+| `659-ERSTE-VORNAHME` | Zwei eigenständige Vornahmen sind bis zur maßgeblichen Zeit vollständig erfasst. | Mara erhält allein die Belohnung | 1 | 0 |
+| `659-KEINE-WIEDERHOLUNG` | Nur Mara hat das Gerät abgegeben. Die vollständige Akte enthält keine weitere Vornahme. | Mara erfüllt die Auslobung durch die bekannte einzelne Leistung | 1 | 0 |
+| `659-GLEICHZEITIG-UND-OFFEN` | Zwei erste Leistungen tragen dieselbe Zeitmarke. Die Prüfungen vergleichen belegte echte Gleichzeitigkeit und offenen Zeitbezug. | Mara erhält die Hälfte | 0 | 1 |
+| `659-LOS` | Die gleichzeitige Leistung betrifft wahlweise eine unteilbare Statuette oder einen ausdrücklich einzigen Preisträger. | Das Los weist die Statuette Ira zu · Das Los weist den vorbehaltenen Einzelpreis Ira zu | 0 | 0 |
+| `660-GEMEINSAME-VERTEILUNG` | Zwei Beiträge verursachen gemeinsam den Erfolg. Die geprüfte Verteilung beträgt zwei Fünftel und drei Fünftel. | Der Auslobende muss die Belohnung nach billigem Ermessen verteilen · Diese Verteilung berücksichtigt die individuellen Beiträge nach billigem Ermessen | 0 | 0 |
+| `660-URTEIL-ERSETZT` | Die zuerst getroffene Verteilung ist offenbar unbillig. Später setzt ein Urteil andere Anteile fest. | Die betreffende Verteilung ist wegen offenbarer Unbilligkeit unverbindlich · Das konkrete Urteil ersetzt die beanstandete Verteilung | 1 | 0 |
+| `660-STREIT-UND-HINTERLEGUNG` | Eine Beteiligte weist die Verteilung zurück. Der Vergleichsfall enthält eine spätere Erledigung. | Der Auslobende darf während des Streits zurückhalten · Ira kann Hinterlegung für beide Beteiligten verlangen | 1 | 0 |
+| `660-UEBERGANGENE-BETEILIGTE` | Der Auslobende benennt allein Mara und übergeht Ira trotz ihres mitursächlichen Beitrags. Die Verteilung ist ausdrücklich als offenbar unbillig festgestellt. | Der Auslobende hat tatsächlich eine Verteilung getroffen · Die Verteilung bindet wegen offenbarer Unbilligkeit nicht · Das konkrete Urteil ersetzt auch die unvollständige Verteilung · Der Auslobende darf für den laufenden Verteilungsstreit die Erfüllung verweigern · Ira darf trotz ihres Übergehens Hinterlegung für alle verlangen | 0 | 0 |
+| `660-PERSOENLICHER-WIDERRUF-WIDERSPRUCH` | Ein konkreter Widerruf wurde Ira vor gemeinsamem Erfolg wirksam zugestellt. Zugleich ist für denselben Beteiligtenkreis volle Berechtigung eingegeben. | — | 0 | 2 |
+| `660-LOS-STATUETTE` | Mara und Ira bewirken den ausgelobten Erfolg gemeinsam. Die Statuette ist unteilbar. | Ein gesetzlich gebotenes Los bestimmt Ira | 0 | 0 |
 
 ## Nacherfüllung und Ausnahmen von der Fristsetzung (§§ 439–440 BGB)
 
@@ -25893,6 +26185,36 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `GS-enforcement-proof-no` | Der materielle Befund zu § 274 Abs. 2 besteht. Die prozessuale Nachweisvoraussetzung ist ausdrücklich nicht erfüllt. | Leistung kann im geprüften Umfang bis zur Bewirkung der Gegenleistung verweigert werden. · Die Abwendungsregel des § 273 Abs. 3 greift für diese Einrede nicht ein. · Die Geltendmachung führt im geprüften Umfang zur Verurteilung zur Erfüllung Zug um Zug. · Für das bezeichnete Urteil steht die noch nicht bewirkte eigene Leistung der Vollstreckung nach § 322 Abs. 3 und § 274 Abs. 2 im geprüften Umfang nicht entgegen. | 18 | 0 |
 | `GS-enforcement-no-judgment` | Ein materieller Weg zur Verurteilung ist belegt. Ein tatsächlich ergangenes Urteil liegt nicht vor. | Leistung kann im geprüften Umfang bis zur Bewirkung der Gegenleistung verweigert werden. · Die Abwendungsregel des § 273 Abs. 3 greift für diese Einrede nicht ein. · Die Geltendmachung führt im geprüften Umfang zur Verurteilung zur Erfüllung Zug um Zug. | 19 | 0 |
 | `GS-enforcement-default-unrelated` | Die im Vollstreckungsfall behauptete Annahmeverzögerung betrifft ausdrücklich eine andere Pflicht. | Leistung kann im geprüften Umfang bis zur Bewirkung der Gegenleistung verweigert werden. · Die Abwendungsregel des § 273 Abs. 3 greift für diese Einrede nicht ein. · Die Geltendmachung führt im geprüften Umfang zur Verurteilung zur Erfüllung Zug um Zug. | 19 | 0 |
+
+## Nichtigkeit, Rücktritt und Ausschlagung bei beiderseitigen Erbverträgen nach § 2298 BGB
+
+[Quellenzuordnung](../sources/packages/reciprocal-inheritance-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ReciprocalInheritanceContracts.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2298 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Untersucht werden zwei konkret zugeordnete, beiderseits vertragsmäßige Verfügungen desselben Erbvertrags. Eine materielle Vorfrage zur festgestellten Nichtigkeit oder zum abweichenden gemeinsamen Parteiwillen bleibt eine bezeichnete Fallprämisse.
+- Für die ausdrücklich zugeordnete Ausschlagung wird der fachlich geprüfte Wirksamkeitsbefund verwendet. Testierfähigkeit und Form des späteren Testaments sind getrennte Voraussetzungen. Der berichtete Zeitpunkt einer Nichtigkeitsfeststellung bezeichnet das Prüfereignis.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1941 (Erbvertrag und Verfügungsarten), § 2278 (Vertragsmäßige Verfügungen der beiden Teile), § 2293 (Vertraglich vorbehaltener Rücktritt), § 2296 (Persönliche notarielle Erklärung und Zugang), § 1942 (Annahme und Ausschlagung), § 1945 (Form der Ausschlagung), § 2229 (Testierfähigkeit für die spätere Aufhebung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ICB-NULLITY-WHOLE-CONTRACT` | Die ausdrücklich bezeichnete zweite vertragsmäßige Verfügung ist nichtig. Für die beiderseitigen Anordnungen gilt die gesetzliche Folge. | Die konkret festgestellte Nichtigkeit führt zur Unwirksamkeit des ganzen beiderseitigen Erbvertrags. Der Zeitwert bezeichnet die Feststellung. | 1 | 0 |
+| `ICB-ONLY-ONE-CONTRACTUAL-SIDE` | Die zweite bezeichnete Anordnung wurde einseitig getroffen. | — | 2 | 0 |
+| `ICB-OTHER-INTENT-FOR-NULLITY` | Die Vertragsparteien haben von der gesetzlichen Folge für die Nichtigkeit genau dieser Verfügung ausdrücklich abgewichen. | Die beiderseits abweichende Bestimmung verdrängt die gesetzliche Unwirksamkeit des ganzen Erbvertrags in diesem Fall. | 1 | 0 |
+| `ICB-VALID-RESERVED-WITHDRAWAL` | Der im beiderseitigen Vertrag vorbehaltene Rücktritt ist ausgeübt und hebt den ganzen Erbvertrag auf. | Der konkret wirksame vorbehaltene Rücktritt hebt den ganzen beiderseitigen Erbvertrag auf. | 1 | 0 |
+| `ICB-OTHER-INTENT-FOR-WITHDRAWAL` | Der abweichende übereinstimmende Wille schließt bei diesem wirksamen Rücktritt die gesetzliche Aufhebung des ganzen Vertrags aus. | Für den konkreten Rücktritt verdrängt der abweichende Wille die gesetzliche Aufhebung des ganzen beiderseitigen Erbvertrags. | 1 | 0 |
+| `ICB-OTHER-DIES-AND-EXPIRY` | Nach dem festgestellten Tod der anderen Partei erlischt das vorbehaltene Rücktrittsrecht; eine Ausschlagung ist noch offen. | Das vorbehaltene Rücktrittsrecht erlischt beim festgestellten Tod der anderen Vertragspartei. | 1 | 2 |
+| `ICB-DEATH-AND-OTHER-INTENT` | Die Parteien haben für den im Vertrag vorbehaltenen Rücktritt beim Tod der anderen Vertragspartei eine entgegenstehende Regelung getroffen. | Für den konkret bezeichneten Rücktrittsvorbehalt verdrängt der abweichende Wille die gesetzliche Erlöschensfolge beim Tod. | 1 | 2 |
+| `ICB-DISCLAIMER-AND-LATER-WILL` | Der Überlebende schlägt genau das vertraglich Zugewendete wirksam aus und hebt seine eigene Verfügung später persönlich testamentarisch auf. | Das vorbehaltene Rücktrittsrecht erlischt beim festgestellten Tod der anderen Vertragspartei. · Die wirksame Ausschlagung eröffnet dem Überlebenden die testamentarische Aufhebung seiner genau bezeichneten eigenen Verfügung. · Der Überlebende hat die konkrete Aufhebung nach wirksamer Ausschlagung testamentarisch ausgeübt. | 1 | 0 |
+| `ICB-DIFFERENT-BENEFIT-DISCLAIMED` | Ausschlagung bezieht sich auf eine ausdrücklich andere, vom Erbvertrag unabhängige Zuwendung. | Das vorbehaltene Rücktrittsrecht erlischt beim festgestellten Tod der anderen Vertragspartei. | 3 | 0 |
+| `ICB-DISCLAIMER-WITHOUT-LATER-EXERCISE` | Ausschlagung und Aufhebungsbefugnis sind belegt. Eine spätere Ausübung durch Testament ist noch nicht belegt. | Das vorbehaltene Rücktrittsrecht erlischt beim festgestellten Tod der anderen Vertragspartei. · Die wirksame Ausschlagung eröffnet dem Überlebenden die testamentarische Aufhebung seiner genau bezeichneten eigenen Verfügung. | 1 | 1 |
 
 ## Miete eingetragener Schiffe (§ 578a BGB)
 
@@ -31611,6 +31933,34 @@ Für 5902 der 8369 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TG-DATEN-ANDERES-RECHT` | Ein selbständiges anderes Datenschutzrecht bleibt gesondert bestehen | Der eigene datenschutzrechtliche Anspruch bleibt gewahrt | 2 | 0 |
 | `TG-DATEN-INFORMATION-OHNE-ANTRAG` | Gesetzliche Dateninformation ohne Einsichtsverlangen | Der eigene datenschutzrechtliche Anspruch bleibt gewahrt | 2 | 0 |
 | `TG-DATEN-INFORMATION-BESCHRAENKT` | Nachgewiesener Ausschluss erfasst auch antragsunabhängige Information | Ausschluss erfasst auch den geprüften datenschutzrechtlichen Zugang | 2 | 0 |
+
+## Einseitige Verfügungen im Erbvertrag nach § 2299 BGB
+
+[Quellenzuordnung](../sources/packages/unilateral-inheritance-contract-dispositions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/UnilateralInheritanceContractDispositions.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2299 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Verweisung auf das Testamentsrecht ist für den konkreten gewöhnlichen testamentarischen und körperlichen Widerruf ausführbar. Weitere testamentarische Folgefragen und eine Rückgabe nach § 2300 sind gesondert zu prüfen.
+- Eine nur auf eine vertragsmäßige Verfügung gerichtete Aufhebung wird von der Aufhebung des gesamten Vertrags unterschieden. Der für die einseitige Verfügung festgestellte Fortgeltungswille gehört ausdrücklich zum betrachteten Aufhebungsvorgang.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2229 (Testierfähigkeit), § 2253 (Widerruf eines Testaments), § 2254 (Widerruf durch Testament), § 2255 (Widerruf durch Vernichtung oder Veränderungen), § 2290 (Vertragliche Aufhebung), § 2296 (Persönliche notarielle Rücktrittserklärung), § 2298 (Gesamte Aufhebung bei beiderseitigen Verträgen), § 2300 (Besondere Rücknahme nach Verwahrung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ICU-DEPENDENT-ONLY-ON-TESTAMENTARY-RULES` | Die einseitige Testamentsvollstreckerbestellung steht im Erbvertrag und wird später durch ein eigenes Testament widerrufen. | Die konkrete Vertragspartei hat eine zulässige einseitige Verfügung von Todes wegen im Erbvertrag getroffen. · Die genau bezeichnete spätere Erklärung widerruft die frühere einseitige Verfügung nach den für Testamente geltenden Regeln. | 0 | 0 |
+| `ICU-NOT-A-UNILATERAL-CLAUSE` | Die Anordnung ist für die konkret geprüfte Befundzeile ausdrücklich als vertragsmäßig vorgegeben. | — | 2 | 0 |
+| `ICU-ADDITIONAL-AGREED-CANCELLATION` | Ein späterer notarieller Aufhebungsvertrag hebt ein konkret bezeichnetes Vertragsvermächtnis und zugleich die einseitige Bestellung auf. | Der konkrete Vertrag hebt zusammen mit einer vertragsmäßigen Verfügung auch die genau bezeichnete einseitige Verfügung auf. | 0 | 0 |
+| `ICU-ADDITIONAL-CANCELLATION-EXTENT-OPEN` | Die vertragliche Aufhebung des Vermächtnisses ist belegt. Es ist offen, ob der Aufhebungsvertrag auch die bezeichnete einseitige Anordnung erfasst. | — | 0 | 1 |
+| `ICU-LAPSES-WITH-ENTIRE-CONTRACT` | Durch einen wirksamen späteren Vertrag wird die gesamte Urkunde aufgehoben. Der Erblasser wollte die einseitige Bestimmung bei diesem Vorgang nicht aufrechterhalten. | Mit der Aufhebung des ganzen Erbvertrags tritt die konkret bezeichnete einseitige Verfügung außer Kraft. | 1 | 0 |
+| `ICU-PERSISTS-DESPITE-ENTIRE-CANCELLATION` | Die genaue einseitige Verfügung sollte nach dem rechtlich festgestellten Willen trotz vollständiger Aufhebung der Urkunde fortgelten. | Die einseitige Verfügung gilt wegen des konkret festgestellten Fortgeltungswillens trotz der Aufhebung des ganzen Erbvertrags fort. | 1 | 0 |
+| `ICU-PARTIAL-CONTRACTUAL-CANCELLATION` | Die durch Vertrag bewirkte Aufhebung betrifft nur eine bezeichnete andere Vertragsverfügung. | — | 2 | 0 |
+| `ICU-LAPSES-AFTER-ENTIRE-WITHDRAWAL` | Der persönlich ausgeübte, wirksam vorbehaltene Rücktritt hebt den ganzen Erbvertrag auf. Fortgeltung der einseitigen Klausel ist ausdrücklich verneint. | Mit der Aufhebung des ganzen Erbvertrags tritt die konkret bezeichnete einseitige Verfügung außer Kraft. | 1 | 0 |
 
 ## Pflichten, Behelfe und Beendigung beim Nießbrauch nach §§ 1045–1058 BGB
 
