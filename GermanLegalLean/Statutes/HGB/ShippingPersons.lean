@@ -14,6 +14,9 @@ abbrev crewSource := "hgb.478.1.crew-consists-of-captain-officers-and-persons-un
 abbrev captainSource := "hgb.479.1.1.captain-may-conclude-transactions-ordinary-to-ship-operation"
 abbrev freightSource := "hgb.479.1.2.captain-authority-covers-freight-contracts-and-bills-of-lading"
 abbrev restrictionSource := "hgb.479.1.3.restriction-binds-third-party-only-if-known-or-knowable"
+abbrev logEntrySource := "hgb.479.2.1.captain-must-enter-voyage-accidents-in-the-logbook"
+abbrev logMeansSource := "hgb.479.2.2.entry-describes-means-used-to-avert-or-reduce-harm"
+abbrev logCopySource := "hgb.479.2.3.affected-persons-may-demand-certified-copy-of-entries"
 abbrev crewLiabilitySource := "hgb.480.1.1.reeder-is-also-liable-for-crew-and-pilot"
 abbrev cargoLiabilitySource := "hgb.480.1.2.reeder-liable-to-cargo-interests-only-as-carrier"
 
@@ -146,6 +149,42 @@ def CaptainAct.findings (a : CaptainAct) : List (Branch String) :=
    b "restriction-binds-third" restrictionSource
      "Der Dritte muss die Beschränkung der Befugnis gegen sich gelten lassen" a.restrictionBindsThird]
 
+/-! ### § 479 Abs. 2: Tagebuch -/
+
+structure Accident where
+  captain : String
+  ship : String
+  atTime : Moment
+  logbookRequired : Evidence := .unknown
+  duringVoyage : Evidence := .unknown
+  /-- Betrifft Schiff, Personen oder Ladung oder kann sonst einen Vermögensnachteil zur Folge haben. -/
+  relevantHarm : Evidence := .unknown
+  /-- Die verlangende Person ist durch den Unfall betroffen. -/
+  requesterAffected : Evidence := .unknown
+  pinnedVersionApplies : Evidence := .unknown
+  deriving Repr
+
+def Accident.entryDuty (u : Accident) : Guard := .all [
+  .check "Kapitän und Schiff sind bezeichnet" (!u.captain.isEmpty && !u.ship.isEmpty),
+  .fact "Der ausgewiesene HGB-Stand gilt für den geprüften Zeitpunkt" u.pinnedVersionApplies [logEntrySource],
+  .fact "Auf dem Schiff ist ein Tagebuch zu führen" u.logbookRequired [logEntrySource],
+  .fact "Der Unfall ereignet sich während der Reise" u.duringVoyage [logEntrySource],
+  .fact "Der Unfall betrifft Schiff, Personen oder Ladung oder kann einen Vermögensnachteil zur Folge haben"
+    u.relevantHarm [logEntrySource]]
+
+def Accident.copyClaim (u : Accident) : Guard := .all [
+  u.entryDuty,
+  .fact "Die verlangende Person ist durch den Unfall betroffen" u.requesterAffected [logCopySource]]
+
+def Accident.findings (u : Accident) : List (Branch String) :=
+  let b := branch (u.captain ++ " · " ++ u.ship) u.atTime.tick?
+  [b "logbook-entry" logEntrySource
+     "Der Kapitän hat den Unfall in das Tagebuch einzutragen" u.entryDuty,
+   b "logbook-means" logMeansSource
+     "Die Eintragung beschreibt die Mittel zur Abwendung oder Verringerung der Nachteile" u.entryDuty,
+   b "logbook-copy" logCopySource
+     "Der Betroffene kann eine beglaubigte Abschrift der Eintragungen zum Unfall verlangen" u.copyClaim]
+
 /-! ### § 480: Verantwortlichkeit des Reeders -/
 
 structure Liability where
@@ -226,6 +265,15 @@ theorem crew_covers_named_positions_and_persons_under_the_captains_orders :
     !({ crewman with employedByReederOrAusruester := .unknown } : Member).crew.established ∧
     !({ crewman with employedByReederOrAusruester := .unknown } : Member).crew.established false := by decide
 
+def collision : Accident :=
+  { captain := "Kapitän Lorenz", ship := "MS Hanse", atTime := evaluation, logbookRequired := .yes,
+    duringVoyage := .yes, relevantHarm := .yes, requesterAffected := .yes, pinnedVersionApplies := .yes }
+
+theorem logbook_entry_needs_a_logbook_duty_and_copies_go_only_to_the_affected :
+    collision.entryDuty.established ∧ collision.copyClaim.established ∧
+    ({ collision with logbookRequired := .no } : Accident).entryDuty.established false ∧
+    ({ collision with requesterAffected := .no } : Accident).copyClaim.established false := by decide
+
 theorem captain_authority_is_limited_by_restrictions_known_to_the_third_party :
     ordinaryAct.ordinaryAuthority.established ∧ ordinaryAct.freightAuthority.established false ∧
     ({ ordinaryAct with ordinaryToShipOperation := .no, freightContractOrBill := .yes } : CaptainAct).freightAuthority.established ∧
@@ -250,7 +298,11 @@ private def memberCase (id description : String) (m : Member) : PackageCase :=
 
 private def captainCase (id description : String) (a : CaptainAct) : PackageCase :=
   ⟨"hgb-shipping-" ++ id, description, a.findings, a.atTime.tick?, [],
-    ["Geprüft ist die Vertretungsbefugnis nach § 479 Abs. 1. Das Tagebuch nach Absatz 2 und die bürgerlich-rechtliche Wirksamkeit des Geschäfts bleiben außer Betracht."]⟩
+    ["Geprüft ist die Vertretungsbefugnis nach § 479 Abs. 1. Die bürgerlich-rechtliche Wirksamkeit des Geschäfts bleibt außer Betracht."]⟩
+
+private def accidentCase (id description : String) (u : Accident) : PackageCase :=
+  ⟨"hgb-shipping-" ++ id, description, u.findings, u.atTime.tick?, [],
+    ["Geprüft ist die Eintragungspflicht nach § 479 Abs. 2. Ob ein Tagebuch zu führen ist, folgt aus anderen Vorschriften und wird als Beleg eingegeben."]⟩
 
 private def liabilityCase (id description : String) (l : Liability) : PackageCase :=
   ⟨"hgb-shipping-" ++ id, description, l.findings, l.tortfeasor.atTime.tick?, [],
@@ -292,6 +344,14 @@ def cases : List PackageCase := [
     { ordinaryAct with restrictionExists := .yes, thirdKnewRestriction := .no, thirdShouldHaveKnown := .unknown },
   captainCase "captain-not-the-captain" "Der Handelnde ist nicht Kapitän des Schiffes."
     { ordinaryAct with isCaptain := .no },
+  accidentCase "logbook-collision" "Das Schiff kollidiert auf der Reise mit einer Kaimauer; die geschädigte Hafengesellschaft verlangt eine beglaubigte Abschrift."
+    collision,
+  accidentCase "logbook-not-required" "Für das Schiff ist kein Tagebuch zu führen."
+    { collision with logbookRequired := .no },
+  accidentCase "logbook-in-port" "Der Unfall ereignet sich während der Liegezeit außerhalb der Reise."
+    { collision with duringVoyage := .no },
+  accidentCase "logbook-not-affected" "Ein unbeteiligter Journalist verlangt eine Abschrift der Eintragung."
+    { collision with requesterAffected := .no },
   liabilityCase "liability-crew-member" "Ein Besatzungsmitglied schädigt einen Dritten in Ausübung seiner Tätigkeit." crewTort,
   liabilityCase "liability-cargo-claim" "Ein Besatzungsmitglied beschädigt Ladung; der Ladungsbeteiligte nimmt den Reeder in Anspruch."
     { crewTort with cargoDamageClaim := .yes },

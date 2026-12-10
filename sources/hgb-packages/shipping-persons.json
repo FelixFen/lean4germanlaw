@@ -4,7 +4,7 @@
   "normSet": "hgb-gii-xml-20261204-215503",
   "leanModule": "GermanLegalLean.Statutes.HGB.ShippingPersons",
   "limits": [
-    "Modelliert werden die Begriffe Reeder, Ausrüster und Schiffsbesatzung, die Vertretungsmacht des Kapitäns nach § 479 Abs. 1 und die Zurechnung nach § 480. Das Tagebuch nach § 479 Abs. 2, der Inhalt der Verfrachterhaftung nach § 509 und die Haftung des Schädigers selbst werden nicht hergeleitet. Tatsachen wie Eigentum, Betreiben zum Erwerb durch Seefahrt und Anstellung werden als Belege eingegeben."
+    "Modelliert werden die Begriffe Reeder, Ausrüster und Schiffsbesatzung, die Vertretungsmacht des Kapitäns nach § 479 Abs. 1, die Eintragungspflicht ins Tagebuch nach § 479 Abs. 2 und die Zurechnung nach § 480. Ob ein Tagebuch zu führen ist, der Inhalt der Verfrachterhaftung nach § 509 und die Haftung des Schädigers selbst werden nicht hergeleitet. Tatsachen wie Eigentum, Betreiben zum Erwerb durch Seefahrt und Anstellung werden als Belege eingegeben."
   ],
   "sections": [
     {
@@ -162,7 +162,7 @@
       "paragraph": "479",
       "xmlDocumentId": "BJNR002190897BJNE038902377",
       "sha256": "d956ddc184d1a30310140e47bb795c9912b99fe5c5aeda0e4e7a4bd97a6b2d9d",
-      "inventoryComplete": false,
+      "inventoryComplete": true,
       "statements": [
         {
           "id": "hgb.479.1.1.captain-may-conclude-transactions-ordinary-to-ship-operation",
@@ -238,6 +238,78 @@
           ],
           "premises": [
             "Kenntnis und Kennenmüssen des Dritten werden als Belege eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.479.2.1.captain-must-enter-voyage-accidents-in-the-logbook",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist auf dem Schiff ein Tagebuch zu führen, so hat der Kapitän alle Unfälle einzutragen, die sich während der Reise ereignen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShippingPersons.Accident.entryDuty",
+            "GermanLegalLean.HGB.ShippingPersons.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShippingPersons.Examples.logbook_entry_needs_a_logbook_duty_and_copies_go_only_to_the_affected"
+          ],
+          "caseIds": [
+            "hgb-shipping-logbook-collision",
+            "hgb-shipping-logbook-not-required",
+            "hgb-shipping-logbook-in-port",
+            "hgb-shipping-logbook-not-affected"
+          ],
+          "premises": [
+            "Ob ein Tagebuch zu führen ist, folgt aus anderen Vorschriften und wird als Beleg eingegeben."
+          ]
+        },
+        {
+          "id": "hgb.479.2.2.entry-describes-means-used-to-avert-or-reduce-harm",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Unfälle sind unter Angabe der Mittel zu beschreiben, die zur Abwendung oder Verringerung der Nachteile angewendet wurden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShippingPersons.Accident.entryDuty",
+            "GermanLegalLean.HGB.ShippingPersons.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShippingPersons.Examples.logbook_entry_needs_a_logbook_duty_and_copies_go_only_to_the_affected"
+          ],
+          "caseIds": [
+            "hgb-shipping-logbook-collision",
+            "hgb-shipping-logbook-not-required",
+            "hgb-shipping-logbook-in-port",
+            "hgb-shipping-logbook-not-affected"
+          ],
+          "premises": [
+            "Der Inhalt der Beschreibung wird nicht geprüft, nur dass die Eintragungspflicht ihn umfasst."
+          ]
+        },
+        {
+          "id": "hgb.479.2.3.affected-persons-may-demand-certified-copy-of-entries",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die durch den Unfall Betroffenen können eine Abschrift der Eintragungen zum Unfall sowie eine Beglaubigung dieser Abschrift verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.HGB.ShippingPersons.Accident.copyClaim",
+            "GermanLegalLean.HGB.ShippingPersons.Accident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.HGB.ShippingPersons.Examples.logbook_entry_needs_a_logbook_duty_and_copies_go_only_to_the_affected"
+          ],
+          "caseIds": [
+            "hgb-shipping-logbook-collision",
+            "hgb-shipping-logbook-not-required",
+            "hgb-shipping-logbook-in-port",
+            "hgb-shipping-logbook-not-affected"
+          ],
+          "premises": [
+            "Die Betroffenheit des Verlangenden wird als Beleg eingegeben."
           ]
         }
       ]

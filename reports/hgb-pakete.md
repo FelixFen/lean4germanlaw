@@ -2,11 +2,11 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `hgb-gii-xml-20261204-215503` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/hgb-manifest.json) · [Maschinenlesbarer Bericht](hgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](hgb-pakete-faelle.json.gz)
 
-224 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1075 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 223 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 223 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+224 der 663 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 1078 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 224 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 224 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 852 Beweisterme und 1811 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4280 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 853 Beweisterme und 1814 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 4284 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 1075 der 1075 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 1078 der 1078 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
@@ -8303,12 +8303,12 @@ Für 1075 der 1075 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | § 476 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 | § 477 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 | § 478 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 479 | 3 | 3 | 0 | 0 | Teilinventar |
+| § 479 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 | § 480 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
-- Modelliert werden die Begriffe Reeder, Ausrüster und Schiffsbesatzung, die Vertretungsmacht des Kapitäns nach § 479 Abs. 1 und die Zurechnung nach § 480. Das Tagebuch nach § 479 Abs. 2, der Inhalt der Verfrachterhaftung nach § 509 und die Haftung des Schädigers selbst werden nicht hergeleitet. Tatsachen wie Eigentum, Betreiben zum Erwerb durch Seefahrt und Anstellung werden als Belege eingegeben.
+- Modelliert werden die Begriffe Reeder, Ausrüster und Schiffsbesatzung, die Vertretungsmacht des Kapitäns nach § 479 Abs. 1, die Eintragungspflicht ins Tagebuch nach § 479 Abs. 2 und die Zurechnung nach § 480. Ob ein Tagebuch zu führen ist, der Inhalt der Verfrachterhaftung nach § 509 und die Haftung des Schädigers selbst werden nicht hergeleitet. Tatsachen wie Eigentum, Betreiben zum Erwerb durch Seefahrt und Anstellung werden als Belege eingegeben.
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
@@ -8329,6 +8329,10 @@ Für 1075 der 1075 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `hgb-shipping-captain-restriction-unknown-to-third` | Die Befugnis ist beschränkt; der Dritte kannte sie nicht und musste sie nicht kennen. | Der Kapitän ist für den Reeder zu diesem gewöhnlichen Geschäft befugt | 2 | 0 |
 | `hgb-shipping-captain-restriction-open` | Die Befugnis ist beschränkt; ob der Dritte sie kennen musste, ist offen. | Der Kapitän ist für den Reeder zu diesem gewöhnlichen Geschäft befugt | 1 | 1 |
 | `hgb-shipping-captain-not-the-captain` | Der Handelnde ist nicht Kapitän des Schiffes. | — | 3 | 0 |
+| `hgb-shipping-logbook-collision` | Das Schiff kollidiert auf der Reise mit einer Kaimauer; die geschädigte Hafengesellschaft verlangt eine beglaubigte Abschrift. | Der Kapitän hat den Unfall in das Tagebuch einzutragen · Die Eintragung beschreibt die Mittel zur Abwendung oder Verringerung der Nachteile · Der Betroffene kann eine beglaubigte Abschrift der Eintragungen zum Unfall verlangen | 0 | 0 |
+| `hgb-shipping-logbook-not-required` | Für das Schiff ist kein Tagebuch zu führen. | — | 3 | 0 |
+| `hgb-shipping-logbook-in-port` | Der Unfall ereignet sich während der Liegezeit außerhalb der Reise. | — | 3 | 0 |
+| `hgb-shipping-logbook-not-affected` | Ein unbeteiligter Journalist verlangt eine Abschrift der Eintragung. | Der Kapitän hat den Unfall in das Tagebuch einzutragen · Die Eintragung beschreibt die Mittel zur Abwendung oder Verringerung der Nachteile | 1 | 0 |
 | `hgb-shipping-liability-crew-member` | Ein Besatzungsmitglied schädigt einen Dritten in Ausübung seiner Tätigkeit. | Der Reeder haftet neben dem Schädiger für den Schaden | 1 | 0 |
 | `hgb-shipping-liability-cargo-claim` | Ein Besatzungsmitglied beschädigt Ladung; der Ladungsbeteiligte nimmt den Reeder in Anspruch. | Der Reeder haftet neben dem Schädiger für den Schaden · Der Reeder haftet dem Ladungsbeteiligten nur wie ein Verfrachter (§ 509 HGB entsprechend) | 0 | 0 |
 | `hgb-shipping-liability-pilot` | Ein an Bord tätiger Lotse schädigt einen Dritten. | Der Reeder haftet neben dem Schädiger für den Schaden | 1 | 0 |
