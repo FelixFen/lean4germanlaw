@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-118 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 327 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 83 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 83 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+119 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 330 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 84 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 84 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 219 Beweisterme und 398 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 385 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 222 Beweisterme und 402 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 393 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 244 der 327 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 246 der 330 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 69 | 71 |
-| 2 · Besonderer Teil | 406 | 49 | 357 |
+| 2 · Besonderer Teil | 406 | 50 | 356 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -721,6 +721,31 @@ Für 244 der 327 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-49-theft` | Diebstahl: bis fünf Jahre oder Geldstrafe. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 1 Monat bis 3 Jahren und 9 Monaten oder Geldstrafe von 5 bis 270 Tagessätzen · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
 | `stgb-49-assault` | Gefährliche Körperverletzung: sechs Monate bis zehn Jahre. | Gemilderter Strafrahmen nach § 49 Abs. 1: Freiheitsstrafe von 1 Monat bis 7 Jahren und 6 Monaten · Ermessensmilderung nach § 49 Abs. 2: Freiheitsstrafe von 1 Monat bis 10 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 0 | 0 |
 | `stgb-38-invalid-range` | Ein Strafrahmen von zwanzig Jahren überschreitet § 38 Abs. 2. | — | 2 | 0 |
+
+## Erschleichen von Leistungen nach § 265a StGB
+
+[Quellenzuordnung](../sources/stgb-packages/obtaining-services.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/ObtainingServices.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 265a | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind § 265a Abs. 1 bis 3 mit Subsidiarität, Versuch und entsprechender Geltung der §§ 247 und 248a.
+- Ob eine Leistung erschlichen ist und ob sie geringwertig ist, wird nicht ausgelegt, sondern eingegeben.
+- Welche andere Vorschrift schwerer bedroht ist, wird nicht ermittelt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-265a-fare-dodging` | Tim Lang fährt mit der U-Bahn, ohne einen Fahrschein zu lösen, und will nicht zahlen. | Erschleichen von Leistungen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-265a-forgot-ticket` | Tim Lang hat seine Monatskarte vergessen; er will das Entgelt nicht vorenthalten. | — | 3 | 0 |
+| `stgb-265a-attempt` | Tim Lang wird schon an der Sperre angehalten, bevor er den Bahnsteig betritt. | Versuchtes Erschleichen von Leistungen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-265a-subsidiary` | Die Leistung wird durch einen gefälschten Fahrschein erlangt; die schwerer bedrohte Tat geht vor. | — | 3 | 0 |
+| `stgb-265a-petty` | Eine einzelne Kurzstreckenfahrt; die Staatsanwaltschaft verneint das öffentliche Interesse. | Erschleichen von Leistungen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 1 | 0 |
+| `stgb-265a-petty-public-interest` | Wiederholtes Schwarzfahren auf der Kurzstrecke; die Staatsanwaltschaft bejaht das öffentliche Interesse. | Erschleichen von Leistungen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 2 | 0 |
+| `stgb-265a-relative` | Tim Lang schleicht sich in das Kino seines Vaters. | Erschleichen von Leistungen: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 1 | 0 |
+| `stgb-265a-not-covered` | Tim Lang lässt sich von einem Privatfahrer mitnehmen, ohne dass eine erfasste Leistung vorliegt. | — | 3 | 0 |
 
 ## Unterlassen, Handeln für einen anderen und parlamentarische Äußerungen nach §§ 13, 14, 36, 37 StGB
 
