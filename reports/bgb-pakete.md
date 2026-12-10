@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1858 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7557 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1842 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1827 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1871 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7609 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1855 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1840 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 4318 Beweisterme und 13876 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15426 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 4411 Beweisterme und 14023 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15554 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5348 der 7609 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 594 | 295 |
+| 2 · Recht der Schuldverhältnisse | 889 | 600 | 289 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 274 | 203 |
-| 5 · Erbrecht | 436 | 308 | 128 |
+| 4 · Familienrecht | 477 | 276 | 201 |
+| 5 · Erbrecht | 436 | 313 | 123 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -237,6 +237,51 @@ Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `GA-AUSBILDUNGSANSPRUCH-ERBFAEHIGKEIT-DURCH-GEBURTSFIKTION` | Der zum Erbfall bereits gezeugte Abkömmling wird später lebend geboren. Die Erbfähigkeit folgt aus § 1923 Absatz 2. | Der überlebende Ehegatte muss dem bezeichneten bedürftigen Abkömmling im geprüften Umfang aus dem zusätzlichen Viertel Mittel zu angemessener Ausbildung gewähren. | 0 | 0 |
 | `GA-BEENDIGUNG-OHNE-TOD` | Der gesetzliche Güterstand ist zu Lebzeiten durch einen wirksamen Ehevertrag beendet worden. | Wegen der Beendigung des Güterstands außerhalb eines Todesfalls richtet sich der Ausgleich nach §§ 1373 bis 1390. | 0 | 0 |
 | `GA-BEENDIGUNG-DURCH-TOD` | Die Beendigung beruht auf dem Tod eines Ehegatten. Der Anwendungsbereich des § 1372 ist widerlegt. | — | 1 | 0 |
+
+## Verzeichnis und Ausgleichsforderung (§§ 1377–1378 BGB)
+
+[Quellenzuordnung](../sources/packages/accrued-gains-settlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AccruedGainsSettlementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1377 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1378 | 9 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Vermutungsregel, rechnerischer Vermutungsbetrag und tatsächlich festgestellte Vermögenswerte bleiben getrennt. Der Gegenbeweis ist für den konkreten Verfahrensfall gesondert zu prüfen. Die Behauptung eines Fehlens des gesamten Verzeichnisses steht im Streit mit dem nachgewiesenen Teilverzeichnis. Bei fehlender Abgrenzung bleibt der Gesamtbetrag offen. Die bezifferte Vermutungsbasis wird gegebenenfalls aus dem vollständigen Endvermögen einschließlich § 1375-Hinzurechnungen ermittelt.
+- Anspruch, gesetzliche Obergrenze, Entstehung, Vererblichkeit und Übertragbarkeit werden getrennt ausgewiesen. Die Wirkung einer konkreten Abtretung, Stundung oder Fälligkeit setzt eine gesonderte Prüfung voraus. Die Beurteilung der familiengerichtlichen Akte und der Beurkundung ist dem jeweiligen Vorgang zugeordnet.
+- Die Rechnung verknüpft zwei geprüfte Bilanzen und den zugehörigen Ausgleichsweg. Ein positiver Betrag im Todesfall wird auf den kombinierten gesetzlichen Weg gegen den Nachlass für einen überlebenden, weder erbenden noch als Vermächtnisnehmer bedachten Ehegatten bezogen.
+- Bei negativem Nettobestand des Schuldners mit positiver Hinzurechnung lässt das Standardmodell die besondere Kombination für die Höchstgrenze offen. Zwei ausdrücklich fiktive Rechenprofile vergleichen einen Ausgangsbetrag ab null und die vorrangige Addition zum signierten Nettobestand. Eine ermittelte Auslegung dieses Grenzfalls wird dadurch nicht behauptet.
+- Absatz 4 des § 1378 ist im Quellstand als weggefallen ausgewiesen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1035 (Aufnahme, Aufnahmetag, Unterschriften, Beglaubigung, Stelle, Kosten und Vorschuss.), § 127a (Ersetzung der notariellen Beurkundung durch gerichtlichen Vergleich und vorschriftsmäßiges Protokoll.), § 1371 (Absatz 2. Vermögensrechtlicher Ausgleich im gesetzlich bezeichneten Todesfall.), § 1372 (Ausgleich bei Beendigung aus anderem Grund.), § 1373 (Positiver Überschuss zwischen den Vermögensbeständen.), § 1375 (Absatz 2 Satz 1. Einzeln ermittelte, zum Endvermögen hinzuzurechnende Beträge.), § 1384 (Abweichender Stichtag zur Berechnung und Anspruchshöhe bei Scheidung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 160 (Absatz 3 Nummer 1. Feststellung des Vergleichs im Protokoll.), § 292 (Zulässigkeit des Gegenbeweises gegen eine gesetzliche Vermutung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+- FamFG § 112 (Nummer 2. Güterrechtssachen als Familienstreitsachen.), § 113 (Absatz 1. Entsprechende Anwendung der ZPO in Ehe- und Familienstreitsachen.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `ZA-GEMEINSAMES-VERZEICHNIS` | Beide Ehegatten haben für dieselbe abgegrenzte Liste Wert und Bestand gemeinsam festgestellt. | Im Verhältnis dieser Ehegatten wird die Richtigkeit des für den bezeichneten Umfang gemeinsam festgestellten Verzeichnisses vermutet. | 1 | 0 |
+| `ZA-MITWIRKUNG-KOSTENVORSCHUSS-UND-SACHVERSTAENDIGE` | Die Ehegatten können jeweils Mitwirkung verlangen. Der antragstellende Ehegatte trägt die Kosten der beantragten Aufnahme und einer eigenen Sachverständigenbewertung. | Der Antragsteller kann die Mitwirkung des anderen Ehegatten bei der Aufnahme dieses Verzeichnisses verlangen. · Zum Verzeichnis gehören nach der entsprechenden Anwendung von § 1035 der Aufnahmetag und die Unterschriften beider Ehegatten. · Dieser Ehegatte kann den Wert der bezeichneten Position auf eigene Kosten durch Sachverständige feststellen lassen. · Dieser Ehegatte kann die Aufnahme durch den konkret zuständigen Notar verlangen. · Der Ehegatte, der diese Aufnahme oder Beglaubigung verlangt, trägt ihre Kosten und schießt sie vor. | 0 | 0 |
+| `ZA-BEGLAUBIGUNG-ERST-BEI-VERLANGEN-KOSTEN` | Die öffentliche Beglaubigung kann verlangt werden. Ein konkretes Verlangen ist ausdrücklich verneint. | Dieser Ehegatte kann die öffentliche Beglaubigung der Unterzeichnung verlangen. | 1 | 0 |
+| `ZA-VERLANGEN-VOR-DIESER-EHESCHLIESSUNG` | Die datierte Anforderung einer Beglaubigung fiel vor die Eheschließung der beiden Beteiligten. | Dieser Ehegatte kann die öffentliche Beglaubigung der Unterzeichnung verlangen. | 1 | 0 |
+| `ZA-KEIN-VERZEICHNIS-NACHGEWIESEN` | Eine für den gesamten Anfangsbestand maßgebliche Liste fehlt nach vollständiger Sachprüfung. | Für den bezeichneten Umfang fehlt ein aufgenommenes Verzeichnis. Das Endvermögen bildet insoweit die gesetzliche Vermutungsgrundlage für den Zugewinn. · Aus dem festgestellten Endvermögen einschließlich der gesetzlichen Hinzurechnungen ergibt sich eine Vermutungsbasis von 2401 Vergleichseuro. | 0 | 0 |
+| `ZA-TEILVERZEICHNIS-BETRAG-OFFEN` | Für das Vermögen liegt ein Teilverzeichnis vor. Ein separates Verzeichnis für die restlichen bekannten Anfangsschulden ist ausdrücklich ausgeschlossen. | Für den bezeichneten Umfang fehlt ein aufgenommenes Verzeichnis. Das Endvermögen bildet insoweit die gesetzliche Vermutungsgrundlage für den Zugewinn. | 0 | 1 |
+| `ZA-TEILVERZEICHNIS-UND-WIDERSPRUCH-ZUM-GESAMTFEHLBESTAND` | Ein vorhandenes Teilverzeichnis wird neben der Behauptung geprüft, im gesamten Umfang sei eine Aufnahme unterblieben. | — | 0 | 2 |
+| `ZA-VERMUTUNGSBETRAG-NACH-HINZURECHNUNG` | Das Verzeichnis fehlt. Der Saldo zum Endstichtag beträgt 10. Eine geprüfte Vermögensminderung erhöht die gesetzliche Vermutungsbasis um 100. | Für den bezeichneten Umfang fehlt ein aufgenommenes Verzeichnis. Das Endvermögen bildet insoweit die gesetzliche Vermutungsgrundlage für den Zugewinn. · Aus dem festgestellten Endvermögen einschließlich der gesetzlichen Hinzurechnungen ergibt sich eine Vermutungsbasis von 110 Vergleichseuro. | 0 | 0 |
+| `ZA-VERZEICHNIS-UNGEKLAERT` | Ob das Verzeichnis angelegt wurde, ist offen. | — | 0 | 2 |
+| `ZA-HALBER-UEBERSCHUSS` | Die Zugewinne betragen 1401 und 400. Die Hälfte der Differenz wird exakt als 1001/2 Vergleichseuro berechnet. | Die Hälfte des Zugewinnüberschusses vor Begrenzung beträgt 1001/2 Vergleichseuro. · Die Obergrenze nach Berücksichtigung gesetzlicher Hinzurechnungen beträgt 2401 Vergleichseuro. · Die bei Beendigung des Güterstands entstandene Ausgleichsforderung beträgt 1001/2 Vergleichseuro. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung vererblich. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung übertragbar. | 1 | 0 |
+| `ZA-OBERGRENZE-NETTOBESTAND` | Der Zugewinnüberschuss führt vor Begrenzung zu 305 Vergleichseuro. Der tatsächliche Netto-Endbestand begrenzt den Anspruch auf 10. | Die Hälfte des Zugewinnüberschusses vor Begrenzung beträgt 305 Vergleichseuro. · Die Obergrenze nach Berücksichtigung gesetzlicher Hinzurechnungen beträgt 10 Vergleichseuro. · Die bei Beendigung des Güterstands entstandene Ausgleichsforderung beträgt 10 Vergleichseuro. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung vererblich. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung übertragbar. | 1 | 0 |
+| `ZA-OBERGRENZE-MIT-HINZURECHNUNG` | Das tatsächlich vorhandene Nettovermögen beträgt 10. Eine bezifferte Vermögensminderung erhöht die Obergrenze um 100. | Die Hälfte des Zugewinnüberschusses vor Begrenzung beträgt 355 Vergleichseuro. · Die Obergrenze nach Berücksichtigung gesetzlicher Hinzurechnungen beträgt 110 Vergleichseuro. · Berücksichtigte Vermögensminderungen erhöhen die für die Ausgleichsforderung maßgebliche Obergrenze. · Die bei Beendigung des Güterstands entstandene Ausgleichsforderung beträgt 110 Vergleichseuro. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung vererblich. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung übertragbar. | 0 | 0 |
+| `ZA-UEBERSCHULDUNG-UND-HINZURECHNUNG-OFFEN` | Es liegt ein negativer Netto-Endbestand und eine gesetzliche Hinzurechnung vor. Der Umgang mit der Obergrenze in dieser Kombination bleibt offen. | Die Hälfte des Zugewinnüberschusses vor Begrenzung beträgt 325 Vergleichseuro. · Berücksichtigte Vermögensminderungen erhöhen die für die Ausgleichsforderung maßgebliche Obergrenze. | 0 | 4 |
+| `ZA-RECHTSSCHEIDUNG-RECHNUNG-UND-ENTSTEHUNG` | Die Berechnung knüpft an die Rechtshängigkeit an. Die übertragbare und vererbliche Forderung entsteht später beim Güterstandsende. | Die Hälfte des Zugewinnüberschusses vor Begrenzung beträgt 1001/2 Vergleichseuro. · Die Obergrenze nach Berücksichtigung gesetzlicher Hinzurechnungen beträgt 2401 Vergleichseuro. · Die bei Beendigung des Güterstands entstandene Ausgleichsforderung beträgt 1001/2 Vergleichseuro. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung vererblich. · Seit der Beendigung dieses Güterstands ist die entstandene Ausgleichsforderung übertragbar. | 1 | 0 |
+| `ZA-BEURKUNDUNGSERSETZENDES-PROTOKOLL` | Der konkrete Vergleich in Ehesachen wurde protokolliert. | Die im laufenden Auflösungsverfahren für den Auflösungsfall getroffene Zugewinnausgleichsvereinbarung unterliegt dem gesetzlichen Beurkundungserfordernis. · Das gesetzliche Beurkundungserfordernis ist für diese Vereinbarung erfüllt. · Die konkrete Protokollierung des gerichtlichen Vergleichs im Verfahren in Ehesachen ersetzt nach § 127a die notarielle Beurkundung. | 0 | 0 |
+| `ZA-FREMDES-PROTOKOLL` | Ein gerichtliches Protokoll liegt vor und bezeichnet eine andere Abrede. | Die im laufenden Auflösungsverfahren für den Auflösungsfall getroffene Zugewinnausgleichsvereinbarung unterliegt dem gesetzlichen Beurkundungserfordernis. | 1 | 1 |
+| `ZA-VEREINBARUNG-VOR-DIESER-EHESCHLIESSUNG` | Protokoll und Verfahren datieren vor dem Beginn der bezeichneten Ehe. | — | 3 | 0 |
+| `ZA-DISPOSITION-VOR-GUETERSTANDSENDE` | Eine Verpflichtung zur Verfügung über die Forderung wird vor Beendigung des Güterstands versucht. Die spezielle Auflösungsvereinbarung ist ausgeschlossen. | Vor der Beendigung des Güterstands ist die versuchte Verpflichtung zur Verfügung über die Ausgleichsforderung in diesem Umfang ausgeschlossen. | 0 | 0 |
+| `ZA-DISPOSITION-IM-AUFLOESUNGSVERFAHREN` | Die konkret zugeordnete Vereinbarung regelt den Zugewinnausgleich während eines Auflösungsverfahrens für den Auflösungsfall. | Die im laufenden Auflösungsverfahren für den Auflösungsfall getroffene Zugewinnausgleichsvereinbarung unterliegt dem gesetzlichen Beurkundungserfordernis. · Das gesetzliche Beurkundungserfordernis ist für diese Vereinbarung erfüllt. · Die konkrete Protokollierung des gerichtlichen Vergleichs im Verfahren in Ehesachen ersetzt nach § 127a die notarielle Beurkundung. | 1 | 0 |
 
 ## §§ 952–957 BGB: Urkunden, Trennung, Aneignung und Fruchterwerb
 
@@ -3266,6 +3311,186 @@ Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `V-964-OCCUPIED` | S zieht in eine fremde mit R besetzte Bienenwohnung ein. Für R und S sind jeweils Eigentum und ein weiteres Recht belegt. | Eigentum von R an Altbesatz R erstreckt sich auf den eingezogenen Schwarm Schwarm S. · Recht RD von D an Altbesatz R erstreckt sich auf den eingezogenen Schwarm Schwarm S. · Eigentum von A an Schwarm S erlischt am eingezogenen Schwarm. · Recht SK von K an Schwarm S erlischt am eingezogenen Schwarm. | 4 | 0 |
 | `V-964-VACANT` | S zieht in eine bestätigtermaßen unbesetzte Bienenwohnung ein. | — | 8 | 0 |
 | `V-964-OCCUPANCY-OPEN` | S ist eingezogen. Die Belegung der fremden Bienenwohnung im Einzugszeitpunkt ist offen. | — | 4 | 4 |
+
+## Werkvertragsrecht und Vergütungsanpassung nach § 650q BGB
+
+[Quellenzuordnung](../sources/packages/architect-engineer-applicable-law.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ArchitectEngineerApplicableLawCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650q | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket bestimmt die einschlägige Rechtsgrundlage je Planervertrag, Anordnung und einzelner Leistung. Die Definition der Leistungsbilder und die Bezifferung eines Honorars nach HOAI oder § 650c bleiben eigene Arbeiten.
+- Der § 650b Abs. 2-Befund wird für den konkreten Planungsvertrag mit geprüftem Wirksamkeitszeitpunkt übernommen. Die gewöhnliche Bauvertragsprüfung nach § 650a wird dabei nicht auf den Planungsvertrag übertragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 650p (Vertragstyp und zugehöriges Bauvorhaben), § 631 (Beispiel für den allgemeinen Werkvertrag im ersten Kapitel), § 650b (Anordnung in Textform nach Absatz 2 und Verweisung in § 650q Abs. 1), § 650c (Auffangregel zur Vergütungsanpassung für die nicht erfasste Leistung), § 650e (Sicherungshypothek), § 650f (Bauhandwerkersicherung), § 650g (Zustandsfeststellung und Schlussrechnung), § 650h (Schriftform von Kündigungen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- HOAI § 1 (Sachlicher Geltungsbereich der Verordnung), § 3 (Grundleistungen, Leistungsbilder, Phasen und Besondere Leistungen), § 6 (Grundlagen der Honorarermittlung), § 7 (Honorarvereinbarung und Basishonorarsatz für Grundleistungen), § 10 (Besondere Voraussetzungen bei geänderten Leistungen und wiederholten Grundleistungen), § 57 (Übergangsvorschriften und Vertragszeitpunkt). [Archiv](../sources/originals/hoai-gii-xml-20260506-175753/xml.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/hoai_2013/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 67–69. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 24–25. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650q-WERKVERTRAGSRECHT-ABNAHME` | Die gewöhnliche Abnahmeregel aus dem ersten Kapitel passt zur geprüften Planerleistung. | § 640 findet für diese Frage im zugeordneten Planungsvertrag entsprechende Anwendung. | 0 | 0 |
+| `650q-SCHRIFTFORM-650H` | Die Schriftform für Kündigungen gilt für den qualifizierten Planungsvertrag entsprechend. | § 650h findet für diese Frage im zugeordneten Planungsvertrag entsprechende Anwendung. | 0 | 0 |
+| `650q-VORRANG-INDIVIDUELL-GEPRUEFT` | Für den konkret eingeordneten Kündigungsfolgenausschnitt verdrängt die speziellere Regel den allgemeinen Rückgriff. | — | 1 | 0 |
+| `650q-EILRECHT-650D-AUSSERHALB` | § 650d gehört nicht zu den von Absatz 1 in Bezug genommenen Vorschriften. | — | 1 | 0 |
+| `650q-HOAI-HINZUKOMMENDE-LEISTUNG` | Eine wirksame Anordnung führt zu einer erfassten Grundleistung der Entwurfsplanung. | Die Entgeltberechnungsregeln der geltenden HOAI sind für die Position Zusätzliche Entwurfsplanung heranzuziehen. | 1 | 0 |
+| `650q-650C-ENTFALLENDE-LEISTUNG` | Eine andere Position derselben Anordnung entfällt. Die geltende HOAI erfasst sie nicht. | § 650c gilt entsprechend für die Position Entfallene Projektkommunikation. | 1 | 0 |
+| `650q-HOAI-EINORDNUNG-OFFEN` | Die Zuordnung der einzeln bezeichneten Leistung zum Leistungsbild bleibt offen. | — | 0 | 2 |
+| `650q-ANORDNUNG-UNWIRKSAM` | Die bezeichnete Anordnung erfüllt die entsprechende Anwendungsregel des § 650b Abs. 2 nicht. | — | 2 | 0 |
+| `650q-HOAI-FASSUNG-OFFEN` | Die für die konkrete Anordnung geltende HOAI-Fassung ist noch nicht bestimmt. | — | 1 | 1 |
+
+## Vertragstypische Planungs- und Überwachungspflichten nach § 650p BGB
+
+[Quellenzuordnung](../sources/packages/architect-engineer-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ArchitectEngineerContractCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650p | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Privatrechtliches Vorhaben mit bereits geschlossenem Architekten- oder Ingenieurvertrag. Abgrenzung zur bloßen Akquise, Erforderlichkeit und Wesentlichkeit werden rechtlich oder fachlich gesondert festgestellt.
+- Aus dem Leistungsbild der HOAI wird keine Planungspflicht abgeleitet. Inhaltliche Kostenprüfung und Vertragsschluss im Übrigen bleiben außerhalb der Paketsemantik.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 631 (Werkvertrag und versprochener Werkerfolg), § 650r (Das Sonderkündigungsrecht setzt qualifizierte Vorlage nach § 650p Abs. 2 voraus). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 66–68. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 24–25. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650p-VEREINBARTES-ZIEL-UND-OFFENE-PLANUNG` | Der barrierefreie Zugang ist vereinbart. Die Anzahl der Obergeschosse ist noch offen. | Die für das vereinbarte Ziel beim gegebenen Planungs- und Ausführungsstand erforderliche Leistung ist geschuldet. · Der Unternehmer muss für die noch offenen wesentlichen Ziele zunächst eine Planungsgrundlage erstellen. · Planungsgrundlage und Kosteneinschätzung sind dem Besteller zusammen zur Zustimmung vorzulegen. · Planungsgrundlage und rechtlich genügende Kosteneinschätzung liegen zusammen zur Zustimmung vor. | 0 | 0 |
+| `650p-LEISTUNG-BEIM-STAND-NICHT-ERFORDERLICH` | Die geprüfte Leistung ist beim festgestellten Planungs- und Ausführungsstand nicht erforderlich. | Der Unternehmer muss für die noch offenen wesentlichen Ziele zunächst eine Planungsgrundlage erstellen. · Planungsgrundlage und Kosteneinschätzung sind dem Besteller zusammen zur Zustimmung vorzulegen. · Planungsgrundlage und rechtlich genügende Kosteneinschätzung liegen zusammen zur Zustimmung vor. | 1 | 0 |
+| `650p-ERFORDERLICHKEIT-OFFEN` | Die notwendige fachliche Beurteilung der konkreten Leistung ist offen. | Der Unternehmer muss für die noch offenen wesentlichen Ziele zunächst eine Planungsgrundlage erstellen. · Planungsgrundlage und Kosteneinschätzung sind dem Besteller zusammen zur Zustimmung vorzulegen. · Planungsgrundlage und rechtlich genügende Kosteneinschätzung liegen zusammen zur Zustimmung vor. | 0 | 1 |
+| `650p-ALLE-WESENTLICHEN-ZIELE-VEREINBART` | Alle wesentlichen Ziele wurden vereinbart. Der verglichene Leistungsbedarf besteht fort. | Die für das vereinbarte Ziel beim gegebenen Planungs- und Ausführungsstand erforderliche Leistung ist geschuldet. | 3 | 0 |
+| `650p-KOSTENEINSCHAETZUNG-FEHLT` | Den offenen Zielvorgaben sind Planungsskizzen zugeordnet. Die Kosteneinschätzung fehlt in der Vorlage. | Die für das vereinbarte Ziel beim gegebenen Planungs- und Ausführungsstand erforderliche Leistung ist geschuldet. · Der Unternehmer muss für die noch offenen wesentlichen Ziele zunächst eine Planungsgrundlage erstellen. · Planungsgrundlage und Kosteneinschätzung sind dem Besteller zusammen zur Zustimmung vorzulegen. | 1 | 0 |
+| `650p-VORLAGE-ERFASST-OFFENES-ZIEL-NICHT` | Die Vorlage erfasst das geplante Zugangsmerkmal, aber nicht die offene Geschosszahl. | Die für das vereinbarte Ziel beim gegebenen Planungs- und Ausführungsstand erforderliche Leistung ist geschuldet. · Der Unternehmer muss für die noch offenen wesentlichen Ziele zunächst eine Planungsgrundlage erstellen. · Planungsgrundlage und Kosteneinschätzung sind dem Besteller zusammen zur Zustimmung vorzulegen. | 1 | 0 |
+| `650p-INGENIEUR-AUSSENANLAGE` | Die Planung bezweckt die konkret bezeichnete Außenanlage. Die Rollen und notwendigen Aufträge sind belegt. | Die für das vereinbarte Ziel beim gegebenen Planungs- und Ausführungsstand erforderliche Leistung ist geschuldet. · Der Unternehmer muss für die noch offenen wesentlichen Ziele zunächst eine Planungsgrundlage erstellen. · Planungsgrundlage und Kosteneinschätzung sind dem Besteller zusammen zur Zustimmung vorzulegen. · Planungsgrundlage und rechtlich genügende Kosteneinschätzung liegen zusammen zur Zustimmung vor. | 0 | 0 |
+
+## Leistungsverweigerungsrecht bei Überwachungsfehlern nach § 650t BGB
+
+[Quellenzuordnung](../sources/packages/architect-engineer-joint-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ArchitectEngineerJointLiabilityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650t | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Leistungsverweigerungsrecht für die konkret bezeichnete Inanspruchnahme. Haftungstatbestand, Ausgleich unter Gesamtschuldnern und Höhe des Schadensersatzes werden als getrennte Fragen behandelt.
+- Für den legislativen Grundfall wird die dem ausführenden Unternehmer gesetzte erfolglose angemessene Frist geprüft. Rechtlich umstrittene Entbehrlichkeitslagen und sonstige Grenzen der Ausübung des Rechts bedürfen gesonderter Prüfung.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 634 (Mängelrechte des Bestellers, insbesondere Nacherfüllung und Schadensersatz), § 635 (Nacherfüllung für den betroffenen zugrunde liegenden Bauvertrag), § 637 (Systematischer Vergleich der erfolglosen angemessenen Frist), § 650p (Planungs- und Überwachungsleistungen im Architekten- oder Ingenieurvertrag). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 70–71. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 26. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650t-UEBERWACHUNGSFEHLER-OHNE-FRIST` | Überwachungsfehler und Haftung des Bauunternehmers treffen denselben Mangel. Ein Fristablauf fehlt nach vollständig geprüfter Akte. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. · Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. · Der Planer kann gegenüber der bezeichneten Inanspruchnahme seine Leistung verweigern. | 1 | 0 |
+| `650t-ANGEMESSENE-FRIST-ERFOLGLOS` | Gerade diesem Bauunternehmer wurde die angemessene Frist gesetzt. Sie ist erfolglos abgelaufen. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. · Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. · Eine dem bauausführenden Unternehmer zugeordnete angemessene Frist ist ohne hinreichende Nacherfüllung verstrichen. | 1 | 0 |
+| `650t-FRIST-LAEUFT-NOCH` | Die zugeordnete Nacherfüllungsfrist läuft noch. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. · Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. · Der Planer kann gegenüber der bezeichneten Inanspruchnahme seine Leistung verweigern. | 1 | 0 |
+| `650t-NUR-PLANUNGSFEHLER` | Die Inanspruchnahme beruht auf einem Planungsfehler. | Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. | 3 | 0 |
+| `650t-HAFTUNG-BAUUNTERNEHMER-FEHLT` | Der bauausführende Unternehmer haftet für den Mangel nach belegter Prüfung nicht. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. | 3 | 0 |
+| `650t-FREMDE-HAFTUNG-ZUORDNUNG-FEHLT` | Die Haftung aus dem Bauvertrag gegenüber einer anderen Person steht fest. Ein Übergang auf den Anspruchsteller ist ausgeschlossen. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. | 3 | 0 |
+| `650t-FREMDE-HAFTUNG-RECHTSBEZUG-BELEGT` | Der Anspruchsteller hat den für die bezeichnete Haftung maßgeblichen Rechtsbezug zum fremden Bauvertrag. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. · Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. · Der Planer kann gegenüber der bezeichneten Inanspruchnahme seine Leistung verweigern. | 1 | 0 |
+| `650t-FREMDE-HAFTUNG-RECHTSBEZUG-OFFEN` | Ob die Haftung aus dem fremden Bauvertrag gerade diesem Anspruchsteller zugeordnet ist, ist offen. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. | 1 | 2 |
+| `650t-ANDERE-FRIST-ANDERER-MANGEL` | Die Fristsetzung aus der vollständigen Akte betrifft einen anderen Mangel. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. · Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. · Der Planer kann gegenüber der bezeichneten Inanspruchnahme seine Leistung verweigern. | 1 | 0 |
+| `650t-FRISTAKTE-UNVOLLSTAENDIG` | Die Akte enthält keine Fristsetzung. Ob sie vollständig ist, ist offen. | Die Inanspruchnahme des Planers betrifft gerade den Überwachungsfehler, der diesen Baumangel verursacht hat. · Der bauausführende Unternehmer haftet ebenfalls für diesen Mangel. | 0 | 2 |
+
+## Teilabnahme von Planerleistungen nach § 650s BGB
+
+[Quellenzuordnung](../sources/packages/architect-engineer-partial-acceptance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ArchitectEngineerPartialAcceptanceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650s | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Entscheidungsgrundlage erfasst je Ausführungsvertrag die maßgebliche letzte Abnahme und verlangt einen vollständig geprüften Bestand der Bauausführer. Tatsächliche Abnahme und über § 640 abgeleitete Abnahmefiktion können zugeordnet werden.
+- Gegenstand ist der Anspruch auf Teilabnahme der bis dahin ausgeführten Planerleistung. Durchführung der Teilabnahme, Schlussabnahme, Verjährungsbeginn und Rückgriff werden nicht als automatische Folgen ausgegeben.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 640 (Abnahme und Abnahmefiktion als Eingaben für die Bauausführung), § 650p (Einordnung des Architekten- und Ingenieurvertrags). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 70. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 25. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650s-LETZTE-ABNAHME-ZWEI-BAUUNTERNEHMER` | Rohbau und Ausbau sind wirksam abgenommen. Der Ausbau ist das zuletzt abgenommene Werk. | Die letzte einschlägige Abnahme der bauausführenden Unternehmer bestimmt den Stichtag. · Der Planer kann für die bis dahin erbrachte Leistung Überwachung Entwässerung eine Teilabnahme verlangen. | 0 | 0 |
+| `650s-LEISTUNG-AM-STICHTAG` | Die Planerleistung wird bis zum selben belegten Abnahmezeitpunkt erbracht. | Die letzte einschlägige Abnahme der bauausführenden Unternehmer bestimmt den Stichtag. · Der Planer kann für die bis dahin erbrachte Leistung Überwachung Entwässerung eine Teilabnahme verlangen. | 0 | 0 |
+| `650s-SPAETERE-PLANERLEISTUNG` | Die Objektbetreuung erfolgte nach der letzten Abnahme der bauausführenden Unternehmer. | Die letzte einschlägige Abnahme der bauausführenden Unternehmer bestimmt den Stichtag. | 1 | 0 |
+| `650s-ZWEITE-ABNAHME-FEHLT` | Der Rohbau ist abgenommen. Die letzte Leistung des Ausbauunternehmers ist ausdrücklich noch nicht abgenommen. | — | 2 | 0 |
+| `650s-FREMDER-BESTELLER` | Die spätere Abnahme am selben Standort gehört nach vollständiger Prüfung zu einem nicht verbundenen Vertrag. | Die letzte einschlägige Abnahme der bauausführenden Unternehmer bestimmt den Stichtag. | 1 | 0 |
+| `650s-RECHTSBEZUG-FREMDER-AUSBAUVERTRAG` | Die Abnahme aus dem anderen Vertrag zählt aufgrund eines ausdrücklich festgestellten Rechtsbezugs für diesen Besteller. | Die letzte einschlägige Abnahme der bauausführenden Unternehmer bestimmt den Stichtag. · Der Planer kann für die bis dahin erbrachte Leistung Überwachung Entwässerung eine Teilabnahme verlangen. | 0 | 0 |
+| `650s-RECHTSBEZUG-OFFEN` | Ob die spätere Abnahme des fremden Bestellers für diese Planung zählt, bleibt offen. | — | 0 | 2 |
+| `650s-BAUUNTERNEHMER-BESTAND-OFFEN` | Ob alle für die Abnahme maßgeblichen Bauunternehmer erfasst sind, bleibt offen. | — | 0 | 2 |
+
+## Sonderkündigung und Vergütung nach § 650r BGB
+
+[Quellenzuordnung](../sources/packages/architect-engineer-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ArchitectEngineerTerminationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650r | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Behandelt die Sonderkündigung nach § 650r. Die allgemeine freie Kündigung und die Kündigung aus wichtigem Grund stehen als andere Rechtsgrundlagen daneben.
+- Gesetzlicher Zweiwochenzeitraum im Modell nach §§ 186–188 und gegebenenfalls § 193. Angemessene Zustimmungsfrist des Unternehmers und deren maßgebliches Ende sind fallbezogene Eingaben. Rechtlich maßgebliche Erklärungen werden typisiert.
+- Begrenzung der Vergütung auf den tatsächlich erbrachten Teil. Höhe der Werklohnanteile und die sonstigen Voraussetzungen eines Vergütungsanspruchs werden gesondert beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 650p (Qualifizierte Planungsgrundlage, Kosteneinschätzung und Vorlage zur Zustimmung), § 126 (Schriftform für die Erklärung nach § 650h, einschließlich zulässiger Formen), § 126b (Textform der Verbraucherunterrichtung), § 130 (Wirksamer Zugang der benannten Kündigungserklärung), § 187 (Beginn einer durch Vorlage ausgelösten Frist), § 188 (Ablauf der Zweiwochenfrist), § 193 (Einordnung von Sonnabenden, Sonntagen und Feiertagen), § 650h (Schriftform der Kündigung), § 650q (Absatz 1 ordnet die entsprechende Anwendung des § 650h an). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 69–70. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
+- BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 25. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650r-BESTELLER-IN-DER-FRIST` | Planungsgrundlage und Kosteneinschätzung sind vorgelegt. Die gesetzliche Frist läuft noch. | Der Besteller kann nach Vorlage der erforderlichen Unterlagen zu diesem Zeitpunkt besonders kündigen. · Die besondere Beschränkung durch die Verbraucherunterrichtung hindert die Fristwirkung in dieser Fallkonstellation nicht. | 1 | 0 |
+| `650r-VERBRAUCHER-FRIST-ABGELAUFEN` | Bei der Vorlage erhielt der Verbraucher die vollständige Textbelehrung. Zwei Wochen sind abgelaufen. | Die besondere Beschränkung durch die Verbraucherunterrichtung hindert die Fristwirkung in dieser Fallkonstellation nicht. · Das Sonderkündigungsrecht des Bestellers ist wegen Fristablaufs erloschen. | 1 | 0 |
+| `650r-SPAETE-BELEHRUNG` | Die vollständige Unterrichtung ging erst am Folgetag ein. | Der Besteller kann nach Vorlage der erforderlichen Unterlagen zu diesem Zeitpunkt besonders kündigen. | 2 | 0 |
+| `650r-RECHTSFOLGEN-FEHLEN` | Die Belehrung bei Vorlage deckte die Rechtsfolgen einer Sonderkündigung nicht ab. | Der Besteller kann nach Vorlage der erforderlichen Unterlagen zu diesem Zeitpunkt besonders kündigen. | 2 | 0 |
+| `650r-BELEHRUNG-OFFEN` | Ob eine ordnungsgemäße Unterrichtung erging, ist offen. | — | 0 | 3 |
+| `650r-VOR-GEWOEHNLICHEM-FRISTABLAUF` | Der früheste gesetzliche Fristablauf liegt nach dem Prüfzeitpunkt. Eine mögliche kalendarische Verlängerung ist ungeklärt. | Der Besteller kann nach Vorlage der erforderlichen Unterlagen zu diesem Zeitpunkt besonders kündigen. · Die besondere Beschränkung durch die Verbraucherunterrichtung hindert die Fristwirkung in dieser Fallkonstellation nicht. | 1 | 0 |
+| `650r-UNKLARE-FRISTVERSCHIEBUNG` | Der gewöhnliche Ablauf ist erreicht. Ob § 193 die Frist verlängert, bleibt offen. | Die besondere Beschränkung durch die Verbraucherunterrichtung hindert die Fristwirkung in dieser Fallkonstellation nicht. | 0 | 2 |
+| `650r-UNTERNEHMER-ALS-BESTELLER` | Der Besteller handelt als Unternehmer. Die zweiwöchige Ausschlussfrist ist abgelaufen. | Die besondere Beschränkung durch die Verbraucherunterrichtung hindert die Fristwirkung in dieser Fallkonstellation nicht. · Das Sonderkündigungsrecht des Bestellers ist wegen Fristablaufs erloschen. | 1 | 0 |
+| `650r-UNVOLLSTAENDIGE-VORLAGE` | Die Kosteneinschätzung fehlt. Die gesetzlich bezeichnete Vorlage ist nicht vollständig. | Die besondere Beschränkung durch die Verbraucherunterrichtung hindert die Fristwirkung in dieser Fallkonstellation nicht. | 2 | 0 |
+| `650r-ZUSTIMMUNG-VERWEIGERT` | Der Besteller verweigert die Zustimmung eindeutig. Ein Fristablauf ist nicht belegt. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. · Wegen maßgeblicher Verweigerung der Zustimmung kann der Unternehmer besonders kündigen. | 0 | 1 |
+| `650r-VERWEIGERUNG-VERWECHSELT-VORLAGE` | Die spätere Erklärung des Bestellers verwendet dieselbe Kennung wie die Vorlage des Unternehmers. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. | 0 | 2 |
+| `650r-FRISTSETZUNG-VERWECHSELT-VERWEIGERUNG` | Die Fristsetzung und die spätere Antwort des Bestellers tragen dieselbe Kennung. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. | 1 | 1 |
+| `650r-KEINE-ERKLAERUNG-IN-FRIST` | Die angemessene Zustimmungsfrist ist abgelaufen und die vollständige Akte enthält keine rechtzeitige Erklärung. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. · Wegen Ausbleibens einer Erklärung bis zum Ende der gesetzten Frist kann der Unternehmer besonders kündigen. | 1 | 0 |
+| `650r-FRISTSETZUNG-VERWECHSELT-VORLAGE` | Die Vorlage und die verspätet getrennt erfasste Fristsetzung tragen dieselbe Kennung. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. | 1 | 1 |
+| `650r-FRISTSETZUNG-MIT-VORLAGE` | Der Unternehmer setzt die Zustimmungsfrist zusammen mit der Vorlage im selben Vorgang. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. · Wegen Ausbleibens einer Erklärung bis zum Ende der gesetzten Frist kann der Unternehmer besonders kündigen. | 1 | 0 |
+| `650r-ANDERE-ERKLAERUNG-RECHTZEITIG` | Der Besteller erklärt sich fristgerecht zu den Unterlagen, ohne die Zustimmung zu verweigern. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. | 2 | 0 |
+| `650r-AKTE-ZUSTIMMUNGSFRIST-OFFEN` | Die vollständige Erklärungsakte reicht nach den vorhandenen Belegen nicht bis zum Fristende. | Der Unternehmer kann zu den vorgelegten Unterlagen eine angemessene Zustimmungsfrist setzen. | 0 | 2 |
+| `650r-VERGUETUNG-BIS-WIRKUNG` | Die wirksame Sonderkündigung endet rechtlich nach Zugang. Das geprüfte Honorar ist dem tatsächlichen Leistungsstand bei Beendigung zugeordnet. | Die zugeordnete Sonderkündigung ist wirksam. · Die bis zum Wirksamwerden erbrachten Leistungen tragen eine Vergütung von 275000 Cent. | 0 | 0 |
+| `650r-KUENDIGUNG-EINFACHE-EMAIL` | Das Recht besteht, die Kündigung wird aber nur durch einfache E-Mail erklärt. | — | 2 | 0 |
 
 ## Nebenrechte, Auskunft, Urkunden und Einwendungen bei Abtretung (§§ 401–405 BGB)
 
@@ -7682,6 +7907,37 @@ Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `GUE-WIEDERHOLUNG-TROTZ-FUER-GEWAEHRTE-LINIE-MODELLIERTER-ERKLAERUNG` | Bei erneut festgestellter geduldeter Überziehung ist das nicht angenommene frühere Angebot belegt. Die Erklärung zur Abwahl wird für die Prüfung der ausdrücklich nur in Satz 1 übernommenen Wiederholung nicht als Sperre behandelt. | Die zum konkreten Beratungsauslöser zugeordnete Pflicht aus § 504a Abs. 3 Satz 1 BGB folgt über § 505 Abs. 2 Satz 2. | 1 | 0 |
 | `GUE-ALTVEREINBARUNG-19-NOVEMBER` | Das Entgelt wurde am 19. November vereinbart. Die später ausgenutzte Überziehung fällt unter einen fortbestehenden unbefristeten Allgemein-Verbraucherdarlehensvertrag. | Die gesetzlich bestimmten Angaben müssen im konkreten Vertrag auf Papier oder einem anderen dauerhaften Datenträger enthalten sein. · Die erhebliche Überziehung von mehr als einem Kalendermonat löst die Pflicht zur unverzüglichen Unterrichtung über die bezeichneten Angaben aus. | 3 | 0 |
 | `GUE-ENTGELTABREDE-GENAU-AM-STICHTAG` | Das Entgelt wird am 20. November vereinbart. Das Konto bestand vorher bereits. Die vollständig geprüfte Vertragsakte weist die Pflichtangaben ausdrücklich nicht auf. | Die gesetzlich bestimmten Angaben müssen im konkreten Vertrag auf Papier oder einem anderen dauerhaften Datenträger enthalten sein. · Für die bezeichnete geduldete Überziehung darf der Darlehensgeber aufgrund des belegten Verstoßes neben der Rückzahlung keine Kosten oder Zinsen verlangen. · § 499 BGB ist auf das konkret unter Absatz 1 zustande gekommene Allgemein-Verbraucherdarlehen ausgeschlossen. · Die rechtlich zugeordnete Beendigung oder Kürzung der konkret geduldeten Überziehung ist nach § 504 Abs. 2 entsprechend zu prüfen. | 0 | 0 |
+
+## Weitere Ansprüche, Abweichungen und Beweislast nach § 361 BGB
+
+[Quellenzuordnung](../sources/packages/consumer-withdrawal-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerWithdrawalProtection.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 361 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft wird die bezeichnete Rechtsfrage nach § 361 im Rahmen der nachgewiesenen konkreten Vertragsbeziehung und des gesetzlich zugeordneten Widerrufsrechts. Der wirksame Widerruf ist für die Prüfung eines Mehranspruchs ein eigens erhobener rechtlicher Befund.
+- Für § 361 Absatz 2 werden Reichweite der betroffenen Vorschrift, gesetzliche Ausnahme, Nachteil oder Umgehung materiell beurteilt. Das Paket entscheidet jeweils die bezeichnete Schutzwirkung.
+- Absatz 3 behandelt die Beweislast für den streitigen Beginn. Die Feststellung des Beginns, die Fristwahrung, die Höchstfrist und die Beweiswürdigung sind gesonderte Fragen. Für § 356e wird bei Bedarf ein nach Form, Inhalt und belegtem Zugang passendes Dokument aus dem bestehenden Verbraucherbaupaket zugeordnet. Die besondere vorgelagerte Belehrungspflicht und die zeitliche Wirkung einer späteren ordnungsgemäßen Belehrung sind getrennt.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `consumer-withdrawal-protection-additional-fee` | Nach einem wirksamen Widerruf verlangt der Unternehmer eine zusätzliche Stornopauschale außerhalb der gesetzlichen Ansprüche. | Der bezeichnete zusätzliche Anspruch gegen den Verbraucher ist als Folge dieses Widerrufs ausgeschlossen. | 0 | 0 |
+| `consumer-withdrawal-protection-independent-cause` | Die bezeichnete Forderung beruht nach der Fallprüfung auf einem vom Widerruf unabhängigen Ereignis. | — | 1 | 0 |
+| `consumer-withdrawal-protection-statutory-value` | Die belegte Forderung ist gesetzlicher Wertersatz aus dem Untertitel. Andere Voraussetzungen des Wertersatzes sind hier eigene Fragen. | — | 1 | 0 |
+| `consumer-withdrawal-protection-withdrawal-open` | Die Akte lässt die Wirksamkeit der bezeichneten Widerrufserklärung offen. | — | 0 | 1 |
+| `consumer-withdrawal-protection-adverse-shortening` | Eine Vereinbarung verkürzt zulasten des Verbrauchers die gesetzliche Frist. Eine zugelassene Ausnahme ist geprüft und ausgeschlossen. | Die Vereinbarung darf für Bauvertrag RH7 nicht zum Nachteil von Nora Hahn von § 355 Absatz 2 BGB abweichen. | 0 | 0 |
+| `consumer-withdrawal-protection-statutory-exception` | Die konkrete gesetzliche Abweichungserlaubnis ist im Fall ausdrücklich rechtlich festgestellt. | — | 1 | 0 |
+| `consumer-withdrawal-protection-exception-open` | Ob eine abweichende gesetzliche Bestimmung eingreift, ist rechtlich noch offen. | — | 0 | 1 |
+| `consumer-withdrawal-protection-circumvention` | Die seiner Reichweite nach beurteilte ersetzende Gestaltung umgeht den gesetzlichen Schutz im konkreten Geschäft. | § 355 Absatz 2 BGB bleibt für Bauvertrag RH7 trotz der bezeichneten Umgehung anwendbar. | 0 | 0 |
+| `consumer-withdrawal-protection-distinct-design` | Die bezeichnete andere Gestaltung umgeht im geprüften Sachverhalt keine Vorschrift des Untertitels. | — | 1 | 0 |
+| `consumer-withdrawal-protection-ordinary-dispute` | Streitig ist der Fristbeginn. Ein Nachweis der maßgeblichen Zeit liegt in diesem Fall noch nicht vor. | Bauatelier Wilder trägt die Beweislast für den streitigen Beginn der Widerrufsfrist gegenüber Nora Hahn. | 0 | 0 |
+| `consumer-withdrawal-protection-dispatch-dispute` | Maßgeblich ist hier allein der streitige Versandzeitpunkt der Erklärung. | — | 1 | 0 |
+| `consumer-withdrawal-protection-construction-late-notice` | Für den Verbraucherbauvertrag ist der Beginn streitig. Die Belehrungsakte belegt eine Übermittlung nach Vertragsschluss. | Bauatelier Wilder trägt die Beweislast für den streitigen Fristbeginn. Beim Verbraucherbauvertrag gehört hierzu die rechtlich maßgebliche Belehrung nach § 356e Satz 1. · Die zugeordnete Akte belegt Zugang, Textform und Inhalt einer Widerrufsbelehrung. Der gesetzliche Fristbeginn und die Höchstfrist sind gesondert zu beurteilen. | 0 | 0 |
+| `consumer-withdrawal-protection-construction-open-notice` | Der Unternehmer muss den bestrittenen Beginn belegen. Ein zugehöriges Belehrungsdokument fehlt in der Fallakte. | Bauatelier Wilder trägt die Beweislast für den streitigen Fristbeginn. Beim Verbraucherbauvertrag gehört hierzu die rechtlich maßgebliche Belehrung nach § 356e Satz 1. | 0 | 1 |
+| `consumer-withdrawal-protection-construction-foreign-file` | Als Beleg liegt eine Belehrung zu einem anderen Vertrag vor. | Bauatelier Wilder trägt die Beweislast für den streitigen Fristbeginn. Beim Verbraucherbauvertrag gehört hierzu die rechtlich maßgebliche Belehrung nach § 356e Satz 1. | 1 | 0 |
 
 ## §§ 313–314 BGB – Vertragsanpassung und Kündigung aus wichtigem Grund
 
@@ -12492,6 +12748,39 @@ Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `VORMUNDWAHL-OFFICIAL-CONFIDENTIAL` | Die Geburt t10 von K erfüllt den ausdrücklich belegten gesetzlichen Begriff der vertraulichen Geburt. | Bei dieser rechtlich festgestellten vertraulichen Geburt tritt die gesetzliche Amtsvormundschaft unmittelbar mit der Geburt ein. · Das für den Geburtsort zuständige, für diesen Eintritt bestätigte Jugendamt ist Vormund geworden. | 0 | 0 |
 | `VORMUNDWAHL-OFFICIAL-CONFIDENTIAL-UNCLASSIFIED` | Zur feststehenden Geburt fehlt der Beleg ihrer rechtlichen Einordnung nach dem Schwangerschaftskonfliktgesetz. | — | 0 | 2 |
 | `VORMUNDWAHL-OFFICIAL-CONFIDENTIAL-WRONG-OFFICE` | Die vertrauliche Geburt ist belegt. Das benannte Jugendamt ist nur für die andere Eintrittsart nach § 1786 Satz 1 bestätigt. | Bei dieser rechtlich festgestellten vertraulichen Geburt tritt die gesetzliche Amtsvormundschaft unmittelbar mit der Geburt ein. | 1 | 0 |
+
+## Eigenhändiges Testament nach § 2247 BGB
+
+[Quellenzuordnung](../sources/packages/handwritten-testament.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/HandwrittenTestament.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2247 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die eigenhändige Form betrifft jeweils eine konkrete eigene Erklärung. Die vollständige persönliche Niederschrift, die rechtliche Einordnung der Unterzeichnung und die Lesefähigkeit bleiben beurteilte Sachverhaltseingaben.
+- Die Prüfungen behandeln vollständige und fehlende Zeit- und Ortsangaben als verschiedene tatsächliche Befunde. Bei bloß unvollständigen Angaben bleibt die rechtliche Wirkung eigens eingeordnet. Die Regeln zur Datums- oder Ortslücke begründen keine vollständige Prüfung, welche Verfügung von Todes wegen zu einem gegebenen Zeitpunkt wirksam war.
+- Die Formprüfung ist von der konkreten Testierfähigkeit und der materiellen Wirksamkeit der letztwilligen Anordnungen getrennt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2247 (Abs. 1–5), § 2064 (S. 1), § 2229 (Abs. 1 und 2), § 2 (S. 1), § 2231 (Nr. 2), § 2233 (Abs. 1–2). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `HWT-COMPLETE` | Der Erblasser hat diese Erklärung eigenhändig geschrieben und mit vollständigem Namen unterzeichnet. Ort und Datum sind angegeben. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Datum und Ort der Niederschrift sind in der Erklärung vollständig angegeben. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Die für diesen Vorgang geprüften Anforderungen der eigenhändigen Testamentsform sind erfüllt. | 5 | 0 |
+| `HWT-TYPED` | Die unterschriebene Erklärung ist mit der Schreibmaschine geschrieben. | — | 10 | 0 |
+| `HWT-NO-SIGNATURE` | Das Schriftstück ist handschriftlich, aber ohne Unterschrift. | Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Datum und Ort der Niederschrift sind in der Erklärung vollständig angegeben. | 8 | 0 |
+| `HWT-OTHER-SIGNATURE` | Die alternative Unterschrift weist den Urheber und die Ernstlichkeit seiner Erklärung aus. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Datum und Ort der Niederschrift sind in der Erklärung vollständig angegeben. · Die konkret geprüfte andere Unterzeichnung genügt zur Feststellung der Urheberschaft und der Ernstlichkeit. · Die für diesen Vorgang geprüften Anforderungen der eigenhändigen Testamentsform sind erfüllt. | 5 | 0 |
+| `HWT-SIGNATURE-AMBIGUOUS` | Die andere Unterzeichnung ist dem Urheber zugeordnet. Ihre Bedeutung für die Ernstlichkeit bleibt offen. | Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Datum und Ort der Niederschrift sind in der Erklärung vollständig angegeben. | 5 | 3 |
+| `HWT-MINOR` | Die testierende Person hat das siebzehnte Lebensjahr vollendet. Für sie ist die eigenhändige Form ausgeschlossen. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Datum und Ort der Niederschrift sind in der Erklärung vollständig angegeben. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Für die minderjährige Person ist die eigenhändige Testamentsform ausgeschlossen. | 5 | 0 |
+| `HWT-CANNOT-READ` | Beim Errichtungsvorgang kann der Erblasser Geschriebenes nachweislich nicht lesen. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Datum und Ort der Niederschrift sind in der Erklärung vollständig angegeben. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Die festgestellte Unfähigkeit, Geschriebenes zu lesen, schließt die eigenhändige Testamentsform aus. | 5 | 0 |
+| `HWT-DATE-NO-DOUBT` | Datum fehlt. Die vollständige Prüfung zeigt, dass daraus in diesem Fall keine Gültigkeitszweifel entstehen. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Die für diesen Vorgang geprüften Anforderungen der eigenhändigen Testamentsform sind erfüllt. | 6 | 0 |
+| `HWT-MISSING-DATE-DOUBT` | Die fehlende Zeitangabe verursacht Zweifel. Eine erforderliche andere Zeitfeststellung bleibt offen. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Aus der fehlenden Zeitangabe ergeben sich Zweifel an der Gültigkeit. Die erforderliche Zeitfeststellung ist anderweitig zu treffen. | 5 | 1 |
+| `HWT-MISSING-DATE-RESOLVED` | Die von der fehlenden Zeitangabe ausgelösten Zweifel sind durch eine spezifische unabhängige Zeitfeststellung geklärt. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Aus der fehlenden Zeitangabe ergeben sich Zweifel an der Gültigkeit. Die erforderliche Zeitfeststellung ist anderweitig zu treffen. · Die für diesen Vorgang geprüften Anforderungen der eigenhändigen Testamentsform sind erfüllt. | 5 | 0 |
+| `HWT-MISSING-PLACE-DOUBT` | Die fehlende Ortsangabe verursacht Zweifel. Die erforderliche andere Feststellung des Errichtungsorts ist ausdrücklich nicht möglich. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Aus der fehlenden Ortsangabe ergeben sich Zweifel an der Gültigkeit. Die erforderliche Ortsfeststellung ist anderweitig zu treffen. | 6 | 0 |
+| `HWT-MISSING-PLACE-RESOLVED` | Die fehlende Ortsangabe verursacht Zweifel. Für den Errichtungsort sind die erforderlichen anderen Feststellungen möglich. | Die konkrete Erklärung wurde vom Erblasser vollständig eigenhändig geschrieben und unterzeichnet. · Bei der eigenhändigen Errichtung sollen Tag, Monat, Jahr und Ort der Niederschrift angegeben werden. · Die eigenhändige Unterschrift enthält den Vor- und Familiennamen. · Aus der fehlenden Ortsangabe ergeben sich Zweifel an der Gültigkeit. Die erforderliche Ortsfeststellung ist anderweitig zu treffen. · Die für diesen Vorgang geprüften Anforderungen der eigenhändigen Testamentsform sind erfüllt. | 5 | 0 |
 
 ## Vorvertragliche Informationen und Widerrufsbelehrung für Urlaubsverträge (§§ 482, 482a BGB)
 
@@ -18776,6 +19065,50 @@ Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `OP-1237-IMPRACTICABLE-INDIVIDUAL-NOTICE` | Nur die persönliche Mitteilung an den Drittrechtsinhaber ist untunlich. Die öffentliche Bekanntmachung und die Benachrichtigung der Eigentümerin werden getrennt geprüft. | Die zu versteigernde Sache ist in der öffentlichen Bekanntmachung allgemein bezeichnet. · Die öffentliche Bekanntmachung bezeichnet den Zeitpunkt dieser Versteigerung. · Der konkrete Versteigerungsort ist für die Präsenz- oder Hybridversteigerung öffentlich bekannt gemacht. · Die Zugangsdaten der virtuellen Teilnahme sind für die virtuelle oder hybride öffentliche Versteigerung bekanntgemacht. · Die öffentliche Bekanntmachung enthält die allgemeine Bezeichnung der Sache, den Termin und die für diese Versteigerungsart erforderlichen Orts- und Zugangsdaten. · Die bezeichnete Person ist wegen ihrer tatsächlichen Eigentums- oder Drittrechtsstellung besonders von der Versteigerung zu benachrichtigen. · Der tatsächliche Empfang einer der Versteigerung zugeordneten Nachricht durch die bezeichnete Person ist belegt. · Die besondere Nachricht über diese Versteigerung ist der bezeichneten Person rechtswirksam zugegangen. · Die konkret untunliche besondere Benachrichtigung darf für genau diese Person unterbleiben. | 2 | 0 |
 | `OP-1237-UNKNOWN-PRACTICABILITY-FOR-THIRD-RIGHT-HOLDER` | Das betreffende Drittrecht ist belegt. Die rechtliche Tunlichkeit der besonderen Benachrichtigung bleibt in der Akte offen. | Der tatsächliche Empfang einer der Versteigerung zugeordneten Nachricht durch die bezeichnete Person ist belegt. · Die besondere Nachricht über diese Versteigerung ist der bezeichneten Person rechtswirksam zugegangen. | 0 | 2 |
 | `OP-1237-ACTUAL-RECEIPT-SEPARATE-FROM-VALIDITY` | Die Eigentümerin hat die der Versteigerung zugeordnete Nachricht erhalten. Inhaltliche Tauglichkeit und Tunlichkeit der besonderen Benachrichtigung bleiben offen. | Der tatsächliche Empfang einer der Versteigerung zugeordneten Nachricht durch die bezeichnete Person ist belegt. | 0 | 3 |
+
+## Ordentliche Testamentsformen nach §§ 2231–2233 BGB
+
+[Quellenzuordnung](../sources/packages/ordinary-testament-forms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OrdinaryTestamentForms.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2231 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2232 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2233 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die zwei ordentlichen Errichtungswege und tatsächliche Übergabe und zulässiger Formweg bleiben getrennt. Widersprüchliche, demselben Vorgang zugeordnete Alters- und Fähigkeitsbefunde werden bei den davon abhängigen Rechtsfolgen als streitig ausgewiesen. Ein einzelner Vorgang kann nach Prüfung beider Wege geeignete Belege für beide Formmöglichkeiten liefern. Testierfähigkeit wird nur in der ausgewiesenen kombinierten Aussage hinzugenommen. Weitere Anforderungen an den Inhalt der letztwilligen Verfügung bleiben eigenständig.
+- Der beurkundungsrechtliche Befund bezieht sich auf genau diese Erklärung und ihren Notar. § 30 Satz 1 und § 35 BeurkG steuern konkrete ausführbare Voraussetzungen. § 8 und § 9 sowie Vorlesen oder zulässiger Ersatz, Genehmigung und Unterschrift oder zulässiger Ersatz fließen als einzelne Fallbefunde ein.
+- Wenn ein einschlägiger Sonderfall nach dem Beurkundungsgesetz vorliegt, wird seine rechtliche Prüfung als Fallbefund aufgenommen. Insbesondere werden Ausschließungsgründe, Anforderungen an Übersetzung oder Verständigung und die elektronische Niederschrift nicht pauschal als erfüllt behandelt. Die Sollpflichten und mögliche Verstöße werden von der Formwirksamkeit unterschieden.
+- Geprüft sind die ordentlichen Formen. Besondere Testamentsformen sowie weitere Anforderungen an Auslegung, materielle Wirksamkeit und Anspruchsfolgen werden gesondert erschlossen. § 2230 ist im Archiv als weggefallen ausgewiesen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2231 (Nr. 1 und 2), § 2232 (S. 1 und 2), § 2233 (Abs. 1 und 2), § 2064 (S. 1), § 2229 (Abs. 1, 2 und 4), § 2247 (Abs. 1–5). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- BeurkG § 6 (Abs. 1 und 2 zur Ausschließung des Notars. Die konkrete notarielle Zuständigkeit wird als fachlich beurteilter Befund aufgenommen.), § 7 (S. 1 zur unwirksamen Begünstigung. Die betroffene Verfügung wird im fachlichen Verfahrensbefund identifiziert.), § 8 (Abs. 1 zur Aufnahme einer Niederschrift. Geprüft wird die tatsächliche Aufnahme der bezeichneten Verhandlung.), § 9 (Abs. 1 zur Bezeichnung und Aufnahme der Erklärungen. Gesetzliche Einzelanforderungen werden für die Verhandlung festgestellt.), § 13 (Abs. 1 und 3 zu Vorlesen oder zulässigem Ersatz, Genehmigen und Unterschrift. Ausgeführt werden die Befundanforderung und die notarielle Unterschriftsprüfung.), § 13a (Abs. 1–5 zur elektronischen Niederschrift. Die gesetzlichen Signaturen sind nur im zugelieferten Verfahrensbefund beurteilt.), § 16 (Abs. 1–3 zu Übersetzungen bei unzureichender Sprachkenntnis. Der einschlägige Verfahrensbefund bleibt einzugeben.), § 22 (Abs. 1 und 2 zu besonderen Verfahrensanforderungen bei Hör-, Sprach- oder Sehbehinderungen. Die Beurteilung konkreter Anforderungen bleibt fallbezogen.), § 23 (S. 1 und 2 zur Vorlage statt Vorlesen. Rechtliche Verfahrensfeststellung für die konkrete Person bleibt Fallbefund.), § 24 (Abs. 1–3 zur Verständigung und Beteiligung weiterer Personen. Die Zulässigkeit anderer Verständigungswege wird daraus nicht pauschal abgeleitet.), § 25 (S. 1–3 zum Verfahren bei Unfähigkeit, den eigenen Namen zu schreiben. Der rechtlich zulässige Ersatz bleibt ein festgestellter Fallbefund.), § 27 (S. 1 zu Bedachten und ernannten Testamentsvollstreckern. Die fallbezogene Ausschließung ist als Rechtsbefund zu prüfen.), § 28 (S. 1 zum Vermerk der Wahrnehmungen zur erforderlichen Geschäftsfähigkeit des Erblassers. Der Vermerk ersetzt die materielle Prüfung nicht.), § 29 (S. 1 und 2 zur Zuziehung auf Verlangen. Eigenständig festzustellender Verfahrensbefund.), § 30 (S. 1 zur erforderlichen Feststellung der Übergabe wird direkt geprüft. S. 2–5 zu Kennzeichnung, Vermerk und Behandlung der Schrift begrenzen die externen Verfahrensbefunde. Vorlesen ist hier auf die Niederschrift bezogen.), § 31 (S. 1 zur Sollvorschrift über die elektronische Niederschrift. Einschlägige Wirksamkeitsfrage ist eigens eingegeben.), § 32 (S. 1 und 2 zur schriftlichen Übersetzung bei gesetzlich bestimmter Sprachunkundigkeit oder festgestelltem Verzicht. Der konkrete Tatbestand ist ein Verfahrensbefund.), § 34 (Abs. 1 zu Verschließung und Verwahrung. Der verschlossene Umschlag ist für die Unterschriftsalternative nach § 35 belegt.), § 35 (S. 1 zur Unterschriftsalternative bei verschlossenem Umschlag. Unterzeichnete Umschlagaufschrift desselben Notars wird ausdrücklich geprüft.). [Archiv](../sources/originals/beurkg-gii-xml-20260506-174940/beurkg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/beurkg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `OTF-NOTARIAL-DIRECT` | Der Erblasser erklärt seinen letzten Willen unmittelbar der beurkundenden Notarin. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Die persönliche unmittelbare Erklärung des letzten Willens gegenüber dem Notar erfüllt diesen öffentlichen Errichtungsweg. | 7 | 1 |
+| `OTF-HANDWRITTEN` | Der Erblasser hat die vollständig eigenhändige Erklärung für diesen Fall unterzeichnet. | Die konkret geprüfte ordentliche Form durch eigenhändige Erklärung nach § 2247 ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. | 0 | 1 |
+| `OTF-BOTH` | Die Erklärung wurde eigenhändig geschrieben und unterzeichnet. Dieselbe Person übergibt sie mit eigener Erklärung gegenüber der Notarin. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Die konkret geprüfte ordentliche Form durch eigenhändige Erklärung nach § 2247 ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Persönliche Übergabe der Schrift mit der zugehörigen Erklärung und nachgewiesene Niederschrift erfüllen den geprüften Formweg. · Die im konkreten Errichtungsfall übergebene Schrift war offen. | 6 | 0 |
+| `OTF-DISPUTED-AUTHORSHIP` | Für dieselbe übergebene Schrift sind eigenhändige und fremde Urheberschaft zugleich belegt. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Persönliche Übergabe der Schrift mit der zugehörigen Erklärung und nachgewiesene Niederschrift erfüllen den geprüften Formweg. · Die im konkreten Errichtungsfall übergebene Schrift war offen. · Die nachgewiesene Verfasserschaft einer anderen Person hindert die Errichtung durch diese zulässige Übergabe nicht. | 5 | 1 |
+| `OTF-DISPUTED-CAPACITY` | Zur selben Erklärung liegen zwei zugeordnete Befunde vor, die einander zur Testierfähigkeit widersprechen. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Die konkret geprüfte ordentliche Form durch eigenhändige Erklärung nach § 2247 ist erfüllt. · Die persönliche unmittelbare Erklärung des letzten Willens gegenüber dem Notar erfüllt diesen öffentlichen Errichtungsweg. | 7 | 1 |
+| `OTF-OPEN-DELIVERY` | Die Erblasserin übergibt der Notarin mit der Erklärung über ihren letzten Willen eine von einer anderen Person verfasste offene Schrift. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Persönliche Übergabe der Schrift mit der zugehörigen Erklärung und nachgewiesene Niederschrift erfüllen den geprüften Formweg. · Die im konkreten Errichtungsfall übergebene Schrift war offen. · Die nachgewiesene Verfasserschaft einer anderen Person hindert die Errichtung durch diese zulässige Übergabe nicht. | 5 | 1 |
+| `OTF-CLOSED-DELIVERY` | Die Erblasserin übergibt mit derselben Erklärung eine verschlossene Schrift. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Persönliche Übergabe der Schrift mit der zugehörigen Erklärung und nachgewiesene Niederschrift erfüllen den geprüften Formweg. · Die im konkreten Errichtungsfall übergebene Schrift war verschlossen. · Die nachgewiesene Verfasserschaft einer anderen Person hindert die Errichtung durch diese zulässige Übergabe nicht. | 5 | 1 |
+| `OTF-DISPUTED-AGE-CLOSED` | Die Übergabe einer verschlossenen Schrift steht fest. Die konkreten Altersbefunde widersprechen einander an der Volljährigkeitsgrenze. | Die im konkreten Errichtungsfall übergebene Schrift war verschlossen. | 6 | 4 |
+| `OTF-DISPUTED-AGE-OPEN` | Die Schrift wurde nachweislich offen übergeben. Die beiden bekannten Altersbefunde liegen auf verschiedenen Seiten der Volljährigkeitsgrenze. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Persönliche Übergabe der Schrift mit der zugehörigen Erklärung und nachgewiesene Niederschrift erfüllen den geprüften Formweg. · Die im konkreten Errichtungsfall übergebene Schrift war offen. · Die nachgewiesene Verfasserschaft einer anderen Person hindert die Errichtung durch diese zulässige Übergabe nicht. | 5 | 1 |
+| `OTF-MINOR-DIRECT` | Die Minderjährige hat das sechzehnte Lebensjahr vollendet und erklärt den letzten Willen unmittelbar gegenüber der Notarin. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Die persönliche unmittelbare Erklärung des letzten Willens gegenüber dem Notar erfüllt diesen öffentlichen Errichtungsweg. · Der Minderjährige nutzt einen der ihm eröffneten notariellen Errichtungswege. | 6 | 1 |
+| `OTF-MINOR-OPEN` | Die Minderjährige hat das siebzehnte Lebensjahr vollendet und übergibt die offene Schrift persönlich mit der erforderlichen Erklärung. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Persönliche Übergabe der Schrift mit der zugehörigen Erklärung und nachgewiesene Niederschrift erfüllen den geprüften Formweg. · Die im konkreten Errichtungsfall übergebene Schrift war offen. · Die nachgewiesene Verfasserschaft einer anderen Person hindert die Errichtung durch diese zulässige Übergabe nicht. · Der Minderjährige nutzt einen der ihm eröffneten notariellen Errichtungswege. | 4 | 1 |
+| `OTF-MINOR-CLOSED` | Die Minderjährige übergibt die Schrift verschlossen mit einer Erklärung über ihren letzten Willen. | Die im konkreten Errichtungsfall übergebene Schrift war verschlossen. | 8 | 2 |
+| `OTF-NONREADER-DIRECT` | Die Notarin ist von der Lesebeschränkung überzeugt. Die Erblasserin erklärt ihren letzten Willen persönlich gegenüber der Notarin. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Die persönliche unmittelbare Erklärung des letzten Willens gegenüber dem Notar erfüllt diesen öffentlichen Errichtungsweg. · Für die festgestellte Lesebeschränkung kommt nur die unmittelbare Erklärung gegenüber dem Notar in Betracht. · Die bei Lesebeschränkung zulässige unmittelbare Erklärung ist konkret belegt. | 5 | 1 |
+| `OTF-NONREADER-DELIVERY` | Die Notarin ist von der Lesebeschränkung überzeugt. Die Erblasserin versucht die Errichtung durch Übergabe einer offenen Schrift. | Die im konkreten Errichtungsfall übergebene Schrift war offen. · Für die festgestellte Lesebeschränkung kommt nur die unmittelbare Erklärung gegenüber dem Notar in Betracht. | 7 | 2 |
+| `OTF-MISSING-HANDOVER-IN-THE-RECORD` | Die persönliche Übergabe ist in der Fallakte festgestellt. Die Niederschrift enthält die gesetzlich verlangte Feststellung der Übergabe nicht. | Die im konkreten Errichtungsfall übergebene Schrift war offen. | 8 | 2 |
+| `OTF-ENVELOPE-SIGNATURE` | Die Notarin hat die Aufschrift des verschlossenen Umschlags mit der Niederschrift unterschrieben. | Die konkret geprüfte ordentliche Form zur Niederschrift des Notars ist erfüllt. · Für die konkrete Erklärung sind die Testierfähigkeit und mindestens einer der beiden ordentlichen Formwege belegt. · Die persönliche unmittelbare Erklärung des letzten Willens gegenüber dem Notar erfüllt diesen öffentlichen Errichtungsweg. | 7 | 1 |
+| `OTF-UNSEALED-ENVELOPE` | Die Aufschrift ist unterzeichnet. Der gesetzlich erforderliche Verschluss des Umschlags fehlt ausdrücklich. | — | 9 | 2 |
+| `OTF-UNAUTHORIZED-NOTARY` | Die Niederschrift ist vorhanden. Für diese konkrete Beurkundung fehlt der Notarin die rechtliche Befugnis. | — | 9 | 2 |
+| `OTF-ELECTRONIC-OPEN` | Die Niederschrift ist elektronisch aufgenommen. Die hierfür einschlägige Wirksamkeitsbeurteilung ist offen. | — | 7 | 4 |
 
 ## Zahlungszeit, Todesfallkündigung und Fristen anderer Mietverhältnisse (§§ 579–580a BGB)
 
@@ -25686,6 +26019,38 @@ Für 5308 der 7557 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `T2083-burdened-person-and-eligible-omitted-heir-are-distinct` | Bea schuldet die bezeichnete Leistung. Der übergangene Pflichtteilsberechtigte Alex ist für denselben Verfügungsausschnitt anfechtungsberechtigt. Bea kann die Leistung verweigern. | Für diese Verfügung im bezeichneten Umfang ist der ausgewählte materielle Anfechtungsgrund festgestellt. · Der Beschwerte kann die aus der anfechtbaren Verfügung geschuldete Leistung im erfassten Umfang verweigern. Die Fristsperre des § 2082 steht dieser Einrede nicht entgegen. | 4 | 0 |
 | `T2083-other-ground-does-not-settle-avoidability-of-present-obligation` | Die Beschwer von Bea und der Anfechtungsgrund sind festgestellt. Der vorgelegte Berechtigungsbefund von Alex betrifft einen anderen Grund. Die Angaben zum geprüften Grund sind lückenhaft. | Für diese Verfügung im bezeichneten Umfang ist der ausgewählte materielle Anfechtungsgrund festgestellt. | 4 | 1 |
 | `T2083-complete-record-with-no-entitled-person-lacks-avoidability` | Die vollständige Akte belegt einen materiellen Anfechtungsgrund. Auch dem übergangenen Pflichtteilsberechtigten Alex käme die Aufhebung dieses genau begrenzten Ausschnitts ausdrücklich nicht unmittelbar zugute. | Für diese Verfügung im bezeichneten Umfang ist der ausgewählte materielle Anfechtungsgrund festgestellt. | 5 | 0 |
+
+## Testierfähigkeit nach § 2229 BGB
+
+[Quellenzuordnung](../sources/packages/testamentary-capacity.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryCapacity.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2229 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 2229 Absatz 3 und § 2230 sind in der gepinnten Fassung weggefallen. Sie stehen im Quelleninventar ohne materielle Regelbindung.
+- Das vollendete Lebensalter zur Errichtung ist bereits rechtlich bestimmt. Die Berechnung des Alters und medizinische, psychiatrische oder rechtliche Einordnung des konkreten Zustands sind eigenständige Feststellungen.
+- Diese Prüfung betrifft die Testierfähigkeit zum Zeitpunkt der konkreten Verfügung. Allgemeine Geschäftsfähigkeit, Formerfordernisse der gewählten Errichtung und andere Wirksamkeitsvoraussetzungen sind gesondert zu beurteilen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2229 (Abs. 1, 2 und 4), § 2 (S. 1), § 187 (Abs. 2 S. 2), § 104 (Nr. 2), § 105 (Abs. 1–2). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TCAP-AGE-15` | Die testierende Person hat das fünfzehnte Lebensjahr vollendet. | Wegen des festgestellten Alters unter sechzehn Jahren kann die Person das Testament zu diesem Zeitpunkt nicht errichten. · Für die Errichtung des Testaments besteht keine Zustimmungsvoraussetzung des gesetzlichen Vertreters. | 3 | 0 |
+| `TCAP-AGE-16` | Die testierende Person hat bei dieser Errichtung gerade das sechzehnte Lebensjahr vollendet. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Für die Errichtung des Testaments besteht keine Zustimmungsvoraussetzung des gesetzlichen Vertreters. · Nach den festgestellten Alters- und Einsichtsbefunden besteht bei der konkreten Erklärung Testierfähigkeit. | 2 | 0 |
+| `TCAP-AGE-17` | Die testierende Person hat das siebzehnte Lebensjahr vollendet. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Für die Errichtung des Testaments besteht keine Zustimmungsvoraussetzung des gesetzlichen Vertreters. · Nach den festgestellten Alters- und Einsichtsbefunden besteht bei der konkreten Erklärung Testierfähigkeit. | 2 | 0 |
+| `TCAP-AGE-18` | Die testierende Person ist im Zeitpunkt der Errichtung volljährig. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Nach den festgestellten Alters- und Einsichtsbefunden besteht bei der konkreten Erklärung Testierfähigkeit. | 3 | 0 |
+| `TCAP-OPEN-AGE` | Das vollendete Lebensalter zur Errichtung ist ungeklärt. | — | 1 | 4 |
+| `TCAP-NO-UNDERSTANDING` | Aufgrund einer krankhaften Störung ist die Einsicht in die Bedeutung dieser Erklärung bei ihrer Abgabe ausgeschlossen. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Der Testierende konnte bei der Erklärung aus dem festgestellten gesetzlichen Grund die Bedeutung nicht einsehen oder nicht nach der Einsicht handeln. | 3 | 0 |
+| `TCAP-NO-CONTROL` | Eine festgestellte Geistesschwäche hindert die Person daran, nach der vorhandenen Einsicht zu handeln. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Der Testierende konnte bei der Erklärung aus dem festgestellten gesetzlichen Grund die Bedeutung nicht einsehen oder nicht nach der Einsicht handeln. | 3 | 0 |
+| `TCAP-CONSCIOUSNESS` | Eine vorübergehende Bewusstseinsstörung verhindert bei genau dieser Erklärung das erforderliche Verständnis. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Der Testierende konnte bei der Erklärung aus dem festgestellten gesetzlichen Grund die Bedeutung nicht einsehen oder nicht nach der Einsicht handeln. | 3 | 0 |
+| `TCAP-DIAGNOSIS-ONLY` | Eine Diagnose ist belegt. Erkenntnis, Steuerung und ihr Zusammenhang mit dem Zustand bleiben ungeklärt. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. | 2 | 2 |
+| `TCAP-INTACT` | Eine Diagnose ist belegt. Das Verständnis für die konkrete Erklärung und die Fähigkeit, danach zu handeln, bestehen nachweislich. | Die Testierfähigkeit ist nach dem festgestellten Alter für die bezeichnete Errichtung eröffnet. · Nach den festgestellten Alters- und Einsichtsbefunden besteht bei der konkreten Erklärung Testierfähigkeit. | 3 | 0 |
+| `TCAP-OTHER-TIME` | Der Befund zu einer Störung betrifft einen späteren Zeitpunkt und deckt die beurteilte Errichtung nicht ab. | — | 5 | 0 |
 
 ## Bestimmung und Vollziehung einer testamentarischen Auflage (§§ 2193–2194 BGB)
 

@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "testamentary-capacity",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TestamentaryCapacity",
+  "sections": [
+    {
+      "paragraph": "2229",
+      "xmlDocumentId": "BJNR001950896BJNE218303377",
+      "sha256": "cd88cb43169a0688932f3e10508b45548abfe4d96eab0669c757c6977671ffce",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2229.1.1.minor-testamentary-capacity-from-completed-sixteenth-year",
+          "excerpt": "Ein Minderjähriger kann ein Testament erst errichten, wenn er das 16. Lebensjahr vollendet hat.",
+          "status": "modeled",
+          "premises": [
+            "Vorgegebenes vollendetes Lebensalter ist gemäß § 2 und der gesonderten Altersberechnung dem Tag dieser Errichtung rechtlich zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.bound",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.ageAllows",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.ageBars",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryCapacity.Examples.age_threshold_and_the_minors_consent_question_are_separate",
+            "GermanLegalLean.BGB.IndependentOrdinaryTestament.eligibility_and_consent_use_the_completed_age_at_the_act",
+            "GermanLegalLean.BGB.IndependentOrdinaryTestament.disputed_minimum_age_blocks_the_combined_result_even_after_an_independent_form"
+          ],
+          "caseIds": [
+            "TCAP-AGE-15",
+            "TCAP-AGE-16",
+            "TCAP-AGE-17",
+            "TCAP-OPEN-AGE"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2229.2.1.no-consent-by-minors-legal-representative",
+          "excerpt": "Der Minderjährige bedarf zur Errichtung eines Testaments nicht der Zustimmung seines gesetzlichen Vertreters.",
+          "status": "modeled",
+          "premises": [
+            "Die Minderjährigkeit zum Zeitpunkt der konkreten Erklärung ist nachgewiesen. Die Zustimmung wird getrennt von Mindestalter, Fähigkeit und Form beurteilt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.isMinor",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.consentUnnecessary",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryCapacity.Examples.age_threshold_and_the_minors_consent_question_are_separate",
+            "GermanLegalLean.BGB.IndependentOrdinaryTestament.eligibility_and_consent_use_the_completed_age_at_the_act"
+          ],
+          "caseIds": [
+            "TCAP-AGE-15",
+            "TCAP-AGE-16",
+            "TCAP-AGE-17",
+            "TCAP-AGE-18"
+          ]
+        },
+        {
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2229.4.1.no-capacity-if-covered-impairment-prevents-insight-or-conduct",
+          "excerpt": "Wer wegen krankhafter Störung der Geistestätigkeit, wegen Geistesschwäche oder wegen Bewusstseinsstörung nicht in der Lage ist, die Bedeutung einer von ihm abgegebenen Willenserklärung einzusehen und nach dieser Einsicht zu handeln, kann ein Testament nicht errichten.",
+          "status": "modeled",
+          "premises": [
+            "Eine der bezeichneten Störungen und ihre ursächliche Wirkung auf Einsicht oder Handeln sind auf den Zeitpunkt dieser Erklärung bezogen. Fehlende Belege lassen einzelne Zweige offen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.TestamentaryCapacity.MentalCause.covered",
+            "GermanLegalLean.BGB.TestamentaryCapacity.CognitiveAssessment.withoutRequiredAbility",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.mentalExclusion",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.mayMakeWill",
+            "GermanLegalLean.BGB.TestamentaryCapacity.Assessment.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TestamentaryCapacity.Examples.the_covered_condition_must_cause_the_inability_to_understand_or_act_at_execution",
+            "GermanLegalLean.BGB.IndependentOrdinaryTestament.an_act_specific_impairment_may_defeat_either_required_cognitive_ability",
+            "GermanLegalLean.BGB.IndependentOrdinaryTestament.opposing_contemporaneous_capacity_assessments_leave_the_combined_result_disputed"
+          ],
+          "caseIds": [
+            "TCAP-NO-UNDERSTANDING",
+            "TCAP-NO-CONTROL",
+            "TCAP-CONSCIOUSNESS",
+            "TCAP-DIAGNOSIS-ONLY",
+            "TCAP-INTACT",
+            "TCAP-OTHER-TIME"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "§ 2229 Absatz 3 und § 2230 sind in der gepinnten Fassung weggefallen. Sie stehen im Quelleninventar ohne materielle Regelbindung.",
+    "Das vollendete Lebensalter zur Errichtung ist bereits rechtlich bestimmt. Die Berechnung des Alters und medizinische, psychiatrische oder rechtliche Einordnung des konkreten Zustands sind eigenständige Feststellungen.",
+    "Diese Prüfung betrifft die Testierfähigkeit zum Zeitpunkt der konkreten Verfügung. Allgemeine Geschäftsfähigkeit, Formerfordernisse der gewählten Errichtung und andere Wirksamkeitsvoraussetzungen sind gesondert zu beurteilen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Frühere Einzelfassungen und Übergangsrecht wurden nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "2229",
+          "xmlDocumentId": "BJNR001950896BJNE218303377",
+          "sha256": "cd88cb43169a0688932f3e10508b45548abfe4d96eab0669c757c6977671ffce",
+          "pinpoint": "Abs. 1, 2 und 4",
+          "usedBy": [
+            "bgb.2229.1.1.minor-testamentary-capacity-from-completed-sixteenth-year",
+            "bgb.2229.2.1.no-consent-by-minors-legal-representative",
+            "bgb.2229.4.1.no-capacity-if-covered-impairment-prevents-insight-or-conduct"
+          ]
+        },
+        {
+          "paragraph": "2",
+          "xmlDocumentId": "BJNR001950896BJNE000202377",
+          "sha256": "6e13f64e7247665e6106655cbaf4b62c2794e28b27308e726e800e6f6d8510fa",
+          "pinpoint": "S. 1",
+          "usedBy": [
+            "bgb.2229.1.1.minor-testamentary-capacity-from-completed-sixteenth-year",
+            "bgb.2229.2.1.no-consent-by-minors-legal-representative"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 2 S. 2",
+          "usedBy": [
+            "bgb.2229.1.1.minor-testamentary-capacity-from-completed-sixteenth-year"
+          ]
+        },
+        {
+          "paragraph": "104",
+          "xmlDocumentId": "BJNR001950896BJNE009503377",
+          "sha256": "9e22cbee5ffbe3a1925e20e02502cf131fe9caa9e0a2c8ada94d3ba153c2eb00",
+          "pinpoint": "Nr. 2",
+          "usedBy": [
+            "bgb.2229.4.1.no-capacity-if-covered-impairment-prevents-insight-or-conduct"
+          ]
+        },
+        {
+          "paragraph": "105",
+          "xmlDocumentId": "BJNR001950896BJNE009602377",
+          "sha256": "a65e45a59d93cfc1686f24f3b8046afec86c705de5b66c45f3492004a4ab2e6c",
+          "pinpoint": "Abs. 1–2",
+          "usedBy": [
+            "bgb.2229.4.1.no-capacity-if-covered-impairment-prevents-insight-or-conduct"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentOrdinaryTestament"
+  ]
+}

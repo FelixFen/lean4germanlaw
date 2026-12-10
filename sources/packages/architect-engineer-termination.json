@@ -1,0 +1,399 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "architect-engineer-termination",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ArchitectEngineerTerminationCases",
+  "limits": [
+    "Behandelt die Sonderkündigung nach § 650r. Die allgemeine freie Kündigung und die Kündigung aus wichtigem Grund stehen als andere Rechtsgrundlagen daneben.",
+    "Gesetzlicher Zweiwochenzeitraum im Modell nach §§ 186–188 und gegebenenfalls § 193. Angemessene Zustimmungsfrist des Unternehmers und deren maßgebliches Ende sind fallbezogene Eingaben. Rechtlich maßgebliche Erklärungen werden typisiert.",
+    "Begrenzung der Vergütung auf den tatsächlich erbrachten Teil. Höhe der Werklohnanteile und die sonstigen Voraussetzungen eines Vergütungsanspruchs werden gesondert beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "650r",
+      "xmlDocumentId": "BJNR001950896BJNE278100123",
+      "sha256": "59f598d69f471de2e0e7a8b2ddf8263232a1a04c36aa259e0b4883fd7a72e24d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nach Vorlage von Unterlagen gemäß § 650p Absatz 2 kann der Besteller den Vertrag kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.CustomerRight.afterSubmission",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.CustomerRight.available",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Entitlement.appliesTo",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.SpecialTermination.operative"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.customer_right_requires_documents_and_the_ordinary_expiry_uses_the_two_week_limit",
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.effective_special_notice_and_rendered_fee_are_bound_to_the_real_termination_time",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.unknown_section193_adjustment_does_not_block_right_before_ordinary_limit",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.calendar_expiry_requires_complete_contemporaneous_consumer_advice",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.only_the_consistent_combined_submission_and_consent_request_may_share_identity"
+          ],
+          "caseIds": [
+            "650r-BESTELLER-IN-DER-FRIST",
+            "650r-VERBRAUCHER-FRIST-ABGELAUFEN",
+            "650r-UNVOLLSTAENDIGE-VORLAGE"
+          ],
+          "premises": [
+            "Wirksame, zugeordnete Vorlage von Planungsgrundlage und Kosteneinschätzung nach § 650p Abs. 2. Ausübung und tatsächliche Beendigung werden über die grundsätzlich schriftliche Erklärung und ihren wirksamen Zugang geprüft."
+          ]
+        },
+        {
+          "id": "bgb.650r.1.2.two-week-expiry",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Kündigungsrecht erlischt zwei Wochen nach Vorlage der Unterlagen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Calendar.firstAfter",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Calendar.earliestPossible",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.CustomerRight.withinScopeOfExpiry",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.CustomerRight.expired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.customer_right_requires_documents_and_the_ordinary_expiry_uses_the_two_week_limit",
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.unknown_extension_cannot_bar_the_right_before_the_earliest_ordinary_expiry",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.unknown_section193_adjustment_does_not_block_right_before_ordinary_limit",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.calendar_expiry_requires_complete_contemporaneous_consumer_advice"
+          ],
+          "caseIds": [
+            "650r-BESTELLER-IN-DER-FRIST",
+            "650r-VERBRAUCHER-FRIST-ABGELAUFEN",
+            "650r-UNTERNEHMER-ALS-BESTELLER",
+            "650r-VOR-GEWOEHNLICHEM-FRISTABLAUF",
+            "650r-UNKLARE-FRISTVERSCHIEBUNG"
+          ],
+          "premises": [
+            "Kalenderfrist ab tatsächlicher Vorlage mit dokumentiertem örtlichem Feiertagsbefund und eingeordneter Anwendbarkeit des § 193. Vor der unverschobenen Fristgrenze kann gerade wegen unbekannter Verlängerung kein Erlöschen folgen."
+          ]
+        },
+        {
+          "id": "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "bei einem Verbraucher jedoch nur dann, wenn der Unternehmer ihn bei der Vorlage der Unterlagen in Textform über das Kündigungsrecht, die Frist, in der es ausgeübt werden kann, und die Rechtsfolgen der Kündigung unterrichtet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Advice.qualifies",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.AdviceRecord.qualifies",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.CustomerRight.withinScopeOfExpiry",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.CustomerRight.expired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.notice_requires_contemporaneous_text_and_all_three_items_for_consumer_expiry",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.unknown_section193_adjustment_does_not_block_right_before_ordinary_limit",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.calendar_expiry_requires_complete_contemporaneous_consumer_advice"
+          ],
+          "caseIds": [
+            "650r-VERBRAUCHER-FRIST-ABGELAUFEN",
+            "650r-SPAETE-BELEHRUNG",
+            "650r-RECHTSFOLGEN-FEHLEN",
+            "650r-BELEHRUNG-OFFEN"
+          ],
+          "premises": [
+            "Erfasst werden Belege zur Verbrauchereigenschaft, Rechtzeitigkeit mit der zugeordneten Vorlage, Textform und alle drei Inhalte der Belehrung. Spätere Belehrung wird nach den Materialien nicht als fristauslösend behandelt."
+          ]
+        },
+        {
+          "id": "bgb.650r.2.1.reasonable-period-for-approval",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann dem Besteller eine angemessene Frist für die Zustimmung nach § 650p Absatz 2 Satz 2 setzen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ContractorRight.canSetPeriod",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ConsentOpportunity.given"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.refusal_and_silence_are_independent_and_a_timely_declaration_prevents_silence",
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.submission_identifier_cannot_mark_different_events_but_allows_approval_period_in_the_same_submission",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.express_refusal_and_silence_after_deadline_are_independent_routes",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.only_the_consistent_combined_submission_and_consent_request_may_share_identity"
+          ],
+          "caseIds": [
+            "650r-ZUSTIMMUNG-VERWEIGERT",
+            "650r-KEINE-ERKLAERUNG-IN-FRIST",
+            "650r-ANDERE-ERKLAERUNG-RECHTZEITIG",
+            "650r-FRISTSETZUNG-VERWECHSELT-VORLAGE",
+            "650r-FRISTSETZUNG-MIT-VORLAGE"
+          ],
+          "premises": [
+            "Gegenstand der Frist ist die Zustimmung zu den konkret vorgelegten Unterlagen. Das rechtlich bestimmte Fristende und der Befund zur Angemessenheit sind getrennt vorgegeben. Vorlage und Fristsetzung können dieselbe Kennung tragen, wenn sie demselben zeitlich zugeordneten Vorgang angehören."
+          ]
+        },
+        {
+          "id": "bgb.650r.2.2.termination-after-refusal-of-approval",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann den Vertrag kündigen, wenn der Besteller die Zustimmung verweigert",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Reply.refused",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ContractorRight.distinctNoticeAndReply",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ContractorRight.afterRefusal",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Entitlement.appliesTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.refusal_and_silence_are_independent_and_a_timely_declaration_prevents_silence",
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.submission_identifier_cannot_mark_different_events_but_allows_approval_period_in_the_same_submission",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.proved_consent_request_and_later_refusal_cannot_be_the_same_event",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.express_refusal_and_silence_after_deadline_are_independent_routes",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.reused_submission_event_does_not_support_a_later_customer_refusal"
+          ],
+          "caseIds": [
+            "650r-ZUSTIMMUNG-VERWEIGERT",
+            "650r-ANDERE-ERKLAERUNG-RECHTZEITIG",
+            "650r-VERWEIGERUNG-VERWECHSELT-VORLAGE",
+            "650r-FRISTSETZUNG-VERWECHSELT-VERWEIGERUNG"
+          ],
+          "premises": [
+            "Rechtlich maßgebliche Verweigerung derselben Vorlage trägt diesen eigenständigen Kündigungsgrund. Ein belegter Fristablauf ist für diesen Zweig nicht Voraussetzung. Vorlage, eine gesonderte Fristsetzung des Unternehmers und eine Antwort des Bestellers sind nach ihrer Zuordnung als eigene Vorgänge belegt."
+          ]
+        },
+        {
+          "id": "bgb.650r.2.2.termination-after-silence-by-the-deadline",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder innerhalb der Frist nach Satz 1 keine Erklärung zu den Unterlagen abgibt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ConsentOpportunity.given",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Reply.timely",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ResponseFile.noTimelyReply",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.ContractorRight.afterSilence",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.Entitlement.appliesTo"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.refusal_and_silence_are_independent_and_a_timely_declaration_prevents_silence",
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.submission_identifier_cannot_mark_different_events_but_allows_approval_period_in_the_same_submission",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.proved_consent_request_and_later_refusal_cannot_be_the_same_event",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.express_refusal_and_silence_after_deadline_are_independent_routes",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.reused_submission_event_does_not_support_a_later_customer_refusal"
+          ],
+          "caseIds": [
+            "650r-KEINE-ERKLAERUNG-IN-FRIST",
+            "650r-ANDERE-ERKLAERUNG-RECHTZEITIG",
+            "650r-AKTE-ZUSTIMMUNGSFRIST-OFFEN",
+            "650r-FRISTSETZUNG-VERWECHSELT-VORLAGE",
+            "650r-FRISTSETZUNG-MIT-VORLAGE"
+          ],
+          "premises": [
+            "Für diesen Kündigungsgrund werden eine angemessene wirksame Fristsetzung und eine bis zum Fristende belegte Erklärungsakte benötigt. Jede einschlägige fristgerechte Erklärung sperrt den Schweigezweig."
+          ]
+        },
+        {
+          "id": "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird der Vertrag nach Absatz 1 oder 2 gekündigt, ist der Unternehmer nur berechtigt, die Vergütung zu verlangen, die auf die bis zur Kündigung erbrachten Leistungen entfällt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.SpecialTermination.operative",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.RenderedFee.limited",
+            "GermanLegalLean.BGB.ArchitectEngineerTermination.RenderedFee.amount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ArchitectEngineerTerminationCases.effective_special_notice_and_rendered_fee_are_bound_to_the_real_termination_time",
+            "GermanLegalLean.BGB.ArchitectEngineerFinal.Terminations.actual_written_termination_and_rendered_fee_use_effect_time"
+          ],
+          "caseIds": [
+            "650r-VERGUETUNG-BIS-WIRKUNG",
+            "650r-KUENDIGUNG-EINFACHE-EMAIL"
+          ],
+          "premises": [
+            "Nur tatsächlich erbrachte und dem Zeitpunkt des Wirksamwerdens zugeordnete Architekten- oder Ingenieurleistungen. Bezifferung der Vergütung für diese Leistungen ist ein gesonderter Befund."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "650p",
+          "xmlDocumentId": "BJNR001950896BJNE277900123",
+          "sha256": "4195adcc65e393859989d29f7b13e65137cf38a88f45ffb7755f9840a8752db3",
+          "pinpoint": "Qualifizierte Planungsgrundlage, Kosteneinschätzung und Vorlage zur Zustimmung",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.1.2.two-week-expiry",
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry",
+            "bgb.650r.2.1.reasonable-period-for-approval",
+            "bgb.650r.2.2.termination-after-refusal-of-approval",
+            "bgb.650r.2.2.termination-after-silence-by-the-deadline",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        },
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Schriftform für die Erklärung nach § 650h, einschließlich zulässiger Formen",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        },
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Textform der Verbraucherunterrichtung",
+          "usedBy": [
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Wirksamer Zugang der benannten Kündigungserklärung",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.2.2.termination-after-refusal-of-approval",
+            "bgb.650r.2.2.termination-after-silence-by-the-deadline",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Beginn einer durch Vorlage ausgelösten Frist",
+          "usedBy": [
+            "bgb.650r.1.2.two-week-expiry",
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Ablauf der Zweiwochenfrist",
+          "usedBy": [
+            "bgb.650r.1.2.two-week-expiry",
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Einordnung von Sonnabenden, Sonntagen und Feiertagen",
+          "usedBy": [
+            "bgb.650r.1.2.two-week-expiry",
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry"
+          ]
+        },
+        {
+          "paragraph": "650h",
+          "xmlDocumentId": "BJNR001950896BJNE277100123",
+          "sha256": "c5b6711167fe926deac49d7670b745ed1a2296dbe66e7f7fef174e327881bf8f",
+          "pinpoint": "Schriftform der Kündigung",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        },
+        {
+          "paragraph": "650q",
+          "xmlDocumentId": "BJNR001950896BJNE278001360",
+          "sha256": "2cb2684db7966852f01b631088fd147d0e057458c480d16a6da776d2a99fea3b",
+          "pinpoint": "Absatz 1 ordnet die entsprechende Anwendung des § 650h an",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-8486",
+      "path": "sources/originals/bt-drs-18-8486/1808486.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/084/1808486.pdf",
+      "sha256": "0a5ba1d2ca3f3e8c1941c555f7f1f5b30614b856babf0cf0327453a6d0d51e5f",
+      "retrievedAt": "2026-12-10T03:25:16Z",
+      "issuedAt": "2016-05-18",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts",
+      "locations": [
+        {
+          "pages": "S. 69–70",
+          "context": "Begründung zu § 650q-E, heute § 650r. Erläutert die Ausübung nach Vorlage, die besondere Belehrung bei Verbrauchern ohne Nachholmöglichkeit, die zwei Unternehmerzweige und die Vergütungsgrenze.",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.1.2.two-week-expiry",
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry",
+            "bgb.650r.2.1.reasonable-period-for-approval",
+            "bgb.650r.2.2.termination-after-refusal-of-approval",
+            "bgb.650r.2.2.termination-after-silence-by-the-deadline",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bt-drs-18-11437",
+      "path": "sources/originals/bt-drs-18-11437/1811437.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811437.pdf",
+      "sha256": "d349ce691fdfa56b7f0a0e0776ff658544ebb4702b6aa788b672919c4386d79a",
+      "retrievedAt": "2026-12-10T03:25:16Z",
+      "issuedAt": "2017-03-08",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform",
+      "locations": [
+        {
+          "pages": "S. 25",
+          "context": "Der Ausschuss ordnet die Verweisungen auf die endgültige Nummer des § 650p zu.",
+          "usedBy": [
+            "bgb.650r.1.1.customer-may-terminate-after-qualified-documents",
+            "bgb.650r.1.2.two-week-expiry",
+            "bgb.650r.1.2.consumer-notice-in-text-form-for-expiry",
+            "bgb.650r.2.1.reasonable-period-for-approval",
+            "bgb.650r.2.2.termination-after-refusal-of-approval",
+            "bgb.650r.2.2.termination-after-silence-by-the-deadline",
+            "bgb.650r.3.1.remuneration-only-for-services-rendered-before-termination"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentArchitectEngineerContracts"
+  ]
+}
