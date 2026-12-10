@@ -1,0 +1,41 @@
+{
+  "title": "Handelsregister und Bekanntmachung",
+  "law": "hgb",
+  "revision": "2e2599324d1ee4d1d1717057751c75ff111f1642",
+  "leanRegistry": {
+    "module": "GermanLegalLean.Statutes.HGB.Packages",
+    "packages": "GermanLegalLean.HGB.packages",
+    "normSet": "GermanLegalLean.HGB.pinnedNormSet"
+  },
+  "sectionRange": ["8a", "10"],
+  "citations": [
+    { "from": "8b", "to": "9a", "locator": "Abs. 1", "quote": "vorbehaltlich einer Regelung nach § 9a Abs. 1" },
+    { "from": "8b", "to": "9", "locator": "Abs. 4", "quote": "entsprechend § 9 Abs. 3 und 4" },
+    { "from": "8b", "to": "9c", "locator": "Abs. 5", "quote": "den Informationsaustausch nach § 9c ein" },
+    { "from": "9a", "to": "8b", "locator": "Abs. 1", "quote": "die Aufgaben nach § 8b Abs." },
+    { "from": "9b", "to": "9", "locator": "Abs. 3", "quote": "§ 9 Absatz 1 Satz 3 bis 5 gilt entsprechend" },
+    { "from": "9c", "to": "9b", "locator": "Abs. 1", "quote": "zentrale Europäische Plattform gemäß § 9b Absatz 1 Satz 2" },
+    { "from": "9c", "to": "9a", "locator": "Abs. 6", "quote": "Rechtsverordnung nach § 9a Absatz 3" },
+    { "from": "10", "to": "9", "locator": "Abs. 1 Satz 1", "quote": "über das nach § 9 Absatz 1 bestimmte elektronische Informations- und Kommunikationssystem" },
+    { "from": "10", "to": "9", "locator": "Abs. 1 Satz 2", "quote": "§ 9 Absatz 1 Satz 4 und 5 gilt entsprechend" },
+    { "from": "10", "to": "9", "locator": "Abs. 2", "quote": "gemäß § 9 der unbeschränkten Einsichtnahme unterliegen" },
+    { "from": "10", "to": "9", "locator": "Abs. 3", "quote": "in dem nach § 9 Absatz 1 bestimmten elektronischen Informations- und Kommunikationssystem" }
+  ],
+  "outcomeChecks": [
+    {
+      "package": "commercial-register-publication",
+      "section": "10",
+      "label": "Bekanntmachungszeitpunkt je Fall",
+      "alternatives": ["actual-first-availability", "day-end-publication", "earlier-publication", "later-publication"],
+      "scenarios": [
+        { "id": "hgb-publication-before-day-end", "label": "Vor Tagesablauf", "expected": { "day-end-publication": "refuted" } },
+        { "id": "hgb-publication-entry-day-end", "label": "Tagesablauf erreicht", "expected": { "day-end-publication": "supported" } },
+        { "id": "hgb-publication-earlier-retrieval", "label": "Frühere Abrufbarkeit belegt", "expected": { "day-end-publication": "refuted", "earlier-publication": "supported" } },
+        { "id": "hgb-publication-later-first-retrieval", "label": "Spätere Erstabrufbarkeit belegt", "expected": { "day-end-publication": "refuted", "later-publication": "supported" } },
+        { "id": "hgb-publication-later-retrieval-only", "label": "Späterer Abruf belegt", "expected": { "day-end-publication": "supported", "later-publication": "refuted" } },
+        { "id": "hgb-publication-earlier-retrieval-disputed", "label": "Erstabrufbarkeit streitig", "expected": { "day-end-publication": "open", "later-publication": "open" } },
+        { "id": "hgb-publication-exact-cutoff", "label": "Genau am Tagesablauf", "expected": { "actual-first-availability": "supported", "day-end-publication": "supported", "earlier-publication": "refuted", "later-publication": "refuted" } }
+      ]
+    }
+  ]
+}

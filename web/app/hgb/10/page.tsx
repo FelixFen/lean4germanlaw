@@ -1,4 +1,7 @@
 import CaseComparison from '../../../components/case-comparison';
+import LawAuditView from '../../../components/law-audit';
+import registerAudit from '../../../data/hgb-register-audit.json';
+import type { LawAudit } from '../../../lib/audit-model';
 import StatuteIndex from '../../../components/statute-index';
 import { indexPageSize } from '../../../lib/index-search';
 import sample from '../../../data/hgb-10.json';
@@ -19,6 +22,7 @@ export default function PublicationPage() {
           <nav aria-label="Seitenbereiche">
             <a href="#register">Register</a>
             <a href="#fallvergleich">Fallvergleich</a>
+            <a href="#pruefung">Prüfungen</a>
           </nav>
           <a className="project-link" href="https://github.com/lukaskawerau/lean4germanlaw">German Legal Lean <span aria-hidden="true">↗</span></a>
         </div>
@@ -27,6 +31,10 @@ export default function PublicationPage() {
         <StatuteIndex initial={hgb.entries.slice(0, indexPageSize)} counts={{ hgb: hgb.entries.length, bgb: bgb.entries.length }} />
         <main className="content" id="fallvergleich">
           <CaseComparison study={study} />
+          <LawAuditView audit={registerAudit as LawAudit} initialSection="10"
+            findingNames={{ 'actual-first-availability': 'Erstabrufbarkeit belegt', 'day-end-publication': 'Vermutung zum Tagesablauf',
+              'earlier-publication': 'Früherer Abruf belegt', 'later-publication': 'Spätere Erstabrufbarkeit belegt' }}
+            reproductionCommand={"cd web\nbun run audit:law audits/hgb-register.json data/hgb-register-audit.json --check"} />
           <footer className="source-note">
             <h2>Berichtsgrundlage</h2>
             <dl>
