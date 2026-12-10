@@ -31,6 +31,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 - **§§ 46a, 47, 59, 60** Schwellen der Strafzumessung: Täter-Opfer-Ausgleich, kurze Freiheitsstrafe, Geldstrafe statt Freiheitsstrafe, Verwarnung mit Strafvorbehalt, Absehen von Strafe
 - **§§ 52–55** Tateinheit (schwerstes Gesetz, Sperrwirkung des Mindestmaßes) und Gesamtstrafenrahmen (lebenslang, über der höchsten Einzelstrafe, unter der Summe, Obergrenzen, Tagessatz gleich Tag, nachträgliche Gesamtstrafe)
 - **§§ 56, 56a, 57, 57a** Strafaussetzung bis ein und zwei Jahre, Bewährungszeit, Reststrafe nach zwei Dritteln, zur Halbstrafe und nach fünfzehn Jahren bei lebenslanger Strafe
+- **§§ 62–64** Anordnung der Unterbringung im psychiatrischen Krankenhaus und in der Entziehungsanstalt mit Verhältnismäßigkeit
 - **§§ 67d, 68c** Höchstfrist der Entziehungsanstalt mit Verlängerung, Erledigung nach zehn Jahren Sicherungsverwahrung und sechs oder zehn Jahren psychiatrischer Unterbringung, Dauer der Führungsaufsicht
 - **§§ 123, 303, 303c** Hausfriedensbruch (absolutes Antragsdelikt) und Sachbeschädigung mit Veränderung des Erscheinungsbildes und Strafantrag
 - **§§ 142, 315c, 316** Unerlaubtes Entfernen vom Unfallort mit tätiger Reue, Gefährdung des Straßenverkehrs, Trunkenheit im Verkehr (subsidiär)

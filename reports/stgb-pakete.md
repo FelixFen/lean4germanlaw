@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-114 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 320 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 79 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 79 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+117 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 325 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 82 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 82 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 211 Beweisterme und 390 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 367 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 216 Beweisterme und 395 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 378 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 237 der 320 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 242 der 325 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 66 | 74 |
+| 1 · Allgemeiner Teil | 140 | 69 | 71 |
 | 2 · Besonderer Teil | 406 | 48 | 358 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
@@ -115,6 +115,36 @@ Für 237 der 320 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-226-2-intended` | Der Täter sticht gezielt ins Auge, um es zu zerstören. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren · Schwere Körperverletzung: Freiheitsstrafe von 3 Jahren bis 15 Jahren | 3 | 0 |
 | `stgb-226-unforeseeable` | Die Erblindung war für den Täter nicht vorhersehbar. | Körperverletzung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Gefährliche Körperverletzung: Freiheitsstrafe von 6 Monaten bis 10 Jahren | 4 | 0 |
 | `stgb-229-cyclist` | Ein Radfahrer übersieht einen Fußgänger und verletzt ihn. | Fahrlässige Körperverletzung: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+
+## Anordnung der Unterbringung nach §§ 62, 63, 64 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/commitment-orders.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/CommitmentOrders.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 62 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 63 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 64 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Schuldunfähigkeit (§ 20) und verminderte Schuldfähigkeit (§ 21), die Erheblichkeit der Anlasstat und der erwarteten Taten, Gefährlichkeit, besondere Umstände, Hang, Ursachenzusammenhang, Verhältnismäßigkeit und Erfolgsaussicht sind festgestellte Wertungen des Gerichts; Schwellen werden nicht erfunden.
+- § 64 ist als Sollvorschrift modelliert: die Anordnung gilt im Regelfall als gegeben, wenn Satz 1, Satz 2 und § 62 erfüllt sind; atypische Ausnahmen vom Regelfall sind nicht modelliert.
+- Der Hang (Substanzkonsumstörung mit dauernder und schwerwiegender Beeinträchtigung) ist als eine Eingabe zusammengefasst; die Dauer der Unterbringung (§ 67d) ist Gegenstand des Pakets measure-duration.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-63-significant` | Schwere Körperverletzung im Zustand der Schuldunfähigkeit; erhebliche Taten sind zu erwarten. | Die Maßregel steht nicht außer Verhältnis · Das Gericht ordnet die Unterbringung in einem psychiatrischen Krankenhaus an | 0 | 2 |
+| `stgb-63-disproportionate` | Wie zuvor, aber die Unterbringung steht außer Verhältnis zur Gefahr. | — | 3 | 1 |
+| `stgb-63-not-dangerous` | Wie zuvor, aber die Gefährlichkeit für die Allgemeinheit ist verneint. | Die Maßregel steht nicht außer Verhältnis | 1 | 2 |
+| `stgb-63-minor-no-circumstances` | Geringfügige Anlasstat, keine besonderen Umstände. | Die Maßregel steht nicht außer Verhältnis | 1 | 2 |
+| `stgb-63-minor-special` | Geringfügige Anlasstat, besondere Umstände begründen die Erwartung erheblicher Taten. | Die Maßregel steht nicht außer Verhältnis · Das Gericht ordnet die Unterbringung in einem psychiatrischen Krankenhaus an | 0 | 2 |
+| `stgb-64-order` | Alkoholabhängiger wird wegen einer überwiegend hangbedingten Tat verurteilt; Behandlung verspricht Erfolg. | Die Maßregel steht nicht außer Verhältnis · Die Voraussetzungen der Regelanordnung nach § 64 Satz 1 liegen vor · Das Gericht soll die Unterbringung in einer Entziehungsanstalt anordnen | 0 | 1 |
+| `stgb-64-no-habit` | Kein Hang im Sinne einer Substanzkonsumstörung. | Die Maßregel steht nicht außer Verhältnis | 2 | 1 |
+| `stgb-64-no-prospect` | Hang und Gefahr bestehen, aber keine hinreichend konkrete Erfolgsaussicht. | Die Maßregel steht nicht außer Verhältnis · Die Voraussetzungen der Regelanordnung nach § 64 Satz 1 liegen vor | 1 | 1 |
+| `stgb-64-prospect-disputed` | Die Erfolgsaussicht der Behandlung ist streitig. | Die Maßregel steht nicht außer Verhältnis · Die Voraussetzungen der Regelanordnung nach § 64 Satz 1 liegen vor | 0 | 2 |
+| `stgb-64-not-from-habit` | Die Tat geht nicht überwiegend auf den Hang zurück. | Die Maßregel steht nicht außer Verhältnis | 2 | 1 |
+| `stgb-64-disproportionate` | Entziehungsanstalt außer Verhältnis zur Bedeutung der zu erwartenden Taten. | Die Voraussetzungen der Regelanordnung nach § 64 Satz 1 liegen vor | 3 | 0 |
 
 ## Tateinheit, Tatmehrheit und Gesamtstrafe nach §§ 52–55 StGB
 
