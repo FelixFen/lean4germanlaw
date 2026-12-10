@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2350 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9710 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 22. Für 2335 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2317 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2365 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9772 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 19. Für 2350 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2332 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 7422 Beweisterme und 19531 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19311 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 7509 Beweisterme und 19721 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 19390 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6793 der 9772 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 820 | 69 |
+| 2 · Recht der Schuldverhältnisse | 889 | 831 | 58 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 412 | 65 |
+| 4 · Familienrecht | 477 | 416 | 61 |
 | 5 · Erbrecht | 436 | 436 | 0 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -18935,19 +18935,21 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ISAL-FAMILY-ITEM-EXPRESSLY-INCLUDED` | Die Parteien haben genau diese Familienunterlagen ausdrücklich in den Kauf einbezogen. | — | 1 | 0 |
 | `ISAL-INTERPRETATION-OF-FAMILY-ITEM-COVERAGE-UNASSESSED` | Die Gegenstände sind als Familienbilder eingeordnet. Die vertragliche Einbeziehung ist noch nicht ausgelegt. | — | 0 | 1 |
 
-## Weiterverkauf, andere Nachlassveräußerung und besondere Regeln der Schenkung
+## Vertragliche Nachlassveräußerung und beurteilte entsprechende Folgen
 
-[Quellenzuordnung](../sources/packages/inheritance-sale-analogies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleAnalogies.lean)
+[Quellenzuordnung](../sources/packages/inheritance-sale-analogies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceSaleCorrespondingEffectsCases.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 2385 | 5 | 4 | 0 | 4 | als vollständig ausgewiesen |
+| § 2385 | 5 | 4 | 0 | 1 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
-- Die gesetzliche entsprechende Anwendung wird aus dem nachgewiesenen Veräußerungsweg und der Form ermittelt. Der konkret anschauliche § 2374-Weg verbindet die Eingaben derselben Übertragung mit den bereits geprüften Voraussetzungen für einen einzelnen vorhandenen Gegenstand oder ein eingetretenes Surrogat.
-- Die weitere Anpassung der allgemeinen Regeln über spätere Vorteile oder besondere Vertragsteile, sonstige Haftung des Verkäufers, Innenverhältnis, Gefahrübergang, Außenhaftung, Inventar und Anzeige auf jeden einzelnen Vertrag nach § 2385 Absatz 1 bleibt ein ausdrücklich offener Anschluss. Ihre direkten Erbschaftskaufpfade laufen im jeweiligen eigenen Modul.
-- Die für Schenkungen speziell geregelte Ausnahme betrifft die bezeichneten Arten vorangegangenen Verbrauchs oder unentgeltlicher Verfügung und die Gewährleistung für Rechtsmängel. Der davon getrennte Anspruch wegen Arglist bleibt nur bei eigenständiger Angabe der Kausalität und des Schadens im konkret bezeichneten Fall ausführbar.
+- Die gesetzliche entsprechende Anwendung setzt einen konkret geprüften Veräußerungsweg und eine beachtete oder wirksam geheilte Form voraus. Der operative Anschluss nutzt den tatsächlichen Erwerb oder Vollzug, ohne dem Vorvertragserwerber eine Erbenstellung zuzuschreiben.
+- Der Nachtrag erfasst die jeweils bezeichneten Folgen aus §§ 2378–2384 zusätzlich zur Herausgabe nach § 2374. Eine andere Veräußerung als der Weiterverkauf benötigt eine eigene rechtliche zeitliche Zuordnung zur formalisierten Frage. Konkrete Nachlassforderung, rechtlicher Schuldner, Haftungsumfang, Inventarangaben, Gerichtszuständigkeit und rechtliches Einsichtsinteresse sind jeweils gebunden.
+- Für § 2383 bleibt bei anderen Veräußerungen der Umfang der beim Wirksamkeitsereignis begründeten Haftung eine eigene Beurteilung für dieselbe Forderung. Die Voraussetzungen des materiellen Haftungsbeschränkungsrechts werden durch den Verweis nicht allgemein entschieden.
+- Die Einzelfolgen aus §§ 2372–2373 und §§ 2375–2377 sind in dieser Analogie nur begrenzt angebunden. Die verbleibenden Anschlussfragen sind ausdrücklich offen. Die §§ 2375, 2376 betreffenden Schenkungsausnahmen sind als eigenständige Regeln des § 2385 Abs. 2 ausgewertet.
+- Die Formheilung, ihre tatsächliche zeitliche Ermittlung und die zeitliche Anknüpfung der konkret entsprechenden Einzelwirkung werden separat ausgewertet. Für die schenkungsbezogene Arglistfolge bleiben die Kausalität und der im jeweiligen Ausschnitt bezifferte Schaden eigene Voraussetzungen.
 
 ### Gelesene Quellen für externe Prämissen
 
@@ -18976,6 +18978,43 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ISAN-FRAUD-WITH-UNRELATED-DAMAGE` | Arglist ist belegt. Der tatsächlich eingetretene Schaden ist ausdrücklich auf eine andere Ursache zurückzuführen. | — | 1 | 0 |
 | `ISAN-DAMAGE-ALIAS-TO-CONCLUSION` | Die positiv belegte Schenkungsabrede und der tatsächlich später eingetretene Schaden teilen eine Ereigniskennung. | — | 0 | 1 |
 | `ISAN-CONCEALMENT-BEFORE-HEALING-OF-THE-GIFT` | Der Schenker verschweigt den Rechtsmangel nach dem Versprechen und vor Wirksamkeit durch vollständige Bewirkung. Der konkrete hierdurch entstandene Schaden ist positiv belegt. | Für den bezeichneten Rechtsmangel der konkret geschenkten Erbschaft schuldet der Schenker die Gewährleistung nach § 2376 nicht. · Der Schenker hat wegen des konkret festgestellten arglistigen Verschweigens den dadurch entstandenen Schaden in Höhe von 36000 kleinste Währungseinheiten EUR zu ersetzen. | 0 | 0 |
+| `ISCO-EXACT-RESALE-OUTSTANDING-CREDITOR` | Der Nachlass wurde vorher wirksam vertraglich erworben und weiterverkauft. Die genau zugeordnete Ausgangsforderung über 1.000 Euro ist teilweise erfüllt. Interne Freistellung und Außenhaftung betreffen dieselbe Forderung. | Der Erwerber haftet dem bezeichneten Nachlassgläubiger für den festgestellten Restbetrag von 70000 kleinste Währungseinheiten EUR. · Die eigenständig festgestellte Außenhaftung des Veräußerers für dieselbe Nachlassschuld besteht im bezeichneten Umfang fort. · Zum genau bezeichneten Anspruch besteht die entsprechende Außenhaftung trotz fehlender interner Erfüllungspflicht. · Die genau bezeichnete vertragliche Ausschluss- oder Beschränkungsklausel wirkt gegenüber diesem Nachlassgläubiger nicht. | 0 | 0 |
+| `ISCO-PRIVATE-WRITING-DOES-NOT-TRIGGER-LIABILITY` | Der Weiterverkauf bleibt privatschriftlich. Die zugeordnete positive Nachlassforderung trägt daher noch keine Außenhaftung des Erwerbers. | — | 4 | 0 |
+| `ISCO-PRIOR-ACQUISITION-OPEN` | Vorvertrag und tatsächliche Abwicklung sind benannt. Der durch ihn vermittelte konkrete frühere Erwerb ist offen. | — | 0 | 4 |
+| `ISCO-DIFFERENT-CREDITOR` | Die geltend machende Person ist Gläubigerin einer anderen Forderung. | — | 4 | 0 |
+| `ISCO-DIFFERENT-ALLEGED-PREVIOUS-OBLIGOR` | Die angebotene Nachlassakte bindet die Verbindlichkeit an eine andere als die für diese Veräußerung geprüfte bisherige Person. | — | 4 | 0 |
+| `ISCO-OWN-TRANSFERORS-EARLIER-EXACT-PAYMENT` | Die Veräußererin hat vor dem Weiterverkauf die festgestellte konkrete Nachlassforderung um 300 Euro getilgt. Die gewöhnliche Innenzuordnung greift. | Der Erwerber schuldet dem Veräußerer die Erfüllung der bezeichneten Nachlassschuld in Höhe von 70000 kleinste Währungseinheiten EUR. · Der Veräußerer kann für die vor maßgeblicher Wirksamkeit belegte Erfüllung dieser bestimmten Nachlassschuld Ersatz verlangen. | 0 | 0 |
+| `ISCO-INTEREST-PERIOD-BEFORE-RESALE` | Die Zinsforderung fällt vollständig in die Zeit vor dem Weiterverkauf und bleibt gerade auf der Verkäuferseite. Die getrennt geprüfte Innenlast wird ausgewiesen. | Den Veräußerer trifft die erfasste gewöhnliche Last einschließlich zugeordneter Zinsen aus der früheren Zeit. | 5 | 1 |
+| `ISCO-SPECIAL-LEVY-SPANNING-THE-TRANSFER` | Eine konkret zugeordnete Erbschaftsabgabe umfasst einheitlich eine Zeit vor und nach dem wirksamen Weiterverkauf. | Der Erwerber trägt die erfasste Erbschaftsabgabe oder die auf den Stammwert gelegte außerordentliche Last. | 3 | 1 |
+| `ISCO-GIFT-CURED-BEFORE-ACTUAL-EVALUATION` | Beim bewirkten formheilenden Vollzug ist die zeitliche Anknüpfung dieser Außenhaftung im Fall eigenständig bestätigt. Der konkrete Forderungsrest und die Innenpflicht werden getrennt geprüft. | Der Erwerber haftet dem bezeichneten Nachlassgläubiger für den festgestellten Restbetrag von 70000 kleinste Währungseinheiten EUR. · Die eigenständig festgestellte Außenhaftung des Veräußerers für dieselbe Nachlassschuld besteht im bezeichneten Umfang fort. · Zum genau bezeichneten Anspruch besteht die entsprechende Außenhaftung trotz fehlender interner Erfüllungspflicht. · Die genau bezeichnete vertragliche Ausschluss- oder Beschränkungsklausel wirkt gegenüber diesem Nachlassgläubiger nicht. · Der Erwerber schuldet dem Veräußerer die Erfüllung der bezeichneten Nachlassschuld in Höhe von 70000 kleinste Währungseinheiten EUR. · Der Veräußerer kann für die vor maßgeblicher Wirksamkeit belegte Erfüllung dieser bestimmten Nachlassschuld Ersatz verlangen. | 0 | 0 |
+| `ISCO-GIFT-HAS-NO-LIABILITY-PRIOR-TO-HEALING` | Die konkrete Außenforderung wird mit einem Zeitpunkt zwischen Versprechen und formheilender Bewirkung beurteilt. | — | 4 | 0 |
+| `ISCO-FORM-EXISTS-ATTACHMENT-UNKNOWN` | Die formheilend vollzogene Schenkung ist belegt. Die zeitliche Anknüpfung dieser entsprechenden Außenhaftung bleibt im Fall offen. | — | 0 | 4 |
+| `ISCO-PRIOR-USE-AND-LATER-BURDEN` | Die Nutzung zwischen Versprechen und tatsächlichem Vollzug verbleibt beim Veräußerer. Eine spätere konkret zugeordnete Last trifft die Erwerberperson. | Diese konkret zugeordnete Nutzung aus der Zeit vor der maßgeblichen Wirksamkeit verbleibt beim Veräußerer. · Die ab dem maßgeblichen Ereignis entfallende konkret zugeordnete Last trägt der Erwerber. | 8 | 0 |
+| `ISCO-ACCIDENTAL-LOSS-AFTER-HEALING` | Zufälliger Untergang des in der wirksamen Übertragung genau bezeichneten Nachlassgegenstands nach dem formheilenden Vollzug. | Der Erwerber trägt die Gefahr des konkret zugeordneten zufälligen Untergangs oder der Verschlechterung seit dem maßgeblichen Ereignis. | 0 | 0 |
+| `ISCO-ACCIDENTAL-LOSS-BEFORE-HEALING` | Zufälliger Untergang des bezeichneten Nachlassgegenstands zwischen Schenkungsversprechen und dem Zeitpunkt des angenommenen formheilenden Vollzugs. Der für den späteren Vollzug beurteilte Gefahrübergang erfasst dieses Ereignis nicht. | — | 1 | 0 |
+| `ISCO-LOSS-ALIASES-THE-TRANSFER` | Der belegte Schaden soll dieselbe Ereigniskennung wie der formheilende Vollzug tragen, aber unabhängig eingetreten sein. | — | 0 | 1 |
+| `ISCO-NECESSARY-EXPENSE` | Eine vor Wirksamkeit tatsächlich geleistete und im Fall notwendige Verwendung wird im festgestellten Umfang berücksichtigt. | Der Erwerber erstattet für die genau erfasste vorherige Aufwendung 10000 kleinste Währungseinheiten EUR. | 0 | 0 |
+| `ISCO-OTHER-EXPENSE-WITH-EFFECTIVE-VALUATION` | Ein weiterer Aufwand des Veräußerers wird durch die tatsächlich belegte Wertsteigerung am Wirksamkeitsereignis begrenzt. | Der Erwerber erstattet für die genau erfasste vorherige Aufwendung 4000 kleinste Währungseinheiten EUR. | 0 | 0 |
+| `ISCO-OTHER-EXPENSE-VALUED-AT-PRIOR-PROMISE` | Die Werterhöhung ist nur zum Zeitpunkt des früheren Versprechens bewertet. Der entscheidende Wert zum späteren Wirksamkeitsereignis liegt nicht vor. | — | 1 | 0 |
+| `ISCO-UNRESTRICTED-LIABILITY-ALREADY-EXISTS-AT-EFFECT` | Die vorher wirksam eingetretene unbeschränkte Haftung wirkt im konkret belegten Forderungsausschnitt fort. | Für diese entsprechend begründete konkrete Erwerberhaftung gelten die Vorschriften über die Beschränkung der Erbenhaftung. · Der Erwerber haftet dem Gläubiger im belegten Ausschnitt unbeschränkt, in dem der Veräußerer bereits beim maßgeblichen Ereignis unbeschränkt haftete. | 1 | 0 |
+| `ISCO-UNRESTRICTED-LIABILITY-ARISES-ONLY-LATER` | Der einzige angegebene Haftungsgrund ist erst nach der Veräußerung eingetreten. Für den früheren Zeitpunkt bleibt die Haftungsweite offen. | Für diese entsprechend begründete konkrete Erwerberhaftung gelten die Vorschriften über die Beschränkung der Erbenhaftung. | 0 | 2 |
+| `ISCO-LIMITED-LIABILITY-AND-PARTICULAR-CONTRACT-RIGHT` | Die für das Wirksamkeitsereignis bestätigte Haftungsbegrenzung lässt den eindeutig zugeordneten Erwerberanspruch für diesen Zweck zum Nachlass zählen. | Für diese entsprechend begründete konkrete Erwerberhaftung gelten die Vorschriften über die Beschränkung der Erbenhaftung. · Bei der festgestellten Beschränkung gilt der erfasste Anspruch aus genau dieser Veräußerung gegenüber den betroffenen Gläubigern als Bestandteil des Nachlasses. | 1 | 0 |
+| `ISCO-LIMITED-LIABILITY-TIME-UNCONFIRMED` | Die konkret bezeichnete frühere Haftungsweite ist noch nicht dem Wirksamkeitsereignis zugeordnet. | Für diese entsprechend begründete konkrete Erwerberhaftung gelten die Vorschriften über die Beschränkung der Erbenhaftung. | 1 | 1 |
+| `ISCO-INVENTORY-DOES-NOT-IMPLY-HEIR-STATUS` | Die für den richtigen Umfang und die beurteilte Vertragsrolle nachgewiesene Inventarerrichtung begünstigt die andere beschränkt haftende Partei. | Das konkret wirksam errichtete Inventar kommt der anderen Partei für diesen Haftungsausschnitt zugute, soweit sie nicht unbeschränkt haftet. | 0 | 0 |
+| `ISCO-REGISTERED-INVENTORY-BELONGS-TO-ANOTHER-PERSON` | Die vorgelegte Inventarakte benennt eine andere Inventarperson als die insoweit beurteilte Partei. | — | 1 | 0 |
+| `ISCO-EXACT-INVENTORY-BUT-ANALOGY-TIMING-OPEN` | Das Inventar ist erfasst und die bisherige Außenhaftung wird geprüft. Die gesonderte zeitliche Anwendbarkeit der entsprechenden Inventarwirkung bleibt offen. | — | 0 | 1 |
+| `ISCO-COURT-RECEIPT-AND-INTEREST` | Die Erwerberanzeige geht genau beim zuständigen Gericht nach Wirksamkeit zu, ihre Unverzüglichkeit ist für den maßgeblichen Vorgang belegt. Die spätere Antragstellerin hat ein glaubhaft gemachtes rechtliches Interesse. | Der Veräußerer schuldet dem konkret geschützten Nachlassgläubiger unverzügliche Anzeige der Veräußerung und der Erwerberperson beim Nachlassgericht. · Der konkret beim zuständigen Nachlassgericht belegte Zugang der Erwerberanzeige ersetzt die Anzeige des Veräußerers. · Die bezeichnete Anzeige ist bei der konkret beurteilten Veräußerung unverzüglich zugegangen. · Das Nachlassgericht gestattet der Person die Einsicht in die konkret eingegangene Anzeige aufgrund des glaubhaft gemachten rechtlichen Interesses. | 0 | 0 |
+| `ISCO-ATTEMPTED-NOTICE-BEFORE-THE-FORM-CURES` | Die Anzeige geht zwischen privatem Schenkungsversprechen und dem maßgeblichen Vollzug zu. | Der Veräußerer schuldet dem konkret geschützten Nachlassgläubiger unverzügliche Anzeige der Veräußerung und der Erwerberperson beim Nachlassgericht. | 1 | 1 |
+| `ISCO-INCORRECT-PROBATE-COURT` | Die Erwerberanzeige und das darauf bezogene Einsichtsersuchen betreffen ein anderes als das zuständige Gericht. | Der Veräußerer schuldet dem konkret geschützten Nachlassgläubiger unverzügliche Anzeige der Veräußerung und der Erwerberperson beim Nachlassgericht. | 2 | 1 |
+| `ISCO-PERIOD-BEFORE-TRANSFEROR-ACQUIRED` | Die frühere Nutzung betrifft einen Zeitraum, der vor dem eigenen Erwerb des Veräußerers vollständig abgeschlossen war. Ein eigener Rechtsgrund für diesen früheren Zeitraum bleibt offen. | — | 4 | 1 |
+| `ISCO-EARLIER-PERIOD-WITH-SEPARATELY-PROVED-ALLOCATION` | Eine eigene Rechtsgrundlage weist genau die frühere Nutzung für den beurteilten Zeitraum dem Veräußerer zu. | Diese konkret zugeordnete Nutzung aus der Zeit vor der maßgeblichen Wirksamkeit verbleibt beim Veräußerer. | 4 | 0 |
+| `ISCO-INVENTORY-BEFORE-TRANSFEROR-ACQUIRED` | Das eigene Inventar ist vor dem belegten Erwerb des Veräußerers errichtet. Eine wirksame frühere Inventarisierungsrolle bleibt in der Akte offen. | — | 0 | 1 |
+| `ISCO-EARLIER-INVENTORY-WITH-EXACT-INDEPENDENT-CAPACITY` | Gerade für das frühere Inventar und den bestimmten Nachlassausschnitt ist eine eigenständige frühere Rechtsstellung belegt. | Das konkret wirksam errichtete Inventar kommt der anderen Partei für diesen Haftungsausschnitt zugute, soweit sie nicht unbeschränkt haftet. | 0 | 0 |
+| `ISCO-TWO-CONTENTS-OF-THE-SAME-PROVED-RECEIPT` | Unter der bestätigten Kennung für denselben Zugang werden zwei verschiedene Angaben über den Erwerber geführt. Die tatsächliche Unverzüglichkeit einer zutreffenden Anzeige bleibt streitig. | Der Veräußerer schuldet dem konkret geschützten Nachlassgläubiger unverzügliche Anzeige der Veräußerung und der Erwerberperson beim Nachlassgericht. | 1 | 1 |
+| `ISCO-PAYMENT-OR-NOTICE-REUSES-PRIOR-ACQUISITION` | Zwei alternative Akten verwenden die tatsächlich bestätigte Kennung des ursprünglichen Erwerbs für eine später bewirkte Tilgung oder einen späteren Gerichtseingang. Die jeweils darauf bezogene Lücke bleibt streitig. | Der Veräußerer schuldet dem konkret geschützten Nachlassgläubiger unverzügliche Anzeige der Veräußerung und der Erwerberperson beim Nachlassgericht. | 0 | 6 |
+| `ISCO-OUTER-LIABILITY-ESTABLISHED-BUT-EARLIER-INTEREST-OPEN` | Die frühere Zinsperiode liegt vor dem eigenen Erwerb des Veräußerers. Die konkret geprüfte Außenforderung ist belegt, während die gesetzliche Innenzuordnung der früheren Zinslast ohne weitere Rechtsgrundlage offen bleibt. | Der Erwerber haftet dem bezeichneten Nachlassgläubiger für den festgestellten Restbetrag von 70000 kleinste Währungseinheiten EUR. · Die eigenständig festgestellte Außenhaftung des Veräußerers für dieselbe Nachlassschuld besteht im bezeichneten Umfang fort. · Die genau bezeichnete vertragliche Ausschluss- oder Beschränkungsklausel wirkt gegenüber diesem Nachlassgläubiger nicht. | 4 | 4 |
+| `ISCO-EARLIER-INTEREST-EXPRESSLY-ATTRIBUTED` | Die eigenständig bestätigte Rechtsgrundlage ordnet gerade die frühe Zinsperiode dem Veräußerer zu. Der zugeordnete Anspruch ist dennoch in der Außenhaftung zu berücksichtigen. | Den Veräußerer trifft die erfasste gewöhnliche Last einschließlich zugeordneter Zinsen aus der früheren Zeit. · Der Erwerber haftet dem bezeichneten Nachlassgläubiger für den festgestellten Restbetrag von 70000 kleinste Währungseinheiten EUR. · Die eigenständig festgestellte Außenhaftung des Veräußerers für dieselbe Nachlassschuld besteht im bezeichneten Umfang fort. · Zum genau bezeichneten Anspruch besteht die entsprechende Außenhaftung trotz fehlender interner Erfüllungspflicht. · Die genau bezeichnete vertragliche Ausschluss- oder Beschränkungsklausel wirkt gegenüber diesem Nachlassgläubiger nicht. | 4 | 0 |
+| `ISCO-FURTHER-CORRESPONDING-EFFECTS-STILL-OPEN` | Der gesetzlich erfasste Weiterverkauf steht fest. Fünf weitere Gruppen entsprechender Folgen benötigen im Modell ihre eigene wirksame Verknüpfung. | — | 0 | 5 |
 
 ## Außenhaftung, Nachlassinventar, Anzeige und Einsicht nach dem Erbschaftskauf
 
@@ -27365,6 +27404,37 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `712A-ERLÖSCHEN-UND-GESAMTRECHTSNACHFOLGE` | Nach tatsächlichem Ausscheiden einer oder in der getrennten Variante zweier Personen bleibt nur Alma. Die vor der Änderung bestehenden Rechtspositionen sind konkret zugeordnet, die alten Beteiligungsquoten für diesen Endzustand bleiben offen. | Mit nur einer verbliebenen Person erlischt die Gesellschaft ohne Liquidation · Zwei effektiv gleichzeitige rechtliche Austritte können bei nur einer übrigen Person dieselbe Folge auslösen · Die konkrete Beitragsforderung geht bei Zeitpunkt 35 auf Alma über · Auch die bereits vor dem Ende konkret begründete Verbindlichkeit geht zu Zeitpunkt 35 auf Alma über · Die Abfindungsregel gehört bei der genau dafür bestätigten Position zum Verweis für die ausgeschiedene Person | 0 | 0 |
 | `713-BEITRAG-RECHT-UND-SCHULD` | Der Sachverhalt grenzt die rechtlich bestehende Beitragsforderung von einem nur versprochenen Vermögensgegenstand ab. Rechtserwerb für oder durch die Gesellschaft und ihre Verbindlichkeiten haben getrennte Nachweise. | Schon die konkret bestehende Beitragspflicht begründet eine Forderung im Gesellschaftsvermögen · Das für die rechtsfähige Gesellschaft rechtlich tatsächlich erworbene Recht gehört zu ihrem Vermögen · Das von der Gesellschaft in diesem Vorgang selbst erworbene Recht gehört ihr · Die konkret gegen die Gesellschaft begründete Verbindlichkeit gehört zu ihrem Gesellschaftsvermögen | 2 | 0 |
 
+## Gesellschafterklage, Aufwand, Verluste und Herausgabe nach §§ 715b und 716 BGB
+
+[Quellenzuordnung](../sources/packages/partnership-derivative-action-and-reimbursement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipDerivativeAndReimbursementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 715b | 8 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 716 | 7 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Klageberechtigung setzt eine eigene Gesellschaftsforderung voraus. Die entsprechende Aufzählung für das Innenverhältnis in § 740 Abs. 2 enthält § 715b nicht. Bei § 716 bleibt die genaue Zuordnung der Gegenpartei im Innenverhältnis eine rechtlich gebundene Eingabe.
+- Die wirksame Klageerhebung, Feststellung der Prozesslage, Pflicht zur gerichtlichen Anzeige, Hinwirken des Gerichts und Reichweite der Rechtskraft werden getrennt geprüft. Verfahrensrechtliche Einzelvoraussetzungen werden dort, wo relevant, als kontextgebundene Feststellungen verlangt.
+- Erstattungsfähige konkrete Aufwendungen, unmittelbar verursachte Verluste, notwendige künftige Vorschüsse und selbst erlangte Positionen sind unterschiedliche Anspruchsgegenstände. Gesonderter Zinsbeginn bedeutet keine automatische Ermittlung aller Zinszeiträume, Zinssätze, Vorteile oder Einwendungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 705 (Abs. 2, rechtsfähige Gesellschaft als möglicher eigener Anspruchsinhaber), § 715 (Abs. 1–4, tatsächlich geschäftsführungsbefugte Person für die konkrete Rechtsverfolgung), § 740 (Abs. 2, Reichweite der Innenregeln für die nicht rechtsfähige Gesellschaft), § 257 (S. 1, Freistellung vom konkret eingegangenen Aufwand), § 130 (Wirksamwerden eines konkret zugeordneten Vorschussverlangens), § 256 (S. 1–2, Verzinsung von Aufwendungen und eigenständig zu prüfende Nutzungsvorteile), § 668 (Vergleichbarer Zinsbeginn bei konkret privat verwendetem herauszugebenden Geld). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 322 (Abs. 1, individueller rechtskräftig entschiedener Teil des durch die Klage erhobenen Anspruchs). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 154–157, S. 157–159. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `715B-KLAGERECHT-UND-GEGNER` | Alma will einen konkret identifizierten Anspruch der Gesellschaft im eigenen Namen verfolgen. Die Varianten unterscheiden den Mitgesellschafter, den an der konkreten Pflichtverletzung beteiligten oder informierten Dritten und die unbekannte Rechtsverfolgungspflicht. | Alma kann den bezeichneten Anspruch gegen den anderen Gesellschafter selbst geltend machen · Der rechtlich festgestellte Kenntnisbeleg eröffnet auch den Weg gegen den konkret eingeordneten Dritten · Die Gesellschaftsvertragsklausel zum Ausschluss gerade dieses Klagerechts ist unwirksam | 1 | 0 |
+| `715B-UNTERRICHTUNG-UND-URTEIL` | Der tatsächliche Eingang der Klage, die spätere Prozesslage, die Mitteilung an die Gesellschaft und die an das Gericht gehen auseinander. Das Urteil entscheidet rechtskräftig nur über einen Teil des Anspruchs. | Die tatsächliche Klageerhebung musste der Gesellschaft unverzüglich mitgeteilt werden · Die festgestellte neue Prozesslage begründet eine eigene Unterrichtungspflicht · Nach tatsächlich erfolgter Unterrichtung besteht die Mitteilungspflicht an das Gericht · Das konkrete Gericht ist unabhängig vom späteren Urteil zum Hinwirken auf unverzügliche Unterrichtung verpflichtet · Das rechtskräftige Urteil wirkt für und gegen die Gesellschaft nur hinsichtlich des konkret entschiedenen Teils | 0 | 0 |
+| `716-ERSATZ-UND-VORSCHUSS` | Alma hat Vorbereitungskosten getragen. Davon unabhängig erleidet sie im laufenden Geschäft einen unmittelbaren Verlust. Für einen anderen, noch nicht finanzierten Aufwand verlangt sie Vorschuss. | Die konkret belegten, nach den Umständen für erforderlich gehaltenen Aufwendungen waren ersatzfähig · Der unmittelbar aus der Geschäftsbesorgung entstandene konkrete Verlust war zu ersetzen · Für den konkret geprüften zukünftigen erforderlichen Aufwand ist der Vorschuss nach dem Zugang des Verlangens geschuldet · Der Zinsbeginn der Aufwendungsersatzforderung knüpft an die tatsächliche Aufwendung bei Marke 27 an · Der Zinsbeginn beim unmittelbaren Verlust knüpft an seinen Eintritt bei Marke 33 an | 0 | 0 |
+| `716-HERAUSGABE-UND-EIGENNUTZUNG` | Alma erlangte aus dem Gesellschaftsgeschäft einen genau erfassten Geldbetrag. Sie verwendete einen konkreten Anteil davon für sich. Zum späteren Bewertungszeitpunkt ist die Herausgabe in einer Variante bereits erfolgt. | Die konkret aus der Geschäftsbesorgung erlangte Geldposition ist an die Gesellschaft herauszugeben · Der Zinsbeginn aus der privaten Verwendung ist bei Marke 37 auch nach späterer Herausgabe nachvollziehbar | 0 | 1 |
+
 ## Errichtung, Rechtsfähigkeit und Sitz nach §§ 705 und 706 BGB
 
 [Quellenzuordnung](../sources/packages/partnership-formation-and-seat.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipFormationAndSeatCases.lean)
@@ -27390,6 +27460,37 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `705-GESELLSCHAFTSVERTRAG` | Drei Personen verpflichten sich um Zeitpunkt 10 wirksam zur Förderung eines gemeinsamen Zwecks. Vor diesem Zeitpunkt wurde keine wirksame Gründung festgestellt. | Der wirksam geschlossene Gesellschaftsvertrag errichtet die Gesellschaft · Der erklärte Teilnahme-Wille trägt die Fähigkeit der Gesellschaft, selbst Rechte und Pflichten zu haben | 2 | 0 |
 | `705-UNTERNEHMENSZWECK-UND-INNENGESELLSCHAFT` | Ein Unternehmen unter gemeinschaftlichem Namen ist als Gesellschaftszweck bestätigt. Eine separate Variante enthält einen tatsächlich festgestellten gegenteiligen gemeinsamen Willen. | Der gemeinsam festgelegte Unternehmensbetrieb unter dem gemeinsamen Namen trägt die Vermutung · Die Rechtsfähigkeit wird im Rahmen der belegten Vermutung gestützt · Die festgestellte gemeinsame Ausgestaltung widerlegt die Vermutung für diese Gesellschaft · Die Gesellschaft dient nach dem festgestellten gemeinsamen Willen den Rechtsverhältnissen der Beteiligten untereinander | 0 | 1 |
 | `706-SITZ-ZU-DREI-ZEITPUNKTEN` | Die Geschäfte werden tatsächlich in Lyon geführt. Köln ist als inländischer Vertragssitz vereinbart. Die einmalige Registereintragung ist bei Zeitmarke 25 erfolgt, ohne geklärte Reihenfolge zum in derselben Marke geprüften Vorgang. | Vor der ersten wirksamen Eintragung ist Lyon Verwaltungssitz · Nach der wirksamen Eintragung geht der vereinbarte inländische Sitz in Köln vor | 1 | 1 |
+
+## Beschlussfassung, Geschäftsführung und Notbefugnisse nach §§ 714–715a BGB
+
+[Quellenzuordnung](../sources/packages/partnership-management.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnershipManagementCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 714 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 715 | 16 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 715a | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Gesetzliche Einstimmigkeit, notwendige gesellschaftsvertraglich abweichende Beschlussprüfung und interne Geschäftsführungsbefugnis sind eigenständig. Frist, Verfahren, Rechtswirkungen und etwaige Fehler eines Mehrheitsbeschlusses benötigen ihre jeweils benannte Prüfung.
+- Die Geschäftsführung im Innenverhältnis ordnet noch keine organschaftliche Vertretung gegenüber Dritten zu. Die Normenwege nach § 719 und § 720 prüfen die außenrechtlichen Wirkungen gesondert.
+- Rechtliches Stimmrecht, Folgen eines festgestellten Ausschlusses, Wirksamkeit aufgenommener Stimmen, sachlicher Umfang gewöhnlicher Geschäfte, Gefahr und erforderliches Handeln sind in der konkreten Akte zugeordnet. Grundlagengeschäfte fallen außerhalb der behaupteten Notmaßnahme.
+- Wichtiger Grund, grobe Pflichtverletzung, Unfähigkeit, Verhältnismäßigkeit, tatsächlicher Zugang und konkrete Folge der Kündigung zur Unzeit sind rechtlich beziehungsweise tatsächlich gebundene Voraussetzungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 708 (Konkrete gesellschaftsvertragliche Abweichung von der inneren Regel), § 709 (Abs. 3, Stimmkraft als gesonderte Frage), § 740 (Abs. 2, Anwendung auf das Innenrecht der nicht rechtsfähigen Gesellschaft), § 671 (Abs. 2 S. 1–2 und Abs. 3, Kündigung zur Unzeit, Schadensersatz und Verzicht), § 130 (Abs. 1, Wirksamwerden einer konkret zugeordneten empfangsbedürftigen Erklärung), § 720 (Abs. 1 und Abs. 4, eigenständige Vertretungsbefugnis und gesonderter Entzug). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635, S. S. 149–150, S. 151–153, S. 153–154. [Archiv](../sources/originals/bt-drs-19-27635/1927635.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/276/1927635.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `714-715-BESCHLUSS-UND-GESCHÄFT` | Die Gesellschafter stimmen über ein außergewöhnliches Geschäft ab. Die Variante mit fehlendem Stimmrecht unterscheidet den tatsächlich erforderlichen Mitgliederkreis und die nachgewiesene Zustimmung. | Die Zustimmung aller rechtlich stimmberechtigten Mitglieder trägt diesen Beschluss · Im gesetzlichen Ausgangsfall gehört Alma zu den geschäftsführungsbefugten Gesellschaftern · Für Alma wird nach der gesetzlichen Ausgangsregel auch die Geschäftsführungspflicht geprüft · Der konkret gewöhnliche Materialkauf fällt in den sachlichen Geschäftsführungsbereich · Der für dieses bestimmte außergewöhnliche Geschäft erforderliche Beschluss aller Gesellschafter liegt vor | 0 | 0 |
+| `715-715A-ZUSTIMMUNG-GEFAHR-WIDERSPRUCH` | Die Varianten betreffen gewöhnliche gemeinsame Mitwirkung, nicht erreichbare Mitgeschäftsführende, wirksamen Widerspruch in Einzelgeschäftsführung und schließlich die belegte Verhinderung sämtlicher tatsächlich bestimmter Geschäftsführender. | Die geschäftsführungsbefugten Gesellschafter haben beim gewöhnlichen Materialkauf wirksam gemeinsam mitgewirkt · Bei wirksamer Zuweisung an mehrere Mitglieder und rechtlich relevantem Zweifel gilt der gemeinsame Weg für diese Mitglieder · Die bereits geschäftsführungsbefugte Person darf bei konkret drohendem Schaden und nicht erreichbarer Mitwirkung allein handeln · Béa darf im Fall tatsächlicher Einzelgeschäftsführungsbefugnis dem von Alma beabsichtigten Geschäft widersprechen · Der konkrete wirksame Widerspruch begründet die Pflicht, das Geschäft intern zu unterlassen · Auch Caro darf bei Verhinderung aller geschäftsführungsbefugten Mitglieder und drohender Gefahr die geeignete Notmaßnahme treffen · Ein gesellschaftsvertraglicher Ausschluss dieser gesetzlichen Notgeschäftsführungsbefugnis ist unwirksam | 1 | 0 |
+| `715-ENTZUG-UND-KÜNDIGUNG` | Die übrigen Beteiligten beschließen einen aus wichtigem Grund konkret begrenzten Entzug. In der getrennten Kündigungsvariante bleiben Gesetzesgrund, Zeitpunkt, tatsächlicher Schaden und früherer Verzicht eigenständig. | Die anderen Mitglieder können den bezeichneten Bereich der Geschäftsführung bei belegtem wichtigem Grund entziehen · Die rechtlich erkannte Unfähigkeit zur ordnungsgemäßen Führung dieses Bereichs trägt den Entzug als wichtigen Grund · Das geschäftsführende Mitglied hat sein Kündigungsrecht aus konkret festgestelltem wichtigem Grund ausgeübt · Ein eigens festgestellter wichtiger Grund zu diesem Zeitpunkt erlaubt die Kündigung im tatsächlich gewählten Zeitpunkt · Der nachgewiesene Schaden aufgrund der unzeitigen Kündigung ist unter den festgestellten Voraussetzungen zu ersetzen · Der vorangegangene Kündigungsverzicht beseitigt das bei diesem Ereignis aus wichtigem Grund zulässige Recht nicht | 0 | 0 |
 
 ## Vertragliche Abweichungen, Beiträge und Stimm-, Gewinn- und Verlustanteile nach §§ 708–710 BGB
 
@@ -30299,6 +30400,31 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `BS-URTEIL-VOR-EINGRIFF` | Die einzige rechtskräftige Feststellung datiert schon vor der verbotenen Eigenmacht. | Grundvoraussetzungen des Besitzschutzanspruchs auf Wiedereinräumung des Besitzes sind erfüllt. · Der Anspruch auf Wiedereinräumung des Besitzes besteht in der geprüften Besitzschutzlage fort. | 3 | 0 |
 | `BS-URTEIL-TROTZ-KLAGE` | Fristwahrende Klage und nach der Tat rechtskräftige Feststellung des passenden Rechts liegen vor. | Grundvoraussetzungen des Besitzschutzanspruchs auf Wiedereinräumung des Besitzes sind erfüllt. · Die fristwahrende Klage schließt das Erlöschen dieses Anspruchs durch Jahresablauf aus. · Ein qualifiziertes rechtskräftiges Urteil zum entsprechenden Besitzstand lässt den Anspruch erlöschen. | 2 | 0 |
 
+## Herabsetzung und Befristung des Unterhalts nach § 1578b BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-adjustment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceAdjustmentCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1578b | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Billigkeit der Betragsherabsetzung, einer Befristung und ihres Zusammenwirkens sind offen beurteilte fallbezogene Voraussetzungen. Die Bewertung verwendet die für genau diese Maßnahme zuständigen Kindesbelange.
+- Angemessener Unterhalt und Befristungsende müssen für die tatsächliche Höhe beziehungsweise Wirkung als konkrete rechtlich bestimmte Eingabewerte vorliegen. Der Grund einer Maßnahme kann unabhängig davon gestützt werden.
+- Die nach § 1578 bestimmte ungekürzte Höhe wird für die Bezifferung der Herabsetzung übernommen. Sonstige Grenzen der Eigenmittel, der Leistungsfähigkeit und des Anspruchs bleiben eigene Prüfungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1564 (Rechtskraft der gerichtlichen Scheidung als zeitlicher Bezug des zugrunde gelegten nachehelichen Unterhalts.), § 1570 (Entsprechende Lebenslage bei Pflege oder Erziehung eines gemeinschaftlichen Kindes.), § 1577 (Eigene Prüfung der Bedürftigkeit und Anwendung des in § 1577 Absatz 2 bezeichneten Vollunterhalts.), § 1578 (Eheliche Lebensverhältnisse und ungekürzter gesamter Bedarf aus der formalisierten Unterhaltsbemessung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `HERAB-ANGEMESSENER-BEDARF-UND-KINDESBELANGE` | Bei konkret bestätigtem Bedarf nach ehelichen Verhältnissen von 150.000 Cent rechtfertigt Billigkeit eine Herabsetzung auf den angemessenen Bedarf von 100.000 Cent. Ungewahrte oder widersprüchlich beurteilte Kindesbelange und eine widersprechende Betragsbewertung werden angezeigt. | Die nach ehelichen Verhältnissen bestimmte Unterhaltshöhe ist im konkreten Umfang auf angemessenen Lebensbedarf herabzusetzen. · Der nach § 1578b Absatz 1 herabgesetzte Bedarf beträgt 100000 Cent. | 2 | 3 |
+| `HERAB-ZEITLICHE-BEGRENZUNG-VOR-GRENZE` | Die eigenständig geprüfte Befristung mit bestätigtem Ende 660 lässt den betrachteten früheren Unterhaltszeitraum 620 noch zu. Offene Prüfung weiterer Kindesbelange bleibt sichtbar. | Die unbefristete Leistung wäre im konkret geprüften Umfang unbillig. Der Unterhalt ist zeitlich zu begrenzen. · Das rechtlich berücksichtigte Befristungsende des konkret geprüften Zeitraums ist bestimmt. | 1 | 3 |
+| `HERAB-ZEITLICHE-BEGRENZUNG-AB-RECHTLICHEM-ENDE` | Am rechtlich festgestellten ersten nicht mehr erfassten Zeitpunkt 660 ist der maßgebliche Anspruchsteil nach dem zeitlichen Zusammenwirken der beiden Voraussetzungen beendet. | Die unbefristete Leistung wäre im konkret geprüften Umfang unbillig. Der Unterhalt ist zeitlich zu begrenzen. · Das rechtlich berücksichtigte Befristungsende des konkret geprüften Zeitraums ist bestimmt. · Der konkret geprüfte Unterhaltszeitraum liegt außerhalb des bis zum belegten Ende befristeten Anspruchs. · Für diesen Zeitpunkt liegt der Anspruchsteil außerhalb seiner bestätigten Befristung. | 0 | 0 |
+| `HERAB-VERBINDUNG-NUR-BEI-GEMEINSAM-GEPRUEFTER-WIRKUNG` | Vor Fristablauf bleibt nach zulässiger Kombination der herabgesetzte Bedarf. Die beiden Einzelmaßnahmen können in einer Vergleichsakte gestützt sein, während die gewahrten Kindesbelange ihrer gemeinsamen Anwendung entgegenstehen. | Nach gemeinsamer Prüfung von Betrag und Zeit bleiben innerhalb der Befristung 100000 Cent dieses konkreten Bedarfsteils. · Die unbefristete Leistung wäre im konkret geprüften Umfang unbillig. Der Unterhalt ist zeitlich zu begrenzen. · Die gesondert gerechtfertigte Herabsetzung und zeitliche Begrenzung können im geprüften Rahmen verbunden werden. | 1 | 2 |
+
 ## Eigenverantwortung, Betreuung, Alter und Krankheit nach §§ 1569–1572 BGB
 
 [Quellenzuordnung](../sources/packages/post-divorce-care-age-health.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceCareCases.lean)
@@ -30355,6 +30481,58 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ERW-ARBEITSEINKOMMEN-UND-AUFSTOCKUNG` | Angemessene Arbeit deckt bei 72.000 Cent anrechenbaren Einkünften und 160.000 Cent vollem Unterhalt noch nicht den ganzen Bedarf. Die Differenz beträgt 88.000 Cent. Bei vollständig gedecktem Bedarf ist sie ausgeschlossen, bei fehlender Höhe bleibt die Bezifferung offen. | Das Einkommen aus angemessener Arbeit trägt den vollen Unterhalt im konkret geprüften Umfang nicht. Der verbleibende Teil begründet Aufstockungsunterhalt. · Der konkret belegte Unterschied zwischen anrechenbaren Einkünften und vollem Unterhalt beträgt 88000 Cent. | 2 | 10 |
 | `ERW-ANSCHLUSS-AN-WEGGEFALLENEN-UNTERHALT` | Ausbildungsunterhalt war konkret geschuldet und seine Voraussetzungen sind weggefallen. Fehlende Arbeit oder eine Einkommensdifferenz können Anschlussunterhalt tragen. Der Wegfall eines anderen Anspruchs ersetzt diesen Nachweis nicht. | Die Eheperson kann im bezeichneten offenen Unterhaltsteil wegen der seit der Scheidung nicht erreichbaren angemessenen Erwerbstätigkeit Unterhalt verlangen. · Nach Wegfall des konkreten früheren Unterhaltstatbestands ist Unterhalt wegen Nichterreichens einer angemessenen Erwerbstätigkeit zu prüfen. · Das Einkommen aus angemessener Arbeit trägt den vollen Unterhalt im konkret geprüften Umfang nicht. Der verbleibende Teil begründet Aufstockungsunterhalt. · Der konkret belegte Unterschied zwischen anrechenbaren Einkünften und vollem Unterhalt beträgt 88000 Cent. · Nach Wegfall des konkreten früheren Unterhaltstatbestands trägt die festgestellte Erwerbseinkommensdifferenz den ergänzenden Unterhaltsgrund. | 4 | 9 |
 | `ERW-VERLUST-VORHERIGER-EINKUENFTE-UND-TEILDECKUNG` | Angemessenes Einkommen geht trotz nachgewiesener Bemühung verloren. Ein belegter bislang nicht nachhaltig gedeckter Bedarf und eine nur teilweise nachhaltige Deckung werden unterschieden. 80.000 Cent nachhaltige Deckung ergeben bei 160.000 Cent vollem Bedarf einen Unterschied von 80.000 Cent. | Wegen des konkret belegten Einkommensverlusts nach gescheiterter nachhaltiger Sicherung kommt Unterhalt für den geprüften Teil in Betracht. · Bei lediglich teilweiser nachhaltiger Sicherung kann die Eheperson den ungedeckten Unterschied verlangen. · Der konkret bezifferte Unterschied zwischen nachhaltig gesichertem und vollem Unterhalt beträgt 80000 Cent. | 9 | 4 |
+
+## Nachehelicher Lebensbedarf und Schadensaufwand nach §§ 1578–1578a BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-measure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceMeasureCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1578 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1578a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die fachlich bestimmten und hinsichtlich Überschneidungen rechtlich abgegrenzten Bestandteile des nachehelichen Lebensbedarfs werden für einen bezeichneten Unterhaltsteil summiert.
+- Die Vermutung über konkret schadenbezogene Aufwendungen wirkt als widerlegbare Untergrenze. Sie bestimmt weder die genaue Höhe der Ausgaben noch eine eigene Anrechnung der Sozialleistung als Einkommen.
+- Eine etwaige Herabsetzung oder zeitliche Begrenzung nach § 1578b ist vor Verwendung als Vollunterhalt in der Eigenmittelrechnung eigens beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1570 (Bestehender Betreuungsunterhalt als einer der eröffneten Versicherungsgründe.), § 1571 (Bestehender Altersunterhalt als einer der eröffneten Versicherungsgründe.), § 1572 (Bestehender Krankheitsunterhalt als einer der eröffneten Versicherungsgründe.), § 1573 (Unterhaltstatbestand wegen nicht erreichbarer Erwerbstätigkeit oder ergänzender Unterhalt als einer der erlaubten Versicherungsgründe.), § 1574 (Formalisierte Qualifikationsobliegenheit nach Absatz 3 für die konkrete Bildungsmaßnahme.), § 1575 (Formalisierter Ausbildungsunterhalt für die konkrete Maßnahme als eigener Kostenanschluss.), § 1576 (Anderer gesetzlich qualifizierter Unterhaltsgrund kann Versicherung ermöglichen.), § 1577 (Verwendung des rechtsbezogen ermittelten Vollunterhalts in der tatsächlichen Eigenmittelrechnung.), § 1578b (Eigenständige Herabsetzung und Befristung können den bei § 1577 verwendeten Betrag bestimmen.), § 1610a (Bei für verletzungsbedingte Aufwendungen in Anspruch genommenen Sozialleistungen gilt die gesetzliche Vermutung eines mindestens gleich hohen Aufwands.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 292 (Satz 1 zur Zulässigkeit des Beweises des Gegenteils, sofern gesetzlich nicht ausgeschlossen.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MASS-EHELICHER-MASSSTAB-KRANKHEIT-PFLEGE-BILDUNG` | Die nach ehelichen Lebensverhältnissen bestimmten allgemeinen Kosten werden um rechtlich bestätigte angemessene Kranken- und Pflegeversicherung sowie die Kosten der konkreten Ausbildungsmaßnahme ergänzt. Zugeordnete Alters- und Erwerbsminderungsversicherung addieren sich bei gesetzlich geeignetem Unterhaltsgrund. Gesamtsumme 113.000 Cent. | Der Maßstab der nachehelichen Unterhaltshöhe ist für die konkret geprüften ehelichen Lebensverhältnisse bestimmt. · Der für den geprüften Zeitraum bestätigte gesamte Lebensbedarf beträgt 113000 Cent. · Die bestätigten Ausgaben und gesetzlichen Untergrenzen ergeben mindestens 113000 Cent Lebensbedarf. · Die bezeichnete Ausgabe gehört zum geprüften nachehelichen Lebensbedarf. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 90000 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 9000 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 3500 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 4500 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 3800 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 2200 Cent. · Der für den geprüften Zeitraum bestätigte gesamte Lebensbedarf beträgt 90000 Cent. · Die bestätigten Ausgaben und gesetzlichen Untergrenzen ergeben mindestens 90000 Cent Lebensbedarf. | 2 | 10 |
+| `MASS-SOZIALLEISTUNG-UND-WIDERLEGBARE-UNTERGRENZE` | Aus der Sozialleistung von 7.500 Cent für den nachgewiesenen Gesundheitsschaden folgt eine vermutete Mindesthöhe der konkreten Kosten. Die übrigen bestätigten Positionen ergeben zusammen mit ihr mindestens 120.500 Cent. Ein nachgewiesener tatsächlicher Betrag von 5.000 Cent widerlegt die Vermutung. Fremde oder ungeklärte Belege bleiben offen. | Der Maßstab der nachehelichen Unterhaltshöhe ist für die konkret geprüften ehelichen Lebensverhältnisse bestimmt. · Die bestätigten Ausgaben und gesetzlichen Untergrenzen ergeben mindestens 120500 Cent Lebensbedarf. · Die bezeichnete Ausgabe gehört zum geprüften nachehelichen Lebensbedarf. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 90000 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 9000 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 3500 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 4500 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 3800 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 2200 Cent. · Für diesen Aufwand werden gemäß § 1610a mindestens 7500 Cent vermutet. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 5000 Cent. · Der tatsächlich geprüfte Lebensbedarfsbetrag dieser Ausgabe beträgt 10000 Cent. | 1 | 6 |
+| `MASS-EIGENMITTEL-AUS-DEM-KONKRETEN-LEBENSBEDARF` | Geprüfte Bedarfsposten ergeben 113.000 Cent. Eine für diese Frage anwendbare Betragsprüfung nach § 1577 zieht 50.000 eigene Mittel ab und weist 63.000 Cent aus. Ein bereits bestätigter abweichender Vollbedarf ist als Konflikt der Angaben sichtbar. Eine bloße Mindesthöhe ersetzt den bestimmten Vollbedarf nicht. | Nach dem aus dem Lebensbedarf hergeleiteten Vollunterhalt und den in § 1577 geprüften Eigenmitteln verbleiben 63000 Cent. · Nach dem aus dem Lebensbedarf hergeleiteten Vollunterhalt und den in § 1577 geprüften Eigenmitteln verbleiben 68000 Cent. | 0 | 3 |
+
+## Eigenmittel, Vermögensstamm und Vermögenswegfall nach § 1577 BGB
+
+[Quellenzuordnung](../sources/packages/post-divorce-need.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PostDivorceNeedCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1577 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Modell erfasst ausdrücklich identifizierte und rechtlich zugeordnete Teile von Einkünften und Vermögen. Ob ein bestimmter Anteil den besonderen Anrechnungsregeln des Absatzes 2 unterliegt, ist eine fachlich geprüfte Fallprämisse. Die Übereinstimmung der Beträge wird im Modell geprüft.
+- Der Bedarf, die tatsächlich anerkannte bisherige Leistung, abgrenzbare Mittel und ihr bewerteter Einsatz sind eigene Eingaben. Die gesetzliche Unterhaltsbemessung und weitere Vermögens- oder Einkommensarten werden in gesonderten Regeln behandelt.
+- Berechnungs- und Ergebnisspuren beziehen sich auf genau den gewählten Unterhaltsteil. Die Gegenausnahme für Betreuung bei Vermögenswegfall wirkt ausschließlich auf den besonderen Ausschluss in Absatz 4.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1564 (Satz 2 zur Rechtskraft der konkreten Scheidung.), § 1569 (Eigene Unterhaltsverantwortung. Widersprüche zur bezifferten Eigenmitteldeckung werden ausgewiesen.), § 1570 (Die bei Vermögenswegfall bedeutsame Betreuung gerade des gemeinsamen Kindes hat eigene Beurteilungsmerkmale.), § 1578 (Vollunterhalt als rechtlich zu bestimmende und zeitlich zugeordnete Größe.), § 1578b (Mögliche Begrenzung oder Herabsetzung bei der rechtlich bestätigten Höhe des Vollunterhalts.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `BED-GESCHUETZTER-BETRAG-UND-EINKOMMENSUEBERSCHUSS` | Von 120.000 Cent geschuldetem Unterhalt sind 95.000 geleistet. Der dafür berücksichtigte Einkommensteil von 20.000 bleibt außer Ansatz. Vom gesondert zugeordneten Überschuss sind nach beiderseitiger Abwägung genau 8.000 Cent anrechenbar. | Für die Bedürftigkeitsprüfung sind 50000 Cent aus diesem konkret bezeichneten Einkommensteil anrechenbar. · Der Einkommensteil von 20000 Cent bleibt wegen der bezeichneten fehlenden Unterhaltsleistung außer Ansatz. · Die konkrete Billigkeitsprüfung rechnet 8000 Cent dieses überschießenden Einkommens an. | 1 | 3 |
+| `BED-VERMOEGENSSTAMM-WIRTSCHAFTLICHKEIT-UND-BILLIGKEIT` | Der Stamm muss in zwei getrennten Beispielen wegen Unwirtschaftlichkeit oder Unbilligkeit einer Verwertung nicht eingesetzt werden. Eine konkrete frei einsetzbare Position und eine zumutbar verwertbare Position sind dagegen bezifferbar. | Die bezeichnete Vermögensposition wird bei der Bedürftigkeitsprüfung mit 30000 Cent berücksichtigt. · Die Verwertung des bezeichneten Vermögensstamms ist im geprüften Umfang wegen Unwirtschaftlichkeit oder Unbilligkeit nicht erforderlich. · Die bezeichnete Vermögensposition wird bei der Bedürftigkeitsprüfung mit 0 Cent berücksichtigt. · Die bezeichnete Vermögensposition wird bei der Bedürftigkeitsprüfung mit 60000 Cent berücksichtigt. | 2 | 2 |
+| `BED-EIGENE-MITTEL-GEPRUEFTER-RESTBEDARF` | Bei 120.000 Cent Bedarf und 88.000 Cent rechtsbezogen anrechenbaren Mitteln verbleiben 32.000 Cent. Eine identische Wiederholung eines Eintrags erhöht den Betrag nicht. Bestehende Lücken werden nicht als Nullbetrag ausgegeben; ein unabhängig nachgewiesener ausreichend hoher Betrag kann dennoch vollständige Deckung tragen. | Nach den bestätigten Einkünften und Vermögenswerten verbleiben 32000 Cent ungedeckter Unterhalt. · Die zugeordneten Einkommensteile bleiben innerhalb der für sie gemeinsam beanspruchten Anrechnungsgrenze. · Der Berechtigte kann sich im betrachteten Umfang selbst unterhalten. Insoweit ist der gesetzliche Unterhalt wegen der vorhandenen Eigenmittel ausgeschlossen. | 3 | 6 |
+| `BED-GEMEINSAME-GRENZEN-FUER-EINKOMMENSTEILE` | Mehrere unterschiedliche Einkommensteile dürfen die gleiche Zahlungslücke oder denselben Überschuss nur bis zur jeweils gemeinsam bewiesenen Grenze nutzen. Widersprechende Zahlungsakten und überbuchte Grenzen werden angezeigt. Eine weitere ausreichend hohe und abtrennbare Eigenleistung erlaubt selbst in dieser Akte eine unabhängige Deckungsprüfung. | Die zugeordneten Einkommensteile bleiben innerhalb der für sie gemeinsam beanspruchten Anrechnungsgrenze. · Der Berechtigte kann sich im betrachteten Umfang selbst unterhalten. Insoweit ist der gesetzliche Unterhalt wegen der vorhandenen Eigenmittel ausgeschlossen. | 1 | 13 |
+| `BED-VERMOEGENSWEGFALL-UND-BETREUUNG-BEIM-WEGFALL` | Ein bei rechtskräftiger Scheidung als nachhaltig gesichert beurteilter Vermögensbestand fällt nachweislich weg. Ein zu genau diesem Zeitpunkt rechtlich ausreichend beurteiltes Betreuungshindernis für das gemeinschaftliche Kind verhindert diesen besonderen Ausschluss. Spätere Betreuung allein lässt die Frage offen. | Der konkrete spätere Vermögenswegfall führt beim bezeichneten Unterhaltsteil zum gesetzlichen Anspruchsausschluss. · Die beim Vermögenswegfall konkret bestehende Betreuungslage verhindert den besonderen Anspruchsausschluss wegen Vermögenswegfalls. | 6 | 8 |
 
 ## Ausbildungsunterhalt und sonstige schwerwiegende Gründe nach §§ 1575–1576 BGB
 
@@ -37411,6 +37589,77 @@ Für 6765 der 9710 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `tort-personal-security-and-capital` | Die Akte bewertet eine konkrete Sicherheit und belegt einen wichtigen Grund für eine Kapitalabfindung. | Sicherungsart und Betrag sind für diese Rente nach den Umständen festgestellt. · Wegen eines wichtigen Grundes kann die betroffene Person eine Kapitalabfindung anstelle der Rente verlangen. · Rentenanspruch und Pflicht einer anderen Person, Unterhalt zu leisten, bestehen nebeneinander. | 0 | 0 |
 | `tort-personal-security-disproved-and-capital-open` | Eine Sicherheit ist ausdrücklich entbehrlich. Der wichtige Grund für Kapitalabfindung bleibt offen. | Rentenanspruch und Pflicht einer anderen Person, Unterhalt zu leisten, bestehen nebeneinander. | 1 | 1 |
 | `tort-personal-capital-ground-absent` | Ein wichtiger Grund für eine Kapitalabfindung ist nach der geprüften Fallakte ausgeschlossen. | Sicherungsart und Betrag sind für diese Rente nach den Umständen festgestellt. · Rentenanspruch und Pflicht einer anderen Person, Unterhalt zu leisten, bestehen nebeneinander. | 1 | 0 |
+
+## Zufall, Zins und Ersatzleistung nach §§ 848–851 BGB
+
+[Quellenzuordnung](../sources/packages/tort-property-damage.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortPropertyDamageCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 848 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 849 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 850 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 851 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die haftungsbegründende Handlung und die tatsächliche Beschädigung können zeitlich auseinanderfallen. Eine dem Haftungsgrund zugeordnete Beschädigungsakte hält den Verletzungszeitpunkt und den Besitz dazu getrennt fest.
+- Zinsbeginn und zu verzinsender Betrag sind getrennt geprüft. Der gesetzliche Auffangzinssatz ist ausdrücklich aus § 246 hergeleitet, wenn eine Abweichung ausgeschlossen ist.
+- Die Besitzerrechte für Verwendungen werden bei belegter Eigentümerstellung des Verletzten aus den bereits ausführbaren §§ 994–1003 übernommen. Die entsprechende Reichweite gegenüber anderen Verletzten bleibt als rechtliche Einordnung der konkreten Verwendung sichtbar.
+- Bei einer Teilzahlung ist die Befreiung auf den gedeckten Betrag der konkret geprüften Forderung begrenzt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 246 (Gesetzlicher Auffangzinssatz nach ausdrücklich belegtem Fehlen einer anderen Bestimmung.), § 994 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 995 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 996 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 997 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 998 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 999 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 1000 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 1001 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 1002 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 1003 (Recht des Besitzers wegen Verwendungen, das im zugeordneten Umfang auf § 850 anzuwenden ist.), § 823 (Konkret zusammengesetzte deliktische Haftung als ursprüngliche Ersatzgrundlage.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-property-accidental-destruction` | Für die entzogene Sache bestand eine Rückgabepflicht. Die Sache ging zufällig unter. | Die Ersatzpflicht umfasst die konkret nachgewiesene Zufallsfolge. | 1 | 0 |
+| `tort-property-other-impossibility` | Nach der Entziehung wurde die Rückgabe der Sache zufällig aus einem anderweitig belegten Grund unmöglich. | Die Ersatzpflicht umfasst die konkret nachgewiesene Zufallsfolge. | 1 | 0 |
+| `tort-property-deterioration` | Die entzogene Sache verschlechterte sich nachträglich durch ein konkretes Zufallsereignis. | Die Ersatzpflicht umfasst die konkret nachgewiesene Zufallsfolge. | 1 | 0 |
+| `tort-property-same-outcome` | Der konkrete Zufallsschaden wäre auch ohne die Entziehung der Sache eingetreten. | Dieselbe Folge wäre auch ohne die Entziehung eingetreten. | 1 | 0 |
+| `tort-property-counterfactual-open` | Offen bleibt, ob derselbe Schaden ohne die Entziehung eingetreten wäre. | — | 0 | 2 |
+| `tort-property-valuation` | Der Wert der entzogenen Sache ist mit bekanntem rechtlich maßgeblichen Stichtag ermittelt. | Der Zinsbeginn liegt beim rechtlich maßgeblichen Bewertungszeitpunkt t=115. | 0 | 0 |
+| `tort-property-unquantified-value` | Der Anspruch auf Wertersatz und sein Bewertungszeitpunkt stehen fest. Die genaue Höhe bleibt offen. | Der Zinsbeginn liegt beim rechtlich maßgeblichen Bewertungszeitpunkt t=115. | 0 | 0 |
+| `tort-property-no-replacement-value` | Ein zu ersetzender Wert ist nach der geprüften Bewertung ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `tort-property-corresponding-expenses` | Die rückgabepflichtige Person hat eine konkrete notwendige Verwendung auf die Sache gemacht. | Das konkret geprüfte Besitzerrecht wegen der Verwendung besteht gegenüber dem Verletzten. | 0 | 0 |
+| `tort-property-excluded-expenses` | Das in Anspruch genommene Verwendungsrecht gegenüber dem Eigentümer ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
+| `tort-property-repair-costs-partial-payment` | Für Reparaturkosten von 75 Euro zahlt die Ersatzpflichtige 30 Euro an den Besitzer bei der Beschädigung. | Die konkret geleistete Zahlung befreit im Umfang von 3000 Cent. | 1 | 0 |
+| `tort-property-known-third-party-right` | Bei der Zahlung kennt die Ersatzpflichtige das konkret geprüfte Recht einer anderen Person an der Sache. | Das konkret beurteilte Drittrecht und die Kenntnisse bei Leistung schließen eine Befreiung aus. | 1 | 0 |
+| `tort-property-gross-negligence` | Die Ersatzpflichtige hat das bestehende Recht des Dritten bei Zahlung grob fahrlässig nicht gekannt. | Das konkret beurteilte Drittrecht und die Kenntnisse bei Leistung schließen eine Befreiung aus. | 1 | 0 |
+| `tort-property-later-third-party-right` | Die vorgelegte Rechtsakte betrifft eine spätere Zeit. Die Drittrechtsposition zum Schadenszeitpunkt bleibt offen. | — | 0 | 2 |
+| `tort-property-later-right-with-closed-history` | Die vollständige frühere Akte belegt fehlende Kenntnis beim maßgeblichen Drittrecht. Die später bewertete Rechtslage betrifft einen anderen Zeitpunkt. | Die konkret geleistete Zahlung befreit im Umfang von 3000 Cent. | 1 | 0 |
+
+## Herausgabe und Erfüllungsverweigerung nach §§ 852–853 BGB
+
+[Quellenzuordnung](../sources/packages/tort-restitution-after-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TortRestitutionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 852 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 853 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Art und Umfang des erlangten Vorteils werden getrennt geprüft. Der bestätigte Grund nach § 852 wird im vorhandenen Bereicherungspfad einschließlich der Prüfung der verbliebenen Bereicherung ausgeführt.
+- Verjährungsbeginn und rechtlich bestimmte Fristgrenzen sind Eingaben. Eine fehlerhafte Ausgangsakte führt zu einem offenen oder streitigen Ergebnis.
+- § 853 prüft den Erwerb der konkreten Forderung durch die eigene unerlaubte Handlung. Die fortbestehende Befugnis nach Verjährung des Aufhebungsanspruchs und das tatsächliche Gebrauchmachen von der Einrede sind verschieden.
+- Die bezifferte Vorschau betrifft den nach § 818 geprüften Umfang. Weitere deliktische Betragsgrenzen einschließlich einer möglicherweise einschlägigen Höchstgrenze werden für einen endgültigen Zahlbetrag gesondert behandelt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 187 (Rechtlich festgelegter Fristbeginn als gesonderter Anschluss.), § 188 (Konkrete kalenderrechtliche Berechnung der beiden Fristenden wird vorgegeben.), § 214 (Verjährung und Verweigerungsbefugnis werden als eigene Rechtsfolgen behandelt.), § 818 (Tatsächlich ausgeführte Prüfung des verbleibenden Bereichs der Bereicherung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `tort-limitation-remaining-enrichment` | Der ursprüngliche Schadensersatzanspruch ist verjährt. Der erlangte Erlös betrug 42 Euro. 19 Euro sind als Restbereicherung festgestellt. | Nach deliktischem Ausgangsanspruch und entsprechender Bereicherungsprüfung verbleiben 1900 Cent. | 2 | 0 |
+| `tort-limitation-no-more-enrichment` | Der Erwerbsgrund und die Fristen sind unverändert. Die fortbestehende Bereicherung ist nachweislich erschöpft. | Nach deliktischem Ausgangsanspruch und entsprechender Bereicherungsprüfung verbleiben 0 Cent. | 2 | 0 |
+| `tort-limitation-ten-year-limit` | Die rechtlich bestimmte Zehnjahresfrist endete. Die Dreißigjahresgrenze liegt weiter in der Zukunft. | Die gesetzliche Zehnjahresfrist ab Entstehung dieses Herausgabeanspruchs ist verstrichen. | 2 | 0 |
+| `tort-limitation-thirty-year-limit` | Die rechtlich bestimmte Dreißigjahresgrenze ist bereits eingetreten. | Die unabhängige Dreißigjahresgrenze ist erreicht. | 2 | 0 |
+| `tort-limitation-invalid-deadline-evidence` | Die vorgelegten Angaben zur Berechnung beider Fristen sind für diesen Anspruch ausdrücklich widerlegt. | — | 0 | 3 |
+| `tort-limitation-defence-after-limitation` | Die Forderungsinhaberin hat ihre Forderung durch die selbst begangene unerlaubte Handlung erlangt. Der Aufhebungsanspruch ist verjährt. | Der Verletzte kann die Erfüllung dieser durch das Delikt erlangten Forderung verweigern. · Die Verjährung des konkret zugeordneten Aufhebungsanspruchs lässt die Verweigerungsbefugnis bestehen. | 0 | 0 |
+| `tort-limitation-formation-of-other-defence` | Die vorgelegte Verjährungsakte betrifft eine andere Forderung. Der konkrete deliktische Erwerb steht fest. | Der Verletzte kann die Erfüllung dieser durch das Delikt erlangten Forderung verweigern. | 0 | 1 |
+| `tort-limitation-principal-not-perpetrator` | Die aktuelle Forderungsinhaberin haftet für einen Verrichtungsgehilfen. Eine eigene Täterschaft ist ausgeschlossen. | — | 2 | 0 |
 
 ## Mitverschulden der erstverletzten Person nach § 846 BGB
 

@@ -1,4 +1,4 @@
-import GermanLegalLean.Statutes.BGB.InheritanceSaleDelivery
+import GermanLegalLean.Statutes.BGB.InheritanceSaleAnalogies
 import GermanLegalLean.Statutes.BGB.EstateLiabilities
 
 namespace GermanLegalLean.BGB.InheritanceSaleInternalAccounts
@@ -20,6 +20,40 @@ abbrev laterBurdensSource := "bgb.2380.2.buyer-bears-burdens-from-conclusion"
 abbrev neededExpenseSource := "bgb.2381.1.1.buyer-reimburses-sellers-necessary-pre-sale-expenditures"
 abbrev otherExpenseSource := "bgb.2381.2.1.buyer-reimburses-other-pre-sale-outlays-up-to-proved-value-increase-at-sale"
 
+/-- Gesetzliche Regeln für verschiedene Erwerbsgründe teilen die Prüfung
+    derselben einzelnen Folgen. Ihren Geltungsgrund und ihren jeweiligen
+    Wirkungszeitpunkt beziehen sie aus der passenden Vertragsprüfung. -/
+inductive Transfer where
+  | purchase (review : Review)
+  | corresponding (assessment : InheritanceSaleAnalogies.Assessment)
+
+def Transfer.review : Transfer → Review
+  | .purchase r => r
+  | .corresponding a => a.transfer
+
+def Transfer.event : Transfer → Occurrence
+  | .purchase r => r.contract.agreedAt
+  | .corresponding a => a.effectEvent
+
+def Transfer.valid : Transfer → Guard
+  | .purchase r => r.valid
+  | .corresponding a => .any [a.resale, a.otherAlienation]
+
+def Transfer.beforeEffect (t : Transfer) (e : Occurrence) (source label : String) : Guard :=
+  strictlyBefore e t.event source label
+
+def Transfer.agreementAlias (t : Transfer) (e : Occurrence) (source label : String) : Guard :=
+  let a := t.review.contract
+  let aliasesCurrent := (a.agreedAt.established == .yes && e.name == a.agreedAt.name) ||
+    (t.event.established == .yes && e.name == t.event.name)
+  let aliasesPrior := match t,a.title with
+    | .corresponding _,.acquiredUnderEarlierAgreement prior _ _ =>
+      e.name == prior.name && (a.previouslyAcquired source).established
+    | _,_ => false
+  if e.established == .yes && (aliasesCurrent || aliasesPrior) then
+    fact source (if aliasesPrior then label ++ ". Die Kennung ist beim nachgewiesenen Ersterwerb erfasst." else label) .disputed
+  else .top
+
 structure DebtKey where
   sale : Key
   claimId : String
@@ -37,17 +71,20 @@ structure AppliedPayment where
   legallySatisfiedTheExactlyAllocatedAmount : Evidence := .unknown
   deriving Repr
 
-def AppliedPayment.qualified (p : AppliedPayment) (key : DebtKey) (r : Review) (s : String) : Guard := .all [
+def AppliedPayment.withinTransfer (p : AppliedPayment) (key : DebtKey) (t : Transfer) (s : String) : Guard :=
+  let r := t.review
+  .all [
   .check "Zahlung, erfasste Schuld, Zahler und rechtlicher Leistungsempfänger sind konkret identifiziert und einheitlich bewertet"
     (p.account == key && !p.payer.isEmpty && !p.recipient.isEmpty && p.payer != p.recipient && !p.payment.name.isEmpty &&
       p.faceAmountAppliedToTheDebt.currency == key.currency && p.faceAmountAppliedToTheDebt.units > 0),
   p.payment.observed r.contract.estate.asOf "Tatsächlich bewirkte Teil- oder Vollerfüllung der bezeichneten Nachlassverbindlichkeit" [s],
   strictlyBefore r.contract.opening p.payment s "Diese Leistung auf eine Nachlassverbindlichkeit erfolgt nach dem Erbfall",
-  (if p.payment.established == .yes && r.contract.agreedAt.established == .yes && p.payment.name == r.contract.agreedAt.name then
-      fact s "Die eigenständig bewirkte Schuldzahlung und der Kaufabschluss tragen dieselbe Ereigniskennung" .disputed
-   else .top),
+  t.agreementAlias p.payment s "Die eigenständig bewirkte Schuldzahlung und die Vereinbarung oder ihr Vollzug tragen dieselbe Ereigniskennung",
   fact s "Die zugeordnete Zahlung hat die konkret bezeichnete Schuld im ausgewiesenen Umfang tatsächlich rechtlich erfüllt"
     p.legallySatisfiedTheExactlyAllocatedAmount]
+
+def AppliedPayment.qualified (p : AppliedPayment) (key : DebtKey) (r : Review) (s : String) : Guard :=
+  p.withinTransfer key (.purchase r) s
 
 structure DebtLedger where
   key : DebtKey
@@ -76,27 +113,34 @@ def DebtLedger.paymentsRelevantBy (d : DebtLedger) (when : Tick) : List AppliedP
   d.payments.filter fun p => p.payment.atTime ≤ when || p.payment.established != .yes ||
     (p.account == d.key && initial.any (fun e => e.account == d.key && e.payment.name == p.payment.name))
 
-def DebtLedger.eligibleAt (d : DebtLedger) (r : Review) (when : Tick) (s : String) : Guard :=
+def DebtLedger.eligibleWithin (d : DebtLedger) (t : Transfer) (when : Tick) (s : String) : Guard :=
+  let r := t.review
   let relevant := d.paymentsRelevantBy when
   .all [
-  r.valid,d.qualified r s,
+  t.valid,d.qualified r s,
   .check "Die konkret bestehende Verbindlichkeit und ihr vollständiges Zahlungskonto sind zeitlich zugeordnet"
     (r.contract.estate.fallAt ≤ d.establishedAt && d.establishedAt ≤ when &&
       when ≤ d.completeThrough && d.completeThrough ≤ r.contract.estate.asOf),
   fact s "Die Zahlungsakte ist für diese Schuld bis zum angegebenen Rechtszeitzeichen vollständig geprüft" d.ledgerCompleteInThisTimeSpan,
   (if (relevant.map (·.payment.name)).eraseDups.length != relevant.length then
     fact s "Dieselbe Zahlungskennung ist mehrfach im genau bezeichneten Forderungskonto erfasst" .disputed else .top),
-  .all (relevant.map fun p => .all [p.qualified d.key r s,
+  .all (relevant.map fun p => .all [p.withinTransfer d.key t s,
     .check "Das Zahlungskonto umfasst nur die für diese Grundforderung zeitlich erfassten Zahlungspositionen"
       (d.establishedAt ≤ p.payment.atTime && p.payment.atTime ≤ d.completeThrough)]),
   .check "Die Summe der einzelnen Erfüllungsbeträge überschreitet den tatsächlich belegten Ausgangsbetrag nicht"
     ((relevant.foldl (fun total p => total + p.faceAmountAppliedToTheDebt.units) 0) ≤ d.originalAmount.units)]
 
-def DebtLedger.remaining (d : DebtLedger) (r : Review) (when : Tick) (s : String) : Option Money :=
-  if (d.eligibleAt r when s).established then
+def DebtLedger.eligibleAt (d : DebtLedger) (r : Review) (when : Tick) (s : String) : Guard :=
+  d.eligibleWithin (.purchase r) when s
+
+def DebtLedger.remainingWithin (d : DebtLedger) (t : Transfer) (when : Tick) (s : String) : Option Money :=
+  if (d.eligibleWithin t when s).established then
     let satisfied := (d.payments.filter (fun p => p.payment.atTime ≤ when)).foldl (fun total p => total + p.faceAmountAppliedToTheDebt.units) 0
     some ⟨d.originalAmount.units - satisfied,d.key.currency⟩
   else none
+
+def DebtLedger.remaining (d : DebtLedger) (r : Review) (when : Tick) (s : String) : Option Money :=
+  d.remainingWithin (.purchase r) when s
 
 inductive SellerCoverage where
   | forTheSpecificLiability (defect : LegalDefect) (debt : DebtKey)
@@ -113,12 +157,24 @@ private def concernsExistenceOfThisDebt (defect : InheritanceSaleDelivery.LegalD
   | .coveredBurden .equalizationDuty ..,.heirAsSuch .another => true
   | _,_ => false
 
-def SellerCoverage.liesWithTheSeller (a : SellerCoverage) (d : DebtLedger) (r : Review) : Guard := match a with
+private def SellerCoverage.assessedWarranty (a : SellerCoverage) (d : DebtLedger) (t : Transfer) : Guard :=
+  let r := t.review
+  match a with
   | .forTheSpecificLiability defect key fits =>
     if key != d.key || defect.contract != r.contract.key || !concernsExistenceOfThisDebt defect.kind d.debt.origin then
       gap debtSource "Der behauptete Rechtsmangel betrifft das Nichtbestehen genau dieser Schuld"
     else
-      let formed := defect.ground r
+      let formed := match t with
+        | .purchase q => defect.ground q
+        | .corresponding v =>
+          .all [t.valid,
+            .check "Beurteilter Rechtsmangel gehört zu genau dieser Nachlassverfügung und ihrem Wirksamkeitszeitpunkt"
+              (!defect.scope.isEmpty && defect.measuredAt == v.effectAt),
+            match defect.kind with
+            | .coveredBurden _ basis applies =>
+              .all [.check "Die betreffende Nachlassbelastung ist bestimmt" !basis.isEmpty,
+                fact InheritanceSaleDelivery.legalSource "Die bezeichnete Belastung betrifft den konkret übertragenen Umfang" applies]
+            | _ => .bottom]
       if formed.established false && fits == .yes then fact debtSource
         "Behauptete Haftung für das Nichtbestehen genau dieser Schuld widerspricht dem Befund zum zugeordneten Rechtsmangel" .disputed
       else .all [formed,fact debtSource "Der Verkäufer haftet nach § 2376 gerade dafür, dass diese konkret erfasste Nachlassschuld nicht besteht" fits]
@@ -127,6 +183,20 @@ def SellerCoverage.liesWithTheSeller (a : SellerCoverage) (d : DebtLedger) (r : 
     else gap debtSource "Ausschluss einer Verkäuferhaftung für das Nichtbestehen bezieht sich auf genau diese Forderung"
   | .unknown => gap debtSource "Haftung des Verkäufers nach § 2376 für das Nichtbestehen dieser konkreten Schuld ist geklärt"
   | .disputed => fact debtSource "Verkäuferhaftung gegenüber dem Käufer für diese bestimmte Verbindlichkeit ist streitig" .disputed
+
+def SellerCoverage.liesWithinTransfer (a : SellerCoverage) (d : DebtLedger) (t : Transfer) : Guard :=
+  match t with
+  | .corresponding v =>
+    if v.transfer.contract.kind == .gift then
+      if v.gift.established then
+        .deny (.all [v.gift, Guard.assumed "Der konkret beurteilte Schenker ist von der gesetzlichen Rechtsmängelgewährleistung befreit"
+          true [InheritanceSaleAnalogies.giftDefectSource]])
+      else gap InheritanceSaleAnalogies.giftDefectSource "Wirksame Schenkung als Grundlage des gesetzlichen Rechtsmängelausschlusses ist festgestellt"
+    else a.assessedWarranty d t
+  | .purchase _ => a.assessedWarranty d t
+
+def SellerCoverage.liesWithTheSeller (a : SellerCoverage) (d : DebtLedger) (r : Review) : Guard :=
+  a.liesWithinTransfer d (.purchase r)
 
 inductive AgreedAllocation where
   | statutoryAfterReview (noRelevantDeviatingTerm : Evidence)
@@ -151,21 +221,31 @@ structure Flow where
   debtLink : Option DebtKey := none
   deriving Repr
 
-def Flow.bound (x : Flow) (r : Review) (s : String) : Guard := .all [r.valid,
+def Flow.withinTransfer (x : Flow) (t : Transfer) (s : String) : Guard :=
+  let r := t.review
+  .all [t.valid,
   .check "Konkrete Nutzung oder Last gehört zu dem vertraglich geprüften Nachlass und einem vollständig bezeichneten Zeitraum"
     (x.sale == r.contract.key && !x.position.isEmpty && x.startAt < x.firstExcluded && x.firstExcluded ≤ r.contract.estate.asOf),
   fact s "Die genau bezeichnete wirtschaftliche Position entfällt rechtlich auf genau diesen Zeitraum für den veräußerten Nachlass"
     x.economicallyAndLegallyAttributableToThePurchasedEstateInThisPeriod]
 
+def Flow.bound (x : Flow) (r : Review) (s : String) : Guard := x.withinTransfer (.purchase r) s
+
+def Flow.beforeEffect (x : Flow) (effective : Tick) (s : String) : Guard :=
+  if x.startAt < effective && effective < x.firstExcluded then
+    gap s "Der einheitlich eingereichte Zeitraum ist am maßgeblichen Wirksamkeitszeitpunkt in seine Abschnitte aufgeteilt"
+  else .check "Der eingereichte Zeitraum liegt vollständig vor der maßgeblichen Wirksamkeit" (x.firstExcluded ≤ effective)
+
 def Flow.before (x : Flow) (r : Review) (s : String) : Guard :=
-  if x.startAt < r.contract.agreedAt.atTime && r.contract.agreedAt.atTime < x.firstExcluded then
-    gap s "Der einheitlich eingereichte Zeitraum ist am Kaufabschluss in die jeweils einschlägigen Zeitabschnitte aufgeteilt"
-  else .check "Der eingereichte Zeitraum liegt vollständig vor dem Kaufabschluss" (x.firstExcluded ≤ r.contract.agreedAt.atTime)
+  x.beforeEffect r.contract.agreedAt.atTime s
+
+def Flow.afterEffect (x : Flow) (effective : Tick) (s : String) : Guard :=
+  if x.startAt < effective && effective < x.firstExcluded then
+    gap s "Der den Wirksamkeitszeitpunkt übergreifende Zeitraum ist für diese Aufteilung in einzelne Abschnitte getrennt"
+  else .check "Diese wirtschaftliche Position entfällt auf einen Zeitraum ab maßgeblicher Wirksamkeit" (effective ≤ x.startAt)
 
 def Flow.after (x : Flow) (r : Review) (s : String) : Guard :=
-  if x.startAt < r.contract.agreedAt.atTime && r.contract.agreedAt.atTime < x.firstExcluded then
-    gap s "Der den Kaufabschluss übergreifende Zeitraum ist für diese Aufteilung in einzelne Abschnitte getrennt"
-  else .check "Diese wirtschaftliche Position entfällt auf einen Zeitraum ab Abschluss des Kaufs" (r.contract.agreedAt.atTime ≤ x.startAt)
+  x.afterEffect r.contract.agreedAt.atTime s
 
 def Flow.qualifiesAsBenefit (x : Flow) (s : String) : Guard := match x.kind with
   | .benefit => .top
@@ -187,21 +267,31 @@ def Flow.exceptional (x : Flow) (s : String) : Guard := match x.kind with
   | .disputed => fact s "Die gesetzlich anders zugeordnete Art dieser konkreten Last ist streitig" .disputed
   | _ => .bottom
 
-def Flow.sellerBenefit (x : Flow) (r : Review) : Guard := .all [x.bound r priorBenefitsSource,
-  x.before r priorBenefitsSource,x.qualifiesAsBenefit priorBenefitsSource]
+def Flow.sellerBenefitWithin (x : Flow) (t : Transfer) : Guard := .all [x.withinTransfer t priorBenefitsSource,
+  x.beforeEffect t.event.atTime priorBenefitsSource,x.qualifiesAsBenefit priorBenefitsSource]
 
-def Flow.sellerBurden (x : Flow) (r : Review) : Guard := .all [x.bound r priorBurdensSource,
-  x.before r priorBurdensSource,x.ordinary priorBurdensSource]
+def Flow.sellerBenefit (x : Flow) (r : Review) : Guard := x.sellerBenefitWithin (.purchase r)
 
-def Flow.buyerExceptional (x : Flow) (r : Review) : Guard := .all [x.bound r exceptionalBurdensSource,
-  .check "Diese durchgehende besondere Last erfasst jedenfalls einen Zeitraum vor Abschluss des Kaufs"
-    (x.startAt < r.contract.agreedAt.atTime),x.exceptional exceptionalBurdensSource]
+def Flow.sellerBurdenWithin (x : Flow) (t : Transfer) : Guard := .all [x.withinTransfer t priorBurdensSource,
+  x.beforeEffect t.event.atTime priorBurdensSource,x.ordinary priorBurdensSource]
 
-def Flow.buyerBenefit (x : Flow) (r : Review) : Guard := .all [x.bound r laterBenefitsSource,
-  x.after r laterBenefitsSource,x.qualifiesAsBenefit laterBenefitsSource]
+def Flow.sellerBurden (x : Flow) (r : Review) : Guard := x.sellerBurdenWithin (.purchase r)
 
-def Flow.buyerBurden (x : Flow) (r : Review) : Guard := .all [x.bound r laterBurdensSource,
-  x.after r laterBurdensSource,.any [x.ordinary laterBurdensSource,x.exceptional laterBurdensSource]]
+def Flow.buyerExceptionalWithin (x : Flow) (t : Transfer) : Guard := .all [x.withinTransfer t exceptionalBurdensSource,
+  .check "Diese durchgehende besondere Last erfasst jedenfalls einen Zeitraum vor der maßgeblichen Wirksamkeit"
+    (x.startAt < t.event.atTime),x.exceptional exceptionalBurdensSource]
+
+def Flow.buyerExceptional (x : Flow) (r : Review) : Guard := x.buyerExceptionalWithin (.purchase r)
+
+def Flow.buyerBenefitWithin (x : Flow) (t : Transfer) : Guard := .all [x.withinTransfer t laterBenefitsSource,
+  x.afterEffect t.event.atTime laterBenefitsSource,x.qualifiesAsBenefit laterBenefitsSource]
+
+def Flow.buyerBenefit (x : Flow) (r : Review) : Guard := x.buyerBenefitWithin (.purchase r)
+
+def Flow.buyerBurdenWithin (x : Flow) (t : Transfer) : Guard := .all [x.withinTransfer t laterBurdensSource,
+  x.afterEffect t.event.atTime laterBurdensSource,.any [x.ordinary laterBurdensSource,x.exceptional laterBurdensSource]]
+
+def Flow.buyerBurden (x : Flow) (r : Review) : Guard := x.buyerBurdenWithin (.purchase r)
 
 def Flow.findings (x : Flow) (r : Review) : List (Branch String) :=
   let a := r.contract
@@ -233,22 +323,24 @@ structure InteriorDebt where
   affectedPosition : DebtAllocationBasis := .unknown
   deriving Repr
 
-def InteriorDebt.naturallyChargeBuyer (d : InteriorDebt) (r : Review) : Guard := match d.affectedPosition with
+def InteriorDebt.statutorilyWithin (d : InteriorDebt) (t : Transfer) : Guard := match d.affectedPosition with
   | .generalDebt e => fact debtSource "Die konkrete Schuld gehört nicht zu einer gesondert nach § 2379 oder § 2380 zugeordneten wirtschaftlichen Position" e
   | .periodicCharge f =>
-    if f.debtLink != some d.ledger.key || f.sale != r.contract.key then
+    if f.debtLink != some d.ledger.key || f.sale != t.review.contract.key then
       gap debtSource "Periodische Last und Nachlassverbindlichkeit sind mit demselben konkreten Anspruchsausschnitt verbunden"
-    else if (f.sellerBurden r).established then .deny (f.sellerBurden r)
-    else .any [f.buyerBurden r,f.buyerExceptional r]
+    else if (f.sellerBurdenWithin t).established then .deny (f.sellerBurdenWithin t)
+    else .any [f.buyerBurdenWithin t,f.buyerExceptionalWithin t]
   | .unknown => gap debtSource "Die geprüfte Schuld unterliegt entweder der allgemeinen Zuweisung oder einer konkret zugeordneten periodischen Lastverteilung"
   | .disputed => fact debtSource "Grundlage der internen Lastverteilung in der konkret bezeichneten Forderung ist streitig" .disputed
 
-def InteriorDebt.chargeBuyer (d : InteriorDebt) (r : Review) : Guard :=
+def InteriorDebt.naturallyChargeBuyer (d : InteriorDebt) (r : Review) : Guard := d.statutorilyWithin (.purchase r)
+
+def InteriorDebt.chargeWithin (d : InteriorDebt) (t : Transfer) : Guard :=
   if d.allocationAppliesTo != d.ledger.key then gap debtSource "Vereinbarung zur internen Last ist genau der geprüften Nachlassverbindlichkeit zugeordnet"
   else match d.agreed with
   | .statutoryAfterReview clauses => .all [
     fact debtSource "Die Regel des § 2378 gilt im bezeichneten Innenverhältnis mangels wirksamer Abweichung" clauses,
-    .deny (d.sellerAnswers.liesWithTheSeller d.ledger r),d.naturallyChargeBuyer r]
+    .deny (d.sellerAnswers.liesWithinTransfer d.ledger t),d.statutorilyWithin t]
   | .expresslyBuyer term e => .all [.check "Konkrete interne Übernahme ist bezeichnet" !term.isEmpty,
       fact debtSource "Diese vertragliche Übernahme erfasst die konkret bezeichnete Nachlassschuld" e]
   | .expresslySeller term e => .all [.check "Konkrete interne Übernahme ist bezeichnet" !term.isEmpty,
@@ -256,23 +348,33 @@ def InteriorDebt.chargeBuyer (d : InteriorDebt) (r : Review) : Guard :=
   | .unknown => gap debtSource "Gesetzliche oder konkret wirksame interne Zuweisung der Schuld ist für diesen Ausschnitt bestimmt"
   | .disputed => fact debtSource "Interne Lastzuweisung zu dieser konkreten Forderung ist streitig" .disputed
 
-def InteriorDebt.outstanding (d : InteriorDebt) (r : Review) : Option Money :=
-  d.ledger.remaining r r.contract.estate.asOf debtSource
+def InteriorDebt.chargeBuyer (d : InteriorDebt) (r : Review) : Guard := d.chargeWithin (.purchase r)
 
-def InteriorDebt.performanceOwed (d : InteriorDebt) (r : Review) : Guard := .all [
-  d.ledger.eligibleAt r r.contract.estate.asOf debtSource,d.chargeBuyer r,
-  d.outstanding r |>.elim (gap debtSource "Positiver offener Teil der konkreten Verbindlichkeit ist ermittelt")
+def InteriorDebt.outstandingWithin (d : InteriorDebt) (t : Transfer) : Option Money :=
+  d.ledger.remainingWithin t t.review.contract.estate.asOf debtSource
+
+def InteriorDebt.outstanding (d : InteriorDebt) (r : Review) : Option Money :=
+  d.outstandingWithin (.purchase r)
+
+def InteriorDebt.performanceWithin (d : InteriorDebt) (t : Transfer) : Guard := .all [
+  d.ledger.eligibleWithin t t.review.contract.estate.asOf debtSource,d.chargeWithin t,
+  d.outstandingWithin t |>.elim (gap debtSource "Positiver offener Teil der konkreten Verbindlichkeit ist ermittelt")
     (fun amount => .check "Ein positiver Teil der konkreten Nachlassverbindlichkeit ist noch zu erfüllen" (amount.units > 0))]
 
-def InteriorDebt.priorSellerPayment (d : InteriorDebt) (r : Review) (p : AppliedPayment) : Guard := .all [
-  d.ledger.eligibleAt r r.contract.agreedAt.atTime paymentSource,d.chargeBuyer r,
-  .check "Frühere Leistung ist vom Verkäufer und genau in dem Konto der bezeichneten Schuld angewiesen"
-    (p.payer == r.contract.seller && p.account == d.ledger.key &&
+def InteriorDebt.performanceOwed (d : InteriorDebt) (r : Review) : Guard := d.performanceWithin (.purchase r)
+
+def InteriorDebt.priorPaymentWithin (d : InteriorDebt) (t : Transfer) (p : AppliedPayment) : Guard := .all [
+  d.ledger.eligibleWithin t t.event.atTime paymentSource,d.chargeWithin t,
+  .check "Frühere Leistung ist vom Veräußerer und genau in dem Konto der bezeichneten Schuld angewiesen"
+    (p.payer == t.review.contract.seller && p.account == d.ledger.key &&
       d.ledger.payments.any (fun present => present.account == p.account && present.payer == p.payer &&
         present.recipient == p.recipient && present.payment.name == p.payment.name &&
         present.payment.atTime == p.payment.atTime && present.faceAmountAppliedToTheDebt == p.faceAmountAppliedToTheDebt)),
-  p.qualified d.ledger.key r paymentSource,
-  strictlyBefore p.payment r.contract.agreedAt paymentSource "Diese Erfüllung durch den Verkäufer liegt vor dem Kaufabschluss"]
+  p.withinTransfer d.ledger.key t paymentSource,
+  t.beforeEffect p.payment paymentSource "Diese Erfüllung durch den Veräußerer liegt vor der maßgeblichen Wirksamkeit"]
+
+def InteriorDebt.priorSellerPayment (d : InteriorDebt) (r : Review) (p : AppliedPayment) : Guard :=
+  d.priorPaymentWithin (.purchase r) p
 
 def InteriorDebt.findings (d : InteriorDebt) (r : Review) (p : Option AppliedPayment := none) : List (Branch String) :=
   let a := r.contract
@@ -301,20 +403,20 @@ structure RiskEvent where
   occurredNoEarlierThanConclusionOnSharedTimeMark : Evidence := .unknown
   deriving Repr
 
-def RiskEvent.buyerBears (d : RiskEvent) (r : Review) : Guard :=
-  let a := r.contract
-  .all [r.valid,
+def RiskEvent.buyerBearsWithin (d : RiskEvent) (t : Transfer) : Guard :=
+  let a := t.review.contract
+  .all [t.valid,
     .check "Der von der konkreten Gefahr betroffene Gegenstand gehört zur genau bezeichneten Veräußerung"
-      (d.parcel.bound r && !d.happened.name.isEmpty),
+      (d.parcel.bound t.review && !d.happened.name.isEmpty),
     d.happened.observed a.estate.asOf "Tatsächlicher Untergang oder Verschlechterung des bezeichneten Nachlassgegenstands" [riskSource],
     fact riskSource "Der konkret betroffene Gegenstand gehörte in diesem Umfang tatsächlich zur gekauften Erbschaft" d.thisAssetWasPartOfTheSoldEstate,
-    (if d.happened.established == .yes && a.agreedAt.established == .yes && d.happened.name == a.agreedAt.name then
-      fact riskSource "Kaufabschluss und kausal eigener Schadensvorgang tragen dieselbe Ereigniskennung" .disputed
-     else if d.happened.atTime == a.agreedAt.atTime then
-       fact riskSource "Der Schadensvorgang liegt bei der gemeinsamen Zeitmarke rechtlich zugleich mit oder nach dem Abschluss"
+    (let separate := t.agreementAlias d.happened riskSource "Vertrag, sein Vollzug und kausal eigener Schadensvorgang teilen eine Ereigniskennung"
+     if !separate.established then separate
+     else if d.happened.atTime == t.event.atTime then
+       fact riskSource "Der Schadensvorgang liegt bei der gemeinsamen Zeitmarke rechtlich zugleich mit oder nach Wirksamkeit"
          d.occurredNoEarlierThanConclusionOnSharedTimeMark
-     else .check "Der konkrete Schadensvorgang liegt nach dem allein für den Gefahrübergang maßgeblichen Abschluss"
-       (a.agreedAt.atTime < d.happened.atTime)),
+     else .check "Der konkrete Schadensvorgang liegt nach dem für den Gefahrübergang maßgeblichen Ereignis"
+       (t.event.atTime < d.happened.atTime)),
     (match d.effect with
      | .deterioration | .destruction => .top
      | .other => .bottom
@@ -322,6 +424,8 @@ def RiskEvent.buyerBears (d : RiskEvent) (r : Review) : Guard :=
      | .disputed => fact riskSource "Die Art des Schadensvorgangs ist streitig" .disputed),
     fact riskSource "Der konkrete Untergang oder die Verschlechterung ist im ausgeführten Umfang rechtlich als zufällig bewertet"
       d.objectivelyAccidentalLossForThisScope]
+
+def RiskEvent.buyerBears (d : RiskEvent) (r : Review) : Guard := d.buyerBearsWithin (.purchase r)
 
 def RiskEvent.finding (d : RiskEvent) (r : Review) : Branch String :=
   let a := r.contract
@@ -370,39 +474,49 @@ structure Outlay where
 def Outlay.key (v : Outlay) : OutlayKey := ⟨v.sale,v.position,v.made.name,v.made.atTime,v.paidBy,
   v.reimbursableUnitsActuallySpent.currency,v.reimbursableUnitsActuallySpent.units⟩
 
-def Outlay.bound (v : Outlay) (r : Review) : Guard :=
-  let a := r.contract
+def Outlay.withinTransfer (v : Outlay) (t : Transfer) : Guard :=
+  let a := t.review.contract
   let s := v.kind.source
-  .all [r.valid,
+  .all [t.valid,
     .check "Aufwendung, Nachlassausschnitt und leistende Person sind demselben Vertrag zugeordnet"
       (v.sale == a.key && v.paidBy == a.seller && !v.position.isEmpty && !v.made.name.isEmpty &&
         !v.reimbursableUnitsActuallySpent.currency.isEmpty && v.reimbursableUnitsActuallySpent.units > 0),
     v.made.observed a.estate.asOf "Tatsächliche Verwendungen oder Aufwendungen des Verkäufers für die konkret bezeichnete Erbschaft" [s],
     strictlyBefore a.opening v.made s "Der Verkäufer nahm die konkret erfasste Aufwendung nach dem Erbfall vor",
-    strictlyBefore v.made a.agreedAt s "Die Aufwendung entstand für den Verkäufer bereits vor Abschluss des Kaufs",
+    t.agreementAlias v.made s "Die getrennte Aufwendung und die Vereinbarung oder ihr Vollzug sind unter derselben Kennung belegt",
+    t.beforeEffect v.made s "Die Aufwendung entstand für den Veräußerer bereits vor der maßgeblichen Wirksamkeit",
     fact s "Die rechtlich erfasste Aufwendung betrifft genau die verkaufte Erbschaft" v.buyerRelatesToTheSameInheritedProperty,
     fact s "Der tatsächliche Betrag der ausgewerteten Aufwendung ist festgestellt" v.amountIsConfirmed]
 
-def Outlay.valueIncrease (v : Outlay) (r : Review) (q : EstateValueIncrease) : Guard := .all [
-  .check "Wertsteigerung gehört zur gleichen Aufwendung und Währung und ist auf den Kaufabschluss bezogen"
-    (q.key == v.key && q.assessedAt == r.contract.agreedAt.atTime && q.increment.currency == v.reimbursableUnitsActuallySpent.currency),
+def Outlay.bound (v : Outlay) (r : Review) : Guard := v.withinTransfer (.purchase r)
+
+def Outlay.increaseAt (v : Outlay) (effective : Tick) (q : EstateValueIncrease) : Guard := .all [
+  .check "Wertsteigerung gehört zur gleichen Aufwendung und Währung und ist auf die maßgebliche Wirksamkeit bezogen"
+    (q.key == v.key && q.assessedAt == effective && q.increment.currency == v.reimbursableUnitsActuallySpent.currency),
   fact otherExpenseSource "Gerade diese Aufwendung hat den konkret ermittelten höheren Wert der Erbschaft zur Verkaufszeit verursacht"
     q.actuallyProducedByThisSpecificOutlayAtTheSale]
 
-def Outlay.reimbursement (v : Outlay) (r : Review) : Option Money :=
-  if (v.bound r).established then match v.kind with
+def Outlay.valueIncrease (v : Outlay) (r : Review) (q : EstateValueIncrease) : Guard :=
+  v.increaseAt r.contract.agreedAt.atTime q
+
+def Outlay.reimbursementWithin (v : Outlay) (t : Transfer) : Option Money :=
+  if (v.withinTransfer t).established then match v.kind with
     | .necessary .yes => some v.reimbursableUnitsActuallySpent
-    | .other q => if (v.valueIncrease r q).established && q.increment.units > 0 then
+    | .other q => if (v.increaseAt t.event.atTime q).established && q.increment.units > 0 then
       some ⟨min q.increment.units v.reimbursableUnitsActuallySpent.units,q.increment.currency⟩ else none
     | _ => none
   else none
 
-def Outlay.owed (v : Outlay) (r : Review) : Guard := .all [v.bound r,
+def Outlay.reimbursement (v : Outlay) (r : Review) : Option Money := v.reimbursementWithin (.purchase r)
+
+def Outlay.owedWithin (v : Outlay) (t : Transfer) : Guard := .all [v.withinTransfer t,
   match v.kind with
   | .necessary needed => fact neededExpenseSource "Die konkrete vorvertragliche Verwendung für diese Erbschaft war notwendig" needed
-  | .other q => .all [v.valueIncrease r q,.check "Kausal gesteigerter Wert ergibt noch einen positiven Erstattungsbetrag" (q.increment.units > 0)]
+  | .other q => .all [v.increaseAt t.event.atTime q,.check "Kausal gesteigerter Wert ergibt noch einen positiven Erstattungsbetrag" (q.increment.units > 0)]
   | .unknown => gap neededExpenseSource "Notwendigkeit oder konkret wertsteigernder anderer Charakter dieser Aufwendung ist geklärt"
   | .disputed => fact neededExpenseSource "Notwendigkeit oder Umfang der konkreten Aufwendung ist streitig" .disputed]
+
+def Outlay.owed (v : Outlay) (r : Review) : Guard := v.owedWithin (.purchase r)
 
 def Outlay.finding (v : Outlay) (r : Review) : Branch String :=
   let a := r.contract

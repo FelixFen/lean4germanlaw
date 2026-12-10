@@ -2,6 +2,18 @@
 
 Hier halten wir belegte Änderungen und Auffälligkeiten in Gesetzen und Verordnungen fest. Beispiele zeigen, welche Fragen sich dadurch für Betroffene stellen.
 
+## Zwei Abweichungen in der Begründung zur GbR-Reform
+
+### Wer meldet das Ende einer eingetragenen GbR an?
+
+Nach Abschluss der Abwicklung verlangt § 738 BGB die Anmeldung des Erlöschens durch sämtliche Liquidatoren. Das sind die Personen, die mit der Abwicklung betraut sind. Genau so steht es im Gesetzentwurf. Dessen Begründung nennt sämtliche Gesellschafter. Wenn die Gesellschafter eine einzige externe Person wirksam mit der Abwicklung betraut haben, fällt die Anmeldepflicht nach dem Gesetz auf diese Person. [§ 736 Abs. 4 BGB](https://www.gesetze-im-internet.de/bgb/__736.html) · [§ 738 BGB](https://www.gesetze-im-internet.de/bgb/__738.html) · [Gesetzentwurf, S. 29](../sources/originals/bt-drs-19-27635/1927635.pdf#page=29) · [Begründung, S. 188](../sources/originals/bt-drs-19-27635/1927635.pdf#page=188)
+
+### Kann eine nicht rechtsfähige GbR beim Tod eines Mitglieds fortbestehen?
+
+§ 740c Abs. 1 BGB verweist wie der Entwurf auf die Nummern 3 bis 6 des § 740a Abs. 1. Die Begründung nennt die Nummern 4 bis 7. Tod steht im Gesetz unter Nummer 3 und die Liste endet mit Nummer 6. Hat die Gesellschaft wirksam vereinbart, dass sie beim Tod eines Mitglieds mit den übrigen Mitgliedern fortbesteht, ist der Todesfall vom gesetzlichen Verweis erfasst. Die Zahlen in der Begründung könnten beim Nachlesen den gegenteiligen Eindruck erwecken. [§ 740a BGB](https://www.gesetze-im-internet.de/bgb/__740a.html) · [§ 740c BGB](https://www.gesetze-im-internet.de/bgb/__740c.html) · [Gesetzentwurf, S. 30](../sources/originals/bt-drs-19-27635/1927635.pdf#page=30) · [Begründung, S. 193](../sources/originals/bt-drs-19-27635/1927635.pdf#page=193)
+
+*Quellenstand dieses Eintrags am 10. Dezember 2026. Abgeglichen mit dem gespeicherten BGB-Wortlaut und der archivierten Bundestagsdrucksache.*
+
 ## Welche Schlichtungsstelle hilft bei einer Beschwerde über eine Lastschrift?
 
 Wer sich bei der Bundesanstalt für Finanzdienstleistungsaufsicht (BaFin) über seine Bank beschwert, soll in bestimmten Fällen in der Antwort auch einen Hinweis auf die außergerichtliche Schlichtung erhalten. Für Beschwerden über die Zahlungsdiensteregeln des BGB nennt § 60 Abs. 2 Satz 2 ZAG ausdrücklich § 14 Abs. 1 Nr. 4 UKlaG. Diese Nummer betrifft Streitigkeiten über Pflichten aus dem Zahlungsdiensteaufsichtsgesetz selbst. Streitigkeiten über die im selben Satz genannten §§ 675c bis 676c BGB stehen in § 14 Abs. 1 Satz 1 Nr. 3 Buchst. a UKlaG. [§ 60 Abs. 2 ZAG](https://www.gesetze-im-internet.de/zag_2018/__60.html) · [§ 14 Abs. 1 UKlaG](https://www.gesetze-im-internet.de/uklag/__14.html) · [Archiviertes ZAG](../sources/originals/zag-gii-xml-20260702-215526/zag.zip) · [Archiviertes UKlaG](../sources/originals/uklag-gii-xml-20261119-215530/uklag.zip)

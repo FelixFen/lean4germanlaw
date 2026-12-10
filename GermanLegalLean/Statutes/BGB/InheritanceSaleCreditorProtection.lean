@@ -7,7 +7,7 @@ open CompulsoryShareBasics (fact gap emit)
 open CompulsoryShareDeprivation (strictlyBefore)
 open PerformanceBreach (Occurrence)
 open InheritanceSaleAgreement (Key Review)
-open InheritanceSaleInternalAccounts (DebtKey DebtLedger InteriorDebt)
+open InheritanceSaleInternalAccounts (DebtKey DebtLedger InteriorDebt Transfer)
 open InheritanceSaleDelivery (Money)
 
 abbrev buyersDebtSource := "bgb.2382.1.1.buyer-answers-to-estate-creditors-from-conclusion"
@@ -29,25 +29,47 @@ structure CreditorClaim where
   entitlementAndContinuingCreditorStatusInThisExtent : Evidence := .unknown
   deriving Repr
 
-def CreditorClaim.scope (c : CreditorClaim) (r : Review) (s : String) : Guard := .all [
-  r.valid,r.contract.vestedInheritance s,c.account.eligibleAt r c.measuredAt s,
-  .check "Derselbe konkret betroffene Nachlassgläubiger prüft genau diese Forderung nach Abschluss des Kaufs"
+private def establishedInterest (t : Transfer) (s : String) : Guard :=
+  let a := t.review.contract
+  match t with
+  | .purchase r => r.contract.vestedInheritance s
+  | .corresponding _ =>
+    match a.title with
+    | .acquiredUnderEarlierAgreement .. => a.previouslyAcquired s
+    | _ => a.vestedInheritance s
+
+def CreditorClaim.scopeWithin (c : CreditorClaim) (t : Transfer) (s : String) : Guard := .all [
+  t.valid,establishedInterest t s,c.account.eligibleWithin t c.measuredAt s,
+  .check "Derselbe konkret betroffene Nachlassgläubiger prüft die Forderung ab der maßgeblichen Wirksamkeit"
     (c.claimant == c.account.key.creditor && !c.claimant.isEmpty &&
-      c.claimant != r.contract.seller &&
-      r.contract.agreedAt.atTime ≤ c.measuredAt),
+      c.claimant != t.review.contract.seller &&
+      t.event.atTime ≤ c.measuredAt),
   fact s "Die konkret bezeichnete Person ist für genau diese Forderung und diesen Ausschnitt tatsächlich Nachlassgläubiger"
     c.entitlementAndContinuingCreditorStatusInThisExtent]
 
-def CreditorClaim.outstanding (c : CreditorClaim) (r : Review) (s : String) : Option Money :=
-  c.account.remaining r c.measuredAt s
+def CreditorClaim.scope (c : CreditorClaim) (r : Review) (s : String) : Guard :=
+  c.scopeWithin (.purchase r) s
 
-def CreditorClaim.payable (c : CreditorClaim) (r : Review) (s : String) : Guard := .all [
-  c.scope r s,
-  (c.outstanding r s).elim (gap s "Positiver offener Rest des genau zugeordneten externen Zahlungsanspruchs ist bestimmt")
+def CreditorClaim.outstandingWithin (c : CreditorClaim) (t : Transfer) (s : String) : Option Money :=
+  c.account.remainingWithin t c.measuredAt s
+
+def CreditorClaim.outstanding (c : CreditorClaim) (r : Review) (s : String) : Option Money :=
+  c.outstandingWithin (.purchase r) s
+
+def CreditorClaim.payableWithin (c : CreditorClaim) (t : Transfer) (s : String) : Guard := .all [
+  c.scopeWithin t s,
+  (c.outstandingWithin t s).elim (gap s "Positiver offener Rest des genau zugeordneten externen Zahlungsanspruchs ist bestimmt")
     (fun value => .check "Ein positiver Teil der bezeichneten Nachlassforderung besteht gegen den rechtlich geprüften Verpflichteten fort" (value.units > 0))]
 
-def CreditorClaim.payableByBuyer (c : CreditorClaim) (r : Review) (s : String) : Guard := .all [
-  c.payable r s,.check "Der Gläubiger ist eine vom in Anspruch genommenen Käufer verschiedene Person" (c.claimant != r.contract.buyer)]
+def CreditorClaim.payable (c : CreditorClaim) (r : Review) (s : String) : Guard :=
+  c.payableWithin (.purchase r) s
+
+def CreditorClaim.payableByRecipientWithin (c : CreditorClaim) (t : Transfer) (s : String) : Guard := .all [
+  c.payableWithin t s,.check "Der Gläubiger ist eine vom in Anspruch genommenen Erwerber verschiedene Person"
+    (c.claimant != t.review.contract.buyer)]
+
+def CreditorClaim.payableByBuyer (c : CreditorClaim) (r : Review) (s : String) : Guard :=
+  c.payableByRecipientWithin (.purchase r) s
 
 structure SellerContinuance where
   account : DebtKey
@@ -79,28 +101,40 @@ structure CreditorProtection where
   attemptedClause : Option PrivateClause := none
   deriving Repr
 
-def CreditorProtection.buyerLiable (p : CreditorProtection) (r : Review) : Guard :=
-  p.claim.payableByBuyer r buyersDebtSource
+def CreditorProtection.recipientLiableWithin (p : CreditorProtection) (t : Transfer) : Guard :=
+  p.claim.payableByRecipientWithin t buyersDebtSource
 
-def CreditorProtection.sellerAlsoLiable (p : CreditorProtection) (r : Review) : Guard := .all [
-  p.claim.payable r survivingSellerSource,
+def CreditorProtection.buyerLiable (p : CreditorProtection) (r : Review) : Guard :=
+  p.recipientLiableWithin (.purchase r)
+
+def CreditorProtection.transferorAlsoLiableWithin (p : CreditorProtection) (t : Transfer) : Guard := .all [
+  p.claim.payableWithin t survivingSellerSource,
   p.seller.elim (gap survivingSellerSource "Eigenständiges Fortbestehen der Verkäuferhaftung für diese Forderung ist festgestellt")
     (·.establishedFor p.claim)]
 
-def CreditorProtection.externalDespiteInternal (p : CreditorProtection) (r : Review) : Guard :=
-  .all [p.claim.payableByBuyer r internalDisparitySource,
-    p.internalDebt.elim (gap internalDisparitySource "Interne Lastzuweisung zu exakt derselben Nachlassforderung ist beurteilt") (fun t =>
-      if t.ledger.key == p.claim.account.key then .deny (t.chargeBuyer r)
+def CreditorProtection.sellerAlsoLiable (p : CreditorProtection) (r : Review) : Guard :=
+  p.transferorAlsoLiableWithin (.purchase r)
+
+def CreditorProtection.externalDespiteInternalWithin (p : CreditorProtection) (t : Transfer) : Guard :=
+  .all [p.claim.payableByRecipientWithin t internalDisparitySource,
+    p.internalDebt.elim (gap internalDisparitySource "Interne Lastzuweisung zu exakt derselben Nachlassforderung ist beurteilt") (fun burden =>
+      if burden.ledger.key == p.claim.account.key then .deny (burden.chargeWithin t)
       else gap internalDisparitySource "Die interne Prüfung gehört zu derselben Schuld und genau diesem Anspruchsausschnitt")]
 
-def CreditorProtection.clauseAgainstCreditorIsIneffective (p : CreditorProtection) (r : Review) : Guard := .all [
-  p.claim.scope r exclusionUnenforceableSource,
-  .check "Der konkret geschützte Gläubiger ist eine andere Person als der Käufer" (p.claim.claimant != r.contract.buyer),
+def CreditorProtection.externalDespiteInternal (p : CreditorProtection) (r : Review) : Guard :=
+  p.externalDespiteInternalWithin (.purchase r)
+
+def CreditorProtection.privateExclusionIneffectiveWithin (p : CreditorProtection) (t : Transfer) : Guard := .all [
+  p.claim.scopeWithin t exclusionUnenforceableSource,
+  .check "Der konkret geschützte Gläubiger ist eine andere Person als der Erwerber" (p.claim.claimant != t.review.contract.buyer),
   p.attemptedClause.elim (gap exclusionUnenforceableSource "Versuchte Vereinbarung über externe Haftung zu dieser Forderung ist konkret festgestellt") (fun x => .all [
     .check "Die zwischen Käufer und Verkäufer vereinbarte Klausel ist auf genau diese Nachlassforderung bezogen"
       (x.account == p.claim.account.key && !x.clause.isEmpty),
     fact exclusionUnenforceableSource "Käufer und Verkäufer vereinbarten eine Ausschluss- oder Beschränkungsklausel gegenüber diesem Gläubiger"
       x.privateAgreementPurportsToLimitExternalLiabilityInThisExtent])]
+
+def CreditorProtection.clauseAgainstCreditorIsIneffective (p : CreditorProtection) (r : Review) : Guard :=
+  p.privateExclusionIneffectiveWithin (.purchase r)
 
 def CreditorProtection.findings (p : CreditorProtection) (r : Review) : List (Branch String) :=
   let a := r.contract
@@ -128,25 +162,31 @@ inductive SellerLiabilityAtSale where
   | unknown | disputed
   deriving Repr
 
-def SellerLiabilityAtSale.inThisExtent (v : SellerLiabilityAtSale) (c : CreditorClaim) (r : Review) : Guard :=
+def SellerLiabilityAtSale.atEffect (v : SellerLiabilityAtSale) (c : CreditorClaim) (t : Transfer) : Guard :=
   let s := unrestrictedSource
+  let r := t.review
   match v with
   | .unrestricted account cause effective e =>
     if account != c.account.key || cause.isEmpty || effective.name.isEmpty then
       gap s "Entstehung der unbeschränkten Haftung wurde genau für diesen Gläubiger und Forderungsausschnitt geprüft"
     else if effective.established == .yes && effective.atTime < r.contract.estate.fallAt then
       fact s "Die positiv belegte Begründung unbeschränkter Verkäuferhaftung für diesen Erbfall ist früher als der Erbfall datiert" .disputed
-    else if effective.established == .yes && effective.name == r.contract.agreedAt.name && effective.atTime != r.contract.agreedAt.atTime then
-      fact s "Kaufabschluss und Entstehung der unbeschränkten Haftung teilen dieselbe Kennung bei verschiedenen bestätigten Zeiten" .disputed
-    else if effective.established == .yes && effective.atTime > r.contract.agreedAt.atTime then
-      gap s "Der spätere Haftungsgrund klärt die Verkäuferhaftung beim Kaufabschluss noch nicht"
-    else .all [effective.observed r.contract.agreedAt.atTime "Rechtlich maßgebliche Entstehung dieser unbeschränkten Haftung" [s],
-      fact s "Für diesen konkret bestimmten Ausschnitt haftete der Verkäufer bereits beim Vertragsabschluss unbeschränkt" e]
+    else if effective.established == .yes &&
+        ((effective.name == r.contract.agreedAt.name && effective.atTime != r.contract.agreedAt.atTime) ||
+         (effective.name == t.event.name && effective.atTime != t.event.atTime)) then
+      fact s "Vertrag, maßgeblicher Vollzug und Entstehung der unbeschränkten Haftung teilen eine Kennung bei verschiedenen bestätigten Zeiten" .disputed
+    else if effective.established == .yes && effective.atTime > t.event.atTime then
+      gap s "Der spätere Haftungsgrund klärt die Veräußererhaftung beim maßgeblichen Ereignis noch nicht"
+    else .all [effective.observed t.event.atTime "Rechtlich maßgebliche Entstehung dieser unbeschränkten Haftung" [s],
+      fact s "Für diesen konkret bestimmten Ausschnitt haftete der Veräußerer bereits beim maßgeblichen Ereignis unbeschränkt" e]
   | .notUnrestrictedAfterReview key e =>
     if key == c.account.key then .deny (fact s "Unbeschränkte Verkäuferhaftung für genau diese Forderung beim Abschluss ist ausgeschlossen" e)
     else gap s "Die zur früheren Verkäuferhaftung geprüfte Forderung betrifft denselben Gläubiger und Ausschnitt"
   | .unknown => gap s "Rechtlicher Umfang der Verkäuferhaftung gegenüber diesem Gläubiger bei Kaufabschluss ist festgestellt"
   | .disputed => fact s "Unbeschränkte Verkäuferhaftung für genau diesen Ausschnitt beim Kaufabschluss ist streitig" .disputed
+
+def SellerLiabilityAtSale.inThisExtent (v : SellerLiabilityAtSale) (c : CreditorClaim) (r : Review) : Guard :=
+  v.atEffect c (.purchase r)
 
 structure BuyerLimitation where
   claim : DebtKey
@@ -180,28 +220,42 @@ def ExtentReview.independentLimitation (l : ExtentReview) : Guard :=
   l.ownLimitation.elim (gap limitedSource "Konkret angewandte Begrenzungsmöglichkeit des Käufers ist festgestellt")
     (·.applicable l.creditor)
 
-def ExtentReview.disputedExtent (l : ExtentReview) (r : Review) : Bool :=
-  l.independentLimitation.established && (l.inheritedRestriction.inThisExtent l.creditor r).established
+def ExtentReview.disputedExtentWithin (l : ExtentReview) (t : Transfer) : Bool :=
+  l.independentLimitation.established && (l.inheritedRestriction.atEffect l.creditor t).established
 
-def ExtentReview.unrestrictedFromSeller (l : ExtentReview) (r : Review) : Guard := .all [
-  l.creditor.payableByBuyer r unrestrictedSource,
-  if l.disputedExtent r then fact unrestrictedSource
-    "Die behauptete unbeschränkte Haftung aus der Verkäuferstellung widerspricht für denselben Forderungsausschnitt der belegten Beschränkung" .disputed
-  else l.inheritedRestriction.inThisExtent l.creditor r]
+def ExtentReview.disputedExtent (l : ExtentReview) (r : Review) : Bool :=
+  l.disputedExtentWithin (.purchase r)
+
+def ExtentReview.unrestrictedWithin (l : ExtentReview) (t : Transfer) : Guard := .all [
+  l.creditor.payableByRecipientWithin t unrestrictedSource,
+  if l.disputedExtentWithin t then fact unrestrictedSource
+    "Die behauptete unbeschränkte Haftung aus der Veräußererstellung widerspricht für denselben Forderungsausschnitt der belegten Beschränkung" .disputed
+  else l.inheritedRestriction.atEffect l.creditor t]
+
+def ExtentReview.unrestrictedFromSeller (l : ExtentReview) (r : Review) : Guard :=
+  l.unrestrictedWithin (.purchase r)
+
+def ExtentReview.estateLimitedWithin (l : ExtentReview) (t : Transfer) : Guard :=
+  .all [l.creditor.payableByRecipientWithin t limitedSource,
+    if l.disputedExtentWithin t then fact limitedSource
+      "Belegte Beschränkung der Erwerberhaftung widerspricht für denselben Ausschnitt der fortwirkenden unbeschränkten Veräußererhaftung" .disputed
+    else .all [.deny (l.inheritedRestriction.atEffect l.creditor t),l.independentLimitation]]
 
 def ExtentReview.estateLimited (l : ExtentReview) (r : Review) : Guard :=
-  .all [l.creditor.payableByBuyer r limitedSource,
-    if l.disputedExtent r then fact limitedSource
-      "Belegte Beschränkung der Käuferhaftung widerspricht für denselben Ausschnitt der fortwirkenden unbeschränkten Verkäuferhaftung" .disputed
-    else .all [.deny (l.inheritedRestriction.inThisExtent l.creditor r),l.independentLimitation]]
+  l.estateLimitedWithin (.purchase r)
 
-def ExtentReview.purchaseClaimAsEstateAsset (l : ExtentReview) (r : Review) : Guard := .all [
-  l.estateLimited r,
+def ExtentReview.acquisitionClaimWithin (l : ExtentReview) (t : Transfer) : Guard :=
+  let r := t.review
+  .all [
+  l.estateLimitedWithin t,
   l.purchaseClaim.elim (gap claimMembershipSource "Der relevante Anspruch aus genau diesem Erbschaftskauf ist festgestellt")
     (fun p => .all [.check "Anspruch aus dem Erbschaftskauf, Käufer und Verkaufsumfang sind eindeutig derselben Vereinbarung zugeordnet"
       (p.sale == r.contract.key && p.buyer == r.contract.buyer && !p.rightId.isEmpty && !p.extent.isEmpty),
       fact claimMembershipSource "Der konkret bezeichnete Käuferanspruch folgt rechtlich im bezeichneten Umfang aus genau diesem Kauf"
         p.derivesFromThisSpecificPurchaseInThisExtent])]
+
+def ExtentReview.purchaseClaimAsEstateAsset (l : ExtentReview) (r : Review) : Guard :=
+  l.acquisitionClaimWithin (.purchase r)
 
 def ExtentReview.findings (l : ExtentReview) (r : Review) : List (Branch String) :=
   let c := l.creditor
@@ -249,10 +303,10 @@ structure InventoryEffect where
   liabilityOfOtherSideUnrestrictedForThisAccount : Evidence := .unknown
   deriving Repr
 
-def InventoryEffect.mayBenefitTheOtherSide (i : InventoryEffect) (r : Review) (c : CreditorClaim) : Guard :=
-  let a := r.contract
+def InventoryEffect.benefitsOtherSideWithin (i : InventoryEffect) (t : Transfer) (c : CreditorClaim) : Guard :=
+  let a := t.review.contract
   let s := sharedInventorySource
-  .all [c.scope r s,
+  .all [c.scopeWithin t s,
     .check "Ordnungsgemäßes Inventar ist dem veräußerten Erbteil, Erbfall, Nachlass und der konkret aufnehmenden Vertragspartei zugeordnet"
       (i.account == c.account.key && i.scope.context.id == a.estate.id && i.scope.context.estate == a.estate.estate &&
         i.scope.context.decedent == a.estate.decedent && i.scope.context.fallAt == a.estate.fallAt &&
@@ -264,15 +318,16 @@ def InventoryEffect.mayBenefitTheOtherSide (i : InventoryEffect) (r : Review) (c
       i.coverage.thatSpecificInventoriedShareCorrespondsToTheTransactionScope,
     i.completed.observed c.measuredAt "Tatsächlich errichtetes Inventar über den konkret veräußerten Nachlass oder Erbteil" [s],
     strictlyBefore a.opening i.completed s "Nachlassbezogenes Inventar ist nach dem tatsächlich eingetretenen Erbfall errichtet",
-    (if i.completed.established == .yes && a.agreedAt.established == .yes && i.completed.name == a.agreedAt.name then
-      fact s "Errichtung des Inventars und Kaufabschluss sind als eigenständige Vorgänge unter derselben Kennung eingetragen" .disputed
-     else .top),
+    t.agreementAlias i.completed s "Errichtung des Inventars und Vereinbarung oder Vollzug sind als eigenständige Vorgänge unter derselben Kennung eingetragen",
     (match i.madeBy with
      | .seller => .top
-     | .buyer => strictlyBefore a.agreedAt i.completed s "Der Käufer hat das konkret ausgewertete Inventar in seiner Käuferstellung errichtet"),
+     | .buyer => strictlyBefore t.event i.completed s "Der Erwerber errichtete das ausgewertete Inventar in seiner Erwerberstellung"),
     fact s "Das genau bezeichnete Inventar ist durch diese Partei in ihrer konkreten Stellung rechtlich wirksam errichtet"
       i.treatedAsLegallyEstablishedInventoryInThisCapacity,
     .deny (fact s "Der konkret andere Teil haftet im geprüften Forderungsausschnitt unbeschränkt" i.liabilityOfOtherSideUnrestrictedForThisAccount)]
+
+def InventoryEffect.mayBenefitTheOtherSide (i : InventoryEffect) (r : Review) (c : CreditorClaim) : Guard :=
+  i.benefitsOtherSideWithin (.purchase r) c
 
 def InventoryEffect.finding (i : InventoryEffect) (r : Review) (c : CreditorClaim) : Branch String :=
   let a := r.contract
@@ -287,9 +342,13 @@ structure NotificationScope where
   competentForThisEstate : Evidence := .unknown
   deriving BEq, Repr
 
-def NotificationScope.verified (s : NotificationScope) (r : Review) (source : String) : Guard := .all [r.valid,
-  .check "Erbschaftskauf und angesprochenes Nachlassgericht sind eindeutig bezeichnet" (s.sale == r.contract.key && !s.probateCourt.isEmpty),
+def NotificationScope.within (s : NotificationScope) (t : Transfer) (source : String) : Guard := .all [t.valid,
+  .check "Erbschaftsveräußerung und angesprochenes Nachlassgericht sind eindeutig bezeichnet"
+    (s.sale == t.review.contract.key && !s.probateCourt.isEmpty),
   fact source "Das bezeichnete Nachlassgericht ist für den konkret betroffenen Nachlass zuständig" s.competentForThisEstate]
+
+def NotificationScope.verified (s : NotificationScope) (r : Review) (source : String) : Guard :=
+  s.within (.purchase r) source
 
 structure Notice where
   sale : Key
@@ -303,16 +362,22 @@ structure Notice where
   filedWithoutCulpableDelay : Evidence := .unknown
   deriving Repr
 
-def Notice.effective (n : Notice) (s : NotificationScope) (r : Review) (source : String) : Guard :=
-  let a := r.contract
-  .all [s.verified r source,
+def Notice.effectiveWithin (n : Notice) (s : NotificationScope) (t : Transfer) (source : String) : Guard :=
+  let a := t.review.contract
+  .all [s.within t source,
     .check "Zugang der konkreten Anzeige, Verkauf und namentlich bezeichneter Käufer gehören zum zuständigen Gerichtsverfahren"
       (n.sale == a.key && n.notifier == n.role.party a.key && n.court == s.probateCourt && n.identifiedBuyer == a.buyer &&
         n.identifiedSale == a.deed && !n.delivery.name.isEmpty),
     n.delivery.observed a.estate.asOf "Die genau bezeichnete Anzeige ging beim zuständigen Nachlassgericht ein" [source],
-    strictlyBefore a.agreedAt n.delivery source "Die Anzeige ist beim Kaufabschluss veranlasst, ihr tatsächlicher Zugang liegt danach",
+    (let separate := t.agreementAlias n.delivery source "Veräußerung beziehungsweise Vollzug und Zugang der Anzeige teilen dieselbe bestätigte Kennung"
+     if separate.established then strictlyBefore t.event n.delivery source
+       "Die Anzeige bezieht sich auf die wirksame Veräußerung und ging nach dem maßgeblichen Ereignis zu"
+     else separate),
     fact source "Die Angabe über den konkret geschlossenen Verkauf und die beurteilte Käuferperson wurde wirksam beim Nachlassgericht angezeigt"
       n.receivedAsAnEffectiveNotification]
+
+def Notice.effective (n : Notice) (s : NotificationScope) (r : Review) (source : String) : Guard :=
+  n.effectiveWithin s (.purchase r) source
 
 structure NotificationReview where
   scope : NotificationScope
@@ -321,8 +386,11 @@ structure NotificationReview where
   buyerNotice : Option Notice := none
   deriving Repr
 
-def NotificationReview.owesNotice (n : NotificationReview) (r : Review) : Guard := .all [
-  n.scope.verified r mustNotifySource,n.creditor.payable r mustNotifySource]
+def NotificationReview.owesWithin (n : NotificationReview) (t : Transfer) : Guard := .all [
+  n.scope.within t mustNotifySource,n.creditor.payableWithin t mustNotifySource]
+
+def NotificationReview.owesNotice (n : NotificationReview) (r : Review) : Guard :=
+  n.owesWithin (.purchase r)
 
 def NotificationReview.distinctNotices (n : NotificationReview) : Guard :=
   match n.sellerNotice,n.buyerNotice with
@@ -334,11 +402,14 @@ def NotificationReview.distinctNotices (n : NotificationReview) : Guard :=
     else .top
   | _,_ => .top
 
-def NotificationReview.substituted (n : NotificationReview) (r : Review) : Guard := .all [
-  n.owesNotice r,n.distinctNotices,
-  n.buyerNotice.elim (gap buyerSubstitutesSource "Eine die Anzeige ersetzende Mitteilung des eindeutig benannten Käufers liegt vor")
-    (fun p => .all [.check "Die ersetzende Anzeige stammt vom konkret bezeichneten Käufer" (p.role == .buyer),
-      p.effective n.scope r buyerSubstitutesSource])]
+def NotificationReview.substitutedWithin (n : NotificationReview) (t : Transfer) : Guard := .all [
+  n.owesWithin t,n.distinctNotices,
+  n.buyerNotice.elim (gap buyerSubstitutesSource "Eine die Anzeige ersetzende Mitteilung des eindeutig benannten Erwerbers liegt vor")
+    (fun p => .all [.check "Die ersetzende Anzeige stammt vom konkret bezeichneten Erwerber" (p.role == .buyer),
+      p.effectiveWithin n.scope t buyerSubstitutesSource])]
+
+def NotificationReview.substituted (n : NotificationReview) (r : Review) : Guard :=
+  n.substitutedWithin (.purchase r)
 
 private def NotificationReview.sellerPrompt (n : NotificationReview) (r : Review) : Guard :=
   n.sellerNotice.elim (gap mustNotifySource "Tatsächlich wirksame Anzeige des Verkäufers und rechtzeitiger Zugang sind geprüft") (fun p => .all [
@@ -381,12 +452,14 @@ structure Inspection where
   legallyPlausibleInterestInThisNotice : Evidence := .unknown
   deriving Repr
 
-def Inspection.permits (i : Inspection) (r : Review) : Guard := .all [
-  i.lodged.effective i.scope r inspectionSource,
+def Inspection.permitsWithin (i : Inspection) (t : Transfer) : Guard := .all [
+  i.lodged.effectiveWithin i.scope t inspectionSource,
   .check "Die konkret einsichtssuchende Person und ihr rechtlich geprüftes Ersuchen sind bezeichnet" (!i.applicant.isEmpty && !i.request.name.isEmpty),
-  i.request.observed r.contract.estate.asOf "Konkrete Einsicht in die nachweislich vorliegende zugeordnete Anzeige wurde begehrt" [inspectionSource],
+  i.request.observed t.review.contract.estate.asOf "Konkrete Einsicht in die nachweislich vorliegende zugeordnete Anzeige wurde begehrt" [inspectionSource],
   strictlyBefore i.lodged.delivery i.request inspectionSource "Die konkret erbetene Anzeige liegt bei dem geprüften Ersuchen bereits vor",
   fact inspectionSource "Die einsichtssuchende Person hat für diese Anzeige ein rechtliches Interesse glaubhaft gemacht" i.legallyPlausibleInterestInThisNotice]
+
+def Inspection.permits (i : Inspection) (r : Review) : Guard := i.permitsWithin (.purchase r)
 
 def Inspection.finding (i : Inspection) (r : Review) : Branch String :=
   emit "2384-court-must-allow-inspection-for-the-applicants-plausible-legal-interest"

@@ -1,6 +1,7 @@
 import GermanLegalLean.Statutes.BGB.UnauthorizedEnrichment
 import GermanLegalLean.Statutes.BGB.ProhibitedRestitution
 import GermanLegalLean.Statutes.BGB.BusinessManagementBenefits
+import GermanLegalLean.Statutes.BGB.TortRestitutionAfterLimitation
 
 namespace GermanLegalLean.BGB.EnrichmentScope
 
@@ -27,6 +28,7 @@ inductive RestitutionBasis where
   | paidToNoncreditor (payment : PaymentToNoncreditor)
   | prohibitedAcceptance (record : ProhibitedPerformance) (connection : UndertakingConnection)
   | managementWithoutMandate (record : BusinessManagementBenefits.Restitution)
+  | survivingTortRestitution (record : TortRestitutionAfterLimitation.SurvivingRestitution)
   deriving Repr
 
 def RestitutionBasis.original : RestitutionBasis → Benefit
@@ -36,6 +38,7 @@ def RestitutionBasis.original : RestitutionBasis → Benefit
   | .paidToNoncreditor payment => payment.received
   | .prohibitedAcceptance record _ => record.acceptance.enrichment.benefit
   | .managementWithoutMandate record => record.benefit
+  | .survivingTortRestitution record => record.gain.gained
 
 def RestitutionBasis.established : RestitutionBasis → Tick → Guard
   | .enrichment review basis,asOf => review.recovery basis asOf
@@ -44,6 +47,7 @@ def RestitutionBasis.established : RestitutionBasis → Tick → Guard
   | .paidToNoncreditor payment,asOf => payment.recipientMustSurrender asOf
   | .prohibitedAcceptance record connection,asOf => record.recovery connection asOf
   | .managementWithoutMandate record,asOf => record.surrender asOf
+  | .survivingTortRestitution record,asOf => record.current asOf
 
 inductive ReplacementCause where
   | destruction | damage | deprivation
