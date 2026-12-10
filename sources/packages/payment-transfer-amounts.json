@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-transfer-amounts",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentTransferAmountsCases",
+  "limits": [
+    "Gegenstand ist der konkret identifizierte Teil eines Zahlungsvorgangs. § 675q Abs. 3 prüft laut BGB-Wortlaut die beiden Enddienstleister. Reine Zwischenstellen können aus Absatz 1 verpflichtet sein, ohne als Vertragspartner den Ausnahmetatbestand des § 675d zu öffnen.",
+    "Für Außenteile bezieht sich die Begründung auf § 675e Abs. 2 und das Auffangrecht. Ob daraus schon ohne konkrete Abrede ein Ausschluss aus § 675q Abs. 1 folgt, lässt das Standardprofil offen. Wortlautbezogenes und an der Begründung orientiertes Profil sind getrennt auswählbar.",
+    "Beträge werden nur mit rechtlich und tatsächlich belegter Vergleichseinheit verrechnet. Wechselkursbestimmung, die übrigen Angaben aus Art. 248 EGBGB und andere Gebührenanspruchsgrundlagen sind eigenständige Prüfungen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentTransferAmounts",
+    "GermanLegalLean.Statutes.BGB.PaymentTransferContext",
+    "GermanLegalLean.Verification.IndependentPaymentExecution"
+  ],
+  "sections": [
+    {
+      "paragraph": "675q",
+      "xmlDocumentId": "BJNR001950896BJNE267201123",
+      "sha256": "422396c034d9ba8959943749e9908d966a2a1066d9cd6e74eb735f3270fa431f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675q.1.1.payer-provider-and-intermediaries-transfer-full-amount",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlers sowie sämtliche an dem Zahlungsvorgang beteiligte zwischengeschaltete Stellen sind verpflichtet, den Betrag, der Gegenstand des Zahlungsvorgangs ist (Zahlungsbetrag), ungekürzt an den Zahlungsdienstleister des Zahlungsempfängers zu übermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.bound",
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.knownSite",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.ComponentReference.matches",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.Transfer.identifiedActor",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.Transfer.fullTransferOwed",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.Transfer.fullAmountArranged",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.OuterTransferReading.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.payment_provider_and_transit_are_bound_and_comparison_depends_on_common_basis",
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.territory_exception_does_not_equate_own_fee_allocation_with_a_transit_site",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.full_forwarding_is_checked_for_every_actual_participant",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.named_inside_exception_and_two_endpoint_cost_assignment_are_different_questions"
+          ],
+          "caseIds": [
+            "675q-UEBERMITTLUNG-UND-EINHEIT"
+          ],
+          "premises": [
+            "Beteiligter Anbieter, Empfängerdienstleister, Zahlungsbetrag und Weiterleitung sind demselben Zahlungsteil und Vergleichsmaßstab zugeordnet. Die Werte werden in gemeinsamen rechtlich belegten Einheiten verglichen."
+          ]
+        },
+        {
+          "id": "bgb.675q.2.1.agreed-own-fee-may-be-deducted-before-credit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlungsempfängers darf ihm zustehende Entgelte vor Erteilung der Gutschrift nur dann von dem übermittelten Betrag abziehen, wenn dies mit dem Zahlungsempfänger vereinbart wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTransferAmounts.FeeDeduction.bound",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.FeeDeduction.accounting",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.FeeDeduction.allowed",
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.recipientRelationship"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.own_fee_needs_assent_and_post_order_funds_while_original_gross_must_be_disclosed",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.precredit_deduction_and_separate_information_use_exact_agreement_amount_and_recipient",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.received_funds_for_the_deduction_follow_the_matched_order",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.deduction_and_disclosure_cannot_share_an_event_identity_at_different_times"
+          ],
+          "caseIds": [
+            "675q-ABZUG-UND-ORIGINALBETRAG"
+          ],
+          "premises": [
+            "Eigene Entgeltberechtigung und wirksame Abrede mit dem Zahlungsempfänger, tatsächlicher Eingang nach Auftragserteilung, Abzug vor Gutschrift und nachvollziehbarer Nettobetrag."
+          ]
+        },
+        {
+          "id": "bgb.675q.2.2.gross-and-fees-separately-disclosed",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In diesem Fall sind der vollständige Betrag des Zahlungsvorgangs und die Entgelte in den Informationen gemäß Artikel 248 §§ 8 und 15 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche für den Zahlungsempfänger getrennt auszuweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTransferAmounts.FeeDeduction.separateInformationOwed",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.RecipientDisclosure.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.own_fee_needs_assent_and_post_order_funds_while_original_gross_must_be_disclosed",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.precredit_deduction_and_separate_information_use_exact_agreement_amount_and_recipient",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.deduction_and_disclosure_cannot_share_an_event_identity_at_different_times",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.the_complete_amount_to_report_is_independent_of_an_earlier_deduction",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.information_anchors_follow_the_statutory_sections_of_article248"
+          ],
+          "caseIds": [
+            "675q-ABZUG-UND-ORIGINALBETRAG"
+          ],
+          "premises": [
+            "Tatsächlich zugegangene Auskunft mit rechtlich zugeordnetem Rhythmus und zutreffenden, getrennten Beträgen. Der ursprüngliche Zahlungsbetrag bleibt gegenüber einem bereits verkürzten Geldeingang eigenständig."
+          ]
+        },
+        {
+          "id": "bgb.675q.3.1.each-party-bears-own-provider-charges-for-two-eea-endpoints",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Zahlungsempfänger und Zahler tragen jeweils die von ihrem Zahlungsdienstleister erhobenen Entgelte, wenn sowohl der Zahlungsdienstleister des Zahlers als auch der Zahlungsdienstleister des Zahlungsempfängers innerhalb des Europäischen Wirtschaftsraums belegen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTransferAmounts.bothEndpointsInEea",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.Charge.borneByOwnUser"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.territory_exception_does_not_equate_own_fee_allocation_with_a_transit_site",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.named_inside_exception_and_two_endpoint_cost_assignment_are_different_questions"
+          ],
+          "caseIds": [
+            "675q-EWR-TEIL-UND-ENTGELT"
+          ],
+          "premises": [
+            "EWR-Belegenheit der beiden vertraglich zugeordneten Enddienstleister, tatsächlich von der jeweils eigenen Stelle erhobenes Entgelt und Zuordnung zur Zahlung."
+          ]
+        },
+        {
+          "id": "bgb.675q.4.1.1.full-transfer-rule-excluded-for-designated-eea-component",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ist § 675q Absatz 1 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTransferContext.Context.insideNamedException",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.transferExcluded",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.Transfer.fullTransferOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.territory_exception_does_not_equate_own_fee_allocation_with_a_transit_site",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.full_forwarding_is_checked_for_every_actual_participant",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.named_inside_exception_and_two_endpoint_cost_assignment_are_different_questions"
+          ],
+          "caseIds": [
+            "675q-EWR-TEIL-UND-ENTGELT"
+          ],
+          "premises": [
+            "Fall des § 675d Abs. 6 Satz 1 Nr. 1 Buchst. a oder b und konkret betroffener Abwicklungsteil im EWR."
+          ]
+        },
+        {
+          "id": "bgb.675q.4.1.2.deduction-and-disclosure-may-be-varied-for-designated-eea-component",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "kann von § 675q Absatz 2 für die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs abgewichen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentTransferAmounts.recipientTermsMayDepart",
+            "GermanLegalLean.BGB.PaymentTransferAmounts.RecipientRegime.ordinaryApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.territory_exception_does_not_equate_own_fee_allocation_with_a_transit_site",
+            "GermanLegalLean.BGB.PaymentTransferAmountsCases.own_fee_needs_assent_and_post_order_funds_while_original_gross_must_be_disclosed",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.named_inside_exception_and_two_endpoint_cost_assignment_are_different_questions",
+            "GermanLegalLean.Verification.IndependentTransferAmounts.precredit_deduction_and_separate_information_use_exact_agreement_amount_and_recipient"
+          ],
+          "caseIds": [
+            "675q-EWR-TEIL-UND-ENTGELT"
+          ],
+          "premises": [
+            "Die gesetzliche Dispositionsbefugnis setzt denselben EWR-Innenteil voraus. Eine tatsächlich verdrängende Abrede benötigt eigenen Gegenstand, Inhalt, Wirksamkeit und Zeitbezug."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675c",
+          "xmlDocumentId": "BJNR001950896BJNE265801123",
+          "sha256": "2ecc41bc064842346eb64cb83f9d34dcbc2574ba573337ef4c88cbfb61e44252",
+          "pinpoint": "Abs. 1 zum eigenständigen Geschäftsbesorgungsrecht für einen gegebenenfalls außerhalb der Regel liegenden Vorgang",
+          "usedBy": [
+            "bgb.675q.1.1.payer-provider-and-intermediaries-transfer-full-amount",
+            "bgb.675q.4.1.1.full-transfer-rule-excluded-for-designated-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 Satz 1 Nr. 1 Buchst. a/b zur Zuordnung von Einstellung, Währung und EWR-Innenteil",
+          "usedBy": [
+            "bgb.675q.4.1.1.full-transfer-rule-excluded-for-designated-eea-component",
+            "bgb.675q.4.1.2.deduction-and-disclosure-may-be-varied-for-designated-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 1 und 2 Nr. 2 zur eigenständig belegten Abweichung für Drittstaatenteile",
+          "usedBy": [
+            "bgb.675q.1.1.payer-provider-and-intermediaries-transfer-full-amount",
+            "bgb.675q.2.1.agreed-own-fee-may-be-deducted-before-credit",
+            "bgb.675q.2.2.gross-and-fees-separately-disclosed",
+            "bgb.675q.4.1.2.deduction-and-disclosure-may-be-varied-for-designated-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 1, 2 und 4 zu Zahlungsdienstvertrag, Auftrag und Zahlungsvorgang",
+          "usedBy": [
+            "bgb.675q.1.1.payer-provider-and-intermediaries-transfer-full-amount",
+            "bgb.675q.2.1.agreed-own-fee-may-be-deducted-before-credit",
+            "bgb.675q.3.1.each-party-bears-own-provider-charges-for-two-eea-endpoints"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "§ 675q Abs. 4 Nr. 2 ist nach aktuellem Wortlaut dem Entwurfsdarstellungstext vorzuziehen.",
+      "locations": [
+        {
+          "pages": "Druck-S. 159–160",
+          "context": "Anbieterbezogene SHARE-Regel, Abgrenzung EWR-Teile, Rechtsfolge bei Vertragsabweichung und Rolle des allgemeinen Geschäftsbesorgungsrechts.",
+          "usedBy": [
+            "bgb.675q.1.1.payer-provider-and-intermediaries-transfer-full-amount",
+            "bgb.675q.3.1.each-party-bears-own-provider-charges-for-two-eea-endpoints",
+            "bgb.675q.4.1.1.full-transfer-rule-excluded-for-designated-eea-component",
+            "bgb.675q.4.1.2.deduction-and-disclosure-may-be-varied-for-designated-eea-component"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675q.1.1.payer-provider-and-intermediaries-transfer-full-amount",
+            "bgb.675q.2.1.agreed-own-fee-may-be-deducted-before-credit",
+            "bgb.675q.3.1.each-party-bears-own-provider-charges-for-two-eea-endpoints"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 8",
+          "citation": "Art. 248 § 8 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235001123",
+          "sha256": "bee3a9d3a0d718b66e2edf4cbb6d2a4a61fa0158a447cf86fb9e8ef65a711e65",
+          "status": "external-premise",
+          "excerpt": "den Zahlungsbetrag in der Währung, in der dieser Betrag auf dem Zahlungskonto des Zahlungsempfängers gutgeschrieben wird",
+          "usedBy": [
+            "bgb.675q.2.2.gross-and-fees-separately-disclosed"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 15",
+          "citation": "Art. 248 § 15 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE235701123",
+          "sha256": "61399c608aa9e40c119f3ae51f0869cda618ade27f97a0d29847bff258d5873d",
+          "status": "external-premise",
+          "excerpt": "die Höhe aller vom Zahlungsempfänger für den Zahlungsvorgang zu entrichtenden Entgelte",
+          "usedBy": [
+            "bgb.675q.2.2.gross-and-fees-separately-disclosed"
+          ]
+        }
+      ]
+    }
+  ]
+}

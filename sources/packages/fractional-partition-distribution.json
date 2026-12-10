@@ -1,0 +1,307 @@
+{
+  "id": "fractional-partition-distribution",
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.FractionalPartitionDistributionCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.FractionalPartitionDistribution",
+    "GermanLegalLean.Verification.IndependentPartitionMethods"
+  ],
+  "limits": [
+    "Die Naturalteilung wird für einen ausdrücklich aufgestellten Plan mit vollständiger Zuteilung, bestätigter Gleichartigkeit, einem rechtlich vergleichbaren normierten Maß und vergleichbaren Wertfeststellungen ausgewertet.",
+    "Eine widerlegte konkrete Aufteilung lässt andere Aufteilungen offen. Die rechtlich ausreichend vollständige Prüfung der Unmöglichkeit bleibt sachlich und zeitlich gebundene Eingabe.",
+    "Der Verweis auf Pfandverkauf und Zwangsversteigerung bestimmt den Verwertungsweg. Formelle Einzelakte des Zwangsversteigerungsverfahrens bleiben eine gesonderte Prüfung.",
+    "Teilhaberquoten beziehen sich auf den für Verteilung beziehungsweise Kosten jeweils rechtlich maßgeblichen Zeitpunkt. Tilgung vorrangiger Schuldpositionen, Wert und tatsächlicher Zahlungseingang des Nettoerlöses werden gesondert beurteilt.",
+    "Eine fachkundige juristische Abnahme der Modellübersetzung ist nicht dokumentiert."
+  ],
+  "sections": [
+    {
+      "paragraph": "752",
+      "xmlDocumentId": "BJNR001950896BJNE078002377",
+      "sha256": "391736b60a4ddaf7e01d61848b94c9beb6e353a5156087ec5fee873d30d03be8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.752.1.partition_in_kind_when_equal_kind_and_proportional_without_loss_of_value",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Aufhebung der Gemeinschaft erfolgt durch Teilung in Natur, wenn der gemeinschaftliche Gegenstand oder, falls mehrere Gegenstände gemeinschaftlich sind, diese sich ohne Verminderung des Wertes in gleichartige, den Anteilen der Teilhaber entsprechende Teile zerlegen lassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.NaturalPlan.feasible",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.NaturalReview.canDivide"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.comparable_quantity_total_value_and_exact_shares_are_each_checked",
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.an_unsuccessful_plan_does_not_create_a_legal_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.equal_piece_counts_and_preserved_total_do_not_cure_a_disproportionate_value_allocation"
+          ],
+          "caseIds": [
+            "752-NATURALTEILUNG-UND-LOS",
+            "753-VERKAUFSWEGE-UND-ERLOES"
+          ],
+          "premises": [
+            "Das rechtlich vergleichbare Maß, die Gleichartigkeit, die Verteilung aller einschlägigen Gegenstände sowie Wert und Quote werden gemeinsam geprüft. Der Vergleich misst einen konkret beschriebenen Plan."
+          ]
+        },
+        {
+          "id": "bgb.752.2.equal_parts_are_distributed_by_lot",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Verteilung gleicher Teile unter die Teilhaber geschieht durch das Los.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.EqualPortions.requiresDraw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.comparable_quantity_total_value_and_exact_shares_are_each_checked",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.equal_piece_counts_and_preserved_total_do_not_cure_a_disproportionate_value_allocation"
+          ],
+          "caseIds": [
+            "752-NATURALTEILUNG-UND-LOS"
+          ],
+          "premises": [
+            "Gleichheit genau der im Plan ausgewiesenen Teile, maßgebliche Vergleichskriterien und Verteilungsgegenstand stehen fest. Ein bestimmtes Losergebnis und sein tatsächlicher Vollzug sind gesondert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "753",
+      "xmlDocumentId": "BJNR001950896BJNE078102377",
+      "sha256": "b97fe74f596b5364a74ce3b4f6d2f426cea73e471877008b80302e5e253994f5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.753.1.1.sale_and_distribution_if_partition_in_kind_is_excluded",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist die Teilung in Natur ausgeschlossen, so erfolgt die Aufhebung der Gemeinschaft durch Verkauf des gemeinschaftlichen Gegenstands nach den Vorschriften über den Pfandverkauf, bei Grundstücken durch Zwangsversteigerung und durch Teilung des Erlöses.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.PartitionSale.eligibleProcedure",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.PartitionSale.procedureFor",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.SaleResult.memberProceeds"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.an_unsuccessful_plan_does_not_create_a_legal_sale_route",
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.proceeds_repeat_authority_and_cost_duty_follow_distinct_events",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.confirmed_exclusion_opens_the_right_specific_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.the_inter_participant_route_needs_positive_knowledge_of_the_legal_bar",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.retry_and_its_costs_have_independent_prerequisites",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.an_actual_completed_sale_distributes_exactly_its_net_proceeds_to_current_coowners",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.exclusion_evidence_is_bound_to_the_same_community_and_reference_date"
+          ],
+          "caseIds": [
+            "753-VERKAUFSWEGE-UND-ERLOES"
+          ],
+          "premises": [
+            "Naturalteilung im aktuellen Zeitpunkt ist hinreichend geprüft. Die Zuordnung von Verfahren und Gegenstand, rechtlich durchgeführte Veräußerung und nachrangig verteilbarer Nettoerlös sind getrennt."
+          ]
+        },
+        {
+          "id": "bgb.753.1.1.real_property_is_sold_by_compulsory_auction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bei Grundstücken durch Zwangsversteigerung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.PartitionSale.procedureFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.an_unsuccessful_plan_does_not_create_a_legal_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.confirmed_exclusion_opens_the_right_specific_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.the_inter_participant_route_needs_positive_knowledge_of_the_legal_bar",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.retry_and_its_costs_have_independent_prerequisites",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.an_actual_completed_sale_distributes_exactly_its_net_proceeds_to_current_coowners",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.exclusion_evidence_is_bound_to_the_same_community_and_reference_date"
+          ],
+          "caseIds": [
+            "753-VERKAUFSWEGE-UND-ERLOES"
+          ],
+          "premises": [
+            "Grundstückseigenschaft und rechtliche Statthaftigkeit der Drittveräußerung sind für denselben Gegenstand festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.753.1.2.auction_among_participants_if_sale_to_third_parties_is_unlawful",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Veräußerung an einen Dritten unstatthaft, so ist der Gegenstand unter den Teilhabern zu versteigern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.PartitionSale.procedureFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.an_unsuccessful_plan_does_not_create_a_legal_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.confirmed_exclusion_opens_the_right_specific_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.the_inter_participant_route_needs_positive_knowledge_of_the_legal_bar",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.retry_and_its_costs_have_independent_prerequisites",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.an_actual_completed_sale_distributes_exactly_its_net_proceeds_to_current_coowners",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.exclusion_evidence_is_bound_to_the_same_community_and_reference_date"
+          ],
+          "caseIds": [
+            "753-VERKAUFSWEGE-UND-ERLOES"
+          ],
+          "premises": [
+            "Die fehlende rechtliche Statthaftigkeit der Veräußerung an Dritte in diesem Fall ist ausdrücklich belegt."
+          ]
+        },
+        {
+          "id": "bgb.753.2.1.each_participant_can_demand_repeat_of_an_unsuccessful_sale_attempt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Versuch, den Gegenstand zu verkaufen, keinen Erfolg, so kann jeder Teilhaber die Wiederholung verlangen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.SaleAttempt.unsuccessful",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.SaleAttempt.mayDemandRepeat"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.proceeds_repeat_authority_and_cost_duty_follow_distinct_events",
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.collectible_claim_has_a_joint_collection_route_instead_of_a_renewed_sale",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.confirmed_exclusion_opens_the_right_specific_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.the_inter_participant_route_needs_positive_knowledge_of_the_legal_bar",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.retry_and_its_costs_have_independent_prerequisites",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.an_actual_completed_sale_distributes_exactly_its_net_proceeds_to_current_coowners",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.exclusion_evidence_is_bound_to_the_same_community_and_reference_date"
+          ],
+          "caseIds": [
+            "753-WIEDERHOLUNG-UND-KOSTEN",
+            "754-FORDERUNG-EINZIEHEN-ODER-VERKAUFEN"
+          ],
+          "premises": [
+            "Fehlschlag eines rechtlich relevanten Versuchs und aktuelle Zulässigkeit des Verkaufs genau desselben Gegenstands sind festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.753.2.1.requesting_participant_bears_costs_of_the_unsuccessful_repeat",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "er hat jedoch die Kosten zu tragen, wenn der wiederholte Versuch misslingt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.RepeatFailure.costDuty",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.RepeatFailure.costAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.proceeds_repeat_authority_and_cost_duty_follow_distinct_events",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.failed_one_of_two_plans_does_not_establish_the_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.confirmed_exclusion_opens_the_right_specific_sale_route",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.the_inter_participant_route_needs_positive_knowledge_of_the_legal_bar",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.retry_and_its_costs_have_independent_prerequisites",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.an_actual_completed_sale_distributes_exactly_its_net_proceeds_to_current_coowners",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.exclusion_evidence_is_bound_to_the_same_community_and_reference_date"
+          ],
+          "caseIds": [
+            "753-WIEDERHOLUNG-UND-KOSTEN"
+          ],
+          "premises": [
+            "Konkretes Wiederholungsverlangen der damals beteiligten Person, dessen Ausführung, Fehlschlag und Einzelkosten gehören zusammen. Die Pflicht wird zum damaligen Zeitpunkt erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "754",
+      "xmlDocumentId": "BJNR001950896BJNE078202377",
+      "sha256": "29b8f1ff8ff857ee79578b3feefb10d3b5bafe18beb008309273045497c5354c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.754.1.sale_of_common_claim_only_when_not_yet_collectible",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verkauf einer gemeinschaftlichen Forderung ist nur zulässig, wenn sie noch nicht eingezogen werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.CollectionReview.saleAllowedByCollectibility",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.PartitionSale.procedureFor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.collectible_claim_has_a_joint_collection_route_instead_of_a_renewed_sale",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.collection_and_sale_require_a_finding_for_the_exact_common_claim"
+          ],
+          "caseIds": [
+            "754-FORDERUNG-EINZIEHEN-ODER-VERKAUFEN"
+          ],
+          "premises": [
+            "Dieselbe gemeinschaftliche Forderung kann zum konkreten Verkaufszeitpunkt noch nicht eingezogen werden. Fehlende Belege ergeben einen offenen Befund."
+          ]
+        },
+        {
+          "id": "bgb.754.2.each_participant_may_demand_joint_collection_when_collectible",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist die Einziehung möglich, so kann jeder Teilhaber gemeinschaftliche Einziehung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.CollectionReview.collectible",
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.CollectionReview.mayDemandJointCollection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.collectible_claim_has_a_joint_collection_route_instead_of_a_renewed_sale",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.meanwhile_collectible_claim_blocks_repeat_sale_but_enables_joint_collection",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.collection_and_sale_require_a_finding_for_the_exact_common_claim"
+          ],
+          "caseIds": [
+            "754-FORDERUNG-EINZIEHEN-ODER-VERKAUFEN"
+          ],
+          "premises": [
+            "Teilhaberschaft, gemeinschaftliche Inhaberschaft und tatsächliche rechtliche Einziehbarkeit gerade dieser Forderung sind voneinander unabhängige Feststellungen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "758",
+      "xmlDocumentId": "BJNR001950896BJNE078602377",
+      "sha256": "7c03eb07728a8b57ee2e173725187f65431b330af379157ff7d1565f2550ba6a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.758.1.partition_claim_is_not_subject_to_limitation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Anspruch auf Aufhebung der Gemeinschaft unterliegt nicht der Verjährung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.FractionalPartitionDistribution.partitionClaimNoLimitation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.FractionalPartitionDistributionCases.limitation_does_not_bar_this_kind_of_claim_at_a_later_reference_time",
+            "GermanLegalLean.Verification.IndependentPartitionMethods.a_long_standing_partition_claim_is_not_limited_and_the_existing_waiting_term_is_separate"
+          ],
+          "caseIds": [
+            "758-KEINE-VERJAEHRUNG-DER-AUFHEBUNG"
+          ],
+          "premises": [
+            "Die konkret beurteilte Anspruchsart ist der Aufhebungsanspruch aus Teilhaberschaft. Andere Ansprüche aus dem Teilungsverhältnis haben jeweils ihre eigenen Voraussetzungen."
+          ]
+        }
+      ]
+    }
+  ]
+}

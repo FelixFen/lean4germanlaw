@@ -1,0 +1,455 @@
+{
+  "schemaVersion": 1,
+  "id": "inheritance-contract-cancellation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InheritanceContractCancellation",
+  "sections": [
+    {
+      "paragraph": "2290",
+      "xmlDocumentId": "BJNR001950896BJNE223507360",
+      "sha256": "e78ed2098c71d57d6a55ecd46017386b387988e81e946f57051b6685f0113eee",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2290.1.1.original-parties-can-rescind-entire-contract-or-specific-disposition",
+          "excerpt": "Ein Erbvertrag sowie eine einzelne vertragsmäßige Verfügung kann durch Vertrag von den Personen aufgehoben werden, die den Erbvertrag geschlossen haben.",
+          "status": "modeled",
+          "premises": [
+            "Die beiden identifizierten ursprünglichen Vertragsparteien handeln im konkret geprüften Aufhebungsvertrag zu genau dem ganzen Erbvertrag oder einer einzelnen bezeichneten vertragsmäßigen Verfügung."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Target.identified",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.newCorrespondingParty",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.sameParties",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.satisfies",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.a_notarial_rescission_requires_the_same_living_parties_and_personal_action_of_the_testator",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.agreement_attributed_to_same_parties_and_personal_only_for_testator"
+          ],
+          "caseIds": [
+            "ICX-WHOLE-CONTRACT",
+            "ICX-ONLY-NAMED-CLAUSE",
+            "ICX-OTHER-SIDE-AUTHORIZED-PROXY",
+            "ICX-AFTER-DEATH"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2290.1.2.agreed-rescission-excluded-after-death-of-original-party",
+          "excerpt": "Nach dem Tode einer dieser Personen kann die Aufhebung nicht mehr erfolgen.",
+          "status": "modeled",
+          "premises": [
+            "Leben und Todesbelege der ursprünglichen Vertragsparteien werden an den genau zugeordneten neuen Abschluss gebunden. Die vertragliche Aufhebung nach Tod einer Partei wird ausgeschlossen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.LifeEvidence.isAlive",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.bothLive",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.satisfies",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.a_notarial_rescission_requires_the_same_living_parties_and_personal_action_of_the_testator",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.distinct_times_reusing_one_death_identifier_are_disputed_for_both_parties"
+          ],
+          "caseIds": [
+            "ICX-WHOLE-CONTRACT",
+            "ICX-AFTER-DEATH"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2290.2.1.testator-must-personally-enter-the-rescission-agreement",
+          "excerpt": "Der Erblasser kann den Vertrag nur persönlich schließen.",
+          "status": "modeled",
+          "premises": [
+            "Die tatsächliche Rolle jeder ursprünglichen Vertragsseite wird der neuen Urkunde zugeordnet. Die als Erblasser handelnde Person muss persönlich handeln. Vertretungsmacht für eine nur andere Vertragsseite ist eigens festgestellt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.testatorsPersonallyAct",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.satisfies",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.a_notarial_rescission_requires_the_same_living_parties_and_personal_action_of_the_testator",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.agreement_attributed_to_same_parties_and_personal_only_for_testator"
+          ],
+          "caseIds": [
+            "ICX-WHOLE-CONTRACT",
+            "ICX-OTHER-SIDE-AUTHORIZED-PROXY",
+            "ICX-TESTATOR-PROXY"
+          ]
+        },
+        {
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2290.3.1.rescission-agreement-needs-form-of-section-2276",
+          "excerpt": "Der Vertrag bedarf der in § 2276 für den Erbvertrag vorgeschriebenen Form.",
+          "status": "modeled",
+          "premises": [
+            "Die konkrete Aufhebungsurkunde wird nach dem vorhandenen Regelmodul zu § 2276 einschließlich seiner besonderen Formwege geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.satisfies",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.RescissionAgreement.findings",
+            "GermanLegalLean.BGB.InheritanceContractFormation.Review.form"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.a_notarial_rescission_requires_the_same_living_parties_and_personal_action_of_the_testator",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.agreement_attributed_to_same_parties_and_personal_only_for_testator"
+          ],
+          "caseIds": [
+            "ICX-WHOLE-CONTRACT",
+            "ICX-RESCISSION-NOT-NOTARIZED"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2291",
+      "xmlDocumentId": "BJNR001950896BJNE223604360",
+      "sha256": "4110b3a7d4a8211c1a4bce03f29c17596decf8212be8fdc85f568426c2550096",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2291.1.1.testator-may-cancel-contractual-legacy-charge-or-choice-of-law-by-will",
+          "excerpt": "Eine vertragsmäßige Verfügung, durch die ein Vermächtnis oder eine Auflage angeordnet sowie eine Rechtswahl getroffen ist, kann von dem Erblasser durch Testament aufgehoben werden.",
+          "status": "modeled",
+          "premises": [
+            "Die vertragsmäßige Verfügung ist als Vermächtnis, Auflage oder Rechtswahl eingeordnet. Das persönliche und sonst rechtlich wirksame spätere Testament des Erblassers erfasst genau diese Anordnung."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.authorizedType",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.declaration",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.effect",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.testamentary_cancellation_requires_its_exact_formal_consent_and_the_consent_remains_binding",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.testamentary_revocation_uses_formal_consent_for_the_exact_clause_and_the_same_person"
+          ],
+          "caseIds": [
+            "ICX-NOTARIAL-CONSENT-AND-LATER-WITHDRAWAL",
+            "ICX-CHOICE-OF-LAW-CONSENT",
+            "ICX-HEIR-APPOINTMENT-OUTSIDE-2291"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2291.1.2.effectiveness-requires-consent-of-the-other-contracting-party",
+          "excerpt": "Zur Wirksamkeit der Aufhebung ist die Zustimmung des anderen Vertragschließenden erforderlich.",
+          "status": "modeled",
+          "premises": [
+            "Die Zustimmung wird von der konkret anderen ursprünglichen Vertragspartei gerade für die bezeichnete spätere Anordnung erklärt. Ihre rechtliche Wirksamkeit und der maßgebliche Zugang sind zugeordnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Consent.bound",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Consent.effective",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.effect",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.testamentary_cancellation_requires_its_exact_formal_consent_and_the_consent_remains_binding",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.testamentary_revocation_uses_formal_consent_for_the_exact_clause_and_the_same_person"
+          ],
+          "caseIds": [
+            "ICX-NOTARIAL-CONSENT-AND-LATER-WITHDRAWAL",
+            "ICX-LEGACY-CONSENT-OPEN",
+            "ICX-CHOICE-OF-LAW-CONSENT"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2291.2.1.consent-needs-notarial-recording",
+          "excerpt": "Die Zustimmungserklärung bedarf der notariellen Beurkundung",
+          "status": "modeled",
+          "premises": [
+            "Die Formakte betrifft genau diese einseitige Zustimmungserklärung der konkret anderen Vertragspartei. Ihre notarielle Beurkundung wird gesondert geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Consent.bound",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Consent.notariallyRecorded",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Consent.effective",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.testamentary_cancellation_requires_its_exact_formal_consent_and_the_consent_remains_binding",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.testamentary_revocation_uses_formal_consent_for_the_exact_clause_and_the_same_person"
+          ],
+          "caseIds": [
+            "ICX-NOTARIAL-CONSENT-AND-LATER-WITHDRAWAL",
+            "ICX-CONSENT-FORM-DEFECT"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2291.2.1.consent-is-irrevocable",
+          "excerpt": "die Zustimmung ist unwiderruflich.",
+          "status": "modeled",
+          "premises": [
+            "Die konkret zugeordnete Zustimmung ist rechtswirksam erklärt. Ein bezeichneter späterer Widerrufsversuch derselben anderen Vertragspartei wird ihr zeitlich und sachlich zugeordnet geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Consent.effective",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.ConsentWithdrawal.barred",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.TestamentaryCancellation.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.testamentary_cancellation_requires_its_exact_formal_consent_and_the_consent_remains_binding"
+          ],
+          "caseIds": [
+            "ICX-NOTARIAL-CONSENT-AND-LATER-WITHDRAWAL",
+            "ICX-CONSENT-FORM-DEFECT",
+            "ICX-LEGACY-CONSENT-OPEN"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "2292",
+      "xmlDocumentId": "BJNR001950896BJNE223704360",
+      "sha256": "a2144b6282ff4ab73bdbe66432a362e8ca716e3c549bc2e8b3243da14624530d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will",
+          "excerpt": "Ein zwischen Ehegatten oder Lebenspartnern geschlossener Erbvertrag kann auch durch ein gemeinschaftliches Testament der Ehegatten oder Lebenspartner aufgehoben werden.",
+          "status": "modeled",
+          "premises": [
+            "Der frühere Erbvertrag wurde von den konkret verbundenen Ehegatten oder Lebenspartnern geschlossen. Genau diese Personen errichten später persönlich das wirksame gemeinschaftliche Testament mit der für diesen Vertrag bezeichneten Aufhebungsanordnung."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.FormerRelationship.qualifies",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.JointExecutionReview.covers",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.JointCancellation.applies",
+            "GermanLegalLean.BGB.InheritanceContractCancellation.JointCancellation.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InheritanceContractCancellation.Examples.bilateral_testamentary_cancellation_needs_the_same_couple_and_a_later_valid_joint_testament",
+            "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal.same_registered_partners_and_two_later_contributions_are_required"
+          ],
+          "caseIds": [
+            "ICX-JOINT-WILL-SAME-SPOUSES",
+            "ICX-JOINT-WILL-PARTNERS",
+            "ICX-FORM-OF-JOINT-WILL-OPEN",
+            "ICX-JOINT-WILL-ORIGINAL-RELATION-ABSENT"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die Vertragsaufhebung wird für zwei eindeutig identifizierte ursprüngliche Vertragsparteien geprüft. Die rechtliche Vertretungsmacht einer nur anderen Vertragsseite muss für genau dieses Geschäft einschließlich etwaiger gerichtlich erforderlicher Genehmigung festgestellt sein.",
+    "Der testamentarische Weg trennt Errichtung, notarielle Zustimmung und späteren Widerrufsversuch. Rechtliche Einordnung eines Zugangs, einer besonders früh erteilten Zustimmung, der Wirksamkeit des konkreten Testaments und des zeitlichen Wirkungsbeginns nach allgemeinen Regeln werden soweit einschlägig als konkrete Beurteilung festgehalten.",
+    "Bei der Aufhebung durch gemeinschaftliches Testament werden Paarbezug im alten Vertrag, spätere Rechtsbeziehung, persönliche Errichtung und ihre Form gesondert geprüft. Weitere Folgen eines späteren Widerrufs dieser gemeinschaftlichen Verfügung werden gesondert beurteilt."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "127a",
+          "xmlDocumentId": "BJNR001950896BJNE011902377",
+          "sha256": "2b245232f83600887acde7270e6d26f7cc2975ac4b145e2e59906406e032948d",
+          "pinpoint": "Gerichtlicher Vergleich als Formersatz in der allgemeinen Formsemantik",
+          "usedBy": [
+            "bgb.2291.2.1.consent-is-irrevocable",
+            "bgb.2291.2.1.consent-needs-notarial-recording"
+          ]
+        },
+        {
+          "paragraph": "128",
+          "xmlDocumentId": "BJNR001950896BJNE012002377",
+          "sha256": "c25652ffd5c7145a604abc23a91b97f9f9d479a37e400f108c8336e0c5af1801",
+          "pinpoint": "Notarielle Beurkundung",
+          "usedBy": [
+            "bgb.2291.2.1.consent-is-irrevocable",
+            "bgb.2291.2.1.consent-needs-notarial-recording"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Zugang als gesonderter Wirksamkeitsbefund",
+          "usedBy": [
+            "bgb.2291.1.1.testator-may-cancel-contractual-legacy-charge-or-choice-of-law-by-will",
+            "bgb.2291.1.2.effectiveness-requires-consent-of-the-other-contracting-party"
+          ]
+        },
+        {
+          "paragraph": "182",
+          "xmlDocumentId": "BJNR001950896BJNE017402377",
+          "sha256": "54665d4b2edf17f0c9f263573dd0075cff334974020ace51329e1c32572361d8",
+          "pinpoint": "Zustimmung",
+          "usedBy": [
+            "bgb.2291.1.1.testator-may-cancel-contractual-legacy-charge-or-choice-of-law-by-will",
+            "bgb.2291.1.2.effectiveness-requires-consent-of-the-other-contracting-party",
+            "bgb.2291.2.1.consent-is-irrevocable",
+            "bgb.2291.2.1.consent-needs-notarial-recording"
+          ]
+        },
+        {
+          "paragraph": "183",
+          "xmlDocumentId": "BJNR001950896BJNE017502377",
+          "sha256": "a279bbaa240ff29375ef68b136e5db2c7385d9930fa9facd495c420b6b8e437f",
+          "pinpoint": "Einwilligung und besondere Unwiderruflichkeit",
+          "usedBy": [
+            "bgb.2291.2.1.consent-is-irrevocable",
+            "bgb.2291.2.1.consent-needs-notarial-recording"
+          ]
+        },
+        {
+          "paragraph": "184",
+          "xmlDocumentId": "BJNR001950896BJNE017603377",
+          "sha256": "82fec1a5a970730d37c4d8bc2d8ea898d33ecd650fe20d4d24ba4fdf07f8a03f",
+          "pinpoint": "Wirkung der Genehmigung",
+          "usedBy": [
+            "bgb.2291.1.1.testator-may-cancel-contractual-legacy-charge-or-choice-of-law-by-will",
+            "bgb.2291.1.2.effectiveness-requires-consent-of-the-other-contracting-party"
+          ]
+        },
+        {
+          "paragraph": "1851",
+          "xmlDocumentId": "BJNR001950896BJNE181905360",
+          "sha256": "96c381344e7e9449a4ee1e7afaf7a5e1ce37c38b1b0f43cc9e5fc8d96738679e",
+          "pinpoint": "Nr. 5 und Nr. 7 zu betreuungsgerichtlichen Genehmigungen",
+          "usedBy": [
+            "bgb.2290.2.1.testator-must-personally-enter-the-rescission-agreement",
+            "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will"
+          ]
+        },
+        {
+          "paragraph": "2229",
+          "xmlDocumentId": "BJNR001950896BJNE218303377",
+          "sha256": "cd88cb43169a0688932f3e10508b45548abfe4d96eab0669c757c6977671ffce",
+          "pinpoint": "Testierfähigkeit",
+          "usedBy": [
+            "bgb.2291.1.1.testator-may-cancel-contractual-legacy-charge-or-choice-of-law-by-will",
+            "bgb.2291.1.2.effectiveness-requires-consent-of-the-other-contracting-party",
+            "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will"
+          ]
+        },
+        {
+          "paragraph": "2265",
+          "xmlDocumentId": "BJNR001950896BJNE221002377",
+          "sha256": "d6f8eda43f9fe96a1c93b7286e731f75ad4957de8b4bdb339546e108f276b311",
+          "pinpoint": "Gemeinschaftliche Errichtung",
+          "usedBy": [
+            "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will"
+          ]
+        },
+        {
+          "paragraph": "2266",
+          "xmlDocumentId": "BJNR001950896BJNE221102377",
+          "sha256": "4e5bcb1e444ae654c4014194cd597e055c4a28695d21c4746746b51713ea03b0",
+          "pinpoint": "Gemeinschaftliche Errichtung in Notformen",
+          "usedBy": [
+            "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will"
+          ]
+        },
+        {
+          "paragraph": "2267",
+          "xmlDocumentId": "BJNR001950896BJNE221202377",
+          "sha256": "ea3e7a2c688637dbea4b3e92773ef4694b5650c23dba9303b33b3a2999bc78d1",
+          "pinpoint": "Gemeinschaftliches eigenhändiges Testament",
+          "usedBy": [
+            "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will"
+          ]
+        },
+        {
+          "paragraph": "2276",
+          "xmlDocumentId": "BJNR001950896BJNE222102377",
+          "sha256": "83af36fe7811a6bd242d245b95c6a2cf3ed06f491ae5efa39c94d43253b98c6e",
+          "pinpoint": "Form des Erbvertrags",
+          "usedBy": [
+            "bgb.2290.3.1.rescission-agreement-needs-form-of-section-2276"
+          ]
+        },
+        {
+          "paragraph": "2278",
+          "xmlDocumentId": "BJNR001950896BJNE222303360",
+          "sha256": "0e1934d73dc2f6cddf957c129cf57debfd8e4b673a5b66068efd16cb08296d66",
+          "pinpoint": "Vertragsmäßige Verfügungsarten",
+          "usedBy": [
+            "bgb.2290.1.1.original-parties-can-rescind-entire-contract-or-specific-disposition",
+            "bgb.2290.1.2.agreed-rescission-excluded-after-death-of-original-party",
+            "bgb.2291.1.1.testator-may-cancel-contractual-legacy-charge-or-choice-of-law-by-will",
+            "bgb.2291.1.2.effectiveness-requires-consent-of-the-other-contracting-party"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lpartg-gii-xml-20260506-175048",
+      "statute": "Lebenspartnerschaftsgesetz (LPartG)",
+      "path": "sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip",
+      "url": "https://www.gesetze-im-internet.de/lpartg/xml.zip",
+      "retrievedAt": "2026-12-09T22:32:16Z",
+      "retrievalEvidence": "Direktabruf der unveränderten GiI-ZIP-Datei. Archiv und XML-Inhalt sind mit Prüfsumme geprüft.",
+      "sha256": "85367fb84cd74bbec5b285e3059861579b47aa332d640965e7cc9d06e85e4fba",
+      "xmlSha256": "e2763b8023d010ffc057abd69e6e79b35fd4ed1485bc58fd215ccb438b794618",
+      "xmlMember": "BJNR026610001.xml",
+      "documentId": "BJNR026610001",
+      "providerBuildDate": "20260506175048",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 5 Abs. 3 G v. 11.6.2024 I Nr. 185"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierter Stand. Die zeitliche Einordnung der einschlägigen Lebenspartnerschaft wird für die konkreten Errichtungsvorgänge geprüft vorgegeben.",
+      "promulgationEvidence": "Konsolidierte nichtamtliche Fassung. Der eigene Verkündungsnachweis des § 21 LPartG bleibt offen. Der Inkrafttretensbeleg zu § 1859 BGB liegt getrennt vor.",
+      "sections": [
+        {
+          "paragraph": "10",
+          "xmlDocumentId": "BJNR026610001BJNE001003308",
+          "sha256": "5d2e8f424ce49814bd8853a2545b07cf5cb2a04337f7b7e4c50532703cd764a7",
+          "pinpoint": "Abs. 4 zur gemeinschaftlichen Errichtung durch Lebenspartner",
+          "usedBy": [
+            "bgb.2292.1.spouses-or-life-partners-can-rescind-with-a-joint-will"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentInheritanceCancellationAndWithdrawal"
+  ]
+}
