@@ -544,6 +544,14 @@ Zwei axiomfreie unabhängige Gruppen zu §§ 1875–1876 BGB prüfen die maßgeb
 
 Acht unabhängige Gruppen zu §§ 2209–2211 BGB prüfen unter anderem eine nach dem Erbfall angeordnete Verwaltung, den Ablauf der dreißigjährigen Höchstfrist mit einem Erbfall am Schalttag und die Ausnahme für bezeichnete personenbezogene Ereignisse. Der Erwerbsschutz wird am konkret verwalteten Gegenstand und anhand des einschlägigen Rechtsscheins geprüft. Ein bereits verstorbener Erblasser kann in den Gegenproben weder der später handelnde Erbe noch der spätere Erwerber sein. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentContinuingAdministration.lean)
 
+Fünfzehn unabhängige Gruppen zu §§ 574–576b BGB prüfen Kündigung, Widerspruch, Befristungsgründe und überlassenen Werkwohnraum. Ein früheres Vertragsende vor Zugang des Auskunftsverlangens lässt dessen Monatsfrist im Vergleichsfall nicht mehr entstehen. Eine unvollständige Akte zu mehreren schriftlich genannten Befristungsgründen lässt die befristete Fortsetzung offen. Für den Tag des zehnten Jahrestags der Überlassung werden die beiden Auslegungen des Fristbeginns mit getrennten Ergebnissen ausgewiesen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentHardshipFixedTermAndServiceHousing.lean)
+
+Sieben unabhängige Gruppen zu §§ 646–647a BGB prüfen Verjährung, Fälligkeit, Vergütungsgefahr, Kosten und werkvertragliche Sicherheiten. Die Ablehnung eines einzelnen Vollendungsbelegs lässt die Gefahrtragung und den Kostenanspruch offen. Bei ausdrücklich belegter fehlender Vollendung können beide Folgen im konkreten Gegenfall gestützt werden. Die Werftausnahme kann für denselben Gegenstand feststehen, während die Höhe der beanspruchten Sicherheit offenbleibt. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkCompletionAndSecurity.lean)
+
+Elf unabhängige Gruppen zu §§ 1318–1320 BGB prüfen die Gründe und Folgen einer Eheaufhebung, die Pflicht zur besonderen Berücksichtigung bei Wohnung und Hausrat sowie die Folgen der Aufhebung einer früheren Todeserklärung. Die spätere Aufhebung dieser Erklärung ändert in der Gegenprobe den Befund am früheren Tag der erneuten Eheschließung nicht. Bei vor der erneuten Eheschließung erworbener Kenntnis bleibt die abgegrenzte Fristfrage des § 1320 offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriageAnnulmentEffects.lean)
+
+Sieben axiomfreie unabhängige Gruppen zu §§ 1353, 1356 und 1357 BGB prüfen einzelne eheliche Pflichten, Haushaltsführung, Erwerbstätigkeit und Rechtswirkungen von Geschäften für den Familienbedarf. Gleichzeitige positive Belege zu Kenntnis und grob fahrlässiger Unkenntnis desselben Dritten halten die Wirkung der Beschränkung gegenüber diesem Dritten offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentMarriageConduct.lean)
+
 ## Wiederholung
 
 ```bash

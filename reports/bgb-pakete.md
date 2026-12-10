@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1748 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6978 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1732 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1717 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1766 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7062 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1750 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1735 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3510 Beweisterme und 12560 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14299 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3589 Beweisterme und 12736 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14413 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 4919 der 7062 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 537 | 352 |
+| 2 · Recht der Schuldverhältnisse | 889 | 549 | 340 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 238 | 239 |
+| 4 · Familienrecht | 477 | 244 | 233 |
 | 5 · Erbrecht | 436 | 291 | 145 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -15117,6 +15117,57 @@ Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `BAU-555B-DOCHERHALTUNG` | Dieselben Arbeiten sind zur Instandsetzung der Mietsache erforderlich. | — | 10 | 0 |
 | `BAU-555B-NEUER-WOHNRAUM` | Die bauliche Veränderung schafft neuen Wohnraum. | Die bestimmte bauliche Veränderung erfüllt mindestens einen Modernisierungstatbestand nach § 555b. · Die Maßnahme schafft neuen Wohnraum. | 8 | 0 |
 
+## Folgen der Eheaufhebung und neue Ehe nach Todeserklärung (§§ 1318–1320 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-annulment-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageAfterDeclarationOfDeath.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1318 | 10 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1319 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1320 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1318 prüft die entsprechende Anwendung der bezeichneten Rechtsfolgen und ihre eigenen Voraussetzungen. Die zugeordneten materiellen Leistungsansprüche, Beträge und Versorgungswerte werden nach den jeweils verwiesenen Vorschriften beurteilt.
+- Kenntnis zum Eheschließungszeitpunkt, Aufhebungsgrund, Ehegatten, frühere Verbindung und Belange Dritter werden jeweils dem konkreten Rechtsbegehren zugeordnet. Bei der Aufhebung nach § 1320 werden die entsprechenden rechtlichen Zuordnungen der einzelnen Folgen gesondert festgestellt.
+- Die nach dem Verschollenheitsgesetz festgestellte Todeszeit, der Erlass und das Wirksamwerden der Todeserklärung, tatsächliches Fortleben und Kenntnis sind eigenständig erfasst. § 1319 Absatz 1 prüft die besondere Voraussetzung des § 1306, die weiteren Aufhebungsvoraussetzungen werden im einschlägigen Verfahren geprüft. Bei retrospektiver Bewertung kann das Datum einer später wirksam gewordenen Aufhebung die Zeitrelation zur Eheschließung belegen. Satz 2 prüft die tatsächliche Aufhebung gesondert bis zum Bewertungsstichtag.
+- § 1320 ordnet die besondere Antragsberechtigung, den Kenntniszeitpunkt und die Jahresfrist zu. Die zeitliche Tragweite des Kenntniserwerbs vor der neuen Eheschließung wird offengehalten. Ausgewiesen werden die entsprechenden gesetzlichen Fristschutzwege. Die besondere Folge setzt eine rechtskräftige Entscheidung auf genau den besonderen Antrag voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 186 (Kalenderrecht für gesetzliche Fristen.), § 187 (Absatz 1. Fristbeginn bei Ereignis.), § 188 (Absätze 2 und 3. Kalenderjahr, Kalendermonate und fehlender Abschlusstag.), § 193 (Werktagsregel beim Ende der rechtlich bestimmten Antragsfrist.), § 206 (Hemmung wegen höherer Gewalt in den letzten sechs Monaten.), § 210 (Absatz 1 Satz 1. Ablaufhemmung bei fehlender gesetzlicher Vertretung.), § 1303 (Ehemündigkeit und Grenzen der rechtswirksamen Eheschließung.), § 1304 (Geschäftsunfähigkeit als Ehehindernis.), § 1306 (Vorbestehende Ehe oder Lebenspartnerschaft mit dritter Person.), § 1307 (Ehehindernis aufgrund der bezeichneten Verwandtschaft.), § 1311 (Persönliche und unbedingte Abgabe der Erklärungen.), § 1313 (Rechtskräftige gerichtliche Entscheidung über die Aufhebung.), § 1314 (Die in § 1318 für Unterhalt und Erbrecht einzeln bezeichneten Aufhebungsgründe.), § 1317 (Absatz 1 Satz 3 und Absatz 2. Fristschutz und Wiedererlangung der Geschäftsfähigkeit.), § 1363 (Beginn des verwiesenen Regelungsbereichs zum Ehegüterrecht.), § 1390 (Ende des verwiesenen güterrechtlichen Regelungsbereichs.), § 1568a (Ehewohnung, die der Zuordnung nach einer Eheauflösung unterliegt.), § 1568b (Haushaltsgegenstände bei Eheauflösung.), § 1569 (Beginn des verwiesenen Unterhaltsrechts.), § 1570 (Unterhalt wegen Betreuung eines Kindes.), § 1586b (Letzte Vorschrift des verwiesenen Unterhaltsbereichs.), § 1587 (Verweis auf das Versorgungsausgleichsgesetz.), § 1931 (Gesetzliches Erbrecht des überlebenden Ehegatten.), § 1933 (Eigenständiger Ausschlusstatbestand beim gesetzlich relevanten Aufhebungsantrag.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Verschollenheitsgesetz § 9 (Absatz 1. Vermuteter Tod im festgestellten Zeitpunkt.), § 23 (Gerichtliche Feststellung des vermuteten Todeszeitpunkts im Beschluss.), § 29 (Wirksamkeit gerichtlicher Todeserklärungen.), § 30 (Antrag auf Aufhebung bei überlebter Todeserklärung.), § 32 (Verfahren zur Bekanntgabe der Aufhebung der Todeserklärung.). [Archiv](../sources/originals/verschg-gii-xml-20260506-174914/verschg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/verschg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MAF-SPECIFIED-EFFECT` | Ein rechtskräftiger Aufhebungsbeschluss liegt vor. Geprüft wird das gesetzlich erfasste Güterrecht. | Die geprüfte Rechtsfolge fällt unter eine der in § 1318 ausdrücklich genannten Verweisungen auf Scheidungsrecht. | 0 | 0 |
+| `MAF-OTHER-DIVORCE-EFFECT` | Nach rechtskräftiger Eheaufhebung wird eine weitere Scheidungsfolge außerhalb der gesetzlichen Verweisungen geltend gemacht. | — | 1 | 0 |
+| `MAF-UNAWARE-SPOUSE` | Der Ehegatte kannte die Aufhebbarkeit aufgrund der früheren Ehe des anderen bei der Eheschließung nicht. | Die §§ 1569 bis 1586b sind zugunsten dieses Ehegatten auf den geprüften Unterhalt entsprechend anzuwenden. | 2 | 1 |
+| `MAF-SPOUSE-WRONGED-WITH-KNOWLEDGE` | Eine dritte Person täuscht einen Ehegatten mit Wissen des anderen Ehegatten. Die Täuschung ist der Aufhebungsentscheidung zugeordnet. | Die §§ 1569 bis 1586b sind zugunsten dieses Ehegatten auf den geprüften Unterhalt entsprechend anzuwenden. | 2 | 1 |
+| `MAF-BOTH-AWARE-WITHOUT-IMPAIRMENT` | Beide Ehegatten kannten den Verstoß gegen § 1306. Der geprüfte Unterhaltsumfang lässt den Anspruch der früheren Ehegattin unberührt. | Beide Ehegatten kannten die Aufhebbarkeit. Die Unterhaltsregeln sind auf den geprüften Umfang entsprechend anzuwenden. | 2 | 1 |
+| `MAF-MAINTENANCE-IMPAIRMENT-OF-EARLIER-PARTNER` | Bei beiderseitiger Kenntnis würde der beantragte Teilbetrag einen entsprechenden Unterhaltsanspruch der früheren Ehegattin beeinträchtigen. | Der entsprechend geschützte Unterhaltsanspruch der dritten Person schließt diesen beantragten Umfang aus. | 2 | 1 |
+| `MAF-COMMON-CHILD-CARE` | Die geltend gemachte Leistung betrifft die Betreuung eines gemeinsamen Kindes. Ihre Versagung wäre für dieses Kind grob unbillig. | Beide Ehegatten kannten die Aufhebbarkeit. Die Unterhaltsregeln sind auf den geprüften Umfang entsprechend anzuwenden. · Die Vorschriften zum Betreuungsunterhalt sind für das gemeinsame Kind wegen grober Unbilligkeit einer Versagung entsprechend anzuwenden. | 2 | 0 |
+| `MAF-PENSION-ADJUSTMENT` | Grobe Unbilligkeit wird für den Versorgungsausgleich verneint. | § 1587 und das dort bezeichnete Versorgungsausgleichsrecht finden im geprüften Umfang entsprechende Anwendung. | 0 | 0 |
+| `MAF-MATRIMONIAL-PROPERTY-GROSS-UNFAIRNESS` | Der Güterrechtsanwendung stehen im bezeichneten Umfang die Umstände bei der Eheschließung entgegen. | — | 1 | 0 |
+| `MAF-HOUSEHOLD-FACTORS` | Bei der Entscheidung über Familienwohnung und Haushalt wurden die Trauungsumstände und die Belange der früheren Ehegattin berücksichtigt. | § 1568a ist für diesen Gegenstand der Eheaufhebung entsprechend anzuwenden. · Bei der Entscheidung wurden die Umstände der Eheschließung und die im konkreten Fall erheblichen Belange besonders berücksichtigt. · Bei der Entscheidung über die Ehewohnung oder Haushaltsgegenstände sind die Umstände der Eheschließung besonders zu berücksichtigen. · Wegen des einschlägigen Verstoßes gegen § 1306 sind dabei die Belange der betroffenen dritten Person besonders zu berücksichtigen. | 0 | 0 |
+| `MAF-HOUSEHOLD-EFFECTS` | Für die Haushaltsgegenstände wird die entsprechende Anwendung der Scheidungsregel geprüft. | § 1568b ist für diesen Gegenstand der Eheaufhebung entsprechend anzuwenden. · Bei der Entscheidung wurden die Umstände der Eheschließung und die im konkreten Fall erheblichen Belange besonders berücksichtigt. · Bei der Entscheidung über die Ehewohnung oder Haushaltsgegenstände sind die Umstände der Eheschließung besonders zu berücksichtigen. · Wegen des einschlägigen Verstoßes gegen § 1306 sind dabei die Belange der betroffenen dritten Person besonders zu berücksichtigen. | 0 | 0 |
+| `MAF-HOUSEHOLD-DUTIES-DESPITE-OMISSION` | Die Trauungsumstände wurden tatsächlich übergangen. Der Umfang der Berücksichtigung der früheren Ehegattin ist offen. Beide gesetzlichen Prüfpflichten gelten. | § 1568a ist für diesen Gegenstand der Eheaufhebung entsprechend anzuwenden. · Bei der Entscheidung über die Ehewohnung oder Haushaltsgegenstände sind die Umstände der Eheschließung besonders zu berücksichtigen. · Wegen des einschlägigen Verstoßes gegen § 1306 sind dabei die Belange der betroffenen dritten Person besonders zu berücksichtigen. | 1 | 0 |
+| `MAF-SPOUSAL-INHERITANCE-EXCLUSION` | Der überlebende Ehegatte kannte bei der Hochzeit die Aufhebbarkeit wegen Geschäftsunfähigkeit. Dieser Grund ist für den Erbfall einschlägig. | § 1931 findet zugunsten von Kira wegen der Kenntnis des gesetzlichen Aufhebungsgrunds keine Anwendung. | 0 | 0 |
+| `MAF-EARLIER-IGNORANCE-DOES-NOT-EXCLUDE-INHERITANCE` | Der Erbfall betrifft den andern Ehegatten. Kenntnis der Aufhebbarkeit bei der Hochzeit ist widerlegt. | — | 1 | 0 |
+| `MAD-BOTH-KNEW-THE-FORMER-SPOUSE-LIVED` | Bei der neuen Heirat wussten beide, dass der für tot erklärte Ehegatte im Zeitpunkt der gerichtlichen Todeserklärung lebte. | Die beiderseitige Kenntnis lässt die Aufhebung der neuen Ehe wegen eines Verstoßes gegen § 1306 nach dieser Sonderregel zu. | 2 | 0 |
+| `MAD-ONE-LACKS-KNOWLEDGE` | Nur ein Ehegatte kannte das Fortleben im Zeitpunkt der Todeserklärung. | Die frühere Ehe ist seit der Schließung der neuen Ehe aufgelöst. | 1 | 1 |
+| `MAD-PRIOR-MARRIAGE-STAYS-DISSOLVED` | Die Todeserklärung wurde nach der neuen Eheschließung rechtswirksam aufgehoben. | Die frühere Ehe ist seit der Schließung der neuen Ehe aufgelöst. · Die frühere Ehe bleibt auch nach Aufhebung der Todeserklärung aufgelöst. | 1 | 0 |
+| `MAD-REVIEW-BEFORE-CANCELLATION` | Die später dokumentierte Aufhebung lag bei dem nachträglich geprüften früheren Stichtag noch nicht vor. Die frühere Ehe wurde beim Eheschluss aufgelöst. | Die frühere Ehe ist seit der Schließung der neuen Ehe aufgelöst. | 2 | 0 |
+| `MAD-SPECIAL-APPLICATION-FILE-ON-TIME` | Der erneut verheiratete frühere Ehegatte erfuhr am Schalttag vom Fortleben und stellt im Folgejahr Ende Februar den Antrag. | Der erneut verheiratete frühere Ehegatte ist für den bezeichneten besonderen Aufhebungsantrag berechtigt. · Die Jahresfrist beginnt mit der konkret festgestellten Kenntnis vom Fortleben des für tot erklärten Ehegatten. · Der Antrag wahrt die Jahresfrist unter den anwendbaren Fristschutzregeln. | 0 | 1 |
+| `MAD-SPECIAL-APPLICATION-FILE-LATE` | Bei bekanntem Fortleben geht der Antrag erst nach Ende der Jahresfrist ein. | Der erneut verheiratete frühere Ehegatte ist für den bezeichneten besonderen Aufhebungsantrag berechtigt. · Die Jahresfrist beginnt mit der konkret festgestellten Kenntnis vom Fortleben des für tot erklärten Ehegatten. | 1 | 1 |
+| `MAD-SPECIAL-APPLICATION-WITH-PRIOR-KNOWLEDGE` | Der erneut verheiratete Ehegatte kannte das frühere Fortleben bei der neuen Eheschließung. | — | 3 | 1 |
+| `MAD-SUSPENDED-COMPLETION` | Infolge fehlender gesetzlicher Vertretung und ihrer späteren Behebung läuft die angepasste Frist erst später ab. | Der erneut verheiratete frühere Ehegatte ist für den bezeichneten besonderen Aufhebungsantrag berechtigt. · Die Jahresfrist beginnt mit der konkret festgestellten Kenntnis vom Fortleben des für tot erklärten Ehegatten. · Der Antrag wahrt die Jahresfrist unter den anwendbaren Fristschutzregeln. | 0 | 1 |
+| `MAD-FORCE-SUSPENDS-ANNUAL-PERIOD` | Ein belegtes Hindernis durch höhere Gewalt hemmt den Fristlauf während der letzten sechs Monate. | Der erneut verheiratete frühere Ehegatte ist für den bezeichneten besonderen Aufhebungsantrag berechtigt. · Die Jahresfrist beginnt mit der konkret festgestellten Kenntnis vom Fortleben des für tot erklärten Ehegatten. · Der Antrag wahrt die Jahresfrist unter den anwendbaren Fristschutzregeln. | 0 | 1 |
+| `MAD-RESTORED-CAPACITY` | Der frühere Ehegatte stellt nach Wiedererlangung der Geschäftsfähigkeit einen eigenen Antrag. Sein Vertreter hatte die Frist versäumt. | Der erneut verheiratete frühere Ehegatte ist für den bezeichneten besonderen Aufhebungsantrag berechtigt. · Die Jahresfrist beginnt mit der konkret festgestellten Kenntnis vom Fortleben des für tot erklärten Ehegatten. · Der eigene Antrag wahrt das besondere Sechsmonatsfenster nach Wiedererlangung der Geschäftsfähigkeit. | 1 | 0 |
+| `MAD-CORRESPONDING-EFFECTS` | Das Familiengericht hat die neue Ehe rechtskräftig auf den besonderen Antrag aufgehoben. | Für die Folgen der rechtskräftigen Aufhebung der neuen Ehe gilt § 1318 entsprechend. | 0 | 0 |
+| `MAD-EFFECTS-AS-LONG-AS-FINALITY-IS-OPEN` | Der Beschluss über den besonderen Aufhebungsantrag ist ausgesprochen. Seine Rechtskraft ist noch ungeklärt. | — | 0 | 1 |
+
 ## Ausschluss der Eheaufhebung (§ 1315 BGB)
 
 [Quellenzuordnung](../sources/packages/marriage-annulment-exclusions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageAnnulmentExclusions.lean)
@@ -15266,6 +15317,47 @@ Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `MC-ANSWER-OUTSIDE-THE-REGISTRARS-PRESENCE` | Eine der bezeichneten Erklärungen wurde außerhalb der Anwesenheit des Standesbeamten abgegeben. | Ein oder zwei Zeugen waren bei dieser Trauung auf Wunsch beider Eheschließenden anwesend. | 1 | 0 |
 | `MC-REGISTRAR-IS-THE-ONLY-NAMED-WITNESS` | Als einziger Trauzeuge ist der Standesbeamte angegeben, der diese Ehe schließt. | Der Standesbeamte hat beide einzeln befragt und nach beider Ja die rechtmäßige Eheverbindung ausgesprochen. | 1 | 0 |
 | `MC-WITNESSES-WITHOUT-JOINT-WISH` | Die Zeugenteilnahme war nicht von beiden Beteiligten gewünscht. | Der Standesbeamte hat beide einzeln befragt und nach beider Ja die rechtmäßige Eheverbindung ausgesprochen. | 1 | 0 |
+
+## Eheliche Pflichten, Haushaltsführung und Geschäfte für den Familienbedarf (§§ 1353, 1356–1357 BGB)
+
+[Quellenzuordnung](../sources/packages/marriage-conduct.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageConduct.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1353 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1356 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1357 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 1354 ist in der gepinnten Fassung als weggefallen inventarisiert. Die ehelichen Verpflichtungen und Rechte sind Aussagen für das konkrete Rechtsverhältnis. Ihre tatsächliche Erfüllung, zwangsweise Durchsetzung und sonstige Wirksamkeitsfragen werden getrennt beurteilt.
+- Der Eheschluss, der Güterstand, das wirksame Zustandekommen des einzelnen Geschäfts, der Umfang einer Beschränkung und die Wirkungen außerhalb der §§ 1353, 1356 und 1357 sind typisierte Eingaben. Angemessenheit, Rechtsmissbrauch, Scheitern beziehungsweise Getrenntleben, ausreichender Grund und grob fahrlässige Unkenntnis werden dem jeweiligen Gegenstand zugeordnet.
+- Für die gerichtliche Aufhebung einer Einschränkung prüft die Demo den konkreten Antrag des betroffenen Ehegatten. Der ihr zugrunde liegende Anspruch und die später zugeordnete tatsächlich wirksame Aufhebung sind getrennte Ereignisse.
+- Der Verweis auf § 1412 wird auf die Einwendbarkeit der konkreten Beschränkung bezogen. Geprüft werden getrennt der Rechtsgeschäftszeitpunkt und bei rechtskräftiger gerichtlicher Entscheidung der Eintritt der Rechtshängigkeit.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1310 (Zustandekommen der im Paket vorausgesetzten Ehe.), § 1412 (Kenntnis oder grob fahrlässige Unkenntnis bei Vornahme des Geschäfts beziehungsweise bei Rechtshängigkeit.), § 1565 (Absatz 1 Satz 2. Gesetzliche Konkretisierung des Scheiterns im Scheidungsrecht.), § 1567 (Absatz 1. Getrenntleben, auch innerhalb der ehelichen Wohnung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `MC-MARITAL-DUTIES` | Die wirksam geschlossene Ehe besteht am Stichtag. Geprüft werden die auf die Ehe und die konkreten Ehegatten bezogenen Pflichten und Befugnisse. | Die wirksam geschlossene Ehe zweier Personen ist nach der gesetzlichen Regel auf Lebenszeit geschlossen. · Der Ehegatte ist dem anderen zur ehelichen Lebensgemeinschaft verpflichtet. · Der Ehegatte trägt für den anderen Ehegatten Verantwortung. · Die Ehegatten regeln die Haushaltsführung im gegenseitigen Einvernehmen. · Der Ehegatte ist zur Erwerbstätigkeit berechtigt. · Der Ehegatte leitet den ihm überlassenen Haushalt in eigener Verantwortung. · Der Ehegatte hat bei dieser Wahl oder Ausübung auf die Belange des anderen und der Familie gebotene Rücksicht zu nehmen. | 0 | 0 |
+| `MC-NO-MARRIAGE-AT-REVIEW` | Die Ehe wurde ursprünglich geschlossen. Am späteren Stichtag ist sie beendet. | Die wirksam geschlossene Ehe zweier Personen ist nach der gesetzlichen Regel auf Lebenszeit geschlossen. | 4 | 0 |
+| `MC-NO-HOUSEHOLD-DELEGATION` | Der Ehegattin wurde die Haushaltsführung nicht überlassen. | — | 1 | 0 |
+| `MC-WRONG-TIME-EMPLOYMENT` | Befund zur Erwerbstätigkeit betrifft einen anderen Zeitpunkt. | — | 1 | 0 |
+| `MC-FAILED-MARRIAGE` | Die Ehe ist gescheitert. Die Ehegattin soll auf konkretes Verlangen die Gemeinschaft wiederherstellen. | Der Ehegatte muss diesem Verlangen nach Herstellung der Lebensgemeinschaft nicht Folge leisten. | 0 | 0 |
+| `MC-ABUSIVE-DEMAND` | Die Ehe ist nicht gescheitert. Das konkrete Verlangen ist rechtsmissbräuchlich. | Der Ehegatte muss diesem Verlangen nach Herstellung der Lebensgemeinschaft nicht Folge leisten. | 0 | 0 |
+| `MC-RESTORATION-EXCEPTIONS-REFUTED` | Rechtsmissbrauch und Scheitern sind beim konkreten Verlangen ausgeschlossen. | — | 1 | 0 |
+| `MC-ORDINARY-FAMILY-NEED` | Das rechtswirksame Geschäft deckt den angemessenen Lebensbedarf der zusammenlebenden Familie. | Der Ehegatte hat für den bezeichneten Familienbedarf die gesetzliche Befugnis, für den anderen Ehegatten mitzuhandeln. · Das Geschäft berechtigt und verpflichtet beide Ehegatten nach § 1357 Absatz 1. | 2 | 0 |
+| `MC-LIVING-APART` | Das sonst geeignete Geschäft wurde während des Getrenntlebens vorgenommen. | § 1357 Absatz 1 gilt für dieses Geschäft während des Getrenntlebens nicht. | 3 | 0 |
+| `MC-EXCLUDED-BY-CIRCUMSTANCES` | Die Umstände dieses Geschäfts schließen eine Wirkung für beide Ehegatten aus. | Der Ehegatte hat für den bezeichneten Familienbedarf die gesetzliche Befugnis, für den anderen Ehegatten mitzuhandeln. | 3 | 0 |
+| `MC-RESTRICTION-AND-REMOVAL-PETITION` | Ein Ehegatte hat den anderen wirksam ausgeschlossen. Der betroffene Ehegatte beantragt mangels ausreichenden Grundes die Aufhebung. | Der Ehegatte hat die bezeichnete Beschränkung oder den Ausschluss der Geschäftsbesorgungsbefugnis wirksam erklärt. · Das Familiengericht hat die Einschränkung auf den zugeordneten Antrag aufzuheben. · Im konkreten Geschäft kann die Einschränkung gegenüber der dritten Person geltend gemacht werden. | 3 | 0 |
+| `MC-SUFFICIENT-GROUND` | Für die konkret erklärte Einschränkung besteht ein ausreichender Grund. | — | 1 | 0 |
+| `MC-UNINFORMED-THIRD-PARTY` | Die Einschränkung war bei dem Geschäft unbekannt. Grobe Fahrlässigkeit ist widerlegt. | Das Geschäft berechtigt und verpflichtet beide Ehegatten nach § 1357 Absatz 1. | 3 | 0 |
+| `MC-THIRD-PARTY-KNOWLEDGE-OPEN` | Über Kenntnis und grob fahrlässige Unkenntnis der dritten Person liegt kein einschlägiger Befund vor. | — | 2 | 2 |
+| `MC-INCONSISTENT-THIRD-PARTY-KNOWLEDGE` | Positive Kenntnis und grob fahrlässige Unkenntnis der dritten Person sind für dasselbe Geschäft und denselben Zeitpunkt gleichzeitig belegt. | — | 2 | 2 |
+| `MC-RESTRICTION-LIFTED-BEFORE-TRANSACTION` | Die gerichtliche Aufhebung der Einschränkung wurde bereits vor dem Geschäft wirksam. | Der Ehegatte hat für den bezeichneten Familienbedarf die gesetzliche Befugnis, für den anderen Ehegatten mitzuhandeln. · Das Geschäft berechtigt und verpflichtet beide Ehegatten nach § 1357 Absatz 1. | 2 | 0 |
+| `MC-KNOWLEDGE-FOR-JUDGMENT` | Das Urteil ist rechtskräftig. Die Kenntnisfrage wird gesondert bei Eintritt der Rechtshängigkeit geprüft. | Für die Einwendung gegen das bezeichnete rechtskräftige Urteil sind die Voraussetzungen aus § 1357 Absatz 2 Satz 2 erfüllt. | 0 | 1 |
 
 ## Ehefähigkeitszeugnis und Befreiung (§ 1309 BGB)
 
@@ -21472,6 +21564,98 @@ Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `RET-GRUND-IM-KUENDIGUNGSSCHREIBEN` | Das unterschriebene, zugegangene Kündigungsschreiben bezeichnet den wichtigen Grund rechtlich ausreichend. | Der maßgebliche wichtige Grund ist im Kündigungsschreiben angegeben. | 0 | 0 |
 | `RET-NACHTEILIGE-KUENDIGUNGSABREDEN` | Eine Klausel beschränkt gesetzliche Rechte des Mieters und eröffnet einen zusätzlichen gesetzlichen Vorschriften widersprechenden Kündigungsgrund für den Vermieter. | Eine für den Mieter nachteilige Abweichung von den gesetzlich geschützten Kündigungsregeln ist unwirksam. · Die Vereinbarung eines zusätzlichen, gesetzlich nicht vorgesehenen Grundes zur fristlosen Vermieterkündigung ist unwirksam. | 0 | 0 |
 
+## Zeitmietvertrag und gesetzliche Kündigung des befristeten Wohnraums (§§ 575–575a BGB)
+
+[Quellenzuordnung](../sources/packages/residential-fixed-term.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialFixedTerm.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 575 | 11 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 575a | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ursprünglicher Befristungsgrund, bei Vertragsschluss mitgeteilte Tatsachen, spätere Auskunft und spätere Entwicklung werden mit ihrer jeweiligen Erklärungsidentität geprüft.
+- Im Modell trägt jeder ursprünglich qualifizierte Befristungsgrund die Befristung selbständig. Verlängerung bis zu einem späteren Eintritt setzt voraus, dass ein weiterer selbständig tragender Grund nicht schon vorher eintritt. Für eine Verlängerung auf unbestimmte Zeit muss der Wegfall sämtlicher solcher Gründe belegt sein. Die rechtliche Einordnung zusammengehöriger Begründungen als ein einziger Grund wird als Eingabe vorausgesetzt.
+- Eine unvollständige Begründungsakte oder ein einem anderen Vertrag zugeordneter Nachweis zu einem weiteren Grund lässt die davon abhängige Verlängerung offen.
+- Die verspätete Antwort und der spätere Eintritt des Befristungsgrundes tragen eigenständige Ansprüche auf eine nach Kalendertagen bestimmte Verlängerung.
+- Die Kündigungsprüfung setzt ein eigenständiges gesetzliches Kündigungsrecht voraus und erfasst den vorzeitigen Ablauf des Zeitmietvertrags. Bei Härtefortsetzung bleibt der vertragliche Ablauf die Höchstgrenze.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126 (Schriftform und gesetzlich zulässige Ersetzungen der konkreten Befristungsmitteilung.), § 126a (Elektronischer Ersatz der gesetzlichen Schriftform nach den gesetzlichen Voraussetzungen.), § 130 (Rechtlich bewerteter Zugang der genau zugeordneten Erklärungen.), § 187 (Monatsfrist für eine Antwort auf das Auskunftsverlangen.), § 188 (Kalendarisches Monatsfristende und Ersatz fehlender Tagzahl.), § 193 (Fallbezogene Verschiebung des maßgeblichen Stichtags.), § 542 (Ablauf der vereinbarten Mietzeit, möglicher früherer Ablauf und eigenständiger außerordentlicher Kündigungsgrund.), § 549 (Geltungsbereich des § 575 und abweichender Fristweg für möblierten Wohnraum.), § 564 (Ausnahme der Kündigung durch den Vermieter gegenüber dem Erben des Mieters.), § 568 (Form der konkret zugeordneten Kündigung.), § 573 (Materiell und formal tragfähiger Grund für die Vermieterkündigung.), § 573a (Entsprechende Möglichkeit der erleichterten Kündigung sowie Ausschluss der zusätzlichen Dreimonatsfrist.), § 574 (Härtegrund und Voraussetzungen seines Widerspruchs.), § 574a (Anspruch auf Fortsetzung und maßgebliche Dauer.), § 574b (Frist und Form des Härtewiderspruchs.), § 574c (Erneutes Fortsetzungsverlangen innerhalb des gesetzlichen Fortsetzungssystems.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 69–71, PDF-S. 69–71, Gedruckte S. 71, PDF-S. 71. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RFT-575-SCHRIFTLICHER-EIGENNUTZUNGSGRUND` | Bei Abschluss liegt dem Mieter die schriftliche Mitteilung über den geplanten Einzug der Tochter vor. | Das Wohnraummietverhältnis ist wirksam bis zum angegebenen Vertragsablauf befristet. · Der überprüfte Sachverhalt trägt gerade diesen bei Vertragsschluss angegebenen gesetzlichen Befristungsgrund. · Die zum Nachteil des Mieters von § 575 BGB abweichende Vereinbarung ist unwirksam. | 1 | 0 |
+| `RFT-575-WESENTLICHE-BAULICHE-MASSNAHME` | Die Wohnung ist für eine rechtlich zulässige wesentliche bauliche Maßnahme vorgesehen. Eine Fortsetzung würde die Arbeiten erheblich erschweren. | Das Wohnraummietverhältnis ist wirksam bis zum angegebenen Vertragsablauf befristet. · Der überprüfte Sachverhalt trägt gerade diesen bei Vertragsschluss angegebenen gesetzlichen Befristungsgrund. | 1 | 0 |
+| `RFT-575-KUENFTIGE-VERMIETUNG-FUER-DIENST` | Der bei Vertragsschluss genannte Grund ist die anschließende Vermietung an eine Person, die den konkret bezeichneten Dienst leisten muss. | Das Wohnraummietverhältnis ist wirksam bis zum angegebenen Vertragsablauf befristet. · Der überprüfte Sachverhalt trägt gerade diesen bei Vertragsschluss angegebenen gesetzlichen Befristungsgrund. | 1 | 0 |
+| `RFT-575-NACHTRAEGLICHER-BEFRISTUNGSGRUND` | Die schriftliche Mitteilung geht erst am Tag nach dem Vertragsschluss zu. | Das Mietverhältnis gilt als auf unbestimmte Zeit abgeschlossen. | 2 | 0 |
+| `RFT-575-AUSKUNFT-INNERHALB-MONATSFRIST` | Das Auskunftsverlangen geht genau vier Monate vor Ablauf zu. Die zugeordnete Antwort geht am letzten Tag der Monatsfrist zu. | Auf das wirksame Verlangen hat der Vermieter binnen eines Monats über den Fortbestand des Befristungsgrundes Auskunft zu geben. · Die konkret zugeordnete Antwort ging innerhalb der Monatsfrist zu. | 1 | 0 |
+| `RFT-575-ANTWORT-ACHTZEHN-TAGE-ZU-SPAET` | Die inhaltlich passende Antwort geht dem Mieter 18 Kalendertage verspätet zu. | Auf das wirksame Verlangen hat der Vermieter binnen eines Monats über den Fortbestand des Befristungsgrundes Auskunft zu geben. · Der Mieter kann Verlängerung um 18 Kalendertage der Verspätung verlangen. | 1 | 0 |
+| `RFT-575-AUSKUNFT-NACH-MIETENDE` | Das Mietverhältnis ist nachweislich vorzeitig zu Ende gegangen. Das Auskunftsverlangen geht erst danach zu. | — | 3 | 0 |
+| `RFT-575-SPAETERER-EINTRITT-DES-GRUNDES` | Der Vermieter weist den späteren Eintritt des ursprünglichen Befristungsgrundes und die Verzögerung um 42 Tage nach. | Der Mieter kann Verlängerung um die Verzögerung von 42 Kalendertagen verlangen. · Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 1 | 0 |
+| `RFT-575-ENDGUELTIGER-WEGFALL-DES-GRUNDES` | Die ursprünglich als Nutzerin vorgesehene Tochter hat dauerhaft anderweitig Wohnraum bezogen. | Sind die maßgeblichen Befristungsgründe entfallen, kann der Mieter Verlängerung auf unbestimmte Zeit verlangen. · Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 1 | 0 |
+| `RFT-575-ZWEITER-GRUND-BESTEHT-FORT` | Die angekündigte Eigennutzung entfällt. Die zweite schon beim Vertragsschluss tragende Baumaßnahme besteht rechtzeitig fort. | Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 2 | 0 |
+| `RFT-575-ZWEITER-GRUND-UNGEKLAERT` | Die angekündigte Eigennutzung entfällt. Die spätere Entwicklung der ebenfalls ursprünglich tragenden Baumaßnahme ist offen. | Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 1 | 1 |
+| `RFT-575-UNVOLLSTAENDIGE-AKTE-ZUM-URSPRUNG` | Die angekündigte Eigennutzung entfällt. Eine vollständige Akte zu den beim Vertragsschluss mitgeteilten Gründen fehlt nachweislich. | Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 1 | 1 |
+| `RFT-575-FREMDER-FORTBESTANDSBELEG` | Die angekündigte Eigennutzung entfällt. Der vorgelegte Nachweis zum zweiten Grund betrifft einen anderen Vertrag. | Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 1 | 1 |
+| `RFT-575-BEIDE-GRUENDE-ENDGUELTIG-ENTFALLEN` | Die angekündigte Eigennutzung und die ursprünglich ebenfalls tragende Baumaßnahme entfallen beide endgültig. | Sind die maßgeblichen Befristungsgründe entfallen, kann der Mieter Verlängerung auf unbestimmte Zeit verlangen. · Der Vermieter trägt für diesen Befristungsgrund die Beweislast hinsichtlich Eintritt und Verzögerungsdauer. | 1 | 0 |
+| `RFT-575A-GESETZLICHE-FRIST-UND-ENTSPRECHENDE-GRUENDE` | Das außerordentliche Kündigungsrecht wird zum Ablauf des übernächsten Monats ausgeübt. Die Kündigung beruft sich auf die Voraussetzungen des § 573a. | Auf diese außerordentliche Vermieterkündigung sind §§ 573 und 573a BGB entsprechend anzuwenden. · Zugang und bezeichneter Monatsablauf wahren die gesetzliche Frist bis zum übernächsten Monat. · Die Dreimonatsverlängerung nach § 573a Abs. 1 Satz 2 BGB findet hier keine Anwendung. · Die zum Nachteil des Mieters von § 575a BGB abweichende Vereinbarung ist unwirksam. | 1 | 0 |
+| `RFT-575A-MOEBLIERTER-RAUM` | Bei wirksam befristetem möbliertem Wohnraum geht die außerordentliche Kündigung am 15. für das Monatsende zu. | Die Kündigung für erfassten möblierten Wohnraum ging zum Monatsablauf spätestens am 15. zu. · Die Dreimonatsverlängerung nach § 573a Abs. 1 Satz 2 BGB findet hier keine Anwendung. | 2 | 0 |
+| `RFT-575A-ERBE-DES-MIETERS` | Die Kündigung mit gesetzlicher Frist richtet sich an den nach § 564 rechtlich zuständigen Erben des Mieters. | Zugang und bezeichneter Monatsablauf wahren die gesetzliche Frist bis zum übernächsten Monat. · Die Dreimonatsverlängerung nach § 573a Abs. 1 Satz 2 BGB findet hier keine Anwendung. | 2 | 0 |
+| `RFT-575A-HAERTE-FORTSETZUNG-BIS-VERTRAGSENDE` | Wegen einer rechtlich relevanten Härte verlangt der Mieter Fortsetzung bis zum ursprünglich vereinbarten Ablauf. | Der Härtewiderspruch kann Fortsetzung bis höchstens zum ursprünglich bestimmten Mietablauf tragen. | 0 | 0 |
+| `RFT-575A-KEINE-FORTSETZUNG-UEBER-VERTRAGSENDE` | Trotz ausreichender Härte geht die begehrte Fortsetzung um einen Tag über den bestimmten Vertragsablauf hinaus. | — | 1 | 0 |
+| `RFT-575A-WEITERE-FORTSETZUNG-BIS-VERTRAGSENDE` | Der für die bisherige Fortsetzungsdauer maßgebliche Einzug ist ausgeblieben. Die weitere Fortsetzung bleibt auf den vereinbarten Vertragsablauf begrenzt. | Auch die weitere Fortsetzung nach § 574c reicht höchstens bis zum ursprünglich bestimmten Mietablauf. | 0 | 0 |
+
+## Härtewiderspruch und Fortsetzung des Wohnraummietverhältnisses (§§ 574–574c BGB)
+
+[Quellenzuordnung](../sources/packages/residential-hardship.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialHardship.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 574 | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 574a | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 574b | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 574c | 5 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Materielle Härte, rechtliche Interessenabwägung, verfahrensbezogener Widerspruch und gerichtliche Fortsetzungsentscheidung sind getrennte Befunde.
+- Anwendbarkeit des § 193, prozessrechtliche Eignung der Erklärung im ersten Termin und rechtliche Zumutbarkeitsbewertungen werden für den konkreten Fall nachgewiesen.
+- Der Sonderweg des § 574b Abs. 2 Satz 2 erfasst auch einen vor dem ersten Termin zugegangenen Textformwiderspruch. Der erste Termin ist für diesen Nachweis als tatsächlich abgehalten belegt. Ein ausdrücklich fehlender Zugang und ein unbekannter Zugang sind verschiedene Eingaben.
+- Die Ausübung eines Anspruchs und die gerichtliche oder vertragliche Änderung des Mietverhältnisses haben jeweils eigene Voraussetzungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Normative Textform für den Widerspruch.), § 130 (Rechtlich nachgewiesener Zugang des Widerspruchs und der Kündigung.), § 187 (Kalendarische Grenze der Frist für den Widerspruch.), § 188 (Kalendarische Grenze der Frist für den Widerspruch.), § 193 (Fallbezogen geprüfte Verschiebung des Tages für die Widerspruchserklärung.), § 549 (Wohnraummietrechtlicher Geltungsbereich des Härtewiderspruchs.), § 568 (Rechtzeitiger vollständiger Hinweis ist Voraussetzung für eine Beschränkung auf die frühere Widerspruchsfrist.), § 573 (Im Kündigungsschreiben angegebene oder nachträglich entstandene Vermietergründe.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 68–69, PDF-S. 68–69, Gedruckte S. 69, PDF-S. 69. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RHS-574-ERSATZWOHNRAUM-FEHLT` | Angemessener Ersatzwohnraum ist trotz der maßgeblichen Umstände nicht zu beschaffen. Die rechtliche Abwägung fällt zugunsten der Mieterin aus. | Der Mieter kann wegen der festgestellten Härte widersprechen und Fortsetzung verlangen. · Angemessener Ersatzwohnraum ist zu zumutbaren Bedingungen nicht beschaffbar. · Die Abwägung verwendet Vermietergründe aus dem Kündigungsschreiben oder zulässig nachträglich entstandene Gründe. · Die vom konkret geprüften Härteschutz zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam. | 1 | 0 |
+| `RHS-574-FRISTLOSES-KUENDIGUNGSRECHT` | Die Kündigung hat einen festgestellten Grund, der den Vermieter zur fristlosen Kündigung berechtigt. | Der Vermieter ist zur fristlosen Kündigung berechtigt. Damit ist dieses Widerspruchsrecht ausgeschlossen. · Angemessener Ersatzwohnraum ist zu zumutbaren Bedingungen nicht beschaffbar. · Die Abwägung verwendet Vermietergründe aus dem Kündigungsschreiben oder zulässig nachträglich entstandene Gründe. | 1 | 0 |
+| `RHS-574A-ANGEMESSENE-FORTSETZUNG` | Die Mieterin verlangt nach rechtzeitigem Widerspruch Fortsetzung für den angemessenen Zeitraum. | Die Fortsetzung kann für den nach allen Umständen angemessenen Zeitraum verlangt werden. · Die vom konkret geprüften Härteschutz zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam. | 1 | 0 |
+| `RHS-574A-GEAENDERTE-BEDINGUNGEN` | Für den Vermieter sind die bisherigen Bedingungen unzumutbar. Die konkret geänderten Bedingungen sind angemessen. | Die Fortsetzung kann für den nach allen Umständen angemessenen Zeitraum verlangt werden. · Wegen der Unzumutbarkeit bisheriger Bedingungen kann die Fortsetzung zu den konkret angemessen geänderten Bedingungen verlangt werden. | 0 | 0 |
+| `RHS-574A-UNBEFRISTETES-URTEIL` | Die Parteien erzielen keine Einigung. Das Gericht bestimmt bei ungewissem Ende der Härte die unbefristete Fortsetzung. | Die Fortsetzung kann für den nach allen Umständen angemessenen Zeitraum verlangt werden. · Bei fehlender Einigung bestimmt das Urteil die Fortsetzung, deren Dauer und die Bedingungen. · Bei ungewissem Wegfall der Härte kann das Gericht Fortsetzung auf unbestimmte Zeit bestimmen. | 1 | 0 |
+| `RHS-574A-URTEIL-VOR-WIDERSPRUCH` | Das als Fortsetzungsurteil vorgelegte Urteil datiert vor dem Zugang des dazu angegebenen Widerspruchs. | Die Fortsetzung kann für den nach allen Umständen angemessenen Zeitraum verlangt werden. | 3 | 0 |
+| `RHS-574B-TEXTFORM-UND-AUSKUNFT` | Der Widerspruch ist in Textform und noch am letzten Tag zugegangen. Der Vermieter verlangt Auskunft über seine Gründe. | Der bezeichnete Widerspruch ist in Textform erklärt. · Nach Zugang dieses Verlangens soll der Mieter unverzüglich über die Gründe des Widerspruchs Auskunft erteilen. · Die vom konkret geprüften Härteschutz zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam. | 1 | 1 |
+| `RHS-574B-VERSPAETET-NACH-HINWEIS` | Trotz des rechtzeitigen Hinweises geht der Widerspruch erst nach Fristablauf zu. | Der bezeichnete Widerspruch ist in Textform erklärt. · Mangels rechtzeitig erklärten Widerspruchs kann der Vermieter die Fortsetzung ablehnen. | 1 | 0 |
+| `RHS-574B-ERSTER-TERMIN-OHNE-HINWEIS` | Ein rechtzeitiger Hinweis ist ausgeschlossen. Die Mieterin widerspricht im ersten Räumungstermin in rechtlich ausreichender Form. | Mangels rechtzeitigen Hinweises ist der Widerspruch noch bis zum Ende des ersten Termins zulässig. | 2 | 0 |
+| `RHS-574B-TEXTFORM-NACH-FRIST-VOR-TERMIN` | Ohne rechtzeitigen Hinweis geht der Widerspruch in Textform nach Ablauf der regulären Frist und vor dem belegten ersten Räumungstermin zu. | Der bezeichnete Widerspruch ist in Textform erklärt. · Mangels rechtzeitigen Hinweises ist der Widerspruch noch bis zum Ende des ersten Termins zulässig. | 1 | 0 |
+| `RHS-574B-HINWEIS-UND-KEIN-WIDERSPRUCH` | Der Hinweis war rechtzeitig und vollständig. Nach Ablauf der Frist ist das Ausbleiben des Widerspruchs ausdrücklich belegt. | Der bezeichnete Widerspruch ist in Textform erklärt. · Mangels rechtzeitig erklärten Widerspruchs kann der Vermieter die Fortsetzung ablehnen. | 1 | 0 |
+| `RHS-574B-HINWEIS-UND-UNGEKLAERTER-ZUGANG` | Der Hinweis war rechtzeitig und vollständig. Die Akte lässt den Zugang des Widerspruchs offen. | Der bezeichnete Widerspruch ist in Textform erklärt. | 1 | 1 |
+| `RHS-574C-ERWARTETES-EREIGNIS-AUSGEBLIEBEN` | Der frühere Vergleich setzte die Miete auf bestimmte Zeit fort. Das für die Dauer ausschlaggebende Ereignis ist ausgeblieben. | Die wesentliche Änderung oder das Ausbleiben des maßgeblichen Ereignisses trägt die weitere Fortsetzung. · Die vom konkret geprüften Härteschutz zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam. | 3 | 0 |
+| `RHS-574C-UNERHEBLICHE-AENDERUNG` | Die Fortsetzung war im Urteil unbefristet bestimmt. Die danach festgestellte Änderung ist unerheblich. | Nach der erneuten Kündigung kann die unbefristete Fortsetzung beansprucht werden. · Die festgestellte unerhebliche Änderung bleibt für die weitere unbefristete Fortsetzung außer Betracht. | 2 | 0 |
+| `RHS-574C-WESENTLICHE-AENDERUNG` | Die für das frühere unbefristete Urteil bestimmenden Umstände ändern sich wesentlich. | Die wesentliche Änderung verweist für das weitere Fortsetzungsverlangen auf § 574 BGB. | 3 | 0 |
+
 ## Zurückbehaltungsrecht, weiterer Schaden und besondere Beendigungsklauseln (§§ 570–572 BGB)
 
 [Quellenzuordnung](../sources/packages/residential-lease-return-limits.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialLeaseReturnLimits.lean)
@@ -22075,6 +22259,48 @@ Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `service-contract-permitted-substitute-and-unexamined-assignability` | Die Auslegung erlaubt einen Ersatzdozenten. Zur Übertragbarkeit fehlt die rechtliche Auswertung. | — | 1 | 1 |
 | `service-contract-no-obligation-for-this-service` | Trotz eines bestehenden Dienstvertrags ist die konkret bezeichnete Zusatzleistung ausdrücklich nicht versprochen. | — | 1 | 0 |
 | `service-contract-claim-for-pay-instead-of-services` | Die angegebene Forderung ist ein Vergütungsanspruch. Der Zweig zur Übertragbarkeit eines Anspruchs auf Dienste ist dafür geprüft. | — | 1 | 0 |
+
+## Beendigung der Werkmiet- und Werkdienstwohnung (§§ 576–576b BGB)
+
+[Quellenzuordnung](../sources/packages/service-housing.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceHousing.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 576 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 576a | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 576b | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Wohnraummietvertrag und Dienstverhältnis werden getrennt bezeichnet. Beide besonderen Kündigungsfristen verlangen ein rechtlich belegtes Ende des Dienstverhältnisses und die dem konkreten Fall entsprechende Betriebs- oder Funktionsbindung.
+- Die kalendarische Zehnjahresgrenze wird für einen rechtlich maßgeblichen Tagesbeginn gemäß § 187 Abs. 2 anders berechnet als für die Überlassung als Ereignis gemäß § 187 Abs. 1. Eine Uhrzeitangabe um 0 Uhr entscheidet die rechtliche Einordnung allein nicht. Bei entscheidungserheblicher unbekannter Einordnung bleibt der Befund offen.
+- Die besonderen Fristen und der geregelte Ausschluss der Härteprüfung setzen jeweils ihre eigenen Voraussetzungen voraus. Für die wirksame ordentliche Kündigung bleiben das berechtigte Interesse und die Schriftform eigenständig prüfbar.
+- Die Werkdienstwohnung ist als im Dienstverhältnis überlassener Wohnraum modelliert. Die entsprechende Geltung der Mietvorschriften betrifft ihre Beendigung als eigener Rechtsvorgang.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Rechtlich bewerteter Zugang der konkret zugeordneten Werkmietkündigung.), § 187 (Ereignisbezogener Beginn oder bereits maßgeblicher Tagesbeginn bei nachgewiesener Überlassung.), § 188 (Kalendarisches Ende der Zehnjahresfrist.), § 193 (Fallbezogene Behandlung des letzten Zugangstags.), § 542 (Ordentliche Kündigung bei unbestimmter Mietzeit.), § 549 (Wohnraumeinordnung und Geltungsbereich des Härteschutzes.), § 568 (Schriftform der Kündigung über Wohnraum.), § 573 (Eigenständiges berechtigtes Interesse bei einer Werkmietkündigung.), § 573c (Allgemeine ordentliche Frist und davon abweichende besondere Fristwege.), § 574 (Materieller Härteschutz im Rahmen der Interessenabwägung.), § 574a (Fortsetzung und Bedingungen der Fortsetzung.), § 574b (Erklärung und Zeitfenster des Härtewiderspruchs.), § 574c (Weitere Fortsetzung im Rahmen der Sozialklausel.), § 620 (Rechtlich festgestelltes Ende des zugeordneten Dienstverhältnisses.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 71–72, PDF-S. 71–72, Gedruckte S. 72, PDF-S. 72. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SWH-576-WERKMIETE-DIENSTENDE-UND-ERSATZKRAFT` | Das Dienstverhältnis ist beendet. Die Werkmietwohnung war seit weniger als zehn Jahren überlassen und wird für eine andere Dienstkraft benötigt. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. · Nach weniger als zehn Jahren Überlassung und bei Betriebsbedarf ist die Frist zum Ablauf des übernächsten Monats gewahrt. · Die zum Nachteil des Mieters von § 576 BGB abweichende Vereinbarung ist unwirksam. | 0 | 0 |
+| `SWH-576-ZEHN-JAHRE-BEI-ZUGANG-ABGELAUFEN` | Bei Zugang sind seit der nachgewiesenen Erstüberlassung bereits zehn Jahre abgelaufen. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. | 1 | 0 |
+| `SWH-576-ZEHNJAHRESSTICHTAG-EREIGNIS` | Die Überlassung ist nachweislich ein Ereignis im Sinn des § 187 Abs. 1. Der Zugang erfolgt am kalendarischen Zehnjahresstichtag. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. · Nach weniger als zehn Jahren Überlassung und bei Betriebsbedarf ist die Frist zum Ablauf des übernächsten Monats gewahrt. | 0 | 0 |
+| `SWH-576-ZEHNJAHRESSTICHTAG-TAGESBEGINN` | Die Dauer zählt nachweislich ab dem Beginn des Überlassungstags nach § 187 Abs. 2. Der Zugang erfolgt am kalendarischen Zehnjahresstichtag. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. | 1 | 0 |
+| `SWH-576-ZEHNJAHRESSTICHTAG-BEGINN-OFFEN` | Die Überlassung ist mit 0 Uhr erfasst. Ob ein Ereignis oder der Tagesbeginn rechtlich maßgeblich ist, bleibt offen. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. | 0 | 1 |
+| `SWH-576-ARBEITSPLATZNAHE-FUNKTIONSWOHNUNG` | Die Wohnung war für den Dienst aus arbeitsplatzbezogenen Gründen erforderlich und wird aus demselben Grund für eine andere Kraft benötigt. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. · Wegen des arbeitsplatzbezogenen Funktionsbedarfs ist die besondere Frist bis zum Ablauf dieses Monats gewahrt. | 0 | 0 |
+| `SWH-576-FUNKTIONSWOHNUNG-ZUGANG-ZU-SPAET` | Der vierte September liegt nach dem dritten örtlich bestätigten Werktag. Die Kündigung ist zum Ablauf desselben Monats erklärt. | Die Beendigung des Dienstverhältnisses eröffnet für die bezeichnete Werkmiete die Prüfung der besonderen Fristen. | 1 | 0 |
+| `SWH-576A-BELANGE-DES-DIENSTBERECHTIGTEN` | Der Dienstberechtigte ist vom Vermieter verschieden. Seine für die Härteabwägung einschlägigen Belange sind rechtlich berücksichtigt. | Bei der Härteprüfung sind die Belange des bezeichneten Dienstberechtigten zusätzlich berücksichtigt. · Die zum Nachteil des Mieters von § 576a BGB abweichende Vereinbarung ist unwirksam. | 2 | 0 |
+| `SWH-576A-FUNKTIONSKUENDIGUNG-SPERRT-HAERTE` | Der Vermieter kündigt wirksam nach der gesetzlichen Frist für die Funktionswohnung. | Die nach § 576 Abs. 1 Nr. 2 erklärte Kündigung schließt §§ 574 bis 574c BGB aus. | 2 | 0 |
+| `SWH-576A-DIENSTLOESUNG-DURCH-MIETER` | Der Mieter löst das Dienstverhältnis ohne gesetzlich begründeten Anlass des Dienstberechtigten. | Der festgestellte Auflösungsgrund des Dienstverhältnisses schließt §§ 574 bis 574c BGB aus. | 2 | 0 |
+| `SWH-576A-VERHALTEN-GIBT-AUFLOESUNGSGRUND` | Das Verhalten des Mieters gibt dem Dienstberechtigten gesetzlich begründeten Anlass zur Auflösung. | Der festgestellte Auflösungsgrund des Dienstverhältnisses schließt §§ 574 bis 574c BGB aus. | 2 | 0 |
+| `SWH-576B-DAUERHAFTER-HAUSHALT-IN-DIENSTWOHNUNG` | Der Dienstverpflichtete lebt mit seinem auf Dauer angelegten Haushalt in der Werkdienstwohnung. | Für die Beendigung dieser Werkdienstwohnung gelten die mietrechtlichen Vorschriften entsprechend. · Die zum Nachteil des Dienstverpflichteten von § 576b BGB abweichende Vereinbarung ist unwirksam. | 0 | 0 |
+| `SWH-576B-DIENSTVERPFLICHTETER-UEBERWIEGEND-EINGERICHTET` | Der Dienstverpflichtete hat den im Rahmen des Dienstes überlassenen Wohnraum überwiegend selbst eingerichtet. | Für die Beendigung dieser Werkdienstwohnung gelten die mietrechtlichen Vorschriften entsprechend. | 0 | 0 |
+| `SWH-576B-KEINE-AUSSTATTUNG-ODER-HAUSHALT` | Der allein lebende Dienstverpflichtete hat die Werkdienstwohnung nachweislich kaum eingerichtet. | — | 1 | 0 |
 
 ## Krankenfürsorge im Dienstverhältnis nach § 617 BGB
 
@@ -25987,6 +26213,52 @@ Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `work-acceptance-known-defect-no-reservation` | Der bei der tatsächlichen Abnahme bekannte Mangel wird bei der Abnahme ohne Vorbehalt hingenommen. | Für diesen bekannten Mangel wirkt der Vorbehaltsausschluss auf die Rechte aus § 634 Nr. 1 bis 3. | 0 | 0 |
 | `work-acceptance-known-defect-with-reservation` | Der konkrete bekannte Mangel ist im rechtzeitigen Vorbehalt festgehalten. | — | 1 | 0 |
 | `work-acceptance-unknown-knowledge-at-acceptance` | Ob der Besteller bei der Abnahme den bezeichneten Mangel bereits kannte, bleibt offen. | — | 0 | 1 |
+
+## Vollendung, Unternehmerpfandrecht und Schiffshypothek nach §§ 646–647a BGB
+
+[Quellenzuordnung](../sources/packages/work-completion-and-security.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkCompletionAndSecurityCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 646 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 647 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 647a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 646 ersetzt das beim bezeichneten Werk maßgebliche Abnahmeereignis. Die Zweijahres- und Fünfjahresprüfung verwendet den bestehenden Verjährungsrechner. Endpunkt der Vollendung, abnahmebezogene Fälligkeit, Zinsen und Wirkungen eines früheren oder späteren Verlusts werden getrennt geprüft.
+- Die gesonderte Beschleunigung durch Abnahme im Verhältnis des Bestellers zu dessen eigenem Auftraggeber nach § 641 Abs. 2 Satz 1 Nr. 2 bleibt eine eigenständige Prüfung. Für die Vollendung als Ersatz in dieser Drittbeziehung fehlt hier eine zusätzliche Regel. Bei einer eigenständigen Teilvergütung braucht der Teil eine rechtlich festgestellte Zuordnung zur einschlägigen Abnahmeregel.
+- Erfasst wird die Entstehung des Unternehmerpfandrechts zu einem bezeichneten Zeitpunkt. Der erste mögliche Entstehungszeitpunkt über eine längere Geschichte, gutgläubiger Erwerb, Verwertung, Rang und späteres Erlöschen werden gesondert beurteilt.
+- § 647a ermittelt den Anspruch auf Einräumung und den möglichen Umfang. Bestellungsakt, registerrechtliche Voraussetzungen, Rang und Bestand der Schiffshypothek bleiben gesondert zu prüfen. Die Beträge für bereits erbrachte Arbeit und noch nicht einbezogene Auslagen sind Fallfeststellungen in Cent.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 634a (Abs. 2. Fristbeginn für die abnahmebezogenen Mängelrechte.), § 641 (Abs. 1 und 4. Vergütungsfälligkeit und Verzinsung mit dem maßgeblichen Ereignis.), § 644 (Abs. 1 und 2. Grenze der Vergütungsgefahr und eigenständige Übergangsgründe.), § 645 (Abs. 1. Vergütung und Auslagen bei einem zurechenbaren Ereignis vor dem maßgeblichen Zeitpunkt.), § 647 (Gesetzliches Pfandrecht des Werkunternehmers.), § 647a (Satz 3. Sachlich zugeordneter Vorrang der Schiffshypothek vor § 647.), § 1257 (Entsprechende Regeln für gesetzliche Pfandrechte.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `work-completion-and-security-limitation-on-completion` | Der Beginn der zweijährigen Frist ist bei bestätigter Vollendung am 10. Juni 2029 zu prüfen. | Mit Vollendung beginnt die Frist. Ihr letzter Tag ist 2031-06-10. | 0 | 0 |
+| `work-completion-and-security-maturity-at-completion` | Die nach der Beschaffenheit ausgeschlossene Abnahme und die Vollendung am 18. April sind im Fall festgelegt. | Die bezeichnete Vergütung wird mit der rechtlich maßgeblichen Vollendung fällig. · Die Geldvergütung ist ab Vollendung zu verzinsen. | 0 | 0 |
+| `work-completion-and-security-acceptance-possible` | Eine Abnahme ist ihrer Art nach möglich. Der geprüfte Ersatz durch Vollendung scheidet aus. | — | 2 | 0 |
+| `work-completion-and-security-nature-unresolved` | Ob die Beschaffenheit eine Abnahme ausschließt, ist in der Fallakte offen. | — | 0 | 2 |
+| `work-completion-and-security-other-work` | Die Akte belegt eine Vollendung, aber für einen anderen Vertrag. | — | 2 | 0 |
+| `work-completion-and-security-money-deferred` | Die noch unbezahlte Geldvergütung war bei Vollendung wirksam gestundet. | Die bezeichnete Vergütung wird mit der rechtlich maßgeblichen Vollendung fällig. | 1 | 0 |
+| `work-completion-and-security-loss-before-completion` | Mangelhafter Stoff des Bestellers verursacht die Verschlechterung am 14. April vor Vollendung. | Die Vergütungsgefahr für diesen zufälligen Verlust lag beim Unternehmer. · Die Voraussetzungen des § 645 Abs. 1 Satz 1 sind mit Vollendung als Zeitgrenze erfüllt. | 1 | 0 |
+| `work-completion-and-security-loss-after-completion` | Dieselbe Ursache wirkt erst am 21. April nach Vollendung. | Die rechtlich maßgebliche Vollendung ging dem Verlust voraus. | 2 | 0 |
+| `work-completion-and-security-same-unclear-time` | Vollendung und Verschlechterung sind mit derselben Zeitmarke erfasst. | — | 0 | 3 |
+| `work-completion-and-security-rejected-completion-candidate` | Der einzelne vorgelegte Vorgang war keine rechtliche Vollendung. Weitere Vollendungsbefunde fehlen. | — | 0 | 3 |
+| `work-completion-and-security-complete-file-no-completion` | Für das bezeichnete Werk ist eine Vollendung bis zum Prüfzeitpunkt ausdrücklich ausgeschlossen. | Die Vergütungsgefahr für diesen zufälligen Verlust lag beim Unternehmer. · Die Voraussetzungen des § 645 Abs. 1 Satz 1 sind mit Vollendung als Zeitgrenze erfüllt. | 1 | 0 |
+| `work-completion-and-security-contradictory-acceptance` | Eine rechtswirksame Abnahme und ihr Ausschluss nach der Beschaffenheit sind für dasselbe Werk belegt. | — | 1 | 2 |
+| `work-completion-and-security-repair-purpose` | Die frühere Übergabe erfolgte zwecks der bezeichneten Ausbesserung. Die Forderung und das Eigentum sind zum Entstehungszeitpunkt festgestellt. | Das Unternehmerpfandrecht entsteht am bezeichneten Gegenstand. | 1 | 0 |
+| `work-completion-and-security-manufacturing-possession` | Der Unternehmer erlangte Besitz bei Herstellung der beweglichen Sache für den Besteller. | Das Unternehmerpfandrecht entsteht am bezeichneten Gegenstand. | 1 | 0 |
+| `work-completion-and-security-thing-owned-by-another` | Die Sache gehört nachweislich einer dritten Person. | — | 2 | 0 |
+| `work-completion-and-security-unconnected-possession` | Der Besitz war vom Herstellungs- oder Ausbesserungsvorgang verschieden. | — | 2 | 0 |
+| `work-completion-and-security-same-shipyard-thing` | Das belegte Werftgeschäft betrifft genau den Gegenstand des geprüften Pfandrechts. | Die Werftvorschrift schließt das Pfandrecht am bezeichneten Gegenstand aus. | 1 | 0 |
+| `work-completion-and-security-other-shipyard-thing` | Der beigefügte Werftbefund betrifft eine andere Sache. Der einschlägige Befund fehlt. | — | 0 | 2 |
+| `work-completion-and-security-completed-vessel` | Das zugeordnete Schiffsbauwerk ist fertiggestellt. Die Forderung stammt aus dem Bau. | Der Werftinhaber kann die Einräumung der Schiffshypothek verlangen. · Die geprüfte Forderung kann nach Fertigstellung in voller Höhe gesichert werden. | 1 | 0 |
+| `work-completion-and-security-vessel-work-not-finished` | Der belegte bisherige Vergütungsanteil beträgt 875 Euro und die zusätzlichen Auslagen 37 Euro. | Der Werftinhaber kann die Einräumung der Schiffshypothek verlangen. · Die Sicherheit vor Vollendung ist für 91200 Cent aus bisheriger Arbeit und gesonderten Auslagen verlangt. | 1 | 0 |
+| `work-completion-and-security-vessel-completion-open` | Die Forderung und der Werftvertrag sind festgestellt. Der Stand der Vollendung bleibt offen. | Der Werftinhaber kann die Einräumung der Schiffshypothek verlangen. | 0 | 2 |
+| `work-completion-and-security-repair-of-anothers-vessel` | Das ausgebesserte Schiff gehört nachweislich einem anderen Eigentümer. | — | 3 | 0 |
 
 ## Werkerfolg, Vergütung und Kostenanschlag nach §§ 631 und 632 BGB
 

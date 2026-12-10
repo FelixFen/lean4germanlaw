@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 1,
+  "id": "service-housing",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ServiceHousing",
+  "limits": [
+    "Wohnraummietvertrag und Dienstverhältnis werden getrennt bezeichnet. Beide besonderen Kündigungsfristen verlangen ein rechtlich belegtes Ende des Dienstverhältnisses und die dem konkreten Fall entsprechende Betriebs- oder Funktionsbindung.",
+    "Die kalendarische Zehnjahresgrenze wird für einen rechtlich maßgeblichen Tagesbeginn gemäß § 187 Abs. 2 anders berechnet als für die Überlassung als Ereignis gemäß § 187 Abs. 1. Eine Uhrzeitangabe um 0 Uhr entscheidet die rechtliche Einordnung allein nicht. Bei entscheidungserheblicher unbekannter Einordnung bleibt der Befund offen.",
+    "Die besonderen Fristen und der geregelte Ausschluss der Härteprüfung setzen jeweils ihre eigenen Voraussetzungen voraus. Für die wirksame ordentliche Kündigung bleiben das berechtigte Interesse und die Schriftform eigenständig prüfbar.",
+    "Die Werkdienstwohnung ist als im Dienstverhältnis überlassener Wohnraum modelliert. Die entsprechende Geltung der Mietvorschriften betrifft ihre Beendigung als eigener Rechtsvorgang."
+  ],
+  "sections": [
+    {
+      "paragraph": "576",
+      "xmlDocumentId": "BJNR001950896BJNE059002377",
+      "sha256": "0c96f7cb20491af079ccc6cd0cb8c2020fdfa3ae34fb0d440199f9a3bd5e44cf",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist Wohnraum mit Rücksicht auf das Bestehen eines Dienstverhältnisses vermietet, so kann der Vermieter nach Beendigung des Dienstverhältnisses abweichend von § 573c Abs. 1 Satz 2 mit folgenden Fristen kündigen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.LeaseConnection.bound",
+            "GermanLegalLean.BGB.ServiceHousing.EndOfService.onTerminationReceipt",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.base",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.substantive",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.shortened_three_month_period_requires_actual_service_end_and_under_ten_years",
+            "GermanLegalLean.Independent.RentalIndependentRetest.employment_must_already_have_ended_or_be_linked_and_subsequent_need_must_be_for_another",
+            "GermanLegalLean.Independent.RentalIndependentRetest.tenth_anniversary_discloses_both_time_bases_and_adjacent_days"
+          ],
+          "caseIds": [
+            "SWH-576-WERKMIETE-DIENSTENDE-UND-ERSATZKRAFT"
+          ],
+          "premises": [
+            "Wohnraummiete, Mietparteien und rechtlich beendetes Dienstverhältnis sind verbunden. Materielle und formelle Geltung der Kündigung bleiben eigenständige Voraussetzungen."
+          ]
+        },
+        {
+          "id": "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei Wohnraum, der dem Mieter weniger als zehn Jahre überlassen war, spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats, wenn der Wohnraum für einen anderen zur Dienstleistung Verpflichteten benötigt wird",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.SubsequentNeed.applies",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.underTen",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.shortOrdinary",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.effective",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.shortened_three_month_period_requires_actual_service_end_and_under_ten_years",
+            "GermanLegalLean.Independent.RentalIndependentRetest.employment_must_already_have_ended_or_be_linked_and_subsequent_need_must_be_for_another",
+            "GermanLegalLean.Independent.RentalIndependentRetest.tenth_anniversary_discloses_both_time_bases_and_adjacent_days"
+          ],
+          "caseIds": [
+            "SWH-576-WERKMIETE-DIENSTENDE-UND-ERSATZKRAFT",
+            "SWH-576-ZEHN-JAHRE-BEI-ZUGANG-ABGELAUFEN",
+            "SWH-576-ZEHNJAHRESSTICHTAG-EREIGNIS",
+            "SWH-576-ZEHNJAHRESSTICHTAG-TAGESBEGINN",
+            "SWH-576-ZEHNJAHRESSTICHTAG-BEGINN-OFFEN"
+          ],
+          "premises": [
+            "Tatsächliche Wohnraumüberlassung, auf eine andere Dienstkraft bezogener Bedarf und rechtzeitiger Zugang sind bestimmt. Am entscheidungserheblichen Stichtag ist außerdem geklärt, ob § 187 Abs. 1 oder 2 BGB den Beginn bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "spätestens am dritten Werktag eines Kalendermonats zum Ablauf dieses Monats, wenn das Dienstverhältnis seiner Art nach die Überlassung von Wohnraum erfordert hat, der in unmittelbarer Beziehung oder Nähe zur Arbeitsstätte steht, und der Wohnraum aus dem gleichen Grund für einen anderen zur Dienstleistung Verpflichteten benötigt wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.WorkplaceUse.applies",
+            "GermanLegalLean.BGB.ServiceHousing.SubsequentNeed.applies",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.sameMonth",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.effective",
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.functional_housing_needs_same_workplace_reason_and_underlying_lawful_notice",
+            "GermanLegalLean.Independent.RentalIndependentRetest.employment_must_already_have_ended_or_be_linked_and_subsequent_need_must_be_for_another",
+            "GermanLegalLean.Independent.RentalIndependentRetest.tenth_anniversary_discloses_both_time_bases_and_adjacent_days"
+          ],
+          "caseIds": [
+            "SWH-576-ARBEITSPLATZNAHE-FUNKTIONSWOHNUNG",
+            "SWH-576-FUNKTIONSWOHNUNG-ZUGANG-ZU-SPAET"
+          ],
+          "premises": [
+            "Arbeitsstätte, Funktionsbedarf für das frühere Dienstverhältnis und gleichartiger Bedarf für eine andere Dienstkraft sind der betroffenen Wohnung zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.576.2.1.adverse-departure-invalid",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.NoticeReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.shortened_three_month_period_requires_actual_service_end_and_under_ten_years"
+          ],
+          "caseIds": [
+            "SWH-576-WERKMIETE-DIENSTENDE-UND-ERSATZKRAFT"
+          ],
+          "premises": [
+            "Konkret vereinbarte Abweichung von § 576 für diesen Mietvertrag benachteiligt den Mieter."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "576a",
+      "xmlDocumentId": "BJNR001950896BJNE248901377",
+      "sha256": "c118bd69da0b7e0231e8ca1e0d828f31276ac7271df3927ddadb4ad572f8b240",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Anwendung der §§ 574 bis 574c auf Werkmietwohnungen sind auch die Belange des Dienstberechtigten zu berücksichtigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.base",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.considerRecipient",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.continues",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.hardship_includes_service_recipients_separate_interests_except_for_two_exclusions",
+            "GermanLegalLean.Independent.RentalIndependentRetest.separate_service_recipient_and_conduct_conditions_bound_social_protection",
+            "GermanLegalLean.Independent.RentalIndependentRetest.actual_functional_notice_requires_the_substantive_ground_for_its_separate_hardship_bar"
+          ],
+          "caseIds": [
+            "SWH-576A-BELANGE-DES-DIENSTBERECHTIGTEN"
+          ],
+          "premises": [
+            "Festgestellte einschlägige Belange des genau bezeichneten Dienstberechtigten sind zusätzlich im materiellen Härteschutz berücksichtigt."
+          ]
+        },
+        {
+          "id": "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "der Vermieter nach § 576 Abs. 1 Nr. 2 gekündigt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.base",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.functionalBar",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.continues",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.hardship_includes_service_recipients_separate_interests_except_for_two_exclusions",
+            "GermanLegalLean.Independent.RentalIndependentRetest.actual_functional_notice_requires_the_substantive_ground_for_its_separate_hardship_bar"
+          ],
+          "caseIds": [
+            "SWH-576A-FUNKTIONSKUENDIGUNG-SPERRT-HAERTE"
+          ],
+          "premises": [
+            "Der für §§ 574 bis 574c maßgebliche Kündigungsvorgang erfüllt gerade die Voraussetzungen des § 576 Abs. 1 Nr. 2."
+          ]
+        },
+        {
+          "id": "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Mieter das Dienstverhältnis gelöst hat, ohne dass ihm von dem Dienstberechtigten gesetzlich begründeter Anlass dazu gegeben war, oder der Mieter durch sein Verhalten dem Dienstberechtigten gesetzlich begründeten Anlass zur Auflösung des Dienstverhältnisses gegeben hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.ExitCause.excludes",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.causedBar",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.continues",
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.hardship_includes_service_recipients_separate_interests_except_for_two_exclusions",
+            "GermanLegalLean.Independent.RentalIndependentRetest.separate_service_recipient_and_conduct_conditions_bound_social_protection"
+          ],
+          "caseIds": [
+            "SWH-576A-DIENSTLOESUNG-DURCH-MIETER",
+            "SWH-576A-VERHALTEN-GIBT-AUFLOESUNGSGRUND"
+          ],
+          "premises": [
+            "Die Auflösung durch den Mieter ohne rechtlich begründeten Anlass oder sein zur Auflösung berechtigendes Verhalten betrifft das genau zugeordnete Dienstverhältnis."
+          ]
+        },
+        {
+          "id": "bgb.576a.3.1.adverse-departure-invalid",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.HardshipReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.hardship_includes_service_recipients_separate_interests_except_for_two_exclusions"
+          ],
+          "caseIds": [
+            "SWH-576A-BELANGE-DES-DIENSTBERECHTIGTEN"
+          ],
+          "premises": [
+            "Die konkrete Abweichung vom Härteschutz nach § 576a ist im erfassten Werkmietverhältnis vereinbart und benachteiligt den Mieter."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "576b",
+      "xmlDocumentId": "BJNR001950896BJNE249001377",
+      "sha256": "e7151e3441aa117fd4447bf932f32e8996fdd10cb9901bf2321d2095c9eee61a",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.576b.1.1.corresponding-lease-law-for-termination-of-qualifying-service-housing",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so gelten für die Beendigung des Rechtsverhältnisses hinsichtlich des Wohnraums die Vorschriften über Mietverhältnisse entsprechend, wenn der zur Dienstleistung Verpflichtete den Wohnraum überwiegend mit Einrichtungsgegenständen ausgestattet hat oder in dem Wohnraum mit seiner Familie oder Personen lebt, mit denen er einen auf Dauer angelegten gemeinsamen Haushalt führt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.ServiceHousingFacts.bound",
+            "GermanLegalLean.BGB.ServiceHousing.HousingEnd.protectedUse",
+            "GermanLegalLean.BGB.ServiceHousing.HousingEnd.appliesLeaseRules",
+            "GermanLegalLean.BGB.ServiceHousing.HousingEnd.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.service_housing_ends_under_lease_rules_if_furnishings_or_family_or_lasting_household",
+            "GermanLegalLean.Independent.RentalIndependentRetest.service_housing_is_not_a_separate_lease_and_family_furnishings_and_household_are_alternatives"
+          ],
+          "caseIds": [
+            "SWH-576B-DAUERHAFTER-HAUSHALT-IN-DIENSTWOHNUNG",
+            "SWH-576B-DIENSTVERPFLICHTETER-UEBERWIEGEND-EINGERICHTET",
+            "SWH-576B-KEINE-AUSSTATTUNG-ODER-HAUSHALT"
+          ],
+          "premises": [
+            "Die Überlassung erfolgt im Dienstverhältnis. Überwiegende eigene Ausstattung, Familienwohnen oder auf Dauer angelegter Haushalt sind für die genau bezeichnete Werkdienstwohnung festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.576b.2.1.adverse-departure-invalid",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceHousing.ServiceHousingClause.ineffective",
+            "GermanLegalLean.BGB.ServiceHousing.HousingEnd.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceHousing.Examples.service_housing_ends_under_lease_rules_if_furnishings_or_family_or_lasting_household"
+          ],
+          "caseIds": [
+            "SWH-576B-DAUERHAFTER-HAUSHALT-IN-DIENSTWOHNUNG"
+          ],
+          "premises": [
+            "Die konkrete Vereinbarung beschränkt den entsprechend geltenden gesetzlichen Beendigungsschutz der Werkdienstwohnung zum Nachteil des Dienstverpflichteten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Geprüfter GiI-Direktabruf. Das ZIP enthält bytegleich das XML des konsolidierten BGB-Pins.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Rechtsfassung und Geltungsbereich werden für den konkreten Mietvertrag und die jeweils zugeordneten Ereignisse geprüft.",
+      "promulgationEvidence": "Nichtamtlicher konsolidierter Normtext. Verkündungsdaten werden im Quellenarchiv gesondert nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Rechtlich bewerteter Zugang der konkret zugeordneten Werkmietkündigung.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Ereignisbezogener Beginn oder bereits maßgeblicher Tagesbeginn bei nachgewiesener Überlassung.",
+          "usedBy": [
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Kalendarisches Ende der Zehnjahresfrist.",
+          "usedBy": [
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Fallbezogene Behandlung des letzten Zugangstags.",
+          "usedBy": [
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "542",
+          "xmlDocumentId": "BJNR001950896BJNE053702377",
+          "sha256": "280b01da6312969cc99e02cbd4668927132a32200aec6c57fda0e372c98b7c96",
+          "pinpoint": "Ordentliche Kündigung bei unbestimmter Mietzeit.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Wohnraumeinordnung und Geltungsbereich des Härteschutzes.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+            "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+            "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct"
+          ]
+        },
+        {
+          "paragraph": "568",
+          "xmlDocumentId": "BJNR001950896BJNE057902377",
+          "sha256": "4c6e76dbbbb5b39d826370cd2a8e1f3a1b1a701fafaee2a2cffeeedcc2aadffb",
+          "pinpoint": "Schriftform der Kündigung über Wohnraum.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "573",
+          "xmlDocumentId": "BJNR001950896BJNE058702377",
+          "sha256": "24237459edf0cf5c9509a01376cfb4d566857ecd218d30e0e25c54efdcb7e69b",
+          "pinpoint": "Eigenständiges berechtigtes Interesse bei einer Werkmietkündigung.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "573c",
+          "xmlDocumentId": "BJNR001950896BJNE248301377",
+          "sha256": "9f5f755578d68a75a7eff6e6afbad1b4f2a223c6c84306238692dbaa566d1602",
+          "pinpoint": "Allgemeine ordentliche Frist und davon abweichende besondere Fristwege.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker"
+          ]
+        },
+        {
+          "paragraph": "574",
+          "xmlDocumentId": "BJNR001950896BJNE058802377",
+          "sha256": "f6bb749aa9a1cfa984f86a75affb5fe2594b4850f25ad36769039e6473209ea0",
+          "pinpoint": "Materieller Härteschutz im Rahmen der Interessenabwägung.",
+          "usedBy": [
+            "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+            "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+            "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct"
+          ]
+        },
+        {
+          "paragraph": "574a",
+          "xmlDocumentId": "BJNR001950896BJNE248501377",
+          "sha256": "10b203b72e0dfb798a01ded52090333737a0a068a68fa7012ab76a3f6e128d60",
+          "pinpoint": "Fortsetzung und Bedingungen der Fortsetzung.",
+          "usedBy": [
+            "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+            "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+            "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct"
+          ]
+        },
+        {
+          "paragraph": "574b",
+          "xmlDocumentId": "BJNR001950896BJNE248602125",
+          "sha256": "e9dacb7d119888b6f739fb4f26b0ea9df22434e5b6129cfe48f0cd1d03c5a0d3",
+          "pinpoint": "Erklärung und Zeitfenster des Härtewiderspruchs.",
+          "usedBy": [
+            "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+            "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+            "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct"
+          ]
+        },
+        {
+          "paragraph": "574c",
+          "xmlDocumentId": "BJNR001950896BJNE248701377",
+          "sha256": "b98c224bdbe19c47589dd6489d19785e32662b1a1851a725bf1b271eefbead9d",
+          "pinpoint": "Weitere Fortsetzung im Rahmen der Sozialklausel.",
+          "usedBy": [
+            "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+            "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+            "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct"
+          ]
+        },
+        {
+          "paragraph": "620",
+          "xmlDocumentId": "BJNR001950896BJNE063604360",
+          "sha256": "a84f7609c8b32d84c965aa55a673e2eb7082f42b07ecaef18f9c088063096679",
+          "pinpoint": "Rechtlich festgestelltes Ende des zugeordneten Dienstverhältnisses.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-14-4553",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz)",
+      "issuedAt": "2000-11-09",
+      "normativeTemporalApplicability": null,
+      "url": "https://dserver.bundestag.de/btd/14/045/1404553.pdf",
+      "path": "sources/originals/bt-drs-14-4553/1404553.pdf",
+      "retrievedAt": "2026-12-10T00:00:06Z",
+      "sha256": "a8993ab5e86cf259242fea8dffe9d0228ec6e0a6c0d388a051f323e7b266ee5c",
+      "locations": [
+        {
+          "pages": "Gedruckte S. 71–72, PDF-S. 71–72",
+          "context": "Begründung zu § 576 Entwurf. Werkmiete, eigenständiger Kündigungsgrund und Wahl zwischen der allgemeinen und der besonderen Frist.",
+          "usedBy": [
+            "bgb.576.1.1.service-linked-housing-lease-after-end-of-service",
+            "bgb.576.1.1.1.under-ten-years-to-second-following-month-for-other-worker",
+            "bgb.576.1.1.2.workplace-linked-housing-to-same-month-for-other-worker",
+            "bgb.576.2.1.adverse-departure-invalid"
+          ]
+        },
+        {
+          "pages": "Gedruckte S. 72, PDF-S. 72",
+          "context": "Begründung zu §§ 576a und 576b Entwurf. Besonderheiten des Härtewiderspruchs und entsprechende Anwendung bei Werkdienstwohnungen und dauerhaften Haushalten.",
+          "usedBy": [
+            "bgb.576a.1.1.balance-service-recipients-interests-in-hardship-review",
+            "bgb.576a.2.1.1.no-hardship-rules-after-workplace-linked-notice",
+            "bgb.576a.2.1.2.no-hardship-on-unjustified-worker-exit-or-worker-conduct",
+            "bgb.576a.3.1.adverse-departure-invalid",
+            "bgb.576b.1.1.corresponding-lease-law-for-termination-of-qualifying-service-housing",
+            "bgb.576b.2.1.adverse-departure-invalid"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentHardshipFixedTermAndServiceHousing"
+  ]
+}
