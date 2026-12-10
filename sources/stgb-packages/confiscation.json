@@ -1,0 +1,422 @@
+{
+  "schemaVersion": 1,
+  "id": "confiscation",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Confiscation",
+  "limits": [
+    "Die Tat, das Erlangen „durch die Tat oder für sie“, die Herkunft aus anderen rechtswidrigen Taten, Kenntnis oder Kennenmüssen, die Unmöglichkeit der Einziehung und die Ausübung des Ermessens bei der Kann-Vorschrift des § 73 Abs. 3 und des § 73b Abs. 3 sind festgestellte Wertungen des Gerichts.",
+    "Beträge sind volle Euro; berechnet wird nur der Wertersatz nach § 73c (Wert des Erlangten, bei Satz 2 der Fehlbetrag gegenüber dem noch einziehbaren Gegenstand). Bewertung des Erlangten, Saldierung und Härtevorschriften (§ 73d) sind nicht modelliert.",
+    "§ 73a Abs. 2 ist als Voraussetzung der Berücksichtigungspflicht modelliert; wie die frühere Anordnung angerechnet wird, ist nicht berechnet.",
+    "Bei § 73 Abs. 3 und § 73b Abs. 3 sind die Nummern 1 und 2 als eine Alternative zusammengefasst und nicht als eigene Aussagen aufgeführt (inventoryComplete false für §§ 73 und 73b)."
+  ],
+  "sections": [
+    {
+      "paragraph": "73",
+      "xmlDocumentId": "BJNR001270871BJNE017104123",
+      "sha256": "683994fb5ce05e6b78052a704491d3a32e603e53ed40c46d49ce8407d722c28d",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.73.1.1.confiscation-of-proceeds",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Täter oder Teilnehmer durch eine rechtswidrige Tat oder für sie etwas erlangt, so ordnet das Gericht dessen Einziehung an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.perpetrator",
+            "GermanLegalLean.StGB.Confiscation.Claim.objectOrder",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.object_needs_act_and_gain",
+            "GermanLegalLean.StGB.Confiscation.Examples.value_replaces_missing_object"
+          ],
+          "caseIds": [
+            "stgb-73-object",
+            "stgb-73-not-wrongful",
+            "stgb-73c-gone",
+            "stgb-73c-partial",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73.2.1.confiscation-of-benefits",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Täter oder Teilnehmer Nutzungen aus dem Erlangten gezogen, so ordnet das Gericht auch deren Einziehung an.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.benefitsOrder",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.benefits_and_surrogates_follow_the_proceeds"
+          ],
+          "caseIds": [
+            "stgb-73-object",
+            "stgb-73-benefits"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73.3.1.surrogate-confiscation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Gericht kann auch die Einziehung der Gegenstände anordnen, die der Täter oder Teilnehmer erworben hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.surrogateOrder",
+            "GermanLegalLean.StGB.Confiscation.Claim.surrogateAcquired",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.benefits_and_surrogates_follow_the_proceeds"
+          ],
+          "caseIds": [
+            "stgb-73-object",
+            "stgb-73-surrogate",
+            "stgb-73-surrogate-no-discretion"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "73a",
+      "xmlDocumentId": "BJNR001270871BJNE017203123",
+      "sha256": "6453fb1febca562ad34bcc4bebaadcf5dee4e70ddacad85025c2d63f6e204f62",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.73a.1.1.extended-confiscation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine rechtswidrige Tat begangen worden, so ordnet das Gericht die Einziehung von Gegenständen des Täters oder Teilnehmers auch dann an, wenn diese Gegenstände durch andere rechtswidrige Taten oder für sie erlangt worden sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.extendedOrder",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.extended_needs_offence_and_origin"
+          ],
+          "caseIds": [
+            "stgb-73a-extended",
+            "stgb-73a-origin-unknown",
+            "stgb-73-not-wrongful"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73a.2.1.prior-order-considered",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "berücksichtigt das Gericht hierbei die bereits ergangene Anordnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.priorOrderConsidered",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.extended_needs_offence_and_origin"
+          ],
+          "caseIds": [
+            "stgb-73a-extended",
+            "stgb-73a-prior-order"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "73b",
+      "xmlDocumentId": "BJNR001270871BJNE017304123",
+      "sha256": "04a2de77215dd26cee03a1ccad0d74bb2fb269192e731f99278d785dc83b79a9",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.73b.1.1.against-non-participant",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Anordnung der Einziehung nach den §§ 73 und 73a richtet sich gegen einen anderen, der nicht Täter oder Teilnehmer ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.thirdParty",
+            "GermanLegalLean.StGB.Confiscation.Claim.nonOffender",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-gratuitous",
+            "stgb-73b-bad-faith",
+            "stgb-73b-acted-for",
+            "stgb-73b-heir-benefits",
+            "stgb-73b-legatee-surrogate",
+            "stgb-73b-good-faith-buyer",
+            "stgb-73b-after-good-faith-purchase",
+            "stgb-73-object"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.1.1.1.acted-for-third-party",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "er durch die Tat etwas erlangt hat und der Täter oder Teilnehmer für ihn gehandelt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.actedForThird",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-acted-for",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.1.1.2.gratuitous-transfer",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "unentgeltlich oder ohne rechtlichen Grund übertragen wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.gratuitousTransfer",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-gratuitous",
+            "stgb-73b-after-good-faith-purchase"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.1.1.2.transfer-with-knowledge",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "übertragen wurde und er erkannt hat oder hätte erkennen müssen, dass das Erlangte aus einer rechtswidrigen Tat herrührt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.knowingTransfer",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-bad-faith",
+            "stgb-73b-good-faith-buyer"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.1.1.3.heir",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "als Erbe übergegangen ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.inherited",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-heir-benefits",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.1.1.3.compulsory-heir-or-legatee",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "als Pflichtteilsberechtigter oder Vermächtnisnehmer übertragen worden ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.bequeathed",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-legatee-surrogate",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.1.2.prior-good-faith-purchaser",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 Nummer 2 und 3 findet keine Anwendung, wenn das Erlangte zuvor einem Dritten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.noGoodFaithPurchaser",
+            "GermanLegalLean.StGB.Confiscation.Claim.transferee",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.prior_good_faith_purchaser_protects_later_acquirers"
+          ],
+          "caseIds": [
+            "stgb-73b-after-good-faith-purchase",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.2.1.value-equivalent-and-benefits",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "einen Gegenstand, der dem Wert des Erlangten entspricht, oder gezogene Nutzungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.thirdBenefits",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.prior_good_faith_purchaser_protects_later_acquirers"
+          ],
+          "caseIds": [
+            "stgb-73b-heir-benefits",
+            "stgb-73b-gratuitous",
+            "stgb-73b-acted-for"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73b.3.1.surrogates",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann das Gericht auch die Einziehung dessen anordnen, was erworben wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.thirdSurrogate",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.third_party_needs_a_transfer_ground"
+          ],
+          "caseIds": [
+            "stgb-73b-legatee-surrogate",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "73c",
+      "xmlDocumentId": "BJNR001270871BJNE017403123",
+      "sha256": "c414ede2788400bfda1f17a206541f89590c6a06d5042210f0b97d1f0e5b2308",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.73c.1.value-instead-of-object",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so ordnet das Gericht die Einziehung eines Geldbetrages an, der dem Wert des Erlangten entspricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.valueOrder",
+            "GermanLegalLean.StGB.Confiscation.Claim.valueAmount",
+            "GermanLegalLean.StGB.Confiscation.Claim.possible",
+            "GermanLegalLean.StGB.Confiscation.Claim.basis",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.value_replaces_missing_object"
+          ],
+          "caseIds": [
+            "stgb-73c-gone",
+            "stgb-73c-waived",
+            "stgb-73-object",
+            "stgb-73b-gratuitous"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        },
+        {
+          "id": "stgb.73c.2.value-shortfall",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "soweit dessen Wert hinter dem Wert des zunächst Erlangten zurückbleibt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Confiscation.Claim.shortfallOrder",
+            "GermanLegalLean.StGB.Confiscation.Claim.valueAmount",
+            "GermanLegalLean.StGB.Confiscation.Claim.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Confiscation.Examples.partial_value_is_shortfall"
+          ],
+          "caseIds": [
+            "stgb-73c-partial",
+            "stgb-73-object",
+            "stgb-73c-gone"
+          ],
+          "premises": [
+            "Tat, Erlangen, Herkunft, Kenntnis, Unmöglichkeit der Einziehung und Ermessen sind vom Gericht festgestellt; Beträge in Euro."
+          ]
+        }
+      ]
+    }
+  ]
+}

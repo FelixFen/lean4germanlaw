@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-130 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 388 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 92 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 92 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+134 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 404 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 94 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 94 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 251 Beweisterme und 473 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 479 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 258 Beweisterme und 497 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 497 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 300 der 388 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 316 der 404 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 71 | 69 |
+| 1 · Allgemeiner Teil | 140 | 75 | 65 |
 | 2 · Besonderer Teil | 406 | 59 | 347 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
@@ -203,6 +203,45 @@ Für 300 der 388 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-55-subsequent` | Nach rechtskräftiger, noch nicht vollstreckter Verurteilung wird eine frühere Tat abgeurteilt. | Auf eine Gesamtstrafe ist zu erkennen: Gesamtfreiheitsstrafe von 2 Jahren und 1 Monat bis 2 Jahren und 11 Monaten | 0 | 0 |
 | `stgb-55-served` | Die frühere Strafe ist bereits vollstreckt. | — | 1 | 0 |
 | `stgb-54-months-too-coarse` | Zwei Strafen von je einem Monat lassen sich in vollen Monaten nicht zusammenführen. | — | 1 | 0 |
+
+## Einziehung von Taterträgen nach §§ 73, 73a, 73b, 73c StGB
+
+[Quellenzuordnung](../sources/stgb-packages/confiscation.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Confiscation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 73 | 3 | 3 | 0 | 0 | Teilinventar |
+| § 73a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 73b | 9 | 9 | 0 | 0 | Teilinventar |
+| § 73c | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Tat, das Erlangen „durch die Tat oder für sie“, die Herkunft aus anderen rechtswidrigen Taten, Kenntnis oder Kennenmüssen, die Unmöglichkeit der Einziehung und die Ausübung des Ermessens bei der Kann-Vorschrift des § 73 Abs. 3 und des § 73b Abs. 3 sind festgestellte Wertungen des Gerichts.
+- Beträge sind volle Euro; berechnet wird nur der Wertersatz nach § 73c (Wert des Erlangten, bei Satz 2 der Fehlbetrag gegenüber dem noch einziehbaren Gegenstand). Bewertung des Erlangten, Saldierung und Härtevorschriften (§ 73d) sind nicht modelliert.
+- § 73a Abs. 2 ist als Voraussetzung der Berücksichtigungspflicht modelliert; wie die frühere Anordnung angerechnet wird, ist nicht berechnet.
+- Bei § 73 Abs. 3 und § 73b Abs. 3 sind die Nummern 1 und 2 als eine Alternative zusammengefasst und nicht als eigene Aussagen aufgeführt (inventoryComplete false für §§ 73 und 73b).
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-73-object` | Der Täter erlangte 50 000 Euro durch Betrug; der Gegenstand ist vorhanden. | Das Gericht ordnet die Einziehung des Erlangten an · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 14 | 0 |
+| `stgb-73-not-wrongful` | Keine rechtswidrige Tat festgestellt. | Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 15 | 0 |
+| `stgb-73-benefits` | Der Täter zog Zinsen aus dem Erlangten. | Das Gericht ordnet die Einziehung des Erlangten an · Das Gericht ordnet auch die Einziehung der Nutzungen an · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 13 | 0 |
+| `stgb-73-surrogate` | Das Erlangte wurde verkauft; das Gericht übt sein Ermessen für den Erlös aus. | Das Gericht ordnet die Einziehung des Erlangten an · Das Gericht kann die Einziehung des Ersatzgegenstandes anordnen · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 13 | 0 |
+| `stgb-73-surrogate-no-discretion` | Das Erlangte wurde verkauft; das Gericht macht von der Kann-Vorschrift keinen Gebrauch. | Das Gericht ordnet die Einziehung des Erlangten an · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 14 | 0 |
+| `stgb-73c-gone` | Das Erlangte ist verbraucht; die Einziehung des Gegenstandes ist unmöglich, Wertersatz wird angeordnet. | Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet die Einziehung eines Geldbetrages in Höhe des Wertes des Erlangten an | 14 | 0 |
+| `stgb-73c-partial` | Der Gegenstand ist beschädigt und nur noch 20 000 Euro wert; neben ihm wird der Fehlbetrag eingezogen. | Das Gericht ordnet die Einziehung des Erlangten an · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet neben dem Gegenstand die Einziehung des Fehlbetrages an | 13 | 0 |
+| `stgb-73c-waived` | Das Erlangte wurde veräußert; das Gericht sieht von der Einziehung des Erlöses ab und zieht Wertersatz ein. | Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet die Einziehung eines Geldbetrages in Höhe des Wertes des Erlangten an | 14 | 0 |
+| `stgb-73a-extended` | Verurteilung wegen einer Tat; die Gegenstände des Täters stammen aus anderen rechtswidrigen Taten. | Das Gericht ordnet die erweiterte Einziehung an · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 14 | 0 |
+| `stgb-73a-origin-unknown` | Verurteilung wegen einer Tat; die Herkunft der Gegenstände aus anderen Taten ist nicht festgestellt. | Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 14 | 1 |
+| `stgb-73a-prior-order` | Neue Beteiligung vor der Anordnung; über die Einziehung ist erneut zu entscheiden, eine frühere Anordnung liegt vor. | Das Gericht ordnet die erweiterte Einziehung an · Das Gericht berücksichtigt die frühere Anordnung · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 13 | 0 |
+| `stgb-73b-gratuitous` | Der Täter schenkte das Erlangte seiner Schwester. | Die Einziehung richtet sich gegen den anderen, der nicht Täter oder Teilnehmer ist · Das Erlangte wurde dem anderen unentgeltlich übertragen · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet neben dem Gegenstand die Einziehung des Fehlbetrages an | 12 | 0 |
+| `stgb-73b-bad-faith` | Der Käufer erkannte, dass das Erlangte aus einer Straftat stammt. | Die Einziehung richtet sich gegen den anderen, der nicht Täter oder Teilnehmer ist · Das Erlangte wurde dem anderen in Kenntnis oder fahrlässiger Unkenntnis der Herkunft übertragen · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet neben dem Gegenstand die Einziehung des Fehlbetrages an | 12 | 0 |
+| `stgb-73b-acted-for` | Der Täter handelte für eine GmbH, die das Erlangte erhielt. | Die Einziehung richtet sich gegen den anderen, der nicht Täter oder Teilnehmer ist · Der andere hat durch die Tat etwas erlangt, der Täter handelte für ihn · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet neben dem Gegenstand die Einziehung des Fehlbetrages an | 12 | 0 |
+| `stgb-73b-heir-benefits` | Die Erbin erhielt das Erlangte und zog Nutzungen. | Die Einziehung richtet sich gegen den anderen, der nicht Täter oder Teilnehmer ist · Das Erlangte ging auf den anderen als Erben über · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht ordnet gegen den anderen auch die Einziehung des Wertgegenstandes oder der Nutzungen an · Das Gericht ordnet neben dem Gegenstand die Einziehung des Fehlbetrages an | 11 | 0 |
+| `stgb-73b-legatee-surrogate` | Der Vermächtnisnehmer verkaufte das Erlangte; das Gericht übt sein Ermessen aus. | Die Einziehung richtet sich gegen den anderen, der nicht Täter oder Teilnehmer ist · Das Erlangte wurde dem anderen als Pflichtteilsberechtigten oder Vermächtnisnehmer übertragen · Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen · Das Gericht kann gegen den anderen die Einziehung des Erworbenen anordnen · Das Gericht ordnet neben dem Gegenstand die Einziehung des Fehlbetrages an | 11 | 0 |
+| `stgb-73b-good-faith-buyer` | Der Käufer zahlte den Preis und wusste nichts von der Herkunft. | Die Ausnahme zugunsten des gutgläubigen Vorerwerbers steht nicht entgegen | 15 | 0 |
+| `stgb-73b-after-good-faith-purchase` | Unentgeltlicher Erwerb, aber zuvor erwarb ein gutgläubiger Dritter entgeltlich. | Das Erlangte wurde dem anderen unentgeltlich übertragen | 15 | 0 |
 
 ## Strafantrag, Antragsfrist und Rücknahme nach §§ 77, 77b, 77d StGB
 
