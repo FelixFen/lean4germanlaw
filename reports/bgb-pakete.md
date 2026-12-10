@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2207 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9192 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2192 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2176 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2223 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 9254 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2208 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2192 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 6699 Beweisterme und 18072 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 18597 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 6808 Beweisterme und 18273 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 18696 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6482 der 9254 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 740 | 149 |
+| 2 · Recht der Schuldverhältnisse | 889 | 747 | 142 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 381 | 96 |
-| 5 · Erbrecht | 436 | 404 | 32 |
+| 4 · Familienrecht | 477 | 383 | 94 |
+| 5 · Erbrecht | 436 | 411 | 25 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -10764,6 +10764,36 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGLL-AUSSTATTUNG-AN-ANTEILSBERECHTIGTES-KIND-GRENZE-OFFEN` | Die Einordnung als Ausstattung ist belegt. Das in dieser Lage der Masse entsprechende Maß bleibt offen. | Für einen anteilsberechtigten Empfänger trägt der Überlebende den Teil oberhalb des rechtlich entsprechenden Maßes. | 4 | 3 |
 | `FGLL-AUSSTATTUNG-AN-NICHT-BETEILIGTEN-ABKOEMMLING` | Eine belegte Ausstattung von 12.000 Cent erhält ein Abkömmling mit ausdrücklich geklärter Nichtberechtigung. Das der Masse entsprechende Maß wird für diesen Zweig nicht benötigt. | Für einen nicht anteilsberechtigten Abkömmling trifft die Ausstattung den Überlebenden in vollem Umfang. · Der volle Wert der Ausstattung ist mit 12000 Cent beziffert. | 4 | 5 |
 
+## Anteilige Innenhaftung der nach § 1480 haftenden Abkömmlinge (§ 1504 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-contribution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityContributionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1504 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Rechenweg betrifft das Innenverhältnis der nach § 1480 tatsächlich haftenden Abkömmlinge. Eine bereits aus einer anderen Rechtsgrundlage bestehende persönliche Außenhaftung allein löst diese Innenregel nicht aus.
+- Die rechtlich geltende Höhe und Zurechnung des konkreten Innenanspruchs wird vom Rechenweg nach Anteilen getrennt. Andere Ausgleichsansprüche und spätere Erfüllung werden nur bei konkret zugeordneten Belegen berücksichtigt.
+- Die gegenständlich beschränkte Innenhaftung und die einschlägigen einzelnen Folgen der §§ 1990 und 1991 werden mit den tatsächlich dieser Person zugewiesenen Gegenständen geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1480 (Rechtliche Entstehung zusätzlicher persönlicher Außenhaftung und konkret zugewiesene Gegenstände.), § 1503 (Absatz 1. Bei rechtlich bestätigt fortgeltendem Ergebnis mögliche Berechnungsgrundlage des wirklichen Anteils.), § 1978 (Entsprechend geprüfte Verantwortlichkeit für den begrenzten Vermögensbestand.), § 1979 (Aufwendungsersatz in der auf § 1991 gestützten gesetzlichen Anwendung.), § 1990 (Dürftigkeitseinrede, Herausgabe zur Vollstreckung und nachträgliche Sicherungsrechte.), § 1991 (Verantwortlichkeit, Ersatz, Vereinigung, Wirkungen eines anderen Urteils und Berichtigungsreihenfolge.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGIA-ANTEILE-AUS-EINER-GETEILTEN-MASSE-UND-AUSSENHAFTUNG` | Drei Abkömmlinge haften nach § 1480 demselben Gläubiger. Vom Gesamtgut sind ihnen je ein Viertel, ein Achtel und ein Achtel zugeteilt. | Die nach § 1480 für denselben Gläubiger haftenden konkreten Abkömmlinge sind untereinander zum auf dieser Schuld beruhenden Innenausgleich verpflichtet. · Der Anteil des bezeichneten Abkömmlings an der Last der haftenden Gruppe beträgt 1/4. · Im konkreten zugeordneten Innenausgleich entfallen 2250 Cent auf diesen Abkömmling. · Der konkret zugeteilte Gegenstand fällt in den gegenständlich begrenzten Umfang dieser Innenverpflichtung. · Die Voraussetzungen der jeweils einschlägigen Folgen der §§ 1990 und 1991 sind für diese Innenverpflichtung entsprechend zu prüfen. · Der Anteil des bezeichneten Abkömmlings an der Last der haftenden Gruppe beträgt 1/2. · Im konkreten zugeordneten Innenausgleich entfallen 4500 Cent auf diesen Abkömmling. | 0 | 0 |
+| `FGIA-ANDERER-GLAEUBIGER-ODER-BEREITS-HAFTENDE-PERSON` | Verglichen werden eine Außenhaftung gegenüber einem anderen Gläubiger und eine Person, die dem Gläubiger im Zeitpunkt der Teilung bereits persönlich haftete. | — | 5 | 5 |
+| `FGIA-ANTEILSGROESSE-DER-KONKRETEN-TEILUNG-OFFEN` | Der Abkömmling haftet bereits im Außenverhältnis. Eine rechtlich zugeordnete Quote oder die Abgrenzung zweier widersprechender Anteilsbelege bleibt offen. | Die nach § 1480 für denselben Gläubiger haftenden konkreten Abkömmlinge sind untereinander zum auf dieser Schuld beruhenden Innenausgleich verpflichtet. · Der konkret zugeteilte Gegenstand fällt in den gegenständlich begrenzten Umfang dieser Innenverpflichtung. · Die Voraussetzungen der jeweils einschlägigen Folgen der §§ 1990 und 1991 sind für diese Innenverpflichtung entsprechend zu prüfen. | 0 | 4 |
+| `FGIA-NUR-DIE-AUSSENHAFTENDE-GRUPPE-NORMALISIEREN` | Für denselben konkreten Anspruch haften von den drei ursprünglichen Beteiligten nur die beiden mit je einem Achtel an der Masse. | Die nach § 1480 für denselben Gläubiger haftenden konkreten Abkömmlinge sind untereinander zum auf dieser Schuld beruhenden Innenausgleich verpflichtet. · Der Anteil des bezeichneten Abkömmlings an der Last der haftenden Gruppe beträgt 1/2. · Im konkreten zugeordneten Innenausgleich entfallen 4500 Cent auf diesen Abkömmling. · Der konkret zugeteilte Gegenstand fällt in den gegenständlich begrenzten Umfang dieser Innenverpflichtung. · Die Voraussetzungen der jeweils einschlägigen Folgen der §§ 1990 und 1991 sind für diese Innenverpflichtung entsprechend zu prüfen. | 0 | 0 |
+| `FGIA-ZUWEISUNG-BEGRENZT-DEN-INNENAUSGLEICH` | Ein Gegenstand wurde bei der Teilung dieser Person zugewiesen. Ein Vergleichsgegenstand gehört zu ihrem sonstigen Vermögen. | Die nach § 1480 für denselben Gläubiger haftenden konkreten Abkömmlinge sind untereinander zum auf dieser Schuld beruhenden Innenausgleich verpflichtet. · Der Anteil des bezeichneten Abkömmlings an der Last der haftenden Gruppe beträgt 1/4. · Im konkreten zugeordneten Innenausgleich entfallen 2250 Cent auf diesen Abkömmling. · Der konkret zugeteilte Gegenstand fällt in den gegenständlich begrenzten Umfang dieser Innenverpflichtung. · Die Voraussetzungen der jeweils einschlägigen Folgen der §§ 1990 und 1991 sind für diese Innenverpflichtung entsprechend zu prüfen. | 1 | 0 |
+| `FGIA-BESCHRAENKTER-INNENAUSGLEICH-VOLLSTRECKUNG` | Die über 2.250 Cent rechnerisch geschuldete Innenlast wird durch zugewiesene Werte von nur 1.200 Cent gedeckt. Eine konkret zugeordnete Einrede wurde wirksam geltend gemacht. | Über den vorhandenen zugewiesenen Wert hinaus kann der Schuldner im Innenverhältnis 1050 Cent verweigern. · Die konkrete Dürftigkeitseinrede wurde zu dem festgestellten historischen Zeitpunkt wirksam erhoben. · Die konkret zugeteilte Sache ist zur Befriedigung des Innenanspruchs durch Zwangsvollstreckung herauszugeben. | 2 | 0 |
+| `FGIA-SICHERUNG-UND-FREMDE-VERURTEILUNG` | Gesondert vorgelegt werden ein bei dieser Haftung nachträglich erworbenes Sicherungsrecht und eine Entscheidung zugunsten eines anderen Gläubigers aus genau derselben Masse. | Über den vorhandenen zugewiesenen Wert hinaus kann der Schuldner im Innenverhältnis 1050 Cent verweigern. · Die konkrete Dürftigkeitseinrede wurde zu dem festgestellten historischen Zeitpunkt wirksam erhoben. · Das konkret zugeordnete spätere Sicherungsrecht sperrt die Dürftigkeitseinrede nicht. · Die konkret zugeordnete rechtskräftige Verurteilung gegenüber dem anderen Gläubiger wirkt entsprechend wie Befriedigung. | 0 | 0 |
+| `FGIA-EINREDE-IN-DERSELBEN-ZEITMARKE-WIE-TEILUNG` | Teilung und angebliche Ausübung werden auf dieselbe Zeitmarke datiert. Der Nachweis ihrer Reihenfolge wird variiert. | Über den vorhandenen zugewiesenen Wert hinaus kann der Schuldner im Innenverhältnis 1050 Cent verweigern. · Die konkrete Dürftigkeitseinrede wurde zu dem festgestellten historischen Zeitpunkt wirksam erhoben. · Für Verantwortung und Ersatz von Aufwendungen wird im konkreten Innenausgleich nach §§ 1978 und 1979 verfahren. | 0 | 2 |
+| `FGIA-WIDERSPRUCH-ZWISCHEN-GLEICHZEITIGER-DECKUNG-UND-EINREDE` | Am selben Stichtag stehen ein ausdrücklich ausgeschlossener Kostengrund und ausreichende Deckung einem behaupteten positiven Wirksamkeitsbeleg gegenüber. | Die konkrete Dürftigkeitseinrede wurde zu dem festgestellten historischen Zeitpunkt wirksam erhoben. | 2 | 3 |
+
 ## Abrechnungs- und Haftungsregeln bei Auseinandersetzung der fortgesetzten Gütergemeinschaft (§ 1498 BGB)
 
 [Quellenzuordnung](../sources/packages/continued-community-distribution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityDistributionCases.lean)
@@ -11134,6 +11164,37 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGLI-SCHULDNER-UNKENNTNIS-UND-FREMDE-KENNTNISAKTE` | Die ausdrückliche Unkenntnis des konkreten Schuldners und ein auf einen anderen Schuldner bezogener Kenntnisbeleg werden getrennt ausgewertet. | — | 1 | 1 |
 | `FGLI-SCHULDNERSCHUTZ-ENTSPRECHEND-406-407-408` | Drei getrennte Belegkonstellationen prüfen die Aufrechnung, die Leistung an den bisherigen Gläubiger und die Leistung an die spätere Gläubigerin. | Die Aufrechnung ist gegenüber dieser nach § 1473 zugeordneten Masse unter den Voraussetzungen des § 406 geschützt. · Die Masse muss den konkret zugeordneten Schuldnervorgang gegenüber dem bisherigen Gläubiger entsprechend § 407 gelten lassen. · Die Masse muss den konkret zugeordneten Schuldnervorgang gegenüber einem weiteren Beteiligten entsprechend § 408 gelten lassen. | 0 | 0 |
 | `FGLI-KENNTNIS-BEI-LEISTUNG-SCHLIESST-SCHUTZ-AUS` | Der Schuldner wusste bei der Leistung an den bisherigen Gläubiger bereits von der konkret belegten Forderungszuordnung. | Der Schuldner muss die konkret zugeordnete Forderungszugehörigkeit ab der belegten Kenntnis gegen sich gelten lassen. | 1 | 0 |
+
+## Verteilung und Ausgleich innerhalb der Abkömmlingshälfte (§ 1503 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-shares.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunitySharesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1503 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der ursprüngliche tatsächliche Todesfall und der rein hypothetische Erbfall zum wirklichen Ende bleiben verschiedene Daten. Annahmen über Verwandtschaft, Erbfähigkeit und gesetzliche Berufung für den hypothetischen Zeitpunkt müssen belegt sein.
+- Die Rechtsfragen des ausgleichungspflichtigen Vorempfangs, seiner Zurechnung und der bereits erfolgten Behandlung im ersten Nachlass werden einzeln erfasst. Verfahrensansprüche sind gesondert in den §§ 2050 ff. untersucht.
+- Die interne Verrechnung anderer Verpflichtungen und Vorempfänge mit der Abfindung hängt von der im konkreten Verfahren feststehenden Reihenfolge ab. Eine gemeinsame Endrechnung bleibt bei nicht zugeordneten oder überlappenden Wirkungen offen.
+- Die Ausgleichungssuche entfernt im Erfolgsfall eines Durchlaufs mit Übermaß die erfassten Personen mit negativem rechnerischem Abzug. Die Schleife ist durch die Zahl der erfassten Personen beschränkt und gibt bei ausgeschöpfter Grenze ein offenes Ergebnis.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1476 (Absatz 1. Hälftiger Ausgangsanteil der Abkömmlinge und rechnerische Bruttohälfte.), § 1490 (Anwachsung an die bei Ausscheiden verbleibenden Anteilsberechtigten.), § 1491 (Anteilsverzicht und seine rechtlichen Folgen.), § 1501 (Absatz 1. Einrechnung und Anrechnung der gewährten Abfindung.), § 1924 (Gesetzliche Erbfolge erster Ordnung und Teilung nach Stämmen.), § 2050 (Art und rechtlicher Ausgleichungsgrund der konkreten Zuwendung.), § 2051 (Berücksichtigung bei Wegfall eines Abkömmlings.), § 2052 (Reichweite gesetzlich vermuteter Ausgleichung bei entsprechenden Erbquoten.), § 2053 (Besondere Zuwendungen an entferntere Abkömmlinge.), § 2054 (Zurechnung von Zuwendungen aus einer auch fortgesetzten Gütergemeinschaft.), § 2055 (Rechnung und Bewertungszeitpunkt bei der Ausgleichung.), § 2056 (Keine Pflicht zur Herauszahlung des Mehrbetrags und Neuberechnung unter verbliebenen Anteilsberechtigten.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGQA-SPAETERER-HYPOTHETISCHER-ERBFALL-DREI-BETEILIGTE` | Ein Kind und zwei Enkel desselben anderen Stamms teilen die Hälfte von 6.000 Cent. Ein weiteres Kind gehört zur hypothetischen Erbfolge, hält aber keinen Anteil an der fortgesetzten Masse. | Die hypothetische gesetzliche Erbquote beträgt 1/3. Der daraus berechnete Anteil an der Abkömmlingshälfte beträgt 1/2. · Vor der jeweils gesonderten Binnenanrechnung beträgt der konkrete rechnerische Grundanteil 3000 Cent. · Die hypothetische gesetzliche Erbquote beträgt 1/6. Der daraus berechnete Anteil an der Abkömmlingshälfte beträgt 1/4. · Vor der jeweils gesonderten Binnenanrechnung beträgt der konkrete rechnerische Grundanteil 1500 Cent. | 2 | 0 |
+| `FGQA-FALSCHER-STICHTAG-ODER-STAMM-OFFEN` | In einer Variante wird für die Vergleichsrechnung der ursprüngliche Todesfall eingesetzt. In der anderen Variante ist die Erbfolge am richtigen Stichtag in Bezug auf die Stämme unvollständig. | — | 2 | 2 |
+| `FGQA-VOREMPFANG-NUR-ZUR-HAELFTE-IM-ERSTEN-NACHLASS-AUSGEGLICHEN` | Die Enkelin erhielt 1.000 Cent. Im ursprünglichen Nachlass wurden bereits 500 Cent ausgeglichen. Die restlichen 500 Cent werden genau einmal angerechnet. | Vom früheren Bezug werden noch 500 Cent in die Ausgleichung einbezogen. · Der nach der konkret geprüften Ausgleichung verbleibende Zahlbetrag beträgt 3250 Cent. · Der nach der konkret geprüften Ausgleichung verbleibende Zahlbetrag beträgt 1125 Cent. · Der nach der konkret geprüften Ausgleichung verbleibende Zahlbetrag beträgt 1625 Cent. | 0 | 0 |
+| `FGQA-VOREMPFANG-VOLLSTAENDIG-ERST-AUSGEGLICHEN` | Der volle Wert dieses Vorempfangs wurde bereits bei der Teilung des ursprünglichen Nachlasses berücksichtigt. | Der nach der konkret geprüften Ausgleichung verbleibende Zahlbetrag beträgt 1500 Cent. | 0 | 0 |
+| `FGQA-VOREMPFANG-FRUEHERER-AUSGLEICH-OFFEN` | Der Vorempfang ist belegt. Eine möglicherweise schon erfolgte frühere Verrechnung ist noch nicht vollständig geklärt. | — | 0 | 1 |
+| `FGQA-GROSSER-VOREMPFANG-SCHEIDET-AUS-ERNEUTER-VERTEILUNG-AUS` | Nach Abzug der bereits im ersten Nachlass ausgeglichenen 500 Cent übersteigt der Vorempfang den Anteil der betroffenen Enkelin. | Vom früheren Bezug werden noch 20000 Cent in die Ausgleichung einbezogen. · Der konkrete Vorempfang übersteigt den errechneten Anteil. Die Person erhält in dieser Rechnung keinen weiteren Zahlbetrag. · Der nach der konkret geprüften Ausgleichung verbleibende Zahlbetrag beträgt 4000 Cent. · Der nach der konkret geprüften Ausgleichung verbleibende Zahlbetrag beträgt 2000 Cent. | 0 | 0 |
+| `FGQA-ABFINDUNG-NUR-AUF-KONKRET-BEGUENSTIGTE` | Zwei Abkömmlinge profitierten konkret von einem Verzicht zu zwei Dritteln und einem Drittel. Eine später eingetretene weitere Person hielt bei der Auseinandersetzung einen Anteil, profitierte von diesem Verzicht aber nicht. | Von der aus der Masse gewährten Abfindung trägt die konkret geprüfte Person 10000/3 Cent im Innenverhältnis. · Von der aus der Masse gewährten Abfindung trägt die konkret geprüfte Person 5000/3 Cent im Innenverhältnis. | 1 | 0 |
+| `FGQA-ANDERER-ANTEIL-ODER-UNGEKLAERTER-VORTEIL` | Der bisherige Anspruch aus Anwachsung wird in einer Variante einer fremden Person zugeordnet. In der anderen Variante ist die konkret zugeordnete Wirkung des Verzichts noch offen. | Wer aus dem konkret geprüften Anteilsverzicht einen Vorteil erlangt hat, trägt die darauf entfallende Abfindung. | 1 | 0 |
+| `FGQA-KEIN-DOPPELTER-ABFINDUNGSABZUG-IN-DER-PERSONENRECHNUNG` | Zwei Abkömmlinge haben gleiche Quoten an der vorab rekonstruierten Hälfte. Eine Person trägt die Abfindung von 5.000 Cent. Die Summe der verbleibenden Auszahlungen entspricht der gemeinsam errechneten Nettohälfte. | Die hypothetische gesetzliche Erbquote beträgt 1/2. Der daraus berechnete Anteil an der Abkömmlingshälfte beträgt 1/2. · Vor der jeweils gesonderten Binnenanrechnung beträgt der konkrete rechnerische Grundanteil 31501/4 Cent. · Vom Bruttoanteil von 31501/4 Cent werden einmal 5000 Cent abgezogen. Es verbleiben 11501/4 Cent. · Vom Bruttoanteil von 31501/4 Cent werden einmal 0 Cent abgezogen. Es verbleiben 31501/4 Cent. | 0 | 1 |
 
 ## Ausscheiden eines anteilsberechtigten Abkömmlings durch Tod oder Verzicht (§§ 1490–1491 BGB)
 
@@ -13656,6 +13717,48 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `enrichment-impossibility-known` | Die Person kennt die anfängliche Unmöglichkeit des tatsächlich vereinbarten Erfolgs. | Die anfängliche Unmöglichkeit und das damalige Wissen schließen den Herausgabegrund aus dem bezweckten Erfolg aus. · Die Voraussetzungen des hier ausgewählten Herausgabegrunds sind belegt. | 9 | 0 |
 | `enrichment-bad-faith-failure` | Die leistende Person verhindert den vereinbarten Erfolg selbst und handelt dabei treuwidrig. | Die treuwidrige Vereitelung schließt den Herausgabegrund aus dem bezweckten Erfolg aus. · Die Voraussetzungen des hier ausgewählten Herausgabegrunds sind belegt. | 9 | 0 |
 | `enrichment-other-ground-survives` | Die bekannte anfängliche Unmöglichkeit betrifft den vereinbarten Erfolg. Der Fall prüft das daneben fehlende Rechtsfundament. | Die anfängliche Unmöglichkeit und das damalige Wissen schließen den Herausgabegrund aus dem bezweckten Erfolg aus. · Die Voraussetzungen des hier ausgewählten Herausgabegrunds sind belegt. · Die Rückforderung auf diesem Weg trägt nach Prüfung der konkret erfassten Ausschlussgründe. | 8 | 0 |
+
+## Verfügung und verbotene Leistung nach §§ 816–817 BGB
+
+[Quellenzuordnung](../sources/packages/enrichment-unauthorized-and-prohibited.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EnrichmentSpecialCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 816 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 817 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 816 prüft die Herausgabepflicht aus der Verfügung über den bestimmten Gegenstand oder der auf die bestimmte Forderung geleisteten Zuwendung. Die vorausgehenden Rechtsgründe der Wirksamkeit gegenüber der berechtigten Person benötigen eigene Fallbelege.
+- § 817 wertet die textlich geregelten Herausgabegründe, die gegenseitige Verletzung und ihre Ausnahmen aus. Die Weiterleitung an weitere Beteiligte, die Reichweite der Zurechnung und der verbots- oder sittenwidrige Charakter der konkreten Handlungen bleiben rechtlich eingeordnete Prämissen.
+- Der erfasste Erfüllungsausschluss verknüpft die frühere Eingehung und die spätere Leistung zwischen den konkret bezeichneten Beteiligten. §§ 818 ff. bestimmen den konkreten Umfang oder möglichen Wertersatz gesondert.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 134 (Normverstoß und Rechtsgeschäftswirkung sind gesondert zu beurteilen.), § 138 (Die Beurteilung der guten Sitten und der konkreten Annahme wird für die Beteiligten jeweils eingegeben.), § 184 (Zeitpunkt der Genehmigung und gegebenenfalls rückwirkende Wirksamkeit werden getrennt erfasst.), § 185 (Ermächtigung, Genehmigung und die anderen Wirksamkeitswege werden in der konkreten Fallakte eingeordnet.), § 362 (Die tatsächliche Erfüllung und ihre Zuordnung zur konkreten Verbindlichkeit werden gesondert erfasst.), § 407 (Absatz 1 ist eine eigenständig zu prüfende Rechtsgrundlage für Wirkungen bei Zahlungen an den bisherigen Gläubiger.), § 932 (Der gutgläubige Rechtserwerb bleibt eine eigenständig zu prüfende Rechtsgrundlage für die Wirkung der Verfügung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `enrichment-special-proceeds` | Der Eigentümer genehmigt die Verfügung über die Säge später. Der Erlös ist dem konkret bezeichneten Geschäft zugeordnet. | Der Nichtberechtigte muss den durch die wirksame Verfügung erlangten Vorteil herausgeben. | 1 | 0 |
+| `enrichment-special-before-approval-evidence` | Zum Bezugspunkt ist die spätere Genehmigung noch nicht erklärt. | — | 2 | 0 |
+| `enrichment-special-mere-contract` | Der Verkauf ist dokumentiert, ein dinglicher Verfügungsvorgang ist ausdrücklich widerlegt. | — | 2 | 0 |
+| `enrichment-special-different-disposition-object` | Die Genehmigung betrifft nur die andere Säge desselben Eigentümers aus der Übergabeakte. | — | 1 | 1 |
+| `enrichment-special-donated-title` | Der Dritte erhält unmittelbar Eigentum an der unentgeltlich übertragenen Säge. Ein Zufluss von Verkaufserlös ist ausdrücklich widerlegt. | Der Dritte muss den unmittelbar aus der wirksamen unentgeltlichen Verfügung erlangten rechtlichen Vorteil herausgeben. | 1 | 0 |
+| `enrichment-special-direct-factual-only` | Der Dritte erhält allein den tatsächlichen Vorteil. Ein Rechtserwerb ist ausdrücklich widerlegt. | — | 2 | 0 |
+| `enrichment-special-indirect-advantage` | Das Recht stammt aus einem späteren anderen Rechtsgeschäft. | — | 2 | 0 |
+| `enrichment-special-consideration-open` | Ob die konkrete Verfügung unentgeltlich war, ist offen. | Der Nichtberechtigte muss den durch die wirksame Verfügung erlangten Vorteil herausgeben. | 0 | 1 |
+| `enrichment-special-paid-former-creditor` | Die Zahlung an den bisherigen Gläubiger wirkt im erfassten Umfang auch gegenüber der neuen Gläubigerin. | Der nichtberechtigte Empfänger muss dem Berechtigten die ihm gegenüber wirksame Leistung herausgeben. | 0 | 0 |
+| `enrichment-special-different-debt` | Dieselbe Überweisung wird einer anderen Forderung zugeordnet. Die Wirksamkeitsakte benennt nur die erste Forderung. | — | 0 | 1 |
+| `enrichment-special-payment-ineffective` | Gegenüber der neuen Gläubigerin wirkt die Zahlung ausdrücklich nicht. | — | 1 | 0 |
+| `enrichment-special-forbidden-acceptance` | Das für diese Leistung fallbezogen geprüfte Verbot trifft die tatsächlich annehmende Person. | Der Annahmeverstoß des Empfängers gegen ein gesetzliches Verbot trägt den gesetzlichen Herausgabegrund. · Die Herausgabe ist nach Prüfung der erfassten Voraussetzungen und Ausschlüsse des § 817 gestützt. | 4 | 0 |
+| `enrichment-special-immoral-acceptance` | Die Annahme verstößt nach rechtlicher Fallbeurteilung gegen die guten Sitten. | Der Annahmeverstoß des Empfängers gegen die guten Sitten trägt den gesetzlichen Herausgabegrund. · Die Herausgabe ist nach Prüfung der erfassten Voraussetzungen und Ausschlüsse des § 817 gestützt. | 4 | 0 |
+| `enrichment-special-private-purpose` | Der Vorgang wird von einem privaten Motiv begleitet, das den rechtlichen Zweck der Leistung nicht bestimmt. | — | 6 | 0 |
+| `enrichment-special-lawful-acceptance` | Der Empfänger hat bei tatsächlicher Annahme nach beiden ausdrücklich geprüften Maßstäben keinen Verstoß begangen. | — | 6 | 0 |
+| `enrichment-special-both-violations` | Auch der leistenden Person fällt positiv ein Verstoß zur Last. Es handelt sich um eine unmittelbar erbrachte Geldleistung. | Der Annahmeverstoß des Empfängers gegen ein gesetzliches Verbot trägt den gesetzlichen Herausgabegrund. · Der eigene zurechenbare Verstoß der leistenden Person schließt die gesetzliche Rückforderung der erfassten Zuwendung aus. | 4 | 0 |
+| `enrichment-special-unknown-kind` | Die Beteiligten haben jeweils einen Verstoß begangen. Die rechtliche Einordnung der Zuwendung ist offen. | Der Annahmeverstoß des Empfängers gegen ein gesetzliches Verbot trägt den gesetzlichen Herausgabegrund. | 2 | 3 |
+| `enrichment-special-original-undertaking` | Die Parteien begehen jeweils einen Verstoß, während die ursprüngliche Leistung im Eingehen der benannten Verbindlichkeit besteht. | Der Annahmeverstoß des Empfängers gegen ein gesetzliches Verbot trägt den gesetzlichen Herausgabegrund. · Beim ursprünglichen Eingehen der bezeichneten Verbindlichkeit greift die gesetzliche Rückausnahme. · Die Herausgabe ist nach Prüfung der erfassten Voraussetzungen und Ausschlüsse des § 817 gestützt. | 3 | 0 |
+| `enrichment-special-fulfilling-undertaking` | Die spätere Zahlung erfüllt genau die zuvor eingegangene Verbindlichkeit. Auch die erneute Annahme verstößt für sich gegen ein Verbot. | Der Annahmeverstoß des Empfängers gegen ein gesetzliches Verbot trägt den gesetzlichen Herausgabegrund. · Die tatsächlich zur Erfüllung der früher eingegangenen Verbindlichkeit bewirkte Leistung kann nicht zurückgefordert werden. | 4 | 0 |
+| `enrichment-special-wrong-undertaking` | Das frühere Eingehen ist belegt. Die spätere Erfüllung wird jedoch einer fremden Forderung zugeordnet. | Der Annahmeverstoß des Empfängers gegen ein gesetzliches Verbot trägt den gesetzlichen Herausgabegrund. | 3 | 2 |
 
 ## BGB §§ 1985–1992 – Ausantwortung und Einreden der Erbenhaftung
 
@@ -18081,6 +18184,118 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `IUGR-UNASSESSED-LOSS-AFTER-DEATH` | Eine spätere Änderung ist belegt, ihre rechtliche Bedeutung für den Wirkungsverlust derselben Verfügung steht noch nicht fest. | Das konkret bezeichnete Verhalten erfüllt den tatsächlich geprüften materiellen Grund der Erbunwürdigkeit. | 0 | 2 |
 | `IUGR-POSITIVE-LOSS-PRECEDES-EXECUTION` | Die zwei bestätigten Wirksamkeitsakten weisen den angeblichen Wegfall mit derselben Urkunde zeitlich vor ihrer Errichtung aus. | Das konkret bezeichnete Verhalten erfüllt den tatsächlich geprüften materiellen Grund der Erbunwürdigkeit. | 0 | 2 |
 | `IUGR-DOCUMENT-OFFENCE-AND-LOSS-REUSE-ID` | Dieselbe Ereigniskennung ist trotz unterschiedlicher belegter Zeiten der Tat und dem rechtlich erheblichen Verlust der Verfügung zugeordnet. | Das konkret bezeichnete Verhalten erfüllt den tatsächlich geprüften materiellen Grund der Erbunwürdigkeit. | 0 | 2 |
+
+## Erbverzicht aufheben und auf testamentarische oder erbvertragliche Zuwendungen verzichten
+
+[Quellenzuordnung](../sources/packages/inheritance-waiver-changes-and-grants.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceWaiverChangesAndGrants.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2351 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2352 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Aufhebungsregel betrifft den bestehenden Erb- oder Pflichtteilsverzicht. Für einen künftig zu untersuchenden eigenständigen Widerruf oder eine analoge Aufhebung des Zuwendungsverzichts enthält das Paket keine allgemeine Regel.
+- Die Beurteilung einer Aufhebung überschreibt weder einen positiven Gegenbeleg noch eine fremde frühere Erklärung. Teilaufhebungen werden für den konkret abgegrenzten Teil ausgegeben. Eine neue Erbquotenberechnung in einem anderen Ausschnitt bleibt eine eigene Folgesache.
+- Erbverzicht, Ausschlagung, Aufhebung einer Verfügung und Zuwendungsverzicht haben getrennte Typen. Bei konkreter Erstreckung auf die Position einer anderen Person wird insbesondere eine unabhängige Ersatzberufung gegenüber einer von der Verzichtenden abhängigen Erwerbsposition eigenständig belegt. Andere Rechtsfolgen der Zuwendung sind separat zu prüfen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 107 (Erforderliche Einwilligung im konkreten allgemeinen Fall beschränkter Geschäftsfähigkeit, soweit einschlägig.), § 108 (Eine später wirksam zugeordnete Zustimmung ist von der Ausnahme für den erstmaligen Verzicht zu unterscheiden.), § 127a (Gegebenenfalls gerichtliches Protokoll für den konkret geprüften Aufhebungs- oder Zuwendungsverzichtsvertrag.), § 128 (Getrennte notarielle Beurkundung von Antrag und nachfolgender Annahme.), § 1851 (Nummer 9. Typisierte gerichtliche Genehmigung für den Aufhebungsvertrag und den Zuwendungsverzicht.), § 1856 (Nachträgliche gerichtliche Zustimmung und ihren Empfang als für diesen geschlossenen Vertrag bestätigte Ereignisse.), § 1937 (Rechtlich zugeordnete testamentarische Einsetzung dieser Person.), § 1939 (Rechtlich zugeordnetes individuelles Vermächtnis.), § 1941 (Absatz 2. Drittzuwendung durch Erbvertrag im konkret zugeordneten Umfang.), § 2069 (Gegebenenfalls rechtlich ausgelegte Ersatzberufung der Abkömmlinge, die selbständig von der Reichweite des Verzichts abzugrenzen ist.), § 2096 (Rechtlich zugeordnete eigene oder abgeleitete Ersatzberufung im konkret bestimmten Ausschnitt.), § 2278 (Vertragsmäßige Verfügungen der ursprünglichen erbvertraglichen Partei.), § 2299 (Eigenständig rechtlich wirksame einseitige Anordnungen in einem Erbvertrag erfordern eine gesonderte Einordnung der Beteiligten und konkreten Zuwendung.), § 2347 (Persönlicher Abschluss oder gesetzliche Vertretung nach den hier ausdrücklich einschlägigen Satzteilen.), § 2348 (Mindestform in den konkret angeschlossenen Verträgen.), § 2349 (Erstreckung und Abweichung bei entsprechend gebundener konkreter Nachrückerposition.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `IWCG-CANCEL-EXACT-EXISTING-WAIVER` | Beide ursprünglichen Parteien heben den bezeichneten Erbverzicht wirksam durch einen neuen beurkundeten Vertrag vor dem Erbfall auf. | Die wirksam formgebundene Aufhebungsabrede erfasst den genau bezeichneten Erbverzicht im ermittelten Umfang. Auf der Erblasserseite sind die nach § 2351 einschlägigen persönlichen Voraussetzungen geprüft. · Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 8 | 2 |
+| `IWCG-CANCEL-ONE-SEVERABLE-SCOPE` | Die Parteien heben einen eigenständig beurteilten Teil des bestehenden Verzichts auf. Der frühere Vertrag wird außerhalb des bezeichneten Teils gesondert geprüft. | Die wirksam formgebundene Aufhebungsabrede erfasst den genau bezeichneten Erbverzicht im ermittelten Umfang. Auf der Erblasserseite sind die nach § 2351 einschlägigen persönlichen Voraussetzungen geprüft. · Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 6 | 4 |
+| `IWCG-CANCELLATION-REFERS-TO-DIFFERENT-ORIGINAL` | Die Aufhebungsurkunde bezeichnet einen anderen Erbverzicht. | — | 1 | 0 |
+| `IWCG-CANCELLATION-LACKS-NOTARIAL-FORM` | Die Parteien wollen die bestehende Vereinbarung aufheben. Sie haben nur einen privatschriftlichen Text. | — | 1 | 0 |
+| `IWCG-CANCELLATION-REUSES-ORIGINAL-EVENT-ID` | Verzicht und spätere Aufhebung sind unter derselben Ereigniskennung mit verschiedenen bestätigten Zeitpunkten dokumentiert. | — | 0 | 1 |
+| `IWCG-WAIVER-OF-A-TESTAMENTARY-APPOINTMENT` | Die im Testament eingesetzte Person verzichtet in einer eigenen beurkundeten Vereinbarung mit dem Erblasser auf genau diese Zuwendung. | Der Vertrag mit dem Erblasser erfasst die genau bezeichnete testamentarische Erbeinsetzung oder das Vermächtnis der bedachten Person. · Auf die konkret geprüfte Verzichtsvereinbarung über diese Zuwendung werden die persönlichen Voraussetzungen und die Formvorschriften der §§ 2347 und 2348 angewendet. · Unter der entsprechend angewendeten Regel des § 2349 erfasst der konkrete Zuwendungsverzicht auch diese in derselben Zuwendung abgeleitete Position. | 1 | 0 |
+| `IWCG-WAIVER-OF-A-TESTAMENTARY-LEGACY` | Die konkret bezeichnete Vermächtnisnehmerin verzichtet auf ihr Vermächtnis. | Der Vertrag mit dem Erblasser erfasst die genau bezeichnete testamentarische Erbeinsetzung oder das Vermächtnis der bedachten Person. · Auf die konkret geprüfte Verzichtsvereinbarung über diese Zuwendung werden die persönlichen Voraussetzungen und die Formvorschriften der §§ 2347 und 2348 angewendet. | 1 | 1 |
+| `IWCG-WRONG-TESTAMENTARY-CLAUSE` | Der Verzicht nennt eine andere Klausel desselben Testaments. | — | 3 | 1 |
+| `IWCG-WAIVER-OF-A-TESTAMENTARY-LEGACY-HAS-NO-FORM` | Die Vermächtnisnehmerin hat den Verzicht nur privatschriftlich vereinbart. | — | 3 | 1 |
+| `IWCG-AGREEMENT-GIFTS-TO-AN-IDENTIFIED-THIRD-PARTY` | Der ursprüngliche Erbvertrag enthält ein Vermächtnis an eine außenstehende Dritte. Die Bedachte verzichtet beim Erblasser auf dieses Vermächtnis. | Der Vertrag mit dem Erblasser erfasst die konkret zugeordnete Zuwendung an einen Dritten aus dem bezeichneten Erbvertrag. · Auf die konkret geprüfte Verzichtsvereinbarung über diese Zuwendung werden die persönlichen Voraussetzungen und die Formvorschriften der §§ 2347 und 2348 angewendet. | 1 | 1 |
+| `IWCG-ORIGINAL-CONTRACTING-PARTY-IS-NO-THIRD-PARTY` | Die im ursprünglichen Erbvertrag bedachte Person hat den Erbvertrag selbst als Vertragspartei abgeschlossen. | — | 3 | 1 |
+| `IWCG-SEPARATELY-APPOINTED-SUCCESSOR-REMAINS-OUTSIDE` | Für die nachfolgende Person ist eine Eigenberufung getrennt festgestellt. | Der Vertrag mit dem Erblasser erfasst die genau bezeichnete testamentarische Erbeinsetzung oder das Vermächtnis der bedachten Person. · Auf die konkret geprüfte Verzichtsvereinbarung über diese Zuwendung werden die persönlichen Voraussetzungen und die Formvorschriften der §§ 2347 und 2348 angewendet. | 2 | 0 |
+| `IWCG-CONTRARY-TERM-OF-GIFT-WAIVER` | Der Verzicht erfasst nach der rechtlich geprüften Vereinbarung die bezeichnete nachrückende Person ausdrücklich nicht. | Der Vertrag mit dem Erblasser erfasst die genau bezeichnete testamentarische Erbeinsetzung oder das Vermächtnis der bedachten Person. · Auf die konkret geprüfte Verzichtsvereinbarung über diese Zuwendung werden die persönlichen Voraussetzungen und die Formvorschriften der §§ 2347 und 2348 angewendet. | 2 | 0 |
+
+## Erb- und Pflichtteilsverzicht, Erstreckung und gesetzliche Auslegungsregeln
+
+[Quellenzuordnung](../sources/packages/inheritance-waiver-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceWaiverEffects.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2346 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2349 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2350 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Geltung einer Verzichtsabrede im konkreten Erbfall ist vom festgestellten Vertragsschluss getrennt. Unbekannte Fortgeltung, fehlender Erbfall und streitige Vertragsauslegung sind sichtbar. Die Beispiele sind synthetisch.
+- § 2350 dient der dargestellten Anwendung als Auslegungsregel. Gemischte und zirkuläre Berufungslagen erfordern einen getrennt begründeten Auslegungs- und Erbgangnachweis. Keine Suche nach einem beliebigen Fixpunkt.
+- Die auf die gesetzliche Erbfolge beschränkte Fiktion ändert das tatsächliche Todesereignis und die beurteilten testamentarischen Verfügungen nicht. Der Anschluss von §§ 2303 und 2310 verlangt denselben Nachlass und einen nachweislich vollständigen Ausschluss der konkret benannten Person. Eine Teil-Erstreckung trägt den vollen Ausschluss nicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 133 (Auslegung der konkreten Willenserklärungen, insbesondere abweichende Vereinbarung.), § 157 (Vertragsauslegung, dokumentierte Rechtsmeinung und tatsächlicher Auslegungszweifel.), § 1922 (Absatz 1. Konkreter Erbfall als getrennt zu prüfendes Todesereignis.), § 1924 (Erste Ordnung und Repräsentation nach Stämmen im konkret maßgeblichen Erbfall.), § 1931 (Die gesetzliche Erbposition des Ehegatten kann den konkreten Erbgang mitbestimmen.), § 2303 (Für den konkret identifizierten Pflichtteilsberechtigten wird der notwendige § 2346-Beleg aus der Verzichtswirkung gewonnen.), § 2309 (Ausschluss fernerer Abkömmlinge bleibt eine eigenständige Entscheidung im geprüften Erbfall.), § 2310 (Satz 2. Wirksamer voller Erbverzicht und konkret bestätigte Erstreckung bedienen den gesonderten Adapter für denselben Quotenfall.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Lebenspartnerschaftsgesetz (LPartG) § 10 (Absatz 7. Die Regelungen über den Erbverzicht gelten entsprechend. Absatz 6 betrifft den Pflichtteil. Für die Personengruppe in § 2350 Absatz 2 BGB wird die konkrete rechtliche Lebenspartnerschaft geprüft.). [Archiv](../sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/lpartg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `IWEF-FULL-STATUTORY-WAIVER-AT-DEATH` | Der volle notariell vereinbarte Verzicht besteht beim belegten Erbfall. Er wirkt auf die gesetzliche Erbenstellung und den Pflichtteil. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. | 6 | 2 |
+| `IWEF-ONLY-COMPULSORY-SHARE-AT-DEATH` | Die wirksame Vereinbarung erfasst beim maßgeblichen Erbfall nur das Pflichtteilsrecht. | Der konkret bezeichnete Vertrag ist auf den Pflichtteil beschränkt. Dafür sind Umfang, Vertragsparteien und gesetzliche Form geprüft. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der im konkreten Umfang ausschließlich vereinbarte Pflichtteilsverzicht erfasst genau dieses Pflichtteilsrecht. | 9 | 0 |
+| `IWEF-DEFAULT-EXTENSION-TO-OWN-CHILD` | Die Tochter und ihr eigenes rechtliches Kind sind in der Erbakte zugeordnet. Für diesen Ausschnitt wurde keine abweichende Bestimmung festgestellt. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. · Der konkret wirksame volle Erbverzicht erstreckt sich im geprüften Umfang auf diesen rechtlich festgestellten Abkömmling des Verzichtenden. | 7 | 0 |
+| `IWEF-CONTRARY-TERM-FOR-THE-IDENTIFIED-CHILD` | Die Parteien nehmen in wirksamer Auslegung genau das Kind der verzichtenden Tochter aus. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. · Die wirksam bestimmte Ausnahme erfasst gerade diesen Abkömmling. Der gesetzliche Erstreckungszweig wird in diesem Ausschnitt verdrängt. | 7 | 0 |
+| `IWEF-EXTENSION-TO-A-CERTAIN-PART-ONLY` | Die Parteien beziehen das Kind der verzichtenden Tochter ausdrücklich in einen Teil ein. Eine vollständige Nichtzählung in der Pflichtteilsquote ist deshalb nicht belegt. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. · Der konkret wirksame volle Erbverzicht erstreckt sich im geprüften Umfang auf diesen rechtlich festgestellten Abkömmling des Verzichtenden. | 7 | 0 |
+| `IWEF-EXTENSION-FROM-COLLATERAL-RELATIVE` | Die Seitenverwandte verzichtet voll. Für ihr konkret bezeichnetes Kind liegt keine abweichende Bestimmung vor. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. · Der konkret wirksame volle Erbverzicht erstreckt sich im geprüften Umfang auf diesen rechtlich festgestellten Abkömmling des Verzichtenden. | 7 | 0 |
+| `IWEF-SPOUSAL-WAIVER-WITH-OWN-CHILD` | Der Verzicht des Ehegatten ist wirksam. Die Abstammung eines betroffenen Kindes allein eröffnet den Zweig des § 2349 nicht. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. | 8 | 0 |
+| `IWEF-NAMED-BENEFICIARY-REALLY-INHERITS` | Die auslegungsbedürftige Vereinbarung begünstigt Jens. Ein getrennt belegtes Testament macht ihn tatsächlich zum Erben. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. · Für den genau bezeichneten Vertrag und Begünstigten gilt im dokumentierten Zweifel die Auslegung, dass der Verzicht nur beim Erbenwerden dieser Person gelten soll. | 5 | 2 |
+| `IWEF-NAMED-BENEFICIARY-DOES-NOT-INHERIT` | Nach vollständiger Aktenprüfung ist Jens im konkreten Erbfall kein Erbe geworden. Die Auslegung des Verzichts gilt weiter. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Für den genau bezeichneten Vertrag und Begünstigten gilt im dokumentierten Zweifel die Auslegung, dass der Verzicht nur beim Erbenwerden dieser Person gelten soll. | 7 | 2 |
+| `IWEF-CIRCULAR-CLAIM-OF-HEIRSHIP-REMAINS-OPEN` | Die eingegebene Stellung von Jens ergäbe sich allein unter der vorausgesetzten Wirkung des Verzichts. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Für den genau bezeichneten Vertrag und Begünstigten gilt im dokumentierten Zweifel die Auslegung, dass der Verzicht nur beim Erbenwerden dieser Person gelten soll. | 5 | 4 |
+| `IWEF-DIFFERENT-PERSON-INHERITS` | Die genau geprüfte Akte weist eine andere Person aus. Jens' eigene tatsächliche Stellung bleibt offen. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Für den genau bezeichneten Vertrag und Begünstigten gilt im dokumentierten Zweifel die Auslegung, dass der Verzicht nur beim Erbenwerden dieser Person gelten soll. | 5 | 4 |
+| `IWEF-DESCENDANT-REALLY-BENEFITS` | Der rechtlich zugeordnete Vorteil trifft nach der Auslegung die andere Tochter Eva. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Der konkret festgestellte Verzicht schließt diese Person im geprüften gesetzlichen Erbrecht so aus, als ob sie den Erbfall nicht erlebt hätte. · Der für diese Person wirksame Verzicht erfasst im konkret geschuldeten Umfang das Pflichtteilsrecht. · Für die konkret verzichtende Person aus der Nachkommenschaft gilt im dokumentierten Zweifel die Auslegung, dass ihr Verzicht nur zugunsten der anderen Abkömmlinge, des Ehegatten oder Lebenspartners wirken soll. | 5 | 2 |
+| `IWEF-FAMILY-CONDITION-EXCLUDES-OUTSIDER` | Der Vorteil trifft eine konkret geprüfte Person außerhalb des § 2350 Abs. 2 genannten Kreises. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Für die konkret verzichtende Person aus der Nachkommenschaft gilt im dokumentierten Zweifel die Auslegung, dass ihr Verzicht nur zugunsten der anderen Abkömmlinge, des Ehegatten oder Lebenspartners wirken soll. | 7 | 2 |
+| `IWEF-DISPUTED-INTERPRETATION` | Die Akte enthält gegensätzliche Deutungen der auf den konkreten Verzicht anwendbaren Bedingungen. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 4 | 6 |
+| `IWEF-INTERPRETATION-SURVIVES-UNCONFIRMED-DEATH` | Die Regel zur benannten Begünstigung ist auslegungsrelevant, obwohl der angebliche Erbfall ausdrücklich nicht bestätigt wird. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. · Für den genau bezeichneten Vertrag und Begünstigten gilt im dokumentierten Zweifel die Auslegung, dass der Verzicht nur beim Erbenwerden dieser Person gelten soll. | 7 | 2 |
+
+## Persönlicher Vertragsschluss, gesetzliche Vertretung und notarielle Form beim Erbverzicht
+
+[Quellenzuordnung](../sources/packages/inheritance-waiver-formation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceWaiverFormation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2347 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2348 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Zeiten von Abgabe, vollständigem Vertragsschluss und späterer Genehmigung sind rechtlich zugeordnete Zeitmarken. Genehmigungsakte und die erste wirksame Aufforderung werden auf konkrete Partei und Vertrag bezogen. Der Fristkalender der besonderen Zweimonatsfrist wird als geprüfte Grenze übernommen.
+- Die Geschäftsfähigkeit nutzt bestehende Regeln zu §§ 104–107 BGB. Umfang familienrechtlicher oder sonstiger gesetzlicher Vertretung, Zustimmungslage, notarielle Beurkundung und Form gerichtlicher Protokolle können typisierte externe Beurteilungen benötigen. Einzelne §§ des BeurkG oder der ZPO werden in diesem Paket über ihre konkret einschlägige Prüffunktion zugeordnet.
+- Die Wirkung eines Mangels außerhalb der ausgewerteten Geschäftsfähigkeits-, Vertretungs-, Genehmigungs- und Formfragen benötigt eigene Prüfungen. Der konkrete bereits wirksame § 127a-Ersatz setzt den gerichtlich festgestellten Vergleich und die ihm zugeordneten konkreten Erklärungen voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 104 (Eigenständige Tatbestände der Geschäftsunfähigkeit zur tatsächlichen Erklärung.), § 105 (Wirkung auf die tatsächlich geprüfte eigene Willenserklärung und Zustand bei der Erklärung.), § 106 (Zuordnung beschränkter Geschäftsfähigkeit.), § 107 (Nachweis der für die jeweilige Partei notwendigen Einwilligung.), § 108 (Nachträgliche Genehmigung in hier einschlägiger gesonderter Konstellation.), § 125 (Formmangel. Die konkret geprüfte Wirksamkeitsbedingung erhält einen eigenen Befund.), § 127a (Gerichtlicher Vergleich mit genau der erforderlichen Protokollierung.), § 128 (Beurkundung erst des Antrags, sodann der Annahme.), § 1643 (Absatz 1. Soweit insbesondere die familiengerichtliche Genehmigung bei elterlicher Vertretung einschlägig ist.), § 1799 (Absatz 1. Die fallbezogene Prüfung der Genehmigung einer gesetzlichen Vertretung als Vormund bleibt eigenständig.), § 1823 (Aufgabenkreis und gesetzliche Vertretungsmacht des bestellten Betreuers.), § 1824 (Grenzen der Vertretungsmacht. Maßgeblich ist die Befugnis bei dem konkreten Geschäft.), § 1851 (Nummer 9. Vertraglicher Erbverzicht und die weiteren hier einschlägigen Aufhebungs- und Zuwendungsakte.), § 1855 (Erklärung des konkret zugehörigen Beschlusses gegenüber dem zuständigen Betreuer.), § 1856 (Wirksamkeit des Vertrages und gerichtlichen Beschlusses, Mitteilung, Aufforderung und eigene Genehmigung nach Ende der Betreuung.), § 1857 (Eine eigenständig berücksichtigte vorläufige Auflösung durch Widerruf gehört in die zusammenhängende Fallprüfung nach § 1856.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- BeurkG § 8 (Aufnahme der Niederschrift bei Beurkundung von Willenserklärungen.), § 9 (Inhalt der Niederschrift mit Beteiligten und ihren Erklärungen.), § 10 (Feststellung der Beteiligten.), § 12 (Erklärungen durch Vertreter und gesetzliche Nachweise.), § 13 (Vorlesen, Genehmigung und Unterschriften oder rechtlich zulässiger Ersatz.), § 17 (Die zur konkreten Beurkundung gehörende fachliche Prüfung wird als Feststellung erfasst.). [Archiv](../sources/originals/beurkg-gii-xml-20260506-174940/beurkg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/beurkg/xml.zip)
+- ZPO § 160 (Absätze 1 bis 3, insbesondere Aufnahme des gerichtlichen Vergleichs nach Absatz 3 Nummer 1.), § 162 (Absatz 1. Behandlung und Genehmigung des protokollierten Vergleichs.), § 278 (Absatz 6. Ein Beschlussvergleich wird nur aufgenommen, soweit die Voraussetzungen des § 127a BGB für den konkret gewählten Weg rechtlich fachlich geprüft sind.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `IWFM-TWO-IDENTIFIED-PARTIES-AND-ONE-RECORDED-WAIVER` | Der voll geschäftsfähige Erblasser und die rechtlich bezeichnete Tochter schließen den konkret notariell beurkundeten Erbverzicht. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 3 | 0 |
+| `IWFM-CONTRACT-LIMITED-TO-COMPULSORY-SHARE` | Die gleich gebundene notarielle Abrede bezieht sich ausdrücklich nur auf das Pflichtteilsrecht der Verzichtenden. | Der konkret bezeichnete Vertrag ist auf den Pflichtteil beschränkt. Dafür sind Umfang, Vertragsparteien und gesetzliche Form geprüft. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 3 | 0 |
+| `IWFM-MINOR-TESTATOR-PERSONALLY-WITHOUT-CONSENT` | Der sechzehnjährige Erblasser hat den Verzicht mit seiner Mutter persönlich beim Notar abgeschlossen. Eine allgemeine Zustimmung der Vertreter ist für diesen besonderen Abschluss nicht eingetragen. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Für diesen persönlich abgegebenen Vertragsschluss braucht der beschränkt geschäftsfähige Erblasser keine Zustimmung seines gesetzlichen Vertreters. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 2 | 0 |
+| `IWFM-PERSONALLY-ACTING-INCAPABLE-TESTATOR` | Der bei Abgabe rechtlich als geschäftsunfähig festgestellte Erblasser erscheint persönlich. Eine gesetzliche Vertretung ist nicht beteiligt. | Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 5 | 0 |
+| `IWFM-TEMPORARY-DISTURBANCE-DURING-THE-DECLARATION` | Beim tatsächlich abgegebenen Akt ist ein einschlägiger vorübergehender Zustand festgestellt. Eine Zulassung gesetzlicher Vertretung allein aufgrund dieses Zustands ergibt sich hieraus nicht. | Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 5 | 0 |
+| `IWFM-INCAPABLE-ACTUAL-STATUTORY-REPRESENTATIVE` | Der als geschäftsunfähig festgestellte Erblasser gibt die Erklärung durch die hierfür rechtlich befugte gesetzliche Vertretung ab. Die zusätzlich erforderlichen Genehmigungen sind für dieses Geschäft geprüft. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der geschäftsunfähige Erblasser wird für den konkret bezeichneten Vertrag rechtlich durch seinen nachweislich dazu befugten gesetzlichen Vertreter vertreten. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 3 | 0 |
+| `IWFM-INCAPABLE-BUT-ONLY-ORDINARY-AGENCY` | Die als Stellvertreterin aufgetretene Person beruft sich auf eine Vollmacht. Sie ist für diese Erklärung nach dem konkreten Befund keine gesetzliche Vertreterin. | Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 5 | 0 |
+| `IWFM-CAPACITY-RECORDS-CONTRADICT-EACH-OTHER` | Die unterschreibende Person und der Erblasser sind identisch. Die beiden beurteilten Akten nennen für denselben Zeitpunkt einmal Minderjährigkeit und einmal Volljährigkeit. | Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 3 | 1 |
+| `IWFM-PRIVATE-DOCUMENT-NOT-NOTARIZED` | Beide Beteiligten sind sich einig, aber die Vertragserklärungen sind nur privatschriftlich festgehalten. | Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. | 5 | 0 |
+| `IWFM-JUDICIAL-SETTLEMENT-SUBSTITUTES-FORM` | Unter den konkreten Beteiligten wurde der bezeichnete Verzicht in einem gerichtlichen Vergleich geschlossen und beide Erklärungen sind im dafür wirksamen Protokoll aufgenommen. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Das konkret zugeordnete gerichtliche Vergleichsprotokoll ersetzt die notarielle Form dieses Verzichtsvertrags. | 3 | 0 |
+| `IWFM-SEPARATE-ACTUAL-NOTARIAL-RECORDINGS` | Konkreter Antrag und dessen spätere Annahme wurden für denselben Inhalt getrennt notariell aufgenommen. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die beiden dem Verzichtsvertrag zugeordneten Erklärungen wurden in gesetzlicher Folge getrennt notariell beurkundet. | 3 | 0 |
+| `IWFM-NOTARIAL-RECORD-RELATES-TO-ANOTHER-INTEREST` | Die notarielle Urkunde trägt dieselben Personennamen. Sie bezieht sich konkret nur auf einen anderen Vertragsgegenstand. | Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. | 5 | 0 |
+| `IWFM-REGISTERED-LIFE-PARTNERSHIP` | Die nach dem konkreten Befund bestehende Lebenspartnerschaft wird für den Erbverzicht nach dem LPartG entsprechend behandelt. | Die konkret bezeichneten Parteien haben einen nach Umfang und persönlichen Voraussetzungen geprüften Vertrag über den Verzicht auf das gesetzliche Erbrecht geschlossen. · Der Erblasser hat die für diesen Verzicht geprüfte Erklärung persönlich abgegeben. · Die Formanforderung der notariellen Beurkundung gilt für beide zu genau diesem Verzicht gehörenden Vertragserklärungen. | 3 | 0 |
+| `IWFM-CONTRACT-AFTER-THE-TESTATOR-DIED` | Die in der Akte eingetragene Vereinbarung liegt ausdrücklich nach dem amtlich belegten Tod des Erblassers. | — | 6 | 0 |
 
 ## Besichtigung, Urkundeneinsicht und Vorlegung nach §§ 809–811 BGB
 
@@ -26175,6 +26390,66 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675x-ZEHN-GESCHAEFTSTAGE-BEWEIS-UND-RECHTSBEHELFE` | Erstattungsverlangen erreicht die Bank Samstag. Die eigene Beweisanforderung verändert das ermittelte gesetzliche Fristende nicht. | Vollständige Erstattung hält die Zehn-Geschäftstage-Frist am letzten Tag ein · Der Zahler hat auf tatsächliches Verlangen beide konkreten anspruchsbegründenden Tatsachen belegt · Tatsächliche Ablehnung unterrichtet zutreffend über die einschlägigen Beschwerde- und Schlichtungsmöglichkeiten · Die rechtzeitig geltend gemachte bedingungslose Erstattung darf mangels konkreter Ausschlussvereinbarung nicht abgelehnt werden | 1 | 0 |
 | `675x-EWR-TEIL` | Für den genau bezeichneten Zahlungsteil liegt eine gemischte Beteiligung mit einem Dienstleister außerhalb des EWR oder ein Vergleichsfall mit bloßer Drittstaatenwährung vor. | Der bedingte Anspruch entfällt für den einschlägigen EWR-Innenteil des Mischfalls · Für Absätze 2 bis 5 kann im konkret betroffenen Mischfall wirksam abgewichen werden | 1 | 0 |
 
+## Haftungsausschluss wegen außergewöhnlicher Ereignisse und gesetzlicher Pflichten nach § 676c BGB
+
+[Quellenzuordnung](../sources/packages/payment-chapter-exclusions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentChapterExclusionsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 676c | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das amtlich bereitgestellte konsolidierte BGB-XML ordnet Kapitel 3 unter BJNR001950896BJNG026300140 zwischen § 675i und § 675j ein. § 676c schließt den letzten Kapitelabschnitt ab; der folgende Untertitel beginnt mit § 677.
+- Die Voraussetzungen außergewöhnlicher Ereignisse und die Wirksamkeit sowie konkrete Reichweite einer einschlägigen Verpflichtung sind individuell zugeordnete rechtliche Beurteilungen. Das Fallpaar zu § 46 GwG übernimmt die dazu erforderlichen Feststellungen. GWG-Fristen werden hier nicht berechnet.
+- Außerhalb des erfassten Kapitels liegende Rechtsgrundlagen sowie selbständige Folgefragen werden getrennt beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675j (Beginn des Kapitels 3 im gepinnten XML), § 675i (Letzte Vorschrift des vorangehenden Kapitels), § 676a (Abs. 1, Innenregress im selben Kapitel), § 677 (Erste Vorschrift des folgenden Untertitels). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- GwG § 46 (Abs. 1 gesetzlich gebotene Nichtdurchführung der betroffenen Zahlung und Abs. 2 zulässige Durchführung in konkreten Sonderfällen). [Archiv](../sources/originals/gwg-gii-xml-20260831-215514/gwg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/gwg_2017/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. 119. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `676c-WELCHE-FORDERUNGEN` | Der Anwendungsbereich des dritten Kapitels wird für eine konkrete Erstattungsposition und einen Anspruch zwischen zwei Zahlungsdienstleistern geprüft. | Die konkrete §-675y-Forderung fällt in den Bereich des gesetzlichen Ausschlusses · Auch Innenausgleich nach § 676a fällt bei eigenständig belegter Schuldnerrolle in Kapitel 3 | 1 | 0 |
+| `676c-KONKRETE-AUSSCHLUSSGRÜNDE` | Ein externer Ausfall oder eine gesetzlich gebotene Transaktionssperre betrifft nach eigener Prüfung die konkrete Zahlung. Die Pflicht und die kausale Beeinträchtigung werden getrennt beurteilt. | Ein externes, unvorhersehbares und auch bei gebotener Sorgfalt nicht vermeidbares Ereignis trägt den Ausschluss · Gesetzliche Verpflichtung hat kausal die geltend gemachte Zahlungsstörung herbeigeführt | 1 | 1 |
+
+## Andere Rechtsgrundlagen, Haftungsbegrenzung und Zwischenstellen nach § 675z BGB
+
+[Quellenzuordnung](../sources/packages/payment-consequential-damages.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentConsequentialDamagesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675z | 8 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Anspruchsidentität, verbleibende Anspruchsvoraussetzungen nach anderen Rechtsgrundlagen, wesentliche Ursache, Verschulden, Wirksamkeit einer Abrede und Euro-Bewertung bleiben ausdrücklich zugeordnete Beurteilungen.
+- Geprüfte Höchstgrenze ist die gesetzlich bezeichnete Haftungsbegrenzung auf 12.500 Euro. Weitere individualvertragliche Lösungen, Vergleiche, ausländische Regeln sowie allgemeine Ansprüche bei territorialeingeschränktem Satz 3 benötigen eine gesonderte Beurteilung.
+- Ist weder ein tatsächlich erteilter Auftrag noch dessen Zugehörigkeit zum konkreten Zahlungsvorgang feststellbar, bleibt die in diesem Paket ausführbare §-675z-Bewertung offen beziehungsweise außerhalb ihrer Voraussetzungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675u (S. 1–5), § 675y (Abs. 1–6 und insbesondere Abs. 5 S. 1), § 280 (Abs. 1, eine mögliche weitere Anspruchsgrundlage), § 276 (Abs. 1–3, allgemeines Vertretenmüssen), § 278 (S. 1, ergänzend zur speziell geprüften Zurechnung), § 675d (Abs. 6 S. 1 Nr. 1 Buchst. b), § 675e (Abs. 2 Nr. 1 und Abs. 4), § 675o (Abs. 3, beschränkte Zugangsfiktion), § 675f (Abs. 1–4). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. 176–177. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. 118. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675z-EIGENER-FOLGESCHADEN` | Der Ausfall derselben Zahlung verursacht einen weiteren finanziellen Schaden. Für diesen Posten ist die sonstige Anspruchsgrundlage ausdrücklich festgestellt. | Eine andere Anspruchsgrundlage für die gesetzlich geregelte, identische Erstattungsposition tritt zurück · Die nachgewiesene eigenständige Rechtsgrundlage trägt die zusätzliche Schadensposition | 0 | 1 |
+| `675z-GELTUNG-DER-HAFTUNGSGRENZE` | 15.000 Euro zusätzlicher Verlust und der genaue Inhalt einer wirksamen Begrenzung sind belegt. Die Rechtsnatur des Schadens wird in Varianten geprüft. | Mit gültiger Abrede und ohne Ausnahme bleiben 12.500 Euro · Ein konkret belegter Zinsschaden bleibt in voller Höhe außerhalb der Grenze | 1 | 0 |
+| `675z-ZWISCHENBANK-UND-ZURECHNUNG` | Die Verantwortlichkeit einer tatsächlich zwischengeschalteten Stelle ist festgestellt. Die Vorgabe durch den Nutzer und der Ort der beteiligten Zahlungsdienste werden variiert. | Die Bank muss den Fehler der nicht vorgegebenen Zwischenstelle wie eigenes Verschulden vertreten · Die Zwischenstelle wurde tatsächlich vorgegeben und verursachte den Fehler im Wesentlichen · Die vom Nutzer vorgegebene verantwortliche Zwischenstelle schuldet ihm die belegten 15.000 Euro · Bei genau einem EWR-Endanbieter ist die gesetzliche Zurechnung für diesen EWR-Teil nicht anwendbar | 0 | 0 |
+| `675z-TEILBETRAG-AUS-FEHLKENNUNG` | Eine fehlerhafte Kennung des Nutzers betrifft konkret 5.000 Euro des zusätzlichen Verlustes. Für den verbleibenden Schaden ist die übrige Haftungsgrundlage festgestellt. | Die belegte Teileinrede lässt einen ersatzfähigen Rest von 10.000 Euro | 0 | 1 |
+
 ## Kundenkennung, Ausführungsumfang und unzuordenbare Angaben nach § 675r BGB
 
 [Quellenzuordnung](../sources/packages/payment-customer-identifiers.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentCustomerIdentifiersCases.lean)
@@ -26203,6 +26478,39 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675r-CODE-UND-WIRKUNGSUMFANG` | Der mitgeteilte Kontocode bezeichnet eindeutig ein zugeordnetes bestehendes Konto. Der Zahler hat daneben einen anderen Empfängernamen genannt. | Das tatsächlich kommunizierte und benutzte Verfahren ist eine Kundenkennung für die Kontozuordnung · Der beteiligte Zahlungsdienstleister darf den verwendeten Code im Anwendungsbereich des BGB als Grundlage verwenden · Der zu dieser Kennung gehörige Empfänger ist von der begrenzten Ordnungsgemäßheitswirkung erfasst | 1 | 1 |
 | `675r-ERKENNBAR-UNZUORDENBAR` | Für genau diesen Auftrag steht erkennbare Unzuordenbarkeit fest. Vergleichsfälle betreffen eine bekannte Kontozuordnung oder nur eine spätere andere Zuordnungszeit. | Konkrete Unzuordbarkeit wurde dem Zahler unverzüglich mitgeteilt | 1 | 1 |
 | `675r-GEZAHLTER-BETRAG` | Konkrete für einen nicht zuordenbaren Auftrag entrichtete Mittel werden gesondert von der Mitteilungspflicht geprüft. | Für den konkret geprüften Auftrag sind gezahlte 153,00 Einheiten herauszugeben | 1 | 1 |
+
+## Anzeigepflicht, 13-Monats-Frist und Erhaltung bestimmter Folgeansprüche nach § 676b BGB
+
+[Quellenzuordnung](../sources/packages/payment-error-notifications.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentErrorNotificationsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 676b | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Quelle erfasst das dritte Unterkapitel Haftung (§§ 675u–676c) und knüpft die gesonderten Ausnahmen für andere Ansprüche in Abs. 3 und 5 an § 675z Satz 1. Unverzüglichkeit und Einordnung eines konkreten Fehlers sind gesonderte Sachverhaltsfeststellungen.
+- Übliche 13-Monats-Frist wird über §§ 186–188 berechnet. Ort, örtliche Feiertage und die Geltung der Verschiebung nach § 193 werden gesondert erfasst. Eine wirksame, für einen Nichtverbraucher einschlägige andere Frist kann nach § 675e Abs. 4 mit ihrem individuell beurteilten Ende ausgewertet werden.
+- Art. 248 § 7 und § 14 betreffen die Zahlerseite. § 10 kann auch rechtlich einschlägige Empfängerinformationen zu § 8 erfassen. Rechtlich richtige Inhalte, zulässige Form und tatsächliche Unterrichtung werden je Vorgang getrennt vorausgesetzt. Die Reichweite nur nach Art. 248 § 11 hinreichender Information ist eine eigene nicht automatisch entschiedene Beurteilung.
+- Der Fristbeginn ist entweder belegbar, für den Bewertungszeitpunkt ausdrücklich ausgeschlossen oder offen. Beim Ausschluss zählt in der Leitprüfung zu Abs. 5 die Anzeige beim Kontoführer auch für Ansprüche gegen den beteiligten Auslösedienst entsprechend der Gesetzesbegründung.
+- Erfasst werden Steuerungsfälle mit belegtem Auftrag und unabhängig davon auch konkret verbuchte, unautorisierte Belastungen ohne vom Nutzer erteilten Auftrag. Der Gegenstand muss über Zahlungs-ID, Dienstverhältnis und Buchung zuordenbar sein.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 186 (Anwendungsbereich der in §§ 187–193 geregelten Zählregeln), § 187 (Abs. 1, Ereignistag wird bei kalendarischer Rechnung nicht mitgerechnet), § 188 (Abs. 2–3, Monatsfrist einschließlich Kalendertagsersatz), § 193 (Gesonderte Verschiebung des Fristendes unter ausdrücklich benannten lokalen Voraussetzungen), § 675e (Abs. 4, gesetzlich begrenzte Möglichkeit anderer Fristvereinbarungen für Nichtverbraucher), § 675n (Abs. 1, tatsächlicher Zugang des Zahlungsauftrags in den Art.-248-Varianten), § 675z (S. 1, Identität und Abgrenzung der abschließend geregelten anspruchsbezogenen Rechtsfolgen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB, Art. 248 § 7 EGBGB, Art. 248 § 8 EGBGB, Art. 248 § 10 EGBGB, Art. 248 § 11 EGBGB, Art. 248 § 14 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. 178–179. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `676b-FESTSTELLUNG-UND-ANZEIGE` | Der Nutzer stellt den eigenen Zahlungsfehler fest. Seine frühe Anzeige bleibt nach Rechtsprüfung subjektiv verspätet, wahrt aber die gesonderte Höchstfrist. | Konkrete Fehlerfeststellung hat die unverzügliche Meldepflicht ausgelöst · Dieselbe tatsächliche Anzeige wahrt dennoch die Höchstfrist | 1 | 0 |
+| `676b-REGULÄRE-UND-SPÄTERE-INFORMATION` | Die Belastung erfolgt am 31. Oktober 2026. Erste wirksame Information am selben Tag oder am 3. November und die jeweils betroffenen Rechtspositionen werden getrennt betrachtet. | Mit wirksamer Rahmeninformation ist der 30. November 2027 der letzte Tag · Erst spätere Unterrichtung lässt die Frist bis zum 3. Dezember laufen · Rechtlich vollständige Einzelzahlungsinformation nach Zugang und vor Belastung lässt die spätere Belastung als Anker bestehen · Im vollständigen und rechtzeitig unterrichteten Dossier ist die konkret erst verspätet gemeldete Hauptposition ausgeschlossen · Auch die konkret belegte Einwendung des Haftungsunterkapitels fällt beim eigenen Dienstleister unter die Frist | 1 | 1 |
+| `676b-KONTOFÜHRER-UND-AUSLÖSER` | Eine tatsächlich über den Auslösedienst eingeleitete Zahlung betrifft das eigene Konto. Frühe Anzeige an den Auslöser und an den Kontoführer werden getrennt geprüft. | Die konkret fristauslösende Information stammt vom Kontoführer · Meldung nur an den Auslösedienst vermeidet den Ausschluss der Hauptposition beim Kontoführer nicht · Rechtzeitige Anzeige an die Kontobank erhält die andere Rechtsposition auch gegen den konkret beteiligten Auslösedienst · Der Nutzer war nachweislich schuldlos verhindert und kann diesen anderen Anspruch gegen den Auslöser weiterhin geltend machen | 0 | 0 |
+| `676b-ANDERER-ANSPRUCH-BEI-VERHINDERUNG` | Schuldlose Verhinderung bei genau dieser Frist. Die Sonderregel wird für eine andere Forderung dem Hauptanspruch gegenübergestellt. | Schuldlose Verhinderung an der genau feststehenden Frist erhält den anderen Anspruch gegen den eigenen Anbieter | 1 | 0 |
+| `676b-BELASTUNG-OHNE-NUTZERAUFTRAG` | Das Konto wurde ohne Nutzerauftrag tatsächlich unautorisiert belastet. Die konkret dokumentierte Kontobuchung trägt die Einordnung der Meldung. | Fristgerechte Meldung ist anhand der tatsächlichen Belastung ohne einen Nutzerauftrag belegt | 0 | 0 |
 
 ## Ausführungsfrist, Weiterleitung und geografische Ausnahmen nach § 675s BGB
 
@@ -26238,13 +26546,40 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675s-WEITERLEITUNG-UND-VERRECHNUNG` | Empfängerbank leitet Lastschriftauftrag an die Zahlerbank. Die vereinbarte Frist und die gesonderte gesicherte Verrechnung haben verschiedene Grenzzeiten. | Weiterleitung erreicht den richtigen Zahlerdienstleister innerhalb der vereinbarten Frist · Frühe tatsächliche Weiterleitung ermöglicht Verrechnung am mitgeteilten Fälligkeitstag | 1 | 0 |
 | `675s-EWR-AUSNAHMEN` | USD mit zwei EWR-Endanbietern und Euro-Zahlung mit Anbieter außerhalb des EWR werden jeweils für genau den bezeichneten Teil geprüft. | Der gemischte Zahlungsvorgang verdrängt die allgemeine Frist und Papierverlängerung innerhalb des EWR · Drittstaatenwährung bei EWR-Endanbietern schließt auch die Sonderfrist aus Satz 2 im EWR-Teil aus · Die Weiterleitung ist für den bestätigten EWR-Bestandteil bei Drittstaatenwährung vertraglich abdingbar | 1 | 0 |
 
-## Erstattung, Rückvaluta, Wiederbeschaffung und Nachforschung nach § 675y BGB
+## Nachweis ordnungsgemäßer technischer Ausführung nach § 676 BGB
 
-[Quellenzuordnung](../sources/packages/payment-execution-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentExecutionRemediesCases.lean)
+[Quellenzuordnung](../sources/packages/payment-execution-proof.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentExecutionProofCases.lean)
 
 | Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
 |---|---:|---:|---:|---:|---|
-| § 675y | 24 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 676 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Nachweise betreffen den bezeichneten Zahlungsdienst und den technischen Ablauf. Die rechtliche Qualität von Aufzeichnungen, Buchung und technischer Störung werden pro Vorgang beurteilt.
+- Die tatsächliche Autorisierung und interne Beweislast zwischen Kontoführer und Auslösedienstleister gehören zu den gesonderten Regeln der §§ 675w und 676a. Eine positive Entscheidung über die behauptete ordnungsgemäße Ausführung folgt aus der Nachweislast allein nicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675e (Abs. 4, Abbedingung bei Nichtverbrauchern), § 675i (Abs. 2 Nr. 3, Abrede für genau das konkrete Kleinbetragsinstrument), § 675f (Abs. 1–4, Nutzer- und Vertragsrollen), § 675w (S. 1–4, gesonderte Autorisierungsbeweisfrage), § 676a (Abs. 2–3, gesonderter Innenstreit). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. 118. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `676-STREIT-OHNE-AUSFÜHRUNG` | Ein konkret erteilter Auftrag ist nachweislich nicht ausgeführt. Nutzer und Anbieter streiten über die ordnungsgemäße Durchführung. | Der eigene Dienstleister trägt die technische Nachweislast auch ohne ausgeführten Auftrag · Wirksam vereinbarte Kleinbetragsabweichung kann diese konkrete Nachweispflicht ausschließen | 1 | 0 |
+| `676-BUCHUNG-UND-TECHNIK` | Technische Belege der eigenen Bank liegen in getrennten Aufzeichnungen vor. Die Varianten ändern Buchungsinhalt, Zeitidentität oder Nachweis einer Störung. | Aufzeichnung des bezeichneten Auftrags ist eigenständig nachgewiesen · Ordnungsgemäße Verbuchung des bezeichneten Auftrags ist belegt · Keine technische Beeinträchtigung dieses Vorgangs ist nachgewiesen | 1 | 1 |
+
+## Erstattung, Rückvaluta, Wiederbeschaffung und Nachforschung nach § 675y BGB
+
+[Quellenzuordnung](../sources/packages/payment-execution-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentExecutionRemediesCounterCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675y | 24 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -26270,6 +26605,9 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675y-VERSPAETUNG-UND-VALUTA` | Verspäteter Zahlungseingang und verspätete Weiterleitung sind verschiedene Vorgänge. Fehlender Empfang wird nicht als bloße Verspätung bewertet. | Bei belegter verspäteter Ausführung kann der Zahler Veranlassung der Korrektur verlangen · Zahlerbank kann die Gutschrift mit zutreffender hypothetischer Wertstellung beim Empfängerdienstleister geltend machen · Bei Einschaltung des Auslösedienstes trägt der kontoführende Anbieter den Korrekturweg · Rechtzeitiger Eingang beim Empfängerdienstleister ist für diesen Korrekturanspruch positiv nachgewiesen · Bei tatsächlich verspäteter Empfängerweiterleitung besteht Empfängeranspruch auf korrigierte Gutschrift · Nach rechtzeitiger Weiterleitung trägt bestätigte Nichtausführung den geprüften Erstattungsweg · Vollständiger tatsächlich nachgewiesener lediglich verspäteter Zahlungseingang ist der gesonderte Einwand · Die Empfängerbank schuldet bei lediglich verspätetem Zahlungseingang die Gutschrift wie bei ordnungsgemäßer Ausführung | 0 | 0 |
 | `675y-FEHLKENNUNG-UND-WIEDERBESCHAFFUNG` | Korrekt verarbeitete fehlerhafte Kundenkennung weist auf einen anderen Empfänger. Wiederbeschaffung, Kooperation und spätere schriftlich erbetene Information werden einzeln geprüft. | Auf konkretes Verlangen unternahm der Zahlerdienstleister die nachgewiesenen verfügbaren Bemühungen · Tatsächlich empfangende Bank hat der Zahlerbank die erforderlichen Wiederbeschaffungsinformationen genannt · Nach unmöglicher Wiederbeschaffung erhielt der Zahler auf schriftlichen Antrag die verfügbaren Informationen · Fallbezogenes nach der Rahmenvereinbarung geschuldetes Entgelt für nachgewiesene Wiederbeschaffungstätigkeit | 0 | 0 |
 | `675y-NEBENKOSTEN-UND-NACHFORSCHUNG` | Neben der möglichen Haupterstattung wurden aufgrund des konkreten Ausführungsfehlers Zinsen berechnet. Ein Nachforschungsverlangen ging ein. | Konkret berechnete Zinsen für den geprüften Ausführungsfehler sind zu erstatten · Der Anbieter weist Nachforschung zum konkret verlangten Auftrag und tatsächliche Mitteilung des Ergebnisses nach | 0 | 0 |
+| `675y-GEGENPROBE-DRITTWÄHRUNG` | Zwei EWR-Endanbieter. Für dieselbe nicht ausgeführte Zahlung wird ein Abzug nach § 675q Abs. 1 beanstandet. Die Währung ist als US-Dollar bestätigt oder noch offen. | Die separaten Voraussetzungen für die Erstattung des vollständigen Hauptbetrags sind erfüllt | 1 | 1 |
+| `675y-GEGENPROBE-VOLLER-VERSPÄTETER-EINGANG` | Der vollständige Betrag erreicht die Empfängerbank, aber nachweislich verspätet. Eine Vergleichsvariante enthält noch keinen belegten Ausführungsstatus. | Die tatsächlich verspätete Ausführung führt zu der spezifischen Wertstellungsposition | 1 | 1 |
+| `675y-GEGENPROBE-ÜBERGANG` | Derselbe Altvertrag von 2017. Die konkrete Abwicklung beginnt einmal am 12. Januar 2018 und einmal am gesetzlichen Stichtag 13. Januar 2018. | Die aktuelle §-675y-Haupterstattung ist für den am Stichtag begonnenen Vorgang anwendbar | 1 | 0 |
 
 ## Änderungen von Zahlungsdiensterahmenverträgen nach § 675g BGB
 
@@ -26527,6 +26865,35 @@ Für 6443 der 9192 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675v-BETRUG-UND-PFLICHTVERSTOSS` | Gesamtverlust kann aus nachgewiesenem Betrug, einer konkreten gesetzlichen Nutzerpflicht oder wirksam vereinbarten Nutzungsbedingung resultieren. | Belegter Betrug des Zahlers zum erstattungsbezogenen Vorgang macht ihn für den ganzen Schaden ersatzpflichtig · Grob fahrlässige kausale Verletzung der geprüften Pflicht nach § 675l führt zum Vollschaden · Konkrete wirksame Instrumentenbedingung wurde grob fahrlässig und für den Schaden ursächlich verletzt | 1 | 0 |
 | `675v-AUTHENTIFIZIERUNG-UND-REGRESS` | Die unterbliebene Anforderung durch den Dienstleister des Zahlers und fehlende Annahme durch die Empfängerseite wirken getrennt. | Fehlendes Verlangen starker Authentifizierung schützt den konkret geprüften Zahler vor Haftung · Empfänger hat das für die Zahlung zugeordnete starke Verfahren nicht akzeptiert und die Zahlerausnahme greift · Tatsächlich festgestellter Betrug des Zahlers lässt den Vollschaden trotz fehlender Authentifizierungsanforderung bestehen · Der für die Nichtakzeptanz kausal belegte Schaden in Höhe von 96 Euro ist gerade gegen den nichtakzeptierenden Empfänger regressfähig | 0 | 0 |
 | `675v-ANZEIGE-UND-MELDEMITTEL` | Eine Anzeige vor Instrumentennutzung und die vor Nutzung tatsächlich fehlende gesetzliche Meldegelegenheit werden gesondert überprüft. | Nach der formell einschlägigen Anzeige verwendetes Instrument führt zur gesetzlichen Schutzausnahme · Der zeitlich frühere konkret relevante Ausfall der vorgesehenen Mittel verdrängt die beschränkte Haftung · Bewiesene betrügerische Absicht trägt die vollumfängliche Haftung trotz der vorherigen Verlustanzeige | 1 | 0 |
+
+## Innenausgleich und Nachweise des Auslösedienstleisters nach § 676a BGB
+
+[Quellenzuordnung](../sources/packages/payment-provider-recourse.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentProviderRecourseCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 676a | 7 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die übrige Haftung gegenüber dem Nutzer, rechtlich wirksame Erfüllung einschließlich nicht monetärer Positionen, der Verantwortungsbereich eines anderen Beteiligten und konkreter eigener Euro-Schaden sind auf denselben Zahlungsvorgang bezogene Feststellungen.
+- Das Auftragsdossier und das im Abs.-2-Weg genutzte Ausführungsdossier betreffen beide dieselbe konkrete Zahlung und denselben Kontoführer. Die Variante des Regresses für eine unautorisierte Belastung ohne zuordenbare Auftragsakte muss eigenständig beurteilt werden.
+- Ein erfolgreicher technischer Einzelnachweis entscheidet weder die gesamte Haftung im Innenverhältnis noch den Nutzeranspruch automatisch.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675u (S. 2–5, ein erfüllter Nutzeranspruch kann den Innenregress veranlassen), § 675y (Abs. 1–7, getrennte konkrete Erstattung beziehungsweise Berichtigung), § 675z (S. 1–6, eigenständige konkret erfüllte Schadensposition), § 675w (S. 2, technische Authentifizierung), § 675n (Abs. 1, rechtlicher Zugang beim bezeichneten Kontoführer), § 675d (Abs. 6 S. 1 Nr. 1, getrennte Gebietsgrenzen der Zahlungshaftung), § 675f (Abs. 2–4, Abgrenzung Kontoführer, Auslöser und Auftrag). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. 177–178. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `676a-INNENAUSGLEICH-NACH-ERFÜLLUNG` | Die Kontobank hat dem Nutzer aus dem konkreten Auftrag erstattet. Die Ursache in der Sphäre des Auslösers und die Höhe des eigenen Schadens werden geprüft. | Der tatsächlich leistende Anbieter kann 30 Euro eigenen Verlust vom verantwortlichen Auslöser verlangen | 1 | 0 |
+| `676a-STREIT-ÜBER-AUTORISIERUNG` | Kontobank und konkret beteiligter Auslöser streiten über die Autorisierung der tatsächlich ausgeführten Zahlung. | Auslösedienst hat die konkrete Authentifizierung im eigenen Bereich nachgewiesen · Auslösedienst hat die Aufzeichnung des tatsächlich ausgeführten Vorgangs nachgewiesen · Der Nachweis zur fehlenden eigenen technischen Beeinträchtigung ist gelungen | 0 | 1 |
+| `676a-STREIT-ÜBER-DURCHFÜHRUNG` | Der Auftrag wurde nicht ausgeführt. Der Auslöser muss im Innenstreit die richtigen Zugangs- und technischen Belege zu genau diesem Vorgang vorlegen. | Der Zahlungsauftrag ist beim richtigen Kontoführer gemäß § 675n zugegangen · Der Auslöser hat seine technische Protokollierung nachgewiesen · Der Auslöser hat nachgewiesen, dass sein Bereich den Vorgang technisch nicht beeinträchtigt hat | 1 | 0 |
 
 ## Quittung, Kosten, Überbringermacht und Schuldschein (§§ 368–371 BGB)
 

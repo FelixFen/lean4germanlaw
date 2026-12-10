@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "normSet": "bgb-gii-xml-20261202-215508",
   "id": "payment-execution-remedies",
-  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentExecutionRemediesCases",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentExecutionRemediesCounterCases",
   "limits": [
     "Nichtausführung, Fehlausführung und verspätete Ausführung haben getrennte rechtliche Auswirkungen. Die Autorisierung ist als eigenständige rechtlich belegte Prämisse erforderlich.",
     "Nur fachlich zugeordnete Original- und Teilbeträge dürfen verrechnet werden. Erstattung, Berichtigung, Nebenkosten und valutarische Gutschrift haben individuelle Aussagegegenstände.",
@@ -12,7 +12,9 @@
   "proofModules": [
     "GermanLegalLean.Statutes.BGB.PaymentExecutionRemedies",
     "GermanLegalLean.Statutes.BGB.PaymentRecoveryAndTrace",
-    "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies"
+    "GermanLegalLean.Statutes.BGB.PaymentExecutionRemediesCases",
+    "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies",
+    "GermanLegalLean.Verification.IndependentPaymentExecutionTransition"
   ],
   "sections": [
     {
@@ -40,12 +42,19 @@
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.PaymentExecutionRemediesCases.push_amount_account_and_receipt_proof_are_independent_consequences",
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCounterCases.two_eea_providers_with_us_dollar_transfer_do_not_support_the_specific_illegal_fee",
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCounterCases.proved_late_arrival_does_not_turn_an_execution_into_missing_performance",
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCounterCases.legacy_framework_receives_current_section_only_for_transfers_started_on_or_after_transition",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.authorization_order_failure_full_principal_and_the_matched_account_are_distinct",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.actual_initiator_and_exact_chapter_exceptions_do_not_switch_the_debtor",
-            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.denying_an_alternative_performance_description_does_not_prove_a_failure"
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.denying_an_alternative_performance_description_does_not_prove_a_failure",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionTransition.the_transition_uses_the_actual_execution_start_even_for_the_same_existing_framework"
           ],
           "caseIds": [
-            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO"
+            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO",
+            "675y-GEGENPROBE-DRITTWÄHRUNG",
+            "675y-GEGENPROBE-VOLLER-VERSPÄTETER-EINGANG",
+            "675y-GEGENPROBE-ÜBERGANG"
           ],
           "premises": [
             "Tatsächlich erteilter und materiell autorisierter Auftrag des Zahlers, konkrete nicht oder fehlerhaft ausgeführte Zahlung, vollständiger relevanter Betrag und keine belegte entgegenstehende Ausnahme."
@@ -113,11 +122,13 @@
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.PaymentExecutionRemediesCases.fees_only_follow_an_actual_contravention_and_the_matching_push_or_pull_relation",
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCounterCases.two_eea_providers_with_us_dollar_transfer_do_not_support_the_specific_illegal_fee",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_unlawful_fee_is_returned_with_the_roles_and_amount_of_the_respective_route",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_excluded_transfer_duty_cannot_support_the_unlawful_fee_claim"
           ],
           "caseIds": [
-            "675y-PULL-UND-ABZUEGE"
+            "675y-PULL-UND-ABZUEGE",
+            "675y-GEGENPROBE-DRITTWÄHRUNG"
           ],
           "premises": [
             "Tatsächlicher zugeordneter Entgeltabzug im Anwendungsbereich des § 675q Abs. 1 und genau der in dieser Position unzulässig abgezogene Teilbetrag."
@@ -236,12 +247,14 @@
           ],
           "leanTheorems": [
             "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCounterCases.proved_late_arrival_does_not_turn_an_execution_into_missing_performance",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.push_delay_has_its_own_credit_route_and_debtor",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.positive_timely_and_late_dates_for_the_same_receipt_leave_that_proof_in_dispute",
             "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error"
           ],
           "caseIds": [
-            "675y-VERSPAETUNG-UND-VALUTA"
+            "675y-VERSPAETUNG-UND-VALUTA",
+            "675y-GEGENPROBE-VOLLER-VERSPÄTETER-EINGANG"
           ],
           "premises": [
             "Tatsächlich verspäteter belegter Zahlungseingang, zugrunde liegende Ausführungsfrist, Zahlungsweg des Zahlers und kein tragender Nachweis des rechtzeitigen Eingangs."
