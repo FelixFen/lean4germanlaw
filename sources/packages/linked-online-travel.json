@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "linked-online-travel",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LinkedOnlineTravelCases",
+  "limits": [
+    "Getrennte erste und weitere Reiseleistungsverträge. Der Nachweis dokumentiert das Zeitfenster, die gleiche Reise, die Datenübermittlung und die tragenden Vertragspartner pro Verbindung.",
+    "Vertragskennung der Gruppe ist die des ersten Vertrags. Noch ungeklärte Folgepositionen stehen außerhalb der Liste gestützter Verträge. Sie können die Entscheidung über die einschlägige Pauschalreiseausnahme offen halten."
+  ],
+  "sections": [
+    {
+      "paragraph": "651c",
+      "xmlDocumentId": "BJNR001950896BJNE067003123",
+      "sha256": "988a157314fc1e298a99e70dc5992e8ba7b43f469f7281083e2e6c124dd06016",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.651c.1.online-first-contract-and-organiser-status",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Unternehmer, der mittels eines Online-Buchungsverfahrens mit dem Reisenden einen Vertrag über eine Reiseleistung geschlossen hat oder ihm auf demselben Weg einen solchen Vertrag vermittelt hat, ist als Reiseveranstalter anzusehen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LinkedOnlineTravel.ServiceContract.bound",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FirstWay.qualifies",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FirstBooking.valid",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.recordsCoherent",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.asOrganiser"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.linked_booking_requires_the_other_type_all_transmitted_fields_and_the_inclusive_limit",
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.once_a_different_type_joins_only_the_qualified_linked_contracts_form_the_package",
+            "GermanLegalLean.Independent.PackageTravelC.follow_up_between_first_contract_and_confirmation_has_an_explicit_reading",
+            "GermanLegalLean.Independent.PackageTravelC.a_booked_other_type_can_establish_the_group_subject_to_the_tourism_exception"
+          ],
+          "caseIds": [
+            "651c-GENAU-VIERUNDZWANZIG-STUNDEN",
+            "651c-ERSTER-VERTRAG-VERMITTELT",
+            "651c-NUR-GLEICHE-LEISTUNGSART"
+          ],
+          "premises": [
+            "Erster Vertrag ist tatsächlich online abgeschlossen oder vermittelt worden. Die drei gesetzlichen Folgeprämissen sind gemeinsam belegt."
+          ]
+        },
+        {
+          "id": "bgb.651c.1.1.other-travel-service-via-access-to-other-traders-booking",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "er dem Reisenden für den Zweck derselben Reise mindestens einen Vertrag über eine andere Art von Reiseleistung vermittelt, indem er den Zugriff auf das Online-Buchungsverfahren eines anderen Unternehmers ermöglicht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.linkedContract",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.otherService",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.linked_booking_requires_the_other_type_all_transmitted_fields_and_the_inclusive_limit",
+            "GermanLegalLean.Independent.PackageTravelC.a_data_transfer_must_belong_to_the_right_person_provider_and_booking",
+            "GermanLegalLean.Independent.PackageTravelC.a_booked_other_type_can_establish_the_group_subject_to_the_tourism_exception"
+          ],
+          "caseIds": [
+            "651c-GENAU-VIERUNDZWANZIG-STUNDEN",
+            "651c-NUR-GLEICHE-LEISTUNGSART",
+            "651c-DREI-VERKNUEPFTE-VERTRAEGE"
+          ],
+          "premises": [
+            "Der eröffnete Zugang vermittelt den konkreten rechtlich gebundenen Vertrag über eine eigenständige Leistung anderer Art für dieselbe Reise."
+          ]
+        },
+        {
+          "id": "bgb.651c.1.2.transfer-of-name-payment-data-and-email",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "er den Namen, die Zahlungsdaten und die E-Mail-Adresse des Reisenden an den anderen Unternehmer übermittelt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.dataForwarded",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.linked_booking_requires_the_other_type_all_transmitted_fields_and_the_inclusive_limit",
+            "GermanLegalLean.Independent.PackageTravelC.conflicting_identifiers_in_the_linked_evidence_are_disputed",
+            "GermanLegalLean.Independent.PackageTravelC.a_data_transfer_must_belong_to_the_right_person_provider_and_booking"
+          ],
+          "caseIds": [
+            "651c-GENAU-VIERUNDZWANZIG-STUNDEN",
+            "651c-EMAIL-NICHT-UEBERMITTELT",
+            "651c-ZAHLUNGSDATEN-OFFEN"
+          ],
+          "premises": [
+            "Alle drei Datenkategorien werden gleichzeitig als getrennte Beurteilungsmerkmale derselben Übermittlung erfasst. Das Modell übernimmt keine tatsächlichen Namen, Adressen oder Zahlungsdaten."
+          ]
+        },
+        {
+          "id": "bgb.651c.1.3.further-contract-within-twenty-four-hours",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "der weitere Vertrag spätestens 24 Stunden nach der Bestätigung des Vertragsschlusses über die erste Reiseleistung geschlossen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.inTime",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.qualifies",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.evidenceTimeline"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.linked_booking_requires_the_other_type_all_transmitted_fields_and_the_inclusive_limit",
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.early_later_booking_depends_on_profile_and_conflicting_event_dates_are_open",
+            "GermanLegalLean.Independent.PackageTravelC.cutoff_is_assigned_to_confirmation_and_includes_the_last_second",
+            "GermanLegalLean.Independent.PackageTravelC.follow_up_between_first_contract_and_confirmation_has_an_explicit_reading",
+            "GermanLegalLean.Independent.PackageTravelC.conflicting_identifiers_in_the_linked_evidence_are_disputed"
+          ],
+          "caseIds": [
+            "651c-GENAU-VIERUNDZWANZIG-STUNDEN",
+            "651c-EINE-SEKUNDE-NACH-ABLAUF",
+            "651c-FOLGEABSCHLUSS-VOR-BESTAETIGUNG",
+            "651c-PROFIL-BESTAETIGUNG-ZUERST",
+            "651c-PROFIL-BESTAETIGUNG-ALS-HOECHSTGRENZE",
+            "651c-BESTAETIGUNG-EREIGNISKENNUNG-STREITIG"
+          ],
+          "premises": [
+            "Der Zugang der Bestätigung ist belegt. Der Folgeabschluss vor Erstabschluss oder nach der Höchstgrenze ist ausgeschlossen. Bei Folgeabschluss nach Erstabschluss, aber vor Bestätigung bleibt das Grundprofil offen. Ein Profil folgt der in Anlage 13 beschriebenen Abfolge, das andere liest Nr. 3 als Höchstgrenze."
+          ]
+        },
+        {
+          "id": "bgb.651c.2.1.contracts-together-form-one-package-subject-to-section-651a-four",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Kommen nach Absatz 1 ein Vertrag über eine andere Art von Reiseleistung oder mehrere Verträge über mindestens eine andere Art von Reiseleistung zustande, gelten vorbehaltlich des § 651a Absatz 4 die vom Reisenden geschlossenen Verträge zusammen als ein Pauschalreisevertrag im Sinne des § 651a Absatz 1.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LinkedOnlineTravel.FollowUp.joinsGroup",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.bundle",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.onePackageContract",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.provedContracts",
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.consumerScopeKind"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.once_a_different_type_joins_only_the_qualified_linked_contracts_form_the_package",
+            "GermanLegalLean.Independent.PackageTravelC.follow_up_between_first_contract_and_confirmation_has_an_explicit_reading",
+            "GermanLegalLean.Independent.PackageTravelC.a_booked_other_type_can_establish_the_group_subject_to_the_tourism_exception"
+          ],
+          "caseIds": [
+            "651c-GENAU-VIERUNDZWANZIG-STUNDEN",
+            "651c-DREI-VERKNUEPFTE-VERTRAEGE",
+            "651c-TOURISTISCHE-NEBENLEISTUNG"
+          ],
+          "premises": [
+            "Mindestens eine andere Leistungsart konstituiert die verbundene Vertragsgruppe. Die einzelnen sachlich, personell und zeitlich zugeordneten Verträge werden mit Ausgabe ihrer Kennungen berücksichtigt. § 651a Abs. 4 bleibt vorbehalten."
+          ]
+        },
+        {
+          "id": "bgb.651c.3.1.day-trip-exclusion-without-price-threshold",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 651a Absatz 5 Nummer 2 ist unabhängig von der Höhe des Reisepreises anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LinkedOnlineTravel.LinkedProcess.scopeApplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LinkedOnlineTravelCases.linked_day_trip_exclusion_is_independent_of_the_price_but_not_overnight_or_duration",
+            "GermanLegalLean.Independent.PackageTravelC.the_price_threshold_is_disapplied_only_for_qualifying_linked_day_trips"
+          ],
+          "caseIds": [
+            "651c-TEURE-TAGESREISE",
+            "651c-TEURE-REISE-MIT-UEBERNACHTUNG"
+          ],
+          "premises": [
+            "Die Ausnahme verlangt auch in dieser Buchungsart weniger als 24 Stunden und keine Übernachtung. Der Preis begrenzt sie hier nicht."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "651a",
+          "xmlDocumentId": "BJNR001950896BJNE066807123",
+          "sha256": "f80ab40c8c5f7f55e3d5504d969447e5f5e21a3dc70c51cf3ec3ad5eed61e8df",
+          "pinpoint": "Abs. 1, 3, 4 und 5. Vertragstyp, Leistungsarten sowie der Vorbehalt der Ausnahmen",
+          "usedBy": [
+            "bgb.651c.1.online-first-contract-and-organiser-status",
+            "bgb.651c.1.1.other-travel-service-via-access-to-other-traders-booking",
+            "bgb.651c.1.2.transfer-of-name-payment-data-and-email",
+            "bgb.651c.1.3.further-contract-within-twenty-four-hours",
+            "bgb.651c.2.1.contracts-together-form-one-package-subject-to-section-651a-four",
+            "bgb.651c.3.1.day-trip-exclusion-without-price-threshold"
+          ]
+        },
+        {
+          "paragraph": "312",
+          "xmlDocumentId": "BJNR001950896BJNE260909129",
+          "sha256": "ae4ba3ebbc9fe69773402fa97bff2b8041315fbe495d0243ccf0da7129eab029",
+          "pinpoint": "Abs. 6, Auswirkung der belegten Klassifikation auf das eigenständige Verbrauchervertragsrecht",
+          "usedBy": [
+            "bgb.651c.2.1.contracts-together-form-one-package-subject-to-section-651a-four"
+          ]
+        },
+        {
+          "paragraph": "651d",
+          "xmlDocumentId": "BJNR001950896BJNE067103123",
+          "sha256": "98102ebc0c5070fb2e2f08c700c067de91920d6010371a70ab472dcc82d3c1fb",
+          "pinpoint": "Besondere Informationspflichten bei der Online-Verknüpfung",
+          "usedBy": [
+            "bgb.651c.1.2.transfer-of-name-payment-data-and-email",
+            "bgb.651c.2.1.contracts-together-form-one-package-subject-to-section-651a-four"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Das zugeordnete Formblatt enthält den Bezug zum Eingang der ersten Buchungsbestätigung. Ob der Ablauf im Formblatt eine tatbestandliche Untergrenze in § 651c erzeugt, wird als Auslegungsfrage geprüft.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "-",
+          "provision": "Anlage 13",
+          "citation": "Anlage 13 EGBGB, erste Formularklausel",
+          "xmlDocumentId": "BJNR006049896BJNE244201360",
+          "sha256": "00cfea9a536ceeb60413f2427a6b591434ba903fd73b512fbce2e01ac940031f",
+          "excerpt": "Wenn Sie innerhalb von 24 Stunden ab Eingang der Buchungsbestätigung des Unternehmens einen Vertrag",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.651c.1.3.further-contract-within-twenty-four-hours"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentLinkedOnlineTravel"
+  ]
+}
