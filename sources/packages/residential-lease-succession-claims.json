@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": "residential-lease-succession-claims",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ResidentialLeaseSuccessionClaims",
+  "limits": [
+    "Die Konkretisierung des Eintritts und der Fortsetzung verweist auf das Mietnachfolgemodell zu §§ 563, 563a. Die zugeordnete Erbschaft und die materielle Schuld aus dem Mietverhältnis sind rechtliche Fallfeststellungen.",
+    "Geprüft werden die Gesamtschuld für die konkret vor oder mit dem Tod entstandene Verbindlichkeit und die davon unabhängige gesetzliche Zuweisung im Innenverhältnis. Abweichende Zuweisungen, ihre Anspruchsgrundlage und ggf. mehrere Erben werden in der festgestellten Falllage erfasst.",
+    "Im Voraus entrichtete Miete wird dem konkreten Mietanteil nach dem Tod zugewiesen. Die festgestellte Ersparnis und der festgestellte sonstige Vorteil werden im Modell in Cent bewertet. Die Feststellung des tatsächlich erlangten Vorteils bleibt ein eigener Beleg. Gehört die Forderung zum Nachlass mehrerer Erben, wird die Leistung gemeinsam an diese oder an eine nachweislich für alle empfangsberechtigte Person geprüft.",
+    "Die Gesamtbetragshöchstgrenze wird im bestehenden §-551-Modell anhand der Nettomiete ermittelt. Die übrigen auf das Sicherheitsverlangen anwendbaren Vorschriften des § 551 und die Zuordnung einer früheren Sicherheit werden als fachlich belegte Fallvoraussetzungen geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "563b",
+      "xmlDocumentId": "BJNR001950896BJNE247301377",
+      "sha256": "795d0d5ba44d0dd17d85b702e816a54d10c36c25770e2b322a80e358cb098eb7",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.563b.1.1.liability-as-joint-debtors-with-heir-for-pre-death-obligations",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Personen, die nach § 563 in das Mietverhältnis eingetreten sind oder mit denen es nach § 563a fortgesetzt wird, haften neben dem Erben für die bis zum Tod des Mieters entstandenen Verbindlichkeiten als Gesamtschuldner.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.ContinuingParty.bound",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.EarlierDebt.beforeDeath",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.LiabilityReview.externalJointDebt",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.LiabilityReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.Examples.earlier_lease_debt_and_internal_allocation_are_separate"
+          ],
+          "caseIds": [
+            "RLSC-ALTE-MIETSCHULD-BEIM-EINTRITT",
+            "RLSC-ALTE-MIETSCHULD-BEIM-MITMIETER",
+            "RLSC-SCHULD-ERST-NACH-DEM-TOD"
+          ],
+          "premises": [
+            "Eintritt oder Fortsetzung, die einzelne rechtlich zugeordnete Mietverbindlichkeit und ihr Entstehungszeitpunkt bis zum Tod sind belegt. Die bestätigte Erbschaft ist der davon verschiedenen Person zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.563b.1.2.heir-alone-liable-internal-relationship-unless-otherwise-provided",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Verhältnis zu diesen Personen haftet der Erbe allein, soweit nichts anderes bestimmt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.LiabilityReview.externalJointDebt",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.LiabilityReview.internalHeirAlone",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.LiabilityReview.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.Examples.earlier_lease_debt_and_internal_allocation_are_separate"
+          ],
+          "caseIds": [
+            "RLSC-ALTE-MIETSCHULD-BEIM-EINTRITT",
+            "RLSC-ANDERE-BESTIMMUNG-FUER-DEN-INNENAUSGLEICH"
+          ],
+          "premises": [
+            "Eine ggf. anderweitige Regelung für dieselbe Verbindlichkeit zwischen Eingetretenem oder fortsetzendem Mitmieter und Erben ist geprüft."
+          ]
+        },
+        {
+          "id": "bgb.563b.2.1.transfer-post-death-benefit-of-prepaid-rent-to-heir",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Mieter die Miete für einen nach seinem Tod liegenden Zeitraum im Voraus entrichtet, sind die Personen, die nach § 563 in das Mietverhältnis eingetreten sind oder mit denen es nach § 563a fortgesetzt wird, verpflichtet, dem Erben dasjenige herauszugeben, was sie infolge der Vorausentrichtung der Miete ersparen oder erlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.PrepaidRent.paidBeyondDeath",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.AdvanceBenefit.mustHandOver",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.AdvanceBenefit.finding",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.ContinuingParty.bound",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.AdvanceRecipient.canReceive"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.Examples.advancement_covers_only_the_particular_benefit_beyond_death",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.Examples.prepayment_benefit_is_surrendered_to_all_coheirs_or_to_their_authorized_recipient"
+          ],
+          "caseIds": [
+            "RLSC-ERSPARNIS-AUS-VORAUSZAHLUNG",
+            "RLSC-VORTEIL-NOCH-OFFEN",
+            "RLSC-VORAUSZAHLUNG-FUER-FEBRUAR",
+            "RLSC-VORTEIL-AN-EINEN-MITERBEN",
+            "RLSC-VORTEIL-AN-ALLE-MITERBEN",
+            "RLSC-VORTEIL-AN-EMPFANGSBERECHTIGTE-MITERBIN"
+          ],
+          "premises": [
+            "Die Vorauszahlung wird einem konkreten Mietanteil für die Zeit nach dem Tod und der belegte Vorteil derselben Zahlung zugeordnet. Bei mehreren Erben wird die Leistung an alle gemeinsam oder an eine rechtlich zum Empfang für alle berechtigte Person zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.563b.3.1.landlord-may-demand-security-under-551-if-none-was-provided",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vermieter kann, falls der verstorbene Mieter keine Sicherheit geleistet hat, von den Personen, die nach § 563 in das Mietverhältnis eingetreten sind oder mit denen es nach § 563a fortgesetzt wird, nach Maßgabe des § 551 eine Sicherheitsleistung verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.SecurityDemand.permitted",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.SecurityDemand.finding",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.ContinuingParty.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccessionClaims.Examples.fresh_security_requires_known_absence_of_existing_security_and_satisfies_section_551"
+          ],
+          "caseIds": [
+            "RLSC-SICHERHEIT-BIS-ZUR-OBERGRENZE",
+            "RLSC-SICHERHEIT-EIN-CENT-ZU-HOCH",
+            "RLSC-VORGAENGER-HATTE-SICHERHEIT-GELEISTET",
+            "RLSC-FRUEHERE-SICHERHEIT-UNGEKLAERT"
+          ],
+          "premises": [
+            "Die Sicherheit wird von der konkret eingetretenen oder fortsetzenden Mietpartei verlangt. Der verstorbene Mieter hatte keine Sicherheit für denselben Vertrag geleistet. Die Betragsgrenze und die weiteren einschlägigen Anforderungen des § 551 sind eingehalten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte Fassung ist jeweils auf die materiell-rechtlich bestimmte Fallzeit und den Anwendungsbereich der betreffenden Vorschrift zu beziehen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "421",
+          "xmlDocumentId": "BJNR001950896BJNE041402377",
+          "sha256": "21b03dc217b731bf39d83717f2164ccc0ab7946b022657e5958670b14d75c29a",
+          "pinpoint": "Anschluss der Rechtswirkungen der Gesamtschuld.",
+          "usedBy": [
+            "bgb.563b.1.1.liability-as-joint-debtors-with-heir-for-pre-death-obligations"
+          ]
+        },
+        {
+          "paragraph": "426",
+          "xmlDocumentId": "BJNR001950896BJNE041902377",
+          "sha256": "478d61b81e5cee7c75a887ea2482754436214970962d2c0714c5d8570d64245e",
+          "pinpoint": "Absatz 1. Abweichende interne Zuweisung und allgemeiner Gesamtschuldnerausgleich.",
+          "usedBy": [
+            "bgb.563b.1.2.heir-alone-liable-internal-relationship-unless-otherwise-provided"
+          ]
+        },
+        {
+          "paragraph": "551",
+          "xmlDocumentId": "BJNR001950896BJNE054803377",
+          "sha256": "764a5e4f05e52dbfaa03c7175b153da6e83e75470619946e3d02f8488e43317c",
+          "pinpoint": "Absatz 1 zur Höchstgrenze und Absätze 2 bis 4 zu den übrigen einschlägigen Anforderungen.",
+          "usedBy": [
+            "bgb.563b.3.1.landlord-may-demand-security-under-551-if-none-was-provided"
+          ]
+        },
+        {
+          "paragraph": "563",
+          "xmlDocumentId": "BJNR001950896BJNE056704308",
+          "sha256": "f95322c652ed5d5113797592a43bf17991d9e585237a6b53149a5af06f03631f",
+          "pinpoint": "Gesetzlicher Eintritt als konkrete Stellung auf der Mieterseite.",
+          "usedBy": [
+            "bgb.563b.1.1.liability-as-joint-debtors-with-heir-for-pre-death-obligations",
+            "bgb.563b.1.2.heir-alone-liable-internal-relationship-unless-otherwise-provided",
+            "bgb.563b.2.1.transfer-post-death-benefit-of-prepaid-rent-to-heir",
+            "bgb.563b.3.1.landlord-may-demand-security-under-551-if-none-was-provided"
+          ]
+        },
+        {
+          "paragraph": "563a",
+          "xmlDocumentId": "BJNR001950896BJNE247201377",
+          "sha256": "634b805fd2aa30f9b5283592ffc07d2aa8d35e7d2176badca5daf6fac8a30d41",
+          "pinpoint": "Fortsetzung mit überlebenden Mitmietern als alternative Stellung.",
+          "usedBy": [
+            "bgb.563b.1.1.liability-as-joint-debtors-with-heir-for-pre-death-obligations",
+            "bgb.563b.1.2.heir-alone-liable-internal-relationship-unless-otherwise-provided",
+            "bgb.563b.2.1.transfer-post-death-benefit-of-prepaid-rent-to-heir",
+            "bgb.563b.3.1.landlord-may-demand-security-under-551-if-none-was-provided"
+          ]
+        },
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "Allgemeine Erbfolge.",
+          "usedBy": [
+            "bgb.563b.1.1.liability-as-joint-debtors-with-heir-for-pre-death-obligations",
+            "bgb.563b.1.2.heir-alone-liable-internal-relationship-unless-otherwise-provided",
+            "bgb.563b.2.1.transfer-post-death-benefit-of-prepaid-rent-to-heir"
+          ]
+        },
+        {
+          "paragraph": "2039",
+          "xmlDocumentId": "BJNR001950896BJNE199102377",
+          "sha256": "4432bcce0fc758dbc28ef38483956eda14fdbcc2cd77c727d5fb7402ac3dd68b",
+          "pinpoint": "Leistung an alle Erben gemeinschaftlich für die Forderung der Erbengemeinschaft.",
+          "usedBy": [
+            "bgb.563b.2.1.transfer-post-death-benefit-of-prepaid-rent-to-heir"
+          ]
+        }
+      ]
+    }
+  ]
+}

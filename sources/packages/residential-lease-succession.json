@@ -1,0 +1,592 @@
+{
+  "schemaVersion": 1,
+  "id": "residential-lease-succession",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ResidentialLeaseSuccession",
+  "limits": [
+    "Geprüft werden die gesetzliche Wohnraummietnachfolge für einen konkreten Todesfall, die Belege zum gemeinsamen Haushalt oder zur gesetzlichen Beziehung sowie die konkrete Mietvertragsstellung beim Tod. Die gesetzliche Einordnung des Kreises in § 563 und der vorrangige Mitmieterstatus nach § 563a werden für die Haushalts- und Mitmieterakten getrennt erhoben.",
+    "Eintritt und Fortsetzung werden am selben Mietvertrag geprüft. Die Feststellungen unterscheiden den bezeichneten vorläufigen Zustand der Akte vom endgültigen Eintritt. Die Klärung einer ursprünglichen Haushaltslage oder eines anderen gesetzlichen Grundes für das endgültige Eintreten kann fachliche Feststellungen erfordern.",
+    "Die Monatsfristen sind an persönlich zugeordnete rechtliche Kenntnis der jeweils maßgeblichen Ereignisse und den nachgewiesenen Zugang gebunden. Entsprechende Ablaufhemmung, gesetzliche Vertretung und eine gegebenenfalls einschlägige Werktagsverschiebung sind konkret zugeordnet.",
+    "Die Frist zum Ausspruch der außerordentlichen Kündigung und die gesetzliche Frist bis zur Beendigung sind getrennt. Die einschlägige Bestimmung des Beendigungstages nach §§ 549, 573d und die weiteren gesetzlichen Kündigungsvoraussetzungen sind rechtliche Fallfeststellungen. Die Schriftform verwendet das bestehende Formmodell. Der Zugang muss vor dem bestätigten Vertragsende erfolgt sein.",
+    "Die Person oder die Gruppe der Erben wird auf der Grundlage einer geprüften allgemeinen Erbfolge zugeordnet. Die gerichtliche Durchsetzung von Ansprüchen sowie die finanziellen Folgen der Fortführung sind Anschlussmaterien."
+  ],
+  "sections": [
+    {
+      "paragraph": "563",
+      "xmlDocumentId": "BJNR001950896BJNE056704308",
+      "sha256": "f95322c652ed5d5113797592a43bf17991d9e585237a6b53149a5af06f03631f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.563.1.1.spouse-or-registered-partner-in-shared-household-enters",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Ehegatte oder Lebenspartner, der mit dem Mieter einen gemeinsamen Haushalt führt, tritt mit dem Tod des Mieters in das Mietverhältnis ein.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.DeathReview.scope",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Candidate.qualified",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.retainingPartner",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.enters",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.a_partner_precedes_children_relatives_and_durable_household_members",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.joint_lease_continuation_takes_precedence_and_all_joint_tenants_are_covered"
+          ],
+          "caseIds": [
+            "RLS-EHEGATTE-MIT-VORRANG",
+            "RLS-PARTNER-LEHNT-AB"
+          ],
+          "premises": [
+            "Tod, rechtlich bestehende Ehe oder Lebenspartnerschaft und gemeinsamer Haushalt sind für denselben Wohnraummietvertrag belegt. Die Fortsetzung eines bereits gemeinsam geschlossenen Mietvertrags und der individuelle Eintrittsverzicht werden gesondert erfasst."
+          ]
+        },
+        {
+          "id": "bgb.563.2.1.child-in-household-enters-if-no-partner-enters",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Leben in dem gemeinsamen Haushalt Kinder des Mieters, treten diese mit dem Tod des Mieters in das Mietverhältnis ein, wenn nicht der Ehegatte oder Lebenspartner eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Candidate.qualified",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.admits",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.enters",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.a_partner_precedes_children_relatives_and_durable_household_members",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.each_refusal_is_bound_to_own_entry_and_section_210_delays_the_month"
+          ],
+          "caseIds": [
+            "RLS-EHEGATTE-MIT-VORRANG",
+            "RLS-PARTNER-LEHNT-AB",
+            "RLS-EINZELNE-ABLEHNUNG"
+          ],
+          "premises": [
+            "Das Kind gehört beim Tod zum gemeinsamen Haushalt. Ein wirksamer Eintritt eines Ehegatten oder Lebenspartners geht vor."
+          ]
+        },
+        {
+          "id": "bgb.563.2.2.other-family-member-enters-if-no-partner-enters",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Andere Familienangehörige, die mit dem Mieter einen gemeinsamen Haushalt führen, treten mit dem Tod des Mieters in das Mietverhältnis ein, wenn nicht der Ehegatte oder der Lebenspartner eintritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Candidate.qualified",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.admits",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.enters",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.a_partner_precedes_children_relatives_and_durable_household_members",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.each_refusal_is_bound_to_own_entry_and_section_210_delays_the_month"
+          ],
+          "caseIds": [
+            "RLS-PARTNER-LEHNT-AB",
+            "RLS-EINZELNE-ABLEHNUNG"
+          ],
+          "premises": [
+            "Bei festgestelltem Familienverhältnis und gemeinsamem Haushalt wird der Vorrang eines Ehegatten oder Lebenspartners geprüft."
+          ]
+        },
+        {
+          "id": "bgb.563.2.3.permanent-household-member-enters-if-no-partner-enters",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Dasselbe gilt für Personen, die mit dem Mieter einen auf Dauer angelegten gemeinsamen Haushalt führen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Candidate.qualified",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.admits",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.enters",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.a_partner_precedes_children_relatives_and_durable_household_members",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.joint_lease_continuation_takes_precedence_and_all_joint_tenants_are_covered"
+          ],
+          "caseIds": [
+            "RLS-PARTNER-LEHNT-AB",
+            "RLS-MITMIETVERTRAG-WIRD-FORTGESETZT"
+          ],
+          "premises": [
+            "Der gemeinsame Haushalt mit dieser Person ist beim Tod auf Dauer angelegt. Vorrangiger Eintritt und Fortsetzung werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.563.3.1.timely-declination-annuls-entry",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Erklären eingetretene Personen im Sinne des Absatzes 1 oder 2 innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, dem Vermieter, dass sie das Mietverhältnis nicht fortsetzen wollen, gilt der Eintritt als nicht erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.PersonalKnowledge.bound",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.DeliveredDeclaration.access",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RefusalReview.inTime",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RefusalReview.operates",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.enters",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.each_refusal_is_bound_to_own_entry_and_section_210_delays_the_month"
+          ],
+          "caseIds": [
+            "RLS-PARTNER-LEHNT-AB",
+            "RLS-EINZELNE-ABLEHNUNG",
+            "RLS-NACH-ENDE-DER-ABLAUFHEMMUNG"
+          ],
+          "premises": [
+            "Erste rechtlich maßgebliche Kenntnis vom Tod, Zugang beim Vermieter und Wirksamkeit der konkret zugeordneten Erklärung tragen die Beurteilung."
+          ]
+        },
+        {
+          "id": "bgb.563.3.2.capacity-protection-under-section-210",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Für geschäftsunfähige oder in der Geschäftsfähigkeit beschränkte Personen gilt § 210 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RepresentationProtection.extension",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RepresentationProtection.expired",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RefusalReview.inTime",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RefusalReview.closed",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.each_refusal_is_bound_to_own_entry_and_section_210_delays_the_month"
+          ],
+          "caseIds": [
+            "RLS-ABLAUFHEMMUNG-BEI-FEHLENDER-VERTRETUNG",
+            "RLS-NACH-ENDE-DER-ABLAUFHEMMUNG"
+          ],
+          "premises": [
+            "Fehlende Vertretung und die rechtliche Anwendbarkeit des § 210 sind für die betroffene Person bestimmt. Die Monatsfrist bleibt bis mindestens einen Monat nach Wegfall des Schutzgrundes offen, soweit die entsprechende Anwendung festgestellt ist."
+          ]
+        },
+        {
+          "id": "bgb.563.3.3.each-entrant-may-decline-for-themself",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Sind mehrere Personen in das Mietverhältnis eingetreten, so kann jeder die Erklärung für sich abgeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.RefusalReview.operates",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Candidate.retains",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.withCandidate",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.personFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.each_refusal_is_bound_to_own_entry_and_section_210_delays_the_month"
+          ],
+          "caseIds": [
+            "RLS-EINZELNE-ABLEHNUNG",
+            "RLS-PARTNER-LEHNT-AB"
+          ],
+          "premises": [
+            "Jede Ablehnung wird nur der konkret betroffenen Person zugerechnet. Eine gesetzliche Vertretung kann zu dieser Person rechtlich belegt werden."
+          ]
+        },
+        {
+          "id": "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vermieter kann das Mietverhältnis innerhalb eines Monats, nachdem er von dem endgültigen Eintritt in das Mietverhältnis Kenntnis erlangt hat, außerordentlich mit der gesetzlichen Frist kündigen, wenn in der Person des Eingetretenen ein wichtiger Grund vorliegt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.finalEntry",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.entryPartiesKnown",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.FinalEntryTermination.permitted",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.FinalEntryTermination.finding",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Termination.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.landlord_notice_requires_final_entry_the_relevant_person_and_the_entire_tenant_side",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.clauses_are_ineffective_before_death_and_notices_require_a_lease_that_is_still_in_force"
+          ],
+          "caseIds": [
+            "RLS-VERMIETERKUENDIGUNG-BEI-ENDGUELTIGEM-EINTRITT",
+            "RLS-EINTRITT-ZU-FRUEH-ALS-ENDGUELTIG-ANGESEHEN",
+            "RLS-SONDERKUENDIGUNGEN-NACH-ENDE-DER-MIETZEIT"
+          ],
+          "premises": [
+            "Eintritt und sein Endgültigwerden stehen vorher fest. Die rechtlich belegte erste Kenntnis des Vermieters, wirksame Kündigung gegenüber der Mieterseite bei fortbestehendem Vertrag und ein rechtlich wichtiger Grund in der Person des Eingetretenen sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.563.5.1.adverse-departure-ineffective",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine abweichende Vereinbarung zum Nachteil des Mieters oder solcher Personen, die nach Absatz 1 oder 2 eintrittsberechtigt sind, ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.DeathReview.residentialScope",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AdverseAgreement.source",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AdverseAgreement.ineffective",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AdverseAgreement.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.heirs_continue_only_in_absence_of_other_routes_and_the_two_knowledge_dates_both_matter",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.clauses_are_ineffective_before_death_and_notices_require_a_lease_that_is_still_in_force"
+          ],
+          "caseIds": [
+            "RLS-BENACHTEILIGENDE-ABREDE",
+            "RLS-BENACHTEILIGENDE-ABREDE-ZU-LEBZEITEN"
+          ],
+          "premises": [
+            "Die Abrede, geschützte Person und konkrete rechtliche Benachteiligung betreffen dasselbe Mietverhältnis. Die tatbestandliche Benachteiligung wird auch zu Lebzeiten des Mieters geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "563a",
+      "xmlDocumentId": "BJNR001950896BJNE247201377",
+      "sha256": "634b805fd2aa30f9b5283592ffc07d2aa8d35e7d2176badca5daf6fac8a30d41",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.563a.1.1.lease-continues-with-surviving-joint-tenants",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere Personen im Sinne des § 563 gemeinsam Mieter, so wird das Mietverhältnis beim Tod eines Mieters mit den überlebenden Mietern fortgesetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.JointTenant.continues",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.jointContinuation",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.continuesForJointTenant",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.jointFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.joint_lease_continuation_takes_precedence_and_all_joint_tenants_are_covered"
+          ],
+          "caseIds": [
+            "RLS-MITMIETVERTRAG-WIRD-FORTGESETZT"
+          ],
+          "premises": [
+            "Gemeinsame Mietereigenschaft vor dem Tod und die Zugehörigkeit zum gesetzlichen Kreis werden für die überlebende Person gesondert nachgewiesen."
+          ]
+        },
+        {
+          "id": "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die überlebenden Mieter können das Mietverhältnis innerhalb eines Monats, nachdem sie vom Tod des Mieters Kenntnis erlangt haben, außerordentlich mit der gesetzlichen Frist kündigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.survivorsKnown",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.PersonalKnowledge.bound",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.JointTermination.permitted",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.JointTermination.finding",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Termination.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.joint_lease_continuation_takes_precedence_and_all_joint_tenants_are_covered",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.clauses_are_ineffective_before_death_and_notices_require_a_lease_that_is_still_in_force"
+          ],
+          "caseIds": [
+            "RLS-GEMEINSAME-KUENDIGUNG-DER-MITMIETER",
+            "RLS-SONDERKUENDIGUNGEN-NACH-ENDE-DER-MIETZEIT"
+          ],
+          "premises": [
+            "Fortsetzende Mietparteien, ihre erste rechtlich maßgebliche Kenntnis vom Tod und die wirksame Erklärung gegenüber dem Vermieter bei noch bestehendem Mietvertrag sind belegt."
+          ]
+        },
+        {
+          "id": "bgb.563a.3.1.adverse-departure-ineffective",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine abweichende Vereinbarung zum Nachteil der Mieter ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.DeathReview.residentialScope",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AdverseAgreement.source",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AdverseAgreement.ineffective",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AdverseAgreement.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.heirs_continue_only_in_absence_of_other_routes_and_the_two_knowledge_dates_both_matter",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.clauses_are_ineffective_before_death_and_notices_require_a_lease_that_is_still_in_force"
+          ],
+          "caseIds": [
+            "RLS-BENACHTEILIGENDE-ABREDE",
+            "RLS-BENACHTEILIGENDE-ABREDE-ZU-LEBZEITEN"
+          ],
+          "premises": [
+            "Die Abrede weicht für die konkret betroffene Mietpartei nachteilig von § 563a ab. Die Prüfung kann bereits zu Lebzeiten erfolgen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "564",
+      "xmlDocumentId": "BJNR001950896BJNE056802377",
+      "sha256": "07347d69459b4cc3a5a81c2e4269258d66d40a20d797fd6a58022b16d12d9ce6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.564.1.lease-continues-with-heir-when-no-other-continuation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Treten beim Tod des Mieters keine Personen im Sinne des § 563 in das Mietverhältnis ein oder wird es nicht mit ihnen nach § 563a fortgesetzt, so wird es mit dem Erben fortgesetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.someEntry",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.jointContinuation",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.HeirReview.bound",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.continuesWithHeirs",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.SuccessorFile.heirFinding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.heirs_continue_only_in_absence_of_other_routes_and_the_two_knowledge_dates_both_matter"
+          ],
+          "caseIds": [
+            "RLS-ERBIN-SETZT-MIETVERTRAG-FORT",
+            "RLS-KEINE-FORTSETZUNG-MIT-ERBIN-BEI-VORRANG"
+          ],
+          "premises": [
+            "Die Erben sind für denselben Todesfall und Mietvertrag bezeichnet. Eintritt und Fortsetzung mit überlebenden Mitmietern sind durch vollständige rechtliche Prüfung ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In diesem Fall ist sowohl der Erbe als auch der Vermieter berechtigt, das Mietverhältnis innerhalb eines Monats außerordentlich mit der gesetzlichen Frist zu kündigen, nachdem sie vom Tod des Mieters und davon Kenntnis erlangt haben, dass ein Eintritt in das Mietverhältnis oder dessen Fortsetzung nicht erfolgt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.HeirTermination.permitted",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.HeirTermination.finding",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.AbsenceKnowledge.bound",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Termination.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.heirs_continue_only_in_absence_of_other_routes_and_the_two_knowledge_dates_both_matter",
+            "GermanLegalLean.BGB.ResidentialLeaseSuccession.Examples.clauses_are_ineffective_before_death_and_notices_require_a_lease_that_is_still_in_force"
+          ],
+          "caseIds": [
+            "RLS-SONDERKUENDIGUNG-ERBIN",
+            "RLS-SONDERKUENDIGUNG-VERMIETER-GEGENUEBER-ERBIN",
+            "RLS-VERSPAETETE-VERMIETERKUENDIGUNG-GEGENUEBER-ERBIN",
+            "RLS-ZU-FRUEHE-ANNAHME-FEHLENDEN-EINTRITTS",
+            "RLS-SONDERKUENDIGUNGEN-NACH-ENDE-DER-MIETZEIT"
+          ],
+          "premises": [
+            "Tod und Ausbleiben eines vorrangigen Eintritts oder einer Fortsetzung müssen der konkret kündigenden Partei bekannt sein. Die Kündigung geht seit dieser doppelten Kenntnis und fristgerecht zu. Das Mietverhältnis besteht bei Zugang noch."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die gepinnte Fassung ist jeweils auf die materiell-rechtlich bestimmte Fallzeit und den Anwendungsbereich der betreffenden Vorschrift zu beziehen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "125",
+          "xmlDocumentId": "BJNR001950896BJNE011602377",
+          "sha256": "0d9c6d00416ecf64c60bb886f3a80ed85473b292a209a4693378645bf532c4d6",
+          "pinpoint": "Rechtsfolge eines Mangels der gesetzlich vorgeschriebenen Form.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Schriftform und ihre gesetzlich zugelassene Ersetzung.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "126a",
+          "xmlDocumentId": "BJNR001950896BJNE249305360",
+          "sha256": "c97405cabee5ed9c054bb9289ce917e74a58b0b95ad8d25b1e963e4a30f38d78",
+          "pinpoint": "Anforderungen an eine gesetzlich zugelassene elektronische Ersetzung.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Absatz 1. Rechtlich maßgeblicher Zugang der Willenserklärung.",
+          "usedBy": [
+            "bgb.563.3.1.timely-declination-annuls-entry",
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Anwendbarkeit der gesetzlichen Fristregeln.",
+          "usedBy": [
+            "bgb.563.3.1.timely-declination-annuls-entry",
+            "bgb.563.3.2.capacity-protection-under-section-210",
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Absatz 1. Ereignis als Fristauslöser.",
+          "usedBy": [
+            "bgb.563.3.1.timely-declination-annuls-entry",
+            "bgb.563.3.2.capacity-protection-under-section-210",
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Absätze 2 und 3. Monatsfrist und fehlender Kalendertag.",
+          "usedBy": [
+            "bgb.563.3.1.timely-declination-annuls-entry",
+            "bgb.563.3.2.capacity-protection-under-section-210",
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Gegebenenfalls einschlägige Werktagsverschiebung für die Abgabe einer Erklärung.",
+          "usedBy": [
+            "bgb.563.3.1.timely-declination-annuls-entry",
+            "bgb.563.3.2.capacity-protection-under-section-210",
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "210",
+          "xmlDocumentId": "BJNR001950896BJNE020202377",
+          "sha256": "a6dbecfa3485c7b346ebdc20e80e11bf1f8d52e0bb84d6a62868fdd9c26eab0b",
+          "pinpoint": "Absätze 1 und 2. Entsprechende Ablaufhemmung, insbesondere kürzere Frist und Prozessfähigkeit.",
+          "usedBy": [
+            "bgb.563.3.2.capacity-protection-under-section-210"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Sachlicher Geltungsbereich des Wohnraummietrechts und Sonderfrist für den erfassten möblierten Wohnraum.",
+          "usedBy": [
+            "bgb.563.1.1.spouse-or-registered-partner-in-shared-household-enters",
+            "bgb.563a.1.1.lease-continues-with-surviving-joint-tenants",
+            "bgb.564.1.lease-continues-with-heir-when-no-other-continuation",
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "568",
+          "xmlDocumentId": "BJNR001950896BJNE057902377",
+          "sha256": "4c6e76dbbbb5b39d826370cd2a8e1f3a1b1a701fafaee2a2cffeeedcc2aadffb",
+          "pinpoint": "Absatz 1. Schriftform der Kündigung des Mietverhältnisses.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "573",
+          "xmlDocumentId": "BJNR001950896BJNE058702377",
+          "sha256": "24237459edf0cf5c9509a01376cfb4d566857ecd218d30e0e25c54efdcb7e69b",
+          "pinpoint": "Entsprechend einschlägige Voraussetzungen der außerordentlichen Kündigung mit gesetzlicher Frist.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month"
+          ]
+        },
+        {
+          "paragraph": "573a",
+          "xmlDocumentId": "BJNR001950896BJNE248101377",
+          "sha256": "fe95b2616f1fc8e3f714e44de73f76e0c7546f711de674f9a806e77d3616a74a",
+          "pinpoint": "Gesetzliche Alternativregelung zur vereinfachten Kündigung, soweit entsprechend einschlägig.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month"
+          ]
+        },
+        {
+          "paragraph": "573d",
+          "xmlDocumentId": "BJNR001950896BJNE248401377",
+          "sha256": "5bbfdae0b011bea43d1dff7b15dd573c1a4feb3b9ad5d0569b08d9c19b84c35e",
+          "pinpoint": "Absätze 1 und 2. Gesetzliche Kündigungsfrist und Ausnahme für die Kündigung gegenüber den Erben.",
+          "usedBy": [
+            "bgb.563.4.1.landlord-termination-for-serious-cause-after-final-entry",
+            "bgb.563a.2.1.surviving-tenants-may-terminate-within-one-month",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        },
+        {
+          "paragraph": "1922",
+          "xmlDocumentId": "BJNR001950896BJNE186902377",
+          "sha256": "53680cdd1dd1e48c43d197aac93913cb8bc2a233ad5c46837789f947b77c4409",
+          "pinpoint": "Gesamtrechtsnachfolge als Anschlussmaterie der festgestellten Erbenstellung.",
+          "usedBy": [
+            "bgb.564.1.lease-continues-with-heir-when-no-other-continuation",
+            "bgb.564.2.heir-and-landlord-may-terminate-after-dual-knowledge"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -482,6 +482,12 @@ Sieben unabhängige Gegenproben zu §§ 1865–1866 unterscheiden Rechnung, Fris
 
 Acht axiomfreie und im Repository abgelegte Gruppen decken §§ 2197–2200 ab. Der gerichtliche Eingang einer Auswahl bei Lebzeiten bleibt mit ihrem tatsächlichen Zeitpunkt erhalten. Ihre rechtliche Verwendbarkeit wird getrennt geprüft und ihre mögliche Wirksamkeit beginnt frühestens beim Erbfall. Bei förmlicher Abgabe im Amt und erst danach eingetretenem Tod kann die Ernennung dem Gericht später zugehen. Zwei rechtzeitig belegte Anhörungen derselben Person stützen den Anhörungsbefund. Gegensätzliche Angaben zur selben Akte halten ihn offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/TestamentaryExecutorCases.lean)
 
+Dreizehn unabhängige Kernelgruppen prüfen §§ 563–564. Ein zum Kündigungszugang bereits beendetes Mietverhältnis trägt keine neue Sonderkündigung. Die frühere Mietnachfolge und die daraus abgeleiteten Haftungsbefunde bleiben auswertbar. Bei mehreren Erben trägt der Fall die Leistung eines Vorauszahlungsvorteils an alle gemeinsam oder an eine nachweislich für alle empfangsberechtigte Person. [Mietnachfolge](../GermanLegalLean/Statutes/BGB/ResidentialLeaseSuccession.lean) · [Ansprüche aus dem früheren Mietverhältnis](../GermanLegalLean/Statutes/BGB/ResidentialLeaseSuccessionClaims.lean)
+
+Acht unabhängige Sätze prüfen §§ 565–566. Der vor dem behaupteten Eintrittstag schon beendete Nachfolgevertrag schließt die betreffende Substitution aus. Bei weiterlaufendem Vertrag kann der frühere Abschluss zählen. Im Kontrollfall zweier Veräußerungen ist eine nachweislich dem aktuellen Vermieter wirksam zugegangene Kündigung für die Haftung des ursprünglichen Vermieters erheblich. Bei unvollständiger oder widersprüchlicher Eigentumsgeschichte bleibt das Ergebnis offen. [Gewerbliche Weitervermietung](../GermanLegalLean/Statutes/BGB/CommercialSublettingSuccession.lean) · [Kauf und Mietfortbestand](../GermanLegalLean/Statutes/BGB/ResidentialLeaseTransfer.lean)
+
+Acht weitere unabhängige Gruppen prüfen §§ 1867–1868. Das Gericht kann im Vergleichsfall zum Einschreiten verpflichtet sein, obwohl die konkret erwogene Maßnahme wegen fehlender Beachtung der Wünsche widerlegt ist. Eine absichtlich falsche Jahresrechnung, die einem unbeteiligten Nachbarn statt dem zuständigen Gericht zugeht, erfüllt den geprüften besonderen Entlassungsgrund nicht. [Eilmaßnahmen](../GermanLegalLean/Statutes/BGB/AdultCareUrgentIntervention.lean) · [Entlassung](../GermanLegalLean/Statutes/BGB/AdultCareRemoval.lean)
+
 ## Wiederholung
 
 ```bash
