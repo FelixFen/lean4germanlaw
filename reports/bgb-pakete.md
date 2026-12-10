@@ -2,30 +2,32 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1694 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6710 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1678 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1663 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1715 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6793 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1699 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1684 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13893 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3295 Beweisterme und 12170 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13994 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+
+Für 4769 der 6793 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 506 | 383 |
-| 3 · Sachenrecht | 434 | 426 | 8 |
+| 2 · Recht der Schuldverhältnisse | 889 | 516 | 373 |
+| 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 229 | 248 |
-| 5 · Erbrecht | 436 | 285 | 151 |
+| 5 · Erbrecht | 436 | 288 | 148 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
 [Quellenzuordnung](../sources/packages/accession-and-processing.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AccessionAndProcessing.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 946 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 947 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 948 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 949 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 950 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 951 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 946 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 947 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 948 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 949 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 950 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 951 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -76,11 +78,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/accounting-and-sworn-statements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AccountingAndSwornStatements.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 259 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 260 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 261 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 259 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 260 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 261 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -146,14 +148,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/acquisition-of-products.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AcquisitionOfProducts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 952 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 953 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 954 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 955 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 956 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 957 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 952 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 953 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 954 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 955 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 956 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 957 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -205,17 +207,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/acquisitive-prescription.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AcquisitivePrescription.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 937 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 938 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 939 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 940 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 941 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 942 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 943 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 944 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 945 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 937 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 938 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 939 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 940 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 941 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 942 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 943 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 944 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 945 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -277,17 +279,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/additional-formation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdditionalFormation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 132 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 133 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 151 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 152 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 153 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 154 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 155 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 156 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 157 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 132 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 133 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 151 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 152 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 153 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 154 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 155 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 156 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 157 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -359,15 +361,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adoption-consents-and-procedure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdoptionConsentsAndProcedure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1747 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1748 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1749 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1750 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1751 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1752 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1753 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1747 | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1748 | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1749 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1750 | 10 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1751 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1752 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1753 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -468,16 +470,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adoption-dissolution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdoptionDissolution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1759 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1760 | 12 | 0 | 0 | als vollständig ausgewiesen |
-| § 1761 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1762 | 12 | 0 | 0 | als vollständig ausgewiesen |
-| § 1763 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1764 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1765 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1766 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1759 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1760 | 12 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1761 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1762 | 12 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1763 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1764 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1765 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1766 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -573,14 +575,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adoption-eligibility-and-child-consent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdoptionEligibilityAndChildConsent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1741 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1742 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1743 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1744 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1745 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1746 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1741 | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1742 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1743 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1744 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1745 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1746 | 9 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -658,13 +660,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adoption-status-and-name.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdoptionStatusAndName.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1754 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1755 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1756 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1757 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1758 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1754 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1755 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1756 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1757 | 9 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 1758 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -753,14 +755,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-adoption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultAdoption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1767 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1768 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1769 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1770 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1771 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1772 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1767 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1768 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1769 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1770 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1771 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1772 | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -853,10 +855,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-accounting.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareAccounting.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1865 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 1866 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1865 | 11 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1866 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -916,11 +918,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-appointment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareAppointment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1814 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1815 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1816 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1814 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1815 | 10 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1816 | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -988,11 +990,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-approval-procedure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareApprovalProcedure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1855 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1856 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1857 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1855 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1856 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1857 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1050,9 +1052,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-asset-inventory.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareAssetInventory.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1835 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1835 | 12 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1110,11 +1112,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-asset-management.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareAssetManagement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1836 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1837 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1838 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1836 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1837 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1838 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1182,11 +1184,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-asset-notices.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareAssetNotices.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1846 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 1847 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1848 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1846 | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1847 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1848 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1251,10 +1253,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-business-and-contract-approvals.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareBusinessAndContractApprovals.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1852 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1853 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1852 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1853 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1310,9 +1312,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-clinical-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareClinicalProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1832 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1832 | 14 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1366,9 +1368,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-consent-reservation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareConsentReservation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1825 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1825 | 12 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1424,10 +1426,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-deposit-blocking.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareDepositBlocking.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1844 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1845 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1844 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1845 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1463,10 +1465,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-duties-and-wishes.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareDutiesAndWishes.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1821 | 13 | 0 | 0 | als vollständig ausgewiesen |
-| § 1822 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1821 | 13 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 1822 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1508,10 +1510,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-housing-and-contact.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareHousingAndContact.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1833 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1834 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1833 | 10 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1834 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1566,10 +1568,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-judicial-oversight.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareJudicialOversight.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1861 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1862 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1861 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1862 | 9 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1641,9 +1643,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareLiability.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1826 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1826 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1676,9 +1678,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-liberty-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareLibertyProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1831 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1831 | 9 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1717,13 +1719,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-liquidity-and-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareLiquidityAndCustody.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1839 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1840 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1841 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1842 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1843 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1839 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1840 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1841 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1842 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1843 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1788,10 +1790,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-medical-decision.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareMedicalDecision.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1828 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1829 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1828 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1829 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1831,9 +1833,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-other-transactions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareOtherTransactions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1854 | 16 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1854 | 16 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1894,9 +1896,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-patient-directives.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCarePatientDirectives.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1827 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1827 | 11 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1937,9 +1939,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-post-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCarePostTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1874 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1874 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -1976,9 +1978,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-power-oversight.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCarePowerOversight.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1820 | 17 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1820 | 17 | 13 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2028,10 +2030,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-property-and-estate-approvals.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCarePropertyAndEstateApprovals.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1850 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1851 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1850 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1851 | 14 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2109,10 +2111,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-relief.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareRelief.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1859 | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 1860 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1859 | 15 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 1860 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2182,9 +2184,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-removal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareRemoval.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1868 | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1868 | 13 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2258,10 +2260,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-reports-and-disclosure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareReportsAndDisclosure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1863 | 24 | 0 | 0 | als vollständig ausgewiesen |
-| § 1864 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1863 | 24 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 1864 | 9 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2343,10 +2345,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-representation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareRepresentation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1823 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1824 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1823 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1824 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2387,11 +2389,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-roles-and-acceptance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareRolesAndAcceptance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1817 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1818 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1819 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1817 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1818 | 10 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1819 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2453,9 +2455,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-scope-change.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareScopeChange.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1871 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1871 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2509,9 +2511,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-special-consent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareSpecialConsent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1830 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1830 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2551,10 +2553,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1869 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1870 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1869 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1870 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2597,9 +2599,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-transaction-approvals.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareTransactionApprovals.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1849 | 22 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1849 | 22 | 16 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2653,9 +2655,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-unilateral-approval.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareUnilateralApproval.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1858 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1858 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2704,9 +2706,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/adult-care-urgent-intervention.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareUrgentIntervention.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1867 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1867 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2740,12 +2742,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/alternative-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AlternativePerformance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 262 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 263 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 264 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 265 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 262 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 263 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 264 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 265 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2784,15 +2786,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/appropriation-and-abandonment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AppropriationAndAbandonment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 958 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 959 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 960 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 961 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 962 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 963 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 964 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 958 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 959 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 960 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 961 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 962 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 963 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 964 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2845,13 +2847,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/assignment-consequences.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssignmentConsequences.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 401 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 402 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 403 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 404 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 405 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 401 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 402 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 403 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 404 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 405 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2940,11 +2942,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/assignment-debtor-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssignmentDebtorProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 406 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 407 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 408 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 406 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 407 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 408 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -2986,10 +2988,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/assignment-notice-and-certificate.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssignmentNoticeAndCertificate.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 409 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 410 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 409 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 410 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3027,11 +3029,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/assignment-special-applications.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssignmentSpecialApplications.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 411 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 412 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 413 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 411 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 412 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 413 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3102,18 +3104,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-decisions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationDecisions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 28 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 32 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 33 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 34 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 35 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 36 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 37 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 38 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 39 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 40 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 28 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 32 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 33 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 34 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 35 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 36 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 37 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 38 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 39 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 40 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3174,15 +3176,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-dissolution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationDissolution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 41 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 42 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 43 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 44 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 45 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 46 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 47 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 41 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 42 | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 43 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 44 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 45 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 46 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 47 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3234,16 +3236,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-liquidation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationLiquidation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 48 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 49 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 50 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 50a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 51 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 52 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 53 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 54 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 48 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 49 | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 50 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 50a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 51 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 52 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 53 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 54 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3303,13 +3305,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-offices.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationOffices.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 29 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 30 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 31 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 31a | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 31b | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 29 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 30 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 31 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 31a | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 31b | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3348,10 +3350,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-register-access.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationRegisterAccess.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 79 | 19 | 0 | 0 | als vollständig ausgewiesen |
-| § 79a | 5 | 0 | 1 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 79 | 19 | 17 | 0 | 0 | als vollständig ausgewiesen |
+| § 79a | 5 | 3 | 0 | 1 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3408,14 +3410,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-register-changes.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationRegisterChanges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 66 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 67 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 68 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 69 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 70 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 71 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 66 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 67 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 68 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 69 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 70 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 71 | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3467,15 +3469,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-register-procedure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationRegisterProcedure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 72 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 73 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 74 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 75 | 10 | 0 | 1 | als vollständig ausgewiesen |
-| § 76 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 77 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 78 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 72 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 73 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 74 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 75 | 10 | 4 | 0 | 1 | als vollständig ausgewiesen |
+| § 76 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 77 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 78 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3549,17 +3551,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/association-registration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AssociationRegistration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 55 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 55a | 14 | 0 | 0 | als vollständig ausgewiesen |
-| § 56 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 57 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 58 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 59 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 60 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 64 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 65 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 55 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 55a | 14 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| § 56 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 57 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 58 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 59 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 60 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 64 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 65 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3627,14 +3629,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/associations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Associations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 21 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 22 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 24 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 25 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 26 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 27 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 21 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 22 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 24 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 25 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 26 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 27 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3676,9 +3678,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/avoidance-deadline-adjustments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AvoidanceDeadlineAdjustments.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 124 | 1 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 124 | 1 | 1 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -3706,14 +3708,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/avoidance-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AvoidanceGrounds.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 119 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 120 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 121 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 122 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 123 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 124 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 119 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 120 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 121 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 122 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 123 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 124 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3770,21 +3772,21 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/boundary-relations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/BoundaryRelations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 912 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 913 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 914 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 915 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 916 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 917 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 918 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 919 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 920 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 921 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 922 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 923 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 924 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 912 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 913 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 914 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 915 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 916 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 917 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 918 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 919 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 920 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 921 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 922 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 923 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 924 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3870,9 +3872,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/capacity-links.json) · [Lean-Modul](../GermanLegalLean/Examples/CapacityIntegrations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 108 | 3 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 108 | 3 | 2 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -3893,14 +3895,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/care-administration-safeguards.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CareAdministrationSafeguards.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1648 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1649 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1664 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1666 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1666a | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1667 | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1648 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1649 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1664 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1666 | 10 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 1666a | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1667 | 13 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -3979,17 +3981,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/care-administration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CareAdministration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1638 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1639 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1640 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1641 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1642 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1643 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 1644 | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 1645 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1646 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1638 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1639 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1640 | 7 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1641 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1642 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1643 | 11 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1644 | 15 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 1645 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1646 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4084,10 +4086,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/church-and-public-institutions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ChurchAndPublicInstitutions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 88 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 89 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 88 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 89 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4115,16 +4117,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/civil-identity.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CivilIdentity.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 8 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 9 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 11 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 12 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 13 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 14 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 7 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 8 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 9 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 11 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 12 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 13 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 14 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4170,12 +4172,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/claim-release-and-assignment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ClaimReleaseAndAssignment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 397 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 398 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 399 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 400 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 397 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 398 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 399 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 400 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4253,15 +4255,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/coheir-liability-after-partition.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CoheirLiabilityAfterPartition.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 421 | 0 | 1 | 0 | Teilinventar |
-| § 2058 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2059 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2060 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2061 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 2062 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2063 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 421 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2058 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2059 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2060 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2061 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2062 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2063 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4324,9 +4326,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/commercial-pledge-enforcement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommercialPledgeEnforcement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1259 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1259 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4359,9 +4361,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/commercial-subletting-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommercialSublettingSuccession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 565 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 565 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4392,11 +4394,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/commodity-loan.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CommodityLoan.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 607 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 608 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 609 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 607 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 608 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 609 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4431,9 +4433,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/comparative-rent-consent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ComparativeRentConsent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 558b | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 558b | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4467,9 +4469,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/comparative-rent-increase.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ComparativeRentIncrease.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 558 | 17 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 558 | 17 | 14 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4527,9 +4529,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/comparative-rent-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ComparativeRentNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 558a | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 558a | 11 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4566,14 +4568,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/conditional-acts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConditionalActs.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 158 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 159 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 160 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 161 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 162 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 163 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 158 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 159 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 160 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 161 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 162 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 163 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4609,12 +4611,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-contract-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerContractDuties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 312d | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 312e | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 312f | 13 | 0 | 0 | als vollständig ausgewiesen |
-| § 312g | 26 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 312d | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 312e | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 312f | 13 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 312g | 26 | 18 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4734,12 +4736,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-contract-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerContractScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 312 | 35 | 0 | 0 | als vollständig ausgewiesen |
-| § 312a | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 312b | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 312c | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 312 | 35 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| § 312a | 15 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 312b | 8 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 312c | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4875,9 +4877,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-credit-advisory-services.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditAdvisoryServices.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 511 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 511 | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4917,9 +4919,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-credit-mandatory-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditMandatoryProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 512 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 512 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4946,9 +4948,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-credit-review-consequences.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditReviewConsequences.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 505d | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 505d | 10 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -4990,9 +4992,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-credit-review-ordinance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditReviewOrdinance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 505e | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 505e | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5020,10 +5022,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-credit-review-standards.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerCreditReviewStandards.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 505b | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 505c | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 505b | 15 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 505c | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5073,9 +5075,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-financing-aid-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerFinancingAidScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 506 | 18 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 506 | 18 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5128,10 +5130,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-goods-delivery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerGoodsDelivery.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 474 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 475 | 15 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 474 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 475 | 15 | 13 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -5174,11 +5176,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-goods-digital-elements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerGoodsDigitalElements.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 475a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 475b | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 475c | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 475a | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 475b | 15 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| § 475c | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5276,9 +5278,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-guarantees.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerGuarantees.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 479 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 479 | 10 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5324,9 +5326,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-cost-reduction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanCostReduction.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 501 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 501 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5363,9 +5365,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-creditworthiness.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanCreditworthiness.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 505a | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 505a | 11 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5417,9 +5419,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-debtor-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanDebtorProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 496 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 496 | 10 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5467,9 +5469,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-default-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanDefaultTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 498 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 498 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5519,9 +5521,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-default.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanDefault.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 497 | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 497 | 13 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5562,9 +5564,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-defects-and-cure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanDefectsAndCure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 494 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 494 | 14 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5616,9 +5618,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-forbearance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanForbearance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 497a | 14 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 497a | 14 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5667,9 +5669,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-form-and-content.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanFormAndContent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 492 | 26 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 492 | 26 | 14 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5741,9 +5743,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-lender-rights.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanLenderRights.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 499 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 499 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5795,9 +5797,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-precontract-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanPrecontractInformation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 491a | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 491a | 11 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5850,9 +5852,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-prepayment-compensation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanPrepaymentCompensation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 502 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 502 | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5898,9 +5900,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-prepayment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanPrepayment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 500 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 500 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5945,9 +5947,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 491 | 17 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 491 | 17 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -5999,9 +6001,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-subsequent-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanSubsequentInformation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 493 | 22 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 493 | 22 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6058,10 +6060,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-tying.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanTying.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 492a | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 492b | 15 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 492a | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 492b | 15 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6119,9 +6121,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-loan-withdrawal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerLoanWithdrawal.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 495 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 495 | 10 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6167,9 +6169,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-overdraft.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerOverdraft.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 504 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 504 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6219,9 +6221,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-purchase-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerPurchaseLimitation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 475e | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 475e | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6258,9 +6260,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-purchase-presumptions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerPurchasePresumptions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 477 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 477 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6298,9 +6300,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-purchase-terms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerPurchaseTerms.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 476 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 476 | 12 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6393,13 +6395,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-repair-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerRepairDuties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 479c | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 479d | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 479e | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 479f | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 479g | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 479c | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 479d | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 479e | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 479f | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 479g | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6480,10 +6482,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-repair-entitlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerRepairEntitlement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 479a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 479b | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 479a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 479b | 13 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6567,9 +6569,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-supplier-recourse.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerSupplierRecourse.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 478 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 478 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6609,11 +6611,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-termination-platforms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerTerminationAndPlatforms.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 312k | 19 | 0 | 0 | als vollständig ausgewiesen |
-| § 312l | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 312m | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 312k | 19 | 15 | 0 | 0 | als vollständig ausgewiesen |
+| § 312l | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 312m | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6686,9 +6688,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/consumer-tolerated-overdraft.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerToleratedOverdraft.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 505 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 505 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6739,10 +6741,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/contract-adaptation-and-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContractAdaptationAndTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 313 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 314 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 313 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 314 | 9 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6824,12 +6826,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/contract-obligations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContractObligations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 311 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 311a | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 311b | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 311c | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 311 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 311a | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 311b | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 311c | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6881,19 +6883,19 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/contractual-preemption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContractualPreemption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 463 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 464 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 465 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 466 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 467 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 468 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 469 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 470 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 471 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 472 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 473 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 463 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 464 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 465 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 466 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 467 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 468 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 469 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 470 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 471 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 472 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 473 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -6970,13 +6972,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/conveyance-by-agreement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConveyanceByAgreement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 925 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 925a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 926 | 4 | 0 | 1 | als vollständig ausgewiesen |
-| § 927 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 928 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 925 | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 925a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 926 | 4 | 4 | 0 | 1 | als vollständig ausgewiesen |
+| § 927 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 928 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7063,13 +7065,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/creditor-default-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CreditorDefaultEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 300 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 301 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 302 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 303 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 304 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 300 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 301 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 302 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 303 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 304 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7104,15 +7106,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/creditor-default.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CreditorDefault.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 293 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 294 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 295 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 296 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 297 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 298 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 299 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 293 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 294 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 295 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 296 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 297 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 298 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 299 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7151,17 +7153,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/custody-contact-and-care.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CustodyContactAndCare.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1684 | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 1685 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1686 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1686a | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1687 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1687a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1687b | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1688 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1693 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1684 | 15 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1685 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1686 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1686a | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1687 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1687a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1687b | 6 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1688 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1693 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7246,13 +7248,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/custody-decisions-and-transition.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CustodyDecisionsAndTransition.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1696 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1697a | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1698 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1698a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1698b | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1696 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1697a | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1698 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1698a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1698b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7340,18 +7342,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/custody-during-separation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CustodyDuringSeparation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1671 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 1673 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1674 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1674a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1675 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1677 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1678 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1680 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1681 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1682 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1671 | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1673 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1674 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1674a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1675 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1677 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1678 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1680 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1681 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1682 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7428,13 +7430,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/damage-compensation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DamageCompensation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 250 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 251 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 252 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 253 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 254 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 250 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 251 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 252 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 253 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 254 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7473,16 +7475,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/deadlines.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Deadlines.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 186 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 187 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 188 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 189 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 190 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 191 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 192 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 193 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 186 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 187 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 188 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 189 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 190 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 191 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 192 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 193 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7528,10 +7530,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/debt-assumption-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DebtAssumptionEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 417 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 418 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 417 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 418 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7575,11 +7577,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/debt-assumption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DebtAssumption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 414 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 415 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 416 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 414 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 415 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 416 | 9 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7632,14 +7634,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/debtor-default-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DebtorDefaultEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 287 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 288 | 12 | 0 | 0 | als vollständig ausgewiesen |
-| § 289 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 290 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 291 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 292 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 287 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 288 | 12 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 289 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 290 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 291 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 292 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7705,11 +7707,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/digital-product-changes.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductChanges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 327q | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 327r | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 327s | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327q | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 327r | 15 | 13 | 0 | 0 | als vollständig ausgewiesen |
+| § 327s | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7818,13 +7820,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/digital-product-conformity.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductConformity.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 327d | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 327e | 25 | 0 | 0 | als vollständig ausgewiesen |
-| § 327f | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 327g | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 327h | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327d | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 327e | 25 | 20 | 0 | 0 | als vollständig ausgewiesen |
+| § 327f | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 327g | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 327h | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -7903,13 +7905,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/digital-product-defect-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductDefectRemedies.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 327i | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 327j | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 327k | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 327l | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 327m | 16 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327i | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 327j | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 327k | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 327l | 7 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 327m | 16 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8002,10 +8004,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/digital-product-recourse.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductRecourse.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 327t | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 327u | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327t | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 327u | 13 | 13 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8102,12 +8104,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/digital-product-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 327 | 19 | 0 | 0 | als vollständig ausgewiesen |
-| § 327a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 327b | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 327c | 17 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327 | 19 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 327a | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 327b | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 327c | 17 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8196,11 +8198,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/digital-product-settlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/DigitalProductSettlement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 327n | 12 | 0 | 0 | als vollständig ausgewiesen |
-| § 327o | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 327p | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 327n | 12 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 327o | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 327p | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8288,18 +8290,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/earnest-and-contractual-penalty.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EarnestAndContractualPenalty.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 336 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 337 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 338 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 339 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 340 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 341 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 342 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 343 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 344 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 345 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 336 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 337 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 338 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 339 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 340 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 341 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 342 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 343 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 344 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 345 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8372,11 +8374,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/electronic-consumer-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ElectronicConsumerContracts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 312h | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 312i | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 312j | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 312h | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 312i | 10 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 312j | 9 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8441,9 +8443,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/employee-damage-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EmployeeDamageLiability.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 619a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 619a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8469,10 +8471,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/employment-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EmploymentContracts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 611a | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 612a | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 611a | 10 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 612a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8503,9 +8505,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/employment-transfer.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EmploymentTransferCases.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 613a | 18 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 613a | 18 | 16 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8548,13 +8550,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/engagement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Engagement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1297 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1298 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1299 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1301 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1302 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1297 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1298 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1299 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1301 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1302 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8586,16 +8588,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-administration-conclusion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateAdministrationConclusion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1985 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1986 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1987 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1988 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1989 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1990 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1991 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1992 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1985 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1986 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1987 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1988 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1989 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1990 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1991 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1992 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8666,17 +8668,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-administration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateAdministration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1976 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1977 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1978 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1979 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1980 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1981 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1982 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1983 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1984 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1976 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1977 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1978 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1979 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1980 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1981 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1982 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1983 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1984 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -8762,26 +8764,26 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-community.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateCommunity.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 464 | 0 | 3 | 0 | Teilinventar |
-| § 469 | 0 | 2 | 0 | Teilinventar |
-| § 472 | 0 | 1 | 0 | Teilinventar |
-| § 743 | 0 | 2 | 0 | Teilinventar |
-| § 745 | 0 | 4 | 0 | Teilinventar |
-| § 746 | 0 | 1 | 0 | Teilinventar |
-| § 748 | 0 | 1 | 0 | Teilinventar |
-| § 2032 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2033 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2034 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2035 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2036 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2037 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2038 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 2039 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2040 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2041 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2382 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 464 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 469 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 472 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 743 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 745 | 0 | 0 | 4 | 0 | Teilinventar |
+| § 746 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 748 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2032 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2033 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2034 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2035 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2036 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2037 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2038 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2039 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2040 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2041 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2382 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -8850,26 +8852,26 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-equalization.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateEqualization.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 259 | 0 | 1 | 0 | Teilinventar |
-| § 260 | 0 | 2 | 0 | Teilinventar |
-| § 261 | 0 | 2 | 0 | Teilinventar |
-| § 1416 | 0 | 1 | 0 | Teilinventar |
-| § 1483 | 0 | 1 | 0 | Teilinventar |
-| § 1619 | 0 | 1 | 0 | Teilinventar |
-| § 1620 | 0 | 1 | 0 | Teilinventar |
-| § 1924 | 0 | 1 | 0 | Teilinventar |
-| § 1953 | 0 | 1 | 0 | Teilinventar |
-| § 2051 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2052 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2053 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2054 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2055 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2056 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2057 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2057a | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 2096 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 259 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 260 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 261 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 1416 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1483 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1619 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1620 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1924 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1953 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2051 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2052 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2053 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2054 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2055 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2056 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2057 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2057a | 7 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2096 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -8922,17 +8924,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-interim-administration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateInterimAdministration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1958 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1959 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1960 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1961 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1962 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1963 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1964 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1965 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1966 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1958 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1959 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1960 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1961 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1962 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1963 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1964 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1965 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1966 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9000,18 +9002,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-inventory-and-defenses.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateInventoryAndDefenses.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2008 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2009 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2010 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2011 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2012 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2013 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2014 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2015 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2016 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2017 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2008 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2009 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2010 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2011 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2012 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2013 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2014 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2015 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2016 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2017 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9085,26 +9087,26 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-inventory.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateInventory.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1993 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1994 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1995 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1996 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1997 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1998 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1999 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2000 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2001 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2002 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2003 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2004 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2005 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2006 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 2007 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2008 | 0 | 1 | 0 | Teilinventar |
-| § 2011 | 0 | 1 | 0 | Teilinventar |
-| § 2012 | 0 | 2 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1993 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1994 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1995 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1996 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1997 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1998 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1999 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2000 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2001 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2002 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2003 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2004 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2005 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2006 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2007 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2008 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2011 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2012 | 0 | 0 | 2 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -9184,19 +9186,19 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-liabilities.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstateLiabilities.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1967 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1968 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1969 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1970 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1971 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1972 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1973 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1974 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1975 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2013 | 0 | 3 | 0 | Teilinventar |
-| § 2060 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1967 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1968 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1969 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1970 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1971 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1972 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1973 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1974 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1975 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2013 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 2060 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -9279,36 +9281,36 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/estate-partition.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EstatePartition.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 80 | 0 | 1 | 0 | Teilinventar |
-| § 749 | 0 | 3 | 0 | Teilinventar |
-| § 750 | 0 | 1 | 0 | Teilinventar |
-| § 751 | 0 | 2 | 0 | Teilinventar |
-| § 752 | 0 | 2 | 0 | Teilinventar |
-| § 753 | 0 | 3 | 0 | Teilinventar |
-| § 754 | 0 | 2 | 0 | Teilinventar |
-| § 755 | 0 | 3 | 0 | Teilinventar |
-| § 756 | 0 | 2 | 0 | Teilinventar |
-| § 757 | 0 | 1 | 0 | Teilinventar |
-| § 758 | 0 | 1 | 0 | Teilinventar |
-| § 1624 | 0 | 1 | 0 | Teilinventar |
-| § 1752 | 0 | 1 | 0 | Teilinventar |
-| § 1760 | 0 | 1 | 0 | Teilinventar |
-| § 1923 | 0 | 1 | 0 | Teilinventar |
-| § 1970 | 0 | 1 | 0 | Teilinventar |
-| § 2042 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2043 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2044 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 2045 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2046 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2047 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2048 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2049 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2050 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2061 | 0 | 3 | 0 | Teilinventar |
-| § 2106 | 0 | 1 | 0 | Teilinventar |
-| § 2176 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 80 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 749 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 750 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 751 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 752 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 753 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 754 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 755 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 756 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 757 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 758 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1624 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1752 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1760 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1923 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1970 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2042 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2043 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2044 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 2045 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2046 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2047 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2048 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2049 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2050 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2061 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 2106 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2176 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -9389,9 +9391,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/exchange.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Exchange.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 480 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 480 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9429,13 +9431,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/extraordinary-service-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ExtraordinaryServiceTerminationCases.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 626 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 627 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 628 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 629 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 630 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 626 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 627 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 628 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 629 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 630 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9480,9 +9482,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/financing-instalment-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FinancingInstalmentForm.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 507 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 507 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9526,9 +9528,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/financing-instalment-rescission.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FinancingInstalmentRescission.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 508 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 508 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9573,17 +9575,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/find-and-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FindAndCustody.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 965 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 966 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 967 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 968 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 969 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 970 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 971 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 972 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 973 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 965 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 966 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 967 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 968 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 969 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 970 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 971 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 972 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 973 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9643,19 +9645,19 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/find-completion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FindCompletion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 974 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 975 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 976 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 977 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 978 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 979 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 980 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 981 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 982 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 983 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 984 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 974 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 975 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 976 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 977 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 978 | 9 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 979 | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 980 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 981 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 982 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 983 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 984 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9719,9 +9721,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foreign-currency-loan-conversion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ForeignCurrencyLoanConversion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 503 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 503 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9760,9 +9762,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foreign-minor-marriages.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ForeignMinorMarriages.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1305 | 17 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1305 | 17 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9801,16 +9803,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Form.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 125 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 126 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 126a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 126b | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 127 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 127a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 128 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 129 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 125 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 126 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 126a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 126b | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 127 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 127a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 128 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 129 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9864,14 +9866,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/formation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Formation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 145 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 146 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 147 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 148 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 149 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 150 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 145 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 146 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 147 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 148 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 149 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 150 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9918,9 +9920,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-asset-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationAssetSuccession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 87c | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 87c | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9946,10 +9948,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-charter-amendment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationCharterAmendment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 85 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 85a | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 85 | 11 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 85a | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -9991,11 +9993,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-combination-documents.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationCombinationDocuments.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 86c | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 86d | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 86e | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 86c | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 86d | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 86e | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10029,11 +10031,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-combination-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationCombinationEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 86f | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 86g | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 86h | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 86f | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 86g | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 86h | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10069,11 +10071,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-combination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationCombination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 86 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 86a | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 86b | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 86 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 86a | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 86b | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10109,12 +10111,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-constitution-and-capital.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationConstitutionAndCapital.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 83 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 83a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 83b | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 83c | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 83 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 83a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 83b | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 83c | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10169,17 +10171,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-duties-and-emergency.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationDutiesAndEmergency.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 84a | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 84c | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 664 | 0 | 4 | 0 | Teilinventar |
-| § 665 | 0 | 2 | 0 | Teilinventar |
-| § 666 | 0 | 3 | 0 | Teilinventar |
-| § 667 | 0 | 1 | 0 | Teilinventar |
-| § 668 | 0 | 1 | 0 | Teilinventar |
-| § 669 | 0 | 1 | 0 | Teilinventar |
-| § 670 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 84a | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 84c | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 664 | 0 | 0 | 4 | 0 | Teilinventar |
+| § 665 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 666 | 0 | 0 | 3 | 0 | Teilinventar |
+| § 667 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 668 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 669 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 670 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -10239,11 +10241,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationEnding.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 87 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 87a | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 87b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 87 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 87a | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 87b | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10283,10 +10285,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-organs.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationOrgans.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 84 | 12 | 0 | 0 | als vollständig ausgewiesen |
-| § 84b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 84 | 12 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 84b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10328,13 +10330,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/foundation-recognition.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FoundationRecognition.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 80 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 81 | 13 | 0 | 0 | als vollständig ausgewiesen |
-| § 81a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 82 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 82a | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 80 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 81 | 13 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 81a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 82 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 82a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10396,11 +10398,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/fruit-and-burden-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FruitAndBurdenAllocation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 101 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 102 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 103 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 101 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 102 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 103 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10438,11 +10440,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-agreement-and-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftAgreementAndForm.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 516 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 517 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 518 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 516 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 517 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 518 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10480,9 +10482,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-charge-recovery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftChargeRecovery.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 527 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 527 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10512,10 +10514,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-defect-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftDefectLiability.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 523 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 524 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 523 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 524 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10554,10 +10556,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-impoverishment-recovery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftImpoverishmentRecovery.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 528 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 529 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 528 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 529 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10596,12 +10598,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-needs-and-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftNeedsAndLiability.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 519 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 520 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 521 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 522 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 519 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 520 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 521 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 522 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10636,12 +10638,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-revocation-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftRevocationEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 531 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 532 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 533 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 534 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 531 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 532 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 533 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 534 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10672,9 +10674,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gift-revocation-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftRevocationGrounds.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 530 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 530 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10704,10 +10706,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/gifts-with-obligations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GiftsWithObligations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 525 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 526 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 525 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 526 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10745,9 +10747,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/graduated-rent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GraduatedRent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 557a | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 557a | 11 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10784,15 +10786,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ground-charge-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GroundChargeEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1192 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1193 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1194 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1195 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1196 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1197 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1198 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1192 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1193 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1194 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1195 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1196 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1197 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1198 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10862,17 +10864,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/guardianship-appointment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GuardianshipAppointment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1773 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1774 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1775 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1776 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1777 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 1778 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1779 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1780 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1781 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1773 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1774 | 6 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1775 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1776 | 9 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1777 | 11 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1778 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1779 | 7 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1780 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1781 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -10963,16 +10965,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/guardianship-duties-and-care.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GuardianshipDutiesAndCare.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1788 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1789 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1790 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1791 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1792 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1793 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1794 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1795 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1788 | 5 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1789 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1790 | 10 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1791 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1792 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1793 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1794 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1795 | 10 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11070,12 +11072,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/guardianship-exemptions-and-removal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GuardianshipExemptionsAndRemoval.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1801 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1802 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1803 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1804 | 15 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1801 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1802 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1803 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1804 | 15 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11156,13 +11158,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/guardianship-foster-and-assets.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GuardianshipFosterAndAssets.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1796 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1797 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1798 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1799 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1800 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1796 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1797 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1798 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1799 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1800 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11243,12 +11245,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/guardianship-replacement-and-close.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GuardianshipReplacementAndClose.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1805 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1806 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1807 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1808 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1805 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1806 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1807 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1808 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11303,14 +11305,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/guardianship-selection-and-official.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/GuardianshipSelectionAndOfficial.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1782 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1783 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1784 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1785 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1786 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1787 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1782 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1783 | 10 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1784 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1785 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1786 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1787 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11397,10 +11399,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/holiday-consumer-information.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/HolidayConsumerInformation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 482 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 482a | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 482 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 482a | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11457,10 +11459,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/holiday-contract-form-and-language.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/HolidayContractFormAndLanguage.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 483 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 484 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 483 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 484 | 12 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11520,11 +11522,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/holiday-rights-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/HolidayRightsContracts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 481 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 481a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 481b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 481 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 481a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 481b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11617,12 +11619,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/holiday-withdrawal-and-payments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/HolidayWithdrawalAndPayments.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 485 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 486 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 486a | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 487 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 485 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 486 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 486a | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 487 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11730,9 +11732,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/indexed-residential-rent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/IndexedResidentialRent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 557b | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 557b | 13 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11774,16 +11776,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/inheritance-acceptance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceAcceptance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1942 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1943 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1944 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1945 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1946 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1947 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1948 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1949 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1942 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1943 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1944 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1945 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1946 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1947 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1948 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1949 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11841,16 +11843,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/inheritance-avoidance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceAvoidance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1950 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1951 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1952 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1953 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1954 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1955 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1956 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1957 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1950 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1951 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1952 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1953 | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1954 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1955 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1956 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1957 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -11906,16 +11908,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/inheritance-recovery-extensions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceRecoveryExtensions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 259 | 0 | 1 | 0 | Teilinventar |
-| § 261 | 0 | 2 | 0 | Teilinventar |
-| § 2028 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2029 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2030 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2031 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2371 | 0 | 1 | 0 | Teilinventar |
-| § 2385 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 259 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 261 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 2028 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2029 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2030 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2031 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2371 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2385 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -11962,23 +11964,23 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/inheritance-recovery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InheritanceRecovery.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 406 | 0 | 1 | 0 | Teilinventar |
-| § 407 | 0 | 2 | 0 | Teilinventar |
-| § 408 | 0 | 2 | 0 | Teilinventar |
-| § 818 | 0 | 4 | 0 | Teilinventar |
-| § 819 | 0 | 1 | 0 | Teilinventar |
-| § 2018 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2019 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2020 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2021 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2022 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2023 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2024 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2025 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2026 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2027 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 406 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 407 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 408 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 818 | 0 | 0 | 4 | 0 | Teilinventar |
+| § 819 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2018 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2019 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2020 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2021 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2022 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2023 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2024 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2025 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2026 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2027 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12052,9 +12054,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/instalment-delivery-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InstalmentDeliveryContracts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 510 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 510 | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12091,20 +12093,20 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/intestate-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/IntestateSuccession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1922 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1923 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1924 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1925 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1926 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1927 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1928 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1929 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1930 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1931 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1932 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1933 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1922 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1923 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1924 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1925 | 5 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1926 | 6 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1927 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1928 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1929 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1930 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1931 | 5 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1932 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1933 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12156,14 +12158,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/invalidity-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/InvalidityEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 139 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 140 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 141 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 142 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 143 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 144 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 139 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 140 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 141 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 142 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 143 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 144 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12224,10 +12226,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/joint-debtor-contribution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/JointDebtorContribution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 426 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 427 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 426 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 427 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12280,13 +12282,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/joint-mortgage-effects-and-owner-charge.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/JointMortgageEffectsAndOwnerCharge.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1173 | 2 | 0 | 0 | Teilinventar |
-| § 1174 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1175 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1176 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1177 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1173 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 1174 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1175 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1176 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1177 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12344,14 +12346,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/justification-and-self-help.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/JustificationAndSelfHelp.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 226 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 227 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 228 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 229 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 230 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 231 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 226 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 227 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 228 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 229 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 230 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 231 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12401,21 +12403,21 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/kinship-and-parentage.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/KinshipAndParentage.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1589 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1590 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1591 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1592 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1593 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1594 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1595 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1595a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1596 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1597 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1598 | 13 | 0 | 0 | als vollständig ausgewiesen |
-| § 1598a | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1599 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1589 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1590 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1591 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1592 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1593 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1594 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1595 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1595a | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1596 | 9 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1597 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1598 | 13 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 1598a | 9 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1599 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12504,20 +12506,20 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-easements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandEasements.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1018 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1019 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1020 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1021 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1022 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1023 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1024 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1025 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1026 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1027 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1028 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1029 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1018 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1019 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1020 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1021 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1022 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1023 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1024 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1025 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1026 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1027 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1028 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1029 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12582,17 +12584,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-ownership-and-immissions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandOwnershipAndImmissions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 903 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 904 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 905 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 906 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 907 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 908 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 909 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 910 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 911 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 903 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 904 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 905 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 906 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 907 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 908 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 909 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 910 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 911 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12672,9 +12674,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-adjustment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtAdjustment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 593 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 593 | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12705,9 +12707,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-continuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtContinuation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 595 | 22 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 595 | 22 | 14 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12748,9 +12750,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-description.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtDescription.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 585b | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 585b | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12781,11 +12783,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtDuties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 586 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 586a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 587 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 586 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 586a | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 587 | 5 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12820,12 +12822,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-expenditures.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtExpenditures.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 590b | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 591 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 591a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 591b | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 590b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 591 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 591a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 591b | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12865,9 +12867,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtForm.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 585a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 585a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12897,9 +12899,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-lien.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtLien.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 592 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 592 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12937,10 +12939,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-measures-and-use.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtMeasuresAndUse.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 588 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 589 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 588 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 589 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -12977,9 +12979,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-reserves.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtReserves.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 596b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 596b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13005,11 +13007,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-return.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtReturn.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 596 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 596a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 597 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 596 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 596a | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 597 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13044,10 +13046,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-special-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtSpecialNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 594d | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 594e | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 594d | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 594e | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13084,10 +13086,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtSuccession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 593a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 593b | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 593a | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 593b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13116,13 +13118,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-terms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtTerms.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 594 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 594a | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 594b | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 594c | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 594f | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 594 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 594a | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 594b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 594c | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 594f | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13163,10 +13165,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-pacht-use-changes.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandPachtUseChanges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 590 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 590a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 590 | 9 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 590a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13203,16 +13205,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-register-correction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandRegisterCorrection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 895 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 896 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 897 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 898 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 899 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 900 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 901 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 902 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 895 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 896 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 897 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 898 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 899 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 900 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 901 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 902 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13276,14 +13278,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-register-presumptions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandRegisterPresumptions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 889 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 890 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 891 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 892 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 893 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 894 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 889 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 890 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 891 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 892 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 893 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 894 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13353,12 +13355,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-register-rank.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandRegisterRank.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 879 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 880 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 881 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 882 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 879 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 880 | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 881 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 882 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13427,14 +13429,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/land-register-transactions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandRegisterTransactions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 873 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 874 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 875 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 876 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 877 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 878 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 873 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 874 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 875 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 876 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 877 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 878 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13504,13 +13506,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/landlord-lien.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandlordLien.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 562 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 562a | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 562b | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 562c | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 562d | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 562 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 562a | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 562b | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 562c | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 562d | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13559,9 +13561,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-contract-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseContractForm.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 550 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 550 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13600,12 +13602,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-defect-remedies-and-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseDefectRemediesAndNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 536a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 536b | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 536c | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 536d | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 536a | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 536b | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 536c | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 536d | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13668,11 +13670,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-encumbrances.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseEncumbrances.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 567 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 567a | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 567b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 567 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 567a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 567b | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13705,10 +13707,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-enforcement-and-duration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseEnforcementAndDuration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 541 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 542 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 541 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 542 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13745,9 +13747,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-extraordinary-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseExtraordinaryTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 543 | 20 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 543 | 20 | 13 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13804,9 +13806,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-heat-supply-change.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseHeatSupplyChange.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556c | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556c | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13850,10 +13852,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-initial-rent-exceptions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseInitialRentExceptions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556e | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 556f | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556e | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 556f | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13886,9 +13888,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-initial-rent-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseInitialRentRemedies.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556g | 20 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556g | 20 | 15 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -13937,10 +13939,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-obligations-and-rent-reduction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseObligationsAndRentReduction.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 535 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 536 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 535 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 536 | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14008,9 +14010,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-operating-cost-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseOperatingCostAllocation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556a | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556a | 8 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14053,9 +14055,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-operating-costs.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseOperatingCostExamples.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556 | 20 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556 | 20 | 18 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14117,9 +14119,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-recovery-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRecoveryLimitation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 548 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 548 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14159,10 +14161,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-removal-and-subletting.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRemovalAndSubletting.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 552 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 553 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 552 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 553 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14210,11 +14212,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-rent-after-transfer.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRentAfterTransfer.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 566b | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 566c | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 566d | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 566b | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 566c | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 566d | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14248,9 +14250,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-rent-payment-and-remedies.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseRentPaymentAndRemedies.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556b | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556b | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14288,11 +14290,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-return-and-settlement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseReturnAndSettlement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 546 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 546a | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 547 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 546 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 546a | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 547 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14336,10 +14338,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-security-and-transfer-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseSecurityAndTransferNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 566a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 566e | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 566a | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 566e | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14368,9 +14370,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-security.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseSecurity.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 551 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 551 | 11 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14402,10 +14404,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-term-end-and-renewal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseTermEndAndRenewal.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 544 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 545 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 544 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 545 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14446,12 +14448,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/lease-use-expenses-and-third-party.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LeaseUseExpensesAndThirdParty.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 537 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 538 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 539 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 540 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 537 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 538 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 539 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 540 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14512,17 +14514,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/limitation-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LimitationEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 210 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 211 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 212 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 213 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 214 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 215 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 216 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 217 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 218 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 210 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 211 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 212 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 213 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 214 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 215 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 216 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 217 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 218 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14566,16 +14568,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/limitation-suspension.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LimitationSuspension.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 203 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 204 | 26 | 0 | 0 | als vollständig ausgewiesen |
-| § 204a | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 205 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 206 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 207 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 208 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 209 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 203 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 204 | 26 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 204a | 10 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 205 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 206 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 207 | 9 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 208 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 209 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14660,17 +14662,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Limitation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 194 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 195 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 196 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 197 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 198 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 199 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 200 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 201 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 202 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 194 | 4 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 195 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 196 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 197 | 8 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 198 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 199 | 10 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 200 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 201 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 202 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14725,9 +14727,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/loan-extraordinary-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LoanExtraordinaryTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 490 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 490 | 9 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14766,14 +14768,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/loan-for-use.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LoanForUse.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 598 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 599 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 600 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 601 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 602 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 603 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 598 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 599 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 600 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 601 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 602 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 603 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14806,9 +14808,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/loan-obligations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LoanObligations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 488 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 488 | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14845,9 +14847,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/loan-ordinary-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LoanOrdinaryTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 489 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 489 | 12 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14895,11 +14897,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/loan-recall-and-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LoanRecallAndLimitation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 604 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 605 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 606 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 604 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 605 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 606 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14939,10 +14941,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/maintenance-and-modernisation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MaintenanceAndModernisation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 555a | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 555b | 13 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 555a | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 555b | 13 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -14992,11 +14994,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/marriage-celebration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageCelebration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1310 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1311 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1312 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1310 | 9 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1311 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1312 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15033,9 +15035,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/marriage-eligibility-certificates.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageEligibilityCertificates.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1309 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1309 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15066,13 +15068,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/marriage-impediments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MarriageImpediments.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1303 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1304 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1306 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1307 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1308 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1303 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1304 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1306 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1307 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1308 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15106,13 +15108,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/minor-curatorship.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MinorCuratorship.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1809 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1810 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1811 | 11 | 0 | 0 | als vollständig ausgewiesen |
-| § 1812 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1813 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1809 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1810 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1811 | 11 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1812 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1813 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15188,10 +15190,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/modernisation-follow-up.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ModernisationFollowUp.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 555e | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 555f | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 555e | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 555f | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15230,9 +15232,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/modernisation-hardship.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ModernisationHardship.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 555d | 18 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 555d | 18 | 12 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15272,10 +15274,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/modernisation-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ModernisationNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 555c | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 559c | 3 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 555c | 15 | 11 | 0 | 0 | als vollständig ausgewiesen |
+| § 559c | 3 | 1 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -15322,9 +15324,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/modernisation-rent-declaration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ModernisationRentDeclaration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 559b | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 559b | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15356,10 +15358,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/modernisation-rent-increase.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ModernisationRentIncrease.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 559 | 17 | 0 | 0 | als vollständig ausgewiesen |
-| § 559a | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 559 | 17 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 559a | 9 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15400,14 +15402,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-additional-collateral.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageAdditionalCollateral.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1125 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1126 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1127 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1128 | 7 | 0 | 1 | als vollständig ausgewiesen |
-| § 1129 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1130 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1125 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1126 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1127 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1128 | 7 | 4 | 0 | 1 | als vollständig ausgewiesen |
+| § 1129 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1130 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15486,12 +15488,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-arrears-and-deletion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageArrearsAndDeletion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1178 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1179 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1179a | 12 | 0 | 0 | als vollständig ausgewiesen |
-| § 1179b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1178 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1179 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1179a | 12 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 1179b | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15554,17 +15556,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-defenses-and-document-requirements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageDefensesAndDocumentRequirements.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1157 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1158 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1159 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1160 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 404 | 1 | 0 | 0 | Teilinventar |
-| § 406 | 1 | 0 | 0 | Teilinventar |
-| § 407 | 2 | 0 | 0 | Teilinventar |
-| § 408 | 2 | 0 | 0 | Teilinventar |
-| § 398 | 2 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1157 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1158 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1159 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1160 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 404 | 1 | 1 | 0 | 0 | Teilinventar |
+| § 406 | 1 | 1 | 0 | 0 | Teilinventar |
+| § 407 | 2 | 1 | 0 | 0 | Teilinventar |
+| § 408 | 2 | 2 | 0 | 0 | Teilinventar |
+| § 398 | 2 | 1 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -15637,13 +15639,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-defenses-and-register.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageDefensesAndRegister.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1137 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1138 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1139 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1140 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 770 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1137 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1138 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1139 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1140 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 770 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15703,14 +15705,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-disposition-and-exclusion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageDispositionAndExclusion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1167 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1168 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1169 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1170 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1171 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1172 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1167 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1168 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1169 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1170 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1171 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1172 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15774,20 +15776,20 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-establishment-and-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageEstablishmentAndScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1113 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1114 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1115 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1116 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1117 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1118 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1119 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1120 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1121 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1122 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1123 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1124 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1113 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1114 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1115 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1116 | 6 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1117 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1118 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1119 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1120 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1121 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1122 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1123 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1124 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15876,10 +15878,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-on-multiple-parcels.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageOnMultipleParcels.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1131 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1132 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1131 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1132 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15922,14 +15924,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-owner-and-debtor-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageOwnerAndDebtorProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1161 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1162 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1163 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1164 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1165 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1166 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1161 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1162 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1163 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1164 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1165 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1166 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -15997,16 +15999,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-owner-satisfaction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageOwnerSatisfaction.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1141 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1142 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1143 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1144 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1145 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1146 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 774 | 2 | 0 | 0 | Teilinventar |
-| § 1173 | 2 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1141 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1142 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1143 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1144 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1145 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1146 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 774 | 2 | 0 | 0 | 0 | Teilinventar |
+| § 1173 | 2 | 1 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -16067,12 +16069,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1133 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1134 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1135 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1136 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1133 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1134 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1135 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1136 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16117,13 +16119,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-realization-and-redemption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageRealizationAndRedemption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1147 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1148 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1149 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1150 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 268 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1147 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1148 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1149 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1150 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 268 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16192,14 +16194,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-replacement-and-security.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageReplacementAndSecurity.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1180 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1181 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1182 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1183 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1184 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1185 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1180 | 9 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1181 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1182 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1183 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1184 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1185 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16254,14 +16256,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-special-forms-and-ground-charge.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageSpecialFormsAndGroundCharge.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1186 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1187 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1188 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1189 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1190 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1191 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1186 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1187 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1188 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1189 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1190 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1191 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16328,14 +16330,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/mortgage-transfer-and-letter-reliance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MortgageTransferAndLetterReliance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1151 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1152 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1153 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1154 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1155 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1156 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1151 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1152 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1153 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1154 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1155 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1156 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16417,14 +16419,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/movable-pledges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MovablePledges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1204 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1205 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1206 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1207 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1208 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1209 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1204 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1205 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1206 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1207 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1208 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1209 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16485,17 +16487,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/movables-title.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MovablesTitle.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 929 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 929a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 930 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 931 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 932 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 933 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 934 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 935 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 936 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 929 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 929a | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 930 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 931 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 932 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 933 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 934 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 935 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 936 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16559,13 +16561,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/multiple-creditors-and-indivisible-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MultipleCreditorsAndIndivisiblePerformance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 428 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 429 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 430 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 431 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 432 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 428 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 429 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 430 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 431 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 432 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16634,14 +16636,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/multiple-obligors.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/MultipleObligors.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 420 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 421 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 422 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 423 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 424 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 425 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 420 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 421 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 422 | 5 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 423 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 424 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 425 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16684,20 +16686,20 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/objects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Objects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 90 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 90a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 91 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 92 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 93 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 94 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 95 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 96 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 97 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 98 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 99 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 100 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 90 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 90a | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 91 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 92 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 93 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 94 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 95 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 96 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 97 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 98 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 99 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 100 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16751,18 +16753,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/obligations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Obligations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 241 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 241a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 242 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 243 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 244 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 245 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 246 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 247 | 3 | 1 | 0 | als vollständig ausgewiesen |
-| § 248 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 249 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 241 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 241a | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 242 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 243 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 244 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 245 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 246 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 247 | 3 | 1 | 1 | 0 | als vollständig ausgewiesen |
+| § 248 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 249 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16831,9 +16833,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/operating-cost-changes.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OperatingCostChanges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 560 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 560 | 10 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16871,13 +16873,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ordinary-pledge-sale-authority.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OrdinaryPledgeSaleAuthority.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1228 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1229 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1230 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1231 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1232 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1228 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1229 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1230 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1231 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1232 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16932,12 +16934,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ordinary-pledge-sale-completion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OrdinaryPledgeSaleCompletion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1238 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1239 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1240 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1241 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1238 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1239 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1240 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1241 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -16994,13 +16996,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ordinary-pledge-sale-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OrdinaryPledgeSaleEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1242 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1243 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1244 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1245 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1246 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1242 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1243 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1244 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1245 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1246 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17058,13 +17060,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ordinary-pledge-sale-procedure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OrdinaryPledgeSaleProcedure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1233 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1234 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1235 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1236 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1237 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1233 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1234 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1235 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1236 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1237 | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17115,9 +17117,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/overdraft-counselling.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OverdraftCounselling.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 504a | 11 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 504a | 11 | 10 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17167,17 +17169,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ownership-claims.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OwnershipClaims.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 985 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 986 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 987 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 988 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 989 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 990 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 991 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 992 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 993 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 985 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 986 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 987 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 988 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 989 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 990 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 991 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 992 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 993 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17235,18 +17237,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ownership-expense-claims.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OwnershipExpenseClaims.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 994 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 995 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 996 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 997 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 998 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 999 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1000 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1001 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1002 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1003 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 994 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 995 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 996 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 997 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 998 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 999 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1000 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1001 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1002 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1003 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17306,16 +17308,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ownership-protection-and-coownership.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/OwnershipProtectionAndCoownership.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1004 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1005 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1006 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1007 | 8 | 0 | 1 | als vollständig ausgewiesen |
-| § 1008 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1009 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1010 | 2 | 0 | 1 | als vollständig ausgewiesen |
-| § 1011 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1004 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1005 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1006 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1007 | 8 | 4 | 0 | 1 | als vollständig ausgewiesen |
+| § 1008 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1009 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1010 | 2 | 2 | 0 | 1 | als vollständig ausgewiesen |
+| § 1011 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17405,9 +17407,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pacht-appraised-inventory.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtAppraisedInventory.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 582a | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 582a | 9 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17439,10 +17441,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pacht-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtContracts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 581 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 585 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 581 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 585 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17478,11 +17480,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pacht-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtEnding.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 584 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 584a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 584b | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 584 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 584a | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 584b | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17512,11 +17514,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pacht-inventory.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PachtInventory.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 582 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 583 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 583a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 582 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 583 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 583a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17550,18 +17552,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/parental-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ParentalCustody.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1626 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1626a | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 1626b | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1626c | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1626d | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1626e | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1627 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1628 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1629 | 15 | 0 | 0 | als vollständig ausgewiesen |
-| § 1629a | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1626 | 7 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1626a | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1626b | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1626c | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1626d | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1626e | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1627 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1628 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1629 | 15 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| § 1629a | 12 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17659,10 +17661,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/partial-and-third-party-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartialAndThirdPartyPerformance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 266 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 267 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 266 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 267 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17686,9 +17688,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/partner-child-adoption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PartnerChildAdoption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1766a | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1766a | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17731,13 +17733,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/paternity-proceedings.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaternityProceedings.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1600 | 21 | 0 | 0 | als vollständig ausgewiesen |
-| § 1600a | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1600b | 14 | 0 | 0 | als vollständig ausgewiesen |
-| § 1600c | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1600d | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1600 | 21 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| § 1600a | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1600b | 14 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 1600c | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1600d | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17822,10 +17824,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/payment-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentAllocation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 366 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 367 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 366 | 6 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 367 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17860,12 +17862,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/payment-receipts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentReceipts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 368 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 369 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 370 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 371 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 368 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 369 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 370 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 371 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17919,9 +17921,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/payment-surcharges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentSurcharges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 270a | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 270a | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -17970,9 +17972,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/payment-term-review.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentTermReview.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 271a | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 271a | 12 | 11 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18048,12 +18050,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-and-substitution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceAndSubstitution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 362 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 363 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 364 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 365 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 362 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 363 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 364 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 365 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18089,15 +18091,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-breach.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceBreach.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 280 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 281 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 282 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 283 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 284 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 285 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 286 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 280 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 281 | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 282 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 283 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 284 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 285 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 286 | 12 | 8 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18187,12 +18189,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-deposit-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceDepositEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 379 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 380 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 381 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 382 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 379 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 380 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 381 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 382 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18245,15 +18247,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-deposit.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceDeposit.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 372 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 373 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 374 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 375 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 376 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 377 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 378 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 372 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 373 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 374 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 375 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 376 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 377 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 378 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18294,13 +18296,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-determination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceDetermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 315 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 316 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 317 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 318 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 319 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 315 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 316 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 317 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 318 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 319 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18386,12 +18388,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-place-and-time.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformancePlaceAndTime.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 269 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 270 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 271 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 272 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 269 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 270 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 271 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 272 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18424,12 +18426,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-rescission.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceRescission.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 323 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 324 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 325 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 326 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 323 | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 324 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 325 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 326 | 9 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18513,12 +18515,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/performance-standards.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PerformanceStandards.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 275 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 276 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 277 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 278 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 275 | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 276 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 277 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 278 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18546,16 +18548,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/personal-custody-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PersonalCustodyScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1630 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1631 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1631a | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1631b | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1631c | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1631d | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1631e | 28 | 0 | 0 | als vollständig ausgewiesen |
-| § 1632 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1630 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1631 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1631a | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1631b | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1631c | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1631d | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1631e | 28 | 13 | 0 | 0 | als vollständig ausgewiesen |
+| § 1632 | 7 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18624,12 +18626,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/personal-servitude-and-residence.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PersonalServitudeAndResidence.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1090 | 3 | 0 | 1 | als vollständig ausgewiesen |
-| § 1091 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1092 | 14 | 0 | 1 | als vollständig ausgewiesen |
-| § 1093 | 5 | 0 | 1 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1090 | 3 | 2 | 0 | 1 | als vollständig ausgewiesen |
+| § 1091 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1092 | 14 | 6 | 0 | 1 | als vollständig ausgewiesen |
+| § 1093 | 5 | 3 | 0 | 1 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18715,13 +18717,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledge-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgeEnding.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1252 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1253 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1254 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1255 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1256 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1252 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1253 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1254 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1255 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1256 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18772,14 +18774,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledge-incidents-and-care.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgeIncidentsAndCare.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1210 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1211 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1212 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1213 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1214 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1215 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1210 | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1211 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1212 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1213 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1214 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1215 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18847,13 +18849,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledge-proceeds-and-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgeProceedsAndSuccession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1247 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1248 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1249 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1250 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1251 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1247 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1248 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1249 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1250 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1251 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18909,14 +18911,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledge-protection-and-substitution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgeProtectionAndSubstitution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1216 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1217 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1218 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1219 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1220 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1221 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1216 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1217 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1218 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1219 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1220 | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1221 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -18977,14 +18979,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledge-return-and-claims.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgeReturnAndClaims.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1222 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1223 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1224 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1225 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1226 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1227 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1222 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1223 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1224 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1225 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1226 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1227 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19043,10 +19045,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-collection-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimCollectionDuties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1285 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1286 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1285 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1286 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19075,10 +19077,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-collection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimCollection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1281 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1282 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1281 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1282 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19116,9 +19118,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-interest.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimInterest.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1289 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1289 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19152,10 +19154,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1279 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1280 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1279 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1280 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19182,9 +19184,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-priority.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimPriority.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1290 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1290 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19213,10 +19215,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-proceeds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimProceeds.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1287 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1288 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1287 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1288 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19245,10 +19247,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-claim-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedClaimTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1283 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1284 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1283 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1284 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19279,11 +19281,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledged-securities.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgedSecurities.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1294 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1295 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1296 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1294 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1295 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1296 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19319,12 +19321,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledges-on-rights-administration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgesOnRightsAdministration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1275 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1276 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1277 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1278 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1275 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1276 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1277 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1278 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19365,10 +19367,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/pledges-on-rights-establishment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PledgesOnRightsEstablishment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1273 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1274 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1273 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1274 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19392,23 +19394,99 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 | `RE-1274-REQUIRED-DELIVERY-COMPLETED` | Die Akte verlangt zur Übertragung des bezeichneten Rechts die Übergabe der genau zugeordneten Urkunde. Die konkreten körperlichen Übergabeschritte sind nach den verwiesenen Regeln belegt. | Die Bestellung des bezeichneten Pfandrechts am Recht erfüllt die konkret geprüften Übertragungsvoraussetzungen. · Für die nach den Übertragungsregeln erforderliche Sachübergabe gelten §§ 1205 und 1206. | 1 | 0 |
 | `RE-1274-NEEDED-DELIVERY-MISSING` | Die rechtlich erforderliche Übergabe der konkret bezeichneten Urkunde ist noch ohne Beleg. Die Verweisung auf die Übergaberegeln gilt für die bezeichnete Frage. | Für die nach den Übertragungsregeln erforderliche Sachübergabe gelten §§ 1205 und 1206. | 1 | 1 |
 
+## Mittelbarer und Eigenbesitz (§§ 868–872 BGB)
+
+[Quellenzuordnung](../sources/packages/possession-mediation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PossessionMediation.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 868 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 869 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 870 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 871 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 872 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Besitzmittlung wird anhand einer konkret belegten endlichen Kette für dieselbe Sache zu einem bestimmten Zeitpunkt geprüft. Die rechtliche Geltung des Verhältnisses und tatsächliche Vermittlung sind für jede Stufe einzeln festgestellt.
+- Die Wiedereinräumung an den bisherigen Besitzer ist der gesetzliche Ausgangspunkt. Die Wiedereinräumung an den mittelbaren Besitzer und seine Verfolgungsbefugnis benötigen einen eigens dem konkreten Begehren zugeordneten Befund zur fehlenden Wiederübernahme.
+- Die Abtretung bezieht sich auf den Herausgabeanspruch gegen den zugehörigen Besitzmittler. Bei Teilabtretung oder zusätzlicher Rolle des Empfängers in der bestehenden Besitzkette bleibt der Besitzübergang ohne entsprechende rechtliche Klärung offen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 398 (Wirksamkeit der Abtretung und Übergangszeitpunkt.), § 399 (Inhaltsändernde und vereinbarte Abtretungssperre.), § 400 (Ausschluss der Abtretung unpfändbarer Ansprüche.), § 854 (Tatsächliche Gewalt an der konkret bezeichneten Sache.), § 855 (Bloße Ausübung tatsächlicher Gewalt als Besitzdiener.), § 858 (Verbotene Eigenmacht gegen den unmittelbaren Besitzer.), § 861 (Wiedereinräumung nach Besitzentziehung.), § 862 (Beseitigung und Unterlassung nach Besitzstörung.), § 864 (Erlöschen der konkret zugeordneten Besitzschutzansprüche.), § 867 (Voraussetzungen der Verfolgung auf fremdbesessenem Grundstück und inzwischen erfolgte Besitznahme.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `PM-SINGLE-RENTAL` | Die Mieterin besitzt das Lastenrad für den Vermieter. Ihr zeitweiliges Besitzrecht besteht am Prüftag. | Robin ist zu diesem Zeitpunkt mittelbarer Besitzer von Lastenrad L7. | 1 | 0 |
+| `PM-ENDED-RELATION` | Das bezeichnete Besitzmittlungsverhältnis ist am Prüftag rechtlich bereits beendet. | — | 2 | 0 |
+| `PM-TWO-LEVELS` | Die Mieterin besitzt unmittelbar für den Vermieter. Dieser vermittelt aufgrund seiner Verwahrungspflicht einer weiteren Person Besitz. | Lian ist zu diesem Zeitpunkt mittelbarer Besitzer von Lastenrad L7. · Lian besitzt Lastenrad L7 mittelbar über mehrere Besitzmittlungsverhältnisse. | 0 | 0 |
+| `PM-CIRCULAR-CHAIN` | Die benannten Glieder führen die Besitzmittlung zur unmittelbar besitzenden Person zurück. | — | 2 | 0 |
+| `PM-RESTORE-TO-PREVIOUS-HOLDER` | Das Rad wurde der unmittelbaren Besitzerin durch verbotene Eigenmacht entzogen. Sie ist zur Wiederübernahme fähig und bereit. | Robin hat als mittelbarer Besitzer einen fortbestehenden Anspruch auf Wiedereinräumung des Besitzes. · Der gesetzliche Ausgangspunkt ist die Wiedereinräumung an den bisherigen Besitzer Nadja. | 1 | 0 |
+| `PM-RESTORE-TO-INDIRECT-HOLDER` | Die bisherige unmittelbare Besitzerin kann nach der Entziehung das Rad nicht wieder übernehmen. | Robin hat als mittelbarer Besitzer einen fortbestehenden Anspruch auf Wiedereinräumung des Besitzes. · Der gesetzliche Ausgangspunkt ist die Wiedereinräumung an den bisherigen Besitzer Nadja. · Robin kann Wiedereinräumung an sich selbst verlangen, weil Nadja nicht wieder übernehmen kann oder will. | 0 | 0 |
+| `PM-INDIRECT-REMOVAL-OF-DISTURBANCE` | Eine fortdauernde Störung betrifft die unmittelbare Besitzerin. Der mittelbare Besitzer verlangt Beseitigung. | Robin hat als mittelbarer Besitzer einen fortbestehenden Anspruch auf Beseitigung der Störung. | 2 | 0 |
+| `PM-SAME-PERSON-AS-CLAIMANT-AND-DEFENDANT` | Der mittelbare Besitzer ist der Nachfolger, gegen den der Anspruch auf Wiedereinräumung gerichtet wird. | — | 3 | 0 |
+| `PM-INDIRECT-PURSUIT` | Das Rad gelangt aus der unmittelbaren Gewalt auf ein fremdbesessenes Grundstück. Die bisherige unmittelbare Besitzerin will es nicht wieder übernehmen. | Sila hat Robin das Aufsuchen und Wegschaffen von Lastenrad L7 zu gestatten. | 0 | 0 |
+| `PM-TAKING-PRECLUDES-INDIRECT-PURSUIT` | Eine weitere Person hat inzwischen Besitz am Rad erworben. | — | 1 | 0 |
+| `PM-ASSIGN-RETURN-CLAIM` | Der bisherige mittelbare Besitzer tritt den Herausgabeanspruch gegen die unmittelbare Besitzerin wirksam ab. | Olivia erwirbt den mittelbaren Besitz an Lastenrad L7 durch Abtretung des Herausgabeanspruchs. | 0 | 0 |
+| `PM-ASSIGN-UNDER-SECTION-398` | Eine nach den §§ 398 bis 400 geprüfte Abtretung überträgt den konkret zugeordneten Herausgabeanspruch. | Olivia erwirbt den mittelbaren Besitz an Lastenrad L7 durch Abtretung des Herausgabeanspruchs. | 0 | 0 |
+| `PM-ASSIGN-UPPER-LEVEL` | Der oberste mittelbare Besitzer tritt den Herausgabeanspruch gegen seinen Besitzmittler ab. Dieser ist selbst mittelbarer Besitzer. | Olivia erwirbt den mittelbaren Besitz an Lastenrad L7 durch Abtretung des Herausgabeanspruchs. | 0 | 0 |
+| `PM-WRONG-RETURN-CLAIM` | Der bezeichnete Anspruch betrifft eine andere Sache als das Rad. | — | 1 | 0 |
+| `PM-HOLDING-AS-OWN-WITHOUT-TITLE` | Die unmittelbare Besitzerin behandelt die Sache als ihr gehörend, obwohl sie weder Eigentümerin noch gutgläubig ist. | Nadja ist Eigenbesitzer von Lastenrad L7. | 0 | 0 |
+| `PM-INDIRECT-HOLDING-AS-OWN` | Der oberste mittelbare Besitzer übt seinen Besitz an der Sache als Eigenbesitz aus. | Lian ist Eigenbesitzer von Lastenrad L7. | 0 | 0 |
+
+## Teilbesitz, Mitbesitz und Verfolgungsrecht (§§ 865–867 BGB)
+
+[Quellenzuordnung](../sources/packages/possession-parts-and-pursuit.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PossessionPartsAndPursuit.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 865 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 866 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 867 | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Teilbesitz wird für einen räumlich bestimmbaren Teil und Mitbesitz für das konkrete Verhältnis bei einer Beeinträchtigung geprüft. Für Entstehung und Erlöschen eines zugeordneten Besitzschutzanspruchs gelten die vorhandenen Besitzschutzregeln.
+- § 867 prüft die Sache, das fremdbesessene Grundstück, die Besitzlage und die zeitlich zugeordnete Verfolgungshandlung. Grundlage des Sicherheitsverlangens, zeitweilige Gestattungsverweigerung und Ersatz eines bereits entstandenen Schadens haben jeweils eigene Voraussetzungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 854 (Tatsächliche Gewalt und Erwerb des Besitzes an der konkreten Sache.), § 858 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.), § 859 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.), § 860 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.), § 861 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.), § 862 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.), § 863 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.), § 864 (Die bezeichneten Besitzschutzregeln gelten auch für den Teilbesitz und in der ausgewiesenen Mitbesitzlage.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `PPP-DELIMITED-ROOM` | Ein abgeschlossener Werkstattraum wird seinem bisherigen Besitzer entzogen. | Für den Besitz an abgeschlossener Werkstattraum 2 gelten zugunsten von Nuri die §§ 858 bis 864 BGB. · Der Anspruch auf Wiedereinräumung des Besitzes ist für den räumlich bezeichneten Teil begründet. · Der Anspruch auf Wiedereinräumung des Besitzes für den räumlich bezeichneten Teil besteht fort. | 0 | 0 |
+| `PPP-NO-SPATIAL-PART` | Eine rechnerische Beteiligung wird ohne räumlich abgegrenzten Besitz als Teilbesitz geltend gemacht. | — | 1 | 0 |
+| `PPP-ONLY-INTERNAL-USE` | Zwei Mitbesitzer streiten allein über die Nutzungszeiten des gemeinsam besessenen Raums. | Für die bloße interne Gebrauchsgrenze zwischen den Mitbesitzern ist der Besitzschutz ausgeschlossen. | 1 | 0 |
+| `PPP-OUTSIDE-INTERFERENCE` | Eine Person außerhalb des Kreises der Mitbesitzer stört den Besitz am gemeinsam besessenen Raum. | Der Antrag auf Beseitigung der Störung erfüllt die Besitzschutzvoraussetzungen auch bei der belegten Mitbesitzlage. | 1 | 0 |
+| `PPP-DEPRIVATION-OF-JOINT-POSSESSION` | Ein Mitbesitzer entzieht dem anderen dauerhaft den Besitz an der Sache. | Der Antrag auf Wiedereinräumung des Besitzes erfüllt die Besitzschutzvoraussetzungen auch bei der belegten Mitbesitzlage. | 1 | 0 |
+| `PPP-SEARCH-AND-REMOVAL` | Ein Drachen entgleitet und bleibt auf dem fremdbesessenen Grundstück. Die Aufnahme einer anderen Person ist ausgeschlossen. | Sascha hat Nuri das Aufsuchen der Sache auf dem bezeichneten Grundstück zu gestatten. · Sascha hat Nuri die Wegschaffung der Sache zu gestatten. | 1 | 0 |
+| `PPP-SUBSEQUENT-TAKING` | Eine andere Person nimmt den entglittenen Drachen auf dem Grundstück vor dem Verlangen rechtlich wirksam in Besitz. | Die inzwischen erfolgte Besitznahme schließt die Gestattung nach § 867 Satz 1 BGB aus. | 2 | 0 |
+| `PPP-TAKING-HISTORY-OPEN` | Es ist noch nicht bekannt, ob jemand den entglittenen Drachen inzwischen in Besitz genommen hat. | — | 0 | 3 |
+| `PPP-DAMAGE-IN-REMOVAL` | Das Wegschaffen des Drachens hat den Zaun beschädigt. Der Drachen ist inzwischen entfernt. | Der Grundstücksbesitzer kann Ersatz des konkret durch Aufsuchung oder Wegschaffung entstandenen Schadens verlangen. | 0 | 0 |
+| `PPP-DAMAGE-UNRELATED-TO-REMOVAL` | Der Anspruch betrifft einen Schaden, der nicht durch die konkrete Verfolgungshandlung entstanden ist. | — | 1 | 0 |
+| `PPP-TAKING-BEFORE-DAMAGE` | Die Besitznahme ist vor der schädigenden Handlung belegt. Zugleich weist die Akte das Verfolgungsrecht als fortbestehend aus. | — | 0 | 1 |
+| `PPP-SECURITY-BEFORE-SEARCH` | Beim Aufsuchen ist ein konkreter Schaden zu besorgen. Sicherheit steht aus und Aufschub ist gefahrlos. | Die konkrete Schadensbesorgnis ist ein Grund, im Rahmen der Gestattung Sicherheit zu verlangen. · Der Grundstücksbesitzer kann die Gestattung bis zur Leistung der Sicherheit vorübergehend verweigern. | 1 | 0 |
+| `PPP-IMMINENT-DANGER-FROM-DELAY` | Aufschub erhöht die Gefahr eines gefährlichen Absturzes. Zugleich ist durch die Aufsuchung ein Schaden zu besorgen. | Die konkrete Schadensbesorgnis ist ein Grund, im Rahmen der Gestattung Sicherheit zu verlangen. · Gefahr durch den Aufschub macht eine Verweigerung bis zur Sicherheitsleistung unzulässig. | 1 | 0 |
+
 ## Besitzerwerb, Besitzlage und Besitzschutz (§§ 854–864 BGB)
 
 [Quellenzuordnung](../sources/packages/possession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Possession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 854 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 855 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 856 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 857 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 858 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 859 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 860 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 861 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 862 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 863 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 864 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 854 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 855 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 856 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 857 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 858 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 859 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 860 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 861 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 862 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 863 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 864 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19476,14 +19554,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/priority-notice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PriorityNotice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 883 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 884 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 885 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 886 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 887 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 888 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 883 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 884 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 885 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 886 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 887 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 888 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19562,13 +19640,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/prohibitions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Prohibitions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 134 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 135 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 136 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 137 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 138 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 134 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 135 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 136 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 137 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 138 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19616,12 +19694,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-cure-and-deadlines.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseCureAndDeadlines.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 439 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 440 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 475 | 2 | 0 | 0 | Teilinventar |
-| § 475d | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 439 | 10 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 440 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 475 | 2 | 1 | 0 | 0 | Teilinventar |
+| § 475d | 8 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19690,10 +19768,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-defect-remedies-and-limitation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseDefectRemediesAndLimitation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 437 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 438 | 14 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 437 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 438 | 14 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19759,11 +19837,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-obligations-and-legal-defects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseObligationsAndLegalDefects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 433 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 435 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 436 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 433 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 435 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 436 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19801,10 +19879,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-on-approval.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseOnApproval.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 454 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 455 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 454 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 455 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -19842,13 +19920,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-price-reduction-and-warranties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchasePriceReductionAndWarranties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 441 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 442 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 443 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 444 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 476 | 1 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 441 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 442 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 443 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 444 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 476 | 1 | 1 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -19918,10 +19996,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-product-conformity.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseProductConformity.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 434 | 20 | 0 | 0 | als vollständig ausgewiesen |
-| § 476 | 2 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 434 | 20 | 19 | 0 | 0 | als vollständig ausgewiesen |
+| § 476 | 2 | 2 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -19978,12 +20056,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-risk-and-costs.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseRiskAndCosts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 446 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 447 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 448 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 475 | 2 | 0 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 446 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 447 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 448 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 475 | 2 | 2 | 0 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -20024,12 +20102,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-supplier-recourse.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseSupplierRecourse.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 445 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 445a | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 445b | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 445c | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 445 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 445a | 7 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 445b | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 445c | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20093,9 +20171,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/purchase-title-retention.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PurchaseTitleRetention.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 449 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 449 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20126,16 +20204,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/real-charges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RealCharges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1105 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1106 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1107 | 1 | 0 | 1 | als vollständig ausgewiesen |
-| § 1108 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1109 | 10 | 0 | 0 | als vollständig ausgewiesen |
-| § 1110 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1111 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1112 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1105 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1106 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1107 | 1 | 1 | 0 | 1 | als vollständig ausgewiesen |
+| § 1108 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1109 | 10 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 1110 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1111 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1112 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20229,30 +20307,30 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/real-right-of-preemption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RealRightOfPreemption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1094 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1095 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1096 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1097 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1098 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1099 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1100 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1101 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1102 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1103 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1104 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 463 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 464 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 465 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 466 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 467 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 468 | 2 | 0 | 1 | als vollständig ausgewiesen |
-| § 469 | 4 | 0 | 1 | als vollständig ausgewiesen |
-| § 470 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 471 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 472 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 473 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1094 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1095 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1096 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1097 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1098 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1099 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1100 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1101 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1102 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1103 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1104 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 463 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 464 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 465 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 466 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 467 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 468 | 2 | 1 | 0 | 1 | als vollständig ausgewiesen |
+| § 469 | 4 | 2 | 0 | 1 | als vollständig ausgewiesen |
+| § 470 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 471 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 472 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 473 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20340,10 +20418,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/receipt.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Receipt.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 130 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 131 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 130 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 131 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20396,11 +20474,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/reciprocal-defences.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ReciprocalDefences.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 320 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 321 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 322 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 320 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 321 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 322 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20478,12 +20556,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/reimbursement-and-removal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ReimbursementAndRemoval.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 255 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 256 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 257 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 258 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 255 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 256 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 257 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 258 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20541,9 +20619,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/rent-cap-and-designation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RentCapAndDesignation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 556d | 12 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 556d | 12 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20580,13 +20658,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/rent-charges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RentCharges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1199 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1200 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1201 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1202 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1203 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1199 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1200 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1201 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1202 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1203 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20645,9 +20723,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/rent-increase-special-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RentIncreaseSpecialTermination.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 561 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 561 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20680,11 +20758,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/rent-mirrors-and-databases.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RentMirrorsAndDatabases.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 558c | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 558d | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 558e | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 558c | 7 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 558d | 9 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 558e | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20733,20 +20811,20 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/representation-without-authority.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RepresentationWithoutAuthority.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 174 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 175 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 176 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 177 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 178 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 179 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 180 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 181 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 182 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 183 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 184 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 185 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 174 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 175 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 176 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 177 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 178 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 179 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 180 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 181 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 182 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 183 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 184 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 185 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20826,18 +20904,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/representation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/Representation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 164 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 165 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 166 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 167 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 168 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 169 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 170 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 171 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 172 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 173 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 164 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 165 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 166 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 167 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 168 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 169 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 170 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 171 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 172 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 173 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20904,15 +20982,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/repurchase-rights.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RepurchaseRights.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 456 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 457 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 458 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 459 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 460 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 461 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 462 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 456 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 457 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 458 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 459 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 460 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 461 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 462 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -20975,11 +21053,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/rescission-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RescissionEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 346 | 13 | 0 | 0 | als vollständig ausgewiesen |
-| § 347 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 348 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 346 | 13 | 12 | 0 | 0 | als vollständig ausgewiesen |
+| § 347 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 348 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21050,14 +21128,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/rescission-exercise.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RescissionExercise.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 349 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 350 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 351 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 352 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 353 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 354 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 349 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 350 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 351 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 352 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 353 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 354 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21112,13 +21190,95 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 | `rxa-forfeiture-setoff-same-debt` | Die unverzügliche, im Übrigen wirksame Aufrechnung betrifft genau die durch die Verwirkungsklausel gesicherte Forderung. | Die Rücktrittserklärung ist der anderen Vertragsseite rechtlich wirksam zugegangen. · Bei fehlender vereinbarter Frist kann die andere Vertragsseite eine angemessene Ausübungsfrist bestimmen. · Die wirksame unverzügliche Aufrechnung lässt den zuvor aus genau dieser Nichterfüllung ausgeübten Rücktritt unwirksam werden. | 5 | 0 |
 | `rxa-forfeiture-clause-mismatch` | Die beobachtete Nichtleistung wird vom vertraglichen Vorbehalt ausdrücklich nicht erfasst. | — | 1 | 0 |
 
+## Besondere Gründe und Schutzregeln für die fristlose Wohnraummietkündigung (§ 569 BGB)
+
+[Quellenzuordnung](../sources/packages/residential-extraordinary-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialExtraordinaryTermination.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 569 | 17 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket schließt für die besonderen Wohnraumgründe an § 543 an. Die Erheblichkeit gesundheitlicher Gefahren, nachhaltiger Hausfriedensstörung und die konkrete Unzumutbarkeit unter Abwägung der Interessen sind rechtliche und tatsächliche Fallfeststellungen.
+- § 569 Abs. 2a prüft die bei Zugang fällige und wirksame ursprüngliche Sicherheitsforderung nach § 551 in den zeitlich einschlägigen Mietverhältnissen. Die Schwelle für Kautionsverzug berechnet sich aus der Monatsmiete abzüglich ausgewiesener Betriebskosten. Der Teilrückstand nach Abs. 3 Nr. 1 verwendet den dafür eigenständig bestimmten Monatsbetrag.
+- Schonleistung, wirksame Verpflichtung einer öffentlichen Stelle und Rechtshängigkeit des Räumungsanspruchs sind auf die konkrete Kündigung und die vollständige Deckung bezogen. Die entsprechende Anwendung auf die Sicherheit erfasst § 569 Abs. 3 Nr. 2 Satz 1 und § 543 Abs. 2 Satz 2.
+- Die gesetzliche Zweimonats-Wartezeit nach Rechtskraft wird am rechtlich maßgeblichen Urteil und dem Zeitpunkt des Kündigungszugangs bestimmt. Die materiellen Voraussetzungen einer fristlosen Kündigung aus der bisherigen Miete und die genaue Begründung desselben Schreibens sind eigene Fallfeststellungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 543 (Wichtiger Grund, vorgehende Befriedigung und Abhilfe.), § 546a (Abs. 1 zur fälligen Entschädigung anlässlich der Nachholung.), § 549 (Wohnraummietanwendungsbereich und Begriff des vorübergehenden Gebrauchs.), § 551 (Begrenzung, Fälligkeit und rechtliche Zusammensetzung der Mietsicherheit.), § 558 (Mieterhöhung bis zur ortsüblichen Vergleichsmiete als möglicher Urteilsgegenstand.), § 559 (Mieterhöhung nach Modernisierung als möglicher Urteilsgegenstand.), § 560 (Betriebskostenänderung als möglicher Urteilsgegenstand.), § 568 (Schriftform der Kündigung und Zuordnung des Kündigungsschreibens.), § 186 (Anwendungsbereich der allgemeinen Fristvorschriften.), § 187 (Ereignis als Fristauslöser.), § 188 (Kalendarische Monats- und Jahresfristen.), § 193 (Werktagsregel bei entsprechend einschlägiger fristgebundener Leistung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 253 (Erhebung der zur Räumung gerichteten Klage.), § 261 (Rechtshängigkeit als fristauslösendes prozessuales Ereignis.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+- Art. 229 § 29 Abs. 2 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. S. 64. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+- BT-Drs. 17/10485, Regierungsentwurf zum Mietrechtsänderungsgesetz, S. S. 25–26. [Archiv](../sources/originals/bt-drs-17-10485/1710485.pdf) · [Bundestag](https://dserver.bundestag.de/btd/17/104/1710485.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RET-GESUNDHEITSGEFAHR-TROTZ-KENNTNIS` | Der Gesundheitsbericht bestätigt eine erhebliche Gefahr durch die Nutzung der Wohnung. Dem Mieter war der Zustand bei Vertragsschluss bekannt. | Die erhebliche Gesundheitsgefährdung ist ein wichtiger Kündigungsgrund für den Mieter. · Der wichtige Kündigungsgrund bleibt trotz Kenntnis bei Vertragsschluss oder Verzicht erhalten. | 0 | 0 |
+| `RET-HAUSFRIEDEN-NACHHALTIG-GESTOERT` | Nachhaltige Störungen im Treppenhaus und die konkrete umfassende Interessenabwägung tragen den wichtigen Grund des Vermieters. | Die nachhaltige Störung des Hausfriedens ist nach der konkreten Interessenabwägung ein wichtiger Kündigungsgrund. | 0 | 0 |
+| `RET-KAUTION-ZWEI-NETTOMONATSMIETEN` | Der fällige Sicherheitsrückstand beträgt genau zwei Monatsmieten ohne die ausgewiesenen Betriebskosten. | Der Sicherheitsrückstand erreicht die Schwelle von zwei Monatsmieten nach Abzug der ausgewiesenen Betriebskosten. · Der qualifizierte Sicherheitsrückstand erfordert weder Abhilfefrist noch Abmahnung. | 0 | 0 |
+| `RET-KAUTION-EIN-CENT-UNTER-SCHWELLE` | Die wirksam geschuldete und rückständige Kaution unterschreitet die Schwelle um einen Cent. | — | 2 | 0 |
+| `RET-TEILRUECKSTAND-UEBER-MONATSMIETE` | Der rechtlich bestimmte Teilrückstand aus zwei aufeinanderfolgenden Zahlungsterminen liegt einen Cent über der Monatsmiete. | Der Rückstand aus den beiden aufeinanderfolgenden Zahlungsterminen überschreitet eine Monatsmiete. | 1 | 0 |
+| `RET-TEILRUECKSTAND-GENAU-MONATSMIETE` | Der Teilrückstand aus den beiden Zahlungsterminen erreicht genau eine Monatsmiete. | — | 2 | 0 |
+| `RET-NUR-ZUM-VORUEBERGEHENDEN-GEBRAUCH` | Die Wohnung wurde ausschließlich vorübergehend vermietet. Der feste Schwellenwert für den Teilrückstand ist für diesen Mietvertrag ausgeschlossen. | Für den ausschließlich vorübergehend vermieteten Wohnraum gilt der feste Schwellenwert des § 569 Abs. 3 Nr. 1 nicht. | 1 | 0 |
+| `RET-SCHONFRIST-BEZAHLT-AM-LETZTEN-TAG` | Fällige Miete und Entschädigung sind am letzten Tag der Schonfrist vollständig bezahlt. | Die Kündigung ist infolge der nach dem anwendbaren Schonrecht geprüften Befriedigung unwirksam geworden. | 2 | 0 |
+| `RET-OEFFENTLICHE-STELLE-VERPFLICHTET-SICH` | Eine öffentliche Stelle verpflichtet sich rechtzeitig zur vollständigen Befriedigung bezüglich fälliger Miete und Entschädigung. | Die Kündigung ist infolge der nach dem anwendbaren Schonrecht geprüften Befriedigung unwirksam geworden. | 2 | 0 |
+| `RET-ZAHLUNG-NACH-SCHONFRIST` | Die Zahlung erfolgt erst am ersten Tag nach dem Ablauf der Schonfrist. | — | 3 | 0 |
+| `RET-ERNEUTE-SCHONFRISTZAHLUNG` | Der Kündigung ging vor zwei Jahren bereits eine nach Zahlung in der Schonfrist unwirksame Kündigung voraus. | Die Wiederholungssperre wegen einer bereits nach der Schonregel unwirksam gewordenen Kündigung greift. | 2 | 0 |
+| `RET-KAUTION-NACH-KUENDIGUNG-BEFRIEDIGT` | Der Sicherheitsrückstand wurde in der Schonfrist vollständig befriedigt. Die frühere unwirksame Kündigung betraf Mietrückstände. | Die Kündigung ist infolge der nach dem anwendbaren Schonrecht geprüften Befriedigung unwirksam geworden. | 2 | 0 |
+| `RET-KAUTION-VOR-KUENDIGUNGSZUGANG-BEFRIEDIGT` | Der Vermieter wurde wegen des einschlägigen Sicherheitsrückstands schon vor Zugang der Kündigung vollständig befriedigt. | Die nachgewiesene vollständige Befriedigung vor Zugang schließt die Kündigung wegen Kautionsrückstands aus. | 2 | 0 |
+| `RET-ZWEI-MONATE-SEIT-RECHTSKRAFT` | Der Kündigung liegt ein Zahlungsrückstand nach einem rechtskräftigen Urteil über die erhöhte Miete zugrunde. Zwei Monate sind noch nicht abgelaufen. | Vor Ablauf von zwei Monaten seit Rechtskraft ist die Kündigung wegen dieses Zahlungsverzugs ausgeschlossen. | 1 | 0 |
+| `RET-BISHERIGE-MIETE-TRAEGT-DEN-GRUND` | Der Rückstand aus der schon bisher geschuldeten Miete trägt für sich die Voraussetzungen der fristlosen Kündigung. | Der Rückstand in der bisherigen Miete trägt den wichtigen Grund unabhängig von der ausgeurteilten Erhöhung. | 1 | 0 |
+| `RET-GRUND-IM-KUENDIGUNGSSCHREIBEN` | Das unterschriebene, zugegangene Kündigungsschreiben bezeichnet den wichtigen Grund rechtlich ausreichend. | Der maßgebliche wichtige Grund ist im Kündigungsschreiben angegeben. | 0 | 0 |
+| `RET-NACHTEILIGE-KUENDIGUNGSABREDEN` | Eine Klausel beschränkt gesetzliche Rechte des Mieters und eröffnet einen zusätzlichen gesetzlichen Vorschriften widersprechenden Kündigungsgrund für den Vermieter. | Eine für den Mieter nachteilige Abweichung von den gesetzlich geschützten Kündigungsregeln ist unwirksam. · Die Vereinbarung eines zusätzlichen, gesetzlich nicht vorgesehenen Grundes zur fristlosen Vermieterkündigung ist unwirksam. | 0 | 0 |
+
+## Zurückbehaltungsrecht, weiterer Schaden und besondere Beendigungsklauseln (§§ 570–572 BGB)
+
+[Quellenzuordnung](../sources/packages/residential-lease-return-limits.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialLeaseReturnLimits.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 570 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 571 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 572 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Regeln knüpfen an das wirksame Mietende, den konkreten Herausgabeanspruch des Vermieters sowie die nachgewiesene Nichtrückgabe an. Die geschuldete Nutzungsentschädigung und die eigenständige Grundlage für einen zusätzlichen Schaden liegen im Paket zu § 546a.
+- Für § 571 werden rechtliche Zurechnung, der Billigkeit entsprechende bezifferte Schadenshöhe und gegebenenfalls das konkret durch Kündigung des Mieters verursachte Mietende geprüft. Übergreift ein einheitlicher geltend gemachter Schaden den Ablauf einer Räumungsfrist, muss er zeitlich zugeordnet werden.
+- § 572 bewertet die Berufung des Vermieters auf die dem konkreten Wohnraummietvertrag zugeordneten Abreden. Bei Absatz 1 sind Überlassung und Zeitpunkt der Berufung getrennt. Bei Absatz 2 sind die auflösende Rechtswirkung und konkrete Benachteiligung der Mietpartei festzustellen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 158 (Abs. 2 zur rechtlichen Einordnung einer auflösenden Bedingung.), § 273 (Allgemeines Zurückbehaltungsrecht als Anschlussvorschrift.), § 280 (Allgemeine Voraussetzungen von Schadensersatz aufgrund einer Pflichtverletzung.), § 346 (Allgemeine Folgen eines Rücktritts als Anschlussmaterie.), § 546 (Rückgabepflicht aus dem wirksam beendeten Mietverhältnis.), § 546a (Nutzungsentschädigung und möglicher zusätzlicher Schadensanspruch.), § 578 (Anwendungsbereich für Grundstücke und Räume sowie besondere Weitervermietungsketten.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 721 (Im Räumungsurteil oder durch gerichtliche Entscheidung gewährte Räumungsfrist.), § 794a (Räumungsfrist bei Räumungsvergleichen.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. S. 64, S. 64–65. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RLR-KAUTION-GEGEN-RUECKGABE` | Der Mieter möchte wegen der Kaution die Rückgabe der noch nicht übergebenen Wohnung zurückhalten. | Der Mieter kann gegen den konkret geprüften Rückgabeanspruch kein Zurückbehaltungsrecht geltend machen. | 0 | 0 |
+| `RLR-WEITERER-ZURECHENBARER-SCHADEN` | Der Mieter hat die Vorenthaltung zu vertreten und der geltend gemachte Schaden ist nach Billigkeit vollständig ersatzfähig. | Der konkret verlangte weitere Schaden ist im gesetzlich zulässigen Umfang ersatzfähig. | 2 | 0 |
+| `RLR-BILLIGKEIT-BEGRENZT-DEN-SCHADEN` | Billigkeit trägt nur einen Teil des verlangten weiteren Schadens. | — | 3 | 0 |
+| `RLR-MIETER-HAT-GEKUENDIGT` | Der Mieter beendete den Mietvertrag durch eigene Kündigung. Die gesonderte Schadensgrundlage ist belegt. | Der konkret verlangte weitere Schaden ist im gesetzlich zulässigen Umfang ersatzfähig. · Wegen der wirksamen Mieterkündigung greift für den erfassten Schaden die besondere Begrenzung des Absatzes 1 nicht. | 1 | 0 |
+| `RLR-GERICHTLICHE-RAEUMUNGSFRIST` | Die für den Mieter gewährte Räumungsfrist erfasst den gesamten Schadenszeitraum nach dem Mietende. | Für den erfassten Zeitraum bis zum Ablauf der gerichtlich gewährten Räumungsfrist muss der Mieter den weiteren Schaden nicht ersetzen. | 2 | 0 |
+| `RLR-ABREDE-ZUM-NACHTEIL` | Eine Vertragsabrede belastet den Mieter abweichend von § 571 mit einem weitergehenden Schadensersatz. | Die für den Mieter nachteilige Abweichung von § 571 ist unwirksam. | 0 | 0 |
+| `RLR-RUECKTRITT-NACH-UEBERLASSUNG` | Der Vermieter beruft sich nach der Wohnungsübergabe auf das vereinbarte Rücktrittsrecht. | Der Vermieter kann sich nach Überlassung des Wohnraums auf das vereinbarte Rücktrittsrecht nicht berufen. | 0 | 0 |
+| `RLR-AUFLOESENDE-BEDINGUNG-ZUM-NACHTEIL` | Der Vermieter beruft sich auf die Auflösung des Mietvertrags nach einer den Mieter belastenden Bedingung. | Der Vermieter kann sich auf die zum Nachteil des Mieters vereinbarte auflösende Bedingung nicht berufen. | 0 | 0 |
+
 ## Anwendungsbereich des Wohnraummietrechts nach § 549 BGB
 
 [Quellenzuordnung](../sources/packages/residential-lease-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialLeaseScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 549 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 549 | 8 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21149,9 +21309,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/residential-lease-succession-claims.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialLeaseSuccessionClaims.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 563b | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 563b | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21185,11 +21345,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/residential-lease-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialLeaseSuccession.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 563 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 563a | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 564 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 563 | 9 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 563a | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 564 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21228,9 +21388,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/residential-lease-transfer.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialLeaseTransfer.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 566 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 566 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21257,13 +21417,77 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 | `RLT-566-KUENDIGUNG-GEGENUEBER-WEITERER-ERWERBERIN` | Der Mieter kündigt rechtzeitig gegenüber der weiteren Erwerberin, die bei Zugang die Vermieterstellung innehat. | Ruth Dorn tritt anstelle des bisherigen Vermieters in das bezeichnete Mietverhältnis ein. · Die Voraussetzungen der Haftung des bisherigen Vermieters wie ein Bürge mit Verzicht auf die Vorausklage sind gegeben. · Der bisherige Vermieter haftet weiterhin für den gesetzlich bezeichneten Schaden. | 1 | 0 |
 | `RLT-566-WEITERE-VERMIETERSTELLUNG-OFFEN` | Bei Zugang der Kündigung ist die Eigentumszeit der ersten Erwerberin beendet. Die weitere Vermieterstellung ist noch nicht belegt. | Ruth Dorn tritt anstelle des bisherigen Vermieters in das bezeichnete Mietverhältnis ein. · Die Voraussetzungen der Haftung des bisherigen Vermieters wie ein Bürge mit Verzicht auf die Vorausklage sind gegeben. | 0 | 2 |
 
+## Fristen der ordentlichen Wohnraummietkündigung (§ 573c BGB)
+
+[Quellenzuordnung](../sources/packages/residential-notice-periods.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialNoticePeriods.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 573c | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Berechnet wird die Kündigungsfrist des konkret zugeordneten Mietverhältnisses. Form, Kündigungsgrund und eigenständige Wirksamkeitserfordernisse bleiben fallbezogene Anschlussprüfungen.
+- Für die Bestimmung des nominalen dritten Werktags zählt ein Sonnabend mit, soweit er kein gesetzlicher Feiertag ist. Eine rechtlich einschlägige Verschiebung nach § 193 BGB wird mit Orts- und Feiertagsbezug geprüft.
+- Beim Vermieter treffen die Verlängerungen nach der Dauer seit tatsächlicher Überlassung zu. Eine kürzere Frist für vorübergehenden Gebrauch oder die besondere Frist des § 549 Abs. 2 Nr. 2 werden separat geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Die Abgabezeit und der rechtlich zugeordnete Zugang derselben Kündigung werden eigenständig geprüft.), § 187 (Anlauf der nach Überlassung berechneten Jahresfrist beim Ereignis.), § 188 (Ablauf der fünf- und achtjährigen Zeit seit Überlassung.), § 192 (Kalendarische Bestimmung des Monatsablaufs.), § 193 (Einschlägige Rechtsprüfung einer möglichen Verschiebung des letzten Zugangstages.), § 549 (Abs. 2 Nr. 1 und 2 als Anschluss für vorübergehenden Gebrauch und den erfassten möblierten Wohnraum.), § 568 (Abs. 1 zur eigenständig zu prüfenden Schriftform der Kündigung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 66–67, PDF-S. 66–67. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RNP-573C-DRITTER-WERKTAG` | Der dritte Werktag im Oktober fällt wegen des Feiertags am 3. Oktober auf den 4. Oktober. | Die ordentliche Kündigungsfrist zu 2030-12-31 ist eingehalten. | 1 | 0 |
+| `RNP-573C-FOLGETAG` | Die Kündigung geht am Tag nach dem für den erklärten Termin maßgeblichen dritten Werktag zu. | — | 2 | 0 |
+| `RNP-573C-NACH-FUENF-JAHREN` | Die Kündigung des Vermieters geht nach der Fünfjahresgrenze seit tatsächlicher Überlassung zu. | Für den Vermieter gilt die nach der Dauer der Wohnraumüberlassung verlängerte Kündigungsfrist. | 1 | 1 |
+| `RNP-573C-NACH-ACHT-JAHREN` | Die Kündigung des Vermieters geht nach Ablauf von acht Jahren seit der Überlassung zu. | Für den Vermieter gilt die nach der Dauer der Wohnraumüberlassung verlängerte Kündigungsfrist. | 1 | 1 |
+| `RNP-573C-MOEBLIERT-BIS-ZUM-FUENFZEHNTEN` | Der vom Vermieter geschuldete möblierte Raum in seiner selbst bewohnten Wohnung wird am 15. zum Monatsablauf gekündigt. | Die Frist für den konkret erfassten möblierten Wohnraum bis zum Monatsablauf ist eingehalten. | 1 | 0 |
+| `RNP-573C-KUERZERE-FRIST-BEI-VORUEBERGEHENDEM-GEBRAUCH` | Für das nach seiner Zweckbestimmung nur vorübergehende Mietverhältnis ist die geprüfte kürzere Frist vereinbart. | Die für den vorübergehenden Gebrauch wirksam vereinbarte kürzere Kündigungsfrist ist eingehalten. | 2 | 0 |
+| `RNP-573C-NACHTEILIGE-ABWEICHUNG` | Die vereinbarte Abweichung von der gesetzlichen ordentlichen Kündigungsfrist benachteiligt die Mieterin. | Die zum Nachteil der Mieterin von der gesetzlichen Kündigungsfrist abweichende Vereinbarung ist unwirksam. | 0 | 0 |
+
+## Teilkündigung von Nebenräumen und Grundstücksteilen (§ 573b BGB)
+
+[Quellenzuordnung](../sources/packages/residential-partial-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialPartialTermination.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 573b | 7 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Teilkündigung wird bei unbefristeter Wohnraummiete für den ausdrücklich ausgegliederten Nebenraum oder Grundstücksteil geprüft.
+- Ein hinreichend konkretes Vorhaben, gesetzliche Schriftform und rechtzeitiger Zugang zum bestimmten Monatsablauf sind eigenständige Voraussetzungen.
+- Das Paket bildet den Anspruch auf Verlängerung um den belegten Verzögerungszeitraum und den Anspruch auf angemessene Mietsenkung ab. Eine tatsächlich erklärte oder abgeschlossene Vertragsänderung ist ein eigener Vorgang.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Rechtlich maßgeblicher Zugang der konkreten Teilkündigung.), § 193 (Fallbezogen geprüfte Verschiebung des letzten Zugangstags.), § 542 (Anwendungsbereich der Teilkündigung im unbefristeten Wohnraummietverhältnis.), § 568 (Schriftform der konkret zugeordneten Teilkündigung.), § 573 (§ 573b begründet eine eigenständige Teilkündigung mit gesetzlich bestimmten Zwecken.), § 573c (Gemeinsame kalendarische Grundmechanik des dritten Werktags und des übernächsten Monats.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 66, PDF-S. 66. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RPT-573B-NEBENRAUM-FUER-MIETWOHNUNGSBAU` | Der bezeichnete Nebenraum wird für ein konkretes Mietwohnungsbauvorhaben fristgerecht gekündigt. | Der Vermieter beschränkt die Teilkündigung auf den konkret erfassten Nebenraum oder Grundstücksteil · Mit dem erfassten Mietteil soll Wohnraum zum Zwecke der Vermietung geschaffen werden. · Die Teilkündigung wahrt die gesetzliche Zugangsfrist zum vorgesehenen Monatsablauf. · Der Mieter kann wegen der Teilkündigung eine angemessene Mietsenkung verlangen. | 1 | 0 |
+| `RPT-573B-GRUNDSTUECKSTEIL-ZUR-AUSSTATTUNG` | Ein Grundstücksteil soll dem neu zu schaffenden und dem vorhandenen Wohnraum als Ausstattung dienen. | Der Vermieter beschränkt die Teilkündigung auf den konkret erfassten Nebenraum oder Grundstücksteil · Der erfasste Mietteil soll den neu zu schaffenden und den vorhandenen Wohnraum ausstatten. · Die Teilkündigung wahrt die gesetzliche Zugangsfrist zum vorgesehenen Monatsablauf. · Der Mieter kann wegen der Teilkündigung eine angemessene Mietsenkung verlangen. | 1 | 0 |
+| `RPT-573B-WOHNUNG-GANZ` | Die Erklärung richtet sich gegen den Wohnraum selbst. | Die Teilkündigung wahrt die gesetzliche Zugangsfrist zum vorgesehenen Monatsablauf. | 4 | 0 |
+| `RPT-573B-SPAETER-ZUGANG` | Die Teilkündigung geht nach Ablauf des maßgeblichen dritten Werktags zu. | Der Vermieter beschränkt die Teilkündigung auf den konkret erfassten Nebenraum oder Grundstücksteil · Mit dem erfassten Mietteil soll Wohnraum zum Zwecke der Vermietung geschaffen werden. | 3 | 0 |
+| `RPT-573B-BAUBEGINN-VERZOEGERUNG` | Der rechtlich maßgebliche geplante Baubeginn verschiebt sich um 26 Tage. | Der Vermieter beschränkt die Teilkündigung auf den konkret erfassten Nebenraum oder Grundstücksteil · Mit dem erfassten Mietteil soll Wohnraum zum Zwecke der Vermietung geschaffen werden. · Die Teilkündigung wahrt die gesetzliche Zugangsfrist zum vorgesehenen Monatsablauf. · Der Mieter kann wegen der Teilkündigung eine angemessene Mietsenkung verlangen. · Der Mieter kann wegen der Verschiebung des Baubeginns eine Verlängerung um 26 Tage verlangen. | 1 | 0 |
+| `RPT-573B-MIETSENKUNG` | Aufgrund der wirksamen Teilkündigung ist der bezeichnete niedrigere Mietbetrag als angemessen festgestellt. | Der Vermieter beschränkt die Teilkündigung auf den konkret erfassten Nebenraum oder Grundstücksteil · Mit dem erfassten Mietteil soll Wohnraum zum Zwecke der Vermietung geschaffen werden. · Die Teilkündigung wahrt die gesetzliche Zugangsfrist zum vorgesehenen Monatsablauf. · Der Mieter kann eine Herabsetzung der monatlichen Miete auf 97400 Cent verlangen. | 1 | 0 |
+| `RPT-573B-NACHTEILIGE-ABWEICHUNG` | Eine vereinbarte Klausel schließt die gesetzliche Mietsenkung zum Nachteil des Mieters aus. | Der Vermieter beschränkt die Teilkündigung auf den konkret erfassten Nebenraum oder Grundstücksteil · Mit dem erfassten Mietteil soll Wohnraum zum Zwecke der Vermietung geschaffen werden. · Die Teilkündigung wahrt die gesetzliche Zugangsfrist zum vorgesehenen Monatsablauf. · Der Mieter kann wegen der Teilkündigung eine angemessene Mietsenkung verlangen. · Die zum Nachteil des Mieters von § 573b BGB abweichende Vereinbarung ist unwirksam. | 1 | 0 |
+
 ## Vereinbarte und gesetzliche Mieterhöhungswege (§ 557 BGB)
 
 [Quellenzuordnung](../sources/packages/residential-rent-agreements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialRentAgreements.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 557 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 557 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21294,14 +21518,85 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 | `RVA-557-AUSGENOMMENER-WOHNRAUM` | Wohnraum ist rechtlich nur für vorübergehenden Gebrauch vermietet. | — | 1 | 0 |
 | `RVA-557-NACHTEILIGE-KLAUSEL` | Die vertragliche Abweichung von § 557 benachteiligt den Wohnraummieter. | Die zum Nachteil des Mieters von § 557 abweichende Abrede ist unwirksam. | 0 | 0 |
 
+## Form der Wohnraummietkündigung und Widerspruchshinweis (§ 568 BGB)
+
+[Quellenzuordnung](../sources/packages/residential-termination-form.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialTerminationForm.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 568 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der gesetzliche Formtatbestand wird für die konkret zugeordnete einseitige Kündigung des Wohnraummietvertrags geprüft. Ein gegebenenfalls gesetzlich zugelassener Ersatz nach § 126 wird mit demselben allgemeinen Formmodell geprüft.
+- Rechtzeitigkeit und Inhalt des Härtewiderspruchshinweises werden für den einschlägigen Miettyp, die konkrete Vermieterkündigung und den nachgewiesenen Zugang gesondert beurteilt. Der rechtliche Standard der Rechtzeitigkeit und das Bestehen des konkreten Widerspruchsrechts richten sich nach §§ 574 bis 574b.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 125 (Gesetzliche Rechtsfolge des Mangels einer vorgeschriebenen Form.), § 126 (Schriftform und gesetzlich zugelassene Ersetzung.), § 126a (Elektronische Form bei einschlägiger Ersatzwirkung.), § 126b (Textform und ihre von der Schriftform zu unterscheidenden Anforderungen.), § 130 (Zugang der rechtlich zugeordneten Erklärung.), § 549 (Abs. 2 zu den Ausnahmen für den Hinweis nach § 568 Abs. 2.), § 574 (Tatbestand des Widerspruchs wegen besonderer Härte.), § 574a (Fortsetzung des Mietverhältnisses nach Widerspruch.), § 574b (Form und Frist des Widerspruchs und Auswirkungen des unterbliebenen rechtzeitigen Hinweises.), § 578 (Abs. 3 Satz 1 zum Wohngebrauch bei bestimmten Hauptmietverträgen als Anschlussmaterie.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. S. 63–64. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RTF-SCHRIFTFORM` | Der Wohnraummietvertrag wird mit einem eigenhändig unterschriebenen Schriftstück gekündigt. | Die Kündigung dieses Wohnraummietverhältnisses wahrt die gesetzliche Schriftform. | 0 | 0 |
+| `RTF-NUR-TEXTFORM` | Die Erklärung wurde nur in Textform und ohne gesetzlich zugelassenen Ersatz der Schriftform abgegeben. | — | 1 | 0 |
+| `RTF-RECHTZEITIGER-HINWEIS` | Im Anwendungsbereich des Härtewiderspruchs wurde der vollständige Hinweis zur konkreten Vermieterkündigung rechtzeitig zugestellt. | Der Vermieter soll rechtzeitig auf Möglichkeit, Form und Frist des Härtewiderspruchs hinweisen. · Der Mietpartei ging ein rechtzeitiger und vollständiger Hinweis zum Härtewiderspruch zu. | 0 | 0 |
+| `RTF-HINWEIS-VERSPAETET` | Der vollständige Hinweis wurde erst nach dem rechtlich maßgeblichen Zeitpunkt zugestellt. | Der Vermieter soll rechtzeitig auf Möglichkeit, Form und Frist des Härtewiderspruchs hinweisen. | 1 | 0 |
+| `RTF-NUR-VORUEBERGEHENDER-GEBRAUCH` | Die Wohnung wurde ausschließlich zum vorübergehenden Gebrauch vermietet. | — | 1 | 0 |
+
+## Gründe und gesetzliche Frist der Wohnraumkündigung (§§ 573, 573a, 573d BGB)
+
+[Quellenzuordnung](../sources/packages/residential-termination-grounds.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ResidentialTerminationGrounds.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 573 | 10 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 573a | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 573d | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ausgangspunkt ist eine identifizierte Wohnraummiete und Erklärung. Die Auslegung der konkreten Kündigungsgründe, der berechtigten Nutzung, des erheblichen wirtschaftlichen Nachteils und des Anwendungsbereichs bleibt fallbezogen.
+- Beim Nachschieben wird der neue Grund nach seinem Entstehungszeitpunkt und seiner rechtlich zulässigen Berücksichtigung geprüft. Die hinreichende Begründung der ursprünglichen Kündigung ist eine eigene Voraussetzung.
+- Der erleichterte Weg und der außerordentliche Weg knüpfen an ihre eigene Erklärung und ihren rechtlich belegten Anwendungsbereich an. Form, begründendes Recht, Frist und Sonderausnahme gegenüber Erben werden getrennt geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Der Zugang wird für dieselbe Kündigung samt Abgabezeit bestimmt.), § 542 (Ordentliche Kündigung von Mietverhältnissen unbestimmter Dauer und Beendigung befristeter Verträge.), § 549 (§ 549 Abs. 2 Nr. 2, möblierter Raum innerhalb der selbst bewohnten Wohnung, und räumlicher Anwendungsbereich.), § 564 (Ausnahme vom allgemeinen berechtigten Interesse bei außerordentlicher Vermieterkündigung gegenüber Erben.), § 568 (Schriftform für die konkrete Erklärung. Inhalt der Gründe und Fristeinhaltung werden getrennt geprüft.), § 573c (Alle für die ordentliche Grundfrist erheblichen Bezugspunkte und Verlängerungen werden nach § 573c eingebunden.), § 575a (Außerordentliche Kündigung mit gesetzlicher Frist bei Zeitmietverträgen als gesonderter Regelungsweg.), § 577a (Eine Kündigungssperrfrist nach Begründung von Wohnungseigentum hat eigene Voraussetzungen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz), S. Gedruckte S. 65–66, PDF-S. 65–66, Gedruckte S. 66, PDF-S. 66, Gedruckte S. 67–68, PDF-S. 67–68. [Archiv](../sources/originals/bt-drs-14-4553/1404553.pdf) · [Bundestag](https://dserver.bundestag.de/btd/14/045/1404553.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `RTG-573-SCHULDHAFTE-PFLICHTVERLETZUNG` | Die Kündigung nennt eine erhebliche, schuldhafte Pflichtverletzung des Mieters. | Ein materiell tragfähiger und zulässig geltend gemachter Grund trägt das berechtigte Beendigungsinteresse. · Die konkret bezeichnete schuldhafte Vertragsverletzung ist nicht unerheblich. · Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. | 2 | 0 |
+| `RTG-573-EIGENBEDARF-FUER-TOCHTER` | Der Vermieter benötigt die Wohnung für die zum erfassten Familienkreis gehörende Tochter. | Ein materiell tragfähiger und zulässig geltend gemachter Grund trägt das berechtigte Beendigungsinteresse. · Die erfasste Person benötigt den bezeichneten Wohnraum als Wohnung. · Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. | 2 | 0 |
+| `RTG-573-ANGEMESSENE-VERWERTUNG-GEHINDERT` | Die Fortsetzung der Miete hindert die angemessene Verwertung des Grundstücks mit erheblichem Nachteil. | Ein materiell tragfähiger und zulässig geltend gemachter Grund trägt das berechtigte Beendigungsinteresse. · Die Fortsetzung der Miete behindert die angemessene wirtschaftliche Verwertung mit erheblichem Nachteil. · Der erhebliche Nachteil ist unabhängig von der Möglichkeit höherer Wohnraummiete belegt. · Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. | 3 | 0 |
+| `RTG-573-MEHRMIETE-NICHT-BERUECKSICHTIGT` | Die behauptete Beeinträchtigung besteht ausschließlich im Verzicht auf höhere Wohnraummiete. | Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. | 6 | 0 |
+| `RTG-573-VERAEUSSERUNG-NACH-UMWANDLUNG` | Der bezeichnete Verkauf beruht auf der Begründung von Wohnungseigentum nach Überlassung. | Der erhebliche Nachteil ist unabhängig von der Möglichkeit höherer Wohnraummiete belegt. · Der mit der bezeichneten Begründung von Wohnungseigentum verbundene Verkauf scheidet als Verwertungsgrund aus. · Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. | 4 | 0 |
+| `RTG-573-KUENDIGUNGSZWECK-MIETERHOEHUNG` | Die Vermieterkündigung verfolgt den nachgewiesenen Zweck einer Mieterhöhung. | Die Kündigung verfolgt den gesetzlich ausgeschlossenen Zweck der Mieterhöhung. · Die konkret bezeichnete schuldhafte Vertragsverletzung ist nicht unerheblich. · Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. | 2 | 0 |
+| `RTG-573-GRUND-ERST-NACH-ZUGANG-ENTSTANDEN` | Das hinreichend begründete Schreiben ist zugegangen. Ein danach entstandener weiterer Grund wird zulässig geltend gemacht. | Ein materiell tragfähiger und zulässig geltend gemachter Grund trägt das berechtigte Beendigungsinteresse. · Die erfasste Person benötigt den bezeichneten Wohnraum als Wohnung. · Der konkret bezeichnete Grund ist im Kündigungsschreiben hinreichend angegeben. · Die konkret bezeichnete schuldhafte Vertragsverletzung ist nicht unerheblich. · Ein zulässiger nachträglich entstandener Grund ist diesem Kündigungsvorgang zugeordnet. | 3 | 0 |
+| `RTG-573-VORHERIGER-GRUND-ERST-SPAETER-GENANNT` | Der Vermieter macht erstmals nachträglich einen bei Zugang bereits vorhandenen Grund geltend. | Die konkret bezeichnete schuldhafte Vertragsverletzung ist nicht unerheblich. | 4 | 0 |
+| `RTG-573-NACHTEILIGE-ABWEICHUNG` | Die Klausel weicht von den Beendigungsanforderungen zum Nachteil der Mieterin ab. | Die von § 573 BGB zum Nachteil des Mieters abweichende Vereinbarung ist unwirksam. | 0 | 0 |
+| `RTG-573A-EIGENES-ZWEIFAMILIENHAUS` | Der Vermieter bewohnt selbst das Gebäude mit zwei Wohnungen und erklärt die erleichterte Kündigung unter verlängerter Frist. | Die tatsächlichen und rechtlichen Voraussetzungen des bezeichneten erleichterten Kündigungswegs sind gegeben. · Das Kündigungsschreiben nennt die Berufung auf den bezeichneten erleichterten Kündigungsgrund. · Die Kündigung zum konkret bezeichneten Mietende wahrt die um drei Monate verlängerte ordentliche Frist. · Die zum Nachteil des Mieters von § 573a BGB abweichende Vereinbarung ist unwirksam. | 0 | 0 |
+| `RTG-573A-RAUM-IN-VERMIETERWOHNUNG` | Der Raum liegt innerhalb der vom Vermieter selbst bewohnten Wohnung. Die Voraussetzungen des § 549 Abs. 2 Nr. 2 sind widerlegt. | Die tatsächlichen und rechtlichen Voraussetzungen des bezeichneten erleichterten Kündigungswegs sind gegeben. · Das Kündigungsschreiben nennt die Berufung auf den bezeichneten erleichterten Kündigungsgrund. · Die Kündigung zum konkret bezeichneten Mietende wahrt die um drei Monate verlängerte ordentliche Frist. | 0 | 0 |
+| `RTG-573A-ERKLAERTER-TERMIN-ZU-FRUEH` | Die erleichterte Kündigung wählt den allgemeinen statt des verlängerten Termins. | Die tatsächlichen und rechtlichen Voraussetzungen des bezeichneten erleichterten Kündigungswegs sind gegeben. · Das Kündigungsschreiben nennt die Berufung auf den bezeichneten erleichterten Kündigungsgrund. | 1 | 0 |
+| `RTG-573D-GESETZLICHE-FRIST` | Der Vermieter übt ein gesetzlich eröffnetes außerordentliches Kündigungsrecht mit gesetzlicher Frist aus. | Die §§ 573 und 573a BGB sind für den geltend gemachten Grund entsprechend anzuwenden. · Die gesetzliche Frist bis zum Ablauf des übernächsten Monats ist eingehalten. · Für dieses außerordentliche Kündigungsrecht verlängert § 573a Abs. 1 S. 2 die gesetzliche Frist nicht. · Die zum Nachteil des Mieters von § 573d BGB abweichende Vereinbarung ist unwirksam. | 1 | 0 |
+| `RTG-573D-GEGENUEBER-ERBEN` | Der Vermieter kündigt entsprechend § 564 gegenüber dem als Empfänger bestätigten Erben. | Die gesetzliche Frist bis zum Ablauf des übernächsten Monats ist eingehalten. · Für dieses außerordentliche Kündigungsrecht verlängert § 573a Abs. 1 S. 2 die gesetzliche Frist nicht. | 2 | 0 |
+| `RTG-573D-MOEBLIERTES-ZIMMER` | Gesetzliche außerordentliche Frist für das möblierte Zimmer in der Vermieterwohnung. | Die gesetzliche Frist für den möblierten Raum bis zum Monatsablauf ist eingehalten. · Für dieses außerordentliche Kündigungsrecht verlängert § 573a Abs. 1 S. 2 die gesetzliche Frist nicht. | 2 | 0 |
+
 ## Ausgeschlossene Käufer, Zustimmung und erneuter Verkauf (§§ 450–451 BGB)
 
 [Quellenzuordnung](../sources/packages/restricted-sales.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RestrictedSales.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 450 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 451 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 450 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 451 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21337,10 +21632,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/retention-and-enforcement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/RetentionAndEnforcement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 273 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 274 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 273 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 274 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21370,18 +21665,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/security-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SecurityPerformance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 232 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 233 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 234 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 235 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 236 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 237 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 238 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 239 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 240 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 240a | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 232 | 9 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 233 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 234 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 235 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 236 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 237 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 238 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 239 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 240 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 240a | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21440,12 +21735,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/self-help-sale.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SelfHelpSale.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 383 | 13 | 0 | 0 | als vollständig ausgewiesen |
-| § 384 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 385 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 386 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 383 | 13 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 384 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 385 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 386 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21516,11 +21811,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/service-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceContracts.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 611 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 612 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 613 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 611 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 612 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 613 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21549,9 +21844,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/service-illness-care.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceIllnessCare.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 617 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 617 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21587,10 +21882,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/service-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 618 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 619 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 618 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 619 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21624,11 +21919,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/service-remuneration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceRemunerationCases.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 614 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 615 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 616 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 614 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 615 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 616 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21665,14 +21960,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/service-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceTerminationCases.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 620 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 621 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 622 | 17 | 0 | 0 | als vollständig ausgewiesen |
-| § 623 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 624 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 625 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 620 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 621 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 622 | 17 | 16 | 0 | 0 | als vollständig ausgewiesen |
+| § 623 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 624 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 625 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21757,9 +22052,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/set-off-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SetOffAllocation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 396 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 396 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21798,13 +22093,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/set-off-restrictions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SetOffRestrictions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 391 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 392 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 393 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 394 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 395 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 391 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 392 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 393 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 394 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 395 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21851,12 +22146,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/set-off.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SetOff.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 387 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 388 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 389 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 390 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 387 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 388 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 389 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 390 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21900,9 +22195,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/ship-good-faith.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ShipGoodFaithAcquisition.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 932a | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 932a | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21931,11 +22226,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/special-pledge-objects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SpecialPledgeObjects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1291 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1292 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1293 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1291 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1292 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1293 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -21964,10 +22259,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/special-purchase-subjects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SpecialPurchaseSubjects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 452 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 453 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 452 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 453 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22004,10 +22299,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/standard-terms-review.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StandardTermsReview.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 307 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 308 | 38 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 307 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 308 | 38 | 30 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22093,9 +22388,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/standard-terms-scope.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StandardTermsScope.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 310 | 52 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 310 | 52 | 37 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22198,9 +22493,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/standard-terms-strict-review.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StandardTermsStrictReview.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 309 | 71 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 309 | 71 | 47 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22328,14 +22623,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/standard-terms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StandardTerms.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 305 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 305a | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 305b | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 305c | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 306 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 306a | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 305 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 305a | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 305b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 305c | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 306 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 306a | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22418,9 +22713,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/startup-credit-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StartupCreditProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 513 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 513 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22452,10 +22747,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/statutory-and-shared-pledges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/StatutoryAndSharedPledges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1257 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1258 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1257 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1258 | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22496,16 +22791,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/succession-arrangements.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessionArrangements.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1934 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1935 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1936 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1937 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1938 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1939 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1940 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1941 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1934 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1935 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1936 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1937 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1938 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1939 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1940 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1941 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22559,22 +22854,22 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance-administration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritanceAdministration.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 670 | 0 | 1 | 0 | Teilinventar |
-| § 679 | 0 | 1 | 0 | Teilinventar |
-| § 683 | 0 | 1 | 0 | Teilinventar |
-| § 684 | 0 | 2 | 0 | Teilinventar |
-| § 685 | 0 | 1 | 0 | Teilinventar |
-| § 2118 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2119 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2120 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2121 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 2122 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2123 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2124 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2125 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2138 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 670 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 679 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 683 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 684 | 0 | 0 | 2 | 0 | Teilinventar |
+| § 685 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2118 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2119 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2120 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2121 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 2122 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2123 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2124 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2125 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2138 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -22650,16 +22945,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance-assets.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritanceAssets.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2111 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 2112 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2113 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2114 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2115 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2116 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2117 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2136 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2111 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 2112 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2113 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2114 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2115 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2116 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2117 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2136 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -22743,14 +23038,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance-continuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritanceContinuation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 188 | 0 | 1 | 0 | Teilinventar |
-| § 2107 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2108 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2109 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2110 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2150 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 188 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2107 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2108 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2109 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2110 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2150 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -22808,16 +23103,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance-effects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritanceEffects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2139 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2140 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2141 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2142 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2143 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2144 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2145 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2146 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2139 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2140 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2141 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2142 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2143 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2144 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2145 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2146 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22886,21 +23181,21 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance-exemptions.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritanceExemptions.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 566 | 0 | 1 | 0 | Teilinventar |
-| § 566a | 0 | 1 | 0 | Teilinventar |
-| § 566b | 0 | 1 | 0 | Teilinventar |
-| § 566c | 0 | 1 | 0 | Teilinventar |
-| § 566d | 0 | 1 | 0 | Teilinventar |
-| § 566e | 0 | 1 | 0 | Teilinventar |
-| § 567b | 0 | 1 | 0 | Teilinventar |
-| § 2133 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2134 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2135 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2136 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2137 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2138 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 566 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 566a | 0 | 0 | 1 | 0 | Teilinventar |
+| § 566b | 0 | 0 | 1 | 0 | Teilinventar |
+| § 566c | 0 | 0 | 1 | 0 | Teilinventar |
+| § 566d | 0 | 0 | 1 | 0 | Teilinventar |
+| § 566e | 0 | 0 | 1 | 0 | Teilinventar |
+| § 567b | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2133 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2134 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2135 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2136 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2137 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2138 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -22974,18 +23269,18 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritanceProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 596a | 0 | 6 | 0 | Teilinventar |
-| § 596b | 0 | 2 | 0 | Teilinventar |
-| § 2126 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2127 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2128 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2129 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2130 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2131 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2132 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2138 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 596a | 0 | 0 | 6 | 0 | Teilinventar |
+| § 596b | 0 | 0 | 2 | 0 | Teilinventar |
+| § 2126 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2127 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2128 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2129 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2130 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2131 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2132 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2138 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23064,17 +23359,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/successive-inheritance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SuccessiveInheritance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2100 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2101 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2102 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2103 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2104 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2105 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2106 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2108 | 0 | 1 | 0 | Teilinventar |
-| § 2139 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2100 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2101 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2102 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2103 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2104 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2105 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2106 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2108 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2139 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23119,9 +23414,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/tenant-conversion-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TenantConversionProtection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 577a | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 577a | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23162,10 +23457,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/tenant-improvements-and-penalty.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TenantImprovementsAndPenalty.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 554 | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 555 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 554 | 9 | 8 | 0 | 0 | als vollständig ausgewiesen |
+| § 555 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23196,15 +23491,15 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-avoidance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryAvoidance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2078 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2079 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2080 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2081 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2082 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2083 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2303 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2078 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2079 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2080 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2081 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2082 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2083 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2303 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23260,10 +23555,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-charge-execution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryChargeExecution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2193 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 2194 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2193 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 2194 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23293,10 +23588,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-charge-failure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryChargeFailure.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2195 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2196 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2195 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2196 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23328,9 +23623,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-charge-rules.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryChargeRules.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2192 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2192 | 9 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23359,16 +23654,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-conditions-and-status.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryConditionsAndStatus.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1313 | 0 | 1 | 0 | Teilinventar |
-| § 1314 | 0 | 1 | 0 | Teilinventar |
-| § 1564 | 0 | 1 | 0 | Teilinventar |
-| § 1565 | 0 | 1 | 0 | Teilinventar |
-| § 2074 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2075 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2076 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2077 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1313 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1314 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1564 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 1565 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2074 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2075 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2076 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2077 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23414,11 +23709,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-construction.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryConstruction.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2084 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2085 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2086 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2084 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2085 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2086 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23453,23 +23748,23 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-designations.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryDesignations.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2064 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2065 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2066 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2067 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2068 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2069 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2070 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2071 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2072 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2073 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2151 | 0 | 1 | 0 | Teilinventar |
-| § 2153 | 0 | 1 | 0 | Teilinventar |
-| § 2154 | 0 | 1 | 0 | Teilinventar |
-| § 2156 | 0 | 1 | 0 | Teilinventar |
-| § 2193 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2064 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2065 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2066 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2067 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2068 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2069 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2070 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2071 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2072 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2073 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2151 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2153 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2154 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2156 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2193 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23542,12 +23837,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-executor-appointment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorAppointment.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2197 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2198 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2199 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2200 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2197 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2198 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2199 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2200 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23586,10 +23881,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-executor-assumption.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorAssumption.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2201 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2202 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2201 | 3 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2202 | 6 | 5 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23616,15 +23911,51 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 | `TV2202-fristablauf-mit-vollstaendiger-leerer-akte` | Die vollständige Erklärungsakte enthält nach Ablauf der wirksamen Frist keine Annahmeerklärung. | Das Nachlassgericht hat auf Antrag eines Beteiligten eine wirksame Annahmefrist bestimmt. · Das Amt gilt mit dem Ablauf der wirksamen Annahmefrist als abgelehnt. | 0 | 0 |
 | `TV2202-fristablauf-bei-unvollstaendiger-akte` | Die gerichtliche Frist ist verstrichen. Im bisher geprüften Teil der Akte findet sich keine Annahme. | Das Nachlassgericht hat auf Antrag eines Beteiligten eine wirksame Annahmefrist bestimmt. | 3 | 1 |
 
+## Nachlassverbindlichkeiten und testamentarische Grenzen des Amts (§§ 2206–2208 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-commitments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorCommitments.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2206 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2207 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2208 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Amt und der Umfang der Testamentsvollstreckung sind für die konkrete Eingehung einer Verbindlichkeit am maßgeblichen Zeitpunkt festgestellt.
+- Die Verbindlichkeit ist dem Nachlass und den konkret geprüften Leistungs- beziehungsweise Verwaltungszielen rechtlich zugeordnet. Die Einwilligungspflicht wird für die in § 2206 Abs. 1 bezeichneten Verbindlichkeiten geprüft.
+- Beteiligtenstellung, Voraussetzungen einer Haftungsbeschränkung, Auslegung der letztwilligen Anordnungen und materielle Erforderlichkeit für die ordnungsmäßige Verwaltung sind konkret zugeordnete Rechtsbefunde.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2205 (Sätze 2 und 3. Besitz- und Verfügungsbefugnisse sowie Grenzen unentgeltlicher Verfügungen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TV2206-erforderliche-nachlassverbindlichkeit` | Die bezeichnete Verbindlichkeit ist zur nötigen Instandsetzung der im Verwaltungsauftrag erfassten Halle erforderlich. | Der Testamentsvollstrecker darf diese zur ordnungsmäßigen Verwaltung erforderliche Verbindlichkeit eingehen. · Der Erbe ist zur Einwilligung in die Eingehung dieser Verbindlichkeit verpflichtet. · Der Erbe kann die festgestellte Haftungsbeschränkung auch bei bestehender Einwilligungspflicht geltend machen. | 4 | 0 |
+| `TV2206-verbindlichkeit-ausserhalb-des-verwaltungsumfangs` | Die Verwaltung ist auf das Inventar beschränkt. Die geplante Verbindlichkeit dient der Instandsetzung der Halle. | — | 7 | 0 |
+| `TV2206-schuld-fuer-zulaessige-verfuegung` | Die Verbindlichkeit ist auf die Übereignung der Halle gerichtet. Die Befugnis zu genau dieser Verfügung ist belegt. | Der Testamentsvollstrecker darf die Verbindlichkeit zu der zulässigen Verfügung über den Nachlassgegenstand eingehen. · Der Erbe ist zur Einwilligung in die Eingehung dieser Verbindlichkeit verpflichtet. · Der Erbe kann die festgestellte Haftungsbeschränkung auch bei bestehender Einwilligungspflicht geltend machen. | 4 | 0 |
+| `TV2206-schuld-fuer-untersagte-verfuegung` | Die geplante Verbindlichkeit verpflichtet zur Übereignung der Halle. Diese Verfügung ist durch die Erblasseranordnung ausgeschlossen. | — | 7 | 0 |
+| `TV2206-einwilligung-und-haftungsbeschraenkung` | Der Erbe ist zur Einwilligung in die erforderliche Schuld verpflichtet. Für ihn sind die Voraussetzungen einer Haftungsbeschränkung gesondert festgestellt. | Der Testamentsvollstrecker darf diese zur ordnungsmäßigen Verwaltung erforderliche Verbindlichkeit eingehen. · Der Erbe ist zur Einwilligung in die Eingehung dieser Verbindlichkeit verpflichtet. · Der Erbe kann die festgestellte Haftungsbeschränkung auch bei bestehender Einwilligungspflicht geltend machen. | 4 | 0 |
+| `TV2207-erweiterte-ermaechtigung` | Die wirksame Anordnung des Erblassers hebt die gesetzlichen Grenzen für die bezeichnete Nachlassverbindlichkeit auf. | Die Anordnung des Erblassers erweitert die Befugnis zur Eingehung von Nachlassverbindlichkeiten im geprüften Umfang. · Die Anordnung des Erblassers erlaubt die bezeichnete Nachlassverbindlichkeit unter den fortgeltenden Grenzen für Schenkungsversprechen. | 5 | 0 |
+| `TV2207-schenkungsversprechen-trotz-erweiterung-unzulaessig` | Die wirksame Erweiterung ist belegt. Für das konkret beabsichtigte Schenkungsversprechen fehlen die gesetzlichen Ausnahmegründe. | Die Anordnung des Erblassers erweitert die Befugnis zur Eingehung von Nachlassverbindlichkeiten im geprüften Umfang. | 6 | 0 |
+| `TV2207-schenkungsversprechen-aus-sittlicher-pflicht` | Das Schenkungsversprechen entspricht im konkret geprüften Umfang einer sittlichen Pflicht. | Die Anordnung des Erblassers erweitert die Befugnis zur Eingehung von Nachlassverbindlichkeiten im geprüften Umfang. · Die Anordnung des Erblassers erlaubt die bezeichnete Nachlassverbindlichkeit unter den fortgeltenden Grenzen für Schenkungsversprechen. | 5 | 0 |
+| `TV2208-erblasser-schliesst-nachlassverbindlichkeit-aus` | Die wirksame Testamentsanordnung nimmt das Eingehen genau dieser Verbindlichkeit vom Amtsumfang aus. | Der Erblasserwille schließt die bezeichnete Befugnis des Testamentsvollstreckers in diesem Umfang aus. | 6 | 0 |
+| `TV2208-halle-ausserhalb-der-gegenstandsbezogenen-verwaltung` | Das Inventar und das Gartengerät sind die einzigen verwalteten Gegenstände. Geprüft werden Besitz und Verfügung über die Halle. | Besitzergreifung und Verfügung nach § 2205 Satz 2 erstrecken sich nicht auf diesen Nachlassgegenstand. | 0 | 0 |
+| `TV2208-liste-der-verwalteten-gegenstaende-unvollstaendig` | Die Akte nennt Inventar und Gartengerät und ist zur gegenstandsbezogenen Verwaltung unvollständig. Die Zuordnung der Halle bleibt offen. | — | 0 | 1 |
+| `TV2208-ausfuehrungsverlangen-an-erben` | Die Ausführung der wirksamen Verfügung ist dem Erben zugewiesen. Der Erblasserwille lässt ein Ausführungsverlangen zu. | Der Testamentsvollstrecker kann von dem bezeichneten Erben die Ausführung der Verfügung verlangen. | 0 | 0 |
+| `TV2208-entgegenstehender-wille-zum-ausfuehrungsverlangen` | Die Ausführung obliegt dem Erben. Der Erblasserwille schließt ein Ausführungsverlangen des Testamentsvollstreckers für diese Verfügung aus. | — | 1 | 0 |
+
 ## Ausführung, Auseinandersetzung und Verwaltung durch den Testamentsvollstrecker (§§ 2203–2205 BGB)
 
 [Quellenzuordnung](../sources/packages/testamentary-executor-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorDuties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2203 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2204 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2205 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2203 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2204 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2205 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23659,17 +23990,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-heir-shares.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryHeirShares.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2087 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2088 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2089 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2090 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2091 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2092 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2093 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2094 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2099 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2087 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2088 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2089 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2090 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2091 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2092 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2093 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2094 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2099 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23721,16 +24052,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-accretion.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyAccretion.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2157 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2158 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2159 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2160 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2176 | 0 | 1 | 0 | Teilinventar |
-| § 2178 | 0 | 1 | 0 | Teilinventar |
-| § 2180 | 0 | 1 | 0 | Teilinventar |
-| § 2190 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2157 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2158 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2159 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2160 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2176 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2178 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2180 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2190 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23782,14 +24113,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-allocation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyAllocation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2147 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2148 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2149 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2150 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2151 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 2152 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2147 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2148 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2149 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2150 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2151 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 2152 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23840,11 +24171,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-choice.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyChoice.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2153 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2154 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2155 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2153 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2154 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2155 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23882,11 +24213,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-claim-accrual.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyClaimAccrual.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2174 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2176 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2177 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2174 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2176 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 2177 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23913,10 +24244,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-claims-and-substitution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyClaimsAndSubstitution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2173 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2175 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2173 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2175 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -23944,12 +24275,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-continuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyContinuation.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2161 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2162 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2163 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2177 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2161 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2162 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2163 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2177 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -23994,10 +24325,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-defects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyDefects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2182 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 2183 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2182 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 2183 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24027,11 +24358,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-deferred-recipient.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyDeferredRecipient.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2178 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2179 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2181 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2178 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2179 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2181 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24060,9 +24391,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-election.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyElection.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2180 | 10 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2180 | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24089,10 +24420,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-impossibility.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyImpossibility.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2171 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 2172 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2171 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 2172 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24128,9 +24459,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-joint-charges.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyJointCharges.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2168 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2168 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24160,11 +24491,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyLiability.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2187 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 2188 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2189 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2187 | 5 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2188 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2189 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24196,12 +24527,12 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-object-extent.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyObjectExtent.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2164 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2165 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2166 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 2167 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2164 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2165 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2166 | 5 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2167 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24249,11 +24580,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-proceeds-and-performance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyProceedsAndPerformance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2184 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 2185 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2186 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2184 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2185 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2186 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24282,10 +24613,10 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-procurement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacyProcurement.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2169 | 7 | 0 | 0 | als vollständig ausgewiesen |
-| § 2170 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2169 | 7 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 2170 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24319,9 +24650,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-substitution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacySubstitution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2190 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2190 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24344,9 +24675,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-legacy-successors.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryLegacySuccessors.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2191 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2191 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24375,9 +24706,9 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-purpose-legacy.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryPurposeLegacy.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2156 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2156 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24412,17 +24743,17 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/testamentary-substitution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentarySubstitution.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 2095 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2096 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2097 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2098 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 2099 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 2100 | 0 | 1 | 0 | Teilinventar |
-| § 2102 | 0 | 1 | 0 | Teilinventar |
-| § 2147 | 0 | 1 | 0 | Teilinventar |
-| § 2192 | 0 | 1 | 0 | Teilinventar |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2095 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2096 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2097 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2098 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2099 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2100 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2102 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2147 | 0 | 0 | 1 | 0 | Teilinventar |
+| § 2192 | 0 | 0 | 1 | 0 | Teilinventar |
 
 ### Modellgrenzen
 
@@ -24466,16 +24797,16 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/third-party-beneficiary.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ThirdPartyBeneficiary.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 328 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 329 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 330 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 331 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 332 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 333 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 334 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 335 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 328 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 329 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 330 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 331 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 332 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 333 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 334 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 335 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24539,22 +24870,22 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/usufruct-duties-and-end.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/UsufructDutiesAndEnd.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1045 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1046 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1047 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1048 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1049 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1050 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1051 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1052 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1053 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1054 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1055 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1056 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1057 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1058 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1045 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1046 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1047 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1048 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1049 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1050 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1051 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1052 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1053 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1054 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1055 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1056 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1057 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1058 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24636,23 +24967,23 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/usufruct-establishment-and-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/UsufructEstablishmentAndDuties.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1030 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1031 | 1 | 0 | 1 | als vollständig ausgewiesen |
-| § 1032 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1033 | 2 | 0 | 1 | als vollständig ausgewiesen |
-| § 1034 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1035 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1036 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1037 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1038 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1039 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1040 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1041 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1042 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1043 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1044 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1030 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1031 | 1 | 1 | 0 | 1 | als vollständig ausgewiesen |
+| § 1032 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1033 | 2 | 2 | 0 | 1 | als vollständig ausgewiesen |
+| § 1034 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1035 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1036 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1037 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1038 | 4 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1039 | 6 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1040 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1041 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1042 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1043 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1044 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24749,13 +25080,13 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/usufruct-of-assets-and-inheritances.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/UsufructOfAssetsAndInheritances.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1085 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1086 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1087 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1088 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1089 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1085 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1086 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1087 | 8 | 7 | 0 | 0 | als vollständig ausgewiesen |
+| § 1088 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1089 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24817,25 +25148,25 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/usufruct-of-rights.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/UsufructOfRights.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1068 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1069 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1070 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1071 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1072 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1073 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1074 | 4 | 0 | 0 | als vollständig ausgewiesen |
-| § 1075 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1076 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1077 | 5 | 0 | 0 | als vollständig ausgewiesen |
-| § 1078 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1079 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1080 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1081 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1082 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1083 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1084 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1068 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1069 | 2 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1070 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1071 | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1072 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1073 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1074 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1075 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1076 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1077 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 1078 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1079 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1080 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1081 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1082 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1083 | 3 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1084 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -24927,22 +25258,22 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/usufruct-transfer-and-special-cases.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/UsufructTransferAndSpecialCases.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1059 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1059a | 9 | 0 | 0 | als vollständig ausgewiesen |
-| § 1059b | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1059c | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1059d | 1 | 0 | 1 | als vollständig ausgewiesen |
-| § 1059e | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1060 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1061 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1062 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1063 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1064 | 1 | 0 | 0 | als vollständig ausgewiesen |
-| § 1065 | 1 | 0 | 1 | als vollständig ausgewiesen |
-| § 1066 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1067 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1059 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1059a | 9 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1059b | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1059c | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1059d | 1 | 1 | 0 | 1 | als vollständig ausgewiesen |
+| § 1059e | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 1060 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1061 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1062 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1063 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1064 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1065 | 1 | 1 | 0 | 1 | als vollständig ausgewiesen |
+| § 1066 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1067 | 4 | 2 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -25036,11 +25367,11 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/will-defects.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WillDefects.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 116 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 117 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 118 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 116 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 117 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 118 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 
@@ -25067,14 +25398,14 @@ Lean prüfte 3213 Beweisterme und 12002 Regelbezeichner. Der Bericht bestätigt 
 
 [Quellenzuordnung](../sources/packages/youth-office-assistance.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/YouthOfficeAssistance.lean)
 
-| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
-|---|---:|---:|---:|---|
-| § 1712 | 6 | 0 | 0 | als vollständig ausgewiesen |
-| § 1713 | 8 | 0 | 0 | als vollständig ausgewiesen |
-| § 1714 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1715 | 3 | 0 | 0 | als vollständig ausgewiesen |
-| § 1716 | 2 | 0 | 0 | als vollständig ausgewiesen |
-| § 1717 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1712 | 6 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 1713 | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1714 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1715 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1716 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1717 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
 
 ### Modellgrenzen
 

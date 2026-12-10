@@ -514,6 +514,14 @@ Acht unabhängige Gruppen zu §§ 1310–1312 betreffen die Erklärungen vor dem
 
 Drei axiomfreie unabhängige Gruppen zu § 1874 prüfen eine Entlassung bei fortbestehender Betreuung, den Wissensstand des Dritten beim einzelnen Rechtsgeschäft und eilbedürftige Angelegenheiten nach dem Tod. Der Vergleich der Auslegungsprofile folgt der im Wortlaut bezeichneten Beendigung und der ausdrücklich weiter reichenden Erläuterung in der Gesetzesbegründung. Der Eilfall wird auf Aufgabenbereich und Handlungsfähigkeit der Erben bezogen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCarePostTermination.lean) · [BT-Drs. 19/24445, S. 311](../sources/originals/bt-drs-19-24445/1924445.pdf#page=311)
 
+Dreizehn unabhängige Gruppen zu §§ 865–872 prüfen den konkreten räumlichen Teil, die Gebrauchsgrenzen des Mitbesitzes, das Aufsuchen einer Sache und abgestufte Besitzmittlung. Beim Schaden durch das Aufsuchen wird die damalige Besitzlage geprüft. Die erst danach nachgewiesene Besitznahme ändert den früheren Vorgang im Vergleichsfall nicht. Die beabsichtigte Rückführung der Sache und der richtige Anspruchsgegner werden getrennt geprüft. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentPossessionPartsAndMediation.lean)
+
+Zehn unabhängige Gruppen zu §§ 568–572 betreffen Schriftform, Abgabe und Zugang, den früheren Bestand der Miete und die zeitliche Zuordnung der Rückgabe. Ist ein Räumungsstichtag widerlegt und kein tragfähiger anderer Stichtag belegt, bleiben die davon abhängigen Ergebnisse für beide Zeiträume offen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentResidentialLeaseEnd.lean)
+
+Elf unabhängige Gruppen zu §§ 573–573d prüfen unter anderem Eigenbedarf, Teilkündigung und Kündigungstermine. Später entstandener Eigenbedarf begründet im geprüften Fall die vorherige Kündigung nicht. Der Anspruch auf angemessene Mietsenkung nach wirksamer Teilkündigung kann im Vergleichsfall feststehen, während die genaue Höhe offen ist. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentResidentialGrounds.lean)
+
+Acht axiomfreie Gruppen zu §§ 2206–2208 prüfen, für welchen bestimmten Nachlassgegenstand Befugnisse bestehen und welche Mitwirkung eines Erben geschuldet ist. Eine lückenhafte Gegenstandsliste lässt die Zuordnung eines nicht verzeichneten Gegenstands offen. Sie erlaubt aus sich heraus weder die Freigabe noch den Ausschluss einer Verfügung über diesen Gegenstand. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentExecutorCommitments.lean)
+
 ## Wiederholung
 
 ```bash

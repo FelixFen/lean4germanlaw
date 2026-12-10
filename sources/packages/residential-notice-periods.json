@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 1,
+  "id": "residential-notice-periods",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ResidentialNoticePeriods",
+  "limits": [
+    "Berechnet wird die Kündigungsfrist des konkret zugeordneten Mietverhältnisses. Form, Kündigungsgrund und eigenständige Wirksamkeitserfordernisse bleiben fallbezogene Anschlussprüfungen.",
+    "Für die Bestimmung des nominalen dritten Werktags zählt ein Sonnabend mit, soweit er kein gesetzlicher Feiertag ist. Eine rechtlich einschlägige Verschiebung nach § 193 BGB wird mit Orts- und Feiertagsbezug geprüft.",
+    "Beim Vermieter treffen die Verlängerungen nach der Dauer seit tatsächlicher Überlassung zu. Eine kürzere Frist für vorübergehenden Gebrauch oder die besondere Frist des § 549 Abs. 2 Nr. 2 werden separat geprüft."
+  ],
+  "sections": [
+    {
+      "paragraph": "573c",
+      "xmlDocumentId": "BJNR001950896BJNE248301377",
+      "sha256": "9f5f755578d68a75a7eff6e6afbad1b4f2a223c6c84306238692dbaa566d1602",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Kündigung ist spätestens am dritten Werktag eines Kalendermonats zum Ablauf des übernächsten Monats zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Calendar.thirdWorkingDay",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Calendar.third",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Calendar.byDay",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.byReceipt",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.monthlyWith",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.ordinaryWith",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Examples.third_workday_includes_the_known_holiday_and_actual_receipt",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.calendar_and_handover_control_distinct_time_limits",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.known_nonholiday_thursday_cannot_be_extended_to_friday",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.known_first_handover_after_notice_keeps_the_base_period"
+          ],
+          "caseIds": [
+            "RNP-573C-DRITTER-WERKTAG",
+            "RNP-573C-FOLGETAG"
+          ],
+          "premises": [
+            "Der wirksame Zugang und sein genauer Zeitpunkt sind mit der Abgabe derselben Kündigung abgestimmt. Der dritte Werktag wird aus dem einschlägigen Feiertagskalender ermittelt. Der erklärte Termin wird dem maßgeblichen Monatsablauf zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.573c.1.2.landlord-three-more-months-at-five-and-eight-years",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigungsfrist für den Vermieter verlängert sich nach fünf und acht Jahren seit der Überlassung des Wohnraums um jeweils drei Monate.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.DeliveryHistory.checked",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.DeliveryHistory.additionalMonths",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.extendedForLandlord",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.ordinaryWith",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Examples.extensions_depend_on_handover_and_landlord_role",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.calendar_and_handover_control_distinct_time_limits",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.known_nonholiday_thursday_cannot_be_extended_to_friday",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.known_first_handover_after_notice_keeps_the_base_period"
+          ],
+          "caseIds": [
+            "RNP-573C-NACH-FUENF-JAHREN",
+            "RNP-573C-NACH-ACHT-JAHREN"
+          ],
+          "premises": [
+            "Die tatsächliche Überlassung des Wohnraums und der rechtlich maßgebliche nachfolgende Nutzungsverlauf sind dem konkreten Mietverhältnis zugeordnet. Die jeweilige Fünf- oder Achtjahresgrenze ist beim Zugang der Vermieterkündigung überschritten."
+          ]
+        },
+        {
+          "id": "bgb.573c.2.1.shorter-agreed-time-for-temporary-use",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Wohnraum, der nur zum vorübergehenden Gebrauch vermietet worden ist, kann eine kürzere Kündigungsfrist vereinbart werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.TemporaryAgreement.shorter",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.byReceipt",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Examples.furnished_and_temporary_rules_bind_to_their_own_lease"
+          ],
+          "caseIds": [
+            "RNP-573C-KUERZERE-FRIST-BEI-VORUEBERGEHENDEM-GEBRAUCH"
+          ],
+          "premises": [
+            "Der vereinbarte Mietzweck ist vorübergehender Gebrauch. Die konkret geprüfte kürzere Frist, der rechtzeitige Zugang und der erklärte Endtermin gehören zu diesem Vertrag."
+          ]
+        },
+        {
+          "id": "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei Wohnraum nach § 549 Abs. 2 Nr. 2 ist die Kündigung spätestens am 15. eines Monats zum Ablauf dieses Monats zulässig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.furnishedWith",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.furnished",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Calendar.byDay",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Timing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Examples.furnished_and_temporary_rules_bind_to_their_own_lease",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.known_nonholiday_fifteenth_cannot_be_extended_to_the_sixteenth",
+            "GermanLegalLean.BGB.IndependentResidentialGrounds.calendar_and_handover_control_distinct_time_limits"
+          ],
+          "caseIds": [
+            "RNP-573C-MOEBLIERT-BIS-ZUM-FUENFZEHNTEN"
+          ],
+          "premises": [
+            "Der konkret geprüfte Wohnraum fällt unter § 549 Abs. 2 Nr. 2 BGB. Der rechtliche Zugang der Kündigung erreicht die Frist zum Monatsablauf."
+          ]
+        },
+        {
+          "id": "bgb.573c.4.1.adverse-departure-from-standard-or-furnished-period-invalid",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine zum Nachteil des Mieters von Absatz 1 oder 3 abweichende Vereinbarung ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.AdverseClause.ineffective",
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.AdverseClause.ordinaryProtection"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ResidentialNoticePeriods.Examples.furnished_and_temporary_rules_bind_to_their_own_lease"
+          ],
+          "caseIds": [
+            "RNP-573C-NACHTEILIGE-ABWEICHUNG"
+          ],
+          "premises": [
+            "Die fallbezogen verbindliche Vereinbarung weicht vom geprüften gesetzlichen Fristenschutz des Abs. 1 oder 3 zum Nachteil des konkreten Mieters ab."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Geprüfter GiI-Direktabruf. Das ZIP enthält bytegleich das XML des konsolidierten BGB-Pins.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Rechtsfassung und Geltungsbereich werden für den konkreten Mietvertrag und die jeweils zugeordneten Ereignisse geprüft.",
+      "promulgationEvidence": "Nichtamtlicher konsolidierter Normtext. Verkündungsdaten werden im Quellenarchiv gesondert nachgewiesen.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Die Abgabezeit und der rechtlich zugeordnete Zugang derselben Kündigung werden eigenständig geprüft.",
+          "usedBy": [
+            "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+            "bgb.573c.1.2.landlord-three-more-months-at-five-and-eight-years",
+            "bgb.573c.2.1.shorter-agreed-time-for-temporary-use",
+            "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Anlauf der nach Überlassung berechneten Jahresfrist beim Ereignis.",
+          "usedBy": [
+            "bgb.573c.1.2.landlord-three-more-months-at-five-and-eight-years"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Ablauf der fünf- und achtjährigen Zeit seit Überlassung.",
+          "usedBy": [
+            "bgb.573c.1.2.landlord-three-more-months-at-five-and-eight-years"
+          ]
+        },
+        {
+          "paragraph": "192",
+          "xmlDocumentId": "BJNR001950896BJNE018402377",
+          "sha256": "a136f66d241883c0048f2ac354aefc9d68b7614ec9ce986b42159ece6973d4c2",
+          "pinpoint": "Kalendarische Bestimmung des Monatsablaufs.",
+          "usedBy": [
+            "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+            "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Einschlägige Rechtsprüfung einer möglichen Verschiebung des letzten Zugangstages.",
+          "usedBy": [
+            "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+            "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room"
+          ]
+        },
+        {
+          "paragraph": "549",
+          "xmlDocumentId": "BJNR001950896BJNE054503360",
+          "sha256": "82d0e7a62dbbb62e372a52cc4e165933ece8a1e171f66f352726ded199c0f070",
+          "pinpoint": "Abs. 2 Nr. 1 und 2 als Anschluss für vorübergehenden Gebrauch und den erfassten möblierten Wohnraum.",
+          "usedBy": [
+            "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+            "bgb.573c.2.1.shorter-agreed-time-for-temporary-use",
+            "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room",
+            "bgb.573c.4.1.adverse-departure-from-standard-or-furnished-period-invalid"
+          ]
+        },
+        {
+          "paragraph": "568",
+          "xmlDocumentId": "BJNR001950896BJNE057902377",
+          "sha256": "4c6e76dbbbb5b39d826370cd2a8e1f3a1b1a701fafaee2a2cffeeedcc2aadffb",
+          "pinpoint": "Abs. 1 zur eigenständig zu prüfenden Schriftform der Kündigung.",
+          "usedBy": [
+            "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+            "bgb.573c.2.1.shorter-agreed-time-for-temporary-use",
+            "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-14-4553",
+      "type": "legislative-material",
+      "title": "Entwurf eines Gesetzes zur Neugliederung, Vereinfachung und Reform des Mietrechts (Mietrechtsreformgesetz)",
+      "issuedAt": "2000-11-09",
+      "normativeTemporalApplicability": null,
+      "url": "https://dserver.bundestag.de/btd/14/045/1404553.pdf",
+      "path": "sources/originals/bt-drs-14-4553/1404553.pdf",
+      "retrievedAt": "2026-12-10T00:00:06Z",
+      "sha256": "a8993ab5e86cf259242fea8dffe9d0228ec6e0a6c0d388a051f323e7b266ee5c",
+      "locations": [
+        {
+          "pages": "Gedruckte S. 66–67, PDF-S. 66–67",
+          "context": "Begründung zu § 573c Entwurf. Fristen der ordentlichen Kündigung, Verlängerung beim Vermieter, Sonderregeln zum vorübergehenden Gebrauch und zum möblierten Wohnraum.",
+          "usedBy": [
+            "bgb.573c.1.1.third-working-day-to-close-of-second-following-month",
+            "bgb.573c.1.2.landlord-three-more-months-at-five-and-eight-years",
+            "bgb.573c.2.1.shorter-agreed-time-for-temporary-use",
+            "bgb.573c.3.1.fifteenth-of-month-to-month-end-for-furnished-room",
+            "bgb.573c.4.1.adverse-departure-from-standard-or-furnished-period-invalid"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentResidentialGrounds"
+  ]
+}

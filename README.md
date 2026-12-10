@@ -53,6 +53,8 @@ Das Paket zu § 310 bindet die herangezogenen Seiten einer Bundestagsdrucksache 
 
 `python3 scripts/verify_packages.py compare PFAD-ZUR-BGB-XML` markiert bei geänderten Abschnitten oder Fundstellen die betroffenen Aussagen, Regeln, Theoreme und Fälle zur erneuten Prüfung. Der Vergleich liest die Kandidatendatei und erzeugt einen Bericht. [Quellenwerkzeug](scripts/verify_packages.py)
 
+Der Paketbericht zählt für jede Aussage die direkt zugeordneten ausgeführten Fälle nach Ergebnis. In der JSON-Ausgabe führt `caseEvidenceByStatus` die Fall-IDs für gestützte, widerlegte und offene Befunde. So lässt sich gezielt erkennen, wo ein Gegenfall noch dokumentiert werden muss. [Fallabdeckung](reports/bgb-pakete.md) · [JSON](reports/bgb-pakete.json)
+
 ## Nachvollziehen
 
 - [Fälle, Experimente und Fallsuche](reports/demo.md) und [maschinenlesbarer Bericht](reports/demo.json)

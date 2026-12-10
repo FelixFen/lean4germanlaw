@@ -593,6 +593,16 @@ def locations_for(source, entries):
     return result
 
 
+def claim_case_evidence(claim, cases):
+    evidence = {status: [] for status in FINDING_STATUS}
+    for case_id in claim["caseIds"]:
+        statuses = {finding["status"] for finding in cases[case_id]["findings"]
+                    if claim["id"] in finding["sources"]}
+        for status in statuses:
+            evidence[status].append(case_id)
+    return evidence
+
+
 def make_report(source, rows, bound, packages, audit, runs):
     legacy_rules = {number for number, (_, item) in bound.items()
                     if any(claim["formalizationLinks"]["rules"] for claim in item["statements"])}
@@ -628,16 +638,28 @@ def make_report(source, rows, bound, packages, audit, runs):
         })
     status_counts = Counter(claim["status"] for package in packages for claim in claims_of(package))
     locations = locations_for(source, [*(entry for _, entry in bound.values()), *package_sections])
+    case_evidence_counts = Counter()
     reported_packages = []
     for package in packages:
         run = runs[package["id"]]
+        cases_by_id = {case["id"]: case for case in run["cases"]}
         case_theorems = defaultdict(set)
-        for claim in claims_of(package):
-            for case_id in claim["caseIds"]:
-                case_theorems[case_id].update(claim["leanTheorems"])
+        sections = []
+        for section in package["sections"]:
+            claims = []
+            for claim in section["statements"]:
+                evidence = claim_case_evidence(claim, cases_by_id)
+                claims.append(dict(claim, caseEvidenceByStatus=evidence))
+                if claim["status"] == "modeled":
+                    for status, ids in evidence.items():
+                        case_evidence_counts[status] += bool(ids)
+                    case_evidence_counts["supportedAndRefuted"] += bool(evidence["supported"] and evidence["refuted"])
+                for case_id in claim["caseIds"]:
+                    case_theorems[case_id].update(claim["leanTheorems"])
+            sections.append(dict(section, statements=claims))
         cases = [dict(case, sourceLocations=[locations[identity] for identity in case["sourceIds"]],
                       relatedAuditedTheorems=sorted(case_theorems[case["id"]])) for case in run["cases"]]
-        reported_packages.append(dict(package, title=run["title"], profile=run["profile"], cases=cases))
+        reported_packages.append(dict(package, title=run["title"], profile=run["profile"], sections=sections, cases=cases))
     return {
         "schemaVersion": 1,
         "normSet": source["id"],
@@ -652,6 +674,8 @@ def make_report(source, rows, bound, packages, audit, runs):
             "paragraphsWithAnyLinkedRules": len(covered),
             "paragraphsWithoutLinkedRules": text_count - len(covered),
             "packageStatementsByStatus": {status: status_counts[status] for status in STATUS},
+            "modeledStatementsWithCaseEvidence": {
+                status: case_evidence_counts[status] for status in (*FINDING_STATUS, "supportedAndRefuted")},
             "executedCases": sum(len(run["cases"]) for run in runs.values()),
         },
         "books": books,
@@ -729,6 +753,11 @@ def markdown(report, json_path, case_archive=None):
         f"{summary['executedCases']} ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten "
         "Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt "
         "der jeweilige Satz in Lean.", "",
+        f"Für {summary['modeledStatementsWithCaseEvidence']['supportedAndRefuted']} der {counts['modeled']} "
+        "modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten "
+        "als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht "
+        "nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. "
+        "Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.", "",
         "| Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |",
         "|---|---:|---:|---:|",
     ]
@@ -740,12 +769,16 @@ def markdown(report, json_path, case_archive=None):
         module_path = package["leanModule"].replace(".", "/") + ".lean"
         lines += [f"## {package['title']}", "",
                   f"[Quellenzuordnung](../sources/packages/{package['id']}.json) · [Lean-Modul](../{module_path})", "",
-                  "| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |",
-                  "|---|---:|---:|---:|---|"]
+                  "| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |",
+                  "|---|---:|---:|---:|---:|---|"]
         for section in package["sections"]:
             counts = Counter(claim["status"] for claim in section["statements"])
+            compared = sum(claim["status"] == "modeled" and bool(
+                claim["caseEvidenceByStatus"]["supported"] and claim["caseEvidenceByStatus"]["refuted"])
+                for claim in section["statements"])
             complete = "als vollständig ausgewiesen" if section["inventoryComplete"] else "Teilinventar"
-            lines.append(f"| § {section['paragraph']} | {counts['modeled']} | {counts['premise']} | {counts['open']} | {complete} |")
+            lines.append(f"| § {section['paragraph']} | {counts['modeled']} | {compared} | "
+                         f"{counts['premise']} | {counts['open']} | {complete} |")
         if package["limits"]:
             lines += ["", "### Modellgrenzen", "", *(f"- {limit}" for limit in package["limits"])]
         if package.get("externalSources") or package.get("crossReferences"):
