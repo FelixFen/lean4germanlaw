@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-75 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 196 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 46 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 46 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+80 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 204 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 51 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 51 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 140 Beweisterme und 200 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 206 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 145 Beweisterme und 213 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 213 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 144 der 196 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 150 der 204 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 9 | 397 |
+| 2 · Besonderer Teil | 406 | 14 | 392 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -245,6 +245,34 @@ Für 144 der 196 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-7-2-2-foreigner` | Ein Ausländer wird in Deutschland betroffen; ein Auslieferungsersuchen bleibt aus. | Das deutsche Strafrecht gilt für die Auslandstat wegen der Person des Täters | 1 | 0 |
 | `stgb-7-2-2-extradited` | Der Ausländer wird ausgeliefert. | — | 2 | 0 |
 | `stgb-7-domestic` | Die Tat wurde im Inland begangen; § 3 ist einschlägig. | — | 2 | 0 |
+
+## Mord, Totschlag, minder schwerer Fall, Tötung auf Verlangen und fahrlässige Tötung nach §§ 211–213, 216, 222 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/homicide.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Homicide.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 211 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 212 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 213 | 1 | 0 | 0 | 0 | als vollständig ausgewiesen |
+| § 216 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 222 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tötung, Vorsatz, Fahrlässigkeit, Mordmerkmale und das Verlangen des Getöteten sind Eingaben; die Mordmerkmale werden nur benannt, nicht ausgelegt.
+- Ein besonders schwerer Fall nach § 212 Abs. 2 geht dem minder schweren Fall nach § 213 vor; das ist eine Modellentscheidung für widersprüchliche Eingaben.
+- Beteiligung an Mordmerkmalen (§ 28), Schwangerschaftsabbruch und die geschäftsmäßige Förderung der Selbsttötung sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-211-poison` | Heimtückische Vergiftung aus Habgier. | Mord: lebenslange Freiheitsstrafe | 3 | 0 |
+| `stgb-212-brawl` | Tödlicher Messerstich im Streit. | Totschlag: Freiheitsstrafe von 5 Jahren bis 15 Jahren | 3 | 0 |
+| `stgb-213-provocation` | Der Täter wurde durch eine schwere Beleidigung auf der Stelle zur Tat hingerissen. | Totschlag: Freiheitsstrafe von 1 Jahr bis 10 Jahren | 3 | 0 |
+| `stgb-212-2-especially-serious` | Besonders schwerer Fall des Totschlags. | Totschlag: lebenslange Freiheitsstrafe | 3 | 0 |
+| `stgb-216-mercy` | Tötung auf ausdrückliches und ernstliches Verlangen eines Schwerkranken. | Tötung auf Verlangen: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 3 | 0 |
+| `stgb-222-driver` | Eine Autofahrerin übersieht ein Kind; es stirbt. | Fahrlässige Tötung: Freiheitsstrafe von 1 Monat bis 5 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 3 | 0 |
+| `stgb-212-no-intent` | Der Vorsatz ist nicht nachweisbar und Fahrlässigkeit ist nicht festgestellt. | — | 4 | 0 |
 
 ## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
 

@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "id": "homicide",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Homicide",
+  "limits": [
+    "Tötung, Vorsatz, Fahrlässigkeit, Mordmerkmale und das Verlangen des Getöteten sind Eingaben; die Mordmerkmale werden nur benannt, nicht ausgelegt.",
+    "Ein besonders schwerer Fall nach § 212 Abs. 2 geht dem minder schweren Fall nach § 213 vor; das ist eine Modellentscheidung für widersprüchliche Eingaben.",
+    "Beteiligung an Mordmerkmalen (§ 28), Schwangerschaftsabbruch und die geschäftsmäßige Förderung der Selbsttötung sind nicht Teil des Pakets."
+  ],
+  "sections": [
+    {
+      "paragraph": "211",
+      "xmlDocumentId": "BJNR001270871BJNE038302307",
+      "sha256": "6a35e380749d2b3a0d20f2e35511b21e1502201a51cd54057fe4f2c0fb489012",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.211.1.1.murder-life-imprisonment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Mörder wird mit lebenslanger Freiheitsstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.lifeRange",
+            "GermanLegalLean.StGB.Homicide.Killing.murder",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.murder_requires_a_feature_and_excludes_manslaughter"
+          ],
+          "caseIds": [
+            "stgb-211-poison",
+            "stgb-212-brawl"
+          ],
+          "premises": [
+            "Die Mordmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.211.2.1.murder-features",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mörder ist, wer aus Mordlust, zur Befriedigung des Geschlechtstriebs, aus Habgier oder sonst aus niedrigen Beweggründen, heimtückisch oder grausam oder mit gemeingefährlichen Mitteln oder um eine andere Straftat zu ermöglichen oder zu verdecken, einen Menschen tötet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.Feature",
+            "GermanLegalLean.StGB.Homicide.Killing.murder",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.murder_requires_a_feature_and_excludes_manslaughter",
+            "GermanLegalLean.StGB.Homicide.Examples.intentional_offences_are_exclusive"
+          ],
+          "caseIds": [
+            "stgb-211-poison",
+            "stgb-212-brawl"
+          ],
+          "premises": [
+            "Die Mordmerkmale sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "212",
+      "xmlDocumentId": "BJNR001270871BJNE038402307",
+      "sha256": "cc1b0a31001e9b8ea69021503e111439b0dbdc7cf127af265b26b2c435af42b3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.212.1.1.manslaughter-at-least-five-years",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer einen Menschen tötet, ohne Mörder zu sein, wird als Totschläger mit Freiheitsstrafe nicht unter fünf Jahren bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.regularRange",
+            "GermanLegalLean.StGB.Homicide.Killing.intentional",
+            "GermanLegalLean.StGB.Homicide.Killing.manslaughter",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.murder_requires_a_feature_and_excludes_manslaughter",
+            "GermanLegalLean.StGB.Homicide.Examples.intentional_offences_are_exclusive"
+          ],
+          "caseIds": [
+            "stgb-212-brawl",
+            "stgb-212-no-intent"
+          ],
+          "premises": [
+            "Vorsatz ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.212.2.1.especially-serious-life",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In besonders schweren Fällen ist auf lebenslange Freiheitsstrafe zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.Killing.manslaughterRange",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.manslaughter_ranges"
+          ],
+          "caseIds": [
+            "stgb-212-2-especially-serious",
+            "stgb-212-brawl"
+          ],
+          "premises": [
+            "Der besonders schwere Fall ist bewertet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "213",
+      "xmlDocumentId": "BJNR001270871BJNE038503307",
+      "sha256": "d05ca24db8da280b937cdfd24d486fabf5a0561e0fe8869979e24cb090927e62",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.213.1.less-serious-manslaughter",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "War der Totschläger ohne eigene Schuld durch eine ihm oder einem Angehörigen zugefügte Mißhandlung oder schwere Beleidigung von dem getöteten Menschen zum Zorn gereizt und hierdurch auf der Stelle zur Tat hingerissen worden oder liegt sonst ein minder schwerer Fall vor, so ist die Strafe Freiheitsstrafe von einem Jahr bis zu zehn Jahren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.lessSevereRange",
+            "GermanLegalLean.StGB.Homicide.Killing.manslaughterRange",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.manslaughter_ranges"
+          ],
+          "caseIds": [
+            "stgb-213-provocation",
+            "stgb-212-brawl"
+          ],
+          "premises": [
+            "Die Provokation ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "216",
+      "xmlDocumentId": "BJNR001270871BJNE038802307",
+      "sha256": "f270011be8083c898d2596ecdacbe281d43a580ac529b4bff3245e4c309ca1e3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.216.1.1.killing-on-request",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist jemand durch das ausdrückliche und ernstliche Verlangen des Getöteten zur Tötung bestimmt worden, so ist auf Freiheitsstrafe von sechs Monaten bis zu fünf Jahren zu erkennen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.requestRange",
+            "GermanLegalLean.StGB.Homicide.Killing.onRequest",
+            "GermanLegalLean.StGB.Homicide.Killing.murder",
+            "GermanLegalLean.StGB.Homicide.Killing.manslaughter",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.request_privileges_even_with_a_murder_feature",
+            "GermanLegalLean.StGB.Homicide.Examples.intentional_offences_are_exclusive"
+          ],
+          "caseIds": [
+            "stgb-216-mercy",
+            "stgb-211-poison"
+          ],
+          "premises": [
+            "Das Verlangen ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.216.2.1.attempt-punishable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.Killing.onRequest"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.request_privileges_even_with_a_murder_feature"
+          ],
+          "caseIds": [
+            "stgb-216-mercy",
+            "stgb-211-poison"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "222",
+      "xmlDocumentId": "BJNR001270871BJNE040102307",
+      "sha256": "496b98c2e0d19070d9e430fe5f5fd0903fe773514a8c9a938bba607743f4a539",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.222.1.negligent-homicide",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer durch Fahrlässigkeit den Tod eines Menschen verursacht, wird mit Freiheitsstrafe bis zu fünf Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Homicide.negligentRange",
+            "GermanLegalLean.StGB.Homicide.Killing.negligentHomicide",
+            "GermanLegalLean.StGB.Homicide.Killing.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Homicide.Examples.negligent_homicide_excludes_intent"
+          ],
+          "caseIds": [
+            "stgb-222-driver",
+            "stgb-212-brawl"
+          ],
+          "premises": [
+            "Die Sorgfaltspflichtverletzung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
