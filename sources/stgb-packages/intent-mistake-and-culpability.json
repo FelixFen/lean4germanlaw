@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "id": "intent-mistake-and-culpability",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.IntentMistakeAndCulpability",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.Deadlines"
+  ],
+  "limits": [
+    "Vorsatz, Fahrlässigkeit, Vermeidbarkeit eines Irrtums, seelische Störung sowie Aufhebung oder erhebliche Verminderung der Einsichts- und Steuerungsfähigkeit sind festgestellte Fallprämissen. Das Modell leitet nur die Rechtsfolgen aus ihnen ab.",
+    "Das Alter nach § 19 wird aus Geburts- und Tattag nach § 187 Abs. 2 Satz 2 und § 188 Abs. 2 BGB berechnet. Fehlt das Geburtsdatum, bleibt die Schuldunfähigkeit offen. Die Strafmündigkeit nach dem JGG ist nicht Teil des Pakets.",
+    "Ob eine Fahrlässigkeitsstrafbarkeit ausdrücklich angeordnet ist, wird je Tatbestand festgestellt; das Paket führt keinen Katalog der Fahrlässigkeitsdelikte.",
+    "Der Erlaubnistatbestandsirrtum, die actio libera in causa und § 323a sind nicht modelliert. § 21 wird nur geprüft, wenn die Fähigkeit nicht nach § 20 aufgehoben ist."
+  ],
+  "sections": [
+    {
+      "paragraph": "15",
+      "xmlDocumentId": "BJNR001270871BJNE008202307",
+      "sha256": "b8c16514fa6299701b5688dfa366cc370c52ede817dbdee9484e608eac55caa8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.15.1.only-intentional-conduct-unless-negligence-expressly-punishable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Strafbar ist nur vorsätzliches Handeln, wenn nicht das Gesetz fahrlässiges Handeln ausdrücklich mit Strafe bedroht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.intentional",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.negligenceLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.negligence_is_punishable_only_where_expressly_provided"
+          ],
+          "caseIds": [
+            "stgb-15-negligence-not-punishable",
+            "stgb-16-hunter"
+          ],
+          "premises": [
+            "Die ausdrückliche Strafdrohung für Fahrlässigkeit ist für den geprüften Tatbestand festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "16",
+      "xmlDocumentId": "BJNR001270871BJNE008302307",
+      "sha256": "0fb9f5d43042a565790e228bf76f1d26047f7e4a52438bd3a4655df9bba65d24",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.16.1.1.unknown-statutory-circumstance-excludes-intent",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei Begehung der Tat einen Umstand nicht kennt, der zum gesetzlichen Tatbestand gehört, handelt nicht vorsätzlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.intentional"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unknown_circumstance_excludes_intent_but_not_negligence"
+          ],
+          "caseIds": [
+            "stgb-16-hunter",
+            "stgb-16-2-milder-law"
+          ],
+          "premises": [
+            "Die Unkenntnis betrifft einen Umstand des gesetzlichen Tatbestands."
+          ]
+        },
+        {
+          "id": "stgb.16.1.2.negligence-liability-unaffected",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Strafbarkeit wegen fahrlässiger Begehung bleibt unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.negligenceLiability"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unknown_circumstance_excludes_intent_but_not_negligence"
+          ],
+          "caseIds": [
+            "stgb-16-hunter",
+            "stgb-15-negligence-not-punishable"
+          ],
+          "premises": [
+            "Die Fahrlässigkeit wird gesondert festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.16.2.1.imagined-milder-offence-caps-intentional-liability",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer bei Begehung der Tat irrig Umstände annimmt, welche den Tatbestand eines milderen Gesetzes verwirklichen würden, kann wegen vorsätzlicher Begehung nur nach dem milderen Gesetz bestraft werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MentalElement.cappedToMilderLaw"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.imagined_milder_offence_caps_intentional_liability"
+          ],
+          "caseIds": [
+            "stgb-16-2-milder-law",
+            "stgb-16-hunter"
+          ],
+          "premises": [
+            "Das mildere Gesetz und die angenommenen Umstände sind bezeichnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "17",
+      "xmlDocumentId": "BJNR001270871BJNE008402307",
+      "sha256": "4b977c9e77b98bce1b417a109484fe996a20bb075417b59f78461fe1dc1d50ac",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.17.1.unavoidable-mistake-of-law-excludes-guilt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Fehlt dem Täter bei Begehung der Tat die Einsicht, Unrecht zu tun, so handelt er ohne Schuld, wenn er diesen Irrtum nicht vermeiden konnte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.mistaken",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.withoutGuilt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unavoidable_mistake_of_law_excludes_guilt_avoidable_allows_mitigation",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.open_avoidability_leaves_both_results_open"
+          ],
+          "caseIds": [
+            "stgb-17-unavoidable",
+            "stgb-17-avoidable",
+            "stgb-17-avoidability-open"
+          ],
+          "premises": [
+            "Die Vermeidbarkeit ist als Ergebnis festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.17.2.avoidable-mistake-of-law-allows-mitigation",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Konnte der Täter den Irrtum vermeiden, so kann die Strafe nach § 49 Abs. 1 gemildert werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.MistakeOfLaw.mitigationAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.unavoidable_mistake_of_law_excludes_guilt_avoidable_allows_mitigation"
+          ],
+          "caseIds": [
+            "stgb-17-avoidable",
+            "stgb-17-unavoidable"
+          ],
+          "premises": [
+            "Ob und wie gemildert wird, bleibt außerhalb des Modells."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "18",
+      "xmlDocumentId": "BJNR001270871BJNE008502307",
+      "sha256": "c52a80a99136dbaa3e9b71c1938760c245cf8a4cae5df2caf4aed5bc225d58f4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.18.1.aggravated-consequence-requires-at-least-negligence",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Knüpft das Gesetz an eine besondere Folge der Tat eine schwerere Strafe, so trifft sie den Täter oder den Teilnehmer nur, wenn ihm hinsichtlich dieser Folge wenigstens Fahrlässigkeit zur Last fällt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.AggravatedConsequence.aggravatedPenalty"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.aggravated_penalty_requires_negligence_as_to_the_consequence"
+          ],
+          "caseIds": [
+            "stgb-18-negligent-death",
+            "stgb-18-unforeseeable-death"
+          ],
+          "premises": [
+            "Das Grunddelikt und der spezifische Zusammenhang mit der Folge sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "19",
+      "xmlDocumentId": "BJNR001270871BJNE008602307",
+      "sha256": "aa07e79c8d04291b75624c1d30af68268a1546092ce0157ae567584497bf079c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.19.1.child-under-fourteen-incapable-of-guilt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Schuldunfähig ist, wer bei Begehung der Tat noch nicht vierzehn Jahre alt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.child",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.lastDayUnderFourteen",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.underFourteen"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.fourteenth_birthday_ends_childhood_incapacity",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.leap_day_birthday_reaches_fourteen_on_the_first_of_march",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.missing_birthday_leaves_age_open"
+          ],
+          "caseIds": [
+            "stgb-19-day-before-birthday",
+            "stgb-19-on-birthday",
+            "stgb-19-birthday-unknown"
+          ],
+          "premises": [
+            "Geburtsdatum und Tattag sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "20",
+      "xmlDocumentId": "BJNR001270871BJNE008703360",
+      "sha256": "afddf480e597786548231de208f8477d77c63818099f73ad1e4b3b951de510f2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.20.1.mental-disorder-incapacity-excludes-guilt",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "unfähig ist, das Unrecht der Tat einzusehen oder nach dieser Einsicht zu handeln",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.ground",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.incapacity",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.withoutGuiltByDisorder"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.full_incapacity_excludes_guilt_and_displaces_mitigation",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.diminished_capacity_allows_mitigation_without_excluding_guilt"
+          ],
+          "caseIds": [
+            "stgb-20-psychosis",
+            "stgb-21-diminished"
+          ],
+          "premises": [
+            "Störung und Aufhebung der Fähigkeit beruhen auf sachverständiger Feststellung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "21",
+      "xmlDocumentId": "BJNR001270871BJNE008802307",
+      "sha256": "3600089d17bf5ed8cbf41d73ac6bc7afe68117af668bd1404767296b8f2c4310",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.21.1.substantially-diminished-capacity-allows-mitigation",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "aus einem der in § 20 bezeichneten Gründe bei Begehung der Tat erheblich vermindert, so kann die Strafe nach § 49 Abs. 1 gemildert werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Capacity.mitigationForDiminished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.diminished_capacity_allows_mitigation_without_excluding_guilt",
+            "GermanLegalLean.StGB.IntentMistakeAndCulpability.Examples.full_incapacity_excludes_guilt_and_displaces_mitigation"
+          ],
+          "caseIds": [
+            "stgb-21-diminished",
+            "stgb-20-psychosis"
+          ],
+          "premises": [
+            "Die erhebliche Verminderung ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}

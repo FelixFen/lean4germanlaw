@@ -16,7 +16,7 @@ python3 scripts/verify_hgb.py --inventory
 
 ## StGB-Pilot
 
-Das erste StGB-Paket erfasst **Notwehr und Notstand** nach §§ 32–35 StGB: Rechtfertigung durch Notwehr, Notwehrüberschreitung aus Verwirrung, Furcht oder Schrecken, rechtfertigenden Notstand mit Angemessenheitsklausel, entschuldigenden Notstand mit Zumutbarkeit und Strafmilderung sowie den Irrtum nach § 35 Abs. 2. Gegenwärtigkeit, Erforderlichkeit, Gebotenheit, Interessenabwägung und Zumutbarkeit bleiben festgestellte Fallprämissen. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/self-defence-and-necessity.json)
+Das Paket **Vorsatz, Irrtum und Schuldfähigkeit** erfasst §§ 15–21 StGB: Vorsatz und ausdrücklich angeordnete Fahrlässigkeit, Tatumstandsirrtum, Irrtum über ein milderes Gesetz, Verbotsirrtum, Erfolgsqualifikation sowie Schuldunfähigkeit von Kindern (Alter aus Geburts- und Tattag nach § 187 Abs. 2 BGB berechnet), wegen seelischer Störung und verminderte Schuldfähigkeit. Das Paket **Notwehr und Notstand** erfasst nach §§ 32–35 StGB: Rechtfertigung durch Notwehr, Notwehrüberschreitung aus Verwirrung, Furcht oder Schrecken, rechtfertigenden Notstand mit Angemessenheitsklausel, entschuldigenden Notstand mit Zumutbarkeit und Strafmilderung sowie den Irrtum nach § 35 Abs. 2. Gegenwärtigkeit, Erforderlichkeit, Gebotenheit, Interessenabwägung und Zumutbarkeit bleiben festgestellte Fallprämissen. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/self-defence-and-necessity.json)
 
 ```bash
 lake exe stgb-demo --json
