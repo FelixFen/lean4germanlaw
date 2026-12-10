@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-2152 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8897 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2137 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2121 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+2172 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 8988 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 17. Für 2157 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 2141 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 6263 Beweisterme und 17233 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 18112 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 6424 Beweisterme und 17480 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 18279 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 6332 der 8988 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 718 | 171 |
+| 2 · Recht der Schuldverhältnisse | 889 | 726 | 163 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 368 | 109 |
-| 5 · Erbrecht | 436 | 384 | 52 |
+| 4 · Familienrecht | 477 | 373 | 104 |
+| 5 · Erbrecht | 436 | 391 | 45 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -4582,6 +4582,47 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `AG-HAFTUNG-GEGENKENNTNIS-OFFEN` | Ob der Anspruchsteller den Grund der Anfechtbarkeit kannte, bleibt offen. Fahrlässige Unkenntnis ist nicht belegt. | — | 0 | 12 |
 | `AG-HAFTUNG-HOEHE-OFFEN` | Der Anspruchsgrund und der Vertrauensschaden sind festgestellt. Der Betrag des Gültigkeitsinteresses bleibt offen. | Haftungsgrund für Ersatz des Vertrauensschadens nach § 122. | 1 | 10 |
 
+## Zinsscheine und besondere Ansprüche nach §§ 803–804 BGB
+
+[Quellenzuordnung](../sources/packages/bearer-coupon-rights.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/BearerCouponCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 803 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 804 | 5 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die eigenständig wirksame Ausgabe der Haupturkunde und jedes Scheins, die Scheinart und die Zinsbindung werden mit eigenen Identitäten und Ereignissen übernommen.
+- Der Rückbehalt ist im ausführbaren Paket für Geldbeträge derselben Währung bestimmt. Die konkrete noch bestehende Pflicht und Höhe jedes Scheinanspruchs sind offene Eingaben. Bei unvollständiger Dokumentation bleiben belegte Einzelleistungen sichtbar.
+- Kalendertage sind im Verhältnis zu den Ereignissen und zum gesetzlichen Fristlauf rechtlich zugeordnet. Bei derselben Kalendergrenze kann die genaue Reihenfolge eine ausdrücklich bezeichnete Fallprämisse sein.
+- Die Vierjahresverjährung betrifft den §-804-Anspruch des bisherigen Inhabers. Die Modellrechnung setzt den ausgeschlossenen Neubeginn und, falls einschlägig, eine konkret nachgewiesene Hemmung im selben Anspruch voraus.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Der rechtlich maßgebliche Zugang der Anzeige wird als konkret zugeordneter Beleg übernommen.), § 186 (Ausgangspunkt der kalendarischen Fristbestimmung.), § 187 (Kalendergrenzen für Entstehung zu Tagesbeginn und fristauslösende Ereignisse.), § 188 (Ablauf von Tages-, Monats- und Jahresfristen.), § 193 (Gegebenenfalls rechtlich erforderliche Werktagsverschiebung der einschlägigen Frist verbleibt in der kalendarischen Prüfung.), § 200 (Beginn der besonderen Verjährung bei Entstehung des Anspruchs.), § 209 (Für den besonderen Anspruch gesondert nachgewiesene Hemmung wird vom gezählten Zeitraum abgezogen.), § 212 (Ein wirksamer Neubeginn ist im Fall abzugrenzen. Die hier geprüfte Ursprungsfrist gilt bei ausdrücklich ausgeschlossenem Neubeginn.), § 214 (Verjährung gewährt eine Einrede und wird getrennt von einem Ausschluss des Anspruchs geprüft.), § 793 (Inhaberschuldverschreibung und die zum konkreten Papier gehörende Grundlage der Leistung.), § 797 (Die Einlösung der Haupturkunde und die davon zu unterscheidende Rückgabe der Zinsscheine.), § 799 (Sonderweg für die genannten Scheine und Abgrenzung der gesetzlichen Ausschlüsse beim Aufgebot.), § 801 (Vorlegungsgrenze und alternative Geltendmachung des Anspruchs aus der betroffenen Urkunde.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `bearer-coupon-already-issued` | Ein ausgegebener Zinsschein ist weiterhin in Kraft, nachdem die Zinsverpflichtung geändert wurde. | Der ausgegebene Zinsschein bleibt trotz der festgestellten Änderung der Hauptschuldverschreibung in Kraft. | 1 | 0 |
+| `bearer-coupon-contrary-term` | Der Zinsschein enthält eine wirksame Bestimmung zur konkret eingetretenen Änderung. | Eine wirksame Bestimmung im konkret ausgegebenen Zinsschein schließt das Fortbestehen bei dieser Änderung aus. | 1 | 0 |
+| `bearer-coupon-issued-later` | Der Zinsschein wird erst nach der Änderung ausgegeben. Geprüft wird seine Stellung zum Zeitpunkt der Änderung. | — | 2 | 0 |
+| `bearer-coupon-unknown-clause` | Der Inhalt des ausgegebenen Zinsscheins ist nur teilweise überliefert. | — | 0 | 2 |
+| `bearer-coupon-amounts` | Die Rückgabe eines Scheins ist belegt. Zwei andere weiterhin geschuldete Scheinleistungen ergeben 75 und 85 Cent. | Der zulässige Gesamtbetrag des Rückbehalts beträgt 160 Cent. · Der noch geschuldete Betrag für diesen nicht zurückgegebenen Schein beträgt 75 Cent. · Der noch geschuldete Betrag für diesen nicht zurückgegebenen Schein beträgt 85 Cent. | 1 | 0 |
+| `bearer-coupon-unknown-return` | Die Rückgabe des zweiten Scheins bleibt offen. Die Beträge der zwei anderen fehlenden Scheine sind bekannt. | Der noch geschuldete Betrag für diesen nicht zurückgegebenen Schein beträgt 75 Cent. · Der noch geschuldete Betrag für diesen nicht zurückgegebenen Schein beträgt 85 Cent. | 0 | 2 |
+| `bearer-coupon-duplicate-coupon` | Derselbe Zinsschein erscheint zweimal im Verzeichnis. | Der noch geschuldete Betrag für diesen nicht zurückgegebenen Schein beträgt 75 Cent. | 0 | 1 |
+| `bearer-coupon-claim-at-boundary` | Die wirksame Verlustanzeige erfolgte rechtzeitig. Der bisherige Inhaber kann nach Ablauf der Vorlegungsfrist Leistung verlangen. | Der Entstehungstag des besonderen Anspruchs ist der 2031-01-01. | 3 | 1 |
+| `bearer-coupon-notice-too-late` | Die Verlustanzeige geht am ersten Tag nach Ablauf der Vorlegungsfrist zu. | — | 4 | 1 |
+| `bearer-coupon-conflicting-notice-time` | Nach den belegten Kalendertagen wäre der Verlust bereits vor seinem Eintritt angezeigt worden. | — | 2 | 3 |
+| `bearer-coupon-before-boundary` | Die Verlustanzeige war rechtzeitig, der Stichtag liegt noch innerhalb der Vorlegungsfrist. | — | 4 | 1 |
+| `bearer-coupon-physical-in-time` | Der andernorts gefundene Originalschein wird rechtzeitig dem Aussteller zur Einlösung vorgelegt. | Eine rechtzeitige Vorlage oder gerichtliche Geltendmachung schließt den besonderen Anspruch aus. | 4 | 0 |
+| `bearer-coupon-court-in-time` | Eine gerichtliche Geltendmachung aus dem konkret bezeichneten Schein ist rechtzeitig belegt. | Eine rechtzeitige Vorlage oder gerichtliche Geltendmachung schließt den besonderen Anspruch aus. | 4 | 0 |
+| `bearer-coupon-physical-late` | Die belegte Vorlage des Originalscheins erfolgt erst nach Ablauf der Vorlegungsfrist. | Der Entstehungstag des besonderen Anspruchs ist der 2031-01-01. · Die nachgewiesene späte Geltendmachung begründet keinen Ausschluss aufgrund rechtzeitiger Geltendmachung. | 3 | 0 |
+| `bearer-coupon-destruction-contradiction` | Dieselbe Originalurkunde soll nach der belegten Vernichtung tatsächlich vorgelegt worden sein. | — | 2 | 3 |
+| `bearer-coupon-unexamined-action-file` | Dateien über mögliche rechtzeitige Geltendmachungen fehlen. | — | 1 | 4 |
+| `bearer-coupon-clause-excludes-claim` | Der konkret bezeichnete Schein schließt den gesetzlichen Ersatzweg wirksam aus. | Eine wirksame Bestimmung dieses Scheins schließt den eigenständigen Leistungsanspruch aus. | 3 | 1 |
+| `bearer-coupon-four-year-limitation` | Der Stichtag liegt vier Jahre nach der Entstehung des besonderen Anspruchs. | Der Entstehungstag des besonderen Anspruchs ist der 2031-01-01. · Der erste Kalendertag nach Ablauf der Verjährungsfrist ist der 2035-01-01. | 2 | 1 |
+
 ## Inhaberschuldverschreibung nach §§ 793–797 BGB
 
 [Quellenzuordnung](../sources/packages/bearer-debt-instruments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/BearerDebtInstrumentCases.lean)
@@ -4724,6 +4765,41 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `bearer-period-preliminary-not-filed` | Die vorläufige Sperre wurde vor dem Aufgebot verfügt. Nach Wegfall des Hindernisses laufen sechs Monate ohne rechtzeitige Einleitung ab. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. · Das belegte Ende wegen abgelaufener Einleitungsfrist ist der 2026-08-06. · Nach dem Hinderniswegfall rechtlich berechnete Fristgrenze ist der 2026-08-06. | 0 | 1 |
 | `bearer-period-preliminary-filed-timely` | Nach der Voranordnung wurde das Aufgebot innerhalb des maßgeblichen Fensters beantragt. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. · Nach dem Hinderniswegfall rechtlich berechnete Fristgrenze ist der 2026-08-06. | 1 | 1 |
 | `bearer-period-preliminary-window-open` | Eine mögliche Veränderung der Sechsmonatsfrist nach entsprechender Anwendung der gesetzlichen Vorschriften ist noch offen. | Für den bezeichneten Antragsteller hat die gerichtliche Zahlungssperre ihren Hemmungsabschnitt ausgelöst. · Aktenkundiger Anfang der Hemmung ist der 2026-01-03. | 0 | 3 |
+
+## Erneuerung und Umschreibung nach §§ 805–806 BGB
+
+[Quellenzuordnung](../sources/packages/bearer-renewal-and-rewrite.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/BearerRenewalAndRewriteCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 805 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 806 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die konkret bezeichnete Hauptschuldverschreibung, der Erneuerungsschein und die neue Serie sind getrennte Gegenstände. Geprüft werden neue Zins- und Rentenscheine.
+- Widerspruch, wirksamer Zugang, Vorlage, geplante Zuteilung und tatsächliche Ausgabe haben eigene zeitliche Zuordnungen. Fortwirkungen einer früheren Vorlage und die Reihenfolge gleich markierter Ereignisse brauchen besondere Belege.
+- Nach § 806 wird die Person oder Zurechnung des tatsächlich vorgenommenen Umschreibungsakts zur bereits begebenen Urkunde untersucht. Die materiellen Voraussetzungen einer Vertretung und eigenständige Verpflichtungsgründe bleiben gesondert.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 130 (Soweit einschlägig bleibt der konkret wirksame Zugang eines Widerspruchs eine fallbezogene rechtliche Eingabe.), § 164 (Zurechnung einer genau bezeichneten Vertretungshandlung zum Aussteller als externe Prämisse.), § 167 (Eine für die konkrete Umschreibung wirksame Vollmacht bleibt gesondert festzustellen.), § 793 (Tatsächlich begebene Inhaberurkunde und Besitz am konkret betroffenen Original.), § 803 (Art der neuen Zinsscheine und ihre Beziehung zur konkret bezeichneten Hauptschuldverschreibung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `bearer-renewal-proposed-renewal` | Nach wirksamem Widerspruch steht die Ausgabe an den Inhaber des Erneuerungsscheins bevor. | Die Ausgabe an diese Person als Inhaber des Erneuerungsscheins ist untersagt. · Die neuen Scheine sind dem Inhaber der Hauptschuldverschreibung bei ihrer tatsächlichen Vorlage auszuhändigen. | 1 | 0 |
+| `bearer-renewal-actual-renewal` | Die Ausgabe an den Inhaber des Erneuerungsscheins ist bereits erfolgt. | Die Ausgabe an diese Person als Inhaber des Erneuerungsscheins ist untersagt. · Der Aussteller hat die untersagte Ausgabe tatsächlich vorgenommen. · Die neuen Scheine sind dem Inhaber der Hauptschuldverschreibung bei ihrer tatsächlichen Vorlage auszuhändigen. | 0 | 0 |
+| `bearer-renewal-both-roles` | Der Inhaber der Haupturkunde hält zugleich den Erneuerungsschein. Er legt die Haupturkunde zur Ausgabe vor. | Die neuen Scheine sind dem Inhaber der Hauptschuldverschreibung bei ihrer tatsächlichen Vorlage auszuhändigen. | 2 | 0 |
+| `bearer-renewal-ambiguous-order` | Eingang des Widerspruchs und Ausgabe sind derselben Zeitmarke zugeordnet. Die Reihenfolge ist offen. | Die neuen Scheine sind dem Inhaber der Hauptschuldverschreibung bei ihrer tatsächlichen Vorlage auszuhändigen. | 1 | 1 |
+| `bearer-renewal-no-production` | Die Vorlage der Haupturkunde ist ausdrücklich ausgeschlossen. | Die Ausgabe an diese Person als Inhaber des Erneuerungsscheins ist untersagt. | 2 | 0 |
+| `bearer-renewal-presentation-ended-early` | Die vorgelegte Haupturkunde wurde noch vor dem Widerspruch wieder mitgenommen. | Die Ausgabe an diese Person als Inhaber des Erneuerungsscheins ist untersagt. | 2 | 0 |
+| `bearer-renewal-open-access` | Zugang des Widerspruchs beim Aussteller ist rechtlich ungeklärt. | — | 1 | 2 |
+| `bearer-renewal-issuer` | Die Ausstellerin nimmt auf Antrag eine Umschreibung auf die namentlich bezeichnete berechtigte Person vor. | Die konkrete Umschreibung wurde durch den Aussteller oder ihm rechtlich zurechenbar vorgenommen. · § 806 begründet für diese Umschreibung keine Pflicht des Ausstellers. | 0 | 0 |
+| `bearer-renewal-issuer-without-request` | Die Ausstellerin nimmt den Umschreibungsakt ohne gesonderten Antrag vor. | Die konkrete Umschreibung wurde durch den Aussteller oder ihm rechtlich zurechenbar vorgenommen. · § 806 begründet für diese Umschreibung keine Pflicht des Ausstellers. | 0 | 0 |
+| `bearer-renewal-before-circulation` | Der Umschreibungsversuch liegt noch vor der Begebung der Inhaberschuldverschreibung. | § 806 begründet für diese Umschreibung keine Pflicht des Ausstellers. | 1 | 0 |
+| `bearer-renewal-different-person` | Eine dritte Person nimmt den Vorgang ohne Zurechnung zur Ausstellerin vor. | § 806 begründet für diese Umschreibung keine Pflicht des Ausstellers. | 1 | 0 |
+| `bearer-renewal-agent` | Die konkrete Handlung der Vertretung ist der Ausstellerin nachgewiesen zuzurechnen. | Die konkrete Umschreibung wurde durch den Aussteller oder ihm rechtlich zurechenbar vorgenommen. · § 806 begründet für diese Umschreibung keine Pflicht des Ausstellers. | 0 | 0 |
+| `bearer-renewal-unproved-authority` | Die Vertretungsbefugnis für die genaue Umschreibung ist ungeklärt. | § 806 begründet für diese Umschreibung keine Pflicht des Ausstellers. | 0 | 1 |
 
 ## Überbau, Notweg, Grenzabmarkung und Grenzanlagen (§§ 912–924 BGB)
 
@@ -6800,6 +6876,37 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPHD-SHORTFALL-CAUSE-OPEN` | Die Verweigerung ist belegt. Ob gerade diese gesetzliche Verweigerung den angegebenen Ausfall verursacht hat, ist nicht ermittelt. | Die Leistungsverweigerung reicht nach der Teilung bis 240000 kleinere Währungseinheiten (EUR). | 0 | 1 |
 | `CPHD-REFUSING-HEIR-NOT-THE-OTHER` | Die ausfallbedingte Haftung wird erneut gegen die Person geltend gemacht, die ihren eigenen Pflichtteil geschützt hat. | Die Leistungsverweigerung reicht nach der Teilung bis 240000 kleinere Währungseinheiten (EUR). | 1 | 0 |
 
+## Zurechnung von Schenkungen aus dem Gesamtgut nach § 2331 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-community-gift-attribution.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareCommunityGiftAttribution.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2331 | 5 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rechtliche Herkunft aus dem gemeinsam betroffenen Gesamtgut, relevante Rollen im Fortsetzungsfall, Abstammungsbeziehungen und individuelle Ersatzpflicht sind konkrete Tatbestandsfeststellungen. Bei positiv gegensätzlicher ausschließlicher Zuordnung erhält der konkrete Erblasser keinen automatisch festgesetzten Anteil.
+- Der festgestellte Anteil kann in die Bewertung genau dieser Zuwendung für denselben Erbfall übernommen werden. Ein feststehend der anderen Person zugerechneter Anteil ist für den konkret geprüften Erblasser wertmäßig null. Ein anderer im Ausgangsbestand positiv als bestätigt behandelter Anteil muss rechtlich geklärt werden.
+- Ein bereits für dieselbe Zuwendung und denselben Nachlass ausdrücklich abgelehnter Anteil darf nicht als bestätigt übernommen werden. Die irrtümliche Identität von abstammender Person und eigenem Vorfahren sperrt den betreffenden Ausnahmegrund.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1416 (Rechtliche Zugehörigkeit zum Gesamtgut der Gütergemeinschaft), § 1435 (Ein möglicher rechtlich gesondert geprüfter Ersatztatbestand gegenüber dem konkreten Gesamtgut), § 1483 (Rechtlich bestimmter Eintritt der fortgesetzten Gütergemeinschaft), § 1485 (Rechtlich bestimmter Umfang des fortgesetzten Gesamtguts), § 1589 (Rechtliche Abstammungsrichtung als Voraussetzung der konkreten Zurechnung), § 2054 (Dieselbe halbe Zurechnungsstruktur für einen anderen gesetzlichen Zusammenhang und eigener erster Abstammungszweig), § 2325 (Übernahme des rechtlich bestimmten Anteils für dieselbe Schenkung und denselben Erbfall). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPCG-EACH-SPOUSE-ATTRIBUTED-ONE-HALF` | Die konkrete Schenkung stammt nachweislich aus dem Gesamtgut. Die Ausnahmegründe sind für beide Ehegatten geklärt und ausgeschlossen. | Die konkret berücksichtigte Zuwendung gilt als von beiden Ehegatten je zur Hälfte gemacht. · Für diesen Erblasser sind 200000 kleinere Währungseinheiten (EUR) der konkret zugerechneten Schenkung ansetzbar. | 8 | 0 |
+| `CPCG-EXCLUSIVELY-FROM-ONE-PARENT-SPOUSE` | Der Empfänger ist rechtlich allein Abkömmling Karls. Dieser Umstand ist für die konkret bezeichnete Schenkung belegt. | Die konkret belegte Ausnahme rechnet die ganze Schenkung Karl zu. · Für diesen Erblasser sind 400000 kleinere Währungseinheiten (EUR) der konkret zugerechneten Schenkung ansetzbar. | 8 | 0 |
+| `CPCG-EXCLUSIVELY-ONE-SPOUSE-IS-DESCENDED-FROM-DONEE` | Nur Karl stammt vom Empfänger des konkret verschenkten Gegenstands ab. Die andere Verwandtschaftsrichtung ist gesondert geprüft. | Die konkret belegte Ausnahme rechnet die ganze Schenkung Karl zu. · Für diesen Erblasser sind 400000 kleinere Währungseinheiten (EUR) der konkret zugerechneten Schenkung ansetzbar. | 8 | 0 |
+| `CPCG-OTHER-SPOUSE-MUST-REIMBURSE-COMMUNITY` | Eva ist wegen genau dieser Übertragung zum Ersatz an das Gesamtgut verpflichtet. Für den untersuchten Erblasser fällt aus dieser Schenkung kein zuzurechnender Anteil an. | Die konkret belegte Ausnahme rechnet die ganze Schenkung Eva zu. · Für diesen Erblasser sind 0 kleinere Währungseinheiten (EUR) der konkret zugerechneten Schenkung ansetzbar. | 8 | 0 |
+| `CPCG-CONTINUED-COMMUNITY-SAME-ATTRIBUTION` | Die rechtlich fortgesetzte Gütergemeinschaft, ihre maßgeblichen Beteiligten und dieselbe zugewendete Sache aus dem Gesamtgut sind festgestellt. | Die konkret berücksichtigte Zuwendung gilt als von beiden Ehegatten je zur Hälfte gemacht. · Die konkret geprüfte Zurechnung nach § 2331 wird im festgestellten fortgesetzten Gesamtgut entsprechend verwendet. · Für diesen Erblasser sind 200000 kleinere Währungseinheiten (EUR) der konkret zugerechneten Schenkung ansetzbar. | 7 | 0 |
+| `CPCG-OPPOSING-EXCLUSIVE-GROUNDS` | Die konkrete Abstammungsbeziehung und die belegte Ersatzpflicht weisen die ganze Zuwendung jeweils verschiedenen Personen zu. | — | 8 | 2 |
+| `CPCG-PARTIAL-DEFAULT-FACTS-OPEN` | Die Gesamtgutszuordnung ist festgestellt. Die konkret erhebliche exklusive Abstammungslinie ist noch nicht rechtlich bestimmt. | — | 6 | 4 |
+| `CPCG-CONTRARY-CLAIM-IN-ESTATE-VALUATION` | Eine frühere geschlossene Wertakte weist den vollen Gegenstand demselben Erblasser zu. Die konkrete Gesamtgutsbeurteilung würde nur einen hälftigen Anteil ergeben. | Die konkret berücksichtigte Zuwendung gilt als von beiden Ehegatten je zur Hälfte gemacht. | 8 | 1 |
+| `CPCG-SAME-SHARE-REJECTED-IN-PRIOR-EXAMINATION` | Die nun errechnete hälftige Zurechnung wurde in der früheren Akte für genau dieselbe Schenkung und denselben Erbfall ausdrücklich verneint. | Die konkret berücksichtigte Zuwendung gilt als von beiden Ehegatten je zur Hälfte gemacht. | 8 | 1 |
+| `CPCG-CANNOT-BE-OWN-DESCENDANT` | Eva soll Empfängerin und zugleich in genau derselben Zuordnungsakte rechtlich ihr eigener Abkömmling sein. | — | 6 | 4 |
+
 ## Bedingte, ungewisse oder unsichere Nachlasspositionen für den Pflichtteil nach § 2313 BGB
 
 [Quellenzuordnung](../sources/packages/compulsory-share-conditional-valuation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareConditionalValuation.lean)
@@ -6884,6 +6991,42 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPA-LEGACY-CHALLENGE-TO-A-DIFFERENT-RECIPIENT` | Die Anfechtung des Vermächtnisses richtet sich an das Nachlassgericht. Der Beschwerte ist eine andere bezeichnete Person. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. | 2 | 0 |
 | `CPA-LEGACY-CHALLENGE-IS-LATE` | Der Beschwerte empfängt die Anfechtung erst nach Ende der konkret ermittelten relativen Frist. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. · Die Anfechtungserklärung zur konkret bezeichneten Ausschlagung ist dem Beschwerten rechtlich zugegangen. | 1 | 0 |
 | `CPA-LEGACY-CHALLENGE-WITHOUT-FORM-ASSESSMENT` | Adresse und Frist sind geklärt. Die entsprechende Anwendung der sonst für die Erklärung einschlägigen formellen Anforderungen ist offen. | Die konkrete Ausschlagung ist wegen der bei ihrer Erklärung bereits beseitigten, dem Pflichtteilsberechtigten in ihrem Wegfall unbekannten Belastung anfechtbar. · Die Anfechtungserklärung zur konkret bezeichneten Ausschlagung ist dem Beschwerten rechtlich zugegangen. | 0 | 1 |
+
+## Herausgabe durch den Beschenkten und Abwendung durch Zahlung nach § 2329 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-donee-recovery.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareDoneeRecovery.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2329 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Berechnung unterscheidet Erbenverpflichtung und persönliche Haftung des Beschenkten. Nichtzahlung allein bedeutet nicht, dass der Erbe rechtlich keinen Betrag schuldet.
+- Die bereicherungsrechtlich herauszugebende Sache, ein rechtlich zugeordnetes Surrogat oder eine passende Wertersatz- und Deckungsentscheidung sind fallbezogen festgestellt. Keine generelle Bereicherungsprüfung, automatische Ersetzung einer Zahlung oder Vollstreckung.
+- In der Rangprüfung beziehen sich alle späteren Verpflichtungen auf denselben ungetilgten Betrag. Weiterreichende Rang- und Deckungsverhältnisse, die über den tatsächlich bekannten Bestand hinausgehen, müssen in einer eigenen Fallakte zugeordnet sein.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 818 (Umfang von Herausgabe, Wertersatz und Wegfall der Bereicherung), § 819 (Im konkreten Fall gesondert zu prüfende verschärfte Haftung), § 2325 (Rechnerische Pflichtteilsergänzung und berücksichtigte Schenkung), § 2326 (Zu berücksichtigender hinterlassener Erbteil), § 2327 (Rechtlich zu berücksichtigende eigene Zuwendungen), § 2328 (Konkret geprüfte Verweigerungsbefugnis des Erben), § 2330 (Ausscheiden einer qualifizierten Pflicht- oder Anstandsschenkung). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPDR-HEIRS-LAWFULLY-DO-NOT-COVER-PORTION` | Der Anspruchstellerin fehlen nach der konkret ausgeübten und wirksamen Einrede der Erbin 75000 Cent. Der bezeichnete Beschenkte kann das konkret festgestellte Geschenk zur Deckung herausgeben. | Herausgabe der zugewendeten Sache Konkret bewirkter Schenkungsgegenstand dient der Befriedigung des Fehlbetrags bis 75000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. | 1 | 1 |
+| `CPDR-CLAIMANT-IS-SOLE-HEIR` | Anna ist in diesem Prüfzweig tatsächlich alleinige Erbin. Der Ergänzungsbetrag ist als eigener aus den Geschenken berechneter Betrag ermittelt. | Herausgabe der zugewendeten Sache Konkret bewirkter Schenkungsgegenstand dient der Befriedigung des Fehlbetrags bis 100000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. | 1 | 1 |
+| `CPDR-NO-SHORTFALL-FROM-HEIRS` | Die verbleibende Verpflichtung der Erben deckt die gesamte Ergänzung. Eine wirtschaftliche Nichtzahlung wird daraus nicht als fehlende Verpflichtung abgeleitet. | — | 3 | 1 |
+| `CPDR-NO-RELEVANT-REMAINING-ENRICHMENT` | Es ist gesondert rechtlich festgestellt, dass weder verbleibende Bereicherung noch eine für diese Sache weitergehende Haftung besteht. | — | 3 | 1 |
+| `CPDR-SPECIFIC-SURROGATE-FOR-THE-GIFT` | Der ursprünglich zugewendete Gegenstand ist durch eine genau ermittelte Versicherungsleistung ersetzt. Die Herausgabe dieses Surrogats ist im konkreten bereicherungsrechtlichen Ausschnitt geprüft. | Herausgabe des Ersatzgegenstands Konkret zugeordnete Versicherungsleistung P33 dient der Befriedigung des Fehlbetrags bis 75000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. | 1 | 1 |
+| `CPDR-VALUE-INSTEAD-OF-RETURN-IN-KIND` | Der ursprüngliche Gegenstand kann nicht mehr in Natur herausgegeben werden. Die konkret zugeordnete Wertersatzpflicht ist festgestellt. | Wertersatz für Konkret bewirkter Schenkungsgegenstand dient der Befriedigung des Fehlbetrags bis 75000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. | 1 | 1 |
+| `CPDR-GIFT-COMPLETION-COLLISION` | Für dieselbe Schenkungsleistung stehen sich zwei positiv belegte Vollzugszeiten der identischen Ereigniskennung gegenüber. | — | 1 | 3 |
+| `CPDR-DIFFERENT-COMPLETION-IN-THE-HEIR-CLAIM-FILE` | Der unter gleicher Kennung beobachtete Vollzug der Schenkung enthält in der zugeordneten Erbeneinrede und in der Herausgabeakte zwei bestätigte verschiedene Zeitpunkte. | — | 1 | 3 |
+| `CPDR-ACTUAL-PAYMENT-AVERTS-RECOVERY` | Die Beschenkte zahlt nachweislich den nach Höhe, Zweck und Adressat genau zugeordneten Fehlbetrag von 75000 Cent. | Herausgabe der zugewendeten Sache Konkret bewirkter Schenkungsgegenstand dient der Befriedigung des Fehlbetrags bis 75000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. · Die für die genaue Herausgabeposition nachgewiesene Zahlung wendet die Herausgabe in diesem Umfang ab. | 2 | 0 |
+| `CPDR-PAYMENT-TO-A-DIFFERENT-PERSON-DOES-NOT-AVERT` | Die ausgewiesene Zahlung erreicht eine nicht für diesen Anspruch berechtigte Person. Der Herausgabegrund bleibt im geprüften Umfang geltend zu machen. | Herausgabe der zugewendeten Sache Konkret bewirkter Schenkungsgegenstand dient der Befriedigung des Fehlbetrags bis 75000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. · Der Herausgabegrund bleibt nach Bewertung der konkret eingegebenen Zahlung im geprüften Umfang geltend zu machen. | 2 | 0 |
+| `CPDR-EARLIER-DONEE-ONLY-PAYS-REMAINDER` | Nach Feststellung der Erbenverpflichtung fehlen 100000 Cent. Hiervon schuldet der später Beschenkte 40000 Cent. Für die frühere Schenkung bleiben bis zu 60000 Cent. | Herausgabe der zugewendeten Sache Konkret bewirkter Schenkungsgegenstand dient der Befriedigung des Fehlbetrags bis 60000 kleinere Währungseinheiten (EUR) vor einer gesondert geprüften Zahlung zur Abwendung. · Der Beschenkte darf die konkret geschuldete Herausgabe durch Zahlung des fehlenden Betrags abwenden. · Nach Berücksichtigung der gesetzlich vorrangigen späteren Beschenkten bleiben 60000 kleinere Währungseinheiten (EUR) ungedeckt. | 0 | 1 |
+| `CPDR-LATER-DONEE-COVERS-ENTIRE-DEFICIENCY` | Der konkret später Beschenkte ist zur Deckung des gesamten Fehlbetrags verpflichtet. | Nach Berücksichtigung der gesetzlich vorrangigen späteren Beschenkten bleiben 0 kleinere Währungseinheiten (EUR) ungedeckt. | 2 | 1 |
+| `CPDR-GIFT-ORDER-OPEN-AT-THE-SAME-TIME-MARK` | Für die beiden nachweislichen Schenkungen ist dieselbe Zeitmarke festgehalten. Welche Schenkung vorausging, bleibt offen. | — | 0 | 4 |
+| `CPDR-EXCLUDED-EARLIER-GIFT-HAS-NO-PRIORITY-EFFECT` | Die frühere Schenkung entspricht nachweislich einer sittlichen Pflicht. Die Verpflichtung des später Beschenkten wird für die Ergänzung separat bewertet. | — | 3 | 1 |
+| `CPDR-OTHER-LATER-OBLIGATIONS-STILL-OPEN` | Die Reihenfolge der konkret bekannten Schenkungen ist festgestellt. Ob alle späteren Verpflichtungen denselben Fehlbetrag vollständig berücksichtigen, bleibt offen. | — | 0 | 4 |
 
 ## Ausschlagung beim beschwerten Erbteil oder bei einem Vermächtnis nach §§ 2306–2307 BGB
 
@@ -6987,6 +7130,77 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPF-SOLE-HEIR-WITHOUT-VERIFIED-INSTRUCTION` | Der Erwerb durch den Alleinerben ist belegt. Für die konkrete Pflichtteilsbewertung ist die Erblasseranordnung ungeklärt. | Der konkret bezeichnete Erwerber gehört zum persönlichen Kreis der in § 2303 erfassten Personen. | 2 | 1 |
 | `CPF-ACQUIRER-NOT-IN-THE-PROTECTED-CLASS` | Der konkrete übernehmende Erbe steht in keiner für § 2303 maßgeblichen Familienrolle. | — | 4 | 0 |
 
+## Ausschluss der Ergänzungsregeln für Pflicht- und Anstandsschenkungen nach § 2330 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-gift-exception.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareGiftException.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2330 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Sittliche Pflicht und rechtlich erhebliche Rücksicht auf den Anstand sind getrennte, auf den konkreten Ausschnitt bezogene Beurteilungsprämissen. Die Auswertung übernimmt weder eine pauschale Geldgrenze noch allein die Bezeichnung des Anlasses.
+- Der nachgewiesene Ausschluss wird in die Schenkungsbewertung als ausdrückliche Ausnahme übergeben. Eine nur auf einen Teil der Zuwendung bezogene Feststellung muss in einem eigenständig bezeichneten Ausschnitt gebunden sein.
+- Die konkrete Bereichsausnahme setzt Vollzug und genaue Zuwendung voraus. Ihr Vorliegen kann auch ohne bestimmt zugerechneten Anteil festgestellt werden. Die tatsächliche Berechnung für einen bestimmten Erblasser setzt die rechtliche Zurechnung weiter voraus.
+- Frühere und neue Einschätzungen zur selben Schenkung werden je Ausnahmegrund geprüft. Eine feststehende Anstandsschenkung kann neben umstrittener sittlicher Pflicht positiv ausgewiesen werden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 516 (Rechtliche Qualifikation der konkret bewirkten Schenkung), § 534 (Gleicher Wortlaut der Pflicht- oder Anstandsschilderung bei einer anderweitigen Rechtsfolge), § 2325 (Anrechenbare Schenkungen und konkret übergebene Ausnahme), § 2326 (Hinterlassener Erbteil innerhalb der erfassten Ergänzungsregeln), § 2327 (Anrechnung eigener Schenkungen innerhalb des erfassten Bereichs), § 2328 (Einrede bei Verpflichtung zur Ergänzung innerhalb des erfassten Bereichs), § 2329 (Herausgabeanspruch im konkret ausgenommenen Ausschnitt). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPGE-MORAL-DUTY-EXCLUDES-SUPPLEMENT` | Die Schenkung im genau bezeichneten Ausschnitt entspricht nach einem eigenen rechtlichen Befund tatsächlich einer sittlichen Pflicht. | Diese bewirkte Schenkung entsprach der festgestellten sittlichen Pflicht und ist für die bezeichnete Ergänzungsregel ausgenommen. | 2 | 0 |
+| `CPGE-DECENCY-EXCLUDES-DONEE-RECOVERY` | Die konkrete Schenkung entspricht einer festgestellten Rücksicht auf den Anstand. Geprüft wird dieselbe Schenkung für eine Herausgabeforderung. | Diese bewirkte Schenkung entsprach der festgestellten Rücksicht auf den Anstand und ist für die bezeichnete Ergänzungsregel ausgenommen. | 2 | 0 |
+| `CPGE-ONLY-THE-STATED-RULES` | Dieselbe Schenkung wird im Ausgangsmodell des gewöhnlichen Pflichtteils geprüft. Die ausdrücklich aufgezählten Ergänzungsnormen sind von diesem Prüfgegenstand verschieden. | — | 3 | 0 |
+| `CPGE-NEITHER-GROUND-APPLIES` | Beide Ausnahmegründe sind für die zugeordnete Schenkung rechtlich geprüft und ausgeschlossen. | — | 3 | 0 |
+| `CPGE-UNRESOLVED-MORAL-QUALIFICATION` | Die konkrete Zuwendung ist festgestellt. Ob sie unter einer rechtlich erheblichen sittlichen Pflicht erfolgte, bleibt offen. | — | 2 | 1 |
+| `CPGE-SAME-TRANSFER-WITH-CONTRADICTORY-QUALIFICATION` | Für genau diese Schenkung gilt eine sittliche Pflicht als bestätigt, während eine andere abgeschlossene Akte jede gesetzliche Ausnahme ausschließt. | — | 1 | 2 |
+| `CPGE-PRIOR-EXCEPTION-REMAINS-WITHOUT-ADDITIONAL-EVIDENCE` | Die konkret belegte sittliche Pflicht bleibt bei einer neuen Erhebung mit beiden Fragen offen als frühere Feststellung erhalten. | Diese bewirkte Schenkung entsprach der festgestellten sittlichen Pflicht und ist für die bezeichnete Ergänzungsregel ausgenommen. | 1 | 1 |
+| `CPGE-CONFLICT-ON-MORAL-DUTY-AND-INDEPENDENT-DECENCY` | Die konkret bezeichnete sittliche Pflicht ist streitig. Die unabhängig davon festgestellte Rücksicht auf den Anstand wird getrennt berücksichtigt. | Diese bewirkte Schenkung entsprach der festgestellten Rücksicht auf den Anstand und ist für die bezeichnete Ergänzungsregel ausgenommen. | 0 | 2 |
+| `CPGE-EXCEPTION-INDEPENDENT-OF-ATTRIBUTION-SHARE` | Die rechtlich maßgebliche sittliche Pflicht ist bestätigt. Der für einen bestimmten Nachlass zuzurechnende Anteil ist noch zu ermitteln. | Diese bewirkte Schenkung entsprach der festgestellten sittlichen Pflicht und ist für die bezeichnete Ergänzungsregel ausgenommen. | 2 | 0 |
+
+## Schenkungswert und rechnerische Pflichtteilsergänzung nach § 2325 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-gift-supplement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareGiftSupplement.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2325 | 6 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die tatsächliche Schenkung nach § 516 und das für § 2325 rechtlich maßgebliche Leistungsereignis werden getrennt erfasst. Umfang und Auswirkung eines vorbehaltenen Nutzens, ein im Einzelfall abweichender Beginn und die rechtliche Einordnung einer teilweise entgeltlichen Zuwendung setzen eine konkret geprüfte Feststellung voraus.
+- Vergleichbare historische Werte einschließlich gegebenenfalls erforderlicher Anpassungen sind typisierte Fallprämissen. Die Berechnung wendet keine eigenständige Preisindex- oder Währungsumrechnung an. Die kalendarische Ausführung benutzt die geprüfte Ereignisfrist nach §§ 186 bis 188 für die konkreten Fallannahmen.
+- Eigene Schenkungen, ein hinterlassener höherer Erbteil, Befugnis zur Verweigerung sowie Haftung des Beschenkten sind eigenständige anschließende Prüfschritte. Die Ausnahmen nach § 2330 und eine rechtlich zuzurechnende Teilzuwendung sind ausdrücklich eingebunden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 92 (Einordnung verbrauchbarer beweglicher Sachen), § 186 (Anwendungsbereich der gesetzlichen Regeln zu kalendarischen Fristen), § 187 (Abs. 1. Rechtlich geprüfter leistungsbezogener Ereignisbeginn), § 188 (Abs. 2 und 3. Ablauf kalendarischer Jahresintervalle und fehlender Kalendertag), § 516 (Formalisierte Schenkung durch Einigung oder rechtlich belegte Annahmefiktion), § 2303 (Pflichtteil als Hälfte der gesetzlichen Erbquote), § 2310 (Berechnungspositionen für die gesetzliche Quote), § 2311 (Nachlassbestand und Wert am Erbfall), § 2327 (Eigene Schenkung als eigenständige Hinzurechnungs- und Anrechnungsfrage), § 2330 (Keine Anwendung auf konkret bestätigte Pflicht- oder Anstandsschenkungen), § 2331 (Rechtlich zugeordnete Zuwendung aus dem Gesamtgut). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPGS-INCREMENT-AFTER-ONE-FULL-GIFT` | Der gesetzliche Erbteil Annas beträgt eine Hälfte. Der Nachlasswert von 1200000 Cent ist um die junge berechnete Schenkung von 400000 Cent zu erhöhen. | Die Hinzurechnung von 400000 ergibt einen Anstieg von 300000 auf 400000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 100000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 2 | 0 |
+| `CPGS-CONSUMABLE-USES-GIFT-DATE` | Für eine rechtlich als verbrauchbare Sache qualifizierte Zuwendung ist der historisch zugeordnete Wert vollständig geprüft. Ein gesonderter Todeswert ist nicht vorhanden. | Die Hinzurechnung von 400000 ergibt einen Anstieg von 300000 auf 400000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 100000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 2 | 0 |
+| `CPGS-LOWER-DEATH-VALUE-FOR-OTHER-PROPERTY` | Der andere Gegenstand war bei Schenkung mit 370000 Cent und beim Erbfall auf der gleichen Wertbasis nur mit 270000 Cent zu bewerten. | Die Hinzurechnung von 270000 ergibt einen Anstieg von 300000 auf 367500. Die rechnerische Ergänzung nach dieser Grundlage beträgt 67500 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 270000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 2 | 0 |
+| `CPGS-GIFT-DATE-IS-THE-LOWER-VALUE` | Der nur bei Schenkung niedrigere Vergleichswert ist rechtlich und wirtschaftlich unter Beachtung derselben Bewertungseinheit bestimmt. | Die Hinzurechnung von 400000 ergibt einen Anstieg von 300000 auf 400000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 100000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 2 | 0 |
+| `CPGS-DIFFERENT-CURRENCY-BASIS` | Eine der beiden Wertangaben gehört zu einer anderen Währung. Der übereinstimmende Vergleichswert ist so nicht belegt. | Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 4 | 0 |
+| `CPGS-STILL-ON-ANNIVERSARY-CALENDAR-DAY` | Beim Erbfall ist der kalendarische Tag des dritten Jahrestags erreicht. Zwei für die Abschmelzung maßgebliche Jahresintervalle sind bereits abgelaufen. | Die Hinzurechnung von 320000 ergibt einen Anstieg von 300000 auf 380000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 80000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 2 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 2 | 0 |
+| `CPGS-ZEROS-ON-THE-DAY-AFTER-THE-TENTH-YEAR` | Beim Erbfall sind zehn Jahre seit der rechtlich maßgeblichen Leistung verstrichen. Eine offene Wertakte ändert die feststehende Außerachtlassung dieser Schenkung nicht. | Seit dem rechtlich festgestellten Beginn sind 10 für die Abschmelzung relevante Jahresintervalle abgelaufen. · Zehn Jahre sind beim Erbfall seit dem rechtlich bestimmten Beginn verstrichen. Diese Schenkung bleibt in der Ergänzungsrechnung außer Betracht. | 2 | 1 |
+| `CPGS-FOR-SPOUSES-STARTS-AT-DISSOLUTION` | Die Schenkung an den damaligen Ehegatten wurde früh vollständig vollzogen. Die rechtlich belegte Eheauflösung liegt wesentlich später, im September 2024. | Die Hinzurechnung von 360000 ergibt einen Anstieg von 300000 auf 390000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 90000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 1 für die Abschmelzung relevante Jahresintervalle abgelaufen. · Für die an den Ehegatten erbrachte Schenkung beginnt der Zeitraum frühestens mit der rechtlich festgestellten Auflösung dieser Ehe. | 1 | 0 |
+| `CPGS-SAME-MARRIAGE-AFFIRMED-AND-PREVIOUSLY-DISSOLVED` | Dieselbe Ehe soll bei dieser Schenkung bestanden haben und zugleich schon zwei Jahre zuvor wirksam aufgelöst worden sein. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). | 0 | 4 |
+| `CPGS-DISTINCT-PERFORMANCE-DATES-WITH-THE-SAME-EVENT-ID` | Zwei verschiedene Schenkungsakten nennen positiv belegte unterschiedliche Leistungszeitpunkte unter Verwendung derselben Vollzugskennung. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. · Seit dem rechtlich festgestellten Beginn sind 2 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 4 | 1 |
+| `CPGS-DUPLICATE-WHOLE-ASSET-SAME-TRANSFER` | Derselbe Gegenstand wird zwischen denselben Personen mit derselben Vollzugskennung unter zwei verschiedenen Vertragsbezeichnungen jeweils vollständig dem Nachlass zugerechnet. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 4 | 1 |
+| `CPGS-DISTINCT-ASSETS-TRANSFERRED-TOGETHER` | Zwei eigenständig bezeichnete Gegenstände werden in demselben tatsächlich belegten Vollzugsakt zwischen denselben Beteiligten übertragen. | Die Hinzurechnung von 450000 ergibt einen Anstieg von 300000 auf 412500. Die rechnerische Ergänzung nach dieser Grundlage beträgt 112500 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 50000 kleinere Währungseinheiten (EUR). | 4 | 0 |
+| `CPGS-PARTIAL-ALLOCATIONS-ABOVE-WHOLE-GIFT` | Drei Akten ordnen in demselben Vorgang je zwei Fünftel desselben Gegenstands als diese rechtlich berücksichtigte Schenkung zu. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 6 | 1 |
+| `CPGS-PARTIAL-ALLOCATIONS-WITHIN-WHOLE-GIFT` | Zwei einzeln geprüfte Teilzuordnungen von je zwei Fünfteln betreffen zusammen vier Fünftel des konkret bezeichneten Gegenstands. | Die Hinzurechnung von 320000 ergibt einen Anstieg von 300000 auf 380000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 80000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 4 | 0 |
+| `CPGS-REAL-PERFORMANCE-LATER-THAN-INITIAL-GIFT` | Die für den Beginn rechtlich maßgebliche Leistung wurde bei der frühen Zuwendung zunächst zurückgestellt. Der vollständige Vollzug ist erst seit Juni 2017 nachgewiesen. | Die Hinzurechnung von 80000 ergibt einen Anstieg von 300000 auf 320000. Die rechnerische Ergänzung nach dieser Grundlage beträgt 20000 kleinere Währungseinheiten (EUR). · Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 8 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 2 | 0 |
+| `CPGS-MARRIAGE-DISSOLUTION-OPEN` | Schenkung unter Ehegatten ist festgestellt, der Auflösungszeitpunkt der konkreten Ehe bleibt offen. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). | 4 | 0 |
+| `CPGS-LEGAL-PERFORMANCE-ASSESSMENT-OPEN` | Ob die registrierte Handlung den rechtlich für das Jahresintervall maßgeblichen wirtschaftlichen Vollzug bereits bewirkt, ist nicht ermittelt. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). | 1 | 3 |
+| `CPGS-OWN-GIFT-NOT-A-THIRD-PARTY-GIFT` | Die frühere Schenkung ist gerade demselben Pflichtteilsberechtigten zugewendet. Sie wird in der Neuberechnung nach § 2327 gesondert eingeordnet. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 3 | 0 |
+| `CPGS-MORAL-OBLIGATION-EXCEPTION` | Für die konkret festgestellte Schenkung ist die qualifizierte sittliche Pflicht als eigene Fallbeurteilung festgelegt. | Der gesetzliche Wertansatz vor der kalendarischen und persönlichen Zuordnung beträgt 400000 kleinere Währungseinheiten (EUR). · Seit dem rechtlich festgestellten Beginn sind 0 für die Abschmelzung relevante Jahresintervalle abgelaufen. | 3 | 0 |
+
 ## Innenlast des an die Stelle des Pflichtteilsberechtigten getretenen Erben nach § 2320 BGB
 
 [Quellenzuordnung](../sources/packages/compulsory-share-heir-substitution-burden.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareHeirSubstitutionBurden.lean)
@@ -7074,6 +7288,37 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPDB-ACCRETION-VALUE-FROM-SPECIFIC-GAIN` | Clara war zur Hälfte mitbedacht. Durch gerade diese wirksame Ausschlagung wächst ihr ein weiterer Halbanteil an. Der gesamte erfasste Gegenstand ist mit 200000 Cent bewertet. | Aus der geprüften Vermächtnisausschlagung sind 100000 kleinere Währungseinheiten (EUR) der Pflichtteilslast intern zu tragen. | 0 | 0 |
 | `CPDB-ACCRETION-VALUE-INCONSISTENT` | Für dieselbe rechnerisch belegte halbe Anwachsung wird ein nicht dazu passender Vorteil von 175000 Cent behauptet. | — | 1 | 0 |
 
+## Hinzurechnung und Anrechnung eigener Schenkungen bei der Pflichtteilsergänzung nach § 2327 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-own-gift-supplement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareOwnGiftSupplement.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2327 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Für den vollständig synchronen numerischen Rechenweg müssen der nach § 2315 und der nach § 2325 rechtlich anzusetzende Wert derselben teilweise relevanten Zuwendung übereinstimmen. Abweichende Stichtage oder Abschmelzungswerte benötigen eine eigene rechtliche Vergleichsrechnung; eine Zahl für beide Ansprüche wird dann nicht bestätigt.
+- Die Fallakten zur Zurechnung an Dritte und an den Berechtigten enthalten jeden rechtlich erfassten Ausschnitt genau einmal. Der Gesamtbetrag nach Anrechnung enthält noch keine überobligatorische Lastverteilung oder Entscheidung über die Haftung eines bestimmten Schuldners.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2051 (Abs. 1. Entsprechender Eintritt in die Anrechnungsposition eines ausgefallenen Abkömmlings), § 2315 (Rechtlich zugeordnete konkrete Anrechnungsbestimmung und angemessener historischer Wert), § 2325 (Hinzurechnung, Gegenstandswert und Anzahl vollendeter Jahresintervalle). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPOG-ORDINARY-OWN-GIFT-ENTERS-INVENTORY-AND-ONLY-SUPPLEMENT` | Die eigene Schenkung im angesetzten Wert von 50000 Cent wird dem geprüften Bestand hinzugefügt und ausschließlich auf die sich ergebende Erhöhung angerechnet. | Nach den geprüften eigenen Schenkungen verbleiben insgesamt 362500 kleinere Währungseinheiten (EUR). · Die eigene Schenkung geht mit 50000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Die eigene Schenkung wird auf den Teil der Pflichtteilserhöhung angerechnet, der durch Schenkungen entsteht. | 2 | 0 |
+| `CPOG-ADDITION-KNOWN-OFFSET-CLASSIFICATION-OPEN` | Empfang und Wert der eigenen Schenkung sind festgestellt. Ob die Anrechnungsbestimmung nach § 2315 wirkt, ist noch zu prüfen. | Die eigene Schenkung geht mit 50000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. | 3 | 1 |
+| `CPOG-EXEMPT-OWN-GIFT-DOES-NOT-OPERATE-UNDER-2327` | Für die eigene Schenkung ist die gesetzlich qualifizierte sittliche Pflicht belegt. Es verbleibt die ungeänderte Rechnung zur Drittzuwendung. | Nach den geprüften eigenen Schenkungen verbleiben insgesamt 400000 kleinere Währungseinheiten (EUR). | 4 | 0 |
+| `CPOG-SAME-PERFORMANCE-ID-IN-OWN-AND-THIRD-PARTY-BOOKS` | Eine eigene Schenkung und eine Zuwendung an eine andere Person tragen in beiden Beständen dieselbe Vollzugskennung bei verschiedenen feststehenden Leistungsdaten. | Die eigene Schenkung geht mit 50000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Die eigene Schenkung wird auf den Teil der Pflichtteilserhöhung angerechnet, der durch Schenkungen entsteht. | 2 | 1 |
+| `CPOG-CREDIT-UNDER-2315-APPLIES-ONCE` | Die konkret auf beide Ansprüche anzurechnende Schenkung von 400000 Cent ist vollständig ermittelt. Aus Gesamtwert und Abzug ergibt sich ein verbleibender Betrag von 100000 Cent. | Nach den geprüften eigenen Schenkungen verbleiben insgesamt 100000 kleinere Währungseinheiten (EUR). · Die eigene Schenkung geht mit 400000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Der nach § 2315 geprüfte Wert ist einmal auf den Gesamtbetrag aus Pflichtteil und Ergänzung anzurechnen. | 2 | 0 |
+| `CPOG-TWO-INDEPENDENT-SCOPES-OF-CREDIT` | Eine große Eigenzuwendung kann die Ergänzung erschöpfen. Der mit einer eigenen § 2315-Anrechnung ermittelte Pflichtteilswert bleibt als getrennte Rechnung erhalten. | Nach den geprüften eigenen Schenkungen verbleiben insgesamt 262500 kleinere Währungseinheiten (EUR). · Die eigene Schenkung geht mit 400000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Die eigene Schenkung wird auf den Teil der Pflichtteilserhöhung angerechnet, der durch Schenkungen entsteht. · Die eigene Schenkung geht mit 50000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Der nach § 2315 geprüfte Wert ist einmal auf den Gesamtbetrag aus Pflichtteil und Ergänzung anzurechnen. | 4 | 0 |
+| `CPOG-OTHER-LEGAL-SUBJECT-IN-CREDIT-FILE` | Die konkret nach § 2315 geprüfte Anrechnungsakte betrifft einen anderen Leistungsausschnitt. | Die eigene Schenkung geht mit 400000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. | 4 | 0 |
+| `CPOG-DIFFERENT-LEGAL-VALUATIONS-REMAIN-OPEN` | Für genau dieselbe Zuwendung weicht der geprüfte § 2315-Wert vom ansetzbaren Schenkungswert nach § 2325 ab. Der gemeinsame Wertansatz ist nicht ermittelt. | Die eigene Schenkung geht mit 400000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. | 2 | 2 |
+| `CPOG-GIFT-CARRIED-WITH-PROVEN-DESCENDANT-STEM` | Die pflichtteilsberechtigte Enkelin tritt im rechtlich geprüften Stamm an die Stelle der vorverstorbenen Tochter, der die Schenkung ursprünglich zugewendet wurde. | Nach den geprüften eigenen Schenkungen verbleiben insgesamt 362500 kleinere Währungseinheiten (EUR). · Die eigene Schenkung geht mit 50000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Die eigene Schenkung wird auf den Teil der Pflichtteilserhöhung angerechnet, der durch Schenkungen entsteht. · Gerade die aus dem nachgewiesenen Stamm nachrückende pflichtteilsberechtigte Person übernimmt die konkret zugeordnete Anrechnung. | 1 | 0 |
+| `CPOG-PERFORMANCE-AND-DEATH-SHARE-IDENTITY` | Der frühere Vollzug der Zuwendung und der tatsächlich später eingetretene Tod des ursprünglichen Empfängers tragen dieselbe Kennung. | — | 1 | 4 |
+| `CPOG-NO-DOUBLE-ADDITION-OF-PREDECESSORS-GIFT` | Dieselbe Zuwendung an die vorverstorbene Person wird zugleich als Zuwendung an Dritte und als berücksichtigte Eigenzuwendung der Nachrückerin eingereicht. | Die eigene Schenkung geht mit 50000 kleineren Währungseinheiten (EUR) in die Vergleichsrechnung ein. · Die eigene Schenkung wird auf den Teil der Pflichtteilserhöhung angerechnet, der durch Schenkungen entsteht. · Gerade die aus dem nachgewiesenen Stamm nachrückende pflichtteilsberechtigte Person übernimmt die konkret zugeordnete Anrechnung. | 1 | 1 |
+
 ## Pflichtteilsrang von Eltern und entfernteren Abkömmlingen nach § 2309 BGB
 
 [Quellenzuordnung](../sources/packages/compulsory-share-priority.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsorySharePriority.lean)
@@ -7099,6 +7344,31 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPP-ACTUAL-ACCEPTANCE-EXCLUDES-PARENT` | Der Elternteil des Erblassers tritt hinter der Tochter zurück. Diese nimmt die konkret bezeichnete hinterlassene Erbschaft tatsächlich wirksam an. | Die festgestellte Annahme durch den näheren Abkömmling schließt den Pflichtteil der bezeichneten Person im genau geprüften Umfang aus. | 0 | 1 |
 | `CPP-ACCEPTANCE-OF-DIFFERENT-BENEFIT` | Die korrekte Annahmeakte erfasst eine andere erbrechtliche Position als den behaupteten Umfang der Sperre. | — | 1 | 1 |
 | `CPP-UNRESOLVED-ACCEPTANCE` | Die Familienordnung und der mögliche Umfang stehen fest. Die tatsächliche Annahme der hinterlassenen Zuwendung ist offen. | — | 0 | 2 |
+
+## Ergänzung bei tatsächlich hinterlassenem hälftigen oder höherem Erbteil nach § 2326 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-retained-inheritance-supplement.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareRetainedInheritanceSupplement.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2326 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Rechenfälle verwenden dieselbe rechtlich zugeordnete Einheit für den hinterlassenen Erbteil und den hypothetischen Wert der gesetzlichen Quote. Offen ist der ausgewiesene Betrag, wenn die rechtlich erforderliche gesonderte Bewertung einer abweichenden Erbeinsetzung noch aussteht.
+- Der gesetzliche zusätzliche Wert kann die normale Ergänzung ganz oder teilweise decken. Eigenanrechnung, andere Einreden und die Verpflichtung eines bestimmten Erben oder Beschenkten werden davon getrennt geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2303 (Abs. 1. Hälfte der gesetzlich ermittelten Erbquote als Ausgangswert), § 2305 (Abgrenzung der wirksam hinterlassenen und tatsächlich behaltenen Erbenposition), § 2311 (Vergleichbarer rechtlich ermittelter Nachlasswert), § 2325 (Rechnerische Pflichtteilserhöhung durch Schenkungen an Dritte). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPRS-RETAINS-EXACTLY-HALF` | Anna behält genau ein Viertel des Nachlasses und damit die Hälfte ihrer gesetzlichen Quote. Die Ergänzung aus den berücksichtigten Geschenken beträgt weiterhin 100000 Cent. | Der hälftige gesetzliche Erbteil lässt die Ergänzung in Höhe von 100000 kleineren Währungseinheiten (EUR) bestehen. | 2 | 0 |
+| `CPRS-EXCESS-PART-ONLY` | Die tatsächlich hinterlassene Quote übersteigt die hälftige gesetzliche Quote um ein Zwanzigstel. Aus dem rechtlich zugeordneten Nachlasswert von 1200000 Cent ergeben sich 60000 Cent Mehrwert und 40000 Cent verbleibende Ergänzung. | Die vorhandene Ergänzung vermindert sich um 60000. Verbleibend: 40000 kleinere Währungseinheiten (EUR). · Der zusätzlich hinterlassene Erbteilswert beträgt 60000 kleinere Währungseinheiten (EUR). | 1 | 0 |
+| `CPRS-EXCESS-MEETS-ALL-SUPPLEMENT` | Der tatsächliche Erbteil ist ein Drittel. Der daraus konkret ermittelte Mehrwert von 100000 Cent deckt die gesamte sonst berechnete Ergänzung. | Die vorhandene Ergänzung vermindert sich um 100000. Verbleibend: 0 kleinere Währungseinheiten (EUR). · Der zusätzlich hinterlassene Erbteilswert beträgt 100000 kleinere Währungseinheiten (EUR). | 1 | 0 |
+| `CPRS-NO-POSITIVE-SUPPLEMENT-TO-REDUCE` | Obwohl ein höherer Erbteil nachgewiesen ist, ergibt der vollständige Bestand ohne berücksichtigte Geschenke keine Ergänzung. | Der zusätzlich hinterlassene Erbteilswert beträgt 60000 kleinere Währungseinheiten (EUR). | 2 | 0 |
+| `CPRS-COMPARABLE-VALUE-BASIS-OPEN` | Eine höhere tatsächliche Quote ist festgestellt. Die rechtliche Bewertung des darüber hinaus hinterlassenen Anteils bleibt offen. | — | 1 | 2 |
 
 ## Kürzungsbefugnis bei übernommener sekundärer Beschwer nach § 2322 BGB
 
@@ -7157,6 +7427,32 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `CPSL-COMPETING-ALLOCATION-FILES` | Zwei als abschließend bestätigte Zuordnungen verteilen beim selben Erben dieselbe Last verschieden. | — | 0 | 1 |
 | `CPSL-SAME-CLAIM-ORIGINAL-FILE-DISPUTED` | Die schon als streitig erfasste Zuweisung derselben vorher berechneten Pflichtteilslast steht einer neuen bezifferten Zuordnung gegenüber. | — | 0 | 1 |
 | `CPSL-OPEN-CASH-ALLOCATION` | Der konkret auf die Pflichtteilsforderung entfallende Teil der Sonderzuordnung ist nicht ermittelt. | — | 0 | 1 |
+
+## Schutz des eigenen Pflichtteils einschließlich Ergänzung nach § 2328 BGB
+
+[Quellenzuordnung](../sources/packages/compulsory-share-supplement-defense.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/CompulsoryShareSupplementDefense.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2328 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Wird ein Gesamtanspruch nach § 2327 als Grundlage verwendet, ist der konkret ergänzungsbezogene Teil des Gesamtbetrags im Einzelfall rechtlich zugeordnet. Die Berechnung des eigenen Minimums verwendet den gesamten entsprechenden eigenen Pflichtteil einschließlich einer tatsächlich gebührenden eigenen Ergänzung.
+- Die Befugnis betrifft gerade die Ergänzung und setzt tatsächlich zugeordnete Erbenhaftung voraus. Die Ausübung der Verweigerung und ein dadurch verbleibender Anspruch gegen einen Beschenkten bleiben eigenständige Wirkungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2303 (Personenkreis und Höhe des rechtlich ermittelten eigenen Pflichtteils), § 2317 (Entstehung und Zuordnung der konkret bezeichneten Forderung), § 2325 (Ausgeführte Berechnung eines durch Schenkung verursachten Ergänzungsbetrags), § 2326 (Einfluss der tatsächlich hinterlassenen Position auf Ergänzungsbeträge), § 2327 (Rechnung nach Anrechnung eigener Schenkungen), § 2329 (Abgrenzung zur persönlichen Herausgabehaftung des Beschenkten). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `CPSD-OWN-SUPPLEMENT-ENTERS-THE-PROTECTED-MINIMUM` | Beate schuldet 100000 Cent Pflichtteilsergänzung. Ihr bleiben 350000 Cent vor Zahlung. Ihr eigener Mindestbetrag aus 300000 Cent Pflichtteil und 25000 Cent eigener Ergänzung lässt eine Teilzahlung von 25000 Cent zu. | Der Erbe kann die konkret erfasste Pflichtteilsergänzung bis zu 75000 kleineren Währungseinheiten (EUR) verweigern. | 0 | 0 |
+| `CPSD-NO-OWN-SUPPLEMENT-IN-THE-MINIMUM` | Ohne eigene Ergänzung beträgt der konkret geschützte Mindestwert 300000 Cent. Beate kann 50000 Cent zahlen und den Rest verweigern. | Der Erbe kann die konkret erfasste Pflichtteilsergänzung bis zu 50000 kleineren Währungseinheiten (EUR) verweigern. | 0 | 0 |
+| `CPSD-MINIMUM-SECURE-WITHOUT-REFUSAL` | Auch nach voller Zahlung bleibt dem konkret verpflichteten Erben mindestens sein rechtlich festgestellter eigener Pflichtteil einschließlich Ergänzung. | — | 1 | 0 |
+| `CPSD-OWN-MINIMUM-OPEN` | Die Pflichtteilsergänzung des Anspruchstellers ist beziffert und der Erbe zugeordnet. Der eigene Mindestbetrag des Erben bleibt ungeklärt. | — | 0 | 1 |
+| `CPSD-NO-SUPPLEMENT-WITHIN-A-POSITIVE-COMBINED-BALANCE` | Die vollständige Rechnung weist nur einen gewöhnlichen Pflichtteilsbetrag aus. Ein daraus als Ergänzung behaupteter Teilbetrag wird durch die geprüften Zahlen nicht getragen. | — | 1 | 0 |
+| `CPSD-NOT-THE-HEIRS-LIABILITY` | Die als Last behauptete Forderung richtet sich in der konkret belegten Akte ausschließlich gegen einen Beschenkten in seiner persönlichen Rolle. | — | 1 | 0 |
 
 ## Abweichende Lastenzuweisung durch Verfügung von Todes wegen nach § 2324 BGB
 
@@ -10247,6 +10543,52 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGV-SONDERGUT-HISTORISCH-FORTWIRKEND` | Die konkrete früher nicht durch Rechtsgeschäft übertragbare Rechtsposition bleibt dem Überlebenden als Sondergut zugeordnet. | Diese Position gehört zum Sondergut des überlebenden Ehegatten. | 4 | 1 |
 | `FGV-SONDERGUT-AUS-ERWERB-DES-UEBERLEBENDEN` | Das in der Fortsetzung erworbene Recht ist nach der konkret geprüften gesetzlichen Regel nicht durch Rechtsgeschäft übertragbar. | Diese Position gehört zum Sondergut des überlebenden Ehegatten. | 5 | 0 |
 
+## Aufhebung und gesetzliches Ende der fortgesetzten Gütergemeinschaft (§§ 1492–1494 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityEndingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1492 | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1493 | 7 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1494 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ein tatsächlicher Eingang, eine verfahrensrechtliche Mitteilungspflicht, eine ggf. spätere rechtlich wirksame Genehmigung und das dadurch bestimmte Datum der Aufhebung werden unabhängig ausgewertet.
+- Heiratsabsicht, Anmeldung, tatsächliche Eheschließung und rechtlich wirksame Begründung einer Lebenspartnerschaft sind verschiedene rechtlich konkret zugeordnete Eingaben. Die gerichtliche Gestattung wird nur im konkret bestätigten Umfang berücksichtigt.
+- Gerichtliche Zuständigkeit, öffentliche Beglaubigung, notarielle Beurkundung, Minderjährigkeit und rechtswirksame Todesfeststellung werden im konkreten Fall anhand der benannten externen Anschlussnormen gesondert geprüft.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 128 (Getrennte notarielle Beurkundung von Antrag und Annahme.), § 129 (Öffentliche Beglaubigung und beurkundungsrechtliche Ersatzform.), § 1483 (Absatz 1. Eintritt der Fortsetzung, Stellung und Zugehörigkeit der anteilsberechtigten Abkömmlinge.), § 1497 (Absatz 1. Die Auseinandersetzung nach der Beendigung.), § 1858 (Absatz 3. Nachträgliche Genehmigung der einseitigen gerichtlichen Erklärung und Wirkung mit Rechtskraft.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- FamFG § 343 (Nachlassgerichtliche örtliche Zuständigkeit.), § 344 (Abweichende nachlassgerichtliche Zuständigkeiten für konkret bezeichnete Verfahren.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+- Lebenspartnerschaftsgesetz (LPartG) § 1 (Anwendungsbereich bestehender sowie der im Ausland rechtlich wirksam begründeten Lebenspartnerschaften.). [Archiv](../sources/originals/lpartg-gii-xml-20260506-175048/lpartg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/lpartg/xml.zip)
+- Verschollenheitsgesetz § 2 (Möglichkeit und Voraussetzungen der Todeserklärung.), § 9 (Absätze 1 bis 4. Todesvermutung und Bestimmung des Zeitpunktes.), § 44 (Gesonderte Feststellung der Todeszeit und Rechtswirkung.). [Archiv](../sources/originals/verschg-gii-xml-20260506-174914/verschg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/verschg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGEF-UEBERLEBENDER-KANN-JEDERZEIT-AUFHEBEN` | Der Überlebende lebt weiterhin in der fortgesetzten Gütergemeinschaft. Ob er die Aufhebung bereits wirksam erklärt hat, ist noch nicht festgestellt. | Der überlebende Ehegatte kann die konkret fortbestehende fortgesetzte Gütergemeinschaft jederzeit aufheben. | 1 | 2 |
+| `FGEF-BEGLAUBIGTE-AUFHEBUNGSERKLAERUNG-BEIM-NACHLASSGERICHT` | Der Überlebende gibt beim für den konkreten ursprünglichen Nachlass zuständigen Gericht eine öffentlich beglaubigte Aufhebungserklärung ab. | Die fortgesetzte Gütergemeinschaft wird durch die konkret rechtlich wirksame öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht aufgehoben. · Das zuständige Nachlassgericht soll die konkret eingegangene Aufhebungserklärung dem bezeichneten Berechtigten oder Gericht mitteilen. | 3 | 0 |
+| `FGEF-ERKLAERUNG-ERREICHT-NACHLASSGERICHT-VOR-DEM-TODESFALL` | Der gerichtliche Eingang liegt an Tag 400. Der ursprüngliche Todesfall, an den die Fortsetzung anknüpft, trat erst an Tag 410 ein. | — | 5 | 0 |
+| `FGEF-AUFHEBUNG-GERICHT-NICHT-ZUSTAENDIG` | Die tatsächlich entgegengenommene Erklärung wurde nachweisbar nicht gegenüber dem zuständigen Nachlassgericht abgegeben. | — | 4 | 0 |
+| `FGEF-NACHLASSGERICHT-MELDUNG-BEI-RECHTLICHER-VERTRETUNG-UND-BETREUUNG` | Die Aufhebungserklärung ist tatsächlich eingegangen. Ein betroffenes Kind wird vom Überlebenden gesetzlich vertreten. Eine rechtlich zugeordnete Betreuung ist ebenfalls festgestellt. | Die fortgesetzte Gütergemeinschaft wird durch die konkret rechtlich wirksame öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht aufgehoben. · Das zuständige Nachlassgericht soll die konkret eingegangene Aufhebungserklärung dem bezeichneten Berechtigten oder Gericht mitteilen. | 3 | 0 |
+| `FGEF-BETREUER-AUFHEBUNG-GENEHMIGUNG-OFFEN` | Eine öffentlich beglaubigte Aufhebungserklärung des Betreuers liegt beim Nachlassgericht. Die wirksame Genehmigung ist noch ungeklärt. | Das zuständige Nachlassgericht soll die konkret eingegangene Aufhebungserklärung dem bezeichneten Berechtigten oder Gericht mitteilen. | 2 | 2 |
+| `FGEF-BETREUER-AUFHEBUNG-WIRKSAM-MIT-RECHTSKRAFT` | Die Betreuererklärung geht an Tag 520 ein. Die nachträgliche gerichtliche Genehmigung ist an Tag 530 erlassen und ab Tag 545 rechtskräftig. | Die fortgesetzte Gütergemeinschaft wird durch die konkret rechtlich wirksame öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht aufgehoben. · Für die durch den Betreuer des Überlebenden vorgenommene konkret zugeordnete Aufhebung ist die erforderliche betreuungsgerichtliche Genehmigung geprüft. | 2 | 0 |
+| `FGEF-NOTARIELLER-VERTRAG-MIT-ALLEN-ANTEILSBERECHTIGTEN` | Der Überlebende und die beiden konkret anteilsberechtigten Abkömmlinge sind bei Vertragsabschluss wirksam gebunden. Eine notarielle Erklärung erfolgte bereits zuvor. | Die Aufhebung erfolgt aufgrund des Vertrags des Überlebenden mit den konkret erforderlichen anteilsberechtigten Abkömmlingen. | 3 | 0 |
+| `FGEF-VERTRAG-EINE-ANTEILSBERECHTIGTE-PERSON-LEHNT-AB` | Eine der für den konkreten Vertrag benötigten Personen hat ihre Zustimmung nachweislich verweigert. | — | 4 | 0 |
+| `FGEF-WIRKSAME-WIEDERHEIRAT` | Die neu geschlossene Ehe des Überlebenden ist rechtlich wirksam. Die zuvor fortgesetzte Gütergemeinschaft endet zu diesem Zeitpunkt. | Die fortgesetzte Gütergemeinschaft endet mit der rechtlich wirksamen Wiederheirat des Überlebenden. | 0 | 0 |
+| `FGEF-RECHTLICH-WIRKSAM-BEGRUENDETE-LEBENSPARTNERSCHAFT` | Die begründete Lebenspartnerschaft ist für die hier betroffene Frage rechtlich anerkannt. | Die fortgesetzte Gütergemeinschaft endet mit der im konkreten Fall rechtlich wirksamen Begründung dieser Lebenspartnerschaft. | 0 | 0 |
+| `FGEF-HOCHZEIT-NUR-ANGEMELDET` | Die Anmeldung liegt bereits beim zuständigen Standesamt vor. Eine Eheschließung hat nachweislich noch nicht stattgefunden. | Das konkret befasste Standesamt hat die Anmeldung der Eheschließung dem Familiengericht mitzuteilen. | 1 | 0 |
+| `FGEF-MINDERJAEHRIGER-ANTEILSBERECHTIGTER-UND-GERICHTLICHE-GESTATTUNG` | Die Wiederheirat ist konkret beabsichtigt. Der anteilsberechtigte Abkömmling ist minderjährig. Das Familiengericht hat beide getrennten zeitlichen Gestattungen wirksam erteilt. | Der Überlebende hat die konkret zugeordnete Absicht der Wiederverheiratung dem zuständigen Gericht anzuzeigen. · Der Überlebende hat das Verzeichnis des fortgesetzten Gesamtguts beim zuständigen Gericht einzureichen. · Der Überlebende hat die konkrete fortgesetzte Gütergemeinschaft aufzuheben und die Auseinandersetzung herbeizuführen. Etwaige gerichtliche Gestattungen bestimmen den Zeitpunkt. · Das zuständige Gericht kann in dieser Schutzlage die Aufhebung bis zur Eheschließung und eine spätere Auseinandersetzung gestatten. · Die konkret zugeordnete gerichtliche Gestattung erlaubt, die Aufhebung bis zur Eheschließung aufzuschieben. · Die konkret zugeordnete gerichtliche Gestattung erlaubt die spätere Auseinandersetzung. | 0 | 0 |
+| `FGEF-NUR-SPAETERE-AUSEINANDERSETZUNG-GESTATTET` | Das zuständige Familiengericht erlaubt nur die spätere Auseinandersetzung. Die Aufhebung der Gütergemeinschaft wurde nicht aufgeschoben. | Der Überlebende hat die konkret zugeordnete Absicht der Wiederverheiratung dem zuständigen Gericht anzuzeigen. · Der Überlebende hat das Verzeichnis des fortgesetzten Gesamtguts beim zuständigen Gericht einzureichen. · Der Überlebende hat die konkrete fortgesetzte Gütergemeinschaft aufzuheben und die Auseinandersetzung herbeizuführen. Etwaige gerichtliche Gestattungen bestimmen den Zeitpunkt. · Das zuständige Gericht kann in dieser Schutzlage die Aufhebung bis zur Eheschließung und eine spätere Auseinandersetzung gestatten. · Die konkret zugeordnete gerichtliche Gestattung erlaubt die spätere Auseinandersetzung. | 1 | 0 |
+| `FGEF-BETREUUNG-VERMOEGENSSORGE-UND-GERICHT` | Die Vermögenssorge für den konkret anteilsberechtigten erwachsenen Abkömmling gehört zum Aufgabenbereich eines Betreuers. | Der Überlebende hat die konkret zugeordnete Absicht der Wiederverheiratung dem zuständigen Gericht anzuzeigen. · Der Überlebende hat das Verzeichnis des fortgesetzten Gesamtguts beim zuständigen Gericht einzureichen. · Der Überlebende hat die konkrete fortgesetzte Gütergemeinschaft aufzuheben und die Auseinandersetzung herbeizuführen. Etwaige gerichtliche Gestattungen bestimmen den Zeitpunkt. · Das zuständige Gericht kann in dieser Schutzlage die Aufhebung bis zur Eheschließung und eine spätere Auseinandersetzung gestatten. · Die konkret zugeordnete gerichtliche Gestattung erlaubt, die Aufhebung bis zur Eheschließung aufzuschieben. · Die konkret zugeordnete gerichtliche Gestattung erlaubt die spätere Auseinandersetzung. | 0 | 0 |
+| `FGEF-TATSAECHLICHER-TOD-DES-UEBERLEBENDEN` | Der überlebende Ehegatte ist an Tag 600 tatsächlich verstorben. | Die fortgesetzte Gütergemeinschaft endet mit dem Tod des Überlebenden. | 0 | 0 |
+| `FGEF-TODESERKLAERUNG-WIRKSAM-NACH-FESTGESTELLTEM-TODESZEITPUNKT` | Die rechtswirksame Todeserklärung setzt den Todeszeitpunkt auf Tag 565. Das Gericht erlässt die Entscheidung an Tag 616, wirksam ist sie an Tag 630. | Die fortgesetzte Gütergemeinschaft endet mit dem nach der wirksamen Todeserklärung als Todeszeit geltenden Zeitpunkt. | 0 | 0 |
+| `FGEF-FESTSTELLUNG-DER-TODESZEIT-OHNE-TODESERKLAERUNG` | Im konkreten Verfahren wurde die Todeszeit des Überlebenden rechtswirksam gesondert nach dem Verschollenheitsgesetz festgestellt. | Die fortgesetzte Gütergemeinschaft endet mit dem aufgrund des Verschollenheitsgesetzes verbindlich zugeordneten Todeszeitpunkt. | 0 | 0 |
+| `FGEF-GELTENDER-TODESZEITPUNKT-NICHT-BESCHLUSSDATUM` | Die vorgelegte Bewertung behauptet das Ende erst mit dem Wirksamwerden des Beschlusses. Die festgestellte Todeszeit liegt nach den beurkundeten Daten früher. | — | 1 | 0 |
+| `FGEF-WIRKSAMKEIT-DER-TODESFESTSTELLUNG-OFFEN` | Der Beschluss zur konkret bezeichneten Todeszeit ist ergangen. Seine rechtliche Wirksamkeit steht noch nicht fest. | — | 0 | 1 |
+
 ## Nachlasszuordnung und Eintritt der fortgesetzten Gütergemeinschaft (§§ 1482–1483 BGB)
 
 [Quellenzuordnung](../sources/packages/continued-community-entry.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunityEntryCases.lean)
@@ -10413,6 +10755,46 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `FGA-VERERBLICHE-ABLEHNUNG-ANTEILIGE-AUSUEBUNG` | Kai stirbt vor Ende seiner ursprünglichen Ablehnungsfrist. Sein Rechtsnachfolger hat die halbe Erbquote und handelt nach der ursprünglichen Grenze, aber vor der Grenze seines eigenen Ausschlagungsrechts. | Die bezeichnete Person ist in die zum Tod noch bestehende Ablehnungsbefugnis entsprechend § 1952 Absatz 1 eingetreten. · Die Frist des eingetretenen Rechtsnachfolgers endet nicht vor der rechtlich zugeordneten Ausschlagungsfrist für den Nachlass des bisher Berechtigten. · Bei mehrgliedriger Rechtsnachfolge wirkt die Ablehnung für den konkret der eigenen Erbquote entsprechenden Teil. | 0 | 0 |
 | `FGA-VERERBLICHE-ABLEHNUNG-FALSCHE-QUOTE` | Die Erbquote der nachfolgenden Person beträgt eine Hälfte. Ihre Erklärung erfasst nur ein Drittel. | Die bezeichnete Person ist in die zum Tod noch bestehende Ablehnungsbefugnis entsprechend § 1952 Absatz 1 eingetreten. · Die Frist des eingetretenen Rechtsnachfolgers endet nicht vor der rechtlich zugeordneten Ausschlagungsfrist für den Nachlass des bisher Berechtigten. | 1 | 0 |
 | `FGA-VORHERIGE-GESCHAEFTE-TROTZ-ABLEHNUNG` | Vor der wirksamen Ablehnung nahm Kai rechtlich zugeordnete Geschäfte vor. Eine konkrete Verfügung war unaufschiebbar. Das andere Rechtsgeschäft musste zuvor gerade ihm gegenüber vorgenommen werden. | Für die konkret geschützte frühere Geschäftsbesorgung gelten die Regeln der Geschäftsführung ohne Auftrag entsprechend. · Die konkret bezeichnete unaufschiebbare Verfügung behält ihre Wirkung trotz der späteren Ablehnung. · Das bereits gegenüber der zunächst berechtigten Person vorzunehmende Geschäft bleibt trotz der späteren Ablehnung wirksam. | 0 | 0 |
+
+## Ausscheiden eines anteilsberechtigten Abkömmlings durch Tod oder Verzicht (§§ 1490–1491 BGB)
+
+[Quellenzuordnung](../sources/packages/continued-community-succession.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ContinuedCommunitySuccessionCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1490 | 4 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 1491 | 8 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tod eines anteilsberechtigten Abkömmlings, tatsächlicher rechtlicher Nachlass desselben und hypothetischer früherer Tod für die Stellvertretung im Stamm werden getrennt geprüft.
+- Anwachsung und das konkrete Nachrücken werden im Hinblick auf den Anteil und genau die rechtlich bezeichnete berechtigte Person ausgegeben. Eine weitergehende Bewertung einzelner Vermögensgegenstände oder eine durch andere Normen gebotene Anteilsberechnung bleibt gesondert.
+- Gerichtliche Entscheidungen, tatsächliche nach § 129 einschlägige Form, Vertretungsbefugnis und der rechtlich maßgebliche Zeitpunkt besonderer familiengerichtlicher Genehmigungswirkungen werden anhand konkret zugeordneten Tatsachen eingegeben. Eine passende Verfahrensnummer ersetzt diese Prüfung nicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 128 (Getrennte notarielle Beurkundung von Antrag und Annahme.), § 129 (Öffentliche Beglaubigung und mögliche gleichgestellte Form.), § 1483 (Absatz 1. Ursprüngliche Berechtigung zur fortgesetzten Gütergemeinschaft.), § 1858 (Absatz 3. Bei nachträglicher gerichtlicher Genehmigung Wirksamkeit mit Rechtskraft.), § 1922 (Erbrechtlicher Übergang und Anteil in der eigenen Nachlassfrage.), § 1923 (Erbfähigkeit und Status in der konkret zugeordneten Nachfolgeprüfung.), § 1924 (Gesetzliche Berufung, Stammesprinzip und Nachrücken.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FGN-ANTEIL-DES-SELBST-VERSTORBENEN-NICHT-IM-EIGENEN-NACHLASS` | Das ursprünglich anteilsberechtigte gemeinsame Kind stirbt während der Fortsetzung. Die Frage nach den konkret nachrückenden Personen ist noch offen. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. | 1 | 2 |
+| `FGN-NACHRUECKEN-IM-STAMM` | Das rechtlich gemeinsame Enkelkind würde anstelle des ursprünglich anteilsberechtigten Kindes berufen, wenn dieses die zuerst verstorbene Ehefrau nicht überlebt hätte. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. · Der konkret qualifizierte Abkömmling tritt für den Anteil an die Stelle des verstorbenen Beteiligten. | 2 | 0 |
+| `FGN-NACHRUECKEN-TROTZ-OFFENEM-EIGENEM-NACHLASS` | Der konkrete Anteil und der tatsächlich hinterlassene Abkömmling sind festgestellt. Die Bezeichnung des Nachlasses des später Verstorbenen ist für die Frage nach dessen Anteil noch offen. | Der konkret qualifizierte Abkömmling tritt für den Anteil an die Stelle des verstorbenen Beteiligten. | 2 | 1 |
+| `FGN-VERGLEICHSBERECHTIGTES-KIND-VOR-DEM-SPAETEREN-ERBFALL-VERSTORBEN` | In der Gegenrechnung am ersten Todesfall wäre das Enkelkind berufen. Beim späteren Tod des Stammvertreters gehörte es wegen eigenen früheren Todes nicht mehr zu den hinterlassenen Abkömmlingen. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. · Ohne nachrückende Abkömmlinge wächst der Anteil den konkret übrigen anteilsberechtigten Abkömmlingen an. | 2 | 0 |
+| `FGN-KIND-IST-NACH-KONKRETER-VERGLEICHSLAGE-NICHT-NACHRUECKBERECHTIGT` | Eine abstammende Person ist tatsächlich vorhanden, gehört aber nach der gesetzlich verlangten Vergleichslage nicht zum nachrückenden Kreis. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. · Ohne nachrückende Abkömmlinge wächst der Anteil den konkret übrigen anteilsberechtigten Abkömmlingen an. | 2 | 0 |
+| `FGN-KEIN-NACHRUECKEN-ANTEIL-WAECHST-ANDEREM-ABKOEMMLING-AN` | Der Verstorbene hinterließ keine nachrückenden Abkömmlinge. Ein anderer anteilsberechtigter Beteiligter hält weiter seinen konkreten Anteil. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. · Ohne nachrückende Abkömmlinge wächst der Anteil den konkret übrigen anteilsberechtigten Abkömmlingen an. | 2 | 0 |
+| `FGN-KEIN-WEITERER-ANTEILSBERECHTIGTER-ANTEIL-WAECHST-UEBERLEBENDEM-AN` | Neben dem verstorbenen Abkömmling gehörte nach nachgewiesenem Aktenstand keine weitere Person zur fortgesetzten Masse. Niemand rückt nach. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. · Sind keine anderen anteilsberechtigten Abkömmlinge vorhanden und rückt niemand nach, wächst der Anteil dem Überlebenden an. | 2 | 0 |
+| `FGN-WEITERE-ANTEILSBERECHTIGUNG-OFFEN` | Niemand rückt im Stamm des ausgeschiedenen Abkömmlings nach. Ob andere anteilsberechtigte Abkömmlinge noch beteiligt sind, ist offen. | Der Anteil des verstorbenen anteilsberechtigten Abkömmlings am fortgesetzten Gesamtgut gehört nicht zu seinem Nachlass. | 1 | 2 |
+| `FGN-ERKLAERUNG-VERZICHTET-UND-GERICHT-SOLL-MITTEILEN` | Der anteilsberechtigte Abkömmling erklärt wirksam öffentlich beglaubigt beim zuständigen Nachlassgericht den Verzicht auf seinen Anteil. Überlebender und anderer anteilsberechtigter Abkömmling sind bekannt. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der Verzicht ist durch die konkret zugeordnete öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht erfolgt. · Der wirksame Verzicht hat zum Zeitpunkt seiner Wirksamkeit die Folgen eines Ausscheidens durch Tod ohne hinterlassene Abkömmlinge. · Der Anteil wächst aufgrund wirksamen Verzichts den rechtlich verbleibenden anteilsberechtigten Abkömmlingen an. · Das Nachlassgericht soll die konkrete Verzichtserklärung dieser grundsätzlich zu unterrichtenden Person mitteilen. | 5 | 0 |
+| `FGN-NICHT-OEFFENTLICH-BEGLAUBIGTE-ERKLAERUNG` | Die konkrete Verzichtserklärung ist nachweislich nicht öffentlich beglaubigt. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. | 8 | 0 |
+| `FGN-VERTRAG-ALLE-GESETZLICH-ERFORDERLICHEN-BETEILIGTEN` | Ein zuvor notariell beurkundeter Antrag und die nachfolgende ebenfalls beurkundete Annahme binden beim Abschluss den Überlebenden und alle übrigen Anteilsberechtigten. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der Anspruch auf den Anteil fällt durch den rechtlich zugeordneten Vertrag mit dem Überlebenden und allen anderen entsprechend beteiligten Abkömmlingen weg. · Der konkret zugeordnete Verzichtsvertrag ist in notarieller Beurkundungsform erfasst. · Der wirksame Verzicht hat zum Zeitpunkt seiner Wirksamkeit die Folgen eines Ausscheidens durch Tod ohne hinterlassene Abkömmlinge. · Der Anteil wächst aufgrund wirksamen Verzichts den rechtlich verbleibenden anteilsberechtigten Abkömmlingen an. | 4 | 0 |
+| `FGN-VERTRAG-BERECHTIGTER-VERWEIGERT-ZUSTIMMUNG` | Eine konkrete für den notariellen Vertrag erforderliche Partei lehnt die Vereinbarung ausdrücklich ab. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der konkret zugeordnete Verzichtsvertrag ist in notarieller Beurkundungsform erfasst. | 7 | 0 |
+| `FGN-VERTRAG-UEBRIGE-BETEILIGTE-UNVOLLSTAENDIG-GEPRUEFT` | Das notarielle Dokument und die vorhandenen Unterschriften sind geprüft. Die Erfassung der übrigen wirksam beteiligten Abkömmlinge bleibt unvollständig. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der konkret zugeordnete Verzichtsvertrag ist in notarieller Beurkundungsform erfasst. | 4 | 3 |
+| `FGN-VERZICHT-MIT-FAMILIENGERICHTLICHER-GENEHMIGUNG-BEI-SORGE` | Die konkret zur Erklärung berechtigte gesetzliche Vertreterin erhält die vorherige Genehmigung des zuständigen Familiengerichts. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der Verzicht ist durch die konkret zugeordnete öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht erfolgt. · Die erforderliche familiengerichtliche Genehmigung ist für genau diesen Verzicht des unter elterlicher Sorge oder Vormundschaft stehenden Abkömmlings eingeordnet. · Der wirksame Verzicht hat zum Zeitpunkt seiner Wirksamkeit die Folgen eines Ausscheidens durch Tod ohne hinterlassene Abkömmlinge. · Der Anteil wächst aufgrund wirksamen Verzichts den rechtlich verbleibenden anteilsberechtigten Abkömmlingen an. | 4 | 0 |
+| `FGN-VORMUNDSCHAFT-FAMILIENGERICHT-GENEHMIGT` | Der für diesen Verzicht zuständige Vormund hat die entsprechende vorherige familiengerichtliche Genehmigung. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der Verzicht ist durch die konkret zugeordnete öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht erfolgt. · Die erforderliche familiengerichtliche Genehmigung ist für genau diesen Verzicht des unter elterlicher Sorge oder Vormundschaft stehenden Abkömmlings eingeordnet. · Der wirksame Verzicht hat zum Zeitpunkt seiner Wirksamkeit die Folgen eines Ausscheidens durch Tod ohne hinterlassene Abkömmlinge. · Der Anteil wächst aufgrund wirksamen Verzichts den rechtlich verbleibenden anteilsberechtigten Abkömmlingen an. | 4 | 0 |
+| `FGN-VERZICHT-GENEHMIGUNG-OFFEN-MITTEILUNG-EIGENSTAENDIG` | Das Gericht hat die öffentlich beglaubigte Erklärung erhalten. Die erforderliche familiengerichtliche Genehmigung ist noch offen. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Das Nachlassgericht soll die konkrete Verzichtserklärung dieser grundsätzlich zu unterrichtenden Person mitteilen. | 4 | 4 |
+| `FGN-BETREUER-VERZICHT-WIRKT-AB-RECHTSKRAFT` | Die Betreuererklärung geht am Tag 530 beim zuständigen Gericht ein. Die dazu erteilte Genehmigung wird am Tag 550 rechtskräftig. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der Verzicht ist durch die konkret zugeordnete öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht erfolgt. · Die erforderliche Genehmigung des Betreuungsgerichts ist für genau diesen Verzicht des Betreuers eingeordnet. · Der wirksame Verzicht hat zum Zeitpunkt seiner Wirksamkeit die Folgen eines Ausscheidens durch Tod ohne hinterlassene Abkömmlinge. · Der Anteil wächst aufgrund wirksamen Verzichts den rechtlich verbleibenden anteilsberechtigten Abkömmlingen an. | 4 | 0 |
+| `FGN-VERZICHT-OHNE-WEITEREN-BERECHTIGTEN` | Das anteilsberechtigte gemeinsame Kind verzichtet wirksam. Nach vollständig erschlossener Akte bleibt außer dem überlebenden Ehegatten keine weitere berechtigte Person. | Der tatsächlich anteilsberechtigte Abkömmling kann auf seinen konkret bezeichneten Anteil verzichten. · Der Verzicht ist durch die konkret zugeordnete öffentlich beglaubigte Erklärung gegenüber dem zuständigen Nachlassgericht erfolgt. · Der wirksame Verzicht hat zum Zeitpunkt seiner Wirksamkeit die Folgen eines Ausscheidens durch Tod ohne hinterlassene Abkömmlinge. · Ohne verbleibenden anteilsberechtigten Abkömmling wächst der Anteil durch den wirksamen Verzicht dem Überlebenden an. | 5 | 0 |
 
 ## §§ 313–314 BGB – Vertragsanpassung und Kündigung aus wichtigem Grund
 
@@ -25037,6 +25419,69 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `675j-WIDERRUF-EINZELAUFTRAG` | Einzelwiderruf ist bei Widerruflichkeit gegenüber dem eigenen Dienstleister erklärt. Eine angepasste Kleinbetragsabrede wird separat untersucht. | Zustimmung ist für genau diesen Zahlungsauftrag widerrufen | 1 | 0 |
 | `675j-WIDERRUF-SERIE` | Ein Widerruf betrifft eine bestimmte Serie. Früher ausgeführte Zahlung und eine eigenständig autorisierte Zahlung bleiben unterscheidbar. | Widerruf nimmt der folgenden Serienzahlung die frühere Autorisierungsgrundlage · Die vorher abgewickelte Serienzahlung bleibt von der früheren Zustimmung getragen | 0 | 0 |
 
+## Kundenkennung, Ausführungsumfang und unzuordenbare Angaben nach § 675r BGB
+
+[Quellenzuordnung](../sources/packages/payment-customer-identifiers.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentCustomerIdentifiersCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675r | 5 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Umfang der Ordnungsgemäßheitswirkung ist der durch die Kennung bezeichnete Zahlungsempfänger. Das Ergebnis lässt die eigenständigen übrigen Voraussetzungen der Ausführung offen.
+- Keine automatische Prüfung von IBAN, Namensschreibweisen oder Bankdaten, die Zuordnung zu einem Konto oder Teilnehmer ist ein nachgeprüfter Fallbefund.
+- Zusätzlich einschlägiger europarechtlicher Empfängerabgleich hat einen eigenen getypten Anwendungs- und Erfüllungsbefund. Der amtliche Originalabruf der Verordnung (EU) 2024/886 über EUR-Lex und das EU-Publikationsamt gelang hier nicht. Art. 5c der Verordnung (EU) Nr. 260/2012 ist deshalb in diesem Paket eigenständig noch nicht erschlossen. Abrufversuche: https://eur-lex.europa.eu/eli/reg/2024/886/oj/deu/pdf und https://publications.europa.eu/resource/celex/32024R0886.0004.01/DOC_1.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675c (Abs. 3 und 4 zum gesetzlich einschlägigen Zahlungsdienst), § 675f (Abs. 1 und Abs. 4 für Zahlungsdienstnutzer, Zahlungsauftrag und vollzogene Geldbewegung), § 675n (Abs. 1 zum zeitlich selbständigen Zugang des Auftrags bei dem Zahlerdienstleister), § 675y (Abs. 5 als Anschlussfrage bei fehlerhafter Kennung und eigenständigem Wiederbeschaffungsbefund). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 160. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675r-CODE-UND-WIRKUNGSUMFANG` | Der mitgeteilte Kontocode bezeichnet eindeutig ein zugeordnetes bestehendes Konto. Der Zahler hat daneben einen anderen Empfängernamen genannt. | Das tatsächlich kommunizierte und benutzte Verfahren ist eine Kundenkennung für die Kontozuordnung · Der beteiligte Zahlungsdienstleister darf den verwendeten Code im Anwendungsbereich des BGB als Grundlage verwenden · Der zu dieser Kennung gehörige Empfänger ist von der begrenzten Ordnungsgemäßheitswirkung erfasst | 1 | 1 |
+| `675r-ERKENNBAR-UNZUORDENBAR` | Für genau diesen Auftrag steht erkennbare Unzuordenbarkeit fest. Vergleichsfälle betreffen eine bekannte Kontozuordnung oder nur eine spätere andere Zuordnungszeit. | Konkrete Unzuordbarkeit wurde dem Zahler unverzüglich mitgeteilt | 1 | 1 |
+| `675r-GEZAHLTER-BETRAG` | Konkrete für einen nicht zuordenbaren Auftrag entrichtete Mittel werden gesondert von der Mitteilungspflicht geprüft. | Für den konkret geprüften Auftrag sind gezahlte 153,00 Einheiten herauszugeben | 1 | 1 |
+
+## Ausführungsfrist, Weiterleitung und geografische Ausnahmen nach § 675s BGB
+
+[Quellenzuordnung](../sources/packages/payment-execution-deadlines.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentExecutionDeadlinesCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675s | 8 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geschäftstage übernimmt das Modul aus dem konkreten Kalender des maßgeblichen Zahlungsdienstleisters. Ein fehlender Tag, streitige Markierungen oder die Suchgrenze von 40 Kalendertagen lassen den Folgetag offen.
+- Ein Geldeingang bei der Empfängerbank, der Eingang eines Zahlungsauftrags und die Buchung auf dem Konto des Zahlungsempfängers haben getrennte Ereignistypen. Die Endpunkte der beiden gesetzlichen Fristen liegen auf verschiedenen Seiten der Zahlungskette.
+- Das Ende der Mitteilungsfrist bei tatsächlicher Ablehnung wird aus der zu diesem Zeitpunkt maßgeblichen Ausführungszeit bestimmt. Die Auswirkung der Nichtzugangsfiktion auf § 675s bleibt gesondert ausgewiesen.
+- Die konkrete Zeitgrenze für taggenaue Lastschriftverrechnung ist ein rechtlich und technisch belastbarer Eingabebefund. Genaue Wirkungen außerhalb des § 675s sowie nach dem allgemeinen Auftragsrecht werden gesondert beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675d (Abs. 6 Satz 1 Nr. 1 Buchst. a und b getrennt für genau den abgegrenzten Innenteil), § 675e (Abs. 2 Nr. 1 und 2 zum Außenteil und positiv belegten vertraglichen Abweichungen im fortgeltenden Bereich), § 675f (Abs. 1, 2 und 4 für Anbieter-Zuordnung, Auftrag und den Geldvorgang), § 675i (Abs. 2 Nr. 6 für tatsächlich zugeordnete alternative Kleinbetragsfristen), § 675n (Abs. 1 und 2 zum Fristbeginn mit Zugang, Geschäftstagsregel und Terminabrede), § 675o (Abs. 1 zur Mitteilungsfrist und Abs. 3 zur auf die Ausführungsprüfung bezogenen Nichtzugangsfiktion). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZAG § 1 (Abs. 21 zum rechtlichen Lastschrifttatbestand). [Archiv](../sources/originals/zag-gii-xml-20260702-215526/zag.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zag_2018/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 16/11643, Gesetzentwurf zur Umsetzung der Verbraucherkredit- und ersten Zahlungsdiensterichtlinie, S. Druck-S. 110. [Archiv](../sources/originals/bt-drs-16-11643/1611643.pdf) · [Bundestag](https://dserver.bundestag.de/btd/16/116/1611643.pdf)
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 160–161. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675s-GESCHAEFTSTAG-UND-PAPIER` | Nach Empfang am Freitag setzt die tatsächliche Annahmeschwelle, ein ursprünglicher Papierauftrag oder eine geprüfte Vier-Tage-Abrede die jeweils einschlägige Zeitgrenze. | Der nächste bestätigte Geschäftstag endet am Montag · Die wirksame Annahmeschwelle verlegt den Ausführungsanker und damit das Ende auf Dienstag · Die bestätigte Papierverlängerung fügt der Regelfrist genau einen Geschäftstag hinzu · Die konkret vereinbarten vier Geschäftstage enden für die Nicht-Euro-EWR-Zahlung am Donnerstag | 1 | 0 |
+| `675s-GELDEINGANG-UND-FRISTENDE` | Der für die Zahlung erforderliche Betrag beträgt 100 Einheiten. Maßgeblich sind Ort, Betrag und tatsächliche Zeit des bereinigten Eingangs. | Der vollständige Geldeingang beim Empfängerdienstleister bis zum Fristablauf ist festgestellt | 1 | 1 |
+| `675s-ABLEHNUNG-UND-MITTEILUNGSFRIST` | Eine tatsächlich berechtigte Ausführungsablehnung und die dafür erforderliche Unterrichtung haben verschiedene zeitliche Bezugspunkte. | Aus der davor maßgeblichen Ausführungsfrist folgt die geprüfte obere Grenze der Unterrichtung | 1 | 0 |
+| `675s-WEITERLEITUNG-UND-VERRECHNUNG` | Empfängerbank leitet Lastschriftauftrag an die Zahlerbank. Die vereinbarte Frist und die gesonderte gesicherte Verrechnung haben verschiedene Grenzzeiten. | Weiterleitung erreicht den richtigen Zahlerdienstleister innerhalb der vereinbarten Frist · Frühe tatsächliche Weiterleitung ermöglicht Verrechnung am mitgeteilten Fälligkeitstag | 1 | 0 |
+| `675s-EWR-AUSNAHMEN` | USD mit zwei EWR-Endanbietern und Euro-Zahlung mit Anbieter außerhalb des EWR werden jeweils für genau den bezeichneten Teil geprüft. | Der gemischte Zahlungsvorgang verdrängt die allgemeine Frist und Papierverlängerung innerhalb des EWR · Drittstaatenwährung bei EWR-Endanbietern schließt auch die Sonderfrist aus Satz 2 im EWR-Teil aus · Die Weiterleitung ist für den bestätigten EWR-Bestandteil bei Drittstaatenwährung vertraglich abdingbar | 1 | 0 |
+
 ## Änderungen von Zahlungsdiensterahmenverträgen nach § 675g BGB
 
 [Quellenzuordnung](../sources/packages/payment-framework-amendment.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentFrameworkChangeCases.lean)
@@ -25560,6 +26005,35 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ptr-transition-performance-on-old-cutoff` | Dauerschuldverhältnis vom 28. Juli 2014, hier erbrachte Gegenleistung am 30. Juni 2016. Der Übergangstatbestand für die Altschuld ist noch nicht erfüllt. | — | 25 | 0 |
 | `ptr-transition-performance-after-cutoff` | Dauerschuldverhältnis vom 28. Juli 2014, hier erbrachte Gegenleistung am 1. Juli 2016. Der Übergangstatbestand für die Altschuld ist erfüllt. | Ereignistag für die Zahlungsschranke: 2016-07-01. Die gesetzlichen Kalendertage folgen auf diesen Tag. · Die Zahlungsabrede über 60 Tage ist mangels ausdrücklicher Vereinbarung oder wegen grober Unbilligkeit unwirksam. · Die Zahlungsabrede ist nach den für sie maßgeblichen Schranken des § 271a Abs. 1 oder 2 unwirksam. · Die Unwirksamkeit der einzelnen Abrede nach § 271a Abs. 1 bis 3 lässt die übrige Wirksamkeit des Vertrags nach Absatz 4 unberührt. · Nach Ausscheiden der unwirksamen Abrede bleibt der im Übrigen als wirksam beurteilte Vertrag wirksam. · Andere Vorschriften über Schranken der Zahlungs-, Überprüfungs- oder Abnahmefrist bleiben eigenständig anwendbar. | 18 | 1 |
 | `ptr-transition-performance-uncertain` | Altes Dauerschuldverhältnis. Der rechtlich relevante Leistungszeitpunkt des Teilgeschäfts ist noch nicht festgestellt. | — | 18 | 7 |
+
+## Übermittlung, Entgeltabzug und getrennte Entgelttragung nach § 675q BGB
+
+[Quellenzuordnung](../sources/packages/payment-transfer-amounts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PaymentTransferAmountsCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 675q | 6 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Gegenstand ist der konkret identifizierte Teil eines Zahlungsvorgangs. § 675q Abs. 3 prüft laut BGB-Wortlaut die beiden Enddienstleister. Reine Zwischenstellen können aus Absatz 1 verpflichtet sein, ohne als Vertragspartner den Ausnahmetatbestand des § 675d zu öffnen.
+- Für Außenteile bezieht sich die Begründung auf § 675e Abs. 2 und das Auffangrecht. Ob daraus schon ohne konkrete Abrede ein Ausschluss aus § 675q Abs. 1 folgt, lässt das Standardprofil offen. Wortlautbezogenes und an der Begründung orientiertes Profil sind getrennt auswählbar.
+- Beträge werden nur mit rechtlich und tatsächlich belegter Vergleichseinheit verrechnet. Wechselkursbestimmung, die übrigen Angaben aus Art. 248 EGBGB und andere Gebührenanspruchsgrundlagen sind eigenständige Prüfungen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 675c (Abs. 1 zum eigenständigen Geschäftsbesorgungsrecht für einen gegebenenfalls außerhalb der Regel liegenden Vorgang), § 675d (Abs. 6 Satz 1 Nr. 1 Buchst. a/b zur Zuordnung von Einstellung, Währung und EWR-Innenteil), § 675e (Abs. 1 und 2 Nr. 2 zur eigenständig belegten Abweichung für Drittstaatenteile), § 675f (Abs. 1, 2 und 4 zu Zahlungsdienstvertrag, Auftrag und Zahlungsvorgang). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 45 Abs. 1–3 EGBGB, Art. 248 § 8 EGBGB, Art. 248 § 15 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie, S. Druck-S. 159–160. [Archiv](../sources/originals/bt-drs-18-11495/1811495.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811495.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `675q-UEBERMITTLUNG-UND-EINHEIT` | Zahlerdienstleister und tatsächlich beteiligte Zwischenbank übertragen Beträge auf demselben Übermittlungsweg. | Der Betrag wird vom zuständigen Zahlerdienstleister ungekürzt weitergeleitet · Auch die einschlägige Zwischenbank übermittelt den vollständigen Betrag | 1 | 1 |
+| `675q-ABZUG-UND-ORIGINALBETRAG` | Der empfangene Betrag von 98 Einheiten weicht wegen einer vorgelagerten Teilkürzung vom ursprünglichen Betrag 100 ab. Die eigene Gebühr dieser Bank beträgt 2,50. | Der konkret zugeordnete eigene Entgeltabzug vor Gutschrift wurde wirksam vereinbart · Der ursprüngliche Zahlungsbetrag von 100 und das eigene Entgelt von 2,50 sind getrennt ausgewiesen | 2 | 0 |
+| `675q-EWR-TEIL-UND-ENTGELT` | Drittstaatenwährung, ein eigener Empfängerdienstleister außerhalb EWR und die pure Schweizer Zwischenbank haben unterschiedliche rechtliche Rollen. | § 675q Abs. 1 tritt für den bezeichneten EWR-Innenteil der Drittstaatenwährungszahlung zurück · Für genau den EWR-Innenteil der gemischten Zahlung ist Abweichung von Absatz 2 zulässig · Trotz Drittstaatenwährung beruht die getrennte Belastung auf der Belegenheit beider Enddienstleister im EWR | 1 | 1 |
 
 ## Pflichten des Nutzers, Ersatzkosten und Bedingungen nach § 675l BGB
 
@@ -30233,6 +30707,39 @@ Für 6274 der 8897 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `ship-good-faith-share-with-co-possession` | Für den bezeichneten Viertelanteil wird der Erwerberin Mitbesitz am Schiff eingeräumt. | Kapitänin Jansen erwirbt Eigentum gutgläubig bei fehlendem Eigentum des Veräußerers am 2026-09-28 (Tagessekunde 200). · Reederei Ringel kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Kapitänin Jansen kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. | 3 | 0 |
 | `ship-good-faith-wrong-possession-kind` | Vorgang und Anteil beziehen sich auf dieselben Personen. Eine Übergabe ohne den für diesen Anteil erforderlichen Mitbesitz genügt nicht. | — | 6 | 0 |
 | `ship-good-faith-extinction-uses-title-completing-possession` | Für das Pfandrecht sind Besitz und Kenntnis beim Rechtsübergang maßgeblich. Eine spätere Kenntnis zum anderen Besitzakt ändert diesen Befund nicht. | Kapitänin Jansen erwirbt Eigentum gutgläubig bei fehlendem Eigentum des Veräußerers am 2026-09-28 (Tagessekunde 200). · Reederei Ringel kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Kapitänin Jansen kann die Erteilung einer öffentlich beglaubigten Urkunde über die Veräußerung auf eigene Kosten verlangen. · Das bezeichnete Recht Pfandrecht P10 erlischt. | 8 | 0 |
+
+## Karten, Marken und ähnliche Urkunden nach § 807 BGB
+
+[Quellenzuordnung](../sources/packages/small-bearer-instruments.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SmallBearerInstrumentCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 807 | 7 | 7 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Identität, Urkundenart und Zuordnung des Leistungsversprechens sind belegt. Die rechtliche Vergleichbarkeit anderer Gegenstände wird als eigenständige Prämisse erfasst.
+- Die Verweisung führt Anspruch und Befreiung, unwillkürlichen Umlauf, spätere persönliche Umstände, Einwendungen und Aushändigung als gesonderte Wirkungen aus. Ein berechtigter Anspruch und die Befreiung durch Leistung an den tatsächlichen Inhaber haben eigene Voraussetzungen.
+- Bewirkte Leistung, bestimmbare Höhe, Zug-um-Zug-Angebot und tatsächlicher Übergang des Urkundeneigentums sind getrennte Befunde. Die Wirksamkeit eines bestimmten Vertrages oder die allgemeine Berechtigung zum Besitz wird zusätzlich belegt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 793 (Absatz 1 trägt die Anspruchs- und Befreiungsregeln. Die Unterzeichnungsvorschriften des Absatzes 2 gehören außerhalb der Verweisung.), § 794 (Unfreiwilliger Umlauf und Wirkungen späterer persönlicher Umstände des Ausstellers.), § 796 (Drei gesetzlich begrenzte Kategorien für Einwendungen des Ausstellers.), § 797 (Aushändigung als Bedingung der Leistung und Eigentumsübergang bei tatsächlicher Aushändigung.), § 808 (Eigenständiger Anwendungsbereich bei besonders benanntem Gläubiger.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `807-artifact-token` | Eine Werteinheit ohne bezeichneten Gläubiger begründet nach den Ausgabeumständen ein Versprechen an ihren Inhaber. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 2 | 0 |
+| `807-artifact-stolen` | Die Marke gelangt durch Diebstahl ohne Ausgabewillen des Ausstellers in den Verkehr. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Die wirksame Bindung folgt auch auf das konkret belegte unfreiwillige Inverkehrgelangen. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 2 | 0 |
+| `807-artifact-never-circulated` | Die Marke ist hergestellt. Ein Inverkehrgelangen ist ausdrücklich ausgeschlossen. | Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. | 7 | 0 |
+| `807-artifact-named-creditor` | Die Urkunde nennt einen Gläubiger. | — | 8 | 0 |
+| `807-artifact-unknown-promise` | Ob aus den Umständen ein Leistungsversprechen folgt, ist noch offen. | Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. | 2 | 5 |
+| `807-artifact-paid-without-authority` | 400 Cent werden dem Inhaber ohne Verfügungsberechtigung tatsächlich ausgezahlt. | Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 3 | 0 |
+| `807-artifact-claimed-payment-only` | Eine Auszahlung wird behauptet. Die Bewirkung ist ausdrücklich widerlegt. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 4 | 0 |
+| `807-artifact-proved-payment-unknown-amount` | Die tatsächliche Auszahlung an den Inhaber ist bestätigt, ihre Höhe bleibt offen. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 2 | 1 |
+| `807-artifact-late-event` | Der Aussteller wird nach Herstellung und vor dem tatsächlichen Umlauf geschäftsunfähig. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 2 | 0 |
+| `807-artifact-wrong-order` | Der festgestellte Zustand trat bereits vor Herstellung der Werteinheit ein. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 3 | 0 |
+| `807-artifact-unrelated-defence` | Der Einwendungsgrund liegt nach rechtlich geprüfter Einordnung außerhalb der erfassten Kategorien. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Der belegte ordnungsgemäße Rückgabevorgang trägt die Zahlungspflicht Zug um Zug. | 3 | 0 |
+| `807-artifact-actual-surrender` | Die Marke wird durch den Inhaber ohne Verfügungsberechtigung tatsächlich ausgehändigt. | Der verfügungsberechtigte Inhaber kann die konkret versprochene Leistung verlangen. · Die tatsächlich bewirkte Leistung an den Inhaber wirkt auf die noch offene Schuld. · Die nachgewiesene Leistung befreit im Umfang von 400 Cent. · Der spätere Tod oder die spätere Geschäftsunfähigkeit lässt die vorher entstandene Grundlage der Bindung bestehen. · Die geprüfte Einwendung gehört zu einer für diese Urkunde zulässigen Kategorie. · Der Aussteller erwirbt mit der tatsächlichen Aushändigung das Eigentum an der bezeichneten Urkunde. | 2 | 0 |
 
 ## Kleinbetragsinstrumente und nicht sperrbares E-Geld nach § 675i BGB
 

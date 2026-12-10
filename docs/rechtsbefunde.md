@@ -2,6 +2,14 @@
 
 Hier halten wir belegte Änderungen und Auffälligkeiten in Gesetzen und Verordnungen fest. Beispiele zeigen, welche Fragen sich dadurch für Betroffene stellen.
 
+## Doppelte Absatzangabe beim Verzicht auf einen Anteil am Gesamtgut
+
+Eine gemeinsame Tochter kann mit ihrem Vater vereinbaren, für den Fall seines Todes auf ihren späteren Anteil am Vermögen der fortgesetzten Gütergemeinschaft zu verzichten. Für den Vertrag braucht sie die Zustimmung ihrer Mutter. § 1517 Abs. 1 Satz 2 regelt diese Zustimmung durch einen Verweis. Im gespeicherten BGB-Text steht „§ 1516 Abs. 2 Absatz 2 Satz 2 und 3“. Die Absatzangabe steht zweimal. [§ 1517 BGB](https://www.gesetze-im-internet.de/bgb/__1517.html) · [Archivierter Wortlaut](../sources/originals/bgb-gii-xml-20261202-215508/BJNR001950896.xml)
+
+Die ausdrücklich genannten Sätze 2 und 3 regeln die notarielle Beurkundung und die Unwiderruflichkeit. Wer durch die doppelte Angabe den ganzen Absatz heranzieht, übernimmt auch das Vertretungsverbot aus Satz 1. Das kann für die Mutter wichtig sein, wenn sie ihre Zustimmung durch eine andere Person erklären lassen möchte. Welche Vertretungsregeln in ihrem Fall gelten, muss gesondert geprüft werden. [§ 1516 Abs. 2 BGB](https://www.gesetze-im-internet.de/bgb/__1516.html)
+
+Die amtliche Neubekanntmachung von 2002 verwies auf die damaligen Sätze 3 und 4. Zu diesem Zeitpunkt standen die Beurkundung und die Unwiderruflichkeit an diesen Stellen. Welche Veröffentlichung zuerst die doppelte Absatzangabe enthielt, bleibt offen. [Bundesgesetzblatt 2002 I S. 251](../sources/originals/bgbl-2002-i-2-s42/bgbl102s0042.pdf#page=210)
+
 ## Reparaturrecht und der geänderte Bezugsstand für Altverträge
 
 Die Reparaturreform wurde am 22. Juli verkündet und trat am **23. Juli 2026** in Kraft. Ihre erste Übergangsvorschrift verwies für Käufe **vor dem 31. Juli 2026** auf den BGB-Wortlaut, der „bis einschließlich 30. Juli 2026“ galt. An diesem Tag enthielt das BGB die Reform bereits. Wer für einen älteren Kauf den Wortlaut vor der Reform suchte, landete mit diesem Datum beim geänderten BGB. [Bundesgesetzblatt 2026 I Nr. 212, Art. 2 Nr. 1 und Art. 4 Abs. 1](../sources/originals/bgbl-2026-i-212/bgbl-2026-212.pdf)
