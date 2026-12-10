@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-121 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 338 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 86 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 86 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+125 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 345 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 90 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 90 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 229 Beweisterme und 412 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 411 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 234 Beweisterme und 422 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 423 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 254 der 338 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 261 der 345 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 69 | 71 |
-| 2 · Besonderer Teil | 406 | 52 | 354 |
+| 2 · Besonderer Teil | 406 | 56 | 350 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
 
@@ -868,6 +868,38 @@ Für 254 der 338 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-31-gang-prevents` | Das Mitglied verhindert den verabredeten Raub durch eine Warnung. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
 | `stgb-31-readiness-abandoned` | Ein Beteiligter erklärt sich zu einem Raub bereit und gibt das Vorhaben freiwillig auf. | Der Beteiligte wird nach den Vorschriften über den Versuch des Verbrechens bestraft, die Strafe ist nach § 49 Abs. 1 zu mildern · Der Beteiligte wird nach § 30 nicht bestraft | 1 | 0 |
 | `stgb-30-theft-agreement` | Die Beteiligten verabreden einen Diebstahl. | — | 3 | 0 |
+
+## Aussagedelikte nach §§ 153, 154, 156, 161 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/perjury-offences.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/PerjuryOffences.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 153 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 154 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 156 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 161 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert sind §§ 153, 154 Abs. 1 und 2, 156 und 161 StGB; § 158 nur, soweit § 161 Abs. 2 Satz 2 auf Abs. 2 und 3 verweist (Verspätung und zuständige Stelle). Die Milderung oder das Absehen nach § 158 Abs. 1 für vorsätzliche Taten wird nicht berechnet.
+- Die Zuständigkeit der Stelle (eidliche Vernehmung, Abnahme von Eiden, Versicherung an Eides Statt), die Zeugen- oder Sachverständigenstellung und die objektive Falschheit (Aussage gegen die Wirklichkeit) sind Eingaben; Vorsatz und Fahrlässigkeit werden festgestellt, nicht ausgelegt.
+- Der minder schwere Fall des § 154 Abs. 2 ist eine Eingabe. Anstiftung, Mittäterschaft, Aussagenotstand (§ 157) und § 155 (Gleichstellung) sind nicht modelliert.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-153-lie` | Jan Moll sagt als Zeuge vor Gericht vorsätzlich falsch aus, ohne vereidigt zu sein. | Falsche uneidliche Aussage: Freiheitsstrafe von 3 Monaten bis 5 Jahren | 6 | 0 |
+| `stgb-153-police` | Jan Moll lügt bei der Polizei; sie ist keine zur eidlichen Vernehmung zuständige Stelle. | — | 7 | 0 |
+| `stgb-153-believed-true` | Jan Moll sagt objektiv Falsches aus, hält es aber für wahr; kein Vorsatz. | — | 7 | 0 |
+| `stgb-154-perjury` | Jan Moll schwört vor Gericht vorsätzlich falsch: Meineid statt uneidlicher Aussage. | Meineid: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 6 | 0 |
+| `stgb-154-2-less-severe` | Jan Moll schwört falsch, aber nur zu einer Nebensache; minder schwerer Fall. | Meineid: Freiheitsstrafe von 1 Jahr bis 15 Jahren · Meineid, minder schwerer Fall: Freiheitsstrafe von 6 Monaten bis 5 Jahren | 5 | 0 |
+| `stgb-154-corrected` | Jan Moll berichtigt seinen Meineid rechtzeitig; die Strafbarkeit bleibt (nur § 158 Milderung). | Meineid: Freiheitsstrafe von 1 Jahr bis 15 Jahren | 6 | 0 |
+| `stgb-156-affirmation` | Eva Roth gibt gegenüber der zuständigen Behörde eine falsche Versicherung an Eides Statt ab. | Falsche Versicherung an Eides Statt: Freiheitsstrafe von 1 Monat bis 3 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-156-wrong-authority` | Eva Roth versichert falsch an Eides Statt gegenüber einer unzuständigen Stelle. | — | 7 | 0 |
+| `stgb-161-negligent-oath` | Jan Moll schwört fahrlässig falsch, weil er sich ungeprüft auf sein Gedächtnis verlässt. | Fahrlässiger Falscheid oder fahrlässige falsche Versicherung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-161-negligent-affirmation` | Eva Roth versichert fahrlässig falsch an Eides Statt. | Fahrlässiger Falscheid oder fahrlässige falsche Versicherung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen | 6 | 0 |
+| `stgb-161-2-corrected` | Jan Moll berichtigt seinen fahrlässig falschen Eid rechtzeitig bei Gericht; straflos. | Straflosigkeit wegen rechtzeitiger Berichtigung | 6 | 0 |
+| `stgb-161-2-too-late` | Jan Moll berichtigt erst, nachdem Anzeige gegen ihn erstattet wurde; verspätet. | Fahrlässiger Falscheid oder fahrlässige falsche Versicherung: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Berichtigung ist verspätet | 5 | 0 |
 
 ## Strafaussetzung und Aussetzung des Strafrestes nach §§ 56, 56a, 57, 57a StGB
 

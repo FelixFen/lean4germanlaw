@@ -18,7 +18,7 @@ Geprüfter Normenstand `stgb-gii-xml-20260928220002` mit 629 XML-Datensätzen un
 | `020060` | Widerstand gegen die Staatsgewalt | 9 | 0 | 0 | 9 |
 | `020070` | Straftaten gegen die öffentliche Ordnung | 33 | 3 | 0 | 30 |
 | `020080` | Geld- und Wertzeichenfälschung | 10 | 0 | 0 | 10 |
-| `020090` | Falsche uneidliche Aussage und Meineid | 11 | 0 | 0 | 11 |
+| `020090` | Falsche uneidliche Aussage und Meineid | 11 | 4 | 0 | 7 |
 | `020100` | Falsche Verdächtigung | 2 | 0 | 0 | 2 |
 | `020110` | Straftaten, welche sich auf Religion und Weltanschauung beziehen | 4 | 0 | 0 | 4 |
 | `020120` | Straftaten gegen den Personenstand, die Ehe und die Familie | 5 | 0 | 0 | 5 |
