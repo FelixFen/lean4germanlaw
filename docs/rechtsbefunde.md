@@ -1,6 +1,6 @@
-# Auffälligkeiten im BGB und ihre Folgen
+# Auffälligkeiten in Gesetzen und Verordnungen
 
-Hier halten wir belegte Änderungen und Auffälligkeiten im Gesetzestext fest. Beispiele zeigen, welche Fragen sich dadurch für Betroffene stellen.
+Hier halten wir belegte Änderungen und Auffälligkeiten in Gesetzen und Verordnungen fest. Beispiele zeigen, welche Fragen sich dadurch für Betroffene stellen.
 
 ## Reparaturrecht und der geänderte Bezugsstand für Altverträge
 
@@ -71,3 +71,13 @@ Bei einer wirksam angeordneten Änderung am Bau kann § 650c Abs. 3 Satz 1 BGB d
 Angenommen, die Baufirma bietet die zusätzlichen Arbeiten für **1.200 Euro** an. Die Parteien einigen sich über die Höhe nicht. Ein Gericht legt für den Abschlag eine andere Höhe fest. Im Modell genügt bei einer rein wörtlichen Lesart des „oder“ die fehlende Einigung, um bei den übrigen belegten Voraussetzungen **960 Euro** aus der gesetzlichen Quote anzusetzen. Im zweiten Profil ist dieser Rechenweg gesperrt, weil die gerichtliche Festlegung für denselben Abschlag Vorrang hat. Die tatsächliche Mehrvergütung und die Rückzahlung etwaiger Überzahlungen betreffen eigene Fragen. [Geprüfte Fälle zur Abschlagsberechnung](../sources/packages/construction-change-costs.json) · [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentConstructionChanges.lean)
 
 Im Grundprofil bleibt der Fall offen, wenn die Lesarten auseinanderfallen. Die zwei Ergebnisse sind im formalisierten Modell geprüft. Welche Lesart in einem konkreten Rechtsstreit trägt, bleibt gesondert zu beurteilen. [Quellen und Annahmen zum Profilvergleich](../sources/packages/construction-change-costs.json)
+
+## Welcher Punkteschlüssel gilt bei der Gebäudeplanung?
+
+Die Honorarordnung für Architekten und Ingenieure (HOAI) unterscheidet zwischen Gebäuden und Innenräumen. Wenn mehrere Honorarzonen in Frage kommen, berechnet § 35 Abs. 4 aus den Merkmalen des Gebäudes eine Punktzahl. § 35 Abs. 5 enthält eine andere Gewichtung für Innenräume. § 35 Abs. 6 ordnet „das Gebäude oder den Innenraum“ anhand der „nach Absatz 5 ermittelten Bewertungspunkte“ einer Honorarzone zu. Für Gebäude verweist der Satz damit auf die Punkteliste für Innenräume. [§ 35 HOAI](https://www.gesetze-im-internet.de/hoai_2013/__35.html) · [Archivierte Fassung und Fundstellen](../sources/packages/architect-engineer-applicable-law.json)
+
+### Was die Verweisung für das Honorar bedeuten kann
+
+Die Zonengrenze zwischen II und III liegt bei 18 beziehungsweise 19 Punkten. Führen zwei unterschiedliche Bewertungen einer Planungsleistung etwa zu 18 und 19 Punkten, kann die anzuwendende Punkteliste die Honorarzone verändern. Das kann sich auf den Betrag auswirken, etwa wenn für die betroffenen Grundleistungen keine wirksame Honorarvereinbarung in Textform getroffen wurde und deswegen der Basishonorarsatz maßgeblich ist. Welche Bewertung zu einer konkreten Leistung gehört, bleibt zu prüfen. Die Lean-Auswertung zu § 650q BGB prüft, für welche Leistung die HOAI-Regeln heranzuziehen sind. [§ 7 Abs. 1 HOAI](https://www.gesetze-im-internet.de/hoai_2013/__7.html) · [Geprüfte Fälle zu § 650q BGB](../sources/packages/architect-engineer-applicable-law.json)
+
+Der gleiche Verweis steht bereits in der Verordnungsvorlage von 2013, der der Bundesrat zustimmte. Die geprüfte Änderungsvorlage von 2020 bearbeitet § 35 Abs. 1. Die gesonderte Nachprüfung der ursprünglichen Verkündungsseite im Bundesgesetzblatt steht aus. [Verordnungsvorlage von 2013, S. 30](../sources/originals/br-drs-334-13/0334-13.pdf#page=36) · [Beschluss des Bundesrats](../sources/originals/br-drs-334-13b/0334-13B.pdf#page=1) · [Änderungsvorlage von 2020, S. 6](../sources/originals/br-drs-539-20/0539-20.pdf#page=10)

@@ -2,7 +2,7 @@
 
 GermanLegalLean prüft das vollständige Inventar der gespeicherten BGB-Fassung und formalisiert ausgewählte Vorschriften als ausführbare Normpakete. Die Geschäftsfähigkeitsdemo zu §§ 104–113 BGB einschließlich § 105a leitet aus ausdrücklich beschriebenen Sachverhalten die gestützten Rechtsfolgen ab. Sie zeigt verdrängte Folgen, bedingte Ergebnisse, widersprüchliche Eingaben und Konfliktzeugen.
 
-**[Auffälligkeiten im BGB und ihre Folgen](docs/rechtsbefunde.md)**
+**[Auffälligkeiten in Gesetzen und Verordnungen und ihre Folgen](docs/rechtsbefunde.md)**
 
 ## Ausführen
 

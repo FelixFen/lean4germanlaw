@@ -624,6 +624,11 @@ Die zusätzlichen 79 unabhängigen Theoremgruppen bestanden das Paketaudit mit h
 - § 361 BGB. Sechs eigenständige Gruppen prüfen den konkreten Anspruch infolge des wirksamen Widerrufs, gesetzliche Ausnahmen vom Abweichungsverbot und die Umgehung. Die Beweislast betrifft den streitigen Fristbeginn. Ein Zustellbeleg beantwortet zunächst die Frage des konkreten Zugangs. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentConsumerWithdrawalProtection.lean)
 - §§ 2229, 2231–2233 und 2247 BGB. Elf unabhängige Gruppen unterscheiden die Eignung beim konkreten Errichtungsakt, eigenhändige oder notarielle Form und die tatsächlich erfolgte Übergabe einer Schrift. Widersprüchliche Feststellungen zu Alter oder Einsicht bleiben im jeweiligen Formweg sichtbar. § 2229 Abs. 3 und § 2230 sind als weggefallen erfasst. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentOrdinaryTestament.lean)
 
+### Widerrufsfrist beim Verbraucherbau und Pauschalreisevertrag
+
+- §§ 356e und 357e BGB. Zwölf unabhängige Gruppen prüfen rechtzeitige Absendung, belegten Belehrungsempfang, reguläre und äußerste Frist, die Zuordnung der Kalenderdaten, fehlende Rückgabefähigkeit, den maßgeblichen Leistungsanteil und die Wahl von vereinbartem Betrag oder Marktwert. Widersprüchliche Abschlussdaten oder eine gemeinsame Kennung für verschieden datierte Ereignisse halten die betroffene Ableitung offen. Die Textformbelehrung kann verspätet übergeben worden sein und bei ordnungsgemäßem Zugang dennoch den Fristlauf auslösen. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentConstructionWithdrawalConsequences.lean)
+- §§ 651a–651b BGB. Neun axiomfreie Gruppen prüfen die Kombination eigenständiger Leistungsarten, die Nebenleistung ab 25 Prozent, den Zeitpunkt ihrer Auswahl, die drei Ausschlusswege und die Merkmale der Vertriebsstelle. Die Beratungsphase beginnt den Buchungsvorgang allein noch nicht. Bei einer konkret belegten Gesamtpreiszusage kann die Veranstalterfolge unabhängig von einer gemeinsamen Vertriebsstelle eintreten. Die frühere Fassung der FeV bleibt als eigener Anwendungsbeleg gekennzeichnet. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentPackageTravelAB.lean) · [Quellen und Abgrenzung](../sources/packages/package-travel-contracts.json)
+
 ## Wiederholung
 
 ```bash

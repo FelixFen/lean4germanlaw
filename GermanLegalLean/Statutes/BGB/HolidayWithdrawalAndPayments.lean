@@ -371,6 +371,11 @@ private def availableBeforeFormation (x : ContractChronology) (kind : ReadingPac
   | some formation => (history x kind).beforeFormation x.subject kind formation
   | none => unresolved rightSource "Abschlusszeit des Vertrags für die Prüfung der Erhaltsreihenfolge"
 
+def WithdrawalClock.disclosuresBeforeFormation (c : WithdrawalClock) (kind : ReadingPacket) : Guard :=
+  match c.selection with
+  | none => unresolved rightSource "Regelungsbereich der zugeordneten Vertragsunterlagen"
+  | some chosen => .all (chosen.included.map (availableBeforeFormation · kind))
+
 private def incompleteAt (h : DeliveryHistory) (s : Subject) (kind : ReadingPacket) (atTime : Tick) : Bool :=
   match h with
   | .notYetComplete throughTick .yes => atTime ≤ throughTick && throughTick ≤ s.asOf
@@ -411,8 +416,8 @@ def WithdrawalClock.window (c : WithdrawalClock) : Option Window := do
     let receipts ← observations.mapM id
     some (receipts.foldl later start)
   let candidateEnd := candidateStart.bind (fun start => exclusiveEnd start 14 c.calendar.declarationPurpose c.calendar.holidays)
-  let information := Guard.all (input.included.map (availableBeforeFormation · .priorInformation))
-  let advisory := Guard.all (input.included.map (availableBeforeFormation · .withdrawalAdvisory))
+  let information := c.disclosuresBeforeFormation .priorInformation
+  let advisory := c.disclosuresBeforeFormation .withdrawalAdvisory
   let absoluteMonths := if advisory.established false then some 12
     else if advisory.established && information.established false then some 3 else none
   let applicableCap := base.bind fun start => absoluteMonths.bind
@@ -523,9 +528,7 @@ def withdrawalRules (c : WithdrawalClock) (a : Option WithdrawalAct) : List (Bra
     | some chosen => test chosen
     | none => unresolved rightSource "Tatsächliche Widerrufserklärung für diesen Vertrag"
   let time (pick : Window → Option Tick) := c.window.bind pick
-  let included (kind : ReadingPacket) := match c.selection with
-    | none => unresolved rightSource "Regelungsbereich der zugeordneten Vertragsunterlagen"
-    | some chosen => .all (chosen.included.map (availableBeforeFormation · kind))
+  let included := c.disclosuresBeforeFormation
   let firstCopy := match c.selection with
     | none => unresolved rightSource "Zugeordnete Vertragsakte zum Erhalt der Urkunde oder Abschrift"
     | some chosen => chosen.origin.firstCopyReceipt

@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1871 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7609 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1855 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1840 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1875 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7641 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1859 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1844 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 4411 Beweisterme und 14023 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15554 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 4445 Beweisterme und 14075 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15608 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5348 der 7609 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5367 der 7641 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 600 | 289 |
+| 2 · Recht der Schuldverhältnisse | 889 | 604 | 285 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
 | 4 · Familienrecht | 477 | 276 | 201 |
 | 5 · Erbrecht | 436 | 313 | 123 |
@@ -3324,16 +3324,20 @@ Für 5348 der 7609 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 
 - Das Paket bestimmt die einschlägige Rechtsgrundlage je Planervertrag, Anordnung und einzelner Leistung. Die Definition der Leistungsbilder und die Bezifferung eines Honorars nach HOAI oder § 650c bleiben eigene Arbeiten.
 - Der § 650b Abs. 2-Befund wird für den konkreten Planungsvertrag mit geprüftem Wirksamkeitszeitpunkt übernommen. Die gewöhnliche Bauvertragsprüfung nach § 650a wird dabei nicht auf den Planungsvertrag übertragen.
+- Die Befundseite dokumentiert den offenen Verweis in § 35 Abs. 6 HOAI anhand der gelesenen Verordnungsvorlage und der gepinnten Anbieterfassung. Das Paket entscheidet die Anwendbarkeit des Honorarrechts für eine betroffene Leistung.
 
 ### Gelesene Quellen für externe Prämissen
 
 - BGB § 650p (Vertragstyp und zugehöriges Bauvorhaben), § 631 (Beispiel für den allgemeinen Werkvertrag im ersten Kapitel), § 650b (Anordnung in Textform nach Absatz 2 und Verweisung in § 650q Abs. 1), § 650c (Auffangregel zur Vergütungsanpassung für die nicht erfasste Leistung), § 650e (Sicherungshypothek), § 650f (Bauhandwerkersicherung), § 650g (Zustandsfeststellung und Schlussrechnung), § 650h (Schriftform von Kündigungen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
-- HOAI § 1 (Sachlicher Geltungsbereich der Verordnung), § 3 (Grundleistungen, Leistungsbilder, Phasen und Besondere Leistungen), § 6 (Grundlagen der Honorarermittlung), § 7 (Honorarvereinbarung und Basishonorarsatz für Grundleistungen), § 10 (Besondere Voraussetzungen bei geänderten Leistungen und wiederholten Grundleistungen), § 57 (Übergangsvorschriften und Vertragszeitpunkt). [Archiv](../sources/originals/hoai-gii-xml-20260506-175753/xml.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/hoai_2013/xml.zip)
+- HOAI § 1 (Sachlicher Geltungsbereich der Verordnung), § 3 (Grundleistungen, Leistungsbilder, Phasen und Besondere Leistungen), § 6 (Grundlagen der Honorarermittlung), § 7 (Honorarvereinbarung und Basishonorarsatz für Grundleistungen), § 10 (Besondere Voraussetzungen bei geänderten Leistungen und wiederholten Grundleistungen), § 57 (Übergangsvorschriften und Vertragszeitpunkt), § 35 (Abs. 2–6. Verschiedene Bewertungsmerkmale und der dokumentierte Punktverweis bei der Honorarzonen-Zuordnung.). [Archiv](../sources/originals/hoai-gii-xml-20260506-175753/xml.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/hoai_2013/xml.zip)
 
 ### Gesetzgebungsmaterial zur Auslegung
 
 - BT-Drs. 18/8486, Regierungsentwurf zur Reform des Bauvertragsrechts, S. S. 67–69. [Archiv](../sources/originals/bt-drs-18-8486/1808486.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/084/1808486.pdf)
 - BT-Drs. 18/11437, Beschlussempfehlung und Bericht zur Bauvertragsrechtsreform, S. S. 24–25. [Archiv](../sources/originals/bt-drs-18-11437/1811437.pdf) · [Bundestag](https://dserver.bundestag.de/btd/18/114/1811437.pdf)
+- BR-Drs. 334/13, Verordnungsvorlage zur HOAI, S. PDF-S. 36, Druck-S. 30, PDF-S. 162, Druck-S. 156. [Archiv](../sources/originals/br-drs-334-13/0334-13.pdf) · [Bundestag](https://dserver.bundestag.de/brd/2013/0334-13.pdf)
+- BR-Drs. 334/13 (Beschluss), Zustimmung der Ländervertretung, S. PDF-S. 1, Abschnitt A. [Archiv](../sources/originals/br-drs-334-13b/0334-13B.pdf) · [Bundestag](https://dserver.bundestag.de/brd/2013/0334-13B.pdf)
+- BR-Drs. 539/20, Vorlage der ersten HOAI-Änderungsverordnung, S. PDF-S. 10, Druck-S. 6 Nr. 21. [Archiv](../sources/originals/br-drs-539-20/0539-20.pdf) · [Bundestag](https://dserver.bundestag.de/brd/2020/0539-20.pdf)
 
 | Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
 |---|---|---|---:|---:|
@@ -5555,6 +5559,51 @@ Für 5348 der 7609 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `650h-NUR-EINFACHE-EMAIL` | Die einfache E-Mail ist eindeutig zugeordnet. Eine eigenhändige oder qualifizierte elektronische Signatur fehlt. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. · Ein Formmangel der bezeichneten Kündigung ist festgestellt. | 1 | 0 |
 | `650h-FORMNACHWEIS-OFFEN` | Die Kündigung ist bezeichnet. Die Formakte ist noch unvollständig. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. | 0 | 2 |
 | `650h-ARCHITEKT-ENTSPRECHEND` | Die Schriftformregel gilt im festgestellten Architektenvertrag entsprechend. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. · Die Kündigung erfüllt die gesetzliche Schriftform oder einen zugelassenen Ersatz. | 1 | 0 |
+
+## Widerrufsfrist und Wertersatz beim Verbraucherbauvertrag nach §§ 356e und 357e BGB
+
+[Quellenzuordnung](../sources/packages/construction-withdrawal-effect.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConstructionWithdrawalConsequenceCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 356e | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 357e | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Fristberechnung betrifft den nach Vertragsschluss abgesandten Widerruf beim eingeordneten Verbraucherbauvertrag. Die Zeitprüfung setzt sonstige Wirksamkeit oder die eigens belegte Ausübbarkeit trotz eines Wirksamkeitsproblems voraus. Abgabe, Zugang und Gesamtwirksamkeit des Widerrufs sind eigenständig zu beurteilen.
+- Die baubezogene Belehrung nach § 650l Satz 2 und die tatsächliche ordnungsgemäße Belehrung für den Fristanlauf werden rechtlich getrennt ausgewertet. Aus einer unvollständigen Belehrungsakte folgt kein bestimmter früherer Endtag.
+- Die reguläre Frist läuft ab dem späteren der vorliegenden Zeitpunkte von Vertragsschluss und erster wirksamer Belehrung. Die äußerste Grenze berechnet zwölf Kalendermonate und vierzehn Tage ab dem Vertragsschluss. § 193 wird für jede Grenze getrennt anhand des rechtlich zugeordneten Eingabetyps geprüft. Der belegte frühestmögliche Endtag trägt unabhängig von einer möglichen Verschiebung bereits sichere Eingrenzungen.
+- Der Sonderwertersatz betrifft die bis zum rechtlich wirksamen Widerruf erbrachte, ihrer Natur nach nicht rückgabefähige Leistung. Teilpreis, Unverhältnismäßigkeit und Marktwert sind eigenständige belegte Eingaben. Das Paket prüft die Grundpflicht, auch wenn ihre Höhe offen ist.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Form der ordnungsgemäßen Verbraucherbelehrung.), § 130 (Zugang bei der beteiligten Verbraucherperson.), § 187 (Abs. 1. Beginn nach einem Ereignis.), § 188 (Abs. 1–3. Fristdauer, Kalendermonat und Monatsende.), § 193 (Gegebenenfalls rechtlich einschlägiger nächster Werktag.), § 355 (Abs. 1 und 2. Rechtzeitige Absendung, regelmäßige Frist und Bezug des Vertragsschlusses. Abs. 3. Rückgewähr.), § 361 (Abs. 3. Beweislast bei streitigem Beginn. Gesonderte Beurteilung.), § 650i (Verbraucherbauvertrag.), § 650l (Gesetzlicher Widerrufsgrund und Belehrungspflicht.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 249 § 3 EGBGB, Anlage 10 zum EGBGB, Art. 229 § 39 EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `construction-withdrawal-effect-notice-after-conclusion` | Der Vertrag wurde am 29. Februar geschlossen. Die erste ordnungsgemäße Belehrung geht am 3. März zu. Die Absendung erfolgt an der regulären Tagesgrenze. | Die maßgebliche reguläre Frist knüpft an den 2032-03-03 an. · Die äußerste Fristgrenze endet mit dem 2033-03-14. · Die Absendung am bezeichneten Tag liegt innerhalb der maßgeblichen Widerrufsfrist. | 1 | 0 |
+| `construction-withdrawal-effect-notice-before-conclusion` | Die formgerechte Belehrung geht vier Tage vor dem Vertragsschluss zu. Die Absendung erfolgt am vierzehnten Kalendertag nach dem Abschluss. | Die maßgebliche reguläre Frist knüpft an den 2032-02-29 an. · Die äußerste Fristgrenze endet mit dem 2033-03-14. · Die Absendung am bezeichneten Tag liegt innerhalb der maßgeblichen Widerrufsfrist. | 1 | 0 |
+| `construction-withdrawal-effect-next-working-day` | Die Fristberechnung endet regulär an einem Sonntag. Im Fall ist § 193 einschlägig und für den folgenden Montag ist ein Feiertag am maßgeblichen Ort ausgeschlossen. | Die maßgebliche reguläre Frist knüpft an den 2032-02-29 an. · Die äußerste Fristgrenze endet mit dem 2033-03-14. · Die Absendung am bezeichneten Tag liegt innerhalb der maßgeblichen Widerrufsfrist. | 1 | 0 |
+| `construction-withdrawal-effect-one-day-late` | Der Vertrag wurde nachweislich ordnungsgemäß belehrt. Die Absendung liegt am ersten Tag nach Ablauf der regulären Frist. | Die maßgebliche reguläre Frist knüpft an den 2032-03-03 an. · Die äußerste Fristgrenze endet mit dem 2033-03-14. | 2 | 0 |
+| `construction-withdrawal-effect-no-instruction-at-limit` | Die vollständige Belehrungsakte schließt einen früheren ordnungsgemäßen Hinweis aus. Der Vertrag wurde am Schalttag geschlossen. | Die äußerste Fristgrenze endet mit dem 2033-03-14. · Die Absendung am bezeichneten Tag liegt innerhalb der maßgeblichen Widerrufsfrist. | 2 | 0 |
+| `construction-withdrawal-effect-no-instruction-past-limit` | Trotz ausbleibender ordnungsgemäßer Belehrung liegt die Absendung nach der äußersten Fristgrenze. | Die äußerste Fristgrenze endet mit dem 2033-03-14. · Der bezeichnete Tag liegt nach der äußersten Fristgrenze. | 2 | 0 |
+| `construction-withdrawal-effect-notice-history-unknown` | Über die erste ordnungsgemäße Belehrung gibt es keine ausreichende Akte. Der bezeichnete Tag liegt schon nach dem äußersten Fristende. | Die äußerste Fristgrenze endet mit dem 2033-03-14. · Der bezeichnete Tag liegt nach der äußersten Fristgrenze. | 1 | 1 |
+| `construction-withdrawal-effect-invalid-notice-later-dispatch` | Die einzige beigefügte Beschreibung des Belehrungsvorgangs enthält ein nachweislich unlesbares Formular. Eine abschließende Akte aller späteren Belehrungen fehlt. | Die äußerste Fristgrenze endet mit dem 2033-03-14. | 2 | 1 |
+| `construction-withdrawal-effect-outside-boundary-unclear` | Das Fristkalenderergebnis ist für den bezeichneten Verbraucherbauvertrag rechtlich noch nicht als äußerste Grenze geklärt. | Die maßgebliche reguläre Frist knüpft an den 2032-03-03 an. | 1 | 2 |
+| `construction-withdrawal-effect-safe-earliest-window` | Die Absendung folgt wenige Tage nach Vertragsschluss. Belehrungshistorie und ein möglicher späterer Werktag sind ungeklärt. | Die Absendung am bezeichneten Tag liegt innerhalb der maßgeblichen Widerrufsfrist. | 1 | 2 |
+| `construction-withdrawal-effect-otherwise-ineffective` | Der Vertrag wurde geschlossen. Seine anderweitige Unwirksamkeit ist festgestellt. Die Ausübbarkeit eines Widerrufsrechts trotz dieser Feststellung ist ungeklärt. | — | 0 | 4 |
+| `construction-withdrawal-effect-contradictory-closing` | Die Vertragsakte weist den 29. Februar 2032 als Vertragsschluss aus. Der zugeordnete Kalenderbeleg nennt für denselben Abschluss den 28. Februar 2033. | — | 0 | 4 |
+| `construction-withdrawal-effect-agreed-compensation` | Die eingebauten Versorgungsschächte können ihrer Natur nach nicht zurückgegeben werden. Sie waren vor dem wirksamen Widerruf bereits eingebaut. | Für diese bis zum Widerruf erbrachte Leistung ist Wertersatz geschuldet. · Die zugeordnete vereinbarte Vergütung ergibt 325000 Cent Wertersatz. | 1 | 0 |
+| `construction-withdrawal-effect-market-compensation` | Die Vergütung für den betreffenden, vor Widerruf erfolgten Einbau ist nachweislich unverhältnismäßig hoch. Ein zugeordneter Marktwert liegt vor. | Für diese bis zum Widerruf erbrachte Leistung ist Wertersatz geschuldet. · Der zugeordnete Marktwert ergibt 273000 Cent Wertersatz. | 1 | 0 |
+| `construction-withdrawal-effect-pricing-open` | Der Einbau war vor dem wirksamen Widerruf abgeschlossen. Der Marktvergleich und die Unverhältnismäßigkeit der vereinbarten Vergütung sind noch nicht beurteilt. | Für diese bis zum Widerruf erbrachte Leistung ist Wertersatz geschuldet. | 0 | 2 |
+| `construction-withdrawal-effect-can-return` | Die bis zum Widerruf gelieferte Baueinheit ist nachweislich in ihrer ursprünglichen Form herausnehmbar und rückgabefähig. | — | 3 | 0 |
+| `construction-withdrawal-effect-late-performance` | Die bezeichnete Leistung wird erst nach dem wirksamen Widerruf eingebaut. | — | 3 | 0 |
+| `construction-withdrawal-effect-same-time` | Einbau und wirksam gewordener Widerruf tragen dieselbe Zeitmarke. Die Reihenfolge ist ungeklärt. | — | 1 | 2 |
+| `construction-withdrawal-effect-same-event-id` | Einbau und Widerruf haben nach den positiven Belegen verschiedene Tage, aber dieselbe Ereigniskennung. | — | 1 | 2 |
+| `construction-withdrawal-effect-contradictory-development-role` | Zwei einander zugeordnete Akten zu demselben Bauvertrag bejahen und verneinen die zugleich geschuldete Grundstücksübertragung. | — | 1 | 2 |
+| `construction-withdrawal-effect-withdrawal-open` | Für das Modell ist ungeklärt, ob und wann der behauptete Widerruf wirksam geworden ist. | — | 1 | 2 |
 
 ## Erstellung und Herausgabe von Unterlagen nach § 650n BGB
 
@@ -19648,6 +19697,48 @@ Für 5348 der 7609 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `PI-VERFUEGUNGSBESCHRAENKUNG-OHNE-ANKAUF` | Eine Verpflichtung des Verpächters zum Schätzwertankauf bei Pachtende ist ausdrücklich ausgeschlossen. | — | 1 | 0 |
 | `PI-VERFUEGUNGSBESCHRAENKUNG-ANKAUF-OFFEN` | Es ist offen, ob die bisherige Vereinbarung einen bindenden Ankauf zum Schätzwert bei Pachtende enthält. | — | 0 | 1 |
 
+## Pauschalreise, Reiseleistungsarten und Ausnahmen nach § 651a BGB
+
+[Quellenzuordnung](../sources/packages/package-travel-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/PackageTravelContractCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 651a | 17 | 10 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Erfasst die Voraussetzungen der Pauschalreise und die getrennte Reichweite der Ausnahmen. Wohnzweck, touristische Wesensbestandteile, Unternehmerstellung und qualifizierte Fahrzeugklassen bleiben typisierte Beurteilungen.
+- Der konkret bezeichnete EG-FGV-Tatbestand ist als externer Klassifikationsbefund modelliert. Der Abruf https://www.gesetze-im-internet.de/eg-fgv/xml.zip lieferte am 10. Dezember 2026 HTTP 404. Es wurde keine fehlende historische Fassung ersetzt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 14 (Unternehmerstellung und Geschäftsreisezweck), § 312 (Abs. 6, separate Verwendung einer tatsächlich belegten Reisevertragseinordnung), § 651c (Abs. 3, preisunabhängige Tagesreiseausnahme bei verbundenen Online-Buchungen). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Fahrerlaubnis-Verordnung § 6 (Abs. 1, Einordnung der Krafträder in Klasse A). [Archiv](../sources/originals/fev-gii-xml-20261026-220006/xml.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/fev_2010/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `651a-TRANSPORT-HOTEL` | Beförderung und Beherbergung für dieselbe Reise sind gemeinsam verbindlich gebucht. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. · Der Reisende schuldet 58000 Cent. | 5 | 0 |
+| `651a-ZUSAMMENSTELLUNG-AUF-WUNSCH` | Auf Wunsch des Reisenden werden Beförderung und Hotel individuell zusammen ausgewählt. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. · Der Reisende schuldet 58000 Cent. | 5 | 0 |
+| `651a-AUSWAHLRECHT-NACH-VERTRAG` | Der Vertrag eröffnet ein Auswahlrecht für die benannten eigenständigen Leistungen aus dem Angebot. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. · Der Reisende schuldet 58000 Cent. | 5 | 0 |
+| `651a-ZWEI-MIETFAHRZEUGE` | Ein Mietauto und ein Kraftrad der Klasse A gehören beide zur Art Fahrzeugvermietung. | Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. | 9 | 0 |
+| `651a-REISEFUeHRUNG-UNTER-VIERTEL` | Einzelne Führung neben der Beförderung bleibt unter einem Viertel und ist kein wesentliches Merkmal. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Bei nur einer Hauptleistungsart scheidet die Pauschalreise wegen geringfügiger, nicht wesentlicher touristischer Leistungen aus. | 7 | 0 |
+| `651a-FUEHRUNG-GENAU-VIERTEL` | Die Führung erreicht genau 25 Prozent. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. · Der Reisende schuldet 58000 Cent. | 6 | 0 |
+| `651a-FUEHRUNG-ALS-WESENTLICH-BEWORBEN` | Die günstigere Führung ist vom Unternehmer als wesentliches Merkmal beworben. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. · Der Reisende schuldet 58000 Cent. | 5 | 0 |
+| `651a-FUEHRUNG-ERST-NACH-LEISTUNGSBEGINN` | Auswahl und Vereinbarung der Führung erfolgen erst nach Beginn der Beförderung. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Bei nur einer Hauptleistungsart greift die Ausnahme für erst nach Leistungsbeginn ausgewählte und vereinbarte touristische Leistungen. | 8 | 0 |
+| `651a-PREISANTEIL-OFFEN` | Wie hoch der Gesamtwert der Zusammenstellung ist, bleibt offen. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. | 4 | 5 |
+| `651a-GELEGENHEIT-NICHTKOMMERZIELL-BEGRENZT` | Die Reise wird nur gelegentlich, ohne Gewinnerzielungszweck und für einen begrenzten Kreis angeboten. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Gelegenheits-, Gewinnerzielungs- und Personenkreisprüfung führen zur Ausnahme. | 6 | 0 |
+| `651a-TAGESREISE-GENAU-500-EUR` | Die Reise dauert weniger als 24 Stunden und umfasst keine Übernachtung. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Dauer, fehlende Übernachtung und Preis dieser Tagesreise erfüllen die Voraussetzungen der Ausnahme. | 6 | 0 |
+| `651a-TAGESREISE-UEBER-500-EUR` | Die gewöhnlich gebuchte kurze Tagesreise kostet mehr als 500 Euro. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. · Der Reisende schuldet 50001 Cent. | 5 | 0 |
+| `651a-GESCHAEFTSREISE-RAHMENVERTRAG` | Der Unternehmer bucht die Reise zu seinem unternehmerischen Zweck aufgrund des entsprechenden Rahmenvertrags. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Die Reise fällt unter die Ausnahme für geschäftliche Reisen auf Grundlage eines Rahmenvertrags. | 6 | 0 |
+| `651a-REISEPREISVEREINBARUNG-OFFEN` | Die Parteien haben eine Pauschalreise vereinbart. Der Nachweis des Reisepreises bleibt offen. | Mindestens zwei verschiedene eigenständige Reiseleistungsarten sind für dieselbe Reise belegt. · Die Zusammenstellung erfüllt die Voraussetzungen einer Pauschalreise. · Die zugeordneten touristischen Leistungen bleiben unter 25 Prozent des Gesamtwerts. · Der Reiseveranstalter schuldet die Verschaffung der Pauschalreise. | 5 | 1 |
+| `651a-PERSONENBEFOERDERUNG` | Gebucht ist eine eigenständige Beförderung von Personen. | Diese Position zählt als eigenständige Personenbeförderung. | 5 | 0 |
+| `651a-SCHLAFPLATZ-REISEZWECK` | Das Hotel dient der Reise und keinen Wohnzwecken. | Diese Position zählt als Beherbergung zu Reisezwecken. | 5 | 0 |
+| `651a-DAUERWOHNUNG` | Die Unterkunft wird zur Nutzung als Wohnraum überlassen. | — | 6 | 0 |
+| `651a-VIERRAD` | Die rechtliche Zuordnung des vierrädrigen Fahrzeugs unter den gesetzlich bezeichneten Tatbestand ist Fallprämisse. | Diese gesonderte Position betrifft ein erfasstes vierrädriges Mietfahrzeug. | 5 | 0 |
+| `651a-KLASSE-A` | Vermietet wird ein der Fahrerlaubnisklasse A zugeordnetes Kraftrad. | Die gesonderte Vermietung betrifft ein erfasstes Kraftrad der Klasse A. | 5 | 0 |
+| `651a-FUEHRUNG` | Eine eigenständige Führung wird touristisch erbracht. | Diese Position zählt als eigenständige weitere touristische Leistung. | 5 | 0 |
+| `651a-FRUEHSTUECK-IN-UNTERKUNFT` | Im Fall ist die Mahlzeit wesensmäßig Bestandteil der Übernachtung. | Die Position geht wesensmäßig in einer anderen Reiseleistung auf. | 5 | 0 |
+
 ## Elterliche Sorge, Vertretung und Minderjährigenhaftung nach §§ 1626–1629a BGB
 
 [Quellenzuordnung](../sources/packages/parental-custody.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ParentalCustody.lean)
@@ -27741,6 +27832,37 @@ Für 5348 der 7609 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `tpb-demand-after-rejection` | Der Dritte hat sein Recht zurückgewiesen. Die Leistung ist ihm nach der rechtlich geprüften Fallannahme weiterhin schuldrechtlich zugedacht. | Der Versprechensempfänger kann die geschuldete Leistung an den Dritten verlangen. | 1 | 0 |
 | `tpb-demand-to-self` | Der Versprechensempfänger verlangt die Leistung an sich selbst. | — | 2 | 0 |
 | `tpb-demand-other-will` | Besondere Bestimmung schließt die Befugnis des Versprechensempfängers aus. | — | 2 | 0 |
+
+## Abgrenzung von Reisevermittlung und Reiseveranstaltung nach § 651b BGB
+
+[Quellenzuordnung](../sources/packages/travel-intermediation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TravelIntermediationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 651b | 10 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Gegenstand ist die Veranstalterstellung nach den konkreten Vertriebsalternativen und der Vorbehalt der besonderen Vermittlungsregeln. Die tatsächliche Vertragslage und die §§ 651v, 651w sind getrennte Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 651a (Eigenständige Leistungsarten und Zweck derselben Reise), § 651v (Spezielle Pflichten des Reisevermittlers), § 651w (Vermittlung verbundener Reiseleistungen als eigener Tatbestand). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `651b-GEMEINSAME-AUSWAHL-VOR-ZAHLUNG` | Beförderung und Hotel werden gemeinsam in einem einzigen Online-Buchungsvorgang ausgewählt. | Für die bezeichneten Leistungen liegt eine Auswahl in demselben Buchungsvorgang vor der Zahlungsverpflichtung vor. · Der Unternehmer gilt als Reiseveranstalter und kann sich nicht auf eine reine Vermittlung berufen. | 5 | 0 |
+| `651b-NUR-BERATUNG` | Der Reiseberater fragt nach dem Wunsch und schildert Angebote. Die Buchung hat noch nicht begonnen. | Allgemeine Regeln gelten für die Vermittlung vorbehaltlich der besonderen Vorschriften der §§ 651v und 651w. · Der beobachtete reine Beratungs- und Befragungsvorgang eröffnet die Buchung noch nicht. | 5 | 0 |
+| `651b-VERPFLICHTUNG-VOR-AUSWAHL` | Schon vor der letzten Auswahl bestand eine rechtlich bindende Zahlungsverpflichtung. | Allgemeine Regeln gelten für die Vermittlung vorbehaltlich der besonderen Vorschriften der §§ 651v und 651w. | 6 | 0 |
+| `651b-EINHEITLICHER-WEB-AUFTRITT` | Shop und App treten als ein einheitlicher Onlinevertrieb auf. | Für die bezeichneten Leistungen liegt eine Auswahl in demselben Buchungsvorgang vor der Zahlungsverpflichtung vor. · Der Unternehmer gilt als Reiseveranstalter und kann sich nicht auf eine reine Vermittlung berufen. · Die gesonderten Internetangebote gelten wegen ihres einheitlichen Auftritts als eine Vertriebsstelle. | 4 | 0 |
+| `651b-GETRENNTE-ONLINEAUFTRITTE` | Zwei rechtlich festgestellte Vertriebsauftritte bleiben getrennt. | Allgemeine Regeln gelten für die Vermittlung vorbehaltlich der besonderen Vorschriften der §§ 651v und 651w. | 6 | 0 |
+| `651b-GESAMTPREIS-TROTZ-GETRENNTER-STELLEN` | Der Unternehmer bietet die Leistungen zum Gesamtpreis an, obwohl die Vertriebsstellen getrennt sind. | Die zusammengestellten Leistungen werden zum Gesamtpreis angeboten, versprochen oder abgerechnet. · Der Unternehmer gilt als Reiseveranstalter und kann sich nicht auf eine reine Vermittlung berufen. | 5 | 0 |
+| `651b-GESAMTPREIS-RECHNUNG` | Der Unternehmer rechnet die für dieselbe Reise zusammengestellten Leistungen zum Gesamtpreis ab. | Die zusammengestellten Leistungen werden zum Gesamtpreis angeboten, versprochen oder abgerechnet. · Der Unternehmer gilt als Reiseveranstalter und kann sich nicht auf eine reine Vermittlung berufen. · Der beobachtete reine Beratungs- und Befragungsvorgang eröffnet die Buchung noch nicht. | 4 | 0 |
+| `651b-PAUSCHALREISE-VERSPROCHEN` | Der Unternehmer verspricht die Verschaffung unter der Bezeichnung Pauschalreise. | Der Unternehmer verwendet die Bezeichnung Pauschalreise oder eine ähnliche Bezeichnung. · Der Unternehmer gilt als Reiseveranstalter und kann sich nicht auf eine reine Vermittlung berufen. · Der beobachtete reine Beratungs- und Befragungsvorgang eröffnet die Buchung noch nicht. | 4 | 0 |
+| `651b-GEWERBERAUM` | Die Beratung findet im fest belegten Gewerberaum statt. | Der bezeichnete Vertriebskanal ist eine Vertriebsstelle. | 0 | 0 |
+| `651b-MOBILER-GEWERBERAUM` | Das Reiseunternehmen betreibt einen mobilen Verkaufsschalter. | Der bezeichnete Vertriebskanal ist eine Vertriebsstelle. | 0 | 0 |
+| `651b-WEBSEITE` | Der Unternehmer verkauft über eine dafür genutzte Internetseite. | Der bezeichnete Vertriebskanal ist eine Vertriebsstelle. | 0 | 0 |
+| `651b-TELEFONDIENST` | Das Unternehmen nutzt den bezeichneten Telefondienst im Vertrieb. | Der bezeichnete Vertriebskanal ist eine Vertriebsstelle. | 0 | 0 |
 
 ## Einwilligung vor medizinischen Maßnahmen nach § 630d BGB
 

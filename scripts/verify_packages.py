@@ -203,7 +203,7 @@ def verify_interpretive_sources(package):
     claims = {claim["id"] for claim in claims_of(package)}
     for entry in records:
         identity = entry["id"]
-        archived_package_source(entry, ".pdf", r"https://dserver\.bundestag\.de/[a-z0-9/]+\.pdf")
+        archived_package_source(entry, ".pdf", r"https://dserver\.bundestag\.de/[a-zA-Z0-9/-]+\.pdf")
         datetime.fromisoformat(entry["issuedAt"])
         locations = require_list(entry["locations"], f"Fundstellen für {identity}")
         if (entry["type"] != "legislative-material" or entry["normativeTemporalApplicability"] is not None

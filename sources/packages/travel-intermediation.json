@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "travel-intermediation",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TravelIntermediationCases",
+  "limits": [
+    "Gegenstand ist die Veranstalterstellung nach den konkreten Vertriebsalternativen und der Vorbehalt der besonderen Vermittlungsregeln. Die tatsächliche Vertragslage und die §§ 651v, 651w sind getrennte Fragen."
+  ],
+  "sections": [
+    {
+      "paragraph": "651b",
+      "xmlDocumentId": "BJNR001950896BJNE066904123",
+      "sha256": "5b45e69dacd5fdaad967ed79c6bfaa930408b7d1f7536e1d703cebe20d4fb40b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.651b.1.1.general-mediation-law-subject-to-sections-651v-and-651w",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unbeschadet der §§ 651v und 651w gelten für die Vermittlung von Reiseleistungen die allgemeinen Vorschriften.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.bound",
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.generalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.actual_joint_selection_precedes_payment_and_advice_alone_is_not_booking",
+            "GermanLegalLean.Independent.PackageTravelAB.distinct_sales_branches_can_keep_organiser_status_alive"
+          ],
+          "caseIds": [
+            "651b-NUR-BERATUNG",
+            "651b-GETRENNTE-ONLINEAUFTRITTE"
+          ],
+          "premises": [
+            "Die Vermittlung ist konkret festgestellt. Verpflichtungen aus §§ 651v und 651w werden nicht automatisch ausgeschlossen."
+          ]
+        },
+        {
+          "id": "bgb.651b.1.2.1.single-sales-outlet-same-booking-before-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "der Reisende die Reiseleistungen in einer einzigen Vertriebsstelle des Unternehmers im Rahmen desselben Buchungsvorgangs auswählt, bevor er sich zur Zahlung verpflichtet",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.OutletPair.single",
+            "GermanLegalLean.BGB.TravelIntermediation.Booking.selectionBeforePayment",
+            "GermanLegalLean.BGB.TravelIntermediation.Booking.qualifies",
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.asOrganiser"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.actual_joint_selection_precedes_payment_and_advice_alone_is_not_booking",
+            "GermanLegalLean.Independent.PackageTravelAB.one_sales_outlet_still_requires_one_booking_and_choice_before_payment"
+          ],
+          "caseIds": [
+            "651b-GEMEINSAME-AUSWAHL-VOR-ZAHLUNG",
+            "651b-VERPFLICHTUNG-VOR-AUSWAHL",
+            "651b-EINHEITLICHER-WEB-AUFTRITT"
+          ],
+          "premises": [
+            "Gleicher Buchungsvorgang, eine Vertriebsstelle und bereits abgeschlossene Auswahl vor der Zahlungsverpflichtung."
+          ]
+        },
+        {
+          "id": "bgb.651b.1.2.2.total-price-offer-promise-or-invoice",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Unternehmer die Reiseleistungen zu einem Gesamtpreis anbietet oder zu verschaffen verspricht oder in Rechnung stellt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.SalesStatement.bound",
+            "GermanLegalLean.BGB.TravelIntermediation.SalesStatement.totalPrice",
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.asOrganiser"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.total_price_and_package_designation_are_independent_of_single_store_booking",
+            "GermanLegalLean.Independent.PackageTravelAB.distinct_sales_branches_can_keep_organiser_status_alive"
+          ],
+          "caseIds": [
+            "651b-GESAMTPREIS-TROTZ-GETRENNTER-STELLEN",
+            "651b-GESAMTPREIS-RECHNUNG"
+          ],
+          "premises": [
+            "Gesamtpreis erfasst die bezeichneten Leistungen derselben Reise und wird angeboten, versprochen oder abgerechnet."
+          ]
+        },
+        {
+          "id": "bgb.651b.1.2.3.package-travel-designation-advertisement-or-promise",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": 3,
+          "excerpt": "der Unternehmer die Reiseleistungen unter der Bezeichnung „Pauschalreise“ oder unter einer ähnlichen Bezeichnung bewirbt oder auf diese Weise zu verschaffen verspricht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.SalesStatement.packageName",
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.asOrganiser"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.total_price_and_package_designation_are_independent_of_single_store_booking",
+            "GermanLegalLean.Independent.PackageTravelAB.distinct_sales_branches_can_keep_organiser_status_alive"
+          ],
+          "caseIds": [
+            "651b-PAUSCHALREISE-VERSPROCHEN",
+            "651b-NUR-BERATUNG"
+          ],
+          "premises": [
+            "Der Werbe- oder Versprechensinhalt bezieht sich auf die konkret bezeichneten Leistungen und nennt Pauschalreise oder eine ähnliche Bezeichnung."
+          ]
+        },
+        {
+          "id": "bgb.651b.1.3.deemed-organiser-and-no-mediation-defence",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "In diesen Fällen ist der Unternehmer Reiseveranstalter.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.asOrganiser",
+            "GermanLegalLean.BGB.TravelIntermediation.Mediation.generalRules"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.actual_joint_selection_precedes_payment_and_advice_alone_is_not_booking",
+            "GermanLegalLean.BGB.TravelIntermediationCases.total_price_and_package_designation_are_independent_of_single_store_booking",
+            "GermanLegalLean.Independent.PackageTravelAB.distinct_sales_branches_can_keep_organiser_status_alive"
+          ],
+          "caseIds": [
+            "651b-GEMEINSAME-AUSWAHL-VOR-ZAHLUNG",
+            "651b-GESAMTPREIS-TROTZ-GETRENNTER-STELLEN",
+            "651b-PAUSCHALREISE-VERSPROCHEN"
+          ],
+          "premises": [
+            "Mindestens zwei unterschiedliche Reiseleistungsarten dienen derselben Reise. Genau eine gesetzliche Alternative genügt für die Veranstalterstellung und sperrt den Einwand bloßer Vermittlung."
+          ]
+        },
+        {
+          "id": "bgb.651b.1.4.inquiry-and-advice-do-not-start-booking",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Der Buchungsvorgang im Sinne des Satzes 2 Nummer 1 beginnt noch nicht, wenn der Reisende hinsichtlich seines Reisewunsches befragt wird und zu Reiseangeboten lediglich beraten wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.BookingStage.started",
+            "GermanLegalLean.BGB.TravelIntermediation.BookingStage.underConsultation",
+            "GermanLegalLean.BGB.TravelIntermediation.Booking.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.actual_joint_selection_precedes_payment_and_advice_alone_is_not_booking",
+            "GermanLegalLean.Independent.PackageTravelAB.distinct_sales_branches_can_keep_organiser_status_alive"
+          ],
+          "caseIds": [
+            "651b-NUR-BERATUNG",
+            "651b-GEMEINSAME-AUSWAHL-VOR-ZAHLUNG"
+          ],
+          "premises": [
+            "Unverbindliche Beratung und Abfrage des Reisewunsches werden vom begonnenen Buchungsvorgang getrennt."
+          ]
+        },
+        {
+          "id": "bgb.651b.2.1.1.fixed-and-mobile-business-premises",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "unbewegliche und bewegliche Gewerberäume",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.OutletKind.qualifies",
+            "GermanLegalLean.BGB.TravelIntermediation.Outlet.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.statutory_outlets_and_common_appearance_of_different_web_offers",
+            "GermanLegalLean.Independent.PackageTravelAB.statutory_physical_online_and_telephone_outlets_are_distinct_kinds"
+          ],
+          "caseIds": [
+            "651b-GEWERBERAUM",
+            "651b-MOBILER-GEWERBERAUM"
+          ],
+          "premises": [
+            "Rechtlich als Gewerberaum bestimmte feste oder bewegliche Vertriebsstelle."
+          ]
+        },
+        {
+          "id": "bgb.651b.2.1.2.ecommerce-websites-and-similar-platforms",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Webseiten für den elektronischen Geschäftsverkehr und ähnliche Online-Verkaufsplattformen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.OutletKind.qualifies",
+            "GermanLegalLean.BGB.TravelIntermediation.OutletKind.online",
+            "GermanLegalLean.BGB.TravelIntermediation.Outlet.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.statutory_outlets_and_common_appearance_of_different_web_offers",
+            "GermanLegalLean.Independent.PackageTravelAB.statutory_physical_online_and_telephone_outlets_are_distinct_kinds"
+          ],
+          "caseIds": [
+            "651b-WEBSEITE"
+          ],
+          "premises": [
+            "Der konkrete Internetauftritt ermöglicht elektronischen Geschäftsverkehr oder ist eine vergleichbare Online-Verkaufsplattform."
+          ]
+        },
+        {
+          "id": "bgb.651b.2.1.3.telephone-services",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Telefondienste.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.OutletKind.qualifies",
+            "GermanLegalLean.BGB.TravelIntermediation.Outlet.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.statutory_outlets_and_common_appearance_of_different_web_offers",
+            "GermanLegalLean.Independent.PackageTravelAB.statutory_physical_online_and_telephone_outlets_are_distinct_kinds"
+          ],
+          "caseIds": [
+            "651b-TELEFONDIENST"
+          ],
+          "premises": [
+            "Der Telefondienst gehört konkret zu diesem Unternehmer."
+          ]
+        },
+        {
+          "id": "bgb.651b.2.2.common-appearance-of-multiple-websites",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird bei mehreren Webseiten und ähnlichen Online-Verkaufsplattformen nach Satz 1 Nummer 2 der Anschein eines einheitlichen Auftritts begründet, handelt es sich um eine Vertriebsstelle.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TravelIntermediation.OutletPair.unifiedOnline",
+            "GermanLegalLean.BGB.TravelIntermediation.OutletPair.single"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TravelIntermediationCases.statutory_outlets_and_common_appearance_of_different_web_offers",
+            "GermanLegalLean.Independent.PackageTravelAB.one_sales_outlet_still_requires_one_booking_and_choice_before_payment",
+            "GermanLegalLean.Independent.PackageTravelAB.statutory_physical_online_and_telephone_outlets_are_distinct_kinds"
+          ],
+          "caseIds": [
+            "651b-EINHEITLICHER-WEB-AUFTRITT",
+            "651b-GETRENNTE-ONLINEAUFTRITTE"
+          ],
+          "premises": [
+            "Der Anschein wird im konkreten Verhältnis der zusammengeschalteten unterschiedlichen Internetangebote beurteilt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "651a",
+          "xmlDocumentId": "BJNR001950896BJNE066807123",
+          "sha256": "f80ab40c8c5f7f55e3d5504d969447e5f5e21a3dc70c51cf3ec3ad5eed61e8df",
+          "pinpoint": "Eigenständige Leistungsarten und Zweck derselben Reise",
+          "usedBy": [
+            "bgb.651b.1.2.1.single-sales-outlet-same-booking-before-payment",
+            "bgb.651b.1.2.2.total-price-offer-promise-or-invoice",
+            "bgb.651b.1.2.3.package-travel-designation-advertisement-or-promise",
+            "bgb.651b.1.3.deemed-organiser-and-no-mediation-defence"
+          ]
+        },
+        {
+          "paragraph": "651v",
+          "xmlDocumentId": "BJNR001950896BJNE279800123",
+          "sha256": "5c7d2f67659fb861f63a916d1b60f91f2365ba611f924092821e2f298c20884a",
+          "pinpoint": "Spezielle Pflichten des Reisevermittlers",
+          "usedBy": [
+            "bgb.651b.1.1.general-mediation-law-subject-to-sections-651v-and-651w"
+          ]
+        },
+        {
+          "paragraph": "651w",
+          "xmlDocumentId": "BJNR001950896BJNE279901129",
+          "sha256": "c411f328d50e1fd5e89cc49acf6bfc92c54e9b1767f4424a0856cf50435b1ffa",
+          "pinpoint": "Vermittlung verbundener Reiseleistungen als eigener Tatbestand",
+          "usedBy": [
+            "bgb.651b.1.1.general-mediation-law-subject-to-sections-651v-and-651w"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentPackageTravelAB"
+  ]
+}

@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "package-travel-contracts",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PackageTravelContractCases",
+  "limits": [
+    "Erfasst die Voraussetzungen der Pauschalreise und die getrennte Reichweite der Ausnahmen. Wohnzweck, touristische Wesensbestandteile, Unternehmerstellung und qualifizierte Fahrzeugklassen bleiben typisierte Beurteilungen.",
+    "Der konkret bezeichnete EG-FGV-Tatbestand ist als externer Klassifikationsbefund modelliert. Der Abruf https://www.gesetze-im-internet.de/eg-fgv/xml.zip lieferte am 10. Dezember 2026 HTTP 404. Es wurde keine fehlende historische Fassung ersetzt."
+  ],
+  "sections": [
+    {
+      "paragraph": "651a",
+      "xmlDocumentId": "BJNR001950896BJNE066807123",
+      "sha256": "f80ab40c8c5f7f55e3d5504d969447e5f5e21a3dc70c51cf3ec3ad5eed61e8df",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.651a.1.1.organiser-owes-package-travel",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Durch den Pauschalreisevertrag wird der Unternehmer (Reiseveranstalter) verpflichtet, dem Reisenden eine Pauschalreise zu verschaffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.Contract.bound",
+            "GermanLegalLean.BGB.PackageTravelContracts.Contract.applies",
+            "GermanLegalLean.BGB.PackageTravelContracts.Contract.supplyOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.actual_contract_binds_both_roles_but_agreed_price_is_its_own_question",
+            "GermanLegalLean.Independent.PackageTravelAB.concluded_package_requires_delivery_and_payment_of_agreed_price"
+          ],
+          "caseIds": [
+            "651a-TRANSPORT-HOTEL",
+            "651a-REISEPREISVEREINBARUNG-OFFEN",
+            "651a-GESCHAEFTSREISE-RAHMENVERTRAG"
+          ],
+          "premises": [
+            "Vertragsschluss und Unternehmereigenschaft sind dem konkreten Reisevertrag zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.651a.1.2.traveller-owes-agreed-price",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Reisende ist verpflichtet, dem Reiseveranstalter den vereinbarten Reisepreis zu zahlen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.Contract.paymentOwed",
+            "GermanLegalLean.BGB.PackageTravelContracts.Contract.owedPrice"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.actual_contract_binds_both_roles_but_agreed_price_is_its_own_question",
+            "GermanLegalLean.Independent.PackageTravelAB.concluded_package_requires_delivery_and_payment_of_agreed_price"
+          ],
+          "caseIds": [
+            "651a-TRANSPORT-HOTEL",
+            "651a-REISEPREISVEREINBARUNG-OFFEN"
+          ],
+          "premises": [
+            "Vereinbarung und Bezifferung des Preises sind getrennte Tatsachen."
+          ]
+        },
+        {
+          "id": "bgb.651a.2.1.two-different-travel-service-types-for-same-trip",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Pauschalreise ist eine Gesamtheit von mindestens zwei verschiedenen Arten von Reiseleistungen für den Zweck derselben Reise.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.independent",
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceFile.has",
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceFile.twoKinds",
+            "GermanLegalLean.BGB.PackageTravelContracts.PackageBundle.isPackage",
+            "GermanLegalLean.BGB.PackageTravelContracts.Contract.consumerScopeKind"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.travel_requires_different_independent_types_for_the_same_trip",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types",
+            "GermanLegalLean.Independent.PackageTravelAB.customer_request_or_choice_later_does_not_replace_two_types"
+          ],
+          "caseIds": [
+            "651a-TRANSPORT-HOTEL",
+            "651a-ZWEI-MIETFAHRZEUGE"
+          ],
+          "premises": [
+            "Die Arten werden nach Absatz 3 dedupliziert. Eine Vermietung eines Kraftfahrzeugs und eines Kraftrads allein ergeben dieselbe Art."
+          ]
+        },
+        {
+          "id": "bgb.651a.2.2.1.combination-at-traveller-request-or-selection",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 1,
+          "excerpt": "die von dem Vertrag umfassten Reiseleistungen auf Wunsch des Reisenden oder entsprechend seiner Auswahl zusammengestellt wurden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.Arrangement.qualified",
+            "GermanLegalLean.BGB.PackageTravelContracts.PackageBundle.isPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.customer_selection_and_real_later_choice_preserve_the_two_type_requirement",
+            "GermanLegalLean.Independent.PackageTravelAB.customer_request_or_choice_later_does_not_replace_two_types"
+          ],
+          "caseIds": [
+            "651a-ZUSAMMENSTELLUNG-AUF-WUNSCH",
+            "651a-ZWEI-MIETFAHRZEUGE"
+          ],
+          "premises": [
+            "Individuelle Zusammenstellung wahrt die Prüfung verschiedener in demselben Vertrag verbundener Arten."
+          ]
+        },
+        {
+          "id": "bgb.651a.2.2.2.selection-right-after-contract",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": 2,
+          "excerpt": "der Reiseveranstalter dem Reisenden in dem Vertrag das Recht einräumt, die Auswahl der Reiseleistungen aus seinem Angebot nach Vertragsschluss zu treffen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.Arrangement.qualified",
+            "GermanLegalLean.BGB.PackageTravelContracts.PackageBundle.isPackage"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.customer_selection_and_real_later_choice_preserve_the_two_type_requirement",
+            "GermanLegalLean.Independent.PackageTravelAB.customer_request_or_choice_later_does_not_replace_two_types"
+          ],
+          "caseIds": [
+            "651a-AUSWAHLRECHT-NACH-VERTRAG"
+          ],
+          "premises": [
+            "Auswahlrecht aus dem Angebot nach Vertragsschluss und seine Reichweite für dieselbe Reise sind ausdrücklich vereinbart."
+          ]
+        },
+        {
+          "id": "bgb.651a.3.1.1.passenger-transport",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "die Beförderung von Personen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceKind.hasType",
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.hasType"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.travel_requires_different_independent_types_for_the_same_trip",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types"
+          ],
+          "caseIds": [
+            "651a-PERSONENBEFOERDERUNG"
+          ],
+          "premises": [
+            "Vertragsgegenstand ist die Beförderung von Personen als eigener Leistungsanteil."
+          ]
+        },
+        {
+          "id": "bgb.651a.3.1.2.non-residential-accommodation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die Beherbergung, außer wenn sie Wohnzwecken dient",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceKind.hasType",
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.hasType"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.travel_requires_different_independent_types_for_the_same_trip",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types"
+          ],
+          "caseIds": [
+            "651a-SCHLAFPLATZ-REISEZWECK",
+            "651a-DAUERWOHNUNG"
+          ],
+          "premises": [
+            "Der Wohnzweck ist getrennt geprüft. Ein offener Wohnzweck genügt nicht zur Typzuordnung."
+          ]
+        },
+        {
+          "id": "bgb.651a.3.1.3a.rental-of-qualifying-four-wheel-motor-vehicles",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "von vierrädrigen Kraftfahrzeugen gemäß § 3 Absatz 1 der EG-Fahrzeuggenehmigungsverordnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.RentalVehicle.qualifies",
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceKind.hasType",
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.hasType"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.travel_requires_different_independent_types_for_the_same_trip",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types"
+          ],
+          "caseIds": [
+            "651a-VIERRAD"
+          ],
+          "premises": [
+            "Die konkret im BGB genannte Verordnungsfassung ist für die § 3-Qualifikation nicht im Archiv erschlossen. Der rechtliche Fahrzeugbefund wird als Prämisse verlangt, die Klassifikation bleibt ohne ihn offen."
+          ],
+          "buchstabe": "a"
+        },
+        {
+          "id": "bgb.651a.3.1.3b.rental-of-licence-class-a-motorcycles",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "von Krafträdern der Fahrerlaubnisklasse A gemäß § 6 Absatz 1 der Fahrerlaubnis-Verordnung",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.RentalVehicle.qualifies",
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceKind.hasType",
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.hasType"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.travel_requires_different_independent_types_for_the_same_trip",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types"
+          ],
+          "caseIds": [
+            "651a-KLASSE-A"
+          ],
+          "premises": [
+            "Die Zuordnung zur referenzierten Fahrerlaubnisklasse ist gesondert belegt. Die archivierte aktuelle FeV dient als Anschlussquelle. Ob die konkret zitierte Verordnungsfassung übereinstimmt, bleibt eine rechtliche Prämisse."
+          ],
+          "buchstabe": "b"
+        },
+        {
+          "id": "bgb.651a.3.1.4.other-tourist-service",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "jede touristische Leistung, die nicht Reiseleistung im Sinne der Nummern 1 bis 3 ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceKind.hasType",
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.hasType"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.quarter_essential_feature_and_late_choices_apply_only_to_single_major_type",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types"
+          ],
+          "caseIds": [
+            "651a-FUEHRUNG"
+          ],
+          "premises": [
+            "Die bezeichnete Aktivität ist eigenständig touristisch und fällt außerhalb der ersten drei Arten."
+          ]
+        },
+        {
+          "id": "bgb.651a.3.2.intrinsic-component-excluded",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Nicht als Reiseleistungen nach Satz 1 gelten Reiseleistungen, die wesensmäßig Bestandteil einer anderen Reiseleistung sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.independent",
+            "GermanLegalLean.BGB.PackageTravelContracts.Service.hasType"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.travel_requires_different_independent_types_for_the_same_trip",
+            "GermanLegalLean.Independent.PackageTravelAB.different_contract_items_need_distinct_independent_statutory_types"
+          ],
+          "caseIds": [
+            "651a-FRUEHSTUECK-IN-UNTERKUNFT"
+          ],
+          "premises": [
+            "Die Wesenseinheit ist eine differenzierte rechtliche Zuordnung je Leistungsposition."
+          ]
+        },
+        {
+          "id": "bgb.651a.4.1.1.non-essential-minor-tourist-services",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "keinen erheblichen Anteil am Gesamtwert der Zusammenstellung ausmachen und weder ein wesentliches Merkmal der Zusammenstellung darstellen noch als solches beworben werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceFile.onlyOneMajorAndTourism",
+            "GermanLegalLean.BGB.PackageTravelContracts.TourismException.minor",
+            "GermanLegalLean.BGB.PackageTravelContracts.TourismException.excludes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.quarter_essential_feature_and_late_choices_apply_only_to_single_major_type",
+            "GermanLegalLean.Independent.PackageTravelAB.combined_tourism_value_at_quarter_differs_from_value_below_it"
+          ],
+          "caseIds": [
+            "651a-REISEFUeHRUNG-UNTER-VIERTEL",
+            "651a-FUEHRUNG-ALS-WESENTLICH-BEWORBEN"
+          ],
+          "premises": [
+            "Genau eine Hauptleistungsart und zusätzliche touristische Leistungen. Wert, wesentliches Merkmal und entsprechende Werbung zählen unabhängig."
+          ]
+        },
+        {
+          "id": "bgb.651a.4.1.2.tourist-services-selected-and-agreed-after-main-performance-start",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "erst nach Beginn der Erbringung einer Reiseleistung im Sinne des Absatzes 3 Satz 1 Nummer 1 bis 3 ausgewählt und vereinbart werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.ServiceFile.onlyOneMajorAndTourism",
+            "GermanLegalLean.BGB.PackageTravelContracts.TouristTiming.afterStart",
+            "GermanLegalLean.BGB.PackageTravelContracts.TourismException.excludes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.quarter_essential_feature_and_late_choices_apply_only_to_single_major_type",
+            "GermanLegalLean.Independent.PackageTravelAB.tourism_selected_and_agreed_late_excludes_only_one_major_type"
+          ],
+          "caseIds": [
+            "651a-FUEHRUNG-ERST-NACH-LEISTUNGSBEGINN",
+            "651a-FUEHRUNG-GENAU-VIERTEL"
+          ],
+          "premises": [
+            "Beide Vorgänge aller touristischen Zusatzleistungen folgen dem belegten Beginn einer Hauptreiseleistung."
+          ]
+        },
+        {
+          "id": "bgb.651a.4.2.less-than-twenty-five-percent",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Touristische Leistungen machen im Sinne des Satzes 1 Nummer 1 keinen erheblichen Anteil am Gesamtwert der Zusammenstellung aus, wenn auf sie weniger als 25 Prozent des Gesamtwertes entfallen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.TourismValue.lessThanQuarter",
+            "GermanLegalLean.BGB.PackageTravelContracts.TourismException.minor"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.quarter_essential_feature_and_late_choices_apply_only_to_single_major_type",
+            "GermanLegalLean.Independent.PackageTravelAB.combined_tourism_value_at_quarter_differs_from_value_below_it"
+          ],
+          "caseIds": [
+            "651a-REISEFUeHRUNG-UNTER-VIERTEL",
+            "651a-FUEHRUNG-GENAU-VIERTEL",
+            "651a-PREISANTEIL-OFFEN"
+          ],
+          "premises": [
+            "Der Gesamtwert und Wert der touristischen Leistungen werden exakt in Cent verglichen. Die gesetzliche Grenze ist strikt."
+          ]
+        },
+        {
+          "id": "bgb.651a.5.1.occasional-non-profit-limited-group",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "nur gelegentlich, nicht zum Zwecke der Gewinnerzielung und nur einem begrenzten Personenkreis angeboten werden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.OccasionalOffer.excludes",
+            "GermanLegalLean.BGB.PackageTravelContracts.RegimeLimit.excludes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.scope_exclusions_use_the_price_boundary_and_distinguish_all_conditions",
+            "GermanLegalLean.Independent.PackageTravelAB.day_trip_price_duration_and_framework_boundaries_are_separate"
+          ],
+          "caseIds": [
+            "651a-GELEGENHEIT-NICHTKOMMERZIELL-BEGRENZT",
+            "651a-TRANSPORT-HOTEL"
+          ],
+          "premises": [
+            "Alle drei Merkmale sind kumulativ und für dieselbe Reise belegt."
+          ]
+        },
+        {
+          "id": "bgb.651a.5.2.under-twenty-four-hours-no-overnight-price-at-most-five-hundred",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "weniger als 24 Stunden dauern und keine Übernachtung umfassen (Tagesreisen) und deren Reisepreis 500 Euro nicht übersteigt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.DayTrip.excludes",
+            "GermanLegalLean.BGB.PackageTravelContracts.RegimeLimit.excludes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.scope_exclusions_use_the_price_boundary_and_distinguish_all_conditions",
+            "GermanLegalLean.Independent.PackageTravelAB.day_trip_price_duration_and_framework_boundaries_are_separate"
+          ],
+          "caseIds": [
+            "651a-TAGESREISE-GENAU-500-EUR",
+            "651a-TAGESREISE-UEBER-500-EUR"
+          ],
+          "premises": [
+            "Dauer, fehlende Übernachtung und höchstens 500 Euro sind für die gewöhnliche Buchungsart kumulativ. § 651c Abs. 3 verändert die Preisbedingung."
+          ]
+        },
+        {
+          "id": "bgb.651a.5.3.business-travel-under-general-agreement",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "auf der Grundlage eines Rahmenvertrags für die Organisation von Geschäftsreisen mit einem Reisenden, der Unternehmer ist, für dessen unternehmerische Zwecke geschlossen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PackageTravelContracts.BusinessBasis.excludes",
+            "GermanLegalLean.BGB.PackageTravelContracts.RegimeLimit.excludes"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PackageTravelContractCases.scope_exclusions_use_the_price_boundary_and_distinguish_all_conditions",
+            "GermanLegalLean.Independent.PackageTravelAB.day_trip_price_duration_and_framework_boundaries_are_separate"
+          ],
+          "caseIds": [
+            "651a-GESCHAEFTSREISE-RAHMENVERTRAG",
+            "651a-TRANSPORT-HOTEL"
+          ],
+          "premises": [
+            "Konkreter Rahmenvertrag, Unternehmerstellung und der von ihm erfasste unternehmerische Zweck sind getrennt belegt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "14",
+          "xmlDocumentId": "BJNR001950896BJNE244701377",
+          "sha256": "c72b4bb33a75aafd2fda05e1940907d917efa3bf28dbdf7427745f0e52b85b3a",
+          "pinpoint": "Unternehmerstellung und Geschäftsreisezweck",
+          "usedBy": [
+            "bgb.651a.1.1.organiser-owes-package-travel",
+            "bgb.651a.5.3.business-travel-under-general-agreement"
+          ]
+        },
+        {
+          "paragraph": "312",
+          "xmlDocumentId": "BJNR001950896BJNE260909129",
+          "sha256": "ae4ba3ebbc9fe69773402fa97bff2b8041315fbe495d0243ccf0da7129eab029",
+          "pinpoint": "Abs. 6, separate Verwendung einer tatsächlich belegten Reisevertragseinordnung",
+          "usedBy": [
+            "bgb.651a.2.1.two-different-travel-service-types-for-same-trip"
+          ]
+        },
+        {
+          "paragraph": "651c",
+          "xmlDocumentId": "BJNR001950896BJNE067003123",
+          "sha256": "988a157314fc1e298a99e70dc5992e8ba7b43f469f7281083e2e6c124dd06016",
+          "pinpoint": "Abs. 3, preisunabhängige Tagesreiseausnahme bei verbundenen Online-Buchungen",
+          "usedBy": [
+            "bgb.651a.5.2.under-twenty-four-hours-no-overnight-price-at-most-five-hundred"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fev-gii-xml-20261026-220006",
+      "statute": "Fahrerlaubnis-Verordnung",
+      "url": "https://www.gesetze-im-internet.de/fev_2010/xml.zip",
+      "path": "sources/originals/fev-gii-xml-20261026-220006/xml.zip",
+      "retrievedAt": "2026-12-10T04:40:09Z",
+      "retrievalEvidence": "HTTP 200 und unveränderter ZIP-Abruf mit HTTP-Date 2026-12-10T04:40:09Z, Last-Modified 2026-10-26T21:00:07Z.",
+      "sha256": "324a3e3a8f7743a71c83639cb6252a479f3e3cb66fe900f10045dcaae381e7c3",
+      "xmlSha256": "d7b1c3ce1b1a228ae3060ce4c42d0879b8a082488e3d70a3f4743374de8f66a8",
+      "xmlMember": "BJNR198000010.xml",
+      "documentId": "BJNR198000010",
+      "providerBuildDate": "20261026220006",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 V v. 12.8.2026 I Nr. 236",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 (Nr. 41) ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gelesener aktueller Anschlusswortlaut. Übereinstimmung der konkreten Klassifikation mit der im BGB zitierten Vorschrift und zeitliche Zuordnung für den Fall bleiben darzulegen.",
+      "promulgationEvidence": "Der Anbieter nennt Art. 3 der Verordnung vom 12. August 2026, BGBl. 2026 I Nr. 236. Für die konkret im BGB bezeichnete Fassung ist die selbständige Prüfung offen.",
+      "sections": [
+        {
+          "paragraph": "6",
+          "xmlDocumentId": "BJNR198000010BJNE000812124",
+          "sha256": "967a5f30c6c16d14794111b47ff006b958f82e1dc957871a499fe0282ba57701",
+          "pinpoint": "Abs. 1, Einordnung der Krafträder in Klasse A",
+          "usedBy": [
+            "bgb.651a.3.1.3b.rental-of-licence-class-a-motorcycles"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentPackageTravelAB"
+  ]
+}
