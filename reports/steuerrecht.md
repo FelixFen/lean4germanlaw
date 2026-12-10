@@ -2,9 +2,9 @@
 
 | Gesetz | Paragraphennummern | Mit Regeltext | Statusvermerke | Ausführbare Zweige | Getestete Eingaben |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| EStG | 248 | 221 | 27 | 3093 | 36056 |
-| AO | 504 | 494 | 10 | 2241 | 17244 |
-| UStG | 88 | 83 | 5 | 1229 | 39890 |
+| EStG | 248 | 221 | 27 | 5796 | 72371 |
+| AO | 504 | 494 | 10 | 3298 | 24653 |
+| UStG | 88 | 83 | 5 | 1978 | 49831 |
 
 Lean hat 50 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigkeiten geprüft. Die Zählung löst Sammelvermerke in einzelne Nummern auf.
 
@@ -26,17 +26,17 @@ Das JSON-Inventar führt für jeden Absatz die zugehörigen Regelnummern auf. `p
 
 ### Fundstellen innerhalb der Absätze
 
-| Gesetz | Textpassagen | Mit eindeutigem Direktzitat | Passagen mit ausdrücklicher Ausnahmesprache | Davon mit Direktzitat |
-| --- | ---: | ---: | ---: | ---: |
-| EStG | 5843 | 2295 | 407 | 369 |
-| AO | 2741 | 2085 | 241 | 241 |
-| UStG | 1259 | 825 | 146 | 141 |
+| Gesetz | Textpassagen | Mit eindeutigem Direktzitat | Aktive Listenelemente | Davon mit Regelbeleg | Passagen mit ausdrücklicher Ausnahmesprache | Davon mit Direktzitat |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| EStG | 5843 | 5121 | 1503 | 1503 | 625 | 625 |
+| AO | 2741 | 2536 | 1179 | 1179 | 388 | 388 |
+| UStG | 1259 | 1183 | 735 | 735 | 194 | 194 |
 
-Eine Passage ist ein Textstück des XML mit derselben Satzmarke und Gliederung, beispielsweise ein Buchstabe oder eine Tabellenzelle. Ein Direktzitat verknüpft einen Ausschnitt eindeutig mit einer ausführbaren Regel. Eine Regel kann mehrere Voraussetzungen zusammen behandeln. Der Suchfilter für Ausnahmesprache erfasst unter anderem „es sei denn“ und „gilt nicht“. Sonderfälle können auch ohne solche Wörter formuliert sein. Aus diesen Zahlen lässt sich keine vollständige semantische Abdeckung ableiten.
+Eine Passage ist ein Textstück des XML mit derselben Satzmarke und Gliederung, beispielsweise ein Buchstabe oder eine Tabellenzelle. Ein Direktzitat verknüpft einen Ausschnitt eindeutig mit einer ausführbaren Regel. Eine Regel kann mehrere Voraussetzungen zusammen behandeln. Ein aktives Listenelement zählt einzeln, auch bei wiederholter Nummerierung. Sein Regelbeleg kann in einem untergeordneten Buchstaben stehen. Der Suchfilter für Ausnahmesprache erfasst unter anderem „es sei denn“ und „gilt nicht“. Sonderfälle können auch ohne solche Wörter formuliert sein. Aus diesen Zahlen lässt sich keine vollständige semantische Abdeckung ableiten.
 
 ## EStG
 
-[estg.tsv](../sources/tax/rules/estg.tsv) · [estg-tabellen.tsv](../sources/tax/rules/estg-tabellen.tsv) · [estg-anwendung.tsv](../sources/tax/rules/estg-anwendung.tsv) · [estg-kindergeld-zulagen.tsv](../sources/tax/rules/estg-kindergeld-zulagen.tsv) · [estg-26-61.tsv](../sources/tax/rules/estg-26-61.tsv) · [estg-anlagen.tsv](../sources/tax/rules/estg-anlagen.tsv)
+[estg.tsv](../sources/tax/rules/estg.tsv) · [estg-tabellen.tsv](../sources/tax/rules/estg-tabellen.tsv) · [estg-anwendung.tsv](../sources/tax/rules/estg-anwendung.tsv) · [estg-kindergeld-zulagen.tsv](../sources/tax/rules/estg-kindergeld-zulagen.tsv) · [estg-26-61.tsv](../sources/tax/rules/estg-26-61.tsv) · [estg-anlagen.tsv](../sources/tax/rules/estg-anlagen.tsv) · [estg-44b-50j.tsv](../sources/tax/rules/estg-44b-50j.tsv) · [estg-51.tsv](../sources/tax/rules/estg-51.tsv)
 
 Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/estg.json)
 
@@ -60,7 +60,7 @@ Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Q
 
 ## AO
 
-[ao-001-180.tsv](../sources/tax/rules/ao-001-180.tsv) · [ao-181-260.tsv](../sources/tax/rules/ao-181-260.tsv) · [ao-261-415.tsv](../sources/tax/rules/ao-261-415.tsv) · [ao-mustersatzung.tsv](../sources/tax/rules/ao-mustersatzung.tsv)
+[ao-001-180.tsv](../sources/tax/rules/ao-001-180.tsv) · [ao-181-260.tsv](../sources/tax/rules/ao-181-260.tsv) · [ao-261-415.tsv](../sources/tax/rules/ao-261-415.tsv) · [ao-mustersatzung.tsv](../sources/tax/rules/ao-mustersatzung.tsv) · [ao-weitere-1-180.tsv](../sources/tax/rules/ao-weitere-1-180.tsv) · [ao-weitere-181-415.tsv](../sources/tax/rules/ao-weitere-181-415.tsv)
 
 Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/ao.json)
 
@@ -80,7 +80,7 @@ Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Q
 
 ## UStG
 
-[ustg.tsv](../sources/tax/rules/ustg.tsv) · [ustg-einzelfaelle.tsv](../sources/tax/rules/ustg-einzelfaelle.tsv)
+[ustg.tsv](../sources/tax/rules/ustg.tsv) · [ustg-einzelfaelle.tsv](../sources/tax/rules/ustg-einzelfaelle.tsv) · [ustg-1-14c.tsv](../sources/tax/rules/ustg-1-14c.tsv)
 
 Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/ustg.json)
 
