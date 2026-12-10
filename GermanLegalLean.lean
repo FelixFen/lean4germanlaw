@@ -6,3 +6,4 @@ import GermanLegalLean.Analysis.Report
 import GermanLegalLean.Verification.EngagementCases
 import GermanLegalLean.Verification.EmploymentTransferCases
 import GermanLegalLean.Verification.ServiceRemunerationCases
+import GermanLegalLean.Verification.ServiceProtectionCases

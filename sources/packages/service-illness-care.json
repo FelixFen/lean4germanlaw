@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "id": "service-illness-care",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ServiceIllnessCare",
+  "limits": [
+    "Betriebliche Dauer und Inanspruchnahme der Erwerbstätigkeit, Aufnahme in die häusliche Gemeinschaft und Beginn der konkret bezeichneten Erkrankung sind getrennte Befunde. Der Bedarf an erforderlicher Verpflegung und ärztlicher Behandlung wird für den jeweiligen Zeitpunkt bestimmt.",
+    "Die Dauer von sechs Wochen wird nach rechtlich festgestellter kalendarischer Grundlage ab dem maßgeblichen Beginn berechnet. Ereignisfrist und bestätigter Tagesbeginn sind unterschiedliche Berechnungseingaben.",
+    "Die Ausnahme nach § 617 Absatz 1 Satz 4 betrifft eine durch den Dienstberechtigten wegen dieser Erkrankung wirksam ausgesprochene Kündigung gemäß § 626 und deren konkretes Ende. Ein anderes selbständig wirksames Ende bleibt maßgeblich.",
+    "Satz 3 prüft bereits entstandene Kosten und eine rechtlich geschuldete Vergütung desselben Krankheitszeitraums. Der Anrechnungsbetrag ist durch beide Beträge begrenzt. Ein Anspruch auf die Vergütung wird gesondert geprüft.",
+    "§ 617 Absatz 2 verlangt Vorsorge sowohl für Verpflegung als auch für ärztliche Behandlung. Vollschutz eines belegten Trägers genügt. Ein lückenhafter Einzelbefund lässt den Ausschluss offen. Bei vollständiger Gesamtprüfung führt bestätigte Teilleistung allein nach dieser Auslegung zu keinem vollständigen Ausschluss. Der konkrete Bedarf bleibt eigenständig zu prüfen."
+  ],
+  "sections": [
+    {
+      "paragraph": "617",
+      "xmlDocumentId": "BJNR001950896BJNE063302377",
+      "sha256": "c54aa907b76d4a3440963ade80579bc576c3a23f48020495e4471237807afd50",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.617.1.1.required-board-and-medical-care-up-to-six-weeks",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die erforderliche Verpflegung und ärztliche Behandlung bis zur Dauer von sechs Wochen, jedoch nicht über die Beendigung des Dienstverhältnisses hinaus, zu gewähren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.ActivityExtent.qualifies",
+            "GermanLegalLean.BGB.ServiceIllnessCare.HouseholdReview.applies",
+            "GermanLegalLean.BGB.ServiceIllnessCare.SixWeekBasis.openAt",
+            "GermanLegalLean.BGB.ServiceIllnessCare.ServiceEnd.permits",
+            "GermanLegalLean.BGB.ServiceIllnessCare.IllnessCare.base",
+            "GermanLegalLean.BGB.ServiceIllnessCare.IllnessCare.owed",
+            "GermanLegalLean.BGB.ServiceIllnessCare.illnessFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.Examples.care_requires_contract_household_and_no_intent_or_gross_negligence",
+            "GermanLegalLean.BGB.ServiceIllnessCare.Examples.six_weeks_use_calendar_basis_and_a_distinct_dismissal_ground",
+            "GermanLegalLean.Verification.ServiceProtectionCases.six_weeks_are_calendrical_and_other_end_matters_independently",
+            "GermanLegalLean.Verification.ServiceProtectionCases.actual_hospital_provision_cost_credit_and_fault_have_different_triggers"
+          ],
+          "caseIds": [
+            "SI-PFLEGE-KOSTEN",
+            "SI-SECHS-WOCHEN-LETZTER-TAG",
+            "SI-SECHS-WOCHEN-ABGELAUFEN",
+            "SI-KALENDERBASIS-OFFEN",
+            "SI-ANDERES-DIENSTENDE",
+            "SI-GROB-FAHRLAESSIG"
+          ],
+          "premises": [
+            "Dauerndes Dienstverhältnis als vollständige oder hauptsächliche Erwerbstätigkeit. Haushalt, Erkrankung, Bedarf, fehlende vorsätzliche oder grob fahrlässige Herbeiführung und kalendarischer Zeitraum sind fallbezogen geprüft."
+          ]
+        },
+        {
+          "id": "bgb.617.1.2.care-by-admission-to-medical-institution",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Verpflegung und ärztliche Behandlung kann durch Aufnahme des Verpflichteten in eine Krankenanstalt gewährt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.HospitalAdmission.provides",
+            "GermanLegalLean.BGB.ServiceIllnessCare.illnessFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.Examples.care_requires_no_provider_of_both_and_uses_verified_hospital_and_costs",
+            "GermanLegalLean.Verification.ServiceProtectionCases.actual_hospital_provision_cost_credit_and_fault_have_different_triggers"
+          ],
+          "caseIds": [
+            "SI-PFLEGE-KOSTEN",
+            "SI-ANDERER-PATIENT"
+          ],
+          "premises": [
+            "Tatsächliche Aufnahme der dienstverpflichteten Person wegen derselben Erkrankung und erforderliche Leistungen der rechtlich eingeordneten Krankenanstalt."
+          ]
+        },
+        {
+          "id": "bgb.617.1.3.cost-credit-against-remuneration-owed-during-illness",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Kosten können auf die für die Zeit der Erkrankung geschuldete Vergütung angerechnet werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.CareCostCredit.amount",
+            "GermanLegalLean.BGB.ServiceIllnessCare.CareCostCredit.permitted",
+            "GermanLegalLean.BGB.ServiceIllnessCare.illnessFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.Examples.care_requires_no_provider_of_both_and_uses_verified_hospital_and_costs",
+            "GermanLegalLean.Verification.ServiceProtectionCases.actual_hospital_provision_cost_credit_and_fault_have_different_triggers"
+          ],
+          "caseIds": [
+            "SI-PFLEGE-KOSTEN",
+            "SI-FEHLENDE-VERGUETUNG"
+          ],
+          "premises": [
+            "Konkrete angefallene Kosten des Dienstberechtigten und geschuldete Vergütung beziehen sich auf denselben geprüften Krankheitszeitraum."
+          ]
+        },
+        {
+          "id": "bgb.617.1.4.disregard-qualifying-dismissal-for-this-illness",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Wird das Dienstverhältnis wegen der Erkrankung von dem Dienstberechtigten nach § 626 gekündigt, so bleibt die dadurch herbeigeführte Beendigung des Dienstverhältnisses außer Betracht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.DismissalReview.excludesEnd",
+            "GermanLegalLean.BGB.ServiceIllnessCare.OtherEnd.permits",
+            "GermanLegalLean.BGB.ServiceIllnessCare.ServiceEnd.illnessException",
+            "GermanLegalLean.BGB.ServiceIllnessCare.illnessFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.Examples.six_weeks_use_calendar_basis_and_a_distinct_dismissal_ground",
+            "GermanLegalLean.Verification.ServiceProtectionCases.six_weeks_are_calendrical_and_other_end_matters_independently"
+          ],
+          "caseIds": [
+            "SI-626-WEGEN-ERKRANKUNG",
+            "SI-ANDERES-DIENSTENDE",
+            "SI-626-UND-ANDERES-ENDE"
+          ],
+          "premises": [
+            "Wirksame Kündigung nach § 626 durch den Dienstberechtigten gerade wegen der konkreten Erkrankung und genaue Zuordnung des dadurch verursachten rechtlichen Endes."
+          ]
+        },
+        {
+          "id": "bgb.617.2.1.no-duty-if-insurance-or-public-care-provides-both",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Verpflichtung des Dienstberechtigten tritt nicht ein, wenn für die Verpflegung und ärztliche Behandlung durch eine Versicherung oder durch eine Einrichtung der öffentlichen Krankenpflege Vorsorge getroffen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.CareCoverage.excludes",
+            "GermanLegalLean.BGB.ServiceIllnessCare.IllnessCare.owed",
+            "GermanLegalLean.BGB.ServiceIllnessCare.illnessFindings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ServiceIllnessCare.Examples.care_requires_no_provider_of_both_and_uses_verified_hospital_and_costs",
+            "GermanLegalLean.Verification.ServiceProtectionCases.full_coverage_and_unrecorded_coverage_do_not_mean_the_same",
+            "GermanLegalLean.Verification.ServiceProtectionCases.partial_single_policy_does_not_settle_coverage_but_a_complete_review_can"
+          ],
+          "caseIds": [
+            "SI-VERSICHERUNG",
+            "SI-OEFFENTLICHE-PFLEGE",
+            "SI-OEFFENTLICHE-PFLEGE-TEILWEISE",
+            "SI-GESAMTPRUEFUNG-NUR-VERPFLEGUNG",
+            "SI-VERSORGUNG-OFFEN"
+          ],
+          "premises": [
+            "Leistungsträger und Deckung beider erforderlicher Leistungen im konkret geprüften Krankheitszeitraum sind bestimmt."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Rechtliche Geltung des gepinnten Wortlauts und seine Anwendung auf die konkrete Rechtsfrage sind fallbezogene Befunde.",
+      "promulgationEvidence": "Der konsolidierte Direktabruf pinnt den Wortlaut der Anschlussnormen. Zeitlich einschlägige Übergangsfragen bleiben ein eigener Befund.",
+      "sections": [
+        {
+          "paragraph": "611",
+          "xmlDocumentId": "BJNR001950896BJNE062602377",
+          "sha256": "0ea0b76a16f27ba698c2e934d83579d4bf06ba49798cca9b57e5e05d7188dfe4",
+          "pinpoint": "Dienstvertrag mit konkret zugeordneten Parteien und Dienstleistungen.",
+          "usedBy": [
+            "bgb.617.1.1.required-board-and-medical-care-up-to-six-weeks"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Absätze 1 und 2 zum maßgeblichen Beginn der kalendarischen Frist.",
+          "usedBy": [
+            "bgb.617.1.1.required-board-and-medical-care-up-to-six-weeks"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Absatz 2 zur in Wochen bemessenen gesetzlichen Frist.",
+          "usedBy": [
+            "bgb.617.1.1.required-board-and-medical-care-up-to-six-weeks"
+          ]
+        },
+        {
+          "paragraph": "626",
+          "xmlDocumentId": "BJNR001950896BJNE064202377",
+          "sha256": "c5f8f351237345b12e357c1ba99f7c3a2271483c6ef088bc2cf06f3ab5fa3003",
+          "pinpoint": "Absätze 1 und 2. Rechtlich wirksamer wichtiger Grund und Rechtzeitigkeit der konkret zugeordneten Kündigung.",
+          "usedBy": [
+            "bgb.617.1.4.disregard-qualifying-dismissal-for-this-illness"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.ServiceProtectionCases"
+  ]
+}

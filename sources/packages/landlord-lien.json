@@ -1,0 +1,656 @@
+{
+  "schemaVersion": 1,
+  "id": "landlord-lien",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.LandlordLien",
+  "limits": [
+    "Bewertet werden einzelne zugeordnete Pfandobjekte und Forderungen im sachlich und zeitlich einschlägigen Mietverhältnis. Ein erneutes Einbringen wird als eigenständiger Einbringungsvorgang erfasst. Eigentumswechsel, Vollstreckungsverwertung und Rangfragen außerhalb § 562d bleiben Anschlussmaterien.",
+    "Die Pfändbarkeit der Sache, der Beginn des rechtlich einschlägigen Mietjahrs und der Zeitraum einer Mietforderung sind eigenständige rechtliche Fallfeststellungen. Bei einer unaufgeteilten Forderung über mehrere Mietjahre muss der jeweils geltend gemachte Teil bestimmt sein.",
+    "Entfernung, Kenntnis, wirksamer Widerspruch und Auszug werden auf genau dieselbe Pfandepisode bezogen. Gewöhnliche Lebensverhältnisse und offenbar ausreichende verbliebene Sachen begrenzen den Widerspruch. Die Erkenntnisse über die Kenntnisnahme werden auch gegenüber einem späteren Datensatz für dieselbe Entfernung abgeglichen.",
+    "Die Monatsfrist läuft ab rechtlich erheblicher erster Kenntnis vom konkreten Abtransport. Gerichtliche Geltendmachung, deren rechtlich maßgeblicher Zeitpunkt und eine gesetzliche Werktagsverschiebung werden für diesen Vorgang gesondert beschrieben. Fehlende Belege für die gerichtliche Geltendmachung gelten nur bei ausdrücklich vollständiger Prüfung als deren Ausbleiben.",
+    "Die geleistete Sicherheit muss sowohl rechtlich wirksam als auch dem konkret behandelten Pfandrecht zugeordnet sein. Vollständige Abwendung seiner Geltendmachung und wertbezogene Freigabe der einzelnen Sache sind getrennte Rechtsfolgen. Die besondere Jahresgrenze bei einer Drittpfändung betrifft nur den älteren Mietanteil gegenüber diesem Gläubiger."
+  ],
+  "sections": [
+    {
+      "paragraph": "562",
+      "xmlDocumentId": "BJNR001950896BJNE056602377",
+      "sha256": "712fa4cad5778fda66eb333071be4cf9ab5a84613e6d7e1fe3f93ed859e459cd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.562.1.1.landlords-lien-for-lease-claims-on-introduced-tenant-items",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vermieter hat für seine Forderungen aus dem Mietverhältnis ein Pfandrecht an den eingebrachten Sachen des Mieters.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.SecuredClaim.bound",
+            "GermanLegalLean.BGB.LandlordLien.Lien.scope",
+            "GermanLegalLean.BGB.LandlordLien.Lien.arose",
+            "GermanLegalLean.BGB.LandlordLien.Lien.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.creation_is_distinct_from_claim_enforcement_and_uses_lease_years"
+          ],
+          "caseIds": [
+            "LL-EINGEBRACHTE-PFAENDBARE-SACHE",
+            "LL-DRITTEIGENTUM"
+          ],
+          "premises": [
+            "Forderung, Wohnung oder Mietgrundstück, konkrete Einbringung und Eigentum des Mieters sind im gesetzlich erfassten Zeitraum zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.562.1.2.unattachable-things-excluded",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Es erstreckt sich nicht auf die Sachen, die der Pfändung nicht unterliegen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Lien.arose",
+            "GermanLegalLean.BGB.LandlordLien.Lien.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.creation_is_distinct_from_claim_enforcement_and_uses_lease_years"
+          ],
+          "caseIds": [
+            "LL-EINGEBRACHTE-PFAENDBARE-SACHE",
+            "LL-UNPFAENDBARE-SACHE"
+          ],
+          "premises": [
+            "Die Pfändbarkeit gerade dieser Sache wird nach dem einschlägigen Vollstreckungsrecht geprüft."
+          ]
+        },
+        {
+          "id": "bgb.562.2.1.future-compensation-not-enforceable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für künftige Entschädigungsforderungen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.SecuredClaim.futureCompensation",
+            "GermanLegalLean.BGB.LandlordLien.Lien.mayEnforceClaim",
+            "GermanLegalLean.BGB.LandlordLien.Lien.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.creation_is_distinct_from_claim_enforcement_and_uses_lease_years"
+          ],
+          "caseIds": [
+            "LL-KUENFTIGE-ENTSCHAEDIGUNG"
+          ],
+          "premises": [
+            "Für die konkret betroffene Forderung aus dem Mietverhältnis wird geprüft, ob sie künftig geschuldete Entschädigung ist. Die Sperre betrifft die Geltendmachung."
+          ]
+        },
+        {
+          "id": "bgb.562.2.1.rent-beyond-current-and-following-lease-year-not-enforceable",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für die Miete für eine spätere Zeit als das laufende und das folgende Mietjahr kann das Pfandrecht nicht geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.RentPeriod.checked",
+            "GermanLegalLean.BGB.LandlordLien.leaseYearBoundary",
+            "GermanLegalLean.BGB.LandlordLien.LeaseYearReview.inAllowedYears",
+            "GermanLegalLean.BGB.LandlordLien.Lien.mayEnforceClaim",
+            "GermanLegalLean.BGB.LandlordLien.Lien.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.creation_is_distinct_from_claim_enforcement_and_uses_lease_years"
+          ],
+          "caseIds": [
+            "LL-LETZTER-MONAT-DES-FOLGENDEN-MIETJAHRS",
+            "LL-SPAETER-ALS-FOLGENDES-MIETJAHR"
+          ],
+          "premises": [
+            "Laufendes Mietjahr und Beginn des übernächsten Mietjahrs werden anhand des für die Geltendmachung belegten Mietjahrs bestimmt. Teilbeträge an der Grenze sind gesondert zuzuordnen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "562a",
+      "xmlDocumentId": "BJNR001950896BJNE246801377",
+      "sha256": "6c03c4b4d0841e093facf6a70d28bd37083cac983be4af4b3bac6c3b759b65ba",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.562a.1.removal-extinguishes-lien",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Das Pfandrecht des Vermieters erlischt mit der Entfernung der Sachen von dem Grundstück",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.assigned",
+            "GermanLegalLean.BGB.LandlordLien.Removal.taken",
+            "GermanLegalLean.BGB.LandlordLien.Removal.extinguishes",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.removal_without_knowledge_or_valid_objection_differs_from_ordinary_removal"
+          ],
+          "caseIds": [
+            "LL-ENTFERNUNG-MIT-KENNTNIS",
+            "LL-GEWOEHNLICHER-LEBENSVERLAUF"
+          ],
+          "premises": [
+            "Entfernung und Einbringung sind derselben Sache, demselben Grundstück und demselben Einbringungsvorgang zugeordnet. Die gesetzlichen Ausnahmen werden geprüft."
+          ]
+        },
+        {
+          "id": "bgb.562a.1.removal-without-knowledge-preserves-lien",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "außer wenn diese ohne Wissen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.unaware",
+            "GermanLegalLean.BGB.LandlordLien.Removal.preserves",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.removal_without_knowledge_or_valid_objection_differs_from_ordinary_removal"
+          ],
+          "caseIds": [
+            "LL-ENTFERNUNG-OHNE-KENNTNIS"
+          ],
+          "premises": [
+            "Festgestellt ist das Fehlen der rechtlich maßgeblichen Kenntnis des Vermieters von genau dieser Entfernung. Die nachträgliche Kenntnis wird für § 562b Abs. 2 gesondert erhoben."
+          ]
+        },
+        {
+          "id": "bgb.562a.1.removal-despite-valid-objection-preserves-lien",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder unter Widerspruch des Vermieters erfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayObject",
+            "GermanLegalLean.BGB.LandlordLien.Removal.opposed",
+            "GermanLegalLean.BGB.LandlordLien.Removal.preserves",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.removal_without_knowledge_or_valid_objection_differs_from_ordinary_removal"
+          ],
+          "caseIds": [
+            "LL-ENTFERNUNG-TROTZ-WIDERSPRUCH",
+            "LL-GEWOEHNLICHER-LEBENSVERLAUF"
+          ],
+          "premises": [
+            "Geprüft wird ein gerade dieser Entfernung rechtlich entgegenstehender Widerspruch des Vermieters."
+          ]
+        },
+        {
+          "id": "bgb.562a.2.no-objection-to-ordinary-removal",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Vermieter kann nicht widersprechen, wenn sie den gewöhnlichen Lebensverhältnissen entspricht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.ordinary",
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayObject",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.removal_without_knowledge_or_valid_objection_differs_from_ordinary_removal"
+          ],
+          "caseIds": [
+            "LL-GEWOEHNLICHER-LEBENSVERLAUF"
+          ],
+          "premises": [
+            "Die konkrete Entfernung entspricht nach fachlicher Einordnung den normalen Lebensverhältnissen des Mieters."
+          ]
+        },
+        {
+          "id": "bgb.562a.2.no-objection-if-remaining-items-plainly-suffice",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "oder wenn die zurückbleibenden Sachen zur Sicherung des Vermieters offenbar ausreichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.enoughRemains",
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayObject",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.removal_without_knowledge_or_valid_objection_differs_from_ordinary_removal"
+          ],
+          "caseIds": [
+            "LL-OFFENBAR-AUSREICHENDE-SACHEN"
+          ],
+          "premises": [
+            "Die rechtliche und wirtschaftliche Eignung der anderen verbleibenden Sachen ist für die Sicherung des betroffenen Vermieters festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "562b",
+      "xmlDocumentId": "BJNR001950896BJNE246901377",
+      "sha256": "cfd89d7cd5cdc198e7130e92ee37b9d303f9bb8ee9e7f010ae4aea2aca79cdc5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.562b.1.1.prevent-removal-without-court-if-entitled-to-object",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Vermieter darf die Entfernung der Sachen, die seinem Pfandrecht unterliegen, auch ohne Anrufen des Gerichts verhindern, soweit er berechtigt ist, der Entfernung zu widersprechen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayPrevent",
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayObject",
+            "GermanLegalLean.BGB.LandlordLien.SecurityReview.doesNotBar"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.self_help_and_recovery_require_the_same_item_and_actual_move_out",
+            "GermanLegalLean.BGB.LandlordLien.Examples.security_distinguishes_avoidance_and_release_of_the_particular_item"
+          ],
+          "caseIds": [
+            "LL-BEVORSTEHENDE-ENTFERNUNG",
+            "LL-GEWOEHNLICHER-LEBENSVERLAUF"
+          ],
+          "premises": [
+            "Geprüft wird die Rechtsbefugnis zum Verhindern der unmittelbar zugeordneten Entfernung. Das Pfandrecht erfasst die Sache, und eine Sicherheitsleistung hindert die Geltendmachung nicht."
+          ]
+        },
+        {
+          "id": "bgb.562b.1.2.possession-on-tenants-moving-out",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wenn der Mieter auszieht, darf der Vermieter diese Sachen in seinen Besitz nehmen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayTakeAtExit",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.self_help_and_recovery_require_the_same_item_and_actual_move_out"
+          ],
+          "caseIds": [
+            "LL-BESITZNAHME-BEIM-AUSZUG",
+            "LL-ERST-NACH-AUSZUG-EINGEBRACHT",
+            "LL-EINBRINGUNG-UND-AUSZUG-GLEICHZEITIG-ERFASST"
+          ],
+          "premises": [
+            "Die noch auf dem Grundstück befindliche Sache wurde bereits vor dem konkret maßgeblichen Auszug eingebracht. Bei gleichen Zeitmarken und ungeklärter Reihenfolge bleibt der Befund offen."
+          ]
+        },
+        {
+          "id": "bgb.562b.2.1.reclaim-for-return-to-property",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind die Sachen ohne Wissen oder unter Widerspruch des Vermieters entfernt worden, so kann er die Herausgabe zum Zwecke der Zurückschaffung auf das Grundstück",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.preserves",
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayRecover",
+            "GermanLegalLean.BGB.LandlordLien.RecoveryWindow.supersededByLapse"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.self_help_and_recovery_require_the_same_item_and_actual_move_out",
+            "GermanLegalLean.BGB.LandlordLien.Examples.knowledge_court_assertion_and_month_end_are_separate"
+          ],
+          "caseIds": [
+            "LL-ENTFERNUNG-OHNE-KENNTNIS",
+            "LL-MONAT-ABGELAUFEN",
+            "LL-WIDERSPRUECHLICHE-KENNTNIS"
+          ],
+          "premises": [
+            "Der geltend gemachte Zweck ist die Rückführung derselben Sache auf das betroffene Grundstück. Die Ausnahme vom Erlöschen und ein etwaiger Ablauf der gerichtlichen Monatsfrist werden geprüft."
+          ]
+        },
+        {
+          "id": "bgb.562b.2.1.claim-possession-after-tenant-moved-out",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Mieter ausgezogen ist, die Überlassung des Besitzes verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayDemandPossession",
+            "GermanLegalLean.BGB.LandlordLien.Removal.mayRecover"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.self_help_and_recovery_require_the_same_item_and_actual_move_out"
+          ],
+          "caseIds": [
+            "LL-BESITZANSPRUCH-NACH-AUSZUG"
+          ],
+          "premises": [
+            "Neben der entfernungsbezogenen Herausgabe sind die konkret zuständige Mietpartei und ihr tatsächlicher Auszug belegt."
+          ]
+        },
+        {
+          "id": "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Pfandrecht erlischt mit dem Ablauf eines Monats, nachdem der Vermieter von der Entfernung der Sachen Kenntnis erlangt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.RecoveryWindow.knowledge",
+            "GermanLegalLean.BGB.LandlordLien.RecoveryWindow.deadline",
+            "GermanLegalLean.BGB.LandlordLien.RecoveryWindow.supersededByLapse",
+            "GermanLegalLean.BGB.LandlordLien.Removal.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.knowledge_court_assertion_and_month_end_are_separate"
+          ],
+          "caseIds": [
+            "LL-MONAT-ABGELAUFEN",
+            "LL-GERICHTLICH-NACH-FRISTABLAUF",
+            "LL-WIDERSPRUECHLICHE-KENNTNIS"
+          ],
+          "premises": [
+            "Erste Kenntnis und konkreter Entfernungsvorgang werden abgeglichen. Der Monat wird ab dieser Kenntnis berechnet und gerichtliche Geltendmachung fristbezogen ausgewertet."
+          ]
+        },
+        {
+          "id": "bgb.562b.2.2.timely-judicial-assertion-preserves-lien",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn er diesen Anspruch nicht vorher gerichtlich geltend gemacht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.JudicialAssertion.bound",
+            "GermanLegalLean.BGB.LandlordLien.RecoveryWindow.assertedOnTime",
+            "GermanLegalLean.BGB.LandlordLien.RecoveryWindow.preservingLitigation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.knowledge_court_assertion_and_month_end_are_separate"
+          ],
+          "caseIds": [
+            "LL-GERICHTLICH-AM-LETZTEN-TAG",
+            "LL-GERICHTLICH-NACH-FRISTABLAUF",
+            "LL-MONATSLETZTER-SONNTAG"
+          ],
+          "premises": [
+            "Gerichtliche Geltendmachung genau dieses Herausgabe- oder Besitzanspruchs und verfahrensrechtlich erheblicher Zeitpunkt sind gegen die konkrete Monatsgrenze geprüft."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "562c",
+      "xmlDocumentId": "BJNR001950896BJNE247001377",
+      "sha256": "fd3da79101d470873bcd4fe33239702871f2d4c145a858bb20264d500c5685fc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.562c.1.security-averts-enforcement-of-the-lien",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Mieter kann die Geltendmachung des Pfandrechts des Vermieters durch Sicherheitsleistung abwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.SecurityDeposit.given",
+            "GermanLegalLean.BGB.LandlordLien.AlternativeSecurity.averts",
+            "GermanLegalLean.BGB.LandlordLien.SecurityReview.doesNotBar",
+            "GermanLegalLean.BGB.LandlordLien.AlternativeSecurity.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.security_distinguishes_avoidance_and_release_of_the_particular_item"
+          ],
+          "caseIds": [
+            "LL-GESAMTSICHERHEIT"
+          ],
+          "premises": [
+            "Die tatsächlich geleistete Sicherheit deckt nach rechtlicher Prüfung die bezeichnete Geltendmachung des Pfandrechts."
+          ]
+        },
+        {
+          "id": "bgb.562c.2.security-equal-to-value-releases-individual-item",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann jede einzelne Sache dadurch von dem Pfandrecht befreien, dass er in Höhe ihres Wertes Sicherheit leistet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.SecurityDeposit.given",
+            "GermanLegalLean.BGB.LandlordLien.AlternativeSecurity.releases",
+            "GermanLegalLean.BGB.LandlordLien.SecurityReview.doesNotBar",
+            "GermanLegalLean.BGB.LandlordLien.AlternativeSecurity.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.security_distinguishes_avoidance_and_release_of_the_particular_item"
+          ],
+          "caseIds": [
+            "LL-EINZELSICHERHEIT-IN-WERTHOEHE",
+            "LL-EINZELSICHERHEIT-EIN-CENT-ZU-NIEDRIG"
+          ],
+          "premises": [
+            "Der konkrete Wert der einzelnen Sache und die auf sie bezogene rechtlich wirksame Sicherheit werden verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "562d",
+      "xmlDocumentId": "BJNR001950896BJNE247101377",
+      "sha256": "c5782799fbc8ba43dd2253cdb17460ab3f55f0afc7bc89d98bb64ae969f15233",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.562d.1.older-rent-enforcement-bar-against-levying-creditor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird eine Sache, die dem Pfandrecht des Vermieters unterliegt, für einen anderen Gläubiger gepfändet, so kann diesem gegenüber das Pfandrecht nicht wegen der Miete für eine frühere Zeit als das letzte Jahr vor der Pfändung geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.LandlordLien.CreditorLevy.bound",
+            "GermanLegalLean.BGB.LandlordLien.CreditorLevy.blocksEarlierRent",
+            "GermanLegalLean.BGB.LandlordLien.CreditorLevy.finding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.LandlordLien.Examples.levy_limit_applies_only_to_earlier_rent_against_the_levying_creditor"
+          ],
+          "caseIds": [
+            "LL-DRITTPFAENDUNG-AELTERE-MIETE",
+            "LL-DRITTPFAENDUNG-JAHRESGRENZE",
+            "LL-DRITTPFAENDUNG-ANTEIL-AELTERER-MIETE"
+          ],
+          "premises": [
+            "Die konkrete Pfändung für den anderen Gläubiger, der Bestand des Pfandrechts zu diesem Zeitpunkt und der tatsächliche Mietzeitraum sind derselben Sache zugeordnet. Bei gemischtem Zeitraum betrifft die Sperre den älteren Anteil."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Anschlussnormen setzen die auf den konkreten Vertrag und die konkrete Handlung anwendbare Fassung voraus.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Gesetzliche Anwendbarkeit der Fristauslegung.",
+          "usedBy": [
+            "bgb.562.2.1.rent-beyond-current-and-following-lease-year-not-enforceable",
+            "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+            "bgb.562b.2.2.timely-judicial-assertion-preserves-lien",
+            "bgb.562d.1.older-rent-enforcement-bar-against-levying-creditor"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Absätze 1 und 2. Kenntnis als Ereignis und rechtlich bestimmter Anfang des Mietjahrs.",
+          "usedBy": [
+            "bgb.562.2.1.rent-beyond-current-and-following-lease-year-not-enforceable",
+            "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+            "bgb.562b.2.2.timely-judicial-assertion-preserves-lien",
+            "bgb.562d.1.older-rent-enforcement-bar-against-levying-creditor"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Auslegung von Monats- und Jahresfristen sowie fehlender Kalendertage.",
+          "usedBy": [
+            "bgb.562.2.1.rent-beyond-current-and-following-lease-year-not-enforceable",
+            "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+            "bgb.562b.2.2.timely-judicial-assertion-preserves-lien",
+            "bgb.562d.1.older-rent-enforcement-bar-against-levying-creditor"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Werktag als Möglichkeit einer einschlägigen Fristverschiebung.",
+          "usedBy": [
+            "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+            "bgb.562b.2.2.timely-judicial-assertion-preserves-lien"
+          ]
+        },
+        {
+          "paragraph": "232",
+          "xmlDocumentId": "BJNR001950896BJNE022503377",
+          "sha256": "557b57537d7db0a2fb9b9b7526c50c8ee0c13a0316cf6ca97ca5be47765e5f87",
+          "pinpoint": "Arten und rechtliche Eignung der gelieferten Sicherheit.",
+          "usedBy": [
+            "bgb.562c.1.security-averts-enforcement-of-the-lien",
+            "bgb.562c.2.security-equal-to-value-releases-individual-item"
+          ]
+        },
+        {
+          "paragraph": "233",
+          "xmlDocumentId": "BJNR001950896BJNE022602377",
+          "sha256": "2273560fa6b9f94f1b9c3161dfa89ead384cc0403d8371a67918cfb714f503b7",
+          "pinpoint": "Rechtswirkung einer wirksamen Hinterlegung.",
+          "usedBy": [
+            "bgb.562c.1.security-averts-enforcement-of-the-lien",
+            "bgb.562c.2.security-equal-to-value-releases-individual-item"
+          ]
+        },
+        {
+          "paragraph": "578",
+          "xmlDocumentId": "BJNR001950896BJNE059206125",
+          "sha256": "5975ad23b8968cd82c07b152874730cc10752ea3df84c463b4cdfd57f44c9e93",
+          "pinpoint": "Absätze 1 und 2. Entsprechende Anwendung der Vermieterpfandregeln bei Grundstücken und Nichtwohnräumen.",
+          "usedBy": [
+            "bgb.562.1.1.landlords-lien-for-lease-claims-on-introduced-tenant-items",
+            "bgb.562.1.2.unattachable-things-excluded"
+          ]
+        },
+        {
+          "paragraph": "1257",
+          "xmlDocumentId": "BJNR001950896BJNE129602377",
+          "sha256": "9538f4f8bcbf22c723b16a024a8ea9ae081aed4bb821d1d2f2ac65d1bf92e200",
+          "pinpoint": "Anschluss der allgemeinen Pfandregeln für ein gesetzliches Pfandrecht.",
+          "usedBy": [
+            "bgb.562.1.1.landlords-lien-for-lease-claims-on-introduced-tenant-items",
+            "bgb.562a.1.removal-extinguishes-lien"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zpo-gii-xml-20261130-215505",
+      "statute": "ZPO",
+      "path": "sources/originals/zpo-gii-xml-20261130-215505/zpo.zip",
+      "url": "https://www.gesetze-im-internet.de/zpo/xml.zip",
+      "retrievedAt": "2026-12-09T11:41:56Z",
+      "retrievalEvidence": "Unveränderter GiI-Direktabruf der nichtamtlichen Konsolidierung.",
+      "sha256": "3ec8f4d8bd0dc52ab5b3ed66ae05f0ac68fe66db82c224ce54a716ed5b92a533",
+      "xmlSha256": "184037a036715ca1c3c6640e82852f5fb81b69ff7bc92813ad0eeb57de8c435d",
+      "xmlMember": "BJNR005330950.xml",
+      "documentId": "BJNR005330950",
+      "providerBuildDate": "20261130215505",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 5.12.2005 I 3202; 2006 I 431; 2007 I 1781;",
+        "zuletzt geändert durch Art. 3 G v. 20.5.2026 I Nr. 152",
+        "Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Für Pfändbarkeit, Drittpfändung und gerichtliche Geltendmachung wird die rechtlich einschlägige Verfahrensfassung geprüft.",
+      "promulgationEvidence": "GiI nennt die Bekanntmachung vom 5. Dezember 2005, BGBl. 2005 I S. 3202. Einzelne Veröffentlichungs- und Änderungsnachweise der ZPO bleiben getrennt.",
+      "sections": [
+        {
+          "paragraph": "167",
+          "xmlDocumentId": "BJNR005330950BJNE020104360",
+          "sha256": "f533163d9d010ae04949a3b97392bf427bd6b1cddf88c520dc0cc197b20a4af2",
+          "pinpoint": "Rechtlich maßgeblicher Zeitpunkt einer fristwahrenden Zustellung.",
+          "usedBy": [
+            "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+            "bgb.562b.2.2.timely-judicial-assertion-preserves-lien"
+          ]
+        },
+        {
+          "paragraph": "253",
+          "xmlDocumentId": "BJNR005330950BJNE030005125",
+          "sha256": "e2dd50a5baca5a4991135cdcd75f55e269c44b76d9ae4472824364728ab5db79",
+          "pinpoint": "Absatz 1 zur Klageerhebung und Zuordnung der Klageschrift.",
+          "usedBy": [
+            "bgb.562b.2.2.lien-expires-one-month-after-knowledge-without-court-claim",
+            "bgb.562b.2.2.timely-judicial-assertion-preserves-lien"
+          ]
+        },
+        {
+          "paragraph": "808",
+          "xmlDocumentId": "BJNR005330950BJNE100702301",
+          "sha256": "e676f2256b1e58aab65fd06029394c01adf1de39b35bb8249aff7ea5a02d5c43",
+          "pinpoint": "Pfändung körperlicher Sachen im Gewahrsam des Schuldners.",
+          "usedBy": [
+            "bgb.562.1.2.unattachable-things-excluded",
+            "bgb.562d.1.older-rent-enforcement-bar-against-levying-creditor"
+          ]
+        },
+        {
+          "paragraph": "811",
+          "xmlDocumentId": "BJNR005330950BJNE101008125",
+          "sha256": "9f42514075c9409b6bfc5a3a7fa0340f5fe2ea9306125efe41ca7188f959120c",
+          "pinpoint": "Nicht der Pfändung unterliegende Sachen.",
+          "usedBy": [
+            "bgb.562.1.2.unattachable-things-excluded"
+          ]
+        },
+        {
+          "paragraph": "811a",
+          "xmlDocumentId": "BJNR005330950BJNE101104125",
+          "sha256": "d2be750a25013f6b2dabc462c5c0ca54bd877fc6adf824ee8dc663a5bacc7acb",
+          "pinpoint": "Besondere Voraussetzungen der Austauschpfändung.",
+          "usedBy": [
+            "bgb.562.1.2.unattachable-things-excluded"
+          ]
+        }
+      ]
+    }
+  ]
+}

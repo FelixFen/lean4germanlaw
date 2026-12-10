@@ -2,17 +2,17 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1628 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6444 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1612 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1597 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1639 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6477 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1623 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1608 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 2955 Beweisterme und 11316 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13345 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 2982 Beweisterme und 11415 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 13421 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 470 | 419 |
+| 2 · Recht der Schuldverhältnisse | 889 | 479 | 410 |
 | 3 · Sachenrecht | 434 | 425 | 9 |
 | 4 · Familienrecht | 477 | 211 | 266 |
-| 5 · Erbrecht | 436 | 274 | 162 |
+| 5 · Erbrecht | 436 | 276 | 160 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -8088,6 +8088,34 @@ Lean prüfte 2955 Beweisterme und 11316 Regelbezeichner. Der Bericht bestätigt 
 | `E312-finance-defective-button` | Trotz fehlender Informationspflicht nach § 312j Abs. 2 ist die Beschriftung im Finanzvertrag für die Abschlussbedingung relevant. | Der bezeichnete Einsatz digitaler Dienste ist ein Vertrag im elektronischen Geschäftsverkehr im Sinne des § 312i Abs. 1 · Unternehmer muss vor Bestellabgabe angemessene, wirksame und zugängliche Mittel zum Erkennen und Berichtigen von Eingabefehlern anbieten · Die technische Korrekturmöglichkeit entspricht den geprüften Anforderungen · Unternehmer muss die einschlägigen Art.-246c-Angaben rechtzeitig vor Bestellabgabe klar und verständlich mitteilen · Die Mitteilung der einschlägigen Art.-246c-Angaben erfüllt die geprüften Anforderungen · Unternehmer hat den Zugang der bezeichneten Bestellung unverzüglich auf elektronischem Wege zu bestätigen · Der Unternehmer hat den Zugang der konkreten Bestellung unverzüglich elektronisch bestätigt · Unternehmer muss bei Vertragsschluss Abruf und Speicherung der Vertragsbestimmungen einschließlich der AGB in wiedergabefähiger Form ermöglichen · Abruf und Speicherung der Vertragsbestimmungen einschließlich AGB bei Vertragsschluss sind im geprüften Umfang belegt · Bestellung gilt beim Unternehmer ab der belegten gewöhnlichen Abrufbarkeit als zugegangen · Empfangsbestätigung gilt beim Kunden ab der belegten gewöhnlichen Abrufbarkeit als zugegangen · § 312i lässt die eigenständig belegte weitergehende Informationspflicht nach gesondert beurteilte Information nach § 312d BGB unberührt · Die Bestellsituation muss eine ausdrückliche Bestätigung der Zahlungspflicht mit der Bestellung sicherstellen · Schaltfläche muss gut lesbar und ausschließlich mit „zahlungspflichtig bestellen“ oder einer entsprechenden eindeutigen Formulierung beschriftet sein · Wegen fehlender Erfüllung des § 312j Abs. 3 kommt der geprüfte Vertrag nach Absatz 4 nicht zustande · Der Finanzdienstleistungsvertrag fällt aus den Informationspflichten des § 312j Abs. 1 und 2 heraus | 17 | 7 |
 | `E312-travel-nonconsumer` | Entgeltlicher Abschluss des bezeichneten Pauschalreisevertrags mit Nichtverbraucher über elektronischen Bestellweg. | Der bezeichnete Einsatz digitaler Dienste ist ein Vertrag im elektronischen Geschäftsverkehr im Sinne des § 312i Abs. 1 · Unternehmer muss vor Bestellabgabe angemessene, wirksame und zugängliche Mittel zum Erkennen und Berichtigen von Eingabefehlern anbieten · Die technische Korrekturmöglichkeit entspricht den geprüften Anforderungen · Unternehmer muss die einschlägigen Art.-246c-Angaben rechtzeitig vor Bestellabgabe klar und verständlich mitteilen · Die Mitteilung der einschlägigen Art.-246c-Angaben erfüllt die geprüften Anforderungen · Unternehmer hat den Zugang der bezeichneten Bestellung unverzüglich auf elektronischem Wege zu bestätigen · Der Unternehmer hat den Zugang der konkreten Bestellung unverzüglich elektronisch bestätigt · Unternehmer muss bei Vertragsschluss Abruf und Speicherung der Vertragsbestimmungen einschließlich der AGB in wiedergabefähiger Form ermöglichen · Abruf und Speicherung der Vertragsbestimmungen einschließlich AGB bei Vertragsschluss sind im geprüften Umfang belegt · Bestellung gilt beim Unternehmer ab der belegten gewöhnlichen Abrufbarkeit als zugegangen · Empfangsbestätigung gilt beim Kunden ab der belegten gewöhnlichen Abrufbarkeit als zugegangen · § 312i lässt die eigenständig belegte weitergehende Informationspflicht nach gesondert beurteilte Information nach § 312d BGB unberührt · Die einschlägigen Art.-246a-Bestellangaben sind unmittelbar vor Bestellabgabe klar, verständlich und hervorgehoben bereitzustellen · Die einschlägigen Art.-246a-Bestellangaben erfüllen die geprüften Darstellungs- und Zeitpunktanforderungen · Die Bestellsituation muss eine ausdrückliche Bestätigung der Zahlungspflicht mit der Bestellung sicherstellen · Schaltfläche muss gut lesbar und ausschließlich mit „zahlungspflichtig bestellen“ oder einer entsprechenden eindeutigen Formulierung beschriftet sein · Beschriftung der verwendeten Zahlungsschaltfläche erfüllt die Anforderungen des § 312j Abs. 3 Satz 2 · Die besondere Voraussetzung des § 312j Abs. 4 ist für die bezeichnete Bestellung erfüllt | 22 | 0 |
 
+## Arbeitnehmerhaftung und Beweislast nach § 619a BGB
+
+[Quellenzuordnung](../sources/packages/employee-damage-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EmployeeDamageLiability.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 619a | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Arbeitnehmereigenschaft wird anhand des zugeordneten Arbeitsverhältnisses nach § 611a beurteilt. Die arbeitsvertragliche Pflichtverletzung und der gerade daraus entstehende Schaden werden eigenständig nachgewiesen.
+- Das Vertretenmüssen ist positiv durch den Arbeitgeber nachzuweisen. Ungeklärter Ausgang und endgültig erfolglose Beweisführung sind unterschiedliche Befunde. Nachweis der fehlenden Verantwortlichkeit ist eine weitere Möglichkeit.
+- Die Bewertung des nachgewiesenen Vertretenmüssens einschließlich möglicher vom allgemeinen Maßstab abweichender Verantwortung ist ein fallbezogener Rechtsbefund. Umfang und mögliche Quotierung nach den für den konkreten Schadensfall einschlägigen Regeln werden gesondert bestimmt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 611a (Absatz 1. Arbeitnehmereigenschaft anhand der tatsächlichen persönlichen Abhängigkeit und einer Gesamtbetrachtung.), § 280 (Absatz 1. Allgemeine Kriterien der Pflichtverletzung und des ursächlichen Schadens, besondere Verteilung der Beweislast nach § 619a.), § 276 (Absätze 1 und 2. Rechtlicher Maßstab zur Verantwortlichkeit, insbesondere Vorsatz und Fahrlässigkeit.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `EDL-ARBEITGEBERBEWEIS` | Die Arbeitgeberin beweist die zu vertretende Verletzung der konkret bezeichneten Aufsichtspflicht. Der daraus entstandene Schaden ist festgestellt. | Für diesen Ersatzanspruch gegen den Arbeitnehmer trägt der Arbeitgeber die Beweislast für dessen Vertretenmüssen. · Der Arbeitgeber hat das Vertretenmüssen des Arbeitnehmers für diese Pflichtverletzung nachgewiesen. · Der Arbeitnehmer haftet dem Arbeitgeber für den konkreten Schaden wegen der nachweislich zu vertretenden Pflichtverletzung. | 1 | 0 |
+| `EDL-VERTRETENMUESSEN-OFFEN` | Die Pflichtverletzung und der Schaden stehen fest. Die Beweisaufnahme zum Vertretenmüssen ist noch offen. | Für diesen Ersatzanspruch gegen den Arbeitnehmer trägt der Arbeitgeber die Beweislast für dessen Vertretenmüssen. | 0 | 3 |
+| `EDL-BEWEISAUFNAHME-ERGEBNISLOS` | Die Beweisprüfung ist abgeschlossen. Der Arbeitgeberin ist der Nachweis des Vertretenmüssens nicht gelungen. | Für diesen Ersatzanspruch gegen den Arbeitnehmer trägt der Arbeitgeber die Beweislast für dessen Vertretenmüssen. · Der Arbeitgeber hat den ihm obliegenden Beweis nach abgeschlossener Prüfung nicht erbracht. | 2 | 0 |
+| `EDL-VERANTWORTLICHKEIT-WIDERLEGT` | Die Beweisaufnahme ergibt, dass der Arbeitnehmer die Pflichtverletzung nicht zu vertreten hat. | Für diesen Ersatzanspruch gegen den Arbeitnehmer trägt der Arbeitgeber die Beweislast für dessen Vertretenmüssen. | 3 | 0 |
+| `EDL-BEWEIS-FUER-ANDERE-PFLICHT` | Die rechtlich anerkannte Beweisgrundlage betrifft eine andere arbeitsvertragliche Pflicht. | Für diesen Ersatzanspruch gegen den Arbeitnehmer trägt der Arbeitgeber die Beweislast für dessen Vertretenmüssen. | 1 | 2 |
+| `EDL-KEIN-KAUSALER-SCHADEN` | Der nachgewiesene Pflichtverstoß war für den geltend gemachten Schadensposten nicht ursächlich. | Für diesen Ersatzanspruch gegen den Arbeitnehmer trägt der Arbeitgeber die Beweislast für dessen Vertretenmüssen. · Der Arbeitgeber hat das Vertretenmüssen des Arbeitnehmers für diese Pflichtverletzung nachgewiesen. | 2 | 0 |
+| `EDL-SELBSTAENDIGER-DIENST` | Eine persönliche Eingliederung in die fremde Arbeitsorganisation ist nach rechtlicher Beurteilung ausgeschlossen. | — | 4 | 0 |
+
 ## Weisungsgebundene Arbeit und Maßregelungsverbot nach §§ 611a und 612a BGB
 
 [Quellenzuordnung](../sources/packages/employment-contracts.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/EmploymentContracts.lean)
@@ -13030,6 +13058,61 @@ Lean prüfte 2955 Beweisterme und 11316 Regelbezeichner. Der Bericht bestätigt 
 | `GB-878-BINDUNG-OFFEN` | Antrag und Beschränkung sind zeitlich bestimmt. Ob die Einigung bei Eintritt der Beschränkung bereits gebunden hat, bleibt offen. | — | 0 | 1 |
 | `GB-878-LOESCHUNG` | Die Aufgabeerklärung bindet seit ihrer wirksamen Abgabe gegenüber dem Amt zu t=10. Der einschlägige Löschungsantrag ist zu t=12 gestellt und die Beschränkung tritt zu t=13 ein. | Die nach Bindung und Antrag eingetretene Beschränkung lässt diese Erklärung aus diesem Grund wirksam. | 0 | 0 |
 | `GB-878-AENDERUNG` | Die Erklärungen zur Inhaltsänderung binden zu t=11. Der passende Antrag ist zu t=12 gestellt und die Beschränkung tritt zu t=13 ein. | Die nach Bindung und Antrag eingetretene Beschränkung lässt diese Erklärung aus diesem Grund wirksam. | 0 | 0 |
+
+## Umfang, Erlöschen, Sicherung und Drittpfändung beim Vermieterpfandrecht §§ 562–562d BGB
+
+[Quellenzuordnung](../sources/packages/landlord-lien.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/LandlordLien.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 562 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 562a | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 562b | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 562c | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 562d | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Bewertet werden einzelne zugeordnete Pfandobjekte und Forderungen im sachlich und zeitlich einschlägigen Mietverhältnis. Ein erneutes Einbringen wird als eigenständiger Einbringungsvorgang erfasst. Eigentumswechsel, Vollstreckungsverwertung und Rangfragen außerhalb § 562d bleiben Anschlussmaterien.
+- Die Pfändbarkeit der Sache, der Beginn des rechtlich einschlägigen Mietjahrs und der Zeitraum einer Mietforderung sind eigenständige rechtliche Fallfeststellungen. Bei einer unaufgeteilten Forderung über mehrere Mietjahre muss der jeweils geltend gemachte Teil bestimmt sein.
+- Entfernung, Kenntnis, wirksamer Widerspruch und Auszug werden auf genau dieselbe Pfandepisode bezogen. Gewöhnliche Lebensverhältnisse und offenbar ausreichende verbliebene Sachen begrenzen den Widerspruch. Die Erkenntnisse über die Kenntnisnahme werden auch gegenüber einem späteren Datensatz für dieselbe Entfernung abgeglichen.
+- Die Monatsfrist läuft ab rechtlich erheblicher erster Kenntnis vom konkreten Abtransport. Gerichtliche Geltendmachung, deren rechtlich maßgeblicher Zeitpunkt und eine gesetzliche Werktagsverschiebung werden für diesen Vorgang gesondert beschrieben. Fehlende Belege für die gerichtliche Geltendmachung gelten nur bei ausdrücklich vollständiger Prüfung als deren Ausbleiben.
+- Die geleistete Sicherheit muss sowohl rechtlich wirksam als auch dem konkret behandelten Pfandrecht zugeordnet sein. Vollständige Abwendung seiner Geltendmachung und wertbezogene Freigabe der einzelnen Sache sind getrennte Rechtsfolgen. Die besondere Jahresgrenze bei einer Drittpfändung betrifft nur den älteren Mietanteil gegenüber diesem Gläubiger.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 186 (Gesetzliche Anwendbarkeit der Fristauslegung.), § 187 (Absätze 1 und 2. Kenntnis als Ereignis und rechtlich bestimmter Anfang des Mietjahrs.), § 188 (Auslegung von Monats- und Jahresfristen sowie fehlender Kalendertage.), § 193 (Werktag als Möglichkeit einer einschlägigen Fristverschiebung.), § 232 (Arten und rechtliche Eignung der gelieferten Sicherheit.), § 233 (Rechtswirkung einer wirksamen Hinterlegung.), § 578 (Absätze 1 und 2. Entsprechende Anwendung der Vermieterpfandregeln bei Grundstücken und Nichtwohnräumen.), § 1257 (Anschluss der allgemeinen Pfandregeln für ein gesetzliches Pfandrecht.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 167 (Rechtlich maßgeblicher Zeitpunkt einer fristwahrenden Zustellung.), § 253 (Absatz 1 zur Klageerhebung und Zuordnung der Klageschrift.), § 808 (Pfändung körperlicher Sachen im Gewahrsam des Schuldners.), § 811 (Nicht der Pfändung unterliegende Sachen.), § 811a (Besondere Voraussetzungen der Austauschpfändung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `LL-EINGEBRACHTE-PFAENDBARE-SACHE` | Die Werkbank gehört der Mieterin und steht seit der dokumentierten Einbringung auf dem bezeichneten Grundstück. Die Mietforderung ist zugeordnet. | Für die bezeichnete Forderung aus dem Mietverhältnis ist die zugeordnete pfändbare Sache mit dem Vermieterpfandrecht belastet. · Die bezeichnete Sache ist der Pfändung zugänglich. · Weder der Ausschluss künftiger Entschädigung noch die Grenze der Mietjahre sperrt die Geltendmachung für diese Forderung. | 2 | 0 |
+| `LL-UNPFAENDBARE-SACHE` | Die eingebrachte Sache unterliegt nach rechtlicher Einstufung der Pfändung nicht. | — | 5 | 0 |
+| `LL-DRITTEIGENTUM` | Die besprochene Werkbank wurde eingebracht, steht jedoch im festgestellten Eigentum eines Dritten. | Die bezeichnete Sache ist der Pfändung zugänglich. | 4 | 0 |
+| `LL-KUENFTIGE-ENTSCHAEDIGUNG` | Die bezeichnete Forderung beruht auf dem Mietverhältnis und ist als künftige Entschädigungsforderung eingeordnet. | Für die bezeichnete Forderung aus dem Mietverhältnis ist die zugeordnete pfändbare Sache mit dem Vermieterpfandrecht belastet. · Die bezeichnete Sache ist der Pfändung zugänglich. · Diese künftige Entschädigungsforderung kann über das Pfandrecht nicht geltend gemacht werden. | 2 | 0 |
+| `LL-LETZTER-MONAT-DES-FOLGENDEN-MIETJAHRS` | Das Mietjahr beginnt am 1. Oktober. Die geprüfte Miete ist dem letzten Monat des folgenden Mietjahrs zugeordnet. | Für die bezeichnete Forderung aus dem Mietverhältnis ist die zugeordnete pfändbare Sache mit dem Vermieterpfandrecht belastet. · Die bezeichnete Sache ist der Pfändung zugänglich. · Weder der Ausschluss künftiger Entschädigung noch die Grenze der Mietjahre sperrt die Geltendmachung für diese Forderung. | 2 | 0 |
+| `LL-SPAETER-ALS-FOLGENDES-MIETJAHR` | Die geprüfte Forderung betrifft eine Miete erst ab dem übernächsten Mietjahr. | Für die bezeichnete Forderung aus dem Mietverhältnis ist die zugeordnete pfändbare Sache mit dem Vermieterpfandrecht belastet. · Die bezeichnete Sache ist der Pfändung zugänglich. · Das Pfandrecht kann für die dem übernächsten oder einem späteren Mietjahr zugeordnete Forderung nicht geltend gemacht werden. | 2 | 0 |
+| `LL-ENTFERNUNG-MIT-KENNTNIS` | Die Werkbank wird mit rechtlich erheblicher Kenntnis des Vermieters und ohne wirksamen Widerspruch vom Grundstück entfernt. | Die Entfernung vom Grundstück hat das Vermieterpfandrecht zum Erlöschen gebracht. | 10 | 0 |
+| `LL-ENTFERNUNG-OHNE-KENNTNIS` | Die Werkbank wird ohne Wissen des Vermieters vom Grundstück entfernt. Bei nachträglicher Kenntnis wird der Anspruch zur Zurückschaffung geprüft. | Die Entfernung geschah ohne die rechtlich maßgebliche Kenntnis des Vermieters. · Der Vermieter kann die Sache zur Zurückschaffung auf das Grundstück herausverlangen. | 9 | 0 |
+| `LL-ENTFERNUNG-TROTZ-WIDERSPRUCH` | Die gewöhnlichen Lebensverhältnisse und die übrigen Sachen hindern einen Widerspruch nicht. Der wirksam erklärte Widerspruch geht der Entfernung voraus. | Die Sache wurde trotz eines rechtlich wirksamen Widerspruchs entfernt. · Der Vermieter kann die Sache zur Zurückschaffung auf das Grundstück herausverlangen. | 9 | 0 |
+| `LL-GEWOEHNLICHER-LEBENSVERLAUF` | Die mit rechtlich maßgeblicher Kenntnis erfolgte Entfernung entspricht den gewöhnlichen Lebensverhältnissen. Es wird dennoch Widerspruch erhoben. | Die Entfernung vom Grundstück hat das Vermieterpfandrecht zum Erlöschen gebracht. · Der Vermieter kann dieser den gewöhnlichen Lebensverhältnissen entsprechenden Entfernung nicht widersprechen. | 9 | 0 |
+| `LL-OFFENBAR-AUSREICHENDE-SACHEN` | Auf dem Grundstück verbleiben offenbar ausreichende andere Sachen. Der Vermieter kennt die Entfernung und widerspricht. | Die Entfernung vom Grundstück hat das Vermieterpfandrecht zum Erlöschen gebracht. · Ein Widerspruch ist bei offenbar ausreichenden verbleibenden Sachen ausgeschlossen. | 9 | 0 |
+| `LL-BEVORSTEHENDE-ENTFERNUNG` | Die bezeichnete Entfernung steht noch bevor und der Vermieter wäre berechtigt, der Entfernung zu widersprechen. | Der Vermieter darf die bevorstehende Entfernung verhindern, soweit er ihr rechtlich widersprechen darf. | 10 | 0 |
+| `LL-BESITZNAHME-BEIM-AUSZUG` | Die Sache steht noch auf dem Grundstück. Die geprüfte Inbesitznahme gehört unmittelbar zum rechtlich festgestellten Auszug. | Der Vermieter darf die bevorstehende Entfernung verhindern, soweit er ihr rechtlich widersprechen darf. · Der Vermieter darf die dem Pfandrecht unterliegende Sache beim konkreten Auszug in Besitz nehmen. | 9 | 0 |
+| `LL-ERST-NACH-AUSZUG-EINGEBRACHT` | Die Werkbank wird erst nach dem maßgeblichen Auszug eingebracht. Die Akte ordnet die beanspruchte Inbesitznahme gleichwohl dem früheren Auszug zu. | Der Vermieter darf die bevorstehende Entfernung verhindern, soweit er ihr rechtlich widersprechen darf. | 10 | 0 |
+| `LL-EINBRINGUNG-UND-AUSZUG-GLEICHZEITIG-ERFASST` | Einbringung und Auszug haben in der Akte dieselbe Zeitmarke. Ihre rechtliche Reihenfolge ist noch ungeklärt. | Der Vermieter darf die bevorstehende Entfernung verhindern, soweit er ihr rechtlich widersprechen darf. | 9 | 1 |
+| `LL-BESITZANSPRUCH-NACH-AUSZUG` | Nach geheimem Abtransport zieht die Mieterin aus; der Vermieter verlangt die Überlassung des Besitzes innerhalb der Frist. | Die Entfernung geschah ohne die rechtlich maßgebliche Kenntnis des Vermieters. · Der Vermieter kann die Sache zur Zurückschaffung auf das Grundstück herausverlangen. · Der Vermieter kann nach Auszug Besitz an der entfernten Sache verlangen. | 8 | 0 |
+| `LL-MONAT-ABGELAUFEN` | Am 10. Januar erlangt der Vermieter Kenntnis. Am 11. Februar ist nach dem vollständigen Befund kein Anspruch gerichtlich geltend gemacht worden. | Die Entfernung geschah ohne die rechtlich maßgebliche Kenntnis des Vermieters. · Seit rechtlich erheblicher Kenntnis ist die Monatsfrist ohne rechtzeitige gerichtliche Geltendmachung abgelaufen. | 9 | 0 |
+| `LL-GERICHTLICH-AM-LETZTEN-TAG` | Die zur selben Entfernung gestellte gerichtliche Geltendmachung erfolgt am 10. Februar, dem letzten Tag des Monatszeitraums. | Die Entfernung geschah ohne die rechtlich maßgebliche Kenntnis des Vermieters. · Der Vermieter kann die Sache zur Zurückschaffung auf das Grundstück herausverlangen. · Der Anspruch wegen der konkret bezeichneten Entfernung wurde innerhalb der Monatsfrist gerichtlich geltend gemacht. | 8 | 0 |
+| `LL-GERICHTLICH-NACH-FRISTABLAUF` | Die gerichtliche Geltendmachung erfolgt erst am 11. Februar. Die Frist war am Vortag abgelaufen. | Die Entfernung geschah ohne die rechtlich maßgebliche Kenntnis des Vermieters. · Seit rechtlich erheblicher Kenntnis ist die Monatsfrist ohne rechtzeitige gerichtliche Geltendmachung abgelaufen. | 9 | 0 |
+| `LL-WIDERSPRUECHLICHE-KENNTNIS` | Die Entfernungsakte belegt Wissen bei der Entfernung am 8. Januar, die Fristakte ordnet die erste Kenntnis erst dem 22. Januar zu. | Die Sache wurde trotz eines rechtlich wirksamen Widerspruchs entfernt. | 8 | 2 |
+| `LL-MONATSLETZTER-SONNTAG` | Kenntnis besteht am 31. Januar. Der Monatsletzte im Februar fällt auf Sonntag, und die rechtlich zugeordnete gerichtliche Geltendmachung erfolgt am nächsten festgestellten Werktag. | Die Entfernung geschah ohne die rechtlich maßgebliche Kenntnis des Vermieters. · Der Vermieter kann die Sache zur Zurückschaffung auf das Grundstück herausverlangen. · Der Anspruch wegen der konkret bezeichneten Entfernung wurde innerhalb der Monatsfrist gerichtlich geltend gemacht. | 8 | 0 |
+| `LL-GESAMTSICHERHEIT` | Die geleistete und rechtlich zugeordnete Sicherheit deckt die konkret beabsichtigte Geltendmachung. | Die geleistete Sicherheit wendet die Geltendmachung des konkret geprüften Pfandrechts ab. | 1 | 0 |
+| `LL-EINZELSICHERHEIT-IN-WERTHOEHE` | Der Wert der Werkbank ist mit 420 EUR festgestellt und durch genau diesen Sicherheitsbetrag gedeckt. | Die geleistete Sicherheit hat diese einzelne Sache in Höhe des rechtlich festgestellten Werts freigegeben. | 1 | 0 |
+| `LL-EINZELSICHERHEIT-EIN-CENT-ZU-NIEDRIG` | Die Sicherheit liegt einen Cent unter dem rechtlich festgestellten Sachwert. | — | 2 | 0 |
+| `LL-DRITTPFAENDUNG-AELTERE-MIETE` | Für die Bank erfolgt die Pfändung am 11. Januar 2027. Die geltend gemachte Miete betrifft den Tag vor Beginn des letzten Jahres vor der Pfändung. | Gegenüber diesem pfändenden Gläubiger kann das Pfandrecht für den Mietteil vor dem letzten Jahr vor der Pfändung nicht geltend gemacht werden. | 0 | 0 |
+| `LL-DRITTPFAENDUNG-JAHRESGRENZE` | Die Miete betrifft den ersten Tag des letzten Jahres vor der Pfändung für die Bank. | — | 1 | 0 |
+| `LL-DRITTPFAENDUNG-ANTEIL-AELTERER-MIETE` | Die Mietforderung erstreckt sich über die Jahresgrenze hinweg. Gegenüber diesem Gläubiger ist der ältere Mietanteil gesondert betroffen. | Gegenüber diesem pfändenden Gläubiger kann das Pfandrecht für den Mietteil vor dem letzten Jahr vor der Pfändung nicht geltend gemacht werden. | 0 | 0 |
 
 ## Mietvertragsform und Kündigungssperre nach § 550 BGB
 
@@ -20613,6 +20696,81 @@ Lean prüfte 2955 Beweisterme und 11316 Regelbezeichner. Der Bericht bestätigt 
 | `service-contract-no-obligation-for-this-service` | Trotz eines bestehenden Dienstvertrags ist die konkret bezeichnete Zusatzleistung ausdrücklich nicht versprochen. | — | 1 | 0 |
 | `service-contract-claim-for-pay-instead-of-services` | Die angegebene Forderung ist ein Vergütungsanspruch. Der Zweig zur Übertragbarkeit eines Anspruchs auf Dienste ist dafür geprüft. | — | 1 | 0 |
 
+## Krankenfürsorge im Dienstverhältnis nach § 617 BGB
+
+[Quellenzuordnung](../sources/packages/service-illness-care.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceIllnessCare.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 617 | 5 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Betriebliche Dauer und Inanspruchnahme der Erwerbstätigkeit, Aufnahme in die häusliche Gemeinschaft und Beginn der konkret bezeichneten Erkrankung sind getrennte Befunde. Der Bedarf an erforderlicher Verpflegung und ärztlicher Behandlung wird für den jeweiligen Zeitpunkt bestimmt.
+- Die Dauer von sechs Wochen wird nach rechtlich festgestellter kalendarischer Grundlage ab dem maßgeblichen Beginn berechnet. Ereignisfrist und bestätigter Tagesbeginn sind unterschiedliche Berechnungseingaben.
+- Die Ausnahme nach § 617 Absatz 1 Satz 4 betrifft eine durch den Dienstberechtigten wegen dieser Erkrankung wirksam ausgesprochene Kündigung gemäß § 626 und deren konkretes Ende. Ein anderes selbständig wirksames Ende bleibt maßgeblich.
+- Satz 3 prüft bereits entstandene Kosten und eine rechtlich geschuldete Vergütung desselben Krankheitszeitraums. Der Anrechnungsbetrag ist durch beide Beträge begrenzt. Ein Anspruch auf die Vergütung wird gesondert geprüft.
+- § 617 Absatz 2 verlangt Vorsorge sowohl für Verpflegung als auch für ärztliche Behandlung. Vollschutz eines belegten Trägers genügt. Ein lückenhafter Einzelbefund lässt den Ausschluss offen. Bei vollständiger Gesamtprüfung führt bestätigte Teilleistung allein nach dieser Auslegung zu keinem vollständigen Ausschluss. Der konkrete Bedarf bleibt eigenständig zu prüfen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 611 (Dienstvertrag mit konkret zugeordneten Parteien und Dienstleistungen.), § 187 (Absätze 1 und 2 zum maßgeblichen Beginn der kalendarischen Frist.), § 188 (Absatz 2 zur in Wochen bemessenen gesetzlichen Frist.), § 626 (Absätze 1 und 2. Rechtlich wirksamer wichtiger Grund und Rechtzeitigkeit der konkret zugeordneten Kündigung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SI-PFLEGE-KOSTEN` | Erforderliche Verpflegung und ärztliche Behandlung sind in der Klinik erbracht. Kosten und geschuldete Vergütung desselben Zeitraums sind festgestellt. | Der Dienstberechtigte schuldet die erforderliche Verpflegung für den geprüften Tag. · Der Dienstberechtigte schuldet die erforderliche ärztliche Behandlung für den geprüften Tag. · Die Aufnahme in der Krankenanstalt erfüllt die geprüfte Krankenfürsorge. · Der Dienstberechtigte kann bis zu 25000 Cent auf die geschuldete Vergütung anrechnen. | 2 | 0 |
+| `SI-FEHLENDE-VERGUETUNG` | Die Kosten sind angefallen. Für den geprüften Krankheitszeitraum besteht kein Vergütungsanspruch. | Der Dienstberechtigte schuldet die erforderliche Verpflegung für den geprüften Tag. · Der Dienstberechtigte schuldet die erforderliche ärztliche Behandlung für den geprüften Tag. · Die Aufnahme in der Krankenanstalt erfüllt die geprüfte Krankenfürsorge. | 3 | 0 |
+| `SI-ANDERER-PATIENT` | Der Aufnahmebeleg betrifft eine andere Person als den Dienstverpflichteten. | Der Dienstberechtigte schuldet die erforderliche Verpflegung für den geprüften Tag. · Der Dienstberechtigte schuldet die erforderliche ärztliche Behandlung für den geprüften Tag. · Der Dienstberechtigte kann bis zu 25000 Cent auf die geschuldete Vergütung anrechnen. | 3 | 0 |
+| `SI-SECHS-WOCHEN-LETZTER-TAG` | Bei rechtlich bestätigtem Tagesbeginn liegt der Fürsorgebedarf am letzten kalendarischen Tag. | Der Dienstberechtigte schuldet die erforderliche Verpflegung für den geprüften Tag. · Der Dienstberechtigte schuldet die erforderliche ärztliche Behandlung für den geprüften Tag. · Die Aufnahme in der Krankenanstalt erfüllt die geprüfte Krankenfürsorge. | 2 | 1 |
+| `SI-SECHS-WOCHEN-ABGELAUFEN` | Bei derselben kalendarischen Grundlage ist die Sechswochendauer abgelaufen. | — | 5 | 1 |
+| `SI-KALENDERBASIS-OFFEN` | Der rechtlich maßgebliche Ausgangspunkt der Wochenberechnung ist ungeklärt. | — | 2 | 4 |
+| `SI-626-WEGEN-ERKRANKUNG` | Die Dienstberechtigte hat wegen genau dieser Erkrankung nach § 626 wirksam gekündigt. Ein selbständiger Beendigungsgrund ist ausgeschlossen. | Der Dienstberechtigte schuldet die erforderliche Verpflegung für den geprüften Tag. · Der Dienstberechtigte schuldet die erforderliche ärztliche Behandlung für den geprüften Tag. · Die wirksame Kündigung des Dienstberechtigten wegen dieser Erkrankung bleibt bei der Dauer außer Betracht. · Die Aufnahme in der Krankenanstalt erfüllt die geprüfte Krankenfürsorge. · Der Dienstberechtigte kann bis zu 25000 Cent auf die geschuldete Vergütung anrechnen. | 1 | 0 |
+| `SI-ANDERES-DIENSTENDE` | Der Dienstvertrag ist aus einem anderen Rechtsgrund wirksam beendet. | — | 6 | 0 |
+| `SI-626-UND-ANDERES-ENDE` | Neben der krankheitsbedingten Kündigung ist ein weiteres wirksames Dienstende festgestellt. | Die wirksame Kündigung des Dienstberechtigten wegen dieser Erkrankung bleibt bei der Dauer außer Betracht. | 5 | 0 |
+| `SI-VERSICHERUNG` | Eine Versicherung deckt für den geprüften Tag Verpflegung und ärztliche Behandlung. | Die einschlägige Versicherung oder öffentliche Krankenpflege deckt die erforderlichen Leistungen. | 5 | 0 |
+| `SI-OEFFENTLICHE-PFLEGE` | Die öffentliche Krankenpflege sorgt für beide Leistungen. | Die einschlägige Versicherung oder öffentliche Krankenpflege deckt die erforderlichen Leistungen. | 5 | 0 |
+| `SI-OEFFENTLICHE-PFLEGE-TEILWEISE` | Ein geprüfter Träger gewährt Verpflegung und übernimmt keine ärztliche Behandlung. Die Deckung durch weitere Träger bleibt offen. | — | 1 | 5 |
+| `SI-GESAMTPRUEFUNG-NUR-VERPFLEGUNG` | Nach vollständiger Prüfung der Versicherungen und öffentlichen Krankenpflege ist nur die Verpflegung abgesichert. | Der Dienstberechtigte schuldet die erforderliche Verpflegung für den geprüften Tag. · Der Dienstberechtigte schuldet die erforderliche ärztliche Behandlung für den geprüften Tag. · Die Aufnahme in der Krankenanstalt erfüllt die geprüfte Krankenfürsorge. · Der Dienstberechtigte kann bis zu 25000 Cent auf die geschuldete Vergütung anrechnen. | 2 | 0 |
+| `SI-VERSORGUNG-OFFEN` | Die Akte lässt offen, ob beide Leistungen durch eine Versicherung oder öffentliche Krankenpflege gesichert sind. | — | 1 | 5 |
+| `SI-GROB-FAHRLAESSIG` | Die dienstverpflichtete Person hat diese Erkrankung nach rechtlicher Prüfung grob fahrlässig herbeigeführt. | — | 6 | 0 |
+
+## Schutzpflichten und Unabdingbarkeit nach §§ 618 und 619 BGB
+
+[Quellenzuordnung](../sources/packages/service-protection.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceProtection.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 618 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 619 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- § 618 Absatz 1 erfasst vom Dienstberechtigten zu beschaffende Einrichtungen und in seiner Anordnung oder Leitung stehende Dienstleistungen. Gefahren für Leben oder Gesundheit, die nach der Natur des Dienstes mögliche Maßnahme und deren tatsächliche Erfüllung sind eigenständig geprüft.
+- In häuslicher Gemeinschaft werden Wohnraum, Schlafraum, Verpflegung, Arbeitszeit und Erholungszeit für den jeweils belegten Gesundheits-, Sittlichkeits- oder Religionsschutz ausgewertet. Die Ersatzfolge des Absatzes 3 setzt eine verletzte Pflicht zum Schutz von Leben oder Gesundheit voraus.
+- Der Verweis unterscheidet Erwerbs- oder Fortkommensnachteile, Geldrente und Kapitalabfindung, Bestattungskosten, Unterhalt, Hinterbliebenenentschädigung und entgangene gesetzliche Dienste. Eine konkrete Sicherheit nach § 843 Absatz 2 und die Geldbemessung bleiben eigene Fallbewertungen. § 846 bindet die Berücksichtigung von Mitverschulden an genau den Drittanspruch nach §§ 844 oder 845 und an dessen konkrete Rechtswirkung nach § 254.
+- § 619 prüft den im Voraus vereinbarten Ausschluss oder die Beschränkung einer Pflicht aus § 617 oder § 618. Die rechtliche Einordnung der konkreten Klausel und ihres Zeitbezugs wird ausdrücklich belegt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 617 (Krankenfürsorge als geschützte Pflicht für den Ausschluss im Voraus.), § 618 (Lebens- und Gesundheitsschutz sowie Schutz in häuslicher Gemeinschaft als geschützte Pflicht für den Ausschluss im Voraus.), § 611 (Dienstvertrag und Leistungsrollen für die Schutzpflicht.), § 280 (Absatz 1 für konkrete Voraussetzungen der Ersatzpflicht wegen Pflichtverletzung.), § 842 (Erwerb oder Fortkommen des unmittelbar Verletzten.), § 843 (Absätze 1 bis 4. Geldrente bei Minderung oder Mehrbedarf, § 760 und mögliche Sicherung, Kapitalabfindung aus wichtigem Grund, fortbestehender Anspruch trotz Unterhaltspflicht eines anderen.), § 844 (Absätze 1 bis 3 zu Bestattung, gesetzlichem Unterhalt und Hinterbliebenenentschädigung einschließlich Vermutung besonderer Nähe.), § 845 (Anspruch des Dritten wegen Wegfalls kraft Gesetzes geschuldeter Dienste im Hauswesen oder Gewerbe, mit Verweis auf § 843 Absätze 2 bis 4.), § 846 (Mitverschulden des Verletzten bei einem Anspruch des Dritten nach §§ 844 und 845.), § 254 (Rechtlich beurteilte Wirkung des konkreten Mitverschuldens auf Anspruch und Anspruchsumfang.), § 760 (Regeln über die Zahlung einer durch den Verweis erfassten Geldrente bei Anwendung von § 843 Absatz 2.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SP-SCHUTZ-VOR-LEBENSGEFAHR` | Die Dienstberechtigte hatte eine Hebebühne mit technisch möglichem Schutz einzurichten und zu unterhalten. | Die konkret geprüfte Vorkehrung ist als Schutzmaßnahme geschuldet. · Die konkret geschuldete Vorkehrung wurde unterlassen oder mangelhaft umgesetzt. | 0 | 0 |
+| `SP-GELEITETE-DIENSTE` | Die Dienstleistung erfolgt unter der Leitung der Dienstberechtigten. Eine mögliche Schutzregelung fehlt. | Die konkret geprüfte Vorkehrung ist als Schutzmaßnahme geschuldet. · Die konkret geschuldete Vorkehrung wurde unterlassen oder mangelhaft umgesetzt. | 0 | 0 |
+| `SP-MASSNAHME-UNMOEGLICH` | Die fragliche Vorkehrung ist nach der Natur der Dienstleistung unmöglich. | — | 2 | 0 |
+| `SP-HAUSGEMEINSCHAFT-RELIGION` | Die Dienstverpflichtete lebt im Haushalt. Die betrieblich geregelte Erholungszeit erfordert Rücksicht auf ihre Religion. | Die konkret geprüfte Vorkehrung ist als Schutzmaßnahme geschuldet. · Die konkret geschuldete Vorkehrung wurde unterlassen oder mangelhaft umgesetzt. | 2 | 1 |
+| `SP-HAUSGEMEINSCHAFT-FEHLT` | Eine Aufnahme in die häusliche Gemeinschaft ist für die Regelung der Erholungszeit nicht gegeben. | — | 2 | 0 |
+| `SP-ERWERBSNACHTEIL` | Die festgestellte Gesundheitsverletzung mindert den Erwerb der Dienstverpflichteten. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. · Für die konkret bezeichnete Schadensfolge besteht Ersatz in entsprechender Anwendung von § 842. | 0 | 1 |
+| `SP-GELDRENTE` | Die Gesundheitsverletzung hat die Erwerbsfähigkeit gemindert. Die Geldrente ist geprüft. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. · Für die konkret bezeichnete Schadensfolge besteht Ersatz in entsprechender Anwendung von § 843. | 0 | 1 |
+| `SP-KEIN-WICHTIGER-GRUND-FUER-KAPITAL` | Der Verletzte verlangt Kapitalersatz. Ein wichtiger Grund fehlt. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. | 1 | 1 |
+| `SP-BESTATTUNG-UND-MITVERSCHULDEN` | Die Ersatzpflicht aus der Tötung und die Pflicht des Dritten zur Tragung der Bestattungskosten stehen fest. Mitverschulden bei diesem Schaden ist belegt. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. · Für die konkret bezeichnete Schadensfolge besteht Ersatz in entsprechender Anwendung von § 844 Absatz 1. · Bei diesem Ersatzanspruch des Dritten ist das Mitverschulden des Verletzten nach § 254 zu berücksichtigen. | 0 | 0 |
+| `SP-UNTERHALT-BEREITS-GEZEUGT` | Der Anspruchsteller war bei Verletzung bereits gezeugt. Das gesetzliche Unterhaltsrecht geht infolge der Tötung verloren. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. · Für die konkret bezeichnete Schadensfolge besteht Ersatz in entsprechender Anwendung von § 844 Absatz 2. | 1 | 0 |
+| `SP-HINTERBLIEBENENGELD-KIND` | Der Hinterbliebene ist das Kind der Verstorbenen. Die unerschütterte Nähevermutung und das seelische Leid tragen die Geldentschädigung. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. · Für die konkret bezeichnete Schadensfolge besteht Ersatz in entsprechender Anwendung von § 844 Absatz 3. · Bei diesem Ersatzanspruch des Dritten ist das Mitverschulden des Verletzten nach § 254 zu berücksichtigen. | 0 | 0 |
+| `SP-DIENSTE-AUS-GESETZ` | Der Verletzte hätte für das Gewerbe des Dritten kraft Gesetzes Dienste leisten müssen. Wegen der Verletzung entgehen diese Dienste. | Bei der belegten Ersatzpflicht für die Verletzung des Lebens- oder Gesundheitsschutzes gelten §§ 842 bis 846 entsprechend. · Für die konkret bezeichnete Schadensfolge besteht Ersatz in entsprechender Anwendung von § 845. · Bei diesem Ersatzanspruch des Dritten ist das Mitverschulden des Verletzten nach § 254 zu berücksichtigen. | 0 | 0 |
+| `SP-VORSORGE-IM-VORAUS-EINGESCHRAENKT` | Der Dienstvertrag beschränkt die spätere gesetzliche Krankenfürsorge im Voraus. | Die vorgeschaltete vertragliche Aufhebung oder Beschränkung der bezeichneten Pflicht ist unwirksam. | 0 | 0 |
+| `SP-SPAETERE-ABREDE` | Die Vereinbarung über die bezeichnete Pflicht wurde nach dem maßgeblichen Ereignis geschlossen. | — | 1 | 0 |
+
 ## Fälligkeit, Annahmeverzug, Betriebsrisiko und persönliche Verhinderung (§§ 614–616 BGB)
 
 [Quellenzuordnung](../sources/packages/service-remuneration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ServiceRemunerationCases.lean)
@@ -22158,6 +22316,41 @@ Lean prüfte 2955 Beweisterme und 11316 Regelbezeichner. Der Bericht bestätigt 
 | `A2193-rechtskraft-noch-offen` | Die Verurteilung ist belegt. Der Eintritt der Rechtskraft ist offen. | Der Beschwerte darf die begünstigte Person für den vom Erblasser bestimmten Zweck auswählen. | 3 | 2 |
 | `A2194-erbe-miterbin-und-unmittelbarer-vorteil` | Erbe und Miterbin verlangen Vollziehung. Einem weiteren Beteiligten käme der Wegfall der ursprünglich Beschwerten unmittelbar zugute. | Die nachgewiesene Stellung als Erbe oder Miterbe berechtigt zur Forderung der Vollziehung. · Der unmittelbare Vorteil beim hypothetischen Wegfall des ursprünglich Beschwerten berechtigt zur Forderung der Vollziehung. | 6 | 0 |
 | `A2194-behoerde-und-oeffentliches-interesse` | Die Zuständigkeit und das öffentliche Interesse decken sich nur beim Verlangen der Behörde A. | Die zuständige Behörde kann wegen des öffentlichen Interesses Vollziehung verlangen. | 11 | 0 |
+
+## Unwirksame Auflage und Herausgabe bei ausgebliebener Vollziehung (§§ 2195–2196 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-charge-failure.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryChargeFailure.lean)
+
+| Fundstelle | Modelliert | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---|
+| § 2195 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2196 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die Wirksamkeitsprüfung betrifft die konkret unter der betreffenden Auflage gemachte Zuwendung. Von der Auflage unabhängige Wirksamkeitsvoraussetzungen und die Würdigung des Willens sind fallbezogene Belege.
+- In den Fällen des § 2196 wird der Empfang der konkreten Zuwendung beim als Anspruchsgegner geprüften Beschwerten festgestellt. Unmöglichkeit, Vertretenmüssen und etwaige Vollstreckungsmittel werden für denselben Umfang ausgewertet.
+- Die Bewertung des Teils der Zuwendung bestimmt die tatbestandliche Obergrenze. Gegenstand und weitere Rechtsfolgen der Herausgabe bleiben anhand des einschlägigen Bereicherungsrechts zu prüfen.
+
+### Gelesene Quellen für externe Prämissen
+
+- ZPO § 704 (Vor Rechtskraft mögliche Vollstreckbarkeit eines entsprechenden Endurteils.), § 888 (Zwangsmittel für die vom Schuldner persönlich vorzunehmende, von seinem Willen abhängige Handlung.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `A2195-zuwendung-abhaengig-von-unwirksamer-auflage` | Die Auflage ist unwirksam. Der Erblasser hätte die bezeichnete Zuwendung ohne die Auflage nicht gemacht. | Die Unwirksamkeit der Auflage erfasst die Zuwendung. Ohne diese Auflage hätte der Erblasser sie nach anzunehmendem Willen nicht gemacht. | 1 | 0 |
+| `A2195-zuwendung-auch-ohne-auflage-gewollt` | Die Auflage ist unwirksam. Der Erblasser wollte die konkret geprüfte Zuwendung auch ohne sie. | Die unwirksame Auflage erfasst die Zuwendung nach der abgeschlossenen Auslegung nicht. Die sonstigen Wirksamkeitsvoraussetzungen der Zuwendung sind erfüllt. | 1 | 0 |
+| `A2195-wille-bei-unwirksamer-auflage-offen` | Die Auflage ist unwirksam. Was der Erblasser ohne sie angeordnet hätte, bleibt offen. | — | 0 | 2 |
+| `A2195-zweifel-nach-abgeschlossener-auslegung` | Bei abgeschlossener Auslegung fehlt ein tragfähiger Befund dafür, dass der Erblasser die Zuwendung ohne die Auflage versagt hätte. | Die unwirksame Auflage erfasst die Zuwendung nach der abgeschlossenen Auslegung nicht. Die sonstigen Wirksamkeitsvoraussetzungen der Zuwendung sind erfüllt. | 1 | 0 |
+| `A2196-zurechenbare-unmoeglichkeit-beschraenkte-herausgabe` | Die Vollziehung wird wegen eines vom Beschwerten zu vertretenden Umstands unmöglich. Ein bestimmter Teil der erhaltenen Zuwendung war dazu einzusetzen. | Die unmittelbar begünstigte Person kann Herausgabe nach Bereicherungsrecht für den Teil der Zuwendung verlangen, der zur Auflagenvollziehung bestimmt war (310000 Eurocent). | 1 | 0 |
+| `A2196-unmoeglichkeit-ohne-vertretenmuessen` | Die später unmögliche Vollziehung beruht auf einem Umstand, den der Beschwerte nicht zu vertreten hat. | — | 2 | 0 |
+| `A2196-kein-unmittelbarer-vorteil-beim-wegfall` | Die verlangende Person ist Erbin. Ein unmittelbarer Vorteil beim Wegfall des zuerst Beschwerten ist für diese Person ausgeschlossen. | — | 2 | 0 |
+| `A2196-empfaenger-verlangt-von-sich-selbst` | Der geprüfte Nachrücker verlangt die Herausgabe der Zuwendung, deren Empfänger er selbst ist. | — | 2 | 0 |
+| `A2196-persoenliche-vollziehung-zwangsmittel-erfolglos` | Die persönliche Vollziehung ist rechtskräftig ausgeurteilt. Die zulässigen Zwangsmittel sind gegen den Beschwerten erfolglos angewendet. | Die unmittelbar begünstigte Person kann Herausgabe nach Bereicherungsrecht für den Teil der Zuwendung verlangen, der zur Auflagenvollziehung bestimmt war (310000 Eurocent). | 1 | 0 |
+| `A2196-ersatzvornahme-durch-dritten-moeglich` | Das Vollziehungsurteil ist rechtskräftig. Die Auflage kann jedoch durch einen Dritten vollzogen werden. | — | 2 | 0 |
+| `A2196-zwangsverlauf-nicht-vollstaendig-geprueft` | Das Vollziehungsurteil und ein erfolgloses Zwangsmittel sind belegt. Ob alle zulässigen Mittel ausgeschöpft sind, steht noch nicht fest. | — | 1 | 1 |
+| `A2196-fehlende-vollstreckungsakte` | Das Urteil ist rechtskräftig. Als Beleg für angewandte Zwangsmittel fehlen die Akten der Vollstreckung. | — | 1 | 1 |
+| `A2196-zulaessiges-zwangsmittel-vor-rechtskraft` | Ein zulässiges Zwangsmittel aus dem damals vorläufig vollstreckbaren Urteil bleibt erfolglos. Das Urteil ist inzwischen rechtskräftig. | Die unmittelbar begünstigte Person kann Herausgabe nach Bereicherungsrecht für den Teil der Zuwendung verlangen, der zur Auflagenvollziehung bestimmt war (310000 Eurocent). | 1 | 0 |
 
 ## Entsprechende Anwendung vermächtnisrechtlicher Regeln auf Auflagen (§ 2192 BGB)
 

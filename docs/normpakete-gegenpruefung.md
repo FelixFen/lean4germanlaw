@@ -470,6 +470,12 @@ Fünf unabhängige Gruppen prüfen § 613a mit eigener Ereignisgeschichte. Bei e
 
 Sechs axiomfreie Gegenproben zu §§ 2192–2194 prüfen Vollziehungsanspruch, Auswahlfristen und den einzelnen Auftrag zur Bestimmung eines Begünstigten. In der erneuten Prüfung erschöpft die erste wirksame Auswahl denselben Auftrag. Zwei verschiedene ausgewählte Personen bei gleicher Zugangszeit halten die Zuweisung offen. Das gilt auch bei identischer Aktenkennung. [Auflage und Auswahl](../GermanLegalLean/Statutes/BGB/TestamentaryChargeExecution.lean) · [Verweisung auf Vermächtnisregeln](../GermanLegalLean/Statutes/BGB/TestamentaryChargeRules.lean)
 
+Neun unabhängige Gruppen zu §§ 562–562d prüfen Entstehung des Pfandrechts, Entfernung, Besitznahme, Sicherheit und die Grenzen bei einer Drittpfändung. Die Besitznahme beim Auszug ist widerlegt, wenn die Sache erst am Folgetag eingebracht wird. Bei gleicher Zeitmarke ohne feststehende Reihenfolge bleibt sie offen. Der Fristfall rechnet vom 31. Januar bis 28. Februar und berücksichtigt mit örtlichem Kalender die Verschiebung vom Samstag auf Montag. [Vermieterpfandrecht](../GermanLegalLean/Statutes/BGB/LandlordLien.lean)
+
+Sieben im Repository abgelegte unabhängige Sätze zu §§ 617–619a prüfen Sechswochenfrist, tatsächliche Krankenhausaufnahme, Kostenanrechnung, Schutz und Arbeitnehmerhaftung. Ein einzelner Versicherungsbeleg für Behandlung sagt noch nichts Abschließendes über die insgesamt vorhandene Vorsorge für Verpflegung und Behandlung aus. Nach belegter Gesamtprüfung kann die fehlende zweite Leistung den Ausnahmetatbestand widerlegen. § 619a hält die Verantwortung des Arbeitnehmers bei laufender Beweisprüfung offen und weist das endgültige Scheitern der Beweisführung gesondert aus. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/ServiceProtectionCases.lean)
+
+Sechs axiomfreie Gruppen zu §§ 2195–2196 unterscheiden den nach Auslegung fortbestehenden Zweifel, zwei Herausgabewege, den Titel und die konkrete Vollstreckungsmaßnahme. Zulässige und ausgeschöpfte Maßnahmen vor Rechtskraft können bei demselben inzwischen rechtskräftigen Titel berücksichtigt werden. Eine leere Akte ohne bestätigte Vollständigkeit lässt die Frage der Ausschöpfung offen. Der ausgewertete Herausgabeanspruch setzt verschiedene Personen auf Anspruchs- und Empfängerseite voraus. [Auflage und Herausgabe](../GermanLegalLean/Statutes/BGB/TestamentaryChargeFailure.lean)
+
 ## Wiederholung
 
 ```bash
