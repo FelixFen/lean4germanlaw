@@ -1,5 +1,15 @@
-export type Law = 'hgb' | 'bgb';
-export const laws = ['hgb', 'bgb'] as const;
+import lawRegistry from '../data/laws.json';
+
+export type Law = keyof typeof lawRegistry;
+export const laws = Object.keys(lawRegistry) as Law[];
+
+export function isLaw(value: string): value is Law {
+  return Object.hasOwn(lawRegistry, value);
+}
+
+export function provisionUrl(law: Law, section: string) {
+  return `/${law}/${encodeURIComponent(section)}`;
+}
 
 export type Coverage = 'modeled' | 'linked' | 'unlinked';
 export type Entry = [section: string, title: string, book: string, division: string, coverage: Coverage];

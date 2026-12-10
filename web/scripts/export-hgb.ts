@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
-import { gunzipSync } from 'node:zlib';
-import { coverageOf, type CaseStudy, type CoverageRow, type Evidence, type Finding, type LawIndex, type Statement } from '../lib/model';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import type { CaseStudy, Evidence, Finding, Statement } from '../lib/model';
 
 interface Inventory {
   normSet: string;
@@ -14,7 +14,6 @@ type ReportFinding = Omit<Finding, 'evidence'> & { witness: Evidence[]; refutedB
 interface FullReport {
   normSet: string;
   sourceSha256: string;
-  paragraphCoverage: CoverageRow[];
   packages: {
     id: string;
     leanModule: string;
@@ -37,17 +36,10 @@ const archive = git(['show', `${revision}:reports/hgb-pakete-faelle.json.gz`]);
 const report: FullReport = JSON.parse(gunzipSync(archive).toString());
 if (inventory.normSet !== report.normSet) throw new Error('HGB inventory and report use different norm sets');
 
-const coverage = new Map(report.paragraphCoverage.map(row => [row.paragraph, row]));
-const index: LawIndex = { snapshot: report.normSet, entries: [] };
-for (const chapter of inventory.chapters) {
-  for (const provision of chapter.provisions) {
-    if (provision.status !== 'complete' && provision.status !== 'pending') continue;
-    const row = coverage.get(provision.paragraph);
-    if (!row) throw new Error(`Missing coverage for § ${provision.paragraph} HGB`);
-    index.entries.push([provision.paragraph, provision.title, inventory.books[chapter.book], chapter.title, coverageOf(row)]);
-  }
+const summary = JSON.parse(git(['show', `${revision}:reports/hgb-pakete.json`]).toString());
+if (summary.normSet !== report.normSet || summary.sourceSha256 !== report.sourceSha256) {
+  throw new Error('HGB case archive and summary use different sources');
 }
-if (index.entries.length !== inventory.provisionsWithText) throw new Error('Unexpected HGB index size');
 
 const provision = inventory.chapters.flatMap(chapter => chapter.provisions).find(row => row.paragraph === '10');
 const bundle = report.packages.find(candidate => candidate.id === 'commercial-register-publication');
@@ -99,7 +91,6 @@ const study: CaseStudy = {
   })),
 };
 
-const indexRows = index.entries.map(entry => `    ${JSON.stringify(entry)}`).join(',\n');
-writeFileSync(new URL('../data/hgb-index.json', import.meta.url),
-  `{\n  "snapshot": ${JSON.stringify(index.snapshot)},\n  "entries": [\n${indexRows}\n  ]\n}\n`);
+const corpus = gzipSync(JSON.stringify({ inventory, report: summary, revision }));
+writeFileSync(new URL('../data/hgb-corpus.json.gz', import.meta.url), corpus);
 writeFileSync(new URL('../data/hgb-10.json', import.meta.url), `${JSON.stringify(study, null, 2)}\n`);

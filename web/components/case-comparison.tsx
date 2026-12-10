@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { sourceUrl, type CaseStudy, type Finding, type FindingStatus, type Statement } from '../lib/model';
+import type { CaseStudy, Finding, FindingStatus, Statement } from '../lib/model';
 
 const caseNames: Record<string, string> = {
   'hgb-publication-entry-day-end': 'Tagesablauf',
@@ -69,23 +69,10 @@ export default function CaseComparison({ study }: { study: CaseStudy }) {
   ];
   if (example.availabilityAt !== null) events.push({ label: 'Abrufbarkeit belegt', at: example.availabilityAt, type: 'availability' });
   events.sort((a, b) => a.at - b.at);
-  const paragraphs = study.text.split(/(?=\([1-4]\) )/).filter(Boolean);
 
   return (
     <>
-      <div className="provision-header">
-        <div className="provision-path"><span>HGB</span><span aria-hidden="true">/</span><span>Handelsregister</span></div>
-        <h1>§ 10 HGB</h1>
-        <p className="provision-title">{study.title}</p>
-      </div>
-      <details className="statute-text">
-        <summary>Gesetzestext zu § 10</summary>
-        <div className="statute-body">
-          {paragraphs.map(text => <p key={text.slice(0, 3)}>{text.replace(/\s*([12])\.(?=[a-zäöü])/g, ' $1. ')}</p>)}
-          <a className="text-link" href={sourceUrl('hgb', '10')}>Gesetze im Internet <span aria-hidden="true">↗</span></a>
-        </div>
-      </details>
-      <section className="case-section" aria-labelledby="case-title">
+      <section className="case-section" id="fallvergleich" aria-labelledby="case-title">
         <div className="section-heading">
           <h2 id="case-title">Wann gilt die Eintragung als bekannt gemacht?</h2>
           <span className="context-cite">§ 10 Abs. 4 HGB</span>

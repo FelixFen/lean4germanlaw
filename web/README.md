@@ -1,6 +1,6 @@
 # Normenexplorer
 
-Das §-Register durchsucht die Nummern, Überschriften und Gliederung des BGB und HGB. Die Treffer führen zum Gesetzestext. Für § 10 HGB bietet der Explorer einen Fallvergleich mit Zeitachse, Feststellungen und Lean-Nachweisen.
+Das §-Register durchsucht die Nummern, Überschriften und Gliederung des BGB und HGB. Jeder Treffer öffnet eine eigene Normseite mit dem gepinnten Gesetzestext. Für § 10 HGB bietet der Explorer einen Fallvergleich mit Zeitachse, Feststellungen und Lean-Nachweisen.
 
 ## Lokal starten
 
@@ -14,8 +14,8 @@ Die Startseite führt zu `/hgb/10`. `bun run build` erstellt den Produktionsbuil
 
 ## Daten aus den Berichten
 
-- Der BGB-Index entsteht aus `reports/bgb-inventar.json` und `reports/bgb-pakete.json`. Das Register enthält einzelne §§ mit Quelltext.
-- Für das HGB enthält `data/` einen kompakten Auszug aus dem Inventar und dem Fallarchiv. Die Dateien dokumentieren den verwendeten Normenstand. Der Fallvergleich nennt außerdem die Git-Revision. Der Fallauszug enthält den SHA-256-Wert der Normenquelle und die XML-Dokument-ID von § 10.
+- Die Normseiten lesen die Inventar- und Normpaketberichte über `data/laws.json`. Der BGB verwendet die Berichte aus `reports/`, das HGB den exportierten, komprimierten Quellstand. Neue §§ mit Quelltext erhalten automatisch eine Route `/<gesetz>/<paragraph>` samt Modellbezügen, sobald ihre Berichte aktualisiert sind.
+- Für das HGB enthält `data/` das komprimierte Inventar und den Paketbericht sowie einen Auszug aus dem Fallarchiv für die Zeitachse. Die Dateien dokumentieren den verwendeten Normenstand. Der Fallvergleich nennt außerdem die Git-Revision. Der Fallauszug enthält den SHA-256-Wert der Normenquelle und die XML-Dokument-ID von § 10.
 - Die vier Fallausgänge und ihre Begründungen stammen aus den ausführbaren Lean-Fällen. Die Zeitachse verwendet deren Kalenderdaten und Tagessekunden. Der gemeinsame Tagesablauf stammt aus der gestützten Feststellung des Referenzfalls. Die Oberfläche zeigt die Ergebnisse für diese Fälle an und berechnet sie nicht neu.
 
 Den HGB-Auszug kann man aus einer lokal verfügbaren Git-Revision mit HGB-Berichten aktualisieren.
@@ -23,6 +23,12 @@ Den HGB-Auszug kann man aus einer lokal verfügbaren Git-Revision mit HGB-Berich
 ```sh
 bun run export:hgb 2e2599324d1ee4d1d1717057751c75ff111f1642
 ```
+
+## Fassungsvergleich
+
+`/bgb/130#fassungsvergleich` verbindet die Textänderungen mit aktuellen Modellregeln, Fallbezügen und weiteren §§ im selben Normpaket. Die markierten Verknüpfungen sind Prüfpunkte für den neuen Wortlaut. Die beiden Archive werden mit ihren Quellständen gezeigt. Das Datum des Inkrafttretens erscheint bei strukturiert belegten Verkündungsnachweisen separat.
+
+Die Komponente zeigt automatisch alle Einträge des in `data/laws.json` hinterlegten Vergleichsberichts an. Das Format verlangt `older`, `newer`, `activeSnapshot` und `changes` mit `before` und `after` pro Norm. Pro neuer Änderung oder neuem § ist keine React-Datei nötig. Audits erscheinen automatisch bei allen §§, die im eingetragenen Auditbericht enthalten sind.
 
 [US Codex](https://uscodex.org/about) dient als Referenz für die Suche nach Zitationen und direkte Links zu einzelnen Normen.
 

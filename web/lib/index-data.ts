@@ -1,47 +1,186 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import hgb from '../data/hgb-index.json';
-import { coverageOf, type CoverageRow, type Entry, type Law, type LawIndex } from './model';
+import { gunzipSync } from 'node:zlib';
+import registry from '../data/laws.json';
+import type { LawAudit } from './audit-model';
+import { coverageOf, type CaseStudy, type CoverageRow, type Entry, type Law, type LawIndex } from './model';
 
-interface BgbInventory {
-  source: { id: string };
-  rows: {
-    kind: string;
-    book: number;
-    label: string;
-    paragraphKey: string;
-    title: string;
-    sourceStatus: string;
-  }[];
+type Locator = string | number | null;
+
+export interface ReportStatement {
+  id: string;
+  absatz: Locator;
+  satz: Locator;
+  nummer: Locator;
+  excerpt: string;
+  status: string;
+  leanRules: string[];
+  leanTheorems: string[];
+  caseIds: string[];
 }
 
-let bgb: LawIndex | undefined;
-
-function readReport(name: string) {
-  return JSON.parse(readFileSync(resolve(process.cwd(), '../reports', name), 'utf8'));
+export interface ReportPackage {
+  id: string;
+  title: string;
+  leanModule: string;
+  limits: string[];
+  sections: { paragraph: string; xmlDocumentId: string; statements: ReportStatement[] }[];
 }
 
-function bgbIndex(): LawIndex {
-  const inventory: BgbInventory = readReport('bgb-inventar.json');
-  const report: { normSet: string; paragraphCoverage: CoverageRow[] } = readReport('bgb-pakete.json');
-  if (inventory.source.id !== report.normSet) throw new Error('BGB inventory and report use different norm sets');
+interface PackageReport {
+  normSet: string;
+  sourceSha256: string;
+  paragraphCoverage: CoverageRow[];
+  packages: ReportPackage[];
+}
 
+interface InventoryRow {
+  kind: string;
+  book: number;
+  label: string;
+  paragraphKey: string;
+  xmlId: string;
+  title: string;
+  text: string;
+  sourceStatus: string;
+}
+
+interface Chapter {
+  book: string;
+  title: string;
+  provisions: { paragraph?: string; title: string; text?: string; xmlDocumentId: string; status: string }[];
+}
+
+type Inventory = { source: { id: string }; rows: InventoryRow[] } |
+  { normSet: string; books: Record<string, string>; chapters: Chapter[] };
+
+interface CorpusSource {
+  inventory: Inventory;
+  report: PackageReport;
+  revision?: string;
+}
+
+interface LawSource {
+  archive?: string;
+  inventory?: string;
+  packages?: string;
+  versions?: string;
+  promulgation?: string;
+  timelines?: Record<string, string>;
+  audits?: { report: string; config: string }[];
+}
+
+export interface ProvisionData {
+  law: Law;
+  section: string;
+  title: string;
+  text: string;
+  documentId: string;
+  book: string;
+  division: string;
+  snapshot: string;
+  revision?: string;
+  models: { id: string; title: string; leanModule: string; relatedSections: string[]; statements: ReportStatement[] }[];
+}
+
+const cached = new Map<Law, ReturnType<typeof loadCorpus>>();
+const lawSources: Record<Law, LawSource> = registry;
+
+export function readLawFile<T>(path: string): T {
+  const bytes = readFileSync(resolve(process.cwd(), '..', path));
+  return JSON.parse((path.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString());
+}
+
+export function amendmentSources(law: Law) {
+  const { versions, promulgation } = lawSources[law];
+  return { versions, promulgation };
+}
+
+const auditReports = new Map<string, LawAudit>();
+
+export function supplementaryViews(provision: ProvisionData) {
+  const files = lawSources[provision.law];
+  const timelinePath = files.timelines?.[provision.section];
+  const timeline = timelinePath ? readLawFile<CaseStudy>(timelinePath) : undefined;
+  const audits = (files.audits ?? []).flatMap(item => {
+    const report = auditReports.get(item.report) ?? readLawFile<LawAudit>(item.report);
+    auditReports.set(item.report, report);
+    return report.law === provision.law && report.snapshot === provision.snapshot &&
+      report.sections.some(row => row.section === provision.section) ? [{ report,
+        reproduction: `cd web\nbun run audit:law ${item.config} ${item.report.replace(/^web\//, '')} --check`,
+      }] : [];
+  });
+  return { timeline: timeline?.snapshot === provision.snapshot ? timeline : undefined, audit: audits[0] };
+}
+
+function loadSource(law: Law): CorpusSource {
+  const files = lawSources[law];
+  if (files.archive) return readLawFile(files.archive);
+  if (!files.inventory || !files.packages) throw new Error(`Missing corpus files for ${law}`);
+  return { inventory: readLawFile(files.inventory), report: readLawFile(files.packages) };
+}
+
+function loadCorpus(law: Law) {
+  const { inventory, report, revision } = loadSource(law);
+  const snapshot = 'rows' in inventory ? inventory.source.id : inventory.normSet;
+  if (snapshot !== report.normSet) throw new Error(`${law} inventory and report use different norm sets`);
   const coverage = new Map(report.paragraphCoverage.map(row => [row.paragraph, row]));
-  const divisions = new Map<number, string>();
-  const books = new Map<number, string>();
-  const entries: Entry[] = [];
-  for (const row of inventory.rows) {
-    if (row.kind === 'book') books.set(row.book, row.title);
-    if (row.kind === 'heading' && row.label.startsWith('Abschnitt ')) divisions.set(row.book, row.title);
-    if (row.kind !== 'paragraph' || row.sourceStatus !== 'text') continue;
-    const evidence = coverage.get(row.paragraphKey);
-    if (!evidence) throw new Error(`Missing coverage for § ${row.paragraphKey} BGB`);
-    entries.push([row.paragraphKey, row.title, books.get(row.book) ?? '', divisions.get(row.book) ?? '', coverageOf(evidence)]);
+  const models = new Map<string, ProvisionData['models']>();
+  for (const bundle of report.packages) {
+    for (const section of bundle.sections) {
+      const items = models.get(section.paragraph) ?? [];
+      items.push({ id: bundle.id, title: bundle.title, leanModule: bundle.leanModule, statements: section.statements,
+        relatedSections: bundle.sections.map(candidate => candidate.paragraph).filter(candidate => candidate !== section.paragraph) });
+      models.set(section.paragraph, items);
+    }
   }
-  return { snapshot: report.normSet, entries };
+
+  const rows = new Map<string, ProvisionData>();
+  const entries: Entry[] = [];
+  function include(section: string, title: string, text: string, documentId: string, book: string, division: string) {
+    const evidence = coverage.get(section);
+    if (!evidence || rows.has(section)) throw new Error(`Missing or duplicate coverage for § ${section} ${law}`);
+    entries.push([section, title, book, division, coverageOf(evidence)]);
+    rows.set(section, { law, section, title, text, documentId, book, division, snapshot, revision, models: models.get(section) ?? [] });
+  }
+  if ('rows' in inventory) {
+    const books = new Map<number, string>();
+    const divisions = new Map<number, string>();
+    for (const row of inventory.rows) {
+      if (row.kind === 'book') books.set(row.book, row.title);
+      if (row.kind === 'heading' && row.label.startsWith('Abschnitt ')) divisions.set(row.book, row.title);
+      if (row.kind !== 'paragraph' || row.sourceStatus !== 'text') continue;
+      include(row.paragraphKey, row.title, row.text, row.xmlId, books.get(row.book) ?? '', divisions.get(row.book) ?? '');
+    }
+  } else {
+    for (const chapter of inventory.chapters) {
+      for (const row of chapter.provisions) {
+        if (!row.paragraph || !row.text || !['complete', 'pending'].includes(row.status)) continue;
+        include(row.paragraph, row.title, row.text, row.xmlDocumentId, inventory.books[chapter.book], chapter.title);
+      }
+    }
+  }
+  const index: LawIndex = { snapshot, entries };
+  return { index, rows };
+}
+
+function corpusFor(law: Law) {
+  const existing = cached.get(law);
+  if (existing) return existing;
+  const corpus = loadCorpus(law);
+  cached.set(law, corpus);
+  return corpus;
 }
 
 export function indexFor(law: Law): LawIndex {
-  if (law === 'hgb') return { snapshot: hgb.snapshot, entries: hgb.entries as Entry[] };
-  return bgb ??= bgbIndex();
+  return corpusFor(law).index;
+}
+
+export function provisionFor(law: Law, section: string): ProvisionData | undefined {
+  return corpusFor(law).rows.get(section);
+}
+
+export function statementLocator(statement: Pick<ReportStatement, 'absatz' | 'satz' | 'nummer'>) {
+  return [statement.absatz && `Abs. ${statement.absatz}`, statement.satz && `Satz ${statement.satz}`,
+    statement.nummer && `Nr. ${statement.nummer}`].filter(Boolean).join(' ');
 }
