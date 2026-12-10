@@ -538,6 +538,12 @@ Siebzehn unabhängige Gruppen zu §§ 640–641 prüfen unter anderem die Fertig
 
 Drei unabhängige Gruppen zu § 642 prüfen notwendige Mitwirkung, Annahmeverzug und die Berechnung mit belegtem Vergütungsanteil und Abzügen. Die Zuordnung der Ausgangsbeträge zur konkreten Verzugszeit wird im Modell als Fallfeststellung geprüft. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkCooperation.lean)
 
+Sieben unabhängige Gruppen zu §§ 643–645 BGB betreffen die Nachholfrist und den Zufallsschaden zum maßgeblichen Zeitpunkt. Früher geleistete Mitwirkung und fortdauernder Verzug werden auf Widerspruch geprüft. Die frühere Lieferung eines Stoffs kann einem späteren Werkvertrag zugeordnet werden. Ein Verlust vor dessen Abschluss trägt die Entlastung in der Gegenprobe nicht. Bei Selbsttransport prüft das Modell die Wirkung einer verletzten Versandweisung unabhängig vom Gefahrübergang. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentWorkRiskAndEnding.lean)
+
+Zwei axiomfreie unabhängige Gruppen zu §§ 1875–1876 BGB prüfen die maßgebliche Betreuerstellung und die gerichtliche Vergütung. Mit geeigneter Tätigkeit und ausreichenden Mitteln kann das Gericht eine angemessene Vergütung bewilligen. Eine Fallakte mit diesen Voraussetzungen und einem passenden Antrag belegt für sich genommen keine Bewilligung. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCarePayments.lean)
+
+Acht unabhängige Gruppen zu §§ 2209–2211 BGB prüfen unter anderem eine nach dem Erbfall angeordnete Verwaltung, den Ablauf der dreißigjährigen Höchstfrist mit einem Erbfall am Schalttag und die Ausnahme für bezeichnete personenbezogene Ereignisse. Der Erwerbsschutz wird am konkret verwalteten Gegenstand und anhand des einschlägigen Rechtsscheins geprüft. Ein bereits verstorbener Erblasser kann in den Gegenproben weder der später handelnde Erbe noch der spätere Erwerber sein. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentContinuingAdministration.lean)
+
 ## Wiederholung
 
 ```bash

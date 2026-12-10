@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1740 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6955 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1724 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1709 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1748 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 6978 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1732 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1717 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3476 Beweisterme und 12506 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14250 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3510 Beweisterme und 12560 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14299 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 4858 der 6955 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 4877 der 6978 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 534 | 355 |
+| 2 · Recht der Schuldverhältnisse | 889 | 537 | 352 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 236 | 241 |
-| 5 · Erbrecht | 436 | 288 | 148 |
+| 4 · Familienrecht | 477 | 238 | 239 |
+| 5 · Erbrecht | 436 | 291 | 145 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -2339,6 +2339,49 @@ Für 4858 der 6955 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `BETREUERENTLASSUNG-RESIDENT-WISHES-TO-KEEP-AUTHORITY` | Die bisher bestellte Behörde könnte durch hinreichende Betreuung mit zwei natürlichen Personen abgelöst werden. Die betreute Person möchte die Behörde behalten. | Die Betreuung durch eine oder mehrere natürliche Personen ist für die institutionelle Bestellung hinreichend möglich. · Die Einrichtung ist als bestellter Betreuer zu entlassen. | 5 | 0 |
 | `BETREUERENTLASSUNG-WISH-CONCERNING-ASSOCIATION-OPEN` | Die gesetzlich vorgesehene Ablösung des Vereins ist wegen eines noch ungeklärten Wunschs offen. | Die Betreuung durch eine oder mehrere natürliche Personen ist für die institutionelle Bestellung hinreichend möglich. | 4 | 2 |
 | `BETREUERENTLASSUNG-NATURAL-PERSON-ARRANGEMENT-OPEN` | Mehrere geeignete natürliche Personen kämen in Betracht. Die ausreichende Abdeckung aller Aufgaben bleibt offen. | — | 5 | 2 |
+
+## Vergütungsregime und ehrenamtliche Vergütung nach §§ 1875–1876 BGB
+
+[Quellenzuordnung](../sources/packages/adult-care-remuneration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AdultCareRemuneration.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1875 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1876 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- BGBl. I 2021 Nr. 21 S. 882, 906, Art. 1 Nr. 21 (PDF-Seite 25) enthält §§ 1875–1876 im geprüften Wortlaut. Art. 16 Absatz 1 auf PDF-Seite 56 bestimmt den 1. Januar 2023 als Inkrafttreten.
+- Die Eingaben enthalten eine rechtlich wirksame, dem konkreten Amt und geprüften Leistungszeitraum zugeordnete Bestellung. Der Betreuerstatus, die Feststellung etwaiger Mittellosigkeit und die Normfassung eines zeitabhängigen Fremdregimes bleiben auf ihre eigenen Sachverhalte bezogen.
+- Das Paket prüft § 1875 als Verweisungsregel. Einordnung nach §§ 7, 12 und 13 VBVG, Inhaberschaft der Ansprüche, Vergütungshöhe, gerichtliches Verfahren und Übergangsrecht nach § 19 VBVG bleiben eigenständig. § 13 Absatz 1 Satz 1 VBVG verweist für eine mögliche Vergütung der Behörde bei bestelltem Behördenbetreuer seinerseits auf die Tatbestandskriterien des § 1876 Satz 2.
+- § 1876 unterscheidet tatbestandlich mögliches Bewilligen von tatsächlich wirksamer Vergütungsbewilligung. Aufwendungen, Vergütungen aus anderen Rechtsgründen, Ausübung des Ermessens im Einzelfall und gerichtliche Anfechtung sind eigenständige Fragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- Vormünder- und Betreuervergütungsgesetz § 7 (Absätze 1 bis 3 zu beruflichem Betreuer, Vereinsbetreuer und berechtigtem Betreuungsverein sowie § 292 FamFG.), § 12 (Absätze 1 und 2 zur Vergütung bei Bestellung des Betreuungsvereins und bei Sonderfällen.), § 13 (Absätze 1 bis 4 zu Behördenbetreuer und Behörde einschließlich Rückverweis auf § 1876 Satz 2.), § 19 (Übergangsregelung für Leistungen vor dem 1. Januar 2026.). [Archiv](../sources/originals/vbvg-gii-xml-20251231-215559/vbvg_2023.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/vbvg_2023/xml.zip)
+- FamFG § 40 (Absatz 1 zur Wirksamkeit durch Bekanntgabe an den wesentlichen Beteiligten.), § 292 (Absatz 1 Satz 1 Nummer 2 zur Festsetzung im gerichtlichen Beschluss, Absatz 4 zur Anhörung.). [Archiv](../sources/originals/famfg-gii-xml-20261207-215506/famfg.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/famfg/xml.zip)
+
+### Gesetzgebungsmaterial zur Auslegung
+
+- BT-Drs. 19/24445, Entwurf eines Gesetzes zur Reform des Vormundschafts- und Betreuungsrechts, S. 311–312. [Archiv](../sources/originals/bt-drs-19-24445/1924445.pdf) · [Bundestag](https://dserver.bundestag.de/btd/19/244/1924445.pdf)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `BETREUUNGSVERGUETUNG-VOLUNTEER-ELIGIBLE-NO-AWARD` | Die Schwierigkeit rechtfertigt die Vergütung. Eine einschlägige Bewilligung ist nach vollständiger Prüfung ausgeschlossen. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. · Das Gericht kann für diese ehrenamtliche Amtsführung die geprüfte Vergütung in Höhe von 22000 Cent bewilligen. | 2 | 0 |
+| `BETREUUNGSVERGUETUNG-VOLUNTEER-ELIGIBLE-AWARDED` | Bei schwieriger Vermögenssorge sind alle Voraussetzungen nachgewiesen und das Gericht bewilligt diese Vergütung. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Das Gericht kann für diese ehrenamtliche Amtsführung die geprüfte Vergütung in Höhe von 22000 Cent bewilligen. · Die wirksame Bewilligung der zugeordneten Vergütung in Höhe von 22000 Cent ist belegt. | 2 | 0 |
+| `BETREUUNGSVERGUETUNG-VOLUME-RATHER-THAN-DIFFICULTY` | Der Umfang der Tätigkeit rechtfertigt die Vergütung auch ohne außergewöhnliche Schwierigkeit. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. · Das Gericht kann für diese ehrenamtliche Amtsführung die geprüfte Vergütung in Höhe von 22000 Cent bewilligen. | 2 | 0 |
+| `BETREUUNGSVERGUETUNG-SIMPLE-AND-LIMITED-WORK` | Die Sachprüfung verneint die Rechtfertigung durch Umfang und Schwierigkeit. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. | 3 | 0 |
+| `BETREUUNGSVERGUETUNG-INDIGENT-CARE-RECIPIENT` | Die betreute Person ist für die konkret beantragte Vergütung mittellos. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. | 3 | 0 |
+| `BETREUUNGSVERGUETUNG-MEANS-UNDETERMINED` | Die finanzielle Voraussetzung zur konkreten Vergütung ist ungeklärt. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. | 2 | 1 |
+| `BETREUUNGSVERGUETUNG-UNREASONABLE-AMOUNT` | Die beantragte Höhe ist trotz nachgewiesener Schwierigkeit unangemessen. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. | 3 | 0 |
+| `BETREUUNGSVERGUETUNG-AWARD-RECORD-UNCERTAIN` | Der Aktenstand lässt das Vorliegen einer Bewilligung für diesen Anspruch offen. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Das Gericht kann für diese ehrenamtliche Amtsführung die geprüfte Vergütung in Höhe von 22000 Cent bewilligen. | 1 | 2 |
+| `BETREUUNGSVERGUETUNG-WRONG-AWARD-ADDRESSEE` | Die vermeintlich wirksam machende Bekanntgabe ist an eine unbeteiligte Nachbarin adressiert. | Für Vergütung und Aufwendungsersatz dieser ehrenamtlichen Betreuung gilt der Untertitel 5 des BGB. · Für diese Vergütung ehrenamtlicher Amtsführung besteht kein Anspruch aus § 1876, da die entsprechende Bewilligung ausgeschlossen ist. · Das Gericht kann für diese ehrenamtliche Amtsführung die geprüfte Vergütung in Höhe von 22000 Cent bewilligen. | 2 | 0 |
+| `BETREUUNGSVERGUETUNG-SELF-EMPLOYED-PROFESSIONAL` | Dieselbe Person führt diese klar bezeichnete Betreuung nachweislich selbständig als berufliche Betreuerin. | Vergütung und Aufwendungsersatz dieser beruflichen oder institutionellen Betreuung richten sich nach dem VBVG. | 4 | 0 |
+| `BETREUUNGSVERGUETUNG-PROFESSIONAL-ASSOCIATION-EMPLOYEE` | Die Person ist als Vereinsbetreuerin in diesem Amt bestellt. | Vergütung und Aufwendungsersatz dieser beruflichen oder institutionellen Betreuung richten sich nach dem VBVG. | 4 | 0 |
+| `BETREUUNGSVERGUETUNG-APPOINTED-CARE-ASSOCIATION` | Ein Betreuungsverein ist wirksam bestellt. | Vergütung und Aufwendungsersatz dieser beruflichen oder institutionellen Betreuung richten sich nach dem VBVG. | 3 | 1 |
+| `BETREUUNGSVERGUETUNG-APPOINTED-AUTHORITY-CARETAKER` | Die Rechtsstellung als Behördenbetreuerin ist belegt. | Vergütung und Aufwendungsersatz dieser beruflichen oder institutionellen Betreuung richten sich nach dem VBVG. | 4 | 0 |
+| `BETREUUNGSVERGUETUNG-APPOINTED-CARE-AUTHORITY` | Die Behörde selbst ist wirksam als Betreuerin bestellt. | Vergütung und Aufwendungsersatz dieser beruflichen oder institutionellen Betreuung richten sich nach dem VBVG. | 3 | 1 |
+| `BETREUUNGSVERGUETUNG-ROLE-DISPUTED` | Die Einführung als freiwillige Betreuerin steht mit einem widersprechenden Befund zur Rechtsstellung in Streit. | — | 1 | 4 |
 
 ## Betreuungsberichte und Auskünfte nach §§ 1863–1864 BGB
 
@@ -24140,6 +24183,45 @@ Für 4858 der 6955 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TV2208-ausfuehrungsverlangen-an-erben` | Die Ausführung der wirksamen Verfügung ist dem Erben zugewiesen. Der Erblasserwille lässt ein Ausführungsverlangen zu. | Der Testamentsvollstrecker kann von dem bezeichneten Erben die Ausführung der Verfügung verlangen. | 0 | 0 |
 | `TV2208-entgegenstehender-wille-zum-ausfuehrungsverlangen` | Die Ausführung obliegt dem Erben. Der Erblasserwille schließt ein Ausführungsverlangen des Testamentsvollstreckers für diese Verfügung aus. | — | 1 | 0 |
 
+## Dauerverwaltung und Verfügungen des Erben (§§ 2209–2211 BGB)
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-continuing-administration.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorContinuingAdministration.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2209 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2210 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 2211 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Auslegung und Wirksamkeit der testamentarischen Anordnungen, zugewiesene Aufgaben und die Rolle eines persönlichen Ereignisträgers sind konkret zugeordnete Rechtsbefunde.
+- Für § 2210 ist das kalendarisch festgestellte Datum des Erbfalls maßgeblich. Eintritt und Nichteintritt des gewählten persönlichen Endereignisses werden am konkret untersuchten Zeitpunkt geprüft.
+- Die Folgerung nach § 2211 Absatz 1 betrifft die eigene Verfügungsbefugnis des Erben. Für Absatz 2 werden der einschlägige Erwerbsweg und der für die jeweilige Kenntnisprüfung maßgebliche Zeitpunkt als Rechtsbefunde vorausgesetzt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 185 (Absätze 1 und 2. Fremde Zustimmung oder Genehmigung als eigenständige Grundlage.), § 187 (Absatz 1. Fristbeginn bei Erbfall als Ereignis.), § 188 (Absätze 2 und 3. Jahresfrist und Ablauf am Monatsende ohne passenden Kalendertag.), § 892 (Absatz 1 Satz 2 und Absatz 2. Grundbuchinhalt und relevanter Kenntniszeitpunkt.), § 929 (Dingliche Einigung und erforderlicher Besitzbezug für die Übereignung.), § 930 (Besitzkonstitut als alternative Übereignungsform.), § 931 (Abtretung des Herausgabeanspruchs als alternative Übereignungsform.), § 932 (Gutgläubiger Erwerb und Ausschluss bei Kenntnis oder grober Fahrlässigkeit.), § 933 (Voraussetzungen beim Erwerb mit Besitzkonstitut.), § 934 (Voraussetzungen beim Erwerb mit Abtretung des Herausgabeanspruchs.), § 935 (Abhandenkommen und gesetzliche Ausnahmen.), § 1923 (Absatz 1. Wer bei Erbfall bereits verstorben ist, kann nicht in eigener Person Erbe dieses Nachlasses sein.), § 2163 (Absatz 2. Juristische Person als maßgebliche Ereignisträgerin.), § 2205 (Verwaltungsaufgaben und Voraussetzungen unentgeltlicher Verfügungen.), § 2207 (Ermächtigung zu Verbindlichkeiten und fortbestehende gesetzliche Grenzen des Schenkungsversprechens.), § 2208 (Auslegung der Einschränkung einer Befugnis oder des betroffenen Nachlassgegenstands.), § 2365 (Vermutung zum Umfang der Angaben in einem Erbschein.), § 2366 (Erwerb im Vertrauen auf den Erbschein und Ausnahmen bei Kenntnis.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TV2209-ausschliesslicher-verwaltungsauftrag` | Die Testamentsvollstreckerin soll ausschließlich die Werkpresse verwalten. Nach Auslegung verbleiben Zweifel an der Ermächtigung zu Nachlassverbindlichkeiten. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. · Der Auftrag zur Verwaltung nach § 2209 gilt für das bezeichnete Amt zu diesem Zeitpunkt. · Nach der Auslegung verbleibende Zweifel führen zur Annahme der Ermächtigung nach § 2207. · Die Ermächtigung nach § 2207 deckt die bezeichnete Verpflichtung im übertragenen Verwaltungsumfang. | 4 | 0 |
+| `TV2209-fortdauer-vor-erledigung` | Das Testament ordnet die anschließende Verwaltung an. Die übrigen Aufgaben sind im geprüften Zeitpunkt noch nicht erledigt. | Der Erblasser hat die Fortführung der Verwaltung nach Erledigung der übrigen Aufgaben angeordnet. | 6 | 0 |
+| `TV2209-fortdauer-nach-erledigung` | Mit der Erledigung des Vermächtnisses und der Teilung gilt der anschließende Verwaltungsauftrag. | Der Erblasser hat die Fortführung der Verwaltung nach Erledigung der übrigen Aufgaben angeordnet. · Der Auftrag zur Verwaltung nach § 2209 gilt für das bezeichnete Amt zu diesem Zeitpunkt. · Nach der Auslegung verbleibende Zweifel führen zur Annahme der Ermächtigung nach § 2207. | 4 | 0 |
+| `TV2209-ermaechtigung-testamentarisch-ausgeschlossen` | Die Verwaltung besteht. Die Auslegung ergibt einen wirksamen Ausschluss der Ermächtigung zu Verbindlichkeiten. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. · Der Auftrag zur Verwaltung nach § 2209 gilt für das bezeichnete Amt zu diesem Zeitpunkt. | 6 | 0 |
+| `TV2210-noch-im-dreissigsten-jahr` | Der letzte Tag der mit dem Erbfall am Schalttag ausgelösten Frist läuft noch. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. · Der Auftrag zur Verwaltung nach § 2209 gilt für das bezeichnete Amt zu diesem Zeitpunkt. · Nach der Auslegung verbleibende Zweifel führen zur Annahme der Ermächtigung nach § 2207. | 4 | 0 |
+| `TV2210-dreissig-jahre-seit-erbfall` | Die Dreißigjahresfrist ist nach dem am Schalttag eingetretenen Erbfall vollendet. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. · Die am Erbfall beginnende gesetzliche Dreißigjahresfrist ist abgelaufen. Für die Anordnung greift keine personengebundene Ausnahme. | 5 | 0 |
+| `TV2210-fortdauer-bis-zum-tod-der-erbin` | Der maßgebliche Tod der natürlichen Erbin tritt erst nach dem jetzt geprüften Zeitpunkt ein. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. · Der Auftrag zur Verwaltung nach § 2209 gilt für das bezeichnete Amt zu diesem Zeitpunkt. · Nach der Auslegung verbleibende Zweifel führen zur Annahme der Ermächtigung nach § 2207. · Die Verwaltung gilt über die Dreißigjahresgrenze hinaus bis zum festgelegten Tod oder sonstigen persönlichen Ereignis fort. | 3 | 0 |
+| `TV2210-tod-beendet-personengebundene-fortdauer` | Die ausdrücklich an das Leben der Erbin gebundene Verwaltung endet bei ihrem Tod. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. | 6 | 0 |
+| `TV2210-juristische-person-unterliegt-dreissig-jahren` | Der Verlust der Rechtsfähigkeit der eingesetzten Stiftung ist als Ende bezeichnet. Die Dreißigjahresgrenze bleibt maßgeblich. | Der Erblasser hat dem Testamentsvollstrecker ausschließlich die Verwaltung zugewiesen. · Die am Erbfall beginnende gesetzliche Dreißigjahresfrist ist abgelaufen. Für die Anordnung greift keine personengebundene Ausnahme. · Für den bezeichneten Ereignisträger als juristische Person bleibt die Dreißigjahresgrenze maßgeblich. | 4 | 0 |
+| `TV2211-verwaltete-sache-gutglaeubiger-erwerb` | Die Erbin veräußert die verwaltete Presse. Erwerbsweg, Gutgläubigkeit und die Voraussetzungen betreffend § 935 sind festgestellt. | Für diese Verfügung des Erben über den verwalteten Gegenstand fehlt dem Erben die eigene Verfügungsbefugnis. · Der Dritte erwirbt das bezeichnete Recht aufgrund der entsprechend anwendbaren Schutzvorschrift. | 0 | 0 |
+| `TV2211-verstorbener-erblasser-als-erbe` | Der bereits verstorbene Erblasser wird in der späteren Verfügungsakte zugleich als Erbe und als Verfügender angegeben. | — | 2 | 0 |
+| `TV2211-verstorbener-erblasser-als-erwerber` | Der bereits verstorbene Erblasser wird in der späteren Verfügungsakte als Erwerber angegeben. | Für diese Verfügung des Erben über den verwalteten Gegenstand fehlt dem Erben die eigene Verfügungsbefugnis. | 1 | 0 |
+| `TV2211-nachlassgegenstand-ausserhalb-der-verwaltung` | Die geprüfte Werkpresse liegt außerhalb der auf das Gartenhaus begrenzten Verwaltung. | — | 2 | 0 |
+| `TV2211-abhandenkommen-hindert-erwerb` | Die Erwerbsvoraussetzungen des jeweiligen Übereignungswegs und Gutgläubigkeit liegen vor. Der gesetzliche Ausschluss wegen Abhandenkommens greift. | Für diese Verfügung des Erben über den verwalteten Gegenstand fehlt dem Erben die eigene Verfügungsbefugnis. | 1 | 0 |
+| `TV2211-grundbuch-zeigt-verfuegungsbeschraenkung` | Das Grundbuch zeigt die Verfügungsbeschränkung beim bezeichneten Grundstückserwerb. | Für diese Verfügung des Erben über den verwalteten Gegenstand fehlt dem Erben die eigene Verfügungsbefugnis. | 1 | 0 |
+| `TV2211-oeffentlicher-glaube-des-erbscheins` | Der öffentliche Glaube des vorliegenden Erbscheins erfasst die fehlende Angabe der Beschränkung. Kenntnis von Fehler oder Rückgabeverlangen ist ausgeschlossen. | Für diese Verfügung des Erben über den verwalteten Gegenstand fehlt dem Erben die eigene Verfügungsbefugnis. · Der Dritte erwirbt das bezeichnete Recht aufgrund der entsprechend anwendbaren Schutzvorschrift. | 0 | 0 |
+
 ## Ausführung, Auseinandersetzung und Verwaltung durch den Testamentsvollstrecker (§§ 2203–2205 BGB)
 
 [Quellenzuordnung](../sources/packages/testamentary-executor-duties.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorDuties.lean)
@@ -26100,6 +26182,48 @@ Für 4858 der 6955 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `work-remuneration-fee-already-fully-paid` | Die gesamte Vergütung ist bezahlt. Eine Einrede gegen die Zahlung wirkt nur auf einen offenen Betrag. | — | 2 | 0 |
 | `work-remuneration-accrues-on-acceptance` | Die Geldvergütung ist bei Abnahme offen und nachweislich nicht gestundet. | Die Verzinsung der offenen Geldvergütung setzt mit Abnahme ein. | 0 | 0 |
 | `work-remuneration-no-interest-on-deferred-fee` | Bei der Abnahme liegt eine Stundung dieser Vergütung vor. | — | 1 | 0 |
+
+## Nachholfrist, Gefahr und nicht fertiggestelltes Werk (§§ 643–645 BGB)
+
+[Quellenzuordnung](../sources/packages/work-risk-and-ending.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/WorkRiskAndEndingCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 643 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 644 | 4 | 4 | 0 | 0 | als vollständig ausgewiesen |
+| § 645 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Ausgewertet werden derselbe Werkvertrag, die erforderliche Mitwirkung, das eingegangene Verlangen und ein rechtlich bestimmter exklusiver Fristablauf. Die Angemessenheit der Nachholfrist bleibt eine Fallprämisse.
+- Das Paket prüft die Vergütungsgefahr und die Rechtsfolgen eines konkreten Verlusts, keine umfassende Leistungs- oder Gesamthaftung. Abnahme sowie Gefahrübergang wegen Annahmeverzugs und Versendung sind getrennte belegte Wege.
+- Für die entsprechende Anwendung des § 447 werden die rechtlich gängige Beförderungsstelle, der andere Leistungsort und die Anforderung dieses Bestellers belegt. Sperren aus einschlägigem Sonderrecht sind fallbezogen geprüft.
+- Der Umfang bereits geleisteter Arbeit und nicht darin enthaltener Auslagen ist in Cent eingegeben. Der Eintritt einer weitergehenden Verschuldenshaftung aus anderen Anspruchsgrundlagen bleibt ein gesondert ermittelter Befund.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 293 (Tatbestand des Annahmeverzugs.), § 295 (Wörtliches Angebot und Aufforderung zur notwendigen Handlung des Gläubigers.), § 296 (Entbehrlichkeit des Angebots bei kalendermäßig bestimmter Gläubigermitwirkung.), § 447 (Abs. 1 und 2. Auslieferung an den Beförderer und Abweichung von einer besonderen Versendungsanweisung.), § 640 (Abs. 1 und 2. Tatsächliche oder fingierte Abnahme des betroffenen Werks.), § 642 (Abs. 1. Unterlassene Mitwirkung und dadurch eingetretener Annahmeverzug.), § 643 (Zugeordnete Frist und Aufhebungsfolge bei unterlassener Nachholung.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `work-risk-and-ending-unfulfilled-reminder` | Der Besteller wirkt trotz angemessener Nachholfrist und zugeordneter Erklärung nicht mit. | Die Nachholfrist mit der bezeichneten Kündigungsankündigung ist für den bestehenden Annahmeverzug zulässig. · Der Werkvertrag gilt mit Ablauf der Nachholfrist als aufgehoben. · Für bisherige Arbeit und gesonderte Auslagen sind 171000 Cent bestimmt. | 0 | 0 |
+| `work-risk-and-ending-no-conditional-notice` | Das Verlangen enthält die gesetzlich erforderliche Erklärung zur Vertragsbeendigung nicht. | — | 3 | 0 |
+| `work-risk-and-ending-action-resumed-in-time` | Die passende Mitwirkung wird noch vor Fristablauf nachgeholt. | Die Nachholfrist mit der bezeichneten Kündigungsankündigung ist für den bestehenden Annahmeverzug zulässig. | 2 | 0 |
+| `work-risk-and-ending-action-history-open` | Ein fristgerechtes Nachholen der erforderlichen Handlung ist ungeklärt. | Die Nachholfrist mit der bezeichneten Kündigungsankündigung ist für den bestehenden Annahmeverzug zulässig. | 0 | 2 |
+| `work-risk-and-ending-action-already-performed-before-request` | Die Akte belegt sowohl den fortbestehenden Annahmeverzug als auch die Vornahme der erforderlichen Handlung vor Zugang des Verlangens. | — | 0 | 3 |
+| `work-risk-and-ending-before-acceptance-and-no-exception` | Das Werk geht vor Abnahme zufällig unter. Annahmeverzug und Versendung sind ausgeschlossene Wege. | Der zufällige Verlust fällt im bezeichneten Zeitraum in die Vergütungsgefahr des Unternehmers. | 2 | 0 |
+| `work-risk-and-ending-accepted-before-loss` | Die gesetzlich ausreichende Abnahme liegt nachweislich vor dem zufälligen Verlust. | — | 3 | 0 |
+| `work-risk-and-ending-matching-default-before-loss` | Der Besteller gerät für dieselbe Leistung vor einem zufälligen Verlust in einen belegten Annahmeverzug. | Der nachgewiesene Eintritt des Annahmeverzugs hat die Gefahr für diesen Verlust auf den Besteller verlagert. | 2 | 0 |
+| `work-risk-and-ending-dispatch-to-another-place` | Auf Verlangen des Bestellers wird der Werkgegenstand einem Spediteur für den anderen Bestimmungsort ausgeliefert. | Der zugeordnete Versand an den Beförderer trägt die geprüfte Gefahrverlagerung. | 2 | 0 |
+| `work-risk-and-ending-shipment-never-left-performance-place` | Erfüllungsort und Bestimmungsort sind nachweislich identisch. | Der zufällige Verlust fällt im bezeichneten Zeitraum in die Vergütungsgefahr des Unternehmers. | 2 | 0 |
+| `work-risk-and-ending-unauthorized-shipping-deviation` | Eine zugeordnete Versandvorgabe wird ohne dringenden Grund verletzt und verursacht einen konkreten Schaden. | Die Abweichung von der besonderen Anweisung begründet Verantwortung für diesen Transportschaden. | 0 | 0 |
+| `work-risk-and-ending-urgent-shipping-deviation` | Die konkrete Abweichung beruht auf einem dringenden Grund. | — | 1 | 0 |
+| `work-risk-and-ending-own-transport-shipping-deviation` | Der Unternehmer versendet selbst. Die Abweichung von der zugeschnittenen Versandvorgabe verursacht einen Schaden. | Die Abweichung von der besonderen Anweisung begründet Verantwortung für den konkreten Schaden. | 0 | 0 |
+| `work-risk-and-ending-customer-material-accidental-loss` | Der genau bezeichnete Stoff des Bestellers verschlechtert sich zufällig. | Der Unternehmer ist für die zufällige Verschlechterung des gelieferten Stoffs nicht verantwortlich. | 0 | 0 |
+| `work-risk-and-ending-customer-material-not-accidental` | Die Verschlechterung des bezeichneten Stoffs ist nachweislich nicht zufällig. | — | 1 | 0 |
+| `work-risk-and-ending-customer-material-loss-before-work-contract` | Der Verlust des bereitgestellten Stoffs tritt nachweislich vor dem Vertragsschluss ein. | — | 1 | 0 |
+| `work-risk-and-ending-defective-material-before-acceptance` | Das Werk verschlechtert sich vor der Abnahme infolge des vom Besteller gelieferten mangelhaften Stoffs. | Der Unternehmer kann den erbrachten Arbeiten zugeordnete Vergütung und gesonderte Auslagen verlangen. · Der zusätzlich zugeordnete Anspruch wegen Verschuldens des Bestellers bleibt selbständig. | 0 | 0 |
+| `work-risk-and-ending-contractors-own-cause-contributes` | Ein vom Unternehmer zu vertretender Umstand trägt zum Verlust bei. | Der zusätzlich zugeordnete Anspruch wegen Verschuldens des Bestellers bleibt selbständig. | 1 | 0 |
 
 ## Aufgaben, Eintritt und Ende der Beistandschaft nach §§ 1712–1717 BGB
 
