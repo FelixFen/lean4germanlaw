@@ -2,16 +2,53 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-4 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 9 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 4 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 4 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+11 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 19 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 11 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 11 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 13 Beweisterme und 15 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 24 Beweisterme und 29 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 28 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 8 der 9 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 18 der 19 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 4 | 136 |
+| 1 · Allgemeiner Teil | 140 | 11 | 129 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
+
+## Vorsatz, Irrtum und Schuldfähigkeit nach §§ 15–21 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/intent-mistake-and-culpability.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/IntentMistakeAndCulpability.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 15 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 16 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+| § 17 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 18 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 19 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 20 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 21 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Vorsatz, Fahrlässigkeit, Vermeidbarkeit eines Irrtums, seelische Störung sowie Aufhebung oder erhebliche Verminderung der Einsichts- und Steuerungsfähigkeit sind festgestellte Fallprämissen. Das Modell leitet nur die Rechtsfolgen aus ihnen ab.
+- Das Alter nach § 19 wird aus Geburts- und Tattag nach § 187 Abs. 2 Satz 2 und § 188 Abs. 2 BGB berechnet. Fehlt das Geburtsdatum, bleibt die Schuldunfähigkeit offen. Die Strafmündigkeit nach dem JGG ist nicht Teil des Pakets.
+- Ob eine Fahrlässigkeitsstrafbarkeit ausdrücklich angeordnet ist, wird je Tatbestand festgestellt; das Paket führt keinen Katalog der Fahrlässigkeitsdelikte.
+- Der Erlaubnistatbestandsirrtum, die actio libera in causa und § 323a sind nicht modelliert. § 21 wird nur geprüft, wenn die Fähigkeit nicht nach § 20 aufgehoben ist.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-16-hunter` | Ein Jäger hält eine Person im Gebüsch für ein Wildschwein; fahrlässige Tötung ist strafbar. | Eine Strafbarkeit wegen fahrlässiger Begehung kommt in Betracht | 2 | 0 |
+| `stgb-15-negligence-not-punishable` | Der Täter hält einen fremden Schirm für seinen eigenen; fahrlässige Zueignung ist nicht strafbar. | — | 2 | 0 |
+| `stgb-16-2-milder-law` | Der Täter nimmt irrig Umstände an, die nur ein milderes Delikt verwirklichen würden. | Der Täter handelt vorsätzlich · Wegen vorsätzlicher Begehung kann nur nach dem milderen Gesetz bestraft werden | 1 | 0 |
+| `stgb-17-unavoidable` | Der Täter verlässt sich auf eine falsche Auskunft der zuständigen Behörde. | Der Täter handelt wegen unvermeidbaren Verbotsirrtums ohne Schuld | 1 | 0 |
+| `stgb-17-avoidable` | Der Täter hätte das Verbot durch eine einfache Nachfrage erkennen können. | Die Strafe kann nach § 49 Abs. 1 gemildert werden | 1 | 0 |
+| `stgb-17-avoidability-open` | Ob der Täter den Irrtum vermeiden konnte, ist nicht festgestellt. | — | 0 | 2 |
+| `stgb-18-negligent-death` | Der Tod des Opfers war für den Täter vorhersehbar. | Die schwerere Strafe für die besondere Tatfolge trifft den Täter | 0 | 0 |
+| `stgb-18-unforeseeable-death` | Der Tod beruht auf einer für niemanden erkennbaren Vorerkrankung. | — | 1 | 0 |
+| `stgb-19-day-before-birthday` | Die Tat geschieht am Tag vor dem vierzehnten Geburtstag. | Der Täter ist als Kind schuldunfähig | 2 | 0 |
+| `stgb-19-on-birthday` | Die Tat geschieht am vierzehnten Geburtstag. | — | 3 | 0 |
+| `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
+| `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
+| `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
 
 ## Notwehr und Notstand nach §§ 32–35 StGB
 
