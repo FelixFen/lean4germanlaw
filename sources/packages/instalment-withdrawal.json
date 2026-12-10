@@ -1,0 +1,352 @@
+{
+  "schemaVersion": 1,
+  "id": "instalment-withdrawal",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InstalmentWithdrawalCases",
+  "limits": [
+    "Die Fallakte prüft den konkret vor Ort geschlossenen Vertrag im bereits modellierten Anwendungszeitraum des § 510. Der Beginn der besonderen Frist und ihre Kappung werden unter dem verwendeten Zeitprofil getrennt ausgewertet.",
+    "Eine ordnungsgemäße frühere Belehrung wird aus ihrem konkreten Empfang abgeleitet. Der Absender und der Empfang gehören zum selben Vertrag. Die frühe sichere Fristgrenze kann gegebenenfalls schon bei offener Empfangsakte helfen.",
+    "Der entsprechend anwendbare § 356 Absatz 1 führt die Prüfung des freiwilligen Online-Angebots und der zugeordneten Eingangsbestätigung aus.",
+    "Der Verweis auf § 357 ist auf seine ausdrücklich benannten Teilregeln aufgelöst. Deren konkrete Voraussetzungen, Fristen und Berechnungsfolgen bleiben die Prüfung der jeweils verwiesenen Regel. Für unmittelbare Rücksendekosten und den Grund des Wertersatzes gelten die hier überprüften Sonderregeln."
+  ],
+  "sections": [
+    {
+      "paragraph": "356d",
+      "xmlDocumentId": "BJNR001950896BJNE274601129",
+      "sha256": "25e9e874d78af255f3399ed9dfe8ebfe3736f7960d1e21ae208a5dd6dfa0f0fd",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem Ratenlieferungsvertrag, der weder im Fernabsatz noch außerhalb von Geschäftsräumen geschlossenen wird, beginnt die Widerrufsfrist nicht, bevor der Unternehmer den Verbraucher gemäß Artikel 246 Absatz 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche über sein Widerrufsrecht unterrichtet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalPeriods.Clock.scope",
+            "GermanLegalLean.BGB.InstalmentWithdrawalPeriods.Clock.ordinaryStart",
+            "GermanLegalLean.BGB.InstalmentWithdrawalPeriods.Instruction.delivered",
+            "GermanLegalLean.BGB.InstalmentWithdrawalPeriods.NoticeContent.compliant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalCases.actual_compliant_instruction_controls_the_start_for_this_contract",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.closed_offline_statutory_delivery_identifies_the_withdrawal_clock",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.compliant_later_notice_changes_start_but_an_unmatched_notice_does_not"
+          ],
+          "caseIds": [
+            "instalment-withdrawal-belated-notice",
+            "instalment-withdrawal-notice-before-contract",
+            "instalment-withdrawal-improper-notice",
+            "instalment-withdrawal-at-maximum",
+            "instalment-withdrawal-history-open"
+          ],
+          "premises": [
+            "Das Widerrufsrecht nach § 510, Textform, Inhalt und rechtlicher Zugang der verbundenen Belehrung sind getrennt ermittelt. Die erste Belehrung ist nur bei geschlossener Akte eindeutig."
+          ]
+        },
+        {
+          "id": "bgb.356d.2.1.corresponding-online-withdrawal-route",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "§ 356 Absatz 1 gilt entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalWebsite.OnlineReview.voluntaryOffer",
+            "GermanLegalLean.BGB.InstalmentWithdrawalWebsite.OnlineReview.confirmationOwed",
+            "GermanLegalLean.BGB.InstalmentWithdrawalWebsite.OnlineReview.confirmationComplies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalCases.the_optional_website_requires_use_before_the_confirmation_duty",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.separate_website_option_remains_possible_for_the_shop_contract"
+          ],
+          "caseIds": [
+            "instalment-withdrawal-optional-form-used",
+            "instalment-withdrawal-optional-form-unused",
+            "instalment-withdrawal-confirmation-delay-open"
+          ],
+          "premises": [
+            "Das konkret freiwillige Online-Angebot, seine Benutzung und seine zugeordnete Bestätigung sind eigenständig ermittelte Vorgänge."
+          ]
+        },
+        {
+          "id": "bgb.356d.2.2.twelve-months-and-fourteen-days-from-conclusion",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Widerrufsrecht erlischt spätestens zwölf Monate und 14 Tage nach dem in § 355 Absatz 2 Satz 2 genannten Zeitpunkt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalPeriods.Clock.absoluteLimit",
+            "GermanLegalLean.BGB.InstalmentWithdrawalPeriods.Clock.timelyDispatch"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalCases.maximum_period_depends_on_formation_even_without_instruction",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.delivery_long_stop_runs_from_conclusion_and_later_notice_cannot_restore_it"
+          ],
+          "caseIds": [
+            "instalment-withdrawal-belated-notice",
+            "instalment-withdrawal-past-regular-end",
+            "instalment-withdrawal-at-maximum",
+            "instalment-withdrawal-past-maximum",
+            "instalment-withdrawal-late-correction",
+            "instalment-withdrawal-history-open"
+          ],
+          "premises": [
+            "Der tatsächliche Vertragsabschluss, die Kalenderbehandlung einschließlich § 193 und die Fristwahrung sind ausdrücklich zugeordnet. Der reguläre und der äußerste Zeitrahmen können getrennt bestimmt werden."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "357d",
+      "xmlDocumentId": "BJNR001950896BJNE273901360",
+      "sha256": "b0e28f6f51ee4eb996c23bec6f785bc3618134c8435f87ed0a4b61ee12c14ba8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.357d.1.corresponding-restitution-rules",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Rückgewähr der empfangenen Leistungen gilt § 357 Absatz 1 bis 4 und 6 entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.Returning.scope",
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.Section357.coveredByReference",
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.Returning.section357Correspondence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalCases.restitution_scope_and_direct_return_costs_use_different_conditions",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.cross_reference_applies_only_to_the_selected_rules_and_this_actual_withdrawal"
+          ],
+          "caseIds": [
+            "instalment-withdrawal-ordinary-restitution",
+            "instalment-withdrawal-trader-agreement",
+            "instalment-withdrawal-no-withdrawal"
+          ],
+          "premises": [
+            "Die wirksame Ausübung bezieht sich auf genau diesen Vertrag und die von § 510 erfassten Abschlussumstände."
+          ]
+        },
+        {
+          "id": "bgb.357d.2.consumer-bears-direct-return-costs-unless-trader-agrees",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Verbraucher trägt die unmittelbaren Kosten der Rücksendung der empfangenen Sachen, es sei denn, der Unternehmer hat sich bereit erklärt, diese Kosten zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.ReturnCosts.eligible",
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.ReturnCosts.agreement",
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.ReturnCosts.consumerBears",
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.ReturnCosts.businessBears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalCases.restitution_scope_and_direct_return_costs_use_different_conditions",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.direct_return_cost_and_value_loss_are_independent_questions"
+          ],
+          "caseIds": [
+            "instalment-withdrawal-ordinary-restitution",
+            "instalment-withdrawal-trader-agreement",
+            "instalment-withdrawal-return-costs-open",
+            "instalment-withdrawal-no-withdrawal"
+          ],
+          "premises": [
+            "Art und Kosten des Rückversands sowie die konkrete Zusage oder deren Fehlen sind belegt. Die Belehrung nach Art. 246 Abs. 3 steuert die gesonderte Wertersatzprüfung."
+          ]
+        },
+        {
+          "id": "bgb.357d.3.value-loss-with-section-246-instruction",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "§ 357a Absatz 1 ist mit der Maßgabe entsprechend anzuwenden, dass an die Stelle der Unterrichtung nach Artikel 246a § 1 Absatz 2 Satz 1 Nummer 1 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche die Unterrichtung nach Artikel 246 Absatz 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche tritt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.ReturnedItem.bound",
+            "GermanLegalLean.BGB.InstalmentWithdrawalConsequences.Depreciation.compensationOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InstalmentWithdrawalCases.only_linked_unnecessary_handling_and_the_correct_instruction_support_value_loss",
+            "GermanLegalLean.Verification.IndependentInstalmentWithdrawal.direct_return_cost_and_value_loss_are_independent_questions"
+          ],
+          "caseIds": [
+            "instalment-withdrawal-ordinary-restitution",
+            "instalment-withdrawal-necessary-inspection",
+            "instalment-withdrawal-unproven-instruction",
+            "instalment-withdrawal-no-withdrawal"
+          ],
+          "premises": [
+            "Zugeordneter Wertverlust, Ursache, Grenzen zulässiger Prüfung und rechtlich rechtzeitige Belehrung sind konkrete Fallmerkmale."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Geprüfter Widerrufspfad zum konsolidierten Pin ab dem maßgeblich attestierten Vertragskalendertag nach Art. 229 § 32 Absatz 1. Das anwendbare Online-Regime, andere aktuelle oder historische Änderungen und Normen des internationalen Privatrechts sind fallbezogen zu belegen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126b",
+          "xmlDocumentId": "BJNR001950896BJNE249403360",
+          "sha256": "4f1a90d3f0584930a826c25e9b1c0389ad69feb6629534d600305e8c6e50b39d",
+          "pinpoint": "Form der Unterrichtung über das Widerrufsrecht.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.357d.3.value-loss-with-section-246-instruction"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Tatsächlicher Zugang der Mitteilung, des online erklärten Widerrufs und der zugeordneten Bestätigung.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.356d.2.1.corresponding-online-withdrawal-route"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Ereignistage für die Fristberechnung.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.356d.2.2.twelve-months-and-fourteen-days-from-conclusion"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Kalenderberechnung der regulären und äußersten Fristgrenzen.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.356d.2.2.twelve-months-and-fourteen-days-from-conclusion"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Fristzweck, vorgesehener Werktagsanschluss und Feiertagsbefunde.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.356d.2.2.twelve-months-and-fourteen-days-from-conclusion"
+          ]
+        },
+        {
+          "paragraph": "355",
+          "xmlDocumentId": "BJNR001950896BJNE261805360",
+          "sha256": "cf79a669cd07a7fa4e7cc2cda7b2b0aa569cb7e99497d2274a0b2d21f09e6462",
+          "pinpoint": "Rechtsfolgen und Frist. Das konkrete Rückgewährgeschäft beruht auf einem wirksamen Widerruf.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.356d.2.2.twelve-months-and-fourteen-days-from-conclusion",
+            "bgb.357d.1.corresponding-restitution-rules",
+            "bgb.357d.2.consumer-bears-direct-return-costs-unless-trader-agrees",
+            "bgb.357d.3.value-loss-with-section-246-instruction"
+          ]
+        },
+        {
+          "paragraph": "356",
+          "xmlDocumentId": "BJNR001950896BJNE261907129",
+          "sha256": "52aebb92ef308a9d5e7ce3f1c7ba8e41370914203fb5ffb6e10101b8692988dd",
+          "pinpoint": "Absatz 1. Freiwilliges Webangebot und unverzügliche Bestätigung auf dauerhaftem Datenträger.",
+          "usedBy": [
+            "bgb.356d.2.1.corresponding-online-withdrawal-route"
+          ]
+        },
+        {
+          "paragraph": "357",
+          "xmlDocumentId": "BJNR001950896BJNE262006360",
+          "sha256": "af3faa09b759706b2fc1a0da0f967d42f04257031151b10e919586c154680807",
+          "pinpoint": "Absätze 1 bis 4 und 6. Bereich der entsprechend anwendbaren Rückgewährregeln. Absatz 5 wird gesondert abgegrenzt.",
+          "usedBy": [
+            "bgb.357d.1.corresponding-restitution-rules",
+            "bgb.357d.2.consumer-bears-direct-return-costs-unless-trader-agrees"
+          ]
+        },
+        {
+          "paragraph": "357a",
+          "xmlDocumentId": "BJNR001950896BJNE289400360",
+          "sha256": "27bc77670a6fe3c1533195a920a99b15c955e837036c3378e5dc9d49605fee06",
+          "pinpoint": "Absatz 1. Wertverlust und Erforderlichkeit der Prüfung. Der Belehrungsmaßstab ist nach § 357d Satz 3 ersetzt.",
+          "usedBy": [
+            "bgb.357d.3.value-loss-with-section-246-instruction"
+          ]
+        },
+        {
+          "paragraph": "510",
+          "xmlDocumentId": "BJNR001950896BJNE049906360",
+          "sha256": "9c4bb4a4220cd3545421ec8f99274d65daeef4eca170d01ef3445203e26755ac",
+          "pinpoint": "Absätze 1 bis 3. Konkreter Ratenlieferungstyp, Abschlussumstände und Ausschlüsse vom Widerrufsrecht.",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.356d.2.1.corresponding-online-withdrawal-route",
+            "bgb.356d.2.2.twelve-months-and-fourteen-days-from-conclusion",
+            "bgb.357d.1.corresponding-restitution-rules",
+            "bgb.357d.2.consumer-bears-direct-return-costs-unless-trader-agrees",
+            "bgb.357d.3.value-loss-with-section-246-instruction"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 246",
+          "provision": "Art 246",
+          "citation": "Art. 246 Abs. 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNG053204129",
+          "sha256": "1f09e0df6f7917968592f414af3776ac77eebb1ebee31f874428fdc4935a96a1",
+          "excerpt": "Steht dem Verbraucher ein Widerrufsrecht zu, ist der Unternehmer verpflichtet, den Verbraucher in Textform über sein Widerrufsrecht zu belehren.",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.356d.1.start-requires-instalment-withdrawal-instruction",
+            "bgb.357d.3.value-loss-with-section-246-instruction"
+          ]
+        }
+      ],
+      "temporalApplicability": "Die Belehrung wird im für den Ratenlieferungsvertrag konkret geprüften Normenstand und Zeitraum nach Art. 246 Abs. 3 bewertet."
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentInstalmentWithdrawal"
+  ]
+}
