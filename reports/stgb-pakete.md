@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-22 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 45 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 22 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 22 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+26 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 59 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 26 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 26 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 44 Beweisterme und 51 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 54 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 50 Beweisterme und 57 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 67 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 44 der 45 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 55 der 59 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 22 | 118 |
+| 1 · Allgemeiner Teil | 140 | 26 | 114 |
 | 2 · Besonderer Teil | 406 | 0 | 406 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
@@ -81,6 +81,39 @@ Für 44 der 45 modellierten Paketaussagen enthalten die ausdrücklich zugeordnet
 | `stgb-19-birthday-unknown` | Das Geburtsdatum des Täters ist nicht festgestellt. | — | 2 | 1 |
 | `stgb-20-psychosis` | Die Täterin kann im akuten Wahn das Unrecht der Tat nicht einsehen. | Der Täter handelt wegen einer seelischen Störung ohne Schuld | 2 | 0 |
 | `stgb-21-diminished` | Die Steuerungsfähigkeit der Täterin ist durch Alkohol erheblich vermindert, aber nicht aufgehoben. | Die Strafe kann wegen erheblich verminderter Schuldfähigkeit nach § 49 Abs. 1 gemildert werden | 2 | 0 |
+
+## Unterlassen, Handeln für einen anderen und parlamentarische Äußerungen nach §§ 13, 14, 36, 37 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/omission-agency-and-parliament.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/OmissionAgencyAndParliament.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 13 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 14 | 9 | 6 | 0 | 0 | als vollständig ausgewiesen |
+| § 36 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 37 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Garantenstellung, Entsprechungsklausel, Vertretungs- oder Auftragsstellung, Handeln in dieser Eigenschaft und die Einordnung eines Merkmals als besonderes persönliches Merkmal sind festgestellte Wertungen. Die Möglichkeit und Zumutbarkeit der Erfolgsabwendung sowie die Kausalität des Unterlassens sind nicht eigens modelliert.
+- Ein Lean-Satz zeigt, dass unwirksame Bestellung (§ 14 Abs. 3), Unternehmen statt Betrieb (Abs. 2 Satz 2) und Stellen der öffentlichen Verwaltung (Abs. 2 Satz 3) das Ergebnis nicht ändern.
+- § 36 betrifft nur die Verantwortung außerhalb der Körperschaft; Ordnungsmaßnahmen des Parlaments und die Immunität nach Art. 46 Abs. 2 GG sind nicht Teil des Pakets.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-13-lifeguard` | Die diensthabende Rettungsschwimmerin lässt einen Badegast ertrinken. | Der Unterlassende ist nach dem Strafgesetz strafbar · Die Strafe kann nach § 49 Abs. 1 gemildert werden | 0 | 0 |
+| `stgb-13-passer-by` | Ein Spaziergänger ohne Einstandspflicht hilft nicht. | — | 2 | 0 |
+| `stgb-14-director` | Die Geschäftsführerin einer GmbH führt Sozialversicherungsbeiträge nicht ab. | Das Gesetz mit dem besonderen persönlichen Merkmal ist auch auf den Handelnden anzuwenden | 0 | 0 |
+| `stgb-14-plant-manager` | Der beauftragte Werksleiter eines Unternehmens handelt auf Grund des Auftrags. | Das Gesetz mit dem besonderen persönlichen Merkmal ist auch auf den Handelnden anzuwenden | 0 | 0 |
+| `stgb-14-partner` | Ein vertretungsberechtigter Gesellschafter einer OHG handelt für die Gesellschaft. | Das Gesetz mit dem besonderen persönlichen Merkmal ist auch auf den Handelnden anzuwenden | 0 | 0 |
+| `stgb-14-legal-representative` | Die Mutter handelt als gesetzliche Vertreterin ihres Kindes. | Das Gesetz mit dem besonderen persönlichen Merkmal ist auch auf den Handelnden anzuwenden | 0 | 0 |
+| `stgb-14-delegate` | Die Sicherheitsbeauftragte ist ausdrücklich mit Aufgaben des Inhabers in eigener Verantwortung betraut. | Das Gesetz mit dem besonderen persönlichen Merkmal ist auch auf den Handelnden anzuwenden | 0 | 0 |
+| `stgb-14-invalid-appointment` | Die Bestellung der Geschäftsführerin ist unwirksam. | Das Gesetz mit dem besonderen persönlichen Merkmal ist auch auf den Handelnden anzuwenden | 0 | 0 |
+| `stgb-14-private-capacity` | Die Geschäftsführerin handelt rein privat. | — | 1 | 0 |
+| `stgb-36-speech` | Eine Abgeordnete äußert sich im Plenum scharf über einen Minister. | Das Mitglied darf deswegen zu keiner Zeit außerhalb der Körperschaft zur Verantwortung gezogen werden | 0 | 0 |
+| `stgb-36-defamation` | Die Äußerung im Plenum ist eine verleumderische Beleidigung. | — | 1 | 0 |
+| `stgb-37-report` | Eine Zeitung berichtet wahrheitsgetreu über die öffentliche Sitzung. | Der Bericht bleibt von jeder Verantwortlichkeit frei | 0 | 0 |
+| `stgb-37-distorted` | Der Bericht über die Sitzung ist entstellt. | — | 1 | 0 |
 
 ## Täterschaft, Teilnahme und Versuch der Beteiligung nach §§ 25–31 StGB
 
