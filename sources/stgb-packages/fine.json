@@ -1,0 +1,251 @@
+{
+  "schemaVersion": 1,
+  "id": "fine",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Fine",
+  "limits": [
+    "Zahl und Höhe der Tagessätze sind Eingaben; die Bemessung nach Einkommen (§ 40 Abs. 2 Satz 1–3, Abs. 3) ist nicht modelliert. Zahlungen tilgen nur volle Tagessätze.",
+    "Bei ungerader Zahl offener Tagessätze wird der halbe Tag Ersatzfreiheitsstrafe abgerundet; das ist eine Modellannahme.",
+    "Anrechnung ausländischer Strafen (§ 51 Abs. 3, Abs. 4 Satz 2), Ersetzung früherer Strafen (§ 51 Abs. 2) und die Fahrerlaubnis (§ 51 Abs. 5) sind nicht modelliert; die Gründe für den Ausschluss der Anrechnung sind Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "40",
+      "xmlDocumentId": "BJNR001270871BJNE010705360",
+      "sha256": "b0a784e93a0ca90df1243b677a3164232ef1c6c1dd0564ed6cd68f45a45ce7a0",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.40.2.4.daily-rate-one-to-thirty-thousand-euros",
+          "absatz": "2",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Ein Tagessatz wird auf mindestens einen und höchstens dreißigtausend Euro festgesetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.valid",
+            "GermanLegalLean.StGB.Fine.Fine.imposed",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold"
+          ],
+          "caseIds": [
+            "stgb-40-fine",
+            "stgb-40-rate-too-high"
+          ],
+          "premises": [
+            "Die Höhe des Tagessatzes ist festgesetzt."
+          ]
+        },
+        {
+          "id": "stgb.40.4.number-and-amount-stated",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In der Entscheidung werden Zahl und Höhe der Tagessätze angegeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.total",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold"
+          ],
+          "caseIds": [
+            "stgb-40-fine",
+            "stgb-40-rate-too-high"
+          ],
+          "premises": [
+            "Die Entscheidung liegt vor."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "42",
+      "xmlDocumentId": "BJNR001270871BJNE010903377",
+      "sha256": "7715b6b71fff5e7cd6d520b31619dfd47df6ff6babd14ed230ea81cca623c705",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.42.1.payment-relief-if-immediate-payment-unreasonable",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist dem Verurteilten nach seinen persönlichen oder wirtschaftlichen Verhältnissen nicht zuzumuten, die Geldstrafe sofort zu zahlen, so bewilligt ihm das Gericht eine Zahlungsfrist oder gestattet ihm, die Strafe in bestimmten Teilbeträgen zu zahlen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.relief",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.total_is_number_times_amount_and_limits_hold"
+          ],
+          "caseIds": [
+            "stgb-42-relief",
+            "stgb-40-fine"
+          ],
+          "premises": [
+            "Die Verhältnisse des Verurteilten sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "43",
+      "xmlDocumentId": "BJNR001270871BJNE011005125",
+      "sha256": "edb999f2e6c46835229d49b13d38e642731d19f584e567a0a976b395be61f76f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.43.1.substitute-imprisonment-for-uncollectable-fine",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "An die Stelle einer uneinbringlichen Geldstrafe tritt Ersatzfreiheitsstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.substitute",
+            "GermanLegalLean.StGB.Fine.Fine.open",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment",
+            "GermanLegalLean.StGB.Fine.Examples.fully_paid_fine_leaves_no_substitute"
+          ],
+          "caseIds": [
+            "stgb-43-substitute",
+            "stgb-43-paid"
+          ],
+          "premises": [
+            "Die Uneinbringlichkeit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.43.2.two-rates-one-day",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Zwei Tagessätzen entspricht ein Tag Ersatzfreiheitsstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.substituteDays",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one",
+            "GermanLegalLean.StGB.Fine.Examples.substitute_days_never_exceed_open_rates"
+          ],
+          "caseIds": [
+            "stgb-43-substitute",
+            "stgb-43-paid"
+          ],
+          "premises": [
+            "Die offenen Tagessätze sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.43.3.at-least-one-day",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Mindestmaß der Ersatzfreiheitsstrafe ist ein Tag.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.substituteDays",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.two_rates_make_one_day_with_a_minimum_of_one"
+          ],
+          "caseIds": [
+            "stgb-43-one-day",
+            "stgb-43-paid"
+          ],
+          "premises": [
+            "Die offenen Tagessätze sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "51",
+      "xmlDocumentId": "BJNR001270871BJNE012003307",
+      "sha256": "bd80299043edb43487025e703b0115405fd5fc001c8ed5e83286da84a40aea76",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.51.1.1.custody-credited-against-fine",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "so wird sie auf zeitige Freiheitsstrafe und auf Geldstrafe angerechnet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.credited",
+            "GermanLegalLean.StGB.Fine.Fine.creditApplies",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld"
+          ],
+          "caseIds": [
+            "stgb-51-credit",
+            "stgb-51-withheld"
+          ],
+          "premises": [
+            "Die Freiheitsentziehung aus Anlass der Tat ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.51.1.2.court-may-withhold-credit",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gericht kann jedoch anordnen, daß die Anrechnung ganz oder zum Teil unterbleibt, wenn sie im Hinblick auf das Verhalten des Verurteilten nach der Tat nicht gerechtfertigt ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.credited",
+            "GermanLegalLean.StGB.Fine.Fine.creditApplies",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld"
+          ],
+          "caseIds": [
+            "stgb-51-withheld",
+            "stgb-51-credit"
+          ],
+          "premises": [
+            "Die Anordnung des Gerichts ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.51.4.1.one-day-custody-one-rate",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei der Anrechnung von Geldstrafe oder auf Geldstrafe entspricht ein Tag Freiheitsentziehung einem Tagessatz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Fine.Fine.credited",
+            "GermanLegalLean.StGB.Fine.Fine.open",
+            "GermanLegalLean.StGB.Fine.Fine.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Fine.Examples.custody_counts_one_rate_per_day_unless_withheld",
+            "GermanLegalLean.StGB.Fine.Examples.uncollectable_rest_after_credit_and_payment"
+          ],
+          "caseIds": [
+            "stgb-51-credit",
+            "stgb-43-substitute"
+          ],
+          "premises": [
+            "Die Haftdauer in Tagen ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
