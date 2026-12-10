@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "id": "consumer-withdrawal-restitution",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConsumerWithdrawalRestitutionCases",
+  "limits": [
+    "Die Fälle prüfen § 357 bei wirksamem Widerruf nach einem Außergeschäftsraum- oder Fernabsatzvertrag außerhalb von Finanzdienstleistungen. Der §-355-Anschluss enthält die konkret zugeordneten Erklärungen. Die besondere elektronische Zugangsfiktion wird fallbezogen gesondert geprüft.",
+    "Rückgewähr der einzelnen Leistung, Ware, Ausgangs- und Rücksendeausgaben sowie der konkrete Zahlungsvorgang sind getrennte Gegenstände.",
+    "Absatz 8 bestimmt die entsprechende Anwendung im Digitalfall. Die Voraussetzungen einzelner Herausgabe-, Nutzungs- und Auskunftsfolgen folgen aus § 327p und ihrer Fallakte."
+  ],
+  "sections": [
+    {
+      "paragraph": "357",
+      "xmlDocumentId": "BJNR001950896BJNE262006360",
+      "sha256": "af3faa09b759706b2fc1a0da0f967d42f04257031151b10e919586c154680807",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.357.1.1.return-within-fourteen-days",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die empfangenen Leistungen sind spätestens nach 14 Tagen zurückzugewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.Review.scope",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnClock.limit"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.the_two_return_dates_use_making_and_receipt_of_the_same_effective_withdrawal",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.calendar_limits_follow_distinct_origins_even_with_the_same_withdrawal"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-dispatch-proof",
+            "consumer-withdrawal-restitution-home-delivery-on-conclusion"
+          ],
+          "premises": [
+            "Die konkret empfangene Leistung, die Partei, der wirksame Widerruf und der parteispezifische Fristbeginn aus § 355 Absatz 3 Satz 2 sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.357.2.1.refund-original-delivery-payments",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer muss auch etwaige Zahlungen des Verbrauchers für die Lieferung zurückgewähren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.OriginalDeliveryCosts.repayable",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.OriginalDeliveryCosts.refundAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.standard_outbound_costs_remain_when_the_actual_upgrade_excess_is_excluded",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.documented_extra_shipping_but_no_unproved_benchmark",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.standard_price_equal_or_above_the_alternative_leaves_the_whole_amount_repayable"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-standard-delivery",
+            "consumer-withdrawal-restitution-equally-priced-delivery",
+            "consumer-withdrawal-restitution-delivery-choice-open"
+          ],
+          "premises": [
+            "Die Zahlung betrifft die ursprüngliche Lieferung für dieses Geschäft. Gezahlter Betrag und eventueller Wahlmehrpreis werden gesondert geprüft."
+          ]
+        },
+        {
+          "id": "bgb.357.2.2.extra-delivery-costs-excluded",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, soweit dem Verbraucher zusätzliche Kosten entstanden sind, weil er sich für eine andere Art der Lieferung als die vom Unternehmer angebotene günstigste Standardlieferung entschieden hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.DeliveryUpgrade.excess",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.OriginalDeliveryCosts.refundAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.standard_outbound_costs_remain_when_the_actual_upgrade_excess_is_excluded",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.documented_extra_shipping_but_no_unproved_benchmark",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.standard_price_equal_or_above_the_alternative_leaves_the_whole_amount_repayable"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-standard-delivery",
+            "consumer-withdrawal-restitution-equally-priced-delivery",
+            "consumer-withdrawal-restitution-delivery-choice-open"
+          ],
+          "premises": [
+            "Die Wahl der anderen Lieferart und das preisgünstigste Standardangebot sind derselben Zahlungsposition zugerechnet."
+          ]
+        },
+        {
+          "id": "bgb.357.3.1.repayment-uses-the-original-means",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Rückzahlung muss der Unternehmer dasselbe Zahlungsmittel verwenden, das der Verbraucher bei der Zahlung verwendet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundMethod.sameRequired",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundMethod.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.the_refund_uses_the_original_or_the_exact_expressly_agreed_costless_means",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.the_costless_payment_agreement_must_be_effective_for_the_actual_refund",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.an_earlier_payment_or_unsequenced_same_mark_does_not_prove_actual_refund",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.timing_of_the_agreement_changes_the_result_for_an_alternate_payment_method",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.no_refund_before_receiving_the_original_payment_and_equal_time_requires_proof"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-standard-delivery",
+            "consumer-withdrawal-restitution-wrong-agreed-means",
+            "consumer-withdrawal-restitution-late-payment-agreement",
+            "consumer-withdrawal-restitution-agreement-time-open",
+            "consumer-withdrawal-restitution-refund-before-payment"
+          ],
+          "premises": [
+            "Die Zahlungsmittel beziehen sich auf die ursprüngliche Zahlung und die tatsächlich geprüfte Rückzahlung."
+          ]
+        },
+        {
+          "id": "bgb.357.3.2.express-costless-alternative",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn ausdrücklich etwas anderes vereinbart worden ist und dem Verbraucher dadurch keine Kosten entstehen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundMethod.exception",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundMethod.complies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.the_refund_uses_the_original_or_the_exact_expressly_agreed_costless_means",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.the_costless_payment_agreement_must_be_effective_for_the_actual_refund",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.an_earlier_payment_or_unsequenced_same_mark_does_not_prove_actual_refund",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.timing_of_the_agreement_changes_the_result_for_an_alternate_payment_method",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.no_refund_before_receiving_the_original_payment_and_equal_time_requires_proof"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-standard-delivery",
+            "consumer-withdrawal-restitution-wrong-agreed-means",
+            "consumer-withdrawal-restitution-late-payment-agreement",
+            "consumer-withdrawal-restitution-agreement-time-open",
+            "consumer-withdrawal-restitution-refund-before-payment"
+          ],
+          "premises": [
+            "Ausdrückliche Vereinbarung und Kostenfreiheit sind für das konkret vereinbarte Mittel zum Zeitpunkt der Rückzahlung festgestellt. Die Ausführung wird auf genau dieses Mittel geprüft."
+          ]
+        },
+        {
+          "id": "bgb.357.4.1.retain-until-goods-or-dispatch-proof",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei einem Verbrauchsgüterkauf kann der Unternehmer die Rückzahlung verweigern, bis er die Waren zurückerhalten hat oder der Verbraucher den Nachweis erbracht hat, dass er die Waren abgesandt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundHold.availableProof",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundHold.canWithhold"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.return_or_proof_of_dispatch_or_collection_offer_independently_ends_withholding",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.dispatch_alone_and_receipt_of_proof_have_different_effects",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.a_trader_offer_displaces_hold_without_a_pickup_event_but_a_consumer_request_does_not"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-dispatch-proof",
+            "consumer-withdrawal-restitution-received-back",
+            "consumer-withdrawal-restitution-collection-and-cost-assumption"
+          ],
+          "premises": [
+            "Ordnungsgemäßer Versandnachweis, tatsächlicher Warenempfang und Abholangebot beziehen sich jeweils auf die konkrete Ware."
+          ]
+        },
+        {
+          "id": "bgb.357.4.2.collection-offer-excludes-withholding",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Unternehmer angeboten hat, die Waren abzuholen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnedGoods.collectionOffered",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.RefundHold.collectionDisplaces"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.return_or_proof_of_dispatch_or_collection_offer_independently_ends_withholding",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.dispatch_alone_and_receipt_of_proof_have_different_effects",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.a_trader_offer_displaces_hold_without_a_pickup_event_but_a_consumer_request_does_not"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-collection-and-cost-assumption"
+          ],
+          "premises": [
+            "Das Abholangebot des Unternehmers ist wirksam auf genau diesen Rückgewährvorgang bezogen."
+          ]
+        },
+        {
+          "id": "bgb.357.5.1.consumer-return-costs-after-disclosure",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verbraucher trägt die unmittelbaren Kosten der Rücksendung der Waren, wenn der Unternehmer den Verbraucher nach Artikel 246a § 1 Absatz 2 Satz 1 Nummer 2 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche von dieser Pflicht unterrichtet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnCostReview.articleScope",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnCostReview.consumerBears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.return_costs_are_allocated_only_after_disclosure_and_without_trader_assumption",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.the_instalment_reference_does_not_import_the_information_condition_for_return_costs"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-collection-and-cost-assumption",
+            "consumer-withdrawal-restitution-cost-disclosure-open"
+          ],
+          "premises": [
+            "Unmittelbare Versandkosten und die rechtlich einschlägige Unterrichtung betreffen dieselbe Ware und Rücksendung."
+          ]
+        },
+        {
+          "id": "bgb.357.5.2.trader-assumption-excludes-consumer-burden",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Satz 1 gilt nicht, wenn der Unternehmer sich bereit erklärt hat, diese Kosten zu tragen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnCostReview.undertakingDisplaces",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnCostReview.consumerBears"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.return_costs_are_allocated_only_after_disclosure_and_without_trader_assumption",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.the_instalment_reference_does_not_import_the_information_condition_for_return_costs"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-collection-and-cost-assumption",
+            "consumer-withdrawal-restitution-cost-disclosure-open"
+          ],
+          "premises": [
+            "Die Kostenübernahme betrifft die bestimmte Rückporto-Position des Verbrauchers."
+          ]
+        },
+        {
+          "id": "bgb.357.6.1.collection-offer-excludes-return-dispatch-duty",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Verbraucher ist nicht verpflichtet, die Waren zurückzusenden, wenn der Unternehmer angeboten hat, die Waren abzuholen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnedGoods.collectionOffered",
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.ReturnedGoods.dispatchNotRequired"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.return_or_proof_of_dispatch_or_collection_offer_independently_ends_withholding",
+            "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution.a_trader_offer_displaces_hold_without_a_pickup_event_but_a_consumer_request_does_not"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-collection-and-cost-assumption"
+          ],
+          "premises": [
+            "Das konkrete Abholangebot erfasst die erhaltene Ware und den beurteilten Rückgewährzeitraum."
+          ]
+        },
+        {
+          "id": "bgb.357.7.1.collect-non-postable-goods-delivered-at-home-on-conclusion",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Bei außerhalb von Geschäftsräumen geschlossenen Verträgen, bei denen die Waren zum Zeitpunkt des Vertragsschlusses zur Wohnung des Verbrauchers gebracht worden sind, ist der Unternehmer verpflichtet, die Waren auf eigene Kosten abzuholen, wenn die Waren so beschaffen sind, dass sie nicht per Post zurückgesandt werden können.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.HomeDelivery.mustCollectAtOwnExpense"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.home_collection_at_the_traders_expense_requires_same_time_and_nonpostal_goods"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-home-delivery-on-conclusion",
+            "consumer-withdrawal-restitution-later-home-delivery"
+          ],
+          "premises": [
+            "Die geschuldete Ware kam beim Außergeschäftsraumvertrag tatsächlich zur Zeit des Abschlusses in die konkrete Wohnung. Postalische Rücksendbarkeit ist gesondert eingeordnet."
+          ]
+        },
+        {
+          "id": "bgb.357.8.1.corresponding-digital-use-and-content-rules",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Für die Rechtsfolgen des Widerrufs von Verträgen über die Bereitstellung digitaler Produkte gilt ferner § 327p entsprechend.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitution.Review.digitalRulesApply"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConsumerWithdrawalRestitutionCases.home_collection_at_the_traders_expense_requires_same_time_and_nonpostal_goods"
+          ],
+          "caseIds": [
+            "consumer-withdrawal-restitution-express-delivery",
+            "consumer-withdrawal-restitution-unrelated-digital-product"
+          ],
+          "premises": [
+            "Das bezeichnete Digitalprodukt ist Gegenstand der genau zugeordneten Vertragspflicht. Die einzelnen Nutzungs- und Inhaltsfolgen sind nach § 327p zu prüfen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Geprüfter Widerrufspfad zum konsolidierten Pin ab dem maßgeblich attestierten Vertragskalendertag nach Art. 229 § 32 Absatz 1. Das anwendbare Online-Regime, andere aktuelle oder historische Änderungen und Normen des internationalen Privatrechts sind fallbezogen zu belegen.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Tatsächlicher oder rechtlich zugeordneter Zugang als Eingabe im §-355-Anschluss.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Fristberechnung vom maßgeblichen Ereignistag.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Kalendarisches Ende der Rückgewährfrist.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Auf den beurteilten Fristzweck anwendbarer Werktagsanschluss.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days"
+          ]
+        },
+        {
+          "paragraph": "312b",
+          "xmlDocumentId": "BJNR001950896BJNE261104360",
+          "sha256": "5d7617c902e97419abac7433ba904e2aaf464115bd90d24030b70ff17821f06c",
+          "pinpoint": "Rechtlich geprüfter Außergeschäftsraumvertrag.",
+          "usedBy": [
+            "bgb.357.7.1.collect-non-postable-goods-delivered-at-home-on-conclusion"
+          ]
+        },
+        {
+          "paragraph": "312c",
+          "xmlDocumentId": "BJNR001950896BJNE261205360",
+          "sha256": "c72d3888085be4c1dbafcc7e4b25410b374b2196c48038b9cdea3ec47a328be3",
+          "pinpoint": "Vertriebsform Fernabsatz mit konkret belegtem Vertragsschluss.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days",
+            "bgb.357.2.1.refund-original-delivery-payments",
+            "bgb.357.2.2.extra-delivery-costs-excluded",
+            "bgb.357.3.1.repayment-uses-the-original-means",
+            "bgb.357.3.2.express-costless-alternative",
+            "bgb.357.4.1.retain-until-goods-or-dispatch-proof",
+            "bgb.357.4.2.collection-offer-excludes-withholding",
+            "bgb.357.5.1.consumer-return-costs-after-disclosure",
+            "bgb.357.5.2.trader-assumption-excludes-consumer-burden",
+            "bgb.357.6.1.collection-offer-excludes-return-dispatch-duty",
+            "bgb.357.7.1.collect-non-postable-goods-delivered-at-home-on-conclusion",
+            "bgb.357.8.1.corresponding-digital-use-and-content-rules"
+          ]
+        },
+        {
+          "paragraph": "312g",
+          "xmlDocumentId": "BJNR001950896BJNE261408129",
+          "sha256": "53ab5a79b24faab0ce34ffa392fdf05a4f7be2ec059dcb98416e85118cd6dcb3",
+          "pinpoint": "Zugeordnetes gesetzliches Widerrufsrecht.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days",
+            "bgb.357.2.1.refund-original-delivery-payments",
+            "bgb.357.2.2.extra-delivery-costs-excluded",
+            "bgb.357.3.1.repayment-uses-the-original-means",
+            "bgb.357.3.2.express-costless-alternative",
+            "bgb.357.4.1.retain-until-goods-or-dispatch-proof",
+            "bgb.357.4.2.collection-offer-excludes-withholding",
+            "bgb.357.5.1.consumer-return-costs-after-disclosure",
+            "bgb.357.5.2.trader-assumption-excludes-consumer-burden",
+            "bgb.357.6.1.collection-offer-excludes-return-dispatch-duty",
+            "bgb.357.7.1.collect-non-postable-goods-delivered-at-home-on-conclusion",
+            "bgb.357.8.1.corresponding-digital-use-and-content-rules"
+          ]
+        },
+        {
+          "paragraph": "327p",
+          "xmlDocumentId": "BJNR001950896BJNE285100360",
+          "sha256": "aa5170acb3d5bfbf99309a28fb8ca5b89e77540a14bd50c8938a949ee459eca0",
+          "pinpoint": "Entsprechende Anwendung der Regeln über Nutzung, Zugang und Herausgabe von Inhalten.",
+          "usedBy": [
+            "bgb.357.8.1.corresponding-digital-use-and-content-rules"
+          ]
+        },
+        {
+          "paragraph": "355",
+          "xmlDocumentId": "BJNR001950896BJNE261805360",
+          "sha256": "cf79a669cd07a7fa4e7cc2cda7b2b0aa569cb7e99497d2274a0b2d21f09e6462",
+          "pinpoint": "Wirksame Ausübung, Beginn der Rückgewährfristen und zugeordnete Leistung.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days",
+            "bgb.357.2.1.refund-original-delivery-payments",
+            "bgb.357.2.2.extra-delivery-costs-excluded",
+            "bgb.357.3.1.repayment-uses-the-original-means",
+            "bgb.357.3.2.express-costless-alternative",
+            "bgb.357.4.1.retain-until-goods-or-dispatch-proof",
+            "bgb.357.4.2.collection-offer-excludes-withholding",
+            "bgb.357.5.1.consumer-return-costs-after-disclosure",
+            "bgb.357.5.2.trader-assumption-excludes-consumer-burden",
+            "bgb.357.6.1.collection-offer-excludes-return-dispatch-duty",
+            "bgb.357.7.1.collect-non-postable-goods-delivered-at-home-on-conclusion",
+            "bgb.357.8.1.corresponding-digital-use-and-content-rules"
+          ]
+        },
+        {
+          "paragraph": "357d",
+          "xmlDocumentId": "BJNR001950896BJNE273901360",
+          "sha256": "b0e28f6f51ee4eb996c23bec6f785bc3618134c8435f87ed0a4b61ee12c14ba8",
+          "pinpoint": "Eigenständige Bezugnahme bei vor Ort geschlossenen Ratenlieferungsverträgen.",
+          "usedBy": [
+            "bgb.357.1.1.return-within-fourteen-days",
+            "bgb.357.2.1.refund-original-delivery-payments",
+            "bgb.357.3.1.repayment-uses-the-original-means",
+            "bgb.357.4.1.retain-until-goods-or-dispatch-proof",
+            "bgb.357.6.1.collection-offer-excludes-return-dispatch-duty"
+          ]
+        },
+        {
+          "paragraph": "474",
+          "xmlDocumentId": "BJNR001950896BJNE046706360",
+          "sha256": "4783787665eafb53e1e5bbe90ee861b91b499fc21dd51f1aa9eaa09ca75447c9",
+          "pinpoint": "Verbrauchsgüterkauf ist als Voraussetzung der konkreten verweigerten Rückzahlung zu beurteilen.",
+          "usedBy": [
+            "bgb.357.4.1.retain-until-goods-or-dispatch-proof",
+            "bgb.357.4.2.collection-offer-excludes-withholding"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 246a",
+          "provision": "§ 1",
+          "citation": "Art. 246a § 1 Abs. 2 Satz 1 Nr. 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE238404129",
+          "sha256": "bf2614b954eb9ec2050b889a20eba7cbeecdab45fc7e61da111f05ca10c0d1e6",
+          "excerpt": "dass der Verbraucher im Widerrufsfall die Kosten für die Rücksendung der Waren zu tragen hat",
+          "status": "external-premise",
+          "usedBy": [
+            "bgb.357.5.1.consumer-return-costs-after-disclosure",
+            "bgb.357.5.2.trader-assumption-excludes-consumer-burden"
+          ]
+        }
+      ],
+      "temporalApplicability": "Bei der rechtlich bestimmten Widerrufslage wird die Unterrichtung in der für die Ausgangsbeziehung einschlägigen Fassung geprüft."
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentConsumerWithdrawalRestitution"
+  ]
+}
