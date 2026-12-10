@@ -180,6 +180,14 @@ private def atBoundary (op : String) : List (Sum String String) :=
     assessStatus "X > 0" [("X", Json.str "4")] =
       .inl "X: nichtnegative ganze Zahl erwartet"
 
+#guard
+    let rule := assessStatus "Zufluss > 2024-02-29"
+    rule [("Zufluss", "2024-03-01")] = .inr "supported" ∧
+    rule [("Zufluss", "2024-02-29")] = .inr "refuted" ∧
+    rule [("Zufluss", Json.null)] = .inr "open" ∧
+    rule [("Zufluss", "2023-02-29")] = .inl "Zufluss: Kalenderdatum im Format JJJJ-MM-TT erwartet" ∧
+    rule [("Zufluss", "2024-02-30")] = .inl "Zufluss: Kalenderdatum im Format JJJJ-MM-TT erwartet"
+
 #print axioms GermanLegalLean.Tax.alternatives_supported_iff
 #print axioms GermanLegalLean.Tax.alternatives_refuted_iff
 #print axioms GermanLegalLean.Tax.alternatives_open_iff

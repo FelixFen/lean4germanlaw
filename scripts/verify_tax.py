@@ -13,7 +13,10 @@ from zipfile import BadZipFile
 
 from fetch_sources import ROOT
 from tax_paragraph_sources import load_paragraphs, RULE_FILES
-from tax_sources import load_inventory
+from tax_sources import load_inventory, read_snapshot, SOURCE_DIR
+from tax_table_rules import render_tables
+from tax_annex_rules import render_annexes
+from tax_provisions import passage_counts
 from verify_tax_paragraphs import verify_paragraphs
 from verify_packages import (FINDING_STATUS, LEAN_NAME, check_witnesses, known_sources,
                              read_json, unique_object, verify_audit_names, write_audit)
@@ -31,8 +34,10 @@ def check_proofs(inventory):
     modules = []
     proofs = set()
     claims_by_module = {book["law"]: {c["theorem"] for c in book["claims"]} for book in inventory}
-    for name in [*claims_by_module, "Tariff", "Paragraphs"]:
-        module = "GermanLegalLean.Verification.Tax." + name
+    module_names = ["GermanLegalLean.Verification.Tax." + n for n in [*claims_by_module, "Tariff", "Paragraphs"]]
+    for module in [*module_names, "GermanLegalLean.Statutes.EStG.AssessmentBase",
+                   "GermanLegalLean.Statutes.UStG.AgriculturalRate"]:
+        name = module.rsplit(".", 1)[-1]
         modules.append(module)
         source = ROOT.joinpath(*module.split(".")).with_suffix(".lean").read_text(encoding="utf-8")
         requested = re.findall(rf"^#print axioms ({LEAN_NAME})$", source, re.M)
@@ -91,7 +96,7 @@ def check_cases(inventory, run):
             raise ValueError(f"Quellen ohne Befund im eigenen Paket: {sorted(missing)}")
 
 
-def markdown(inventory, packages, proofs, catalog, counts):
+def markdown(inventory, packages, proofs, catalog, counts, wording):
     lines = ["# Steuerrecht in Lean", "",
              "| Gesetz | Paragraphennummern | Mit Regeltext | Statusvermerke | Ausführbare Zweige | Getestete Eingaben |",
              "| --- | ---: | ---: | ---: | ---: | ---: |"]
@@ -111,6 +116,33 @@ def markdown(inventory, packages, proofs, catalog, counts):
               "", "[Quellenmanifest](../sources/tax/manifest.json) · "
               "[Vollständiges Inventar](steuerrecht-inventar.json) · "
               "[Fachliche Gegenproben](../sources/tax/paragraph-cases.json)", ""]
+    lines += ["## Abdeckung nach Absätzen", "",
+              "Die Tabelle zählt nummerierte Absätze und die unnummerierten Normkörper als jeweils eine Einheit. "
+              "Eine Fundstelle belegt den angegebenen Entscheidungszweig. Derselbe Absatz kann weitere "
+              "Tatbestände, Ausnahmen und Verweisungen enthalten.", "",
+              "| Gesetz | Einheiten mit Regeltext | Mit zugeordnetem Zweig | Ohne zugeordneten Zweig | Weggefallene Absätze innerhalb aktiver Paragraphen |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for book in inventory:
+        sections = catalog[book["law"].lower()]
+        units = [u for s in sections.values() for u in s["subsections"].values()]
+        active = [u for u in units if u["status"] == "Regeltext"]
+        linked = sum(bool(u["rules"]) for u in active)
+        lines.append(f"| {book['law']} | {len(active)} | {linked} | {len(active)-linked} | {len(units)-len(active)} |")
+    lines += ["", "Das JSON-Inventar führt für jeden Absatz die zugehörigen Regelnummern auf. "
+              "`python3 scripts/tax_provisions.py ustg 19 --absatz 3` zeigt den Wortlaut mit Gliederung "
+              "und den zugeordneten Bedingungen und Rechtsfolgen.", "",
+              "### Fundstellen innerhalb der Absätze", "",
+              "| Gesetz | Textpassagen | Mit eindeutigem Direktzitat | Passagen mit ausdrücklicher Ausnahmesprache | Davon mit Direktzitat |",
+              "| --- | ---: | ---: | ---: | ---: |"]
+    for book in inventory:
+        w = wording[book["law"]]
+        lines.append(f"| {book['law']} | {w['passages']} | {w['direct']} | {w['exceptionWording']} | {w['exceptionsDirect']} |")
+    lines += ["", "Eine Passage ist ein Textstück des XML mit derselben Satzmarke und Gliederung, "
+              "beispielsweise ein Buchstabe oder eine Tabellenzelle. Ein Direktzitat verknüpft einen Ausschnitt "
+              "eindeutig mit einer ausführbaren Regel. Eine Regel kann mehrere Voraussetzungen zusammen behandeln. "
+              "Der Suchfilter für Ausnahmesprache erfasst unter anderem „es sei denn“ und „gilt nicht“. "
+              "Sonderfälle können auch ohne solche Wörter formuliert sein. Aus diesen Zahlen lässt sich "
+              "keine vollständige semantische Abdeckung ableiten.", ""]
     for book, package in zip(inventory, packages):
         links = " · ".join(f"[{file}](../sources/tax/rules/{file})" for file in RULE_FILES[package["id"]])
         lines += [f"## {book['law']}", "",
@@ -132,13 +164,22 @@ def main():
     mode.add_argument("--report", type=Path, help="Bericht nach erfolgreicher Prüfung schreiben")
     args = parser.parse_args()
     inventory = load_inventory()
+    estg = read_json(SOURCE_DIR / "manifest.json")[0]
+    root = read_snapshot(estg)
+    for file, render in [("estg-tabellen.tsv", render_tables), ("estg-anlagen.tsv", render_annexes)]:
+        if (SOURCE_DIR / "rules" / file).read_text(encoding="utf-8") != render(root):
+            raise ValueError(f"{file} weicht von den Daten der archivierten Fassung ab.")
     catalog = load_paragraphs()
+    wording = {s["law"]: passage_counts(read_snapshot(s), catalog[s["law"].lower()])
+               for s in read_json(SOURCE_DIR / "manifest.json")}
     if args.inventory:
         for book in inventory:
+            book["wordingCoverage"] = wording[book["law"]]
             records = {r["doknr"]: r for r in book["records"]}
             for name, section in catalog[book["law"].lower()].items():
                 records[section["doknr"]].setdefault("paragraphCoverage", []).append({
-                    "paragraph": name, "sourceStatus": section["status"], "ruleCount": len(section["rules"])})
+                    "paragraph": name, "sourceStatus": section["status"], "ruleCount": len(section["rules"]),
+                    "subsections": section["subsections"]})
         payload = json.dumps(inventory, ensure_ascii=False, indent=2) + "\n"
         sys.stdout.buffer.write(payload.encode("utf-8"))
         return
@@ -148,7 +189,7 @@ def main():
     counts = verify_paragraphs(catalog, run["sourceBuilds"], lake)
     if args.report:
         with args.report.open("w", encoding="utf-8", newline="\n") as out:
-            out.write(markdown(inventory, run["packages"], proofs, catalog, counts))
+            out.write(markdown(inventory, run["packages"], proofs, catalog, counts, wording))
     print(f"{len(inventory)} Steuergesetze, {sum(len(b['records']) for b in inventory)} XML-Einträge, "
           f"{sum(map(len, catalog.values()))} Paragraphennummern, {sum(counts.values())} geprüfte Eingaben, "
           f"{sum(len(p['cases']) for p in run['packages'])} vertiefte Fälle, {len(proofs)} geprüfte Beweise.")

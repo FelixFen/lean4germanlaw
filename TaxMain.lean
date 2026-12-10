@@ -1,7 +1,9 @@
 import GermanLegalLean.Analysis.PackageReport
 import GermanLegalLean.Statutes.EStG.Package
+import GermanLegalLean.Statutes.EStG.AssessmentBase
 import GermanLegalLean.Statutes.AO.Package
 import GermanLegalLean.Statutes.UStG.Package
+import GermanLegalLean.Statutes.UStG.AgriculturalRate
 import TaxCatalog
 import GermanLegalLean.Statutes.EStG.Tariff
 
@@ -22,6 +24,8 @@ private def usage := String.intercalate "\n" [
   "lake exe tax-demo --paragraphs GESETZ",
   "lake exe tax-demo --paragraph GESETZ NUMMER [--facts DATEI.json]",
   "lake exe tax-demo --cases GESETZ DATEI.json",
+  "lake exe tax-demo --bemessung [SCHRITT DATEI.json]",
+  "lake exe tax-demo --agrarsatz DATEI.json",
   "lake exe tax-demo --tarif-2026 grund|splitting ZU_VERSTEUERNDES_EINKOMMEN_IN_CENT",
   "GESETZ: estg, ao oder ustg. Als DATEI ist auch - für die Standardeingabe möglich."]
 
@@ -54,11 +58,18 @@ private def readJson (path : String) : IO Lean.Json := do
     throw (IO.userError "Doppelter JSON-Schlüssel in der Falleingabe.")
   return json
 
-private def paragraphResult (entries : List Tax.Paragraph) (number : String) (facts : Lean.Json) :
+private def paragraphResult (entries : List Tax.Paragraph) (number : String) (facts : Lean.Json)
+    (ruleNumber : Option Nat := none) :
     Except String Lean.Json := do
   let name := if number.startsWith "§ " then number else "§ " ++ number
   let some p := entries.find? (·.name == name) | throw s!"Unbekannter Paragraph: {name}"
-  p.assess facts
+  match ruleNumber with
+  | none => p.assess facts
+  | some (n + 1) =>
+    let some r := p.rules[n]? | throw s!"{name}: unbekannte Regelnummer {n + 1}"
+    let result ← ({ p with rules := [r] } : Tax.Paragraph).assess facts
+    return result.setObjVal! "rule" (Lean.toJson (n + 1))
+  | some 0 => throw s!"{name}: Regelnummern beginnen bei 1"
 
 private def catalogCommand (law : String) (args : List String) : IO UInt32 := do
   try
@@ -73,13 +84,16 @@ private def catalogCommand (law : String) (args : List String) : IO UInt32 := do
         let inputs ← IO.ofExcept (← readJson file).getArr?
         let results ← IO.ofExcept <| inputs.mapM fun input => do
           for key in (← input.getObj?).fold (fun keys key _ => key :: keys) [] do
-            unless ["paragraph", "facts", "law", "sourceBuild"].contains key do
+            unless ["paragraph", "facts", "law", "sourceBuild", "rule"].contains key do
               throw s!"Unbekanntes Fallfeld: {key}"
           for (key, value) in [("law", law), ("sourceBuild", build)] do
             if let .ok actual := input.getObjVal? key then
               unless actual == Lean.toJson value do throw s!"{key}: erwartet {value}"
           let number ← (← input.getObjVal? "paragraph").getStr?
-          paragraphResult entries number (← input.getObjVal? "facts")
+          let selected ← match input.getObjVal? "rule" with
+            | .ok value => some <$> value.getNat?
+            | .error _ => pure none
+          paragraphResult entries number (← input.getObjVal? "facts") selected
         pure (Lean.toJson results)
       | [number] => IO.ofExcept (paragraphResult entries number (Lean.Json.mkObj []))
       | [number, "--facts", file] =>
@@ -94,6 +108,15 @@ private def catalogCommand (law : String) (args : List String) : IO UInt32 := do
     IO.eprintln (toString e)
     return (2 : UInt32)
 
+private def calculationCommand (calculate : Lean.Json → Except String Lean.Json) (path : String) : IO UInt32 := do
+  try
+    let result ← IO.ofExcept (calculate (← readJson path))
+    IO.println result.compress
+    return 0
+  catch e =>
+    IO.eprintln (toString e)
+    return 2
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | [] =>
@@ -102,6 +125,9 @@ def main (args : List String) : IO UInt32 := do
     IO.println "Alle Paragraphen: lake exe tax-demo --paragraphs GESETZ"
   | ["--paragraphs", law] => return ← catalogCommand law []
   | ["--cases", law, file] => return ← catalogCommand law ["--cases", file]
+  | ["--bemessung"] => IO.println EStG.assessmentSchema.compress
+  | ["--bemessung", step, path] => return ← calculationCommand (EStG.assessmentBaseJson step) path
+  | ["--agrarsatz", path] => return ← calculationCommand UStG.agriculturalRateJson path
   | "--paragraph" :: law :: number :: rest => return ← catalogCommand law (number :: rest)
   | ["--tarif-2026", mode, cents] =>
     let some input := cents.toInt? | IO.eprintln usage; return 2
