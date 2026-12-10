@@ -2,19 +2,41 @@
 
 | Gesetz | Paragraphennummern | Mit Regeltext | Statusvermerke | Ausführbare Zweige | Getestete Eingaben |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| EStG | 248 | 221 | 27 | 235 | 3153 |
-| AO | 504 | 494 | 10 | 533 | 6144 |
-| UStG | 88 | 83 | 5 | 106 | 3643 |
+| EStG | 248 | 221 | 27 | 3093 | 36056 |
+| AO | 504 | 494 | 10 | 2241 | 17244 |
+| UStG | 88 | 83 | 5 | 1229 | 39890 |
 
-Lean hat 46 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigkeiten geprüft. Die Zählung löst Sammelvermerke in einzelne Nummern auf.
+Lean hat 50 benannte Beweise auf ihren Typ und ihre transitiven Axiomabhängigkeiten geprüft. Die Zählung löst Sammelvermerke in einzelne Nummern auf.
 
 Jeder Zweig gibt an, welche Tatsachen eine bestimmte Rechtsfolge stützen. Ein widerlegter Zweig lässt andere Rechtsgrundlagen und Alternativen offen. Die Eingabetests prüfen die Fälle aus dem Erwartungskatalog und Kombinationen von wahren, falschen und fehlenden Tatsachen sowie Werte an den numerischen Grenzen.
 
 [Quellenmanifest](../sources/tax/manifest.json) · [Vollständiges Inventar](steuerrecht-inventar.json) · [Fachliche Gegenproben](../sources/tax/paragraph-cases.json)
 
+## Abdeckung nach Absätzen
+
+Die Tabelle zählt nummerierte Absätze und die unnummerierten Normkörper als jeweils eine Einheit. Eine Fundstelle belegt den angegebenen Entscheidungszweig. Derselbe Absatz kann weitere Tatbestände, Ausnahmen und Verweisungen enthalten.
+
+| Gesetz | Einheiten mit Regeltext | Mit zugeordnetem Zweig | Ohne zugeordneten Zweig | Weggefallene Absätze innerhalb aktiver Paragraphen |
+| --- | ---: | ---: | ---: | ---: |
+| EStG | 991 | 991 | 0 | 41 |
+| AO | 1425 | 1425 | 0 | 4 |
+| UStG | 446 | 446 | 0 | 7 |
+
+Das JSON-Inventar führt für jeden Absatz die zugehörigen Regelnummern auf. `python3 scripts/tax_provisions.py ustg 19 --absatz 3` zeigt den Wortlaut mit Gliederung und den zugeordneten Bedingungen und Rechtsfolgen.
+
+### Fundstellen innerhalb der Absätze
+
+| Gesetz | Textpassagen | Mit eindeutigem Direktzitat | Passagen mit ausdrücklicher Ausnahmesprache | Davon mit Direktzitat |
+| --- | ---: | ---: | ---: | ---: |
+| EStG | 5843 | 2295 | 407 | 369 |
+| AO | 2741 | 2085 | 241 | 241 |
+| UStG | 1259 | 825 | 146 | 141 |
+
+Eine Passage ist ein Textstück des XML mit derselben Satzmarke und Gliederung, beispielsweise ein Buchstabe oder eine Tabellenzelle. Ein Direktzitat verknüpft einen Ausschnitt eindeutig mit einer ausführbaren Regel. Eine Regel kann mehrere Voraussetzungen zusammen behandeln. Der Suchfilter für Ausnahmesprache erfasst unter anderem „es sei denn“ und „gilt nicht“. Sonderfälle können auch ohne solche Wörter formuliert sein. Aus diesen Zahlen lässt sich keine vollständige semantische Abdeckung ableiten.
+
 ## EStG
 
-[estg.tsv](../sources/tax/rules/estg.tsv)
+[estg.tsv](../sources/tax/rules/estg.tsv) · [estg-tabellen.tsv](../sources/tax/rules/estg-tabellen.tsv) · [estg-anwendung.tsv](../sources/tax/rules/estg-anwendung.tsv) · [estg-kindergeld-zulagen.tsv](../sources/tax/rules/estg-kindergeld-zulagen.tsv) · [estg-26-61.tsv](../sources/tax/rules/estg-26-61.tsv) · [estg-anlagen.tsv](../sources/tax/rules/estg-anlagen.tsv)
 
 Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/estg.json)
 
@@ -38,7 +60,7 @@ Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Q
 
 ## AO
 
-[ao-001-180.tsv](../sources/tax/rules/ao-001-180.tsv) · [ao-181-260.tsv](../sources/tax/rules/ao-181-260.tsv) · [ao-261-415.tsv](../sources/tax/rules/ao-261-415.tsv)
+[ao-001-180.tsv](../sources/tax/rules/ao-001-180.tsv) · [ao-181-260.tsv](../sources/tax/rules/ao-181-260.tsv) · [ao-261-415.tsv](../sources/tax/rules/ao-261-415.tsv) · [ao-mustersatzung.tsv](../sources/tax/rules/ao-mustersatzung.tsv)
 
 Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/ao.json)
 
@@ -58,7 +80,7 @@ Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Q
 
 ## UStG
 
-[ustg.tsv](../sources/tax/rules/ustg.tsv)
+[ustg.tsv](../sources/tax/rules/ustg.tsv) · [ustg-einzelfaelle.tsv](../sources/tax/rules/ustg-einzelfaelle.tsv)
 
 Zusätzliche vertiefte Paketfälle mit Quellen, Voraussetzungen und Beweisen. [Quellenakte](../sources/tax/ustg.json)
 
