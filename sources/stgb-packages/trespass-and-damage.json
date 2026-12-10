@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 1,
+  "id": "trespass-and-damage",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.TrespassAndDamage",
+  "limits": [
+    "Tatbestandsmerkmale, Einverständnis, Aufforderung, Erheblichkeit und Dauer der Veränderung sowie das besondere öffentliche Interesse sind Eingaben.",
+    "Von § 303c sind nur die Fälle des § 303 modelliert; §§ 303a und 303b sind nicht Teil des Pakets.",
+    "Der Strafantrag nach § 123 Abs. 2 ist nicht modelliert: Berechtigung, Frist und Form fehlen; das öffentliche Interesse ersetzt ihn dort nicht."
+  ],
+  "sections": [
+    {
+      "paragraph": "123",
+      "xmlDocumentId": "BJNR001270871BJNE027302307",
+      "sha256": "f8705c96a47ffa279ba1975a33de5d40978bf766e25d1ce3a4057d083d7c9a50",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.123.1.1.trespass",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in die Wohnung, in die Geschäftsräume oder in das befriedete Besitztum eines anderen oder in abgeschlossene Räume, welche zum öffentlichen Dienst oder Verkehr bestimmt sind, widerrechtlich eindringt, oder wer, wenn er ohne Befugnis darin verweilt, auf die Aufforderung des Berechtigten sich nicht entfernt, wird mit Freiheitsstrafe bis zu einem Jahr oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrespassAndDamage.trespassPenalty",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.trespass",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.entry_without_consent_is_trespass",
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.refusing_to_leave_is_trespass"
+          ],
+          "caseIds": [
+            "stgb-123-garden",
+            "stgb-123-consent",
+            "stgb-123-refuses-to-leave",
+            "stgb-123-leaves"
+          ],
+          "premises": [
+            "Die Tatbestandsmerkmale sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.123.2.1.complaint-required",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Tat wird nur auf Antrag verfolgt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.trespassComplaint",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.public_interest_replaces_the_complaint_for_damage_only"
+          ],
+          "caseIds": [
+            "stgb-123-garden"
+          ],
+          "premises": [
+            "Der Strafantrag ist gestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "303",
+      "xmlDocumentId": "BJNR001270871BJNE050505377",
+      "sha256": "d280fb1fea7c9d28b93f62214a66220c88dfe9d4c09fdda3c0a896e7f4759f08",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.303.1.1.damage-to-property",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer rechtswidrig eine fremde Sache beschädigt oder zerstört, wird mit Freiheitsstrafe bis zu zwei Jahren oder mit Geldstrafe bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrespassAndDamage.damagePenalty",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.damage",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.smashing_a_window_is_damage"
+          ],
+          "caseIds": [
+            "stgb-303-window",
+            "stgb-303-own-thing"
+          ],
+          "premises": [
+            "Vorsatz und Beschädigung sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303.2.1.alteration-of-appearance",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ebenso wird bestraft, wer unbefugt das Erscheinungsbild einer fremden Sache nicht nur unerheblich und nicht nur vorübergehend verändert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.appearance",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.temporary_or_trivial_change_is_no_alteration"
+          ],
+          "caseIds": [
+            "stgb-303-graffiti",
+            "stgb-303-graffiti-temporary"
+          ],
+          "premises": [
+            "Die Veränderung ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.303.3.1.attempt-punishable",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch ist strafbar.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.attempt",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.smashing_a_window_is_damage"
+          ],
+          "caseIds": [
+            "stgb-303-attempt"
+          ],
+          "premises": [
+            "Das unmittelbare Ansetzen ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "303c",
+      "xmlDocumentId": "BJNR001270871BJNE056803377",
+      "sha256": "faf977a3befdfdaa294fb63239494189cd24a98d3dc09c1a04d80108afc0b77c",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.303c.1.complaint-unless-public-interest",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In den Fällen der §§ 303, 303a Abs. 1 und 2 sowie § 303b Abs. 1 bis 3 wird die Tat nur auf Antrag verfolgt, es sei denn, daß die Strafverfolgungsbehörde wegen des besonderen öffentlichen Interesses an der Strafverfolgung ein Einschreiten von Amts wegen für geboten hält.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.damageComplaint",
+            "GermanLegalLean.StGB.TrespassAndDamage.Incident.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.TrespassAndDamage.Examples.public_interest_replaces_the_complaint_for_damage_only"
+          ],
+          "caseIds": [
+            "stgb-303-window",
+            "stgb-303c-public-interest"
+          ],
+          "premises": [
+            "Die Bejahung des öffentlichen Interesses ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}

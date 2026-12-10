@@ -2,16 +2,16 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-81 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 211 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 51 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 51 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+84 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 217 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 54 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 54 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 149 Beweisterme und 222 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 220 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 154 Beweisterme und 231 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 230 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 156 der 211 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 160 der 217 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 140 | 66 | 74 |
-| 2 · Besonderer Teil | 406 | 15 | 391 |
+| 2 · Besonderer Teil | 406 | 18 | 388 |
 
 ## Verbrechen und Vergehen, Versuch und Rücktritt nach §§ 12, 22–24 StGB
 
@@ -652,3 +652,32 @@ Für 156 der 211 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-4-flag` | Die Tat geschieht im Ausland an Bord eines Schiffs unter deutscher Flagge. | Das deutsche Strafrecht gilt für die Tat | 0 | 0 |
 | `stgb-3-foreign` | Handlung und Erfolg liegen vollständig im Ausland. | — | 1 | 0 |
 | `stgb-9-2-domestic-helper` | Ein Gehilfe unterstützt von Köln aus eine Auslandstat, die am Tatort straflos ist. | Das deutsche Strafrecht gilt für die Teilnahme | 0 | 0 |
+
+## Hausfriedensbruch und Sachbeschädigung mit Strafantrag nach §§ 123, 303, 303c StGB
+
+[Quellenzuordnung](../sources/stgb-packages/trespass-and-damage.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/TrespassAndDamage.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 123 | 2 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 303 | 3 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 303c | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Tatbestandsmerkmale, Einverständnis, Aufforderung, Erheblichkeit und Dauer der Veränderung sowie das besondere öffentliche Interesse sind Eingaben.
+- Von § 303c sind nur die Fälle des § 303 modelliert; §§ 303a und 303b sind nicht Teil des Pakets.
+- Der Strafantrag nach § 123 Abs. 2 ist nicht modelliert: Berechtigung, Frist und Form fehlen; das öffentliche Interesse ersetzt ihn dort nicht.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-123-garden` | Nina Berg steigt ohne Erlaubnis über den Zaun in einen fremden Garten. | Hausfriedensbruch: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-123-consent` | Der Eigentümer hat Nina Berg in den Garten eingeladen. | — | 6 | 0 |
+| `stgb-123-refuses-to-leave` | Tom Eck bleibt nach Ladenschluss trotz Aufforderung im Geschäft. | Hausfriedensbruch: Freiheitsstrafe von 1 Monat bis 1 Jahr oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-123-leaves` | Tom Eck verlässt das Geschäft auf die Aufforderung hin. | — | 6 | 0 |
+| `stgb-303-window` | Karl Rau wirft eine fremde Fensterscheibe ein. | Sachbeschädigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-303-own-thing` | Karl Rau zerschlägt sein eigenes Fenster. | — | 6 | 0 |
+| `stgb-303-attempt` | Der Stein verfehlt die Scheibe. | Der Versuch ist strafbar · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-303-graffiti` | Max Lutz sprüht dauerhaft ein Graffiti auf eine fremde Hauswand. | Veränderung des Erscheinungsbildes: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen · Die Tat wird nur auf Antrag verfolgt | 4 | 0 |
+| `stgb-303-graffiti-temporary` | Max Lutz zeichnet mit Kreide, der nächste Regen wäscht es ab. | — | 6 | 0 |
+| `stgb-303c-public-interest` | Die Staatsanwaltschaft bejaht das besondere öffentliche Interesse an der Scheibe. | Sachbeschädigung: Freiheitsstrafe von 1 Monat bis 2 Jahren oder Geldstrafe von 5 bis 360 Tagessätzen | 5 | 0 |
