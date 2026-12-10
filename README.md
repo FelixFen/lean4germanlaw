@@ -20,6 +20,7 @@ Normpakete zum Allgemeinen Teil des StGB; der Zweite Abschnitt „Die Tat“ (§
 
 - **§§ 1–4, 8, 9** Gesetzlichkeit, Fassung zur Zeit der Tat, mildestes Gesetz und Zeitgesetze aus synthetischen Fassungsdaten berechnet; Inlandstat, Flaggenprinzip, Tatort und Teilnahmeort
 - **§§ 5, 6** Auslandstaten gegen inländische und international geschützte Rechtsgüter (Struktur mit ausgewählten Nummern)
+- **§§ 10, 11** Sondervorschriften für Jugendliche, Personen- und Sachbegriffe (Angehöriger, Amtsträger, rechtswidrige Tat, Unternehmen einer Tat, Entgelt, Inhalte)
 - **§ 7** Auslandstaten gegen Deutsche und durch Deutsche oder im Inland betroffene, nicht ausgelieferte Ausländer
 - **§§ 12, 22–24** Verbrechen und Vergehen aus dem Regelstrafrahmen, Versuch, grober Unverstand, Rücktritt allein und bei mehreren Beteiligten
 - **§§ 13, 14, 36, 37** Begehen durch Unterlassen, Handeln für einen anderen, parlamentarische Indemnität und Berichte

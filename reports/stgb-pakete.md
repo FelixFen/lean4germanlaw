@@ -2,15 +2,15 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `stgb-gii-xml-20260928220002` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/stgb-manifest.json) · [Maschinenlesbarer Bericht](stgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](stgb-pakete-faelle.json.gz)
 
-134 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 404 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 94 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 94 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+136 der 546 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. Die Normpakete enthalten 417 modellierte Aussagen. Der Prämissenstatus ist 0 Aussagen zugeordnet. Offen sind 0. Für 95 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 95 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 258 Beweisterme und 497 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 497 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 267 Beweisterme und 511 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 519 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 316 der 404 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 329 der 417 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
-| 1 · Allgemeiner Teil | 140 | 75 | 65 |
+| 1 · Allgemeiner Teil | 140 | 77 | 63 |
 | 2 · Besonderer Teil | 406 | 59 | 347 |
 
 ## Brandstiftung, schwere und besonders schwere Brandstiftung, Todesfolge und fahrlässige Brandstiftung nach §§ 306–306d StGB
@@ -304,6 +304,47 @@ Für 316 der 404 modellierten Paketaussagen enthalten die ausdrücklich zugeordn
 | `stgb-303a-own-data` | Jan Voss löscht seine eigenen Daten auf dem eigenen Rechner. | Daten im Sinne des § 202a Abs. 2 | 11 | 0 |
 | `stgb-303a-attempt` | Die Löschung scheitert an einer Sperre. | Daten im Sinne des § 202a Abs. 2 · Der Versuch der Datenveränderung ist strafbar | 10 | 0 |
 | `stgb-303a-3-preparation` | Jan Voss beschafft ein Programm zur Datenveränderung. | Daten im Sinne des § 202a Abs. 2 · Vorbereitung nach § 202c (Strafrahmen dort geregelt) | 10 | 0 |
+
+## Sondervorschriften für Jugendliche und Personen- und Sachbegriffe nach §§ 10, 11 StGB
+
+[Quellenzuordnung](../sources/stgb-packages/definitions.json) · [Lean-Modul](../GermanLegalLean/Statutes/StGB/Definitions.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 10 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 11 | 12 | 12 | 0 | 0 | Teilinventar |
+
+### Modellgrenzen
+
+- Modelliert sind § 10 und § 11 Abs. 1 Nr. 1 bis 9, Abs. 2 und Abs. 3 StGB als Begriffsprüfungen über festgestellte Tatsachen; die Buchstaben der Nummern 1, 2, 2a und 4 sind als Alternativen innerhalb der Nummer abgebildet, nicht als eigene Aussagen.
+- Nr. 1: Ehegatte, Lebenspartner und Verlobter setzen die bestehende Beziehung voraus; nur die abgeleiteten Beziehungen (Schwägerschaft, Ehegatten und Geschwister der Geschwister und Ehegatten) bleiben nach Auflösung der Ehe erhalten, und das ist als bereits festgestellte Tatsache eingegeben. Lebensgefährten sind keine Angehörigen.
+- Ob jemand Beamter, Richter, Berufsrichter, ehrenamtlicher Richter, förmlich Verpflichteter oder Bediensteter der Union ist, ob eine Stelle Aufgaben der öffentlichen Verwaltung wahrnimmt und ob das Jugendgerichtsgesetz abweicht, wird nicht aus anderem Recht abgeleitet, sondern als Tatsache eingegeben.
+- Das Verhältnis des § 11 Abs. 2 zur Prüfung des Vorsatzes im Einzelfall und die Verweisung auf Abs. 3 in anderen Vorschriften sind nicht modelliert; die Vorsatz-Fahrlässigkeits-Kombination verlangt den Tatbestand, Vorsatz für die Handlung und Fahrlässigkeit als ausreichend für die besondere Folge.
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `stgb-10-youth` | Ein Siebzehnjähriger begeht eine Tat; das JGG weicht nicht ab. | Das StGB gilt für die Tat des Jugendlichen oder Heranwachsenden, weil das JGG nichts anderes bestimmt | 12 | 0 |
+| `stgb-10-jgg-deviates` | Das JGG bestimmt für den Punkt etwas anderes; das StGB gilt insoweit nicht. | — | 13 | 0 |
+| `stgb-11-1-1-fiance` | Der Täter ist mit dem Opfer verlobt; er ist Angehöriger. | Die Person ist Angehöriger | 12 | 0 |
+| `stgb-11-1-1-cohabitant` | Der Täter lebt nur unverheiratet mit dem Opfer zusammen; er ist kein Angehöriger. | — | 13 | 0 |
+| `stgb-11-1-1-foster` | Pflegeeltern und Pflegekind sind Angehörige. | Die Person ist Angehöriger | 12 | 0 |
+| `stgb-11-1-1-sibling-in-law-dissolved` | Die Ehe, die die Schwägerschaft begründet hat, ist aufgelöst; die frühere Ehegattin des Bruders bleibt Angehörige. | Die Person ist Angehöriger | 12 | 0 |
+| `stgb-11-1-1-former-spouse` | Der frühere Ehegatte nach der Scheidung ist kein Angehöriger. | — | 13 | 0 |
+| `stgb-11-1-2-civil-servant` | Ein Beamter nach deutschem Recht ist Amtsträger. | Die Person ist Amtsträger | 12 | 0 |
+| `stgb-11-1-2-foreign-official` | Ein Beamter eines fremden Staates ist nach deutschem Recht kein Amtsträger. | — | 13 | 0 |
+| `stgb-11-1-2a-eu-staff` | Ein Bediensteter der Europäischen Union ist Europäischer Amtsträger. | Die Person ist Europäischer Amtsträger | 12 | 0 |
+| `stgb-11-1-3-honorary-judge` | Ein ehrenamtlicher Richter nach deutschem Recht ist Richter und Amtsträger. | Die Person ist Amtsträger · Die Person ist Richter | 11 | 0 |
+| `stgb-11-1-4-obligated` | Ein förmlich verpflichteter Mitarbeiter eines beauftragten Betriebs ist besonders Verpflichteter. | Die Person ist für den öffentlichen Dienst besonders Verpflichteter | 12 | 0 |
+| `stgb-11-1-4-not-obligated` | Ein Beschäftigter ohne förmliche Verpflichtung ist kein besonders Verpflichteter. | — | 13 | 0 |
+| `stgb-11-1-5-6-attempt` | Der Versuch einer strafbaren Tat ist rechtswidrige Tat und Unternehmen. | Die Tat ist eine rechtswidrige Tat · Es liegt ein Unternehmen der Tat vor | 11 | 0 |
+| `stgb-11-1-5-6-regulatory` | Ein bloßer Ordnungsverstoß ist keine rechtswidrige Tat und kein Unternehmen. | — | 13 | 0 |
+| `stgb-11-1-7-8-court` | Ein Gericht gilt als Behörde; die Einziehung ist eine Maßnahme. | Die Stelle ist eine Behörde im Sinne des StGB · Die Rechtsfolge ist eine Maßnahme | 11 | 0 |
+| `stgb-11-1-9-payment` | Eine Zahlung ist als Gegenleistung ein Entgelt. | Die Leistung ist ein Entgelt | 12 | 0 |
+| `stgb-11-1-9-immaterial` | Eine Gegenleistung ohne Vermögensvorteil ist kein Entgelt. | — | 13 | 0 |
+| `stgb-11-2-qualified` | Vorsatz hinsichtlich der Handlung, Fahrlässigkeit hinsichtlich der schweren Folge: die Tat ist vorsätzlich. | Die Tat ist eine rechtswidrige Tat · Die Tat ist vorsätzlich im Sinne des StGB | 11 | 0 |
+| `stgb-11-2-negligent` | Der Tatbestand genügt schon bei fahrlässiger Handlung; die Tat ist nicht vorsätzlich im Sinne des § 11. | Die Tat ist eine rechtswidrige Tat | 12 | 0 |
+| `stgb-11-3-transmitted` | Ein Livestream ohne Speicherung ist ein Inhalt. | Der Gegenstand ist ein Inhalt im Sinne des StGB | 12 | 0 |
+| `stgb-11-3-none` | Ein bloß mündlicher Vortrag ohne Verkörperung oder Übertragung ist kein Inhalt. | — | 13 | 0 |
 
 ## Fahrverbot, Entziehung der Fahrerlaubnis und Sperre nach §§ 44, 69, 69a StGB
 
