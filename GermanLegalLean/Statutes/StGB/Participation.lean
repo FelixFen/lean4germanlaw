@@ -16,9 +16,9 @@ abbrev ownGuiltSource := "stgb.29.1.each-participant-punished-by-own-guilt"
 abbrev attemptedInstigationSource := "stgb.30.1.1.attempted-instigation-to-felony"
 abbrev attemptedInstigationMitigationSource := "stgb.30.1.2.attempted-instigation-mandatory-mitigation"
 abbrev conspiracySource := "stgb.30.2.readiness-acceptance-or-agreement-to-felony"
-abbrev abandonInstigationSource := "stgb.31.1.1.abandon-instigation-and-avert-danger"
-abbrev abandonReadinessSource := "stgb.31.1.2.abandon-plan-after-readiness"
-abbrev preventAgreedActSource := "stgb.31.1.3.prevent-agreed-act"
+abbrev abandonInstigationSource := "stgb.31.1.1.1.abandon-instigation-and-avert-danger"
+abbrev abandonReadinessSource := "stgb.31.1.1.2.abandon-plan-after-readiness"
+abbrev preventAgreedActSource := "stgb.31.1.1.3.prevent-agreed-act"
 abbrev conspiracyEffortSource := "stgb.31.2.earnest-effort-suffices"
 
 private def fact (source label : String) (value : Evidence) : Guard := .fact label value [source]
