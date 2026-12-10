@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-authorized-refunds",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentAuthorizedRefundCases",
+  "limits": [
+    "Anspruch, noch fristgerechte Geltendmachung, tatsächliche Erfüllung und ordnungsgemäße Wertstellung beziehungsweise Ablehnungsmitteilung werden getrennt geprüft. Die beiden Anspruchsgrundlagen führen zu einem vollständigen Erstattungsbetrag für dieselbe Zahlung.",
+    "Die prozessuale Beweiswürdigung von Zahlungserwartungen, tatsächlich verwendeter Wechselkurs, Fallbezug einer SEPA-Basis- beziehungsweise Firmenlastschrift und der Inhalt der vorgeschriebenen Schlichtungsinformationen bleiben typisierte Beurteilungen.",
+    "§ 14 Abs. 1 Satz 1 Nr. 3 Buchst. a und Sätze 2–3 UKlaG belegen die Schlichtungsoption für den Zahlungsdienstestreit. Die Zuständigkeit der konkret angeführten Stelle bleibt rechtlich eingegeben. Amtlicher Originalabruf der SEPA-Verordnung scheiterte technisch. Zugriffsversuch https://eur-lex.europa.eu/eli/reg/2012/260/oj/deu/pdf.",
+    "Alternative Vertragsfristen und weitere vertragliche Ansprüche für einen ausgeschlossenen gesetzlichen Regelpfad sind gesonderte Bestimmungen. Kalendertage für § 193 und die rechtlich belegten Geschäftstage des konkreten Dienstleisters sind eigenständige Kalenderakten."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentAuthorizedRefund",
+    "GermanLegalLean.Statutes.BGB.PaymentAuthorizedRefundHandling",
+    "GermanLegalLean.Verification.IndependentPaymentProofAndAuthorizedRefund"
+  ],
+  "sections": [
+    {
+      "paragraph": "675x",
+      "xmlDocumentId": "BJNR001950896BJNE267901123",
+      "sha256": "060f9728226ce698aeedce6919144cfad0684f153aa4d2dd0f8ea5fd4835a897",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675x.1.1.authorized-payee-triggered-payment-can-be-refunded",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahler hat gegen seinen Zahlungsdienstleister einen Anspruch auf Erstattung eines belasteten Zahlungsbetrags, der auf einem autorisierten, vom oder über den Zahlungsempfänger ausgelösten Zahlungsvorgang beruht, wenn",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Authorization.applies",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Charge.bound",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.conditional",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.eitherBasis",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.refundOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.separate_full_refund_bases_and_currency_exception_are_realized",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_refundable_amount_is_the_whole_charge_and_follows_two_conditional_facts"
+          ],
+          "caseIds": [
+            "675x-ERWARTUNG-UND-SEPA"
+          ],
+          "premises": [
+            "Tatsächlich autorisierte, ausgeführte und belastete Zahlung auf dem konkret überprüften Empfängerauslösungsweg. Die Geltendmachung und der zu erstattende Gesamtbetrag bleiben gesondert prüfbar."
+          ]
+        },
+        {
+          "id": "bgb.675x.1.1.1.exact-amount-was-not-given-in-authorization",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "bei der Autorisierung der genaue Betrag nicht angegeben wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Expectation.noExactAmount",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.conditional"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.separate_full_refund_bases_and_currency_exception_are_realized",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_refundable_amount_is_the_whole_charge_and_follows_two_conditional_facts"
+          ],
+          "caseIds": [
+            "675x-ERWARTUNG-UND-SEPA"
+          ],
+          "premises": [
+            "Die konkrete Autorisierungsentscheidung und das positiv geprüfte Fehlen einer genauen Betragsangabe werden ausdrücklich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.675x.1.1.2.amount-exceeds-reasonable-expectations",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "der Zahlungsbetrag den Betrag übersteigt, den der Zahler entsprechend seinem bisherigen Ausgabeverhalten, den Bedingungen des Zahlungsdiensterahmenvertrags und den jeweiligen Umständen des Einzelfalls hätte erwarten können",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Expectation.exceeded",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.conditional"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.separate_full_refund_bases_and_currency_exception_are_realized",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_refundable_amount_is_the_whole_charge_and_follows_two_conditional_facts"
+          ],
+          "caseIds": [
+            "675x-ERWARTUNG-UND-SEPA"
+          ],
+          "premises": [
+            "Ausgabeverhalten, konkrete Vertragsbedingungen und jeweils relevante Umstände für die Erwartung sind offengelegte getypte Beurteilungseingaben auf gemeinsamer Betragsbasis."
+          ]
+        },
+        {
+          "id": "bgb.675x.1.1.2.agreed-reference-rate-disregards-currency-conversion-reasons",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "mit einem etwaigen Währungsumtausch zusammenhängende Gründe bleiben außer Betracht, wenn der zwischen den Parteien vereinbarte Referenzwechselkurs zugrunde gelegt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Expectation.withRelevantAmount",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Expectation.exceeded"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.separate_full_refund_bases_and_currency_exception_are_realized",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_refundable_amount_is_the_whole_charge_and_follows_two_conditional_facts"
+          ],
+          "caseIds": [
+            "675x-ERWARTUNG-UND-SEPA"
+          ],
+          "premises": [
+            "Tatsächlich verwendeter vereinbarter Referenzkurs und davon bereinigte rechtlich erwartbare Betragsposition."
+          ]
+        },
+        {
+          "id": "bgb.675x.1.2.credit-value-date-no-later-than-original-debit-business-day",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist der Zahlungsbetrag einem Zahlungskonto belastet worden, so ist die Gutschrift des Zahlungsbetrags auf diesem Zahlungskonto so vorzunehmen, dass das Wertstellungsdatum spätestens der Geschäftstag der Belastung ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.AccountCredit.correctlyValueDated"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.ten_business_days_unchanged_by_evidence_demand_and_sepa_refusal_barred",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_refundable_amount_is_the_whole_charge_and_follows_two_conditional_facts"
+          ],
+          "caseIds": [
+            "675x-ACHTWOCHENFRIST-UND-WERTSTELLUNG"
+          ],
+          "premises": [
+            "Für die Erstattung nach Absatz 1 ist der tatsächlich belastete Kontobezug mit maßgeblichem Geschäftstag der Belastung und tatsächlich angewandter Zinswertstellung bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.675x.1.3.payer-proves-conditional-requirements-on-provider-request",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Auf Verlangen seines Zahlungsdienstleisters hat der Zahler nachzuweisen, dass die Voraussetzungen des Satzes 1 Nummer 1 und 2 erfüllt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.ProviderDemand.proofOwedForBasisOne",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.PayerProof.provided"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.ten_business_days_unchanged_by_evidence_demand_and_sepa_refusal_barred",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_conditional_proof_demand_does_not_apply_to_an_exclusively_sepa_request"
+          ],
+          "caseIds": [
+            "675x-ZEHN-GESCHAEFTSTAGE-BEWEIS-UND-RECHTSBEHELFE"
+          ],
+          "premises": [
+            "Konkretes Nachweisverlangen für den geltend gemachten Bedingungsweg und tatsächlich vorgelegte auf die beiden Voraussetzungen bezogene Beweise."
+          ]
+        },
+        {
+          "id": "bgb.675x.2.1.unconditional-refund-for-sepa-core-and-b2b-direct-debit",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Unbeschadet des Absatzes 3 hat der Zahler bei SEPA-Basislastschriften und SEPA-Firmenlastschriften ohne Angabe von Gründen auch dann einen Anspruch auf Erstattung gegen seinen Zahlungsdienstleister, wenn die Voraussetzungen für eine Erstattung nach Absatz 1 nicht erfüllt sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.SepaDebit.qualifies",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.unconditionalSepa",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.eitherBasis",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.refundOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.separate_full_refund_bases_and_currency_exception_are_realized",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.waiver_needs_direct_consent_and_four_weeks_only_if_notice_agreed",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.both_sepa_schemes_independently_protect_a_timely_request"
+          ],
+          "caseIds": [
+            "675x-ERWARTUNG-UND-SEPA"
+          ],
+          "premises": [
+            "Die genau betroffene autorisierte Lastschrift ist rechtlich als SEPA-Basis- oder Firmenlastschrift eingeordnet. Wirksame abweichende Abreden und Frist bleiben separat."
+          ]
+        },
+        {
+          "id": "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahler kann mit seinem Zahlungsdienstleister vereinbaren, dass er keinen Anspruch auf Erstattung hat, wenn er seine Zustimmung zur Ausführung des Zahlungsvorgangs direkt seinem Zahlungsdienstleister erteilt hat und er, sofern vereinbart, über den anstehenden Zahlungsvorgang mindestens vier Wochen vor dem Fälligkeitstermin vom Zahlungsdienstleister oder vom Zahlungsempfänger unterrichtet wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Waiver.applies",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.AdvanceNoticeTerms.fulfilled",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.Rights.noEffectiveWaiver"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.waiver_needs_direct_consent_and_four_weeks_only_if_notice_agreed",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_waiver_fails_if_the_agreed_information_reaches_the_payer_one_day_too_late",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.two_established_dates_for_the_same_event_leave_the_waiver_open"
+          ],
+          "caseIds": [
+            "675x-VERZICHT-UND-VORABINFORMATION"
+          ],
+          "premises": [
+            "Individuell belegter wirksamer Erstattungsverzicht, direkte Zustimmung beim zuständigen Zahlerdienstleister und nur bei entsprechender Vereinbarung tatsächlich erfolgte vorherige Unterrichtung mindestens vier Wochen vor dem Fälligkeitstag."
+          ]
+        },
+        {
+          "id": "bgb.675x.4.1.assert-refund-within-eight-weeks-of-charge",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Anspruch des Zahlers auf Erstattung ist ausgeschlossen, wenn er ihn nicht innerhalb von acht Wochen ab dem Zeitpunkt der Belastung des betreffenden Zahlungsbetrags gegenüber seinem Zahlungsdienstleister geltend macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.Request.bound",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.AssertionPeriod.withRaw",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.AssertionPeriod.timely",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.AssertionPeriod.expiredWithoutAssertion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.last_day_of_eight_week_assertion_includes_all_legal_time_and_can_move_for_holidays",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.last_statutory_day_and_tenth_actual_business_day_have_separate_triggers",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.both_sepa_schemes_independently_protect_a_timely_request"
+          ],
+          "caseIds": [
+            "675x-ACHTWOCHENFRIST-UND-WERTSTELLUNG"
+          ],
+          "premises": [
+            "Genau bezeichnete tatsächliche Belastung, rechtlich wirksamer Eingang der Geltendmachung und lokale Voraussetzungen einer möglichen Verschiebung des Tagesendes."
+          ]
+        },
+        {
+          "id": "bgb.675x.5.1.ten-business-days-for-full-refund-or-reasons-for-refusal",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister ist verpflichtet, innerhalb von zehn Geschäftstagen nach Zugang eines Erstattungsverlangens entweder den vollständigen Betrag des Zahlungsvorgangs zu erstatten oder dem Zahler die Gründe für die Ablehnung der Erstattung mitzuteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.ResponsePeriod.withDeadline",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.PaymentBack.bound",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.PaymentBack.timelyFulfilled",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.RefusalLetter.reasonsInTime"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.ten_business_days_unchanged_by_evidence_demand_and_sepa_refusal_barred",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.last_statutory_day_and_tenth_actual_business_day_have_separate_triggers"
+          ],
+          "caseIds": [
+            "675x-ZEHN-GESCHAEFTSTAGE-BEWEIS-UND-RECHTSBEHELFE"
+          ],
+          "premises": [
+            "Tatsächlicher Zugang des Erstattungsverlangens, Geschäftskalendar des zuständigen Anbieters und tatsächliche vollständige Erstattung oder zugeordnete Mitteilung von Gründen. Nachweise verschieben die Frist nicht."
+          ]
+        },
+        {
+          "id": "bgb.675x.5.2.refusal-notice-includes-complaint-and-arbitration-paths",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Fall der Ablehnung hat der Zahlungsdienstleister auf die Beschwerdemöglichkeiten gemäß den §§ 60 bis 62 des Zahlungsdiensteaufsichtsgesetzes und auf die Möglichkeit, eine Schlichtungsstelle gemäß § 14 des Unterlassungsklagengesetzes anzurufen, hinzuweisen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.RefusalLetter.bound",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.RefusalLetter.guidanceOwed",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.RefusalLetter.guidanceProvided"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.ten_business_days_unchanged_by_evidence_demand_and_sepa_refusal_barred",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.last_statutory_day_and_tenth_actual_business_day_have_separate_triggers"
+          ],
+          "caseIds": [
+            "675x-ZEHN-GESCHAEFTSTAGE-BEWEIS-UND-RECHTSBEHELFE"
+          ],
+          "premises": [
+            "Tatsächliche konkret zugegangene Ablehnung und einzeln belegte zutreffende Hinweise auf Beschwerde und Schlichtung."
+          ]
+        },
+        {
+          "id": "bgb.675x.5.3.no-refusal-of-timely-sepa-refund",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Das Recht des Zahlungsdienstleisters, eine innerhalb der Frist nach Absatz 4 geltend gemachte Erstattung abzulehnen, erstreckt sich nicht auf den Fall nach Absatz 2.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundHandling.sepaRefusalForbidden"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.ten_business_days_unchanged_by_evidence_demand_and_sepa_refusal_barred",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.both_sepa_schemes_independently_protect_a_timely_request"
+          ],
+          "caseIds": [
+            "675x-ZEHN-GESCHAEFTSTAGE-BEWEIS-UND-RECHTSBEHELFE"
+          ],
+          "premises": [
+            "Rechtzeitig geltend gemachte, von keinem wirksamen Ausschluss betroffene Erstattung einer konkret eingeordneten SEPA-Lastschrift."
+          ]
+        },
+        {
+          "id": "bgb.675x.6.1.1.conditional-refund-excluded-for-mixed-eea-component",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "ist § 675x Absatz 1 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.conditionalExcludedInside",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.ScopeReview.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.exactly_mixed_eea_component_excludes_conditional_route_and_allows_targeted_variation",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.both_sepa_schemes_independently_protect_a_timely_request",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_conditional_proof_demand_does_not_apply_to_an_exclusively_sepa_request"
+          ],
+          "caseIds": [
+            "675x-EWR-TEIL"
+          ],
+          "premises": [
+            "Nur Fall des § 675d Abs. 6 Satz 1 Nr. 1 Buchst. b bei dem einzelnen konkret geprüften EWR-Innenteil."
+          ]
+        },
+        {
+          "id": "bgb.675x.6.1.2.sections-two-through-five-may-be-varied-for-mixed-eea-component",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "kann von § 675x Absatz 2 bis 5 für die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs abgewichen werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.mayDepartInside",
+            "GermanLegalLean.BGB.PaymentAuthorizedRefund.ScopeReview.applies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentAuthorizedRefundCases.exactly_mixed_eea_component_excludes_conditional_route_and_allows_targeted_variation",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.both_sepa_schemes_independently_protect_a_timely_request",
+            "GermanLegalLean.Verification.IndependentAuthorizedRefund.the_conditional_proof_demand_does_not_apply_to_an_exclusively_sepa_request"
+          ],
+          "caseIds": [
+            "675x-EWR-TEIL"
+          ],
+          "premises": [
+            "Für den konkret bezeichneten EWR-Innenteil gilt die Abweichungsbefugnis für Absätze 2 bis 5 nur im gemischten Fall. Tatsächlich wirksame Abrede ist eine zusätzliche Voraussetzung."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1 für tatsächlich rechtlich zugeordneten Zugang der Erklärungen",
+          "usedBy": [
+            "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice",
+            "bgb.675x.4.1.assert-refund-within-eight-weeks-of-charge",
+            "bgb.675x.5.1.ten-business-days-for-full-refund-or-reasons-for-refusal"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Geltungsbereich der kalendarischen gesetzlichen Erklärungsfristen",
+          "usedBy": [
+            "bgb.675x.4.1.assert-refund-within-eight-weeks-of-charge",
+            "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1 Ereignistag in der Achtwochenfrist, Abstandsberechnung bei tatsächlicher Unterrichtung",
+          "usedBy": [
+            "bgb.675x.4.1.assert-refund-within-eight-weeks-of-charge",
+            "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 zu den in Wochen bestimmten kalendarischen Fristen",
+          "usedBy": [
+            "bgb.675x.4.1.assert-refund-within-eight-weeks-of-charge",
+            "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "§ 193 zur möglichen Verschiebung der konkret bestimmten gesetzlichen Erklärungsfrist",
+          "usedBy": [
+            "bgb.675x.4.1.assert-refund-within-eight-weeks-of-charge"
+          ]
+        },
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 Satz 1 Nr. 1 Buchst. b zur begrenzten räumlichen Ausnahme",
+          "usedBy": [
+            "bgb.675x.6.1.1.conditional-refund-excluded-for-mixed-eea-component",
+            "bgb.675x.6.1.2.sections-two-through-five-may-be-varied-for-mixed-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 2 und 4 zu Drittstaatenabwicklung und tatsächlicher zulässiger Nichtverbraucherabrede",
+          "usedBy": [
+            "bgb.675x.2.1.unconditional-refund-for-sepa-core-and-b2b-direct-debit",
+            "bgb.675x.6.1.1.conditional-refund-excluded-for-mixed-eea-component",
+            "bgb.675x.6.1.2.sections-two-through-five-may-be-varied-for-mixed-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 1 zur eigenständig zugeordneten Autorisierungsentscheidung",
+          "usedBy": [
+            "bgb.675x.1.1.authorized-payee-triggered-payment-can-be-refunded",
+            "bgb.675x.1.1.1.exact-amount-was-not-given-in-authorization",
+            "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1 Satz 4 zur Rechtsbedeutung von Geschäftstag für die Antwortfrist",
+          "usedBy": [
+            "bgb.675x.5.1.ten-business-days-for-full-refund-or-reasons-for-refusal",
+            "bgb.675x.1.2.credit-value-date-no-later-than-original-debit-business-day"
+          ]
+        },
+        {
+          "paragraph": "675p",
+          "xmlDocumentId": "BJNR001950896BJNE267101123",
+          "sha256": "87f81dbd4cb89f26db806a3bf1b939965d9018fb769df3ac6411c441c3a53e02",
+          "pinpoint": "Abs. 2 Satz 2 zur ausdrücklich vorbehaltenen selbständigen Erstattungsfrage",
+          "usedBy": [
+            "bgb.675x.2.1.unconditional-refund-for-sepa-core-and-b2b-direct-debit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 21 zum Lastschrifttatbestand",
+          "usedBy": [
+            "bgb.675x.2.1.unconditional-refund-for-sepa-core-and-b2b-direct-debit",
+            "bgb.675x.3.1.waiver-with-direct-consent-and-agreed-prior-notice"
+          ]
+        },
+        {
+          "paragraph": "60",
+          "xmlDocumentId": "BJNR244610017BJNE006102128",
+          "sha256": "566e45a1c9747e5dd59d75cebb35d4e8bd4d739dccac833e4561fd4f80a05e3a",
+          "pinpoint": "Abs. 1 und 2 zur BaFin-Beschwerde und Verweisung auf § 14 Abs. 1 Nr. 4 UKlaG",
+          "usedBy": [
+            "bgb.675x.5.2.refusal-notice-includes-complaint-and-arbitration-paths"
+          ]
+        },
+        {
+          "paragraph": "61",
+          "xmlDocumentId": "BJNR244610017BJNE006201128",
+          "sha256": "4725c624016f0db5aa90a2a3562c229b9cc99f4b971532eb2f2801f68d28b253",
+          "pinpoint": "Abs. 1 und 2 zur Beschwerde bei einer E-Geld-Position und entsprechendem Verweis",
+          "usedBy": [
+            "bgb.675x.5.2.refusal-notice-includes-complaint-and-arbitration-paths"
+          ]
+        },
+        {
+          "paragraph": "62",
+          "xmlDocumentId": "BJNR244610017BJNE006300000",
+          "sha256": "5c369cb9f06a2ae16e531cb474739622d0006f82702304aa75cf10ba81474eda",
+          "pinpoint": "Abs. 1–4 zur internen Streitbeilegung, deren eigener Frist und näheren Informationen über die Verbraucherschlichtungsstelle",
+          "usedBy": [
+            "bgb.675x.5.2.refusal-notice-includes-complaint-and-arbitration-paths"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "uklag-gii-xml-20261119-215530",
+      "statute": "UKlaG",
+      "path": "sources/originals/uklag-gii-xml-20261119-215530/uklag.zip",
+      "url": "https://www.gesetze-im-internet.de/uklag/xml.zip",
+      "sha256": "b2b72867258720497678658ef4f34090541ea09a80846e6d4233709fb5bd1ac5",
+      "retrievedAt": "2026-12-10T12:13:04Z",
+      "retrievalEvidence": "Direktabruf HTTP 200 durch die unabhängige Prüfung. Unveränderte ZIP-Bytes der staatlich bereitgestellten nichtamtlichen Konsolidierung geprüft.",
+      "xmlMember": "BJNR317300001.xml",
+      "xmlSha256": "4ce75db05d93bbb18ea82022b1bae10af97afe955cc63be413c3fb11a7108f11",
+      "documentId": "BJNR317300001",
+      "providerBuildDate": "20261119215530",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 27.8.2002 I 3422, 4346;",
+        "zuletzt geändert durch Art. 5 G v. 22.6.2026 I Nr. 191"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Zeitliche Anwendbarkeit im konkret geprüften Schlichtungsfall rechtlich zugeordnet. Frühere Einzelfassungen und Übergang wurden nicht ermittelt.",
+      "promulgationEvidence": "Neubekanntmachung und letzte Änderung stehen in den Anbieterhinweisen. Die Einzelverkündung der zitierten Gliederung von § 14 wurde nicht gesondert erschlossen.",
+      "sections": [
+        {
+          "paragraph": "14",
+          "xmlDocumentId": "BJNR317300001BJNE001418360",
+          "sha256": "e24cd82fcb0ea69b17b5cba031e5e8c0e8eb0be8c647f21aa05d783a3cee1d8d",
+          "pinpoint": "Abs. 1 Satz 1 Nr. 3 Buchst. a und Sätze 2–3 zu anerkannter privater Schlichtung und hilfsweiser Zuständigkeit der Deutschen Bundesbank für den bezeichneten Zahlungsdienstestreit",
+          "usedBy": [
+            "bgb.675x.5.2.refusal-notice-includes-complaint-and-arbitration-paths"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Aktuelle Norm und gesetzgeberische Auslegung bleiben getrennt.",
+      "locations": [
+        {
+          "pages": "Druck-S. 168–170",
+          "context": "Beide Erstattungswege, Wertstellung, Beweisverlangen, unveränderte Zehn-Geschäftstage-Frist, beschränkter räumlicher Anwendungsbereich und die Beschwerdewege.",
+          "usedBy": [
+            "bgb.675x.1.1.authorized-payee-triggered-payment-can-be-refunded",
+            "bgb.675x.1.2.credit-value-date-no-later-than-original-debit-business-day",
+            "bgb.675x.1.3.payer-proves-conditional-requirements-on-provider-request",
+            "bgb.675x.2.1.unconditional-refund-for-sepa-core-and-b2b-direct-debit",
+            "bgb.675x.5.1.ten-business-days-for-full-refund-or-reasons-for-refusal",
+            "bgb.675x.5.2.refusal-notice-includes-complaint-and-arbitration-paths",
+            "bgb.675x.6.1.1.conditional-refund-excluded-for-mixed-eea-component",
+            "bgb.675x.6.1.2.sections-two-through-five-may-be-varied-for-mixed-eea-component"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675x.1.1.authorized-payee-triggered-payment-can-be-refunded",
+            "bgb.675x.2.1.unconditional-refund-for-sepa-core-and-b2b-direct-debit",
+            "bgb.675x.5.1.ten-business-days-for-full-refund-or-reasons-for-refusal"
+          ]
+        }
+      ]
+    }
+  ]
+}

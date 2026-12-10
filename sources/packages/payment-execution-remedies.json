@@ -1,0 +1,872 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-execution-remedies",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentExecutionRemediesCases",
+  "limits": [
+    "Nichtausführung, Fehlausführung und verspätete Ausführung haben getrennte rechtliche Auswirkungen. Die Autorisierung ist als eigenständige rechtlich belegte Prämisse erforderlich.",
+    "Nur fachlich zugeordnete Original- und Teilbeträge dürfen verrechnet werden. Erstattung, Berichtigung, Nebenkosten und valutarische Gutschrift haben individuelle Aussagegegenstände.",
+    "Absatz 5 Satz 1 schützt in den wörtlich genannten Fällen nur gegen den von der Fehleingabe des Anspruchstellers betroffenen Teil. Für die Beurteilung der Verweisung aus Absatz 4 Satz 2 ist eine zusätzliche ausdrückliche Rechtsprüfung vorgesehen.",
+    "Rechtlich hypothetisches Wertstellungsdatum und tatsächliche Unverzüglichkeit, Wirksamkeit möglicher Abreden, besondere Anspruchsausschlüsse, Erfüllung und technische Möglichkeiten der Wiederbeschaffung bleiben eng auf den Fall bezogene Beurteilungen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentExecutionRemedies",
+    "GermanLegalLean.Statutes.BGB.PaymentRecoveryAndTrace",
+    "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies"
+  ],
+  "sections": [
+    {
+      "paragraph": "675y",
+      "xmlDocumentId": "BJNR001950896BJNE268001123",
+      "sha256": "00f7b56ae7c8a63900bdf2a407765f943a8bad9694153ef9e3c8b314760f24b9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsvorgang vom Zahler ausgelöst, kann dieser von seinem Zahlungsdienstleister im Fall einer nicht erfolgten oder fehlerhaften Ausführung des Zahlungsauftrags die unverzügliche und ungekürzte Erstattung des Zahlungsbetrags verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.base",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.core",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.payerTriggered",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ExecutionProblem.notOrIncorrect",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pushAmountOwed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withPrincipal",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withRemainingPrincipal",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.PrincipalRepayment.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.push_amount_account_and_receipt_proof_are_independent_consequences",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.authorization_order_failure_full_principal_and_the_matched_account_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.actual_initiator_and_exact_chapter_exceptions_do_not_switch_the_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.denying_an_alternative_performance_description_does_not_prove_a_failure"
+          ],
+          "caseIds": [
+            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO"
+          ],
+          "premises": [
+            "Tatsächlich erteilter und materiell autorisierter Auftrag des Zahlers, konkrete nicht oder fehlerhaft ausgeführte Zahlung, vollständiger relevanter Betrag und keine belegte entgegenstehende Ausnahme."
+          ]
+        },
+        {
+          "id": "bgb.675y.1.2.restore-payer-account-after-defective-push-payment",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wurde der Betrag einem Zahlungskonto des Zahlers belastet, ist dieses Zahlungskonto wieder auf den Stand zu bringen, auf dem es sich ohne den fehlerhaft ausgeführten Zahlungsvorgang befunden hätte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.PayerAccountEntry.bound",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withAccountRestoration",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.AccountCorrection.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.push_amount_account_and_receipt_proof_are_independent_consequences",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.authorization_order_failure_full_principal_and_the_matched_account_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.a_booking_for_the_claim_requires_the_actual_payment_account"
+          ],
+          "caseIds": [
+            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO"
+          ],
+          "premises": [
+            "Konkrete tatsächlich belastete Kontoposition und gleichzeitiger Erstattungsgrund. Gutschrift und Zinsfolgen ohne den Ausführungsfehler sind sachlich zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.675y.1.3.account-servicing-provider-responsible-for-initiated-push-payment",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsvorgang vom Zahler über einen Zahlungsauslösedienstleister ausgelöst, so treffen die Pflichten aus den Sätzen 1 und 2 den kontoführenden Zahlungsdienstleister.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.payerTriggered",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pushServicingProviderOwes",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pushAmountOwed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withAccountRestoration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.push_amount_account_and_receipt_proof_are_independent_consequences",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.actual_initiator_and_exact_chapter_exceptions_do_not_switch_the_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error"
+          ],
+          "caseIds": [
+            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO"
+          ],
+          "premises": [
+            "Tatsächliche Auslösung des Zahlers über den zugeordneten Dritten, Kontoführung genau beim verpflichteten Anbieter und konkret bestehende Pflicht aus Satz 1 oder 2."
+          ]
+        },
+        {
+          "id": "bgb.675y.1.4.transfer-illegally-deducted-amount-to-payee",
+          "absatz": "1",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Soweit vom Zahlungsbetrag entgegen § 675q Abs. 1 Entgelte abgezogen wurden, hat der Zahlungsdienstleister des Zahlers den abgezogenen Betrag dem Zahlungsempfänger unverzüglich zu übermitteln.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.UnlawfulFee.withAmount",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pushFeeToPayee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.fees_only_follow_an_actual_contravention_and_the_matching_push_or_pull_relation",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_unlawful_fee_is_returned_with_the_roles_and_amount_of_the_respective_route",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_excluded_transfer_duty_cannot_support_the_unlawful_fee_claim"
+          ],
+          "caseIds": [
+            "675y-PULL-UND-ABZUEGE"
+          ],
+          "premises": [
+            "Tatsächlicher zugeordneter Entgeltabzug im Anwendungsbereich des § 675q Abs. 1 und genau der in dieser Position unzulässig abgezogene Teilbetrag."
+          ]
+        },
+        {
+          "id": "bgb.675y.1.5.proof-of-full-receipt-removes-paragraph-one-liability",
+          "absatz": "1",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Weist der Zahlungsdienstleister des Zahlers nach, dass der Zahlungsbetrag ungekürzt beim Zahlungsdienstleister des Zahlungsempfängers eingegangen ist, entfällt die Haftung nach diesem Absatz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ReceiptProof.full",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pushAmountOwed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pushFeeToPayee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.push_amount_account_and_receipt_proof_are_independent_consequences",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.authorization_order_failure_full_principal_and_the_matched_account_are_distinct",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.positive_timely_and_late_dates_for_the_same_receipt_leave_that_proof_in_dispute",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.a_funds_record_from_the_wrong_bank_cannot_poison_the_receipt_chronology"
+          ],
+          "caseIds": [
+            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO"
+          ],
+          "premises": [
+            "Konkreter Geldeingang des vollständigen Betrags beim tatsächlich zugeordneten Empfängerdienstleister und vorgelegter Nachweis des Zahlerdienstleisters. Befund zum Zahlungsbetrag, unabhängig von einem eventuell zu späten Eingang."
+          ]
+        },
+        {
+          "id": "bgb.675y.2.1.payee-provider-must-transmit-or-repeat-order",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsvorgang vom oder über den Zahlungsempfänger ausgelöst, kann dieser im Fall einer nicht erfolgten oder fehlerhaften Ausführung des Zahlungsauftrags verlangen, dass sein Zahlungsdienstleister diesen Zahlungsauftrag unverzüglich, gegebenenfalls erneut, an den Zahlungsdienstleister des Zahlers übermittelt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.payeeTriggered",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.PayeeRole.bound",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullOrderTransmissionOwed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullTransmissionFulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.demand_to_trace_and_ancillary_costs_do_not_require_successful_principal_refund",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.denying_an_alternative_performance_description_does_not_prove_a_failure",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.pull_late_forwarding_and_late_amount_receipt_apply_to_different_proof_objects"
+          ],
+          "caseIds": [
+            "675y-PULL-UND-ABZUEGE"
+          ],
+          "premises": [
+            "Konkrete Empfängerauslösung, genau der zuständige eigene Dienstleister und der betreffende weiterzuleitende Auftrag. Tatsächliche Erst- oder Wiederholungsübermittlung und Unverzüglichkeit werden getrennt festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.675y.2.2.payer-refund-after-payee-provider-proves-its-own-performance",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Weist der Zahlungsdienstleister des Zahlungsempfängers nach, dass er die ihm bei der Ausführung des Zahlungsvorgangs obliegenden Pflichten erfüllt hat, hat der Zahlungsdienstleister des Zahlers dem Zahler gegebenenfalls unverzüglich den ungekürzten Zahlungsbetrag entsprechend Absatz 1 Satz 1 und 2 zu erstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.PayeePerformance.assessed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullAmountOwed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withAccountRestoration",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withRemainingPrincipal"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.demand_to_trace_and_ancillary_costs_do_not_require_successful_principal_refund",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.actual_initiator_and_exact_chapter_exceptions_do_not_switch_the_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.pull_late_forwarding_and_late_amount_receipt_apply_to_different_proof_objects"
+          ],
+          "caseIds": [
+            "675y-PULL-UND-ABZUEGE"
+          ],
+          "premises": [
+            "Fallbezogen bewiesene vollständige eigene Pflichterfüllung des Empfängerdienstleisters und weiterhin konkret feststehender Erstattungsgrund auf der Zahlerseite."
+          ]
+        },
+        {
+          "id": "bgb.675y.2.3.make-illegally-deducted-amount-available-to-payee",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Soweit vom Zahlungsbetrag entgegen § 675q Abs. 1 und 2 Entgelte abgezogen wurden, hat der Zahlungsdienstleister des Zahlungsempfängers den abgezogenen Betrag dem Zahlungsempfänger unverzüglich verfügbar zu machen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.UnlawfulFee.withAmount",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullFeeToPayee"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.fees_only_follow_an_actual_contravention_and_the_matching_push_or_pull_relation",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_unlawful_fee_is_returned_with_the_roles_and_amount_of_the_respective_route",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_excluded_transfer_duty_cannot_support_the_unlawful_fee_claim"
+          ],
+          "caseIds": [
+            "675y-PULL-UND-ABZUEGE"
+          ],
+          "premises": [
+            "Rechtswidriger tatsächlicher Abzug im erfassten Anwendungsbereich des § 675q Abs. 1 oder Abs. 2. Empfänger und sein Dienstleister sowie die konkrete Teilhöhe sind zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.675y.3.1.payer-demands-banks-assertion-of-retroactive-credit",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsvorgang vom Zahler ausgelöst, kann dieser im Fall einer verspäteten Ausführung des Zahlungsauftrags verlangen, dass sein Zahlungsdienstleister gegen den Zahlungsdienstleister des Zahlungsempfängers den Anspruch nach Satz 2 geltend macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.LateArrivalReview.pushRelief",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.LateArrivalReview.payerCanRequireAssertion",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ReceiptProof.timed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.push_delay_has_its_own_credit_route_and_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.positive_timely_and_late_dates_for_the_same_receipt_leave_that_proof_in_dispute",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Tatsächlich verspäteter belegter Zahlungseingang, zugrunde liegende Ausführungsfrist, Zahlungsweg des Zahlers und kein tragender Nachweis des rechtzeitigen Eingangs."
+          ]
+        },
+        {
+          "id": "bgb.675y.3.2.bank-demands-correct-value-date-on-payee-account",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlers kann vom Zahlungsdienstleister des Zahlungsempfängers verlangen, die Gutschrift des Zahlungsbetrags auf dem Zahlungskonto des Zahlungsempfängers so vorzunehmen, als sei der Zahlungsvorgang ordnungsgemäß ausgeführt worden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.LateArrivalReview.payerBankCanClaimCredit",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.CorrectedCredit.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.push_delay_has_its_own_credit_route_and_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.positive_timely_and_late_dates_for_the_same_receipt_leave_that_proof_in_dispute",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Zutreffende Rollen im Verhältnis der Dienstleister und erwartete rechtliche Wertstellung bei ordnungsgemäßer Ausführung auf dem konkret betroffenen Empfängerkonto."
+          ]
+        },
+        {
+          "id": "bgb.675y.3.3.account-servicing-provider-must-assert-after-payment-initiation",
+          "absatz": "3",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsvorgang vom Zahler über einen Zahlungsauslösedienstleister ausgelöst, so trifft die Pflicht aus Satz 1 den kontoführenden Zahlungsdienstleister.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.LateArrivalReview.servicingMustAssert",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.payerTriggered"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.push_delay_has_its_own_credit_route_and_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.positive_timely_and_late_dates_for_the_same_receipt_leave_that_proof_in_dispute",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Betroffener konkreter Auslösedienst und davon eigener kontoführender Dienstleister sind tatsächlich und rechtlich getrennt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.675y.3.4.proof-of-timely-recipient-provider-receipt-removes-liability",
+          "absatz": "3",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Weist der Zahlungsdienstleister des Zahlers nach, dass der Zahlungsbetrag rechtzeitig beim Zahlungsdienstleister des Zahlungsempfängers eingegangen ist, entfällt die Haftung nach diesem Absatz.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.LateArrivalReview.coherent",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.LateArrivalReview.timelyProofEndsLiability",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ReceiptProof.timed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.push_delay_has_its_own_credit_route_and_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.positive_timely_and_late_dates_for_the_same_receipt_leave_that_proof_in_dispute",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_original_order_exists_at_the_relevant_forwarding_and_actual_error"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Tatsächlich rechtzeitiger ungekürzter Geldeingang, gebundene Zeitangabe aus § 675s und konkret nachgewiesener Empfängerdienstleister. Widersprüchliche Zeiten desselben Ereignisses bleiben offen."
+          ]
+        },
+        {
+          "id": "bgb.675y.4.1.payee-demands-correct-credit-after-late-forwarding",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsvorgang vom oder über den Zahlungsempfänger ausgelöst, kann dieser im Fall einer verspäteten Übermittlung des Zahlungsauftrags verlangen, dass sein Zahlungsdienstleister die Gutschrift des Zahlungsbetrags auf dem Zahlungskonto des Zahlungsempfängers so vornimmt, als sei der Zahlungsvorgang ordnungsgemäß ausgeführt worden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ForwardingProof.timed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullCreditAfterLateForwarding",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.CorrectedCredit.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.pull_late_forwarding_and_late_amount_receipt_apply_to_different_proof_objects"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Nach Maßgabe des § 675s Abs. 2 belegte Verspätung der Weitergabe des konkreten Auftrags. Wertstellung ist fallbezogen nach dem hypothetisch ordnungsgemäßen Ablauf bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.675y.4.2.payer-refund-after-payee-provider-proves-timely-forwarding",
+          "absatz": "4",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Weist der Zahlungsdienstleister des Zahlungsempfängers nach, dass er den Zahlungsauftrag rechtzeitig an den Zahlungsdienstleister des Zahlers übermittelt hat, ist der Zahlungsdienstleister des Zahlers verpflichtet, dem Zahler gegebenenfalls unverzüglich den ungekürzten Zahlungsbetrag nach Absatz 1 Satz 1 und 2 zu erstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ForwardingProof.timed",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullRefundAfterTimelyForwarding",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withAccountRestoration"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.pull_late_forwarding_and_late_amount_receipt_apply_to_different_proof_objects",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_exact_referral_scope_remains_an_explicit_executable_question"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Nachweis der rechtzeitigen Kommunikation des Auftrags, eigener tatsächlich verbliebener Erstattungsgrund und Prüfung der Ausnahmen. Die Reichweite des Verweises auf Absatz 1 ist für den Kennungsausschluss explizit beurteilt."
+          ]
+        },
+        {
+          "id": "bgb.675y.4.3.no-payer-refund-if-only-late-receipt-is-proved",
+          "absatz": "4",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Dies gilt nicht, wenn der Zahlungsdienstleister des Zahlers nachweist, dass der Zahlungsbetrag lediglich verspätet beim Zahlungsdienstleister des Zahlungsempfängers eingegangen ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.ReceiptProof.merelyLate",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullOnlyLateReceiptExcepts",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullRefundAfterTimelyForwarding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.push_delay_has_its_own_credit_route_and_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.pull_late_forwarding_and_late_amount_receipt_apply_to_different_proof_objects",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_exact_referral_scope_remains_an_explicit_executable_question"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Tatsächlich vollständiger belegter Eingang beim zuständigen Empfängerdienstleister nach Frist und bestätigte Abwesenheit anderer relevanter Ausführungsfehler."
+          ]
+        },
+        {
+          "id": "bgb.675y.4.4.payee-provider-credits-as-if-payment-were-proper",
+          "absatz": "4",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "In diesem Fall ist der Zahlungsdienstleister des Zahlungsempfängers verpflichtet, den Zahlungsbetrag entsprechend Satz 1 auf dem Zahlungskonto des Zahlungsempfängers gutzuschreiben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.pullRecipientCreditAfterMerelyLateReceipt",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.CorrectedCredit.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.late_full_receipt_and_late_forwarding_entail_distinct_measures",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.pull_late_forwarding_and_late_amount_receipt_apply_to_different_proof_objects",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_exact_referral_scope_remains_an_explicit_executable_question"
+          ],
+          "caseIds": [
+            "675y-VERSPAETUNG-UND-VALUTA"
+          ],
+          "premises": [
+            "Belegter ausschließlich verspäteter tatsächlicher Eingang und konkret betroffenes Zahlungskonto des Empfängers mit richtiger Wertstellung."
+          ]
+        },
+        {
+          "id": "bgb.675y.5.1.no-refund-to-extent-of-execution-by-incorrect-user-identifier",
+          "absatz": "5",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ansprüche des Zahlungsdienstnutzers gegen seinen Zahlungsdienstleister nach Absatz 1 Satz 1 und 2 sowie Absatz 2 Satz 2 bestehen nicht, soweit der Zahlungsauftrag in Übereinstimmung mit der vom Zahlungsdienstnutzer angegebenen fehlerhaften Kundenkennung ausgeführt wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.IdentifierDefense.withExcludedPartFor",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.IdentifierDefense.withExcludedPart",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.withRemainingPrincipal",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.WrongCodeExecution.bound",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.WrongCodeExecution.reviewForAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.push_amount_account_and_receipt_proof_are_independent_consequences",
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.wrong_identifier_recovery_cooperation_written_disclosure_and_valid_fee",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.a_wrong_identifier_excludes_only_the_matching_users_claim_for_the_affected_amount",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_established_substitution_does_not_create_an_identifier_defense"
+          ],
+          "caseIds": [
+            "675y-PUSH-HAUPTANSPRUCH-UND-KONTO"
+          ],
+          "premises": [
+            "Genau übereinstimmende Ausführung mit der fehlerhaft angegebenen Kennung, wirklich eingabeverantwortlicher Anspruchsteller und eingegrenzter rechtlich betroffener Betrag."
+          ]
+        },
+        {
+          "id": "bgb.675y.5.2.payer-may-require-reasonable-recovery-efforts",
+          "absatz": "5",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In diesem Fall kann der Zahler von seinem Zahlungsdienstleister jedoch verlangen, dass dieser sich im Rahmen seiner Möglichkeiten darum bemüht, den Zahlungsbetrag wiederzuerlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.EffortNotice.received",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.RecoveryEfforts.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.wrong_identifier_recovery_cooperation_written_disclosure_and_valid_fee",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.a_wrong_identifier_excludes_only_the_matching_users_claim_for_the_affected_amount",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_wrong_beneficiary_chain_uses_the_correct_parties_and_a_real_written_request"
+          ],
+          "caseIds": [
+            "675y-FEHLKENNUNG-UND-WIEDERBESCHAFFUNG"
+          ],
+          "premises": [
+            "Tatsächliche Ausführung anhand der fehlerhaften Zahlerkennung, einschlägig zugegangenes Begehren und konkrete im Verhältnis verfügbare Möglichkeiten."
+          ]
+        },
+        {
+          "id": "bgb.675y.5.3.payee-provider-gives-recovery-information-to-payer-provider",
+          "absatz": "5",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister des Zahlungsempfängers ist verpflichtet, dem Zahlungsdienstleister des Zahlers alle für die Wiedererlangung des Zahlungsbetrags erforderlichen Informationen mitzuteilen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.RecipientCooperation.owed",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.RecipientCooperation.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.wrong_identifier_recovery_cooperation_written_disclosure_and_valid_fee",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_wrong_beneficiary_chain_uses_the_correct_parties_and_a_real_written_request"
+          ],
+          "caseIds": [
+            "675y-FEHLKENNUNG-UND-WIEDERBESCHAFFUNG"
+          ],
+          "premises": [
+            "Tatsächlich aufgrund der Kennung zugeordnete Empfängerbank und tatsächliche individuell nötige Informationen für die Zahlerbank."
+          ]
+        },
+        {
+          "id": "bgb.675y.5.4.written-request-for-available-information-when-recovery-impossible",
+          "absatz": "5",
+          "satz": 4,
+          "nummer": null,
+          "excerpt": "Ist die Wiedererlangung des Zahlungsbetrags nach den Sätzen 2 und 3 nicht möglich, so ist der Zahlungsdienstleister des Zahlers verpflichtet, dem Zahler auf schriftlichen Antrag alle verfügbaren Informationen mitzuteilen, damit der Zahler einen Anspruch auf Erstattung des Zahlungsbetrags geltend machen kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.UnsuccessfulRecovery.bound",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.WrittenInformationRequest.informationOwed",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.InformationToPayer.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.wrong_identifier_recovery_cooperation_written_disclosure_and_valid_fee",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_wrong_beneficiary_chain_uses_the_correct_parties_and_a_real_written_request"
+          ],
+          "caseIds": [
+            "675y-FEHLKENNUNG-UND-WIEDERBESCHAFFUNG"
+          ],
+          "premises": [
+            "Konkret belegte Unmöglichkeit nach den einschlägigen Bemühungen, tatsächlich zugegangener schriftlicher Antrag für die Erstattungsverfolgung und tatsächlich verfügbare konkrete Auskünfte."
+          ]
+        },
+        {
+          "id": "bgb.675y.5.5.framework-fee-for-the-defined-recovery-activities",
+          "absatz": "5",
+          "satz": 5,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister kann mit dem Zahlungsdienstnutzer im Zahlungsdiensterahmenvertrag ein Entgelt für Tätigkeiten nach den Sätzen 2 bis 4 vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.RecoveryActivity.withProof",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.recoveryFeeOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.wrong_identifier_recovery_cooperation_written_disclosure_and_valid_fee",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.the_wrong_beneficiary_chain_uses_the_correct_parties_and_a_real_written_request"
+          ],
+          "caseIds": [
+            "675y-FEHLKENNUNG-UND-WIEDERBESCHAFFUNG"
+          ],
+          "premises": [
+            "Tatsächliche genau bezeichnete Tätigkeit im gesetzlichen Wiedererlangungsweg, konkrete wirksame Rahmenvertragsabrede und fallbezogen nach § 675f Abs. 5 zulässiger Betrag."
+          ]
+        },
+        {
+          "id": "bgb.675y.6.1.repay-fees-and-interest-connected-to-defective-execution",
+          "absatz": "6",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Zahlungsdienstnutzer kann von seinem Zahlungsdienstleister über die Ansprüche nach den Absätzen 1 und 2 hinaus die Erstattung der Entgelte und Zinsen verlangen, die der Zahlungsdienstleister ihm im Zusammenhang mit der nicht erfolgten oder fehlerhaften Ausführung des Zahlungsvorgangs in Rechnung gestellt oder mit denen er dessen Zahlungskonto belastet hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.OwnProvider.withRelationship",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.IncidentCost.withRepayment"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.demand_to_trace_and_ancillary_costs_do_not_require_successful_principal_refund",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.correctly_assigned_interest_and_trace_proofs_are_independent_of_principal_recovery"
+          ],
+          "caseIds": [
+            "675y-NEBENKOSTEN-UND-NACHFORSCHUNG"
+          ],
+          "premises": [
+            "Individuell von genau dem eigenen Dienstleister berechnetes oder auf einem konkret identifizierten Zahlungskonto belastetes Entgelt oder Zinsen. Verbindung zur konkreten Fehl- oder Nichtausführung ist rechtlich festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.675y.7.1.trace-on-request-and-communicate-outcome",
+          "absatz": "7",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wurde ein Zahlungsauftrag nicht oder fehlerhaft ausgeführt, hat der Zahlungsdienstleister desjenigen Zahlungsdienstnutzers, der einen Zahlungsvorgang ausgelöst hat oder über den ein Zahlungsvorgang ausgelöst wurde, auf Verlangen seines Zahlungsdienstnutzers den Zahlungsvorgang nachzuvollziehen und seinen Zahlungsdienstnutzer über das Ergebnis zu unterrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.OwnProvider.withParties",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.TraceRequest.owed",
+            "GermanLegalLean.BGB.PaymentRecoveryAndTrace.TracingOutcome.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.demand_to_trace_and_ancillary_costs_do_not_require_successful_principal_refund",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.correctly_assigned_interest_and_trace_proofs_are_independent_of_principal_recovery"
+          ],
+          "caseIds": [
+            "675y-NEBENKOSTEN-UND-NACHFORSCHUNG"
+          ],
+          "premises": [
+            "Tatsächlich zugegangenes konkret zugeordnetes Verlangen des die Zahlung auslösenden Nutzers an seinen Dienstleister. Nachvollzug und Ergebnismitteilung sind getrennte tatsächliche Akte."
+          ]
+        },
+        {
+          "id": "bgb.675y.8.1.paragraphs-one-through-four-inapplicable-in-mixed-eea-component",
+          "absatz": "8",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wenn ein Fall des § 675d Absatz 6 Satz 1 Nummer 1 Buchstabe b vorliegt, ist § 675y Absatz 1 bis 4 auf die innerhalb des Europäischen Wirtschaftsraums getätigten Bestandteile des Zahlungsvorgangs nicht anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.mixedInside",
+            "GermanLegalLean.BGB.PaymentExecutionRemedies.Dossier.core"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentExecutionRemediesCases.fees_only_follow_an_actual_contravention_and_the_matching_push_or_pull_relation",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.actual_initiator_and_exact_chapter_exceptions_do_not_switch_the_debtor",
+            "GermanLegalLean.Verification.IndependentPaymentExecutionRemedies.an_excluded_transfer_duty_cannot_support_the_unlawful_fee_claim"
+          ],
+          "caseIds": [
+            "675y-PULL-UND-ABZUEGE"
+          ],
+          "premises": [
+            "Ausschließlich der konkret geprüfte EWR-Bestandteil im Fall gemischter Anbieterbelegenheit. Die übrigen Absätze bewahren ihren eigenen sachlichen und territorialen Geltungsbereich."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "126",
+          "xmlDocumentId": "BJNR001950896BJNE011704129",
+          "sha256": "dce45ffdc9ca9724e52d7e3931603e94eb136b69538b6faa3910a202a2079b49",
+          "pinpoint": "Abs. 1–3 zur eigenständig festzustellenden gesetzlichen Schriftform des konkreten Auskunftsantrags",
+          "usedBy": [
+            "bgb.675y.5.4.written-request-for-available-information-when-recovery-impossible"
+          ]
+        },
+        {
+          "paragraph": "675d",
+          "xmlDocumentId": "BJNR001950896BJNE265902360",
+          "sha256": "eeeeea3338f443b0e34849c1ab8a398cb41f1cf01edfe79fb440d8c9c9a76903",
+          "pinpoint": "Abs. 6 Satz 1 Nr. 1 Buchst. b zum tatsächlich betroffenen EWR-Innenteil",
+          "usedBy": [
+            "bgb.675y.8.1.paragraphs-one-through-four-inapplicable-in-mixed-eea-component"
+          ]
+        },
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 2 zur genau bezeichneten Drittstaatenausnahme und Abs. 4 zur konkret wirksam vereinbarten Abweichung mit Nichtverbrauchern",
+          "usedBy": [
+            "bgb.675y.8.1.paragraphs-one-through-four-inapplicable-in-mixed-eea-component",
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 5 zu einem nur für gesetzlich bezeichnete Tätigkeiten zulässigen Entgelt",
+          "usedBy": [
+            "bgb.675y.5.5.framework-fee-for-the-defined-recovery-activities",
+            "bgb.675y.7.1.trace-on-request-and-communicate-outcome"
+          ]
+        },
+        {
+          "paragraph": "675j",
+          "xmlDocumentId": "BJNR001950896BJNE266501123",
+          "sha256": "ab9044439fa1c3e4651c6f3582ab48d0ae19b8f47a68b5758deeca76855fa153",
+          "pinpoint": "Abs. 1 zur eigenständigen Beurteilung der materiellen Autorisierung dieser Zahlung",
+          "usedBy": [
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+            "bgb.675y.2.2.payer-refund-after-payee-provider-proves-its-own-performance"
+          ]
+        },
+        {
+          "paragraph": "675o",
+          "xmlDocumentId": "BJNR001950896BJNE267001123",
+          "sha256": "16b57d9bb7d6f6b2a404cc67ea92140f9764e769dcf4a9956a34af946235da2d",
+          "pinpoint": "Abs. 3 zur eigenständig zu prüfenden Sache Nichtzugangsfiktion ausdrücklich für § 675y",
+          "usedBy": [
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+            "bgb.675y.2.2.payer-refund-after-payee-provider-proves-its-own-performance",
+            "bgb.675y.7.1.trace-on-request-and-communicate-outcome"
+          ]
+        },
+        {
+          "paragraph": "675q",
+          "xmlDocumentId": "BJNR001950896BJNE267201123",
+          "sha256": "422396c034d9ba8959943749e9908d966a2a1066d9cd6e74eb735f3270fa431f",
+          "pinpoint": "Abs. 1, 2 und 4 zu Verpflichtung bei ungekürzter Übermittlung und rechtmäßigem Entgeltabzug im konkret maßgeblichen Teil",
+          "usedBy": [
+            "bgb.675y.1.4.transfer-illegally-deducted-amount-to-payee",
+            "bgb.675y.2.3.make-illegally-deducted-amount-available-to-payee"
+          ]
+        },
+        {
+          "paragraph": "675r",
+          "xmlDocumentId": "BJNR001950896BJNE267301123",
+          "sha256": "710a7496f0ad1c61918ebb89703ac7e2e945f09026274e25521f3798676ec86d",
+          "pinpoint": "Abs. 1–3 zur tatsächlichen fehlerhaften Kundenkennung und von reiner Unzuordenbarkeit verschiedenen Rechtswirkung",
+          "usedBy": [
+            "bgb.675y.5.1.no-refund-to-extent-of-execution-by-incorrect-user-identifier",
+            "bgb.675y.5.2.payer-may-require-reasonable-recovery-efforts",
+            "bgb.675y.5.3.payee-provider-gives-recovery-information-to-payer-provider"
+          ]
+        },
+        {
+          "paragraph": "675s",
+          "xmlDocumentId": "BJNR001950896BJNE267401123",
+          "sha256": "4a637681665b4513719cfcdc42729289946dce9afd258ea8a796b339c3dbc405",
+          "pinpoint": "Abs. 1 und 2 zur getrennt abgegrenzten Zahlungseingangs- und Weiterleitungsfrist",
+          "usedBy": [
+            "bgb.675y.3.1.payer-demands-banks-assertion-of-retroactive-credit",
+            "bgb.675y.3.4.proof-of-timely-recipient-provider-receipt-removes-liability",
+            "bgb.675y.4.1.payee-demands-correct-credit-after-late-forwarding",
+            "bgb.675y.4.2.payer-refund-after-payee-provider-proves-timely-forwarding",
+            "bgb.675y.4.3.no-payer-refund-if-only-late-receipt-is-proved"
+          ]
+        },
+        {
+          "paragraph": "675t",
+          "xmlDocumentId": "BJNR001950896BJNE267501123",
+          "sha256": "2959b4b60a84b7709c66b453a7d61ce2b1ce30c0de7f3fc83689f19a6dc0329a",
+          "pinpoint": "Abs. 1 Satz 2 zur eigenständigen gesetzlichen Wertstellung und Gutschrift beim Empfängerdienstleister",
+          "usedBy": [
+            "bgb.675y.3.2.bank-demands-correct-value-date-on-payee-account",
+            "bgb.675y.4.1.payee-demands-correct-credit-after-late-forwarding",
+            "bgb.675y.4.4.payee-provider-credits-as-if-payment-were-proper"
+          ]
+        },
+        {
+          "paragraph": "675z",
+          "xmlDocumentId": "BJNR001950896BJNE268101123",
+          "sha256": "f9cf802559e884b96c18b62c8006cb99f627c42b1cdea4aafe01f440202b8289",
+          "pinpoint": "Weitere Schadensersatzansprüche und gesetzliche Begrenzung als Folgefragen",
+          "usedBy": [
+            "bgb.675y.6.1.repay-fees-and-interest-connected-to-defective-execution",
+            "bgb.675y.5.1.no-refund-to-extent-of-execution-by-incorrect-user-identifier"
+          ]
+        },
+        {
+          "paragraph": "676b",
+          "xmlDocumentId": "BJNR001950896BJNE268401123",
+          "sha256": "81a455b04e436141e4a74a66548dafe52199ba0c897f938162bee12e1eaf5f5f",
+          "pinpoint": "Abs. 2 und 4 zur materiellen Prüfung konkreter Ausschlüsse",
+          "usedBy": [
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+            "bgb.675y.2.2.payer-refund-after-payee-provider-proves-its-own-performance"
+          ]
+        },
+        {
+          "paragraph": "676c",
+          "xmlDocumentId": "BJNR001950896BJNE268500140",
+          "sha256": "98229d021bfb1de58a0d03576419c7071268546694a8075031312d0149a570dd",
+          "pinpoint": "Nr. 1 und 2 zu fallbezogenen anderen Anspruchsausschlüssen unter gesondert geprüftem Tatbestand",
+          "usedBy": [
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+            "bgb.675y.2.2.payer-refund-after-payee-provider-proves-its-own-performance"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 21 und 33 zur konkret zugeordneten Lastschrift sowie Auslösedienstleisterrolle",
+          "usedBy": [
+            "bgb.675y.1.3.account-servicing-provider-responsible-for-initiated-push-payment",
+            "bgb.675y.3.3.account-servicing-provider-must-assert-after-payment-initiation",
+            "bgb.675y.4.2.payer-refund-after-payee-provider-proves-timely-forwarding"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Eigenständige Fallpositionen werden auf den aktuellen BGB-Wortlaut zurückgeführt. Entwurfsbegründung ist eine ergänzende einzeln zugeordnete Quelle.",
+      "locations": [
+        {
+          "pages": "Druck-S. 170–175",
+          "context": "Nichtausführung, Fehlausführung und Verspätung. Stellung des Auslösedienstes, zeitbezogene Nachweise und andere Gutschriften.",
+          "usedBy": [
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+            "bgb.675y.1.3.account-servicing-provider-responsible-for-initiated-push-payment",
+            "bgb.675y.3.1.payer-demands-banks-assertion-of-retroactive-credit",
+            "bgb.675y.3.4.proof-of-timely-recipient-provider-receipt-removes-liability",
+            "bgb.675y.4.1.payee-demands-correct-credit-after-late-forwarding",
+            "bgb.675y.4.2.payer-refund-after-payee-provider-proves-timely-forwarding",
+            "bgb.675y.4.3.no-payer-refund-if-only-late-receipt-is-proved",
+            "bgb.675y.4.4.payee-provider-credits-as-if-payment-were-proper"
+          ]
+        },
+        {
+          "pages": "Druck-S. 175–176",
+          "context": "Fehlerhafte Kennung, tatsächlich benötigte Wiederbeschaffung, zulässiges Entgelt und begrenzte räumliche Anwendung.",
+          "usedBy": [
+            "bgb.675y.5.1.no-refund-to-extent-of-execution-by-incorrect-user-identifier",
+            "bgb.675y.5.2.payer-may-require-reasonable-recovery-efforts",
+            "bgb.675y.5.3.payee-provider-gives-recovery-information-to-payer-provider",
+            "bgb.675y.5.4.written-request-for-available-information-when-recovery-impossible",
+            "bgb.675y.5.5.framework-fee-for-the-defined-recovery-activities",
+            "bgb.675y.8.1.paragraphs-one-through-four-inapplicable-in-mixed-eea-component"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675y.1.1.payer-refund-for-non-execution-or-defective-push-payment",
+            "bgb.675y.2.2.payer-refund-after-payee-provider-proves-its-own-performance",
+            "bgb.675y.5.1.no-refund-to-extent-of-execution-by-incorrect-user-identifier"
+          ]
+        }
+      ]
+    }
+  ]
+}
