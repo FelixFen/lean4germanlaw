@@ -16,7 +16,11 @@ python3 scripts/verify_hgb.py --inventory
 
 ## StGB-Pilot
 
-Das Paket **Vorsatz, Irrtum und Schuldfähigkeit** erfasst §§ 15–21 StGB: Vorsatz und ausdrücklich angeordnete Fahrlässigkeit, Tatumstandsirrtum, Irrtum über ein milderes Gesetz, Verbotsirrtum, Erfolgsqualifikation sowie Schuldunfähigkeit von Kindern (Alter aus Geburts- und Tattag nach § 187 Abs. 2 BGB berechnet), wegen seelischer Störung und verminderte Schuldfähigkeit. Das Paket **Notwehr und Notstand** erfasst nach §§ 32–35 StGB: Rechtfertigung durch Notwehr, Notwehrüberschreitung aus Verwirrung, Furcht oder Schrecken, rechtfertigenden Notstand mit Angemessenheitsklausel, entschuldigenden Notstand mit Zumutbarkeit und Strafmilderung sowie den Irrtum nach § 35 Abs. 2. Gegenwärtigkeit, Erforderlichkeit, Gebotenheit, Interessenabwägung und Zumutbarkeit bleiben festgestellte Fallprämissen. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/self-defence-and-necessity.json)
+Normpakete zum Allgemeinen Teil des StGB. Wertungen wie Erforderlichkeit, Vermeidbarkeit oder Freiwilligkeit bleiben festgestellte Fallprämissen; berechenbare Merkmale wie das Alter nach § 19 oder die Einteilung nach § 12 werden ausgerechnet. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/)
+
+- **§§ 12, 22–24** Verbrechen und Vergehen aus dem Regelstrafrahmen, Versuch, grober Unverstand, Rücktritt allein und bei mehreren Beteiligten
+- **§§ 15–21** Vorsatz und Fahrlässigkeit, Tatumstands- und Verbotsirrtum, Erfolgsqualifikation, Schuldunfähigkeit (Alter aus Geburts- und Tattag nach § 187 Abs. 2 BGB) und verminderte Schuldfähigkeit
+- **§§ 32–35** Notwehr, Notwehrüberschreitung, rechtfertigender und entschuldigender Notstand einschließlich § 35 Abs. 2
 
 ```bash
 lake exe stgb-demo --json

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "id": "attempt-and-withdrawal",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.AttemptAndWithdrawal",
+  "limits": [
+    "Die Einteilung nach § 12 wird aus dem Mindestmaß der Freiheitsstrafe im Regelstrafrahmen und einer etwaigen Geldstrafenalternative berechnet. Sonderstrafrahmen für besonders schwere oder minder schwere Fälle und Milderungen des Allgemeinen Teils bleiben nach § 12 Abs. 3 außer Betracht.",
+    "Tatentschluss, unmittelbares Ansetzen, grober Unverstand, Abschluss des Versuchs (unbeendet oder beendet) und Freiwilligkeit sind festgestellte Wertungen. Der fehlgeschlagene Versuch und der Rücktritt vom vorbereitenden Verhalten sind nicht eigens modelliert.",
+    "Ob das Gesetz die Versuchsstrafbarkeit eines Vergehens bestimmt, wird je Tatbestand festgestellt. Die Bemessung einer gemilderten Strafe und das Absehen von Strafe bleiben dem Gericht vorbehalten."
+  ],
+  "sections": [
+    {
+      "paragraph": "12",
+      "xmlDocumentId": "BJNR001270871BJNE007902307",
+      "sha256": "f495ec70d7cf495a1e3b529362e11c24a4e38b09d6020f5d7bf6e60f65915d7f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.12.1.felony-minimum-one-year-imprisonment",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verbrechen sind rechtswidrige Taten, die im Mindestmaß mit Freiheitsstrafe von einem Jahr oder darüber bedroht sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Offence.isFelony",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Offence.felony"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.minimum_of_one_year_without_fine_is_a_felony",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.eleven_months_minimum_is_a_misdemeanour"
+          ],
+          "caseIds": [
+            "stgb-12-robbery",
+            "stgb-12-theft"
+          ],
+          "premises": [
+            "Der Regelstrafrahmen ist für den Tatbestand festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.12.2.misdemeanour-lower-minimum-or-fine",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Vergehen sind rechtswidrige Taten, die im Mindestmaß mit einer geringeren Freiheitsstrafe oder die mit Geldstrafe bedroht sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Offence.misdemeanour"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.minimum_of_one_year_without_fine_is_a_felony",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.eleven_months_minimum_is_a_misdemeanour"
+          ],
+          "caseIds": [
+            "stgb-12-theft",
+            "stgb-12-robbery"
+          ],
+          "premises": [
+            "Der Regelstrafrahmen ist für den Tatbestand festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.12.3.aggravations-and-mitigations-disregarded",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bleiben für die Einteilung außer Betracht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Offence.isFelony"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.special_case_ranges_do_not_change_the_classification"
+          ],
+          "caseIds": [
+            "stgb-12-robbery"
+          ],
+          "premises": [
+            "Der Sonderstrafrahmen ist gesondert erfasst."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "22",
+      "xmlDocumentId": "BJNR001270871BJNE008902307",
+      "sha256": "4cb50500dcbb749b3f9c486bdb34b496617ac59dbaad984a3c89209cee33f189",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.22.1.attempt-is-immediate-start-according-to-own-conception",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Straftat versucht, wer nach seiner Vorstellung von der Tat zur Verwirklichung des Tatbestandes unmittelbar ansetzt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.attempted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.preparation_or_completion_is_no_attempt"
+          ],
+          "caseIds": [
+            "stgb-23-theft-attempt",
+            "stgb-22-preparation"
+          ],
+          "premises": [
+            "Tatentschluss und unmittelbares Ansetzen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "23",
+      "xmlDocumentId": "BJNR001270871BJNE009002307",
+      "sha256": "3bf19e4e0cb4e121761d5bfd1863e6cb6d2c692f9be2146fc6c13e1b2820ebf9",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.23.1.felony-attempt-always-misdemeanour-attempt-only-if-provided",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch eines Verbrechens ist stets strafbar, der Versuch eines Vergehens nur dann, wenn das Gesetz es ausdrücklich bestimmt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.punishableByLaw",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.punishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.felony_attempt_is_always_punishable_misdemeanour_attempt_only_if_provided"
+          ],
+          "caseIds": [
+            "stgb-23-theft-attempt",
+            "stgb-23-trespass-attempt"
+          ],
+          "premises": [
+            "Die ausdrückliche Versuchsstrafbarkeit ist je Tatbestand festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.23.2.attempt-may-be-punished-more-leniently",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Versuch kann milder bestraft werden als die vollendete Tat (§ 49 Abs. 1).",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.punishable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.felony_attempt_is_always_punishable_misdemeanour_attempt_only_if_provided"
+          ],
+          "caseIds": [
+            "stgb-23-theft-attempt",
+            "stgb-23-trespass-attempt"
+          ],
+          "premises": [
+            "Die Milderung ist eine Ermessensentscheidung."
+          ]
+        },
+        {
+          "id": "stgb.23.3.gross-ignorance-allows-discharge-or-discretionary-mitigation",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat der Täter aus grobem Unverstand verkannt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Attempt.discretionaryDischarge"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.gross_ignorance_opens_discharge_only_for_a_punishable_attempt"
+          ],
+          "caseIds": [
+            "stgb-23-3-voodoo",
+            "stgb-23-theft-attempt"
+          ],
+          "premises": [
+            "Der grobe Unverstand ist festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "24",
+      "xmlDocumentId": "BJNR001270871BJNE009102307",
+      "sha256": "2a1f4cb2630fd5b824694c87bede46301fdd7dab945fa0ddc29f8281d55303c3",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.24.1.1.voluntary-abandonment-or-prevention",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wegen Versuchs wird nicht bestraft, wer freiwillig die weitere Ausführung der Tat aufgibt oder deren Vollendung verhindert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.alone",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.abandoning_an_unfinished_attempt_exempts",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_finished_attempt_needs_prevention_or_earnest_effort",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.open_voluntariness_leaves_withdrawal_open"
+          ],
+          "caseIds": [
+            "stgb-24-abandoned",
+            "stgb-24-not-voluntary",
+            "stgb-24-rescue",
+            "stgb-24-voluntariness-open"
+          ],
+          "premises": [
+            "Abschluss des Versuchs und Freiwilligkeit sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.24.1.2.earnest-effort-suffices-if-completion-fails-independently",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird die Tat ohne Zutun des Zurücktretenden nicht vollendet, so wird er straflos, wenn er sich freiwillig und ernsthaft bemüht, die Vollendung zu verhindern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.alone"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_finished_attempt_needs_prevention_or_earnest_effort"
+          ],
+          "caseIds": [
+            "stgb-24-rescue",
+            "stgb-24-not-voluntary"
+          ],
+          "premises": [
+            "Ernsthaftigkeit des Bemühens ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.24.2.1.participant-must-prevent-completion",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind an der Tat mehrere beteiligt, so wird wegen Versuchs nicht bestraft, wer freiwillig die Vollendung verhindert.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.participant",
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.exempt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_participant_cannot_withdraw_by_merely_abandoning"
+          ],
+          "caseIds": [
+            "stgb-24-2-accomplice-leaves",
+            "stgb-24-2-accomplice-prevents"
+          ],
+          "premises": [
+            "Die Beteiligung mehrerer ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.24.2.2.participant-effort-suffices-if-independent",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Jedoch genügt zu seiner Straflosigkeit sein freiwilliges und ernsthaftes Bemühen, die Vollendung der Tat zu verhindern, wenn sie ohne sein Zutun nicht vollendet oder unabhängig von seinem früheren Tatbeitrag begangen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Withdrawal.participant"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.AttemptAndWithdrawal.Examples.a_participant_cannot_withdraw_by_merely_abandoning"
+          ],
+          "caseIds": [
+            "stgb-24-2-accomplice-leaves",
+            "stgb-24-2-accomplice-prevents"
+          ],
+          "premises": [
+            "Unabhängigkeit vom früheren Tatbeitrag ist festgestellt."
+          ]
+        }
+      ]
+    }
+  ]
+}
