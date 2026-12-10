@@ -1,0 +1,305 @@
+{
+  "schemaVersion": 1,
+  "id": "concurrence",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.Concurrence",
+  "limits": [
+    "Einzelstrafen und Gesamtstrafe werden in vollen Monaten oder Tagessätzen erfasst; ein Monat zählt bei gemischter Summe als 30 Tage. Die konkrete Höhe der Gesamtstrafe innerhalb des Rahmens (zusammenfassende Würdigung) ist nicht modelliert.",
+    "Die Schwere bei Tateinheit wird nach lebenslanger Strafe, Höchstmaß und Mindestmaß verglichen. Gesonderte Geldstrafe (§ 52 Abs. 3, § 53 Abs. 2 Satz 2), Nebenstrafen und Maßnahmen (§ 52 Abs. 4, § 55 Abs. 2) sind nicht modelliert.",
+    "Ob eine oder mehrere Handlungen vorliegen und ob Gesetzeskonkurrenz besteht, ist Eingabe."
+  ],
+  "sections": [
+    {
+      "paragraph": "52",
+      "xmlDocumentId": "BJNR001270871BJNE012104123",
+      "sha256": "abdba964526794447899c0221bc1989b58ac72dae34da9409769339367005b78",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.52.1.one-act-one-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verletzt dieselbe Handlung mehrere Strafgesetze oder dasselbe Strafgesetz mehrmals, so wird nur auf eine Strafe erkannt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.Unity.onePenalty",
+            "GermanLegalLean.StGB.Concurrence.unityRange",
+            "GermanLegalLean.StGB.Concurrence.Unity.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.unity_takes_the_heaviest_law_and_the_highest_minimum"
+          ],
+          "caseIds": [
+            "stgb-52-theft-coercion",
+            "stgb-52-minimum"
+          ],
+          "premises": [
+            "Handlungseinheit ist festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.52.2.1.heaviest-threat-governs",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Sind mehrere Strafgesetze verletzt, so wird die Strafe nach dem Gesetz bestimmt, das die schwerste Strafe androht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.heavier",
+            "GermanLegalLean.StGB.Concurrence.heaviest",
+            "GermanLegalLean.StGB.Concurrence.unityRange",
+            "GermanLegalLean.StGB.Concurrence.Unity.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.unity_takes_the_heaviest_law_and_the_highest_minimum"
+          ],
+          "caseIds": [
+            "stgb-52-theft-coercion",
+            "stgb-52-murder"
+          ],
+          "premises": [
+            "Die Strafrahmen sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.52.2.2.not-milder-than-other-laws-allow",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie darf nicht milder sein, als die anderen anwendbaren Gesetze es zulassen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.unityRange",
+            "GermanLegalLean.StGB.Concurrence.Unity.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.unity_takes_the_heaviest_law_and_the_highest_minimum",
+            "GermanLegalLean.StGB.Concurrence.Examples.fine_option_disappears_if_another_law_excludes_it"
+          ],
+          "caseIds": [
+            "stgb-52-minimum",
+            "stgb-52-theft-coercion"
+          ],
+          "premises": [
+            "Die Strafrahmen sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "53",
+      "xmlDocumentId": "BJNR001270871BJNE012205123",
+      "sha256": "659d40a1e4818c0855b741aab5b1c27e5ab942c057e39bea8c35eb4bc24b9892",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.53.1.several-offences-total-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Hat jemand mehrere Straftaten begangen, die gleichzeitig abgeurteilt werden, und dadurch mehrere Freiheitsstrafen oder mehrere Geldstrafen verwirkt, so wird auf eine Gesamtstrafe erkannt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.total_penalty_lies_above_the_highest_and_below_the_sum"
+          ],
+          "caseIds": [
+            "stgb-53-prison",
+            "stgb-53-fines"
+          ],
+          "premises": [
+            "Die Einzelstrafen sind festgesetzt."
+          ]
+        },
+        {
+          "id": "stgb.53.2.1.prison-and-fine-total-penalty",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Trifft Freiheitsstrafe mit Geldstrafe zusammen, so wird auf eine Gesamtstrafe erkannt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.fine_rates_count_as_days_in_a_mixed_sum"
+          ],
+          "caseIds": [
+            "stgb-54-3-mixed",
+            "stgb-53-prison"
+          ],
+          "premises": [
+            "Gesonderte Geldstrafe ist nicht gewählt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "54",
+      "xmlDocumentId": "BJNR001270871BJNE012305123",
+      "sha256": "6f2d3093429c76f22c881924903ea1869a80949bdd5094b759126fce7808db7c",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.54.1.1.life-sentence-absorbs",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine der Einzelstrafen eine lebenslange Freiheitsstrafe, so wird als Gesamtstrafe auf lebenslange Freiheitsstrafe erkannt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.life_absorbs_every_other_penalty"
+          ],
+          "caseIds": [
+            "stgb-54-life",
+            "stgb-53-prison"
+          ],
+          "premises": [
+            "Die Einzelstrafen sind festgesetzt."
+          ]
+        },
+        {
+          "id": "stgb.54.1.2.increase-of-highest-penalty",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "In allen übrigen Fällen wird die Gesamtstrafe durch Erhöhung der verwirkten höchsten Strafe, bei Strafen verschiedener Art durch Erhöhung der ihrer Art nach schwersten Strafe gebildet.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.total_penalty_lies_above_the_highest_and_below_the_sum",
+            "GermanLegalLean.StGB.Concurrence.Examples.fine_rates_count_as_days_in_a_mixed_sum"
+          ],
+          "caseIds": [
+            "stgb-53-prison",
+            "stgb-54-3-mixed",
+            "stgb-54-months-too-coarse"
+          ],
+          "premises": [
+            "Die Einzelstrafen sind festgesetzt."
+          ]
+        },
+        {
+          "id": "stgb.54.2.1.below-sum-of-individual-penalties",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Gesamtstrafe darf die Summe der Einzelstrafen nicht erreichen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.total_penalty_lies_above_the_highest_and_below_the_sum"
+          ],
+          "caseIds": [
+            "stgb-53-fines",
+            "stgb-54-months-too-coarse"
+          ],
+          "premises": [
+            "Die Einzelstrafen sind festgesetzt."
+          ]
+        },
+        {
+          "id": "stgb.54.2.2.fifteen-years-or-seven-hundred-twenty-rates",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Sie darf bei zeitigen Freiheitsstrafen fünfzehn Jahre und bei Geldstrafe siebenhundertzwanzig Tagessätze nicht übersteigen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.total_penalty_lies_above_the_highest_and_below_the_sum",
+            "GermanLegalLean.StGB.Concurrence.Examples.total_prison_penalty_never_exceeds_fifteen_years"
+          ],
+          "caseIds": [
+            "stgb-54-cap",
+            "stgb-53-prison"
+          ],
+          "premises": [
+            "Die Einzelstrafen sind festgesetzt."
+          ]
+        },
+        {
+          "id": "stgb.54.3.one-rate-equals-one-day",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine Gesamtstrafe aus Freiheits- und Geldstrafe zu bilden, so entspricht bei der Bestimmung der Summe der Einzelstrafen ein Tagessatz einem Tag Freiheitsstrafe.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.totalRange",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.fine_rates_count_as_days_in_a_mixed_sum"
+          ],
+          "caseIds": [
+            "stgb-54-3-mixed",
+            "stgb-53-prison"
+          ],
+          "premises": [
+            "Die Einzelstrafen sind festgesetzt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "55",
+      "xmlDocumentId": "BJNR001270871BJNE012404123",
+      "sha256": "6beb65f8a76d17aa362ba1022500f28143fe4a1c879b8683120d7116722c6398",
+      "inventoryComplete": false,
+      "statements": [
+        {
+          "id": "stgb.55.1.1.subsequent-total-penalty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die §§ 53 und 54 sind auch anzuwenden, wenn ein rechtskräftig Verurteilter, bevor die gegen ihn erkannte Strafe vollstreckt, verjährt oder erlassen ist, wegen einer anderen Straftat verurteilt wird, die er vor der früheren Verurteilung begangen hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.Concurrence.Conviction.subsequent",
+            "GermanLegalLean.StGB.Concurrence.Conviction.totalPenalty",
+            "GermanLegalLean.StGB.Concurrence.Conviction.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.Concurrence.Examples.subsequent_total_penalty_needs_outstanding_sentence_and_earlier_offence"
+          ],
+          "caseIds": [
+            "stgb-55-subsequent",
+            "stgb-55-served"
+          ],
+          "premises": [
+            "Frühere Verurteilung und Vollstreckungsstand sind festgestellt."
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.StGB.Mitigation"
+  ]
+}
