@@ -14,6 +14,16 @@ python3 scripts/verify_hgb.py --section 010010
 python3 scripts/verify_hgb.py --inventory
 ```
 
+## StGB-Pilot
+
+Das erste StGB-Paket erfasst **Notwehr und Notstand** nach §§ 32–35 StGB: Rechtfertigung durch Notwehr, Notwehrüberschreitung aus Verwirrung, Furcht oder Schrecken, rechtfertigenden Notstand mit Angemessenheitsklausel, entschuldigenden Notstand mit Zumutbarkeit und Strafmilderung sowie den Irrtum nach § 35 Abs. 2. Gegenwärtigkeit, Erforderlichkeit, Gebotenheit, Interessenabwägung und Zumutbarkeit bleiben festgestellte Fallprämissen. [Paketbericht](reports/stgb-pakete.md) · [Inventur](reports/stgb-inventar.md) · [Quellenzuordnung](sources/stgb-packages/self-defence-and-necessity.json)
+
+```bash
+lake exe stgb-demo --json
+python3 scripts/verify_stgb.py --clean
+python3 scripts/verify_stgb.py --inventory
+```
+
 ## Ausführen
 
 Vorausgesetzt sind Lean und Lake aus der stabilen Toolchain **Lean 4.19.0**, beispielsweise über Elan mit der Datei `lean-toolchain`. Der formale Kern verwendet Init und Std. Für Quellenprüfung und Markdown-Ausgabe kommt die Python-3-Standardbibliothek hinzu. Nach Einrichtung der Toolchain läuft der Build mit den gespeicherten Quellen offline.

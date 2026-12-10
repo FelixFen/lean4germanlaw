@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "id": "self-defence-and-necessity",
+  "normSet": "stgb-gii-xml-20260928220002",
+  "leanModule": "GermanLegalLean.Statutes.StGB.SelfDefenceAndNecessity",
+  "limits": [
+    "Gegenwärtigkeit, Rechtswidrigkeit, Erforderlichkeit, Gebotenheit, Interessenabwägung und Zumutbarkeit sind Wertungen am Einzelfall und gehen als festgestellte Fallprämissen ein. Das Modell leitet nur ab, was aus ihnen nach dem Wortlaut folgt.",
+    "§ 33 ist für das Überschreiten der Erforderlichkeit bei bestehender Notwehrlage modelliert. Ob auch der zeitliche (extensive) Exzess und das Überschreiten der Gebotenheit erfasst sind, ist streitig und hier nicht entschieden.",
+    "Tatbestand, Vorsatz, Verteidigungs- und Rettungswille als subjektives Element, Erlaubnistatbestandsirrtum zu §§ 32 und 34 sowie die Strafzumessung nach § 49 Abs. 1 liegen außerhalb des Pakets.",
+    "Ob die Rechtfertigung nach § 32 an der Gebotenheit oder die Entschuldigung nach § 35 an der Zumutbarkeit scheitert, wird getrennt ausgewiesen. Eine Strafmilderung nach § 35 Abs. 1 Satz 2 erscheint nur, wenn die Hinnahmepflicht nicht auf einem besonderen Rechtsverhältnis beruht."
+  ],
+  "sections": [
+    {
+      "paragraph": "32",
+      "xmlDocumentId": "BJNR001270871BJNE009902307",
+      "sha256": "66da66d02daaf4eed022a0c3d5518f1e912f6b242f8ec7d2041c49ecc691f7b5",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.32.1.act-commanded-by-self-defence-is-not-unlawful",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer eine Tat begeht, die durch Notwehr geboten ist, handelt nicht rechtswidrig.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.justified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.present_unlawful_attack_and_necessary_commanded_defence_justify",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.each_element_of_self_defence_is_required"
+          ],
+          "caseIds": [
+            "stgb-32-self-defence",
+            "stgb-32-not-commanded"
+          ],
+          "premises": [
+            "Ob die erforderliche Verteidigung geboten ist, wird am Einzelfall festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.32.2.necessary-defence-against-present-unlawful-attack",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Notwehr ist die Verteidigung, die erforderlich ist, um einen gegenwärtigen rechtswidrigen Angriff von sich oder einem anderen abzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.situation",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.defending",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.SelfDefence.selfDefence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.each_element_of_self_defence_is_required",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.open_necessity_leaves_self_defence_open"
+          ],
+          "caseIds": [
+            "stgb-32-self-defence",
+            "stgb-32-not-present",
+            "stgb-32-necessity-open"
+          ],
+          "premises": [
+            "Angriff, Gegenwärtigkeit, Rechtswidrigkeit und Erforderlichkeit sind für dieselbe Tat festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "33",
+      "xmlDocumentId": "BJNR001270871BJNE010002307",
+      "sha256": "074fe2b30ac1d14a8a843dd2f8e3e5bc56a5f9c3240d4fc246e386c785c7d636",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.33.1.excess-from-confusion-fear-or-terror-is-not-punished",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Überschreitet der Täter die Grenzen der Notwehr aus Verwirrung, Furcht oder Schrecken, so wird er nicht bestraft.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Excess.exceeds",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Excess.notPunished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excess_from_fear_is_not_punished_but_remains_unlawful",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excess_requires_affect_and_an_actual_excess"
+          ],
+          "caseIds": [
+            "stgb-33-excess-from-fear",
+            "stgb-33-excess-from-anger"
+          ],
+          "premises": [
+            "Affekt und sein Ursachenzusammenhang mit der Überschreitung sind festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "34",
+      "xmlDocumentId": "BJNR001270871BJNE010102307",
+      "sha256": "5b37767a763ac320c75610f2455edd8a46b4eeae338bd2e6400707c3be83435f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.34.1.substantially-outweighing-interest-justifies",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "das geschützte Interesse das beeinträchtigte wesentlich überwiegt",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.JustifyingNecessity.balance"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.outweighing_interest_and_adequate_means_justify",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.outweighing_interest_alone_does_not_justify"
+          ],
+          "caseIds": [
+            "stgb-34-justified",
+            "stgb-34-otherwise-avertable"
+          ],
+          "premises": [
+            "Die Interessenabwägung ist als Ergebnis festgestellt; das Modell wägt nicht selbst ab."
+          ]
+        },
+        {
+          "id": "stgb.34.2.act-must-be-adequate-means",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Dies gilt jedoch nur, soweit die Tat ein angemessenes Mittel ist, die Gefahr abzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.JustifyingNecessity.justified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.outweighing_interest_alone_does_not_justify"
+          ],
+          "caseIds": [
+            "stgb-34-justified",
+            "stgb-34-inadequate-means"
+          ],
+          "premises": [
+            "Die Angemessenheit des Mittels ist gesondert festgestellt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "35",
+      "xmlDocumentId": "BJNR001270871BJNE010202307",
+      "sha256": "aabe52e82ee08281533d0fdfad5327d36b147b517b13ebaf51ad78b02f1e99e6",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "stgb.35.1.1.excusing-necessity-for-life-limb-or-liberty",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Wer in einer gegenwärtigen, nicht anders abwendbaren Gefahr für Leben, Leib oder Freiheit eine rechtswidrige Tat begeht, um die Gefahr von sich, einem Angehörigen oder einer anderen ihm nahestehenden Person abzuwenden, handelt ohne Schuld.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.ExcusingNecessity.situation",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.ExcusingNecessity.excused"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excusing_necessity_excuses_without_mitigation_branch",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.excusing_necessity_covers_only_life_limb_liberty_and_close_persons"
+          ],
+          "caseIds": [
+            "stgb-35-excused",
+            "stgb-35-property-only"
+          ],
+          "premises": [
+            "Die Rechtswidrigkeit der Tat und das Näheverhältnis sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.35.1.2.no-excuse-where-accepting-the-danger-is-reasonable",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "zugemutet werden konnte, die Gefahr hinzunehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.ExcusingNecessity.acceptance",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.ExcusingNecessity.mitigationAvailable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.special_legal_relationship_excludes_excuse_and_mitigation",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.self_caused_danger_excludes_excuse_but_allows_mitigation"
+          ],
+          "caseIds": [
+            "stgb-35-special-relationship",
+            "stgb-35-self-caused"
+          ],
+          "premises": [
+            "Zumutbarkeit der Hinnahme und ihr Grund (Verursachung, besonderes Rechtsverhältnis) sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.35.2.1.only-avoidable-mistake-about-excusing-circumstances-is-punished",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Nimmt der Täter bei Begehung der Tat irrig Umstände an, welche ihn nach Absatz 1 entschuldigen würden, so wird er nur dann bestraft, wenn er den Irrtum vermeiden konnte.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.PutativeNecessity.wouldExcuse",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.PutativeNecessity.notPunished"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.unavoidable_mistake_is_not_punished_avoidable_mistake_is_mitigated",
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.mistake_about_non_excusing_circumstances_does_not_help"
+          ],
+          "caseIds": [
+            "stgb-35-2-unavoidable-mistake",
+            "stgb-35-2-avoidable-mistake"
+          ],
+          "premises": [
+            "Die angenommenen Umstände und die Vermeidbarkeit des Irrtums sind festgestellt."
+          ]
+        },
+        {
+          "id": "stgb.35.2.2.mandatory-mitigation-after-avoidable-mistake",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Strafe ist nach § 49 Abs. 1 zu mildern.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.PutativeNecessity.punishedWithMitigation"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.StGB.SelfDefenceAndNecessity.Examples.unavoidable_mistake_is_not_punished_avoidable_mistake_is_mitigated"
+          ],
+          "caseIds": [
+            "stgb-35-2-avoidable-mistake"
+          ],
+          "premises": [
+            "Die Bemessung der gemilderten Strafe bleibt außerhalb des Modells."
+          ]
+        }
+      ]
+    }
+  ]
+}
