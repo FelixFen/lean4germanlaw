@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-customer-identifiers",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentCustomerIdentifiersCases",
+  "limits": [
+    "Umfang der Ordnungsgemäßheitswirkung ist der durch die Kennung bezeichnete Zahlungsempfänger. Das Ergebnis lässt die eigenständigen übrigen Voraussetzungen der Ausführung offen.",
+    "Keine automatische Prüfung von IBAN, Namensschreibweisen oder Bankdaten, die Zuordnung zu einem Konto oder Teilnehmer ist ein nachgeprüfter Fallbefund.",
+    "Zusätzlich einschlägiger europarechtlicher Empfängerabgleich hat einen eigenen getypten Anwendungs- und Erfüllungsbefund. Der amtliche Originalabruf der Verordnung (EU) 2024/886 über EUR-Lex und das EU-Publikationsamt gelang hier nicht. Art. 5c der Verordnung (EU) Nr. 260/2012 ist deshalb in diesem Paket eigenständig noch nicht erschlossen. Abrufversuche: https://eur-lex.europa.eu/eli/reg/2024/886/oj/deu/pdf und https://publications.europa.eu/resource/celex/32024R0886.0004.01/DOC_1."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentCustomerIdentifiers",
+    "GermanLegalLean.Verification.IndependentPaymentExecution"
+  ],
+  "sections": [
+    {
+      "paragraph": "675r",
+      "xmlDocumentId": "BJNR001950896BJNE267301123",
+      "sha256": "710a7496f0ad1c61918ebb89703ac7e2e945f09026274e25521f3798676ec86d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675r.1.1.execution-may-use-identified-user-code-alone",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die beteiligten Zahlungsdienstleister sind berechtigt, einen Zahlungsvorgang ausschließlich anhand der von dem Zahlungsdienstnutzer angegebenen Kundenkennung auszuführen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.ActingProvider.bound",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.ActingProvider.mayUseCode",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.IdentifierEntry.bound"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiersCases.bounded_execution_fiction_concerns_code_recipient_and_its_actual_later_execution",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.execution_needs_the_assignment_at_its_own_time",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.valid_identifier_execution_addresses_only_its_proven_destination",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.execution_after_draft_but_before_issuance_does_not_satisfy_the_concrete_order",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.a_known_unrelated_identifier_agreement_does_not_suffice_in_the_direct_order",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.the_european_verification_question_remains_separate"
+          ],
+          "caseIds": [
+            "675r-CODE-UND-WIRKUNGSUMFANG"
+          ],
+          "premises": [
+            "Tatsächlich beteiligter Anbieter und konkret mitgeteilter und ausgefüllter Kennungsweg. Unabhängige gesetzliche Prüfpflichten behalten eigene Eingaben."
+          ]
+        },
+        {
+          "id": "bgb.675r.1.2.proper-execution-relative-to-recipient-designated-by-code",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Wird ein Zahlungsauftrag in Übereinstimmung mit dieser Kundenkennung ausgeführt, so gilt er im Hinblick auf den durch die Kundenkennung bezeichneten Zahlungsempfänger als ordnungsgemäß ausgeführt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.Execution.properRegardingRecipient",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.CodeMatch.applies",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.Target.recipient",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.ExternalRecipientVerification.complied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiersCases.bounded_execution_fiction_concerns_code_recipient_and_its_actual_later_execution",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.execution_needs_the_assignment_at_its_own_time",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.valid_identifier_execution_addresses_only_its_proven_destination",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.execution_after_draft_but_before_issuance_does_not_satisfy_the_concrete_order",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.a_known_unrelated_identifier_agreement_does_not_suffice_in_the_direct_order",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.the_european_verification_question_remains_separate"
+          ],
+          "caseIds": [
+            "675r-CODE-UND-WIRKUNGSUMFANG"
+          ],
+          "premises": [
+            "Nachgewiesener Vollzug des inzwischen erteilten Auftrags, tatsächliche Nutzung genau der Kennung und zweifelsfreie Zuordnung zum geltend gemachten Empfänger im maßgeblichen Zeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.675r.2.1.communicated-code-that-uniquely-identifies-participant-or-account",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Kundenkennung ist eine Abfolge aus Buchstaben, Zahlen oder Symbolen, die dem Zahlungsdienstnutzer vom Zahlungsdienstleister mitgeteilt wird und die der Zahlungsdienstnutzer angeben muss, damit ein anderer am Zahlungsvorgang beteiligter Zahlungsdienstnutzer oder dessen Zahlungskonto für einen Zahlungsvorgang zweifelsfrei ermittelt werden kann.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.IdentifierScheme.matchesRelationship",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.IdentifierScheme.qualifies",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.IdentifierEntry.bound",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.CodeMatch.applies",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.Target.kind"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiersCases.bounded_execution_fiction_concerns_code_recipient_and_its_actual_later_execution",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.execution_needs_the_assignment_at_its_own_time",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.valid_identifier_execution_addresses_only_its_proven_destination",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.execution_after_draft_but_before_issuance_does_not_satisfy_the_concrete_order",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.a_known_unrelated_identifier_agreement_does_not_suffice_in_the_direct_order"
+          ],
+          "caseIds": [
+            "675r-CODE-UND-WIRKUNGSUMFANG"
+          ],
+          "premises": [
+            "Beteiligtes Zahlungsdienstverhältnis und tatsächlich mitgeteiltes Schema mit Funktion der eindeutigen Person- oder Kontozuordnung. Die konkrete Zeichenfolge ist als Eingabe belegbar."
+          ]
+        },
+        {
+          "id": "bgb.675r.3.1.notify-payer-promptly-of-apparent-unassignable-code",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ist eine vom Zahler angegebene Kundenkennung für den Zahlungsdienstleister des Zahlers erkennbar keinem Zahlungsempfänger oder keinem Zahlungskonto zuzuordnen, ist dieser verpflichtet, den Zahler unverzüglich hierüber zu unterrichten",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.AssignmentAssessment.withRecognizedFailure",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.AssignmentAssessment.noticeOwed",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.InvalidCodeNotice.fulfilled"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiersCases.identifiable_account_and_unassignable_code_give_different_notice_outcomes",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.absent_assignment_carries_own_notice_and_return_of_actually_paid_funds"
+          ],
+          "caseIds": [
+            "675r-ERKENNBAR-UNZUORDENBAR"
+          ],
+          "premises": [
+            "Rechtlich erkennbare konkrete Unzuordenbarkeit für den Dienstleister des Zahlers und nachgewiesener Zugang einer unverzüglichen Unterrichtung."
+          ]
+        },
+        {
+          "id": "bgb.675r.3.1.return-payment-amount-if-appropriate",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ihm gegebenenfalls den Zahlungsbetrag wieder herauszugeben.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiers.returnedAmountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiersCases.refund_needs_its_own_paid_proof_while_notice_does_not",
+            "GermanLegalLean.BGB.PaymentCustomerIdentifiersCases.identifiable_account_and_unassignable_code_give_different_notice_outcomes",
+            "GermanLegalLean.Verification.IndependentCustomerIdentifiers.absent_assignment_carries_own_notice_and_return_of_actually_paid_funds"
+          ],
+          "caseIds": [
+            "675r-GEZAHLTER-BETRAG"
+          ],
+          "premises": [
+            "Gesondert belegter Zahlungseingang für genau diesen Auftrag und rechtliche Rückgabepflicht. Gezahlte Summe, fremde und unbekannte Mittelakten werden unterschieden."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675c",
+          "xmlDocumentId": "BJNR001950896BJNE265801123",
+          "sha256": "2ecc41bc064842346eb64cb83f9d34dcbc2574ba573337ef4c88cbfb61e44252",
+          "pinpoint": "Abs. 3 und 4 zum gesetzlich einschlägigen Zahlungsdienst",
+          "usedBy": [
+            "bgb.675r.1.1.execution-may-use-identified-user-code-alone",
+            "bgb.675r.2.1.communicated-code-that-uniquely-identifies-participant-or-account"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 1 und Abs. 4 für Zahlungsdienstnutzer, Zahlungsauftrag und vollzogene Geldbewegung",
+          "usedBy": [
+            "bgb.675r.1.1.execution-may-use-identified-user-code-alone",
+            "bgb.675r.1.2.proper-execution-relative-to-recipient-designated-by-code",
+            "bgb.675r.2.1.communicated-code-that-uniquely-identifies-participant-or-account"
+          ]
+        },
+        {
+          "paragraph": "675n",
+          "xmlDocumentId": "BJNR001950896BJNE266900140",
+          "sha256": "d9db2870a7dc689860b88826f45a871dce09f56c60f8ff1ba21f466c2fae5294",
+          "pinpoint": "Abs. 1 zum zeitlich selbständigen Zugang des Auftrags bei dem Zahlerdienstleister",
+          "usedBy": [
+            "bgb.675r.1.2.proper-execution-relative-to-recipient-designated-by-code",
+            "bgb.675r.3.1.notify-payer-promptly-of-apparent-unassignable-code"
+          ]
+        },
+        {
+          "paragraph": "675y",
+          "xmlDocumentId": "BJNR001950896BJNE268001123",
+          "sha256": "00f7b56ae7c8a63900bdf2a407765f943a8bad9694153ef9e3c8b314760f24b9",
+          "pinpoint": "Abs. 5 als Anschlussfrage bei fehlerhafter Kennung und eigenständigem Wiederbeschaffungsbefund",
+          "usedBy": [
+            "bgb.675r.1.2.proper-execution-relative-to-recipient-designated-by-code",
+            "bgb.675r.3.1.notify-payer-promptly-of-apparent-unassignable-code",
+            "bgb.675r.3.1.return-payment-amount-if-appropriate"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "§ 675r Abs. 2 der konsolidierten Fassung ist Normgrundlage.",
+      "locations": [
+        {
+          "pages": "Druck-S. 160",
+          "context": "Definition der Kundenkennung in der Umsetzung der Zweiten Zahlungsdiensterichtlinie.",
+          "usedBy": [
+            "bgb.675r.2.1.communicated-code-that-uniquely-identifies-participant-or-account"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Der maßgebliche Normstand richtet sich nach Vertrag und Beginn der Abwicklung des konkret bezeichneten Zahlungsvorgangs.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675r.1.1.execution-may-use-identified-user-code-alone",
+            "bgb.675r.1.2.proper-execution-relative-to-recipient-designated-by-code",
+            "bgb.675r.3.1.notify-payer-promptly-of-apparent-unassignable-code"
+          ]
+        }
+      ]
+    }
+  ]
+}

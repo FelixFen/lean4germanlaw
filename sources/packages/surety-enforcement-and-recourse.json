@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "id": "surety-enforcement-and-recourse",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.SuretyEnforcementCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.SuretyEnforcement",
+    "GermanLegalLean.Statutes.BGB.SuretyRecourse",
+    "GermanLegalLean.Verification.IndependentSuretyEnforcement"
+  ],
+  "limits": [
+    "§§ 771–773 nutzen einzeln dokumentierte Vollstreckungs-, Orts- und Sicherheitenakten. Für nicht in Geld bestehende Hauptleistungen bleibt der dazu passende Vollstreckungsweg eine eigene beurteilte Eingabe.",
+    "Die Prüfung bestimmt die Hemmung nach § 771 Satz 2. Sie berechnet keine allgemeine Verjährungsfrist und behandelt andere spätere persönliche Rechtsereignisse als gesonderte Fragen.",
+    "Bei der Rückausnahme zu Abs. 1 Nr. 3 und 4 werden nur zum rechtlich zugeordneten Deckungsteil realisierbare und überschneidungsfreie Sicherheiten bewertet. Andere Vollstreckungsrechte und nicht nachgewiesene Teilwerte bleiben ausgewiesen.",
+    "Die Übergangsprüfung nach § 774 betrifft konkret bezifferte und wirksame Erfüllung einer erfassten Geldforderung. Andere Befriedigungsarten, Zwangsvollstreckungsrecht und eine vollständige Ermittlung der Innenquoten im Einzelfall bleiben eigenständig."
+  ],
+  "sections": [
+    {
+      "paragraph": "771",
+      "xmlDocumentId": "BJNR001950896BJNE079902377",
+      "sha256": "49bd48c1f29ec769b996f9b446674a1fff7a6832262b59a41c93c82825717261",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.771.1.additional-defence-until-unsuccessful-execution-against-debtor",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "solange nicht der Gläubiger eine Zwangsvollstreckung gegen den Hauptschuldner ohne Erfolg versucht hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.fullDefence",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.persists",
+            "GermanLegalLean.BGB.SuretyEnforcement.ExecutionLog.failedAt",
+            "GermanLegalLean.BGB.SuretyEnforcement.DebtPerformance.failed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.prescribed_locations_and_actual_attempts_control_the_advance_execution_defence",
+            "GermanLegalLean.BGB.SuretyEnforcementCases.substantially_harder_debtor_relocation_and_independent_futility_and_commercial_character_have_distinct_bases",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.money_enforcement_requires_both_distinct_legal_places",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.opposite_outcomes_for_one_attempt_leave_exact_exhaustion_open",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.discordant_dates_for_one_attempt_are_distinct_from_a_separate_legally_sufficient_attempt",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.a_relocation_or_waiver_or_commercial_role_excludes_the_benefit_independently"
+          ],
+          "caseIds": [
+            "surety-enforcement-untested-sites",
+            "surety-enforcement-one-of-two-sites",
+            "surety-enforcement-unsuccessful-two-sites",
+            "surety-enforcement-disputed-single-attempt",
+            "surety-enforcement-disputed-attempt-time",
+            "surety-enforcement-commercial-surety"
+          ],
+          "premises": [
+            "Zwangsvollstreckung, fehlender Erfolg für den geprüften Schuldrest und Vollständigkeit der Akte sind Beurteilungspunkte. Einschlägige Ausschlüsse bleiben getrennt, einschließlich § 349 HGB für das konkret zugeordnete Handelsgeschäft des Bürgen."
+          ]
+        },
+        {
+          "id": "bgb.771.2.assertion-suspends-limitation-until-unsuccessful-execution",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "ist die Verjährung des Anspruchs des Gläubigers gegen den Bürgen gehemmt, bis der Gläubiger eine Zwangsvollstreckung gegen den Hauptschuldner ohne Erfolg versucht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.RaisedBenefit.start",
+            "GermanLegalLean.BGB.SuretyEnforcement.RaisedBenefit.suspendsAt",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.unsuccessful"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.an_asserted_defence_can_suspend_limitation_until_the_verified_unsuccessful_execution",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.discordant_dates_for_one_attempt_are_distinct_from_a_separate_legally_sufficient_attempt",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.prior_action_defence_and_its_suspension_need_distinct_facts"
+          ],
+          "caseIds": [
+            "surety-enforcement-untested-sites",
+            "surety-enforcement-unsuccessful-two-sites"
+          ],
+          "premises": [
+            "Wirksame Erhebung, Beginn und maßgebliche später tatsächlich erfolglose Vollstreckung sind jeweils geprüft. Andere Hemmungstatbestände bleiben getrennt."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "772",
+      "xmlDocumentId": "BJNR001950896BJNE080002377",
+      "sha256": "8fe6619b08b294823b2b03f4fb27f17d98d75ece201cb988ed17109a5fa22854",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.772.1.1.execution-against-movables-at-the-statutory-places",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "an seinem Wohnsitz und, wenn der Hauptschuldner an einem anderen Orte eine gewerbliche Niederlassung hat, auch an diesem Orte, in Ermangelung eines Wohnsitzes und einer gewerblichen Niederlassung an seinem Aufenthaltsort versucht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.Locations.required",
+            "GermanLegalLean.BGB.SuretyEnforcement.Location.list",
+            "GermanLegalLean.BGB.SuretyEnforcement.DebtPerformance.failed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.prescribed_locations_and_actual_attempts_control_the_advance_execution_defence",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.money_enforcement_requires_both_distinct_legal_places"
+          ],
+          "caseIds": [
+            "surety-enforcement-untested-sites",
+            "surety-enforcement-one-of-two-sites",
+            "surety-enforcement-unsuccessful-two-sites",
+            "surety-enforcement-place-of-stay"
+          ],
+          "premises": [
+            "Ort des Wohnsitzes, unter Umständen abweichender Ort der gewerblichen Niederlassung und ersatzweise der Aufenthaltsort sind zum einschlägigen Zeitbezug festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.772.2.1.collect-from-the-debtors-movable-secured-asset",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "an einer beweglichen Sache des Hauptschuldners zu, so muss er auch aus dieser Sache Befriedigung suchen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.MovableSecurity.held",
+            "GermanLegalLean.BGB.SuretyEnforcement.MovableSecurity.pursue",
+            "GermanLegalLean.BGB.SuretyEnforcement.SecurityFile.attempted"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.insolvency_allows_only_the_qualifying_realisable_security_and_earlier_waiver_still_bars_it",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.the_court_security_must_be_sought_when_the_applicable_security_rule_is_met"
+          ],
+          "caseIds": [
+            "surety-enforcement-security-exact-value",
+            "surety-enforcement-security-below-value"
+          ],
+          "premises": [
+            "Recht des Gläubigers an der konkreten beweglichen Sache des Hauptschuldners und der maßgebliche Verwertungsbezug werden einzeln bezeichnet."
+          ]
+        },
+        {
+          "id": "bgb.772.2.2.asset-securing-another-claim-must-cover-both",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "so gilt dies nur, wenn beide Forderungen durch den Wert der Sache gedeckt werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.MovableSecurity.coversBoth",
+            "GermanLegalLean.BGB.SuretyEnforcement.MovableSecurity.pursue"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.insolvency_allows_only_the_qualifying_realisable_security_and_earlier_waiver_still_bars_it",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.statutory_reexception_uses_realizable_security_and_keeps_other_exclusions",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.the_court_security_must_be_sought_when_the_applicable_security_rule_is_met"
+          ],
+          "caseIds": [
+            "surety-enforcement-security-exact-value",
+            "surety-enforcement-security-below-value"
+          ],
+          "premises": [
+            "Zugeordnete andere Forderung, Umfang beider Forderungen und der für dasselbe Recht relevante Sachwert liegen getrennt vor."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "773",
+      "xmlDocumentId": "BJNR001950896BJNE080103377",
+      "sha256": "fcaf404db93f37f7eb67091556308ff6481a22277d1192eea52921fc96d89b3d",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.773.1.1.1.waiver-including-surety-liable-as-principal-debtor",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn der Bürge auf die Einrede verzichtet, insbesondere wenn er sich als Selbstschuldner verbürgt hat",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.Waiver.bars",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.strongExclusion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.insolvency_allows_only_the_qualifying_realisable_security_and_earlier_waiver_still_bars_it",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.a_relocation_or_waiver_or_commercial_role_excludes_the_benefit_independently"
+          ],
+          "caseIds": [
+            "surety-enforcement-subject-to-waiver",
+            "surety-enforcement-untested-sites"
+          ],
+          "premises": [
+            "Verzicht oder gültige Selbstschuldnerklausel betrifft genau die Einrede aus der bezeichneten Bürgschaft."
+          ]
+        },
+        {
+          "id": "bgb.773.1.1.2.substantially-harder-collection-after-debtor-relocates",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "nach der Übernahme der Bürgschaft eingetretenen Änderung des Wohnsitzes, der gewerblichen Niederlassung oder des Aufenthaltsorts des Hauptschuldners wesentlich erschwert ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.ChangeOfLocation.bars",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.strongExclusion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.substantially_harder_debtor_relocation_and_independent_futility_and_commercial_character_have_distinct_bases",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.a_relocation_or_waiver_or_commercial_role_excludes_the_benefit_independently"
+          ],
+          "caseIds": [
+            "surety-enforcement-difficult-after-move",
+            "surety-enforcement-untested-sites"
+          ],
+          "premises": [
+            "Konkrete Änderung und wesentliche Behinderung gerade wegen dieser Änderung sind verschiedene Nachweise."
+          ]
+        },
+        {
+          "id": "bgb.773.1.1.3.open-insolvency-proceedings-exclude-the-defence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "wenn über das Vermögen des Hauptschuldners das Insolvenzverfahren eröffnet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.InsolvencyStatus.bars",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.insolvencyOrFutility"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.insolvency_allows_only_the_qualifying_realisable_security_and_earlier_waiver_still_bars_it",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.statutory_reexception_uses_realizable_security_and_keeps_other_exclusions"
+          ],
+          "caseIds": [
+            "surety-enforcement-security-exact-value",
+            "surety-enforcement-security-below-value",
+            "surety-enforcement-untested-sites"
+          ],
+          "premises": [
+            "Tatsächliche Eröffnung und Relevanz für den genau bezeichneten Hauptschuldner liegen vor."
+          ]
+        },
+        {
+          "id": "bgb.773.1.1.4.expected-futility-excludes-the-defence",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "wenn anzunehmen ist, dass die Zwangsvollstreckung in das Vermögen des Hauptschuldners nicht zur Befriedigung des Gläubigers führen wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.EnforcementProspect.bars",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.insolvencyOrFutility"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.substantially_harder_debtor_relocation_and_independent_futility_and_commercial_character_have_distinct_bases",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.statutory_reexception_uses_realizable_security_and_keeps_other_exclusions"
+          ],
+          "caseIds": [
+            "surety-enforcement-futility-and-security",
+            "surety-enforcement-untested-sites"
+          ],
+          "premises": [
+            "Die konkrete Prognose betrifft die auf denselben Gläubiger und Hauptschuldner gerichtete Forderung zum Auswertungszeitpunkt."
+          ]
+        },
+        {
+          "id": "bgb.773.2.1.defence-remains-for-recoverable-secured-movables",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "ist die Einrede insoweit zulässig",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.retainedDefence",
+            "GermanLegalLean.BGB.SuretyEnforcement.SecurityFile.reserve",
+            "GermanLegalLean.BGB.SuretyEnforcement.MovableSecurity.recoverable"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.insolvency_allows_only_the_qualifying_realisable_security_and_earlier_waiver_still_bars_it",
+            "GermanLegalLean.BGB.SuretyEnforcementCases.substantially_harder_debtor_relocation_and_independent_futility_and_commercial_character_have_distinct_bases",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.statutory_reexception_uses_realizable_security_and_keeps_other_exclusions",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.the_court_security_must_be_sought_when_the_applicable_security_rule_is_met"
+          ],
+          "caseIds": [
+            "surety-enforcement-security-exact-value",
+            "surety-enforcement-security-below-value",
+            "surety-enforcement-futility-and-security"
+          ],
+          "premises": [
+            "Die Rückausnahme wird im Fall des Abs. 1 Nr. 3 oder Nr. 4 auf den belegten, deckungsgleich gesicherten und tatsächlich realisierbaren Anteil begrenzt. § 772 Abs. 2 Satz 2 wird im gemeinsamen Sicherheitsprüfer angewendet."
+          ]
+        },
+        {
+          "id": "bgb.773.2.1.section-772-two-second-sentence-applies",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die Vorschrift des § 772 Abs. 2 Satz 2 findet Anwendung.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyEnforcement.MovableSecurity.coversBoth",
+            "GermanLegalLean.BGB.SuretyEnforcement.SecurityFile.reserve",
+            "GermanLegalLean.BGB.SuretyEnforcement.BenefitFacts.retainedDefence"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.insolvency_allows_only_the_qualifying_realisable_security_and_earlier_waiver_still_bars_it",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.statutory_reexception_uses_realizable_security_and_keeps_other_exclusions",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.the_court_security_must_be_sought_when_the_applicable_security_rule_is_met"
+          ],
+          "caseIds": [
+            "surety-enforcement-security-exact-value",
+            "surety-enforcement-security-below-value"
+          ],
+          "premises": [
+            "Der Sachwert wird auch in der Rückausnahme mit beiden konkret durch dieselbe Sache gesicherten Forderungen verglichen."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "774",
+      "xmlDocumentId": "BJNR001950896BJNE080202377",
+      "sha256": "38cbf74135f8e0999e3b9d9890e533f090cd1d938e2f772f76ffddc62fe6f51b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.774.1.1.claim-passes-to-surety-to-extent-of-actual-satisfaction",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Soweit der Bürge den Gläubiger befriedigt, geht die Forderung des Gläubigers gegen den Hauptschuldner auf ihn über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRecourse.PaymentTransition.transfers"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.the_amount_passes_by_actual_satisfaction_and_a_later_assertion_must_respect_the_creditor",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.actual_payment_part_transfers_claim_and_form_defect_can_be_cured_by_it",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.paid_portion_outside_the_guarantee_is_not_added_to_the_statutory_transfer"
+          ],
+          "caseIds": [
+            "surety-enforcement-satisfied",
+            "surety-enforcement-someone-else-paid",
+            "surety-enforcement-paid-in-another-capacity",
+            "surety-enforcement-paid-over-guarantee-cover"
+          ],
+          "premises": [
+            "Die aufgrund genau dieser Bürgschaft geleistete Zahlung, der rechtlich gedeckte Betrag und die Befriedigung der Hauptforderung sind separat festgestellt. Betragsfälle verwenden rechtlich abgegrenzte Geldforderungen."
+          ]
+        },
+        {
+          "id": "bgb.774.1.2.acquired-claim-not-enforced-to-the-creditors-prejudice",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Der Übergang kann nicht zum Nachteil des Gläubigers geltend gemacht werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRecourse.AssertionOfAssignedClaim.allowedWithoutPrejudice"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.the_amount_passes_by_actual_satisfaction_and_a_later_assertion_must_respect_the_creditor",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.enforcement_of_the_assigned_part_and_the_principal_debtors_own_defence_are_separate"
+          ],
+          "caseIds": [
+            "surety-enforcement-satisfied",
+            "surety-enforcement-prejudice"
+          ],
+          "premises": [
+            "Ein bestehender gesetzlicher Übergang wird von der Reichweite der konkret begehrten Durchsetzung getrennt. Ob diese einen Gläubigernachteil auslöst, wird gesondert belegt."
+          ]
+        },
+        {
+          "id": "bgb.774.1.3.principal-debtors-defences-from-surety-relationship-remain",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Einwendungen des Hauptschuldners aus einem zwischen ihm und dem Bürgen bestehenden Rechtsverhältnis bleiben unberührt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRecourse.PrincipalDefenceAfterTransfer.retained"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.the_amount_passes_by_actual_satisfaction_and_a_later_assertion_must_respect_the_creditor",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.enforcement_of_the_assigned_part_and_the_principal_debtors_own_defence_are_separate"
+          ],
+          "caseIds": [
+            "surety-enforcement-satisfied",
+            "surety-enforcement-someone-else-paid",
+            "surety-enforcement-paid-in-another-capacity",
+            "surety-enforcement-paid-over-guarantee-cover"
+          ],
+          "premises": [
+            "Einwendung und Innenverhältnis sind genau diesem Hauptschuldner, Bürgen und Prüfzeitpunkt zugeordnet."
+          ]
+        },
+        {
+          "id": "bgb.774.2.1.contribution-between-co-sureties-only-under-section-426",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Mitbürgen haften einander nur nach § 426.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.SuretyRecourse.CosuretyContribution.amount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.SuretyEnforcementCases.co_sureties_recourse_uses_the_actual_426_amount_for_the_shared_obligation",
+            "GermanLegalLean.Verification.IndependentSuretyEnforcement.recourse_against_a_cosurety_is_limited_to_the_jointly_covered_paid_part"
+          ],
+          "caseIds": [
+            "surety-enforcement-satisfied",
+            "surety-enforcement-unrelated-debtor"
+          ],
+          "premises": [
+            "Der konkrete auf denselben Hauptschuldrest bezogene Mitbürgenanteil geht über die tatsächlich geprüfte §-426-Befriedigungs- und Ausgleichsakte in die Rechenregel ein."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Konsolidierter Wortlaut der zugeordneten Anschlussnormen für Vollstreckung, Hemmung, Befriedigung, Innenausgleich und gesetzlicher Forderungsübergang bei der erfassten Bürgschaft. Die darüber hinausgehende historische zeitliche Anwendbarkeit dieser Verweisstellen ist noch nicht ermittelt.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "209",
+          "xmlDocumentId": "BJNR001950896BJNE020108377",
+          "sha256": "62022f0fc1039b0a61a5f16707b36b2c434c9571cf01ec6e5777ef0d493d6fd4",
+          "pinpoint": "Gehemmte Zeit geht nicht in die Verjährungsfrist ein. Das Paket prüft ausschließlich den Tatbestand des § 771 Satz 2.",
+          "usedBy": [
+            "bgb.771.2.assertion-suspends-limitation-until-unsuccessful-execution"
+          ]
+        },
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Tatsächliche rechtliche Erfüllung einschließlich Leistung gegenüber Empfangsberechtigten.",
+          "usedBy": [
+            "bgb.774.1.1.claim-passes-to-surety-to-extent-of-actual-satisfaction"
+          ]
+        },
+        {
+          "paragraph": "426",
+          "xmlDocumentId": "BJNR001950896BJNE041902377",
+          "sha256": "478d61b81e5cee7c75a887ea2482754436214970962d2c0714c5d8570d64245e",
+          "pinpoint": "Ausgleich im konkret verknüpften Verhältnis zweier Mitbürgen.",
+          "usedBy": [
+            "bgb.774.2.1.contribution-between-co-sureties-only-under-section-426"
+          ]
+        },
+        {
+          "paragraph": "772",
+          "xmlDocumentId": "BJNR001950896BJNE080002377",
+          "sha256": "8fe6619b08b294823b2b03f4fb27f17d98d75ece201cb988ed17109a5fa22854",
+          "pinpoint": "Gemeinsam angewandte Deckungsprüfung bei derselben beweglichen Sicherheit.",
+          "usedBy": [
+            "bgb.773.2.1.defence-remains-for-recoverable-secured-movables"
+          ]
+        },
+        {
+          "paragraph": "412",
+          "xmlDocumentId": "BJNR001950896BJNE040502377",
+          "sha256": "7707cfe335653dc04f12b6cf3d5e18de33b3957c448480f481a4f317e0fb3f09",
+          "pinpoint": "Weitere Rechtsfolgen eines gesetzlichen Forderungsübergangs bleiben als eigene Vorschriften ausgewiesen.",
+          "usedBy": [
+            "bgb.774.1.1.claim-passes-to-surety-to-extent-of-actual-satisfaction",
+            "bgb.774.1.2.acquired-claim-not-enforced-to-the-creditors-prejudice"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hgb-gii-xml-20261204-215503",
+      "statute": "HGB",
+      "path": "sources/originals/hgb-gii-xml-20261204-215503/hgb.zip",
+      "url": "https://www.gesetze-im-internet.de/hgb/xml.zip",
+      "retrievedAt": "2026-12-09T14:27:46Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit erneut geprüftem XML- und ZIP-Hash.",
+      "sha256": "5a511da286f4438e7955df1be6a9c745efba1e0d7d88a567e1eff3e66c4a0408",
+      "xmlSha256": "244e928a89182f45c378dfa3daa4f808617f92262ca72b3aa37f60d36f6a7ed1",
+      "xmlMember": "BJNR002190897.xml",
+      "documentId": "BJNR002190897",
+      "providerBuildDate": "20261204215503",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 3 G v. 3011.2026 I Nr. 361",
+        "Mittelbare Änderung durch Art. 59 Nr. 1 G v. 4.2.2026 I Nr. 33 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die fallbezogene Anwendbarkeit des HGB ist ein eigener Beleg und der konkrete kaufmännische Geschäftszuschnitt bleibt rechtlich zu beurteilen.",
+      "promulgationEvidence": "Der archivierte HGB-Gesamtstand ist konsolidiert und nichtamtlich. Die gesonderte Verkündungsdokumentation der herangezogenen Einzelregeln ist noch nicht ermittelt.",
+      "sections": [
+        {
+          "paragraph": "349",
+          "xmlDocumentId": "BJNR002190897BJNE023600300",
+          "sha256": "f5d868b0389d5eb1a1db9f837c60dcefefa7805aebf8fe749a564a3dfbced9ae",
+          "pinpoint": "Ausschluss der Einrede der Vorausklage bei einem Handelsgeschäft des Bürgen.",
+          "usedBy": [
+            "bgb.771.1.additional-defence-until-unsuccessful-execution-against-debtor",
+            "bgb.773.2.1.defence-remains-for-recoverable-secured-movables"
+          ]
+        }
+      ]
+    }
+  ]
+}

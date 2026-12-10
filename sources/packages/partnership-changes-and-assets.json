@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "partnership-changes-and-assets",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipChangesAndAssetsCases",
+  "limits": [
+    "Die gesetzliche Verteilung nach einem einzelnen wirksamen Eintritt oder Austritt setzt die vorherigen Anteilsquoten und tatsächlichen Beteiligten voraus. Gleichzeitige Mehrfachänderungen für fortbestehende Gesellschaften benötigen einen gesondert rechtlich geordneten Vorgang.",
+    "Bei tatsächlich wirksamen kombinierten Austritten im selben rechtlichen Moment kann eine früher mehrgliedrige rechtsfähige Gesellschaft auf nur ein Mitglied zurückfallen. Frühere Quoten sind hierfür und für die Frage der Gesamtrechtsnachfolge in eine rechtlich identifizierte Vermögensposition keine notwendige Eingabe.",
+    "Für § 713 sind rechtliche Verbindlichkeit und Fortbestehen der benannten Gesellschaft sowie die tatsächliche Zuordnung genau dieser Position zu prüfen. Innenvermögen einzelner Mitglieder, gesellschaftsrechtlich fremde Gegenstände und die eigene Haftung betreffen weitere Fragen."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipChangesAndAssets",
+    "GermanLegalLean.Verification.IndependentPartnershipChanges"
+  ],
+  "sections": [
+    {
+      "paragraph": "712",
+      "xmlDocumentId": "BJNR001950896BJNE074003360",
+      "sha256": "d1a728161468ff209572b7f065197c3bd523b3039ab6afe4d895f4829ddda78b",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.712.1.1.departing-share-accrues-proportionally-to-other-partners-in-doubt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Scheidet ein Gesellschafter aus der Gesellschaft aus, so wächst sein Anteil an der Gesellschaft den übrigen Gesellschaftern im Zweifel im Verhältnis ihrer Anteile zu.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.ShareFile.bound",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.ShareFile.withQuotas",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Departure.remaining",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Departure.bound",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Departure.withAccretion"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.actual_arrivals_and_departures_change_existing_shares_only_in_the_statutory_ratio",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.proportions_after_exit_and_admission_follow_the_legal_fallback_with_verified_membership_and_not_merely_forecast_events",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.exact_prior_quotas_are_independent_of_the_effect_of_confirmed_individual_or_simultaneous_departures"
+          ],
+          "caseIds": [
+            "712-ANTEILE-BEI-EINTRITT-UND-AUSTRITT"
+          ],
+          "premises": [
+            "Wirksam eingetretenes Ausscheiden, feststehende Zugehörigkeit zum vorherigen vollständigen Kreis sowie alte Anteile. Die gesetzliche Zweifelsregel ist für diesen Rechtszustand geprüft."
+          ]
+        },
+        {
+          "id": "bgb.712.2.1.incoming-share-reduces-old-shares-proportionally-in-doubt",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Tritt ein neuer Gesellschafter in die Gesellschaft ein, so mindern sich die Anteile der anderen Gesellschafter an der Gesellschaft im Zweifel im Umfang des dem neuen Gesellschafter zuwachsenden Anteils und in dem Verhältnis ihrer bisherigen Anteile.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.ShareFile.bound",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.ShareFile.withQuotas",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Admission.withDilution"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.actual_arrivals_and_departures_change_existing_shares_only_in_the_statutory_ratio",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.proportions_after_exit_and_admission_follow_the_legal_fallback_with_verified_membership_and_not_merely_forecast_events",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.exact_prior_quotas_are_independent_of_the_effect_of_confirmed_individual_or_simultaneous_departures"
+          ],
+          "caseIds": [
+            "712-ANTEILE-BEI-EINTRITT-UND-AUSTRITT"
+          ],
+          "premises": [
+            "Wirksam eingetretener neuer Gesellschafter, rechtlich feststehender neu zugewiesener Anteil, vorherige Anteile und konkret anwendbare gesetzliche Zweifelsregel."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "712a",
+      "xmlDocumentId": "BJNR001950896BJNE290500360",
+      "sha256": "d3c0f2721ef80d9fd65df56cfe51db411c1dc7006211229aba40f4318f1f690e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.712a.1.1.sole-remaining-member-ends-society-without-liquidation",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Verbleibt nur noch ein Gesellschafter, so erlischt die Gesellschaft ohne Liquidation.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.TerminalDeparture.remaining",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.TerminalDeparture.endsWithoutLiquidation",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Departure.terminal",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Departure.endsWithoutLiquidation",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Continuance.operatesAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.final_membership_change_can_include_multiple_leavers_and_needs_no_quota",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.last_surviving_member_ends_the_external_company_whereas_two_remaining_seek_reallocation",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.exact_prior_quotas_are_independent_of_the_effect_of_confirmed_individual_or_simultaneous_departures",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.three_exit_rights_or_duties_apply_to_precise_positions_of_the_actually_exiting_penultimate_partner"
+          ],
+          "caseIds": [
+            "712A-ERLÖSCHEN-UND-GESAMTRECHTSNACHFOLGE"
+          ],
+          "premises": [
+            "Rechtsfähige Gesellschaft mit tatsächlich geklärtem bisherigen Mitgliederkreis und vollständig belegtem wirklichem Ausscheiden einer oder mehrerer Personen. Es bleibt genau eine Person. Die alten Quoten sind dafür nicht erforderlich."
+          ]
+        },
+        {
+          "id": "bgb.712a.1.2.all-assets-and-debts-pass-at-departure-to-remaining-member",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gesellschaftsvermögen geht zum Zeitpunkt des Ausscheidens des vorletzten Gesellschafters im Wege der Gesamtrechtsnachfolge auf den verbleibenden Gesellschafter über.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.TerminalDeparture.transfersEstatePosition",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Departure.transfersEstatePosition"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.final_membership_change_can_include_multiple_leavers_and_needs_no_quota",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.last_surviving_member_ends_the_external_company_whereas_two_remaining_seek_reallocation",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.exact_prior_quotas_are_independent_of_the_effect_of_confirmed_individual_or_simultaneous_departures",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.three_exit_rights_or_duties_apply_to_precise_positions_of_the_actually_exiting_penultimate_partner"
+          ],
+          "caseIds": [
+            "712A-ERLÖSCHEN-UND-GESAMTRECHTSNACHFOLGE"
+          ],
+          "premises": [
+            "Die durch die Rechtsnachfolge betroffene konkrete Aktiv- oder Passivposition gehörte unmittelbar vor dem rechtlich maßgeblichen letzten Ausscheiden zur damals bestehenden Gesellschaft. Dieser Zeitpunkt bleibt der Wirkungsbeginn des Übergangs."
+          ]
+        },
+        {
+          "id": "bgb.712a.2.1.sections-728-through-728b-apply-to-penultimate-member",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "In Bezug auf die Rechte und Pflichten des vorletzten Gesellschafters sind anlässlich seines Ausscheidens die §§ 728 bis 728b entsprechend anzuwenden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.PenultimateExitReview.appliesToTerminal",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.PenultimateExitReview.appliesReferencedRule"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.final_membership_change_can_include_multiple_leavers_and_needs_no_quota",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.last_surviving_member_ends_the_external_company_whereas_two_remaining_seek_reallocation",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.exact_prior_quotas_are_independent_of_the_effect_of_confirmed_individual_or_simultaneous_departures",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.three_exit_rights_or_duties_apply_to_precise_positions_of_the_actually_exiting_penultimate_partner"
+          ],
+          "caseIds": [
+            "712A-ERLÖSCHEN-UND-GESAMTRECHTSNACHFOLGE"
+          ],
+          "premises": [
+            "Anspruch oder Pflicht sind mit dem konkreten letzten Ausscheiden der erfassten Person verbunden und genau der entsprechenden Abfindungs-, Fehlbetrags- oder Nachhaftungsnorm zugeordnet."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "713",
+      "xmlDocumentId": "BJNR001950896BJNE074103360",
+      "sha256": "e7c3d637883cca1367e98661bb4f2398ecf0f1579411edd575cb3555eb6257cc",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.713.0.1.contributions-belong-to-partnership-estate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Beiträge der Gesellschafter",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetOrigin.source",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetPosition.withinEstate",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Continuance.operatesAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.statutory_assets_distinguish_an_unperformed_contribution_claim_actual_acquisition_and_debt",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards"
+          ],
+          "caseIds": [
+            "713-BEITRAG-RECHT-UND-SCHULD"
+          ],
+          "premises": [
+            "Bereits konkret begründete Beitragsforderung oder tatsächliche Leistung mit rechtlich gesonderter Zuordnung des Gegenstands. Vermögensposition gehört gerade dieser im relevanten Moment fortbestehenden rechtsfähigen Gesellschaft."
+          ]
+        },
+        {
+          "id": "bgb.713.0.1.rights-acquired-for-partnership-belong-to-its-estate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die für oder durch die Gesellschaft erworbenen Rechte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetOrigin.source",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetPosition.withinEstate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.statutory_assets_distinguish_an_unperformed_contribution_claim_actual_acquisition_and_debt",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards"
+          ],
+          "caseIds": [
+            "713-BEITRAG-RECHT-UND-SCHULD"
+          ],
+          "premises": [
+            "Tatsächlich wirksamer Erwerb und rechtliche Zurechnung gerade für diese rechtsfähige Gesellschaft; die konkret handelnde Person wird festgehalten."
+          ]
+        },
+        {
+          "id": "bgb.713.0.1.rights-acquired-by-partnership-belong-to-its-estate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die für oder durch die Gesellschaft erworbenen Rechte",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetOrigin.source",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetPosition.withinEstate"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.statutory_assets_distinguish_an_unperformed_contribution_claim_actual_acquisition_and_debt",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards"
+          ],
+          "caseIds": [
+            "713-BEITRAG-RECHT-UND-SCHULD"
+          ],
+          "premises": [
+            "Die rechtsfähige Gesellschaft hat das konkret bezeichnete Recht in diesem Vorgang selbst wirksam erworben."
+          ]
+        },
+        {
+          "id": "bgb.713.0.1.obligations-against-partnership-belong-to-its-estate",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "die gegen sie begründeten Verbindlichkeiten sind Vermögen der Gesellschaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetOrigin.source",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.AssetPosition.withinEstate",
+            "GermanLegalLean.BGB.PartnershipChangesAndAssets.Continuance.operatesAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipChangesAndAssetsCases.statutory_assets_distinguish_an_unperformed_contribution_claim_actual_acquisition_and_debt",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.property_and_debt_positions_are_separate_from_promise_and_pass_at_the_effective_exit_marker",
+            "GermanLegalLean.Verification.IndependentPartnershipChanges.established_cessation_precludes_treating_the_transferred_position_as_the_same_companys_asset_afterwards"
+          ],
+          "caseIds": [
+            "713-BEITRAG-RECHT-UND-SCHULD"
+          ],
+          "premises": [
+            "Konkret gegen die rechtsfähige Gesellschaft begründete eigene Verbindlichkeit des genau bezeichneten Rechtsobjekts. Fortbestand und gegebenenfalls zeitliches Erlöschen werden getrennt festgehalten."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "708",
+          "xmlDocumentId": "BJNR001950896BJNE073603360",
+          "sha256": "d50e0a59a3098f499516c11b44f9f2f0e6d267fe1424de2f3feb58188a42ffbe",
+          "pinpoint": "Rechtswirksame Abweichung des Gesellschaftsvertrags und Anwendungsgrenze des gesetzlichen Verteilungsmaßstabs",
+          "usedBy": [
+            "bgb.712.1.1.departing-share-accrues-proportionally-to-other-partners-in-doubt",
+            "bgb.712.2.1.incoming-share-reduces-old-shares-proportionally-in-doubt"
+          ]
+        },
+        {
+          "paragraph": "711",
+          "xmlDocumentId": "BJNR001950896BJNE073903360",
+          "sha256": "deba7e43c7398142f4da74f738bbe1de904e7ce0fcf0d70c08329e7732b87be3",
+          "pinpoint": "Abs. 2, getrennter Sondernachfolgeweg bei Tod und Nachfolgeklausel",
+          "usedBy": [
+            "bgb.712.1.1.departing-share-accrues-proportionally-to-other-partners-in-doubt"
+          ]
+        },
+        {
+          "paragraph": "705",
+          "xmlDocumentId": "BJNR001950896BJNE073303360",
+          "sha256": "94a2899bd73939617ee3e669c046d5879d91d6ed15ebee84b2408da7e7b597c1",
+          "pinpoint": "Abs. 2, besondere Rechtsfähigkeit und Rechtspositionen",
+          "usedBy": [
+            "bgb.713.0.1.contributions-belong-to-partnership-estate",
+            "bgb.713.0.1.rights-acquired-for-partnership-belong-to-its-estate",
+            "bgb.713.0.1.rights-acquired-by-partnership-belong-to-its-estate",
+            "bgb.713.0.1.obligations-against-partnership-belong-to-its-estate",
+            "bgb.712a.1.1.sole-remaining-member-ends-society-without-liquidation"
+          ]
+        },
+        {
+          "paragraph": "709",
+          "xmlDocumentId": "BJNR001950896BJNE073703360",
+          "sha256": "6ef62948d768c4fd9e6724e3fd306029f8fbed325103941ba89cf6b2e9525c32",
+          "pinpoint": "Abs. 1–2, nur tatsächlich wirksam begründete Beitragsverpflichtung",
+          "usedBy": [
+            "bgb.713.0.1.contributions-belong-to-partnership-estate"
+          ]
+        },
+        {
+          "paragraph": "728",
+          "xmlDocumentId": "BJNR001950896BJNE075604360",
+          "sha256": "91e572a6d50d9802a5ce9ee30318dfe02f4e4f01450d32a7fea41adfe332add8",
+          "pinpoint": "Ansprüche bei Ausscheiden",
+          "usedBy": [
+            "bgb.712a.2.1.sections-728-through-728b-apply-to-penultimate-member"
+          ]
+        },
+        {
+          "paragraph": "728a",
+          "xmlDocumentId": "BJNR001950896BJNE291000360",
+          "sha256": "9379868b94a57376b1925c5258228cf1c2ef3f233932a21698a93916ec2a8a8f",
+          "pinpoint": "Haftung des ausgeschiedenen Gesellschafters für Fehlbetrag",
+          "usedBy": [
+            "bgb.712a.2.1.sections-728-through-728b-apply-to-penultimate-member"
+          ]
+        },
+        {
+          "paragraph": "728b",
+          "xmlDocumentId": "BJNR001950896BJNE291100360",
+          "sha256": "d7af6829091004d0c72c922763425f72b5a015e8b8bd5964f75b2135a1848751",
+          "pinpoint": "Eigenständig begrenzte Nachhaftung im konkreten Ausscheiden",
+          "usedBy": [
+            "bgb.712a.2.1.sections-728-through-728b-apply-to-penultimate-member"
+          ]
+        },
+        {
+          "paragraph": "740",
+          "xmlDocumentId": "BJNR001950896BJNE076803360",
+          "sha256": "86990377209f3198ca0a6456f30bb9b8ccb670051b65ae83ed744e984b39a9fc",
+          "pinpoint": "Abs. 1–2, kein eigenes Vermögen der Innengesellschaft, Ausschluss der allgemeinen Vermögensfolgen und entsprechende Innenregeln",
+          "usedBy": [
+            "bgb.712.1.1.departing-share-accrues-proportionally-to-other-partners-in-doubt",
+            "bgb.712.2.1.incoming-share-reduces-old-shares-proportionally-in-doubt",
+            "bgb.712a.1.1.sole-remaining-member-ends-society-without-liquidation",
+            "bgb.713.0.1.contributions-belong-to-partnership-estate",
+            "bgb.713.0.1.obligations-against-partnership-belong-to-its-estate"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.712.1.1.departing-share-accrues-proportionally-to-other-partners-in-doubt",
+            "bgb.712.2.1.incoming-share-reduces-old-shares-proportionally-in-doubt",
+            "bgb.712a.1.1.sole-remaining-member-ends-society-without-liquidation",
+            "bgb.712a.1.2.all-assets-and-debts-pass-at-departure-to-remaining-member",
+            "bgb.712a.2.1.sections-728-through-728b-apply-to-penultimate-member"
+          ],
+          "pages": "S. 146–147",
+          "context": "Gesetzliche Anteilszuordnung und Erlöschen, auch bei Ausscheiden mehrerer Gesellschafter und genau einer verbleibenden Person."
+        },
+        {
+          "usedBy": [
+            "bgb.713.0.1.contributions-belong-to-partnership-estate",
+            "bgb.713.0.1.rights-acquired-for-partnership-belong-to-its-estate",
+            "bgb.713.0.1.rights-acquired-by-partnership-belong-to-its-estate",
+            "bgb.713.0.1.obligations-against-partnership-belong-to-its-estate"
+          ],
+          "pages": "S. 148",
+          "context": "Vermögenszuordnung und die bereits aufgrund der Verpflichtung bestehende Beitragsforderung einschließlich Aktiv- und Passivvermögen."
+        }
+      ]
+    }
+  ]
+}

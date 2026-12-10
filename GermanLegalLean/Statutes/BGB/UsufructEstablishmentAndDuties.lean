@@ -9,13 +9,13 @@ open AvoidanceGrounds (Moment Observation)
 abbrev useSource := "bgb.1030.1.1.right-to-benefits"
 abbrev excludedUseSource := "bgb.1030.2.1.exclusion-of-individual-benefits"
 abbrev accessorySource := "bgb.1031.1.accessory-extension"
-abbrev accessoryThirdEffectsOpenSource := "bgb.1031.1.accessory-third-party-effects-open"
+abbrev accessoryThirdEffectsSource := "bgb.1031.1.accessory-third-party-effects-open"
 abbrev deliverySource := "bgb.1032.1.agreement-and-delivery"
 abbrev equivalentSource := "bgb.1032.2.corresponding-movable-rules"
 abbrev prioritySource := "bgb.1032.2.priority-over-third-right"
 abbrev prescriptionSource := "bgb.1033.1.prescription-of-usufruct"
 abbrev prescriptionReferenceSource := "bgb.1033.2.corresponding-prescription"
-abbrev prescriptionThirdEffectsOpenSource := "bgb.1033.2.prescription-third-party-effects-open"
+abbrev prescriptionThirdEffectsOpenSource := "bgb.1033.2.corresponding-third-effect-scope"
 abbrev expertHolderSource := "bgb.1034.1.holder-expert-inspection"
 abbrev expertOwnerSource := "bgb.1034.2.owner-expert-inspection"
 abbrev inventorySource := "bgb.1035.1.inventory-cooperation"
@@ -182,7 +182,7 @@ structure AccessoryThirdIssue where
 
 def accessoryThirdIssueRule (f : AccessoryThirdIssue) : Branch String :=
   let a := f.accessory
-  let source := accessoryThirdEffectsOpenSource
+  let source := accessoryThirdEffectsSource
   finding "land-accessory-third-effects-open" [source] a.identity.item
     "Der mögliche Zubehörnießbrauch bei Fremdeigentum oder Drittrecht und seine Drittwirkung bleiben in diesem Zweig offen."
     (.all [a.scope, observed f.possession a.foundation.facts.matter.asOf "Besitzerlangung gerade am Zubehörstück" [source],
@@ -193,6 +193,19 @@ def accessoryThirdIssueRule (f : AccessoryThirdIssue) : Branch String :=
         f.nonOwnerOrThirdRight [source],
       .fact "Die entsprechende Rechtsfolge aus § 926 Abs. 2 und §§ 932–936 ist unter Berücksichtigung der konkreten Besitzzeit zu bestimmen"
         .unknown [source]])
+
+structure UsufructAccessoryAcquisition where
+  accessory : LandAccessory
+  placement : ConveyanceByAgreement.AccessoryAcquisition
+  relativeEffectCorrespondsTo1032 : Evidence := .unknown
+  deriving Repr
+
+def UsufructAccessoryAcquisition.scope (f : UsufructAccessoryAcquisition) : Guard :=
+  let a := f.accessory
+  let r := f.placement.receipt
+  .all [a.scope,r.forMatter a.foundation.facts.matter,
+    .check "Beide Zubehörakten betreffen das identische Stück dieses Grundstücksnießbrauchs"
+      (a.identity.item == r.scope.item)]
 
 inductive MovableGrantPath where
   | byDelivery (act : MovablesTitle.Act)
@@ -242,6 +255,37 @@ theorem presentAsUsufruct_preserves_support (guard : Guard) (positive : Bool) :
   | neg q ih => exact ih (!positive)
   | conj a b iha ihb => cases positive <;> simp [presentAsUsufruct, Guard.established, iha, ihb]
   | disj a b iha ihb => cases positive <;> simp [presentAsUsufruct, Guard.established, iha, ihb]
+
+def accessoryUsufructAcquisitionRules (f : UsufructAccessoryAcquisition) : List (Branch String) :=
+  let a := f.accessory
+  let p := f.placement
+  (p.candidates f.scope).map fun title =>
+    finding ("land-accessory-usufruct-" ++ title.id)
+      (accessoryThirdEffectsSource :: ConveyanceByAgreement.accessoryConsequencesSource :: title.sources)
+      s!"{a.foundation.right} an {a.identity.item}"
+      s!"Der bezeichnete Nießbrauch erstreckt sich in diesem Erwerbszweig zugunsten von {title.outcome.buyer} auf dieses Zubehörstück."
+      (presentAsUsufruct (.all [title.guard,p.effectGuard a.foundation.completion title.outcome.event]))
+      (p.effectTime a.foundation.completion title.outcome.event)
+
+def accessoryUsufructPriorityRules (f : UsufructAccessoryAcquisition) (right holder : String)
+    (covered : Evidence) : List (Branch String) :=
+  let a := f.accessory
+  let p := f.placement
+  let scope := Guard.all [f.scope,
+    .fact "Die Rechtswirkung auf das bezeichnete Drittrecht wird entsprechend § 1032 Satz 2 als Rangwirkung beurteilt"
+      f.relativeEffectCorrespondsTo1032 [accessoryThirdEffectsSource,prioritySource]]
+  (p.rightEffects scope right holder covered).map fun effect =>
+    let (status,message) := match effect.outcome.status with
+      | .extinct => ("precedence",s!"Der Zubehörnießbrauch geht dem bezeichneten Recht {right} im geprüften Umfang vor. Das Drittrecht bleibt als Recht bestehen.")
+      | .protectedByThirdPossession => ("third-possession",s!"Das Recht {right} des dritten Besitzers bleibt vom geprüften Vorrang unberührt.")
+      | .protectedByKnowledge => ("known-right",s!"Kenntnis oder grobe Fahrlässigkeit sperrt den Vorrang vor {right}.")
+      | .protectedByPriorPossessionOrigin => ("possession-origin",s!"Die Herkunft des Vorbesitzes sperrt den Vorrang vor {right}.")
+      | .stillRequiresPossession => ("pending-possession",s!"Für die Rangwirkung gegenüber {right} bleibt entsprechender Besitzerwerb erforderlich.")
+    finding ("land-accessory-priority-" ++ status ++ "-" ++ effect.id)
+      (accessoryThirdEffectsSource :: prioritySource :: effect.sources)
+      s!"{a.foundation.right} an {a.identity.item} gegenüber {right}" message
+      (presentAsUsufruct (.all [effect.guard,p.effectGuard a.foundation.completion effect.outcome.event]))
+      (p.effectTime a.foundation.completion effect.outcome.event)
 
 def movableGrantRules (f : MovableGrant) : List (Branch String) :=
   f.candidates.map fun b =>
@@ -905,6 +949,84 @@ private def fact (second : Fin 86400) (pos : MovablesTitle.Position) (question :
     (value : Evidence) : MovablesTitle.Fact := ⟨movable.key, stamp second, pos, question, value⟩
 private def act (fromPerson toPerson : String) (second : Fin 86400) : MovablesTitle.Act :=
   ⟨movable.key, fromPerson, toPerson, .occurred (stamp second), .yes⟩
+
+private def accessoryPossession := act "V" "E" 15
+private def correspondingAccessory (defect : ConveyanceByAgreement.AccessoryDefect)
+    (facts : List MovablesTitle.Fact) : UsufructAccessoryAcquisition :=
+  let context : MovablesTitle.Context := ⟨landMatter.id,movable,"V","E",stamp 60,.yes,facts⟩
+  let received : ConveyanceByAgreement.AccessoryReceipt :=
+    ⟨accessory.identity,event "Belegter Besitz am Zubehör zur Bestellung" 15,.yes,.yes,
+      context,.occurred (stamp 15),defect,⟨.ordinary,.none⟩⟩
+  ⟨accessory,⟨received,act "V" "E" 7,.yes,.delivery accessoryPossession,accessoryPossession,.yes,.unknown⟩,.yes⟩
+
+private def foreignAccessoryUsufruct : UsufructAccessoryAcquisition :=
+  let f := correspondingAccessory .foreignOwnership [
+    fact 15 .before (.ownership "V") .no,
+    fact 9 .atTime (.titleDefectKnown "E" "V") .yes,
+    fact 15 .atTime (.titleDefectKnown "E" "V") .no,
+    fact 15 .atTime (.titleDefectGrossNegligence "E" "V") .no,
+    fact 15 .before .lossFromOwner .no,fact 15 .before .ownerWasOnlyIndirectPossessor .no]
+  {f with accessory.inventory.transferorOwnsAtReference := .no}
+
+private def usufructReceiptAlias : UsufructAccessoryAcquisition :=
+  let review := foreignAccessoryUsufruct
+  let entry := {landRegisterEntry with observation := event review.placement.receipt.obtainsPossession.name 9}
+  {review with
+    accessory.foundation.facts.registration := closed entry
+    accessory.inventory.reference := entry.observation}
+
+private def burdenedAccessoryUsufruct (knows : Evidence := .no) : UsufructAccessoryAcquisition :=
+  correspondingAccessory (.thirdPartyRight "Drittrecht Z" "D") [
+    fact 15 .before (.ownership "V") .yes,
+    fact 15 .before (.rightBurden "Drittrecht Z" "D") .yes,
+    fact 9 .atTime (.rightKnown "E" "Drittrecht Z") .yes,
+    fact 15 .atTime (.rightKnown "E" "Drittrecht Z") knows,
+    fact 15 .atTime (.rightGrossNegligence "E" "Drittrecht Z") .no]
+
+private def protectedThirdAccessoryUsufruct : UsufructAccessoryAcquisition :=
+  let a := burdenedAccessoryUsufruct .no
+  let third := act "D" "E" 15
+  let assigned := act "V" "E" 12
+  let facts := [fact 12 .before (.directPossession "D") .yes,
+    fact 12 .before (.ownership "V") .yes,fact 12 .before (.indirectPossession "V") .no,
+    fact 12 .before (.rightBurden "Drittrecht Z" "D") .yes]
+  {a with
+    placement.path := .assignment ⟨assigned,"D",some third⟩
+    placement.possession := third
+    placement.receipt.movable.facts := facts ++ a.placement.receipt.movable.facts}
+
+private def accessoryFinding (branches : List (Branch String)) (rule : String) (t : Tick) : Bool :=
+  branches.any fun b => b.id == "usufruct-" ++ rule && b.supported && b.eventAt == some t
+
+set_option maxHeartbeats 14000000 in
+set_option maxRecDepth 8192 in
+theorem correspondingAccessoryUsufructUsesTheLandRightAndThePossessionTime :
+    (accessoryRule foreignAccessoryUsufruct.accessory).guard.established false = true ∧
+    accessoryFinding (accessoryUsufructAcquisitionRules foreignAccessoryUsufruct)
+      "land-accessory-usufruct-932-delivery-good-faith" 15 = true ∧
+    !(accessoryUsufructAcquisitionRules {foreignAccessoryUsufruct with
+      placement.receipt.scope.item := "Fremde Maschine"}).any (·.supported) = true ∧
+    !(accessoryUsufructAcquisitionRules {foreignAccessoryUsufruct with
+      accessory.foundation.agreementCreatesUsufruct := .no}).any (·.supported) = true ∧
+    !(accessoryUsufructAcquisitionRules {foreignAccessoryUsufruct with
+      placement.receipt.momentOfReceipt := .occurred (stamp 9)}).any (·.supported) = true ∧
+    (accessoryUsufructAcquisitionRules usufructReceiptAlias).any
+      (fun branch => !branch.supported && branch.guard.gaps.any (·.evidence == .disputed)) = true := by decide +kernel
+
+set_option maxHeartbeats 14000000 in
+set_option maxRecDepth 8192 in
+theorem correspondingAccessoryUsufructUsesPriorityAndRetainsTheThirdPossessorsRight :
+    accessoryFinding (accessoryUsufructPriorityRules (burdenedAccessoryUsufruct .no) "Drittrecht Z" "D" .yes)
+      "land-accessory-priority-precedence-929-delivery-owner-at-title-extinct" 15 = true ∧
+    accessoryFinding (accessoryUsufructPriorityRules (burdenedAccessoryUsufruct .yes) "Drittrecht Z" "D" .yes)
+      "land-accessory-priority-known-right-929-delivery-owner-at-title-known-right" 15 = true ∧
+    !(accessoryUsufructPriorityRules (burdenedAccessoryUsufruct .no) "Unbeteiligtes Drittrecht" "D" .yes).any
+      (·.supported) = true ∧
+    accessoryFinding (accessoryUsufructPriorityRules protectedThirdAccessoryUsufruct "Drittrecht Z" "D" .yes)
+      "land-accessory-priority-third-possession-931-assignment-owner-third-possessor-retains" 15 = true ∧
+    accessoryFinding (accessoryUsufructPriorityRules protectedThirdAccessoryUsufruct "Drittrecht Z" "D" .yes)
+      "land-accessory-priority-precedence-931-assignment-owner-after-possession-extinct" 15 = false := by decide +kernel
+
 private def simpleGrant (facts : List MovablesTitle.Fact) (route : MovableGrantPath) : MovableGrant :=
   ⟨"Nießbrauch M", ⟨⟨"Bestellungsakte M", movable, "V", "E", stamp 40, .yes, facts⟩,
     act "V" "E" 10, .yes, ⟨.ordinary, .none⟩⟩, route, .yes, .yes⟩
@@ -1095,7 +1217,29 @@ private def landExamples : List PackageCase := [
   demo "ZUBEHOER-ANDERER-VOLLZUG" "Der Zubehörnachweis bezieht sich auf einen anderen Registervollzug."
     [accessoryRule { accessory with inventory := { accessory.inventory with reference := event "anderer Zeitpunkt" 10 } }],
   demo "ZUBEHOER-DRITTRECHT-OFFEN" "E erlangt Besitz an der Zubehörsache M. Für Fremdeigentum und ein Drittrecht wird die genaue Wirkung der Verweisungsregeln untersucht."
-    [accessoryRule thirdAccessory.accessory, accessoryThirdIssueRule thirdAccessory]]
+    [accessoryRule thirdAccessory.accessory, accessoryThirdIssueRule thirdAccessory],
+  demo "ZUBEHOER-NIESSBRAUCH-VOM-NICHTEIGENTUEMER"
+    "Schon bei Entstehung des Grundstücksnießbrauchs gehört das Zubehör einem anderen Eigentümer. Bei der späteren Besitzverschaffung ist der für das Zubehör maßgebende gute Glaube festgestellt."
+    (accessoryRule foreignAccessoryUsufruct.accessory :: accessoryUsufructAcquisitionRules foreignAccessoryUsufruct),
+  demo "ZUBEHOER-NIESSBRAUCH-FREMDER-BESITZBELEG"
+    "Der als Besitzerwerb bezeichnete Beleg betrifft eine andere Maschine. Grundstücksnießbrauch und Zubehörakte stimmen für die untersuchte Sache nicht überein."
+    (accessoryUsufructAcquisitionRules {foreignAccessoryUsufruct with placement.receipt.scope.item := "Fremde Maschine"}),
+  demo "ZUBEHOER-NIESSBRAUCH-EINTRAGUNG-UND-BESITZ-GLEICHE-KENNUNG"
+    "Der bestätigte Grundbuchvollzug und die spätere Zubehörbesitzerlangung weisen dieselbe tatsächliche Vorgangskennung mit zwei verschiedenen Zeiten auf."
+    (accessoryUsufructAcquisitionRules usufructReceiptAlias),
+  demo "ZUBEHOER-NIESSBRAUCH-RANG-FUER-UNBEKANNTES-DRITTRECHT"
+    "Bei der zugeordneten Besitzerlangung fehlt Kenntnis des konkreten Drittrechts. Die entsprechende Rangwirkung nach § 1032 Satz 2 ist rechtlich zugeordnet."
+    (accessoryUsufructPriorityRules (burdenedAccessoryUsufruct .no) "Drittrecht Z" "D" .yes),
+  demo "ZUBEHOER-NIESSBRAUCH-DRITTRECHT-KENNTNIS"
+    "Die berechtigte Person kennt das konkret bezeichnete Drittrecht bei der Besitzerlangung."
+    (accessoryUsufructPriorityRules (burdenedAccessoryUsufruct .yes) "Drittrecht Z" "D" .yes),
+  demo "ZUBEHOER-NIESSBRAUCH-DRITTRECHT-DRITTBESITZER"
+    "Die Abtretung ist demselben Zubehör zugeordnet. Der Dritte, der die Sache besaß, ist selbst Inhaber des bezeichneten Rechts."
+    (accessoryUsufructPriorityRules protectedThirdAccessoryUsufruct "Drittrecht Z" "D" .yes),
+  demo "ZUBEHOER-NIESSBRAUCH-RANG-RECHTLICHE-ZUORDNUNG-OFFEN"
+    "Zur entsprechenden Wirkung des § 1032 Satz 2 auf dieses Drittrecht wurde eine gesonderte Prüfung begonnen. Das Ergebnis liegt noch nicht vor."
+    (accessoryUsufructPriorityRules {burdenedAccessoryUsufruct .no with relativeEffectCorrespondsTo1032 := .unknown}
+      "Drittrecht Z" "D" .yes)]
 
 private def movableDemo (id description : String) (f : MovableGrant) (other : Option MovablesTitle.ThirdPartyRight := none) : PackageCase :=
   demo id description (movableGrantRules f ++ other.toList.flatMap (movablePriorityRules f))

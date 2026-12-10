@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-user-instrument-duties",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentUserInstrumentDutiesCases",
+  "limits": [
+    "Erhalt des Instruments, Sicherheitsmaßnahmen, Vorfall, Kenntnis und tatsächlicher Zugang einer Anzeige sind verschiedene Ereignisse. Zumutbarkeit, Unmittelbarkeit, Unverzüglichkeit und Wirksamkeit einer benannten Annahmestelle bleiben genau zugeordnete Feststellungen.",
+    "Die fachrechtlich zugelassene Gebühr betrifft den Ersatz des erfassten Instruments. Beim Modellfall einer tatsächlich erbrachten Ersatzleistung begrenzen ausschließlich und unmittelbar zugeordnete Ersatzkosten die Bemessung. Andere Fälle oder Zahlungen haben eine eigene Grundlage.",
+    "Unterstützte Kleinbetragsabweichungen und etwaige offene Rechtsfragen der übrigen Pflichten werden sichtbar gehalten. Eine tatsächlich zugegangene Anzeige wird insbesondere für § 675m separat ausgewertet."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentUserInstrumentDuties",
+    "GermanLegalLean.Verification.IndependentUserAndIssuerDuties"
+  ],
+  "sections": [
+    {
+      "paragraph": "675l",
+      "xmlDocumentId": "BJNR001950896BJNE266701123",
+      "sha256": "21b28e0130ab8d0c5108cbcdd25174ba53a91db87d876cc86aa261f88d15a1e8",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675l.1.1.take-reasonable-precautions-upon-receipt",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer ist verpflichtet, unmittelbar nach Erhalt eines Zahlungsinstruments alle zumutbaren Vorkehrungen zu treffen, um die personalisierten Sicherheitsmerkmale vor unbefugtem Zugriff zu schützen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Receipt.protectObligation",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Precautions.satisfied"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDutiesCases.duty_from_receipt_is_distinct_from_executing_the_reasonable_precautions",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.receipt_and_user_safeguards_are_independent_from_the_issuers_security_obligation"
+          ],
+          "caseIds": [
+            "675l-SCHUTZ-NACH-ERHALT"
+          ],
+          "premises": [
+            "Das Instrument wurde im bezeichneten Zeitbezug dem konkreten Nutzer tatsächlich überlassen. Vollständigkeit, Zumutbarkeit und Unmittelbarkeit der Schutzhandlungen beruhen auf eigenständigen Feststellungen."
+          ]
+        },
+        {
+          "id": "bgb.675l.1.2.prompt-loss-or-misuse-notice-after-knowledge",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er hat dem Zahlungsdienstleister oder einer von diesem benannten Stelle den Verlust, den Diebstahl, die missbräuchliche Verwendung oder die sonstige nicht autorisierte Nutzung eines Zahlungsinstruments unverzüglich anzuzeigen, nachdem er hiervon Kenntnis erlangt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Problem.covered",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Incident.knownToUser",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.NoticeDuty.applies",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Incident.noticeOwed",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.LossNotice.received",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.LossNotice.punctuallyReported"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDutiesCases.report_to_the_provider_or_designated_center_differs_from_knowledge_and_timeliness",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.the_users_notice_needs_knowledge_but_the_issuers_actual_notice_protection_does_not",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.notice_duty_and_timely_notice_depend_on_the_existing_framework_at_the_relevant_times"
+          ],
+          "caseIds": [
+            "675l-MELDUNG-AN-ZUSTAENDIGE-STELLE"
+          ],
+          "premises": [
+            "Kenntnis des genau bezeichneten Vorfalls, tatsächlich bestehendes Zahlungsdienstverhältnis zu den maßgeblichen Ereignissen, Zugang bei der zuständigen Stelle und Unverzüglichkeit sind separat belegt. Tatsächlich eingegangene Meldungen bleiben unabhängig von einer wirksam abbedungenen Nutzerpflicht prüfbar."
+          ]
+        },
+        {
+          "id": "bgb.675l.1.3.replacement-fee-at-most-exclusive-direct-costs",
+          "absatz": "1",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Für den Ersatz eines verlorenen, gestohlenen, missbräuchlich verwendeten oder sonst nicht autorisiert genutzten Zahlungsinstruments darf der Zahlungsdienstleister mit dem Zahlungsdienstnutzer ein Entgelt vereinbaren, das allenfalls die ausschließlich und unmittelbar mit dem Ersatz verbundenen Kosten abdeckt.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Replacement.performed",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Replacement.feeNotAboveCosts",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Replacement.feeOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDutiesCases.only_the_exclusive_direct_costs_of_the_actual_replacement_are_payable",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.exact_direct_replacement_expenses_and_each_criterion_for_the_user_clause_are_checked",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.inconsistent_total_and_direct_costs_do_not_sustain_the_fee_and_a_known_cap_is_decisive"
+          ],
+          "caseIds": [
+            "675l-ERSATZ-NUR-UNMITTELBARE-KOSTEN"
+          ],
+          "premises": [
+            "Tatsächlicher, sachlich und zeitlich passender Ersatz und wirksam zugeordnete Vereinbarung werden gesondert geprüft. Ausschließlich und unmittelbar durch den Ersatz verursachte Kosten bilden eine exakt berechnete Obergrenze. Bekannter unmittelbarer Kostenanteil bleibt vom Gesamtaufwand unterscheidbar. Übersteigt er einen bekannten Gesamtaufwand, wird der Streit angezeigt. Der gesetzliche Höchstvergleich kann auch bei unbekanntem Gesamtaufwand durchgeführt werden. Allgemeine Anforderungen des § 675f Abs. 5 werden eigenständig geprüft."
+          ]
+        },
+        {
+          "id": "bgb.675l.2.1.conditions-only-if-objective-proportionate-and-non-disadvantaging",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Eine Vereinbarung, durch die sich der Zahlungsdienstnutzer gegenüber dem Zahlungsdienstleister verpflichtet, Bedingungen für die Ausgabe und Nutzung eines Zahlungsinstruments einzuhalten, ist nur insoweit wirksam, als diese Bedingungen sachlich, verhältnismäßig und nicht benachteiligend sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Condition.underReview",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Condition.standards",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Condition.effectiveToThisExtent",
+            "GermanLegalLean.BGB.PaymentUserInstrumentDuties.Condition.ineffectiveToThisExtent"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentUserInstrumentDutiesCases.validity_is_the_conjunction_of_all_three_requirements_for_the_specific_clause_part",
+            "GermanLegalLean.Verification.IndependentUserAndIssuerDuties.exact_direct_replacement_expenses_and_each_criterion_for_the_user_clause_are_checked"
+          ],
+          "caseIds": [
+            "675l-WIRKSAMKEIT-EINZELNER-BEDINGUNGEN"
+          ],
+          "premises": [
+            "Wertung bezieht sich auf den genau bezeichneten Klauselteil des konkreten Zahlungsinstruments. Sachlichkeit, Verhältnismäßigkeit und Nichtbenachteiligung werden getrennt geprüft."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675c",
+          "xmlDocumentId": "BJNR001950896BJNE265801123",
+          "sha256": "2ecc41bc064842346eb64cb83f9d34dcbc2574ba573337ef4c88cbfb61e44252",
+          "pinpoint": "Abs. 3 mit ZAG-Begriff des Zahlungsinstruments",
+          "usedBy": [
+            "bgb.675l.1.1.take-reasonable-precautions-upon-receipt",
+            "bgb.675l.1.2.prompt-loss-or-misuse-notice-after-knowledge"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 5 Satz 2 zur eigenständig geprüften Zulässigkeit eines Nebenentgelts",
+          "usedBy": [
+            "bgb.675l.1.3.replacement-fee-at-most-exclusive-direct-costs"
+          ]
+        },
+        {
+          "paragraph": "675i",
+          "xmlDocumentId": "BJNR001950896BJNE266401123",
+          "sha256": "d200987e772aff5c3cfc74d92f55fa6be725a272e1ae9abcb1e6745d8bcbcccc",
+          "pinpoint": "Abs. 2 Nr. 2, besondere Abbedingung der Pflicht aus § 675l Abs. 1 Satz 2",
+          "usedBy": [
+            "bgb.675l.1.2.prompt-loss-or-misuse-notice-after-knowledge"
+          ]
+        },
+        {
+          "paragraph": "675m",
+          "xmlDocumentId": "BJNR001950896BJNE266801123",
+          "sha256": "a535fb9fb03cc3ade9d874fcd82651bb7b3e949f615b660cf0821d5e90f168ba",
+          "pinpoint": "Abs. 1 Satz 1 Nr. 1, 3 bis 5 als Zusammenhang mit Pflichten des Ausgebers",
+          "usedBy": [
+            "bgb.675l.1.1.take-reasonable-precautions-upon-receipt",
+            "bgb.675l.1.2.prompt-loss-or-misuse-notice-after-knowledge"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Eigenständige Rechtsbeurteilung des Zugangs beim bezeichneten Erklärungsempfänger",
+          "usedBy": [
+            "bgb.675l.1.2.prompt-loss-or-misuse-notice-after-knowledge"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "zag-gii-xml-20260702-215526",
+      "statute": "ZAG",
+      "path": "sources/originals/zag-gii-xml-20260702-215526/zag.zip",
+      "url": "https://www.gesetze-im-internet.de/zag_2018/xml.zip",
+      "sha256": "dc39a8a57fb76cf883d61736c28b08f3202f4481c376c8f2bac1b3fcaa919162",
+      "retrievedAt": "2026-12-10T08:54:28Z",
+      "retrievalEvidence": "Tatsächlich abgerufenes, unverändertes ZIP der staatlich bereitgestellten nichtamtlichen Konsolidierung. HTTP 200.",
+      "xmlMember": "BJNR244610017.xml",
+      "xmlSha256": "33a9eabac5ca1b52e6f24221d345fecc20821b2e6630cb54da6b74e77687274e",
+      "documentId": "BJNR244610017",
+      "providerBuildDate": "20260702215526",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 17 G v. 25.3.2026 I Nr. 81",
+        "Ersetzt G 7610-16 v. 25.6.2009 I 1506 (ZAG)"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Historische Fassung, Beginn der konkreten Anwendbarkeit und abweichende Übergangsvorschriften noch nicht ermittelt.",
+      "promulgationEvidence": "Anbieter nennt Art. 17 G v. 25.3.2026, BGBl. 2026 I Nr. 81, als letzte Änderung und das Ausfertigungsdatum 17. Juli 2017. Einzelverkündung und Inkrafttreten der hier herangezogenen Teile sind noch nicht gesondert ermittelt.",
+      "sections": [
+        {
+          "paragraph": "1",
+          "xmlDocumentId": "BJNR244610017BJNE000203128",
+          "sha256": "97922e0f2ff6e1bdaf76aba189015497480d61309eca85bd01f7bc7db438ae6e",
+          "pinpoint": "Abs. 20 zum konkret vereinbarten Zahlungsinstrument",
+          "usedBy": [
+            "bgb.675l.1.1.take-reasonable-precautions-upon-receipt",
+            "bgb.675l.1.2.prompt-loss-or-misuse-notice-after-knowledge",
+            "bgb.675l.1.3.replacement-fee-at-most-exclusive-direct-costs"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Der aktuelle Wortlaut der BGB-Regel ist gesondert im gepinnten Quellentext verankert. Die Materialien erklären die Richtlinienumsetzung und genaue Abgrenzung.",
+      "locations": [
+        {
+          "pages": "Druck-S. 156–157",
+          "context": "Unmittelbare Ersatzkosten sind eine Sonderbegrenzung gegenüber allgemeiner Ausrichtung am Aufwand, Kostenfreiheit der Anzeige bleibt gesondert. Sachlichkeit, Verhältnismäßigkeit und Nichtbenachteiligung schützen den Nutzer.",
+          "usedBy": [
+            "bgb.675l.1.3.replacement-fee-at-most-exclusive-direct-costs",
+            "bgb.675l.2.1.conditions-only-if-objective-proportionate-and-non-disadvantaging"
+          ]
+        }
+      ]
+    }
+  ]
+}

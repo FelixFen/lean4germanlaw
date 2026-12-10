@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "compulsory-share-farm-valuation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CompulsoryShareFarmValuation",
+  "sections": [
+    {
+      "paragraph": "2312",
+      "xmlDocumentId": "BJNR001950896BJNE225802377",
+      "sha256": "270ffcd3b0681e1351abd3dc6bc881385174bd61336338b34b2e7071d307c129",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2312.1.1.earnings-value-for-compulsory-share-after-exercised-farm-takeover",
+          "excerpt": "Hat der Erblasser angeordnet oder ist nach § 2049 anzunehmen, dass einer von mehreren Erben das Recht haben soll, ein zum Nachlass gehörendes Landgut zu dem Ertragswert zu übernehmen, so ist, wenn von dem Recht Gebrauch gemacht wird, der Ertragswert auch für die Berechnung des Pflichtteils maßgebend.",
+          "status": "modeled",
+          "premises": [
+            "Zugehörigkeit des Landguts zum Nachlass, konkreter übernehmender Miterbe und tatsächliche Ausübung des Rechts sind belegt. Die wirksame Anordnung oder der echte Zweifelsfall nach § 2049 sowie die sachlich dazugehörige Ertragswertermittlung werden ausgeführt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.FarmAppraisal.bound",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.acquired",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.presumptionSupports",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.usesOrdinaryFarmValue",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.value",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.forAssessment",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Examples.the_actual_2049_presumption_requires_exercise_the_specific_farm_and_an_acquirer_in_the_protected_class",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_same_lawfully_taken_farm_and_an_inclusive_prices_range_are_needed",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.a_later_coheir_status_cannot_support_an_acquisition_against_confirmed_earlier_nonmembership"
+          ],
+          "caseIds": [
+            "CPF-EARNINGS-VALUE-AFTER-TAKEOVER",
+            "CPF-PRESUMPTION-UNRESOLVED",
+            "CPF-TAKEOVER-NEVER-EXERCISED"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2312.1.2.specified-farm-price-must-be-within-earnings-and-appraised-values",
+          "excerpt": "Hat der Erblasser einen anderen Übernahmepreis bestimmt, so ist dieser maßgebend, wenn er den Ertragswert erreicht und den Schätzungswert nicht übersteigt.",
+          "status": "modeled",
+          "premises": [
+            "Der ausdrücklich bestimmte Preis, der geprüfte Ertragswert und der rechtlich angesetzte Schätzungswert gehören zum selben Landgut im selben Erbfall. Beide Wertgrenzen werden einschließlich Gleichheit geprüft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Instruction.bound",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Instruction.price",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Instruction.withinLimits",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.usesSpecifiedMultipleHeirPrice",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.value",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Examples.the_specified_price_has_inclusive_proven_bounds_and_the_sole_heir_path_needs_its_own_instruction",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_same_lawfully_taken_farm_and_an_inclusive_prices_range_are_needed"
+          ],
+          "caseIds": [
+            "CPF-OTHER-PRICE-AT-UPPER-LIMIT",
+            "CPF-OTHER-PRICE-ABOVE-UPPER-LIMIT"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2312.2.1.sole-heir-valuation-may-be-determined-by-the-testator",
+          "excerpt": "Hinterlässt der Erblasser nur einen Erben, so kann er anordnen, dass der Berechnung des Pflichtteils der Ertragswert oder ein nach Absatz 1 Satz 2 bestimmter Wert zugrunde gelegt werden soll.",
+          "status": "modeled",
+          "premises": [
+            "Der rechtlich festgestellte Alleinerbe und die konkrete wirksame Wertanordnung gehören zum bezeichneten Erbfall. Ein anderer Preis ist nur innerhalb der Grenzen nach Absatz 1 Satz 2 anwendbar."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Instruction.bound",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Instruction.withinLimits",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.usesSoleValuation",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.value",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Examples.the_specified_price_has_inclusive_proven_bounds_and_the_sole_heir_path_needs_its_own_instruction",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_sole_heir_needs_their_own_applicable_value_instruction"
+          ],
+          "caseIds": [
+            "CPF-SOLE-HEIR-INSTRUCTION",
+            "CPF-SOLE-HEIR-WITHOUT-VERIFIED-INSTRUCTION"
+          ]
+        },
+        {
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2312.3.1.farm-acquirer-must-belong-to-a-protected-class-under-section-2303",
+          "excerpt": "Diese Vorschriften finden nur Anwendung, wenn der Erbe, der das Landgut erwirbt, zu den in § 2303 bezeichneten pflichtteilsberechtigten Personen gehört.",
+          "status": "modeled",
+          "premises": [
+            "Die persönliche Zugehörigkeit zu einer der gesetzlichen Familienrollen des § 2303 und der tatsächliche Erwerb betreffen denselben Erben und dasselbe Landgut. Der Pflichtteilsgläubiger der betrachteten Berechnung und der übernehmende Erbe können verschiedene Personen sein."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.protectedAcquirer",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.acquired",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.usesOrdinaryFarmValue",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.usesSpecifiedMultipleHeirPrice",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.usesSoleValuation",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Case.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Examples.the_actual_2049_presumption_requires_exercise_the_specific_farm_and_an_acquirer_in_the_protected_class",
+            "GermanLegalLean.BGB.CompulsoryShareFarmValuation.Examples.the_specified_price_has_inclusive_proven_bounds_and_the_sole_heir_path_needs_its_own_instruction",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_same_lawfully_taken_farm_and_an_inclusive_prices_range_are_needed",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.a_later_coheir_status_cannot_support_an_acquisition_against_confirmed_earlier_nonmembership",
+            "GermanLegalLean.Verification.IndependentConditionalEstateValuation.the_sole_heir_needs_their_own_applicable_value_instruction"
+          ],
+          "caseIds": [
+            "CPF-EARNINGS-VALUE-AFTER-TAKEOVER",
+            "CPF-ACQUIRER-NOT-IN-THE-PROTECTED-CLASS"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die fachlich ermittelte Landguteigenschaft, der vollständige Inhalt der konkreten Verfügung und die Ertragsbewertung sind ausdrücklich zugeordnete Eingaben. Der bestehende erbrechtliche Zweifelsweg des § 2049 wird mit seinem Gutachten ausgeführt.",
+    "Der konkret positive Wert kann dieselbe Position zur Auswertung von § 2311 übernehmen. Ein abweichender Preis außerhalb der Grenzen trägt keine positive Wertfeststellung nach § 2312 Absatz 1 Satz 2. Die übrige Wertbestimmung bleibt eine eigene Rechtsfrage."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "2049",
+          "xmlDocumentId": "BJNR001950896BJNE200102377",
+          "sha256": "aa2b6f8bf298033f580b7dc8f91bfc1df17cdce9650d7a92de36666a5a260a52",
+          "pinpoint": "Abs. 1 und 2. Zweifelsregel und Maßstab für den Ertragswert",
+          "usedBy": [
+            "bgb.2312.1.1.earnings-value-for-compulsory-share-after-exercised-farm-takeover"
+          ]
+        },
+        {
+          "paragraph": "2303",
+          "xmlDocumentId": "BJNR001950896BJNE224902377",
+          "sha256": "5a0d54689e62c974487e994776bde8d7e6d0c06b35c758cf5ebf70972fc41a5a",
+          "pinpoint": "Personenkreis aus Abs. 1 und 2",
+          "usedBy": [
+            "bgb.2312.3.1.farm-acquirer-must-belong-to-a-protected-class-under-section-2303"
+          ]
+        },
+        {
+          "paragraph": "2311",
+          "xmlDocumentId": "BJNR001950896BJNE225702377",
+          "sha256": "1a341b2061fb24cc985767450bb05b860ff9ceebda8be036a492bd3d195b9090",
+          "pinpoint": "Bemessung der konkret bewerteten Nachlassposition",
+          "usedBy": [
+            "bgb.2312.1.1.earnings-value-for-compulsory-share-after-exercised-farm-takeover",
+            "bgb.2312.1.2.specified-farm-price-must-be-within-earnings-and-appraised-values",
+            "bgb.2312.2.1.sole-heir-valuation-may-be-determined-by-the-testator"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentConditionalEstateValuation"
+  ]
+}
