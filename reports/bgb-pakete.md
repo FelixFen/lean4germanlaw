@@ -2,19 +2,19 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1836 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7475 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1820 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1805 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1842 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7492 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1826 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1811 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 4129 Beweisterme und 13633 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15206 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 4182 Beweisterme und 13695 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 15266 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5239 der 7475 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5254 der 7492 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 588 | 301 |
+| 2 · Recht der Schuldverhältnisse | 889 | 589 | 300 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 268 | 209 |
-| 5 · Erbrecht | 436 | 298 | 138 |
+| 4 · Familienrecht | 477 | 270 | 207 |
+| 5 · Erbrecht | 436 | 301 | 135 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
 
@@ -143,6 +143,48 @@ Für 5239 der 7475 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `aos-execution-of-surrender-is-separate` | Der Titel betrifft Herausgabe der Sachen. Die Verfahrensbeurteilung für eine Rechnungs- oder Verzeichnisvorlage bleibt getrennt. | — | 2 | 0 |
 | `aos-criminal-handoff-qualifying` | Erklärung vor der zuständigen Stelle, konkrete Pflicht und rechtlich einschlägiger Falschheitsbefund sind belegt. Eine eigenständige Prüfung nach StGB ist möglich. | Für die gesonderte Prüfung des § 156 StGB sind die konkret bezeichnete Erklärung, die Abnahmestelle und der Falschheitsbefund bestimmt. | 0 | 0 |
 | `aos-criminal-handoff-only-suspicion` | Die zivilrechtlich beachtlichen Sorgfaltszweifel tragen eine materielle Versicherungspflicht. Zur tatsächlichen Falschheit liegt kein Beleg vor. | Der Verpflichtete muss zu Protokoll an Eides statt versichern, die Einnahmen nach bestem Wissen so vollständig angegeben zu haben, wie ihm möglich war. | 1 | 1 |
+
+## Zugewinnausgleich beim Tod und in anderen Beendigungsfällen (§§ 1371–1372 BGB)
+
+[Quellenzuordnung](../sources/packages/accrued-gains-at-termination.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/AccruedGainsAtTerminationCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1371 | 7 | 5 | 0 | 0 | als vollständig ausgewiesen |
+| § 1372 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Tod oder das andere beendende Ereignis und der gesetzliche Güterstand sind der gleichen Ehe und dem gleichen Berechnungsfall zugeordnet. Für den erbrechtlichen Weg bleiben die konkrete Berufung, die passende Familienlage und ein eventueller Ausschluss aus §§ 1931, 1933 BGB belegt oder offen.
+- Bei gesetzlicher Erbfolge neben Abkömmlingen, Verwandten zweiter Ordnung oder nur Großeltern wird die erhöhte Quote aus der bereits erschlossenen gesetzlichen Ausgangsquote berechnet. Alleinerbfolge ergibt die Quote eins. Bei Zusammentreffen von Großeltern und deren Abkömmlingen bleibt die genaue Gesamtquote aus dem Zusammenspiel von § 1931 Absatz 1 Satz 2 und § 1371 Absatz 1 offen; die gesetzliche Ausgangsquote und die erbrechtliche Ausgleichsform werden getrennt ausgewiesen.
+- Der konkrete Ausgleichsanspruch und die Pflichtteilsgrundlage werden unterschieden. Die Verweisungen auf §§ 1373 ff. einschließlich § 1390 führen in gesonderte Prüfungen. Erbquoten, Vermächtnisse und Ausgleichsansprüche werden nur innerhalb des beschriebenen Wirkungsbereichs ermittelt.
+- Bei familienrechtlich gekennzeichneten Adoptionsausschlüssen bleibt die Quote offen, bis der konkurrierende Zweitordnungsstamm bereinigt ist. Die Erbfähigkeit eines Ausbildungsberechtigten ist der konkreten Person und demselben Erbfall zugeordnet. Widersprüche zwischen Lebensstatus und behaupteter Erbberechtigung werden ausgewiesen.
+- Die Prüfung nach § 1371 Absatz 3 bezieht sich auf den Pflichtteil in Verbindung mit dem konkreten Zugewinnausgleich. Eine Ausschlagung kann sich auf einzelne Berufungsgründe beschränken. Ein fortbestehendes Vermächtnis oder eine fortbestehende Erbenstellung widerlegt diesen kombinierten Weg. Andere Pflichtteilswege sind gesondert zu prüfen.
+- Bei Ausschlagung und Verzicht wird die erforderliche Rechtswirksamkeit für denselben Nachlass als zugeordnete Fallprämisse geprüft. Die Ausschlagungsfrist, Form, Vertretung und die allgemeinen Erb- und Pflichtteilswirkungen sind eigenständige Fragen. Ausbildungsumfang, Bedürftigkeit und verfügbare Mittel aus dem Viertel werden konkret benannt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 1363 (Bestand des gesetzlichen Güterstands und Ausgleich bei Beendigung.), § 1373 (Zugewinn als positiver Betrag des Überschusses.), § 1383 (Entscheidung über Übertragung von Vermögensgegenständen.), § 1390 (Anspruch gegen Dritte bei benachteiligender unentgeltlicher Zuwendung.), § 1756 (Erhaltene oder erlöschende Verwandtschaftsverhältnisse im Anwendungsbereich von § 1925 Absatz 4.), § 1923 (Erbfähigkeit beim Erbfall einschließlich der Geburtsfiktion.), § 1925 (Absatz 4. Ausschluss zwischen Angenommenen und bestimmten Zweitordnungsabkömmlingen.), § 1931 (Absätze 1 und 2. Gesetzliche Ausgangsquote des überlebenden Ehegatten.), § 1933 (Ausschluss des Ehegattenerbrechts in den bezeichneten Fällen.), § 1944 (Frist zur Ausschlagung.), § 1945 (Form, Empfang und Vertretung bei der Ausschlagung.), § 1948 (Ausschlagung bei mehreren erbrechtlichen Berufungsgründen.), § 1953 (Absatz 1. Wirkung der wirksamen Ausschlagung auf den Anfall.), § 2303 (Pflichtteilsberechtigung und Berechnungsgrundlage.), § 2306 (Regulärer Pflichtteilsweg nach Ausschlagung bei erbrechtlicher Beschränkung oder Beschwerung.), § 2346 (Vertraglicher Verzicht auf gesetzliches Erbrecht oder den Pflichtteil.), § 2348 (Notarielle Beurkundung des Verzichtsvertrags.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `GA-QUARTER-INCREASE-WITH-DESCENDANT` | Der überlebende Ehegatte erbt neben einem Abkömmling der ersten Ordnung. Die gesetzliche Quote erhöht sich ohne tatsächlichen Zugewinn von einem Viertel auf die Hälfte. | Der gesetzliche Zugewinnausgleich trägt die endgültige Ehegattenquote von 1/2. · Die gesetzliche Ausgangsquote erhöht sich in dieser Erbfolgelage um ein Viertel der Erbschaft. · Ob tatsächlich Zugewinn erzielt wurde, ändert den gesetzlichen erbrechtlichen Ausgleichsweg nicht. | 0 | 0 |
+| `GA-QUARTER-INCREASE-WITH-SECOND-ORDER` | Neben dem Ehegatten erbt ein Elternteil. Die Ausgangsquote beträgt die Hälfte. | Der gesetzliche Zugewinnausgleich trägt die endgültige Ehegattenquote von 3/4. · Die gesetzliche Ausgangsquote erhöht sich in dieser Erbfolgelage um ein Viertel der Erbschaft. · Ob tatsächlich Zugewinn erzielt wurde, ändert den gesetzlichen erbrechtlichen Ausgleichsweg nicht. | 0 | 0 |
+| `GA-SOLE-SPOUSE-RECEIVES-WHOLE-ESTATE` | Der Ehegatte ist gesetzlicher Alleinerbe. Er erhält die vollständige Erbschaft. | Der gesetzliche Zugewinnausgleich trägt die endgültige Ehegattenquote von 1. · Ob tatsächlich Zugewinn erzielt wurde, ändert den gesetzlichen erbrechtlichen Ausgleichsweg nicht. | 1 | 0 |
+| `GA-MIXED-GRANDPARENT-QUOTA-OPEN` | Ein Großelternteil lebt, Abkömmlinge der übrigen drei Großeltern sind erbberechtigt. Die gesetzliche Ausgangsquote ist ermittelt. Ihre Kombination mit § 1371 bleibt gesondert zu prüfen. | Der Zugewinnausgleich wirkt über die Erbfolge. Die konkrete Gesamtquote bleibt der zugeordneten erbrechtlichen Berechnung vorbehalten. · Ob tatsächlich Zugewinn erzielt wurde, ändert den gesetzlichen erbrechtlichen Ausgleichsweg nicht. | 0 | 1 |
+| `GA-ZWEITORDNUNG-ADOPTIONSAUSSCHLUSS-OFFEN` | Der gewählte Stamm in der zweiten Ordnung führt eine Person auf, für die ein gesetzlicher Adoptionsausschluss festgestellt ist. Die Gesamtquote hängt von der bereinigten Stammzuordnung ab. | Der Zugewinnausgleich wirkt über die Erbfolge. Die konkrete Gesamtquote bleibt der zugeordneten erbrechtlichen Berechnung vorbehalten. · Ob tatsächlich Zugewinn erzielt wurde, ändert den gesetzlichen erbrechtlichen Ausgleichsweg nicht. | 0 | 1 |
+| `GA-INCONSISTENT-MATRIMONIAL-REGIME` | Im Erbfolgemodul ist Gütertrennung angegeben. Für denselben Erbfall ist Zugewinngemeinschaft als maßgeblicher Güterstand festgestellt. | — | 0 | 3 |
+| `GA-VORHANDENES-VERMAECHTNIS` | Der Ehegatte erbt nicht. Ihm steht aber ein Vermächtnis zu. | — | 1 | 0 |
+| `GA-GELDAUSGLEICH-UND-NICHT-ERHOEHTE-PFLICHTTEILSGRUNDLAGE` | Der Ehegatte hat weder Erbenstellung noch Vermächtnis. Die entsprechende Pflichtteilsgrundlage wird für zwei Personen geprüft. | Der überlebende Ehegatte kann den konkreten Zugewinnausgleich nach §§ 1373 bis 1383 und 1390 verlangen. · Für diesen Pflichtteil ist die nicht nach § 1371 Absatz 1 erhöhte gesetzliche Ehegattenquote maßgeblich. | 0 | 0 |
+| `GA-AUSSCHLAGUNG-OHNE-VERZICHT` | Der überlebende Ehegatte schlägt frist- und formwirksam aus. Ein vertraglicher Verzicht ist ausgeschlossen. | Bei wirksamer Ausschlagung kann der Ehegatte neben dem Zugewinnausgleich den Pflichtteil auch nach der besonderen gesetzlichen Grundlage verlangen. | 1 | 0 |
+| `GA-AUSSCHLAGUNG-MIT-VERZICHT` | Es liegt ein früherer wirksamer Pflichtteilsverzicht für diesen Erbfall vor. | Der wirksame vertragliche Erb- oder Pflichtteilsverzicht schließt den besonderen Pflichtteilsweg nach Ausschlagung aus. | 1 | 0 |
+| `GA-AUSSCHLAGUNG-MIT-VERBLEIBENDEM-VERMAECHTNIS` | Trotz wirksamer Ausschlagung steht dem Überlebenden weiterhin ein Vermächtnis aus demselben Nachlass zu. | — | 2 | 0 |
+| `GA-AUSBILDUNGSAUFWAND-AUS-ZUSAETZLICHEM-VIERTEL` | Die erbberechtigte Abkömmlingin stammt aus einer anderen Beziehung des Verstorbenen und benötigt Mittel für eine angemessene Ausbildung. | Der überlebende Ehegatte muss dem bezeichneten bedürftigen Abkömmling im geprüften Umfang aus dem zusätzlichen Viertel Mittel zu angemessener Ausbildung gewähren. | 0 | 0 |
+| `GA-AUSBILDUNGSAUFWAND-AUS-DIESER-EHE` | Der konkret bezeichnete Abkömmling stammt aus der durch den Tod aufgelösten Ehe. | — | 1 | 0 |
+| `GA-AUSBILDUNGSANSPRUCH-BEI-WIDERSPRUCH-ZUR-ERBFAEHIGKEIT` | Für einen Abkömmling wird trotz Belegs seines Todes vor dem Erbfall Erbberechtigung behauptet. Die Quote der anderen Erben ist unabhängig berechnet. | — | 0 | 1 |
+| `GA-AUSBILDUNGSANSPRUCH-ERBFAEHIGKEIT-DURCH-GEBURTSFIKTION` | Der zum Erbfall bereits gezeugte Abkömmling wird später lebend geboren. Die Erbfähigkeit folgt aus § 1923 Absatz 2. | Der überlebende Ehegatte muss dem bezeichneten bedürftigen Abkömmling im geprüften Umfang aus dem zusätzlichen Viertel Mittel zu angemessener Ausbildung gewähren. | 0 | 0 |
+| `GA-BEENDIGUNG-OHNE-TOD` | Der gesetzliche Güterstand ist zu Lebzeiten durch einen wirksamen Ehevertrag beendet worden. | Wegen der Beendigung des Güterstands außerhalb eines Todesfalls richtet sich der Ausgleich nach §§ 1373 bis 1390. | 0 | 0 |
+| `GA-BEENDIGUNG-DURCH-TOD` | Die Beendigung beruht auf dem Tod eines Ehegatten. Der Anwendungsbereich des § 1372 ist widerlegt. | — | 1 | 0 |
 
 ## §§ 952–957 BGB: Urkunden, Trennung, Aneignung und Fruchterwerb
 
@@ -5236,6 +5278,42 @@ Für 5239 der 7475 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `650h-NUR-EINFACHE-EMAIL` | Die einfache E-Mail ist eindeutig zugeordnet. Eine eigenhändige oder qualifizierte elektronische Signatur fehlt. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. · Ein Formmangel der bezeichneten Kündigung ist festgestellt. | 1 | 0 |
 | `650h-FORMNACHWEIS-OFFEN` | Die Kündigung ist bezeichnet. Die Formakte ist noch unvollständig. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. | 0 | 2 |
 | `650h-ARCHITEKT-ENTSPRECHEND` | Die Schriftformregel gilt im festgestellten Architektenvertrag entsprechend. | Für die bezeichnete Kündigung ist gesetzliche Schriftform vorgeschrieben. · Die Kündigung erfüllt die gesetzliche Schriftform oder einen zugelassenen Ersatz. | 1 | 0 |
+
+## Widerruf und Widerrufsbelehrung beim Verbraucherbauvertrag nach § 650l BGB
+
+[Quellenzuordnung](../sources/packages/consumer-construction-withdrawal.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConsumerConstructionWithdrawalCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650l | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Der Nachweis zum Bestehen des besonderen § 650l-Rechts unterscheidet den notariellen Vertragsschluss, den Bauträgertatbestand und die belegte zeitliche Anwendbarkeit.
+- Für die vorgelagerte Belehrungspflicht ist der konkret vorgesehene Abschlussweg im Zeitpunkt der bezeichneten Anbahnung eine eigene Fallprämisse. Die tatsächliche Belehrung benötigt einen beobachteten Verbrauchervorgang.
+- Art. 249 § 3 EGBGB wird im Anwendungsbereich der Pflicht strukturell geprüft. Die Richtigkeit einzelner Angaben und die Zuordnung des ausgefüllten Musters sind fallbezogene Belege.
+- Ausübung nach § 355, Fristbeginn und Ende nach § 356e, Rückabwicklung und Wertersatz nach § 357e bilden eigene Fragen mit erfassten Quellenbezügen. Das Paket entscheidet das Entstehen des Rechts und die vorgelagerte Pflicht.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 126b (Textform der tatsächlich übermittelten Belehrung.), § 128 (Notarielle Beurkundung des konkret zugeordneten Vertrags.), § 130 (Zugang der bezeichneten Belehrung beim Verbraucher.), § 355 (Grundregeln der Ausübung des Verbraucherwiderrufs.), § 356e (Besonderer Fristbeginn und spätestes Erlöschen beim Verbraucherbauvertrag.), § 357e (Im Einzelfall zu prüfender Wertersatz für seiner Natur nach nicht rückgabefähige Leistungen.), § 650i (Einordnung als Verbraucherbauvertrag.), § 650u (Abs. 2. Ausschluss des § 650l beim Bauträgervertrag.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- Art. 229 § 39 EGBGB, Art. 249 § 3 EGBGB, Anlage 10 zum EGBGB. [Archiv](../sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgbeg/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `consumer-construction-withdrawal-right-and-notice` | Der Bauvertrag wird ohne notarielle Beurkundung geschlossen. Die zugeordnete Individualbelehrung in Textform trifft vor Abgabe der Verbrauchererklärung ein. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. · Diese Widerrufsbelehrung erfüllt Inhalt, Textform und Bereitstellung vor Abgabe der Verbrauchererklärung. | 1 | 0 |
+| `consumer-construction-withdrawal-notarial` | Für die bezeichnete Erklärung ist der notarielle Abschluss vorgesehen. Der Vertrag wird tatsächlich notariell beurkundet. | Die notarielle Beurkundung des bezeichneten Vertrags löst die Ausnahme des § 650l Satz 1 aus. | 3 | 0 |
+| `consumer-construction-withdrawal-uncertain-notarial-act` | Die Aussage zum geplanten Vorgehen liegt vor. Die Akte enthält für den tatsächlich geschlossenen Vertrag keinen beurteilten notariellen Befund. | Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. · Diese Widerrufsbelehrung erfüllt Inhalt, Textform und Bereitstellung vor Abgabe der Verbrauchererklärung. | 0 | 2 |
+| `consumer-construction-withdrawal-mismatched-notarial-act` | Der einzige vorgelegte notarielle Befund betrifft einen anderen Bauvertrag. | Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. · Diese Widerrufsbelehrung erfüllt Inhalt, Textform und Bereitstellung vor Abgabe der Verbrauchererklärung. | 0 | 2 |
+| `consumer-construction-withdrawal-developer-excluded` | Die Baufirma übernimmt neben der Errichtung des Wohnhauses auch die Übertragung des Grundstücks. | — | 4 | 0 |
+| `consumer-construction-withdrawal-duty-before-signing` | Das Bauangebot ist in Vorbereitung. Der konkret bezeichnete Verbraucherakt wurde in der bewerteten Anbahnung am 6. April noch nicht abgegeben. | Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 3 | 0 |
+| `consumer-construction-withdrawal-late-notice` | Die Erklärung des Verbrauchers wurde bereits am 8. April abgegeben. Die zugeordnete Belehrung geht erst am 9. April ein. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 2 | 0 |
+| `consumer-construction-withdrawal-same-mark` | Belehrung und Verbrauchererklärung haben dieselbe Zeitmarke. Die Akte gibt ihre Reihenfolge nicht an. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 1 | 1 |
+| `consumer-construction-withdrawal-email-omitted` | Die E-Mail-Adresse ist als verfügbar belegt. Die Individualbelehrung enthält sie nachweislich nicht. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 2 | 0 |
+| `consumer-construction-withdrawal-model-valid` | Das gesetzliche Formular aus Anlage 10 wurde zutreffend ausgefüllt vor Abgabe in Textform übermittelt. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. · Diese Widerrufsbelehrung erfüllt Inhalt, Textform und Bereitstellung vor Abgabe der Verbrauchererklärung. | 1 | 0 |
+| `consumer-construction-withdrawal-wrong-model-fields` | Das gesetzliche Formular ist für den bezeichneten Vertrag fehlerhaft ausgefüllt. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 2 | 0 |
+| `consumer-construction-withdrawal-model-unreadable` | Das zutreffend ausgefüllte Formular wurde in einer nachweislich unlesbaren Form übermittelt. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 2 | 0 |
+| `consumer-construction-withdrawal-contradictory-content` | Die Akte gibt für dasselbe Dokument das zutreffend ausgefüllte gesetzliche Formular an und verneint den darin enthaltenen Hinweis auf das Widerrufsrecht. | Der bezeichnete Verbraucherbauvertrag eröffnet das besondere Widerrufsrecht nach § 650l Satz 1. · Die Baufirma schuldet in der bezeichneten Anbahnung eine Widerrufsbelehrung. | 1 | 1 |
 
 ## Verbraucherbauvertrag, Baubeschreibung und Ausführung nach §§ 650i–650k BGB
 
@@ -25893,6 +25971,43 @@ Für 5239 der 7475 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TEI-HEARING-AFTER-OFFICE` | Am späteren Stichtag ist das Amt beendet. Die frühere Anhörung vor dem Beschluss ist belegt. | Die gerichtliche Außerkraftsetzung wirkt am Prüfzeitpunkt für genau diese Anordnung. · Das Nachlassgericht soll diese beteiligte Person vor seiner Entscheidung anhören, soweit dies tunlich ist. · Die Anhörung der beteiligten Person in diesem Verfahren vor der Entscheidung ist festgestellt. | 2 | 0 |
 | `TEI-HEARING-UNKNOWN` | Für diese Person ist die Tunlichkeit der Anhörung ungeklärt. | Der Testamentsvollstrecker muss die letztwillige Verwaltungsanordnung in diesem Umfang befolgen. · Das zuständige Nachlassgericht kann die Anordnung auf den Antrag hin wegen erheblicher Gefährdung außer Kraft setzen. | 1 | 1 |
 
+## Haftung des Testamentsvollstreckers nach § 2219 BGB
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-liability.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorLiability.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2219 | 3 | 3 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die gesetzliche Amtspflicht folgt für die beiden direkten Zweige aus dem bereits ausgeführten § 2203 oder § 2216. Andere konkrete Amtspflichten werden in der Fallakte einzeln geprüft und als typisierte Beurteilungsprämisse eingebunden. Die aktuelle Amtsführung wird getrennt vom Zeitpunkt der Pflichtverletzung geprüft. Belegtes Ende und gleichzeitige aktive Fortdauer derselben Ernennung bleiben streitig. Verschiedene belegte Zeitmarken desselben konkreten Vorgangs ergeben ebenfalls einen streitigen Befund.
+- Die eigene Verantwortlichkeit greift auf § 276 im Regelmaßstab zurück, die gesondert belegte Zurechnung auf § 278. Abweichender Sorgfaltsmaßstab, die tatsächliche und rechtliche Schadensbemessung, Mitverursachung oder Mitverschulden sowie Einwendungen bleiben gesonderte Prüfungen.
+- Der Anspruch des Vermächtnisnehmers umfasst den konkret festgestellten, dem Amtsinhaber zugewiesenen Vollzugsumfang. Die Begründung einer Vermächtnisstellung oder ihre sämtliche Rechtswirkungen werden außerhalb dieses Modells erschlossen.
+- Das ausgeführte Ergebnis aus § 2219 Absatz 2 ist eine gemeinsame Ersatzposition der beiden bezeichneten Personen mit einem einheitlichen Leistungsumfang nach § 421. Ein überlappender Ersatzumfang unterschiedlich bezeichneter Positionen, die materiellen Folgen einer späteren Leistung und der interne Ausgleich nach § 426 bleiben gesondert zu prüfen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2219 (Abs. 1 und 2), § 2203 (S. 1), § 2216 (Abs. 1), § 276 (Abs. 1 und 2), § 278 (S. 1), § 249 (Abs. 1 und 2), § 254 (Abs. 1 und 2), § 421 (S. 1–2), § 426 (Abs. 1 und 2). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TEL-HEIR` | Die Sorgfaltspflichtverletzung bei der konkret geschuldeten Verwaltung verursacht dem Erben belegte Reparaturkosten. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 0 | 0 |
+| `TEL-NO-DAMAGE` | Die festgestellte Amtspflichtverletzung verursacht keinen tatsächlichen Nachteil in dieser Position. | — | 1 | 0 |
+| `TEL-OPEN-CAUSE` | Schadensentstehung und Pflichtverstoß sind belegt. Die Kausalität ist ungeklärt. | — | 0 | 1 |
+| `TEL-NO-FAULT` | Die beschriebene Amtspflichtverletzung ist dem Testamentsvollstrecker nicht als Verschulden zuzurechnen. | — | 1 | 0 |
+| `TEL-HELPER` | Der Einsatz des Gehilfen und die gesetzliche Zurechenbarkeit seines Verschuldens sind für dieselbe Pflicht belegt. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 0 | 0 |
+| `TEL-LEGACY` | Der Vermächtnisnehmer hat den Schaden im belegten Umfang des durch dieses Amt zu vollziehenden Vermächtnisses erlitten. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 0 | 0 |
+| `TEL-OUTSIDE-LEGACY` | Die Schadensposition fällt außerhalb des geschützten Vermächtnisvollzugs. | — | 1 | 0 |
+| `TEL-DISPUTED-BREACH` | Für denselben Verwaltungsvorgang widersprechen sich die Befunde zum erforderlichen Verhalten. | — | 0 | 1 |
+| `TEL-IMMEDIATE-LOSS` | Pflichtverletzung und unmittelbarer Schaden treten im selben belegten Vorgang ein. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 0 | 0 |
+| `TEL-DISPUTED-EVENT-TIME` | Derselbe konkrete Vorgang wird als Pflichtverletzung und als Schadenseintritt mit zwei unterschiedlichen Zeitmarken belegt. | — | 0 | 1 |
+| `TEL-SURVIVING-DUTY` | Eine belegte fortwirkende Amtspflicht wurde nach der rechtlich festgestellten Beendigung des Amts verletzt. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 0 | 0 |
+| `TEL-DISPUTED-OFFICE-END` | Für dieselbe Ernennung ist vor der Pflichtverletzung ein wirksames Amtsende angegeben. Am Stichtag ist gleichzeitig fortdauernde Amtsführung bestätigt. | — | 0 | 1 |
+| `TEL-JOINT` | Zwei einzeln verantwortliche Testamentsvollstrecker haben denselben ersatzfähigen Schaden verursacht. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. · Beide Testamentsvollstrecker haften als Gesamtschuldner für dieselbe Schadensposition. Der Ersatz für diese Position ist insgesamt nur einmal zu leisten. | 0 | 0 |
+| `TEL-ONE-FAULT` | Nur bei einem der beiden Testamentsvollstrecker ist das erforderliche Verschulden festgestellt. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 2 | 0 |
+| `TEL-OPEN-EXTENT` | Die Positionen bezeichnen unterschiedliche Schadensausschnitte. Ob ein gemeinsamer Ersatzumfang besteht, bleibt offen. | Der Testamentsvollstrecker haftet der bezeichneten geschützten Person für diesen verursachten Schaden aus schuldhafter Amtspflichtverletzung. | 0 | 1 |
+
 ## Testamentsvollstreckung im Prozess (§§ 2212–2214 BGB)
 
 [Quellenzuordnung](../sources/packages/testamentary-executor-litigation.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorLitigation.lean)
@@ -25927,6 +26042,44 @@ Für 5239 der 7475 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `TEL-TOLERANCE-WRONG-ASSET` | Das Duldungsbegehren bezeichnet einen anderen Gegenstand. | — | 1 | 0 |
 | `TEL-PERSONAL-CREDITOR` | Eine persönliche Forderung des Gläubigers führt für das verwaltete Gemälde zur Zugriffssperre. | Der persönliche Gläubiger des Erben kann den bezeichneten verwalteten Nachlassgegenstand für diese Forderung nicht in Anspruch nehmen. | 0 | 0 |
 | `TEL-ESTATE-CREDITOR` | Der Werklohn ist eine Nachlassforderung. § 2214 liefert auf dieser Grundlage keine Zugriffssperre für das verwaltete Gemälde. | — | 1 | 0 |
+
+## Zwingende Amtspflichten und Vergütung nach §§ 2220–2221 BGB
+
+[Quellenzuordnung](../sources/packages/testamentary-executor-office-terms.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/TestamentaryExecutorOfficeTerms.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 2220 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 2221 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Die nach § 2220 geschützten Pflichtengruppen und die abweichende Vergütungsbestimmung in § 2221 sind getrennt. Bei anderen Pflichtengruppen entscheidet § 2220 nicht über die Zulässigkeit der Freistellung. Der Bestand der einzelnen Amtspflicht ist in der zugeordneten Quelle zu prüfen.
+- Die Einordnung einer Klausel als Freistellung oder Vergütungsregel, ihre übrige Wirksamkeit und ihre Reichweite für die bezeichnete Rechtsfrage sind beurteilte Prämissen. Bei zeitlich nicht unterscheidbarer Errichtung und einem Erbfall bleibt ihre Reihenfolge ohne weiteren Nachweis offen. Aus einer fremden, unvollständigen oder unwirksamen Vergütungsbestimmung folgt keine automatische gesetzliche Ersatzregel.
+- Eine Vergütung wird dem Grunde nach aus Amt und nachgewiesener Amtsführung abgeleitet. Der Modellbetrag beruht auf einer für genau diese Tätigkeit begründeten Angemessenheitsbeurteilung oder einem wirksam festgesetzten Betrag. Gebührenordnungen oder ein Vergütungstarif werden nicht angewandt.
+- Anrechnung, Geldzahlung, Vergütungsfälligkeit, Berechnung nach einer nur allgemein beschriebenen abweichenden Anordnung und §-2218-Auslagenansprüche bleiben eigenständige Anschlussfragen.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 2220 (S. 1), § 2215 (Abs. 1–5), § 2216 (Abs. 1 und 2), § 2218 (Abs. 1 und 2), § 2219 (Abs. 1 und 2), § 2221 (S. 1). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `TEO-INVENTORY` | Letztwillige Befreiung von der Pflicht zum Nachlassverzeichnis. | § 2220 schließt die testamentarische Befreiung von dieser geschützten Amtspflicht aus. · Die gesondert belegte Pflicht bleibt in diesem Umfang trotz der testamentarischen Befreiung verbindlich. | 0 | 0 |
+| `TEO-ADMINISTRATION` | Letztwillige Befreiung von der Verpflichtung zur ordnungsmäßigen Verwaltung. | § 2220 schließt die testamentarische Befreiung von dieser geschützten Amtspflicht aus. · Die gesondert belegte Pflicht bleibt in diesem Umfang trotz der testamentarischen Befreiung verbindlich. | 0 | 0 |
+| `TEO-HEIR-DUTY` | Letztwillige Befreiung von einer Auskunftspflicht gegenüber dem Erben. | § 2220 schließt die testamentarische Befreiung von dieser geschützten Amtspflicht aus. · Die gesondert belegte Pflicht bleibt in diesem Umfang trotz der testamentarischen Befreiung verbindlich. | 0 | 0 |
+| `TEO-LIABILITY` | Letztwillige Befreiung von der Haftung aus § 2219. | § 2220 schließt die testamentarische Befreiung von dieser geschützten Amtspflicht aus. · Die gesondert belegte Pflicht bleibt in diesem Umfang trotz der testamentarischen Befreiung verbindlich. | 0 | 0 |
+| `TEO-OTHER-DUTY` | Eine andere Amtspflicht ist als Gegenstand der beabsichtigten Freistellung ausgewiesen. | — | 2 | 0 |
+| `TEO-SAME-TICK-EXEMPTION` | Errichtung der Freistellung und Erbfall sind mit derselben Zeitmarke belegt. Ihre Reihenfolge ist ungeklärt. | — | 0 | 2 |
+| `TEO-DEFAULT-OPEN-AMOUNT` | Amtsführung und vollständige Testamentsprüfung sind belegt. Die Höhe ist offen. | Für die nachgewiesene Amtsführung kann der Testamentsvollstrecker dem Grunde nach eine angemessene Vergütung verlangen. | 3 | 1 |
+| `TEO-DEFAULT-ASSESSMENT` | Für die belegte Amtsführung ist ein angemessener Betrag konkret festgestellt. | Für die nachgewiesene Amtsführung kann der Testamentsvollstrecker dem Grunde nach eine angemessene Vergütung verlangen. · Ermittelter Vergütungsbetrag für diese Amtsführung 180000 Cent. | 3 | 0 |
+| `TEO-NO-SERVICE` | Die bezeichnete Person hat das Amt angenommen. Die bezeichnete Tätigkeit hat sie ohne Amtsbezug ausgeübt. | — | 5 | 0 |
+| `TEO-UNKNOWN-TERMS` | Ob der Erblasser eine vom gesetzlichen Maßstab abweichende Bestimmung getroffen hat, ist offen. | — | 0 | 5 |
+| `TEO-NO-REMUNERATION` | Der Erblasser hat die Vergütung für die geprüfte Amtsführung wirksam ausgeschlossen. | Die andere wirksame Bestimmung des Erblassers regelt die Vergütung dieser Amtsführung. · Nach der wirksamen Bestimmung des Erblassers entfällt die Vergütung für genau diese Amtsführung. | 3 | 0 |
+| `TEO-FIXED` | Eine andere, wirksame testamentarische Regelung setzt einen festen Betrag für genau diese Tätigkeit fest. | Die andere wirksame Bestimmung des Erblassers regelt die Vergütung dieser Amtsführung. · Ermittelter Vergütungsbetrag für diese Amtsführung 60000 Cent. | 3 | 0 |
+| `TEO-SAME-TICK-ORDER` | Für dieselbe Zeitmarke sind sowohl die Errichtung der Zusatzbestimmung als auch der Erbfall belegt. | — | 1 | 4 |
+| `TEO-ORDERED-SAME-TICK` | Ein zusätzlicher Reihenfolgenachweis zeigt, dass die Zusatzbestimmung vor dem Erbfall errichtet wurde. | Die andere wirksame Bestimmung des Erblassers regelt die Vergütung dieser Amtsführung. · Ermittelter Vergütungsbetrag für diese Amtsführung 60000 Cent. | 3 | 0 |
+| `TEO-OTHER-RATE-OPEN` | Eine wirksame andere Vergütungsregel ist belegt. Die konkrete Bemessung nach ihr ist offen. | Die andere wirksame Bestimmung des Erblassers regelt die Vergütung dieser Amtsführung. | 2 | 2 |
 
 ## Überlassung von Nachlassgegenständen (§ 2217 BGB)
 

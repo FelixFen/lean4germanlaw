@@ -264,7 +264,7 @@ theorem early_payments_are_blocked_but_later_judgment_does_not_erase_valid_payme
     !(batch.checked {claim with quote := lateQuote} review).established ∧
     batch.excess {claim with quote := lateQuote} review (.actual genuineCost) = none ∧
     batch.excess {claim with assessment.contraryCourtOrder := .yes} review (.actual genuineCost) =
-      some [⟨when 6 16,2000⟩,⟨when 6 20,3000⟩] := 
+      some [⟨when 6 16,2000⟩,⟨when 6 20,3000⟩] :=
   by decide
 
 #print axioms receipt_based_count_keeps_dispatch_plans_and_orders_separate

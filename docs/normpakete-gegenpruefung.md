@@ -600,6 +600,12 @@ Acht unabhängige Gruppen zu § 1877 BGB prüfen Auslagen, dann geltend gemachte
 
 Die zusätzlichen 79 unabhängigen Theoremgruppen bestanden das Paketaudit mit höchstens `propext` und `Quot.sound`.
 
+### Verbraucherbau-Widerruf, Zugewinnausgleich bei Tod und Haftung der Testamentsvollstrecker
+
+- § 650l BGB. Acht axiomfreie Gruppen prüfen die zum Vertrag gehörende Beurkundung und den Ausnahmebereich des Bauträgervertrags. Die frühere Pflicht hängt an der konkret bezeichneten Anbahnung. Die Erfüllung hängt auch von einer tatsächlich abgegebenen Verbrauchererklärung und einer früheren Belehrung ab. Das richtig ausgefüllte gesetzliche Muster und eine vollständige Individualbelehrung sind eigenständige Wege. Die Fallakte zeigt einen Widerspruch, wenn sie für dieselbe Belehrung das richtige Muster und das Fehlen eines darin enthaltenen Hinweises zugleich belegt. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentConsumerConstructionWithdrawal.lean)
+- §§ 1371–1372 BGB. Zwölf Gruppen prüfen die gesetzliche Erbquote und ihre Erhöhung, die nicht erhöhte Pflichtteilsgrundlage, Ausschlagung, fortbestehendes Vermächtnis, Verzicht, Ausbildungsbedarf und Ende aus anderem Grund. Der Beweis zur Unabhängigkeit der pauschalen Erhöhung vom tatsächlichen Zugewinn ist auf die akzeptierten Fälle der angegebenen Semantik bezogen. Bei gemischten Großelternstämmen kann die endgültige Quote offen bleiben. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentAccruedGainsAtTermination.lean)
+- §§ 2219–2221 BGB. Zehn axiomfreie Gruppen prüfen Pflichtverletzung, konkret zugeordneten Verlust, Verschulden, gleichzeitige Ursachen, unterschiedliche Schuldner, die vier vom Freistellungsverbot erfassten Pflichten und die festgestellte Geltung von Anordnungen über die Vergütung. Wenn Errichtung und Tod gleich markiert sind und die Reihenfolge ungeklärt ist, bleibt die Wirkung der späteren Urkunde offen. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentExecutorLiabilityAndTerms.lean)
+
 ## Wiederholung
 
 ```bash
