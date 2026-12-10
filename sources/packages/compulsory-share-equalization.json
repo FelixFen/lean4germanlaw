@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "compulsory-share-equalization",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.CompulsoryShareEqualization",
+  "sections": [
+    {
+      "paragraph": "2316",
+      "xmlDocumentId": "BJNR001950896BJNE226202377",
+      "sha256": "6a7470829a7c1a3e8bd2ed7eb6caab07b47ee5fdd11decd3fa79bb012f8120a1",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+          "excerpt": "Der Pflichtteil eines Abkömmlings bestimmt sich, wenn mehrere Abkömmlinge vorhanden sind und unter ihnen im Falle der gesetzlichen Erbfolge eine Zuwendung des Erblassers oder Leistungen der in § 2057a bezeichneten Art zur Ausgleichung zu bringen sein würden, nach demjenigen, was auf den gesetzlichen Erbteil unter Berücksichtigung der Ausgleichungspflichten bei der Teilung entfallen würde.",
+          "status": "modeled",
+          "premises": [
+            "Die hypothetische gesetzliche Berechnung nach § 2310, der geprüfte Nettonachlass und der konkret nach §§ 2055–2057a ermittelte Ausgleichungsbestand betreffen denselben Erbfall. Alle gesetzlich ermittelten Abkömmlingspositionen und ihre Quoten müssen im Pool übereinstimmen. Der rechnerisch maximal verfügbare Nettopool begrenzt ein belegtes kombiniertes Ergebnis. Die Verteilung mit Zuwendungen oder mit Leistungen wird ausführbar nachgerechnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Plan.existingComponent",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Plan.distributionTo",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.context",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.selectedPlan",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.grossCompulsoryShare",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.equalized_gifts_and_care_awards_are_executed_from_the_original_statutory_value",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.the_ledgers_fit_every_proven_statutory_descendant_and_do_not_overdraw_the_distribution",
+            "GermanLegalLean.IndependentCompulsoryShare2316.the_hypothetical_share_is_recomputed_and_the_retained_value_is_compared_to_it",
+            "GermanLegalLean.IndependentCompulsoryShare2316.a_definitely_eligible_third_child_may_not_be_omitted_from_an_equalization_pool",
+            "GermanLegalLean.IndependentCompulsoryShare2316.an_assessed_single_combined_allocation_must_fit_in_the_netted_estate_pool",
+            "GermanLegalLean.Independent2316DescendantGroup.an_inheriting_spouse_limits_the_net_pool_without_joining_equalization_among_descendants",
+            "GermanLegalLean.Independent2316Fixtures.section_2055_yields_the_concrete_hypothetical_gift_shares",
+            "GermanLegalLean.Independent2316Fixtures.section_2056_excludes_the_excessive_recipient_and_section_2057a_requires_eligible_services",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.an_effective_exclusion_benefiting_the_recipient_computes_without_the_concrete_gift",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.a_detrimental_exclusion_keeps_the_same_gift_in_the_selected_ledger_for_the_other_child"
+          ],
+          "caseIds": [
+            "CPEQ-GIFT-DISTRIBUTION-AND-I2",
+            "CPEQ-SERVICES-FROM-2057A",
+            "CPEQ-WRONG-VALUATION-UNIT",
+            "CPEQ-OPEN-HYPOTHETICAL-COHORT",
+            "CPEQ-KNOWN-DESCENDANT-MISSING-FROM-LEDGER",
+            "CPEQ-UNSUPPORTED-COMBINED-OVERDRAW"
+          ]
+        },
+        {
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "id": "bgb.2316.1.2.descendant-excluded-by-inheritance-waiver-is-left-out",
+          "excerpt": "Ein Abkömmling, der durch Erbverzicht von der gesetzlichen Erbfolge ausgeschlossen ist, bleibt bei der Berechnung außer Betracht.",
+          "status": "modeled",
+          "premises": [
+            "Die konkrete Person ist Abkömmling und ihr wirksamer Erbverzicht erfasst die gesetzliche Erbfolge. Ein allein auf den Pflichtteil beschränkter Verzicht genügt dafür nicht."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.waiverOut",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.context",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.actual_retained_share_above_the_ordinary_half_can_leave_an_equalization_deficit",
+            "GermanLegalLean.IndependentCompulsoryShare2316.only_an_effective_legal_inheritance_waiver_removes_the_third_child"
+          ],
+          "caseIds": [
+            "CPEQ-GIFT-DISTRIBUTION-AND-I2"
+          ]
+        },
+        {
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2316.2.1.equalized-compulsory-share-can-exceed-retained-inheritance-even-at-statutory-half",
+          "excerpt": "Ist der Pflichtteilsberechtigte Erbe und beträgt der Pflichtteil nach Absatz 1 mehr als der Wert des hinterlassenen Erbteils, so kann der Pflichtteilsberechtigte von den Miterben den Mehrbetrag als Pflichtteil verlangen, auch wenn der hinterlassene Erbteil die Hälfte des gesetzlichen Erbteils erreicht oder übersteigt.",
+          "status": "modeled",
+          "premises": [
+            "Der hinterlassene Erbteil und die tatsächlichen Miterben sind eigenständig belegt. Der Mehrbetrag wird als positive Differenz aus dem gemäß seiner ausgeführten und vollständig geprüften Anrechnung verbleibenden Pflichtteil nach Absatz 1 und dem Wert des verbliebenen Erbteils zum selben Bewertungsstichtag und in derselben Währung gerechnet."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.RetainedHeirship.compares",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.RetainedHeirship.additional",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.RetainedHeirship.moreOwed",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.actual_retained_share_above_the_ordinary_half_can_leave_an_equalization_deficit",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.an_overlapping_credit_is_applied_before_calculating_the_retained_heirs_surplus",
+            "GermanLegalLean.IndependentCompulsoryShare2316.the_hypothetical_share_is_recomputed_and_the_retained_value_is_compared_to_it",
+            "GermanLegalLean.IndependentCompulsoryShare2316.the_minimum_ordinary_half_does_not_erase_the_adjusted_surplus_and_equality_excludes_it",
+            "GermanLegalLean.IndependentCompulsoryShare2316.an_identical_credit_can_remove_the_surplus_or_expose_a_contradictory_no_credit_record",
+            "GermanLegalLean.Independent2316CreditCompleteness.a_credit_for_another_compulsory_claim_does_not_affect_the_verified_surplus",
+            "GermanLegalLean.Independent2316CreditCompleteness.a_second_effective_credit_leaves_the_one_already_used_in_the_same_claim_insufficient",
+            "GermanLegalLean.Independent2316CreditCompleteness.another_effective_credit_for_the_same_claim_exposes_a_contradictory_complete_no_credit_record",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.a_comparison_without_a_remaining_equalized_position_cannot_create_a_supplement_under_section_2317",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.an_excluded_gift_can_neither_receive_half_credit_nor_support_a_surplus_from_the_equalization"
+          ],
+          "caseIds": [
+            "CPEQ-RETAINED-ABOVE-STATUTORY-HALF",
+            "CPEQ-NO-DEFICIT",
+            "CPEQ-CREDIT-ELIMINATES-THE-HYPOTHETICAL-SURPLUS",
+            "CPEQ-OTHER-CREDIT-DISPUTES-COMPLETE-CREDIT-FILE"
+          ]
+        },
+        {
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2316.3.1.qualifying-advancement-cannot-be-excluded-to-the-compulsory-claimants-detriment",
+          "excerpt": "Eine Zuwendung der in § 2050 Abs. 1 bezeichneten Art kann der Erblasser nicht zum Nachteil eines Pflichtteilsberechtigten von der Berücksichtigung ausschließen.",
+          "status": "modeled",
+          "premises": [
+            "Eine als Ausstattung qualifizierte konkrete frühere Zuwendung, ihr Empfänger, die einschlägige Ausschlussbestimmung und ihr bereits erfasster historischer Wert sind belegt. Beide Beträge werden am selben Teilungsfall mit und ohne den konkreten Posten verglichen. Eine nachteilige Ausschlussbestimmung darf den berechneten Wert nicht vermindern. Eine bestätigte zulässige Ausschlussbestimmung wird im maßgeblichen Wert tatsächlich umgesetzt."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.ExcludedAdvancement.matches",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.ExcludedAdvancement.comparison",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.ExcludedAdvancement.adverseEffect",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.selectedPlan",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.only_an_actual_advancement_and_actual_deficit_bar_the_concrete_exclusion",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.a_confirmed_permitted_exclusion_changes_the_actual_calculation_while_a_detrimental_exclusion_does_not",
+            "GermanLegalLean.IndependentCompulsoryShare2316.the_prejudicial_exclusion_of_an_advancement_and_eligible_care_are_assessed_independently",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.an_effective_exclusion_benefiting_the_recipient_computes_without_the_concrete_gift",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.a_detrimental_exclusion_keeps_the_same_gift_in_the_selected_ledger_for_the_other_child"
+          ],
+          "caseIds": [
+            "CPEQ-ADVERSE-EXCLUSION-OF-ADVANCEMENT",
+            "CPEQ-ADVERSE-EXCLUSION-QUALIFICATION-OPEN",
+            "CPEQ-PERMITTED-EXCLUSION-AFFECTS-THE-PAYABLE-AMOUNT"
+          ]
+        },
+        {
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "id": "bgb.2316.4.1.the-same-credited-equalized-transfer-is-credited-at-half-value",
+          "excerpt": "Ist eine nach Absatz 1 zu berücksichtigende Zuwendung zugleich nach § 2315 auf den Pflichtteil anzurechnen, so kommt sie auf diesen nur mit der Hälfte des Wertes zur Anrechnung.",
+          "status": "modeled",
+          "premises": [
+            "Der Anspruchsteller, die konkrete historische Bewirkung, der Empfänger, der rechtlich ermittelte Betrag und die Währung stimmen zwischen dem tatsächlich ausgewerteten Ausgleichungsbestand und der § 2315-Akte überein. Der hälftige Abzug setzt keine erneute Hinzurechnung desselben Postens voraus."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.overlap",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.halfCredit",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.remainingAfterOverlap",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.a_concretely_identical_historical_gift_gets_half_credit_after_the_equalized_distribution",
+            "GermanLegalLean.BGB.CompulsoryShareEqualization.Examples.an_overlapping_credit_is_applied_before_calculating_the_retained_heirs_surplus",
+            "GermanLegalLean.IndependentCompulsoryShare2316.the_same_transfer_is_counted_on_both_legal_routes_only_at_half_of_its_historical_credit",
+            "GermanLegalLean.IndependentCompulsoryShare2316.an_identical_credit_can_remove_the_surplus_or_expose_a_contradictory_no_credit_record",
+            "GermanLegalLean.Independent2316CreditCompleteness.a_second_effective_credit_leaves_the_one_already_used_in_the_same_claim_insufficient",
+            "GermanLegalLean.Independent2316CreditCompleteness.another_effective_credit_for_the_same_claim_exposes_a_contradictory_complete_no_credit_record",
+            "GermanLegalLean.Independent2316ExcludedAdvancement.an_excluded_gift_can_neither_receive_half_credit_nor_support_a_surplus_from_the_equalization"
+          ],
+          "caseIds": [
+            "CPEQ-EXACT-DOUBLE-RELEVANCE-ONLY-HALF",
+            "CPEQ-CREDIT-ELIMINATES-THE-HYPOTHETICAL-SURPLUS",
+            "CPEQ-SAME-TITLE-DIFFERENT-TRANSFER"
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Die strukturierte hypothetische Teilungsgruppe wird von den wirklichen Erben für den Zahlungsanspruch getrennt. Die noch offenen familienrechtlichen Daten und die rechtliche Einordnung einer Zuwendung oder Leistung sind ausdrücklich typisierte Fallfeststellungen.",
+    "Bei gleichzeitig eingreifender Ausgleichung von Leistungen und Zuwendungen muss das gemeinsame rechtlich abgestimmte Rechenergebnis für genau denselben Ausschnitt belegt sein. Ein einzelner exakt bezeichneter Ausschlussposten kann in einer Zuwendungsrechnung unmittelbar berücksichtigt werden. Bei einem Ausschluss aus einem kombinierten Verteilungsbestand oder bei mehreren einander beeinflussenden Ausschlüssen bleibt die gemeinsame Neuberechnung gesondert offen.",
+    "Rechnet exakt in einer gemeinsamen Währung und mit vorgegebenen rechtlich geprüften Werten. Bewertung zu anderen Stichtagen, Währungsumrechnung, negative Nachlasswerte bei der gewählten Ausgleichungsrechnung und besondere Quotenanpassungen sind eigenständige Fragen."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Aktueller konsolidierter Lesestand. Die zeitliche Anwendbarkeit früherer Einzelfassungen wurde nicht allgemein ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "2050",
+          "xmlDocumentId": "BJNR001950896BJNE200202377",
+          "sha256": "52f1eabdfad42a78b3c8d5689c3aeffb8b1a13794e79555abe32a33b78de3d21",
+          "pinpoint": "Abs. 1. Ausstattungsart und Wirksamkeitsbereich einer Ausschlussbestimmung",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+            "bgb.2316.3.1.qualifying-advancement-cannot-be-excluded-to-the-compulsory-claimants-detriment"
+          ]
+        },
+        {
+          "paragraph": "2055",
+          "xmlDocumentId": "BJNR001950896BJNE200702377",
+          "sha256": "695c80ad87f260bf23cdd90177831f3f3ceada685a99da81dfe923de60d09eef",
+          "pinpoint": "Abs. 1 und 2. Bezifferte Ausgleichung der lebzeitigen Zuwendungen in der Teilungsgruppe",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+            "bgb.2316.3.1.qualifying-advancement-cannot-be-excluded-to-the-compulsory-claimants-detriment",
+            "bgb.2316.4.1.the-same-credited-equalized-transfer-is-credited-at-half-value"
+          ]
+        },
+        {
+          "paragraph": "2056",
+          "xmlDocumentId": "BJNR001950896BJNE200802377",
+          "sha256": "650f5b3feebe2b3d723c1a9bff8ffd453e19a86e64bfe34b4b1c041f01be1d02",
+          "pinpoint": "Verteilung bei vorempfangenen Mehrbeträgen und Ausscheiden einzelner Teilnehmer",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+            "bgb.2316.3.1.qualifying-advancement-cannot-be-excluded-to-the-compulsory-claimants-detriment"
+          ]
+        },
+        {
+          "paragraph": "2057a",
+          "xmlDocumentId": "BJNR001950896BJNE201003140",
+          "sha256": "d2091392c7a6ef595137d9d582a1a23c6a90d92604183e128ff089e1d4b5b975",
+          "pinpoint": "Abs. 1 bis 4. Ausgleichung besonderer Leistungen, Bemessung und Verteilung",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution"
+          ]
+        },
+        {
+          "paragraph": "2303",
+          "xmlDocumentId": "BJNR001950896BJNE224902377",
+          "sha256": "5a0d54689e62c974487e994776bde8d7e6d0c06b35c758cf5ebf70972fc41a5a",
+          "pinpoint": "Abs. 1. Der Pflichtteil beträgt die Hälfte des Wertes des gesetzlichen Erbteils",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+            "bgb.2316.2.1.equalized-compulsory-share-can-exceed-retained-inheritance-even-at-statutory-half"
+          ]
+        },
+        {
+          "paragraph": "2310",
+          "xmlDocumentId": "BJNR001950896BJNE225602377",
+          "sha256": "1974135cc93657fe7de354f3868e27e4a6a1cec36d852eae18e77ecdf61df184",
+          "pinpoint": "Für den hypothetischen gesetzlichen Erbteil maßgebliche Personen",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+            "bgb.2316.1.2.descendant-excluded-by-inheritance-waiver-is-left-out"
+          ]
+        },
+        {
+          "paragraph": "2311",
+          "xmlDocumentId": "BJNR001950896BJNE225702377",
+          "sha256": "1a341b2061fb24cc985767450bb05b860ff9ceebda8be036a492bd3d195b9090",
+          "pinpoint": "Abs. 1. Wertansatz und Erbfall als Bewertungsstichtag",
+          "usedBy": [
+            "bgb.2316.1.1.compulsory-share-uses-hypothetically-equalized-statutory-distribution",
+            "bgb.2316.2.1.equalized-compulsory-share-can-exceed-retained-inheritance-even-at-statutory-half"
+          ]
+        },
+        {
+          "paragraph": "2315",
+          "xmlDocumentId": "BJNR001950896BJNE226102377",
+          "sha256": "b309cb7321a2ce3105ebafc52c79bd26e5610842b45f3f764de715174ac1cb19",
+          "pinpoint": "Konkrete Anrechnung und historischer Zuwendungswert",
+          "usedBy": [
+            "bgb.2316.4.1.the-same-credited-equalized-transfer-is-credited-at-half-value"
+          ]
+        },
+        {
+          "paragraph": "2346",
+          "xmlDocumentId": "BJNR001950896BJNE229402377",
+          "sha256": "162b013be2d2bfa5e33aded546335033ee5a32826d9ac16c1cd92ebd1ff961ce",
+          "pinpoint": "Abs. 1 und 2. Umfang eines wirksamen Erbverzichts im Unterschied zum reinen Pflichtteilsverzicht",
+          "usedBy": [
+            "bgb.2316.1.2.descendant-excluded-by-inheritance-waiver-is-left-out"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentCompulsoryShareEqualization",
+    "GermanLegalLean.Verification.IndependentCompulsoryDescendantGroup",
+    "GermanLegalLean.Verification.IndependentCompulsoryEqualizationFixtures",
+    "GermanLegalLean.Verification.IndependentCompulsoryEqualizationCredits",
+    "GermanLegalLean.Verification.IndependentCompulsoryAdvancementExclusion"
+  ]
+}

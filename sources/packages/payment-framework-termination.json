@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "payment-framework-termination",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PaymentFrameworkExitCases",
+  "limits": [
+    "Ordentliche Kündigungen von Nutzer und Anbieter haben eigenständige Voraussetzungen. Verwendet wird der genau zugeordnete Zugang. Kündigungswirkung und zum Bewertungszeitpunkt tatsächlich eingetretenes Ende werden getrennt geprüft.",
+    "Monate werden nach §§ 187 Abs. 1 und 188 Abs. 2 und 3 nach Kalendertagen berechnet. Das Modell verwendet eine Mindestzeit ab Zugangsereignis. § 193 verschiebt in diesem Ansatz keine schon zugegangene Erklärung am Ende einer laufenden Mindestzeit.",
+    "Die einschlägige besondere fristlose Kündigung nach § 675g Abs. 2 kann unmittelbar an die anteilige Abrechnung angeschlossen werden. Andere Beendigungsgründe benötigen eine gesonderte, auf denselben Vertrag, Akt und Zeitpunkt bezogene Feststellung.",
+    "Entgeltaufteilung und Rückerstattung berücksichtigen den bezeichneten Abrechnungszeitraum und die tatsächlich zugeordneten Zahlungen. Ein nicht genau teilbarer Centbetrag bleibt offen, solange keine rechtlich anerkannte Rundung oder Aufteilung vorliegt. Eine Kontogebühr für tatsächlich andere Leistungen benötigt ihren eigenen Rechtsgrund.",
+    "Die Originaldatei der Richtlinie (EU) 2015/2366 war an den geprüften amtlichen Endpunkten nicht abrufbar. Die Unterschiede zum Richtlinienmodell unter Art. 55 sind über die amtliche Begründung aus BT-Drs. 18/11495 und die geltende BGB-Regel offengelegt."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PaymentFrameworkExit",
+    "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit"
+  ],
+  "sections": [
+    {
+      "paragraph": "675h",
+      "xmlDocumentId": "BJNR001950896BJNE266301123",
+      "sha256": "a04937b5d2ad5e8e16a6db6dc854c77770667dc339da4fd5ff809c2ce5a64b65",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstnutzer kann den Zahlungsdiensterahmenvertrag, auch wenn dieser für einen bestimmten Zeitraum geschlossen ist, jederzeit ohne Einhaltung einer Kündigungsfrist kündigen, sofern nicht eine Kündigungsfrist vereinbart wurde.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.identified",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.UserTerms.satisfied",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.byUser"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.user_termination_distinguishes_no_period_valid_month_and_invalid_longer_period",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.conditional_termination_rights_and_calendar_end_behave_separately",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.exit_authority_does_not_override_conflicting_dates_for_the_same_framework_closure"
+          ],
+          "caseIds": [
+            "675h-NUTZERFRIST"
+          ],
+          "premises": [
+            "Zugang der konkreten Nutzerkündigung und rechtlicher Beendigungszeitpunkt sind zugeordnet. Fehlen einer wirksamen Frist braucht eine ausdrücklich vollständige Feststellung. Vertragstyp und Befristung sind von der Anbieterbefugnis getrennt."
+          ]
+        },
+        {
+          "id": "bgb.675h.1.2.agreed-user-period-over-one-month-ineffective",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Vereinbarung einer Kündigungsfrist von mehr als einem Monat ist unwirksam.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Duration.withinUserCap",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.UserPeriod.bound",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.UserPeriod.ineffective",
+            "GermanLegalLean.BGB.PaymentFrameworkProtection.Application.provenDeparture"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.user_termination_distinguishes_no_period_valid_month_and_invalid_longer_period",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.conditional_termination_rights_and_calendar_end_behave_separately",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.exit_authority_does_not_override_conflicting_dates_for_the_same_framework_closure"
+          ],
+          "caseIds": [
+            "675h-NUTZERFRIST"
+          ],
+          "premises": [
+            "Monatsgrenze wird bei Vereinbarung in Kalendermonaten konkret verglichen. Bei einer anderen Einheit ist der rechtliche Vergleich erforderlich. Eine gesetzlich abdingbare Position verlangt eine zugeordnete, wirksam belegte Abweichung."
+          ]
+        },
+        {
+          "id": "bgb.675h.2.1.provider-termination-only-indefinite-and-agreed",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "wenn der Vertrag auf unbestimmte Zeit geschlossen wurde und das Kündigungsrecht vereinbart wurde",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.FixedTerm.indefinite",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.ProviderAuthority.allowed",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.byProvider"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.provider_exit_requires_indefinite_contract_authority_real_calendar_two_months_and_form",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.conditional_termination_rights_and_calendar_end_behave_separately",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.exit_authority_does_not_override_conflicting_dates_for_the_same_framework_closure"
+          ],
+          "caseIds": [
+            "675h-ANBIETERFRIST-UND-FORM"
+          ],
+          "premises": [
+            "Der unbefristete Charakter genau dieses Vertrags und der Bestand des vereinbarten Kündigungsrechts zum Zugangszeitpunkt sind separat festzustellen."
+          ]
+        },
+        {
+          "id": "bgb.675h.2.2.provider-notice-period-at-least-two-months",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Die Kündigungsfrist darf zwei Monate nicht unterschreiten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.notEarlierThanCalendarMonths",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.byProvider"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.provider_exit_requires_indefinite_contract_authority_real_calendar_two_months_and_form",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.conditional_termination_rights_and_calendar_end_behave_separately",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.exit_authority_does_not_override_conflicting_dates_for_the_same_framework_closure"
+          ],
+          "caseIds": [
+            "675h-ANBIETERFRIST-UND-FORM"
+          ],
+          "premises": [
+            "Frist läuft ab tatsächlichem Zugang als Ereignisfrist. Die Monatsfrist endet mit Ablauf des nach §§ 187 Abs. 1, 188 Abs. 2 und 3 bestimmten Tages. Beide Zeitmarken werden konkret verglichen."
+          ]
+        },
+        {
+          "id": "bgb.675h.2.3.provider-termination-uses-article-248-form",
+          "absatz": "2",
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Die Kündigung ist in der in Artikel 248 §§ 2 und 3 des Einführungsgesetzes zum Bürgerlichen Gesetzbuche vorgesehenen Form zu erklären.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.byProvider"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.provider_exit_requires_indefinite_contract_authority_real_calendar_two_months_and_form",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.conditional_termination_rights_and_calendar_end_behave_separately",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.exit_authority_does_not_override_conflicting_dates_for_the_same_framework_closure"
+          ],
+          "caseIds": [
+            "675h-ANBIETERFRIST-UND-FORM"
+          ],
+          "premises": [
+            "Die zugängliche tatsächliche Erklärung wahrt nach Art. 248 §§ 2 und 3 Form, Sprache, Verständlichkeit und Dauerhaftigkeit."
+          ]
+        },
+        {
+          "id": "bgb.675h.3.1.regular-charges-only-proportionate-through-contract-end",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Fall der Kündigung sind regelmäßig erhobene Entgelte nur anteilig bis zum Zeitpunkt der Beendigung des Vertrags zu entrichten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.ExitBasis.operates",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Exit.alreadyEnded",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.RegularCharge.bound",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.RegularCharge.allocable",
+            "GermanLegalLean.BGB.PaymentFrameworkExit.RegularCharge.beforeEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.period_charges_and_prepayment_require_actual_termination_and_complete_amount_attribution",
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.genuine_special_termination_reuses_the_charge_and_end_rules",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.lawful_exit_allocates_explicit_exact_shares_of_periodic_and_prepaid_charges",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.the_same_receipt_occurrence_cannot_be_prepayment_on_a_different_date"
+          ],
+          "caseIds": [
+            "675h-ANTEIL-UND-VORAUSZAHLUNG",
+            "675h-FOLGE-NACH-AENDERUNGSKUENDIGUNG"
+          ],
+          "premises": [
+            "Beendigung ist rechtlich tatsächlich eingetreten. Ausschnitt, ganzes Entgelt und Zeitraum sind belegt. Bei exakt teilbarer rechtlich zugelassener Tickbemessung wird der Anteil berechnet, bei Centbruch die konkrete Rundungsentscheidung oder Aufteilung gesondert festgestellt. Die Sonderkündigung nach § 675g Abs. 2 wird mit ihrem konkreten Zugang verbunden."
+          ]
+        },
+        {
+          "id": "bgb.675h.3.2.refund-proportionate-prepayment-for-later-time",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Im Voraus gezahlte Entgelte, die auf die Zeit nach Beendigung des Vertrags fallen, sind anteilig zu erstatten.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.Prepayment.refundAfterEnd"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.period_charges_and_prepayment_require_actual_termination_and_complete_amount_attribution",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.lawful_exit_allocates_explicit_exact_shares_of_periodic_and_prepaid_charges",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.the_same_receipt_occurrence_cannot_be_prepayment_on_a_different_date"
+          ],
+          "caseIds": [
+            "675h-ANTEIL-UND-VORAUSZAHLUNG"
+          ],
+          "premises": [
+            "Tatsächliche Vorauszahlung und Zuordnung zur regelmäßig erhobenen Gebühr sind Voraussetzung. Volle Zahlung und ausdrücklich bestimmte Teilzuordnung werden gesondert geprüft. Vorauszahlungsbetrag, Umfang nach Vertragsende und zulässiger Anteil begrenzen die Erstattung."
+          ]
+        },
+        {
+          "id": "bgb.675h.4.1.no-fee-agreement-for-termination",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Zahlungsdienstleister darf mit dem Zahlungsdienstnutzer für die Kündigung des Zahlungsdiensterahmenvertrags kein Entgelt vereinbaren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.PaymentFrameworkExit.ExitFee.prohibited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PaymentFrameworkExitCases.prohibition_of_termination_fees_does_not_depend_on_the_contracts_age",
+            "GermanLegalLean.Verification.IndependentPaymentFrameworkChangesAndExit.lawful_exit_allocates_explicit_exact_shares_of_periodic_and_prepaid_charges"
+          ],
+          "caseIds": [
+            "675h-KEIN-ENTGELT-FUER-KUENDIGUNG"
+          ],
+          "premises": [
+            "Gebührenregel betrifft gerade die Kündigung als solche. Die Dauer seit Abschluss ist keine Voraussetzung der Verbotsnorm. Quote für sonstige Leistungen ist eine andere Frage."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "675e",
+          "xmlDocumentId": "BJNR001950896BJNE266001123",
+          "sha256": "42f6048651b3b6af3837216046cac6ae3359fb124077152374298ba2fffca8e5",
+          "pinpoint": "Abs. 1, 2 und 4 für die beweisabhängige Wirksamkeit etwaiger Abweichungen",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.1.2.agreed-user-period-over-one-month-ineffective",
+            "bgb.675h.2.1.provider-termination-only-indefinite-and-agreed",
+            "bgb.675h.2.3.provider-termination-uses-article-248-form",
+            "bgb.675h.3.1.regular-charges-only-proportionate-through-contract-end",
+            "bgb.675h.3.2.refund-proportionate-prepayment-for-later-time",
+            "bgb.675h.4.1.no-fee-agreement-for-termination"
+          ]
+        },
+        {
+          "paragraph": "675f",
+          "xmlDocumentId": "BJNR001950896BJNE266101123",
+          "sha256": "4ce6eb943d9ef86719a5c1be03933d340240868204f7612c7f650b2ca6ec3664",
+          "pinpoint": "Abs. 2 für den konkret qualifizierten Rahmenvertrag",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.2.1.provider-termination-only-indefinite-and-agreed",
+            "bgb.675h.3.1.regular-charges-only-proportionate-through-contract-end"
+          ]
+        },
+        {
+          "paragraph": "675g",
+          "xmlDocumentId": "BJNR001950896BJNE266200140",
+          "sha256": "764964898865395cd7a416c45f90dc76e1dbafc0afd639c050c199a3be9e94fc",
+          "pinpoint": "Abs. 2 für die formale Zuordnung einer dort wirksam ausgeübten fristlosen Kündigung",
+          "usedBy": [
+            "bgb.675h.3.1.regular-charges-only-proportionate-through-contract-end"
+          ]
+        },
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Gesonderte Zugangsprüfung, Zustandekommen und Adressat der Kündigung",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.2.1.provider-termination-only-indefinite-and-agreed",
+            "bgb.675h.2.2.provider-notice-period-at-least-two-months"
+          ]
+        },
+        {
+          "paragraph": "186",
+          "xmlDocumentId": "BJNR001950896BJNE017802377",
+          "sha256": "58c4eeda09923580821a7e7c28a101bff847cecc303da959bee3ae9e1a8c6d44",
+          "pinpoint": "Gesetzliche Frist- und Terminsbestimmungen",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.2.2.provider-notice-period-at-least-two-months"
+          ]
+        },
+        {
+          "paragraph": "187",
+          "xmlDocumentId": "BJNR001950896BJNE017902377",
+          "sha256": "403556fd0797811192281ef43531753c166ccb6ef441b094162748f81f9df518",
+          "pinpoint": "Abs. 1, Tag des Zugangsereignisses wird nicht mitgerechnet",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.2.2.provider-notice-period-at-least-two-months"
+          ]
+        },
+        {
+          "paragraph": "188",
+          "xmlDocumentId": "BJNR001950896BJNE018002377",
+          "sha256": "94fce0dfa0016a9da344e109cb92f63d925222af4ceb291577f40224f6dd605a",
+          "pinpoint": "Abs. 2 und 3 für korrespondierende Kalendertage und fehlenden Kalendertag",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.2.2.provider-notice-period-at-least-two-months"
+          ]
+        },
+        {
+          "paragraph": "193",
+          "xmlDocumentId": "BJNR001950896BJNE018502377",
+          "sha256": "d3b9c5bb8d0eeaa13f2417b5d83862bcbe8f004dcf0f4dcfead0b53e886c14df",
+          "pinpoint": "Späteste Erklärung und Leistung bleiben von der hier berechneten Mindestzeit nach tatsächlichem Zugang zu unterscheiden",
+          "usedBy": [
+            "bgb.675h.2.2.provider-notice-period-at-least-two-months"
+          ]
+        }
+      ]
+    }
+  ],
+  "crossReferences": [
+    {
+      "sourceId": "egbgb-gii-xml-20261119-215516",
+      "originalDownloadSourceId": "gii-egbgb-direkt-20261209",
+      "url": "https://www.gesetze-im-internet.de/bgbeg/xml.zip",
+      "retrievedAt": "2026-12-09T06:56:05Z",
+      "xmlPath": "sources/originals/egbgb-gii-xml-20261119-215516/BJNR006049896.xml",
+      "xmlSha256": "624854c58decfc3959898e4c8eea7c18c77a536647d88d64fddf9eaea24987f6",
+      "providerBuildDate": "20261119215516",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 21.9.1994 I 2494; 1997, 1061;",
+        "zuletzt geändert durch Art. 16 G v. 22.10.2026 I Nr. 321"
+      ],
+      "temporalApplicability": "Art. 229 § 45 Abs. 5 EGBGB erfasst Schuldverhältnisse, die ab dem 13. Januar 2018 entstanden sind.",
+      "provisions": [
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 2",
+          "citation": "Art. 248 § 2 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234401123",
+          "sha256": "d3a7635ec95e8148b55561331de4f0065825a2a4115e0937b1a891c4bd10d114",
+          "status": "external-premise",
+          "excerpt": "in leicht verständlichen Worten und in klarer und verständlicher Form",
+          "usedBy": [
+            "bgb.675h.2.3.provider-termination-uses-article-248-form"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 248",
+          "provision": "§ 3",
+          "citation": "Art. 248 § 3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE234501360",
+          "sha256": "f3a0870fee14a762734e824d60e39921217ba69da80ff3326e0e9e86fb00ff2e",
+          "status": "external-premise",
+          "excerpt": "auf einem dauerhaften Datenträger mitzuteilen",
+          "usedBy": [
+            "bgb.675h.2.3.provider-termination-uses-article-248-form"
+          ]
+        },
+        {
+          "law": "EGBGB",
+          "article": "Art 229",
+          "provision": "§ 45",
+          "citation": "Art. 229 § 45 Abs. 1–3 EGBGB",
+          "xmlDocumentId": "BJNR006049896BJNE242100123",
+          "sha256": "f0859388eaa1f8a955bbcd473226041ce400ec2bc586a83b5f4e4d70c1a9450e",
+          "status": "external-premise",
+          "excerpt": "erst ab dem 13. Januar 2018 mit der Abwicklung eines Zahlungsvorgangs begonnen worden ist",
+          "usedBy": [
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term",
+            "bgb.675h.2.1.provider-termination-only-indefinite-and-agreed"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-18-11495",
+      "path": "sources/originals/bt-drs-18-11495/1811495.pdf",
+      "url": "https://dserver.bundestag.de/btd/18/114/1811495.pdf",
+      "sha256": "a88e585e214e0c002c19896ca58cc1d03cffc7ab57a7bebe358a9577768f787b",
+      "retrievedAt": "2026-12-09T16:37:53.442301Z",
+      "issuedAt": "2017-03-13",
+      "type": "legislative-material",
+      "normativeTemporalApplicability": null,
+      "title": "BT-Drs. 18/11495, Gesetzentwurf zur Umsetzung der Zweiten Zahlungsdiensterichtlinie",
+      "versionDifference": "Begründung des Gesetzes zur Umsetzung der zweiten Zahlungsdiensterichtlinie. Die Modellbedingungen stammen aus dem gepinnten geltenden Wortlaut.",
+      "locations": [
+        {
+          "pages": "Druck-S. 155",
+          "context": "Das deutsche Recht belässt die ordentliche Kündigung des Zahlungsdiensterahmens ohne Kündigungsentgelt, auch bei einer bisherigen Dauer von weniger als sechs Monaten.",
+          "usedBy": [
+            "bgb.675h.4.1.no-fee-agreement-for-termination",
+            "bgb.675h.1.1.user-may-terminate-even-fixed-term"
+          ]
+        }
+      ]
+    }
+  ]
+}

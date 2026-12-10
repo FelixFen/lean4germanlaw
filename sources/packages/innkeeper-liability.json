@@ -1,0 +1,663 @@
+{
+  "schemaVersion": 1,
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "id": "innkeeper-liability",
+  "leanModule": "GermanLegalLean.Statutes.BGB.InnkeeperLiabilityCases",
+  "limits": [
+    "Tatsächliche Aufnahme, allgemeine oder individuelle Einbringungsanweisung, gegebene oder scheinbare Bestellung, zeitlicher Obhutsbereich und Sachklassifikation werden individuell festgestellt. Die Eigenschaft einer Sache als Fahrzeug, Tier oder im Fahrzeug belassene Sache betrifft die hier geprüfte Schadensersatzpflicht.",
+    "Angemessene Frist der vorherigen oder nachherigen Obhut, höhere Gewalt, ursächliche Beschaffenheit, rechtlich maßgebliche Unterbringungsgebühr und Einordnung einer Sache als Kostbarkeit werden nicht automatisch angenommen. Der Tagespreis und die Höhe des Schadens werden für dieses Modell in Euro-Cent bewertet.",
+    "Die Berechnung nach § 702 ermittelt den Betrag vor möglichem Erlöschen. `recoverableAmount` verbindet ihn mit der §-703-Prüfung. Rechtzeitig zugegangene Anzeige, tatsächliche Kenntnis und Reichweite konkreter Verschuldens- oder Aufbewahrungsbelege werden unabhängig davon festgestellt."
+  ],
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.InnkeeperLiability",
+    "GermanLegalLean.Statutes.BGB.InnkeeperRemedies",
+    "GermanLegalLean.Verification.IndependentInnkeeperLiability"
+  ],
+  "sections": [
+    {
+      "paragraph": "701",
+      "xmlDocumentId": "BJNR001950896BJNE072802377",
+      "sha256": "f429de6fd9392434dd386d82a25255e94a349c4626e7d3b235e55716684e178e",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.701.1.1.commercial-innkeeper-compensates-damage-to-guests-introduced-property",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Ein Gastwirt, der gewerbsmäßig Fremde zur Beherbergung aufnimmt, hat den Schaden zu ersetzen, der durch den Verlust, die Zerstörung oder die Beschädigung von Sachen entsteht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.Stay.bound",
+            "GermanLegalLean.BGB.InnkeeperLiability.Property.bound",
+            "GermanLegalLean.BGB.InnkeeperLiability.Bringing.introduced",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.inProtectedScope",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.bound",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.actual_introduction_depends_on_placement_phase_and_a_real_authorized_actor",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.a_return_before_the_current_introduction_does_not_determine_protection_for_it",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.actual_commercial_admission_and_this_guests_proved_damage_suffice_with_the_bound_exclusions_absent",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.distinct_introduction_routes_apply_the_concrete_staff_role_and_qualified_before_or_after_window",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.each_of_the_object_and_causation_exclusions_is_independently_triggered"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Tatsächlich gewerbsmäßige Aufnahme, konkret eingebrachter Gegenstand und individuell verursachter Schaden im fortdauernden Schutzbereich. Eine tatsächlich vorher abgeholte Sache hat für diese Einbringung einen anderen Schutzstand."
+          ]
+        },
+        {
+          "id": "bgb.701.2.1.1.brought-to-inn-during-guest-admission",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "in die Gastwirtschaft",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.Stay.during",
+            "GermanLegalLean.BGB.InnkeeperLiability.Bringing.introduced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.actual_introduction_depends_on_placement_phase_and_a_real_authorized_actor",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.actual_commercial_admission_and_this_guests_proved_damage_suffice_with_the_bound_exclusions_absent",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.distinct_introduction_routes_apply_the_concrete_staff_role_and_qualified_before_or_after_window",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.each_of_the_object_and_causation_exclusions_is_independently_triggered",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.return_of_the_identified_property_can_end_protection_before_a_separate_later_theft"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Während der tatsächlich belegten Aufnahme wurde die genau bezeichnete Sache in dieselbe Gastwirtschaft gebracht."
+          ]
+        },
+        {
+          "id": "bgb.701.2.1.1.taken-to-designated-outside-location-during-admission",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "an einen von dem Gastwirt oder dessen Leuten angewiesenen oder von dem Gastwirt allgemein hierzu bestimmten Ort außerhalb der Gastwirtschaft gebracht",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.Designation.bound",
+            "GermanLegalLean.BGB.InnkeeperLiability.Bringing.introduced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.actual_introduction_depends_on_placement_phase_and_a_real_authorized_actor",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.actual_commercial_admission_and_this_guests_proved_damage_suffice_with_the_bound_exclusions_absent",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.distinct_introduction_routes_apply_the_concrete_staff_role_and_qualified_before_or_after_window",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.each_of_the_object_and_causation_exclusions_is_independently_triggered",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.return_of_the_identified_property_can_end_protection_before_a_separate_later_theft"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Konkrete Einzelanweisung durch berechtigte Person oder allgemeine dem Gastwirt selbst zurechenbare Ortsbestimmung und tatsächlich passende Stelle außerhalb des Betriebs."
+          ]
+        },
+        {
+          "id": "bgb.701.2.1.1.taken-into-external-custody-during-admission",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "sonst außerhalb der Gastwirtschaft von dem Gastwirt oder dessen Leuten in Obhut genommen sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.UndertakingActor.qualifies",
+            "GermanLegalLean.BGB.InnkeeperLiability.Bringing.introduced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.actual_introduction_depends_on_placement_phase_and_a_real_authorized_actor",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.actual_commercial_admission_and_this_guests_proved_damage_suffice_with_the_bound_exclusions_absent",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.distinct_introduction_routes_apply_the_concrete_staff_role_and_qualified_before_or_after_window",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.each_of_the_object_and_causation_exclusions_is_independently_triggered",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.return_of_the_identified_property_can_end_protection_before_a_separate_later_theft"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Tatsächliche Obhutsübernahme außerhalb durch den belegten Gastwirt oder seine zuordnungsfähigen Leute, während derselbe Gast aufgenommen ist."
+          ]
+        },
+        {
+          "id": "bgb.701.2.1.2.taken-into-custody-within-reasonable-interval-around-admission",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "innerhalb einer angemessenen Frist vor oder nach der Zeit, in der der Gast zur Beherbergung aufgenommen war, von dem Gastwirt oder seinen Leuten in Obhut genommen sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.Stay.withEnd",
+            "GermanLegalLean.BGB.InnkeeperLiability.UndertakingActor.qualifies",
+            "GermanLegalLean.BGB.InnkeeperLiability.Bringing.introduced"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.actual_introduction_depends_on_placement_phase_and_a_real_authorized_actor",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.actual_commercial_admission_and_this_guests_proved_damage_suffice_with_the_bound_exclusions_absent",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.distinct_introduction_routes_apply_the_concrete_staff_role_and_qualified_before_or_after_window",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.each_of_the_object_and_causation_exclusions_is_independently_triggered",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.return_of_the_identified_property_can_end_protection_before_a_separate_later_theft"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Tatsächliche Obhut und bestätigte rechtlich angemessene konkreten Abstände vor Aufnahme oder nach tatsächlichem Aufenthaltsende."
+          ]
+        },
+        {
+          "id": "bgb.701.2.2.staff-appointed-or-reasonably-appearing-appointed",
+          "absatz": "2",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn sie dazu bestellt oder nach den Umständen als dazu bestellt anzusehen waren.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.StaffAuthority.qualifies",
+            "GermanLegalLean.BGB.InnkeeperLiability.UndertakingActor.qualifies"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.actual_introduction_depends_on_placement_phase_and_a_real_authorized_actor",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.actual_commercial_admission_and_this_guests_proved_damage_suffice_with_the_bound_exclusions_absent",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.distinct_introduction_routes_apply_the_concrete_staff_role_and_qualified_before_or_after_window",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.each_of_the_object_and_causation_exclusions_is_independently_triggered",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.return_of_the_identified_property_can_end_protection_before_a_separate_later_theft"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Bestellung oder zurechenbar nach den Umständen erkennbare Bestellung für genau die tatsächlich ausgeführte Anweisung oder Obhutsübernahme."
+          ]
+        },
+        {
+          "id": "bgb.701.3.1.loss-caused-by-guest-companion-or-admitted-person",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "von dem Gast, einem Begleiter des Gastes oder einer Person, die der Gast bei sich aufgenommen hat,",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.ExcludedCauses.blocks",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.subject_and_causal_exclusions_have_separate_provable_witnesses",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.general_designation_requires_the_innkeeper_and_all_selected_actual_times_must_agree",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.the_calculated_amount_and_its_recoverability_after_notice_follow_distinct_legal_conditions"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Konkrete kausale Zuordnung zum Gast, seinem Begleiter oder einer von ihm aufgenommenen Person, ein eigener Beleg pro Alternative."
+          ]
+        },
+        {
+          "id": "bgb.701.3.1.loss-caused-by-nature-of-property",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "durch die Beschaffenheit der Sachen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.ExcludedCauses.blocks",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.subject_and_causal_exclusions_have_separate_provable_witnesses",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.general_designation_requires_the_innkeeper_and_all_selected_actual_times_must_agree",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.the_calculated_amount_and_its_recoverability_after_notice_follow_distinct_legal_conditions"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Verlust oder Schaden wird tatsächlich durch die identifizierte Beschaffenheit gerade derselben Sache verursacht."
+          ]
+        },
+        {
+          "id": "bgb.701.3.1.loss-caused-by-force-majeure",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "oder durch höhere Gewalt verursacht wird.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.ExcludedCauses.blocks",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.subject_and_causal_exclusions_have_separate_provable_witnesses",
+            "GermanLegalLean.Verification.IndependentInnkeeperLiability.general_designation_requires_the_innkeeper_and_all_selected_actual_times_must_agree",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.the_calculated_amount_and_its_recoverability_after_notice_follow_distinct_legal_conditions"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Rechtlich beurteilte höhere Gewalt steht mit dem konkret nachgewiesenen Verlust, der Zerstörung oder der Beschädigung kausal in Verbindung."
+          ]
+        },
+        {
+          "id": "bgb.701.4.1.exclude-vehicles",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Die Ersatzpflicht erstreckt sich nicht auf Fahrzeuge",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.Property.excludedFromReplacement",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.subject_and_causal_exclusions_have_separate_provable_witnesses",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.an_inconsistent_shared_event_cannot_establish_claim_forfeiture"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Genau der geschädigte Gegenstand ist tatsächlich als Fahrzeug bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.701.4.1.exclude-property-left-in-vehicle",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "auf Sachen, die in einem Fahrzeug belassen worden sind",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.VehicleReview.excludes",
+            "GermanLegalLean.BGB.InnkeeperLiability.Property.excludedFromReplacement",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.subject_and_causal_exclusions_have_separate_provable_witnesses",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.an_inconsistent_shared_event_cannot_establish_claim_forfeiture"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Die konkret geschädigte Sache wurde in dem genau bezeichneten Fahrzeug beim relevanten Verlustereignis tatsächlich belassen."
+          ]
+        },
+        {
+          "id": "bgb.701.4.1.exclude-living-animals",
+          "absatz": "4",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "und auf lebende Tiere.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperLiability.Property.excludedFromReplacement",
+            "GermanLegalLean.BGB.InnkeeperLiability.Damage.entitlement"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.subject_and_causal_exclusions_have_separate_provable_witnesses",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.an_inconsistent_shared_event_cannot_establish_claim_forfeiture"
+          ],
+          "caseIds": [
+            "701-ERFASSTE-EINBRINGUNG-UND-AUSNAHMEN"
+          ],
+          "premises": [
+            "Der geschädigte, im Sachverhalt eingebrachte Gegenstand ist im konkret maßgeblichen Zeitpunkt rechtlich als lebendes Tier qualifiziert."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "702",
+      "xmlDocumentId": "BJNR001950896BJNE072903377",
+      "sha256": "ecc3d1a6d2dffac35dde7fd4bbc7c2bbccff3a968b3c91299336cc85513d7523",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.702.1.1.one-hundred-times-daily-price-between-600-and-3500-euro",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "bis zu einem Betrag, der dem Hundertfachen des Beherbergungspreises für einen Tag entspricht, jedoch mindestens bis zu dem Betrag von 600 Euro und höchstens bis zu dem Betrag von 3.500 Euro",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.DailyPrice.withAmount",
+            "GermanLegalLean.BGB.InnkeeperRemedies.Property.upperCap",
+            "GermanLegalLean.BGB.InnkeeperRemedies.statutoryCap",
+            "GermanLegalLean.BGB.InnkeeperRemedies.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.a_proved_amount_below_cap_stays_decidable_and_only_real_exceptions_lift_the_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.statutory_caps_multiply_the_daily_price_and_use_the_correct_floor_and_group_ceiling",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.custody_fault_and_impermissible_refusal_have_distinct_grounds_for_unbounded_damages"
+          ],
+          "caseIds": [
+            "702-BETRAGSGRENZEN-UND-UNBESCHRÄNKTHEIT"
+          ],
+          "premises": [
+            "Rechtlich für einen Tag maßgeblicher Preis des bezeichneten Aufenthalts positiv in Euro belegt. Betragsgrenzen und Ausnahmen werden individuell geprüft."
+          ]
+        },
+        {
+          "id": "bgb.702.1.1.800-euro-upper-limit-for-money-securities-and-precious-items",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "für Geld, Wertpapiere und Kostbarkeiten tritt an die Stelle von 3.500 Euro der Betrag von 800 Euro.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.Property.upperCap",
+            "GermanLegalLean.BGB.InnkeeperRemedies.statutoryCap",
+            "GermanLegalLean.BGB.InnkeeperRemedies.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.a_proved_amount_below_cap_stays_decidable_and_only_real_exceptions_lift_the_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.statutory_caps_multiply_the_daily_price_and_use_the_correct_floor_and_group_ceiling",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.custody_fault_and_impermissible_refusal_have_distinct_grounds_for_unbounded_damages"
+          ],
+          "caseIds": [
+            "702-BETRAGSGRENZEN-UND-UNBESCHRÄNKTHEIT"
+          ],
+          "premises": [
+            "Einordnung gerade dieser Sache als Geld, Wertpapier oder Kostbarkeit und Berechnung in Euro-Cent; sonst gewöhnliche Grenze."
+          ]
+        },
+        {
+          "id": "bgb.702.2.1.1.unlimited-liability-for-fault-of-innkeeper-or-staff",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "wenn der Verlust, die Zerstörung oder die Beschädigung von ihm oder seinen Leuten verschuldet ist",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.InnkeeperFault.unlimited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.fault",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.unlimited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.a_proved_amount_below_cap_stays_decidable_and_only_real_exceptions_lift_the_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.statutory_caps_multiply_the_daily_price_and_use_the_correct_floor_and_group_ceiling",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.custody_fault_and_impermissible_refusal_have_distinct_grounds_for_unbounded_damages"
+          ],
+          "caseIds": [
+            "702-BETRAGSGRENZEN-UND-UNBESCHRÄNKTHEIT"
+          ],
+          "premises": [
+            "Konkreter, den Schaden verursachender eigener Verschuldensbefund des Gastwirts oder der ihm fachlich zugeordneten Leute."
+          ]
+        },
+        {
+          "id": "bgb.702.2.1.2.unlimited-liability-for-actually-accepted-safekeeping",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "die er zur Aufbewahrung übernommen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.SafeReceipt.beforeDamage",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.accepted",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.unlimited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.a_proved_amount_below_cap_stays_decidable_and_only_real_exceptions_lift_the_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.statutory_caps_multiply_the_daily_price_and_use_the_correct_floor_and_group_ceiling",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.custody_fault_and_impermissible_refusal_have_distinct_grounds_for_unbounded_damages"
+          ],
+          "caseIds": [
+            "702-BETRAGSGRENZEN-UND-UNBESCHRÄNKTHEIT"
+          ],
+          "premises": [
+            "Nachgewiesene wirksame Annahme derselben eingebrachten Sache zur besonderen Aufbewahrung vor demselben Schaden."
+          ]
+        },
+        {
+          "id": "bgb.702.2.1.2.unlimited-liability-after-unlawfully-refused-safekeeping",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "deren Übernahme zur Aufbewahrung er entgegen der Vorschrift des Absatzes 3 abgelehnt hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.Refusal.unlawfullyRefused",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.refused",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.unlimited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.amountOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.a_proved_amount_below_cap_stays_decidable_and_only_real_exceptions_lift_the_cap",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.statutory_caps_multiply_the_daily_price_and_use_the_correct_floor_and_group_ceiling",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.custody_fault_and_impermissible_refusal_have_distinct_grounds_for_unbounded_damages"
+          ],
+          "caseIds": [
+            "702-BETRAGSGRENZEN-UND-UNBESCHRÄNKTHEIT"
+          ],
+          "premises": [
+            "Tatsächliches Angebot genau dieser eingebrachten Sache, §-702-III-Aufbewahrungspflicht und einschlägige Behälteranforderung. Zugeordnete Pflichtverletzung und echtes Schadensereignis."
+          ]
+        },
+        {
+          "id": "bgb.702.3.1.duty-to-take-money-securities-and-valuables-for-safekeeping",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "verpflichtet, Geld, Wertpapiere, Kostbarkeiten und andere Wertsachen zur Aufbewahrung zu übernehmen",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.OfferForSafekeeping.bound",
+            "GermanLegalLean.BGB.InnkeeperRemedies.OfferForSafekeeping.acceptanceOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.safekeeping_can_be_required_without_turning_a_valid_packaging_condition_into_wrongful_refusal",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.forfeiture_uses_actual_knowledge_and_a_complete_notice_record_with_two_statutory_exceptions"
+          ],
+          "caseIds": [
+            "702-AUFNAHMEVONWERTSACHEN"
+          ],
+          "premises": [
+            "Im konkreten Gastverhältnis angebotenes Gut ist eine der genannten Wertsachen, tatsächlich mit einem wirksamen Aufbewahrungsbegehren."
+          ]
+        },
+        {
+          "id": "bgb.702.3.1.excessive-value-extent-or-danger-excuses-safekeeping",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "im Hinblick auf die Größe oder den Rang der Gastwirtschaft von übermäßigem Wert oder Umfang oder dass sie gefährlich sind.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.OfferForSafekeeping.excepted",
+            "GermanLegalLean.BGB.InnkeeperRemedies.OfferForSafekeeping.acceptanceOwed"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.safekeeping_can_be_required_without_turning_a_valid_packaging_condition_into_wrongful_refusal",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.forfeiture_uses_actual_knowledge_and_a_complete_notice_record_with_two_statutory_exceptions"
+          ],
+          "caseIds": [
+            "702-AUFNAHMEVONWERTSACHEN"
+          ],
+          "premises": [
+            "Übermäßiger Wert, Umfang oder Gefährlichkeit wird für die exakt angebotene Wertsache und den konkreten Betrieb jeweils gesondert bestimmt."
+          ]
+        },
+        {
+          "id": "bgb.702.3.2.innkeeper-can-require-closed-or-sealed-container",
+          "absatz": "3",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Er kann verlangen, dass sie in einem verschlossenen oder versiegelten Behältnis übergeben werden.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.OfferForSafekeeping.mayRequireSealedContainer",
+            "GermanLegalLean.BGB.InnkeeperRemedies.ContainerReview.satisfied",
+            "GermanLegalLean.BGB.InnkeeperRemedies.Refusal.unlawfullyRefused"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.safekeeping_can_be_required_without_turning_a_valid_packaging_condition_into_wrongful_refusal",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.forfeiture_uses_actual_knowledge_and_a_complete_notice_record_with_two_statutory_exceptions"
+          ],
+          "caseIds": [
+            "702-AUFNAHMEVONWERTSACHEN"
+          ],
+          "premises": [
+            "Rechtlich einschlägige tatsächliche Anforderung eines verschlossenen oder versiegelten Behältnisses und ihre konkrete Erfüllung."
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "703",
+      "xmlDocumentId": "BJNR001950896BJNE073102377",
+      "sha256": "68ace1571dea007f95cbd59e3364facab0ad21d1fa5f16574767a36691108c41",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.703.0.1.lapse-without-prompt-notice-after-real-knowledge",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "erlischt, wenn nicht der Gast unverzüglich, nachdem er von dem Verlust, der Zerstörung oder der Beschädigung Kenntnis erlangt hat, dem Gastwirt Anzeige macht.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.Knowledge.bound",
+            "GermanLegalLean.BGB.InnkeeperRemedies.Report.bound",
+            "GermanLegalLean.BGB.InnkeeperRemedies.NoticeReview.missed",
+            "GermanLegalLean.BGB.InnkeeperRemedies.claimForfeited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.recoverableAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.mere_refusal_does_not_exempt_notice_but_actual_custody_and_actor_fault_do",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.a_known_cap_above_the_damage_refutes_other_amounts_even_with_unknown_exception",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.forfeiture_remains_open_if_potentially_prompt_reports_are_expressly_unreviewed"
+          ],
+          "caseIds": [
+            "703-SCHADENSANZEIGE-UND-FORDERUNGSERHALT"
+          ],
+          "premises": [
+            "Tatsächliche Kenntnis von genau demselben Verlust und tatsächlicher rechtlich relevanter Anzeigezugang. Unverzüglichkeit und vollständige Lage werden gesondert fachlich festgestellt."
+          ]
+        },
+        {
+          "id": "bgb.703.0.2.no-lapse-when-innkeeper-accepted-property-for-safekeeping",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn die Sachen von dem Gastwirt zur Aufbewahrung übernommen waren",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.SafeReceipt.beforeDamage",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.noLapseDespiteMissingNotice",
+            "GermanLegalLean.BGB.InnkeeperRemedies.claimForfeited"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.mere_refusal_does_not_exempt_notice_but_actual_custody_and_actor_fault_do",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.a_known_cap_above_the_damage_refutes_other_amounts_even_with_unknown_exception",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.forfeiture_remains_open_if_potentially_prompt_reports_are_expressly_unreviewed"
+          ],
+          "caseIds": [
+            "703-SCHADENSANZEIGE-UND-FORDERUNGSERHALT"
+          ],
+          "premises": [
+            "Tatsächlich erfolgte besondere Aufbewahrung derselben Sache durch den Gastwirt. Eine bloß pflichtwidrig verweigerte Annahme genügt hier nicht."
+          ]
+        },
+        {
+          "id": "bgb.703.0.2.no-lapse-when-innkeeper-or-staff-was-at-fault",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wenn der Verlust, die Zerstörung oder die Beschädigung von ihm oder seinen Leuten verschuldet ist.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.InnkeeperRemedies.InnkeeperFault.unlimited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.SpecialGrounds.noLapseDespiteMissingNotice",
+            "GermanLegalLean.BGB.InnkeeperRemedies.claimForfeited",
+            "GermanLegalLean.BGB.InnkeeperRemedies.recoverableAmount"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.InnkeeperLiabilityCases.mere_refusal_does_not_exempt_notice_but_actual_custody_and_actor_fault_do",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.a_known_cap_above_the_damage_refutes_other_amounts_even_with_unknown_exception",
+            "GermanLegalLean.Verification.IndependentInnkeeperRemedies.forfeiture_remains_open_if_potentially_prompt_reports_are_expressly_unreviewed"
+          ],
+          "caseIds": [
+            "703-SCHADENSANZEIGE-UND-FORDERUNGSERHALT"
+          ],
+          "premises": [
+            "Kausal erhebliches Verschulden des Gastwirts oder seiner konkret zugeordneten Leute genau für denselben Schaden erhält den Anspruch unabhängig von der Anzeige."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "130",
+          "xmlDocumentId": "BJNR001950896BJNE012203129",
+          "sha256": "2d76311902bd03b024e64992c11e8576f04012ef097c17deda8249a36e459970",
+          "pinpoint": "Abs. 1, gesondert festgestellter rechtlicher Zugang der konkret zugeordneten Erklärung",
+          "usedBy": [
+            "bgb.703.0.1.lapse-without-prompt-notice-after-real-knowledge",
+            "bgb.702.3.2.innkeeper-can-require-closed-or-sealed-container"
+          ]
+        },
+        {
+          "paragraph": "276",
+          "xmlDocumentId": "BJNR001950896BJNE026902377",
+          "sha256": "a1e0eed2d6980f1641b06638311ea24a4c3ec88839b1f3c9b639728f80c9fbbf",
+          "pinpoint": "Abs. 1–2, Einordnung eines konkret schadensursächlichen Verschuldens",
+          "usedBy": [
+            "bgb.702.2.1.1.unlimited-liability-for-fault-of-innkeeper-or-staff",
+            "bgb.703.0.2.no-lapse-when-innkeeper-or-staff-was-at-fault"
+          ]
+        },
+        {
+          "paragraph": "90a",
+          "xmlDocumentId": "BJNR001950896BJNE236602377",
+          "sha256": "001aab97002f29f7028ccbcc18a9005c3a757c48b31fb5ae0445e3e34c19ead3",
+          "pinpoint": "Lebende Tiere und gesetzliche Ausnahme von der Anwendung der Sachregeln",
+          "usedBy": [
+            "bgb.701.4.1.exclude-living-animals"
+          ]
+        },
+        {
+          "paragraph": "688",
+          "xmlDocumentId": "BJNR001950896BJNE071502377",
+          "sha256": "22355bcb9ee712105ea65a721df8d7ca75f2f609716867177dc92cce56b4895a",
+          "pinpoint": "Vertragliche Verwahrung als getrennte Rechtsfrage gegenüber tatsächlicher Obhutsübernahme",
+          "usedBy": [
+            "bgb.702.2.1.2.unlimited-liability-for-actually-accepted-safekeeping",
+            "bgb.703.0.2.no-lapse-when-innkeeper-accepted-property-for-safekeeping"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": []
+}

@@ -38,27 +38,43 @@ structure LegalTransition where
   legalSuccessionAtThisTime : Evidence := .unknown
   deriving Repr
 
+structure CorrespondingAttribution where
+  claim : ClaimFrame
+  key : TransferKey
+  boundary : Occurrence
+  statutoryReference : String
+  legallyComparableCreditorPositions : Evidence := .unknown
+  deriving Repr
+
 /-- Vertraglicher Erwerb und ein für die entsprechende Anwendung
-    eigenständig belegter gesetzlicher Forderungsübergang. -/
+    eigenständig belegter gesetzlicher Forderungsübergang sowie die gesetzlich angeordnete
+    entsprechende Anwendung auf die Zuordnung zu einer Vermögensmasse. -/
 inductive Transfer where
   | contract (assignment : Assignment) (boundary : Occurrence)
   | byLaw (record : LegalTransition)
+  | byAttribution (record : CorrespondingAttribution)
   deriving Repr
 
 def Transfer.key : Transfer → TransferKey
   | .contract a _ => ⟨a.claim.portion,a.agreement.id,a.agreement.left,a.agreement.right⟩
   | .byLaw r => r.key
+  | .byAttribution r => r.key
 
 def Transfer.frame : Transfer → ClaimFrame
   | .contract a _ => a.claim
   | .byLaw r => r.claim
+  | .byAttribution r => r.claim
 
 def Transfer.boundary : Transfer → Occurrence
   | .contract _ t => t
   | .byLaw r => r.boundary
+  | .byAttribution r => r.boundary
+
+def Transfer.wording (f : Transfer) (ordinary attribution : String) : String :=
+  match f with | .byAttribution _ => attribution | _ => ordinary
 
 def Transfer.scope (f : Transfer) (source : String) : Guard :=
-  .all [f.boundary.observed f.frame.asOf "Wirksamer Gläubigerwechsel" [source],
+  .all [f.boundary.observed f.frame.asOf (f.wording "Wirksamer Gläubigerwechsel" "Rechtliche Zuordnung zur Vermögensmasse") [source],
     match f with
     | .contract a t => .all [a.effective,
       .check "Der Übergang betrifft genau die wirksam abgetretene Forderung mit belegtem Übergangszeitpunkt"
@@ -69,7 +85,14 @@ def Transfer.scope (f : Transfer) (source : String) : Guard :=
         (r.claim.portion == r.key.claim && !r.statutoryBasis.isEmpty && !r.key.id.isEmpty &&
           !r.key.fromCreditor.isEmpty && !r.key.toCreditor.isEmpty && r.key.fromCreditor != r.key.toCreditor),
       .fact ("Genau dieser gesetzliche Forderungsübergang ist samt der einschlägigen Anwendungsfrage festgestellt · " ++
-        r.statutoryBasis) r.legalSuccessionAtThisTime [source]]]
+        r.statutoryBasis) r.legalSuccessionAtThisTime [source]]
+    | .byAttribution r => .all [
+      r.claim.scope source,
+      .check "Entsprechende Anwendung benennt Verweis, Forderung und die vergleichbaren Beteiligten"
+        (r.claim.portion == r.key.claim && !r.statutoryReference.isEmpty && !r.key.id.isEmpty &&
+          !r.key.fromCreditor.isEmpty && !r.key.toCreditor.isEmpty && r.key.fromCreditor != r.key.toCreditor),
+      .fact ("Die gesetzliche Verweisung trägt die entsprechende Einordnung der bezeichneten Beteiligten für diese Forderung · " ++
+        r.statutoryReference) r.legallyComparableCreditorPositions [source]]]
 
 structure KnowledgeAt where
   transfer : TransferKey
@@ -83,9 +106,11 @@ def KnowledgeAt.establishedFor (k : Option KnowledgeAt) (a : Transfer) (t : Tick
   match k with
   | some proof =>
     if proof.transfer == a.key && proof.observer == a.key.debtor && proof.atTime == t then
-      .fact "Der Schuldner hatte zu diesem Zeitpunkt Kenntnis gerade von der ersten Abtretung"
+      .fact (a.wording "Der Schuldner hatte zu diesem Zeitpunkt Kenntnis gerade von der ersten Abtretung"
+        "Der Schuldner hatte zu diesem Zeitpunkt Kenntnis gerade von der Zuordnung dieser Forderung zur Vermögensmasse")
         proof.knewAssignment [source]
-    else gap "Die Kenntnisakte muss dieselbe Abtretung, denselben Schuldner und denselben Zeitpunkt betreffen" source
+    else gap (a.wording "Die Kenntnisakte muss dieselbe Abtretung, denselben Schuldner und denselben Zeitpunkt betreffen"
+      "Die Kenntnisakte betrifft genau diese Zuordnung, diesen Schuldner und diesen Zeitpunkt") source
   | none => gap "Kenntnis oder festgestellte Unkenntnis des Schuldners zu diesem Zeitpunkt" source
 
 /-- Gleiche Zeitmarken benötigen einen zusätzlich belegten Ablauf. -/
@@ -113,16 +138,18 @@ def FirstKnowledge.beforeMaturity (k : FirstKnowledge) (a : Transfer) (due : Tic
       .all [knowledge, .check "Festgestellte Kenntnis ist bis zur Bewertung beobachtet" observed, prior]
     else if knowledge.established && observed && early == .yes then
       .all [knowledge, .check "Festgestellte Kenntnis ist bis zur Bewertung beobachtet" observed,
-        .fact "Der bezeichnete Zeitpunkt war nach der Prüfung die erste Kenntnis von der Abtretung" early [src], prior]
+        .fact (a.wording "Der bezeichnete Zeitpunkt war nach der Prüfung die erste Kenntnis von der Abtretung"
+          "Der bezeichnete Zeitpunkt war nach der Prüfung die erste Kenntnis von der Zuordnung der Forderung") early [src], prior]
     else if early == .disputed || knowledge.gaps.any (·.evidence == .disputed) then
-      .fact "Erste Kenntnis der konkret bezeichneten Abtretung ist streitig" .disputed [src]
+      .fact (a.wording "Erste Kenntnis der konkret bezeichneten Abtretung ist streitig"
+        "Erste Kenntnis der konkret bezeichneten Zuordnung ist streitig") .disputed [src]
     else gap "Nachweis einer früheren Kenntnis oder einer rechtlich ermittelten ersten Kenntnis" src
   | .unacquiredThrough endTime .yes =>
     if due ≤ endTime && endTime ≤ a.frame.asOf then
       .fact "Die vollständige Akte belegt fehlende Kenntnis bis zur Fälligkeit der Gegenforderung" .no [src]
     else gap "Kenntnisakte schließt die erste Kenntnis bis zur Fälligkeit ein" src
   | .disputed | .unacquiredThrough _ .disputed =>
-    .fact "Erste Kenntnis der Abtretung ist streitig" .disputed [src]
+    .fact (a.wording "Erste Kenntnis der Abtretung ist streitig" "Erste Kenntnis der Zuordnung zur Vermögensmasse ist streitig") .disputed [src]
   | .uncertain | .unacquiredThrough _ _ =>
     gap "Erster Kenntniszeitpunkt oder vollständiger Nachweis der Unkenntnis" src
 
@@ -146,13 +173,15 @@ def SetOffFacts.scope (f : SetOffFacts) : Guard :=
   let src := setOffSource
   let p := f.current
   .all [a.scope src,
-    .check "Aufrechnungslage verbindet die Gegenforderung gegen den Altgläubiger und die tatsächlich übertragene Hauptforderung"
+    .check (a.wording "Aufrechnungslage verbindet die Gegenforderung gegen den Altgläubiger und die tatsächlich übertragene Hauptforderung"
+      "Die Aufrechnungslage verbindet die Gegenforderung gegen den bisherigen Ansprechpartner und die der Masse zugeordnete Hauptforderung")
       (p.claims.passive.obligation == a.key.claim.claim.id &&
         p.claims.passive.creditor == a.key.fromCreditor && p.claims.passive.debtor == a.key.debtor &&
         p.claims.active.creditor == a.key.debtor && p.claims.active.debtor == a.key.fromCreditor &&
         a.key.fromCreditor != a.key.toCreditor &&
         a.boundary.atTime ≤ p.atTime && p.atTime ≤ a.frame.asOf),
-    .fact "Der Beleg zum Übergang bei Teilabtretung und zur konkreten Hauptforderung trifft gerade den geprüften Aufrechnungsumfang"
+    .fact (a.wording "Der Beleg zum Übergang bei Teilabtretung und zur konkreten Hauptforderung trifft gerade den geprüften Aufrechnungsumfang"
+      "Der belegte Forderungsausschnitt und die massenzugehörige Hauptforderung treffen den konkret geprüften Aufrechnungsumfang")
       f.heldCounterclaimAgainstFormer [src],
     f.counterclaimAcquired.observed p.atTime "Erwerb genau dieser Gegenforderung durch den Schuldner" [src],
     .fact "Dieser Erwerbszeitpunkt gehört genau zur Gegenforderung gegen den bisherigen Gläubiger"
@@ -168,7 +197,8 @@ def SetOffFacts.laterMaturity (f : SetOffFacts) : Guard :=
     f.firstKnowledge.beforeMaturity f.assignment due f.knowledgeBeforeMaturityAtSharedTime,
     f.assignedClaimMaturity.checked "Fälligkeit der abgetretenen Hauptforderung ist offen" [src] fun assigned =>
       precedes assigned due f.maturitiesOrderedAtSharedTime
-        "Die Gegenforderung wird später fällig als die abgetretene Forderung" src]
+        (f.assignment.wording "Die Gegenforderung wird später fällig als die abgetretene Forderung"
+          "Die Gegenforderung wird später fällig als die der Masse zugeordnete Forderung") src]
 
 def SetOffFacts.protectedRight (f : SetOffFacts) : Guard := .all [
   f.scope, .deny (.any [f.knownAtAcquisition,f.laterMaturity]),
@@ -239,7 +269,8 @@ def Action.filedAfter (r : Action) (f : Transfer) (after : Occurrence) : Guard :
       (file.transfer == f.key && file.proceeding == r.id && file.filedAt.atTime ≤ r.performedOrPending.atTime),
     file.filedAt.observed f.frame.asOf "Tatsächlicher Eintritt der Anhängigkeit" [src],
     precedes after.atTime file.filedAt.atTime r.occurredAfterTransferAtSharedTime
-      "Die Anhängigkeit des Rechtsstreits trat nach dem maßgeblichen Abtretungsvorgang ein" src,
+      (f.wording "Die Anhängigkeit des Rechtsstreits trat nach dem maßgeblichen Abtretungsvorgang ein"
+        "Der Rechtsstreit wurde nach der maßgeblichen Zuordnung der Forderung anhängig") src,
     .fact "Anhängigkeit und Rechtshängigkeit sind in der konkret zugeordneten Zivilprozessakte gesondert beurteilt"
       file.entersThisCourtProceeding [src]]
   | none => gap "Eintritt der Anhängigkeit des konkreten Rechtsstreits ist getrennt von der Rechtshängigkeit zu bestimmen" src
@@ -247,13 +278,15 @@ def Action.filedAfter (r : Action) (f : Transfer) (after : Occurrence) : Guard :
 def Action.scope (r : Action) (f : Transfer) (target : String) (after : Occurrence) : Guard :=
   let src := r.kind.source
   .all [f.scope src,
-    .check "Der Vorgang betrifft die konkret abgetretene Forderung, ihren Schuldner und genau den betroffenen Beteiligten"
+    .check (f.wording "Der Vorgang betrifft die konkret abgetretene Forderung, ihren Schuldner und genau den betroffenen Beteiligten"
+      "Der Vorgang betrifft die konkret zugeordnete Forderung, ihren Schuldner und genau den betroffenen Beteiligten")
       (r.transfer == f.key && !r.id.isEmpty && r.debtor == f.key.debtor && r.other == target && r.other != r.debtor),
     r.performedOrPending.observed f.frame.asOf
       "Tatsächliche Leistung, Vornahme des Rechtsgeschäfts oder Eintritt der Rechtshängigkeit" [src],
     (if r.kind == .courtJudgment then r.filedAfter f after
      else precedes after.atTime r.performedOrPending.atTime r.occurredAfterTransferAtSharedTime
-       "Der Vorgang folgt auf den maßgeblichen Abtretungsvorgang" src),
+       (f.wording "Der Vorgang folgt auf den maßgeblichen Abtretungsvorgang"
+         "Der Vorgang folgt auf den für die entsprechende Anwendung maßgeblichen Erwerb") src),
     .fact "Legale Zuordnung zum konkreten Schuldverhältnis und zur bezeichneten Art des Vorgangs ist geprüft"
       r.legallyAssignedAct [src]]
 
@@ -317,7 +350,8 @@ structure LaterAct where
 def LaterAct.scope (r : LaterAct) (f : Transfer) : Guard :=
   let src := r.basis.source
   .all [f.scope src,
-    .check "Der spätere Vorgang betrifft genau die bereits übertragene Forderung und einen anderen Erwerber"
+    .check (f.wording "Der spätere Vorgang betrifft genau die bereits übertragene Forderung und einen anderen Erwerber"
+      "Der spätere Vorgang betrifft genau die bereits zugeordnete Forderung und einen anderen Erwerber")
       (r.firstTransfer == f.key && !r.id.isEmpty && r.id != f.key.id && !r.third.isEmpty && !r.author.isEmpty &&
         r.third != f.key.toCreditor && r.third != f.key.fromCreditor && r.third != f.key.debtor),
     (match r.basis with
@@ -326,7 +360,8 @@ def LaterAct.scope (r : LaterAct) (f : Transfer) : Guard :=
          (r.author == f.key.fromCreditor)
      | .judicialTransfer => .top),
     r.happened.observed f.frame.asOf "Konkret bezeichneter späterer Verfügungsvorgang" [src],
-    precedes f.boundary.atTime r.happened.atTime r.afterFirstAtSharedTime "Die erste Abtretung liegt vor diesem Vorgang" src,
+    precedes f.boundary.atTime r.happened.atTime r.afterFirstAtSharedTime (f.wording "Die erste Abtretung liegt vor diesem Vorgang"
+      "Die Zugehörigkeit der Forderung zur Vermögensmasse entstand vor diesem Vorgang") src,
     .fact "Der Vorgang gehört zum genau bezeichneten Wiedergabe- oder Überweisungstatbestand des § 408" r.qualifiesAsThisKind [src]]
 
 def LaterAct.protectedAgainstEarlierAcquirer (r : LaterAct) (a : Action) (f : Transfer) : Guard := .all [

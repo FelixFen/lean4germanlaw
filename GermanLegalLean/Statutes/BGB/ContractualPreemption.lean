@@ -320,26 +320,28 @@ def Deferral.scope (p : Deferral) (r : Right) (s : ThirdSale) : Guard := .all [
   .fact "Der Verpflichtete hat dem Drittkäufer genau diesen Preisanteil rechtlich wirksam gestundet" p.periodGrantedToThirdBuyer [securitySource]]
 
 def Deferral.mortgageGuard (p : Deferral) (r : Right) : Guard :=
-  let checkScope (c : QualifyingMortgage) (src : String) := Guard.all [
-    .check "Hypothek bezieht sich auf genau diesen Kaufgegenstand" (c.item == r.object),
-    .fact "Die Hypothek erfasst den genau geprüften gestundeten Teilbetrag" c.coversAssessedPart [src],
-    .fact (match c.kind with
-      | .agreedMortgage => "Für den konkreten Betrag ist die entsprechende Hypothekenbestellung rechtlich vereinbart"
-      | .debtWithExistingMortgageCreditedTowardPrice => "Eine entsprechend hypothekarisch gesicherte Schuld wurde unter Anrechnung gerade auf diesen Teil des Kaufpreises übernommen")
-        c.structurallyApplies [src]]
-  let matchesSubject (allowed : List SubjectClass) (src : String) : Guard :=
-    match r.subjectClass with
-    | .unknown => .fact "Gesetzlich maßgebliche Art des konkreten Vorkaufsgegenstands" .unknown [src]
-    | .disputed => .fact "Art des konkreten Vorkaufsgegenstands ist streitig" .disputed [src]
-    | known => .check "Gegenstand gehört zur konkret erfassten Sicherung" (allowed.contains known)
-  match p.collateral with
-  | .noMortgageLegallyConfirmed => .bottom
-  | .landMortgage c => .all [matchesSubject [.land] mortgageSource, checkScope c mortgageSource]
-  | .shipMortgage c => .all [
-      matchesSubject [.registeredShip, .registeredShipUnderConstruction] shipMortgageSource,
-      checkScope c shipMortgageSource]
-  | .unknown => .fact "Einschlägige Hypothekenausnahme für den konkret gestundeten Teilbetrag" .unknown [mortgageSource, shipMortgageSource]
-  | .disputed => .fact "Einschlägige Sicherung und Hypothekenausnahme sind streitig" .disputed [mortgageSource, shipMortgageSource]
+  let review (c : QualifyingMortgage) (src : String) :=
+    let candidate := Guard.all [
+      .check "Hypothek bezieht sich auf genau diesen Kaufgegenstand" (c.item == r.object),
+      .fact "Die Hypothek erfasst den genau geprüften gestundeten Teilbetrag" c.coversAssessedPart [src],
+      .fact (match c.kind with
+        | .agreedMortgage => "Für den konkreten Betrag ist die entsprechende Hypothekenbestellung rechtlich vereinbart"
+        | .debtWithExistingMortgageCreditedTowardPrice => "Eine entsprechend hypothekarisch gesicherte Schuld wurde unter Anrechnung gerade auf diesen Teil des Kaufpreises übernommen")
+          c.structurallyApplies [src]]
+    if candidate.established false then
+      Guard.fact "Weitere einschlägige Sicherung für genau diesen Teilbetrag ist rechtlich zu prüfen"
+        .unknown [src]
+    else candidate
+  let sources := [mortgageSource, shipMortgageSource]
+  match p.collateral, r.subjectClass with
+  | .noMortgageLegallyConfirmed, _ | _, .movableOrOther => .bottom
+  | .disputed, _ | _, .disputed =>
+    .fact "Einschlägige Sicherung oder Art des konkreten Vorkaufsgegenstands ist streitig" .disputed sources
+  | .landMortgage c, .land => review c mortgageSource
+  | .shipMortgage c, .registeredShip | .shipMortgage c, .registeredShipUnderConstruction =>
+    review c shipMortgageSource
+  | _, .unknown => .fact "Gesetzlich maßgebliche Art des konkreten Vorkaufsgegenstands" .unknown sources
+  | _, _ => .fact "Einschlägige Hypothekenausnahme für den konkret gestundeten Teilbetrag" .unknown sources
 
 def actualDeferralRule (r : Right) (s : ThirdSale) (p : Deferral) : Branch String :=
   let src := securitySource
@@ -356,13 +358,16 @@ def deferralSecurityNecessaryRule (r : Right) (s : ThirdSale) (p : Deferral) : B
 
 def deferralMortgageExceptionRule (r : Right) (s : ThirdSale) (p : Deferral) (ship : Bool) : Branch String :=
   let src := if ship then shipMortgageSource else mortgageSource
+  let subject := match r.subjectClass with
+    | .land => Guard.check "Die gesetzliche Ausnahme wird für ein Grundstück geprüft" !ship
+    | .registeredShip | .registeredShipUnderConstruction =>
+      Guard.check "Die gesetzliche Analogie wird für das eingetragene Schiff oder Schiffsbauwerk geprüft" ship
+    | .movableOrOther => Guard.bottom
+    | .unknown => Guard.fact "Gesetzlich maßgebliche Art des konkreten Vorkaufsgegenstands" .unknown [src]
+    | .disputed => Guard.fact "Art des konkreten Vorkaufsgegenstands ist streitig" .disputed [src]
   branch (if ship then "registered-ship-mortgage-exception" else "land-mortgage-exception") [src] (s.subject r)
     "Bei wirksamer Ausübung gilt für den konkret abgesicherten Teilbetrag die zugeordnete Ausnahme von der gesonderten Sicherheitsleistung."
-    (.all [p.scope r s, p.mortgageGuard r,
-      match p.collateral with
-      | .shipMortgage _ => .check "Geprüft ist die Analogie beim eingetragenen Schiff oder Schiffsbauwerk" ship
-      | .landMortgage _ => .check "Geprüft ist die Ausnahme beim Grundstück" !ship
-      | _ => .top])
+    (.all [p.scope r s, subject, p.mortgageGuard r])
 
 inductive NoticeRole where
   | obligor | thirdBuyer | other
@@ -380,16 +385,26 @@ structure Notice where
   purchaseOrderAtSameMark : Evidence := .unknown
   deriving Repr
 
-def Notice.eventScope (n : Notice) (r : Right) (s : ThirdSale) (through : Tick) (src : String) : Guard := .all [
+private def DatedOccurrence.conflictingTime (a b : DatedOccurrence) : Bool :=
+  !a.occurrence.name.isEmpty && a.occurrence.name == b.occurrence.name &&
+    a.occurrence.atTime != b.occurrence.atTime
+
+private def Notice.physicalReceipt (n : Notice) (r : Right) (s : ThirdSale) (through : Tick) (src : String) : Guard := .all [
   n.caseLink.scope r s,
   .check "Mitteilung und Empfangsperson sind bezeichnet" (!n.id.isEmpty && !n.recipient.isEmpty),
-  notBefore s.concluded.occurrence.atTime n.received.occurrence.atTime n.purchaseOrderAtSameMark
-    "Empfang folgt zeitlich auf Abschluss des mitzuteilenden Drittkaufs" src,
   .check "Mitteilung stammt vom Verpflichteten oder vom Käufer des konkret zugeordneten Drittkaufs"
     (match n.role with | .obligor => n.sender == r.obligor | .thirdBuyer => n.sender == s.buyer | .other => false),
-  n.received.scope through "Empfang der ausreichenden Mitteilung über den Drittkauf" src,
-  .fact "Zuordenbare Mitteilung des rechtlich erforderlichen Vertragsinhalts wurde wirksam empfangen"
-    n.legalReceiptAndRequiredContent [src]]
+  n.received.scope through "Tatsächlicher Empfang der bezeichneten Mitteilung über den Drittkauf" src]
+
+def Notice.eventScope (n : Notice) (r : Right) (s : ThirdSale) (through : Tick) (src : String) : Guard :=
+  let physical := n.physicalReceipt r s through src
+  let legal := Guard.fact "Zuordenbare Mitteilung des rechtlich erforderlichen Vertragsinhalts wurde wirksam empfangen"
+    n.legalReceiptAndRequiredContent [src]
+  let actual := Guard.all [physical,legal]
+  if actual.established && (s.scope r src).established && DatedOccurrence.conflictingTime n.received s.concluded then
+    .fact "Drittkauf und derselbe als Empfang verwendete Vorgang sind widersprüchlich datiert" .disputed [src]
+  else .all [actual,notBefore s.concluded.occurrence.atTime n.received.occurrence.atTime n.purchaseOrderAtSameMark
+    "Empfang folgt zeitlich auf Abschluss des mitzuteilenden Drittkaufs" src]
 
 def Notice.scopeFor (n : Notice) (r : Right) (s : ThirdSale) (through : Tick) (src recipient : String) : Guard :=
   .all [n.eventScope r s through src,
@@ -479,13 +494,15 @@ structure RepresentedReceipt where
   legallyReceivesForTheseHolders : Evidence := .unknown
   deriving Repr
 
-def RepresentedReceipt.scopeFor (p : RepresentedReceipt) (r : Right) (s : ThirdSale)
-    (through : Tick) (src holder : String) : Guard := .all [
-  p.notice.eventScope r s through src,
+private def RepresentedReceipt.authorityFor (p : RepresentedReceipt) (src holder : String) : Guard := .all [
   .check "Vertretungsbeleg erfasst genau diese erforderliche Person"
     (p.holders.contains holder && p.holders.length == p.holders.eraseDups.length && p.holders.all (!·.isEmpty)),
   .fact "Zu diesem Empfangszeitpunkt wirkt der konkret bezeichnete Zugang rechtlich für die zugeordneten Personen"
     p.legallyReceivesForTheseHolders [src]]
+
+def RepresentedReceipt.scopeFor (p : RepresentedReceipt) (r : Right) (s : ThirdSale)
+    (through : Tick) (src holder : String) : Guard :=
+  .all [p.notice.eventScope r s through src, p.authorityFor src holder]
 
 inductive NoticeAudience where
   | single (soleHolder : Evidence)
@@ -522,11 +539,47 @@ structure NoticeDossier where
   represented : List RepresentedReceipt := []
   deriving Repr
 
+private def NoticeDossier.relevantReceipts (d : NoticeDossier) (r : Right) (s : ThirdSale)
+    (audience : NoticeAudience) (source : String) : List Notice :=
+  let recipients := audience.names r
+  (d.entries.filter fun n => recipients.contains n.recipient && (n.physicalReceipt r s r.asOf source).established) ++
+  ((d.represented.filter fun p => (p.notice.physicalReceipt r s r.asOf source).established &&
+    recipients.any fun name => (p.authorityFor source name).established).map (·.notice))
+
+private def Notice.consistentReceipt (n : Notice) (receipts : List Notice) (source : String) : Guard :=
+  let actual := receipts.filter (·.legalReceiptAndRequiredContent == .yes)
+  let sameAct (other : Notice) := other.received.occurrence.name == n.received.occurrence.name
+  let matching := actual.filter sameAct
+  let atTime := n.received.occurrence.atTime
+  let exactly (other : Notice) := sameAct other && other.received.occurrence.atTime == atTime &&
+    other.id == n.id && other.recipient == n.recipient && other.sender == n.sender
+  let included := n.legalReceiptAndRequiredContent == .yes && matching.any exactly
+  let legalConflict := receipts.any fun other => exactly other &&
+    (other.legalReceiptAndRequiredContent == .no || other.legalReceiptAndRequiredContent == .disputed)
+  if included && matching.any (fun other => DatedOccurrence.conflictingTime other.received n.received) then
+    .fact "Derselbe belegte Empfangsvorgang ist für den relevanten Empfängerkreis widersprüchlich datiert" .disputed [source]
+  else if included && legalConflict then
+    .fact "Rechtlich vollständiger Empfang derselben Mitteilung ist für denselben Vorgang zugleich bestätigt und bestritten"
+      .disputed [source]
+  else .top
+
+private def NoticeDossier.consistentWithDeclaration (d : NoticeDossier) (r : Right) (s : ThirdSale)
+    (audience : NoticeAudience) (declaration : DatedOccurrence) (source : String) : Guard :=
+  let receipts := d.relevantReceipts r s audience source
+  if (s.scope r source).established && DatedOccurrence.conflictingTime declaration s.concluded then
+    .fact "Drittkauf und Ausübung führen dieselbe Vorgangskennung mit widersprüchlichen Zeiten" .disputed [source]
+  else if receipts.any (fun n => n.legalReceiptAndRequiredContent == .yes &&
+      DatedOccurrence.conflictingTime n.received declaration) then
+    .fact "Mitteilung und Ausübung führen dieselbe Empfangskennung mit widersprüchlichen Zeiten" .disputed [source]
+  else .top
+
 def NoticeDossier.completeThrough (d : NoticeDossier) (r : Right) (s : ThirdSale)
-    (audience : NoticeAudience) (through : Tick) (src : String) : Guard := .all [
-  audience.scope r, .all ((audience.names r).map fun holder =>
-    .any (d.entries.map (fun entry => entry.scopeFor r s through src holder) ++
-      d.represented.map (fun entry => entry.scopeFor r s through src holder)))]
+    (audience : NoticeAudience) (through : Tick) (src : String) : Guard :=
+  let receipts := d.relevantReceipts r s audience src
+  .all [audience.scope r, .all ((audience.names r).map fun holder =>
+    .any (d.entries.map (fun entry => .all [entry.scopeFor r s through src holder, entry.consistentReceipt receipts src]) ++
+      d.represented.map (fun entry => .all [
+        entry.scopeFor r s through src holder, entry.notice.consistentReceipt receipts src])))]
 
 def NoticeDossier.expiredAfterReceipt (d : NoticeDossier) (r : Right) (s : ThirdSale) (audience : NoticeAudience)
     (atTime : Tick) : Guard :=
@@ -538,8 +591,10 @@ def NoticeDossier.expiredAfterReceipt (d : NoticeDossier) (r : Right) (s : Third
     | .statutory .yes _ | .replacesWithSpan _ .yes _ _ => Guard.bottom
     | _ => .fact "Eine vorrangige empfangsunabhängige Frist könnte bereits abgelaufen sein" .unknown [periodAgreedSource]
   let candidates := d.entries ++ d.represented.map (·.notice)
+  let receipts := d.relevantReceipts r s audience source
   .any (earlier :: unknownIndependentPeriod :: candidates.map fun n => .all [
-    n.eventScope r s atTime source, d.completeThrough r s audience n.received.occurrence.atTime source, d.period.usesLegalBoundary source,
+    n.eventScope r s atTime source, n.consistentReceipt receipts source,
+    d.completeThrough r s audience n.received.occurrence.atTime source, d.period.usesLegalBoundary source,
     match d.period.fromNotice r n with
     | some t => .check s!"Ausübungsfrist nach dieser Mitteilung ist bereits abgelaufen (erste ausgeschlossene Zeitmarke t={t})" (t ≤ atTime)
     | none =>
@@ -677,18 +732,49 @@ structure PreemptionExercise where
   notices : NoticeDossier
   deriving Repr
 
+private def PreemptionExercise.identifiedReceipt (f : PreemptionExercise) (source : String) : Guard :=
+  let a := f.declaration
+  .all [a.caseLink.scope f.right f.sale,
+    .check "Erklärung geht dem rechtlich Verpflichteten zu" (a.recipient == f.right.obligor),
+    a.received.scope f.right.asOf "Zugang der Vorkaufserklärung" source,
+    f.holders.approvesActors f.right a]
+
+private def PreemptionExercise.receiptTimeline (f : PreemptionExercise) (source : String) : Guard :=
+  if (f.identifiedReceipt source).established then
+    f.notices.consistentWithDeclaration f.right f.sale f.holders.noticeAudience f.declaration.received source
+  else .top
+
 def PreemptionExercise.scope (f : PreemptionExercise) : Guard :=
   let r := f.right
   let s := f.sale
   let a := f.declaration
   let src := exerciseSource
-  .all [(exerciseOpeningRule r s).guard, f.ancillary.scope r s src, f.ancillary.assess.allowed, a.caseLink.scope r s,
-    .check "Erklärung geht dem rechtlich Verpflichteten zu" (a.recipient == r.obligor),
-    notBefore s.concluded.occurrence.atTime a.received.occurrence.atTime a.purchaseOrderAtSameMark
-      "Zugang der Ausübung folgt zeitlich auf Abschluss des Drittkaufs" src,
-    a.received.scope r.asOf "Zugang der Vorkaufserklärung" src,
+  let timing := f.receiptTimeline src
+  .all [(exerciseOpeningRule r s).guard, f.ancillary.scope r s src, f.ancillary.assess.allowed,
+    f.identifiedReceipt src,
     .fact "Konkrete Ausübungserklärung ist abgesehen von der Form des Kaufvertrags rechtlich wirksam" a.validApartFromOriginalSaleForm [src],
-    f.holders.approvesActors r a, .deny (f.notices.expired r s f.holders.noticeAudience a.received.occurrence.atTime)]
+    if timing.established then .all [
+      notBefore s.concluded.occurrence.atTime a.received.occurrence.atTime a.purchaseOrderAtSameMark
+        "Zugang der Ausübung folgt zeitlich auf Abschluss des Drittkaufs" src,
+      .deny (f.notices.expired r s f.holders.noticeAudience a.received.occurrence.atTime)]
+    else timing]
+
+def statutoryReceiptExpiryRule (f : PreemptionExercise) : Branch String :=
+  let r := f.right
+  let s := f.sale
+  let receipt := f.declaration.received
+  let source := if r.subjectClass == .land then periodLandSource else periodOtherSource
+  let timing := f.receiptTimeline source
+  branch "statutory-period-expired-at-exercise" [source] (s.subject r)
+    "Zum belegten Zeitpunkt des Erklärungsvorgangs war die gesetzliche Frist nach der Mitteilung bereits abgelaufen."
+    (.all [(exerciseOpeningRule r s).guard, f.declaration.caseLink.scope r s,
+      receipt.scope r.asOf "Bewertungszeitpunkt des Erklärungsvorgangs" source,
+      if timing.established then
+        match f.notices.period with
+        | .statutory .. => f.notices.expiredAfterReceipt r s f.holders.noticeAudience receipt.occurrence.atTime
+        | .unknown | .disputed => f.notices.period.usesLegalBoundary source
+        | _ => .bottom
+      else timing])
 
 def thirdBuyerNoticeToJointHolderRule (f : PreemptionExercise) (person : String) (n : Notice) : Branch String :=
   let src := substituteNoticeSource
@@ -896,6 +982,96 @@ private def ordinaryTransfer : TransferSetting := ⟨right.id, right.holderRefer
 private def limitedTransfer : TransferSetting := { ordinaryTransfer with limitedToSpecifiedDuration := .yes }
 private def isOpen (b : Branch String) : Bool := !b.supported && !(b.guard.established false)
 
+private def otherShipDeferral : Deferral :=
+  let otherMortgage : QualifyingMortgage := ⟨"Anderes registriertes Schiff K44",.yes,.yes,.agreedMortgage⟩
+  {shipDeferral with collateral := .shipMortgage otherMortgage}
+
+private def absentShipMortgage : Deferral :=
+  {shipDeferral with collateral := .noMortgageLegallyConfirmed}
+
+private def disputedReceipt : Notice :=
+  {firstNotice with received := dated firstNotice.received.occurrence.name 8 21}
+
+private def disputedWeek : PreemptionExercise :=
+  {expiredWeek with notices := {knownNotices with entries := [firstNotice, disputedReceipt]}}
+
+private def weekendNotice : Notice :=
+  {firstNotice with received := dated "Vollständiger Zugang zum registrierten Schiff" 10 3}
+
+private def weekendCalendar : CalendarRequest :=
+  {calendar with holidays := [⟨(dated "Bestätigter Werktag am Erklärungsort" 10 12).calendar.day,"Beispielort",.no⟩]}
+
+private def weekendShip : PreemptionExercise :=
+  {exercised with
+    right := ship
+    declaration := {act with received := dated "Ausübung am nächsten Werktag" 10 12}
+    notices := {knownNotices with entries := [weekendNotice], period := .statutory .yes weekendCalendar}}
+
+private def dayAfterWeekendShip :=
+  {weekendShip with declaration.received := dated "Erster Tag nach der Wochenfrist mit § 193" 10 13}
+
+private def declarationAlias : PreemptionExercise :=
+  {exercised with declaration.received := dated firstNotice.received.occurrence.name 8 25}
+
+private def purchaseAlias : PreemptionExercise :=
+  let notice := {firstNotice with received := dated purchaseMade.occurrence.name 8 18}
+  {expiredWeek with notices.entries := [notice]}
+
+private def jointReceiptAlias : PreemptionExercise :=
+  let notice := {otherGetsNotice with received := dated firstNotice.received.occurrence.name 8 21}
+  {bothPersonallyNotified with
+    declaration.received := firstExcludedJointDay
+    notices.entries := [firstNotice,notice]}
+
+private def contentConflict : PreemptionExercise :=
+  {expiredWeek with notices.entries :=
+    [firstNotice,{firstNotice with legalReceiptAndRequiredContent := .no}]}
+
+private def hasStreit (b : Branch String) : Bool :=
+  isOpen b && b.guard.gaps.any (·.evidence == .disputed)
+
+set_option maxHeartbeats 5200000 in
+set_option maxRecDepth 8192 in
+theorem the_foreign_mortgage_does_not_establish_absence_of_relevant_security :
+    isOpen (deferralMortgageExceptionRule ship thirdSale otherShipDeferral true) = true ∧
+    (deferralMortgageExceptionRule land thirdSale otherShipDeferral true).guard.established false = true ∧
+    (deferralMortgageExceptionRule ship thirdSale otherShipDeferral false).guard.established false = true ∧
+    isOpen (deferralSecurityNecessaryRule ship thirdSale otherShipDeferral) = true ∧
+    isOpen (actualDeferralRule ship thirdSale otherShipDeferral) = true ∧
+    (actualDeferralRule ship thirdSale {otherShipDeferral with sufficientSecurityActuallyProvided := .yes}).supported = true ∧
+    (deferralSecurityNecessaryRule ship thirdSale absentShipMortgage).supported = true := by decide +kernel
+
+set_option maxHeartbeats 12500000 in
+set_option maxRecDepth 8192 in
+theorem the_weekends_and_receipt_identity_affect_the_exercise_deadline :
+    weekendShip.notices.period.fromNotice weekendShip.right weekendNotice =
+      some dayAfterWeekendShip.declaration.received.occurrence.atTime ∧
+    (preemptionDeclarationRule weekendShip).supported = true ∧
+    (statutoryReceiptExpiryRule dayAfterWeekendShip).supported = true ∧
+    (preemptionDeclarationRule dayAfterWeekendShip).guard.established false = true ∧
+    isOpen (statutoryReceiptExpiryRule disputedWeek) = true ∧
+    isOpen (preemptionDeclarationRule disputedWeek) = true ∧
+    ((statutoryReceiptExpiryRule disputedWeek).guard.gaps.any (·.evidence == .disputed)) = true ∧
+    (statutoryReceiptExpiryRule {disputedWeek with notices.entries :=
+      [firstNotice, {disputedReceipt with legalReceiptAndRequiredContent := .no}]}).supported = true ∧
+    (statutoryReceiptExpiryRule {disputedWeek with notices.entries := [firstNotice, disputedReceipt,
+      {firstNotice with received := dated "Selbständig bestätigte weitere Mitteilung" 8 18}]}).supported = true :=
+  by decide +kernel
+
+set_option maxHeartbeats 12500000 in
+set_option maxRecDepth 8192 in
+theorem receipt_conflicts_are_tied_to_the_actual_roles_times_and_legal_content :
+    hasStreit (newPreemptionPurchaseRule declarationAlias) = true ∧
+    hasStreit (statutoryReceiptExpiryRule purchaseAlias) = true ∧
+    hasStreit (statutoryReceiptExpiryRule jointReceiptAlias) = true ∧
+    hasStreit (statutoryReceiptExpiryRule contentConflict) = true ∧
+    (statutoryReceiptExpiryRule {disputedWeek with notices.entries :=
+      [firstNotice,{disputedReceipt with recipient := "Unbeteiligter Empfänger"}]}).supported = true ∧
+    (statutoryReceiptExpiryRule {disputedWeek with notices.entries :=
+      [firstNotice,{disputedReceipt with role := .other}]}).supported = true ∧
+    (statutoryReceiptExpiryRule {expiredWeek with notices.entries := [firstNotice,firstNotice]}).supported = true :=
+  by decide +kernel
+
 set_option maxHeartbeats 4200000 in
 set_option maxRecDepth 8192 in
 theorem contractualThirdSaleAndActualExerciseCases :
@@ -1051,6 +1227,12 @@ private def agreementCases : List PackageCase := [
     [deferralSecurityNecessaryRule right thirdSale deferral, actualDeferralRule right thirdSale deferral],
   demo "STUNDUNG-SICHERHEIT-FEHLT" "Die für den gestundeten Teilbetrag notwendige Sicherheit wurde nach vollständiger Prüfung nicht geleistet. Eine einschlägige Hypothekenausnahme fehlt."
     [deferralSecurityNecessaryRule right thirdSale deferral, actualDeferralRule right thirdSale { deferral with sufficientSecurityActuallyProvided := .no }],
+  demo "STUNDUNG-HYPOTHEK-AM-FREMDEN-SCHIFF" "Die Akte belegt eine Hypothek an einem anderen Schiff. Ob für die geprüfte Stundungstranche eine einschlägige Hypothek am tatsächlich betroffenen Schiff besteht, bleibt offen."
+    [deferralMortgageExceptionRule ship thirdSale otherShipDeferral true,
+      deferralSecurityNecessaryRule ship thirdSale otherShipDeferral, actualDeferralRule ship thirdSale otherShipDeferral],
+  demo "STUNDUNG-SCHIFF-HYPOTHEK-AUSGESCHLOSSEN" "Die vollständige Akte schließt eine Hypothekenausnahme für das konkret betroffene eingetragene Schiff und die erfasste Stundungstranche aus."
+    [deferralMortgageExceptionRule ship thirdSale absentShipMortgage true,
+      deferralSecurityNecessaryRule ship thirdSale absentShipMortgage],
   demo "STUNDUNG-GRUNDBUCHHYPOTHEK" "Die vereinbarte Hypothekenbestellung betrifft gerade das vorkaufsbetroffene Grundstück und den bestimmten gestundeten Betrag."
     [deferralMortgageExceptionRule land thirdSale landDeferral false, actualDeferralRule land thirdSale landDeferral],
   demo "STUNDUNG-SCHIFFSHYPOTHEK" "Ein eingetragenes Schiff ist genau der Vorkaufsgegenstand. Auf den bezeichneten Kaufpreisanteil wird eine bereits an diesem Schiff entsprechend gesicherte Schuld übernommen."
@@ -1092,6 +1274,19 @@ private def noticeCases : List PackageCase := [
     [newPreemptionPurchaseRule { remaining with declaration := { remaining.declaration with received := dayAfterWeek } }],
   demo "ZWEITE-MITTEILUNG-KEIN-NEUBEGINN" "Eine spätere zusätzliche Mitteilung wird in dieselbe Akte aufgenommen. Die erste wirksame Mitteilung ist maßgeblich."
     [preemptionDeclarationRule { expiredWeek with notices := { knownNotices with entries := [firstNotice, secondNotice] } }],
+  demo "EMPFANG-WIDERSPRUECHLICH-DATIERT" "Zwei Belege ordnen denselben wirksamen Empfang am 18. und 21. August derselben berechtigten Person zu. Der Ablauf der Wochenfrist bleibt bei der Ausübung am 26. August streitig."
+    [statutoryReceiptExpiryRule disputedWeek, preemptionDeclarationRule disputedWeek],
+  demo "EMPFANG-WIDERSPRUCH-ZU-KAUF-ODER-AUSUEBUNG" "Mitteilung und tatsächliche Ausübung werden im ersten Vergleich mit derselben Kennung zu verschiedenen Zeiten geführt. Im zweiten Vergleich benutzen Drittkauf und tatsächliche Mitteilung dieselbe Kennung mit zwei Zeiten."
+    [newPreemptionPurchaseRule declarationAlias, statutoryReceiptExpiryRule purchaseAlias],
+  demo "EMPFANG-ZWEIER-MITBERECHTIGTER-WIDERSPRUCH" "Die für beide Mitberechtigten angeblich wirksame Mitteilung trägt dieselbe Vorgangskennung und zwei verschiedene Zeiten."
+    [statutoryReceiptExpiryRule jointReceiptAlias, newPreemptionPurchaseRule jointReceiptAlias],
+  demo "EMPFANG-INHALT-WIDERSPRUECHLICH-BELEGT" "Rechtlich vollständiger Empfang derselben Nachricht zum selben Zeitpunkt und bei derselben Person ist sowohl bejaht als auch ausdrücklich verneint."
+    [statutoryReceiptExpiryRule contentConflict, preemptionDeclarationRule contentConflict],
+  demo "SCHIFF-WOCHENFRIST-AM-ERSTEN-WERKTAG" "Die vollständige Mitteilung zum Schiffsvorkauf geht am Samstag, 3. Oktober 2026, zu. Der darauffolgende Samstag und Sonntag verschieben das Fristende auf Montag, 12. Oktober. Für den Erklärungsort ist Montag als Werktag belegt."
+    [statutoryPreemptionDeadlineRule ship thirdSale weekendNotice weekendShip.notices.period false .yes,
+      statutoryReceiptExpiryRule weekendShip, preemptionDeclarationRule weekendShip],
+  demo "SCHIFF-ERSTER-TAG-NACH-DER-WOCHENFRIST" "Dieselbe wirksame Mitteilung und dieselben Feiertagsbelege liegen vor. Die konkrete Vorkaufserklärung erreicht die verpflichtete Person am Dienstag, 13. Oktober."
+    [statutoryReceiptExpiryRule dayAfterWeekendShip, preemptionDeclarationRule dayAfterWeekendShip],
   demo "ZWEI-MONATE-GRUNDSTUECK" "Für das konkret betroffene Grundstück wurde die Mitteilung am 20. August rechtlich empfangen. Die Ausübung geht am letzten Tag der Zweimonatsfrist zu."
     [statutoryPreemptionDeadlineRule land thirdSale landNotice statutory true .yes, preemptionDeclarationRule landExercise],
   demo "ERSTER-TAG-NACH-ZWEIMONATSFRIST" "Die Ausübung des schuldrechtlichen Grundstücksvorkaufsrechts geht am ersten ausgeschlossenen Kalendertag zu."

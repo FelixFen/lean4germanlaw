@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "id": "tort-joint-participation",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.TortJointCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.TortJointParticipation",
+    "GermanLegalLean.Verification.IndependentTortParticipation"
+  ],
+  "limits": [
+    "Der Teilnehmerkreis, die konkreten Beteiligungshandlungen und die fehlende Aufklärbarkeit der Einzelverursachung sind jeweils eigene Prämissen.",
+    "Die durch Teilnahme vermittelte Verantwortlichkeit betrifft den erfassten Schaden. Eine einzelne direkte Vollverursachung wird daraus nicht als Tatsache abgeleitet.",
+    "Eine gesondert zu prüfende gesamtschuldnerische Haftung und Verteilung im Innenverhältnis folgen aus § 840."
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem Archiv- und XML-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter konsolidierter Wortlaut der Abhängigkeiten. Einzelne historische Geltungszeiträume noch nicht ermittelt.",
+      "promulgationEvidence": "Für die gelesenen Anschlussnormen sichert das konsolidierte Archiv die Textidentität. Eine unbekannte historische Einzelanwendung wird nicht aus dem Abrufdatum abgeleitet.",
+      "sections": [
+        {
+          "paragraph": "840",
+          "xmlDocumentId": "BJNR001950896BJNE086902377",
+          "sha256": "e2cfee0496ca2dd55dbfaaff474c508ddbad59b6090eac8da271da8ca3a3d0c1",
+          "pinpoint": "Absatz 1 bestimmt die Haftung mehrerer Verantwortlicher als Gesamtschuldner. Die hier geprüften Voraussetzungen betreffen die jeweils eigene Verantwortlichkeit.",
+          "usedBy": [
+            "bgb.830.1.1.each_participant_is_responsible_for_harm_from_a_jointly_committed_tort",
+            "bgb.830.1.2.each_qualified_participant_is_responsible_when_the_actual_cause_cannot_be_identified",
+            "bgb.830.2.1.instigator_has_same_responsibility_as_a_joint_perpetrator",
+            "bgb.830.2.1.assistant_has_same_responsibility_as_a_joint_perpetrator"
+          ]
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "paragraph": "830",
+      "xmlDocumentId": "BJNR001950896BJNE085902377",
+      "sha256": "34ed380c8aa43bbbde1c23ff2ac74f65f4ca824641c2987a008e39935569fa80",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.830.1.1.each_participant_is_responsible_for_harm_from_a_jointly_committed_tort",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Haben mehrere durch eine gemeinschaftlich begangene unerlaubte Handlung einen Schaden verursacht, so ist jeder für den Schaden verantwortlich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortJointParticipation.CommonInjury.established",
+            "GermanLegalLean.BGB.TortJointParticipation.ParticipantPosition.applies",
+            "GermanLegalLean.BGB.TortJointParticipation.Participants.applies",
+            "GermanLegalLean.BGB.TortJointParticipation.JointTort.responsible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortJointCases.joint_and_alternative_causation_do_not_count_an_unqualified_or_duplicated_person",
+            "GermanLegalLean.Verification.IndependentTortParticipation.joint_cause_and_investigated_alternative_causation_need_different_evidence"
+          ],
+          "caseIds": [
+            "tort-participation-joint",
+            "tort-participation-not-participant"
+          ],
+          "premises": [
+            "Individuell zugeordnete Beteiligte, tatsächlich gemeinsam begangene unerlaubte Handlung und kausal entstandener gemeinsamer Schadensumfang."
+          ]
+        },
+        {
+          "id": "bgb.830.1.2.each_qualified_participant_is_responsible_when_the_actual_cause_cannot_be_identified",
+          "absatz": "1",
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Das Gleiche gilt, wenn sich nicht ermitteln lässt, wer von mehreren Beteiligten den Schaden durch seine Handlung verursacht hat.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortJointParticipation.Participants.applies",
+            "GermanLegalLean.BGB.TortJointParticipation.AlternativeCause.responsible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortJointCases.joint_and_alternative_causation_do_not_count_an_unqualified_or_duplicated_person",
+            "GermanLegalLean.Verification.IndependentTortParticipation.joint_cause_and_investigated_alternative_causation_need_different_evidence"
+          ],
+          "caseIds": [
+            "tort-participation-alternative",
+            "tort-participation-individual-cause-known",
+            "tort-participation-individual-cause-disputed",
+            "tort-participation-participant-ineligible"
+          ],
+          "premises": [
+            "Nach konkreter Beweiswürdigung nicht individualisierbare Verursachung innerhalb eines belegten Kreises mehrerer Beteiligter, von denen jeder den konkreten Schaden verursacht haben könnte und mindestens einer ihn verursacht hat."
+          ]
+        },
+        {
+          "id": "bgb.830.2.1.instigator_has_same_responsibility_as_a_joint_perpetrator",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anstifter und Gehilfen stehen Mittätern gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortJointParticipation.Accessory.responsible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortJointCases.contribution_is_attributed_via_the_qualifying_role_and_late_instigation_fails",
+            "GermanLegalLean.Verification.IndependentTortParticipation.an_instigation_after_the_main_act_does_not_become_timely_because_loss_occurred_later"
+          ],
+          "caseIds": [
+            "tort-participation-instigation",
+            "tort-participation-late-instigation"
+          ],
+          "premises": [
+            "Zeitlich vorausgehender rechtlich qualifizierter Anstiftungsbeitrag zur konkret festgestellten Haupttat. Die Schadenszurechnung folgt aus dieser Teilnahme."
+          ]
+        },
+        {
+          "id": "bgb.830.2.1.assistant_has_same_responsibility_as_a_joint_perpetrator",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Anstifter und Gehilfen stehen Mittätern gleich.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.TortJointParticipation.Accessory.responsible"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.TortJointCases.contribution_is_attributed_via_the_qualifying_role_and_late_instigation_fails",
+            "GermanLegalLean.Verification.IndependentTortParticipation.the_qualified_assistance_itself_links_the_helper_to_the_damage_from_the_principal_act"
+          ],
+          "caseIds": [
+            "tort-participation-assistance",
+            "tort-participation-assistance-disproved"
+          ],
+          "premises": [
+            "Tatsächlich geleisteter und rechtlich qualifizierter Beitrag zur konkreten Haupttat im relevanten Zeitraum. Die Verantwortlichkeit des Gehilfen wird gesondert beurteilt."
+          ]
+        }
+      ]
+    }
+  ]
+}

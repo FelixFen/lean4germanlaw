@@ -1,0 +1,375 @@
+{
+  "schemaVersion": 1,
+  "id": "partnership-member-exit",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.PartnershipMemberExitCases",
+  "proofModules": [
+    "GermanLegalLean.Statutes.BGB.PartnershipMemberExit",
+    "GermanLegalLean.Verification.IndependentPartnershipMemberExit"
+  ],
+  "limits": [
+    "Ein feststehender Ausscheidensgrund allein bestimmt den Rechtsübergang nicht. Tatsächlich eingetretene Wirkung, Gesellschaftsvertrag und gerade betroffene Mitgliedschaft werden einschlägig geprüft.",
+    "Bei gesetzlichen Gründen schließt eine wirksame fallbezogene Auflösungsvereinbarung die Regel des individuellen Ausscheidens aus. Die selbständigen Folgen der Auflösung und der Rechtsnachfolge bleiben in ihren eigenen Normmodulen.",
+    "Beschlussmehrheit folgt aus den identifizierten anderen Gesellschaftern, Einstimmigkeit oder aus konkret wirksam beurteilten abweichenden Vertragsregeln. Die Anspruchsprüfung der Stimmgewichtung bei solchen Klauseln bleibt ein eigener Beleg.",
+    "Fristlose Spezialkündigungen müssen mit ihrem genauen Rechtsgrund, ihrem Zugang und dem rechtlich feststehenden Wirkungszeitpunkt verknüpft sein."
+  ],
+  "sections": [
+    {
+      "paragraph": "723",
+      "xmlDocumentId": "BJNR001950896BJNE075104360",
+      "sha256": "07b74930b52615ef0960bb90d441656a4c82332724cb13991cd390c3594d011f",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.723.1.1.death-triggers-withdrawal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 1,
+          "excerpt": "Tod des Gesellschafters;",
+          "status": "modeled",
+          "premises": [
+            "Tod genau des betreffenden Mitglieds und rechtlich maßgebliche bisherige Mitgliedschaft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.PartnerDeath.confirmed",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExitCause.basis",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.departs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.actual_death_personal_insolvency_and_agreed_ground_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-DEATH-AT-CONFIRMED-TIME",
+            "GBREXIT-DEATH-CONTRACTUAL-DISSOLUTION"
+          ]
+        },
+        {
+          "id": "bgb.723.1.1.member-notice-triggers-withdrawal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 2,
+          "excerpt": "Kündigung der Mitgliedschaft durch den Gesellschafter;",
+          "status": "modeled",
+          "premises": [
+            "Bezeichnete, nach § 725 oder einem anderen konkreten Rechtsgrund wirksame Mitgliedschaftskündigung."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.MemberTermination.entitled",
+            "GermanLegalLean.BGB.PartnershipMemberExit.MemberTermination.ending",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.departs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.a_notice_can_be_valid_before_the_departure_occurs",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-ORDINARY-NOTICE-NOT-YET-DEPARTED",
+            "GBREXIT-ORDINARY-NOTICE-DEPARTED"
+          ]
+        },
+        {
+          "id": "bgb.723.1.1.opening-partners-insolvency-triggers-withdrawal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 3,
+          "excerpt": "Eröffnung des Insolvenzverfahrens über das Vermögen des Gesellschafters;",
+          "status": "modeled",
+          "premises": [
+            "Wirksamer Eröffnungsbeschluss im persönlichen Verfahren über das Vermögen genau des Gesellschafters."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.PersonalInsolvency.confirmed",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExitCause.basis"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.actual_death_personal_insolvency_and_agreed_ground_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-PERSONAL-INSOLVENCY",
+            "GBREXIT-PARTNERSHIP-INSOLVENCY"
+          ]
+        },
+        {
+          "id": "bgb.723.1.1.private-creditor-notice-triggers-withdrawal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 4,
+          "excerpt": "Kündigung der Mitgliedschaft durch einen Privatgläubiger des Gesellschafters;",
+          "status": "modeled",
+          "premises": [
+            "Nach § 726 tatsächlich legitimierte Kündigung, konkrete Privatforderung und gesetzliches Fristende."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExitCause.basis",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExitCause.endpoint",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.endedAt"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.a_notice_can_be_valid_before_the_departure_occurs",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-PRIVATE-NOTICE-NOT-YET-DEPARTED",
+            "GBREXIT-PRIVATE-NOTICE-DEPARTED"
+          ]
+        },
+        {
+          "id": "bgb.723.1.1.expulsion-on-important-ground-triggers-withdrawal",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": 5,
+          "excerpt": "Ausschließung des Gesellschafters aus wichtigem Grund.",
+          "status": "modeled",
+          "premises": [
+            "Beschluss der übrigen Gesellschafter im konkreten Mitgliedschaftsverhältnis und bestätigter wichtiger Grund."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.qualified",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExitCause.basis",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.the_other_partner_can_resolve_exclusion_before_notification",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-EXPULSION-RESOLUTION-AND-ACTUAL-NOTICE",
+            "GBREXIT-EXPULSION-BEFORE-ACTUAL-NOTICE"
+          ]
+        },
+        {
+          "id": "bgb.723.1.1.contractual-dissolution-exception",
+          "absatz": "1",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "sofern der Gesellschaftsvertrag für diese Fälle nicht die Auflösung der Gesellschaft vorsieht:",
+          "status": "modeled",
+          "premises": [
+            "Genau diesen Auslöser und seine Zeit erfassende, positiv oder negativ geprüfte vertragliche Auflösungsbestimmung."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.DissolutionTerms.applies",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.contractDissolutionDisplaces",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.departs"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.the_same_statutory_ground_cannot_both_dissolve_and_remove_the_individual",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-DEATH-AT-CONFIRMED-TIME",
+            "GBREXIT-DEATH-CONTRACTUAL-DISSOLUTION",
+            "GBREXIT-DEATH-AGREEMENT-UNKNOWN"
+          ]
+        },
+        {
+          "id": "bgb.723.2.1.partners-may-agree-additional-grounds",
+          "absatz": "2",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Im Gesellschaftsvertrag können weitere Gründe für das Ausscheiden eines Gesellschafters vereinbart werden.",
+          "status": "modeled",
+          "premises": [
+            "Konkrete wirksame Vertragsklausel und tatsächliche Erfüllung des zusätzlichen Grundes in exakt dieser Mitgliedschaft."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ContractualCause.confirmed",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.departs",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.actual_death_personal_insolvency_and_agreed_ground_are_separate",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-CONTRACTUAL-ADDITIONAL-CAUSE"
+          ]
+        },
+        {
+          "id": "bgb.723.3.1.departure-at-the-ground-unless-notice-period-or-notification",
+          "absatz": "3",
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "nicht vor Ablauf der Kündigungsfrist und im Fall der Ausschließung aus wichtigem Grund nicht vor Mitteilung des betreffenden Beschlusses",
+          "status": "modeled",
+          "premises": [
+            "Wirklicher Eintritt des zugeordneten Ausscheidensgrundes; bei Kündigung beurteilte Frist und bei Ausschluss nachgewiesene Mitteilung an die betreffende Person."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExitCause.endpoint",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionNotification.communicates",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.endedAt",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.verifiedAt",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.terminalHandoff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.the_other_partner_can_resolve_exclusion_before_notification",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.dissolution_clause_and_personal_insolvency_require_the_exact_membership"
+          ],
+          "caseIds": [
+            "GBREXIT-DEATH-AT-CONFIRMED-TIME",
+            "GBREXIT-ORDINARY-NOTICE-NOT-YET-DEPARTED",
+            "GBREXIT-ORDINARY-NOTICE-DEPARTED",
+            "GBREXIT-PRIVATE-NOTICE-NOT-YET-DEPARTED",
+            "GBREXIT-PRIVATE-NOTICE-DEPARTED",
+            "GBREXIT-EXPULSION-RESOLUTION-AND-ACTUAL-NOTICE",
+            "GBREXIT-EXPULSION-BEFORE-ACTUAL-NOTICE",
+            "GBREXIT-EXPULSION-UNKNOWN-NOTICE"
+          ]
+        }
+      ]
+    },
+    {
+      "paragraph": "727",
+      "xmlDocumentId": "BJNR001950896BJNE075503360",
+      "sha256": "6c687ea795c0da32ae3f6dc64fa8a9a048331532805bcec9cf2199710f7d6fa4",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.727.0.1.exclusion-by-resolution-of-other-partners",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "kann er durch Beschluss der anderen Gesellschafter aus der Gesellschaft ausgeschlossen werden.",
+          "status": "modeled",
+          "premises": [
+            "Wichtiger Grund bei genau diesem Gesellschafter, konkret belegte Stimmen der übrigen und wirksam beurteilte Mehrheitsgrundlage."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.validOtherVote",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.importantGround",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.qualified"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.proven_majority_rule_is_bound_to_votes_of_actual_other_partners",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.one_remaining_member_can_vote_but_effect_requires_notice_to_the_correct_person_after_the_vote"
+          ],
+          "caseIds": [
+            "GBREXIT-EXPULSION-RESOLUTION-AND-ACTUAL-NOTICE",
+            "GBREXIT-EXPULSION-SELF-VOTE",
+            "GBREXIT-EXPULSION-AGREED-THRESHOLD",
+            "GBREXIT-EXPULSION-REPEATED-IDENTITY"
+          ]
+        },
+        {
+          "id": "bgb.727.0.2.essential-duty-breach-or-impossibility",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "wesentliche Verpflichtung vorsätzlich oder grob fahrlässig verletzt hat oder wenn ihm die Erfüllung einer solchen Verpflichtung unmöglich wird.",
+          "status": "modeled",
+          "premises": [
+            "Wesentliche eigene Vertragspflicht des betroffenen Gesellschafters und bestätigte gesetzliche Beispielvoraussetzungen."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.importantGround",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.findings"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.the_other_partner_can_resolve_exclusion_before_notification",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.one_remaining_member_can_vote_but_effect_requires_notice_to_the_correct_person_after_the_vote"
+          ],
+          "caseIds": [
+            "GBREXIT-EXPULSION-RESOLUTION-AND-ACTUAL-NOTICE"
+          ]
+        },
+        {
+          "id": "bgb.727.0.3.single-remaining-partner-does-not-preclude-exclusion",
+          "absatz": null,
+          "satz": 3,
+          "nummer": null,
+          "excerpt": "Dem Beschluss steht nicht entgegen, dass nach der Ausschließung nur ein Gesellschafter verbleibt.",
+          "status": "modeled",
+          "premises": [
+            "Bei der geprüften Ausschließung verbleibt aus dem identifizierten Mitgliederkreis genau ein anderer Gesellschafter."
+          ],
+          "leanRules": [
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.electorate",
+            "GermanLegalLean.BGB.PartnershipMemberExit.ExpulsionResolution.singleOtherNoBarrier",
+            "GermanLegalLean.BGB.PartnershipMemberExit.Review.terminalHandoff"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.PartnershipMemberExitCases.the_other_partner_can_resolve_exclusion_before_notification",
+            "GermanLegalLean.Verification.IndependentPartnershipMemberExit.one_remaining_member_can_vote_but_effect_requires_notice_to_the_correct_person_after_the_vote"
+          ],
+          "caseIds": [
+            "GBREXIT-EXPULSION-RESOLUTION-AND-ACTUAL-NOTICE"
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "inso-gii-xml-20261204-215518",
+      "statute": "InsO",
+      "url": "https://www.gesetze-im-internet.de/inso/xml.zip",
+      "path": "sources/originals/inso-gii-xml-20261204-215518/inso.zip",
+      "retrievedAt": "2026-12-09T09:56:03Z",
+      "retrievalEvidence": "Direktabruf des archivierten ZIP im Arbeitsverzeichnis. UTC-Dateizeit beim abgeschlossenen Download.",
+      "sha256": "ef8e909d14675f14ba7313afc5ea28a7a352fa41be40ec9779bff64bc980b389",
+      "xmlSha256": "0d9d8900a42f7a597979a82f32652bf8ffb6f2c5c52ad03c0f3c75ac8582e9e7",
+      "xmlMember": "BJNR286600994.xml",
+      "documentId": "BJNR286600994",
+      "providerBuildDate": "20261204215518",
+      "providerStand": [
+        "Zuletzt geändert durch Art. 6 G v. 15.7.2024 I Nr. 236",
+        "Mittelbare Änderung durch Art. 33 G v. 8.12.2025 I Nr. 319 ist berücksichtigt"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Die zugeordnete Voraussetzung wird für das konkret betroffene Verfahren und den dort maßgeblichen Zeitpunkt gesondert geprüft.",
+      "promulgationEvidence": "Nichtamtliche konsolidierte Fassung. Die bezogene Vorschrift ist als eigenständige Anschlussquelle mit ihrem Fassungsstand archiviert.",
+      "sections": [
+        {
+          "paragraph": "27",
+          "xmlDocumentId": "BJNR286600994BJNE002905125",
+          "sha256": "655da30116b08cc289b9e15d0d79cb587c35d2783b5a6895e6215eee0d63fb00",
+          "pinpoint": "Wirksamer Eröffnungsbeschluss gerade des persönlichen Insolvenzverfahrens.",
+          "usedBy": [
+            "bgb.723.1.1.opening-partners-insolvency-triggers-withdrawal"
+          ]
+        }
+      ]
+    }
+  ],
+  "interpretiveSources": [
+    {
+      "id": "bt-drs-19-27635",
+      "type": "legislative-material",
+      "issuedAt": "2021-03-17",
+      "title": "Gesetzentwurf zur Modernisierung des Personengesellschaftsrechts (MoPeG), BT-Drs. 19/27635",
+      "path": "sources/originals/bt-drs-19-27635/1927635.pdf",
+      "url": "https://dserver.bundestag.de/btd/19/276/1927635.pdf",
+      "retrievedAt": "2026-12-10T14:28:21Z",
+      "sha256": "1d3a1d9dba9864423d685d1707ffc1cd474daf2ed5f332a0e70cf9be4d7cde19",
+      "normativeTemporalApplicability": null,
+      "locations": [
+        {
+          "usedBy": [
+            "bgb.723.1.1.death-triggers-withdrawal",
+            "bgb.723.1.1.member-notice-triggers-withdrawal",
+            "bgb.723.1.1.opening-partners-insolvency-triggers-withdrawal",
+            "bgb.723.1.1.private-creditor-notice-triggers-withdrawal",
+            "bgb.723.1.1.expulsion-on-important-ground-triggers-withdrawal",
+            "bgb.723.1.1.contractual-dissolution-exception",
+            "bgb.723.2.1.partners-may-agree-additional-grounds",
+            "bgb.723.3.1.departure-at-the-ground-unless-notice-period-or-notification"
+          ],
+          "pages": "S. 170–171",
+          "context": "Gesetzliche und zusätzliche Ausscheidensgründe, alternative Vertragsauflösung und konkrete Wirkungszeit von Kündigung und Ausschließung."
+        },
+        {
+          "usedBy": [
+            "bgb.727.0.1.exclusion-by-resolution-of-other-partners",
+            "bgb.727.0.2.essential-duty-breach-or-impossibility",
+            "bgb.727.0.3.single-remaining-partner-does-not-preclude-exclusion"
+          ],
+          "pages": "S. 174–175",
+          "context": "Ausschließung aus wichtigem Grund, Mehrheit und fehlendes Stimmrecht des betroffenen Gesellschafters."
+        }
+      ]
+    }
+  ]
+}
