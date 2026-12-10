@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "id": "construction-mortgage-claim",
+  "normSet": "bgb-gii-xml-20261202-215508",
+  "leanModule": "GermanLegalLean.Statutes.BGB.ConstructionMortgageClaim",
+  "limits": [
+    "Das Paket prüft den Anspruch auf Einräumung und den Bestand einer ursprünglich als Sicherungshypothek bestellten dinglichen Position getrennt. Vormerkung, Rang, Besitz- und Inhaberwechsel sowie spätere Register- und Vollstreckungsvorgänge sind eigenständige Rechtsfragen.",
+    "Eigentum ist für das bezeichnete Baugrundstück oder den rechtlich belastbaren Anteil und den maßgeblichen Zeitpunkt festgestellt. Der entsprechende Weg für einen nach § 650p eingeordneten Architekten- oder Ingenieurvertrag wird als Fallbefund nach § 650q Abs. 1 übernommen.",
+    "Eine belegte Banken- oder andere Sicherheit nach § 650f wird nur im für die konkrete Forderung rechtlich zugeordneten Umfang angerechnet. Die Erfüllung der Einräumung wird nach § 362 separat geprüft. Bereits teilweise erfüllte Sicherungsansprüche bedürfen einer passend abgegrenzten Erfüllungs- und Betragsprüfung.",
+    "Ohne bezifferte oder eindeutig zugeordnete Sicherungslage bleibt das konkrete Einräumungsverlangen im Modell offen. Vollendung und Abnahme werden getrennt beurteilt."
+  ],
+  "sections": [
+    {
+      "paragraph": "650e",
+      "xmlDocumentId": "BJNR001950896BJNE276800123",
+      "sha256": "0562d4e08232e9ffff6e92415901712fc6da727f06ed9e1b74b9510417457ad2",
+      "inventoryComplete": true,
+      "statements": [
+        {
+          "id": "bgb.650e.1.claim-to-construction-security-mortgage",
+          "absatz": null,
+          "satz": 1,
+          "nummer": null,
+          "excerpt": "Der Unternehmer kann für seine Forderungen aus dem Vertrag die Einräumung einer Sicherungshypothek an dem Baugrundstück des Bestellers verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.ConstructionBasis.applies",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.SiteParcel.relevant",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.SiteParcel.belongsToCustomer",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.WorkDebt.identified",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.SecurityHistory.coverage",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.GrantReview.outstanding",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.base",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.claimToGrant",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.remainingAmount",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.excludedByObtainedSecurity",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.MortgageFile.regularBasis",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.MortgageFile.designated",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.MortgageFile.currentRight"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Examples.mortgage_claim_needs_the_customers_construction_parcel_and_the_same_contractual_debt",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Examples.actually_obtained_security_displaces_only_its_assigned_scope",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Examples.grant_claim_and_current_registered_mortgage_require_separate_events",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.construction_site_is_the_customers_identified_parcel_at_assessment",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.architects_corresponding_claim_and_property_developer_exclusion",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.already_received_security_only_counts_for_assigned_claim_and_period",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.full_assigned_security_on_a_proved_unpaid_amount_excludes_grant",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.receipt_of_security_covering_the_entire_net_debt_excludes_grant",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.a_later_credit_does_not_change_the_prior_snapshot",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.a_later_payment_with_unknown_allocation_does_not_block_the_earlier_result",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.allocation_uncertainty_and_repeated_payment_do_not_invent_an_amount",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.proven_bounds_cover_all_successful_amounts"
+          ],
+          "caseIds": [
+            "650e-ANSPRUCH-UNVOLLENDETES-WERK",
+            "650e-ANSPRUCH-NACH-VOLLENDUNG",
+            "650e-FREMDES-GRUNDSTUECK",
+            "650e-MITEIGENTUMSANTEIL",
+            "650e-EIGENTUM-OFFEN",
+            "650e-BAUTRAEGER",
+            "650e-ARCHITEKT-ENTSPRECHEND",
+            "650e-ANDERE-SICHERHEIT-TEILWEISE",
+            "650e-ANDERE-SICHERHEIT-VOLL",
+            "650e-ANDERE-SICHERHEIT-FREMD",
+            "650e-HYPOTHEK-EINGETRAGEN",
+            "650e-ERFUELLUNG-OFFEN",
+            "650e-HYPOTHEK-BESTAND-NACH-VERKAUF"
+          ],
+          "premises": [
+            "Forderung und Baugrundstück sind diesem Vertragsvorhaben zugeordnet. Eigentum im beantragten Umfang, Ausschluss durch erlangte Sicherheit und Erfüllung der Einräumung sind gesondert belegt. Dinglicher Bestand braucht Einigung, passenden Registerinhalt und eine eigenständige Prüfung von Forderung und Fortbestand."
+          ]
+        },
+        {
+          "id": "bgb.650e.2.before-completion-rendered-work-and-separate-expenses",
+          "absatz": null,
+          "satz": 2,
+          "nummer": null,
+          "excerpt": "Ist das Werk noch nicht vollendet, so kann er die Einräumung der Sicherungshypothek für einen der geleisteten Arbeit entsprechenden Teil der Vergütung und für die in der Vergütung nicht inbegriffenen Auslagen verlangen.",
+          "status": "modeled",
+          "leanRules": [
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.ProgressFile.stage",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.CompletedWorkAccount.allocated",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.completedAmount",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.partialAmount",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.calculationEvidence",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.claimForPriorWork",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.AllocatedPayment.qualified",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.CompletedWorkAccount.paidThrough",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.priorWorkNet",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.priorWorkFitsOutstanding"
+          ],
+          "leanTheorems": [
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Examples.prior_work_and_nonincluded_costs_limit_the_claim_before_completion",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Examples.payments_reduce_prior_work_before_obtained_security_and_inconsistent_totals_remain_open",
+            "GermanLegalLean.BGB.ConstructionMortgageClaim.Demand.remainingBoundedByKnownOutstanding",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.unfinished_work_and_separate_expenses_alter_amount_at_completion",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.unfinished_work_excludes_credited_part_payment",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.receipt_of_security_covering_the_entire_net_debt_excludes_grant",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.a_later_credit_does_not_change_the_prior_snapshot",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.a_later_payment_with_unknown_allocation_does_not_block_the_earlier_result",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.allocation_uncertainty_and_repeated_payment_do_not_invent_an_amount",
+            "GermanLegalLean.Independent.ConstructionReliefAndMortgage.proven_bounds_cover_all_successful_amounts"
+          ],
+          "caseIds": [
+            "650e-ANSPRUCH-UNVOLLENDETES-WERK",
+            "650e-ANSPRUCH-NACH-VOLLENDUNG",
+            "650e-AUSLAGEN-DOPPELT",
+            "650e-TEILVERGUETUNG-SCHON-BEZAHLT",
+            "650e-RESTFORDERUNG-VOLL-GESICHERT",
+            "650e-WIDERSPRUCH-RESTBETRAG"
+          ],
+          "premises": [
+            "Vollendung ist für den konkreten Prüfzeitpunkt beurteilt. Bei unvollendetem Werk verknüpft die Rechnung die schon geleistete Arbeit mit dem zugehörigen Werklohn und berücksichtigt getrennt erfasste, noch nicht inbegriffene Auslagen.",
+            "Nur bis zur Bewertung eingetretene und zugeordnete Zahlungen mindern den Teilbetrag für bisherige Arbeit und gesonderte Auslagen. Widerspruch zu der bekannten Vertragsrestforderung lässt die Bezifferung offen."
+          ]
+        }
+      ]
+    }
+  ],
+  "externalSources": [
+    {
+      "id": "gii-bgb-direkt-20261209",
+      "statute": "BGB",
+      "path": "sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip",
+      "url": "https://www.gesetze-im-internet.de/bgb/xml.zip",
+      "retrievedAt": "2026-12-09T06:29:57Z",
+      "retrievalEvidence": "Archivierter Direktabruf aus Gesetze im Internet mit geprüftem XML- und ZIP-Hash.",
+      "sha256": "8db01227871bec86358f0b79f24629538150edbaf8b783dec30471b08e5fc52a",
+      "xmlSha256": "a23b44376676f54567a3e219d5c188b3fdcb7b5acc1408a43cdfcff4a7fe503c",
+      "xmlMember": "BJNR001950896.xml",
+      "documentId": "BJNR001950896",
+      "providerBuildDate": "20261202215508",
+      "providerStand": [
+        "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;",
+        "zuletzt geändert durch Art. 1 G v. 30.11.2026 I Nr. 361"
+      ],
+      "status": "external-premise",
+      "temporalApplicability": "Gepinnter Wortlaut. Die Anwendbarkeit ist für Vertrag, Erklärung und jeweiligen Stichtag fallbezogen geprüft.",
+      "promulgationEvidence": "Amtliche Verkündungsnachweise werden als eigenständige Quellen im Hauptarchiv geführt. Der paketbezogene Abruf ist eine nichtamtliche Konsolidierung.",
+      "sections": [
+        {
+          "paragraph": "362",
+          "xmlDocumentId": "BJNR001950896BJNE035502377",
+          "sha256": "a2045e986e95dd36c536145798ce4c2f26bb70dded8d8a643715050bdbb45870",
+          "pinpoint": "Absatz 1 zur Erfüllung der Forderung durch zugeordnete Zahlung und des Einräumungsanspruchs durch wirksame Einräumung.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage",
+            "bgb.650e.2.before-completion-rendered-work-and-separate-expenses"
+          ]
+        },
+        {
+          "paragraph": "645",
+          "xmlDocumentId": "BJNR001950896BJNE066102377",
+          "sha256": "3fe31482c4273cb25023a5a3c92a20bf15e12a5120afbc5f825ffb5a2b8e7152",
+          "pinpoint": "Abs. 1 als bereits implementierte Vergütungs- und Auslagenschnittstelle für Beträge der geleisteten Arbeit.",
+          "usedBy": [
+            "bgb.650e.2.before-completion-rendered-work-and-separate-expenses"
+          ]
+        },
+        {
+          "paragraph": "650a",
+          "xmlDocumentId": "BJNR001950896BJNE276400123",
+          "sha256": "3d7401e73f595b03aee61d9b6971676112ab42e742e6dd5e386b4ef433e8988e",
+          "pinpoint": "Absätze 1 und 2 zur Qualifikation des Bauvertrags und Eröffnung der Bauvertragsvorschriften.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "650f",
+          "xmlDocumentId": "BJNR001950896BJNE276900123",
+          "sha256": "762656cf4d03538223e9131e1a2625758633a591b5d1046f95e2d60858cd0a0b",
+          "pinpoint": "Absatz 4 zum anteiligen Ausschluss nach tatsächlich erlangter Sicherheit aus Absatz 1 oder 2.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "650p",
+          "xmlDocumentId": "BJNR001950896BJNE277900123",
+          "sha256": "4195adcc65e393859989d29f7b13e65137cf38a88f45ffb7755f9840a8752db3",
+          "pinpoint": "Festgestellter Architekten- oder Ingenieurvertrag in der entsprechenden Anwendung.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "650q",
+          "xmlDocumentId": "BJNR001950896BJNE278001360",
+          "sha256": "2cb2684db7966852f01b631088fd147d0e057458c480d16a6da776d2a99fea3b",
+          "pinpoint": "Absatz 1 ordnet § 650e beim erfassten Architekten- oder Ingenieurvertrag entsprechend an.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "650u",
+          "xmlDocumentId": "BJNR001950896BJNE278400123",
+          "sha256": "c12cff0e530f4815fd6c4ca069fde9d91874cfaaa381d980ef840b365ab3d4e6",
+          "pinpoint": "Absatz 2 zum Ausschluss von § 650e beim Bauträgervertrag.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "873",
+          "xmlDocumentId": "BJNR001950896BJNE090203129",
+          "sha256": "e1929bc84905494b55372776498bddf5914c5c31f6118d3d3b111afde03f199a",
+          "pinpoint": "Absatz 1 zur getrennten dinglichen Einigung und Eintragung der Belastung.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "1113",
+          "xmlDocumentId": "BJNR001950896BJNE115002377",
+          "sha256": "cd24bcd857c234370b6d52738b86693e66e769cb0c372f8a428b3fa4152e14b6",
+          "pinpoint": "Bestimmte Geldforderung und dingliche Belastung des Grundstücks.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "1114",
+          "xmlDocumentId": "BJNR001950896BJNE115103377",
+          "sha256": "c744a77e0009aebc76634062f5c7f7a5334ee9820b22002310a6641dd5caf388",
+          "pinpoint": "Belastbarkeit eines im Fall rechtlich zugeordneten Grundstücksanteils.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "1115",
+          "xmlDocumentId": "BJNR001950896BJNE115202377",
+          "sha256": "fedb1484684f1d0a8c9c5739277dd3e594d20d06d52f6f6f40da8d21c4fd72ee",
+          "pinpoint": "Abs. 1 zu erforderlichen Bestimmungsangaben der Hypothekeneintragung.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "1184",
+          "xmlDocumentId": "BJNR001950896BJNE122302377",
+          "sha256": "4dde9d4c406cc3d21134c7716c55a9f646588e1292cdf6b724e70efdb10ccf10",
+          "pinpoint": "Forderungsabhängigkeit und ausdrückliche Bezeichnung im Grundbuch.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        },
+        {
+          "paragraph": "1185",
+          "xmlDocumentId": "BJNR001950896BJNE122402377",
+          "sha256": "2860781a4db98fdea6f0e55cc9c2b64b919ab963bd4ff81ea471a012fb0fe074",
+          "pinpoint": "Absatz 1 schließt den Hypothekenbrief für die Sicherungshypothek aus.",
+          "usedBy": [
+            "bgb.650e.1.claim-to-construction-security-mortgage"
+          ]
+        }
+      ]
+    }
+  ],
+  "proofModules": [
+    "GermanLegalLean.Verification.IndependentConstructionReliefAndMortgage"
+  ]
+}

@@ -2,18 +2,18 @@
 
 Die Quellenprüfung bindet jede Paketaussage an `bgb-gii-xml-20261202-215508` und an ihren Textausschnitt. Absatz und Listennummer stammen aus dem XML. Satznummern bezeichnen die fachlich zugeordneten Sätze des Wortlauts. [Quellenmanifest](../sources/manifest.json) · [Maschinenlesbarer Bericht](bgb-pakete.json) · [Vollständige Fallbelege als JSON-Archiv](bgb-pakete-faelle.json.gz)
 
-1808 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7307 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1792 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1777 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
+1815 der 2484 Paragraphen mit Quellentext haben mindestens eine verknüpfte ausführbare Regel. 15 sind im bisherigen MVP nachgewiesen. Die Normpakete enthalten 7337 modellierte Aussagen. Der Prämissenstatus ist 144 Aussagen zugeordnet. Offen sind 16. Für 1799 Paragraphen ist das Aussageninventar fachlich als vollständig ausgewiesen. Davon sind bei 1784 Paragraphen alle inventarisierten Aussagen im jeweils angegebenen Umfang modelliert. Die Zähler beziehen sich auf das Aussageninventar. Offene Sachverhaltsmerkmale stehen bei den einzelnen Fällen. Der JSON-Bericht weist die Regelbindung jedes Paragraphen mit Quellentext unter `paragraphCoverage` einzeln aus.
 
-Lean prüfte 3883 Beweisterme und 13236 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14887 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
+Lean prüfte 3947 Beweisterme und 13315 Regelbezeichner. Der Bericht bestätigt die Quellenrückverweise aus 14959 ausgeführten Fällen. Die JSON-Verknüpfungen zu auditierten Theoremen beziehen sich auf die dem Fall zugeordneten Aussagen. Den Beweisumfang bestimmt der jeweilige Satz in Lean.
 
-Für 5099 der 7307 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
+Für 5128 der 7337 modellierten Paketaussagen enthalten die ausdrücklich zugeordneten Fälle sowohl einen gestützten als auch einen widerlegten Folgenbefund mit direktem Bezug auf dieselbe Aussage. Der JSON-Bericht nennt diese Fall-IDs und offene Befunde je Aussage in `caseEvidenceByStatus`. Die Übersicht macht sichtbar, wo ein dokumentierter widerlegender Fallbefund fehlt.
 
 | Buch | Paragraphen mit Quellentext | Mit Regelbindung | Ohne Regelbindung |
 |---|---:|---:|---:|
 | 1 · Allgemeiner Teil | 248 | 248 | 0 |
-| 2 · Recht der Schuldverhältnisse | 889 | 578 | 311 |
+| 2 · Recht der Schuldverhältnisse | 889 | 580 | 309 |
 | 3 · Sachenrecht | 434 | 434 | 0 |
-| 4 · Familienrecht | 477 | 252 | 225 |
+| 4 · Familienrecht | 477 | 257 | 220 |
 | 5 · Erbrecht | 436 | 296 | 140 |
 
 ## Verbindung, Vermischung, Verarbeitung und Ausgleich (§§ 946–951 BGB)
@@ -4904,6 +4904,77 @@ Für 5099 der 7307 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `construction-contract-importance-for-another-main-structure` | Der Bedeutungstest aus Bauwerk H2 wurde für denselben Teilnamen im Bauwerk K9 beigefügt. | — | 3 | 0 |
 | `construction-contract-importance-open` | Die Bedeutung für den Bestand ist ungeklärt. | — | 1 | 2 |
 | `construction-contract-different-main-structure` | Die behauptete Zuordnung des umgebauten Teils zu dem bezeichneten Bauwerk ist widerlegt. | — | 3 | 0 |
+
+## Einstweilige Verfügung im Bauvertragsrecht nach § 650d BGB
+
+[Quellenzuordnung](../sources/packages/construction-interim-relief.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConstructionInterimRelief.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650d | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Entschieden wird über die gesetzliche Erleichterung für die Glaubhaftmachung im konkreten Verfahren. Der Verfügungsanspruch sowie die übrigen materiellen und prozessualen Voraussetzungen werden ausdrücklich gesondert beurteilt.
+- Materielle Berechtigung aus §§ 650b und 650c und Bewilligung durch das Gericht sind eigenständige Rechtsfragen. Der Bezug zum Anordnungsrecht oder zur Vergütungsanpassung ist eine typisierte rechtliche Einordnung des Streitgegenstands.
+- Maßgeblich ist hier der für den Erlass gerichtlich geprüfte Zeitpunkt. Späterer tatsächlicher Beginn während eines bereits anhängigen Antrags kann den Bezugspunkt erfüllen. Unaufgelöste Gleichzeitigkeit und ein nur für ein anderes Vorhaben belegter Beginn bleiben offen. Ein verworfener Vorbereitungsvorgang ersetzt keinen vollständigen negativen Ausführungsbefund.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 650a (Absätze 1 und 2 zur Qualifikation des Ausgangsvertrags und Eröffnung der Bauvertragsvorschriften.), § 650b (Typisierte Streitfrage über das Anordnungsrecht aus der bezeichneten Änderung.), § 650c (Typisierte Streitfrage über eine Vergütungsanpassung für den bezeichneten Nachtrag.), § 650u (Absatz 2 zum Ausschluss von §§ 650b bis 650e bei Bauträgerverträgen.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+- ZPO § 294 (Mittel und Grenzen der Glaubhaftmachung bleiben gesonderte verfahrensrechtliche Voraussetzungen.), § 920 (Absatz 2 regelt die Glaubhaftmachung des Anspruchs und des Arrestgrundes im allgemeinen Verfahren.), § 935 (Sicherungsverfügung und ihre Voraussetzungen als gesondert geprüfter Verfahrensrahmen.), § 936 (Entsprechende Anwendung der Arrestvorschriften auf das Verfahren der einstweiligen Verfügung.), § 940 (Regelungsverfügung und ihre Voraussetzungen als gesondert geprüfter Verfahrensrahmen.). [Archiv](../sources/originals/zpo-gii-xml-20261130-215505/zpo.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/zpo/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650d-ANORDNUNG-NACH-BAUBEGINN` | Bei Prüfung des Anordnungsstreits hat die Bauausführung begonnen. Der Verfügungsgrund wurde nicht glaubhaft gemacht. | § 650d lässt für dieses Verfahren die Glaubhaftmachung des Verfügungsgrunds entfallen. · Verfügungsanspruch und weitere Voraussetzungen sind eigenständig belegt. Die Erleichterung zur Glaubhaftmachung greift. | 0 | 0 |
+| `650d-NACHTRAGSVERGUETUNG` | Die Streitfrage betrifft eine Vergütungsanpassung nach § 650c. | § 650d lässt für dieses Verfahren die Glaubhaftmachung des Verfügungsgrunds entfallen. · Verfügungsanspruch und weitere Voraussetzungen sind eigenständig belegt. Die Erleichterung zur Glaubhaftmachung greift. | 0 | 0 |
+| `650d-VOR-BAUAUSFUEHRUNG` | Im Zeitpunkt der gerichtlichen Prüfung hatte die später belegte Ausführung noch nicht begonnen. | — | 2 | 0 |
+| `650d-BAUBEGINN-AUSGESCHLOSSEN` | Die vollständige Bauakte schließt tatsächliche Ausführung bis zur gerichtlichen Prüfung ausdrücklich aus. | — | 2 | 0 |
+| `650d-NUR-PLANUNGSVORGANG` | Der einzige vorgelegte Vorgang war Planung und kein Ausführungsbeginn. Weitere Befunde fehlen. | — | 0 | 2 |
+| `650d-FREMDER-BAUBEGINN` | Der Ausführungsnachweis stammt aus einem anderen Bauvorhaben. | — | 0 | 2 |
+| `650d-STREIT-UEBER-MANGEL` | Der Antrag betrifft ausschließlich Mängelrechte aus einem anderen Regelungszusammenhang. | — | 2 | 0 |
+| `650d-BAUTRAEGER` | Der zugeordnete Vertrag ist ein Bauträgervertrag nach § 650u. | — | 2 | 0 |
+| `650d-ANSPRUCH-NICHT-GLAUBHAFT` | Die Erleichterung beim Verfügungsgrund greift. Der eigenständige Verfügungsanspruch ist nicht glaubhaft gemacht. | § 650d lässt für dieses Verfahren die Glaubhaftmachung des Verfügungsgrunds entfallen. | 1 | 0 |
+
+## Anspruch auf Bauhandwerkersicherungshypothek nach § 650e BGB
+
+[Quellenzuordnung](../sources/packages/construction-mortgage-claim.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/ConstructionMortgageClaim.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 650e | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Das Paket prüft den Anspruch auf Einräumung und den Bestand einer ursprünglich als Sicherungshypothek bestellten dinglichen Position getrennt. Vormerkung, Rang, Besitz- und Inhaberwechsel sowie spätere Register- und Vollstreckungsvorgänge sind eigenständige Rechtsfragen.
+- Eigentum ist für das bezeichnete Baugrundstück oder den rechtlich belastbaren Anteil und den maßgeblichen Zeitpunkt festgestellt. Der entsprechende Weg für einen nach § 650p eingeordneten Architekten- oder Ingenieurvertrag wird als Fallbefund nach § 650q Abs. 1 übernommen.
+- Eine belegte Banken- oder andere Sicherheit nach § 650f wird nur im für die konkrete Forderung rechtlich zugeordneten Umfang angerechnet. Die Erfüllung der Einräumung wird nach § 362 separat geprüft. Bereits teilweise erfüllte Sicherungsansprüche bedürfen einer passend abgegrenzten Erfüllungs- und Betragsprüfung.
+- Ohne bezifferte oder eindeutig zugeordnete Sicherungslage bleibt das konkrete Einräumungsverlangen im Modell offen. Vollendung und Abnahme werden getrennt beurteilt.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 362 (Absatz 1 zur Erfüllung der Forderung durch zugeordnete Zahlung und des Einräumungsanspruchs durch wirksame Einräumung.), § 645 (Abs. 1 als bereits implementierte Vergütungs- und Auslagenschnittstelle für Beträge der geleisteten Arbeit.), § 650a (Absätze 1 und 2 zur Qualifikation des Bauvertrags und Eröffnung der Bauvertragsvorschriften.), § 650f (Absatz 4 zum anteiligen Ausschluss nach tatsächlich erlangter Sicherheit aus Absatz 1 oder 2.), § 650p (Festgestellter Architekten- oder Ingenieurvertrag in der entsprechenden Anwendung.), § 650q (Absatz 1 ordnet § 650e beim erfassten Architekten- oder Ingenieurvertrag entsprechend an.), § 650u (Absatz 2 zum Ausschluss von § 650e beim Bauträgervertrag.), § 873 (Absatz 1 zur getrennten dinglichen Einigung und Eintragung der Belastung.), § 1113 (Bestimmte Geldforderung und dingliche Belastung des Grundstücks.), § 1114 (Belastbarkeit eines im Fall rechtlich zugeordneten Grundstücksanteils.), § 1115 (Abs. 1 zu erforderlichen Bestimmungsangaben der Hypothekeneintragung.), § 1184 (Forderungsabhängigkeit und ausdrückliche Bezeichnung im Grundbuch.), § 1185 (Absatz 1 schließt den Hypothekenbrief für die Sicherungshypothek aus.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `650e-ANSPRUCH-UNVOLLENDETES-WERK` | Für geleistete Arbeit und gesonderte Auslagen kann Sicherheit verlangt werden. Eine Hypothek wurde noch nicht eingetragen. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Der Unternehmer kann die Einräumung einer Sicherungshypothek für 610000 Cent verlangen. · Vor Vollendung beschränkt sich der Anspruch auf geleistete Arbeit und gesonderte Auslagen im sicherungsfähigen Umfang. | 2 | 0 |
+| `650e-TEILVERGUETUNG-SCHON-BEZAHLT` | Von 210.000 Cent bereits erarbeiteter Vergütung wurden 70.000 Cent nachweislich gezahlt. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Der Unternehmer kann die Einräumung einer Sicherungshypothek für 140000 Cent verlangen. · Vor Vollendung beschränkt sich der Anspruch auf geleistete Arbeit und gesonderte Auslagen im sicherungsfähigen Umfang. | 2 | 0 |
+| `650e-RESTFORDERUNG-VOLL-GESICHERT` | Die bereits erlangte Bauhandwerkersicherheit deckt die verbliebenen 140.000 Cent vollständig. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Rechtlich zugeordnete Sicherheit nach § 650f deckt den gesamten sicherungsfähigen Umfang ab. | 3 | 0 |
+| `650e-WIDERSPRUCH-RESTBETRAG` | Der eingereichte Teilbetrag nach Zahlungen ist höher als die bekannte Restforderung. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. | 1 | 3 |
+| `650e-ANSPRUCH-NACH-VOLLENDUNG` | Nach Vollendung ist der bezifferte Gesamtanspruch in die Sicherungsprüfung einbezogen. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Der Unternehmer kann die Einräumung einer Sicherungshypothek für 930000 Cent verlangen. | 3 | 0 |
+| `650e-FREMDES-GRUNDSTUECK` | Grundstückseigentümer ist eine dritte Person. | — | 5 | 0 |
+| `650e-MITEIGENTUMSANTEIL` | Die verlangte Sicherheit beschränkt sich auf den rechtlich belastbaren Anteil des Bestellers. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Der Unternehmer kann die Einräumung einer Sicherungshypothek für 610000 Cent verlangen. · Vor Vollendung beschränkt sich der Anspruch auf geleistete Arbeit und gesonderte Auslagen im sicherungsfähigen Umfang. | 2 | 0 |
+| `650e-EIGENTUM-OFFEN` | Wem das betreffende Grundstück gehört, ist ungeklärt. | — | 1 | 4 |
+| `650e-BAUTRAEGER` | § 650e ist beim bezeichneten Bauträgervertrag ausgeschlossen. | — | 5 | 0 |
+| `650e-ARCHITEKT-ENTSPRECHEND` | Der festgestellte Architektenvertrag fällt für das bezeichnete Vorhaben unter § 650q Abs. 1. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Der Unternehmer kann die Einräumung einer Sicherungshypothek für 610000 Cent verlangen. · Vor Vollendung beschränkt sich der Anspruch auf geleistete Arbeit und gesonderte Auslagen im sicherungsfähigen Umfang. | 2 | 0 |
+| `650e-ANDERE-SICHERHEIT-TEILWEISE` | Eine tatsächlich erlangte Garantie deckt 120.000 Cent des sicherungsfähigen Teils. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Der Unternehmer kann die Einräumung einer Sicherungshypothek für 490000 Cent verlangen. · Vor Vollendung beschränkt sich der Anspruch auf geleistete Arbeit und gesonderte Auslagen im sicherungsfähigen Umfang. | 2 | 0 |
+| `650e-ANDERE-SICHERHEIT-VOLL` | Die wirksam erlangte Garantie deckt den gesamten sicherungsfähigen Umfang. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Rechtlich zugeordnete Sicherheit nach § 650f deckt den gesamten sicherungsfähigen Umfang ab. | 3 | 0 |
+| `650e-ANDERE-SICHERHEIT-FREMD` | Der vorgelegte Sicherungsbeleg betrifft eine andere Forderung. Ein zugeordneter Beleg fehlt. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. | 1 | 3 |
+| `650e-AUSLAGEN-DOPPELT` | Auslagen sind in der eingereichten Rechnung bereits im Werklohn enthalten. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. | 1 | 3 |
+| `650e-HYPOTHEK-EINGETRAGEN` | Die dingliche Einigung und die als Sicherungshypothek bezeichnete Eintragung sind zugeordnet. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. · Die gesonderte dingliche Prüfung belegt den Bestand dieser eingetragenen Sicherungshypothek. | 3 | 0 |
+| `650e-ERFUELLUNG-OFFEN` | Ob der verlangte Umfang der Sicherheit bereits eingeräumt wurde, ist ungeklärt. | Der zugeordnete Bauvertrag, das Baugrundstück des Bestellers und die Vertragsforderung sind festgestellt. | 2 | 2 |
+| `650e-HYPOTHEK-BESTAND-NACH-VERKAUF` | Das Grundstück gehört inzwischen einer dritten Person. Die früher bestellte Hypothek besteht nach dem Register- und Forderungsbefund fort. | Die gesonderte dingliche Prüfung belegt den Bestand dieser eingetragenen Sicherungshypothek. | 4 | 0 |
+| `650e-REGISTRIERTE-FORDERUNG-ERLOSCHEN` | Eintragung besteht als historische Angabe. Die gesicherte Forderung besteht nach dem eigenständigen Befund nicht mehr fort. | — | 5 | 0 |
 
 ## §§ 312d–312g BGB – Information, Vertragsdokumente und Widerruf
 
@@ -9815,6 +9886,54 @@ Für 5099 der 7307 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `extraordinary-service-termination-no-certificate-electronic-consent` | Die Zustimmung zur elektronischen Erteilung ist ausdrücklich verneint. | Die dienstverpflichtete Person kann ein Zeugnis über das Dienstverhältnis und dessen Dauer verlangen. · Das Zeugnis ist nach dem belegten Verlangen auf Leistung und Führung zu erstrecken. | 3 | 0 |
 | `extraordinary-service-termination-only-basic-certificate-requested` | Die dienstverpflichtete Person verlangt ein einfaches Zeugnis. Leistung und Führung wurden nicht ausdrücklich verlangt. | Die dienstverpflichtete Person kann ein Zeugnis über das Dienstverhältnis und dessen Dauer verlangen. · Die elektronische Erteilung ist bei der zugeordneten Einwilligung zulässig. · Erteilung, Inhalt und die maßgebliche Form des konkreten Zeugnisses sind belegt. | 2 | 0 |
 | `extraordinary-service-termination-employment-certificate-special-law` | Ein beendetes Arbeitsverhältnis unterliegt der besonderen Zeugnisvorschrift der Gewerbeordnung. | Beim beendeten Arbeitsverhältnis gilt § 109 der Gewerbeordnung. | 4 | 0 |
+
+## Sorgfaltsmaßstab und Familienunterhalt (§§ 1359–1360b BGB)
+
+[Quellenzuordnung](../sources/packages/family-support.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/FamilySupportCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1359 | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+| § 1360 | 2 | 2 | 0 | 0 | als vollständig ausgewiesen |
+| § 1360a | 10 | 9 | 0 | 0 | als vollständig ausgewiesen |
+| § 1360b | 1 | 1 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Geprüft werden Fortbestand der Ehe, die angegebene rechtliche Einordnung der ehelichen Gemeinschaft und die konkrete Pflicht oder der konkrete Bedarf. Grobe Fahrlässigkeit wird abgetrennt vom persönlichen Maßstab der Sorgfalt nach § 1359 gewürdigt. Sie begründet im Paket keine Gesamtentscheidung über Schadensersatz.
+- Erforderlichkeit, Billigkeit, angemessener Zeitraum, tatsächliche Einkünfte, Unterhaltsberechtigung eines Kindes, Höhe und Mehrleistung bilden typisierte Fallprämissen. Die Auswertung ordnet Rechtsfolgen für den jeweils bezeichneten Umfang zu.
+- § 1360a Absatz 3 ordnet die einzelnen entsprechenden Anwendungsbereiche zu. Ihre weitergehenden Anspruchs- und Fristvoraussetzungen sowie die Rolle anderer Personen bleiben in den Verweisungen sichtbar.
+- Für das Erlöschen eines Vorschusses wird die vollständige Leistung nach § 362 Absatz 1 für dieselbe Rechtsposition und denselben Leistungsumfang ausgewertet. Ein nicht zuzuordnender Leistungsbeleg lässt den Fortbestand offen. Die entsprechende Beurteilung einer Leistung an Dritte richtet sich nach § 362 Absatz 2 und wird am konkreten Vorschuss gesondert erschlossen.
+- Die Voraussetzungen eines individuellen Ersatzanspruchs werden getrennt vom gesetzlich vermuteten Willen des Leistenden geprüft. Die dokumentierte Ungewissheit nach konkreter Prüfung ist vom Fehlen einer beurteilsfähigen Akte unterschieden.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 277 (Grobe Fahrlässigkeit bleibt trotz Maßstabs eigenüblicher Sorgfalt erfasst.), § 362 (Absatz 1. Erlöschen nach vollständiger bewirkter Leistung an den Gläubiger.), § 760 (Absatz 2. Zeitabschnitt der über § 1614 Absatz 2 verwiesenen Vorausleistungswirkung.), § 1356 (Absatz 1. Haushaltsführung und konkrete Überlassung.), § 1361 (Unterhalt bei Getrenntleben.), § 1567 (Absatz 1. Begriff des rechtlichen Getrenntlebens.), § 1613 (Unterhalt für die Vergangenheit und Sonderbedarf.), § 1614 (Unterhaltsverzicht und Vorausleistung einschließlich Verweisung auf § 760 Absatz 2.), § 1615 (Erlöschen und ggf. Beerdigungskosten.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `FS-MARITAL-CARE-WITH-GROSS-NEGLIGENCE` | Der Ehegatte erfüllt eine Pflicht aus dem ehelichen Verhältnis. Grobe Fahrlässigkeit bei der Erfüllung ist belegt. | Der Ehegatte hat gegenüber dem anderen bei Erfüllung dieser ehelichen Pflicht für die in eigenen Angelegenheiten übliche Sorgfalt einzustehen. · Der Maßstab eigenüblicher Sorgfalt befreit bei der konkreten ehelichen Pflicht nicht von der Haftung wegen grober Fahrlässigkeit. | 0 | 0 |
+| `FS-NONMARITAL-DUTY` | Die geprüfte Pflicht folgt aus einem selbständigen Rechtsverhältnis und nicht aus der Ehe. | — | 2 | 0 |
+| `FS-WORK-CONTRIBUTION-BY-MANAGING-HOUSEHOLD` | Ein Ehegatte leitet tatsächlich den Haushalt, der ihm überlassen wurde. Besondere Umstände sind ausgeschlossen. | Die Ehegatten sind einander verpflichtet, durch ihre Arbeit und mit ihrem Vermögen die Familie angemessen zu unterhalten. · Mit der ihm überlassenen und tatsächlich ausgeübten Haushaltsführung erfüllt der Ehegatte im Regelfall seinen Arbeitsbeitrag zum Familienunterhalt. | 0 | 0 |
+| `FS-NO-ENTRUSTED-HOUSEHOLD-LEADERSHIP` | Es ist belegt, dass dem Ehegatten die Haushaltsführung nicht überlassen wurde. | Die Ehegatten sind einander verpflichtet, durch ihre Arbeit und mit ihrem Vermögen die Familie angemessen zu unterhalten. | 1 | 0 |
+| `FS-DEVIATION-FROM-REGULAR-WORK-CONTRIBUTION` | Es ist rechtsbezogen festgestellt, dass besondere Umstände die Beurteilung des Arbeitsbeitrags verändern. | — | 1 | 0 |
+| `FS-REQUIRED-HOUSEHOLD-PERSONAL-AND-CHILD-NEEDS` | Bedarf für Haushalt, Ehegatte und unterhaltsberechtigtes gemeinschaftliches Kind ist als nach den Eheverhältnissen erforderlich festgestellt. | Der angemessene Familienunterhalt umfasst den festgestellten Bedarf: Kosten des Haushalts Wohnung Mühle. · Der angemessene Familienunterhalt umfasst den festgestellten Bedarf: persönlicher Bedarf von Lea Jacob. · Der angemessene Familienunterhalt umfasst den festgestellten Bedarf: Lebensbedarf für Lina. | 0 | 0 |
+| `FS-HOUSEHOLD-EXPENSE-NOT-NECESSARY` | Die zusätzlichen Haushaltskosten sind im geprüften Umfang nach den Verhältnissen der Ehegatten nicht erforderlich. | — | 1 | 0 |
+| `FS-PERSON-NOT-A-SPOUSE` | Der persönliche Bedarf ist einer Person außerhalb des Eheverhältnisses zugeordnet. | — | 1 | 0 |
+| `FS-CHILD-ENTITLEMENT-OPEN` | Die Unterhaltsberechtigung des genannten Kindes bleibt offen. | — | 0 | 1 |
+| `FS-MANNER-AND-ADVANCE-FUNDS` | Die gebotene Art der Unterhaltsleistung und ein angemessener zukünftiger Zeitraum sind getrennt festgestellt. | Der Familienunterhalt ist in der für diese eheliche Lebensgemeinschaft gebotenen Weise zu leisten. · Der Ehegatte hat die zum gemeinsamen Familienunterhalt erforderlichen Mittel für den angemessenen Zeitraum im Voraus zur Verfügung zu stellen. | 0 | 0 |
+| `FS-MANNER-AND-BUDGET-EXCLUDED` | Die Lebensgemeinschaft gebietet diese Art der Leistung nicht. Der unterstützte Zeitraum hat bereits begonnen. | — | 2 | 0 |
+| `FS-FAMILY-SUPPORT-REFERENCE-RULES` | Die Familie lebt zusammen. Geprüft werden die Verweisungen zu Vergangenheit, Vorausleistung, Verzicht und Erlöschen. | § 1613 über Unterhalt für die Vergangenheit und Sonderbedarf findet entsprechende Anwendung. · § 1614 über Verzicht auf zukünftigen Unterhalt und Vorausleistung findet entsprechende Anwendung. · § 1615 über Erlöschen und Beerdigungskosten findet entsprechende Anwendung. | 0 | 0 |
+| `FS-FAMILY-SUPPORT-WHILE-LIVING-APART` | Die Ehegatten leben rechtlich getrennt. Familienunterhalt aus diesem Paket und seine Verweise werden für diese Angelegenheit geprüft. | — | 4 | 0 |
+| `FS-COST-ADVANCES` | Ein persönlicher Rechtsstreit und die Verteidigung im gegen den Ehegatten gerichteten Strafverfahren werden in getrennten Anträgen eingeordnet. | Der andere Ehegatte schuldet für das konkrete Verfahren einen Kostenvorschuss im geprüften angemessenen Umfang. | 0 | 0 |
+| `FS-COST-ADVANCES-EXCLUDED` | Der Rechtsstreit ist keine persönliche Angelegenheit. Für das Strafverfahren ist der geltend gemachte Umfang unbillig. | — | 2 | 0 |
+| `FS-FAMILY-BUDGET-AND-COSTS-ALREADY-PAID` | Beide zugeordneten Vorschüsse sind vor dem Stichtag vollständig an den jeweiligen Gläubiger geleistet worden. | Der konkret zugeordnete Anspruch auf Vorschuss ist durch die dem Berechtigten vollständig bewirkte Leistung erloschen. · Der konkret zugeordnete Kostenvorschuss ist durch vollständige bewirkte Leistung erloschen. | 2 | 0 |
+| `FS-PAYMENT-ALLOCATION-OPEN` | Die bezeichneten Voraussetzungen der Familienmittel sind belegt. Der Zahlungsbeleg erfasst eine andere Verpflichtung. | — | 0 | 1 |
+| `FS-EXCESS-CONTRIBUTION-DOUBT` | Der Ehegatte leistet mehr als geschuldet. Die Absicht, Ersatz zu verlangen, bleibt nach Auswertung der Umstände zweifelhaft. | Es wird für den tatsächlich höheren Beitrag im Zweifel angenommen, dass kein Ersatz vom anderen Ehegatten beabsichtigt war. | 0 | 0 |
+| `FS-EXCESS-CONTRIBUTION-EXPLICIT-INTENT` | Der Ehegatte hat ausdrücklich und nachweislich Ersatz verlangt. | — | 1 | 0 |
+| `FS-EARLIER-FAMILY-CONTRIBUTION-AFTER-LATER-SEPARATION` | Die Ehegatten leben bei der Prüfung getrennt. Die Zusatzleistung stammt nachweislich aus der früheren bestehenden Familiengemeinschaft. | Es wird für den tatsächlich höheren Beitrag im Zweifel angenommen, dass kein Ersatz vom anderen Ehegatten beabsichtigt war. | 0 | 0 |
+| `FS-CONTRADICTORY-FAMILY-STATUS-AT-CONTRIBUTION` | Für dieselbe Ehe und den tatsächlichen Leistungstag sind Familiengemeinschaft und Getrenntleben zugleich positiv belegt. | — | 0 | 1 |
+| `FS-EXCESS-CONTRIBUTION-UNKNOWN-RECORD` | Zur Absicht liegen keine beurteilbaren Feststellungen vor. | — | 0 | 1 |
 
 ## § 507 BGB: Form, Pflichtangaben und Übergabe beim Teilzahlungsgeschäft
 
@@ -22888,6 +23007,52 @@ Für 5099 der 7307 modellierten Paketaussagen enthalten die ausdrücklich zugeor
 | `shs-return-record-open` | Der tatsächliche Bestand einer Rücknahmeakte für den genau hinterlegten Erlös ist unbekannt. | Der Annahmeverzug trägt die Befugnis zur Versteigerung der konkret nicht hinterlegungsfähigen Sache und Hinterlegung des Erlöses. · Berechtigter öffentlich bestellter und vereidigter Versteigerer oder für die Sache örtlich bestellter Gerichtsvollzieher ist belegt. · Öffentlichkeit und die rechtlich gewählte Form der konkreten Versteigerung sind belegt. · Die Versteigerung erfolgt ausschließlich an dem bezeichneten Ort. · Der für die gewählte Präsenz- oder Hybridauktion rechtlich erforderliche Versteigerungsort ist geeignet. · Die konkret geplante öffentliche Versteigerung erfüllt die geprüften BGB-Voraussetzungen. · Die in diesem Fall zulässige öffentliche Versteigerung ist in der erfassten Rechtsbeziehung tatsächlich durchgeführt. · Die öffentliche Bekanntmachung bezeichnet die zu versteigernde Sache allgemein. · Der Zeitpunkt wurde für die konkret bezeichnete Versteigerung öffentlich bekannt gemacht. · Der bei dieser Präsenz- oder Hybridauktion erforderliche physische Ort wurde öffentlich bekannt gemacht. · Die Androhung vor dem Termin oder eine bezeugte gesetzliche Ausnahme trägt diese Voraussetzung der Versteigerung. · Nach tatsächlicher Versteigerung ist der Gläubiger unverzüglich zu benachrichtigen. · Der Erlös aus der konkret zulässigen und tatsächlich bewirkten Veräußerung ist bei der zugeordneten Stelle hinterlegt. | 9 | 2 |
 | `shs-return-some-amount` | Die Akte weist eine Auszahlung in derselben Währung aus, aber einen anderen Betrag. Der Umfang einer möglichen Teilrücknahme ist rechtlich offen. | Der Annahmeverzug trägt die Befugnis zur Versteigerung der konkret nicht hinterlegungsfähigen Sache und Hinterlegung des Erlöses. · Berechtigter öffentlich bestellter und vereidigter Versteigerer oder für die Sache örtlich bestellter Gerichtsvollzieher ist belegt. · Öffentlichkeit und die rechtlich gewählte Form der konkreten Versteigerung sind belegt. · Die Versteigerung erfolgt ausschließlich an dem bezeichneten Ort. · Der für die gewählte Präsenz- oder Hybridauktion rechtlich erforderliche Versteigerungsort ist geeignet. · Die konkret geplante öffentliche Versteigerung erfüllt die geprüften BGB-Voraussetzungen. · Die in diesem Fall zulässige öffentliche Versteigerung ist in der erfassten Rechtsbeziehung tatsächlich durchgeführt. · Die öffentliche Bekanntmachung bezeichnet die zu versteigernde Sache allgemein. · Der Zeitpunkt wurde für die konkret bezeichnete Versteigerung öffentlich bekannt gemacht. · Der bei dieser Präsenz- oder Hybridauktion erforderliche physische Ort wurde öffentlich bekannt gemacht. · Die Androhung vor dem Termin oder eine bezeugte gesetzliche Ausnahme trägt diese Voraussetzung der Versteigerung. · Nach tatsächlicher Versteigerung ist der Gläubiger unverzüglich zu benachrichtigen. · Der Erlös aus der konkret zulässigen und tatsächlich bewirkten Veräußerung ist bei der zugeordneten Stelle hinterlegt. | 9 | 2 |
 | `shs-freehand-costs` | Der Verkauf zum laufenden Preis durch den befugten Handelsmakler ist bewirkt. Es liegt keine Schuldnerrücknahme des Erlöses vor. | Der Annahmeverzug trägt die Befugnis zur Versteigerung der konkret nicht hinterlegungsfähigen Sache und Hinterlegung des Erlöses. · Der beauftragte Handelsmakler ist öffentlich ermächtigt oder die beauftragte Person ist zur öffentlichen Versteigerung befugt. · Die Voraussetzungen eines freihändigen Verkaufs durch die konkret befugte Person zum laufenden Börsen- oder Marktpreis sind belegt. · Der im Fall zulässige freihändige Verkauf ist tatsächlich zum laufenden Preis bewirkt. · Der Erlös aus der konkret zulässigen und tatsächlich bewirkten Veräußerung ist bei der zugeordneten Stelle hinterlegt. · Den Gläubiger treffen die Kosten dieser Versteigerung oder dieses freihändigen Verkaufs. | 3 | 0 |
+
+## Unterhalt bei Getrenntleben (§ 1361 BGB)
+
+[Quellenzuordnung](../sources/packages/separation-support.json) · [Lean-Modul](../GermanLegalLean/Statutes/BGB/SeparationSupportCases.lean)
+
+| Fundstelle | Modelliert | Mit gestütztem und widerlegtem Fallbefund | Prämisse | Offen | Aussageninventar |
+|---|---:|---:|---:|---:|---|
+| § 1361 | 13 | 13 | 0 | 0 | als vollständig ausgewiesen |
+
+### Modellgrenzen
+
+- Modelliert werden Umfang und Form des Trennungsunterhalts, der Einbezug von Aufwendungen, die Verweisung auf eigenen Erwerb, die entsprechende Beschränkungsprüfung und die bezeichneten Anschlussregeln. Ehedauer, Erwerbsobliegenheit, Familienbedarf, Versicherung und grobe Unbilligkeit bleiben auf konkrete Fallprämissen und begründete Würdigungen bezogen.
+- Rechtshängigkeit und Monatsgrenzen werden als rechtlich ermittelte, zur konkreten Angelegenheit passende Zeitpunkte behandelt. Rechtshängigkeit, rechtlicher Trennungsbeginn, Entstehung des Monatsanspruchs und Tod sind getrennte Ereignisse. Die unterstützte Zahlung im Voraus darf in keinem Fall vor der früheren Leistungsentstehung datiert werden.
+- Eine bestätigte vollständige Leistung an den Gläubiger ist nach § 362 Absatz 1 nur für genau denselben Monatsanspruch oder Kostenvorschuss wirksam. Weitere Erfüllungsformen sind als eigenständige Anschlussprüfung offen.
+- Die Einordnung nach § 1610a ist eine Vermutung über die Höhe der Aufwendungen bei Nutzung von Sozialleistungen für denselben Aufwand. Der Nachweis des genauen Gesamtbedarfs erfolgt gesondert.
+- Die Verweise in Absatz 4 Satz 4 ordnen jeweils die entsprechende Anwendung zu. Die Voraussetzung und der konkret geprüfte Umfang eines Kostenvorschusses werden zusätzlich im Paket ausgewertet. Einzelne Bezifferungen, Auskunftsansprüche und Fristfolgen hängen von den zugeordneten Anschlussnormen ab.
+
+### Gelesene Quellen für externe Prämissen
+
+- BGB § 362 (Absatz 1. Erlöschen durch vollständige bewirkte Leistung an den Gläubiger.), § 1360a (Absätze 3 und 4. Unterhaltsverweise, Prozesskosten und Strafverteidigung.), § 1360b (Zuvielleistung und gesetzliche Absichtsvermutung im Zweifel.), § 1564 (Ende der Ehe mit Rechtskraft der Scheidungsentscheidung.), § 1567 (Absatz 1. Rechtliches Getrenntleben.), § 1579 (Nummern 2 bis 8 sowie der Schutz gemeinschaftlicher Kinder im Eingangssatz.), § 1605 (Absätze 1 und 2. Voraussetzungen des Auskunfts- und Belegverlangens und eines wiederholten Verlangens.), § 1610a (Reichweite der gesetzlichen Deckungsvermutung bei Inanspruchnahme zugeordneter Sozialleistungen.), § 1613 (Unterhalt für die Vergangenheit.), § 1614 (Verzicht und Vorausleistung.), § 1615 (Erlöschen des Unterhalts und Tod.). [Archiv](../sources/originals/gii-bgb-direkt-20261209/gii-bgb.zip) · [Gesetze im Internet](https://www.gesetze-im-internet.de/bgb/xml.zip)
+
+| Ausgeführter Fall | Sachverhalt | Gestützte Ergebnisse | Widerlegt | Offen |
+|---|---|---|---:|---:|
+| `SS-SEPARATION-SUPPORT` | Die Ehegatten leben getrennt. Die Lebensverhältnisse und ihre Erwerbs- und Vermögensverhältnisse tragen den geprüften Bedarf. | Die Lebensverhältnisse sowie Erwerbs- und Vermögensverhältnisse tragen den geprüften Umfang des Trennungsunterhalts dem Grunde nach. | 0 | 0 |
+| `SS-TOGETHER-NO-SEPARATION-SUPPORT` | Die Ehegatten leben rechtlich nicht getrennt. | — | 5 | 0 |
+| `SS-CLAIM-EXTENT-OPEN` | Die dem Umfang zugrunde liegende Angemessenheitsprüfung fehlt. | — | 0 | 1 |
+| `SS-HEALTH-INJURY-SOCIAL-BENEFITS` | Für schadensbedingte Aufwendungen werden konkret zugeordnete Sozialleistungen von 460 Euro in Anspruch genommen. | Die vermutete Untergrenze beträgt 46000 Cent. | 0 | 0 |
+| `SS-HEALTH-INJURY-UNRELATED-BENEFITS` | Es ist festgestellt, dass für diesen Schaden keine Sozialleistungen in Anspruch genommen wurden. | — | 1 | 0 |
+| `SS-INSURANCE-AT-PENDENCY` | Die Versicherungen für das Alter und für verminderte Erwerbsfähigkeit betreffen dieselbe berechtigte Person in einem bereits rechtshängigen Scheidungsverfahren. | Ab Rechtshängigkeit gehören die geprüften angemessenen Versicherungskosten für den Fall des Alters zum Trennungsunterhalt. · Ab Rechtshängigkeit gehören die geprüften angemessenen Versicherungskosten für den Fall der verminderten Erwerbsfähigkeit zum Trennungsunterhalt. | 0 | 0 |
+| `SS-INSURANCE-BEFORE-PENDENCY` | Der Zeitpunkt der Versicherungsaufwendungen liegt vor Eintritt der Rechtshängigkeit des Scheidungsverfahrens. | — | 2 | 0 |
+| `SS-PENDENCY-OPEN` | Ein Nachweis über den Eintritt der Rechtshängigkeit fehlt. | — | 0 | 1 |
+| `SS-NONWORKING-SPOUSE-REASONABLE-TO-WORK` | Die unterhaltsberechtigte Person arbeitet nicht. Nach den persönlichen und wirtschaftlichen Verhältnissen kann die bezeichnete Arbeit erwartet werden. | Der nicht erwerbstätige Ehegatte darf unter den geprüften persönlichen und wirtschaftlichen Umständen auf Eigenerwerb verwiesen werden. | 0 | 0 |
+| `SS-NONWORKING-SPOUSE-PERSONAL-CIRCUMSTANCES` | Trotz sonst einschlägiger Eingaben sprechen die persönlichen Umstände gegen die Erwartbarkeit der Arbeit. | — | 1 | 0 |
+| `SS-UNDER-1579-APPLICABLE-GROUND` | Bei den Würdigungen ist grobe Unbilligkeit wegen einer verfestigten Lebensgemeinschaft für den konkreten Zeitraum festgestellt. | Die Dauer des Anspruchs wird unter den geprüften Voraussetzungen begrenzt. · Der Anspruch wird unter den geprüften Voraussetzungen im bezeichneten Umfang versagt. · Der Anspruch wird unter den geprüften Voraussetzungen im bezeichneten Umfang herabgesetzt. | 0 | 0 |
+| `SS-SHORT-MARRIAGE-NOT-INCORPORATED` | Die geltend gemachte kurze Ehedauer fällt unter die vom Wortlaut nicht erfasste Nummer 1. | — | 1 | 0 |
+| `SS-MONTHLY-ADVANCE-IN-CASH` | Laufender Unterhalt ist für den rechtlich bezeichneten Monat zu gewähren. | Die gesetzliche Leistungsform des laufenden Trennungsunterhalts ist eine Geldrente. · Die noch geschuldete Geldrente für den zugeordneten Monat ist im Voraus ab rechtlicher Entstehung des Anspruchs zu zahlen. | 0 | 0 |
+| `SS-FIRST-MONTH-SUPPORT-BEGINS-LATER` | Der Monat hat bereits begonnen. Der erst später entstandene Trennungsunterhaltsanspruch wird ab seiner rechtlichen Entstehung geprüft. | Die gesetzliche Leistungsform des laufenden Trennungsunterhalts ist eine Geldrente. · Die noch geschuldete Geldrente für den zugeordneten Monat ist im Voraus ab rechtlicher Entstehung des Anspruchs zu zahlen. | 0 | 0 |
+| `SS-ZERO-AMOUNT-DOES-NOT-SUPPORT-PAYMENT` | Der geprüfte Monatsbetrag ist null. Der positive Befund einer Rentenschuld steht damit in Konflikt. | — | 2 | 0 |
+| `SS-DEATH-IN-MONTH-OF-PAYMENT` | Die unterhaltsberechtigte Person stirbt am dokumentierten Zeitpunkt innerhalb des betroffenen Monats. | Trotz des Todes des Berechtigten in diesem Monat ist der gesamte Monatsbetrag von 89000 Cent geschuldet. | 0 | 0 |
+| `SS-DEATH-OF-DIFFERENT-PERSON-OR-NEXT-MONTH` | Ein Todesfall betrifft den anderen Ehegatten. Alternativ wird ein Todesfall am Beginn des Folgemonats geprüft. | — | 2 | 0 |
+| `SS-DEATH-CONFLICTS-WITH-LATER-EXISTING-MARRIAGE` | Der Tod ist vor dem Stichtag dokumentiert, an dem der Bestand genau dieser Ehe positiv festgestellt wurde. | — | 1 | 0 |
+| `SS-CORRESPONDING-FAMILY-AND-DISCLOSURE-RULES` | Die Verweisungen zu Familienunterhalt, Kostenvorschuss, Zuvielleistung und Auskunft werden im Trennungsunterhaltsverhältnis zugeordnet. | Die Verweisungen des § 1360a Absatz 3 auf §§ 1613 bis 1615 gelten für diesen Trennungsunterhalt entsprechend. · § 1360a Absatz 4 über Kosten eines persönlichen Rechtsstreits oder Strafverteidigungskosten gilt entsprechend. · § 1360b über die widerlegliche Absichtsvermutung bei einer Trennungsunterhalts-Zuvielleistung gilt entsprechend. · § 1605 über Einkommen, Vermögen und Belege gilt für den Trennungsunterhalt entsprechend. · Im geprüften Trennungsunterhaltsverhältnis folgt die Kostenvorschusspflicht aus der entsprechenden Anwendung von § 1360a Absatz 4. | 0 | 0 |
+| `SS-COST-ADVANCE-OWN-RESOURCES-AVAILABLE` | Der Ehegatte kann die Kosten der persönlichen Angelegenheit selbst tragen. | — | 1 | 0 |
+| `SS-MONTHLY-AND-COST-PAYMENTS` | Die vollständige Auszahlung wurde für den Monatsunterhalt und den zugeordneten Kostenvorschuss jeweils vor dem Bewertungszeitpunkt bewirkt. | Die gesetzliche Leistungsform des laufenden Trennungsunterhalts ist eine Geldrente. · Für den bezeichneten Kalendermonat ist der Trennungsunterhalt durch die entsprechend bewirkte vollständige Leistung erloschen. · Der nach § 1360a Absatz 4 zugeordnete Kostenvorschuss ist durch die bewirkte vollständige Leistung erloschen. | 2 | 0 |
+| `SS-FOREIGN-PAYMENT-BEFORE-START-IS-UNASSIGNED` | Der vor der Anspruchsentstehung liegende Zahlungsbeleg betrifft einen anderen Vorschuss. Die Zahlung des Monatsunterhalts bleibt ungeklärt. | Die gesetzliche Leistungsform des laufenden Trennungsunterhalts ist eine Geldrente. | 0 | 1 |
+| `SS-SAME-PAYMENT-BEFORE-START-IS-DISPUTED` | Der Beleg ordnet eine vollständige Erfüllung demselben Monatsanspruch zu. Der dokumentierte Zahlungstag liegt vor seiner rechtlich festgestellten Entstehung. | Die gesetzliche Leistungsform des laufenden Trennungsunterhalts ist eine Geldrente. | 0 | 1 |
 
 ## Dienste, Vergütung und persönliche Leistung nach §§ 611, 612 und 613 BGB
 

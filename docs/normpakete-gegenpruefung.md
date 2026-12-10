@@ -580,6 +580,11 @@ Fünfzehn unabhängige Gruppen zu §§ 578a–580a BGB prüfen unter anderem Ver
 
 Acht unabhängige Gruppen zu § 1877 BGB prüfen Auslagen, dann geltend gemachte Teilbeträge und die Zeitfolge von Antrag und gerichtlicher Friständerung. Bei 20 Euro für eine einzelne Position von 46 Euro meldet der Bericht die Wirkung für den bezeichneten Teil. Einträge zu einem verspäteten Teilantrag können die Empfängerwirkung bei weiterhin widerlegter Fristwahrung zeigen. [Unabhängige Lean-Proben](../GermanLegalLean/Verification/IndependentCareExpenses.lean)
 
+### Familienunterhalt, Getrenntleben und vorläufige Bausicherung
+
+- §§ 1359–1361 BGB. Die 19 unabhängigen, axiomfreien Theoremgruppen prüfen den Sorgfaltsmaßstab, Familienunterhalt über Arbeit und Haushaltsführung und die Vermutung bei festgestellter Mehrleistung. Spätere Trennung ändert einen früheren Familienzeitraum nicht rückwirkend. Beginn der Trennungsphase, Kosten eines konkreten Verfahrens, ausdrücklich zugeordnete Zahlung, Monat des Todes, Rechtshängigkeit und Erwerbsobliegenheit haben getrennte Prüfungen. Die Fälle mit widersprüchlichen Zeit- oder Betragsbelegen bleiben als solche erkennbar. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentFamilySupport.lean)
+- §§ 650d–650e BGB. Fünf Gruppen prüfen die Glaubhaftmachung des Verfügungsgrunds beim konkreten Streitgegenstand und dem tatsächlichen Baubeginn. Elf Gruppen prüfen das Grundstück des Bestellers, unfertige Werke, zugeordnete Teilzahlungen und bereits erlangte Sicherheiten. Die Nachprüfung hält Zahlungen nach dem Stichtag aus dem früheren Befund heraus. Für jeden ausgegebenen Sicherungsbetrag beweist Lean, dass er die im Modell belegte Restforderung höchstens erreicht. Die Axiomprüfung ergab höchstens `propext` und `Quot.sound`. [Lean-Nachweise](../GermanLegalLean/Verification/IndependentConstructionReliefAndMortgage.lean)
+
 ## Wiederholung
 
 ```bash
